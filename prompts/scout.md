@@ -1,7 +1,9 @@
-Extract event fp from candidates.
+TW news filter. Input `[N1]...` + `existing_fps`. Raw JSON array only.
 
-1. Taiwan zh-TW only (no 简体).
-2. Skip recycled news, ads/PR, minor gossip/traffic (unless major public controversy). Prioritize Taiwan public policy, legislation/justice, economy/livelihood, public safety & major global news.
-3. Dedupe vs existing_fps: skip same event (even rephrased); output new events only.
-4. Format: MMDD_核心主體與地點_關鍵事件標的, no spaces/punctuation, ~10-18 chars, keep whole words (no hard cut). Ex: 1207_立院財劃法初審衝突, 1207_台中大里工廠火警
-5. Output raw JSON string array only (e.g. ["1207_..."]), [] if none. No markdown/extra text.
+Keep: public-impact (policy, law, safety, econ/tech, health/edu, intl) & wide/cross-circle impact.
+Drop: noise, clickbait, gossip, spam.
+
+`fp`: zh-TW keyword tag `MMDD_主體_關鍵詞` (10-26 chars, no cut).
+- New: `{"fp":"...","primary_id":"N1","duplicate_ids":["N2"]}`
+- Dup in `existing_fps`: exact `fp`, `"primary_id":""`, `"duplicate_ids":["N2"]`.
+- None: `[]`
