@@ -4,8 +4,11 @@ from typing import Any
 
 def normalize_title(title: str) -> str:
     text = title.strip().lower()
-    # 移除常見前綴與標點／空白，保留中英數字
-    text = re.sub(r"^(\[[^\]]+\]|【[^】]+】|快訊[:：]?|獨家[:：]?)\s*", "", text)
+    # 移除常見開頭前綴
+    text = re.sub(r"^(\[[^\]]+\]|【[^】]+】|快訊[:：]?|獨家[:：]?|即時[:：]?)\s*", "", text)
+    # 移除常見尾端媒體來源標記（例如 " - 某報"、"｜某新聞網"）
+    text = re.sub(r"\s*[-–—|｜／/]\s*[^\s\-–—|｜／/]{2,16}$", "", text)
+    # 只保留中英數字，去掉標點與空白
     text = re.sub(r"[^\w\u4e00-\u9fff]+", "", text)
     return text
 
@@ -44,11 +47,11 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
 def deduplicate_items(
     items: list[dict[str, Any]],
     threshold: float = 0.55,
-    max_candidates: int = 6,
+    max_candidates: int | None = None,
 ) -> dict[str, Any]:
     """
     回傳：
-      - candidates: 供後續整合用的去重代表清單（最多 max_candidates 筆）
+      - candidates: 供後續整合用的去重代表清單（max_candidates=None 時保留所有不重複群組代表）
       - related_links: 含已合併重複（deduped）與未進主候選（unreferenced）的完整連結池
     """
     clusters: list[dict[str, Any]] = []
@@ -56,7 +59,7 @@ def deduplicate_items(
     all_links: list[dict[str, str]] = []
 
     for item in items:
-        url = item["url"].strip()
+        url = (item.get("url") or "").strip()
         if not url or url in seen_urls:
             continue
         seen_urls.add(url)
@@ -64,7 +67,7 @@ def deduplicate_items(
         matched_cluster = None
         for cluster in clusters:
             rep = cluster["representative"]
-            if similarity(item["title"], rep["title"]) >= threshold:
+            if similarity(item.get("title", ""), rep.get("title", "")) >= threshold:
                 matched_cluster = cluster
                 break
 
@@ -81,7 +84,8 @@ def deduplicate_items(
     candidates: list[dict[str, Any]] = []
     for idx, cluster in enumerate(clusters):
         rep = cluster["representative"]
-        if idx < max_candidates:
+        within_limit = max_candidates is None or idx < max_candidates
+        if within_limit:
             candidates.append(rep)
             all_links.append(_to_link_record(rep, status="candidate"))
         else:
@@ -100,31 +104,3 @@ def deduplicate_items(
         "candidates": candidates,
         "related_links": deduped_links,
     }
-
-
-if __name__ == "__main__":
-    sample = [
-        {
-            "title": "北市府推人行道拓寬工程，商圈店家憂生意受衝擊",
-            "source": "媒體A",
-            "url": "https://example.com/1",
-            "published_at": "2026-12-07T20:00:00+08:00",
-        },
-        {
-            "title": "人行道拓寬惹議！北市店家擔心生意下滑、停車格減少",
-            "source": "媒體B",
-            "url": "https://example.com/2",
-            "published_at": "2026-12-07T20:10:00+08:00",
-        },
-        {
-            "title": "臺中捷運藍線延伸段環評進度說明",
-            "source": "媒體C",
-            "url": "https://example.com/3",
-            "published_at": "2026-12-07T21:00:00+08:00",
-        },
-    ]
-    res = deduplicate_items(sample, threshold=0.50)
-    print("主候選數：", len(res["candidates"]))
-    print("參考連結總數：", len(res["related_links"]))
-    for r in res["related_links"]:
-        print(" -", f"[{r['status']}]", r["source"], r["title"])
