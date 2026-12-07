@@ -1,5 +1,8 @@
 from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
+import html
+import re
 from typing import Any
 import xml.etree.ElementTree as ET
 import requests
@@ -12,8 +15,13 @@ DEFAULT_FEEDS = [
         "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
     },
     {
-        "source": "中央社政治",
-        "url": "https://feeds.feedburner.com/rsscna/politics",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "urls": [
+            "https://feeds.feedburner.com/rsscna/intworld",
+            "https://feeds.feedburner.com/rsscna/lifehealth",
+            "https://feeds.feedburner.com/rsscna/social",
+            "https://feeds.feedburner.com/rsscna/politics",
+        ],
     },
     {
         "source": "公視新聞網",
@@ -21,47 +29,38 @@ DEFAULT_FEEDS = [
     },
 ]
 
-_EXTRA_DT_FORMATS = [
+_DT_FORMATS = (
     "%Y-%m-%d %H:%M:%S",
     "%Y/%m/%d %H:%M:%S",
     "%Y-%m-%dT%H:%M:%S",
     "%a, %d %b %Y %H:%M:%S %Z",
-]
+)
 
 
-def _parse_published_at(raw_dt: str | None) -> datetime | None:
+def _clean_text(raw: str | None) -> str:
+    if not raw:
+        return ""
+    no_tags = re.sub(r"<[^>]+>", " ", str(raw))
+    return " ".join(html.unescape(no_tags).split()).strip()
+
+
+def _parse_dt(raw_dt: str | None) -> datetime | None:
     if not raw_dt:
         return None
     text = " ".join(str(raw_dt).strip().split())
     if not text:
         return None
 
-    try:
-        dt = parsedate_to_datetime(text)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=TZ_TAIPEI)
-        return dt.astimezone(TZ_TAIPEI)
-    except Exception:
-        pass
-
-    try:
-        iso_text = text.replace("Z", "+00:00")
-        dt = datetime.fromisoformat(iso_text)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=TZ_TAIPEI)
-        return dt.astimezone(TZ_TAIPEI)
-    except Exception:
-        pass
-
-    for fmt in _EXTRA_DT_FORMATS:
+    for parser in (
+        lambda s: parsedate_to_datetime(s),
+        lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")),
+        *(lambda s, f=fmt: datetime.strptime(s, f) for fmt in _DT_FORMATS),
+    ):
         try:
-            dt = datetime.strptime(text, fmt)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=TZ_TAIPEI)
-            return dt.astimezone(TZ_TAIPEI)
+            dt = parser(text)
+            return (dt.replace(tzinfo=TZ_TAIPEI) if dt.tzinfo is None else dt).astimezone(TZ_TAIPEI)
         except Exception:
             continue
-
     return None
 
 
@@ -75,97 +74,172 @@ def _child_text(entry: ET.Element, *names: str) -> str:
     return ""
 
 
+def _fetch_single_xml(url: str, timeout: int) -> ET.Element:
+    resp = requests.get(
+        url,
+        timeout=timeout,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept": "application/rss+xml, application/xml, text/xml, */*",
+        },
+    )
+    resp.raise_for_status()
+    return ET.fromstring(resp.content)
+
+
+def _match_text(item: dict[str, Any], summary_limit: int = 160) -> str:
+    return f"{item.get('title', '')} {item.get('summary', '')[:summary_limit]}".strip()
+
+
+def dedupe_items_with_summary(
+    items: list[dict[str, Any]],
+    similarity_threshold: float = 0.72,
+) -> tuple[list[dict[str, Any]], int]:
+    """結合標題與摘要去重，回傳 (保留清單, 剔除筆數)。"""
+    kept: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    seen_texts: list[str] = []
+    dropped = 0
+
+    for item in items:
+        url = item.get("url", "")
+        text = _match_text(item)
+        if not text or (url and url in seen_urls):
+            dropped += 1
+            continue
+
+        if any(
+            text == prev or SequenceMatcher(None, text, prev).ratio() >= similarity_threshold
+            for prev in seen_texts
+        ):
+            dropped += 1
+            continue
+
+        if url:
+            seen_urls.add(url)
+        seen_texts.append(text)
+        kept.append(item)
+
+    return kept, dropped
+
+
 def fetch_recent_rss(
-    feeds: list[dict[str, str]] | None = None,
+    feeds: list[dict[str, Any]] | None = None,
     hours: int = 12,
     max_items_per_feed: int = 40,
     timeout: int = 15,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     feeds = feeds or DEFAULT_FEEDS
     now_tw = datetime.now(TZ_TAIPEI)
     cutoff = now_tw - timedelta(hours=hours)
     collected: list[dict[str, Any]] = []
-
-    print("[時間基準] 目前台北時間：" + now_tw.isoformat() + " | 保留門檻：" + cutoff.isoformat())
+    source_stats: list[dict[str, Any]] = []
+    errors: list[str] = []
 
     for feed in feeds:
         source = feed["source"]
-        url = feed["url"]
-        try:
-            resp = requests.get(
-                url,
-                timeout=timeout,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                    "Accept": "application/rss+xml, application/xml, text/xml, */*",
-                },
-            )
-            resp.raise_for_status()
-            root = ET.fromstring(resp.content)
-        except Exception as exc:
-            print("[RSS略過] " + source + " 抓取或解析失敗：" + str(exc))
-            continue
+        urls = feed["urls"] if "urls" in feed else [feed["url"]]
+        kept_count = 0
+        scanned_count = 0
+        feed_errors = 0
 
-        entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
-        kept_in_feed = 0
-        sample_raw_date = "(無時間欄位)"
-        sample_parsed_date = "(解析失敗/None)"
-
-        for idx, entry in enumerate(entries[:max_items_per_feed]):
-            title = _child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")
-            link = _child_text(entry, "link", "{http://www.w3.org/2005/Atom}link")
-            summary = _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
-            raw_date = _child_text(
-                entry,
-                "pubDate",
-                "{http://purl.org/dc/elements/1.1/}date",
-                "updated",
-                "{http://www.w3.org/2005/Atom}updated",
-            )
-            pub_dt = _parse_published_at(raw_date)
-
-            if idx == 0:
-                sample_raw_date = raw_date if raw_date else "(無時間欄位)"
-                sample_parsed_date = pub_dt.isoformat() if pub_dt else "(解析失敗/None)"
-
-            if not title or not link:
+        for url in urls:
+            try:
+                root = _fetch_single_xml(url, timeout)
+            except Exception as exc:
+                feed_errors += 1
+                errors.append(f"{source} ({url}): {exc}")
                 continue
 
-            if pub_dt is not None and pub_dt < cutoff:
-                continue
+            entries = (root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry"))[
+                :max_items_per_feed
+            ]
+            scanned_count += len(entries)
 
-            collected.append(
-                {
-                    "title": title,
-                    "summary": summary[:240],
-                    "source": source,
-                    "url": link,
-                    "published_at": pub_dt.isoformat() if pub_dt else "",
-                }
-            )
-            kept_in_feed += 1
+            for entry in entries:
+                title = _clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title"))
+                link = _clean_text(_child_text(entry, "link", "{http://www.w3.org/2005/Atom}link"))
+                summary = _clean_text(
+                    _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
+                )
+                raw_date = _child_text(
+                    entry,
+                    "pubDate",
+                    "{http://purl.org/dc/elements/1.1/}date",
+                    "updated",
+                    "{http://www.w3.org/2005/Atom}updated",
+                )
+                pub_dt = _parse_dt(raw_date)
 
-        print(
-            "[RSS完成] "
-            + source
-            + "：保留 "
-            + str(kept_in_feed)
-            + " 筆（近 "
-            + str(hours)
-            + " 小時，掃描 "
-            + str(min(len(entries), max_items_per_feed))
-            + "/"
-            + str(len(entries))
-            + " 筆｜首筆時間："
-            + sample_raw_date
-            + " -> "
-            + sample_parsed_date
-            + "）"
+                if not title or not link:
+                    continue
+                if pub_dt is not None and pub_dt < cutoff:
+                    continue
+
+                collected.append(
+                    {
+                        "title": title,
+                        "summary": summary[:240],
+                        "source": source,
+                        "url": link,
+                        "published_at": pub_dt.isoformat() if pub_dt else "",
+                    }
+                )
+                kept_count += 1
+
+        source_stats.append(
+            {
+                "source": source,
+                "kept": kept_count,
+                "scanned": scanned_count,
+                "errors": feed_errors,
+            }
         )
 
-    return collected
+    report = {
+        "now_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S %z"),
+        "cutoff_tw": cutoff.strftime("%Y-%m-%d %H:%M:%S %z"),
+        "hours": hours,
+        "raw_kept": len(collected),
+        "source_stats": source_stats,
+        "errors": errors,
+    }
+    return collected, report
+
+
+def print_run_report(
+    report: dict[str, Any],
+    deduped_count: int,
+    dropped_count: int,
+    sample_items: list[dict[str, Any]] | None = None,
+) -> None:
+    """輸出單一精簡且具可視化條狀的執行報告。"""
+    max_kept = max((s["kept"] for s in report["source_stats"]), default=1) or 1
+    lines = [
+        "=== RSS 抓取與查重報告 ===",
+        f"基準時間：{report['now_tw']}（近 {report['hours']} 小時，門檻：{report['cutoff_tw']}）",
+        f"統計結果：時間窗內 {report['raw_kept']} 筆 -> 摘要查重後 {deduped_count} 筆（剔除 {dropped_count} 筆）",
+        "來源分佈：",
+    ]
+
+    for s in report["source_stats"]:
+        bar_len = max(1, round((s["kept"] / max_kept) * 16)) if s["kept"] > 0 else 0
+        bar = "█" * bar_len
+        status = f"ERR:{s['errors']}" if s["errors"] else "OK"
+        lines.append(f"  - {s['source']:<34} {s['kept']:>3} 筆/{s['scanned']:>3} 掃描 [{status}] {bar}")
+
+    if report["errors"]:
+        lines.append(f"異常摘要（共 {len(report['errors'])} 筆）：" + " | ".join(report["errors"][:3]))
+
+    if sample_items:
+        lines.append("樣本預覽（前 3 筆）：")
+        for idx, it in enumerate(sample_items[:3], 1):
+            lines.append(f"  {idx}. [{it['source']}] {it['title']}")
+
+    print("\n".join(lines))
 
 
 if __name__ == "__main__":
-    items = fetch_recent_rss(hours=12)
-    print("總計保留：" + str(len(items)) + " 筆")
+    raw_items, run_report = fetch_recent_rss(hours=12)
+    deduped_items, dropped = dedupe_items_with_summary(raw_items)
+    print_run_report(run_report, len(deduped_items), dropped, sample_items=deduped_items)
