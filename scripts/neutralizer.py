@@ -330,8 +330,9 @@ def main() -> None:
     if not api_key:
         raise RuntimeError("缺少 GEMINI_API_KEY 或 GOOGLE_API_KEY 環境變數。")
 
-    scout_model = os.environ.get("SCOUT_MODEL", "gemini-2.5-flash")
-    editor_model = os.environ.get("EDITOR_MODEL", "gemini-2.5-flash")
+    
+    scout_model = os.environ.get("SCOUT_MODEL", "gemini-3.5-flash-lite")
+    editor_model = os.environ.get("EDITOR_MODEL", "gemini-3.5-flash-lite")
 
     now_tw = datetime.now(TZ_TW)
     recent_fps = collect_recent_fingerprints(now_tw=now_tw, hours=48)
