@@ -295,7 +295,7 @@ def deduplicate_items(
 
         raw_title = _clean_text(item.get("title"))
         cleaned_title = strip_media_and_noise(raw_title) or raw_title
-        cleaned_summary = _clean_text(item.get("summary"))[:240]
+        cleaned_summary = _clean_text(item.get("summary") or item.get("rss_text"))[:240]
 
         if _is_structural_spam(cleaned_title, cleaned_summary):
             filtered_out += 1
@@ -314,7 +314,7 @@ def deduplicate_items(
         return {"candidates": [], "related_links": [], "filtered_out": filtered_out}
 
     weight_maps = [
-        _extract_weighted_tokens(it["title"], it.get("summary", ""))
+        _extract_weighted_tokens(it["title"], it.get("summary") or it.get("rss_text") or "")
         for it in unique_items
     ]
     idf = _build_idf_weights(weight_maps)
@@ -326,8 +326,8 @@ def deduplicate_items(
             score = similarity(
                 unique_items[i]["title"],
                 unique_items[j]["title"],
-                unique_items[i].get("summary", ""),
-                unique_items[j].get("summary", ""),
+                unique_items[i].get("summary") or unique_items[i].get("rss_text") or "",
+                unique_items[j].get("summary") or unique_items[j].get("rss_text") or "",
                 idf=idf,
                 wa=weight_maps[i],
                 wb=weight_maps[j],
