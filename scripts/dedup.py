@@ -18,6 +18,16 @@ _TAIL_SEP_PATTERN = re.compile(
 # 純結構規則：若尾端含句末標點、數字漲跌或算術符號，視為正文而非來源標籤
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
 
+# 純結構特徵：過度符號、導流尾句、機械開獎/漲跌短訊與運勢模板
+_EXCESS_PUNCT_PATTERN = re.compile(r"[!！?？]{2,}|[★☆♥♡◆◇►▶]{2,}")
+_PROMO_TAIL_PATTERN = re.compile(r"(?:一次看|懶人包|搶先看|手刀|限時|免費領|抽獎|直播平台|開播)[^。！？]*$")
+_LOTTERY_TICKER_PATTERN = re.compile(
+    r"第?\d{2,4}期.{0,12}(?:頭獎|中獎|開出|派彩)|(?:加權|台股|指數).{0,10}(?:漲|跌)\d+[\d,.]*點"
+)
+_HOROSCOPE_PATTERN = re.compile(
+    r"(?:白羊|金牛|雙子|巨蟹|獅子|處女|天秤|天蠍|射手|摩羯|水瓶|雙魚|牡羊|魔羯)座?.{0,6}(?:運勢|貴人|財運|桃花|注意)"
+)
+
 
 def _clean_text(raw: str | None) -> str:
     if not raw:
@@ -40,7 +50,7 @@ def _looks_like_trailing_source(tail: str) -> bool:
 
 
 def strip_media_and_noise(title: str) -> str:
-    """純結構化清理標題開頭標籤與尾端來源分隔片段，不使用任何人工詞表。"""
+    """純結構化清理標題開頭標籤與尾端來源分隔片段。"""
     text = (title or "").replace("\u3000", " ").strip()
     if not text:
         return ""
@@ -63,6 +73,24 @@ def strip_media_and_noise(title: str) -> str:
             break
 
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _is_structural_spam(title: str, summary: str = "") -> bool:
+    """純結構/模板初篩：攔截明顯行銷符號、導流尾句、機械快訊與運勢模板。"""
+    t = _clean_text(title)
+    s = _clean_text(summary)[:120]
+    combined = f"{t} {s}".strip()
+    if not combined:
+        return True
+    if _EXCESS_PUNCT_PATTERN.search(combined):
+        return True
+    if _PROMO_TAIL_PATTERN.search(t):
+        return True
+    if _LOTTERY_TICKER_PATTERN.search(combined) and len(t) <= 32:
+        return True
+    if _HOROSCOPE_PATTERN.search(combined):
+        return True
+    return False
 
 
 def normalize_title(title: str) -> str:
@@ -242,9 +270,10 @@ def deduplicate_items(
     threshold: float = 0.24,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
-    """兩輪多新聞打包聚類（結合標題與摘要）。"""
+    """純結構初篩＋兩輪多新聞打包聚類（結合標題與摘要）。"""
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
+    filtered_out = 0
 
     for item in items:
         if not isinstance(item, dict):
@@ -252,12 +281,16 @@ def deduplicate_items(
         url = _clean_text(item.get("url"))
         if not url or url in seen_urls:
             continue
-        seen_urls.add(url)
 
         raw_title = _clean_text(item.get("title"))
         cleaned_title = strip_media_and_noise(raw_title) or raw_title
         cleaned_summary = _clean_text(item.get("summary"))[:240]
 
+        if _is_structural_spam(cleaned_title, cleaned_summary):
+            filtered_out += 1
+            continue
+
+        seen_urls.add(url)
         normalized_item = dict(item)
         normalized_item["raw_title"] = raw_title
         normalized_item["title"] = cleaned_title
@@ -267,7 +300,7 @@ def deduplicate_items(
 
     n = len(unique_items)
     if n == 0:
-        return {"candidates": [], "related_links": []}
+        return {"candidates": [], "related_links": [], "filtered_out": filtered_out}
 
     weight_maps = [
         _extract_weighted_tokens(it["title"], it.get("summary", ""))
@@ -348,4 +381,5 @@ def deduplicate_items(
     return {
         "candidates": candidates,
         "related_links": deduped_links,
+        "filtered_out": filtered_out,
     }
