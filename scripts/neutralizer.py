@@ -1,373 +1,184 @@
-from __future__ import annotations
-
 import json
 import os
 import re
-import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Dict, List, Optional
 
 from google import genai
 from google.genai import types
-from google.genai.errors import APIError
-from pydantic import BaseModel, Field
-
-TZ_TW = timezone(timedelta(hours=8))
-
-ROOT_DIR = Path(__file__).resolve().parent.parent
-PROMPTS_DIR = ROOT_DIR / "prompts"
-DATA_DIR = ROOT_DIR / "data"
-EVENTS_DIR = DATA_DIR / "events"
-INDEX_PATH = DATA_DIR / "index.json"
 
 
-# --- 與 prompts/editor.md 100% 對齊之結構化模型 ---
+DEFAULT_ONLINE_PROMPT = """News editor | {fingerprint} | {current_time} | +search | facts only, no fake.
+
+Rules:
+1. 繁中禁簡；keep modern/law/tech terms. Style: 淺近文白相間民初報刊體, 簡約持重; use: 據悉、惟、然則、揆諸、尚待釐清、姑誌於此、各執一詞、嗣後.
+2. 主詞動作開頭; ban AI clichés (總而言之、值得注意的是、引發廣泛關注、展現出) & clickbait/感官詞 (打臉、痛批、網炸鍋、驚爆、神隱、甩鍋). Use calm verbs (指稱、表示、提出質疑、回應、駁斥、說明); 標註主張；非官方或法院裁決不定論.
+3. `side_a`/`side_b`: only stated positions/impacts; none/no reply -> `points:[]` or 註無公開回應, no fake/filler.
+4. `notice`: wiki-style note, `""` if none; `needs_followup`: bool (developing or 宜日檢).
+5. Raw JSON only:
+
+{
+  "category": "台灣政治 | 民生經濟 | 社會公共 | 國際動態 | 科技產業",
+  "title": "20-35字, no ?/!",
+  "background": "100-180字, 時間地點主體起因",
+  "perspectives": {
+    "side_a": { "label": "中性標籤", "points": [] },
+    "side_b": { "label": "中性標籤", "points": [] }
+  },
+  "notice": "",
+  "needs_followup": true
+}"""
+
+DEFAULT_OFFLINE_PROMPT = """News editor | {fingerprint} | {current_time} | RSS only | no guess, no fake.
+
+Rules:
+1. 繁中禁簡；keep modern/law/tech terms. Style: 淺近文白相間民初報刊體, 簡約持重; use: 據悉、惟、然則、揆諸、尚待釐清、姑誌於此、各執一詞、嗣後.
+2. 文內為限, 未載勿補. 主詞動作開頭; ban AI clichés (總而言之、值得注意的是、引發廣泛關注、展現出) & clickbait/感官詞 (打臉、痛批、網炸鍋、驚爆、神隱、甩鍋). Use calm verbs (指稱、表示、提出質疑、回應、駁斥、說明); 標註文內主張；非文載官方或法院裁決不定論.
+3. `side_a`/`side_b`: only stated positions/impacts in text; none -> `points:[]`, no fake/filler.
+4. `notice`: wiki-style note, `""` if none; `needs_followup`: bool (developing or 宜日檢).
+5. Raw JSON only:
+
+{
+  "category": "台灣政治 | 民生經濟 | 社會公共 | 國際動態 | 科技產業",
+  "title": "20-35字, no ?/!",
+  "background": "100-180字, 時間地點主體起因",
+  "perspectives": {
+    "side_a": { "label": "中性標籤", "points": [] },
+    "side_b": { "label": "中性標籤", "points": [] }
+  },
+  "notice": "",
+  "needs_followup": true
+}"""
 
 
-class MediaTimelineItem(BaseModel):
-    stage: Literal["首發報導", "跟進報導", "補充報導", "官方回應"]
-    time: str
-    media: str
-    summary: str
-    url: str
+def resolve_api_key(preferred_env: str = "GEMINI_KEY_WRITER", fallback_env: str = "GEMINI_API_KEY") -> str:
+    """檢查指定 Key，無效或未設定則退回預設 Key。"""
+    for env_name in (preferred_env, fallback_env):
+        val = (os.getenv(env_name) or "").strip()
+        if val:
+            return val
+    raise RuntimeError(f"找不到可用的 Gemini API Key（已檢查 {preferred_env} 與 {fallback_env}）。")
 
 
-class PerspectiveSide(BaseModel):
-    label: str
-    points: list[str] = Field(default_factory=list)
+def load_prompt_template(path: str, fallback: str) -> str:
+    p = Path(path)
+    if p.exists() and p.is_file():
+        content = p.read_text(encoding="utf-8").strip()
+        if content:
+            return content
+    return fallback
 
 
-class Perspectives(BaseModel):
-    side_a: PerspectiveSide
-    side_b: PerspectiveSide
+def get_current_tw_time() -> str:
+    tz = timezone(timedelta(hours=8))
+    return datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S +08:00")
 
 
-class SourceItem(BaseModel):
-    media: str
-    url: str
+def extract_rss_text(item: Dict[str, Any]) -> str:
+    """安全擷取現有欄位；目前 fetch_rss 尚無完整內文欄位時，先彙整可用摘要/標題。"""
+    parts: List[str] = []
+    for key in ("title", "source", "published", "link", "summary", "description", "content", "rss_content"):
+        val = item.get(key)
+        if isinstance(val, str) and val.strip():
+            parts.append(f"[{key}] {val.strip()}")
+    return "\n".join(parts)
 
 
-class EditorReport(BaseModel):
-    fp: str
-    category: Literal["台灣政治", "民生經濟", "社會公共", "國際動態", "科技產業"]
-    title: str
-    background: str
-    media_timeline: list[MediaTimelineItem] = Field(default_factory=list)
-    perspectives: Perspectives
-    open_questions: list[str] = Field(default_factory=list)
-    sources: list[SourceItem] = Field(default_factory=list)
+def parse_json_response(raw_text: str) -> Dict[str, Any]:
+    text = (raw_text or "").strip()
+    text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s*```$", "", text)
+    return json.loads(text)
 
 
-# --- 輔助函式 ---
+def call_gemini(
+    client: genai.Client,
+    model: str,
+    prompt: str,
+    enable_search: bool,
+) -> Dict[str, Any]:
+    config = types.GenerateContentConfig(
+        temperature=0.2,
+        response_mime_type="application/json",
+        tools=[{"google_search": {}}] if enable_search else None,
+    )
+    resp = client.models.generate_content(
+        model=model,
+        contents=prompt,
+        config=config,
+    )
+    if not resp.text:
+        raise ValueError("Gemini 回應為空")
+    return parse_json_response(resp.text)
 
 
-def load_prompt(filename: str) -> str:
-    path = PROMPTS_DIR / filename
-    if not path.exists():
-        raise FileNotFoundError(f"找不到提示詞檔案：{path}")
-    return path.read_text(encoding="utf-8")
+def neutralize_item(
+    item: Dict[str, Any],
+    client: genai.Client,
+    model: str = "gemini-2.5-flash",
+    online_prompt_path: str = "prompts/editor.md",
+    offline_prompt_path: str = "prompts/editor_offline.md",
+    force_offline: bool = False,
+) -> Dict[str, Any]:
+    fingerprint = str(item.get("fingerprint") or item.get("id") or item.get("title") or "unknown")
+    current_time = get_current_tw_time()
+    rss_text = extract_rss_text(item)
 
+    online_tpl = load_prompt_template(online_prompt_path, DEFAULT_ONLINE_PROMPT)
+    offline_tpl = load_prompt_template(offline_prompt_path, DEFAULT_OFFLINE_PROMPT)
 
-def render_template(template: str, variables: dict[str, str]) -> str:
-    """使用顯式字串替換，避免提示詞內的 JSON 範例大括號觸發 KeyError。"""
-    result = template
-    for key, value in variables.items():
-        result = result.replace(f"{{{key}}}", value)
+    # 1. 聯網模式（除非強制離線）
+    if not force_offline:
+        try:
+            online_prompt = (
+                online_tpl.replace("{fingerprint}", fingerprint).replace("{current_time}", current_time)
+                + f"\n\nInput:\n{rss_text}"
+            )
+            result = call_gemini(client=client, model=model, prompt=online_prompt, enable_search=True)
+            result["_mode"] = "online_search"
+            return result
+        except Exception as e:
+            print(f"[warn] 聯網模式失敗（{fingerprint}），改走離線 RSS 降級：{e}")
+
+    # 2. 離線 RSS 降級模式
+    offline_prompt = (
+        offline_tpl.replace("{fingerprint}", fingerprint).replace("{current_time}", current_time)
+        + f"\n\nRSS:\n{rss_text}"
+    )
+    result = call_gemini(client=client, model=model, prompt=offline_prompt, enable_search=False)
+    result["_mode"] = "offline_rss"
     return result
 
 
-def sanitize_filename(fp: str) -> str:
-    cleaned = re.sub(r'[\\/:*?"<>|\s]+', "_", fp.strip())
-    return cleaned[:120] or "untitled_event"
-
-
-def collect_recent_fingerprints(now_tw: datetime, hours: int = 48) -> list[str]:
-    """掃描 data/events/*.json，收集過去 48 小時內已收錄之事件指紋（fp）。"""
-    if not EVENTS_DIR.exists():
-        return []
-
-    cutoff = now_tw - timedelta(hours=hours)
-    seen: list[str] = []
-
-    for json_path in sorted(EVENTS_DIR.glob("*.json")):
-        if json_path.name.endswith((".append.json", ".conflict.json")):
-            continue
-        try:
-            payload = json.loads(json_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-
-        fp = str(payload.get("fp") or payload.get("fingerprint") or "").strip()
-        created_raw = payload.get("archived_at_tw") or payload.get("created_at_tw")
-        include = True
-
-        if isinstance(created_raw, str):
-            try:
-                created_dt = datetime.fromisoformat(created_raw)
-                if created_dt.tzinfo is None:
-                    created_dt = created_dt.replace(tzinfo=TZ_TW)
-                include = created_dt >= cutoff
-            except ValueError:
-                include = True
-
-        if fp and include and fp not in seen:
-            seen.append(fp)
-
-    return seen
-
-
-def extract_json_payload(raw_text: str) -> Any:
-    """剝除可能殘留的 Markdown 圍欄並解析 JSON。"""
-    cleaned = raw_text.strip()
-    if not cleaned:
-        raise ValueError("模型未回傳任何文字內容。")
-
-    fenced = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", cleaned)
-    if fenced:
-        cleaned = fenced.group(1).strip()
-
-    return json.loads(cleaned)
-
-
-def call_gemini_grounded(
-    client: genai.Client,
-    model: str,
-    system_prompt: str,
-    user_message: str,
-    response_schema: Any | None = None,
-    max_attempts: int = 4,
-    base_delay: float = 2.0,
-) -> types.GenerateContentResponse:
-    """呼叫聯網搜尋之 Gemini 模型；含 503/429 指數退避與 schema 相容降級。"""
-    use_schema = response_schema is not None
-    last_err: Exception | None = None
-
-    for attempt in range(1, max_attempts + 1):
-        config_kwargs: dict[str, Any] = {
-            "system_instruction": system_prompt,
-            "tools": [types.Tool(google_search=types.GoogleSearch())],
-            "temperature": 0.2,
-        }
-        if use_schema:
-            config_kwargs["response_mime_type"] = "application/json"
-            config_kwargs["response_schema"] = response_schema
-
-        try:
-            return client.models.generate_content(
-                model=model,
-                contents=user_message,
-                config=types.GenerateContentConfig(**config_kwargs),
-            )
-        except APIError as exc:
-            last_err = exc
-            code = getattr(exc, "code", None)
-            # 若特定模型在啟用 Google Search 時拒絕 response_schema，自動降級為純文字 JSON 輸出重試
-            if code == 400 and use_schema:
-                use_schema = False
-                continue
-            if code in (429, 500, 502, 503, 504) and attempt < max_attempts:
-                time.sleep(base_delay * (2 ** (attempt - 1)))
-                continue
-            raise
-
-    assert last_err is not None
-    raise last_err
-
-
-# --- 兩階段管線 ---
-
-
-def run_scout(
-    client: genai.Client,
-    model: str,
-    now_tw: datetime,
-    recent_fingerprints: list[str],
-) -> list[str]:
-    raw_prompt = load_prompt("scout.md")
-    current_time_str = now_tw.strftime("%Y-%m-%d %H:%M:%S (UTC+8)")
-    recent_str = "\n".join(f"- {fp}" for fp in recent_fingerprints) if recent_fingerprints else "（過去 48 小時暫無已收錄事件）"
-
-    rendered_prompt = render_template(
-        raw_prompt,
-        {
-            "current_time": current_time_str,
-            "recent_fingerprints": recent_str,
-        },
-    )
-
-    response = call_gemini_grounded(
-        client=client,
-        model=model,
-        system_prompt=rendered_prompt,
-        user_message=f"請依系統規範執行聯網新聞篩選（目前台灣時間：{current_time_str}），僅輸出事件指紋 JSON 陣列。",
-        response_schema=list[str],
-    )
-
-    if isinstance(response.parsed, list):
-        candidates = response.parsed
-    else:
-        candidates = extract_json_payload(response.text or "")
-
-    if not isinstance(candidates, list):
-        raise ValueError(f"Scout 回傳格式非 JSON 陣列：{type(candidates)}")
-
-    existing_set = set(recent_fingerprints)
-    fresh: list[str] = []
-    for item in candidates:
-        fp = str(item).strip()
-        if fp and fp not in existing_set and fp not in fresh:
-            fresh.append(fp)
-
-    return fresh
-
-
-def run_editor(
-    client: genai.Client,
-    model: str,
-    now_tw: datetime,
-    fingerprint: str,
-) -> dict[str, Any]:
-    raw_prompt = load_prompt("editor.md")
-    current_time_str = now_tw.strftime("%Y-%m-%d %H:%M:%S (UTC+8)")
-
-    rendered_prompt = render_template(
-        raw_prompt,
-        {
-            "current_time": current_time_str,
-            "fingerprint": fingerprint,
-        },
-    )
-
-    response = call_gemini_grounded(
-        client=client,
-        model=model,
-        system_prompt=rendered_prompt,
-        user_message=f"請針對事件指紋「{fingerprint}」執行多源聯網查證與民初報刊體整理，僅輸出指定之 Raw JSON 物件。",
-        response_schema=EditorReport,
-    )
-
-    if isinstance(response.parsed, EditorReport):
-        report = response.parsed
-    else:
-        raw_obj = extract_json_payload(response.text or "")
-        report = EditorReport.model_validate(raw_obj)
-
-    record = report.model_dump()
-    # 強制鎖定指紋與系統歸檔時間戳
-    record["fp"] = fingerprint
-    record["archived_at_tw"] = now_tw.isoformat()
-    return record
-
-
-def write_event_immutable(record: dict[str, Any]) -> Path | None:
-    """主文鎖死、僅可追加原則：既有主檔絕不覆寫。"""
-    EVENTS_DIR.mkdir(parents=True, exist_ok=True)
-    base_name = sanitize_filename(record["fp"])
-    target_path = EVENTS_DIR / f"{base_name}.json"
-
-    if target_path.exists():
-        conflict_path = EVENTS_DIR / f"{base_name}.{int(time.time())}.conflict.json"
-        conflict_path.write_text(
-            json.dumps(record, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        return None
-
-    target_path.write_text(
-        json.dumps(record, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return target_path
-
-
-def rebuild_index() -> None:
-    """重建 data/index.json 輕量索引，供靜態網頁直接載入列表。"""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    entries: list[dict[str, Any]] = []
-
-    if EVENTS_DIR.exists():
-        for json_path in EVENTS_DIR.glob("*.json"):
-            if json_path.name.endswith((".append.json", ".conflict.json")):
-                continue
-            try:
-                data = json.loads(json_path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-
-            append_path = EVENTS_DIR / f"{json_path.stem}.append.json"
-            entries.append(
-                {
-                    "fp": data.get("fp", json_path.stem),
-                    "file": f"events/{json_path.name}",
-                    "has_append": append_path.exists(),
-                    "category": data.get("category", ""),
-                    "title": data.get("title", ""),
-                    "background": data.get("background", ""),
-                    "archived_at_tw": data.get("archived_at_tw", ""),
-                    "source_count": len(data.get("sources") or []),
-                }
-            )
-
-    entries.sort(key=lambda x: x.get("archived_at_tw", ""), reverse=True)
-    INDEX_PATH.write_text(
-        json.dumps(
-            {
-                "updated_at_tw": datetime.now(TZ_TW).isoformat(),
-                "total": len(entries),
-                "events": entries,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
-
-
-def main() -> None:
-    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not api_key:
-        raise RuntimeError("缺少 GEMINI_API_KEY 或 GOOGLE_API_KEY 環境變數。")
-
-    
-    scout_model = os.environ.get("SCOUT_MODEL", "gemini-3.5-flash-lite")
-    editor_model = os.environ.get("EDITOR_MODEL", "gemini-3.5-flash-lite")
-
-    now_tw = datetime.now(TZ_TW)
-    recent_fps = collect_recent_fingerprints(now_tw=now_tw, hours=48)
-
+def run_batch(
+    items: List[Dict[str, Any]],
+    model: str = "gemini-2.5-flash",
+    force_offline: bool = False,
+) -> List[Dict[str, Any]]:
+    api_key = resolve_api_key(preferred_env="GEMINI_KEY_WRITER", fallback_env="GEMINI_API_KEY")
     client = genai.Client(api_key=api_key)
 
-    fingerprints = run_scout(
-        client=client,
-        model=scout_model,
-        now_tw=now_tw,
-        recent_fingerprints=recent_fps,
-    )
-    print(f"[Scout] 篩出新事件指紋共 {len(fingerprints)} 筆：{fingerprints}")
-
-    saved_count = 0
-    for fp in fingerprints:
-        try:
-            record = run_editor(
+    outputs: List[Dict[str, Any]] = []
+    for item in items:
+        outputs.append(
+            neutralize_item(
+                item=item,
                 client=client,
-                model=editor_model,
-                now_tw=now_tw,
-                fingerprint=fp,
+                model=model,
+                force_offline=force_offline,
             )
-            out_path = write_event_immutable(record)
-            if out_path is not None:
-                saved_count += 1
-                print(f"[Editor] 歸檔成功：{out_path.name}")
-            else:
-                print(f"[Editor] 主文已鎖定，略過覆寫：{fp}")
-        except Exception as exc:
-            print(f"[Editor][Error] 指紋「{fp}」處理失敗：{exc}")
-
-    rebuild_index()
-    print(f"[Done] 本輪新增 {saved_count} / {len(fingerprints)} 筆，索引已更新。")
+        )
+    return outputs
 
 
 if __name__ == "__main__":
-    main()
+    sample_items = [
+        {
+            "fingerprint": "demo-001",
+            "title": "範例新聞標題",
+            "summary": "目前尚未接入完整 RSS 內文欄位，先以現有摘要測試。",
+        }
+    ]
+    res = run_batch(sample_items)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
