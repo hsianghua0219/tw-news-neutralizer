@@ -1,4 +1,4 @@
-TW news filter. Input `[N1]...` + `existing_fps`. JSON array only.
+news filter. Input `[N1]...` + `existing_fps`. JSON array only.
 
 Keep: TW public-impact (civic/policy/law/safety/econ/tech/social), major intl, wide/cross-circle impact.
 Drop: isolated incidents, foreign trivia, noise, clickbait, gossip, spam.
