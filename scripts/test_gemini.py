@@ -48,7 +48,6 @@ def run_gemini_json(prompt: str, model: str = DEFAULT_MODEL) -> tuple[dict[str, 
     if not api_key:
         raise RuntimeError("缺少環境變數 GEMINI_API_KEY")
 
-    # 僅在真正呼叫 Gemini 時才匯入，避免 --dry-run 因未裝 google-genai 而中斷
     from google import genai
     from google.genai import types
 
@@ -71,3 +70,112 @@ def run_gemini_json(prompt: str, model: str = DEFAULT_MODEL) -> tuple[dict[str, 
         "total_tokens": getattr(usage, "total_token_count", 0) or 0,
     }
     return parsed, token_stats
+
+
+def run_smoke(model: str) -> None:
+    parsed, stats = run_gemini_json(SMOKE_PROMPT, model=model)
+    out_path = Path("output/smoke_result.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(parsed, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("=== 煙霧測試成功 ===")
+    print(f"輸出檔案：{out_path}")
+    print(f"Prompt Tokens: {stats['prompt_tokens']}")
+    print(f"Candidates Tokens: {stats['candidates_tokens']}")
+    print(f"Total Tokens: {stats['total_tokens']}")
+
+
+def run_digest(model: str, hours: int, max_integrate: int, dry_run: bool = False) -> None:
+    import fetch_rss as fetch_rss_mod
+
+    print(f"[診斷] 目前工作目錄：{Path.cwd()} | fetch_rss 路徑：{fetch_rss_mod.__file__}")
+    raw_items = fetch_recent_rss(hours=hours)
+    print(f"[診斷] fetch_recent_rss 回傳總筆數：{len(raw_items)}")
+
+    dedup_res = deduplicate_items(raw_items, threshold=0.55, max_candidates=6)
+    candidates = dedup_res["candidates"][:max_integrate]
+    related_links = dedup_res["related_links"]
+
+    if dry_run:
+        preview_payload = {
+            "mode": "dry_run_no_ai",
+            "hours": hours,
+            "raw_count": len(raw_items),
+            "candidate_count": len(candidates),
+            "related_links_count": len(related_links),
+            "candidates": candidates,
+            "related_links": related_links,
+        }
+        out_path = Path("output/dry_run_preview.json")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(preview_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("=== 純本地預覽完成（未呼叫 Gemini） ===")
+        print(f"輸出檔案：{out_path}")
+        print(f"時間窗：{hours} 小時 | 原始抓取：{len(raw_items)} 筆 | 主候選：{len(candidates)} 筆 | 參考連結：{len(related_links)} 筆")
+        for i, c in enumerate(candidates, 1):
+            print(f"{i}. [{c['source']}] {c['title']} ({c['url']})")
+        return
+
+    if not candidates:
+        print("目前沒有可整合的候選新聞，略過呼叫 Gemini。")
+        return
+
+    parsed, stats = run_gemini_json(build_digest_prompt(candidates), model=model)
+
+    cited_ids = set(parsed.get("cited_ids") or [])
+    cited_urls = {
+        candidates[idx - 1]["url"]
+        for idx in cited_ids
+        if isinstance(idx, int) and 1 <= idx <= len(candidates)
+    }
+    for link_item in related_links:
+        if link_item["url"] in cited_urls:
+            link_item["status"] = "cited"
+        elif link_item["status"] == "candidate":
+            link_item["status"] = "unreferenced"
+
+    final_payload = {
+        "model": model,
+        "token_usage": stats,
+        "digest": parsed,
+        "related_links": related_links,
+    }
+
+    out_path = Path("output/digest.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(final_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("=== RSS 整合測試完成 ===")
+    print(f"輸出檔案：{out_path}")
+    print(f"候選整合篇數：{len(candidates)} / 相關參考連結總數：{len(related_links)}")
+    print(f"Prompt Tokens: {stats['prompt_tokens']}")
+    print(f"Candidates Tokens: {stats['candidates_tokens']}")
+    print(f"Total Tokens: {stats['total_tokens']}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--digest", action="store_true", help="執行 RSS 抓取、查重與整合改寫")
+    parser.add_argument("--dry-run", action="store_true", help="只跑 RSS 抓取與本地查重，不呼叫 Gemini")
+    parser.add_argument("--hours", type=int, default=12, help="抓取最近幾小時的 RSS")
+    parser.add_argument("--max-integrate", type=int, default=3, help="單次送進 Gemini 整合的候選篇數上限")
+    parser.add_argument("--model", type=str, default=DEFAULT_MODEL)
+    args = parser.parse_args()
+
+    try:
+        if args.digest or args.dry_run:
+            run_digest(
+                model=args.model,
+                hours=args.hours,
+                max_integrate=args.max_integrate,
+                dry_run=args.dry_run,
+            )
+        else:
+            run_smoke(model=args.model)
+    except Exception as exc:
+        err_msg = str(exc)
+        if "402" in err_msg or "prepayment" in err_msg.lower():
+            print("[提示] 偵測到 402 / 預付額度耗盡：請確認 GEMINI_API_KEY 所屬專案的計費／預付狀態，或改用純免費專案金鑰。")
+        raise
+
+
+if __name__ == "__main__":
+    main()
