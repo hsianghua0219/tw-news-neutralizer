@@ -32,7 +32,7 @@ _EXTRA_DT_FORMATS = [
 def _parse_published_at(raw_dt: str | None) -> datetime | None:
     if not raw_dt:
         return None
-    text = " ".join(raw_dt.strip().split())
+    text = " ".join(str(raw_dt).strip().split())
     if not text:
         return None
 
@@ -65,8 +65,14 @@ def _parse_published_at(raw_dt: str | None) -> datetime | None:
     return None
 
 
-def _text_or_empty(elem: ET.Element | None) -> str:
-    return (elem.text or "").strip() if elem is not None else ""
+def _child_text(entry: ET.Element, *names: str) -> str:
+    for name in names:
+        elem = entry.find(name)
+        if elem is not None:
+            val = (elem.text or elem.attrib.get("href") or "").strip()
+            if val:
+                return val
+    return ""
 
 
 def fetch_recent_rss(
@@ -80,7 +86,7 @@ def fetch_recent_rss(
     cutoff = now_tw - timedelta(hours=hours)
     collected: list[dict[str, Any]] = []
 
-    print("[fetch_rss v5] 目前台北時間：" + now_tw.isoformat() + " | 保留門檻：" + cutoff.isoformat())
+    print("[fetch_rss v6] 目前台北時間：" + now_tw.isoformat() + " | 保留門檻：" + cutoff.isoformat())
 
     for feed in feeds:
         source = feed["source"]
@@ -102,39 +108,25 @@ def fetch_recent_rss(
 
         entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
         kept_in_feed = 0
-        sample_raw_date = ""
-        sample_parsed_date = ""
+        sample_raw_date = "(無時間欄位)"
+        sample_parsed_date = "(解析失敗/None)"
 
         for idx, entry in enumerate(entries[:max_items_per_feed]):
-            title = _text_or_empty(
-                entry.find("title") or entry.find("{http://www.w3.org/2005/Atom}title")
-            )
-            link_elem = entry.find("link") or entry.find("{http://www.w3.org/2005/Atom}link")
-            link = ""
-            if link_elem is not None:
-                link = (link_elem.text or link_elem.attrib.get("href") or "").strip()
-
-            summary = _text_or_empty(
-                entry.find("description")
-                or entry.find("{http://www.w3.org/2005/Atom}summary")
-            )
-            raw_date = _text_or_empty(
-                entry.find("pubDate")
-                or entry.find("{http://purl.org/dc/elements/1.1/}date")
-                or entry.find("updated")
-                or entry.find("{http://www.w3.org/2005/Atom}updated")
+            title = _child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")
+            link = _child_text(entry, "link", "{http://www.w3.org/2005/Atom}link")
+            summary = _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
+            raw_date = _child_text(
+                entry,
+                "pubDate",
+                "{http://purl.org/dc/elements/1.1/}date",
+                "updated",
+                "{http://www.w3.org/2005/Atom}updated",
             )
             pub_dt = _parse_published_at(raw_date)
 
             if idx == 0:
-                sample_raw_date = raw_date or "(無時間欄位)"
+                sample_raw_date = raw_date if raw_date else "(無時間欄位)"
                 sample_parsed_date = pub_dt.isoformat() if pub_dt else "(解析失敗/None)"
-                parts: list[str] = []
-                for child in list(entry)[:8]:
-                    tag_name = child.tag.split("}")[-1]
-                    val_text = (child.text or child.attrib.get("href") or "").strip()[:40]
-                    parts.append(tag_name + "=" + repr(val_text))
-                print("  [欄位診斷] " + source + " 第1筆子節點：" + ", ".join(parts))
 
             if not title or not link:
                 continue
