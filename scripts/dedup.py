@@ -1,16 +1,15 @@
 import re
 from typing import Any
 
-# 開頭常見重複雜訊前綴（括號標記或快訊/獨家/即時/直擊等前綴）
 _PREFIX_PATTERN = re.compile(
     r"^(?:\[[^\]]+\]|【[^】]+】|（[^）]+）|\([^)]+\)|"
     r"快訊[:：／/]?|獨家[:：／/]?|即時[:：／/]?|直擊[:：／/]?|影[:：／/]?)\s*"
 )
 
-# 尾端分隔符號模式：抓出最後一個分隔符與其後的尾端片段
-_TAIL_SEP_PATTERN = re.compile(r"^(?P<head>.+?)(?:\s+[-–—|｜／/·•]\s*|\s*[-–—|｜／/]\s+)(?P<tail>[^\-–—|｜／/·•]+)$")
+_TAIL_SEP_PATTERN = re.compile(
+    r"^(?P<head>.+?)(?:\s+[-–—|｜／/·•]\s*|\s*[-–—|｜／/]\s+)(?P<tail>[^\-–—|｜／/·•]+)$"
+)
 
-# 尾端若出現這些字元，通常代表是新聞內容或數據/標點，不當作單純媒體/頻道尾綴砍除
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
 
 
@@ -22,35 +21,26 @@ def _looks_like_trailing_source(tail: str) -> bool:
     cleaned_tail = (tail or "").strip()
     if not cleaned_tail:
         return False
-    # 過長通常不是單純的媒體名或版位名
     if len(cleaned_tail) > 12:
         return False
-    # 含有標點/算術或漲跌符號時，保留不砍
     if _NON_SUFFIX_CHARS_PATTERN.search(cleaned_tail):
         return False
-    # 至少要有 2 個中英數字元
     if _alnum_cjk_len(cleaned_tail) < 2:
         return False
     return True
 
 
 def strip_media_and_noise(title: str) -> str:
-    """
-    不依賴窮舉媒體清單，透過開頭雜訊前綴與尾端分隔片段結構特徵，
-    清理新聞標題中重複的平台／媒體／版位尾綴。
-    """
     text = (title or "").replace("\u3000", " ").strip()
     if not text:
         return ""
 
-    # 1. 清理開頭重複前綴
     while True:
         cleaned = _PREFIX_PATTERN.sub("", text).strip()
         if cleaned == text:
             break
         text = cleaned
 
-    # 2. 結構化清理尾端分隔片段（最多連續剝除 2 層，例如 " - 政治 - 中央社"）
     for _ in range(2):
         match = _TAIL_SEP_PATTERN.match(text)
         if not match:
@@ -62,9 +52,7 @@ def strip_media_and_noise(title: str) -> str:
         else:
             break
 
-    # 3. 壓縮多餘空白
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def normalize_title(title: str) -> str:
@@ -128,12 +116,6 @@ def deduplicate_items(
     threshold: float = 0.38,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
-    """
-    先以結構化規則清理標題重複前綴與尾端分隔片段，再依相似度合併重複／同題報導。
-    回傳：
-      - candidates: 去重後保留的不重複群組代表
-      - related_links: 包含合併重複（deduped）與主候選（candidate）的完整連結池
-    """
     clusters: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     all_links: list[dict[str, str]] = []
