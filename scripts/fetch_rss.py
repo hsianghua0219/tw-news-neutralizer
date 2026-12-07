@@ -86,7 +86,7 @@ def fetch_recent_rss(
     cutoff = now_tw - timedelta(hours=hours)
     collected: list[dict[str, Any]] = []
 
-    print("[fetch_rss v6] 目前台北時間：" + now_tw.isoformat() + " | 保留門檻：" + cutoff.isoformat())
+    print("[時間基準] 目前台北時間：" + now_tw.isoformat() + " | 保留門檻：" + cutoff.isoformat())
 
     for feed in feeds:
         source = feed["source"]
@@ -134,14 +134,15 @@ def fetch_recent_rss(
             if pub_dt is not None and pub_dt < cutoff:
                 continue
 
-            record: dict[str, Any] = {
-                "title": title,
-                "summary": summary[:240],
-                "source": source,
-                "url": link,
-                "published_at": pub_dt.isoformat() if pub_dt else "",
-            }
-            collected.append(record)
+            collected.append(
+                {
+                    "title": title,
+                    "summary": summary[:240],
+                    "source": source,
+                    "url": link,
+                    "published_at": pub_dt.isoformat() if pub_dt else "",
+                }
+            )
             kept_in_feed += 1
 
         print(
@@ -168,5 +169,3 @@ def fetch_recent_rss(
 if __name__ == "__main__":
     items = fetch_recent_rss(hours=12)
     print("總計保留：" + str(len(items)) + " 筆")
-    for item in items[:5]:
-        print(" -", item["source"], "|", item["title"])
