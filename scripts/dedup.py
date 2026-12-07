@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, deque
 import math
 import re
 from typing import Any
@@ -64,9 +64,9 @@ def normalize_title(title: str) -> str:
 
 def _extract_weighted_tokens(title: str) -> dict[str, float]:
     """
-    從保留標點斷句的清洗標題抽取詞塊並依長度給予基礎權重：
-      - 英數字詞（>=2字元，如 SpaceX、WTT、NBA、13）：權重 1.6
-      - 中文 3 字詞塊（高度對應人名、機構、專有名詞）：權重 1.5
+    抽取詞塊並依長度給予基礎權重：
+      - 英數字詞（>=2字元）：權重 1.6
+      - 中文 3 字詞塊：權重 1.5
       - 中文 2 字詞塊：權重 1.0
     """
     cleaned = strip_media_and_noise(title).lower()
@@ -87,16 +87,10 @@ def _extract_weighted_tokens(title: str) -> dict[str, float]:
 
 
 def _build_idf_weights(titles: list[str]) -> dict[str, float]:
-    """
-    依當前整批新聞自動計算逆向文件頻率（IDF）：
-    越常在各篇新聞反覆出現的通用詞（如新聞常用動詞、地名），權重自動降低；
-    只在少數幾篇出現的事件核心詞，權重自動拉高，完全不需人工停用詞表。
-    """
     doc_freq: Counter[str] = Counter()
     total_docs = max(len(titles), 1)
     for title in titles:
-        tokens = _extract_weighted_tokens(title)
-        for tok in tokens:
+        for tok in _extract_weighted_tokens(title):
             doc_freq[tok] += 1
 
     idf: dict[str, float] = {}
@@ -159,11 +153,48 @@ def similarity(a: str, b: str, idf: dict[str, float] | None = None) -> float:
         boost = 0.25
     elif high_specificity_hits == 2:
         boost = 0.17
-    elif high_specificity_hits == 1 and overlap_coeff >= 0.35:
+    elif high_specificity_hits == 1 and overlap_coeff >= 0.30:
         boost = 0.10
 
     score = weighted_jaccard * 0.45 + overlap_coeff * 0.30 + boost
     return round(min(1.0, score), 4)
+
+
+def _refine_component(
+    indices: list[int],
+    token_sets: list[set[str]],
+    idf: dict[str, float],
+) -> list[list[int]]:
+    """
+    第二輪打包驗證（防鏈式漂移）：
+    找出該連通打包群組內出現 >= 2 次的高辨識度共識詞塊；
+    若某篇成員完全沒命中任何群組共識詞（僅靠單一橋接詞誤連），則拆為獨立群組。
+    """
+    if len(indices) <= 2:
+        return [indices]
+
+    group_freq: Counter[str] = Counter()
+    for idx in indices:
+        for tok in token_sets[idx]:
+            if len(tok) >= 3 and idf.get(tok, 1.0) >= 1.2:
+                group_freq[tok] += 1
+
+    consensus_tokens = {tok for tok, cnt in group_freq.items() if cnt >= 2}
+    if not consensus_tokens:
+        return [indices]
+
+    core_group: list[int] = []
+    outliers: list[list[int]] = []
+    for idx in indices:
+        if token_sets[idx] & consensus_tokens:
+            core_group.append(idx)
+        else:
+            outliers.append([idx])
+
+    if not core_group:
+        return [[idx] for idx in indices]
+
+    return [core_group] + outliers
 
 
 def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
@@ -179,14 +210,14 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
 
 def deduplicate_items(
     items: list[dict[str, Any]],
-    threshold: float = 0.32,
+    threshold: float = 0.24,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
     """
-    全程零窮舉詞表：
-      1. 結構化清理開頭標籤與尾端來源分隔片段
-      2. 依整批新聞動態計算 IDF 權重，抑制高頻通用詞、突顯事件核心詞
-      3. 結合 Weighted Jaccard + Overlap Coefficient 合併同一事件群組
+    兩輪多新聞打包聚類（零窮舉詞表）：
+      - 第一輪：以較寬鬆的關聯門檻（預設 threshold=0.24）建立所有新聞兩兩關聯圖，
+                捕捉 A-B 重合、B-C 重合但 A-C 直接不重合的間接關聯。
+      - 第二輪：對連通打包群組執行群內共識詞驗證（防鏈式漂移），再選出代表篇並合併其餘為 deduped。
     """
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
@@ -207,22 +238,59 @@ def deduplicate_items(
         unique_items.append(normalized_item)
         cleaned_titles.append(cleaned_title)
 
+    n = len(unique_items)
+    if n == 0:
+        return {"candidates": [], "related_links": []}
+
     idf = _build_idf_weights(cleaned_titles)
+    token_sets = [set(_extract_weighted_tokens(t).keys()) for t in cleaned_titles]
+
+    # 第一輪：建立兩兩關聯鄰接表（多新聞圖結構）
+    adj: list[list[int]] = [[] for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if similarity(cleaned_titles[i], cleaned_titles[j], idf=idf) >= threshold:
+                adj[i].append(j)
+                adj[j].append(i)
+
+    # 找出所有連通分量（打包互相關聯的多篇新聞）
+    visited = [False] * n
+    raw_components: list[list[int]] = []
+    for i in range(n):
+        if visited[i]:
+            continue
+        comp: list[int] = []
+        queue: deque[int] = deque([i])
+        visited[i] = True
+        while queue:
+            curr = queue.popleft()
+            comp.append(curr)
+            for nxt in adj[curr]:
+                if not visited[nxt]:
+                    visited[nxt] = True
+                    queue.append(nxt)
+        comp.sort()
+        raw_components.append(comp)
+
+    # 第二輪：打包群組共識詞驗證，防止無關新聞鏈式漂移
+    final_groups: list[list[int]] = []
+    for comp in raw_components:
+        final_groups.extend(_refine_component(comp, token_sets, idf))
+
+    # 依原始出現順序排列各群組
+    final_groups.sort(key=lambda g: g[0])
 
     clusters: list[dict[str, Any]] = []
-    for normalized_item in unique_items:
-        cleaned_title = normalized_item["title"]
-        matched_cluster = None
-        for cluster in clusters:
-            rep = cluster["representative"]
-            if similarity(cleaned_title, rep.get("title", ""), idf=idf) >= threshold:
-                matched_cluster = cluster
-                break
-
-        if matched_cluster is None:
-            clusters.append({"representative": normalized_item, "extras": []})
-        else:
-            matched_cluster["extras"].append(_to_link_record(normalized_item, status="deduped"))
+    for group in final_groups:
+        # 挑選群組內與其他成員平均連結度最高、或最先出現者作為代表
+        rep_idx = group[0]
+        rep_item = unique_items[rep_idx]
+        extras = [
+            _to_link_record(unique_items[idx], status="deduped")
+            for idx in group
+            if idx != rep_idx
+        ]
+        clusters.append({"representative": rep_item, "extras": extras})
 
     candidates: list[dict[str, Any]] = []
     all_links: list[dict[str, str]] = []
