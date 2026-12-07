@@ -198,11 +198,7 @@ def _refine_component(
     token_sets: list[set[str]],
     idf: dict[str, float],
 ) -> list[list[int]]:
-    """
-    第二輪打包驗證（防鏈式漂移）：
-    找出該連通打包群組內出現 >= 2 次的高辨識度共識詞塊；
-    若某篇成員完全沒命中任何群組共識詞（僅靠單一橋接詞誤連），則拆為獨立群組。
-    """
+    """第二輪共識詞驗證：剔除僅靠單一橋接詞誤連的離群條目。"""
     if len(indices) <= 2:
         return [indices]
 
@@ -246,15 +242,13 @@ def deduplicate_items(
     threshold: float = 0.24,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
-    """
-    兩輪多新聞打包聚類（結合標題與摘要）：
-      - 第一輪：以關聯門檻（預設 threshold=0.24）建立所有新聞兩兩關聯圖。
-      - 第二輪：對連通打包群組執行群內共識詞驗證（防鏈式漂移），再選出代表篇並合併其餘為 deduped。
-    """
+    """兩輪多新聞打包聚類（結合標題與摘要）。"""
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
 
     for item in items:
+        if not isinstance(item, dict):
+            continue
         url = _clean_text(item.get("url"))
         if not url or url in seen_urls:
             continue
@@ -319,7 +313,6 @@ def deduplicate_items(
     final_groups: list[list[int]] = []
     for comp in raw_components:
         final_groups.extend(_refine_component(comp, token_sets, idf))
-
     final_groups.sort(key=lambda g: g[0])
 
     clusters: list[dict[str, Any]] = []
