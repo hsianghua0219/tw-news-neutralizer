@@ -5,9 +5,20 @@ from typing import Any
 import requests
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
+
 DEFAULT_FEEDS = [
-    {"source": "中央社", "url": "https://feeds.feedburner.com/rsscna/politics"},
-    {"source": "公視新聞網", "url": "https://news.pts.org.tw/xml/newsfeed.xml"},
+    {
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    },
+    {
+        "source": "中央社政治",
+        "url": "https://feeds.feedburner.com/rsscna/politics",
+    },
+    {
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+    },
 ]
 
 
@@ -60,7 +71,6 @@ def fetch_recent_rss(
             print(f"[RSS略過] {source} 抓取或解析失敗：{exc}")
             continue
 
-        # 支援 RSS 2.0 (<item>) 與 Atom (<entry>)
         entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
         parsed_times: list[datetime] = []
         kept_in_feed = 0
@@ -91,7 +101,6 @@ def fetch_recent_rss(
             if pub_dt is not None:
                 parsed_times.append(pub_dt)
                 if pub_dt < cutoff:
-                    # 若前幾筆明顯由新到舊排列且已超過時間窗，提早結束此 Feed
                     if len(parsed_times) >= 3 and all(
                         parsed_times[i] >= parsed_times[i + 1]
                         for i in range(len(parsed_times) - 1)
@@ -110,7 +119,10 @@ def fetch_recent_rss(
             )
             kept_in_feed += 1
 
-        print(f"[RSS完成] {source}：保留 {kept_in_feed} 筆（近 {hours} 小時）")
+        print(
+            f"[RSS完成] {source}：保留 {kept_in_feed} 筆"
+            f"（近 {hours} 小時，掃描 {min(len(entries), max_items_per_feed)}/{len(entries)} 筆）"
+        )
 
     return collected
 
