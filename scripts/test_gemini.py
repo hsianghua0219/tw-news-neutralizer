@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="只做本地抓取與去重預覽，不呼叫 Gemini")
     parser.add_argument("--digest", action="store_true", help="執行 Gemini 分批整合")
     parser.add_argument("--hours", type=int, default=12, help="時間窗（小時）")
-    parser.add_argument("--threshold", type=float, default=0.32, help="去重相似度門檻")
+    parser.add_argument("--threshold", type=float, default=0.24, help="第一輪關聯建圖門檻")
     parser.add_argument("--max-integrate", type=int, default=3, help="整合批次上限")
     parser.add_argument("--batch-size", type=int, default=6, help="每批送給 Gemini 的候選筆數")
     parser.add_argument("--output", type=str, default="output/dry_run_preview.json", help="預覽輸出路徑")
