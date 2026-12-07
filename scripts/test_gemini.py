@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="只做本地抓取與去重預覽，不呼叫 Gemini")
     parser.add_argument("--digest", action="store_true", help="執行 Gemini 分批整合")
     parser.add_argument("--hours", type=int, default=12, help="時間窗（小時）")
-    parser.add_argument("--threshold", type=float, default=0.38, help="去重相似度門檻")
+    parser.add_argument("--threshold", type=float, default=0.32, help="去重相似度門檻")
     parser.add_argument("--max-integrate", type=int, default=3, help="整合批次上限")
     parser.add_argument("--batch-size", type=int, default=6, help="每批送給 Gemini 的候選筆數")
     parser.add_argument("--output", type=str, default="output/dry_run_preview.json", help="預覽輸出路徑")
@@ -57,17 +57,23 @@ def main() -> None:
     dedup_res = deduplicate_items(raw_items, threshold=args.threshold, max_candidates=None)
     candidates = dedup_res["candidates"]
     related_links = dedup_res["related_links"]
-    deduped_count = sum(1 for x in related_links if x.get("status") == "deduped")
+    deduped_items = [x for x in related_links if x.get("status") == "deduped"]
+    deduped_count = len(deduped_items)
 
     if args.dry_run or not args.digest:
         write_preview_json(args.output, args.hours, raw_items, candidates, related_links)
         print("=== 純本地預覽完成（未呼叫 Gemini） ===")
         print(f"輸出檔案：{args.output}")
         print(
-            f"時間窗：{args.hours} 小時 | 原始抓取：{len(raw_items)} 筆 | "
+            f"時間窗：{args.hours} 小時 | 門檻：{args.threshold} | 原始抓取：{len(raw_items)} 筆 | "
             f"合併重複：{deduped_count} 筆 | 不重複候選全出：{len(candidates)} 筆 | "
             f"參考連結：{len(related_links)} 筆"
         )
+        if deduped_items:
+            print("--- 已合併重複明細 ---")
+            for idx, item in enumerate(deduped_items, start=1):
+                print(f"  [合併 {idx}] [{item['source']}] {item['title']}")
+        print("--- 不重複候選清單 ---")
         for idx, item in enumerate(candidates, start=1):
             print(f"{idx}. [{item['source']}] {item['title']} ({item['url']})")
         return
