@@ -18,7 +18,7 @@ _TAIL_SEP_PATTERN = re.compile(
 # 純結構規則：若尾端含句末標點、數字漲跌或算術符號，視為正文而非來源標籤
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
 
-# 純結構特徵：過度符號、導流尾句、機械開獎/漲跌短訊與運勢模板
+# 純結構特徵：過度符號、導流尾句、機械開獎/漲跌短訊、運勢、論壇/外貌與停車糾紛模板
 _EXCESS_PUNCT_PATTERN = re.compile(r"[!！?？]{2,}|[★☆♥♡◆◇►▶]{2,}")
 _PROMO_TAIL_PATTERN = re.compile(r"(?:一次看|懶人包|搶先看|手刀|限時|免費領|抽獎|直播平台|開播)[^。！？]*$")
 _LOTTERY_TICKER_PATTERN = re.compile(
@@ -26,6 +26,13 @@ _LOTTERY_TICKER_PATTERN = re.compile(
 )
 _HOROSCOPE_PATTERN = re.compile(
     r"(?:白羊|金牛|雙子|巨蟹|獅子|處女|天秤|天蠍|射手|摩羯|水瓶|雙魚|牡羊|魔羯)座?.{0,6}(?:運勢|貴人|財運|桃花|注意)"
+)
+_FORUM_BEAUTY_PATTERN = re.compile(
+    r"(?:批踢踢|ptt|鄉民|dcard).{0,10}(?:發文|問卦|爆卦|吵翻|戰翻|推爆|怒轟)|"
+    r"(?:正妹|辣模|車模|啦啦隊|女神|showgirl|比基尼|美腿|傲人|上圍).{0,10}(?:吸睛|暴紅|掀議|辣照|現身|應援|圈粉)"
+)
+_TRAFFIC_CLASH_PATTERN = re.compile(
+    r"(?:搶車位|停路中|佔車位|逆向|逼車|三寶).{0,12}(?:互毆|開嗆|大怒|傻眼|扯髮|砸車|肉搜)"
 )
 
 
@@ -76,7 +83,7 @@ def strip_media_and_noise(title: str) -> str:
 
 
 def _is_structural_spam(title: str, summary: str = "") -> bool:
-    """純結構/模板初篩：攔截明顯行銷符號、導流尾句、機械快訊與運勢模板。"""
+    """純結構/模板初篩：攔截明顯行銷符號、導流尾句、機械快訊、運勢、論壇/外貌與停車糾紛模板。"""
     t = _clean_text(title)
     s = _clean_text(summary)[:120]
     combined = f"{t} {s}".strip()
@@ -89,6 +96,10 @@ def _is_structural_spam(title: str, summary: str = "") -> bool:
     if _LOTTERY_TICKER_PATTERN.search(combined) and len(t) <= 32:
         return True
     if _HOROSCOPE_PATTERN.search(combined):
+        return True
+    if _FORUM_BEAUTY_PATTERN.search(combined):
+        return True
+    if _TRAFFIC_CLASH_PATTERN.search(combined) and len(t) <= 36:
         return True
     return False
 
