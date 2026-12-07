@@ -1,4 +1,5 @@
 from collections import Counter, deque
+import html
 import math
 import re
 from typing import Any
@@ -16,6 +17,13 @@ _TAIL_SEP_PATTERN = re.compile(
 
 # 純結構規則：若尾端含句末標點、數字漲跌或算術符號，視為正文而非來源標籤
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
+
+
+def _clean_text(raw: str | None) -> str:
+    if not raw:
+        return ""
+    no_tags = re.sub(r"<[^>]+>", " ", str(raw))
+    return " ".join(html.unescape(no_tags).split()).strip()
 
 
 def _alnum_cjk_len(text: str) -> int:
@@ -62,35 +70,52 @@ def normalize_title(title: str) -> str:
     return re.sub(r"[^\w\u4e00-\u9fff]+", "", cleaned)
 
 
-def _extract_weighted_tokens(title: str) -> dict[str, float]:
-    """
-    抽取詞塊並依長度給予基礎權重：
-      - 英數字詞（>=2字元）：權重 1.6
-      - 中文 3 字詞塊：權重 1.5
-      - 中文 2 字詞塊：權重 1.0
-    """
-    cleaned = strip_media_and_noise(title).lower()
+def _text_to_weights(text: str, scale: float = 1.0) -> dict[str, float]:
+    """從單段文字抽取詞塊權重（英數 >=2、中文 2-gram / 3-gram），可依 scale 調整輔助權重。"""
+    cleaned = _clean_text(text).lower()
+    if not cleaned or scale <= 0:
+        return {}
+
     weights: dict[str, float] = {}
     for seg in re.findall(r"[a-z0-9]{2,}|[\u4e00-\u9fff]{2,}", cleaned):
         if re.fullmatch(r"[a-z0-9]{2,}", seg):
-            weights[seg] = max(weights.get(seg, 0.0), 1.6)
+            weights[seg] = max(weights.get(seg, 0.0), 1.6 * scale)
             continue
         if len(seg) >= 2:
             for i in range(len(seg) - 1):
                 g2 = seg[i : i + 2]
-                weights[g2] = max(weights.get(g2, 0.0), 1.0)
+                weights[g2] = max(weights.get(g2, 0.0), 1.0 * scale)
         if len(seg) >= 3:
             for i in range(len(seg) - 2):
                 g3 = seg[i : i + 3]
-                weights[g3] = max(weights.get(g3, 0.0), 1.5)
+                weights[g3] = max(weights.get(g3, 0.0), 1.5 * scale)
     return weights
 
 
-def _build_idf_weights(titles: list[str]) -> dict[str, float]:
+def _extract_weighted_tokens(
+    title: str,
+    summary: str = "",
+    summary_limit: int = 160,
+    summary_scale: float = 0.45,
+) -> dict[str, float]:
+    """結合標題（主）與摘要前段（輔）抽取詞塊權重。"""
+    title_weights = _text_to_weights(strip_media_and_noise(title), scale=1.0)
+    if not summary:
+        return title_weights
+
+    summary_weights = _text_to_weights(_clean_text(summary)[:summary_limit], scale=summary_scale)
+    merged = dict(title_weights)
+    for tok, w in summary_weights.items():
+        if w > merged.get(tok, 0.0):
+            merged[tok] = w
+    return merged
+
+
+def _build_idf_weights(docs_tokens: list[dict[str, float]]) -> dict[str, float]:
     doc_freq: Counter[str] = Counter()
-    total_docs = max(len(titles), 1)
-    for title in titles:
-        for tok in _extract_weighted_tokens(title):
+    total_docs = max(len(docs_tokens), 1)
+    for w_map in docs_tokens:
+        for tok in w_map:
             doc_freq[tok] += 1
 
     idf: dict[str, float] = {}
@@ -103,8 +128,16 @@ def _build_idf_weights(titles: list[str]) -> dict[str, float]:
     return idf
 
 
-def similarity(a: str, b: str, idf: dict[str, float] | None = None) -> float:
-    na, nb = normalize_title(a), normalize_title(b)
+def similarity(
+    a_title: str,
+    b_title: str,
+    a_summary: str = "",
+    b_summary: str = "",
+    idf: dict[str, float] | None = None,
+    wa: dict[str, float] | None = None,
+    wb: dict[str, float] | None = None,
+) -> float:
+    na, nb = normalize_title(a_title), normalize_title(b_title)
     if not na or not nb:
         return 0.0
     if na == nb:
@@ -114,8 +147,8 @@ def similarity(a: str, b: str, idf: dict[str, float] | None = None) -> float:
         if len(shorter) >= 6:
             return max(0.75, len(shorter) / len(longer))
 
-    wa = _extract_weighted_tokens(a)
-    wb = _extract_weighted_tokens(b)
+    wa = wa if wa is not None else _extract_weighted_tokens(a_title, a_summary)
+    wb = wb if wb is not None else _extract_weighted_tokens(b_title, b_summary)
     if not wa or not wb:
         return 0.0
 
@@ -214,46 +247,57 @@ def deduplicate_items(
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
     """
-    兩輪多新聞打包聚類（零窮舉詞表）：
-      - 第一輪：以較寬鬆的關聯門檻（預設 threshold=0.24）建立所有新聞兩兩關聯圖，
-                捕捉 A-B 重合、B-C 重合但 A-C 直接不重合的間接關聯。
+    兩輪多新聞打包聚類（結合標題與摘要）：
+      - 第一輪：以關聯門檻（預設 threshold=0.24）建立所有新聞兩兩關聯圖。
       - 第二輪：對連通打包群組執行群內共識詞驗證（防鏈式漂移），再選出代表篇並合併其餘為 deduped。
     """
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
-    cleaned_titles: list[str] = []
 
     for item in items:
-        url = (item.get("url") or "").strip()
+        url = _clean_text(item.get("url"))
         if not url or url in seen_urls:
             continue
         seen_urls.add(url)
 
-        raw_title = (item.get("title") or "").strip()
+        raw_title = _clean_text(item.get("title"))
         cleaned_title = strip_media_and_noise(raw_title) or raw_title
+        cleaned_summary = _clean_text(item.get("summary"))[:240]
 
         normalized_item = dict(item)
         normalized_item["raw_title"] = raw_title
         normalized_item["title"] = cleaned_title
+        normalized_item["summary"] = cleaned_summary
+        normalized_item["url"] = url
         unique_items.append(normalized_item)
-        cleaned_titles.append(cleaned_title)
 
     n = len(unique_items)
     if n == 0:
         return {"candidates": [], "related_links": []}
 
-    idf = _build_idf_weights(cleaned_titles)
-    token_sets = [set(_extract_weighted_tokens(t).keys()) for t in cleaned_titles]
+    weight_maps = [
+        _extract_weighted_tokens(it["title"], it.get("summary", ""))
+        for it in unique_items
+    ]
+    idf = _build_idf_weights(weight_maps)
+    token_sets = [set(w_map.keys()) for w_map in weight_maps]
 
-    # 第一輪：建立兩兩關聯鄰接表（多新聞圖結構）
     adj: list[list[int]] = [[] for _ in range(n)]
     for i in range(n):
         for j in range(i + 1, n):
-            if similarity(cleaned_titles[i], cleaned_titles[j], idf=idf) >= threshold:
+            score = similarity(
+                unique_items[i]["title"],
+                unique_items[j]["title"],
+                unique_items[i].get("summary", ""),
+                unique_items[j].get("summary", ""),
+                idf=idf,
+                wa=weight_maps[i],
+                wb=weight_maps[j],
+            )
+            if score >= threshold:
                 adj[i].append(j)
                 adj[j].append(i)
 
-    # 找出所有連通分量（打包互相關聯的多篇新聞）
     visited = [False] * n
     raw_components: list[list[int]] = []
     for i in range(n):
@@ -272,17 +316,14 @@ def deduplicate_items(
         comp.sort()
         raw_components.append(comp)
 
-    # 第二輪：打包群組共識詞驗證，防止無關新聞鏈式漂移
     final_groups: list[list[int]] = []
     for comp in raw_components:
         final_groups.extend(_refine_component(comp, token_sets, idf))
 
-    # 依原始出現順序排列各群組
     final_groups.sort(key=lambda g: g[0])
 
     clusters: list[dict[str, Any]] = []
     for group in final_groups:
-        # 挑選群組內與其他成員平均連結度最高、或最先出現者作為代表
         rep_idx = group[0]
         rep_item = unique_items[rep_idx]
         extras = [
