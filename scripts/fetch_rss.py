@@ -80,7 +80,7 @@ def fetch_recent_rss(
     cutoff = now_tw - timedelta(hours=hours)
     collected: list[dict[str, Any]] = []
 
-    print(f"[時間基準] 目前台北時間：{now_tw.isoformat()} | 保留門檻（近 {hours} 小時）：{cutoff.isoformat()}")
+    print("[fetch_rss v4] 目前台北時間：" + now_tw.isoformat() + " | 保留門檻：" + cutoff.isoformat())
 
     for feed in feeds:
         source = feed["source"]
@@ -97,7 +97,7 @@ def fetch_recent_rss(
             resp.raise_for_status()
             root = ET.fromstring(resp.content)
         except Exception as exc:
-            print(f"[RSS略過] {source} 抓取或解析失敗：{exc}")
+            print("[RSS略過] " + source + " 抓取或解析失敗：" + str(exc))
             continue
 
         entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
@@ -107,45 +107,4 @@ def fetch_recent_rss(
 
         for idx, entry in enumerate(entries[:max_items_per_feed]):
             title = _text_or_empty(
-                entry.find("title") or entry.find("{http://www.w3.org/2005/Atom}title")
-            )
-            link_elem = entry.find("link") or entry.find("{http://www.w3.org/2005/Atom}link")
-            link = ""
-            if link_elem is not None:
-                link = (link_elem.text or link_elem.attrib.get("href") or "").strip()
-
-            summary = _text_or_empty(
-                entry.find("description")
-                or entry.find("{http://www.w3.org/2005/Atom}summary")
-            )
-            raw_date = _text_or_empty(
-                entry.find("pubDate")
-                or entry.find("{http://purl.org/dc/elements/1.1/}date")
-                or entry.find("updated")
-                or entry.find("{http://www.w3.org/2005/Atom}updated")
-            )
-            pub_dt = _parse_published_at(raw_date)
-
-            if idx == 0:
-                sample_raw_date = raw_date or "(無時間欄位)"
-                sample_parsed_date = pub_dt.isoformat() if pub_dt else "(解析失敗/None)"
-                parts: list[str] = []
-                for child in list(entry)[:8]:
-                    tag_name = child.tag.split("}")[-1]
-                    val_text = (child.text or child.attrib.get("href") or "").strip()[:40]
-                    parts.append(f"{tag_name}={val_text!r}")
-                print(f"  [欄位診斷] {source} 第1筆子節點：{', '.join(parts)}")
-
-            if not title or not link:
-                continue
-
-            if pub_dt is not None and pub_dt < cutoff:
-                continue
-
-            collected.append(
-                {
-                    "title": title,
-                    "summary": summary[:240],
-                    "source": source,
-                    "url": link,
-                    "published_at": pub_dt
+                entry.find("title
