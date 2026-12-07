@@ -1,15 +1,20 @@
+from collections import Counter
+import math
 import re
 from typing import Any
 
+# 純結構規則：清理開頭括號標籤與「2~3字前綴 + 冒號/斜線」
 _PREFIX_PATTERN = re.compile(
-    r"^(?:\[[^\]]+\]|【[^】]+】|（[^）]+）|\([^)]+\)|"
-    r"快訊[:：／/]?|獨家[:：／/]?|即時[:：／/]?|直擊[:：／/]?|影[:：／/]?)\s*"
+    r"^(?:\[[^\]]{1,12}\]|【[^】]{1,12}】|（[^）]{1,12}）|\([^)]{1,12}\)|"
+    r"[\u4e00-\u9fff]{1,3}[:：／/])\s*"
 )
 
+# 純結構規則：抓取尾端分隔符號與最後一段短片段
 _TAIL_SEP_PATTERN = re.compile(
     r"^(?P<head>.+?)(?:\s+[-–—|｜／/·•]\s*|\s*[-–—|｜／/]\s+)(?P<tail>[^\-–—|｜／/·•]+)$"
 )
 
+# 純結構規則：若尾端含句末標點、數字漲跌或算術符號，視為正文而非來源標籤
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
 
 
@@ -19,18 +24,15 @@ def _alnum_cjk_len(text: str) -> int:
 
 def _looks_like_trailing_source(tail: str) -> bool:
     cleaned_tail = (tail or "").strip()
-    if not cleaned_tail:
-        return False
-    if len(cleaned_tail) > 12:
+    if not cleaned_tail or len(cleaned_tail) > 16:
         return False
     if _NON_SUFFIX_CHARS_PATTERN.search(cleaned_tail):
         return False
-    if _alnum_cjk_len(cleaned_tail) < 2:
-        return False
-    return True
+    return _alnum_cjk_len(cleaned_tail) >= 2
 
 
 def strip_media_and_noise(title: str) -> str:
+    """純結構化清理標題開頭標籤與尾端來源分隔片段，不使用任何人工詞表。"""
     text = (title or "").replace("\u3000", " ").strip()
     if not text:
         return ""
@@ -60,27 +62,55 @@ def normalize_title(title: str) -> str:
     return re.sub(r"[^\w\u4e00-\u9fff]+", "", cleaned)
 
 
-def _char_ngrams(text: str, ns: tuple[int, ...] = (2, 3)) -> set[str]:
-    grams: set[str] = set()
-    for n in ns:
-        if len(text) >= n:
-            grams.update(text[i : i + n] for i in range(len(text) - n + 1))
-    if not grams and text:
-        grams.add(text)
-    return grams
+def _extract_weighted_tokens(title: str) -> dict[str, float]:
+    """
+    從保留標點斷句的清洗標題抽取詞塊並依長度給予基礎權重：
+      - 英數字詞（>=2字元，如 SpaceX、WTT、NBA、13）：權重 1.6
+      - 中文 3 字詞塊（高度對應人名、機構、專有名詞）：權重 1.5
+      - 中文 2 字詞塊：權重 1.0
+    """
+    cleaned = strip_media_and_noise(title).lower()
+    weights: dict[str, float] = {}
+    for seg in re.findall(r"[a-z0-9]{2,}|[\u4e00-\u9fff]{2,}", cleaned):
+        if re.fullmatch(r"[a-z0-9]{2,}", seg):
+            weights[seg] = max(weights.get(seg, 0.0), 1.6)
+            continue
+        if len(seg) >= 2:
+            for i in range(len(seg) - 1):
+                g2 = seg[i : i + 2]
+                weights[g2] = max(weights.get(g2, 0.0), 1.0)
+        if len(seg) >= 3:
+            for i in range(len(seg) - 2):
+                g3 = seg[i : i + 3]
+                weights[g3] = max(weights.get(g3, 0.0), 1.5)
+    return weights
 
 
-def _cjk_tokens(text: str) -> set[str]:
-    tokens: set[str] = set()
-    for chunk in re.findall(r"[a-z0-9]{2,}|[\u4e00-\u9fff]{2,}", text):
-        tokens.add(chunk)
-        if re.fullmatch(r"[\u4e00-\u9fff]+", chunk) and len(chunk) >= 3:
-            for i in range(len(chunk) - 1):
-                tokens.add(chunk[i : i + 2])
-    return tokens
+def _build_idf_weights(titles: list[str]) -> dict[str, float]:
+    """
+    依當前整批新聞自動計算逆向文件頻率（IDF）：
+    越常在各篇新聞反覆出現的通用詞（如新聞常用動詞、地名），權重自動降低；
+    只在少數幾篇出現的事件核心詞，權重自動拉高，完全不需人工停用詞表。
+    """
+    doc_freq: Counter[str] = Counter()
+    total_docs = max(len(titles), 1)
+    for title in titles:
+        tokens = _extract_weighted_tokens(title)
+        for tok in tokens:
+            doc_freq[tok] += 1
+
+    idf: dict[str, float] = {}
+    for tok, df in doc_freq.items():
+        # 若某詞出現在超過 25% 的新聞裡，自動壓低其影響力
+        ratio = df / total_docs
+        if ratio >= 0.25:
+            idf[tok] = 0.15
+        else:
+            idf[tok] = math.log((total_docs + 1) / (df + 0.5)) + 0.5
+    return idf
 
 
-def similarity(a: str, b: str) -> float:
+def similarity(a: str, b: str, idf: dict[str, float] | None = None) -> float:
     na, nb = normalize_title(a), normalize_title(b)
     if not na or not nb:
         return 0.0
@@ -91,13 +121,43 @@ def similarity(a: str, b: str) -> float:
         if len(shorter) >= 6:
             return max(0.75, len(shorter) / len(longer))
 
-    ga, gb = _char_ngrams(na), _char_ngrams(nb)
-    ngram_score = (len(ga & gb) / len(ga | gb)) if (ga | gb) else 0.0
+    wa = _extract_weighted_tokens(a)
+    wb = _extract_weighted_tokens(b)
+    if not wa or not wb:
+        return 0.0
 
-    ta, tb = _cjk_tokens(na), _cjk_tokens(nb)
-    token_score = (len(ta & tb) / len(ta | tb)) if (ta | tb) else 0.0
+    all_tokens = set(wa) | set(wb)
+    shared_tokens = set(wa) & set(wb)
+    if not shared_tokens:
+        return 0.0
 
-    return round(ngram_score * 0.65 + token_score * 0.35, 4)
+    inter_weight = 0.0
+    union_weight = 0.0
+    high_specificity_hits = 0
+
+    for tok in all_tokens:
+        base_w = max(wa.get(tok, 0.0), wb.get(tok, 0.0))
+        idf_w = idf.get(tok, 1.0) if idf else 1.0
+        w = base_w * idf_w
+        union_weight += w
+        if tok in shared_tokens:
+            inter_weight += w
+            # 3字詞塊或英數字專有名詞命中，視為高辨識度事件線索
+            if len(tok) >= 3 and idf_w >= 1.2:
+                high_specificity_hits += 1
+
+    weighted_jaccard = (inter_weight / union_weight) if union_weight > 0 else 0.0
+
+    # 依高辨識度專有名詞／3字詞塊命中數給予適度事件聚合加成
+    boost = 0.0
+    if high_specificity_hits >= 3:
+        boost = 0.24
+    elif high_specificity_hits == 2:
+        boost = 0.16
+    elif high_specificity_hits == 1 and weighted_jaccard >= 0.18:
+        boost = 0.08
+
+    return round(min(1.0, weighted_jaccard + boost), 4)
 
 
 def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
@@ -113,12 +173,18 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
 
 def deduplicate_items(
     items: list[dict[str, Any]],
-    threshold: float = 0.38,
+    threshold: float = 0.34,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
-    clusters: list[dict[str, Any]] = []
+    """
+    全程零窮舉詞表：
+      1. 結構化清理開頭標籤與尾端來源分隔片段
+      2. 依整批新聞動態計算 IDF 權重，抑制高頻通用詞、突顯事件核心詞
+      3. 合併同一事件群組，回傳不重複候選與完整參考連結池
+    """
+    unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
-    all_links: list[dict[str, str]] = []
+    cleaned_titles: list[str] = []
 
     for item in items:
         url = (item.get("url") or "").strip()
@@ -132,25 +198,28 @@ def deduplicate_items(
         normalized_item = dict(item)
         normalized_item["raw_title"] = raw_title
         normalized_item["title"] = cleaned_title
+        unique_items.append(normalized_item)
+        cleaned_titles.append(cleaned_title)
 
+    idf = _build_idf_weights(cleaned_titles)
+
+    clusters: list[dict[str, Any]] = []
+    for normalized_item in unique_items:
+        cleaned_title = normalized_item["title"]
         matched_cluster = None
         for cluster in clusters:
             rep = cluster["representative"]
-            if similarity(cleaned_title, rep.get("title", "")) >= threshold:
+            if similarity(cleaned_title, rep.get("title", ""), idf=idf) >= threshold:
                 matched_cluster = cluster
                 break
 
         if matched_cluster is None:
-            clusters.append(
-                {
-                    "representative": normalized_item,
-                    "extras": [],
-                }
-            )
+            clusters.append({"representative": normalized_item, "extras": []})
         else:
             matched_cluster["extras"].append(_to_link_record(normalized_item, status="deduped"))
 
     candidates: list[dict[str, Any]] = []
+    all_links: list[dict[str, str]] = []
     for idx, cluster in enumerate(clusters):
         rep = cluster["representative"]
         within_limit = max_candidates is None or idx < max_candidates
