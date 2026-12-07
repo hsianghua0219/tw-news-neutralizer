@@ -3,7 +3,7 @@ import math
 import re
 from typing import Any
 
-# 純結構規則：清理開頭括號標籤與「2~3字前綴 + 冒號/斜線」
+# 純結構規則：清理開頭括號標籤與「1~3字前綴 + 冒號/斜線」
 _PREFIX_PATTERN = re.compile(
     r"^(?:\[[^\]]{1,12}\]|【[^】]{1,12}】|（[^）]{1,12}）|\([^)]{1,12}\)|"
     r"[\u4e00-\u9fff]{1,3}[:：／/])\s*"
@@ -101,7 +101,6 @@ def _build_idf_weights(titles: list[str]) -> dict[str, float]:
 
     idf: dict[str, float] = {}
     for tok, df in doc_freq.items():
-        # 若某詞出現在超過 25% 的新聞裡，自動壓低其影響力
         ratio = df / total_docs
         if ratio >= 0.25:
             idf[tok] = 0.15
@@ -133,6 +132,8 @@ def similarity(a: str, b: str, idf: dict[str, float] | None = None) -> float:
 
     inter_weight = 0.0
     union_weight = 0.0
+    sum_wa = 0.0
+    sum_wb = 0.0
     high_specificity_hits = 0
 
     for tok in all_tokens:
@@ -140,24 +141,29 @@ def similarity(a: str, b: str, idf: dict[str, float] | None = None) -> float:
         idf_w = idf.get(tok, 1.0) if idf else 1.0
         w = base_w * idf_w
         union_weight += w
+        if tok in wa:
+            sum_wa += wa[tok] * idf_w
+        if tok in wb:
+            sum_wb += wb[tok] * idf_w
         if tok in shared_tokens:
             inter_weight += w
-            # 3字詞塊或英數字專有名詞命中，視為高辨識度事件線索
             if len(tok) >= 3 and idf_w >= 1.2:
                 high_specificity_hits += 1
 
     weighted_jaccard = (inter_weight / union_weight) if union_weight > 0 else 0.0
+    min_side = min(sum_wa, sum_wb)
+    overlap_coeff = (inter_weight / min_side) if min_side > 0 else 0.0
 
-    # 依高辨識度專有名詞／3字詞塊命中數給予適度事件聚合加成
     boost = 0.0
     if high_specificity_hits >= 3:
-        boost = 0.24
+        boost = 0.25
     elif high_specificity_hits == 2:
-        boost = 0.16
-    elif high_specificity_hits == 1 and weighted_jaccard >= 0.18:
-        boost = 0.08
+        boost = 0.17
+    elif high_specificity_hits == 1 and overlap_coeff >= 0.35:
+        boost = 0.10
 
-    return round(min(1.0, weighted_jaccard + boost), 4)
+    score = weighted_jaccard * 0.45 + overlap_coeff * 0.30 + boost
+    return round(min(1.0, score), 4)
 
 
 def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
@@ -173,14 +179,14 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
 
 def deduplicate_items(
     items: list[dict[str, Any]],
-    threshold: float = 0.34,
+    threshold: float = 0.32,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
     """
     全程零窮舉詞表：
       1. 結構化清理開頭標籤與尾端來源分隔片段
       2. 依整批新聞動態計算 IDF 權重，抑制高頻通用詞、突顯事件核心詞
-      3. 合併同一事件群組，回傳不重複候選與完整參考連結池
+      3. 結合 Weighted Jaccard + Overlap Coefficient 合併同一事件群組
     """
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
