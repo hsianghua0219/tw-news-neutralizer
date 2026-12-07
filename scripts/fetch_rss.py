@@ -36,7 +36,6 @@ def _parse_published_at(raw_dt: str | None) -> datetime | None:
     if not text:
         return None
 
-    # 1. 標準 RFC 2822（RSS 常見格式）
     try:
         dt = parsedate_to_datetime(text)
         if dt.tzinfo is None:
@@ -45,7 +44,6 @@ def _parse_published_at(raw_dt: str | None) -> datetime | None:
     except Exception:
         pass
 
-    # 2. ISO 8601
     try:
         iso_text = text.replace("Z", "+00:00")
         dt = datetime.fromisoformat(iso_text)
@@ -55,7 +53,6 @@ def _parse_published_at(raw_dt: str | None) -> datetime | None:
     except Exception:
         pass
 
-    # 3. 常見備援格式（無時區者視為 +08:00）
     for fmt in _EXTRA_DT_FORMATS:
         try:
             dt = datetime.strptime(text, fmt)
@@ -132,11 +129,15 @@ def fetch_recent_rss(
             if idx == 0:
                 sample_raw_date = raw_date or "(無時間欄位)"
                 sample_parsed_date = pub_dt.isoformat() if pub_dt else "(解析失敗/None)"
+                children_info = [
+                    f"{child.tag.split('}')[-1]={(child.text or child.attrib.get('href') or '').strip()[:40]!r}"
+                    for child in list(entry)[:8]
+                ]
+                print(f"  [欄位診斷] {source} 第1筆子節點：{', '.join(children_info)}")
 
             if not title or not link:
                 continue
 
-            # 若有成功解析出時間且早於 cutoff，則過濾掉；若無法解析時間（pub_dt is None），先保留避免誤殺
             if pub_dt is not None and pub_dt < cutoff:
                 continue
 
