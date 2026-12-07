@@ -129,11 +129,12 @@ def fetch_recent_rss(
             if idx == 0:
                 sample_raw_date = raw_date or "(無時間欄位)"
                 sample_parsed_date = pub_dt.isoformat() if pub_dt else "(解析失敗/None)"
-                children_info = [
-                    f"{child.tag.split('}')[-1]={(child.text or child.attrib.get('href') or '').strip()[:40]!r}"
-                    for child in list(entry)[:8]
-                ]
-                print(f"  [欄位診斷] {source} 第1筆子節點：{', '.join(children_info)}")
+                parts: list[str] = []
+                for child in list(entry)[:8]:
+                    tag_name = child.tag.split("}")[-1]
+                    val_text = (child.text or child.attrib.get("href") or "").strip()[:40]
+                    parts.append(f"{tag_name}={val_text!r}")
+                print(f"  [欄位診斷] {source} 第1筆子節點：{', '.join(parts)}")
 
             if not title or not link:
                 continue
@@ -147,22 +148,4 @@ def fetch_recent_rss(
                     "summary": summary[:240],
                     "source": source,
                     "url": link,
-                    "published_at": pub_dt.isoformat() if pub_dt else "",
-                }
-            )
-            kept_in_feed += 1
-
-        print(
-            f"[RSS完成] {source}：保留 {kept_in_feed} 筆"
-            f"（近 {hours} 小時，掃描 {min(len(entries), max_items_per_feed)}/{len(entries)} 筆"
-            f"｜首筆時間：{sample_raw_date} -> {sample_parsed_date}）"
-        )
-
-    return collected
-
-
-if __name__ == "__main__":
-    items = fetch_recent_rss(hours=12)
-    print(f"總計保留：{len(items)} 筆")
-    for item in items[:5]:
-        print(" -", item["source"], "|", item["title"])
+                    "published_at": pub_dt
