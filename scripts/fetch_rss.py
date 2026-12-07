@@ -36,12 +36,24 @@ _DT_FORMATS = (
     "%a, %d %b %Y %H:%M:%S %Z",
 )
 
+_BODY_TAGS = (
+    "{http://purl.org/rss/1.0/modules/content/}encoded",
+    "{http://www.w3.org/2005/Atom}content",
+    "content",
+    "description",
+    "{http://www.w3.org/2005/Atom}summary",
+    "summary",
+)
+
 
 def _clean_text(raw: str | None) -> str:
     if not raw:
         return ""
-    no_tags = re.sub(r"<[^>]+>", " ", str(raw))
-    return " ".join(html.unescape(no_tags).split()).strip()
+    text = html.unescape(str(raw))
+    text = re.sub(r"<\s*(br|p|div|li|tr|h[1-6])\b[^>]*>", "\n", text, flags=re.IGNORECASE)
+    no_tags = re.sub(r"<[^>]+>", " ", text)
+    lines = [" ".join(line.split()) for line in no_tags.splitlines()]
+    return "\n".join(line for line in lines if line).strip()
 
 
 def _parse_dt(raw_dt: str | None) -> datetime | None:
@@ -74,6 +86,19 @@ def _child_text(entry: ET.Element, *names: str) -> str:
     return ""
 
 
+def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
+    """擷取最完整的 RSS 內文或摘要，供離線降級模式使用。"""
+    for tag in _BODY_TAGS:
+        elem = entry.find(tag)
+        if elem is not None:
+            cleaned = _clean_text(elem.text)
+            if cleaned:
+                if max_chars > 0 and len(cleaned) > max_chars:
+                    return cleaned[:max_chars].rstrip() + "..."
+                return cleaned
+    return ""
+
+
 def _fetch_single_xml(url: str, timeout: int) -> ET.Element:
     resp = requests.get(
         url,
@@ -88,14 +113,15 @@ def _fetch_single_xml(url: str, timeout: int) -> ET.Element:
 
 
 def _match_text(item: dict[str, Any], summary_limit: int = 160) -> str:
-    return f"{item.get('title', '')} {item.get('summary', '')[:summary_limit]}".strip()
+    base = item.get("rss_text") or item.get("summary") or ""
+    return f"{item.get('title', '')} {str(base)[:summary_limit]}".strip()
 
 
 def dedupe_items_with_summary(
     items: list[dict[str, Any]],
     similarity_threshold: float = 0.72,
 ) -> tuple[list[dict[str, Any]], int]:
-    """結合標題與摘要去重，回傳 (保留清單, 剔除筆數)。"""
+    """結合標題與摘要/內文去重，回傳 (保留清單, 剔除筆數)。"""
     kept: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     seen_texts: list[str] = []
@@ -128,6 +154,7 @@ def fetch_recent_rss(
     hours: int = 12,
     max_items_per_feed: int = 40,
     timeout: int = 15,
+    rss_text_max_chars: int = 1200,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     feeds = feeds or DEFAULT_FEEDS
     now_tw = datetime.now(TZ_TAIPEI)
@@ -157,11 +184,12 @@ def fetch_recent_rss(
             scanned_count += len(entries)
 
             for entry in entries:
-                title = _clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title"))
-                link = _clean_text(_child_text(entry, "link", "{http://www.w3.org/2005/Atom}link"))
-                summary = _clean_text(
+                title = " ".join(_clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")).split())
+                link = " ".join(_clean_text(_child_text(entry, "link", "{http://www.w3.org/2005/Atom}link")).split())
+                raw_summary = _clean_text(
                     _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
                 )
+                rss_body = _extract_rss_body(entry, max_chars=rss_text_max_chars)
                 raw_date = _child_text(
                     entry,
                     "pubDate",
@@ -179,7 +207,8 @@ def fetch_recent_rss(
                 collected.append(
                     {
                         "title": title,
-                        "summary": summary[:240],
+                        "summary": " ".join(raw_summary.split())[:240],
+                        "rss_text": rss_body,
                         "source": source,
                         "url": link,
                         "published_at": pub_dt.isoformat() if pub_dt else "",
