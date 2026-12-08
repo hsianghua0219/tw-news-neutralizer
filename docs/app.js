@@ -350,7 +350,7 @@
     return (state.articles || []).filter((item) => {
       if (!item) return false;
       const cat = getCategory(item);
-      if (state.hidePolitics && cat === "政治局勢") return false;
+      if (state.hidePolitics && cat === "台灣政治") return false;
       if (state.category !== "ALL" && cat !== state.category) return false;
       return true;
     });
