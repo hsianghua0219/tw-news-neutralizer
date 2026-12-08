@@ -91,7 +91,7 @@ def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> st
     return best_fp
 
 
-def _parse_bool_flag(val: Any, default: bool) -> bool:
+def _parse_bool_flag(val: Any, default: bool = False) -> bool:
     if isinstance(val, bool):
         return val
     if isinstance(val, (int, float)):
@@ -124,7 +124,6 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
                     "primary_id": "",
                     "duplicate_ids": [],
                     "needs_online_search": False,
-                    "needs_ai_balance": True,
                 })
         elif isinstance(elem, dict):
             fp = _sanitize_fp(str(elem.get("fp") or ""))
@@ -138,20 +137,15 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
                 for d in dup_list
                 if str(d).strip().upper() and str(d).strip().upper() != primary_id
             ]
-            # 相容舊欄位名稱（若模型寫 needs_online 或 needs_balance 也能接住）
             raw_online = elem.get("needs_online_search")
             if raw_online is None:
                 raw_online = elem.get("needs_online")
-            raw_balance = elem.get("needs_ai_balance")
-            if raw_balance is None:
-                raw_balance = elem.get("needs_balance")
 
             entries.append({
                 "fp": fp,
                 "primary_id": primary_id,
                 "duplicate_ids": list(dict.fromkeys(dup_ids)),
                 "needs_online_search": _parse_bool_flag(raw_online, default=False),
-                "needs_ai_balance": _parse_bool_flag(raw_balance, default=True),
             })
     return entries
 
@@ -367,17 +361,13 @@ def run_stage1_scout(
                 primary_code = entry.get("primary_id", "")
                 dup_codes = entry.get("duplicate_ids", [])
                 needs_online = bool(entry.get("needs_online_search", False))
-                needs_balance = bool(entry.get("needs_ai_balance", True))
 
                 if matched_fp:
                     matched_history_or_existing += 1
                     if matched_fp in event_records:
                         record = event_records[matched_fp]
-                        # 若同批次重複指紋任一方要求聯網查核或 AI 平衡，升級為 true
                         if needs_online:
                             record["needs_online_search"] = True
-                        if needs_balance:
-                            record["needs_ai_balance"] = True
                         for code in ([primary_code] if primary_code else []) + dup_codes:
                             if code in id_map:
                                 _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code]))
@@ -401,7 +391,6 @@ def run_stage1_scout(
                     event_records[raw_fp] = {
                         "fp": raw_fp,
                         "needs_online_search": needs_online,
-                        "needs_ai_balance": needs_balance,
                         "primary": _item_to_ref(primary_code, primary_item),
                         "supplemental_refs": supp_refs,
                         "related_coverage": [],
@@ -415,13 +404,11 @@ def run_stage1_scout(
     attached_related = _attach_deduped_related_coverage(event_records, new_fps, collected["deduped_items"])
     ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
     events_for_stage2 = [event_records[fp] for fp in new_fps]
-
     online_needed_count = sum(1 for ev in events_for_stage2 if ev.get("needs_online_search"))
-    balance_needed_count = sum(1 for ev in events_for_stage2 if ev.get("needs_ai_balance", True))
 
     print(
         f"=== Scout 關鍵字指紋完成｜成功批次：{ok_batches}/{len(batches)}｜"
-        f"本輪新事件：{len(new_fps)}（需AI平衡：{balance_needed_count}、需聯網：{online_needed_count}）｜"
+        f"本輪新事件：{len(new_fps)}（需聯網：{online_needed_count}、離線RSS：{len(new_fps) - online_needed_count}）｜"
         f"掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
     )
 
@@ -445,7 +432,6 @@ def run_stage1_scout(
         "fp_count": len(new_fps),
         "fps": new_fps,
         "known_fps": known_fps,
-        "needs_ai_balance_count": balance_needed_count,
         "needs_online_search_count": online_needed_count,
         "events": events_for_stage2,
         "total_usage": total_usage,
