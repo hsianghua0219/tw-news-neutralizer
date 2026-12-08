@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -17,11 +19,89 @@ from gemini_core import (
     DEFAULT_SCOUT_PROMPT_FILE,
     DEFAULT_WRITER_MODEL,
     collect_candidates,
+    now_taipei,
     resolve_path,
     write_json,
 )
 from stage1_scout import run_stage1_scout
 from stage2_neutralizer import run_stage2_pipeline
+
+
+def _sanitize_title_filename(title: str, max_len: int = 180) -> str:
+    cleaned = re.sub(r'[\\/:*?"<>|]+', "＿", (title or "").strip())
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .")
+    if not cleaned:
+        cleaned = "untitled"
+    if len(cleaned) > max_len:
+        short_hash = hashlib.md5(title.encode("utf-8")).hexdigest()[:6]
+        cleaned = f"{cleaned[: max_len - 7]}_{short_hash}"
+    return f"{cleaned}.json"
+
+
+def build_articles_index(
+    stage2_report: dict[str, Any],
+    articles_dir: str = "docs/articles",
+) -> dict[str, Any]:
+    """依第二階段產出結果建立 docs/articles/index.json，供前端列表與按標題抓檔使用。"""
+    out_dir = resolve_path(articles_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    items: list[dict[str, Any]] = []
+    seen_files: set[str] = set()
+
+    for rec in stage2_report.get("articles") or []:
+        if not isinstance(rec, dict) or rec.get("status") != "ok":
+            continue
+        art = rec.get("article") if isinstance(rec.get("article"), dict) else {}
+        title = str(art.get("title") or rec.get("title") or "未命名報導").strip() or "未命名報導"
+
+        rel_file = str(rec.get("json_file") or "").strip()
+        if not rel_file:
+            base_name = _sanitize_title_filename(title)
+            fp_short = str(rec.get("fp") or "")[:6]
+            cand_name = base_name
+            if cand_name in seen_files and fp_short:
+                cand_name = f"{Path(base_name).stem}_{fp_short}.json"
+            rel_file = f"./articles/{cand_name}"
+        seen_files.add(rel_file)
+
+        primary = rec.get("primary") or rec.get("primary_source") or {}
+        perspectives = art.get("perspectives") if isinstance(art.get("perspectives"), dict) else {}
+        side_a = perspectives.get("side_a") if isinstance(perspectives.get("side_a"), dict) else {}
+        side_b = perspectives.get("side_b") if isinstance(perspectives.get("side_b"), dict) else {}
+
+        items.append({
+            "fp": str(rec.get("fp") or art.get("fp") or ""),
+            "title": title,
+            "category": str(art.get("category") or "綜合"),
+            "mode": str(rec.get("mode") or "offline_text"),
+            "published_at": str(primary.get("published_at") or rec.get("published_at") or ""),
+            "source_name": str(primary.get("source") or ""),
+            "background_preview": str(art.get("background") or "")[:140],
+            "side_a_label": str(side_a.get("label") or "相關方甲"),
+            "side_b_label": str(side_b.get("label") or "相關方乙"),
+            "notice": str(art.get("notice") or ""),
+            "needs_followup": bool(art.get("needs_followup", False)),
+            "file": rel_file,
+        })
+
+    usage = stage2_report.get("total_usage") or {}
+    online_ok = int(stage2_report.get("online_ok_count") or 0)
+    offline_ok = int(stage2_report.get("offline_ok_count") or 0)
+
+    index_payload = {
+        "generated_at": str(stage2_report.get("generated_at") or now_taipei().isoformat(timespec="seconds")),
+        "writer_model": str(stage2_report.get("writer_model") or DEFAULT_WRITER_MODEL),
+        "online_ok_count": online_ok,
+        "offline_ok_count": offline_ok,
+        "total_usage": usage,
+        "count": len(items),
+        "items": items,
+    }
+
+    index_path = out_dir / "index.json"
+    index_path.write_text(json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return index_payload
 
 
 def parse_args() -> argparse.Namespace:
@@ -42,9 +122,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--online-prompt-file", type=str, default=DEFAULT_ONLINE_PROMPT_FILE, help="第二階段聯網提示詞路徑")
     parser.add_argument("--offline-prompt-file", type=str, default=DEFAULT_OFFLINE_PROMPT_FILE, help="第二階段離線提示詞路徑")
     parser.add_argument("--max-retries", type=int, default=3, help="503 最大退避重試次數")
+    parser.add_argument("--articles-dir", type=str, default="docs/articles", help="單篇標題 JSON 與 index.json 輸出目錄")
     parser.add_argument("--output", type=str, default="output/dry_run_preview.json", help="乾跑預覽輸出路徑")
     parser.add_argument("--digest-output", type=str, default="output/digest_preview.json", help="第一階段輸出路徑")
-    parser.add_argument("--neutralize-output", type=str, default="output/neutralized_articles.json", help="第二階段輸出路徑")
+    parser.add_argument("--neutralize-output", type=str, default="output/run_latest.json", help="單次運行完整 JSON 輸出路徑")
     return parser.parse_args()
 
 
@@ -54,12 +135,13 @@ def main() -> None:
     run_stage2 = args.neutralize or args.full
 
     if args.dry_run or (not run_stage1 and not run_stage2):
-        collected = collect_candidates(hours=args.hours, threshold=args.threshold)
+        collected = collect_candidates(hours=args.hours, threshold=args.threshold, articles_dir=args.articles_dir)
         write_json(
             args.output,
             {
                 "hours": args.hours,
                 "raw_count": len(collected["raw_items"]),
+                "already_published_count": collected.get("already_published_count", 0),
                 "filtered_out": collected["filtered_out"],
                 "deduped_count": collected["deduped_count"],
                 "candidate_count": len(collected["candidates"]),
@@ -73,9 +155,18 @@ def main() -> None:
         return
 
     events_for_stage2: list[dict[str, Any]] = []
+    stage1_report: dict[str, Any] | None = None
+    collected_summary: dict[str, Any] = {}
 
     if run_stage1:
-        collected = collect_candidates(hours=args.hours, threshold=args.threshold)
+        collected = collect_candidates(hours=args.hours, threshold=args.threshold, articles_dir=args.articles_dir)
+        collected_summary = {
+            "raw_count": len(collected["raw_items"]),
+            "already_published_count": collected.get("already_published_count", 0),
+            "filtered_out": collected.get("filtered_out", 0),
+            "deduped_count": collected.get("deduped_count", 0),
+            "candidate_count": len(collected["candidates"]),
+        }
         stage1_report = run_stage1_scout(
             collected=collected,
             hours=args.hours,
@@ -106,12 +197,28 @@ def main() -> None:
             force_offline=args.force_offline,
             max_retries=args.max_retries,
         )
-        write_json(args.neutralize_output, stage2_report)
+
+        run_payload = {
+            **stage2_report,
+            "generated_at": str(stage2_report.get("generated_at") or now_taipei().isoformat(timespec="seconds")),
+            "writer_model": str(stage2_report.get("writer_model") or args.writer_model),
+            "collection_summary": collected_summary,
+            "stage1_event_count": len(events_for_stage2),
+        }
+
+        # 1. 單次運行完整 JSON 存至 output/run_latest.json
+        write_json(args.neutralize_output, run_payload)
+
+        # 2. 產出 docs/articles/index.json 對應各篇標題 JSON
+        index_payload = build_articles_index(run_payload, articles_dir=args.articles_dir)
+
+        usage_total = (run_payload.get("total_usage") or {}).get("total_tokens", 0)
         print(
-            f"=== 第二階段完成｜輸出：{args.neutralize_output}｜"
-            f"單篇歸檔：{stage2_report['saved_article_count']} 篇｜"
-            f"聯網成功：{stage2_report['online_ok_count']}｜離線降級成功：{stage2_report['offline_ok_count']}｜"
-            f"Tokens：{stage2_report['total_usage']['total_tokens']} ==="
+            f"=== 第二階段完成｜完整紀錄：{args.neutralize_output}｜"
+            f"索引：{args.articles_dir}/index.json（{index_payload['count']} 篇）｜"
+            f"單篇歸檔：{run_payload.get('saved_article_count', index_payload['count'])} 篇｜"
+            f"聯網成功：{run_payload.get('online_ok_count', 0)}｜離線降級成功：{run_payload.get('offline_ok_count', 0)}｜"
+            f"Tokens：{usage_total} ==="
         )
 
 
