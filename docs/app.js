@@ -96,59 +96,6 @@
     });
   }
 
-  function bindKickerExpansion() {
-    const kicker = document.querySelector(".kicker[data-abbr][data-full]");
-    if (!kicker) return;
-
-    const abbrText = kicker.dataset.abbr;
-    const fullText = kicker.dataset.full;
-    let longPressTimer = null;
-    let isLongPressed = false;
-
-    const expand = () => {
-      kicker.textContent = fullText;
-      kicker.classList.add("is-expanded");
-    };
-
-    const restore = () => {
-      kicker.textContent = abbrText;
-      kicker.classList.remove("is-expanded");
-    };
-
-    kicker.addEventListener("mouseenter", expand);
-    kicker.addEventListener("mouseleave", () => {
-      if (!isLongPressed) restore();
-    });
-    kicker.addEventListener("focus", expand);
-    kicker.addEventListener("blur", restore);
-
-    kicker.addEventListener(
-      "touchstart",
-      (e) => {
-        isLongPressed = false;
-        clearTimeout(longPressTimer);
-        longPressTimer = setTimeout(() => {
-          isLongPressed = true;
-          expand();
-        }, 350);
-        e.stopPropagation();
-      },
-      { passive: true }
-    );
-
-    const endTouch = (e) => {
-      clearTimeout(longPressTimer);
-      if (isLongPressed) {
-        e.preventDefault();
-        isLongPressed = false;
-        restore();
-      }
-    };
-
-    kicker.addEventListener("touchend", endTouch, { passive: false });
-    kicker.addEventListener("touchcancel", endTouch, { passive: false });
-  }
-
   function resolveNoticeCard(noticeText) {
     const text = (noticeText || "").trim();
     if (!text) return null;
@@ -367,7 +314,6 @@
   }
 
   loadPrefs();
-  bindKickerExpansion();
   bindEvents();
   initData();
 })();
