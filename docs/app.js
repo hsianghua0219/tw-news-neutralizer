@@ -46,7 +46,7 @@
     try {
       localStorage.setItem(PREF_STORAGE_KEY, JSON.stringify(prefs));
     } catch {
-      // 忽略無痕模式或儲存限制錯誤
+      // 忽略儲存限制錯誤
     }
   }
 
@@ -57,6 +57,7 @@
     slot: "all", // "all" | "morning" | "noon" | "evening" | "night"
     category: "ALL",
     hidePolitics: false,
+    readerToolsOpen: false,
     timelineZoom: "day", // "year" | "month" | "week" | "day"
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
@@ -76,6 +77,8 @@
     slotButtons: [...document.querySelectorAll("#slot-nav [data-slot]")],
     catButtons: [...document.querySelectorAll(".category-bar [data-cat]")],
     prefButtons: [...document.querySelectorAll(".preference-button[data-pref]")],
+    readerToolsToggle: document.getElementById("reader-tools-toggle"),
+    readerToolControls: document.getElementById("reader-tool-controls"),
     feedTools: document.getElementById("feed-tools"),
     politicsToggle: document.getElementById("politics-toggle"),
     politicsToggleLabel: document.getElementById("politics-toggle-label"),
@@ -124,6 +127,28 @@
   function isTrackingArticle(item) {
     if (!item || typeof item !== "object") return false;
     return Boolean(item.is_tracking ?? item.tracking ?? item.follow_up);
+  }
+
+  function inferSlotFromTimestamp(isoStr) {
+    if (!isoStr) return "";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return "";
+    const fmt = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei",
+      hour: "2-digit",
+      hour12: false,
+    });
+    const h = Number(fmt.format(d) || 0);
+    if (h >= 5 && h < 11) return "morning";
+    if (h >= 11 && h < 16) return "noon";
+    if (h >= 16 && h < 21) return "evening";
+    return "night";
+  }
+
+  function getItemSlot(item) {
+    const explicit = String(item?.slot || "").trim().toLowerCase();
+    if (SLOT_ORDER.includes(explicit)) return explicit;
+    return inferSlotFromTimestamp(item?.published_at);
   }
 
   function getModeMeta(mode) {
@@ -254,6 +279,13 @@
     for (const btn of els.catButtons) {
       const c = btn.getAttribute("data-cat");
       btn.setAttribute("aria-pressed", state.category === c ? "true" : "false");
+    }
+
+    if (els.readerToolsToggle) {
+      els.readerToolsToggle.setAttribute("aria-expanded", state.readerToolsOpen ? "true" : "false");
+    }
+    if (els.readerToolControls) {
+      els.readerToolControls.hidden = !state.readerToolsOpen;
     }
 
     const showPoliticsControl = state.category === "ALL" && state.view !== "timeline";
@@ -407,6 +439,9 @@
   function getPageScopedArticles() {
     return (state.articles || []).filter((item) => {
       if (!item) return false;
+      if (state.view === "editions" && SLOT_ORDER.includes(state.slot)) {
+        if (getItemSlot(item) !== state.slot) return false;
+      }
       const cat = getCategory(item);
       if (state.category !== "ALL" && cat !== state.category) return false;
       return true;
@@ -477,7 +512,6 @@
       return;
     }
 
-    // 時間軸由下往上：最上方為最新新聞，最下方為創站起點
     const newestFirst = [...list].sort((a, b) =>
       String(b.published_at || "").localeCompare(String(a.published_at || ""))
     );
@@ -558,8 +592,7 @@
     const list = getFilteredArticles();
 
     if (els.politicsToggleLabel) {
-      const prefix = state.hidePolitics ? "✔" : "✓";
-      els.politicsToggleLabel.textContent = `${prefix} 隱藏 ${politicsCount} 篇政治`;
+      els.politicsToggleLabel.textContent = `隱藏 ${politicsCount} 篇政治`;
     }
 
     if (els.editionHeading) {
@@ -597,6 +630,7 @@
         const srcCount = normalizeSources(detailSource).length;
         const leadText = buildShortLead(item.background);
         const showTracking = isTrackingArticle(detailSource) || isTrackingArticle(item);
+        const itemSlot = getItemSlot(item);
 
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
@@ -604,7 +638,7 @@
               <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
               <span class="generation-badge generation-badge--${escapeHtml(modeMeta.modifier)}">${escapeHtml(modeMeta.label)}</span>
               ${showTracking ? `<span class="tracking-badge">追蹤報導</span>` : ""}
-              ${item.slot ? `<span class="story-slot">${escapeHtml(SLOT_LABELS[item.slot] || item.slot)}</span>` : ""}
+              ${itemSlot ? `<span class="story-slot">${escapeHtml(SLOT_LABELS[itemSlot] || itemSlot)}</span>` : ""}
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               <span class="story-source-count">${srcCount} 則來源</span>
             </div>
@@ -718,7 +752,8 @@
         const key = String(art.fp || `${art.title}|${art.published_at}`);
         if (seen.has(key)) continue;
         seen.add(key);
-        merged.push({ ...art, slot: art.slot || ed.slot || targets[i].slot || "" });
+        const resolvedSlot = art.slot || ed.slot || targets[i].slot || inferSlotFromTimestamp(art.published_at);
+        merged.push({ ...art, slot: resolvedSlot });
       }
     }
 
@@ -731,7 +766,8 @@
           const key = String(art.fp || `${art.title}|${art.published_at}`);
           if (seen.has(key)) continue;
           seen.add(key);
-          merged.push({ ...art, slot: art.slot || fallbackEd.slot || "" });
+          const resolvedSlot = art.slot || fallbackEd.slot || inferSlotFromTimestamp(art.published_at);
+          merged.push({ ...art, slot: resolvedSlot });
         }
       }
     }
@@ -757,6 +793,13 @@
     renderDashboard();
     await loadDataForCurrentMode();
     renderDashboard();
+  }
+
+  if (els.readerToolsToggle) {
+    els.readerToolsToggle.addEventListener("click", () => {
+      state.readerToolsOpen = !state.readerToolsOpen;
+      syncNavUI();
+    });
   }
 
   for (const btn of els.viewButtons) {
