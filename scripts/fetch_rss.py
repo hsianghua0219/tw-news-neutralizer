@@ -1,5 +1,6 @@
+from __future__ import annotations
+
 from datetime import datetime, timedelta, timezone
-from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 import html
 import re
@@ -112,43 +113,6 @@ def _fetch_single_xml(url: str, timeout: int) -> ET.Element:
     return ET.fromstring(resp.content)
 
 
-def _match_text(item: dict[str, Any], summary_limit: int = 160) -> str:
-    base = item.get("rss_text") or item.get("summary") or ""
-    return f"{item.get('title', '')} {str(base)[:summary_limit]}".strip()
-
-
-def dedupe_items_with_summary(
-    items: list[dict[str, Any]],
-    similarity_threshold: float = 0.72,
-) -> tuple[list[dict[str, Any]], int]:
-    """結合標題與摘要/內文去重，回傳 (保留清單, 剔除筆數)。"""
-    kept: list[dict[str, Any]] = []
-    seen_urls: set[str] = set()
-    seen_texts: list[str] = []
-    dropped = 0
-
-    for item in items:
-        url = item.get("url", "")
-        text = _match_text(item)
-        if not text or (url and url in seen_urls):
-            dropped += 1
-            continue
-
-        if any(
-            text == prev or SequenceMatcher(None, text, prev).ratio() >= similarity_threshold
-            for prev in seen_texts
-        ):
-            dropped += 1
-            continue
-
-        if url:
-            seen_urls.add(url)
-        seen_texts.append(text)
-        kept.append(item)
-
-    return kept, dropped
-
-
 def fetch_recent_rss(
     feeds: list[dict[str, Any]] | None = None,
     hours: int = 12,
@@ -247,7 +211,7 @@ def print_run_report(
     lines = [
         "=== RSS 抓取與查重報告 ===",
         f"基準時間：{report['now_tw']}（近 {report['hours']} 小時，門檻：{report['cutoff_tw']}）",
-        f"統計結果：時間窗內 {report['raw_kept']} 筆 -> 摘要查重後 {deduped_count} 筆（剔除 {dropped_count} 筆）",
+        f"統計結果：時間窗內 {report['raw_kept']} 筆 -> 候選 {deduped_count} 筆（去重/略過 {dropped_count} 筆）",
         "來源分佈：",
     ]
 
@@ -270,5 +234,4 @@ def print_run_report(
 
 if __name__ == "__main__":
     raw_items, run_report = fetch_recent_rss(hours=12)
-    deduped_items, dropped = dedupe_items_with_summary(raw_items)
-    print_run_report(run_report, len(deduped_items), dropped, sample_items=deduped_items)
+    print_run_report(run_report, deduped_count=len(raw_items), dropped_count=0, sample_items=raw_items)
