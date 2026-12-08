@@ -7,15 +7,37 @@
     evening: "晚刊",
     night: "夜刊",
   };
+  const PREF_STORAGE_KEY = "toner_reader_prefs_v1";
+
+  function loadStoredPrefs() {
+    try {
+      const raw = localStorage.getItem(PREF_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveStoredPrefs(prefs) {
+    try {
+      localStorage.setItem(PREF_STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+      // 忽略無痕模式或儲存限制錯誤
+    }
+  }
+
+  const storedPrefs = loadStoredPrefs();
 
   const state = {
     view: "live", // "live" | "editions"
     slot: "all", // "all" | "morning" | "noon" | "evening" | "night"
     category: "ALL",
     hidePolitics: false,
-    theme: document.documentElement.getAttribute("data-theme") || "light",
-    font: document.documentElement.getAttribute("data-font") || "classic",
-    textSize: document.documentElement.getAttribute("data-text-size") || "standard",
+    theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
+    font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
+    textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
     systemStatus: null,
     editionDateYYMMDD: "",
     articles: [],
@@ -62,6 +84,10 @@
   function getCategory(item) {
     const c = String(item?.category || "").trim();
     return c || "綜合";
+  }
+
+  function formatGenerationMode(mode) {
+    return mode === "online_search" ? "生成模式：聯網查證" : "生成模式：全文生成";
   }
 
   function formatTime(isoStr) {
@@ -129,6 +155,12 @@
         (prop === "text-size" && state.textSize === val);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     }
+
+    saveStoredPrefs({
+      theme: state.theme,
+      font: state.font,
+      textSize: state.textSize,
+    });
   }
 
   function syncNavUI() {
@@ -155,6 +187,15 @@
     }
   }
 
+  function computeDailyTokens(st, todayYYMMDD) {
+    const recent = Array.isArray(st?.recent_editions) ? st.recent_editions : [];
+    const todayEntries = recent.filter((e) => e && typeof e === "object" && e.date === todayYYMMDD);
+    if (todayEntries.length > 0) {
+      return todayEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0);
+    }
+    return Number((st?.total_usage || {}).total_tokens || 0);
+  }
+
   function renderDashboard() {
     const st = state.systemStatus;
     if (!st) {
@@ -166,21 +207,22 @@
     }
 
     const latest = st.latest_edition || {};
+    const todayYYMMDD = getTaipeiTodayYYMMDD();
     const count = Number(st.latest_article_count ?? latest.article_count ?? state.articles.length ?? 0);
     const onlineOk = Number(st.online_ok_count ?? latest.online_ok_count ?? 0);
     const offlineOk = Number(st.offline_ok_count ?? latest.offline_ok_count ?? 0);
-    const totalTokens = Number((st.total_usage || {}).total_tokens || 0);
+    const dailyTokens = computeDailyTokens(st, todayYYMMDD);
 
     if (els.metricArticles) els.metricArticles.textContent = `${count} 篇`;
     if (els.metricArticlesNote) {
       els.metricArticlesNote.textContent = `${latest.date || state.editionDateYYMMDD} · ${SLOT_LABELS[latest.slot] || latest.slot || "刊物"}`;
     }
     if (els.metricModes) els.metricModes.textContent = `${onlineOk} / ${offlineOk}`;
-    if (els.metricModesNote) els.metricModesNote.textContent = "聯網查證 / 離線文本";
-    if (els.metricTokens) els.metricTokens.textContent = totalTokens.toLocaleString();
+    if (els.metricModesNote) els.metricModesNote.textContent = "聯網生成 / 全文生成";
+    if (els.metricTokens) els.metricTokens.textContent = dailyTokens.toLocaleString();
     if (els.metricUpdated) {
       const ts = st.updated_at || latest.generated_at;
-      els.metricUpdated.textContent = ts ? `更新於 ${formatTime(ts)}` : "";
+      els.metricUpdated.textContent = ts ? `本日累積 · 更新於 ${formatTime(ts)}` : "本日累積";
     }
   }
 
@@ -295,7 +337,7 @@
       els.feedStatus.textContent = `${list.length} 則`;
     }
     if (els.editionDate) {
-      const slotText = state.view === "editions" ? ` · ${SLOT_LABELS[state.slot] || state.slot}` : " · 即時總覽";
+      const slotText = state.view === "editions" ? ` · ${SLOT_LABELS[state.slot] || state.slot}` : " · 即時新聞";
       els.editionDate.textContent = state.editionDateYYMMDD ? `${state.editionDateYYMMDD}${slotText}` : "";
     }
 
@@ -308,7 +350,7 @@
       .map((item) => {
         const fp = String(item.fp || "");
         const cat = getCategory(item);
-        const modeText = item.mode === "online_search" ? "聯網查證" : "離線文本";
+        const modeText = formatGenerationMode(item.mode);
         const isExpanded = Boolean(fp && state.expandedFp === fp);
         const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
         const srcCount = normalizeSources(detailSource).length;
@@ -401,7 +443,6 @@
       pushTarget(targetDate, s, found?.edition_file || `./editions/${targetDate}/${s}.json`);
     }
 
-    // 即時總覽若當日尚無文章，補載 recent_editions 最近幾期避免跨日空白
     if (state.view === "live") {
       for (const e of recent.slice(0, 6)) {
         if (!e || typeof e !== "object") continue;
@@ -462,11 +503,9 @@
     syncNavUI();
 
     state.systemStatus = await fetchJsonOrNull("./system_status.json");
-    if (state.systemStatus?.latest_edition?.slot) {
-      state.slot = state.view === "editions" ? state.systemStatus.latest_edition.slot : "all";
-    } else {
-      state.slot = state.view === "editions" ? detectCurrentSlot() : "all";
-    }
+    state.slot = state.view === "editions"
+      ? (state.systemStatus?.latest_edition?.slot || detectCurrentSlot())
+      : "all";
 
     syncNavUI();
     renderDashboard();
