@@ -7,6 +7,20 @@
     evening: "晚刊",
     night: "夜刊",
   };
+  const SLOT_ALIASES = {
+    morning: "morning",
+    早刊: "morning",
+    早: "morning",
+    noon: "noon",
+    午刊: "noon",
+    午: "noon",
+    evening: "evening",
+    晚刊: "evening",
+    晚: "evening",
+    night: "night",
+    夜刊: "night",
+    夜: "night",
+  };
   const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
   const CATEGORY_ALIASES = {
     民生經濟: "民生經濟",
@@ -129,26 +143,9 @@
     return Boolean(item.is_tracking ?? item.tracking ?? item.follow_up);
   }
 
-  function inferSlotFromTimestamp(isoStr) {
-    if (!isoStr) return "";
-    const d = new Date(isoStr);
-    if (Number.isNaN(d.getTime())) return "";
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Taipei",
-      hour: "2-digit",
-      hour12: false,
-    });
-    const h = Number(fmt.format(d) || 0);
-    if (h >= 5 && h < 11) return "morning";
-    if (h >= 11 && h < 16) return "noon";
-    if (h >= 16 && h < 21) return "evening";
-    return "night";
-  }
-
   function getItemSlot(item) {
-    const explicit = String(item?.slot || "").trim().toLowerCase();
-    if (SLOT_ORDER.includes(explicit)) return explicit;
-    return inferSlotFromTimestamp(item?.published_at);
+    const raw = String(item?.slot || "").trim().toLowerCase();
+    return SLOT_ALIASES[raw] || "";
   }
 
   function getModeMeta(mode) {
@@ -752,7 +749,7 @@
         const key = String(art.fp || `${art.title}|${art.published_at}`);
         if (seen.has(key)) continue;
         seen.add(key);
-        const resolvedSlot = art.slot || ed.slot || targets[i].slot || inferSlotFromTimestamp(art.published_at);
+        const resolvedSlot = getItemSlot(art) || getItemSlot(ed) || targets[i].slot || "";
         merged.push({ ...art, slot: resolvedSlot });
       }
     }
@@ -766,7 +763,7 @@
           const key = String(art.fp || `${art.title}|${art.published_at}`);
           if (seen.has(key)) continue;
           seen.add(key);
-          const resolvedSlot = art.slot || fallbackEd.slot || inferSlotFromTimestamp(art.published_at);
+          const resolvedSlot = getItemSlot(art) || getItemSlot(fallbackEd) || "";
           merged.push({ ...art, slot: resolvedSlot });
         }
       }
