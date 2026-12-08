@@ -2,8 +2,8 @@ name: Balanced News Pipeline
 
 on:
   schedule:
-    # 台灣時間 (UTC+8) 每日 08:00、12:00、18:00、22:00 執行（UTC 00:00, 04:00, 10:00, 14:00）
-    - cron: "0 0,4,10,14 * * *"
+    # 台灣時間 (UTC+8) 每日 06:00、12:00、18:00、24:00(00:00) 執行（UTC 22:00, 04:00, 10:00, 16:00）
+    - cron: "0 22,4,10,16 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -16,20 +16,25 @@ on:
           - digest
           - neutralize
           - dry-run
-      hours:
-        description: "RSS 時間窗（小時）"
+      slot:
+        description: "刊物時段（留空則依台灣時間自動判斷：morning / noon / evening / night）"
         required: false
-        default: "16"
+        default: ""
         type: string
-      batch_size:
-        description: "每批候選新聞篇數（預設 6）"
+      hours:
+        description: "RSS 時間窗（小時，預設 6）"
         required: false
         default: "6"
         type: string
-      max_integrate:
-        description: "最多處理幾個批次（0 代表全數分批）"
+      batch_size:
+        description: "每批候選新聞篇數（預設 20）"
         required: false
-        default: "0"
+        default: "20"
+        type: string
+      max_integrate:
+        description: "最多處理幾個批次（預設 3；0 代表全數分批）"
+        required: false
+        default: "3"
         type: string
       force_offline:
         description: "第二階段是否強制走離線 RSS 模式"
@@ -70,12 +75,29 @@ jobs:
           GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
           GEMINI_KEY_WRITER: ${{ secrets.GEMINI_KEY_WRITER }}
         run: |
-          mkdir -p docs/articles output
+          mkdir -p docs/articles docs/editions output
 
           MODE="${{ github.event.inputs.mode || 'full' }}"
-          HOURS="${{ github.event.inputs.hours || '16' }}"
-          BATCH_SIZE="${{ github.event.inputs.batch_size || '6' }}"
-          MAX_INTEGRATE="${{ github.event.inputs.max_integrate || '0' }}"
+          SLOT_INPUT="${{ github.event.inputs.slot || '' }}"
+          HOURS="${{ github.event.inputs.hours || '6' }}"
+          BATCH_SIZE="${{ github.event.inputs.batch_size || '20' }}"
+          MAX_INTEGRATE="${{ github.event.inputs.max_integrate || '3' }}"
+
+          if [ -z "$SLOT_INPUT" ]; then
+            HOUR_TW="$(date +%H)"
+            if [ "$HOUR_TW" -ge 5 ] && [ "$HOUR_TW" -lt 11 ]; then
+              SLOT="morning"
+            elif [ "$HOUR_TW" -ge 11 ] && [ "$HOUR_TW" -lt 16 ]; then
+              SLOT="noon"
+            elif [ "$HOUR_TW" -ge 16 ] && [ "$HOUR_TW" -lt 21 ]; then
+              SLOT="evening"
+            else
+              SLOT="night"
+            fi
+          else
+            SLOT="$SLOT_INPUT"
+          fi
+
           OFFLINE_FLAG=""
           if [ "${{ github.event.inputs.force_offline }}" = "true" ]; then
             OFFLINE_FLAG="--force-offline"
@@ -83,16 +105,16 @@ jobs:
 
           case "$MODE" in
             full)
-              python scripts/run_pipeline.py --full --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" $OFFLINE_FLAG
+              python scripts/run_pipeline.py --full --slot "$SLOT" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" $OFFLINE_FLAG
               ;;
             digest)
-              python scripts/run_pipeline.py --digest --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
+              python scripts/run_pipeline.py --digest --slot "$SLOT" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
               ;;
             neutralize)
-              python scripts/run_pipeline.py --neutralize $OFFLINE_FLAG
+              python scripts/run_pipeline.py --neutralize --slot "$SLOT" $OFFLINE_FLAG
               ;;
             dry-run)
-              python scripts/run_pipeline.py --dry-run --hours "$HOURS"
+              python scripts/run_pipeline.py --dry-run --slot "$SLOT" --hours "$HOURS"
               ;;
           esac
 
@@ -102,10 +124,10 @@ jobs:
         with:
           name: news-pipeline-output-${{ github.run_id }}
           path: |
-            output/dry_run_preview.json
-            output/digest_preview.json
-            output/run_latest.json
+            output/
             docs/articles/
+            docs/editions/
+            docs/system_status.json
           if-no-files-found: ignore
 
       - name: Commit and push pipeline outputs
@@ -115,8 +137,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -f output/run_latest.json output/dry_run_preview.json output/digest_preview.json 2>/dev/null || true
-          git add docs/articles/ 2>/dev/null || true
+          git add docs/articles/ docs/editions/ docs/system_status.json 2>/dev/null || true
+          git add -f output/ 2>/dev/null || true
 
           if git diff --cached --quiet; then
             echo "沒有新的產物變更，略過 commit 與 push。"
@@ -124,6 +146,6 @@ jobs:
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(pipeline): update run_latest & title articles (${STAMP})"
+          git commit -m "chore(pipeline): update edition & articles (${STAMP})"
           git pull --rebase --autostash origin HEAD
           git push
