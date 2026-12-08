@@ -58,12 +58,6 @@ def load_prompt_text(path_str: str | None) -> tuple[str, str]:
     return content, str(p)
 
 
-def write_json(path_str: str, payload: dict[str, Any]) -> None:
-    out_file = resolve_path(path_str)
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-
 def extract_usage(response: Any) -> dict[str, int]:
     usage = getattr(response, "usage_metadata", None)
     if not usage:
@@ -170,49 +164,22 @@ def _collect_urls_and_fps_from_record(
 
 def load_published_history(
     articles_dir: str = "docs/articles",
-    fallback_dirs: tuple[str, ...] = ("output/articles",),
-    run_snapshot_files: tuple[str, ...] = ("output/run_latest.json",),
     recent_files_limit: int = 400,
 ) -> dict[str, Any]:
-    """掃描既已歸檔的文章 JSON 與單次運行紀錄，回傳已發正規化 URL 集合與歷史事件指紋清單。"""
+    """掃描 docs/articles/YY/MM/DD/ 底下既已歸檔的文章 JSON，回傳已發正規化 URL 集合與歷史事件指紋清單。"""
     published_urls: set[str] = set()
     published_fps: list[str] = []
 
-    candidate_dirs = [resolve_path(articles_dir), *(resolve_path(d) for d in fallback_dirs)]
-    json_files: list[Path] = []
-    seen_paths: set[Path] = set()
-
-    for root in candidate_dirs:
-        if not root.exists():
-            continue
-        for jf in sorted(root.rglob("*.json"), reverse=True):
-            if jf.name == "index.json":
+    root = resolve_path(articles_dir)
+    if root.exists():
+        json_files = sorted(root.rglob("*.json"), reverse=True)[:recent_files_limit]
+        for jf in json_files:
+            try:
+                data = json.loads(jf.read_text(encoding="utf-8"))
+            except Exception:
                 continue
-            resolved = jf.resolve()
-            if resolved not in seen_paths:
-                seen_paths.add(resolved)
-                json_files.append(jf)
-
-    for jf in json_files[:recent_files_limit]:
-        try:
-            data = json.loads(jf.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if isinstance(data, dict):
-            _collect_urls_and_fps_from_record(data, published_urls, published_fps)
-
-    for run_file_str in run_snapshot_files:
-        rf = resolve_path(run_file_str)
-        if not rf.is_file():
-            continue
-        try:
-            run_data = json.loads(rf.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if isinstance(run_data, dict):
-            for art_item in run_data.get("articles") or []:
-                if isinstance(art_item, dict):
-                    _collect_urls_and_fps_from_record(art_item, published_urls, published_fps)
+            if isinstance(data, dict):
+                _collect_urls_and_fps_from_record(data, published_urls, published_fps)
 
     return {"urls": published_urls, "fps": published_fps}
 
