@@ -22,10 +22,31 @@
   --radius-lg: 6px;
   --radius-md: 4px;
 
-  /* 低彩度標籤色調 */
+  /* 通用低彩度徽章 */
   --badge-bg: #efeae0;
   --badge-fg: #4b453c;
   --badge-bd: #d5cbb8;
+
+  /* 五大門類：低彩度報刊印記色調 */
+  --cat-social-bg: #f1ebe0;
+  --cat-social-fg: #6b5239;
+  --cat-social-bd: #d8ccb7;
+
+  --cat-econ-bg: #e7efe9;
+  --cat-econ-fg: #395c4c;
+  --cat-econ-bd: #c6d6cb;
+
+  --cat-pol-bg: #f2e7e5;
+  --cat-pol-fg: #75423d;
+  --cat-pol-bd: #ddc6c2;
+
+  --cat-tech-bg: #e7ecf2;
+  --cat-tech-fg: #3a526e;
+  --cat-tech-bd: #c7d2df;
+
+  --cat-intl-bg: #ebe8f2;
+  --cat-intl-fg: #524570;
+  --cat-intl-bd: #d0cae0;
 
   /* 判讀提醒：微弱暖色高亮但不刺眼 */
   --notice-bg: #f5efe3;
@@ -51,6 +72,27 @@ html[data-theme="dark"] {
   --badge-bg: #23272e;
   --badge-fg: #c2bcb0;
   --badge-bd: #363b45;
+
+  /* 五大門類：深色低彩度調性 */
+  --cat-social-bg: #24201b;
+  --cat-social-fg: #cab49a;
+  --cat-social-bd: #3b332b;
+
+  --cat-econ-bg: #1c2420;
+  --cat-econ-fg: #9ec2b1;
+  --cat-econ-bd: #2c3a33;
+
+  --cat-pol-bg: #261e1d;
+  --cat-pol-fg: #cfa09b;
+  --cat-pol-bd: #3d302f;
+
+  --cat-tech-bg: #1d232b;
+  --cat-tech-fg: #a1b7d1;
+  --cat-tech-bd: #2e3846;
+
+  --cat-intl-bg: #221f2b;
+  --cat-intl-fg: #b8add4;
+  --cat-intl-bd: #373147;
 
   /* 深色模式下微微高亮的判讀提醒 */
   --notice-bg: #23201b;
@@ -224,16 +266,18 @@ body {
   border-radius: 2px 2px 0 0;
 }
 
-/* 大標題橫向置右，日期作精簡小字 */
+/* 日期與大標題一起靠右對齊：「空空空空空空 YYMMDD 即時新聞」 */
 .section-header-row {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: baseline;
-  gap: 12px;
+  gap: 6px 12px;
   margin-top: 18px;
   margin-bottom: 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
+  text-align: right;
 }
 
 .edition-date {
@@ -245,8 +289,7 @@ body {
 }
 
 .edition-heading {
-  margin: 0 0 0 auto;
-  text-align: right;
+  margin: 0;
   font-family: var(--heading-font);
   font-size: clamp(1.48rem, 2.7vw, 1.88rem);
   font-weight: 900;
@@ -523,6 +566,40 @@ h2 {
   background: var(--badge-bg);
   color: var(--badge-fg);
   border: 1px solid var(--badge-bd);
+}
+
+/* 五大門類專屬低彩度色彩 */
+.category-badge[data-category="社會公共"],
+.category-badge[data-category="社會安全"] {
+  background: var(--cat-social-bg);
+  color: var(--cat-social-fg);
+  border-color: var(--cat-social-bd);
+}
+
+.category-badge[data-category="民生經濟"] {
+  background: var(--cat-econ-bg);
+  color: var(--cat-econ-fg);
+  border-color: var(--cat-econ-bd);
+}
+
+.category-badge[data-category="台灣政治"],
+.category-badge[data-category="政治局勢"] {
+  background: var(--cat-pol-bg);
+  color: var(--cat-pol-fg);
+  border-color: var(--cat-pol-bd);
+}
+
+.category-badge[data-category="科技產業"] {
+  background: var(--cat-tech-bg);
+  color: var(--cat-tech-fg);
+  border-color: var(--cat-tech-bd);
+}
+
+.category-badge[data-category="國際局勢"],
+.category-badge[data-category="國際新聞"] {
+  background: var(--cat-intl-bg);
+  color: var(--cat-intl-fg);
+  border-color: var(--cat-intl-bd);
 }
 
 .tracking-badge::before {
