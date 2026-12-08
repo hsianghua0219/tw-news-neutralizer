@@ -21,6 +21,16 @@ on:
         required: false
         default: "16"
         type: string
+      batch_size:
+        description: "每批候選新聞篇數（預設 6）"
+        required: false
+        default: "6"
+        type: string
+      max_integrate:
+        description: "最多處理幾個批次（0 代表全數分批）"
+        required: false
+        default: "0"
+        type: string
       force_offline:
         description: "第二階段是否強制走離線 RSS 模式"
         required: false
@@ -28,7 +38,7 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   run-pipeline:
@@ -62,6 +72,8 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode || 'full' }}"
           HOURS="${{ github.event.inputs.hours || '16' }}"
+          BATCH_SIZE="${{ github.event.inputs.batch_size || '6' }}"
+          MAX_INTEGRATE="${{ github.event.inputs.max_integrate || '0' }}"
           OFFLINE_FLAG=""
           if [ "${{ github.event.inputs.force_offline }}" = "true" ]; then
             OFFLINE_FLAG="--force-offline"
@@ -69,10 +81,10 @@ jobs:
 
           case "$MODE" in
             full)
-              python scripts/run_pipeline.py --full --hours "$HOURS" $OFFLINE_FLAG
+              python scripts/run_pipeline.py --full --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" $OFFLINE_FLAG
               ;;
             digest)
-              python scripts/run_pipeline.py --digest --hours "$HOURS"
+              python scripts/run_pipeline.py --digest --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
               ;;
             neutralize)
               python scripts/run_pipeline.py --neutralize $OFFLINE_FLAG
@@ -92,3 +104,22 @@ jobs:
             output/digest_preview.json
             output/neutralized_articles.json
           if-no-files-found: ignore
+
+      - name: Commit and push pipeline outputs
+        env:
+          TZ: Asia/Taipei
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -f output/dry_run_preview.json output/digest_preview.json output/neutralized_articles.json 2>/dev/null || true
+
+          if git diff --cached --quiet; then
+            echo "沒有新的產物變更，略過 commit 與 push。"
+            exit 0
+          fi
+
+          STAMP="$(date '+%Y-%m-%d %H:%M')"
+          git commit -m "chore(pipeline): update outputs (${STAMP})"
+          git pull --rebase --autostash origin HEAD
+          git push
