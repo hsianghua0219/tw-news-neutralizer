@@ -182,35 +182,101 @@
     return `<div class="side-box"><span class="side-label">${escapeHtml(label)}</span>${body}</div>`;
   }
 
+  function extractSourceUrl(entry) {
+    if (!entry) return "";
+    if (typeof entry === "string") return entry.trim();
+    if (typeof entry === "object") {
+      return String(
+        entry.url ||
+          entry.link ||
+          entry.href ||
+          entry.source_url ||
+          entry.uri ||
+          ""
+      ).trim();
+    }
+    return "";
+  }
+
   function renderSourcesFromDetail(detailItem) {
     if (!detailItem) {
       return `<p class="muted">展開後將讀取該篇標題對應的 JSON 來源與時間軸。</p>`;
     }
-    const list = [];
-    const primarySrc = detailItem.primary || detailItem.primary_source;
-    const primaryUrl = primarySrc && (primarySrc.url || primarySrc.link);
-    if (primarySrc && primaryUrl) {
-      list.push({ tag: "主來源", ...primarySrc, url: primaryUrl });
-    }
-    (detailItem.supplemental_refs || []).forEach((r) => {
-      const u = r && (r.url || r.link);
-      if (u) list.push({ tag: "同事件補充", ...r, url: u });
-    });
-    (detailItem.related_coverage || []).forEach((r) => {
-      const u = r && (r.url || r.link);
-      if (u) list.push({ tag: "相關報導", ...r, url: u });
-    });
 
-    if (list.length === 0) {
+    const art =
+      detailItem && typeof detailItem.article === "object" && detailItem.article !== null
+        ? detailItem.article
+        : {};
+
+    const candidates = [];
+    const pushItem = (tag, raw) => {
+      if (!raw) return;
+      if (typeof raw === "string") {
+        const u = raw.trim();
+        if (u) candidates.push({ tag, url: u, title: u, source: "來源" });
+        return;
+      }
+      if (typeof raw === "object") {
+        const u = extractSourceUrl(raw);
+        if (u) {
+          candidates.push({
+            tag,
+            ...raw,
+            url: u,
+            title: raw.title || raw.headline || raw.name || u,
+            source: raw.source || raw.publisher || raw.media || "來源",
+          });
+        }
+      }
+    };
+
+    pushItem(
+      "主來源",
+      detailItem.primary || detailItem.primary_source || art.primary || art.primary_source
+    );
+
+    const arrayFields = [
+      ["同事件補充", detailItem.supplemental_refs],
+      ["同事件補充", art.supplemental_refs],
+      ["相關報導", detailItem.related_coverage],
+      ["相關報導", art.related_coverage],
+      ["參考來源", detailItem.sources],
+      ["參考來源", art.sources],
+      ["引用來源", detailItem.citations],
+      ["引用來源", art.citations],
+      ["參考資料", detailItem.references],
+      ["參考資料", art.references],
+      ["相關連結", detailItem.links],
+      ["相關連結", art.links],
+      ["來源網址", detailItem.urls],
+      ["來源網址", art.urls],
+    ];
+
+    for (const [tag, arr] of arrayFields) {
+      if (Array.isArray(arr)) {
+        arr.forEach((item) => pushItem(tag, item));
+      }
+    }
+
+    const seenUrls = new Set();
+    const dedupedList = [];
+    for (const s of candidates) {
+      const key = s.url.replace(/\/+$/, "").toLowerCase();
+      if (!key || seenUrls.has(key)) continue;
+      seenUrls.add(key);
+      dedupedList.push(s);
+    }
+
+    if (dedupedList.length === 0) {
       return `<p class="muted">此篇 JSON 尚未附帶外部來源連結。</p>`;
     }
 
-    const rows = list
+    const rows = dedupedList
       .map(
         (s) =>
-          `<li><strong>[${escapeHtml(s.tag)}]</strong> ${escapeHtml(s.source || "來源")}・` +
-          `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || s.url)}</a> ` +
-          `<span>(${escapeHtml(formatTime(s.published_at))})</span></li>`
+          `<li><strong>[${escapeHtml(s.tag)}]</strong> ${escapeHtml(s.source)}・` +
+          `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a> ` +
+          `${s.published_at ? `<span>(${escapeHtml(formatTime(s.published_at))})</span>` : ""}</li>`
       )
       .join("");
 
