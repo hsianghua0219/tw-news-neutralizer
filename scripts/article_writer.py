@@ -327,13 +327,6 @@ def persist_stage2_outputs(
     return {
         "slot": slot_name,
         "date": yymmdd,
-        "saved_article_count": len(saved_article_files),
-        "saved_article_files": saved_article_files,
-        "edition_file": edition_rel,
-        "system_status_file": status_rel,
-    }
-
-
 def persist_pipeline_log(
     run_dt: datetime,
     slot: str,
@@ -343,14 +336,18 @@ def persist_pipeline_log(
     stage2_report: dict[str, Any] | None,
     log_dir: str = "output",
 ) -> str:
-    """按 YY/MM/DD 寫入運行診斷日誌（查重/省略/報錯/Token），不存完整文章複本。"""
+    """按 YY/MM/DD 寫入運行診斷日誌（抓取統計/查重/省略/報錯/Token），不存完整文章複本。"""
     yymmdd = run_dt.strftime("%y/%m/%d")
     slot_name = sanitize_slot_name(slot)
     col = collected or {}
+    fetch_rep = col.get("fetch_report") if isinstance(col.get("fetch_report"), dict) else {}
     s1 = stage1_report or {}
     s2 = stage2_report or {}
 
     errors: list[dict[str, Any]] = []
+    for err_str in fetch_rep.get("errors") or []:
+        errors.append({"stage": "fetch_rss", "error": str(err_str)})
+
     article_trace: list[dict[str, Any]] = []
     for rec in s2.get("articles") or []:
         if not isinstance(rec, dict):
@@ -367,7 +364,7 @@ def persist_pipeline_log(
             "error": err_msg or None,
         })
         if status == "error" or err_msg:
-            errors.append({"fp": fp, "mode": rec.get("mode"), "error": err_msg})
+            errors.append({"stage": "stage2", "fp": fp, "mode": rec.get("mode"), "error": err_msg})
 
     s1_usage = s1.get("total_usage") or s1.get("usage") or {}
     s2_usage = s2.get("total_usage") or {}
@@ -384,6 +381,7 @@ def persist_pipeline_log(
             "deduped_skipped": int(col.get("deduped_count") or 0),
             "filtered_out_skipped": int(col.get("filtered_out") or 0),
             "candidate_count": len(col.get("candidates") or []),
+            "source_stats": fetch_rep.get("source_stats") or [],
             "skipped_items": [
                 {
                     "title": x.get("title"),
@@ -419,3 +417,4 @@ def persist_pipeline_log(
 
     log_file = resolve_path(log_dir) / yymmdd / f"{slot_name}_log.json"
     return _write_json_file(log_file, log_payload)
+
