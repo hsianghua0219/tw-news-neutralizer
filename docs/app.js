@@ -8,19 +8,27 @@
     night: "夜刊",
   };
   const CATEGORY_ALIASES = {
-    社會: "社會公共",
-    社會公共: "社會公共",
-    民生: "民生經濟",
     民生經濟: "民生經濟",
+    民生: "民生經濟",
     經濟: "民生經濟",
-    政治: "臺灣政治",
-    台灣政治: "臺灣政治",
-    科技: "科技產業",
+    社會公共: "社會公共",
+    社會安全: "社會公共",
+    社會: "社會公共",
+    台灣政治: "台灣政治",
+    臺灣政治: "台灣政治",
+    政治局勢: "台灣政治",
+    政治: "台灣政治",
     科技產業: "科技產業",
-    國際: "國際動態",
-    國際動態: "國際動態",
+    科技: "科技產業",
+    國際局勢: "國際局勢",
+    國際新聞: "國際局勢",
+    國際: "國際局勢",
   };
   const PREF_STORAGE_KEY = "toner_reader_prefs_v1";
+
+  function replaceTaiwanWithTai(text) {
+    return String(text ?? "").replace(/台灣/g, "臺灣");
+  }
 
   function loadStoredPrefs() {
     try {
@@ -79,7 +87,7 @@
   let initialized = false;
 
   function escapeHtml(val) {
-    return String(val ?? "")
+    return replaceTaiwanWithTai(String(val ?? ""))
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -96,7 +104,7 @@
 
   function getCategory(item) {
     const raw = String(item?.category || "").trim();
-    if (!raw) return "綜合新聞";
+    if (!raw) return "綜合";
     return CATEGORY_ALIASES[raw] || raw;
   }
 
@@ -111,7 +119,7 @@
   }
 
   function buildShortLead(text) {
-    const clean = String(text || "").trim();
+    const clean = replaceTaiwanWithTai(String(text || "").trim());
     if (!clean) return "";
     const firstSentence = clean.split(/[。！？!?]/)[0]?.trim();
     if (!firstSentence) return clean.slice(0, 90);
@@ -121,7 +129,7 @@
   function formatTime(isoStr) {
     if (!isoStr) return "";
     const d = new Date(isoStr);
-    if (Number.isNaN(d.getTime())) return String(isoStr);
+    if (Number.isNaN(d.getTime())) return replaceTaiwanWithTai(String(isoStr));
     return d.toLocaleString("zh-TW", {
       timeZone: "Asia/Taipei",
       month: "2-digit",
@@ -346,22 +354,31 @@
     `;
   }
 
-  function getFilteredArticles() {
+  function getPageScopedArticles() {
     return (state.articles || []).filter((item) => {
       if (!item) return false;
       const cat = getCategory(item);
-      if (state.hidePolitics && cat === "台灣政治") return false;
       if (state.category !== "ALL" && cat !== state.category) return false;
+      return true;
+    });
+  }
+
+  function getFilteredArticles() {
+    return getPageScopedArticles().filter((item) => {
+      const cat = getCategory(item);
+      if (state.hidePolitics && cat === "台灣政治") return false;
       return true;
     });
   }
 
   function renderStories() {
     if (!els.storyList) return;
+    const pageScoped = getPageScopedArticles();
+    const politicsCount = pageScoped.filter((item) => getCategory(item) === "台灣政治").length;
     const list = getFilteredArticles();
 
     if (els.feedStatus) {
-      els.feedStatus.textContent = `${list.length} 則`;
+      els.feedStatus.textContent = `政治 ${politicsCount} 篇`;
     }
     if (els.editionDate) {
       const slotText = state.view === "editions" ? ` · ${SLOT_LABELS[state.slot] || state.slot}` : " · 即時新聞";
