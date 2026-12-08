@@ -11,11 +11,10 @@ from google.genai import types
 from gemini_core import (
     DEFAULT_SCOUT_MODEL,
     DEFAULT_SCOUT_PROMPT_FILE,
-    FALLBACK_SCOUT_INSTRUCTION,
     TAIPEI_TZ,
     call_with_503_retry,
     extract_usage,
-    load_text_or_fallback,
+    load_prompt_text,
     now_taipei,
     resolve_api_key,
     trim_text,
@@ -287,7 +286,7 @@ def run_stage1_scout(
 ) -> dict[str, Any]:
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     candidates = collected["candidates"]
-    system_instruction, prompt_source = load_text_or_fallback(prompt_file, FALLBACK_SCOUT_INSTRUCTION)
+    system_instruction, prompt_source = load_prompt_text(prompt_file)
     batches = _build_batches(candidates, batch_size=batch_size, max_integrate=max_integrate)
     print(f"[Scout FP] 模型：{model} | 提示詞：{prompt_source} | 候選：{len(candidates)} | 批次：{len(batches)}")
 
