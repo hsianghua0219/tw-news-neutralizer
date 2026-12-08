@@ -272,6 +272,7 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
         "source": item["source"],
         "url": item["url"],
         "published_at": item.get("published_at", ""),
+        "summary": item.get("summary", ""),
         "status": status,
     }
 
