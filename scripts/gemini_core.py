@@ -153,13 +153,22 @@ def _collect_urls_and_fps_from_record(
         primary,
         *(record.get("supplemental_refs") or []),
         *(record.get("related_coverage") or []),
+        *(record.get("sources") or []),
+        *(record.get("valid_sources") or []),
     ]
     for ref in refs:
         if isinstance(ref, dict):
-            raw_u = str(ref.get("url") or ref.get("link") or "").strip()
+            raw_u = str(ref.get("url") or ref.get("link") or ref.get("href") or "").strip()
             norm = normalize_url(raw_u)
             if norm:
                 published_urls.add(norm)
+
+
+def _safe_mtime(path: Path) -> float:
+    try:
+        return path.stat().st_mtime
+    except Exception:
+        return 0.0
 
 
 def load_published_history(
@@ -172,7 +181,11 @@ def load_published_history(
 
     root = resolve_path(articles_dir)
     if root.exists():
-        json_files = sorted(root.rglob("*.json"), reverse=True)[:recent_files_limit]
+        json_files = sorted(
+            root.rglob("*.json"),
+            key=lambda p: (_safe_mtime(p), p.as_posix()),
+            reverse=True,
+        )[:recent_files_limit]
         for jf in json_files:
             try:
                 data = json.loads(jf.read_text(encoding="utf-8"))
