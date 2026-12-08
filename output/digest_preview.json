@@ -2,287 +2,407 @@
   "phase": "stage1_scout_keyword_fp_bound",
   "model": "gemini-3.5-flash-lite",
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/prompts/scout.md",
-  "hours": 6,
+  "hours": 9,
   "threshold": 0.24,
-  "raw_count": 101,
-  "already_published_count": 2,
-  "inherited_fp_count": 9,
-  "filtered_out": 1,
-  "deduped_count": 60,
-  "attached_related_coverage_count": 12,
-  "candidate_count": 37,
+  "raw_count": 64,
+  "already_published_count": 0,
+  "inherited_fp_count": 16,
+  "filtered_out": 2,
+  "deduped_count": 28,
+  "attached_related_coverage_count": 14,
+  "candidate_count": 33,
   "processed_batch_count": 2,
   "planned_batch_count": 2,
   "ok_batch_count": 2,
   "failed_batch_count": 0,
-  "fp_count": 8,
+  "fp_count": 14,
   "fps": [
-    "1208_環境部_冬季異常高溫暖化",
-    "1208_台股_外資賣超台積電",
-    "1208_衛福部_心理諮商補助下修國中生",
-    "1208_空軍_MQ9B無人機接裝",
-    "1208_漁業署_外籍船員最低工資",
-    "1208_英國_16歲以下禁社群",
-    "1208_北北基_計程車運價調漲",
-    "1208_陸軍_花東防衛正義操演"
+    "1208_立法院_總預算翁曉玲卓榮泰",
+    "1208_國民黨_竹北事件藍白合內幕",
+    "1208_花蓮地院_縣長選舉驗票疏失",
+    "1208_日本_小泉進次郎妻子車禍",
+    "1208_聯合國_13國關切中國跨國鎮壓",
+    "1208_印度_泰倫加納邦立百病毒",
+    "1208_日本_企業破產件數創新高",
+    "1208_勞動基金_新制勞退委外投資",
+    "1208_衛福部_獨老老老家庭緊急救援",
+    "1208_花蓮縣消防局_搜救犬Wilson死因",
+    "1208_澳洲_華裔會計師中共間諜案",
+    "1208_農業部_冬季蛋價調漲換羽期",
+    "1208_外交部_南非海關申報錯列中國台灣",
+    "1208_外交部_台積電美國廠區帶動鳳凰城台僑"
   ],
   "known_fps": [
-    "1208_立法院_砍陸委會預算",
-    "1208_柯瑞_復出首戰轟47分",
-    "1208_何欣純_台中市長當選證書小內閣",
-    "1208_機場捷運_行動支付ApplePay升級",
     "1208_台灣高鐵_高鐵2到點月台門語言設施",
-    "1208_張震嶽_色情簡訊遭抹黑",
-    "1208_金管會_網銀簡訊OTP退場生物辨識",
-    "1208_環境部_水庫水質自來水合格率",
-    "1208_NASA_羅曼太空望遠鏡首批影像",
-    "1208_環境部_冬季異常高溫暖化",
-    "1208_台股_外資賣超台積電",
-    "1208_衛福部_心理諮商補助下修國中生",
-    "1208_空軍_MQ9B無人機接裝",
-    "1208_漁業署_外籍船員最低工資",
-    "1208_英國_16歲以下禁社群",
     "1208_北北基_計程車運價調漲",
-    "1208_陸軍_花東防衛正義操演"
+    "1208_何欣純_台中市長當選證書小內閣",
+    "1208_陸軍_花東防衛正義操演",
+    "1208_柯瑞_復出首戰轟47分",
+    "1208_英國_16歲以下禁社群",
+    "1208_漁業署_外籍船員最低工資",
+    "1208_台股_外資賣超台積電",
+    "1208_機場捷運_行動支付ApplePay升級",
+    "1208_環境部_冬季異常高溫暖化",
+    "1208_環境部_水庫水質自來水合格率",
+    "1208_立法院_砍陸委會預算",
+    "1208_張震嶽_色情簡訊遭抹黑",
+    "1208_NASA_羅曼太空望遠鏡首批影像",
+    "1208_空軍_MQ9B無人機接裝",
+    "1208_金管會_網銀簡訊OTP退場生物辨識",
+    "1208_立法院_總預算翁曉玲卓榮泰",
+    "1208_國民黨_竹北事件藍白合內幕",
+    "1208_花蓮地院_縣長選舉驗票疏失",
+    "1208_日本_小泉進次郎妻子車禍",
+    "1208_聯合國_13國關切中國跨國鎮壓",
+    "1208_印度_泰倫加納邦立百病毒",
+    "1208_日本_企業破產件數創新高",
+    "1208_勞動基金_新制勞退委外投資",
+    "1208_衛福部_獨老老老家庭緊急救援",
+    "1208_花蓮縣消防局_搜救犬Wilson死因",
+    "1208_澳洲_華裔會計師中共間諜案",
+    "1208_農業部_冬季蛋價調漲換羽期",
+    "1208_外交部_南非海關申報錯列中國台灣",
+    "1208_外交部_台積電美國廠區帶動鳳凰城台僑"
   ],
   "needs_online_search_count": 0,
   "events": [
     {
-      "fp": "1208_環境部_冬季異常高溫暖化",
+      "fp": "1208_立法院_總預算翁曉玲卓榮泰",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N1",
-        "id": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNV1FqeVpXbGpIaEhxR1o1S3hkOGk5MlZiYmFvc0dxNU5SSzJfRjNhRjFwQUhuM21rUmg5ZndHcjkxNTl2RExlUFBnd2dwWmNkTkNaclFhd2JXX2VpLWNNdHJIbmdzTUdUVXdpUkJNMDdBQ1hidlFYVTVlNmJaaVVObVJvdkl3MjhCRUFKdFlOS185VmJpdjlKa2lmUWdCaEpIWXhDcXNyQzRKUERkTlV4WUF1NTZVSmdBN2ZkU1ZXN3pjSm9ydnYzM0tMdGVEMmgyT0ZxRFdwLVJGdUlfVGJscGNuYXN6SWhzQ0dld1hJdTE4em1mUUlrcXg1ejFWWTZYYnlVR29HOVM0T0pxWGl0STVHS1BoT2pLeUZYQkMzcVhJdnlVS2U3M1UzaFJxRHgyVTRVaHV0a2NwdkI4QnNLM25BMlh0U2hOb1E3SDNmQkFMUThnUlFMX2FmVm9ERThfNjAxMWg4OHgxSk04VkE?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1MTWRORHdqS05qaG4xNmU5eGJodl9jYW5sTktxZk9Ga2JpanNIUmxyZVFlWWI1YzlZYm9WRmlfb19hSVVEbmRZRXBhSXkyZGst0gFWQVVfeXFMT2w0NlVsVUV6WGNHZ1UyMXBJaUwxanlPOU9iTWJ3R1EzbUNCMmNOMTJNbUZFdTFWY0FpUE9hSVhPWlJTSGdxVV9OUnhUbXFrbktVOTY5d2c?oc=5",
         "source": "Google新聞台灣焦點",
-        "title": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁",
-        "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNV1FqeVpXbGpIaEhxR1o1S3hkOGk5MlZiYmFvc0dxNU5SSzJfRjNhRjFwQUhuM21rUmg5ZndHcjkxNTl2RExlUFBnd2dwWmNkTkNaclFhd2JXX2VpLWNNdHJIbmdzTUdUVXdpUkJNMDdBQ1hidlFYVTVlNmJaaVVObVJvdkl3MjhCRUFKdFlOS185VmJpdjlKa2lmUWdCaEpIWXhDcXNyQzRKUERkTlV4WUF1NTZVSmdBN2ZkU1ZXN3pjSm9ydnYzM0tMdGVEMmgyT0ZxRFdwLVJGdUlfVGJscGNuYXN6SWhzQ0dld1hJdTE4em1mUUlrcXg1ejFWWTZYYnlVR29HOVM0T0pxWGl0STVHS1BoT2pLeUZYQkMzcVhJdnlVS2U3M1UzaFJxRHgyVTRVaHV0a2NwdkI4QnNLM25BMlh0U2hOb1E3SDNmQkFMUThnUlFMX2FmVm9ERThfNjAxMWg4OHgxSk04VkE?oc=5",
-        "published_at": "2026-12-08T14:27:44+08:00",
-        "summary": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁 Yahoo新聞 「大雪」卻無寒意...嘉義12月仍飆高溫32.2度 專家：與暖化、聖嬰有關 倡議家 12月怎麼還這麼熱？彭啓明全說了：蚊子，也覺得不對勁 三立新聞 冬天越來越熱，台灣還有寒流嗎？2026超強聖嬰現象影響、暖冬與氣候變化解析 Harper's BAZAAR 霸王寒流「剩4度」現在穿短袖 專家：該冷還是會冷 東森新聞",
-        "rss_text": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁 Yahoo新聞\n「大雪」卻無寒意...嘉義12月仍飆高溫32.2度 專家：與暖化、聖嬰有關 倡議家\n12月怎麼還這麼熱？彭啓明全說了：蚊子，也覺得不對勁 三立新聞\n冬天越來越熱，台灣還有寒流嗎？2026超強聖嬰現象影響、暖冬與氣候變化解析 Harper's BAZAAR\n霸王寒流「剩4度」現在穿短袖 專家：該冷還是會冷 東森新聞"
+        "title": "翁曉玲告發卓榮泰涉瀆職 總統府：國人更想看到普發1萬元簡訊通知",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1MTWRORHdqS05qaG4xNmU5eGJodl9jYW5sTktxZk9Ga2JpanNIUmxyZVFlWWI1YzlZYm9WRmlfb19hSVVEbmRZRXBhSXkyZGst0gFWQVVfeXFMT2w0NlVsVUV6WGNHZ1UyMXBJaUwxanlPOU9iTWJ3R1EzbUNCMmNOMTJNbUZFdTFWY0FpUE9hSVhPWlJTSGdxVV9OUnhUbXFrbktVOTY5d2c?oc=5",
+        "published_at": "2026-12-08T21:58:43+08:00",
+        "summary": "翁曉玲告發卓榮泰涉瀆職 總統府：國人更想看到普發1萬元簡訊通知 UDN 總預算若過關 政院拋「普發1萬現金＋4福利」 Yahoo 卓榮泰：若副署違法違憲法案國家財政空洞化| 政治 中央社 CNA 20261208 公視午間新聞 完整版（無網路版權內容除外）｜11度不副署遭翁曉玲告發瀆職 卓榮泰：違憲法案不能將錯就錯 公視新聞 挨翁曉玲提告卓榮泰：成為被告心裡是很痛苦的| 政治 Newtalk新聞",
+        "rss_text": "翁曉玲告發卓榮泰涉瀆職 總統府：國人更想看到普發1萬元簡訊通知 UDN\n總預算若過關 政院拋「普發1萬現金＋4福利」 Yahoo\n卓榮泰：若副署違法違憲法案國家財政空洞化| 政治 中央社 CNA\n20261208 公視午間新聞 完整版（無網路版權內容除外）｜11度不副署遭翁曉玲告發瀆職 卓榮泰：違憲法案不能將錯就錯 公視新聞\n挨翁曉玲提告卓榮泰：成為被告心裡是很痛苦的| 政治 Newtalk新聞"
       },
-      "supplemental_refs": [
+      "supplemental_refs": [],
+      "related_coverage": [
         {
-          "batch_code": "N10",
-          "id": "https://www.cna.com.tw/news/aopl/202612080176.aspx",
           "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "越南北部冬季異常暖熱 刷新65年來12月最高溫",
-          "url": "https://www.cna.com.tw/news/aopl/202612080176.aspx",
-          "published_at": "2026-12-08T15:41:24+08:00",
-          "summary": "（中央社記者曾婷瑄河內8日專電）受超級聖嬰與西部低氣壓影響，越南北部冬季中期遭遇反常熱浪。河內最高溫達攝氏34.3度，較往年12月均溫22度高出逾10度；全國逾70個測站創同日新高，其中12站更打破65年來12月最高溫紀錄。",
-          "rss_text": "（中央社記者曾婷瑄河內8日專電）受超級聖嬰與西部低氣壓影響，越南北部冬季中期遭遇反常熱浪。河內最高溫達攝氏34.3度，較往年12月均溫22度高出逾10度；全國逾70個測站創同日新高，其中12站更打破65年來12月最高溫紀錄。"
+          "title": "翁曉玲告發卓榮泰瀆職 府：民眾更想收1萬元入帳簡訊",
+          "url": "https://www.cna.com.tw/news/aipl/202612080337.aspx",
+          "published_at": "2026-12-08T22:56:19+08:00",
+          "summary": "（中央社記者王揚宇台北8日電）行政院第11度執行不副署權力，國民黨立委翁曉玲告發行政院長卓榮泰瀆職。總統府發言人郭雅慧今天受訪說，比起看到告發狀送到地檢署，相信民眾更想收到的，應該是銀行傳來「1萬元已入帳」簡訊。"
+        },
+        {
+          "source": "公視新聞網",
+          "title": "教育部擬增教師心理諮商費 教團籲從根本解決校園壓力",
+          "url": "https://news.pts.org.tw/article/839179",
+          "published_at": "2026-12-08T20:33:54+08:00",
+          "summary": "第一線教師輕生憾事頻傳，行政院長卓榮泰今（8）日在立院備詢時表示，要求教育部立即送出已完成的調查報告，調查中的個案須在2週內完成，逐案釐清原因。教育部長鄭英耀受訪指出，目前提升教師心理諮商輔導經費，去（2025）年600萬元增加到今（2026）年6000萬以上，明（2027）年預計調升到1億元；涉及不必要紛爭的教師，也提供每案3萬元的法律諮詢協助。不過教團指出，單靠增加諮商預算治標不治本，若校園環境的壓力源未滅，再多諮商也難以真正接住老師。"
         }
-      ],
+      ]
+    },
+    {
+      "fp": "1208_國民黨_竹北事件藍白合內幕",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N3",
+        "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBsQ01PUTBlUUh0NEhSUHRaRUdGeURiY1JwSTE4RzFWS3hBbDJneGh0QkUzdGMwUEdmd01ad1dlTnNGNXpUeW9WX0FuTTdOdXRaOTRvZzBWWHZvRDR4SWVlU1RnMXNBRVE2d0HSAW9BVV95cUxQQUZ4ajdCRUx6ekZPRm0wMUw1bV9fTm02ZkZJaVZlM1FPRkRuUEdUYWVIdlZfMVlTd3BkdDhlam54OWVfY1NyU1l1blBYaEZSY2NSN0tBMDl6dWFPSHJDMktQdXI4NU53RndVQzBNY0E?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "趙少康揭新竹藍白合破局內幕！黨中央要求徐欣瑩3人全封口",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBsQ01PUTBlUUh0NEhSUHRaRUdGeURiY1JwSTE4RzFWS3hBbDJneGh0QkUzdGMwUEdmd01ad1dlTnNGNXpUeW9WX0FuTTdOdXRaOTRvZzBWWHZvRDR4SWVlU1RnMXNBRVE2d0HSAW9BVV95cUxQQUZ4ajdCRUx6ekZPRm0wMUw1bV9fTm02ZkZJaVZlM1FPRkRuUEdUYWVIdlZfMVlTd3BkdDhlam54OWVfY1NyU1l1blBYaEZSY2NSN0tBMDl6dWFPSHJDMktQdXI4NU53RndVQzBNY0E?oc=5",
+        "published_at": "2026-12-09T00:49:04+08:00",
+        "summary": "趙少康揭新竹藍白合破局內幕！黨中央要求徐欣瑩3人全封口 自由時報 趙少康曝徐欣瑩親筆信 揭藍白破局「黨下封口令」 Yahoo新聞 「竹北事件」掀選後藍營檢討聲浪 黃士修點名要鄭麗文交出「這戰犯」 Newtalk新聞 晚安快評》國民黨虛偽的太陽們（方述斌） 中時新聞網 徐欣瑩一封信揭竹縣藍白合破局內幕！黨中央下令「3人不准回應」 她憂2028年恐再上演| 張庭維 | 新聞 風傳媒",
+        "rss_text": "趙少康揭新竹藍白合破局內幕！黨中央要求徐欣瑩3人全封口 自由時報\n趙少康曝徐欣瑩親筆信 揭藍白破局「黨下封口令」 Yahoo新聞\n「竹北事件」掀選後藍營檢討聲浪 黃士修點名要鄭麗文交出「這戰犯」 Newtalk新聞\n晚安快評》國民黨虛偽的太陽們（方述斌） 中時新聞網\n徐欣瑩一封信揭竹縣藍白合破局內幕！黨中央下令「3人不准回應」 她憂2028年恐再上演| 張庭維 | 新聞 風傳媒"
+      },
+      "supplemental_refs": [],
       "related_coverage": [
         {
           "source": "Google新聞台灣焦點",
-          "title": "伸手欲握手卻挨一巴掌 法富豪法院前遭掌摑",
-          "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPRUxfVXFrQVQyZUtTenhySzhQVE9Qd3J3SWs3M1k2N1VUYzJVaWctRWpVS3dzUjd0eUpuNjZGN3dKUWM2ak94anRzcUYweEpSanZTakJwN2FaZG4wOXk5a29vUkc5MEh6MUxSQnc4TUJKNE9GZS1rN2cyVUdYNmtSeDdCcVp4V2t6WGFuQXQ3R1l6RmpjVmxYdVVEMU1aSXNqNGRzYkRWN3l2amdRcXBfdFdscFJkeHBFV3B1V2pTQ1ZhLU5DbGRLUXM5cHh2MUg2RGlHLTRrZjE1enoyRVlqM0hOSjZZVnRVSE5pSHBqQm9tTGctT1FmVnpYNHZUVUx2ZjNSX21oTWU1cDZWX1h1WmRPcU44TkJTSmxsQjd5N2o4TldDd1JZeGZ5RUExUQ?oc=5",
-          "published_at": "2026-12-08T16:08:00+08:00",
-          "summary": "伸手欲握手卻挨一巴掌 法富豪法院前遭掌摑 Yahoo新聞 法媒體物流大亨波洛雷出庭西非國家貪腐案庭前遭男子當眾掌摑| 國際 三立新聞 涉行賄多哥總統換港口合約 法國億萬富豪Bolloré受審 | 民視新聞網 LINE TODAY 法國富豪涉嫌行賄出庭 男子當眾搧巴掌大罵「竊賊」 自由時報 以為要握手竟遭甩巴掌 法國億萬富豪受審前遇襲被罵「小偷」 TVBS新聞"
+          "title": "史上頭一遭！沈伯洋開直播揪14萬人「讀這本書」瞬間賣到缺貨",
+          "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNMHllajRHb1VoRWdaOVBaY1ZnQXRfUkdWSWFWQ2F3RHNlc2s0dEJHUzM3YXZjU2Z0RHkwdmdnd0hMOVJLaEduRFJkWTAwNFk1SHR6UWRkVVFWRG4tZnhHbU45WGVXYURkS0VUWnNjOHNGRDZ6a0NrN3hPdUk1bjVCUmRUR2daQ0I5dnNwVUlZNXVEcUJMU1hob0U3Yi1rV05SMFFfYnRGVXNpYjJLZVRNSVBIZUUza3lidS1rbkhrclkyU3hja2U1RjR6NTJKV0w3QXZUUkV3WjBLSlo5cW5pNWEtamdfUjNLeXlUaW1vaklGRHdZUEJIbFFKTG1kNmFxOWJoQ3hPckRka0lrcl9QbFdidHkzeFRtYkpHSG5jYW13NllheUE5MnR1MGVTZW5YSlcwckp6N3ZyLXFhX3lmc2hSMHlGRHRfclJ0SC1fbVRySnlyNlRPek5NcEhUN2daNFVaQ01jQnRGSVV2MDhF?oc=5",
+          "published_at": "2026-12-08T23:27:00+08:00",
+          "summary": "史上頭一遭！沈伯洋開直播揪14萬人「讀這本書」瞬間賣到缺貨 Yahoo新聞 沈伯洋「只領立院一份薪水」！律師揭教書沒領錢 網讚：寫書也不收版稅 三立新聞 著作包辦暢銷榜前三！沈伯洋親曝「沒收版稅」 暖喊這句話 自由時報 小水滴狂買書抖內 結果她曝沈伯洋「沒收版稅」！本人證實 ETtoday新聞雲 沈伯洋沒出競選自傳！著作橫掃博客來書榜 連23年前老書都熱賣 | 太報 LINE TODAY"
         }
       ]
     },
     {
-      "fp": "1208_台股_外資賣超台積電",
+      "fp": "1208_花蓮地院_縣長選舉驗票疏失",
       "needs_online_search": false,
       "primary": {
-        "batch_code": "N2",
-        "id": "https://news.google.com/rss/articles/CBMi0gNBVV95cUxNTUFUeEN2SWFSU0p1T3UybEpCcDhqYjUwdXNpTHN3c0dqenJ4RHJmVUJGWV9fOF9ycVV4OVBiVzdyS05ZNnZiUzVQR0MzZnhEU2hGWjlsT1czMDJkVEljdEo3cjM5b3FFeHFfbG1XVldraWNmQjhveVNQaDlwVjNoUDQySTJSdEtSNXdzLXptSXd0Y0NCZTNWa0c0bEdxZDZDUmw4LXlEa2xjMS1iU0RwanpJclZKUWN2MmNpR19VeGFxOE1qM2JxbGYxSVNHb29lckUtcDdVMGNScV9OcXk3MEhEN2ktSDIzVnlEN3d2RlpYeFFSclZ5SWU1enhOMU5VS2dMczJIS1Y5ZnF0OHNDbUJRM19rWU92NGsydjFxb1JSajY5ZHZBUV9aczRvQU1OLXVySGlZSnd0RENJMEpJVldpT3RySjFZYVlmbkpsc3hSYkRJQVBTbXhUV1ZENnBxU094NldxQnNTRjZLX1RxWmlTMERTWUlmM0ltUkpxYm9lczE4M2ozYllJejBGWldHbUVNdUJTZGdxMFdRV2pSeEU3WHk3ZVJvYTh6Y25jQ2tCT1NkenM0ZkZNa2JPNzIxNGM1cExQcVg1WWtqV0xwWmtR?oc=5",
+        "batch_code": "N4",
+        "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iMnhDWGlkY1BKYWtmS1RwOUFLc2JqQmJGRklGZWttb3hoM1d2cmVsblRYN2hBbm1LY1lhNlI3R1JtczBjMkUzbdIBTEFVX3lxTE9UQVNScmxobFY4alVUTWpvaExqZ1FtZUI4amgxWnNiam5vYlppdGZzRGptN2QyVHI2ZzJtVDB6Z3lRVy1DUUEtVnQtRUw?oc=5",
         "source": "Google新聞台灣焦點",
-        "title": "台積電再遭外資提款243億元！敬鵬也被砍近2萬張 群創反獲敲進",
-        "url": "https://news.google.com/rss/articles/CBMi0gNBVV95cUxNTUFUeEN2SWFSU0p1T3UybEpCcDhqYjUwdXNpTHN3c0dqenJ4RHJmVUJGWV9fOF9ycVV4OVBiVzdyS05ZNnZiUzVQR0MzZnhEU2hGWjlsT1czMDJkVEljdEo3cjM5b3FFeHFfbG1XVldraWNmQjhveVNQaDlwVjNoUDQySTJSdEtSNXdzLXptSXd0Y0NCZTNWa0c0bEdxZDZDUmw4LXlEa2xjMS1iU0RwanpJclZKUWN2MmNpR19VeGFxOE1qM2JxbGYxSVNHb29lckUtcDdVMGNScV9OcXk3MEhEN2ktSDIzVnlEN3d2RlpYeFFSclZ5SWU1enhOMU5VS2dMczJIS1Y5ZnF0OHNDbUJRM19rWU92NGsydjFxb1JSajY5ZHZBUV9aczRvQU1OLXVySGlZSnd0RENJMEpJVldpT3RySjFZYVlmbkpsc3hSYkRJQVBTbXhUV1ZENnBxU094NldxQnNTRjZLX1RxWmlTMERTWUlmM0ltUkpxYm9lczE4M2ozYllJejBGWldHbUVNdUJTZGdxMFdRV2pSeEU3WHk3ZVJvYTh6Y25jQ2tCT1NkenM0ZkZNa2JPNzIxNGM1cExQcVg1WWtqV0xwWmtR?oc=5",
-        "published_at": "2026-12-08T16:37:11+08:00",
-        "summary": "【Follow法人】台積電再遭外資提款243億元！敬鵬也被砍近2萬張 群創反獲敲進 Yahoo股市 外資連3賣！ 一文看進出前10大、砍台積電1.1萬張 ETtoday財經雲 投資市場多空拉鋸 台股今開低震盪向上 公視新聞 暴跌2千點後急煞翻紅！名師揭年底特價股名單「華城、南亞科、台光電成作帳焦點」國巨、欣興跌深也能撿便宜 旺得富理財網 法人高檔大洗牌！護國神山與高價AI淪提款機，外資回補電子、金融土洋對作白熱化 聚財網",
-        "rss_text": "【Follow法人】台積電再遭外資提款243億元！敬鵬也被砍近2萬張 群創反獲敲進 Yahoo股市\n外資連3賣！ 一文看進出前10大、砍台積電1.1萬張 ETtoday財經雲\n投資市場多空拉鋸 台股今開低震盪向上 公視新聞\n暴跌2千點後急煞翻紅！名師揭年底特價股名單「華城、南亞科、台光電成作帳焦點」國巨、欣興跌深也能撿便宜 旺得富理財網\n法人高檔大洗牌！護國神山與高價AI淪提款機，外資回補電子、金融土洋對作白熱化 聚財網"
+        "title": "花蓮驗票第3天爆「用餘票袋」2張蓋給張峻選票 競總：充斥各種人為疏漏",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9iMnhDWGlkY1BKYWtmS1RwOUFLc2JqQmJGRklGZWttb3hoM1d2cmVsblRYN2hBbm1LY1lhNlI3R1JtczBjMkUzbdIBTEFVX3lxTE9UQVNScmxobFY4alVUTWpvaExqZ1FtZUI4amgxWnNiam5vYlppdGZzRGptN2QyVHI2ZzJtVDB6Z3lRVy1DUUEtVnQtRUw?oc=5",
+        "published_at": "2026-12-08T18:57:00+08:00",
+        "summary": "花蓮驗票第3天爆「用餘票袋」2張蓋給張峻選票 競總：充斥各種人為疏漏 三立新聞 花蓮、雲林縣長驗票接連爆出選務瑕疵暫緩當選，一次看懂驗票爭議與翻盤條件 TNL The News Lens 關鍵評論網 花蓮地院揭驗票5疏失 名冊與票數不符、封口不完整等 公視新聞 花蓮驗票又爆選務疏失！空白票袋竟藏有效票 張峻追回2票 UDN 1128花蓮五合一投票日 張峻一早偕妻子廖家妤前往投票 更生新聞網",
+        "rss_text": "花蓮驗票第3天爆「用餘票袋」2張蓋給張峻選票 競總：充斥各種人為疏漏 三立新聞\n花蓮、雲林縣長驗票接連爆出選務瑕疵暫緩當選，一次看懂驗票爭議與翻盤條件 TNL The News Lens 關鍵評論網\n花蓮地院揭驗票5疏失 名冊與票數不符、封口不完整等 公視新聞\n花蓮驗票又爆選務疏失！空白票袋竟藏有效票 張峻追回2票 UDN\n1128花蓮五合一投票日 張峻一早偕妻子廖家妤前往投票 更生新聞網"
       },
       "supplemental_refs": [],
       "related_coverage": [
         {
-          "source": "公視新聞網",
-          "title": "投資市場多空拉鋸 台股今開低震盪向上",
-          "url": "https://news.pts.org.tw/article/839091",
-          "published_at": "2026-12-08T14:19:17+08:00",
-          "summary": "美國晶片出口管制疑慮持續延燒，加上美股收黑，台股今（8）日早盤一度重挫超過600點，隨後由黑翻紅。學者認為，仍須觀察美國是否進一步收緊管制，影響台灣科技廠商的訂單及出貨。不過工研院預估，在AI需求帶動下，明（2027）年製造業產值仍可望成長13%，但科技業與傳產的景氣表現仍有明顯落差。"
+          "source": "Google新聞台灣焦點",
+          "title": "小水滴超狂！沈伯洋直播14萬人同時觀看 80分鐘「抖內突破200萬元」",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5nOUJ5MnRaUHA4em8xMm9qSTlST3ZSclFjdlZ0bWQ0NjBNZFl2SE83LVcxNEhxWjl6RF96c1dxSGdWUkVZTVVEa9IBTEFVX3lxTFBPZlBiNXpiaEdGTHJaS0UtYlZJNkdKTkJUb3duZXFwQ0E0blpYYzdLbkdjR3pXTV9qQ1kzNVEwT1dEdVU3OG1QNGNYSTY?oc=5",
+          "published_at": "2026-12-08T22:08:00+08:00",
+          "summary": "小水滴超狂！沈伯洋直播14萬人同時觀看 80分鐘「抖內突破200萬元」 三立新聞 「把地面上組織做起來」沈伯洋選後首開直播 還要找大家一起爬山健身 UDN 沈伯洋首播10分鐘就有13萬人同時看！Streams Charts即時榜一度居首80分鐘斗內突破200萬元 放言Fount Media 吃個東西一堆人搶看！ 沈伯洋扒米粉不小心嗆到也瘋傳...... | 自由電子報 LINE TODAY 沈伯洋直播玩什麼？14萬人在線圍觀 這款台灣遊戲大有來頭 自由娛樂"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "雲林縣長選舉驗票 藍指選務瑕疵、綠籲交法院認定",
+          "url": "https://www.cna.com.tw/news/asoc/202612080276.aspx",
+          "published_at": "2026-12-08T19:03:00+08:00",
+          "summary": "（中央社記者姜宜菁雲林縣8日電）雲林縣長選舉驗票第2天，台灣雲林地方法院今天派13組人力逐張檢驗，國民黨陣營指有溢領票等選務瑕疵，待法院釐清：民進黨方面說，這須待法院判定，不該由候選人陣營評斷。"
         }
       ]
     },
     {
-      "fp": "1208_衛福部_心理諮商補助下修國中生",
-      "needs_online_search": false,
-      "primary": {
-        "batch_code": "N14",
-        "id": "https://www.cna.com.tw/news/ahel/202612080240.aspx",
-        "source": "中央社總覽(國際/生活/社會/政治)",
-        "title": "心理諮商補助下修至12歲 衛福部116年擬編4.3億元",
-        "url": "https://www.cna.com.tw/news/ahel/202612080240.aspx",
-        "published_at": "2026-12-08T17:29:42+08:00",
-        "summary": "（中央社記者陳婕翎台北8日電）青少年輕生死亡人數僅次於交通事故，現行心理諮商補助方案僅提供15至45歲民眾，每人每年3次，衛福部明年擬投入新台幣4.3億元，補助擬下修至12歲國中階段，加強家庭支持醫療轉介。",
-        "rss_text": "（中央社記者陳婕翎台北8日電）青少年輕生死亡人數僅次於交通事故，現行心理諮商補助方案僅提供15至45歲民眾，每人每年3次，衛福部明年擬投入新台幣4.3億元，補助擬下修至12歲國中階段，加強家庭支持醫療轉介。"
-      },
-      "supplemental_refs": [],
-      "related_coverage": [
-        {
-          "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "民團籲純音聽力納長者公費健檢 國健署：強化服務銜接",
-          "url": "https://www.cna.com.tw/news/aipl/202612080121.aspx",
-          "published_at": "2026-12-08T13:27:26+08:00",
-          "summary": "（中央社記者曾以寧台北8日電）多個民間團體今天表示，世界衛生組織（WHO）指適當處理聽力損傷，有助降低失智症風險，因此呼籲政府將純音聽力檢查納入長者公費健檢。衛福部國健署表示，各司署已提供篩檢、醫療給付及輔具補助等多項服務，將朝強化各措施銜接努力。"
-        },
-        {
-          "source": "公視新聞網",
-          "title": "教師輕生事件頻傳 教長：明年諮商經費增至1億",
-          "url": "https://news.pts.org.tw/article/839086",
-          "published_at": "2026-12-08T14:17:29+08:00",
-          "summary": "近半年來，陸續傳出第一線教師輕生的事件，引發社會關注。教育部長鄭英耀今（8）日在立院強調，今（2026）年已提高教師心理諮商輔導經費，明年更將經費調升至1億元，提供每案3萬元法律諮詢；10月開始，投入2000名校安人員，進入900多所公私立國中，協助處理緊急狀況。"
-        }
-      ]
-    },
-    {
-      "fp": "1208_空軍_MQ9B無人機接裝",
-      "needs_online_search": false,
-      "primary": {
-        "batch_code": "N5",
-        "id": "https://www.cna.com.tw/news/aipl/202612080195.aspx",
-        "source": "中央社總覽(國際/生活/社會/政治)",
-        "title": "空軍舉辦MQ-9B接裝典禮 展現空軍現代化無人機戰力",
-        "url": "https://www.cna.com.tw/news/aipl/202612080195.aspx",
-        "published_at": "2026-12-08T16:21:05+08:00",
-        "summary": "（中央社記者游凱翔台北8日電）空軍今天表示，上午在花蓮基地舉辦MQ-9B型無人機接裝典禮，並邀請美國在台協會（AIT）等相關單位代表出席，共同見證首批2架MQ-9B型無人機接裝的重要里程碑，實踐空軍推動現代化無人機戰力的目標，未來將與現有偵照能量結合，可提升整體情監偵能力。",
-        "rss_text": "（中央社記者游凱翔台北8日電）空軍今天表示，上午在花蓮基地舉辦MQ-9B型無人機接裝典禮，並邀請美國在台協會（AIT）等相關單位代表出席，共同見證首批2架MQ-9B型無人機接裝的重要里程碑，實踐空軍推動現代化無人機戰力的目標，未來將與現有偵照能量結合，可提升整體情監偵能力。"
-      },
-      "supplemental_refs": [],
-      "related_coverage": [
-        {
-          "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "菲律賓矽盛世無進展及投資承諾 官員：尚未與美國談具體協議",
-          "url": "https://www.cna.com.tw/news/aopl/202612080136.aspx",
-          "published_at": "2026-12-08T14:12:58+08:00",
-          "summary": "（中央社記者林行健馬尼拉8日專電）菲律賓軍事基地改建發展局（BCDA）新任首長尼普慕塞諾今天表示，「矽盛世」計畫在菲律賓暫無進展，菲美雙方尚未討論具體合作協議，也未收到潛在投資人的投資意向書或投資承諾。"
-        },
-        {
-          "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "賴總統盼跨部會合作打造完善支持體系 健全兒少健康",
-          "url": "https://www.cna.com.tw/news/ahel/202612080221.aspx",
-          "published_at": "2026-12-08T17:12:02+08:00",
-          "summary": "（中央社記者王揚宇台北8日電）總統賴清德今天表示，投資兒童的健康是國家人口戰略最重要的基礎，而「優化兒童健康照護政策」以及「兒少心理健康」是重要議題，如何透過跨部會、跨領域的合作，打造更完善的支持體系，已經成為健全兒少健康的當務之急。"
-        },
-        {
-          "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "台北天文館中午突然停電 約20人受影響已退票離場",
-          "url": "https://www.cna.com.tw/news/ahel/202612080205.aspx",
-          "published_at": "2026-12-08T16:43:26+08:00",
-          "summary": "（中央社記者楊淑閔台北8日電）台北市立天文科學教育館今天表示，中午12時30分起突然停電，在展示區的20幾名旅客受影響而退票離場；經台電人員到場更換相關零件後復電；至傍晚5時改免費參觀。"
-        }
-      ]
-    },
-    {
-      "fp": "1208_漁業署_外籍船員最低工資",
+      "fp": "1208_日本_小泉進次郎妻子車禍",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N6",
-        "id": "https://www.cna.com.tw/news/aipl/202612080131.aspx",
-        "source": "中央社總覽(國際/生活/社會/政治)",
-        "title": "遠洋漁工要有合理薪資 3年內應達最低工資",
-        "url": "https://www.cna.com.tw/news/aipl/202612080131.aspx",
-        "published_at": "2026-12-08T13:52:47+08:00",
-        "summary": "（中央社記者謝怡璇台北8日電）漁業署今天將召開境外僱用外籍船員最低工資審議小組會議。屏東縣漁工職業工會與民團主張，應自明年1月1日起調薪，並於2029年前達到全國最低工資，且目前審議小組成員僅1名工會代表，應增加工會席次以平衡各方意見。",
-        "rss_text": "（中央社記者謝怡璇台北8日電）漁業署今天將召開境外僱用外籍船員最低工資審議小組會議。屏東縣漁工職業工會與民團主張，應自明年1月1日起調薪，並於2029年前達到全國最低工資，且目前審議小組成員僅1名工會代表，應增加工會席次以平衡各方意見。"
+        "id": "https://news.google.com/rss/articles/CBMiqgNBVV95cUxOdDdkNGFNVE51dm5PS1hzVDNqczdibUlsTmFUM1g1X3RGYUZ6bnBySFBmYWFaV1FoblZjMGZ3Y3FWbWpremlrZ2U4SEV0WE5VcUMyQkZ1VWYyR3V2YkJRcVVsRWEzTTloNnFUUGFaZ0NVMk5WWUtuMGpJQ2d0SXZkYTgybnpPMzJTdGdUYUgyQ0lrS0lQeDlQVjRfamZESWc2Q0FZOEtMNWVKRDFiZXNLTHpvSHZHSGZZTFVvWjhpQjYzVDdSNkszMkJiOERyc2MwMFE0eE5KM2xQNWJHVm5IdkxyWjR6OG5RNmVVYjhqLTMzNG8xMm93Vmd4UmlpUTEyNDVpbjRsdW9OcHZaaFk4N3ZCNXRPQzNWZkFnYTRkenE2VWczcTJOcDhUM0VDZ3JqOHh4Z3ZLdktFXzBBT1c2cDFPSnF6VkFKdXFndUdha0pmR1ZDZ0hwcjdHcXQzZVRXaVlYMUFmUzUySHNIeVgzZkpaaFYtOXNrNXpYVGlfa1hvSGNCelJjMHZDcnBMZHlkT1JDOFVZaWZJXzVFWkRUX0ZDeDB1WDNPRUE?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "小泉進次郎妻道歉！誤踩油門撞傷6歲兒、保全重傷 發聲：真摯面對責任",
+        "url": "https://news.google.com/rss/articles/CBMiqgNBVV95cUxOdDdkNGFNVE51dm5PS1hzVDNqczdibUlsTmFUM1g1X3RGYUZ6bnBySFBmYWFaV1FoblZjMGZ3Y3FWbWpremlrZ2U4SEV0WE5VcUMyQkZ1VWYyR3V2YkJRcVVsRWEzTTloNnFUUGFaZ0NVMk5WWUtuMGpJQ2d0SXZkYTgybnpPMzJTdGdUYUgyQ0lrS0lQeDlQVjRfamZESWc2Q0FZOEtMNWVKRDFiZXNLTHpvSHZHSGZZTFVvWjhpQjYzVDdSNkszMkJiOERyc2MwMFE0eE5KM2xQNWJHVm5IdkxyWjR6OG5RNmVVYjhqLTMzNG8xMm93Vmd4UmlpUTEyNDVpbjRsdW9OcHZaaFk4N3ZCNXRPQzNWZkFnYTRkenE2VWczcTJOcDhUM0VDZ3JqOHh4Z3ZLdktFXzBBT1c2cDFPSnF6VkFKdXFndUdha0pmR1ZDZ0hwcjdHcXQzZVRXaVlYMUFmUzUySHNIeVgzZkpaaFYtOXNrNXpYVGlfa1hvSGNCelJjMHZDcnBMZHlkT1JDOFVZaWZJXzVFWkRUX0ZDeDB1WDNPRUE?oc=5",
+        "published_at": "2026-12-09T00:15:00+08:00",
+        "summary": "小泉進次郎妻道歉！誤踩油門撞傷6歲兒、保全重傷 發聲：真摯面對責任 Yahoo新聞 妻子疑誤踩油門撞傷兒子及警衛 日防衛大臣小泉進次郎發文致歉 公視新聞 美女主播疑誤踩油門釀禍 6歲兒困車底 防衛大臣急救細節曝 自由娛樂 小泉進次郎為妻子車禍致歉，公開感謝現場援手，至少10人合力抬車救出2人 | 溫芳瑜 | 新聞 風傳媒 瀧川雅美開車撞傷兒與警衛 老公小泉也被擦撞 Rti 中央廣播電臺",
+        "rss_text": "小泉進次郎妻道歉！誤踩油門撞傷6歲兒、保全重傷 發聲：真摯面對責任 Yahoo新聞\n妻子疑誤踩油門撞傷兒子及警衛 日防衛大臣小泉進次郎發文致歉 公視新聞\n美女主播疑誤踩油門釀禍 6歲兒困車底 防衛大臣急救細節曝 自由娛樂\n小泉進次郎為妻子車禍致歉，公開感謝現場援手，至少10人合力抬車救出2人 | 溫芳瑜 | 新聞 風傳媒\n瀧川雅美開車撞傷兒與警衛 老公小泉也被擦撞 Rti 中央廣播電臺"
       },
       "supplemental_refs": [],
-      "related_coverage": [
-        {
-          "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "韓國擬下修刑責年齡至13歲 未滿14歲犯罪增8成",
-          "url": "https://www.cna.com.tw/news/asoc/202612080125.aspx",
-          "published_at": "2026-12-08T13:38:34+08:00",
-          "summary": "（中央社首爾8日綜合外電報導）韓國總統李在明今天在內閣會議表示，計劃將刑事責任年齡從14歲降至13歲，以回應社會對未成年人重大犯罪增加日益升高的憂慮。"
-        },
-        {
-          "source": "公視新聞網",
-          "title": "指外籍遠洋漁工月薪不到2萬元 工會籲保障合理薪資",
-          "url": "https://news.pts.org.tw/article/839083",
-          "published_at": "2026-12-08T14:16:26+08:00",
-          "summary": "漁業署今（8）日下午將召開「境外僱用非我國籍船員最低工資審議小組」會議，屏東縣漁工職業工會與台權會舉行記者會指出，遭強迫勞動風險最高的遠洋漁工，到目前為止每月最低工資570美元，不到新台幣2萬元，未履行今（2026）年和美國簽署的對等貿易協定，而且審議小組的勞方代表只有一位，漁工權益再次遭到犧牲。"
-        }
-      ]
+      "related_coverage": []
     },
     {
-      "fp": "1208_英國_16歲以下禁社群",
+      "fp": "1208_聯合國_13國關切中國跨國鎮壓",
       "needs_online_search": false,
       "primary": {
-        "batch_code": "N8",
-        "id": "https://news.pts.org.tw/article/839128",
-        "source": "公視新聞網",
-        "title": "英國16歲社群禁令明年5月上路 未落實查核業者最高可罰7.6億",
-        "url": "https://news.pts.org.tw/article/839128",
-        "published_at": "2026-12-08T16:21:20+08:00",
-        "summary": "英國政府宣布，將從明（2027）年5月26日起，正式禁止全國16歲以下兒少使用社群媒體，範圍預計涵蓋YouTube、Facebook、Instagram與TikTok等主要社群平台。這些社群平台業者若未能落實年齡查核、有效阻止未滿16歲者使用，最高可能面臨台幣7.6億元，或全球營收10%的鉅額罰款。",
-        "rss_text": "英國政府宣布，將從明（2027）年5月26日起，正式禁止全國16歲以下兒少使用社群媒體，範圍預計涵蓋YouTube、Facebook、Instagram與TikTok等主要社群平台。這些社群平台業者若未能落實年齡查核、有效阻止未滿16歲者使用，最高可能面臨台幣7.6億元，或全球營收10%的鉅額罰款。"
-      },
-      "supplemental_refs": [],
-      "related_coverage": [
-        {
-          "source": "中央社總覽(國際/生活/社會/政治)",
-          "title": "外交部發布太平洋友邦專題影片 呈現共榮共好夥伴關係",
-          "url": "https://www.cna.com.tw/news/aipl/202612080223.aspx",
-          "published_at": "2026-12-08T17:14:07+08:00",
-          "summary": "（中央社記者楊堯茹台北8日電）外交部今天發布太平洋友邦專題影片「攜手台灣共創美好」，透過在地故事，呈現台灣與帛琉、馬紹爾群島及吐瓦魯等太平洋友邦共榮共好的夥伴關係；影片在外交部官方社群平台發布，並將透過網路投放。"
-        }
-      ]
-    },
-    {
-      "fp": "1208_北北基_計程車運價調漲",
-      "needs_online_search": false,
-      "primary": {
-        "batch_code": "N10",
-        "id": "https://news.pts.org.tw/article/839095",
-        "source": "公視新聞網",
-        "title": "北北基計程車明年4月起調漲 起跳價100元、夜間加成增至30元",
-        "url": "https://news.pts.org.tw/article/839095",
-        "published_at": "2026-12-08T13:04:09+08:00",
-        "summary": "新北交通局、北市公運處今（8）日宣布，將自2027年4月1日起同步調整北北基3縣市計程車運價，包含起程1.25公里由85元調漲至100元，續程每200公尺5元及延滯計時費率維持不變；夜間加成則由20元調高至30元。此外，明（2027）年2月將先行調漲春節加成，由每趟30元漲至50元。",
-        "rss_text": "新北交通局、北市公運處今（8）日宣布，將自2027年4月1日起同步調整北北基3縣市計程車運價，包含起程1.25公里由85元調漲至100元，續程每200公尺5元及延滯計時費率維持不變；夜間加成則由20元調高至30元。此外，明（2027）年2月將先行調漲春節加成，由每趟30元漲至50元。"
+        "batch_code": "N7",
+        "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE02MkxiTVMtYXUybk5sb2RySldScjFyM01hTVF6Ty1RSnpzX0xuZmNrbUZpQmtVM2lxUUFFYkxZOUkwaVFBTUYxbmt1MzBaU0V6R2NybFRYOHJsWGdwVTBV?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "美日英等13國發共同聲明關切中國跨國鎮壓惡化",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE02MkxiTVMtYXUybk5sb2RySldScjFyM01hTVF6Ty1RSnpzX0xuZmNrbUZpQmtVM2lxUUFFYkxZOUkwaVFBTUYxbmt1MzBaU0V6R2NybFRYOHJsWGdwVTBV?oc=5",
+        "published_at": "2026-12-08T20:04:00+08:00",
+        "summary": "美日英等13國發共同聲明關切中國跨國鎮壓惡化| 國際 中央社 CNA 中方就美國等國涉華人權錯誤言論發表談話 中國評論新聞 13國共同譴責中國境內人權惡化 關切北京升級跨國鎮壓手段 自由時報 人權日前夕 13國警告中共新法恐加劇跨國鎮壓 大紀元 西方道德光環褪色 跨國企業被迫走向供應鏈「雙軌制」 香港01",
+        "rss_text": "美日英等13國發共同聲明關切中國跨國鎮壓惡化| 國際 中央社 CNA\n中方就美國等國涉華人權錯誤言論發表談話 中國評論新聞\n13國共同譴責中國境內人權惡化 關切北京升級跨國鎮壓手段 自由時報\n人權日前夕 13國警告中共新法恐加劇跨國鎮壓 大紀元\n西方道德光環褪色 跨國企業被迫走向供應鏈「雙軌制」 香港01"
       },
       "supplemental_refs": [],
       "related_coverage": [
         {
           "source": "公視新聞網",
-          "title": "每年3次免費心理諮商擴大對象 明年起適用年齡擬下修至12歲",
-          "url": "https://news.pts.org.tw/article/839146",
-          "published_at": "2026-12-08T17:41:16+08:00",
-          "summary": "總統府今（8）日宣布，現行提供15至45歲民眾、每人每年3次免費心理諮商的「心理健康支持方案」，將於明（2027）年起擴大適用年齡至12歲，以納入國中階段孩童的心理困擾與支持需求。此外，幼兒專責醫師照護年齡，也將由3歲延伸至6歲。"
+          "title": "聯審會今審雙城論壇上海團名單 蔣萬安：尊重中央審查",
+          "url": "https://news.pts.org.tw/article/839190",
+          "published_at": "2026-12-08T20:35:16+08:00",
+          "summary": "雙城論壇今（2026）年輪到台北舉辦，陸委會、內政部移民署等單位，今（8）日下午召開聯合審查會，審查上海訪團名單，陸委會主委邱垂正表示，中方發布懲獨22條後，影響兩岸交流，我方原則上禁止中方台辦主任、副主任來台，加上這一次上海市台辦都沒有台商推薦，依慣例就是禁止來台。台北市長蔣萬安表示，會秉持對等、尊嚴、善意、互惠的原則，務實推動市政交流。"
         }
       ]
     },
     {
-      "fp": "1208_陸軍_花東防衛正義操演",
+      "fp": "1208_印度_泰倫加納邦立百病毒",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N11",
-        "id": "https://news.pts.org.tw/article/839092",
+        "id": "https://www.cna.com.tw/news/aopl/202612080283.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "印度立百病毒疑釀3死 南部55人隔離",
+        "url": "https://www.cna.com.tw/news/aopl/202612080283.aspx",
+        "published_at": "2026-12-08T19:13:15+08:00",
+        "summary": "（中央社記者李晉緯新德里8日專電）3名住在印度南部泰倫加納邦（Telangana）的民眾近期突然接連喪命，當地衛生部門官員證實，其中1名死者的立百病毒（Nipah virus）檢測呈陽性反應，由於死者生前與兩個村莊的居民有接觸，當局已經下令55人進行隔離。",
+        "rss_text": "（中央社記者李晉緯新德里8日專電）3名住在印度南部泰倫加納邦（Telangana）的民眾近期突然接連喪命，當地衛生部門官員證實，其中1名死者的立百病毒（Nipah virus）檢測呈陽性反應，由於死者生前與兩個村莊的居民有接觸，當局已經下令55人進行隔離。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1208_日本_企業破產件數創新高",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N12",
+        "id": "https://www.cna.com.tw/news/aopl/202612080264.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "日本11月企業破產創14年同期新高 人力短缺與成本上漲夾擊",
+        "url": "https://www.cna.com.tw/news/aopl/202612080264.aspx",
+        "published_at": "2026-12-08T18:37:34+08:00",
+        "summary": "（中央社東京8日綜合外電報導）日本信用調查公司「東京商工調查公司」今天表示，受人力短缺及成本上漲影響，日本企業11月破產件數較去年同期增加14.7%，達892件，創2012年以來同期新高。",
+        "rss_text": "（中央社東京8日綜合外電報導）日本信用調查公司「東京商工調查公司」今天表示，受人力短缺及成本上漲影響，日本企業11月破產件數較去年同期增加14.7%，達892件，創2012年以來同期新高。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "台灣智慧航管全面升級 桃機將建第二塔台",
+          "url": "https://www.cna.com.tw/news/ahel/202612080269.aspx",
+          "published_at": "2026-12-08T18:46:45+08:00",
+          "summary": "（中央社記者黃巧雯台北8日電）行政院今年10月核定新一代航管系統建置計畫，並於11月核定桃機第二塔台建設計畫，後者推動期程自116年至122年，民航局今天表示，未來2座塔台將分區協作、互為備援。"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "衛生所人員涉採購減肥藥轉售圖利 中市府開罰送辦",
+          "url": "https://www.cna.com.tw/news/asoc/202612080268.aspx",
+          "published_at": "2026-12-08T18:45:43+08:00",
+          "summary": "（中央社記者趙麗妍台中8日電）台中市衛生局今天表示，比對藥商申報資料，發現台中市某區衛生所藥師、護理師向藥商訂購減肥藥品再轉售，未具藥商資格販售藥品，依違反藥事法各裁處新台幣3萬元罰鍰，函送偵辦。"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "選舉順利落幕是民主勝利 中共無法與台灣相比",
+          "url": "https://www.cna.com.tw/news/aipl/202612080265.aspx",
+          "published_at": "2026-12-08T18:39:36+08:00",
+          "summary": "（中央社記者賴于榛台北8日電）九合一選舉落幕，行政院長卓榮泰今天表示，中共在此過程利用錯假訊息、認知作戰、資安攻擊企圖影響選舉，但台灣再一次完成偉大的民主工程，選舉順利完成就是民主的勝利，也是中共政權永遠無法與台灣相比的事。"
+        }
+      ]
+    },
+    {
+      "fp": "1208_勞動基金_新制勞退委外投資",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N15",
+        "id": "https://www.cna.com.tw/news/ahel/202612080278.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "新制勞退委外投資500億元 5家代操業者出爐",
+        "url": "https://www.cna.com.tw/news/ahel/202612080278.aspx",
+        "published_at": "2026-12-08T19:04:04+08:00",
+        "summary": "（中央社記者吳欣紜台北8日電）勞動部勞動基金運用局辦理新制勞退委外投資，今天宣布遴選結果，5家受託機構出爐，總委託金額為新台幣500億元，委託期間5年，後續將視情況適時辦理撥款。",
+        "rss_text": "（中央社記者吳欣紜台北8日電）勞動部勞動基金運用局辦理新制勞退委外投資，今天宣布遴選結果，5家受託機構出爐，總委託金額為新台幣500億元，委託期間5年，後續將視情況適時辦理撥款。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1208_衛福部_獨老老老家庭緊急救援",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/ahel/202612080261.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "守護高風險獨老 已訪22萬人、2萬人裝緊急救援裝置",
+        "url": "https://www.cna.com.tw/news/ahel/202612080261.aspx",
+        "published_at": "2026-12-08T18:34:28+08:00",
+        "summary": "（中央社記者陳婕翎台北8日電）台灣家庭結構轉變，獨老及老老家庭生活藏風險，衛福部提供最高風險每月訪視4次、年送400餐。衛福部長石崇良說明，截至今年10月底，已訪查22.4萬人、補助2.1萬人安裝緊急救援裝置。",
+        "rss_text": "（中央社記者陳婕翎台北8日電）台灣家庭結構轉變，獨老及老老家庭生活藏風險，衛福部提供最高風險每月訪視4次、年送400餐。衛福部長石崇良說明，截至今年10月底，已訪查22.4萬人、補助2.1萬人安裝緊急救援裝置。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "推學齡前散瞳驗光 小四視力不良率拚2030年降至45%",
+          "url": "https://www.cna.com.tw/news/ahel/202612080254.aspx",
+          "published_at": "2026-12-08T18:01:12+08:00",
+          "summary": "（中央社記者陳婕翎台北8日電）國健署統計，12歲前近視已達7成，衛福部規劃推動學齡前散瞳驗光，目標為國小四年級視力不良率2030年從48.9%降至45%以下；另外，幼兒專責醫師照護擬延至6歲，2027年7月上路。"
+        }
+      ]
+    },
+    {
+      "fp": "1208_花蓮縣消防局_搜救犬Wilson死因",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/asoc/202612080294.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "花蓮搜救犬Wilson死亡案 曾姓領犬員5萬元交保",
+        "url": "https://www.cna.com.tw/news/asoc/202612080294.aspx",
+        "published_at": "2026-12-08T19:39:38+08:00",
+        "summary": "（中央社記者李先鳳花蓮縣8日電）花蓮縣消防局搜救犬Wilson死亡案遭爆死因不單純，花蓮檢警今天赴吉安消防分隊搜索，並約談曾姓領犬員，檢警懷疑涉犯動保法及刑法偽造文書等罪，訊後諭知5萬元交保，並追查是否有人涉及教唆製造偽證。",
+        "rss_text": "（中央社記者李先鳳花蓮縣8日電）花蓮縣消防局搜救犬Wilson死亡案遭爆死因不單純，花蓮檢警今天赴吉安消防分隊搜索，並約談曾姓領犬員，檢警懷疑涉犯動保法及刑法偽造文書等罪，訊後諭知5萬元交保，並追查是否有人涉及教唆製造偽證。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "公視新聞網",
+          "title": "台中和平衛生所藥師、護理師 涉私賣瘦瘦針4人交保",
+          "url": "https://news.pts.org.tw/article/839178",
+          "published_at": "2026-12-08T20:51:07+08:00",
+          "summary": "台中市和平區衛生所的藥師和護理師，涉嫌私下販售瘦瘦針牟利，檢調昨（7）日發動搜索及約談，全案依《藥事法》究辦，涉案4人，複訊後依涉犯圖利等罪嫌交保候傳。"
+        }
+      ]
+    },
+    {
+      "fp": "1208_澳洲_華裔會計師中共間諜案",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N20",
+        "id": "https://news.pts.org.tw/article/839205",
         "source": "公視新聞網",
-        "title": "國軍擬擴大教召規模 查詢系統延至9日開放",
-        "url": "https://news.pts.org.tw/article/839092",
-        "published_at": "2026-12-08T14:19:52+08:00",
-        "summary": "陸軍花東防衛指揮部今（8）日清晨在台東太麻里溪出海口展開正義操演，動員戰車、機槍、迫砲進行實彈射擊，也首度運用無人機加入操演。另外國防部擬擴大教召人數及梯次，傳出規畫明（2027）年起，將過去的「2年一召」改成「每年一召」。",
-        "rss_text": "陸軍花東防衛指揮部今（8）日清晨在台東太麻里溪出海口展開正義操演，動員戰車、機槍、迫砲進行實彈射擊，也首度運用無人機加入操演。另外國防部擬擴大教召人數及梯次，傳出規畫明（2027）年起，將過去的「2年一召」改成「每年一召」。"
+        "title": "澳洲逮華裔會計師 指控為中情蒐、監控流亡港人",
+        "url": "https://news.pts.org.tw/article/839205",
+        "published_at": "2026-12-08T20:56:06+08:00",
+        "summary": "澳洲警方今（8）日逮捕一名40歲的華裔會計師，指控他為中國國家安全部從事間諜活動，並且監控香港民運人士。這名男子目前面臨兩項重罪起訴，不准保釋，一旦罪名成立，最重可判刑20年。",
+        "rss_text": "澳洲警方今（8）日逮捕一名40歲的華裔會計師，指控他為中國國家安全部從事間諜活動，並且監控香港民運人士。這名男子目前面臨兩項重罪起訴，不准保釋，一旦罪名成立，最重可判刑20年。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1208_農業部_冬季蛋價調漲換羽期",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N5",
+        "id": "https://news.pts.org.tw/article/839195",
+        "source": "公視新聞網",
+        "title": "蛋商公會認產量不足 農業部稱蛋價仍合理不考慮進口",
+        "url": "https://news.pts.org.tw/article/839195",
+        "published_at": "2026-12-08T20:28:36+08:00",
+        "summary": "國內蛋雞進入冬季換羽期，以及禽流感疫情，近日雞蛋供應量出現吃緊，批發蛋價攀升，蛋價昨（7）日再調漲2元，每台斤的批發價調升到52元。蛋商公會直言，目前產量確實不足，農業部強調，主要是消費者的需求量增加，目前蛋價還在合理範圍，不會考慮進口雞蛋。",
+        "rss_text": "國內蛋雞進入冬季換羽期，以及禽流感疫情，近日雞蛋供應量出現吃緊，批發蛋價攀升，蛋價昨（7）日再調漲2元，每台斤的批發價調升到52元。蛋商公會直言，目前產量確實不足，農業部強調，主要是消費者的需求量增加，目前蛋價還在合理範圍，不會考慮進口雞蛋。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "公視新聞網",
+          "title": "經濟部擬擴大高階晶片出口管制 龔明鑫：查出違規轉運將嚴懲",
+          "url": "https://news.pts.org.tw/article/839194",
+          "published_at": "2026-12-08T20:28:03+08:00",
+          "summary": "美國收緊AI晶片出口管制，台美也聯手追查AI伺服器違規轉運案件。國內科技業者呼籲，台廠應落實客戶查核，更建議建立非紅供應鏈認證機制，讓業者有所依循。經濟部長龔明鑫強調，一旦查出違法轉運將依法嚴懲，目前尚未接獲台廠延後出貨的通報。不過學者提醒，晶片出口管制，恐為台灣明（2027）年經濟成長增添變數。"
+        }
+      ]
+    },
+    {
+      "fp": "1208_外交部_南非海關申報錯列中國台灣",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N8",
+        "id": "https://news.pts.org.tw/article/839189",
+        "source": "公視新聞網",
+        "title": "南非線上報關列「中國台灣」 外交部抗議要求儘速更正",
+        "url": "https://news.pts.org.tw/article/839189",
+        "published_at": "2026-12-08T20:26:54+08:00",
+        "summary": "先前南非政府才片面要求我代表處遷離首都並降格、更名，我經濟部預告祭出晶片制裁，南非改口提出協商請求。現在又傳出南非線上海關申報新制又錯列Taiwan, China(中國台灣)。外交部表示，已指示駐處向斐方表達抗議，並要求儘速更正，絕不接受任何矮化台灣主權地位的作法。",
+        "rss_text": "先前南非政府才片面要求我代表處遷離首都並降格、更名，我經濟部預告祭出晶片制裁，南非改口提出協商請求。現在又傳出南非線上海關申報新制又錯列Taiwan, China(中國台灣)。外交部表示，已指示駐處向斐方表達抗議，並要求儘速更正，絕不接受任何矮化台灣主權地位的作法。"
       },
       "supplemental_refs": [],
       "related_coverage": [
         {
           "source": "Google新聞台灣焦點",
-          "title": "12歲老虎逃脫動物園！清晨突現身道路「悠閒亂晃」 當地學校急停課",
-          "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxNUGZwcXA5TS1UdmZoaDg0aklEbk9qS3VJTlMzUzAxNGNZZzJCVmUzeHZSUS1SczNQY2N2bzBBSGM3ZGFobmRRbV9UczFrLW1feWRXVV9QaHB5aVdGTXlVdW4zSHR2cGJ6bjdmTVBCbnRPWUpxNFlYUkNxS1VXUkZydlZndnlLdUV2NVU3SC1Pams5RDBjOEw0QkNESnRWcTBkOWxaODg4a3dmSWNnVGRNa0JoTzBER1BJRkswdGxMeWR4RUhCY0w5SDNDM0xaNmQydUUxTTNpVExQeFN3U3B5dDhhZGtfRUtGNENXb2Q3ZTNOR3gzV1dmc0tOODhibVhXOEVLbkwzTHpxSnFIc0lPbEdKQ0ZPTldPaFJtaktvMnYycjRGR3ZzRDNaUjRnQVlsMGdTTE9KSksyNDJJQUFKNHE3SU9jeGFIeERTRE5Ga01QanY2YkxsVDdkTmdMNmdGeGhzN2Nza0FMclFYTjhIUzdtZVZGTGFXQXVDb284dDJwVXFDeTJkUjd6NGEwcFJiVWc?oc=5",
-          "published_at": "2026-12-08T16:32:00+08:00",
-          "summary": "12歲老虎逃脫動物園！清晨突現身道路「悠閒亂晃」 當地學校急停課 Yahoo新聞 曾咬死2人被逮！印度動物園老虎脫逃 出動無人機、活羊誘捕 自由時報 去年咬死2人！印度猛虎再度逃出動物園 10無人機、百人急圍捕 TVBS新聞 曾咬死2人！印度老虎逃出獸籠特種部隊、狙擊手全出動圍捕- 國際新聞 PChome Online 新聞 印度動物園老虎逃脫 無人機搜尋活羊誘捕 (22:44) - 20261206 - 國際 明報新聞網"
+          "title": "輝達有要求我國伺服器業者暫停出貨？經長回應了",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43UW9va255VTVTd3ZBRE1vdTdfTEpXb2xURDZxTHJGc2pPcFFZQjZYNHB3WThELVk3dU8xVGl3YXkteTMtbk9XcGtLclhXemVV0gFWQVVfeXFMT3lJeV80c21ReE43dER5dkM3UDBsRmppeXlpb2JMSnlBLV9nMGVWS2hFLWk2S0pMS2lycEFSUWxyUHc3aEl2d0NGSjJwUU1DdGhCejJ2N2c?oc=5",
+          "published_at": "2026-12-08T18:21:34+08:00",
+          "summary": "輝達有要求我國伺服器業者暫停出貨？經長回應了 UDN 經濟部擬擴大高階晶片出口管制 龔明鑫：查出違規轉運將嚴懲 公視新聞 輝達要求華碩、仁寶暫停出貨？龔明鑫：美方沒通知 ETtoday財經雲 范斯為黃仁勳復職辯護！稱輝達執行長「從未遭聯邦調查」 鉅亨網 輝達醜聞延燒 美國會加速推3法案強化晶片出口管制 Rti 中央廣播電臺"
+        }
+      ]
+    },
+    {
+      "fp": "1208_外交部_台積電美國廠區帶動鳳凰城台僑",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N10",
+        "id": "https://news.pts.org.tw/article/839183",
+        "source": "公視新聞網",
+        "title": "台積電鳳凰城廠擴建 帶動當地台僑社群成長",
+        "url": "https://news.pts.org.tw/article/839183",
+        "published_at": "2026-12-08T20:40:29+08:00",
+        "summary": "隨著台積電鳳凰城廠區擴建與台灣產業鏈進駐，當地台僑社群也急速成長，現在不只是增設辦事處、開通直飛航點，或是鼎泰豐進駐當地，台灣越洋投資房地產，以及台式餐飲，也愈來愈深入原本亞裔較少，但接近台積電的北鳳凰城社區。",
+        "rss_text": "隨著台積電鳳凰城廠區擴建與台灣產業鏈進駐，當地台僑社群也急速成長，現在不只是增設辦事處、開通直飛航點，或是鼎泰豐進駐當地，台灣越洋投資房地產，以及台式餐飲，也愈來愈深入原本亞裔較少，但接近台積電的北鳳凰城社區。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "公視新聞網",
+          "title": "華裔廚師梁傑財遭毆打致死 最小13歲嫌犯升級為謀殺罪",
+          "url": "https://news.pts.org.tw/article/839204",
+          "published_at": "2026-12-08T20:58:29+08:00",
+          "summary": "美國紐約市有一名華裔廚師，下班回家時在地鐵站被3名未成年嫌犯圍毆，傷重不治。被告當中最紀最小的才剛滿13歲，但是犯案手法極為殘暴。這一起事件引起亞裔社群的憤慨，連續幾天走上街頭示威。川普總統也公開表態，不應該因為嫌犯未成年而輕判，必須讓他付出更沈重的代價。"
         }
       ]
     }
   ],
   "total_usage": {
-    "prompt_tokens": 4063,
-    "candidates_tokens": 528,
-    "total_tokens": 4591
+    "prompt_tokens": 4225,
+    "candidates_tokens": 1097,
+    "total_tokens": 5322
   },
   "batches": [
     {
@@ -292,94 +412,145 @@
       "input_count": 20,
       "entries": [
         {
-          "fp": "1208_環境部_冬季異常高溫暖化",
+          "fp": "1208_立法院_總預算翁曉玲卓榮泰",
           "primary_id": "N1",
-          "duplicate_ids": [
-            "N10"
-          ],
-          "needs_online_search": false
-        },
-        {
-          "fp": "1208_台股_外資賣超台積電",
-          "primary_id": "N2",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_柯瑞_復出首戰轟47分",
-          "primary_id": "",
-          "duplicate_ids": [
-            "N6"
-          ],
-          "needs_online_search": false
-        },
-        {
-          "fp": "1208_衛福部_心理諮商補助下修國中生",
-          "primary_id": "N14",
+          "fp": "1208_國民黨_竹北事件藍白合內幕",
+          "primary_id": "N3",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_機場捷運_行動支付ApplePay升級",
-          "primary_id": "",
-          "duplicate_ids": [
-            "N20"
-          ],
-          "needs_online_search": false
-        }
-      ],
-      "usage": {
-        "prompt_tokens": 1915,
-        "candidates_tokens": 315,
-        "total_tokens": 2230
-      },
-      "raw_text": "[\n  {\n    \"fp\": \"1208_環境部_冬季異常高溫暖化\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [\n      \"N10\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_台股_外資賣超台積電\",\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_柯瑞_復出首戰轟47分\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N6\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_衛福部_心理諮商補助下修國中生\",\n    \"primary_id\": \"N14\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_機場捷運_行動支付ApplePay升級\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N20\"\n    ],\n    \"needs_online_search\": false\n  }\n]"
-    },
-    {
-      "batch_index": 2,
-      "status": "ok",
-      "error": "",
-      "input_count": 17,
-      "entries": [
-        {
-          "fp": "1208_空軍_MQ9B無人機接裝",
-          "primary_id": "N5",
+          "fp": "1208_花蓮地院_縣長選舉驗票疏失",
+          "primary_id": "N4",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_漁業署_外籍船員最低工資",
+          "fp": "1208_日本_小泉進次郎妻子車禍",
           "primary_id": "N6",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_英國_16歲以下禁社群",
-          "primary_id": "N8",
+          "fp": "1208_聯合國_13國關切中國跨國鎮壓",
+          "primary_id": "N7",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_北北基_計程車運價調漲",
-          "primary_id": "N10",
-          "duplicate_ids": [],
-          "needs_online_search": false
-        },
-        {
-          "fp": "1208_陸軍_花東防衛正義操演",
+          "fp": "1208_印度_泰倫加納邦立百病毒",
           "primary_id": "N11",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_日本_企業破產件數創新高",
+          "primary_id": "N12",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_勞動基金_新制勞退委外投資",
+          "primary_id": "N15",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_衛福部_獨老老老家庭緊急救援",
+          "primary_id": "N16",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_花蓮縣消防局_搜救犬Wilson死因",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_澳洲_華裔會計師中共間諜案",
+          "primary_id": "N20",
           "duplicate_ids": [],
           "needs_online_search": false
         }
       ],
       "usage": {
-        "prompt_tokens": 2148,
-        "candidates_tokens": 213,
-        "total_tokens": 2361
+        "prompt_tokens": 2197,
+        "candidates_tokens": 648,
+        "total_tokens": 2845
       },
-      "raw_text": "[\n  {\"fp\":\"1208_空軍_MQ9B無人機接裝\",\"primary_id\":\"N5\",\"duplicate_ids\":[],\"needs_online_search\":false},\n  {\"fp\":\"1208_漁業署_外籍船員最低工資\",\"primary_id\":\"N6\",\"duplicate_ids\":[],\"needs_online_search\":false},\n  {\"fp\":\"1208_英國_16歲以下禁社群\",\"primary_id\":\"N8\",\"duplicate_ids\":[],\"needs_online_search\":false},\n  {\"fp\":\"1208_北北基_計程車運價調漲\",\"primary_id\":\"N10\",\"duplicate_ids\":[],\"needs_online_search\":false},\n  {\"fp\":\"1208_陸軍_花東防衛正義操演\",\"primary_id\":\"N11\",\"duplicate_ids\":[],\"needs_online_search\":false}\n]"
+      "raw_text": "[\n  {\n    \"fp\": \"1208_立法院_總預算翁曉玲卓榮泰\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_國民黨_竹北事件藍白合內幕\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_花蓮地院_縣長選舉驗票疏失\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_日本_小泉進次郎妻子車禍\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_聯合國_13國關切中國跨國鎮壓\",\n    \"primary_id\": \"N7\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_印度_泰倫加納邦立百病毒\",\n    \"primary_id\": \"N11\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_日本_企業破產件數創新高\",\n    \"primary_id\": \"N12\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_勞動基金_新制勞退委外投資\",\n    \"primary_id\": \"N15\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_衛福部_獨老老老家庭緊急救援\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_花蓮縣消防局_搜救犬Wilson死因\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_澳洲_華裔會計師中共間諜案\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  }\n]"
+    },
+    {
+      "batch_index": 2,
+      "status": "ok",
+      "error": "",
+      "input_count": 13,
+      "entries": [
+        {
+          "fp": "1208_金管會_網銀簡訊OTP退場生物辨識",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N3"
+          ],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_北北基_計程車運價調漲",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N4"
+          ],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_環境部_冬季異常高溫暖化",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N6",
+            "N7"
+          ],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_農業部_冬季蛋價調漲換羽期",
+          "primary_id": "N5",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_外交部_南非海關申報錯列中國台灣",
+          "primary_id": "N8",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_外交部_台積電美國廠區帶動鳳凰城台僑",
+          "primary_id": "N10",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_NASA_羅曼太空望遠鏡首批影像",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N11"
+          ],
+          "needs_online_search": false
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2028,
+        "candidates_tokens": 449,
+        "total_tokens": 2477
+      },
+      "raw_text": "[\n  {\n    \"fp\": \"1208_金管會_網銀簡訊OTP退場生物辨識\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N3\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_北北基_計程車運價調漲\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N4\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_環境部_冬季異常高溫暖化\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N6\",\n      \"N7\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_農業部_冬季蛋價調漲換羽期\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_外交部_南非海關申報錯列中國台灣\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_外交部_台積電美國廠區帶動鳳凰城台僑\",\n    \"primary_id\": \"N10\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_NASA_羅曼太空望遠鏡首批影像\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N11\"\n    ],\n    \"needs_online_search\": false\n  }\n]"
     }
   ],
-  "slot": "evening",
-  "generated_at": "2026-12-08T18:03:50+08:00"
+  "slot": "night",
+  "generated_at": "2026-12-09T02:59:42+08:00"
 }

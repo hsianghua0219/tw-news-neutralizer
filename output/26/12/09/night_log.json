@@ -1,0 +1,407 @@
+{
+  "date": "26/12/09",
+  "slot": "night",
+  "mode": "full",
+  "recorded_at": "2026-12-09T02:59:42+08:00",
+  "collection_log": {
+    "raw_count": 64,
+    "already_published_skipped": 0,
+    "deduped_skipped": 28,
+    "filtered_out_skipped": 2,
+    "candidate_count": 33,
+    "source_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "kept": 14,
+        "scanned": 34,
+        "errors": 0
+      },
+      {
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "kept": 29,
+        "scanned": 80,
+        "errors": 0
+      },
+      {
+        "source": "公視新聞網",
+        "kept": 21,
+        "scanned": 25,
+        "errors": 0
+      }
+    ],
+    "skipped_items": [
+      {
+        "title": "高鐵新世代列車N700ST 首次全線測試成功",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080299.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "長榮航空推會員共享帳戶 機票兌換及升等更靈活",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080284.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "台灣智慧航管全面升級 桃機將建第二塔台",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080269.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "滿75歲違規肇事換照須上2小時駕訓 擬12/31起實施",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080259.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "角逐鄉民代表涉賄選 苗縣落選人與父母同遭起訴",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080285.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "衛生所人員涉採購減肥藥轉售圖利 中市府開罰送辦",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080268.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "翁曉玲告發卓榮泰瀆職 府：民眾更想收1萬元入帳簡訊",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080337.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "整合兒少健康資料及跨部會資源 落實健康平權",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080328.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "選舉順利落幕是民主勝利 中共無法與台灣相比",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080265.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "教育部擬增教師心理諮商費 教團籲從根本解決校園壓力",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839179",
+        "status": "deduped"
+      },
+      {
+        "title": "台中和平衛生所藥師、護理師 涉私賣瘦瘦針4人交保",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839178",
+        "status": "deduped"
+      },
+      {
+        "title": "輝達有要求我國伺服器業者暫停出貨？經長回應了",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43UW9va255VTVTd3ZBRE1vdTdfTEpXb2xURDZxTHJGc2pPcFFZQjZYNHB3WThELVk3dU8xVGl3YXkteTMtbk9XcGtLclhXemVV0gFWQVVfeXFMT3lJeV80c21ReE43dER5dkM3UDBsRmppeXlpb2JMSnlBLV9nMGVWS2hFLWk2S0pMS2lycEFSUWxyUHc3aEl2d0NGSjJwUU1DdGhCejJ2N2c?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "華裔廚師梁傑財遭毆打致死 最小13歲嫌犯升級為謀殺罪",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839204",
+        "status": "deduped"
+      },
+      {
+        "title": "經濟部擬擴大高階晶片出口管制 龔明鑫：查出違規轉運將嚴懲",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839194",
+        "status": "deduped"
+      },
+      {
+        "title": "輝達法務長聽證會逐字稿公布 與黃仁勳證詞多處矛盾",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839193",
+        "status": "deduped"
+      },
+      {
+        "title": "史上頭一遭！沈伯洋開直播揪14萬人「讀這本書」瞬間賣到缺貨",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNMHllajRHb1VoRWdaOVBaY1ZnQXRfUkdWSWFWQ2F3RHNlc2s0dEJHUzM3YXZjU2Z0RHkwdmdnd0hMOVJLaEduRFJkWTAwNFk1SHR6UWRkVVFWRG4tZnhHbU45WGVXYURkS0VUWnNjOHNGRDZ6a0NrN3hPdUk1bjVCUmRUR2daQ0I5dnNwVUlZNXVEcUJMU1hob0U3Yi1rV05SMFFfYnRGVXNpYjJLZVRNSVBIZUUza3lidS1rbkhrclkyU3hja2U1RjR6NTJKV0w3QXZUUkV3WjBLSlo5cW5pNWEtamdfUjNLeXlUaW1vaklGRHdZUEJIbFFKTG1kNmFxOWJoQ3hPckRka0lrcl9QbFdidHkzeFRtYkpHSG5jYW13NllheUE5MnR1MGVTZW5YSlcwckp6N3ZyLXFhX3lmc2hSMHlGRHRfclJ0SC1fbVRySnlyNlRPek5NcEhUN2daNFVaQ01jQnRGSVV2MDhF?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "小水滴超狂！沈伯洋直播14萬人同時觀看 80分鐘「抖內突破200萬元」",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5nOUJ5MnRaUHA4em8xMm9qSTlST3ZSclFjdlZ0bWQ0NjBNZFl2SE83LVcxNEhxWjl6RF96c1dxSGdWUkVZTVVEa9IBTEFVX3lxTFBPZlBiNXpiaEdGTHJaS0UtYlZJNkdKTkJUb3duZXFwQ0E0blpYYzdLbkdjR3pXTV9qQ1kzNVEwT1dEdVU3OG1QNGNYSTY?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "健康新視界》兩種永久化學物質 增加乳癌罹患風險（潘懷宗）",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsTUZwcVVkek9hQkZIX29hV2Q3ZEl5V0tkdDREamdMeUctcVpnZDBGSXpuUlJ2Q3pWaUFMb2tXVlE4ZWc2S21CcDRpamlEZk9nQ0ZzWGxNSUgtNndVY21KaVVOenFsMmc?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "沈伯洋選後直播首秀 觀看人數最高衝破14萬人",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080335.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "雙城論壇 陸委會：同意上海副市長盧山率團訪台",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/acn/202612080281.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "聯審會今審雙城論壇上海團名單 蔣萬安：尊重中央審查",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839190",
+        "status": "deduped"
+      },
+      {
+        "title": "板橋男酒醉涉潑汽油企圖縱火 新北地院裁定收押",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080336.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "雲林縣長選舉驗票 藍指選務瑕疵、綠籲交法院認定",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080276.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "南檢起訴移審運鈔車監守自盜案 地院裁定司機羈押",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080267.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "台南運鈔車監守自盜案 檢偵結起訴5嫌",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839187",
+        "status": "deduped"
+      },
+      {
+        "title": "日本技術出口擬變嚴 增列電池、半導體設備相關",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080260.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "俄媒曝美政府飛機3天內兩度赴俄 引發高官到訪揣測",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080257.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "推學齡前散瞳驗光 小四視力不良率拚2030年降至45%",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080254.aspx",
+        "status": "deduped"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 14,
+    "usage": {
+      "prompt_tokens": 4225,
+      "candidates_tokens": 1097,
+      "total_tokens": 5322
+    }
+  },
+  "stage2_log": {
+    "total_events": 14,
+    "online_ok_count": 0,
+    "offline_ok_count": 13,
+    "failed_count": 1,
+    "edition_file": "./editions/26/12/09/night.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 12670,
+      "candidates_tokens": 5311,
+      "total_tokens": 17981
+    },
+    "articles": [
+      {
+        "fp": "1208_立法院_總預算翁曉玲卓榮泰",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1321,
+          "candidates_tokens": 448,
+          "total_tokens": 1769
+        },
+        "article_file": "./articles/26/12/08/1208_立法院_總預算翁曉玲卓榮泰.json",
+        "error": null
+      },
+      {
+        "fp": "1208_國民黨_竹北事件藍白合內幕",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1512,
+          "candidates_tokens": 403,
+          "total_tokens": 1915
+        },
+        "article_file": "./articles/26/12/09/1208_國民黨_竹北事件藍白合內幕.json",
+        "error": null
+      },
+      {
+        "fp": "1208_花蓮地院_縣長選舉驗票疏失",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1432,
+          "candidates_tokens": 385,
+          "total_tokens": 1817
+        },
+        "article_file": "./articles/26/12/08/1208_花蓮地院_縣長選舉驗票疏失.json",
+        "error": null
+      },
+      {
+        "fp": "1208_日本_小泉進次郎妻子車禍",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1145,
+          "candidates_tokens": 381,
+          "total_tokens": 1526
+        },
+        "article_file": "./articles/26/12/09/1208_日本_小泉進次郎妻子車禍.json",
+        "error": null
+      },
+      {
+        "fp": "1208_聯合國_13國關切中國跨國鎮壓",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 967,
+          "candidates_tokens": 512,
+          "total_tokens": 1479
+        },
+        "article_file": "./articles/26/12/08/1208_聯合國_13國關切中國跨國鎮壓.json",
+        "error": null
+      },
+      {
+        "fp": "1208_印度_泰倫加納邦立百病毒",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 637,
+          "candidates_tokens": 387,
+          "total_tokens": 1024
+        },
+        "article_file": "./articles/26/12/08/1208_印度_泰倫加納邦立百病毒.json",
+        "error": null
+      },
+      {
+        "fp": "1208_日本_企業破產件數創新高",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1065,
+          "candidates_tokens": 348,
+          "total_tokens": 1413
+        },
+        "article_file": "./articles/26/12/08/1208_日本_企業破產件數創新高.json",
+        "error": null
+      },
+      {
+        "fp": "1208_勞動基金_新制勞退委外投資",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 611,
+          "candidates_tokens": 388,
+          "total_tokens": 999
+        },
+        "article_file": "./articles/26/12/08/1208_勞動基金_新制勞退委外投資.json",
+        "error": null
+      },
+      {
+        "fp": "1208_衛福部_獨老老老家庭緊急救援",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 800,
+          "candidates_tokens": 417,
+          "total_tokens": 1217
+        },
+        "article_file": "./articles/26/12/08/1208_衛福部_獨老老老家庭緊急救援.json",
+        "error": null
+      },
+      {
+        "fp": "1208_花蓮縣消防局_搜救犬Wilson死因",
+        "mode": "offline_rss",
+        "status": "error",
+        "usage": {
+          "prompt_tokens": 0,
+          "candidates_tokens": 0,
+          "total_tokens": 0
+        },
+        "article_file": null,
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      },
+      {
+        "fp": "1208_澳洲_華裔會計師中共間諜案",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 587,
+          "candidates_tokens": 411,
+          "total_tokens": 998
+        },
+        "article_file": "./articles/26/12/08/1208_澳洲_華裔會計師中共間諜案.json",
+        "error": null
+      },
+      {
+        "fp": "1208_農業部_冬季蛋價調漲換羽期",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 815,
+          "candidates_tokens": 437,
+          "total_tokens": 1252
+        },
+        "article_file": "./articles/26/12/08/1208_農業部_冬季蛋價調漲換羽期.json",
+        "error": null
+      },
+      {
+        "fp": "1208_外交部_南非海關申報錯列中國台灣",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 992,
+          "candidates_tokens": 389,
+          "total_tokens": 1381
+        },
+        "article_file": "./articles/26/12/08/1208_外交部_南非海關申報錯列中國台灣.json",
+        "error": null
+      },
+      {
+        "fp": "1208_外交部_台積電美國廠區帶動鳳凰城台僑",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 786,
+          "candidates_tokens": 405,
+          "total_tokens": 1191
+        },
+        "article_file": "./articles/26/12/08/1208_外交部_台積電美國廠區帶動鳳凰城台僑.json",
+        "error": null
+      }
+    ]
+  },
+  "token_summary": {
+    "stage1_tokens": 5322,
+    "stage2_tokens": 17981,
+    "total_tokens": 23303
+  },
+  "errors": [
+    {
+      "stage": "stage2",
+      "fp": "1208_花蓮縣消防局_搜救犬Wilson死因",
+      "mode": "offline_rss",
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ]
+}
