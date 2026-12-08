@@ -159,6 +159,7 @@ def _update_system_status(
     offline_ok: int,
     total_usage: dict[str, int],
     article_count: int,
+    run_dt: datetime,
 ) -> str:
     """更新 docs/system_status.json 供前端整體系統運作板塊使用。"""
     status_path = docs_root / "system_status.json"
@@ -171,7 +172,7 @@ def _update_system_status(
         except Exception:
             existing = {}
 
-    now_iso = now_taipei().isoformat(timespec="seconds")
+    now_iso = run_dt.isoformat(timespec="seconds")
     history_slots = list(existing.get("recent_editions") or [])
     entry = {
         "date": yymmdd,
@@ -245,7 +246,7 @@ def persist_stage2_outputs(
             "fp": fp,
             "mode": item.get("mode"),
             "slot": slot_name,
-            "generated_at": now_taipei().isoformat(),
+            "generated_at": base_dt.isoformat(),
             **art,
             "title": title,
             "published_at": art.get("published_at") or primary.get("published_at") or art_dt.isoformat(),
@@ -266,7 +267,7 @@ def persist_stage2_outputs(
     edition_payload = {
         "date": yymmdd,
         "slot": slot_name,
-        "generated_at": now_taipei().isoformat(timespec="seconds"),
+        "generated_at": base_dt.isoformat(timespec="seconds"),
         "count": len(frontend_cards),
         "articles": frontend_cards,
     }
@@ -287,6 +288,7 @@ def persist_stage2_outputs(
         offline_ok=offline_ok,
         total_usage=total_usage,
         article_count=len(frontend_cards),
+        run_dt=base_dt,
     )
 
     return {
@@ -297,6 +299,7 @@ def persist_stage2_outputs(
         "edition_file": edition_rel,
         "system_status_file": status_rel,
     }
+
 
 
 def persist_pipeline_log(
