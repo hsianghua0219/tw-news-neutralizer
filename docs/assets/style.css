@@ -16,9 +16,9 @@
   --muted: #736e65;
   --border: #e4ded3;
   --border-strong: #c8bfb0;
-  --accent: #8b261d;        /* 報刊硃砂印紅 */
+  --accent: #8b261d;
   --accent-soft: #f7ecea;
-  --navy: #1e3a5f;          /* 典雅藏青 */
+  --navy: #1e3a5f;
   --navy-soft: #ebf1f7;
   --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.04);
   --shadow-md: 0 6px 20px rgba(28, 27, 24, 0.06);
@@ -91,13 +91,22 @@ body {
 }
 
 .kicker {
-  display: block;
+  display: inline-block;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent);
   margin-bottom: 4px;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: letter-spacing 0.15s ease;
+}
+
+.kicker.is-expanded {
+  letter-spacing: 0.04em;
 }
 
 .masthead h1 {
@@ -307,8 +316,11 @@ h2 {
 .feed-tools {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: nowrap;
+  gap: 12px;
   font-size: 0.85rem;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .politics-toggle {
@@ -317,9 +329,12 @@ h2 {
   gap: 7px;
   cursor: pointer;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  user-select: none;
 }
 .toggle-input { position: absolute; opacity: 0; width: 0; height: 0; }
 .toggle-track {
+  flex-shrink: 0;
   width: 34px;
   height: 19px;
   border-radius: 999px;
