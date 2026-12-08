@@ -1,0 +1,69 @@
+{
+  "fp": "1208_輝達晶片_走私會計風暴",
+  "mode": "offline_rss",
+  "generated_at": "2026-12-08T11:56:50.254132+08:00",
+  "category": "科技產業",
+  "title": "輝達晶片外流風暴擴大暨PwC撤內控背書",
+  "background": "2026年12月，晶片大廠輝達（Nvidia）陷入晶片走私與會計風暴。執行長黃仁勳改口證實有搭載輝達晶片之整機遭走私，引發技嘉AI機櫃輸中等供應鏈波及，傳出NVIDIA出貨暫停、審查出口加強。同時，會計師事務所PwC突撤內控背書，新加坡交易恐逼財報重編，部分董事喊煞車。美國國會亦公布法務長泰特訪談紀錄，指川普政府曾擬對銷中H200晶片抽成最高25%遭黃仁勳勸退。",
+  "perspectives": {
+    "side_a": {
+      "label": "供應鏈與分析師",
+      "points": [
+        "坦言出貨非全面凍結，但欣興因加強審查殺到跌停，華碩與仁寶等廠陸續因應出貨變數。",
+        "憂心審查與會計風暴恐衝擊台灣出口及供應鏈安全。"
+      ]
+    },
+    "side_b": {
+      "label": "輝達官方",
+      "points": [
+        "黃仁勳坦承整機遭走私並正重新清查在台出貨。",
+        "法務長泰特於國會訪談中說明相關銷中晶片政策與背景。"
+      ]
+    }
+  },
+  "notice": "查證財報重編與出貨審查進度",
+  "needs_followup": true,
+  "slug": "輝達晶片外流風暴擴大暨PwC撤內控背書",
+  "file_path": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/output/articles/2026/12/08/062856-輝達晶片外流風暴擴大暨PwC撤內控背書-1208_輝達晶片_走私會計風暴.json",
+  "primary_source": {
+    "batch_code": "N5",
+    "id": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxOeTg1Tjh2VGpyaFplSEdGY1NrSkttcjlma2pkRUNJcHlJX1BuZGhZeXNCWjc0R3dTVVFrd1NVYzUyV3pOTUoyY3VGa1hrVVQyLTQtdkM0Wm5LcHB3M3RWWHdLZ2otbWRqWnIxd0wxMWVtZzc5d3Q2cUUyZ3ZGa1hNaU1XUnJZMFJIT3kzYkxOQlJiRlJfb3FnTVlkTDRPYzhlSnpxai11T0lVQnpESGE0TExzRVoxVjlNT0dpTGxvcDRnRzlMcGhaYWRNeEJBOWlyaWl4RjduVV9iT2ZYanVDVXNMdXdNQkJmcldQU01vUVFWTTBXQTk2UklCLWh5dUZ6b2VrUU5Vd0FmeWNZZzdLX3J3MElKOEZmR2ljNktTaHBvTWl0MkY1bU1GS2RyQ2UwaDQ4SXlxUnY3cllxSGZScDVTV2lxZldhaUY2a3BqYWN4QnB3Tm0yd1NiT19ETmxVUFlYOVd1aUtEMzZHRTJVY1hVSUw3aFpRQjNJU2VqVTlUNnhrVzhDUEt1VnRVbzNERzBBYUU1STlYU3diXzR5MGxCM0dRWlV3LVBVVmNQZW5SZmlhb3J4bllmdUdvekgxWkx2QTZSbHZwY0pJOGhMQVdZVW9QMjN4S0w2OWJOU1lVTXF4VEpJ?oc=5",
+    "source": "Google新聞台灣焦點",
+    "title": "輝達晶片走私3／黃仁勳改口「搭載輝達晶片整機遭走私」 技嘉AI機櫃輸中害慘供應鏈",
+    "url": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxOeTg1Tjh2VGpyaFplSEdGY1NrSkttcjlma2pkRUNJcHlJX1BuZGhZeXNCWjc0R3dTVVFrd1NVYzUyV3pOTUoyY3VGa1hrVVQyLTQtdkM0Wm5LcHB3M3RWWHdLZ2otbWRqWnIxd0wxMWVtZzc5d3Q2cUUyZ3ZGa1hNaU1XUnJZMFJIT3kzYkxOQlJiRlJfb3FnTVlkTDRPYzhlSnpxai11T0lVQnpESGE0TExzRVoxVjlNT0dpTGxvcDRnRzlMcGhaYWRNeEJBOWlyaWl4RjduVV9iT2ZYanVDVXNMdXdNQkJmcldQU01vUVFWTTBXQTk2UklCLWh5dUZ6b2VrUU5Vd0FmeWNZZzdLX3J3MElKOEZmR2ljNktTaHBvTWl0MkY1bU1GS2RyQ2UwaDQ4SXlxUnY3cllxSGZScDVTV2lxZldhaUY2a3BqYWN4QnB3Tm0yd1NiT19ETmxVUFlYOVd1aUtEMzZHRTJVY1hVSUw3aFpRQjNJU2VqVTlUNnhrVzhDUEt1VnRVbzNERzBBYUU1STlYU3diXzR5MGxCM0dRWlV3LVBVVmNQZW5SZmlhb3J4bllmdUdvekgxWkx2QTZSbHZwY0pJOGhMQVdZVW9QMjN4S0w2OWJOU1lVTXF4VEpJ?oc=5",
+    "published_at": "2026-12-08T06:28:56+08:00",
+    "summary": "輝達晶片走私3／黃仁勳改口「搭載輝達晶片整機遭走私」 技嘉AI機櫃輸中害慘供應鏈 Yahoo新聞 鴻海、廣達未獲指示！ NVIDIA出貨傳按暫停、然供應鏈坦言「非全面凍結」 DIGITIMES 黃仁勳陷外流晶片疑雲！他曝「美國正在做2件事」：台灣產業恐遭掏空 Yahoo新聞 輝達 AI 伺服器暫停出貨？華碩與仁寶回應了 經濟日報 焦點股》欣興：輝達加強審查台灣出口產品 殺到跌停 自由時報",
+    "rss_text": "輝達晶片走私3／黃仁勳改口「搭載輝達晶片整機遭走私」 技嘉AI機櫃輸中害慘供應鏈 Yahoo新聞\n鴻海、廣達未獲指示！ NVIDIA出貨傳按暫停、然供應鏈坦言「非全面凍結」 DIGITIMES\n黃仁勳陷外流晶片疑雲！他曝「美國正在做2件事」：台灣產業恐遭掏空 Yahoo新聞\n輝達 AI 伺服器暫停出貨？華碩與仁寶回應了 經濟日報\n焦點股》欣興：輝達加強審查台灣出口產品 殺到跌停 自由時報"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N6",
+      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBoT2ktMFJhMUNZQWhzbURoRTJvN0NFSUVoMU9WS3pHQi1qZ2x6WXNXMW1HTE81NDEzN29ZZHRPdDh0dDJYbVdlNVMwSU1FdXdJYUpBMUYtdE5weFVlT0VZ0gFkQVVfeXFMT2FTTWVsUGNmQ2xnNzU5RGI4ZzRwMHkyQ1RITVdGODFicGlDMmlweDRRZzBKemNBSWVraVN1eXFRZ19NTDhlaTRVWkkzNWYyYXJTY2xqNmI0eXBZaGxTMGN6dGVabw?oc=5",
+      "source": "Google新聞台灣焦點",
+      "title": "輝達爆會計風暴！PwC突撤內控背書 新加坡交易恐逼財報重編",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBoT2ktMFJhMUNZQWhzbURoRTJvN0NFSUVoMU9WS3pHQi1qZ2x6WXNXMW1HTE81NDEzN29ZZHRPdDh0dDJYbVdlNVMwSU1FdXdJYUpBMUYtdE5weFVlT0VZ0gFkQVVfeXFMT2FTTWVsUGNmQ2xnNzU5RGI4ZzRwMHkyQ1RITVdGODFicGlDMmlweDRRZzBKemNBSWVraVN1eXFRZ19NTDhlaTRVWkkzNWYyYXJTY2xqNmI0eXBZaGxTMGN6dGVabw?oc=5",
+      "published_at": "2026-12-08T08:44:11+08:00",
+      "summary": "輝達爆會計風暴！PwC突撤內控背書 新加坡交易恐逼財報重編 自由財經 輝達重查在台出貨 分析師：風暴恐燒向盧特尼克 - 新聞 MoneyDJ 輝達會計風暴擴大！ PwC撤內控背書 恐引發財報重述 Yahoo股市 輝達、黃仁勳關鍵72小時倒數 能否如期繳交財報最受矚目 經濟日報 輝達財報爆變數！補交倒數計時 部分董事喊踩煞車 ETtoday財經雲",
+      "rss_text": "輝達爆會計風暴！PwC突撤內控背書 新加坡交易恐逼財報重編 自由財經\n輝達重查在台出貨 分析師：風暴恐燒向盧特尼克 - 新聞 MoneyDJ\n輝達會計風暴擴大！ PwC撤內控背書 恐引發財報重述 Yahoo股市\n輝達、黃仁勳關鍵72小時倒數 能否如期繳交財報最受矚目 經濟日報\n輝達財報爆變數！補交倒數計時 部分董事喊踩煞車 ETtoday財經雲"
+    },
+    {
+      "batch_code": "N15",
+      "id": "https://www.cna.com.tw/news/aopl/202612080053.aspx",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "證詞揭川普曾擬對銷中H200抽成25% 遭黃仁勳勸退",
+      "url": "https://www.cna.com.tw/news/aopl/202612080053.aspx",
+      "published_at": "2026-12-08T11:01:00+08:00",
+      "summary": "（中央社華盛頓7日綜合外電報導）美國國會今天公布晶片大廠輝達（Nvidia）法務長泰特（Tim Teter）的訪談紀錄，揭露川普政府曾考慮對輝達銷往中國的H200晶片抽成最高25%，但遭執行長黃仁勳勸退。",
+      "rss_text": "（中央社華盛頓7日綜合外電報導）美國國會今天公布晶片大廠輝達（Nvidia）法務長泰特（Tim Teter）的訪談紀錄，揭露川普政府曾考慮對輝達銷往中國的H200晶片抽成最高25%，但遭執行長黃仁勳勸退。"
+    }
+  ],
+  "related_coverage": [
+    {
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "輝達法務長眾院作證逐字稿出爐 稱不知黃仁勳在想什麼",
+      "url": "https://www.cna.com.tw/news/aopl/202612080009.aspx",
+      "published_at": "2026-12-08T06:22:20+08:00",
+      "summary": ""
+    }
+  ]
+}
