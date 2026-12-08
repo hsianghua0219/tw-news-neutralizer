@@ -1,11 +1,21 @@
 (() => {
-  const STORAGE_KEY = "pm_newsroom_prefs_v1";
-  const DATA_SOURCES = [
-    "./data/neutralized_articles.json",
-    "../output/neutralized_articles.json",
-  ];
+  const STORAGE_KEY = "toner_newsroom_prefs_v1";
+  const DATA_SOURCES = ["./data/neutralized_articles.json"];
 
-  // 短詞 → 公共安全／關懷／查核小卡映射
+  const CATEGORY_MAP = {
+    社會: "社會",
+    社會公共: "社會",
+    民生: "民生",
+    民生經濟: "民生",
+    政治: "政治",
+    台灣政治: "政治",
+    臺灣政治: "政治",
+    科技: "科技",
+    科技產業: "科技",
+    國際: "國際",
+    國際動態: "國際",
+  };
+
   const NOTICE_CARD_RULES = [
     {
       keywords: ["165", "詐騙", "反詐", "假投資"],
@@ -40,6 +50,11 @@
     hidePolitics: false,
     report: null,
   };
+
+  function normalizeCategory(rawCat) {
+    const c = String(rawCat || "").trim();
+    return CATEGORY_MAP[c] || c || "綜合";
+  }
 
   function loadPrefs() {
     try {
@@ -79,6 +94,59 @@
           : root.dataset.textSize;
       btn.setAttribute("aria-pressed", String(current === val));
     });
+  }
+
+  function bindKickerExpansion() {
+    const kicker = document.querySelector(".kicker[data-abbr][data-full]");
+    if (!kicker) return;
+
+    const abbrText = kicker.dataset.abbr;
+    const fullText = kicker.dataset.full;
+    let longPressTimer = null;
+    let isLongPressed = false;
+
+    const expand = () => {
+      kicker.textContent = fullText;
+      kicker.classList.add("is-expanded");
+    };
+
+    const restore = () => {
+      kicker.textContent = abbrText;
+      kicker.classList.remove("is-expanded");
+    };
+
+    kicker.addEventListener("mouseenter", expand);
+    kicker.addEventListener("mouseleave", () => {
+      if (!isLongPressed) restore();
+    });
+    kicker.addEventListener("focus", expand);
+    kicker.addEventListener("blur", restore);
+
+    kicker.addEventListener(
+      "touchstart",
+      (e) => {
+        isLongPressed = false;
+        clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          isLongPressed = true;
+          expand();
+        }, 350);
+        e.stopPropagation();
+      },
+      { passive: true }
+    );
+
+    const endTouch = (e) => {
+      clearTimeout(longPressTimer);
+      if (isLongPressed) {
+        e.preventDefault();
+        isLongPressed = false;
+        restore();
+      }
+    };
+
+    kicker.addEventListener("touchend", endTouch, { passive: false });
+    kicker.addEventListener("touchcancel", endTouch, { passive: false });
   }
 
   function resolveNoticeCard(noticeText) {
@@ -163,8 +231,9 @@
     const filtered = rawArticles.filter((item) => {
       if (item.status !== "ok" || !item.article) return false;
       const art = item.article;
-      if (state.hidePolitics && art.category === "台灣政治") return false;
-      if (state.category !== "ALL" && art.category !== state.category) return false;
+      const cat = normalizeCategory(art.category);
+      if (state.hidePolitics && cat === "政治") return false;
+      if (state.category !== "ALL" && cat !== state.category) return false;
       if (state.view === "editions" && state.slot !== "all") {
         const pub = item.primary && item.primary.published_at;
         if (getTimeSlot(pub) !== state.slot) return false;
@@ -172,7 +241,7 @@
       return true;
     });
 
-    statusEl.textContent = `顯示 ${filtered.length} 則報導`;
+    statusEl.textContent = `${filtered.length} 則`;
 
     if (filtered.length === 0) {
       listEl.innerHTML = `<div class="story-card"><p class="muted">目前篩選條件下尚無已歸檔報導。</p></div>`;
@@ -182,6 +251,7 @@
     listEl.innerHTML = filtered
       .map((item) => {
         const art = item.article;
+        const cat = normalizeCategory(art.category);
         const pubTime = item.primary && item.primary.published_at;
         const modeLabel = item.mode === "online_search" ? "聯網查證" : "離線文本";
         const noticeCard = resolveNoticeCard(art.notice);
@@ -194,7 +264,7 @@
         return `
           <article class="story-card">
             <div class="story-meta">
-              <span class="badge-cat">${escapeHtml(art.category || "綜合")}</span>
+              <span class="badge-cat">${escapeHtml(cat)}</span>
               <span class="badge-mode">${modeLabel}</span>
               <span>${escapeHtml(formatTime(pubTime))}</span>
               <span>・指紋 <code>${escapeHtml(item.fp || "")}</code></span>
@@ -242,7 +312,7 @@
         return;
       } catch (_) {}
     }
-    document.getElementById("feed-status").textContent = "尚未讀取到報導資料檔";
+    document.getElementById("feed-status").textContent = "0 則";
   }
 
   function bindEvents() {
@@ -297,6 +367,7 @@
   }
 
   loadPrefs();
+  bindKickerExpansion();
   bindEvents();
   initData();
 })();
