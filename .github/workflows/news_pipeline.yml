@@ -70,6 +70,8 @@ jobs:
           GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
           GEMINI_KEY_WRITER: ${{ secrets.GEMINI_KEY_WRITER }}
         run: |
+          mkdir -p docs/articles output
+
           MODE="${{ github.event.inputs.mode || 'full' }}"
           HOURS="${{ github.event.inputs.hours || '16' }}"
           BATCH_SIZE="${{ github.event.inputs.batch_size || '6' }}"
@@ -102,8 +104,8 @@ jobs:
           path: |
             output/dry_run_preview.json
             output/digest_preview.json
-            output/neutralized_articles.json
-            output/articles/
+            output/run_latest.json
+            docs/articles/
           if-no-files-found: ignore
 
       - name: Commit and push pipeline outputs
@@ -113,8 +115,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -f output/dry_run_preview.json output/digest_preview.json output/neutralized_articles.json 2>/dev/null || true
-          git add output/articles/ 2>/dev/null || true
+          git add -f output/run_latest.json output/dry_run_preview.json output/digest_preview.json 2>/dev/null || true
+          git add docs/articles/ 2>/dev/null || true
 
           if git diff --cached --quiet; then
             echo "沒有新的產物變更，略過 commit 與 push。"
@@ -122,6 +124,6 @@ jobs:
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(pipeline): update outputs & articles (${STAMP})"
+          git commit -m "chore(pipeline): update run_latest & title articles (${STAMP})"
           git pull --rebase --autostash origin HEAD
           git push
