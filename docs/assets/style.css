@@ -319,12 +319,12 @@ h2 {
   font-weight: 600;
 }
 
-/* 導覽列下方的閱讀控制列 */
+/* 導覽列下方的閱讀控制列：左側展開時右側維持頂列不往下掉 */
 .news-controls-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 10px 14px;
   margin: 10px 0 20px;
@@ -333,10 +333,15 @@ h2 {
   border-radius: var(--radius-md);
 }
 
+.reader-tools {
+  min-width: 0;
+}
+
 .reader-tools summary {
   cursor: pointer;
   font-size: 0.86rem;
   font-weight: 600;
+  line-height: 1.5;
   color: var(--ink-secondary);
   user-select: none;
 }
@@ -378,6 +383,7 @@ h2 {
   flex-wrap: nowrap;
   gap: 12px;
   font-size: 0.85rem;
+  line-height: 1.5;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -539,7 +545,7 @@ h2 {
   color: var(--ink);
 }
 
-/* 收合時顯示的精簡導讀；展開詳情時隐藏 */
+/* 收合時顯示的精簡導讀；展開詳情時隱藏 */
 .story-lead {
   margin: 0 0 16px;
   color: var(--ink-secondary);
@@ -567,9 +573,9 @@ h2 {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-subtle);
-  color: var(--ink);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 600;
@@ -580,31 +586,33 @@ h2 {
 
 .further-reading-btn::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--muted);
+  transition: background-color 0.16s ease;
 }
 
 .further-reading-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+/* 延伸展開狀態：溫和融入報刊底色的凸顯，不反白全黑／全白 */
+.further-reading-btn[aria-expanded="true"] {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-.further-reading-btn[aria-expanded="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
-}
-
 .further-reading-btn[aria-expanded="true"]::before {
-  background: var(--bg);
+  background: var(--accent);
 }
 
 .further-reading-arrow {
-  font-size: 0.78rem;
-  opacity: 0.8;
+  font-size: 0.76rem;
+  opacity: 0.85;
 }
 
 /* 展開後的完整報導區塊 */
@@ -752,17 +760,18 @@ h2 {
   color: var(--muted);
 }
 
-/* 系統狀態儀表板：三欄並行 */
+/* 系統狀態儀表板：同一排三張卡牌並排 */
 .system-status-section { margin-top: 36px; }
 .dashboard {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 12px;
 }
-@media (max-width: 680px) { .dashboard { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .dashboard { grid-template-columns: 1fr; } }
 
 .metric {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -770,7 +779,7 @@ h2 {
 }
 .metric span:first-child { font-size: 0.8rem; color: var(--muted); display: block; }
 .metric strong { font-family: var(--heading-font); font-size: 1.25rem; display: block; margin: 4px 0; }
-.status-note { font-size: 0.78rem; color: var(--muted); }
+.status-note { font-size: 0.78rem; color: var(--muted); display: block; }
 
 .empty-state {
   text-align: center;
