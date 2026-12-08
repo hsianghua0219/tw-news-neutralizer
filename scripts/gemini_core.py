@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import time
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 
 from google import genai
@@ -111,20 +112,90 @@ def parse_json_object(raw_text: str) -> dict[str, Any]:
     return parsed
 
 
-def collect_candidates(hours: int, threshold: float) -> dict[str, Any]:
+def normalize_url(raw_url: str) -> str:
+    """移除常見追蹤參數並正規化 URL，避免同一新聞因追蹤參數被誤判為新連結。"""
+    u = (raw_url or "").strip()
+    if not u:
+        return ""
+    parsed = urlparse(u)
+    clean_query = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith(("utm_", "fbclid", "gclid", "mc_", "spm", "ref"))
+    ]
+    return urlunparse(
+        (
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            parsed.path.rstrip("/"),
+            "",
+            urlencode(clean_query, doseq=True),
+            "",
+        )
+    )
+
+
+def load_published_history(articles_dir: str = "output/articles", recent_files_limit: int = 400) -> dict[str, Any]:
+    """掃描既已歸檔的文章 JSON，回傳已發正規化 URL 集合與歷史事件指紋清單。"""
+    root = resolve_path(articles_dir)
+    published_urls: set[str] = set()
+    published_fps: list[str] = []
+
+    if not root.exists():
+        return {"urls": published_urls, "fps": published_fps}
+
+    json_files = sorted(root.rglob("*.json"), reverse=True)[:recent_files_limit]
+    for jf in json_files:
+        try:
+            data = json.loads(jf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+
+        fp = str(data.get("fp") or "").strip()
+        if fp and fp not in published_fps:
+            published_fps.append(fp)
+
+        primary = data.get("primary_source") or {}
+        for ref in [primary, *(data.get("supplemental_refs") or []), *(data.get("related_coverage") or [])]:
+            if isinstance(ref, dict):
+                norm = normalize_url(str(ref.get("url") or ""))
+                if norm:
+                    published_urls.add(norm)
+
+    return {"urls": published_urls, "fps": published_fps}
+
+
+def collect_candidates(hours: int, threshold: float, articles_dir: str = "output/articles") -> dict[str, Any]:
+    history = load_published_history(articles_dir=articles_dir)
+    published_urls: set[str] = history["urls"]
+
     raw_items, run_report = fetch_recent_rss(hours=hours)
-    dedup_res = deduplicate_items(raw_items, threshold=threshold, max_candidates=None)
+
+    # 源頭過濾：剔除歷史已發過的連結，不進後續去重與 Gemini 呼叫
+    fresh_raw_items = [
+        item for item in raw_items if normalize_url(str(item.get("url") or "")) not in published_urls
+    ]
+    already_published_count = len(raw_items) - len(fresh_raw_items)
+
+    dedup_res = deduplicate_items(fresh_raw_items, threshold=threshold, max_candidates=None)
     candidates = dedup_res["candidates"]
     related_links = dedup_res["related_links"]
     deduped_items = [x for x in related_links if x.get("status") == "deduped"]
+
     print_run_report(
         run_report,
         deduped_count=len(candidates),
         dropped_count=len(deduped_items),
         sample_items=candidates,
     )
+    print(f"[源頭歷史過濾] 已排除歷史已發連結：{already_published_count} 筆（既有指紋：{len(history['fps'])} 組）")
+
     return {
         "raw_items": raw_items,
+        "already_published_count": already_published_count,
+        "published_fps": history["fps"],
         "filtered_out": dedup_res.get("filtered_out", 0),
         "candidates": candidates,
         "related_links": related_links,
