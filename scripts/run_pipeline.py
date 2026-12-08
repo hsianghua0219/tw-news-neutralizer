@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 from pathlib import Path
 import sys
@@ -22,6 +23,7 @@ from gemini_core import (
     DEFAULT_SCOUT_MODEL,
     DEFAULT_SCOUT_PROMPT_FILE,
     DEFAULT_WRITER_MODEL,
+    TAIPEI_TZ,
     collect_candidates,
     now_taipei,
     resolve_path,
@@ -38,10 +40,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--full", action="store_true", help="完整執行第一階段 + 第二階段")
     parser.add_argument("--force-offline", action="store_true", help="第二階段強制走離線 RSS 模式")
     parser.add_argument("--slot", type=str, default="", help="時段名稱（由工作流定時命名）")
-    parser.add_argument("--hours", type=int, default=16, help="時間窗（小時）")
+    parser.add_argument("--hours", type=int, default=6, help="時間窗（小時，預設 6）")
     parser.add_argument("--threshold", type=float, default=0.24, help="關聯建圖門檻")
-    parser.add_argument("--max-integrate", type=int, default=0, help="第一階段最多處理幾個批次（0 為全數）")
-    parser.add_argument("--batch-size", type=int, default=6, help="第一階段每批候選筆數")
+    parser.add_argument("--max-integrate", type=int, default=3, help="第一階段最多處理幾個批次（0 為全數，預設 3）")
+    parser.add_argument("--batch-size", type=int, default=20, help="第一階段每批候選筆數（預設 20）")
     parser.add_argument("--summary-max-chars", type=int, default=120, help="第一階段摘要最大字元數（0 不截斷）")
     parser.add_argument("--model", type=str, default=DEFAULT_SCOUT_MODEL, help="第一階段模型")
     parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段模型")
@@ -53,6 +55,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--log-dir", type=str, default="output", help="運行診斷日誌目錄")
     parser.add_argument("--digest-output", type=str, default="output/digest_preview.json", help="第一階段暫存檔路徑")
     return parser.parse_args()
+
+
+def _parse_iso_taipei(raw: Any) -> datetime | None:
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt.astimezone(TAIPEI_TZ) if dt.tzinfo else dt.replace(tzinfo=TAIPEI_TZ)
+    except ValueError:
+        return None
 
 
 def main() -> None:
@@ -103,6 +115,8 @@ def main() -> None:
             prompt_file=args.prompt_file,
             max_retries=args.max_retries,
         )
+        stage1_report["slot"] = slot
+        stage1_report["generated_at"] = run_dt.isoformat(timespec="seconds")
         persist_stage1_digest(stage1_report=stage1_report, digest_output=args.digest_output)
         events_for_stage2 = stage1_report.get("events") or []
     elif run_stage2:
@@ -113,6 +127,11 @@ def main() -> None:
         if isinstance(digest_data, dict):
             stage1_report = digest_data
             events_for_stage2 = digest_data.get("events") or []
+            if not (args.slot or "").strip() and isinstance(digest_data.get("slot"), str) and digest_data["slot"].strip():
+                slot = sanitize_slot_name(digest_data["slot"])
+            parsed_dt = _parse_iso_taipei(digest_data.get("generated_at"))
+            if parsed_dt is not None:
+                run_dt = parsed_dt
 
     if not run_stage2:
         log_file = persist_pipeline_log(
@@ -153,12 +172,13 @@ def main() -> None:
         stage2_report=stage2_report,
         log_dir=args.log_dir,
     )
-    total_tokens = int(((stage2_report.get("total_usage") or {}).get("total_tokens")) or 0)
+    s1_tokens = int((((stage1_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
+    s2_tokens = int(((stage2_report.get("total_usage") or {}).get("total_tokens")) or 0)
     print(
         f"=== 完成｜時段版面：{persisted['edition_file']}｜"
         f"單篇歸檔：{persisted['saved_article_count']} 篇｜"
         f"系統板塊：{persisted['system_status_file']}｜"
-        f"運行日誌：{log_file}｜Tokens：{total_tokens} ==="
+        f"運行日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens}（S1:{s1_tokens} / S2:{s2_tokens}）==="
     )
 
 
