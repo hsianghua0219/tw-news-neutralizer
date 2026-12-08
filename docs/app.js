@@ -1,6 +1,9 @@
 (() => {
   const STORAGE_KEY = "toner_newsroom_prefs_v1";
-  const DATA_SOURCES = ["./data/neutralized_articles.json"];
+  const INDEX_SOURCES = [
+    "./articles/index.json",
+    "./data/neutralized_articles.json",
+  ];
 
   const CATEGORY_MAP = {
     社會: "社會",
@@ -48,8 +51,30 @@
     slot: "all",
     category: "ALL",
     hidePolitics: false,
-    report: null,
+    meta: null,
+    entries: [],
   };
+
+  const detailCache = new Map();
+
+  function sanitizeTitleFilename(title, maxLen = 180) {
+    let cleaned = String(title || "")
+      .trim()
+      .replace(/[\\/:*?"<>|]+/g, "＿")
+      .replace(/\s+/g, " ")
+      .replace(/^[ .]+|[ .]+$/g, "");
+    if (!cleaned) cleaned = "untitled";
+    if (cleaned.length > maxLen) {
+      cleaned = cleaned.slice(0, maxLen);
+    }
+    return `${cleaned}.json`;
+  }
+
+  function resolveArticleFile(entry) {
+    if (entry && entry.file) return entry.file;
+    const title = (entry && entry.title) || (entry && entry.article && entry.article.title) || "";
+    return `./articles/${encodeURIComponent(sanitizeTitleFilename(title))}`;
+  }
 
   function normalizeCategory(rawCat) {
     const c = String(rawCat || "").trim();
@@ -149,14 +174,20 @@
     return `<div class="side-box"><span class="side-label">${escapeHtml(label)}</span>${body}</div>`;
   }
 
-  function renderSources(item) {
-    const list = [];
-    if (item.primary && item.primary.url) {
-      list.push({ tag: "主來源", ...item.primary });
+  function renderSourcesFromDetail(detailItem) {
+    if (!detailItem) {
+      return `<p class="muted">展開後將讀取該篇標題對應的 JSON 來源與時間軸。</p>`;
     }
-    (item.supplemental_refs || []).forEach((r) => list.push({ tag: "同事件補充", ...r }));
-    (item.related_coverage || []).forEach((r) => list.push({ tag: "相關報導", ...r }));
-    if (list.length === 0) return "";
+    const list = [];
+    if (detailItem.primary && detailItem.primary.url) {
+      list.push({ tag: "主來源", ...detailItem.primary });
+    }
+    (detailItem.supplemental_refs || []).forEach((r) => list.push({ tag: "同事件補充", ...r }));
+    (detailItem.related_coverage || []).forEach((r) => list.push({ tag: "相關報導", ...r }));
+
+    if (list.length === 0) {
+      return `<p class="muted">此篇 JSON 尚未附帶外部來源連結。</p>`;
+    }
 
     const rows = list
       .map(
@@ -167,23 +198,82 @@
       )
       .join("");
 
-    return `<details class="sources-details"><summary>可追溯來源與時間軸（共 ${list.length} 筆）</summary><ul class="source-timeline">${rows}</ul></details>`;
+    return `<ul class="source-timeline">${rows}</ul>`;
+  }
+
+  async function fetchArticleByTitleFile(fileUrl) {
+    if (!fileUrl) return null;
+    if (detailCache.has(fileUrl)) {
+      return detailCache.get(fileUrl);
+    }
+    const res = await fetch(fileUrl, { cache: "no-store" });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    detailCache.set(fileUrl, data);
+    return data;
+  }
+
+  function normalizeIndexEntries(rawJson) {
+    if (Array.isArray(rawJson.items)) {
+      return rawJson.items.map((it) => {
+        const title = it.title || (it.article && it.article.title) || "未命名報導";
+        const file = it.file || `./articles/${encodeURIComponent(sanitizeTitleFilename(title))}`;
+        return {
+          fp: it.fp || "",
+          title,
+          category: it.category || (it.article && it.article.category) || "綜合",
+          mode: it.mode || "offline_text",
+          published_at: it.published_at || (it.primary && it.primary.published_at) || "",
+          background: it.background_preview || (it.article && it.article.background) || "",
+          side_a_label: it.side_a_label || "相關方甲",
+          side_b_label: it.side_b_label || "相關方乙",
+          notice: it.notice || (it.article && it.article.notice) || "",
+          needs_followup: Boolean(it.needs_followup),
+          file,
+        };
+      });
+    }
+
+    if (Array.isArray(rawJson.articles)) {
+      return rawJson.articles
+        .filter((it) => it && it.status === "ok" && it.article)
+        .map((it) => {
+          const art = it.article;
+          const title = art.title || it.title || "未命名報導";
+          const file = it.json_file || `./articles/${encodeURIComponent(sanitizeTitleFilename(title))}`;
+          detailCache.set(file, it);
+          return {
+            fp: it.fp || "",
+            title,
+            category: art.category || "綜合",
+            mode: it.mode || "offline_text",
+            published_at: (it.primary && it.primary.published_at) || "",
+            background: art.background || "",
+            side_a_label: (art.perspectives && art.perspectives.side_a && art.perspectives.side_a.label) || "相關方甲",
+            side_b_label: (art.perspectives && art.perspectives.side_b && art.perspectives.side_b.label) || "相關方乙",
+            notice: art.notice || "",
+            needs_followup: Boolean(art.needs_followup),
+            file,
+          };
+        });
+    }
+
+    return [];
   }
 
   function renderArticles() {
     const listEl = document.getElementById("story-list");
     const statusEl = document.getElementById("feed-status");
-    const rawArticles = (state.report && state.report.articles) || [];
+    const entries = state.entries || [];
 
-    const filtered = rawArticles.filter((item) => {
-      if (item.status !== "ok" || !item.article) return false;
-      const art = item.article;
-      const cat = normalizeCategory(art.category);
+    const filtered = entries.filter((entry) => {
+      const cat = normalizeCategory(entry.category);
       if (state.hidePolitics && cat === "政治") return false;
       if (state.category !== "ALL" && cat !== state.category) return false;
       if (state.view === "editions" && state.slot !== "all") {
-        const pub = item.primary && item.primary.published_at;
-        if (getTimeSlot(pub) !== state.slot) return false;
+        if (getTimeSlot(entry.published_at) !== state.slot) return false;
       }
       return true;
     });
@@ -196,44 +286,99 @@
     }
 
     listEl.innerHTML = filtered
-      .map((item) => {
-        const art = item.article;
-        const cat = normalizeCategory(art.category);
-        const pubTime = item.primary && item.primary.published_at;
-        const modeLabel = item.mode === "online_search" ? "聯網查證" : "離線文本";
-        const noticeCard = resolveNoticeCard(art.notice);
+      .map((entry) => {
+        const cat = normalizeCategory(entry.category);
+        const modeLabel = entry.mode === "online_search" ? "聯網查證" : "離線文本";
+        const noticeCard = resolveNoticeCard(entry.notice);
         const noticeHtml = noticeCard
           ? `<div class="notice-card ${noticeCard.tone === "info" ? "info" : ""}"><div><span class="notice-title">${escapeHtml(
               noticeCard.title
             )}</span><span>${escapeHtml(noticeCard.body)}</span></div></div>`
           : "";
 
+        const cachedDetail = detailCache.get(entry.file);
+        const cachedArt = cachedDetail && cachedDetail.article;
+
+        const backgroundText = cachedArt && cachedArt.background ? cachedArt.background : entry.background;
+        const sideAHtml = cachedArt
+          ? renderSideBox(cachedArt.perspectives && cachedArt.perspectives.side_a, entry.side_a_label)
+          : `<div class="side-box"><span class="side-label">${escapeHtml(entry.side_a_label)}</span><p class="side-empty">展開來源或詳情以載入完整立場</p></div>`;
+        const sideBHtml = cachedArt
+          ? renderSideBox(cachedArt.perspectives && cachedArt.perspectives.side_b, entry.side_b_label)
+          : `<div class="side-box"><span class="side-label">${escapeHtml(entry.side_b_label)}</span><p class="side-empty">展開來源或詳情以載入完整立場</p></div>`;
+
+        const sourcesBodyHtml = cachedDetail
+          ? renderSourcesFromDetail(cachedDetail)
+          : `<p class="muted">展開後將抓取 <code>${escapeHtml(entry.file)}</code></p>`;
+
         return `
-          <article class="story-card">
+          <article class="story-card" data-file="${escapeHtml(entry.file)}">
             <div class="story-meta">
               <span class="badge-cat">${escapeHtml(cat)}</span>
               <span class="badge-mode">${modeLabel}</span>
-              <span>${escapeHtml(formatTime(pubTime))}</span>
-              <span>・指紋 <code>${escapeHtml(item.fp || "")}</code></span>
-              ${art.needs_followup ? `<span class="badge-followup">持續追蹤</span>` : ""}
+              <span>${escapeHtml(formatTime(entry.published_at))}</span>
+              ${entry.fp ? `<span>・指紋 <code>${escapeHtml(entry.fp)}</code></span>` : ""}
+              ${entry.needs_followup ? `<span class="badge-followup">持續追蹤</span>` : ""}
             </div>
-            <h3 class="story-title">${escapeHtml(art.title || "")}</h3>
-            <p class="story-background">${escapeHtml(art.background || "")}</p>
+            <h3 class="story-title">${escapeHtml(entry.title || "")}</h3>
+            <p class="story-background">${escapeHtml(backgroundText || "")}</p>
             <div class="perspectives-grid">
-              ${renderSideBox(art.perspectives && art.perspectives.side_a, "相關方甲")}
-              ${renderSideBox(art.perspectives && art.perspectives.side_b, "相關方乙")}
+              ${sideAHtml}
+              ${sideBHtml}
             </div>
             ${noticeHtml}
-            ${renderSources(item)}
+            <details class="sources-details" data-file="${escapeHtml(entry.file)}">
+              <summary>載入完整報導與可追溯來源（${escapeHtml(entry.file)}）</summary>
+              <div class="detail-body">${sourcesBodyHtml}</div>
+            </details>
           </article>
         `;
       })
       .join("");
+
+    listEl.querySelectorAll("details.sources-details").forEach((detailsEl) => {
+      detailsEl.addEventListener("toggle", async () => {
+        if (!detailsEl.open) return;
+        const fileUrl = detailsEl.dataset.file;
+        const bodyEl = detailsEl.querySelector(".detail-body");
+        const cardEl = detailsEl.closest(".story-card");
+        if (!bodyEl || !fileUrl) return;
+
+        if (detailCache.has(fileUrl)) {
+          bodyEl.innerHTML = renderSourcesFromDetail(detailCache.get(fileUrl));
+          return;
+        }
+
+        bodyEl.innerHTML = `<p class="muted">正在讀取 ${escapeHtml(fileUrl)} ...</p>`;
+        try {
+          const fullItem = await fetchArticleByTitleFile(fileUrl);
+          bodyEl.innerHTML = renderSourcesFromDetail(fullItem);
+
+          const fullArt = fullItem && fullItem.article;
+          if (fullArt && cardEl) {
+            const bgEl = cardEl.querySelector(".story-background");
+            const gridEl = cardEl.querySelector(".perspectives-grid");
+            if (bgEl && fullArt.background) {
+              bgEl.textContent = fullArt.background;
+            }
+            if (gridEl && fullArt.perspectives) {
+              gridEl.innerHTML =
+                renderSideBox(fullArt.perspectives.side_a, "相關方甲") +
+                renderSideBox(fullArt.perspectives.side_b, "相關方乙");
+            }
+          }
+        } catch (_) {
+          bodyEl.innerHTML = `<p class="muted">無法載入 ${escapeHtml(fileUrl)}，請確認該標題 JSON 檔是否存在於 docs/articles/。</p>`;
+        }
+      });
+    });
   }
 
   function renderMetrics(report) {
     if (!report) return;
-    const okCount = (report.online_ok_count || 0) + (report.offline_ok_count || 0);
+    const okCount =
+      (report.online_ok_count || 0) + (report.offline_ok_count || 0) ||
+      (Array.isArray(report.items) ? report.items.length : 0);
     document.getElementById("metric-articles").textContent = `${okCount} 篇`;
     document.getElementById("metric-modes").textContent = `${report.online_ok_count || 0} 聯網 / ${report.offline_ok_count || 0} 離線`;
     const tokens = report.total_usage && report.total_usage.total_tokens;
@@ -249,17 +394,22 @@
       weekday: "long",
     });
 
-    for (const url of DATA_SOURCES) {
+    for (const url of INDEX_SOURCES) {
       try {
         const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) continue;
-        state.report = await res.json();
-        renderMetrics(state.report);
+        const json = await res.json();
+        state.meta = json;
+        state.entries = normalizeIndexEntries(json);
+        renderMetrics(json);
         renderArticles();
         return;
       } catch (_) {}
     }
+
+    state.entries = [];
     document.getElementById("feed-status").textContent = "0 則";
+    renderArticles();
   }
 
   function bindEvents() {
