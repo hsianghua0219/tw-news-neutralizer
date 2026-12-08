@@ -103,6 +103,7 @@ jobs:
             output/dry_run_preview.json
             output/digest_preview.json
             output/neutralized_articles.json
+            output/articles/
           if-no-files-found: ignore
 
       - name: Commit and push pipeline outputs
@@ -113,6 +114,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add -f output/dry_run_preview.json output/digest_preview.json output/neutralized_articles.json 2>/dev/null || true
+          git add output/articles/ 2>/dev/null || true
 
           if git diff --cached --quiet; then
             echo "沒有新的產物變更，略過 commit 與 push。"
@@ -120,6 +122,6 @@ jobs:
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(pipeline): update outputs (${STAMP})"
+          git commit -m "chore(pipeline): update outputs & articles (${STAMP})"
           git pull --rebase --autostash origin HEAD
           git push
