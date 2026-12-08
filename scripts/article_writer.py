@@ -119,24 +119,33 @@ def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     }
 
 
-def _build_frontend_card(
+def _build_canonical_article(
     item: dict[str, Any],
     fp: str,
+    slot_name: str,
+    base_dt: datetime,
+    art_dt: datetime,
     article_rel_path: str,
 ) -> dict[str, Any]:
-    """只保留前端卡片需要的欄位，省略無關中繼資訊。"""
+    """統一標準化單篇文章的所有欄位與有效來源，供單篇歸檔與時段前端共用。"""
     art = item.get("article") if isinstance(item.get("article"), dict) else {}
     persp = art.get("perspectives") if isinstance(art.get("perspectives"), dict) else {}
     primary = item.get("primary") or item.get("primary_source") or {}
 
+    title = str(art.get("title") or item.get("title") or "未命名報導").strip() or "未命名報導"
+    published_at = str(
+        art.get("published_at") or primary.get("published_at") or item.get("published_at") or art_dt.isoformat()
+    ).strip()
+    valid_sources = extract_valid_sources(item, art)
+
     return {
         "fp": fp,
-        "title": str(art.get("title") or item.get("title") or "未命名報導").strip(),
-        "category": str(art.get("category") or "綜合").strip(),
         "mode": str(item.get("mode") or "offline_rss").strip(),
-        "published_at": str(
-            art.get("published_at") or primary.get("published_at") or item.get("published_at") or ""
-        ).strip(),
+        "slot": slot_name,
+        "generated_at": base_dt.isoformat(timespec="seconds"),
+        "title": title,
+        "category": str(art.get("category") or "綜合").strip(),
+        "published_at": published_at,
         "background": str(art.get("background") or "").strip(),
         "perspectives": {
             "side_a": _normalize_side(persp.get("side_a"), "相關方甲"),
@@ -144,8 +153,29 @@ def _build_frontend_card(
         },
         "notice": str(art.get("notice") or "").strip(),
         "needs_followup": bool(art.get("needs_followup", False)),
-        "sources": extract_valid_sources(item, art),
+        "sources": valid_sources,
         "article_file": article_rel_path,
+        # 以下為單篇完整歸檔保留的原始追蹤資訊
+        "primary_source": primary,
+        "supplemental_refs": item.get("supplemental_refs") or [],
+        "related_coverage": item.get("related_coverage") or [],
+    }
+
+
+def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
+    """從標準化文章物件抽取前端時段 JSON 需要的精簡欄位，省略原始追蹤冗餘。"""
+    return {
+        "fp": canonical["fp"],
+        "title": canonical["title"],
+        "category": canonical["category"],
+        "mode": canonical["mode"],
+        "published_at": canonical["published_at"],
+        "background": canonical["background"],
+        "perspectives": canonical["perspectives"],
+        "notice": canonical["notice"],
+        "needs_followup": canonical["needs_followup"],
+        "sources": canonical["sources"],
+        "article_file": canonical["article_file"],
     }
 
 
@@ -202,6 +232,15 @@ def _update_system_status(
     return f"./{status_path.relative_to(docs_root.parent).as_posix()}"
 
 
+def persist_stage1_digest(
+    stage1_report: dict[str, Any],
+    digest_output: str = "output/digest_preview.json",
+) -> str:
+    """將第一階段 Scout 結果統一交由 article_writer 寫入暫存檔。"""
+    target = resolve_path(digest_output)
+    return _write_json_file(target, stage1_report)
+
+
 def persist_stage2_outputs(
     stage2_report: dict[str, Any],
     docs_dir: str = "docs",
@@ -242,25 +281,19 @@ def persist_stage2_outputs(
         single_file = docs_root / "articles" / art_yymmdd / fp_filename
         single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
 
-        single_payload = {
-            "fp": fp,
-            "mode": item.get("mode"),
-            "slot": slot_name,
-            "generated_at": base_dt.isoformat(),
-            **art,
-            "title": title,
-            "published_at": art.get("published_at") or primary.get("published_at") or art_dt.isoformat(),
-            "article_file": single_rel,
-            "primary_source": primary,
-            "supplemental_refs": item.get("supplemental_refs") or [],
-            "related_coverage": item.get("related_coverage") or [],
-            "valid_sources": extract_valid_sources(item, art),
-        }
-        _write_json_file(single_file, single_payload)
+        canonical = _build_canonical_article(
+            item=item,
+            fp=fp,
+            slot_name=slot_name,
+            base_dt=base_dt,
+            art_dt=art_dt,
+            article_rel_path=single_rel,
+        )
+        _write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         item["article_file"] = single_rel
 
-        frontend_cards.append(_build_frontend_card(item, fp=fp, article_rel_path=single_rel))
+        frontend_cards.append(_to_frontend_card(canonical))
 
     edition_file = editions_day_dir / f"{slot_name}.json"
     edition_rel = f"./editions/{yymmdd}/{slot_name}.json"
@@ -299,7 +332,6 @@ def persist_stage2_outputs(
         "edition_file": edition_rel,
         "system_status_file": status_rel,
     }
-
 
 
 def persist_pipeline_log(
