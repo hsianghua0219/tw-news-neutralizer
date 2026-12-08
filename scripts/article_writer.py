@@ -327,6 +327,13 @@ def persist_stage2_outputs(
     return {
         "slot": slot_name,
         "date": yymmdd,
+        "edition_file": edition_rel,
+        "saved_article_files": saved_article_files,
+        "saved_article_count": len(saved_article_files),
+        "system_status_file": status_rel,
+    }
+
+
 def persist_pipeline_log(
     run_dt: datetime,
     slot: str,
@@ -417,4 +424,3 @@ def persist_pipeline_log(
 
     log_file = resolve_path(log_dir) / yymmdd / f"{slot_name}_log.json"
     return _write_json_file(log_file, log_payload)
-
