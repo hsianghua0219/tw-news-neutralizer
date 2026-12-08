@@ -1,12 +1,13 @@
 (() => {
   const SLOT_ORDER = ["morning", "noon", "evening", "night"];
   const SLOT_LABELS = {
-    all: "全日總覽",
+    all: "即時新聞",
     morning: "早刊",
     noon: "午刊",
     evening: "晚刊",
     night: "夜刊",
   };
+  const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
   const CATEGORY_ALIASES = {
     民生經濟: "民生經濟",
     民生: "民生經濟",
@@ -52,10 +53,11 @@
   const storedPrefs = loadStoredPrefs();
 
   const state = {
-    view: "live", // "live" | "editions"
+    view: "live", // "live" | "editions" | "timeline"
     slot: "all", // "all" | "morning" | "noon" | "evening" | "night"
     category: "ALL",
     hidePolitics: false,
+    timelineZoom: "day", // "year" | "month" | "week" | "day"
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
     textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
@@ -67,14 +69,19 @@
   };
 
   const els = {
+    editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
-    viewButtons: [...document.querySelectorAll(".news-nav-link[data-view]")],
+    viewButtons: [...document.querySelectorAll("[data-view]")],
     slotNav: document.getElementById("slot-nav"),
     slotButtons: [...document.querySelectorAll("#slot-nav [data-slot]")],
     catButtons: [...document.querySelectorAll(".category-bar [data-cat]")],
     prefButtons: [...document.querySelectorAll(".preference-button[data-pref]")],
+    feedTools: document.getElementById("feed-tools"),
     politicsToggle: document.getElementById("politics-toggle"),
-    feedStatus: document.getElementById("feed-status"),
+    politicsToggleLabel: document.getElementById("politics-toggle-label"),
+    zoomBar: document.getElementById("timeline-zoom-bar"),
+    zoomButtons: [...document.querySelectorAll(".zoom-btn[data-zoom]")],
+    zoomHint: document.getElementById("timeline-zoom-hint"),
     storyList: document.getElementById("story-list"),
     metricArticles: document.getElementById("metric-articles"),
     metricArticlesNote: document.getElementById("metric-articles-note"),
@@ -108,6 +115,17 @@
     return CATEGORY_ALIASES[raw] || raw;
   }
 
+  function isPoliticsCategory(item) {
+    const raw = String(item?.category || "").trim();
+    const mapped = getCategory(item);
+    return mapped === "台灣政治" || raw === "政治" || raw === "政治局勢";
+  }
+
+  function isTrackingArticle(item) {
+    if (!item || typeof item !== "object") return false;
+    return Boolean(item.is_tracking ?? item.tracking ?? item.follow_up);
+  }
+
   function getModeMeta(mode) {
     if (mode === "online_search" || mode === "full_ai" || mode === "deep_ai") {
       return { modifier: "deep", label: "深編綜述" };
@@ -138,6 +156,25 @@
       minute: "2-digit",
       hour12: false,
     });
+  }
+
+  function formatFullEditionDate(yymmddStr) {
+    const raw = String(yymmddStr || "").trim();
+    const parts = raw.split("/").map((n) => Number(n));
+    if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+      const year = parts[0] < 100 ? 2000 + parts[0] : parts[0];
+      const month = parts[1];
+      const day = parts[2];
+      const dt = new Date(Date.UTC(year, month - 1, day, 0, 0, 0));
+      const taipeiWeekday = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Taipei",
+        weekday: "short",
+      }).format(dt);
+      const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const wd = WEEKDAY_LABELS[map[taipeiWeekday] ?? dt.getUTCDay()];
+      return `${year} 年 ${String(month).padStart(2, "0")} 月 ${String(day).padStart(2, "0")} 日（${wd}）`;
+    }
+    return raw;
   }
 
   function getTaipeiTodayYYMMDD() {
@@ -202,15 +239,16 @@
   function syncNavUI() {
     for (const btn of els.viewButtons) {
       const v = btn.getAttribute("data-view");
-      btn.setAttribute("aria-current", state.view === v ? "page" : "false");
+      const s = btn.getAttribute("data-slot");
+      const isActive =
+        (v === "live" && state.view === "live") ||
+        (v === "editions" && state.view === "editions" && s === state.slot) ||
+        (v === "timeline" && state.view === "timeline");
+      btn.setAttribute("aria-current", isActive ? "true" : "false");
     }
 
     if (els.slotNav) {
-      els.slotNav.hidden = state.view !== "editions";
-    }
-    for (const btn of els.slotButtons) {
-      const s = btn.getAttribute("data-slot");
-      btn.setAttribute("aria-current", state.slot === s ? "true" : "false");
+      els.slotNav.hidden = false;
     }
 
     for (const btn of els.catButtons) {
@@ -218,8 +256,20 @@
       btn.setAttribute("aria-pressed", state.category === c ? "true" : "false");
     }
 
+    const showPoliticsControl = state.category === "ALL" && state.view !== "timeline";
+    if (els.feedTools) {
+      els.feedTools.hidden = !showPoliticsControl;
+    }
     if (els.politicsToggle) {
       els.politicsToggle.checked = state.hidePolitics;
+    }
+
+    if (els.zoomBar) {
+      els.zoomBar.hidden = state.view !== "timeline";
+    }
+    for (const btn of els.zoomButtons) {
+      const z = btn.getAttribute("data-zoom");
+      btn.setAttribute("aria-pressed", state.timelineZoom === z ? "true" : "false");
     }
   }
 
@@ -365,24 +415,171 @@
 
   function getFilteredArticles() {
     return getPageScopedArticles().filter((item) => {
-      const cat = getCategory(item);
-      if (state.hidePolitics && cat === "台灣政治") return false;
+      if (state.hidePolitics && isPoliticsCategory(item)) return false;
       return true;
     });
+  }
+
+  function getArticleImportanceScore(item, indexFromTop, totalCount) {
+    const srcCount = normalizeSources(item).length;
+    const isDeep = item.mode === "online_search" || item.mode === "full_ai" || item.mode === "deep_ai";
+    const recencyBonus = totalCount > 1 ? Math.round(((totalCount - 1 - indexFromTop) / (totalCount - 1)) * 4) : 4;
+    const trackingBonus = isTrackingArticle(item) ? 2 : 0;
+    const deepBonus = isDeep ? 2 : 0;
+    return srcCount * 2 + recencyBonus + trackingBonus + deepBonus;
+  }
+
+  function getDateStampInfo(item, zoom) {
+    const d = new Date(item?.published_at || "");
+    if (Number.isNaN(d.getTime())) {
+      const fallback = state.editionDateYYMMDD || getTaipeiTodayYYMMDD();
+      return { key: fallback, label: fallback, level: "day" };
+    }
+    const fmt = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+    const y = Number(parts.year);
+    const m = Number(parts.month);
+    const day = Number(parts.day);
+    const utcMidnight = new Date(Date.UTC(y, m - 1, day));
+    const wdLabel = WEEKDAY_LABELS[utcMidnight.getUTCDay()] || "";
+
+    if (zoom === "year") {
+      return { key: `${y}`, label: `${y} 年`, level: "year" };
+    }
+    if (zoom === "month") {
+      return { key: `${y}-${m}`, label: `${y} 年 ${String(m).padStart(2, "0")} 月`, level: "month" };
+    }
+    if (zoom === "week") {
+      const weekNum = Math.ceil((day + new Date(Date.UTC(y, m - 1, 1)).getUTCDay()) / 7);
+      return {
+        key: `${y}-${m}-W${weekNum}`,
+        label: `${y} 年 ${String(m).padStart(2, "0")} 月 第 ${weekNum} 週`,
+        level: "week",
+      };
+    }
+    return {
+      key: `${y}-${m}-${day}`,
+      label: `${y} 年 ${String(m).padStart(2, "0")} 月 ${String(day).padStart(2, "0")} 日（${wdLabel}）`,
+      level: "day",
+    };
+  }
+
+  function renderChronicleTimeline(list) {
+    if (!els.storyList) return;
+    if (!list.length) {
+      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的時間軸報導。</div>`;
+      if (els.zoomHint) els.zoomHint.textContent = "";
+      return;
+    }
+
+    // 時間軸由下往上：最上方為最新新聞，最下方為創站起點
+    const newestFirst = [...list].sort((a, b) =>
+      String(b.published_at || "").localeCompare(String(a.published_at || ""))
+    );
+    const total = newestFirst.length;
+    const scored = newestFirst.map((item, idx) => ({
+      item,
+      idx,
+      score: getArticleImportanceScore(item, idx, total),
+    }));
+
+    const zoom = state.timelineZoom;
+    const keepThreshold = zoom === "year" ? 8 : zoom === "month" ? 5 : zoom === "week" ? 3 : 0;
+    const visibleEntries = scored.filter((entry, idx) => {
+      if (idx === 0 || idx === total - 1) return true;
+      return entry.score >= keepThreshold;
+    });
+
+    if (els.zoomHint) {
+      const omitted = total - visibleEntries.length;
+      els.zoomHint.textContent = omitted > 0
+        ? `顯示 ${visibleEntries.length} / ${total} 則（此級距省略 ${omitted} 則次要條目）`
+        : `完整顯示 ${visibleEntries.length} 則`;
+    }
+
+    const oldestItem = newestFirst[total - 1];
+    const originStamp = oldestItem?.published_at
+      ? formatFullEditionDate(
+          new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Taipei",
+            year: "2-digit",
+            month: "2-digit",
+            day: "2-digit",
+          })
+            .format(new Date(oldestItem.published_at))
+            .replace(/-/g, "/")
+        )
+      : formatFullEditionDate(state.editionDateYYMMDD || getTaipeiTodayYYMMDD());
+
+    let prevStampKey = "";
+    const bodyHtml = visibleEntries
+      .map(({ item, score }) => {
+        const fp = String(item.fp || "");
+        const cat = getCategory(item);
+        const stamp = getDateStampInfo(item, zoom);
+        const stampHtml =
+          stamp.key !== prevStampKey
+            ? ((prevStampKey = stamp.key),
+              `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
+            : "";
+
+        const tierClass =
+          score >= 8 ? "chronicle-item--tier-lg chronicle-item--prominent" : score >= 4 ? "chronicle-item--tier-md" : "chronicle-item--tier-sm chronicle-item--minor";
+
+        return `
+          ${stampHtml}
+          <div class="chronicle-item ${tierClass}">
+            <span class="chronicle-time">${escapeHtml(formatTime(item.published_at))}</span>
+            <span class="chronicle-cat">${escapeHtml(cat)}</span>
+            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(fp)}">${escapeHtml(item.title || "未命名報導")}</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    els.storyList.innerHTML = `
+      <div class="chronicle-axis" aria-label="由下而上大事記時間軸">
+        <div class="chronicle-cap chronicle-cap--top">▲ 最新載錄</div>
+        ${bodyHtml}
+        <div class="chronicle-cap chronicle-cap--bottom">▼ 創站起點・${escapeHtml(originStamp)}</div>
+      </div>
+    `;
   }
 
   function renderStories() {
     if (!els.storyList) return;
     const pageScoped = getPageScopedArticles();
-    const politicsCount = pageScoped.filter((item) => getCategory(item) === "台灣政治").length;
+    const politicsCount = pageScoped.filter((item) => isPoliticsCategory(item)).length;
     const list = getFilteredArticles();
 
-    if (els.feedStatus) {
-      els.feedStatus.textContent = `政治 ${politicsCount} 篇`;
+    if (els.politicsToggleLabel) {
+      const prefix = state.hidePolitics ? "✔" : "✓";
+      els.politicsToggleLabel.textContent = `${prefix} 隱藏 ${politicsCount} 篇政治`;
     }
+
+    if (els.editionHeading) {
+      els.editionHeading.textContent =
+        state.view === "timeline"
+          ? "大事記時間軸"
+          : state.view === "editions"
+            ? (SLOT_LABELS[state.slot] || state.slot)
+            : "即時新聞";
+    }
+
     if (els.editionDate) {
-      const slotText = state.view === "editions" ? ` · ${SLOT_LABELS[state.slot] || state.slot}` : " · 即時新聞";
-      els.editionDate.textContent = state.editionDateYYMMDD ? `${state.editionDateYYMMDD}${slotText}` : "";
+      els.editionDate.textContent = state.editionDateYYMMDD
+        ? formatFullEditionDate(state.editionDateYYMMDD)
+        : formatFullEditionDate(getTaipeiTodayYYMMDD());
+    }
+
+    if (state.view === "timeline") {
+      renderChronicleTimeline(list);
+      return;
     }
 
     if (!list.length) {
@@ -399,12 +596,14 @@
         const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
         const srcCount = normalizeSources(detailSource).length;
         const leadText = buildShortLead(item.background);
+        const showTracking = isTrackingArticle(detailSource) || isTrackingArticle(item);
 
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
             <div class="story-meta">
               <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
               <span class="generation-badge generation-badge--${escapeHtml(modeMeta.modifier)}">${escapeHtml(modeMeta.label)}</span>
+              ${showTracking ? `<span class="tracking-badge">追蹤報導</span>` : ""}
               ${item.slot ? `<span class="story-slot">${escapeHtml(SLOT_LABELS[item.slot] || item.slot)}</span>` : ""}
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               <span class="story-source-count">${srcCount} 則來源</span>
@@ -490,8 +689,8 @@
       pushTarget(targetDate, s, found?.edition_file || `./editions/${targetDate}/${s}.json`);
     }
 
-    if (state.view === "live") {
-      for (const e of recent.slice(0, 6)) {
+    if (state.view === "live" || state.view === "timeline") {
+      for (const e of recent.slice(0, 12)) {
         if (!e || typeof e !== "object") continue;
         pushTarget(e.date || targetDate, e.slot || "", e.edition_file);
       }
@@ -563,10 +762,13 @@
   for (const btn of els.viewButtons) {
     btn.addEventListener("click", async () => {
       const nextView = btn.getAttribute("data-view");
-      if (!nextView || nextView === state.view) return;
+      const nextSlot = btn.getAttribute("data-slot");
+      if (!nextView) return;
       state.view = nextView;
-      if (state.view === "editions" && state.slot === "all") {
-        state.slot = state.systemStatus?.latest_edition?.slot || detectCurrentSlot();
+      if (nextView === "editions" && nextSlot) {
+        state.slot = nextSlot;
+      } else {
+        state.slot = "all";
       }
       syncNavUI();
       await loadDataForCurrentMode();
@@ -576,8 +778,17 @@
   for (const btn of els.slotButtons) {
     btn.addEventListener("click", async () => {
       const nextSlot = btn.getAttribute("data-slot");
-      if (!nextSlot || nextSlot === state.slot) return;
-      state.slot = nextSlot;
+      if (!nextSlot) return;
+      if (btn.getAttribute("data-view") === "timeline") {
+        state.view = "timeline";
+        state.slot = "all";
+      } else if (nextSlot === "all") {
+        state.view = "live";
+        state.slot = "all";
+      } else {
+        state.view = "editions";
+        state.slot = nextSlot;
+      }
       syncNavUI();
       await loadDataForCurrentMode();
     });
@@ -588,6 +799,16 @@
       const nextCat = btn.getAttribute("data-cat");
       if (!nextCat) return;
       state.category = nextCat;
+      syncNavUI();
+      renderStories();
+    });
+  }
+
+  for (const btn of els.zoomButtons) {
+    btn.addEventListener("click", () => {
+      const nextZoom = btn.getAttribute("data-zoom");
+      if (!nextZoom || nextZoom === state.timelineZoom) return;
+      state.timelineZoom = nextZoom;
       syncNavUI();
       renderStories();
     });
@@ -614,6 +835,22 @@
 
   if (els.storyList) {
     els.storyList.addEventListener("click", async (e) => {
+      const timelineLink = e.target.closest("[data-open-from-timeline]");
+      if (timelineLink) {
+        const fp = timelineLink.getAttribute("data-open-from-timeline");
+        state.view = "live";
+        state.slot = "all";
+        syncNavUI();
+        if (fp) {
+          await toggleArticleDetail(fp);
+          const targetCard = els.storyList.querySelector(`[data-fp="${CSS.escape(fp)}"]`);
+          if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          renderStories();
+        }
+        return;
+      }
+
       const btn = e.target.closest("[data-toggle-fp]");
       if (!btn) return;
       const fp = btn.getAttribute("data-toggle-fp");
