@@ -15,37 +15,39 @@
   <header class="masthead">
     <div class="masthead-brand">
       <a href="./index.html" aria-label="臺灣觀聞摘錄首頁">
-        <span class="kicker">T.O.N.E.R.・據事直書・兼聽則明・民國報刊彙編</span>
+        <span class="kicker">T.O.N.E.R.・據事直書・兼聽則明</span>
         <h1>臺灣觀聞摘錄</h1>
       </a>
     </div>
     <div class="masthead-actions">
       <div class="theme-switch" role="group" aria-label="色彩主題">
-        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮紙本模式" aria-pressed="true">
+        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         </button>
-        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色夜讀模式" aria-pressed="false">
+        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
+  <nav id="slot-nav" class="publication-nav" aria-label="刊物時段與版面切換">
+    <div class="publication-nav-inner">
+      <button class="pub-tab" type="button" data-view="live" data-slot="all" aria-current="page">即時</button>
+      <button class="pub-tab" type="button" data-view="editions" data-slot="morning" aria-current="false">早刊</button>
+      <button class="pub-tab" type="button" data-view="editions" data-slot="noon" aria-current="false">午刊</button>
+      <button class="pub-tab" type="button" data-view="editions" data-slot="evening" aria-current="false">晚刊</button>
+      <button class="pub-tab" type="button" data-view="editions" data-slot="night" aria-current="false">夜刊</button>
+      <button class="pub-tab pub-tab--timeline" type="button" data-view="timeline" data-slot="all" aria-current="false">時間軸</button>
+    </div>
+  </nav>
+
   <main>
     <section class="news-section" aria-label="本報刊物閱覽">
       <div class="section-header-row">
-        <h2 id="edition-heading" class="edition-heading" aria-live="polite">即時新聞</h2>
         <span id="edition-date" class="edition-date" aria-live="polite"></span>
+        <h2 id="edition-heading" class="edition-heading" aria-live="polite">即時新聞</h2>
       </div>
-
-      <nav id="slot-nav" class="publication-nav" aria-label="刊物時段與版面切換">
-        <button class="pub-tab" type="button" data-view="live" data-slot="all" aria-current="page">即時</button>
-        <button class="pub-tab" type="button" data-view="editions" data-slot="morning" aria-current="false">早刊</button>
-        <button class="pub-tab" type="button" data-view="editions" data-slot="noon" aria-current="false">午刊</button>
-        <button class="pub-tab" type="button" data-view="editions" data-slot="evening" aria-current="false">晚刊</button>
-        <button class="pub-tab" type="button" data-view="editions" data-slot="night" aria-current="false">夜刊</button>
-        <button class="pub-tab pub-tab--timeline" type="button" data-view="timeline" data-slot="all" aria-current="false">時間軸</button>
-      </nav>
 
       <nav class="category-bar" aria-label="門類篩選">
         <button class="cat-chip" type="button" data-cat="ALL" title="全部門類" aria-pressed="true">全部</button>
@@ -56,39 +58,42 @@
         <button class="cat-chip" type="button" data-cat="國際局勢" title="國際局勢" aria-pressed="false">國際</button>
       </nav>
 
-      <div class="news-controls-row">
-        <details class="reader-tools" id="home-reader-tools">
-          <summary>字體與字級設定</summary>
-          <div class="reader-tool-controls">
-            <div class="segmented-control" role="group" aria-label="字體風格">
-              <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">報刊經典（襯線標／黑體文）</button>
-              <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代黑體</button>
-              <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅明體</button>
-            </div>
-            <div class="segmented-control" role="group" aria-label="內文字級">
-              <button class="segment preference-button" type="button" data-pref="text-size" data-value="small" aria-pressed="false">A−</button>
-              <button class="segment preference-button" type="button" data-pref="text-size" data-value="standard" aria-pressed="true">A</button>
-              <button class="segment preference-button" type="button" data-pref="text-size" data-value="large" aria-pressed="false">A+</button>
-              <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
-            </div>
-          </div>
-        </details>
+      <div class="news-controls-wrap">
+        <div class="news-top-bar">
+          <button type="button" id="reader-tools-toggle" class="reader-tools-trigger" aria-expanded="false" aria-controls="reader-tool-controls">
+            字體與字級設定
+          </button>
 
-        <div id="feed-tools" class="feed-tools">
-          <label class="toggle politics-toggle" for="politics-toggle">
-            <input class="toggle-input" id="politics-toggle" type="checkbox" aria-label="隱藏政治">
-            <span id="politics-toggle-label" class="politics-toggle-text" aria-live="polite">✓ 隱藏 0 篇政治</span>
-          </label>
+          <div id="feed-tools" class="feed-tools">
+            <label class="toggle politics-toggle" for="politics-toggle">
+              <input class="toggle-input" id="politics-toggle" type="checkbox" aria-label="隱藏政治">
+              <span id="politics-toggle-label" class="politics-toggle-text" aria-live="polite">隱藏 0 篇政治</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="reader-tool-controls" class="reader-tool-controls" hidden>
+          <div class="segmented-control" role="group" aria-label="字體風格">
+            <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">報刊經典（襯線標／黑體文）</button>
+            <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代黑體</button>
+            <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅明體</button>
+          </div>
+          <div class="segmented-control" role="group" aria-label="內文字級">
+            <button class="segment preference-button" type="button" data-pref="text-size" data-value="small" aria-pressed="false">A−</button>
+            <button class="segment preference-button" type="button" data-pref="text-size" data-value="standard" aria-pressed="true">A</button>
+            <button class="segment preference-button" type="button" data-pref="text-size" data-value="large" aria-pressed="false">A+</button>
+            <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
+          </div>
         </div>
       </div>
 
       <div id="timeline-zoom-bar" class="timeline-zoom-bar" hidden aria-label="時間軸級距縮放">
-        <span class="zoom-label">時間軸級距：</span>
+        <span class="zoom-label">時間軸級距</span>
         <div class="zoom-buttons" role="group" aria-label="縮放層級">
-          <button type="button" class="zoom-btn" data-zoom="year" aria-pressed="false">年級距</button>
-          <button type="button" class="zoom-btn" data-zoom="month" aria-pressed="false">月級距</button>
-          <button type="button" class="zoom-btn" data-zoom="week" aria-pressed="false">週級距</button>
-          <button type="button" class="zoom-btn" data-zoom="day" aria-pressed="true">日級距</button>
+          <button type="button" class="zoom-btn" data-zoom="year" aria-pressed="false">年</button>
+          <button type="button" class="zoom-btn" data-zoom="month" aria-pressed="false">月</button>
+          <button type="button" class="zoom-btn" data-zoom="week" aria-pressed="false">週</button>
+          <button type="button" class="zoom-btn" data-zoom="day" aria-pressed="true">日</button>
         </div>
         <span id="timeline-zoom-hint" class="zoom-hint"></span>
       </div>
