@@ -91,22 +91,13 @@ body {
 }
 
 .kicker {
-  display: inline-block;
+  display: block;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent);
   margin-bottom: 4px;
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  transition: letter-spacing 0.15s ease;
-}
-
-.kicker.is-expanded {
-  letter-spacing: 0.04em;
 }
 
 .masthead h1 {
