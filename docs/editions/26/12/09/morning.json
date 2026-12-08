@@ -1,0 +1,152 @@
+{
+  "date": "26/12/09",
+  "slot": "morning",
+  "generated_at": "2026-12-09T05:38:40+08:00",
+  "count": 4,
+  "articles": [
+    {
+      "fp": "1208_沈伯洋_選後直播抖內風波",
+      "title": "沈伯洋選後直播觀看數破十萬 聚焦基層組織與社群現象",
+      "category": "政治",
+      "mode": "offline_rss",
+      "published_at": "2026-12-08T23:43:43+08:00",
+      "background": "立法委員沈伯洋在選後首度開直播，吸引高達14萬人同時在線觀看，並在短時間內累積顯著的實質贊助支持，引發外界對政治人物新媒體影響力的關注。該場直播除了解析網路社群現象、提及近期備受討論的公眾人物失言風波外，亦探討了假訊息防制之難題。沈伯洋在直播中強調，未來應持續深耕地方、將地面組織建立起來，並透過爬山健身等日常活動與支持者互動，展現不同於傳統造勢的政治溝通模式。此現象反映出當前台灣政治人物高度依賴社群平台作為與選民直接對話、凝聚認同與動員的重要管道。",
+      "perspectives": {
+        "side_a": {
+          "label": "支持與關注方",
+          "points": [
+            "認為直播展現高人氣與強大凝聚力，顯示新媒體互動模式具備高度動員潛力。",
+            "關注沈伯洋在直播中所提出的基層組織建構與社群經營方向，認為有助於延續政治能量。",
+            "肯定其針對網路闢謠難題及公共議題的討論，認為有助於提升閱聽眾對錯假訊息的防範意識。"
+          ]
+        },
+        "side_b": {
+          "label": "各界與輿論反應",
+          "points": [
+            "部分評論關注直播衍生的斗內金額與流量數據，並延伸討論公眾人物對於特定爭議事件（如蘿莉塔風波）的評論尺度與社會影響。",
+            "對於政治人物透過直播進行意見表達與社群動員的界線，社會各界保持持續觀察與多元評價。"
+          ]
+        }
+      },
+      "notice": "關注政治人物透過新媒體與大眾溝通之效應及後續組織發展。",
+      "needs_followup": true,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "Google新聞台灣焦點",
+          "title": "沈伯洋選後直播 14萬人觀看、抖內破200萬",
+          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOMGNnMy1Lc21pVXJuVzBlSldiU1hrZE13b2FHQ2l1aEtMVGVMN0xwUjcxUmVTYXZURTBjd2tjRmtWZmdPcW5VWm5TWXdUNlUxd1VlczNmVFdnY25DVVZUTlNiai1oZm84am5YVkJZcUJISWh0eGozanRKdWZnZm1UQzVKLVdYaUVFTnRIWk9fYnIzcGQxYjI4TjE0R1FBZjRvOFV1QnA4blFaOVVPNk9DeFc4QmNseFZnM2owUU1vVkktT05uS3RlZzBiTk1vX25yRXQyQXpfRFpZbFZrLXdMV0FTeVJtT1JZempFWERsT3ZIbHBvOThER08tcjRaTzVKaHZvMkZqd2RRQS1vT1pYdg?oc=5",
+          "published_at": "2026-12-08T23:43:43+08:00"
+        },
+        {
+          "tag": "同事件補充",
+          "source": "Google新聞台灣焦點",
+          "title": "蘿莉塔遭炎上停工逾1週！沈伯洋直播重提風波：不應該針對她",
+          "url": "https://news.google.com/rss/articles/CBMigwNBVV95cUxORE5rdHJ1M0k4WWV1WWxFN3c0NXV2cGg4ZjRSNGRzVUdYeW9xUGRuYkMza0IwZDFRelY1aThKWXVTYVNkMHZLWm10eVpneE80OWF4Z3R1TXFkWXZmeUdXZzJqSUpJbGNkcFhyQjRlV3dLaUNEMG92YlQxUjFoRGFyVWp5NFpfZm9SVlJBV2c3NkZFeXpVZkhZaEZDQTktS2stZ3lJOVp6ZFhaV09XdldxWWxwUndjOF9qVkkwSUg0U0h6N2xSMEl2Zmt3UzdVbnh6b3o4MlRMX0t3a2JfdElvSEpRQi1aYmIzNl93WWxvb3lHVnVNalFKUkFDTjVRTERTVmUyR2hLRC1YOHBrS2p1cW44b3JZNkpCQ25Wd2VrZkQzV1JQUnQ5RGZvOWtJZTM5ZWt0WUhxUUxINTc5bDZnVk9VYkFKYnFtaE1WWEpNVG10a2hjeDJiN2ZqRldYSm5oU1J5cVJvLUtGcjVIVm9OeWJfNS1VdjVRM0hBbzFKTDQwd1k?oc=5",
+          "published_at": "2026-12-08T23:51:00+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/08/1208_沈伯洋_選後直播抖內風波.json"
+    },
+    {
+      "fp": "1208_日本_中國女子街頭攻擊事件",
+      "title": "中國公民日本橫濱街頭遇襲重傷 中使館發布安全提醒",
+      "category": "國際",
+      "mode": "offline_rss",
+      "published_at": "2026-12-08T23:50:00+08:00",
+      "background": "一名中國女性公民近日在日本橫濱市街頭遭遇陌生男子尾隨攻擊，導致顱腦嚴重損傷，目前仍在醫院搶救中。案發當時的影片在網路上流傳，顯示施暴過程引發周邊民眾圍觀與關注。對此，中國駐日本大使館已表達高度關注，除慰問傷者家屬外，並正式敦促日本警方盡快查明案情、嚴懲施暴者，同時發布安全提醒，呼籲在日中國公民提高自我防範意識，注意人身安全。此事件亦再次引發社會對於海外公民安全保護及公共治安議題的討論。",
+      "perspectives": {
+        "side_a": {
+          "label": "中國駐日本大使館",
+          "points": [
+            "強烈關注中國公民在橫濱遇襲事件，已向日方提出交涉。",
+            "敦促日本警方盡快查明真相，依法嚴懲施暴者。",
+            "發布安全提醒，呼籲旅日中國公民提高警覺加強防範。"
+          ]
+        },
+        "side_b": {
+          "label": "相關方乙",
+          "points": []
+        }
+      },
+      "notice": "案件細節與犯案動機仍待日本警方調查釐清，建議持續關注官方後續通報。",
+      "needs_followup": true,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "Google新聞台灣焦點",
+          "title": "中國女日本街頭遭陌生男攻擊！顱腦重創送醫搶救 中使館籲公民提高警覺",
+          "url": "https://news.google.com/rss/articles/CBMiygNBVV95cUxQSFBvQkJJelk5T0JkX0daUmxvYUs1UDJMLU5mRGoyTUdaUk1WRXhHSTdEN3FrWGNYRjUwVVpTSlF6V2QzWVpWR3U5ZDVkZWlSWDRHbldlamNlT2xKMnFaOXVRdXVBN2NwcXVxOXQzSkZza3BJOG1zTEN3WEN4X0xPM0JnWGJsVnZoc1Iwd2s1YjA4WVJ0aXlKV3hfVmhScTV5cjJjTUtQejJ5Qm4yMTRLcHFxMW4zS3Rsbi1WQ2pHTDQ5S1lzN3hwWXB4cEVWRF9ILU9JLWJSX3hqVTVlVDhRRmJFeWtrU25JbjVfZDc1NGtjUHcxNTdMN2g3eTRsUTRwaGRqN2dNZnJwdzdQeTBVQm9EbV9OWHdDRDdJUXB0cFVydEg1Zzd1VUU5UE1RN1Y1VndvRzEzY2J3S3UwaXJBVXFSOXc0eHhWMGh4TWVvYTNTbmREMDFfRkR0UUJoOFFYQ3BPRlJ2YnpHOHppeVJmQnFWazh6ZmdIOThfa09KRzdfNi1QUTk2UUJkLWhVelZMSTFpVzFjYS0yOEtFODhEd2lpS3ZZaDk4WW4xY2hPY3BEOGFKS25FbmtGbXpYX0wyRVdnMlgtakdndw?oc=5",
+          "published_at": "2026-12-08T23:50:00+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/08/1208_日本_中國女子街頭攻擊事件.json"
+    },
+    {
+      "fp": "1208_輝達_晶片走私起訴高層涉國安",
+      "title": "輝達晶片走私案涉國安危機 高層遭起訴凸顯出口管制漏洞",
+      "category": "科技",
+      "mode": "offline_rss",
+      "published_at": "2026-12-09T01:24:06+08:00",
+      "background": "針對輝達高階晶片涉嫌遭非法走私一案，檢調單位近日正式起訴三名涉案人員。其中，涉案的Megaspeed高層更被傳出曾與中國國安部門接觸，引發各界高度關注。此事件不僅暴露出當前國際出口管制與供應鏈管理的漏洞，更牽動美中科技戰下的國家安全敏感神經。隨著人工智慧發展迅速，高階運算晶片已成為戰略物資，如何防範跨境違法轉移與技術外流，成為各國政府與產業界亟需正視的重大課題。相關單位正進一步釐清涉案網絡與實際流向，以防堵類似漏洞擴大。",
+      "perspectives": {
+        "side_a": {
+          "label": "檢調與國安單位",
+          "points": [
+            "涉案人員涉嫌違法走私高階輝達晶片，嚴重影響國家安全與出口管制規範。",
+            "高層涉嫌接觸中國國安部門，顯示此案不僅為商業違法，更具地緣政治風險。"
+          ]
+        },
+        "side_b": {
+          "label": "涉案企業",
+          "points": []
+        }
+      },
+      "notice": "須持續關注司法調查進展及美中科技管制政策之動向。",
+      "needs_followup": true,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "Google新聞台灣焦點",
+          "title": "黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Megaspeed高層傳接觸中國國安部",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5GMzJzVjFOTFM5YlVqS1UyQUtjamJ2YlJtc2trRjdwV05naW96RVFPczEtWFQtVWFDZzdJV2lJcUFFVFNoMHk2TDN6bk1HUDg?oc=5",
+          "published_at": "2026-12-09T01:24:06+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/09/1208_輝達_晶片走私起訴高層涉國安.json"
+    },
+    {
+      "fp": "1208_美國財政部_伊朗攻擊美軍毀滅性回應",
+      "title": "美財長警告伊朗若攻擊美軍與盟友 將祭出毀滅性回應",
+      "category": "國際",
+      "mode": "offline_rss",
+      "published_at": "2026-12-09T03:00:41+08:00",
+      "background": "美國財政部長貝森特於8日公開警告，針對華府持續緊縮對德黑蘭的經濟制裁網，若伊朗選擇以軍事攻擊美軍或區域盟友作為報復，美方將會祭出「毀滅性的回應」。此番言論凸顯中東地緣政治緊張情勢持續升溫，經濟制裁與軍事嚇阻再度成為美國應對伊朗核心政策的交會點。國際社會與區域盟友正密切關注美伊雙方在金融制裁與安全防衛上的進一步互動，以及可能對全球能源與區域穩定造成的潛在影響。",
+      "perspectives": {
+        "side_a": {
+          "label": "美國政府",
+          "points": [
+            "持續緊縮對伊朗的經濟制裁網以施壓德黑蘭",
+            "警告若伊朗攻擊美軍或區域盟友，將採取毀滅性回應"
+          ]
+        },
+        "side_b": {
+          "label": "伊朗政府",
+          "points": []
+        }
+      },
+      "notice": "關注中東局勢發展及美伊雙方後續互動對區域安全的影響",
+      "needs_followup": true,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "伊朗若攻擊美軍或盟友 將招致毀滅性回應",
+          "url": "https://www.cna.com.tw/news/aopl/202612090005.aspx",
+          "published_at": "2026-12-09T03:00:41+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/09/1208_美國財政部_伊朗攻擊美軍毀滅性回應.json"
+    }
+  ]
+}
