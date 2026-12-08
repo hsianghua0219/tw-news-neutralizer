@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 import hashlib
 import json
+from pathlib import Path
 import re
 from typing import Any
 
@@ -24,10 +25,16 @@ from gemini_core import (
 )
 
 
-def _slugify_title(title: str, max_len: int = 20) -> str:
-    cleaned = re.sub(r"[^\w\u4e00-\u9fff-]+", "-", (title or "").strip())
-    cleaned = re.sub(r"-{2,}", "-", cleaned).strip("-_")
-    return cleaned[:max_len].rstrip("-_") or "news"
+def _sanitize_title_filename(title: str, max_len: int = 180) -> str:
+    """保留完整標題可讀性，僅替換檔案系統與 URL 禁用字元。"""
+    cleaned = re.sub(r'[\\/:*?"<>|]+', "＿", (title or "").strip())
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .")
+    if not cleaned:
+        cleaned = "untitled"
+    if len(cleaned) > max_len:
+        short_hash = hashlib.md5(title.encode("utf-8")).hexdigest()[:6]
+        cleaned = f"{cleaned[: max_len - 7]}_{short_hash}"
+    return f"{cleaned}.json"
 
 
 def _resolve_article_dt(item_result: dict[str, Any], article: dict[str, Any]) -> datetime:
@@ -46,42 +53,112 @@ def _resolve_article_dt(item_result: dict[str, Any], article: dict[str, Any]) ->
     return now_taipei()
 
 
-def write_article_jsons(articles: list[dict[str, Any]], articles_dir: str = "output/articles") -> list[str]:
-    """將每篇成功產出的新聞 JSON 依時間與標題指紋寫入獨立檔案，回傳檔案路徑清單。"""
+def _write_articles_index(
+    out_dir: Path,
+    index_items: list[dict[str, Any]],
+    writer_model: str,
+    online_ok: int,
+    offline_ok: int,
+    total_usage: dict[str, int],
+) -> None:
+    index_payload = {
+        "generated_at": now_taipei().isoformat(timespec="seconds"),
+        "writer_model": writer_model,
+        "online_ok_count": online_ok,
+        "offline_ok_count": offline_ok,
+        "total_usage": total_usage,
+        "count": len(index_items),
+        "items": index_items,
+    }
+    (out_dir / "index.json").write_text(
+        json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def write_article_jsons(
+    articles: list[dict[str, Any]],
+    articles_dir: str = "docs/articles",
+    writer_model: str = DEFAULT_WRITER_MODEL,
+    online_ok: int = 0,
+    offline_ok: int = 0,
+    total_usage: dict[str, int] | None = None,
+) -> list[str]:
+    """將每篇成功產出的新聞 JSON 依完整標題寫入 docs/articles/<完整標題>.json，並更新 index.json。"""
     root = resolve_path(articles_dir)
+    root.mkdir(parents=True, exist_ok=True)
+
     saved_paths: list[str] = []
+    index_items: list[dict[str, Any]] = []
+    used_filenames: set[str] = set()
 
     for item in articles:
         if item.get("status") != "ok" or not isinstance(item.get("article"), dict):
             continue
         art = item["article"]
-        title = str(art.get("title") or "untitled")
+        title = str(art.get("title") or item.get("title") or "未命名報導").strip() or "未命名報導"
         fp = str(item.get("fp") or "").strip()
+        primary = item.get("primary") or {}
         if not fp:
-            seed = f"{title}|{(item.get('primary') or {}).get('url', '')}"
+            seed = f"{title}|{primary.get('url', '')}"
             fp = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:8]
 
         dt = _resolve_article_dt(item, art)
-        slug = _slugify_title(title)
-        day_dir = root / f"{dt:%Y}" / f"{dt:%m}" / f"{dt:%d}"
-        day_dir.mkdir(parents=True, exist_ok=True)
+        base_name = _sanitize_title_filename(title)
+        filename = base_name
+        if filename in used_filenames:
+            filename = f"{Path(base_name).stem}_{fp[:6]}.json"
+        used_filenames.add(filename)
 
-        existing = list(day_dir.glob(f"*-{fp}.json"))
-        target = existing[0] if existing else (day_dir / f"{dt:%H%M%S}-{slug}-{fp}.json")
+        target = root / filename
+        rel_file = f"./articles/{filename}"
 
         payload = {
             "fp": fp,
             "mode": item.get("mode"),
             "generated_at": now_taipei().isoformat(),
             **art,
-            "slug": slug,
+            "title": title,
+            "published_at": art.get("published_at") or primary.get("published_at") or dt.isoformat(),
             "file_path": target.as_posix(),
-            "primary_source": item.get("primary"),
+            "json_file": rel_file,
+            "primary_source": primary,
             "supplemental_refs": item.get("supplemental_refs") or [],
             "related_coverage": item.get("related_coverage") or [],
         }
         target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         saved_paths.append(target.as_posix())
+
+        # 同步回填 json_file 欄位供單次運行完整 JSON 參考
+        item["json_file"] = rel_file
+
+        perspectives = art.get("perspectives") if isinstance(art.get("perspectives"), dict) else {}
+        side_a = perspectives.get("side_a") if isinstance(perspectives.get("side_a"), dict) else {}
+        side_b = perspectives.get("side_b") if isinstance(perspectives.get("side_b"), dict) else {}
+
+        index_items.append({
+            "fp": fp,
+            "title": title,
+            "category": str(art.get("category") or "綜合"),
+            "mode": str(item.get("mode") or "offline_rss"),
+            "published_at": str(primary.get("published_at") or item.get("published_at") or ""),
+            "source_name": str(primary.get("source") or ""),
+            "background_preview": str(art.get("background") or "")[:140],
+            "side_a_label": str(side_a.get("label") or "相關方甲"),
+            "side_b_label": str(side_b.get("label") or "相關方乙"),
+            "notice": str(art.get("notice") or ""),
+            "needs_followup": bool(art.get("needs_followup", False)),
+            "file": rel_file,
+        })
+
+    _write_articles_index(
+        out_dir=root,
+        index_items=index_items,
+        writer_model=writer_model,
+        online_ok=online_ok,
+        offline_ok=offline_ok,
+        total_usage=total_usage or {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+    )
 
     return saved_paths
 
@@ -194,6 +271,7 @@ def run_stage2_pipeline(
     offline_prompt_file: str = DEFAULT_OFFLINE_PROMPT_FILE,
     force_offline: bool = False,
     max_retries: int = 3,
+    articles_dir: str = "docs/articles",
 ) -> dict[str, Any]:
     writer_key = resolve_api_key("GEMINI_KEY_WRITER", "GEMINI_API_KEY")
     client = genai.Client(api_key=writer_key)
@@ -224,7 +302,14 @@ def run_stage2_pipeline(
             elif out.get("mode") == "offline_rss":
                 offline_ok += 1
 
-    saved_article_files = write_article_jsons(results)
+    saved_article_files = write_article_jsons(
+        articles=results,
+        articles_dir=articles_dir,
+        writer_model=writer_model,
+        online_ok=online_ok,
+        offline_ok=offline_ok,
+        total_usage=total_usage,
+    )
 
     return {
         "phase": "stage2_neutralized_articles",
