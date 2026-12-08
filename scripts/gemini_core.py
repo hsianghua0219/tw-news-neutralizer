@@ -135,39 +135,93 @@ def normalize_url(raw_url: str) -> str:
     )
 
 
-def load_published_history(articles_dir: str = "output/articles", recent_files_limit: int = 400) -> dict[str, Any]:
-    """掃描既已歸檔的文章 JSON，回傳已發正規化 URL 集合與歷史事件指紋清單。"""
-    root = resolve_path(articles_dir)
+def _collect_urls_and_fps_from_record(
+    record: dict[str, Any],
+    published_urls: set[str],
+    published_fps: list[str],
+) -> None:
+    if not isinstance(record, dict):
+        return
+
+    art = record.get("article") if isinstance(record.get("article"), dict) else {}
+    fp = str(
+        record.get("fp")
+        or record.get("fingerprint")
+        or art.get("fp")
+        or art.get("fingerprint")
+        or ""
+    ).strip()
+    if fp and fp not in published_fps:
+        published_fps.append(fp)
+
+    primary = record.get("primary") or record.get("primary_source") or {}
+    refs = [
+        primary,
+        *(record.get("supplemental_refs") or []),
+        *(record.get("related_coverage") or []),
+    ]
+    for ref in refs:
+        if isinstance(ref, dict):
+            raw_u = str(ref.get("url") or ref.get("link") or "").strip()
+            norm = normalize_url(raw_u)
+            if norm:
+                published_urls.add(norm)
+
+
+def load_published_history(
+    articles_dir: str = "docs/articles",
+    fallback_dirs: tuple[str, ...] = ("output/articles",),
+    run_snapshot_files: tuple[str, ...] = ("output/run_latest.json",),
+    recent_files_limit: int = 400,
+) -> dict[str, Any]:
+    """掃描既已歸檔的文章 JSON 與單次運行紀錄，回傳已發正規化 URL 集合與歷史事件指紋清單。"""
     published_urls: set[str] = set()
     published_fps: list[str] = []
 
-    if not root.exists():
-        return {"urls": published_urls, "fps": published_fps}
+    candidate_dirs = [resolve_path(articles_dir), *(resolve_path(d) for d in fallback_dirs)]
+    json_files: list[Path] = []
+    seen_paths: set[Path] = set()
 
-    json_files = sorted(root.rglob("*.json"), reverse=True)[:recent_files_limit]
-    for jf in json_files:
+    for root in candidate_dirs:
+        if not root.exists():
+            continue
+        for jf in sorted(root.rglob("*.json"), reverse=True):
+            if jf.name == "index.json":
+                continue
+            resolved = jf.resolve()
+            if resolved not in seen_paths:
+                seen_paths.add(resolved)
+                json_files.append(jf)
+
+    for jf in json_files[:recent_files_limit]:
         try:
             data = json.loads(jf.read_text(encoding="utf-8"))
         except Exception:
             continue
-        if not isinstance(data, dict):
+        if isinstance(data, dict):
+            _collect_urls_and_fps_from_record(data, published_urls, published_fps)
+
+    for run_file_str in run_snapshot_files:
+        rf = resolve_path(run_file_str)
+        if not rf.is_file():
             continue
-
-        fp = str(data.get("fp") or "").strip()
-        if fp and fp not in published_fps:
-            published_fps.append(fp)
-
-        primary = data.get("primary_source") or {}
-        for ref in [primary, *(data.get("supplemental_refs") or []), *(data.get("related_coverage") or [])]:
-            if isinstance(ref, dict):
-                norm = normalize_url(str(ref.get("url") or ""))
-                if norm:
-                    published_urls.add(norm)
+        try:
+            run_data = json.loads(rf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(run_data, dict):
+            for art_item in run_data.get("articles") or []:
+                if isinstance(art_item, dict):
+                    _collect_urls_and_fps_from_record(art_item, published_urls, published_fps)
 
     return {"urls": published_urls, "fps": published_fps}
 
 
-def collect_candidates(hours: int, threshold: float, articles_dir: str = "output/articles") -> dict[str, Any]:
+def collect_candidates(
+    hours: int,
+    threshold: float,
+    articles_dir: str = "docs/articles",
+) -> dict[str, Any]:
     history = load_published_history(articles_dir=articles_dir)
     published_urls: set[str] = history["urls"]
 
@@ -190,7 +244,10 @@ def collect_candidates(hours: int, threshold: float, articles_dir: str = "output
         dropped_count=len(deduped_items),
         sample_items=candidates,
     )
-    print(f"[源頭歷史過濾] 已排除歷史已發連結：{already_published_count} 筆（既有指紋：{len(history['fps'])} 組）")
+    print(
+        f"[源頭歷史過濾] 已排除歷史已發連結：{already_published_count} 筆"
+        f"（既有指紋：{len(history['fps'])} 組，來源目錄：{articles_dir}）"
+    )
 
     return {
         "raw_items": raw_items,
