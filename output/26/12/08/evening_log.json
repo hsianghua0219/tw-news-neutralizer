@@ -1,0 +1,527 @@
+{
+  "date": "26/12/08",
+  "slot": "evening",
+  "mode": "full",
+  "recorded_at": "2026-12-08T18:03:50+08:00",
+  "collection_log": {
+    "raw_count": 101,
+    "already_published_skipped": 2,
+    "deduped_skipped": 60,
+    "filtered_out_skipped": 1,
+    "candidate_count": 37,
+    "source_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "kept": 12,
+        "scanned": 34,
+        "errors": 0
+      },
+      {
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "kept": 64,
+        "scanned": 80,
+        "errors": 0
+      },
+      {
+        "source": "公視新聞網",
+        "kept": 25,
+        "scanned": 25,
+        "errors": 0
+      }
+    ],
+    "skipped_items": [
+      {
+        "title": "殺夫女囚探監大變身！和15歲女兒「交換衣服」成功越獄 警方急通緝",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMikwNBVV95cUxPQTlSN1NwNXhnaTZneEhsV3hITmpDZEpCNU4zX3V0SERVUmtScnYzaEJBRUVGUVp2WVJaN3ZjWlpoU2ZDdnZHZTRhZXNQSEV4bTllM2prRDB3b1RVbnFaazBMOTk3ZEN1X2dJNUFRYVNoS2FRSW9HMWQ3RmVYVjFqQ1pZSTRaVmstTGhhdEkzZ1hhMTh5VmZ6QkM2TnlmTVMwMWY5SUx4VjFhZWRra29PalJ3anRONGNSa2lUNDc4Wm95WUdNNmVEcTgtVldrdG1IbC1GblBtUGdDSDM4N0UxbFBfcjhaUXZFaDc3YzA4WWRRUzhyRVhlV25jUUV5QThubDhzMlFDWVRaeUNmSlBBdTgxam1jZGN1UG5ZRThrT2N0VmJmVm9wTzF1SU9LTXR6OTVES3BYNGY1elhmQWJtazJ2YW00NjM1cTdpUktudnNvQ0hlOGpiem95VlpWLVJjbjlSZGNEYlNrcXBJdW1FODFyS2lKLVdvdWRET2RTdUJ5bU85UDV3MDFTeUxnRTVscnI4?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "12歲老虎逃脫動物園！清晨突現身道路「悠閒亂晃」 當地學校急停課",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMikgNBVV95cUxNUGZwcXA5TS1UdmZoaDg0aklEbk9qS3VJTlMzUzAxNGNZZzJCVmUzeHZSUS1SczNQY2N2bzBBSGM3ZGFobmRRbV9UczFrLW1feWRXVV9QaHB5aVdGTXlVdW4zSHR2cGJ6bjdmTVBCbnRPWUpxNFlYUkNxS1VXUkZydlZndnlLdUV2NVU3SC1Pams5RDBjOEw0QkNESnRWcTBkOWxaODg4a3dmSWNnVGRNa0JoTzBER1BJRkswdGxMeWR4RUhCY0w5SDNDM0xaNmQydUUxTTNpVExQeFN3U3B5dDhhZGtfRUtGNENXb2Q3ZTNOR3gzV1dmc0tOODhibVhXOEVLbkwzTHpxSnFIc0lPbEdKQ0ZPTldPaFJtaktvMnYycjRGR3ZzRDNaUjRnQVlsMGdTTE9KSksyNDJJQUFKNHE3SU9jeGFIeERTRE5Ga01QanY2YkxsVDdkTmdMNmdGeGhzN2Nza0FMclFYTjhIUzdtZVZGTGFXQXVDb284dDJwVXFDeTJkUjd6NGEwcFJiVWc?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "伸手欲握手卻挨一巴掌 法富豪法院前遭掌摑",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPRUxfVXFrQVQyZUtTenhySzhQVE9Qd3J3SWs3M1k2N1VUYzJVaWctRWpVS3dzUjd0eUpuNjZGN3dKUWM2ak94anRzcUYweEpSanZTakJwN2FaZG4wOXk5a29vUkc5MEh6MUxSQnc4TUJKNE9GZS1rN2cyVUdYNmtSeDdCcVp4V2t6WGFuQXQ3R1l6RmpjVmxYdVVEMU1aSXNqNGRzYkRWN3l2amdRcXBfdFdscFJkeHBFV3B1V2pTQ1ZhLU5DbGRLUXM5cHh2MUg2RGlHLTRrZjE1enoyRVlqM0hOSjZZVnRVSE5pSHBqQm9tTGctT1FmVnpYNHZUVUx2ZjNSX21oTWU1cDZWX1h1WmRPcU44TkJTSmxsQjd5N2o4TldDd1JZeGZ5RUExUQ?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "台股喊下探2萬9？郭哲榮怒轟「政治獵巫」再點11檔標的 沒5萬點生氣：要準備萬份雞排珍奶了",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMikwNBVV95cUxQMlpTemNVRFp0NTFSbFAyTlY1aHI3X2xxdklUVnN5WnhBLTg4WnRfelNUQmtpT2xJMy1sLUVpQk5XU0xxVE5XSkw0anJULW1MOVBPZHRzVTh0OE9kd1B3YjBGUWVtSEwxYTRPOUc0dVdrTUtndWxfMlNHNl9MU25WTlZxakdKSkJfMkR1U2lTVlBkN0gwS2VNejZBWU02MFM3OUR4N09uVGpLUW1mY2RKeklKTFdVU1lSQ190RXE0U3JEM3laV2lWN2M4U3Q4b1h4YXExM0NJTVB5d3ljRFNCSVZwcm10V3hzbWRoc2JjWnI0RHZISTFHdTNCRlJKVUdRTG1fa1kxUm4yanU5dWFZemQwNE53d2J4XzBfTzdHTkZUenBVSDg4WUVSUzQ1R1V5ck9ZWHcyVlJZcmZWWTBNMGJwTG5IRmJZVzVZSDdsM1MzaHZXaDZCWWRjNFNJaVZvc1B0SXpfWFpnQ0VMYzFwQ2FFem44VnJSN2l3N1Bib0ZqNmVGcjlycHRQQl9VcVVrSTJZ?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "投資市場多空拉鋸 台股今開低震盪向上",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839091",
+        "status": "deduped"
+      },
+      {
+        "title": "菲律賓矽盛世無進展及投資承諾 官員：尚未與美國談具體協議",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080136.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "賴總統盼跨部會合作打造完善支持體系 健全兒少健康",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080221.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "自稱愛滋感染者多次捐血 血基會：102年至今無輸血感染案例",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080210.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "台北天文館中午突然停電 約20人受影響已退票離場",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080205.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "高雄電鍍廠偷排致癌廢水 遭罰20萬元",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080193.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "聖嬰暖冬 疾管署：登革熱已282例、高雄2起群聚監測",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080124.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "文策院傳霸凌申訴 已組第三方小組調查",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/acul/202612080114.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "女稱染愛滋仍約砲捐血 疾管署：最高判刑12年、罰300萬",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080109.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "透明晶質獎7機關獲獎 鄭銘謙盼深化廉政治理",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080219.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "傷害直系血親尊親屬罪加重刑度 聲請釋憲不受理",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080216.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "國家警光獎52警獲殊榮 劉世芳感謝員警辛勞",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080201.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "中市衛生所人員涉採購減肥藥轉售圖利 4人交保",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080160.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "翁曉玲告發卓榮泰不副署瀆職 北檢分案偵辦",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080107.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "15歲少年無照駕車釀3死2傷 二審改判4年4月",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080104.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "台南運鈔車監守自盜1450萬元案 南檢偵結起訴5人",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080088.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "馬英九基金會：勞動局來函職場霸凌事件不成立",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080224.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "外交部發布太平洋友邦專題影片 呈現共榮共好夥伴關係",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080223.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "高鐵延伸宜蘭 陳世凱：盼明年1月啟動總顧問標",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080188.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "擁百萬粉絲贏不了北市長 沈伯洋：個人撐量難往外擴",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080158.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "藍委提案刪陸委會預算 綠：相信民眾會有不同看法",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080141.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "未來若核二、三安全檢查確定可運轉 再調整能源配比",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080139.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "民團籲純音聽力納長者公費健檢 國健署：強化服務銜接",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080121.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "藍委指校園問題嚴重 卓榮泰：社會缺乏尊師重道精神",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080115.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "抗疲勞健康食品逾8成仍用動物實驗 綠委促修法改正",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080110.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "檢討不代表否定藍白合 要讓未來機制更好",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080105.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "9友邦、歐美澳多國 挺台參與國際刑警組織大會",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080092.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "11度不副署遭翁曉玲告發瀆職 卓榮泰：違憲法案不能將錯就錯",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839093",
+        "status": "deduped"
+      },
+      {
+        "title": "教師輕生事件頻傳 教長：明年諮商經費增至1億",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839086",
+        "status": "deduped"
+      },
+      {
+        "title": "文策院涉職場霸凌案 李遠：將視調查結果處理",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839084",
+        "status": "deduped"
+      },
+      {
+        "title": "逾8成抗疲勞食品仍採動物實驗 動保團體籲檢討許可證展延規定",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839082",
+        "status": "deduped"
+      },
+      {
+        "title": "適當處理聽損有助降低失智風險 民團籲純音聽力納長者公費健檢",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839081",
+        "status": "deduped"
+      },
+      {
+        "title": "國內增1例麻疹境外移入 已匡列120人監測",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839076",
+        "status": "deduped"
+      },
+      {
+        "title": "以合法掩護非法偷倒廢土 中檢破獲2環保犯罪集團",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839073",
+        "status": "deduped"
+      },
+      {
+        "title": "走過500年戰亂動盪 傳統高棉婚禮列世界非物質文化遺產[影]",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080103.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "日本擬打造大型潛艦 搭載垂直發射長程飛彈",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080173.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "輝達財報補交期限將至 傳部分董事對倉促交件有疑慮",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080163.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "美封堵東南亞走私路線 金融時報：中國改道歐洲轉運AI晶片",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080157.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "輝達收購邁倫科技牽出對中秘密協議 美國安疑慮升高",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080134.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "澳洲央行利率連凍維持4.85% 市場押注提前降息",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080119.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "富比世全球百大權勢女性 高市早苗第1、蘇姿丰第6",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080118.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "涉替中國蒐集港民主派情資 澳洲起訴40歲會計師",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080108.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "加國示警湯森路透2024年恐遭中國駭客入侵 調查無證據",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080096.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "韓國擬下修刑責年齡至13歲 未滿14歲犯罪增8成",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/asoc/202612080125.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "與SpaceX合併破局 特斯拉股價下跌逾10%",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839087",
+        "status": "deduped"
+      },
+      {
+        "title": "阿努廷會晤安華 泰馬深化邊境安全與交通合作",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612080156.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "中德外長會面 關注對話處理分歧及歐中貿易失衡",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/acn/202612080087.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "腎友病患選擇腹膜透析 文創導演成功兼顧拍片事業",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080126.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "每年3次免費心理諮商擴大對象 明年起適用年齡擬下修至12歲",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839146",
+        "status": "deduped"
+      },
+      {
+        "title": "居家腹膜透析5年存活率近7成 腎友治療增添便利性",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839080",
+        "status": "deduped"
+      },
+      {
+        "title": "芥菜種會全台開辦圍爐活動 陪脆弱家庭迎新春",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080112.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "洗選蛋溯源制度7/1強化後 農業部：占比提升至5到6成",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080194.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "全台郵局系統突異常 中華郵政：調整網路設備所致",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080179.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "高鐵加碼28班次5折大學生寒假返鄉列車 9日起開放訂票",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/ahel/202612080132.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "M1A2T戰車14日起實彈測考 國軍108輛116年達全戰力",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aipl/202612080106.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "指外籍遠洋漁工月薪不到2萬元 工會籲保障合理薪資",
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/article/839083",
+        "status": "deduped"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 8,
+    "usage": {
+      "prompt_tokens": 4063,
+      "candidates_tokens": 528,
+      "total_tokens": 4591
+    }
+  },
+  "stage2_log": {
+    "total_events": 8,
+    "online_ok_count": 0,
+    "offline_ok_count": 7,
+    "failed_count": 1,
+    "edition_file": "./editions/26/12/08/evening.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 8421,
+      "candidates_tokens": 2383,
+      "total_tokens": 10804
+    },
+    "articles": [
+      {
+        "fp": "1208_環境部_冬季異常高溫暖化",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1861,
+          "candidates_tokens": 351,
+          "total_tokens": 2212
+        },
+        "article_file": "./articles/26/12/08/1208_環境部_冬季異常高溫暖化.json",
+        "error": null
+      },
+      {
+        "fp": "1208_台股_外資賣超台積電",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1422,
+          "candidates_tokens": 463,
+          "total_tokens": 1885
+        },
+        "article_file": "./articles/26/12/08/1208_台股_外資賣超台積電.json",
+        "error": null
+      },
+      {
+        "fp": "1208_衛福部_心理諮商補助下修國中生",
+        "mode": "offline_rss",
+        "status": "error",
+        "usage": {
+          "prompt_tokens": 0,
+          "candidates_tokens": 0,
+          "total_tokens": 0
+        },
+        "article_file": null,
+        "error": "Expecting property name enclosed in double quotes: line 8 column 7 (char 269)"
+      },
+      {
+        "fp": "1208_空軍_MQ9B無人機接裝",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1168,
+          "candidates_tokens": 165,
+          "total_tokens": 1333
+        },
+        "article_file": "./articles/26/12/08/1208_空軍_MQ9B無人機接裝.json",
+        "error": null
+      },
+      {
+        "fp": "1208_漁業署_外籍船員最低工資",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 992,
+          "candidates_tokens": 438,
+          "total_tokens": 1430
+        },
+        "article_file": "./articles/26/12/08/1208_漁業署_外籍船員最低工資.json",
+        "error": null
+      },
+      {
+        "fp": "1208_英國_16歲以下禁社群",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 830,
+          "candidates_tokens": 335,
+          "total_tokens": 1165
+        },
+        "article_file": "./articles/26/12/08/1208_英國_16歲以下禁社群.json",
+        "error": null
+      },
+      {
+        "fp": "1208_北北基_計程車運價調漲",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 897,
+          "candidates_tokens": 374,
+          "total_tokens": 1271
+        },
+        "article_file": "./articles/26/12/08/1208_北北基_計程車運價調漲.json",
+        "error": null
+      },
+      {
+        "fp": "1208_陸軍_花東防衛正義操演",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1251,
+          "candidates_tokens": 257,
+          "total_tokens": 1508
+        },
+        "article_file": "./articles/26/12/08/1208_陸軍_花東防衛正義操演.json",
+        "error": null
+      }
+    ]
+  },
+  "token_summary": {
+    "stage1_tokens": 4591,
+    "stage2_tokens": 10804,
+    "total_tokens": 15395
+  },
+  "errors": [
+    {
+      "stage": "stage2",
+      "fp": "1208_衛福部_心理諮商補助下修國中生",
+      "mode": "offline_rss",
+      "error": "Expecting property name enclosed in double quotes: line 8 column 7 (char 269)"
+    }
+  ]
+}

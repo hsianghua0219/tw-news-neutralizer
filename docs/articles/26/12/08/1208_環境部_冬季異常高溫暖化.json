@@ -1,0 +1,80 @@
+{
+  "fp": "1208_環境部_冬季異常高溫暖化",
+  "mode": "offline_rss",
+  "slot": "evening",
+  "generated_at": "2026-12-08T18:03:50+08:00",
+  "title": "冬季異常高溫暖化 台灣嘉義與越南北部創紀錄",
+  "category": "社會公共",
+  "published_at": "2026-12-08T14:27:44+08:00",
+  "background": "2026年12月期間，受全球暖化與聖嬰現象影響，台灣與越南等地出現冬季異常高溫。台灣於「大雪」節氣仍無寒意，其中嘉義測得攝氏32.2度高溫，環境部官員亦指出夜間仍有蚊子活動等反常現象；同時，越南北部遭遇反常熱浪，河內最高溫達攝氏34.3度，較往年12月均溫攝氏22度高出逾10度，全國逾70個測站創同日新高，其中12站更打破65年來12月最高溫紀錄。",
+  "perspectives": {
+    "side_a": {
+      "label": "氣象與環境專家",
+      "points": [
+        "指出12月出現如初夏般的高溫與蚊子活動等現象，與全球暖化及聖嬰現象密切相關。",
+        "分析越南北部受超級聖嬰與西部低氣壓影響，導致冬季中期遭遇反常熱浪並刷新多項歷史紀錄。"
+      ]
+    },
+    "side_b": {
+      "label": "相關方乙",
+      "points": []
+    }
+  },
+  "notice": "請留意極端氣候對季節性生態與公衛可能帶來的影響。",
+  "needs_followup": true,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "Google新聞台灣焦點",
+      "title": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁",
+      "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNV1FqeVpXbGpIaEhxR1o1S3hkOGk5MlZiYmFvc0dxNU5SSzJfRjNhRjFwQUhuM21rUmg5ZndHcjkxNTl2RExlUFBnd2dwWmNkTkNaclFhd2JXX2VpLWNNdHJIbmdzTUdUVXdpUkJNMDdBQ1hidlFYVTVlNmJaaVVObVJvdkl3MjhCRUFKdFlOS185VmJpdjlKa2lmUWdCaEpIWXhDcXNyQzRKUERkTlV4WUF1NTZVSmdBN2ZkU1ZXN3pjSm9ydnYzM0tMdGVEMmgyT0ZxRFdwLVJGdUlfVGJscGNuYXN6SWhzQ0dld1hJdTE4em1mUUlrcXg1ejFWWTZYYnlVR29HOVM0T0pxWGl0STVHS1BoT2pLeUZYQkMzcVhJdnlVS2U3M1UzaFJxRHgyVTRVaHV0a2NwdkI4QnNLM25BMlh0U2hOb1E3SDNmQkFMUThnUlFMX2FmVm9ERThfNjAxMWg4OHgxSk04VkE?oc=5",
+      "published_at": "2026-12-08T14:27:44+08:00"
+    },
+    {
+      "tag": "同事件補充",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "越南北部冬季異常暖熱 刷新65年來12月最高溫",
+      "url": "https://www.cna.com.tw/news/aopl/202612080176.aspx",
+      "published_at": "2026-12-08T15:41:24+08:00"
+    },
+    {
+      "tag": "相關報導",
+      "source": "Google新聞台灣焦點",
+      "title": "伸手欲握手卻挨一巴掌 法富豪法院前遭掌摑",
+      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPRUxfVXFrQVQyZUtTenhySzhQVE9Qd3J3SWs3M1k2N1VUYzJVaWctRWpVS3dzUjd0eUpuNjZGN3dKUWM2ak94anRzcUYweEpSanZTakJwN2FaZG4wOXk5a29vUkc5MEh6MUxSQnc4TUJKNE9GZS1rN2cyVUdYNmtSeDdCcVp4V2t6WGFuQXQ3R1l6RmpjVmxYdVVEMU1aSXNqNGRzYkRWN3l2amdRcXBfdFdscFJkeHBFV3B1V2pTQ1ZhLU5DbGRLUXM5cHh2MUg2RGlHLTRrZjE1enoyRVlqM0hOSjZZVnRVSE5pSHBqQm9tTGctT1FmVnpYNHZUVUx2ZjNSX21oTWU1cDZWX1h1WmRPcU44TkJTSmxsQjd5N2o4TldDd1JZeGZ5RUExUQ?oc=5",
+      "published_at": "2026-12-08T16:08:00+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/08/1208_環境部_冬季異常高溫暖化.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNV1FqeVpXbGpIaEhxR1o1S3hkOGk5MlZiYmFvc0dxNU5SSzJfRjNhRjFwQUhuM21rUmg5ZndHcjkxNTl2RExlUFBnd2dwWmNkTkNaclFhd2JXX2VpLWNNdHJIbmdzTUdUVXdpUkJNMDdBQ1hidlFYVTVlNmJaaVVObVJvdkl3MjhCRUFKdFlOS185VmJpdjlKa2lmUWdCaEpIWXhDcXNyQzRKUERkTlV4WUF1NTZVSmdBN2ZkU1ZXN3pjSm9ydnYzM0tMdGVEMmgyT0ZxRFdwLVJGdUlfVGJscGNuYXN6SWhzQ0dld1hJdTE4em1mUUlrcXg1ejFWWTZYYnlVR29HOVM0T0pxWGl0STVHS1BoT2pLeUZYQkMzcVhJdnlVS2U3M1UzaFJxRHgyVTRVaHV0a2NwdkI4QnNLM25BMlh0U2hOb1E3SDNmQkFMUThnUlFMX2FmVm9ERThfNjAxMWg4OHgxSk04VkE?oc=5",
+    "source": "Google新聞台灣焦點",
+    "title": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁",
+    "url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNV1FqeVpXbGpIaEhxR1o1S3hkOGk5MlZiYmFvc0dxNU5SSzJfRjNhRjFwQUhuM21rUmg5ZndHcjkxNTl2RExlUFBnd2dwWmNkTkNaclFhd2JXX2VpLWNNdHJIbmdzTUdUVXdpUkJNMDdBQ1hidlFYVTVlNmJaaVVObVJvdkl3MjhCRUFKdFlOS185VmJpdjlKa2lmUWdCaEpIWXhDcXNyQzRKUERkTlV4WUF1NTZVSmdBN2ZkU1ZXN3pjSm9ydnYzM0tMdGVEMmgyT0ZxRFdwLVJGdUlfVGJscGNuYXN6SWhzQ0dld1hJdTE4em1mUUlrcXg1ejFWWTZYYnlVR29HOVM0T0pxWGl0STVHS1BoT2pLeUZYQkMzcVhJdnlVS2U3M1UzaFJxRHgyVTRVaHV0a2NwdkI4QnNLM25BMlh0U2hOb1E3SDNmQkFMUThnUlFMX2FmVm9ERThfNjAxMWg4OHgxSk04VkE?oc=5",
+    "published_at": "2026-12-08T14:27:44+08:00",
+    "summary": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁 Yahoo新聞 「大雪」卻無寒意...嘉義12月仍飆高溫32.2度 專家：與暖化、聖嬰有關 倡議家 12月怎麼還這麼熱？彭啓明全說了：蚊子，也覺得不對勁 三立新聞 冬天越來越熱，台灣還有寒流嗎？2026超強聖嬰現象影響、暖冬與氣候變化解析 Harper's BAZAAR 霸王寒流「剩4度」現在穿短袖 專家：該冷還是會冷 東森新聞",
+    "rss_text": "12月熱到像初夏！彭啓明曝「凌晨被叮醒」：蚊子也覺得不對勁 Yahoo新聞\n「大雪」卻無寒意...嘉義12月仍飆高溫32.2度 專家：與暖化、聖嬰有關 倡議家\n12月怎麼還這麼熱？彭啓明全說了：蚊子，也覺得不對勁 三立新聞\n冬天越來越熱，台灣還有寒流嗎？2026超強聖嬰現象影響、暖冬與氣候變化解析 Harper's BAZAAR\n霸王寒流「剩4度」現在穿短袖 專家：該冷還是會冷 東森新聞"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N10",
+      "id": "https://www.cna.com.tw/news/aopl/202612080176.aspx",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "越南北部冬季異常暖熱 刷新65年來12月最高溫",
+      "url": "https://www.cna.com.tw/news/aopl/202612080176.aspx",
+      "published_at": "2026-12-08T15:41:24+08:00",
+      "summary": "（中央社記者曾婷瑄河內8日專電）受超級聖嬰與西部低氣壓影響，越南北部冬季中期遭遇反常熱浪。河內最高溫達攝氏34.3度，較往年12月均溫22度高出逾10度；全國逾70個測站創同日新高，其中12站更打破65年來12月最高溫紀錄。",
+      "rss_text": "（中央社記者曾婷瑄河內8日專電）受超級聖嬰與西部低氣壓影響，越南北部冬季中期遭遇反常熱浪。河內最高溫達攝氏34.3度，較往年12月均溫22度高出逾10度；全國逾70個測站創同日新高，其中12站更打破65年來12月最高溫紀錄。"
+    }
+  ],
+  "related_coverage": [
+    {
+      "source": "Google新聞台灣焦點",
+      "title": "伸手欲握手卻挨一巴掌 法富豪法院前遭掌摑",
+      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPRUxfVXFrQVQyZUtTenhySzhQVE9Qd3J3SWs3M1k2N1VUYzJVaWctRWpVS3dzUjd0eUpuNjZGN3dKUWM2ak94anRzcUYweEpSanZTakJwN2FaZG4wOXk5a29vUkc5MEh6MUxSQnc4TUJKNE9GZS1rN2cyVUdYNmtSeDdCcVp4V2t6WGFuQXQ3R1l6RmpjVmxYdVVEMU1aSXNqNGRzYkRWN3l2amdRcXBfdFdscFJkeHBFV3B1V2pTQ1ZhLU5DbGRLUXM5cHh2MUg2RGlHLTRrZjE1enoyRVlqM0hOSjZZVnRVSE5pSHBqQm9tTGctT1FmVnpYNHZUVUx2ZjNSX21oTWU1cDZWX1h1WmRPcU44TkJTSmxsQjd5N2o4TldDd1JZeGZ5RUExUQ?oc=5",
+      "published_at": "2026-12-08T16:08:00+08:00",
+      "summary": "伸手欲握手卻挨一巴掌 法富豪法院前遭掌摑 Yahoo新聞 法媒體物流大亨波洛雷出庭西非國家貪腐案庭前遭男子當眾掌摑| 國際 三立新聞 涉行賄多哥總統換港口合約 法國億萬富豪Bolloré受審 | 民視新聞網 LINE TODAY 法國富豪涉嫌行賄出庭 男子當眾搧巴掌大罵「竊賊」 自由時報 以為要握手竟遭甩巴掌 法國億萬富豪受審前遇襲被罵「小偷」 TVBS新聞"
+    }
+  ]
+}
