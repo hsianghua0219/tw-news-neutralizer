@@ -7,6 +7,19 @@
     evening: "晚刊",
     night: "夜刊",
   };
+  const CATEGORY_ALIASES = {
+    社會: "社會安全",
+    社會安全: "社會安全",
+    民生: "民生經濟",
+    民生經濟: "民生經濟",
+    經濟: "民生經濟",
+    政治: "政治局勢",
+    政治局勢: "政治局勢",
+    科技: "科技產業",
+    科技產業: "科技產業",
+    國際: "國際新聞",
+    國際新聞: "國際新聞",
+  };
   const PREF_STORAGE_KEY = "toner_reader_prefs_v1";
 
   function loadStoredPrefs() {
@@ -82,18 +95,27 @@
   }
 
   function getCategory(item) {
-    const c = String(item?.category || "").trim();
-    return c || "綜合";
+    const raw = String(item?.category || "").trim();
+    if (!raw) return "綜合新聞";
+    return CATEGORY_ALIASES[raw] || raw;
   }
 
-    function formatGenerationMode(mode) {
+  function getModeInfo(mode) {
     if (mode === "online_search" || mode === "full_ai" || mode === "deep_ai") {
-      return "深編綜述";
+      return { code: "deep", label: "深編綜述" };
     }
     if (mode === "direct_rss" || mode === "quake_alert") {
-      return "直錄快訊";
+      return { code: "direct", label: "直錄快訊" };
     }
-    return "據聞潤色";
+    return { code: "polish", label: "據聞潤色" };
+  }
+
+  function buildShortLead(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return "";
+    const firstSentence = clean.split(/[。！？!?]/)[0]?.trim();
+    if (!firstSentence) return clean.slice(0, 88);
+    return firstSentence.length > 92 ? `${firstSentence.slice(0, 92)}…` : `${firstSentence}。`;
   }
 
   function formatTime(isoStr) {
@@ -225,7 +247,7 @@
       els.metricArticlesNote.textContent = `${latest.date || state.editionDateYYMMDD} · ${SLOT_LABELS[latest.slot] || latest.slot || "刊物"}`;
     }
     if (els.metricModes) els.metricModes.textContent = `${onlineOk} / ${offlineOk}`;
-    if (els.metricModesNote) els.metricModesNote.textContent = "聯網生成 / 全文生成";
+    if (els.metricModesNote) els.metricModesNote.textContent = "深編綜述 / 據聞潤色 / 直錄快訊";
     if (els.metricTokens) els.metricTokens.textContent = dailyTokens.toLocaleString();
     if (els.metricUpdated) {
       const ts = st.updated_at || latest.generated_at;
@@ -288,8 +310,8 @@
     const points = Array.isArray(sideObj?.points) ? sideObj.points : [];
     const items = points.length
       ? `<ul>${points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`
-      : `<p class="muted">尚無明確立場重點。</p>`;
-    return `<div class="perspective-col"><h4>${label}</h4>${items}</div>`;
+      : `<p class="side-empty">尚無明確立場重點。</p>`;
+    return `<div class="perspective-col"><span class="side-label">${label}</span>${items}</div>`;
   }
 
   function renderDetailBody(item) {
@@ -330,7 +352,7 @@
     return (state.articles || []).filter((item) => {
       if (!item) return false;
       const cat = getCategory(item);
-      if (state.hidePolitics && cat === "政治") return false;
+      if (state.hidePolitics && cat === "政治局勢") return false;
       if (state.category !== "ALL" && cat !== state.category) return false;
       return true;
     });
@@ -354,34 +376,68 @@
     }
 
     els.storyList.innerHTML = list
-      .map((item) => {
-        const fp = String(item.fp || "");
+      .map((item, idx) => {
+        const fp = String(item.fp || `item-${idx}`);
+        const domId = `story-${encodeURIComponent(fp)}`;
         const cat = getCategory(item);
-        const modeText = formatGenerationMode(item.mode);
+        const modeInfo = getModeInfo(item.mode);
         const isExpanded = Boolean(fp && state.expandedFp === fp);
         const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
         const srcCount = normalizeSources(detailSource).length;
+        const shortLead = buildShortLead(item.background);
 
         return `
-          <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
+          <article id="${escapeHtml(domId)}" class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
             <div class="story-meta">
-              <span class="story-cat">${escapeHtml(cat)}</span>
-              <span class="story-mode">${escapeHtml(modeText)}</span>
+              <span class="story-cat" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+              <span class="story-mode mode-${escapeHtml(modeInfo.code)}">${escapeHtml(modeInfo.label)}</span>
               ${item.slot ? `<span class="story-slot">${escapeHtml(SLOT_LABELS[item.slot] || item.slot)}</span>` : ""}
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-              <span class="story-source-count">${srcCount} 來源</span>
+              <span class="story-source-count">${srcCount} 則來源</span>
             </div>
             <h3 class="story-title">
-              <button type="button" class="story-toggle-btn" data-toggle-fp="${escapeHtml(fp)}" aria-expanded="${isExpanded ? "true" : "false"}">
+              <a href="#${escapeHtml(domId)}" class="story-title-link" data-open-fp="${escapeHtml(fp)}">
                 ${escapeHtml(item.title || "未命名報導")}
-              </button>
+              </a>
             </h3>
-            ${item.background ? `<p class="story-excerpt">${escapeHtml(item.background)}</p>` : ""}
+            ${!isExpanded && shortLead ? `<p class="story-excerpt">${escapeHtml(shortLead)}</p>` : ""}
             ${isExpanded ? renderDetailBody(detailSource) : ""}
+            <div class="story-actions">
+              <button type="button" class="story-expand-btn" data-toggle-fp="${escapeHtml(fp)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                ${isExpanded ? "收合內文" : "延伸閱讀"}
+              </button>
+            </div>
           </article>
         `;
       })
       .join("");
+  }
+
+  async function ensureDetailLoaded(fp) {
+    if (!fp || state.detailCache.has(fp)) return;
+    const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
+    if (!baseItem) return;
+
+    let fullObj = null;
+    if (baseItem.article_file) {
+      fullObj = await fetchJsonOrNull(baseItem.article_file);
+    }
+    if (!fullObj && baseItem.published_at) {
+      const d = new Date(baseItem.published_at);
+      if (!Number.isNaN(d.getTime())) {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Taipei",
+          year: "2-digit",
+          month: "2-digit",
+          day: "2-digit",
+        });
+        const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+        fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
+      }
+    }
+    if (fullObj && typeof fullObj === "object") {
+      state.detailCache.set(fp, { ...baseItem, ...fullObj });
+    }
   }
 
   async function toggleArticleDetail(fp) {
@@ -392,32 +448,19 @@
       return;
     }
     state.expandedFp = fp;
-
-    const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
-    if (baseItem && !state.detailCache.has(fp)) {
-      let fullObj = null;
-      if (baseItem.article_file) {
-        fullObj = await fetchJsonOrNull(baseItem.article_file);
-      }
-      if (!fullObj && baseItem.published_at) {
-        const d = new Date(baseItem.published_at);
-        if (!Number.isNaN(d.getTime())) {
-          const fmt = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Taipei",
-            year: "2-digit",
-            month: "2-digit",
-            day: "2-digit",
-          });
-          const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-          fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
-        }
-      }
-      if (fullObj && typeof fullObj === "object") {
-        state.detailCache.set(fp, { ...baseItem, ...fullObj });
-      }
-    }
-
+    await ensureDetailLoaded(fp);
     renderStories();
+  }
+
+  async function openArticleByTitle(fp) {
+    if (!fp) return;
+    state.expandedFp = fp;
+    await ensureDetailLoaded(fp);
+    renderStories();
+    const targetCard = els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`);
+    if (targetCard) {
+      targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   function resolveEditionTargets(targetDate) {
@@ -574,10 +617,19 @@
 
   if (els.storyList) {
     els.storyList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-toggle-fp]");
-      if (!btn) return;
-      const fp = btn.getAttribute("data-toggle-fp");
-      await toggleArticleDetail(fp);
+      const expandBtn = e.target.closest("[data-toggle-fp]");
+      if (expandBtn) {
+        const fp = expandBtn.getAttribute("data-toggle-fp");
+        await toggleArticleDetail(fp);
+        return;
+      }
+
+      const titleLink = e.target.closest("[data-open-fp]");
+      if (titleLink) {
+        e.preventDefault();
+        const fp = titleLink.getAttribute("data-open-fp");
+        await openArticleByTitle(fp);
+      }
     });
   }
 
