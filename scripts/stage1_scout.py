@@ -18,7 +18,6 @@ from gemini_core import (
     now_taipei,
     resolve_api_key,
     trim_text,
-    write_json,
 )
 
 
@@ -282,7 +281,6 @@ def run_stage1_scout(
     model: str = DEFAULT_SCOUT_MODEL,
     prompt_file: str = DEFAULT_SCOUT_PROMPT_FILE,
     max_retries: int = 3,
-    digest_output: str | None = None,
 ) -> dict[str, Any]:
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     candidates = collected["candidates"]
@@ -294,7 +292,6 @@ def run_stage1_scout(
     batch_results: list[dict[str, Any]] = []
     event_records: dict[str, dict[str, Any]] = {}
 
-    # 繼承歷史已發指紋，避免跨班次重複開新事件；同時另記本輪新增指紋供第二階段處理
     inherited_fps: set[str] = {str(fp).strip() for fp in (collected.get("published_fps") or []) if str(fp).strip()}
     known_fps: list[str] = list(inherited_fps)
     new_fps: list[str] = []
@@ -366,7 +363,13 @@ def run_stage1_scout(
     ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
     events_for_stage2 = [event_records[fp] for fp in new_fps]
 
-    report = {
+    print(
+        f"=== Scout 關鍵字指紋完成｜成功批次：{ok_batches}/{len(batches)}｜"
+        f"本輪新事件：{len(new_fps)}（繼承歷史指紋：{len(inherited_fps)}）｜"
+        f"掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
+    )
+
+    return {
         "phase": "stage1_scout_keyword_fp_bound",
         "model": model,
         "prompt_source": prompt_source,
@@ -390,11 +393,3 @@ def run_stage1_scout(
         "total_usage": total_usage,
         "batches": batch_results,
     }
-    if digest_output:
-        write_json(digest_output, report)
-        print(
-            f"=== Scout 關鍵字指紋完成｜輸出：{digest_output}｜成功批次：{ok_batches}/{len(batches)}｜"
-            f"本輪新事件：{len(new_fps)}（繼承歷史指紋：{len(inherited_fps)}）｜"
-            f"掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
-        )
-    return report
