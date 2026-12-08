@@ -59,8 +59,9 @@ def run_stage2_neutralize_event(
     fp = str(event.get("fp") or "unknown_fp")
     current_time = (ref_dt or now_taipei()).strftime("%Y-%m-%d %H:%M:%S %z")
     related_coverage = event.get("related_coverage") or []
+    needs_online_search = bool(event.get("needs_online_search", False))
 
-    if not force_offline:
+    if (not force_offline) and needs_online_search:
         source_ctx = _build_event_source_context(event, include_related=False)
         online_prompt = (
             online_prompt_tpl.replace("{fingerprint}", fp).replace("{current_time}", current_time)
