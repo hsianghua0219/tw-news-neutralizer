@@ -3,7 +3,6 @@ from __future__ import annotations
 from datetime import datetime
 import hashlib
 import json
-from pathlib import Path
 import re
 from typing import Any
 
@@ -14,12 +13,10 @@ from gemini_core import (
     DEFAULT_OFFLINE_PROMPT_FILE,
     DEFAULT_ONLINE_PROMPT_FILE,
     DEFAULT_WRITER_MODEL,
-    FALLBACK_OFFLINE_PROMPT,
-    FALLBACK_ONLINE_PROMPT,
     TAIPEI_TZ,
     call_with_503_retry,
     extract_usage,
-    load_text_or_fallback,
+    load_prompt_text,
     now_taipei,
     parse_json_object,
     resolve_api_key,
@@ -50,7 +47,7 @@ def _resolve_article_dt(item_result: dict[str, Any], article: dict[str, Any]) ->
 
 
 def write_article_jsons(articles: list[dict[str, Any]], articles_dir: str = "output/articles") -> list[str]:
-    """將每篇成功產出的新聞 JSON 依時間與標題指紋寫入獨立檔案，回傳相對或實際路徑清單。"""
+    """將每篇成功產出的新聞 JSON 依時間與標題指紋寫入獨立檔案，回傳檔案路徑清單。"""
     root = resolve_path(articles_dir)
     saved_paths: list[str] = []
 
@@ -119,9 +116,9 @@ def _build_event_source_context(event: dict[str, Any], include_related: bool = F
 def run_stage2_neutralize_event(
     client: genai.Client,
     event: dict[str, Any],
+    online_prompt_tpl: str,
+    offline_prompt_tpl: str,
     model: str = DEFAULT_WRITER_MODEL,
-    online_prompt_tpl: str = FALLBACK_ONLINE_PROMPT,
-    offline_prompt_tpl: str = FALLBACK_OFFLINE_PROMPT,
     force_offline: bool = False,
     max_retries: int = 3,
 ) -> dict[str, Any]:
@@ -200,8 +197,8 @@ def run_stage2_pipeline(
 ) -> dict[str, Any]:
     writer_key = resolve_api_key("GEMINI_KEY_WRITER", "GEMINI_API_KEY")
     client = genai.Client(api_key=writer_key)
-    online_tpl, online_src = load_text_or_fallback(online_prompt_file, FALLBACK_ONLINE_PROMPT)
-    offline_tpl, offline_src = load_text_or_fallback(offline_prompt_file, FALLBACK_OFFLINE_PROMPT)
+    online_tpl, online_src = load_prompt_text(online_prompt_file)
+    offline_tpl, offline_src = load_prompt_text(offline_prompt_file)
 
     results: list[dict[str, Any]] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
@@ -212,9 +209,9 @@ def run_stage2_pipeline(
         out = run_stage2_neutralize_event(
             client=client,
             event=ev,
-            model=writer_model,
             online_prompt_tpl=online_tpl,
             offline_prompt_tpl=offline_tpl,
+            model=writer_model,
             force_offline=force_offline,
             max_retries=max_retries,
         )
