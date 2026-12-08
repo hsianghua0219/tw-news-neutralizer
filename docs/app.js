@@ -70,10 +70,8 @@
     return `${cleaned}.json`;
   }
 
-  function resolveArticleFile(entry) {
-    if (entry && entry.file) return entry.file;
-    const title = (entry && entry.title) || (entry && entry.article && entry.article.title) || "";
-    return `./articles/${encodeURIComponent(sanitizeTitleFilename(title))}`;
+  function formatGenerationMode(mode) {
+    return mode === "online_search" ? "聯網生成" : "RSS 生成";
   }
 
   function normalizeCategory(rawCat) {
@@ -164,9 +162,19 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderSideBox(sideObj, fallbackLabel) {
-    const label = (sideObj && sideObj.label) || fallbackLabel;
-    const points = Array.isArray(sideObj && sideObj.points) ? sideObj.points : [];
+  function normalizeSideData(sideObj, fallbackLabel, fallbackPoints = []) {
+    const label = (sideObj && sideObj.label) || fallbackLabel || "相關方";
+    const rawPoints = Array.isArray(sideObj && sideObj.points)
+      ? sideObj.points
+      : Array.isArray(fallbackPoints)
+      ? fallbackPoints
+      : [];
+    const points = rawPoints.map((p) => String(p || "").trim()).filter(Boolean);
+    return { label, points };
+  }
+
+  function renderSideBox(sideObj, fallbackLabel, fallbackPoints = []) {
+    const { label, points } = normalizeSideData(sideObj, fallbackLabel, fallbackPoints);
     const body =
       points.length > 0
         ? `<ul>${points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`
@@ -179,11 +187,19 @@
       return `<p class="muted">展開後將讀取該篇標題對應的 JSON 來源與時間軸。</p>`;
     }
     const list = [];
-    if (detailItem.primary && detailItem.primary.url) {
-      list.push({ tag: "主來源", ...detailItem.primary });
+    const primarySrc = detailItem.primary || detailItem.primary_source;
+    const primaryUrl = primarySrc && (primarySrc.url || primarySrc.link);
+    if (primarySrc && primaryUrl) {
+      list.push({ tag: "主來源", ...primarySrc, url: primaryUrl });
     }
-    (detailItem.supplemental_refs || []).forEach((r) => list.push({ tag: "同事件補充", ...r }));
-    (detailItem.related_coverage || []).forEach((r) => list.push({ tag: "相關報導", ...r }));
+    (detailItem.supplemental_refs || []).forEach((r) => {
+      const u = r && (r.url || r.link);
+      if (u) list.push({ tag: "同事件補充", ...r, url: u });
+    });
+    (detailItem.related_coverage || []).forEach((r) => {
+      const u = r && (r.url || r.link);
+      if (u) list.push({ tag: "相關報導", ...r, url: u });
+    });
 
     if (list.length === 0) {
       return `<p class="muted">此篇 JSON 尚未附帶外部來源連結。</p>`;
@@ -220,17 +236,30 @@
       return rawJson.items.map((it) => {
         const title = it.title || (it.article && it.article.title) || "未命名報導";
         const file = it.file || `./articles/${encodeURIComponent(sanitizeTitleFilename(title))}`;
+        const art = it.article || {};
+        const persp = art.perspectives || it.perspectives || {};
+        const sideA = normalizeSideData(
+          persp.side_a,
+          it.side_a_label || "相關方甲",
+          it.side_a_points || []
+        );
+        const sideB = normalizeSideData(
+          persp.side_b,
+          it.side_b_label || "相關方乙",
+          it.side_b_points || []
+        );
+
         return {
           fp: it.fp || "",
           title,
-          category: it.category || (it.article && it.article.category) || "綜合",
-          mode: it.mode || "offline_text",
+          category: it.category || art.category || "綜合",
+          mode: it.mode || "offline_rss",
           published_at: it.published_at || (it.primary && it.primary.published_at) || "",
-          background: it.background_preview || (it.article && it.article.background) || "",
-          side_a_label: it.side_a_label || "相關方甲",
-          side_b_label: it.side_b_label || "相關方乙",
-          notice: it.notice || (it.article && it.article.notice) || "",
-          needs_followup: Boolean(it.needs_followup),
+          background: art.background || it.background || it.background_preview || "",
+          side_a: sideA,
+          side_b: sideB,
+          notice: it.notice || art.notice || "",
+          needs_followup: Boolean(it.needs_followup ?? art.needs_followup),
           file,
         };
       });
@@ -244,15 +273,16 @@
           const title = art.title || it.title || "未命名報導";
           const file = it.json_file || `./articles/${encodeURIComponent(sanitizeTitleFilename(title))}`;
           detailCache.set(file, it);
+          const persp = art.perspectives || {};
           return {
             fp: it.fp || "",
             title,
             category: art.category || "綜合",
-            mode: it.mode || "offline_text",
-            published_at: (it.primary && it.primary.published_at) || "",
+            mode: it.mode || "offline_rss",
+            published_at: (it.primary && it.primary.published_at) || it.published_at || "",
             background: art.background || "",
-            side_a_label: (art.perspectives && art.perspectives.side_a && art.perspectives.side_a.label) || "相關方甲",
-            side_b_label: (art.perspectives && art.perspectives.side_b && art.perspectives.side_b.label) || "相關方乙",
+            side_a: normalizeSideData(persp.side_a, "相關方甲"),
+            side_b: normalizeSideData(persp.side_b, "相關方乙"),
             notice: art.notice || "",
             needs_followup: Boolean(art.needs_followup),
             file,
@@ -288,7 +318,11 @@
     listEl.innerHTML = filtered
       .map((entry) => {
         const cat = normalizeCategory(entry.category);
-        const modeLabel = entry.mode === "online_search" ? "聯網查證" : "離線文本";
+        const modeLabel = formatGenerationMode(entry.mode);
+        const followupHtml = entry.needs_followup
+          ? `<span class="badge-followup">持續追蹤</span>`
+          : "";
+
         const noticeCard = resolveNoticeCard(entry.notice);
         const noticeHtml = noticeCard
           ? `<div class="notice-card ${noticeCard.tone === "info" ? "info" : ""}"><div><span class="notice-title">${escapeHtml(
@@ -297,15 +331,25 @@
           : "";
 
         const cachedDetail = detailCache.get(entry.file);
-        const cachedArt = cachedDetail && cachedDetail.article;
+        const cachedArt =
+          cachedDetail && typeof cachedDetail.article === "object" && cachedDetail.article !== null
+            ? cachedDetail.article
+            : cachedDetail;
 
-        const backgroundText = cachedArt && cachedArt.background ? cachedArt.background : entry.background;
-        const sideAHtml = cachedArt
-          ? renderSideBox(cachedArt.perspectives && cachedArt.perspectives.side_a, entry.side_a_label)
-          : `<div class="side-box"><span class="side-label">${escapeHtml(entry.side_a_label)}</span><p class="side-empty">展開來源或詳情以載入完整立場</p></div>`;
-        const sideBHtml = cachedArt
-          ? renderSideBox(cachedArt.perspectives && cachedArt.perspectives.side_b, entry.side_b_label)
-          : `<div class="side-box"><span class="side-label">${escapeHtml(entry.side_b_label)}</span><p class="side-empty">展開來源或詳情以載入完整立場</p></div>`;
+        const backgroundText =
+          cachedArt && cachedArt.background ? cachedArt.background : entry.background;
+        const persp = (cachedArt && cachedArt.perspectives) || {};
+
+        const sideAHtml = renderSideBox(
+          persp.side_a,
+          entry.side_a?.label || "相關方甲",
+          entry.side_a?.points || []
+        );
+        const sideBHtml = renderSideBox(
+          persp.side_b,
+          entry.side_b?.label || "相關方乙",
+          entry.side_b?.points || []
+        );
 
         const sourcesBodyHtml = cachedDetail
           ? renderSourcesFromDetail(cachedDetail)
@@ -316,9 +360,9 @@
             <div class="story-meta">
               <span class="badge-cat">${escapeHtml(cat)}</span>
               <span class="badge-mode">${modeLabel}</span>
+              ${followupHtml}
               <span>${escapeHtml(formatTime(entry.published_at))}</span>
               ${entry.fp ? `<span>・指紋 <code>${escapeHtml(entry.fp)}</code></span>` : ""}
-              ${entry.needs_followup ? `<span class="badge-followup">持續追蹤</span>` : ""}
             </div>
             <h3 class="story-title">${escapeHtml(entry.title || "")}</h3>
             <p class="story-background">${escapeHtml(backgroundText || "")}</p>
@@ -354,7 +398,11 @@
           const fullItem = await fetchArticleByTitleFile(fileUrl);
           bodyEl.innerHTML = renderSourcesFromDetail(fullItem);
 
-          const fullArt = fullItem && fullItem.article;
+          const fullArt =
+            fullItem && typeof fullItem.article === "object" && fullItem.article !== null
+              ? fullItem.article
+              : fullItem;
+
           if (fullArt && cardEl) {
             const bgEl = cardEl.querySelector(".story-background");
             const gridEl = cardEl.querySelector(".perspectives-grid");
@@ -380,7 +428,7 @@
       (report.online_ok_count || 0) + (report.offline_ok_count || 0) ||
       (Array.isArray(report.items) ? report.items.length : 0);
     document.getElementById("metric-articles").textContent = `${okCount} 篇`;
-    document.getElementById("metric-modes").textContent = `${report.online_ok_count || 0} 聯網 / ${report.offline_ok_count || 0} 離線`;
+    document.getElementById("metric-modes").textContent = `${report.online_ok_count || 0} 聯網 / ${report.offline_ok_count || 0} RSS`;
     const tokens = report.total_usage && report.total_usage.total_tokens;
     document.getElementById("metric-tokens").textContent = tokens != null ? tokens.toLocaleString() : "—";
     document.getElementById("metric-updated").textContent = `模型：${report.writer_model || "Gemini"}`;
