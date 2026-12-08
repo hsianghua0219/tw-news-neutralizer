@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from google import genai
@@ -53,9 +54,10 @@ def run_stage2_neutralize_event(
     model: str = DEFAULT_WRITER_MODEL,
     force_offline: bool = False,
     max_retries: int = 3,
+    ref_dt: datetime | None = None,
 ) -> dict[str, Any]:
     fp = str(event.get("fp") or "unknown_fp")
-    current_time = now_taipei().strftime("%Y-%m-%d %H:%M:%S %z")
+    current_time = (ref_dt or now_taipei()).strftime("%Y-%m-%d %H:%M:%S %z")
     related_coverage = event.get("related_coverage") or []
 
     if not force_offline:
@@ -71,11 +73,14 @@ def run_stage2_neutralize_event(
         )
         try:
             resp = call_with_503_retry(client, model, online_prompt, online_cfg, max_retries)
+            parsed = parse_json_object(getattr(resp, "text", "") or "")
+            if not isinstance(parsed, dict):
+                raise ValueError("聯網模式回傳內容非 JSON 物件")
             return {
                 "fp": fp,
                 "mode": "online_search",
                 "status": "ok",
-                "article": parse_json_object(getattr(resp, "text", "") or ""),
+                "article": parsed,
                 "usage": extract_usage(resp),
                 "primary": event.get("primary"),
                 "supplemental_refs": event.get("supplemental_refs") or [],
@@ -95,11 +100,14 @@ def run_stage2_neutralize_event(
     )
     try:
         resp = call_with_503_retry(client, model, offline_prompt, offline_cfg, max_retries)
+        parsed = parse_json_object(getattr(resp, "text", "") or "")
+        if not isinstance(parsed, dict):
+            raise ValueError("離線模式回傳內容非 JSON 物件")
         return {
             "fp": fp,
             "mode": "offline_rss",
             "status": "ok",
-            "article": parse_json_object(getattr(resp, "text", "") or ""),
+            "article": parsed,
             "usage": extract_usage(resp),
             "primary": event.get("primary"),
             "supplemental_refs": event.get("supplemental_refs") or [],
@@ -131,6 +139,7 @@ def run_stage2_pipeline(
     client = genai.Client(api_key=writer_key)
     online_tpl, online_src = load_prompt_text(online_prompt_file)
     offline_tpl, offline_src = load_prompt_text(offline_prompt_file)
+    ref_dt = now_taipei()
 
     results: list[dict[str, Any]] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
@@ -146,6 +155,7 @@ def run_stage2_pipeline(
             model=writer_model,
             force_offline=force_offline,
             max_retries=max_retries,
+            ref_dt=ref_dt,
         )
         results.append(out)
         for k in total_usage:
