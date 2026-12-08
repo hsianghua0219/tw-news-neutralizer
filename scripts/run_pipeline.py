@@ -271,6 +271,93 @@ def _append_unique_ref(ref_list: list[dict[str, str]], ref: dict[str, str]) -> b
     return True
 
 
+def _extract_match_terms(text: str) -> set[str]:
+    cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", " ", (text or "").lower())
+    terms: set[str] = set()
+    for seg in cleaned.split():
+        if len(seg) >= 2:
+            terms.add(seg)
+        if re.fullmatch(r"[\u4e00-\u9fff]+", seg) and len(seg) >= 2:
+            for i in range(len(seg) - 1):
+                terms.add(seg[i : i + 2])
+    return terms
+
+
+def _attach_deduped_related_coverage(
+    event_records: dict[str, dict[str, Any]],
+    all_fps: list[str],
+    deduped_items: list[dict[str, Any]],
+    max_per_event: int = 3,
+) -> int:
+    """將查重階段剔除的相關報導配對掛載到對應事件，供離線整合與相關報導連結使用。"""
+    for fp in all_fps:
+        event_records[fp].setdefault("related_coverage", [])
+
+    if not all_fps or not deduped_items:
+        return 0
+
+    event_terms_map: dict[str, set[str]] = {}
+    for fp in all_fps:
+        primary = event_records[fp].get("primary") or {}
+        fp_body = re.sub(r"^\d{4}_", "", fp.replace("_", " "))
+        terms = (
+            _extract_match_terms(fp_body)
+            | _extract_match_terms(str(primary.get("title") or ""))
+            | _extract_match_terms(str(primary.get("summary") or "")[:120])
+        )
+        event_terms_map[fp] = terms
+
+    attached_count = 0
+    for item in deduped_items:
+        url = str(item.get("url") or "").strip()
+        if not url:
+            continue
+
+        item_terms = (
+            _extract_match_terms(str(item.get("title") or ""))
+            | _extract_match_terms(str(item.get("summary") or "")[:120])
+        )
+        if not item_terms:
+            continue
+
+        best_fp: str | None = None
+        best_hits = 0
+        for fp in all_fps:
+            ev_terms = event_terms_map[fp]
+            hits = len(ev_terms & item_terms)
+            if hits >= 3 and hits > best_hits:
+                best_hits = hits
+                best_fp = fp
+
+        if not best_fp:
+            continue
+
+        rec = event_records[best_fp]
+        if len(rec["related_coverage"]) >= max_per_event:
+            continue
+
+        existing_urls = {
+            str((rec.get("primary") or {}).get("url") or ""),
+            *(str(r.get("url") or "") for r in (rec.get("supplemental_refs") or [])),
+            *(str(r.get("url") or "") for r in rec["related_coverage"]),
+        }
+        if url in existing_urls:
+            continue
+
+        rec["related_coverage"].append(
+            {
+                "source": str(item.get("source") or ""),
+                "title": str(item.get("title") or ""),
+                "url": url,
+                "published_at": str(item.get("published_at") or ""),
+                "summary": str(item.get("summary") or ""),
+            }
+        )
+        attached_count += 1
+
+    return attached_count
+
+
 def run_offline_fp_batch(
     client: genai.Client,
     model: str,
@@ -341,9 +428,10 @@ def _parse_json_object(raw_text: str) -> dict[str, Any]:
     return parsed
 
 
-def _build_event_source_context(event: dict[str, Any]) -> str:
+def _build_event_source_context(event: dict[str, Any], include_related: bool = False) -> str:
     primary = event.get("primary") or {}
     refs = event.get("supplemental_refs") or []
+    related = event.get("related_coverage") or []
     parts: list[str] = []
 
     if primary:
@@ -358,6 +446,12 @@ def _build_event_source_context(event: dict[str, Any]) -> str:
             f"摘要：{ref.get('summary', '')}\n"
             f"內文：{ref.get('rss_text', '')}"
         )
+    if include_related:
+        for idx, rel in enumerate(related, start=1):
+            parts.append(
+                f"[查重相關報導 {idx}] {rel.get('source', '')} | {rel.get('title', '')} | {rel.get('url', '')}\n"
+                f"摘要：{rel.get('summary', '')}"
+            )
     return "\n\n".join(p.strip() for p in parts if p.strip())
 
 
@@ -373,9 +467,10 @@ def run_stage2_neutralize_event(
     """第二階段：聯網搜尋優先；失敗或 force_offline 時自動降級為 RSS 文本處理。"""
     fp = str(event.get("fp") or "unknown_fp")
     current_time = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d %H:%M:%S %z")
-    source_ctx = _build_event_source_context(event)
+    related_coverage = event.get("related_coverage") or []
 
     if not force_offline:
+        source_ctx = _build_event_source_context(event, include_related=False)
         online_prompt = (
             online_prompt_tpl.replace("{fingerprint}", fp).replace("{current_time}", current_time)
             + f"\n\nEvent Sources:\n{source_ctx}"
@@ -397,13 +492,15 @@ def run_stage2_neutralize_event(
                 "usage": usage,
                 "primary": event.get("primary"),
                 "supplemental_refs": event.get("supplemental_refs") or [],
+                "related_coverage": related_coverage,
             }
         except Exception as exc:
             print(f"[降級 RSS] {fp} 聯網失敗，改走離線 RSS 模式：{exc}")
 
+    offline_ctx = _build_event_source_context(event, include_related=True)
     offline_prompt = (
         offline_prompt_tpl.replace("{fingerprint}", fp).replace("{current_time}", current_time)
-        + f"\n\nRSS Only Context:\n{source_ctx}"
+        + f"\n\nRSS Only Context:\n{offline_ctx}"
     )
     offline_cfg = types.GenerateContentConfig(
         temperature=0.2,
@@ -421,6 +518,7 @@ def run_stage2_neutralize_event(
             "usage": usage,
             "primary": event.get("primary"),
             "supplemental_refs": event.get("supplemental_refs") or [],
+            "related_coverage": related_coverage,
         }
     except Exception as exc:
         return {
@@ -432,6 +530,7 @@ def run_stage2_neutralize_event(
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
             "primary": event.get("primary"),
             "supplemental_refs": event.get("supplemental_refs") or [],
+            "related_coverage": related_coverage,
         }
 
 
@@ -521,7 +620,8 @@ def main() -> None:
         dedup_res = deduplicate_items(raw_items, threshold=args.threshold, max_candidates=None)
         candidates = dedup_res["candidates"]
         related_links = dedup_res["related_links"]
-        deduped_count = sum(1 for x in related_links if x.get("status") == "deduped")
+        deduped_items = [x for x in related_links if x.get("status") == "deduped"]
+        deduped_count = len(deduped_items)
 
         print_run_report(
             run_report,
@@ -554,7 +654,8 @@ def main() -> None:
         dedup_res = deduplicate_items(raw_items, threshold=args.threshold, max_candidates=None)
         candidates = dedup_res["candidates"]
         related_links = dedup_res["related_links"]
-        deduped_count = sum(1 for x in related_links if x.get("status") == "deduped")
+        deduped_items = [x for x in related_links if x.get("status") == "deduped"]
+        deduped_count = len(deduped_items)
 
         print_run_report(
             run_report,
@@ -626,6 +727,7 @@ def main() -> None:
                             "fp": raw_fp,
                             "primary": _item_to_ref(primary_code, primary_item),
                             "supplemental_refs": supp_refs,
+                            "related_coverage": [],
                         }
 
             print(
@@ -633,36 +735,37 @@ def main() -> None:
                 f"新增事件：{added_events}（累計 {len(all_fps)}）| 掛載參考補充：{added_refs}"
             )
 
-            ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
-            events_for_stage2 = [event_records[fp] for fp in all_fps]
-            _write_json(
-                args.digest_output,
-                {
-                    "phase": "stage1_scout_keyword_fp_bound",
-                    "model": args.model,
-                    "prompt_source": prompt_source,
-                    "hours": args.hours,
-                    "threshold": args.threshold,
-                    "raw_count": len(raw_items),
-                    "filtered_out": dedup_res.get("filtered_out", 0),
-                    "deduped_count": deduped_count,
-                    "candidate_count": len(candidates),
-                    "processed_batch_count": len(batch_results),
-                    "planned_batch_count": len(batches),
-                    "ok_batch_count": ok_batches,
-                    "failed_batch_count": len(batch_results) - ok_batches,
-                    "fp_count": len(all_fps),
-                    "fps": all_fps,
-                    "events": events_for_stage2,
-                    "total_usage": total_usage,
-                    "batches": batch_results,
-                },
-            )
-
+        attached_related = _attach_deduped_related_coverage(event_records, all_fps, deduped_items)
         ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
+        events_for_stage2 = [event_records[fp] for fp in all_fps]
+        _write_json(
+            args.digest_output,
+            {
+                "phase": "stage1_scout_keyword_fp_bound",
+                "model": args.model,
+                "prompt_source": prompt_source,
+                "hours": args.hours,
+                "threshold": args.threshold,
+                "raw_count": len(raw_items),
+                "filtered_out": dedup_res.get("filtered_out", 0),
+                "deduped_count": deduped_count,
+                "attached_related_coverage_count": attached_related,
+                "candidate_count": len(candidates),
+                "processed_batch_count": len(batch_results),
+                "planned_batch_count": len(batches),
+                "ok_batch_count": ok_batches,
+                "failed_batch_count": len(batch_results) - ok_batches,
+                "fp_count": len(all_fps),
+                "fps": all_fps,
+                "events": events_for_stage2,
+                "total_usage": total_usage,
+                "batches": batch_results,
+            },
+        )
+
         print(
             f"=== Scout 關鍵字指紋完成｜輸出：{args.digest_output}｜成功批次：{ok_batches}/{len(batches)}｜"
-            f"事件數：{len(all_fps)}｜Tokens：{total_usage['total_tokens']} ==="
+            f"事件數：{len(all_fps)}｜掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
         )
     elif run_stage2:
         digest_path = _resolve_path(args.digest_output)
