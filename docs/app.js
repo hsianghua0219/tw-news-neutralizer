@@ -41,6 +41,8 @@
     metricUpdated: document.getElementById("metric-updated"),
   };
 
+  let initialized = false;
+
   function escapeHtml(val) {
     return String(val ?? "")
       .replace(/&/g, "&amp;")
@@ -48,6 +50,13 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function normalizeRelPath(relOrUrl) {
+    const raw = String(relOrUrl || "").trim();
+    if (!raw) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    return raw.startsWith("./") ? raw : `./${raw.replace(/^\/+/, "")}`;
   }
 
   function getCategory(item) {
@@ -94,9 +103,11 @@
   }
 
   async function fetchJsonOrNull(url) {
+    const target = normalizeRelPath(url);
+    if (!target) return null;
     try {
-      const sep = url.includes("?") ? "&" : "?";
-      const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: "no-store" });
+      const sep = target.includes("?") ? "&" : "?";
+      const res = await fetch(`${target}${sep}t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return null;
       return await res.json();
     } catch {
@@ -337,10 +348,7 @@
     if (baseItem && !state.detailCache.has(fp)) {
       let fullObj = null;
       if (baseItem.article_file) {
-        const rel = String(baseItem.article_file).startsWith("./")
-          ? String(baseItem.article_file)
-          : `./${String(baseItem.article_file).replace(/^\/+/, "")}`;
-        fullObj = await fetchJsonOrNull(rel);
+        fullObj = await fetchJsonOrNull(baseItem.article_file);
       }
       if (!fullObj && baseItem.published_at) {
         const d = new Date(baseItem.published_at);
@@ -352,9 +360,7 @@
             day: "2-digit",
           });
           const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-          fullObj = await fetchJsonOrNull(
-            `./articles/${parts.year}/${parts.month}/${parts.day}/${encodeURIComponent(fp)}.json`
-          );
+          fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
         }
       }
       if (fullObj && typeof fullObj === "object") {
@@ -365,23 +371,59 @@
     renderStories();
   }
 
+  function resolveEditionTargets(targetDate) {
+    const recent = Array.isArray(state.systemStatus?.recent_editions)
+      ? state.systemStatus.recent_editions
+      : [];
+
+    if (state.view === "editions" && state.slot !== "all") {
+      const matchedRecent = recent.find((e) => e?.date === targetDate && e?.slot === state.slot);
+      return [
+        {
+          date: targetDate,
+          slot: state.slot,
+          path: matchedRecent?.edition_file || `./editions/${targetDate}/${state.slot}.json`,
+        },
+      ];
+    }
+
+    const targets = [];
+    const seenPaths = new Set();
+    const pushTarget = (dateStr, slotStr, filePath) => {
+      const p = normalizeRelPath(filePath || (dateStr && slotStr ? `./editions/${dateStr}/${slotStr}.json` : ""));
+      if (!p || seenPaths.has(p)) return;
+      seenPaths.add(p);
+      targets.push({ date: dateStr || targetDate, slot: slotStr || "", path: p });
+    };
+
+    for (const s of SLOT_ORDER) {
+      const found = recent.find((e) => e?.date === targetDate && e?.slot === s);
+      pushTarget(targetDate, s, found?.edition_file || `./editions/${targetDate}/${s}.json`);
+    }
+
+    // 即時總覽若當日尚無文章，補載 recent_editions 最近幾期避免跨日空白
+    if (state.view === "live") {
+      for (const e of recent.slice(0, 6)) {
+        if (!e || typeof e !== "object") continue;
+        pushTarget(e.date || targetDate, e.slot || "", e.edition_file);
+      }
+    }
+
+    return targets;
+  }
+
   async function loadDataForCurrentMode() {
     const latest = state.systemStatus?.latest_edition || {};
     const targetDate = latest.date || getTaipeiTodayYYMMDD();
     state.editionDateYYMMDD = targetDate;
 
-    const slotsToLoad =
-      state.view === "editions" && state.slot !== "all" ? [state.slot] : SLOT_ORDER;
-
-    const editions = await Promise.all(
-      slotsToLoad.map((s) => fetchJsonOrNull(`./editions/${targetDate}/${s}.json`))
-    );
+    const targets = resolveEditionTargets(targetDate);
+    const editions = await Promise.all(targets.map((t) => fetchJsonOrNull(t.path)));
 
     const seen = new Set();
     const merged = [];
 
-    for (let i = 0; i < slotsToLoad.length; i += 1) {
-      const sName = slotsToLoad[i];
+    for (let i = 0; i < targets.length; i += 1) {
       const ed = editions[i];
       if (!ed || !Array.isArray(ed.articles)) continue;
       for (const art of ed.articles) {
@@ -389,15 +431,12 @@
         const key = String(art.fp || `${art.title}|${art.published_at}`);
         if (seen.has(key)) continue;
         seen.add(key);
-        merged.push({ ...art, slot: art.slot || ed.slot || sName });
+        merged.push({ ...art, slot: art.slot || ed.slot || targets[i].slot || "" });
       }
     }
 
     if (!merged.length && latest.edition_file) {
-      const rel = String(latest.edition_file).startsWith("./")
-        ? String(latest.edition_file)
-        : `./${String(latest.edition_file).replace(/^\/+/, "")}`;
-      const fallbackEd = await fetchJsonOrNull(rel);
+      const fallbackEd = await fetchJsonOrNull(latest.edition_file);
       if (fallbackEd && Array.isArray(fallbackEd.articles)) {
         state.editionDateYYMMDD = fallbackEd.date || targetDate;
         for (const art of fallbackEd.articles) {
@@ -416,16 +455,20 @@
   }
 
   async function init() {
+    if (initialized) return;
+    initialized = true;
+
     applyPreferences();
     syncNavUI();
 
     state.systemStatus = await fetchJsonOrNull("./system_status.json");
     if (state.systemStatus?.latest_edition?.slot) {
-      state.slot = "all";
+      state.slot = state.view === "editions" ? state.systemStatus.latest_edition.slot : "all";
     } else {
-      state.slot = detectCurrentSlot();
+      state.slot = state.view === "editions" ? detectCurrentSlot() : "all";
     }
 
+    syncNavUI();
     renderDashboard();
     await loadDataForCurrentMode();
     renderDashboard();
