@@ -148,17 +148,17 @@ def _extract_match_terms(text: str) -> set[str]:
 
 def _attach_deduped_related_coverage(
     event_records: dict[str, dict[str, Any]],
-    all_fps: list[str],
+    new_fps: list[str],
     deduped_items: list[dict[str, Any]],
     max_per_event: int = 3,
 ) -> int:
-    for fp in all_fps:
+    for fp in new_fps:
         event_records[fp].setdefault("related_coverage", [])
-    if not all_fps or not deduped_items:
+    if not new_fps or not deduped_items:
         return 0
 
     event_terms_map: dict[str, set[str]] = {}
-    for fp in all_fps:
+    for fp in new_fps:
         primary = event_records[fp].get("primary") or {}
         fp_body = re.sub(r"^\d{4}_", "", fp.replace("_", " "))
         event_terms_map[fp] = (
@@ -180,7 +180,7 @@ def _attach_deduped_related_coverage(
 
         best_fp: str | None = None
         best_hits = 0
-        for fp in all_fps:
+        for fp in new_fps:
             hits = len(event_terms_map[fp] & item_terms)
             if hits >= 3 and hits > best_hits:
                 best_hits = hits
@@ -227,7 +227,7 @@ def run_offline_fp_batch(
     batch_mmdd = _resolve_batch_mmdd(batch_items)
     prompt = (
         f"日期提示: {batch_mmdd}\n"
-        f"既有已發布關鍵字指紋(勿重複開新事件，若重複請回傳該fp並將編號填入duplicate_ids): "
+        f"既有已發布或已收錄關鍵字指紋(勿重複開新事件，若重複請回傳該fp並將編號填入duplicate_ids): "
         f"{json.dumps(existing_fps, ensure_ascii=False, separators=(',', ':'))}\n"
         "候選清單:\n"
         + "\n".join(lines)
@@ -293,7 +293,11 @@ def run_stage1_scout(
     client = genai.Client(api_key=scout_key)
     batch_results: list[dict[str, Any]] = []
     event_records: dict[str, dict[str, Any]] = {}
-    all_fps: list[str] = []
+
+    # 繼承歷史已發指紋，避免跨班次重複開新事件；同時另記本輪新增指紋供第二階段處理
+    inherited_fps: set[str] = {str(fp).strip() for fp in (collected.get("published_fps") or []) if str(fp).strip()}
+    known_fps: list[str] = list(inherited_fps)
+    new_fps: list[str] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
 
     for idx, batch in enumerate(batches, start=1):
@@ -304,29 +308,31 @@ def run_stage1_scout(
             system_instruction=system_instruction,
             batch_items=batch,
             batch_index=idx,
-            existing_fps=all_fps,
+            existing_fps=known_fps,
             summary_max_chars=summary_max_chars,
             max_retries=max_retries,
         )
         batch_results.append(res)
 
         added_events = 0
-        added_refs = 0
+        matched_history_or_existing = 0
         if res.get("status") == "ok":
             for k in total_usage:
                 total_usage[k] += res["usage"].get(k, 0)
 
             for entry in res.get("entries", []):
                 raw_fp = entry["fp"]
-                matched_fp = _find_matching_existing_fp(raw_fp, all_fps)
+                matched_fp = _find_matching_existing_fp(raw_fp, known_fps)
                 primary_code = entry.get("primary_id", "")
                 dup_codes = entry.get("duplicate_ids", [])
 
                 if matched_fp:
-                    record = event_records[matched_fp]
-                    for code in ([primary_code] if primary_code else []) + dup_codes:
-                        if code in id_map and _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code])):
-                            added_refs += 1
+                    matched_history_or_existing += 1
+                    if matched_fp in event_records:
+                        record = event_records[matched_fp]
+                        for code in ([primary_code] if primary_code else []) + dup_codes:
+                            if code in id_map:
+                                _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code]))
                 else:
                     primary_item = id_map.get(primary_code)
                     if not primary_item and dup_codes:
@@ -336,12 +342,13 @@ def run_stage1_scout(
                     if not primary_item:
                         continue
 
-                    all_fps.append(raw_fp)
+                    known_fps.append(raw_fp)
+                    new_fps.append(raw_fp)
                     added_events += 1
                     supp_refs: list[dict[str, str]] = []
                     for code in dup_codes:
-                        if code in id_map and _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code])):
-                            added_refs += 1
+                        if code in id_map:
+                            _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code]))
 
                     event_records[raw_fp] = {
                         "fp": raw_fp,
@@ -352,12 +359,12 @@ def run_stage1_scout(
 
         print(
             f"[批次 {idx}/{len(batches)}] 狀態：{res.get('status')} | "
-            f"新增事件：{added_events}（累計 {len(all_fps)}）| 掛載參考補充：{added_refs}"
+            f"新增事件：{added_events}（本輪累計 {len(new_fps)}）| 命中既有/歷史指紋略過：{matched_history_or_existing}"
         )
 
-    attached_related = _attach_deduped_related_coverage(event_records, all_fps, collected["deduped_items"])
+    attached_related = _attach_deduped_related_coverage(event_records, new_fps, collected["deduped_items"])
     ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
-    events_for_stage2 = [event_records[fp] for fp in all_fps]
+    events_for_stage2 = [event_records[fp] for fp in new_fps]
 
     report = {
         "phase": "stage1_scout_keyword_fp_bound",
@@ -366,6 +373,8 @@ def run_stage1_scout(
         "hours": hours,
         "threshold": threshold,
         "raw_count": len(collected["raw_items"]),
+        "already_published_count": collected.get("already_published_count", 0),
+        "inherited_fp_count": len(inherited_fps),
         "filtered_out": collected["filtered_out"],
         "deduped_count": collected["deduped_count"],
         "attached_related_coverage_count": attached_related,
@@ -374,8 +383,9 @@ def run_stage1_scout(
         "planned_batch_count": len(batches),
         "ok_batch_count": ok_batches,
         "failed_batch_count": len(batch_results) - ok_batches,
-        "fp_count": len(all_fps),
-        "fps": all_fps,
+        "fp_count": len(new_fps),
+        "fps": new_fps,
+        "known_fps": known_fps,
         "events": events_for_stage2,
         "total_usage": total_usage,
         "batches": batch_results,
@@ -384,6 +394,7 @@ def run_stage1_scout(
         write_json(digest_output, report)
         print(
             f"=== Scout 關鍵字指紋完成｜輸出：{digest_output}｜成功批次：{ok_batches}/{len(batches)}｜"
-            f"事件數：{len(all_fps)}｜掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
+            f"本輪新事件：{len(new_fps)}（繼承歷史指紋：{len(inherited_fps)}）｜"
+            f"掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
         )
     return report
