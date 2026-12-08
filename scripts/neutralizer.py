@@ -153,7 +153,7 @@ def neutralize_item(
 
 def run_batch(
     items: List[Dict[str, Any]],
-    model: str = "gemini-2.5-flash",
+    model: str = "gemini-3.5-flash-lite",
     force_offline: bool = False,
 ) -> List[Dict[str, Any]]:
     api_key = resolve_api_key(preferred_env="GEMINI_KEY_WRITER", fallback_env="GEMINI_API_KEY")
