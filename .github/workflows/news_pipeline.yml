@@ -1,0 +1,94 @@
+name: Balanced News Pipeline
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每日 08:00、12:00、18:00、22:00 執行（UTC 00:00, 04:00, 10:00, 14:00）
+    - cron: "0 0,4,10,14 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "執行模式 (full / digest / neutralize / dry-run)"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - full
+          - digest
+          - neutralize
+          - dry-run
+      hours:
+        description: "RSS 時間窗（小時）"
+        required: false
+        default: "16"
+        type: string
+      force_offline:
+        description: "第二階段是否強制走離線 RSS 模式"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install google-genai requests
+          fi
+
+      - name: Run news pipeline
+        env:
+          TZ: Asia/Taipei
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
+          GEMINI_KEY_WRITER: ${{ secrets.GEMINI_KEY_WRITER }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'full' }}"
+          HOURS="${{ github.event.inputs.hours || '16' }}"
+          OFFLINE_FLAG=""
+          if [ "${{ github.event.inputs.force_offline }}" = "true" ]; then
+            OFFLINE_FLAG="--force-offline"
+          fi
+
+          case "$MODE" in
+            full)
+              python scripts/run_pipeline.py --full --hours "$HOURS" $OFFLINE_FLAG
+              ;;
+            digest)
+              python scripts/run_pipeline.py --digest --hours "$HOURS"
+              ;;
+            neutralize)
+              python scripts/run_pipeline.py --neutralize $OFFLINE_FLAG
+              ;;
+            dry-run)
+              python scripts/run_pipeline.py --dry-run --hours "$HOURS"
+              ;;
+          esac
+
+      - name: Upload pipeline outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-pipeline-output-${{ github.run_id }}
+          path: |
+            output/dry_run_preview.json
+            output/digest_preview.json
+            output/neutralized_articles.json
+          if-no-files-found: ignore
