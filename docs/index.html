@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light" data-font="classic" data-text-size="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="據實直書・兼聽則明・傳信存真。依可追溯來源整理的平衡報導與公共記憶庫。">
+  <title>公共記憶新聞室｜Public Memory Newsroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-brand">
+      <a href="./index.html" aria-label="公共記憶新聞室首頁">
+        <span class="kicker">PUBLIC MEMORY / TAIWAN・據實直書・兼聽則明</span>
+        <h1>公共記憶新聞室</h1>
+      </a>
+    </div>
+    <div class="masthead-actions">
+      <div class="theme-switch" role="group" aria-label="色彩主題">
+        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮主題" title="明亮紙本模式" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色主題" title="深色夜讀模式" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="news-section" aria-labelledby="news-title">
+      <div class="section-header-row">
+        <h2 id="news-title">今日刊物</h2>
+        <span id="edition-date" class="edition-date"></span>
+      </div>
+
+      <!-- 主視圖切換：即時新聞 / 時段整理 -->
+      <nav class="news-nav" aria-label="刊物視圖">
+        <button class="news-nav-link" type="button" data-view="live" aria-current="page">即時新聞</button>
+        <button class="news-nav-link" type="button" data-view="editions" aria-current="false">時段整理</button>
+      </nav>
+
+      <!-- 時段整理子導覽（早／午／晚／夜刊） -->
+      <nav id="slot-nav" class="text-nav" aria-label="本日時段刊物" hidden>
+        <button class="text-nav-link" type="button" data-slot="all" aria-current="true">全日總覽</button><span aria-hidden="true">｜</span>
+        <button class="text-nav-link" type="button" data-slot="morning" aria-current="false">早刊 (05–10)</button><span aria-hidden="true">｜</span>
+        <button class="text-nav-link" type="button" data-slot="noon" aria-current="false">午刊 (10–15)</button><span aria-hidden="true">｜</span>
+        <button class="text-nav-link" type="button" data-slot="evening" aria-current="false">晚刊 (15–20)</button><span aria-hidden="true">｜</span>
+        <button class="text-nav-link" type="button" data-slot="night" aria-current="false">夜刊 (20–05)</button>
+      </nav>
+
+      <!-- 分類篩選列 -->
+      <nav class="category-bar" aria-label="新聞分類篩選">
+        <button class="cat-chip" type="button" data-cat="ALL" aria-pressed="true">全部版面</button>
+        <button class="cat-chip" type="button" data-cat="台灣政治" aria-pressed="false">台灣政治</button>
+        <button class="cat-chip" type="button" data-cat="民生經濟" aria-pressed="false">民生經濟</button>
+        <button class="cat-chip" type="button" data-cat="社會公共" aria-pressed="false">社會公共</button>
+        <button class="cat-chip" type="button" data-cat="國際動態" aria-pressed="false">國際動態</button>
+        <button class="cat-chip" type="button" data-cat="科技產業" aria-pressed="false">科技產業</button>
+      </nav>
+
+      <!-- 置於導覽列下方的閱讀控制列 -->
+      <div class="news-controls-row">
+        <details class="reader-tools" id="home-reader-tools">
+          <summary>字體與字級設定</summary>
+          <div class="reader-tool-controls">
+            <div class="segmented-control" role="group" aria-label="字體風格">
+              <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">報刊經典（襯線標／黑體文）</button>
+              <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代黑體</button>
+              <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅明體</button>
+            </div>
+            <div class="segmented-control" role="group" aria-label="內文字級">
+              <button class="segment preference-button" type="button" data-pref="text-size" data-value="small" aria-pressed="false">A−</button>
+              <button class="segment preference-button" type="button" data-pref="text-size" data-value="standard" aria-pressed="true">A</button>
+              <button class="segment preference-button" type="button" data-pref="text-size" data-value="large" aria-pressed="false">A+</button>
+              <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="feed-tools">
+          <label class="toggle politics-toggle" for="politics-toggle">
+            <input class="toggle-input" id="politics-toggle" type="checkbox" aria-label="隱藏台灣政治">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>隱藏台灣政治</span>
+          </label>
+          <span id="feed-status" class="muted" aria-live="polite">載入中…</span>
+        </div>
+      </div>
+
+      <!-- 新聞卡片列表 -->
+      <div id="story-list" class="story-list" aria-live="polite"></div>
+    </section>
+
+    <!-- 管線運行與資料透明狀態 -->
+    <section class="system-status-section" aria-labelledby="status-title">
+      <h2 id="status-title">編輯室運行摘要</h2>
+      <div class="dashboard" aria-live="polite">
+        <div class="metric">
+          <span>收錄報導數</span>
+          <strong id="metric-articles">—</strong>
+          <span id="metric-articles-note" class="status-note">依指紋去重後歸檔</span>
+        </div>
+        <div class="metric">
+          <span>查核模式分布</span>
+          <strong id="metric-modes">—</strong>
+          <span id="metric-modes-note" class="status-note">聯網查證 / 離線文本</span>
+        </div>
+        <div class="metric">
+          <span>本輪 Token 消耗</span>
+          <strong id="metric-tokens">—</strong>
+          <span id="metric-updated" class="status-note"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p class="muted">據實直書・兼聽則明・傳信存真。本刊內容由自動化平衡報導管線依可追溯來源整理，司法與官方結論請以原始公告為準。</p>
+  </footer>
+</body>
+</html>
