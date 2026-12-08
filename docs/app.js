@@ -86,8 +86,14 @@
     return c || "綜合";
   }
 
-  function formatGenerationMode(mode) {
-    return mode === "online_search" ? "生成模式：聯網查證" : "生成模式：全文生成";
+    function formatGenerationMode(mode) {
+    if (mode === "online_search" || mode === "full_ai" || mode === "deep_ai") {
+      return "深編綜述";
+    }
+    if (mode === "direct_rss" || mode === "quake_alert") {
+      return "直錄快訊";
+    }
+    return "據聞潤色";
   }
 
   function formatTime(isoStr) {
@@ -203,6 +209,7 @@
       if (els.metricModes) els.metricModes.textContent = "—";
       if (els.metricTokens) els.metricTokens.textContent = "—";
       if (els.metricUpdated) els.metricUpdated.textContent = "尚無 system_status.json";
+      if (els.metricModesNote) els.metricModesNote.textContent = "深編綜述 / 據聞潤色 / 直錄快訊";
       return;
     }
 
