@@ -59,6 +59,7 @@ def main() -> None:
     args = parse_args()
     run_dt = now_taipei()
     slot = sanitize_slot_name(args.slot)
+    articles_dir = (Path(args.docs_dir) / "articles").as_posix()
 
     run_stage1 = args.digest or args.full
     run_stage2 = args.neutralize or args.full
@@ -67,7 +68,7 @@ def main() -> None:
         collected = collect_candidates(
             hours=args.hours,
             threshold=args.threshold,
-            articles_dir=f"{args.docs_dir}/articles",
+            articles_dir=articles_dir,
         )
         log_file = persist_pipeline_log(
             run_dt=run_dt,
@@ -89,7 +90,7 @@ def main() -> None:
         collected = collect_candidates(
             hours=args.hours,
             threshold=args.threshold,
-            articles_dir=f"{args.docs_dir}/articles",
+            articles_dir=articles_dir,
         )
         stage1_report = run_stage1_scout(
             collected=collected,
@@ -109,42 +110,56 @@ def main() -> None:
         if not digest_path.is_file():
             raise FileNotFoundError(f"找不到第一階段輸出檔：{digest_path}，請先執行 --digest 或改用 --full")
         digest_data = json.loads(digest_path.read_text(encoding="utf-8"))
-        events_for_stage2 = digest_data.get("events") or []
+        if isinstance(digest_data, dict):
+            stage1_report = digest_data
+            events_for_stage2 = digest_data.get("events") or []
 
-    if run_stage2:
-        print(f"[Neutralizer] 事件數：{len(events_for_stage2)} | 強制離線：{args.force_offline}")
-        stage2_report = run_stage2_pipeline(
-            events=events_for_stage2,
-            writer_model=args.writer_model,
-            online_prompt_file=args.online_prompt_file,
-            offline_prompt_file=args.offline_prompt_file,
-            force_offline=args.force_offline,
-            max_retries=args.max_retries,
-        )
-        persisted = persist_stage2_outputs(
-            stage2_report=stage2_report,
-            docs_dir=args.docs_dir,
-            slot=slot,
-            run_dt=run_dt,
-        )
-        stage2_report.update(persisted)
-
+    if not run_stage2:
         log_file = persist_pipeline_log(
             run_dt=run_dt,
             slot=slot,
-            mode_label="full" if args.full else "neutralize",
+            mode_label="digest",
             collected=collected,
             stage1_report=stage1_report,
-            stage2_report=stage2_report,
+            stage2_report=None,
             log_dir=args.log_dir,
         )
-        total_tokens = int(((stage2_report.get("total_usage") or {}).get("total_tokens")) or 0)
-        print(
-            f"=== 完成｜時段版面：{persisted['edition_file']}｜"
-            f"單篇歸檔：{persisted['saved_article_count']} 篇｜"
-            f"系統板塊：{persisted['system_status_file']}｜"
-            f"運行日誌：{log_file}｜Tokens：{total_tokens} ==="
-        )
+        print(f"=== 第一階段完成｜事件數：{len(events_for_stage2)}｜日誌：{log_file} ===")
+        return
+
+    print(f"[Neutralizer] 事件數：{len(events_for_stage2)} | 強制離線：{args.force_offline}")
+    stage2_report = run_stage2_pipeline(
+        events=events_for_stage2,
+        writer_model=args.writer_model,
+        online_prompt_file=args.online_prompt_file,
+        offline_prompt_file=args.offline_prompt_file,
+        force_offline=args.force_offline,
+        max_retries=args.max_retries,
+    )
+    persisted = persist_stage2_outputs(
+        stage2_report=stage2_report,
+        docs_dir=args.docs_dir,
+        slot=slot,
+        run_dt=run_dt,
+    )
+    stage2_report.update(persisted)
+
+    log_file = persist_pipeline_log(
+        run_dt=run_dt,
+        slot=slot,
+        mode_label="full" if args.full else "neutralize",
+        collected=collected,
+        stage1_report=stage1_report,
+        stage2_report=stage2_report,
+        log_dir=args.log_dir,
+    )
+    total_tokens = int(((stage2_report.get("total_usage") or {}).get("total_tokens")) or 0)
+    print(
+        f"=== 完成｜時段版面：{persisted['edition_file']}｜"
+        f"單篇歸檔：{persisted['saved_article_count']} 篇｜"
+        f"系統板塊：{persisted['system_status_file']}｜"
+        f"運行日誌：{log_file}｜Tokens：{total_tokens} ==="
+    )
 
 
 if __name__ == "__main__":
