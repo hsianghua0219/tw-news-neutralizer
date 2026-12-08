@@ -366,6 +366,9 @@ h2 {
   box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
 }
+.story-card.is-expanded {
+  border-color: var(--border-strong);
+}
 
 .story-meta {
   display: flex;
@@ -377,30 +380,133 @@ h2 {
   margin-bottom: 10px;
 }
 
-.badge-cat {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
+.story-cat,
+.story-mode,
+.story-slot {
+  display: inline-block;
   padding: 2px 9px;
   border-radius: 6px;
+  font-weight: 600;
+  border: 1px solid transparent;
 }
 
-.badge-mode {
+.story-cat {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(139, 38, 29, 0.22);
+}
+
+.story-cat[data-cat="社會安全"] {
+  background: #f5ede3;
+  color: #6f3f16;
+  border-color: #dec6aa;
+}
+
+.story-cat[data-cat="民生經濟"] {
+  background: #e7f2ed;
+  color: #1e5941;
+  border-color: #b7d7c8;
+}
+
+.story-cat[data-cat="政治局勢"] {
+  background: #f7ecea;
+  color: #8b261d;
+  border-color: #e4bdb8;
+}
+
+.story-cat[data-cat="科技產業"] {
+  background: #ebf1f7;
+  color: #1e3a5f;
+  border-color: #bfd0e2;
+}
+
+.story-cat[data-cat="國際新聞"] {
+  background: #efecf7;
+  color: #412d75;
+  border-color: #cfc5e8;
+}
+
+html[data-theme="dark"] .story-cat {
+  border-color: rgba(224, 109, 96, 0.3);
+}
+
+html[data-theme="dark"] .story-cat[data-cat="社會安全"] {
+  background: #2b2219;
+  color: #e2b487;
+  border-color: #4a3928;
+}
+
+html[data-theme="dark"] .story-cat[data-cat="民生經濟"] {
+  background: #192b24;
+  color: #8fd1b4;
+  border-color: #2b4a3d;
+}
+
+html[data-theme="dark"] .story-cat[data-cat="政治局勢"] {
+  background: #2f1b1a;
+  color: #e06d60;
+  border-color: #522e2b;
+}
+
+html[data-theme="dark"] .story-cat[data-cat="科技產業"] {
+  background: #1c2736;
+  color: #7ea8dc;
+  border-color: #2f435c;
+}
+
+html[data-theme="dark"] .story-cat[data-cat="國際新聞"] {
+  background: #241f35;
+  color: #bdb0e8;
+  border-color: #3d3559;
+}
+
+.story-mode.mode-deep {
   background: var(--navy-soft);
   color: var(--navy);
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 6px;
+  border-color: rgba(30, 58, 95, 0.2);
 }
 
-.badge-followup {
-  border: 1px solid var(--border-strong);
-  padding: 1px 7px;
-  border-radius: 6px;
+.story-mode.mode-polish {
+  background: #f6f0e2;
+  color: #6b4d16;
+  border-color: #e0d0ae;
+}
+
+.story-mode.mode-direct {
+  background: #f7ecea;
+  color: #8b261d;
+  border-color: #e4bdb8;
+}
+
+html[data-theme="dark"] .story-mode.mode-deep {
+  border-color: rgba(126, 168, 220, 0.28);
+}
+
+html[data-theme="dark"] .story-mode.mode-polish {
+  background: #2b251a;
+  color: #e0be7c;
+  border-color: #493e29;
+}
+
+html[data-theme="dark"] .story-mode.mode-direct {
+  background: #2f1b1a;
+  color: #e06d60;
+  border-color: #522e2b;
+}
+
+.story-slot {
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  border-color: var(--border);
+}
+
+.story-time,
+.story-source-count {
+  color: var(--muted);
 }
 
 .story-title {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--heading-font);
   font-size: 1.38rem;
   font-weight: 700;
@@ -408,112 +514,161 @@ h2 {
   letter-spacing: 0.01em;
 }
 
-.story-background {
-  margin: 0 0 18px;
+.story-title-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.story-title-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-excerpt {
+  margin: 0 0 14px;
+  color: var(--ink-secondary);
+}
+
+.story-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.story-expand-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.story-expand-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 展開詳情區 */
+.story-detail {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.detail-block {
+  margin-bottom: 16px;
+}
+
+.detail-block:last-child {
+  margin-bottom: 0;
+}
+
+.detail-block h3 {
+  margin: 0 0 6px;
+  font-family: var(--heading-font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-block p {
+  margin: 0;
   color: var(--ink);
   text-align: justify;
 }
 
-/* 兩造並列對照欄 */
-.perspectives-grid {
+.perspectives-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 14px;
-}
-@media (max-width: 680px) {
-  .perspectives-grid { grid-template-columns: 1fr; }
 }
 
-.side-box {
+@media (max-width: 680px) {
+  .perspectives-row { grid-template-columns: 1fr; }
+}
+
+.perspective-col {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 14px 16px;
 }
 
-.side-label {
-  display: block;
-  font-size: 0.86rem;
+.perspective-col h4 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--navy);
-  margin-bottom: 6px;
 }
 
-.side-box ul {
+.perspective-col ul,
+.story-sources {
   margin: 0;
   padding-left: 18px;
   font-size: 0.93rem;
   color: var(--ink-secondary);
 }
-.side-box li + li { margin-top: 4px; }
 
-.side-empty {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-  font-style: italic;
+.perspective-col li + li,
+.story-sources li + li {
+  margin-top: 5px;
 }
 
-/* notice 功能小卡 */
-.notice-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+.detail-notice {
   padding: 11px 14px;
   border-radius: var(--radius-md);
   border-left: 4px solid var(--accent);
   background: var(--accent-soft);
   font-size: 0.88rem;
-  margin-bottom: 12px;
-}
-.notice-card.info {
-  border-left-color: var(--navy);
-  background: var(--navy-soft);
-}
-.notice-title {
-  font-weight: 700;
-  display: block;
-  margin-bottom: 2px;
 }
 
-/* 可追溯來源與時間軸 */
-.sources-details {
-  border-top: 1px dashed var(--border);
-  padding-top: 10px;
-  font-size: 0.84rem;
-  color: var(--muted);
+.detail-notice p {
+  text-align: left;
 }
-.sources-details summary {
-  cursor: pointer;
+
+.source-tag {
+  font-size: 0.8rem;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: var(--navy);
+  margin-right: 4px;
 }
-.source-timeline {
-  list-style: none;
-  margin: 10px 0 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--border-strong);
-}
-.source-timeline li {
-  margin-bottom: 8px;
-  position: relative;
-}
-.source-timeline a {
+
+.story-sources a {
   color: var(--navy);
   text-decoration: none;
 }
-.source-timeline a:hover { text-decoration: underline; }
 
-/* 系統狀態儀表板 */
-.system-status-section { margin-top: 36px; }
+.story-sources a:hover {
+  text-decoration: underline;
+}
+
+.source-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* 系統狀態儀表板：三欄並行 */
+.system-status-section {
+  margin-top: 36px;
+}
+
 .dashboard {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin-top: 12px;
 }
-@media (max-width: 680px) { .dashboard { grid-template-columns: 1fr; } }
+
+@media (max-width: 680px) {
+  .dashboard { grid-template-columns: 1fr; }
+}
 
 .metric {
   background: var(--surface);
@@ -521,9 +676,37 @@ h2 {
   border-radius: var(--radius-md);
   padding: 14px 16px;
 }
-.metric span:first-child { font-size: 0.8rem; color: var(--muted); display: block; }
-.metric strong { font-family: var(--heading-font); font-size: 1.25rem; display: block; margin: 4px 0; }
-.status-note { font-size: 0.78rem; color: var(--muted); }
+
+.metric span:first-child {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: block;
+}
+
+.metric strong {
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  display: block;
+  margin: 4px 0;
+}
+
+.status-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
 
 footer {
   margin-top: 40px;
@@ -531,4 +714,9 @@ footer {
   font-size: 0.82rem;
   color: var(--muted);
 }
-footer hr { border: 0; border-top: 1px solid var(--border); margin-bottom: 14px; }
+
+footer hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 14px;
+}
