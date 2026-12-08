@@ -218,6 +218,7 @@ def collect_candidates(
 
     return {
         "raw_items": raw_items,
+        "fetch_report": run_report,
         "already_published_count": already_published_count,
         "published_fps": history["fps"],
         "filtered_out": dedup_res.get("filtered_out", 0),
