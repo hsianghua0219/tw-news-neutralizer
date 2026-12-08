@@ -13,8 +13,8 @@
     民生: "民生經濟",
     民生經濟: "民生經濟",
     經濟: "民生經濟",
-    政治: "政治局勢",
-    政治局勢: "政治局勢",
+    政治: "台灣政治",
+    台灣政治: "台灣政治",
     科技: "科技產業",
     科技產業: "科技產業",
     國際: "國際新聞",
@@ -100,22 +100,22 @@
     return CATEGORY_ALIASES[raw] || raw;
   }
 
-  function getModeInfo(mode) {
+  function getModeMeta(mode) {
     if (mode === "online_search" || mode === "full_ai" || mode === "deep_ai") {
-      return { code: "deep", label: "深編綜述" };
+      return { modifier: "deep", label: "深編綜述" };
     }
     if (mode === "direct_rss" || mode === "quake_alert") {
-      return { code: "direct", label: "直錄快訊" };
+      return { modifier: "direct", label: "直錄快訊" };
     }
-    return { code: "polish", label: "據聞潤色" };
+    return { modifier: "polish", label: "據聞潤色" };
   }
 
   function buildShortLead(text) {
     const clean = String(text || "").trim();
     if (!clean) return "";
     const firstSentence = clean.split(/[。！？!?]/)[0]?.trim();
-    if (!firstSentence) return clean.slice(0, 88);
-    return firstSentence.length > 92 ? `${firstSentence.slice(0, 92)}…` : `${firstSentence}。`;
+    if (!firstSentence) return clean.slice(0, 90);
+    return firstSentence.length > 94 ? `${firstSentence.slice(0, 94)}…` : `${firstSentence}。`;
   }
 
   function formatTime(isoStr) {
@@ -305,44 +305,42 @@
     return out;
   }
 
-  function renderSideList(sideObj, fallbackLabel) {
+  function renderSideBox(sideObj, fallbackLabel) {
     const label = escapeHtml(sideObj?.label || fallbackLabel);
     const points = Array.isArray(sideObj?.points) ? sideObj.points : [];
-    const items = points.length
+    const body = points.length
       ? `<ul>${points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`
       : `<p class="side-empty">尚無明確立場重點。</p>`;
-    return `<div class="perspective-col"><span class="side-label">${label}</span>${items}</div>`;
+    return `<div class="side-box"><span class="side-label">${label}</span>${body}</div>`;
   }
 
-  function renderDetailBody(item) {
+  function renderExpandedBody(item) {
     const sources = normalizeSources(item);
-    const sourceHtml = sources.length
-      ? `<ul class="story-sources">${sources
+    const sourcesHtml = sources.length
+      ? `<ul class="source-timeline">${sources
           .map(
             (s) => `
           <li>
-            <span class="source-tag">[${escapeHtml(s.tag)}]</span>
-            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>
-            <span class="source-meta">（${escapeHtml(s.source)}${s.publishedAt ? " · " + escapeHtml(formatTime(s.publishedAt)) : ""}）</span>
+            <span class="source-tag">${escapeHtml(s.tag)}</span>
+            <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>
+            <span class="source-meta">${escapeHtml(s.source)}${s.publishedAt ? ` · ${escapeHtml(formatTime(s.publishedAt))}` : ""}</span>
           </li>`
           )
           .join("")}</ul>`
-      : `<p class="muted">此篇暫無可點擊的原始連結。</p>`;
+      : `<p class="muted">此篇暫無可追溯來源連結。</p>`;
 
     return `
-      <div class="story-detail">
-        ${item.background ? `<div class="detail-block"><h3>事件背景</h3><p>${escapeHtml(item.background)}</p></div>` : ""}
-        <div class="detail-block">
-          <h3>多方觀點對照</h3>
-          <div class="perspectives-row">
-            ${renderSideList(item.perspectives?.side_a, "相關方甲")}
-            ${renderSideList(item.perspectives?.side_b, "相關方乙")}
-          </div>
+      <div class="story-expanded-body">
+        ${item.background ? `<p class="story-background">${escapeHtml(item.background)}</p>` : ""}
+        <h4 class="detail-subheading">多方觀點對照</h4>
+        <div class="perspectives-grid">
+          ${renderSideBox(item.perspectives?.side_a, "相關方甲")}
+          ${renderSideBox(item.perspectives?.side_b, "相關方乙")}
         </div>
-        ${item.notice ? `<div class="detail-block detail-notice"><h3>判讀提醒</h3><p>${escapeHtml(item.notice)}</p></div>` : ""}
-        <div class="detail-block">
-          <h3>可追溯來源</h3>
-          ${sourceHtml}
+        ${item.notice ? `<div class="notice-card"><span class="notice-title">判讀提醒</span><span>${escapeHtml(item.notice)}</span></div>` : ""}
+        <div class="sources-panel">
+          <span class="sources-heading">可追溯來源</span>
+          ${sourcesHtml}
         </div>
       </div>
     `;
@@ -378,66 +376,35 @@
     els.storyList.innerHTML = list
       .map((item, idx) => {
         const fp = String(item.fp || `item-${idx}`);
-        const domId = `story-${encodeURIComponent(fp)}`;
         const cat = getCategory(item);
-        const modeInfo = getModeInfo(item.mode);
+        const modeMeta = getModeMeta(item.mode);
         const isExpanded = Boolean(fp && state.expandedFp === fp);
         const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
         const srcCount = normalizeSources(detailSource).length;
-        const shortLead = buildShortLead(item.background);
+        const leadText = buildShortLead(item.background);
 
         return `
-          <article id="${escapeHtml(domId)}" class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
+          <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
             <div class="story-meta">
-              <span class="story-cat" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
-              <span class="story-mode mode-${escapeHtml(modeInfo.code)}">${escapeHtml(modeInfo.label)}</span>
+              <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+              <span class="generation-badge generation-badge--${escapeHtml(modeMeta.modifier)}">${escapeHtml(modeMeta.label)}</span>
               ${item.slot ? `<span class="story-slot">${escapeHtml(SLOT_LABELS[item.slot] || item.slot)}</span>` : ""}
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               <span class="story-source-count">${srcCount} 則來源</span>
             </div>
-            <h3 class="story-title">
-              <a href="#${escapeHtml(domId)}" class="story-title-link" data-open-fp="${escapeHtml(fp)}">
-                ${escapeHtml(item.title || "未命名報導")}
-              </a>
-            </h3>
-            ${!isExpanded && shortLead ? `<p class="story-excerpt">${escapeHtml(shortLead)}</p>` : ""}
-            ${isExpanded ? renderDetailBody(detailSource) : ""}
-            <div class="story-actions">
-              <button type="button" class="story-expand-btn" data-toggle-fp="${escapeHtml(fp)}" aria-expanded="${isExpanded ? "true" : "false"}">
-                ${isExpanded ? "收合內文" : "延伸閱讀"}
+            <h3 class="story-title">${escapeHtml(item.title || "未命名報導")}</h3>
+            ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
+            ${isExpanded ? renderExpandedBody(detailSource) : ""}
+            <div class="story-footer">
+              <button type="button" class="further-reading-btn" data-toggle-fp="${escapeHtml(fp)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                <span>${isExpanded ? "收合延伸閱讀" : "延伸閱讀"}</span>
+                <span class="further-reading-arrow" aria-hidden="true">${isExpanded ? "▲" : "▼"}</span>
               </button>
             </div>
           </article>
         `;
       })
       .join("");
-  }
-
-  async function ensureDetailLoaded(fp) {
-    if (!fp || state.detailCache.has(fp)) return;
-    const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
-    if (!baseItem) return;
-
-    let fullObj = null;
-    if (baseItem.article_file) {
-      fullObj = await fetchJsonOrNull(baseItem.article_file);
-    }
-    if (!fullObj && baseItem.published_at) {
-      const d = new Date(baseItem.published_at);
-      if (!Number.isNaN(d.getTime())) {
-        const fmt = new Intl.DateTimeFormat("en-CA", {
-          timeZone: "Asia/Taipei",
-          year: "2-digit",
-          month: "2-digit",
-          day: "2-digit",
-        });
-        const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-        fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
-      }
-    }
-    if (fullObj && typeof fullObj === "object") {
-      state.detailCache.set(fp, { ...baseItem, ...fullObj });
-    }
   }
 
   async function toggleArticleDetail(fp) {
@@ -448,19 +415,32 @@
       return;
     }
     state.expandedFp = fp;
-    await ensureDetailLoaded(fp);
-    renderStories();
-  }
 
-  async function openArticleByTitle(fp) {
-    if (!fp) return;
-    state.expandedFp = fp;
-    await ensureDetailLoaded(fp);
-    renderStories();
-    const targetCard = els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`);
-    if (targetCard) {
-      targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
+    if (baseItem && !state.detailCache.has(fp)) {
+      let fullObj = null;
+      if (baseItem.article_file) {
+        fullObj = await fetchJsonOrNull(baseItem.article_file);
+      }
+      if (!fullObj && baseItem.published_at) {
+        const d = new Date(baseItem.published_at);
+        if (!Number.isNaN(d.getTime())) {
+          const fmt = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Taipei",
+            year: "2-digit",
+            month: "2-digit",
+            day: "2-digit",
+          });
+          const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+          fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
+        }
+      }
+      if (fullObj && typeof fullObj === "object") {
+        state.detailCache.set(fp, { ...baseItem, ...fullObj });
+      }
     }
+
+    renderStories();
   }
 
   function resolveEditionTargets(targetDate) {
@@ -617,19 +597,10 @@
 
   if (els.storyList) {
     els.storyList.addEventListener("click", async (e) => {
-      const expandBtn = e.target.closest("[data-toggle-fp]");
-      if (expandBtn) {
-        const fp = expandBtn.getAttribute("data-toggle-fp");
-        await toggleArticleDetail(fp);
-        return;
-      }
-
-      const titleLink = e.target.closest("[data-open-fp]");
-      if (titleLink) {
-        e.preventDefault();
-        const fp = titleLink.getAttribute("data-open-fp");
-        await openArticleByTitle(fp);
-      }
+      const btn = e.target.closest("[data-toggle-fp]");
+      if (!btn) return;
+      const fp = btn.getAttribute("data-toggle-fp");
+      await toggleArticleDetail(fp);
     });
   }
 
