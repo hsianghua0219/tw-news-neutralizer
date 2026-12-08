@@ -51,6 +51,11 @@ def _sanitize_fp(raw_fp: str) -> str:
     return fp[:30] if len(fp) > 30 else fp
 
 
+def _extract_mmdd_prefix(fp: str) -> str:
+    m = re.match(r"^(\d{4})_", (fp or "").strip())
+    return m.group(1) if m else ""
+
+
 def _fp_core_tokens(fp: str) -> set[str]:
     body = re.sub(r"^\d{4}_", "", (fp or "").strip()).lower()
     parts = [p for p in re.split(r"[_\W]+", body) if p]
@@ -66,12 +71,16 @@ def _fp_core_tokens(fp: str) -> set[str]:
 def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> str | None:
     if candidate_fp in existing_fps:
         return candidate_fp
+    cand_mmdd = _extract_mmdd_prefix(candidate_fp)
     cand_tokens = _fp_core_tokens(candidate_fp)
     if not cand_tokens:
         return None
     best_fp: str | None = None
     best_score = 0.0
     for prev_fp in existing_fps:
+        prev_mmdd = _extract_mmdd_prefix(prev_fp)
+        if cand_mmdd and prev_mmdd and cand_mmdd != prev_mmdd:
+            continue
         prev_tokens = _fp_core_tokens(prev_fp)
         if not prev_tokens:
             continue
@@ -102,11 +111,12 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
             if not fp:
                 continue
             primary_id = str(elem.get("primary_id") or "").strip().upper()
-            raw_dups = elem.get("duplicate_ids") or []
+            raw_dups = elem.get("duplicate_ids")
+            dup_list = raw_dups if isinstance(raw_dups, list) else []
             dup_ids = [
                 str(d).strip().upper()
-                for d in raw_dups
-                if isinstance(raw_dups, list) and str(d).strip().upper() and str(d).strip().upper() != primary_id
+                for d in dup_list
+                if str(d).strip().upper() and str(d).strip().upper() != primary_id
             ]
             entries.append({"fp": fp, "primary_id": primary_id, "duplicate_ids": list(dict.fromkeys(dup_ids))})
     return entries
