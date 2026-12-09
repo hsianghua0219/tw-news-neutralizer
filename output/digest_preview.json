@@ -4,184 +4,592 @@
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/prompts/scout.md",
   "hours": 6,
   "threshold": 0.24,
-  "raw_count": 9,
-  "already_published_count": 1,
-  "inherited_fp_count": 29,
-  "filtered_out": 0,
-  "deduped_count": 0,
-  "attached_related_coverage_count": 0,
-  "candidate_count": 8,
-  "processed_batch_count": 1,
-  "planned_batch_count": 1,
-  "ok_batch_count": 1,
+  "raw_count": 71,
+  "already_published_count": 0,
+  "inherited_fp_count": 33,
+  "filtered_out": 1,
+  "deduped_count": 38,
+  "attached_related_coverage_count": 13,
+  "candidate_count": 31,
+  "processed_batch_count": 2,
+  "planned_batch_count": 2,
+  "ok_batch_count": 2,
   "failed_batch_count": 0,
-  "fp_count": 4,
+  "fp_count": 16,
   "fps": [
-    "1208_沈伯洋_選後直播抖內風波",
-    "1208_日本_中國女子街頭攻擊事件",
-    "1208_輝達_晶片走私起訴高層涉國安",
-    "1208_美國財政部_伊朗攻擊美軍毀滅性回應"
+    "1209_外交部_紐約華裔廚師遇襲身亡",
+    "1209_食藥署_外送平台餐飲稽查腸桿菌超標",
+    "1209_教育部_教師心理諮商經費調升",
+    "1209_北市建管處_公安既存違建掉落開罰",
+    "1209_衛福部_幼兒專責醫師延伸至六歲",
+    "1209_北檢_徐巧芯大姑涉詐欺洗錢案追加起訴",
+    "1209_刑事局_南台灣人口販運集團主嫌遣返",
+    "1209_台鐵_車站假日竊嫌外套掩蓋遭逮",
+    "1209_航警局_桃機旅客託運行李自稱有炸彈",
+    "1209_嘉檢_KTV口角砸車械鬥重傷害起訴",
+    "1209_海委會_管碧玲國際研討會談國際法脅迫",
+    "1209_盧秀燕_八年市長做滿立委改選危機",
+    "1209_陳玉珍_金門縣長當選兩岸和平先行",
+    "1209_外交部_林佳龍澄清立陶宛代表處無離境",
+    "1209_台中地院_跨國詐騙主嫌交保潛逃",
+    "1209_花蓮消防局_搜救犬Wilson死因疑雲搜索"
   ],
   "known_fps": [
-    "1208_NASA_羅曼太空望遠鏡首批影像",
-    "1208_衛福部_獨老老老家庭緊急救援",
-    "1208_農業部_冬季蛋價調漲換羽期",
-    "1208_環境部_水庫水質自來水合格率",
     "1208_機場捷運_行動支付ApplePay升級",
-    "1208_北北基_計程車運價調漲",
-    "1208_何欣純_台中市長當選證書小內閣",
-    "1208_漁業署_外籍船員最低工資",
-    "1208_國民黨_竹北事件藍白合內幕",
-    "1208_立法院_總預算翁曉玲卓榮泰",
-    "1208_台股_外資賣超台積電",
-    "1208_澳洲_華裔會計師中共間諜案",
-    "1208_金管會_網銀簡訊OTP退場生物辨識",
-    "1208_柯瑞_復出首戰轟47分",
-    "1208_印度_泰倫加納邦立百病毒",
-    "1208_勞動基金_新制勞退委外投資",
-    "1208_日本_小泉進次郎妻子車禍",
-    "1208_環境部_冬季異常高溫暖化",
-    "1208_陸軍_花東防衛正義操演",
-    "1208_立法院_砍陸委會預算",
-    "1208_英國_16歲以下禁社群",
+    "1208_日本_中國女子街頭攻擊事件",
+    "1208_外交部_南非海關申報錯列中國台灣",
+    "1208_衛福部_獨老老老家庭緊急救援",
     "1208_聯合國_13國關切中國跨國鎮壓",
     "1208_台灣高鐵_高鐵2到點月台門語言設施",
+    "1208_環境部_冬季異常高溫暖化",
     "1208_外交部_台積電美國廠區帶動鳳凰城台僑",
+    "1208_美國財政部_伊朗攻擊美軍毀滅性回應",
+    "1208_澳洲_華裔會計師中共間諜案",
+    "1208_英國_16歲以下禁社群",
+    "1208_金管會_網銀簡訊OTP退場生物辨識",
+    "1208_立法院_總預算翁曉玲卓榮泰",
     "1208_張震嶽_色情簡訊遭抹黑",
-    "1208_外交部_南非海關申報錯列中國台灣",
     "1208_空軍_MQ9B無人機接裝",
+    "1208_日本_小泉進次郎妻子車禍",
+    "1208_台股_外資賣超台積電",
+    "1208_立法院_砍陸委會預算",
+    "1208_印度_泰倫加納邦立百病毒",
     "1208_花蓮地院_縣長選舉驗票疏失",
     "1208_日本_企業破產件數創新高",
+    "1208_NASA_羅曼太空望遠鏡首批影像",
     "1208_沈伯洋_選後直播抖內風波",
-    "1208_日本_中國女子街頭攻擊事件",
+    "1208_柯瑞_復出首戰轟47分",
+    "1208_農業部_冬季蛋價調漲換羽期",
+    "1208_漁業署_外籍船員最低工資",
     "1208_輝達_晶片走私起訴高層涉國安",
-    "1208_美國財政部_伊朗攻擊美軍毀滅性回應"
+    "1208_陸軍_花東防衛正義操演",
+    "1208_國民黨_竹北事件藍白合內幕",
+    "1208_勞動基金_新制勞退委外投資",
+    "1208_環境部_水庫水質自來水合格率",
+    "1208_何欣純_台中市長當選證書小內閣",
+    "1208_北北基_計程車運價調漲",
+    "1209_外交部_紐約華裔廚師遇襲身亡",
+    "1209_食藥署_外送平台餐飲稽查腸桿菌超標",
+    "1209_教育部_教師心理諮商經費調升",
+    "1209_北市建管處_公安既存違建掉落開罰",
+    "1209_衛福部_幼兒專責醫師延伸至六歲",
+    "1209_北檢_徐巧芯大姑涉詐欺洗錢案追加起訴",
+    "1209_刑事局_南台灣人口販運集團主嫌遣返",
+    "1209_台鐵_車站假日竊嫌外套掩蓋遭逮",
+    "1209_航警局_桃機旅客託運行李自稱有炸彈",
+    "1209_嘉檢_KTV口角砸車械鬥重傷害起訴",
+    "1209_海委會_管碧玲國際研討會談國際法脅迫",
+    "1209_盧秀燕_八年市長做滿立委改選危機",
+    "1209_陳玉珍_金門縣長當選兩岸和平先行",
+    "1209_外交部_林佳龍澄清立陶宛代表處無離境",
+    "1209_台中地院_跨國詐騙主嫌交保潛逃",
+    "1209_花蓮消防局_搜救犬Wilson死因疑雲搜索"
   ],
   "needs_online_search_count": 0,
   "events": [
     {
-      "fp": "1208_沈伯洋_選後直播抖內風波",
+      "fp": "1209_外交部_紐約華裔廚師遇襲身亡",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N1",
-        "id": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOMGNnMy1Lc21pVXJuVzBlSldiU1hrZE13b2FHQ2l1aEtMVGVMN0xwUjcxUmVTYXZURTBjd2tjRmtWZmdPcW5VWm5TWXdUNlUxd1VlczNmVFdnY25DVVZUTlNiai1oZm84am5YVkJZcUJISWh0eGozanRKdWZnZm1UQzVKLVdYaUVFTnRIWk9fYnIzcGQxYjI4TjE0R1FBZjRvOFV1QnA4blFaOVVPNk9DeFc4QmNseFZnM2owUU1vVkktT05uS3RlZzBiTk1vX25yRXQyQXpfRFpZbFZrLXdMV0FTeVJtT1JZempFWERsT3ZIbHBvOThER08tcjRaTzVKaHZvMkZqd2RRQS1vT1pYdg?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE54NWF3dTlJeGRIeS1iamhnaDhXQjhmVXpsQjdpenZhbGswODc1aXA4Zk9WNnlWR1I4WnZhTmotZGxHY1J5eGtwcw?oc=5",
         "source": "Google新聞台灣焦點",
-        "title": "沈伯洋選後直播 14萬人觀看、抖內破200萬",
-        "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOMGNnMy1Lc21pVXJuVzBlSldiU1hrZE13b2FHQ2l1aEtMVGVMN0xwUjcxUmVTYXZURTBjd2tjRmtWZmdPcW5VWm5TWXdUNlUxd1VlczNmVFdnY25DVVZUTlNiai1oZm84am5YVkJZcUJISWh0eGozanRKdWZnZm1UQzVKLVdYaUVFTnRIWk9fYnIzcGQxYjI4TjE0R1FBZjRvOFV1QnA4blFaOVVPNk9DeFc4QmNseFZnM2owUU1vVkktT05uS3RlZzBiTk1vX25yRXQyQXpfRFpZbFZrLXdMV0FTeVJtT1JZempFWERsT3ZIbHBvOThER08tcjRaTzVKaHZvMkZqd2RRQS1vT1pYdg?oc=5",
-        "published_at": "2026-12-08T23:43:43+08:00",
-        "summary": "沈伯洋選後直播 14萬人觀看、抖內破200萬 Yahoo新聞 「把地面上組織做起來」沈伯洋選後首開直播 還要找大家一起爬山健身 UDN 沈伯洋首播10分鐘就有13萬人同時看！Streams Charts即時榜一度居首80分鐘斗內突破200萬元 放言Fount Media 沈伯洋直播玩什麼？14萬人在線圍觀 這款台灣遊戲大有來頭 自由娛樂 小水滴超狂！沈伯洋直播14萬人同時觀看 80分鐘「抖內突破200萬元」 三立新聞",
-        "rss_text": "沈伯洋選後直播 14萬人觀看、抖內破200萬 Yahoo新聞\n「把地面上組織做起來」沈伯洋選後首開直播 還要找大家一起爬山健身 UDN\n沈伯洋首播10分鐘就有13萬人同時看！Streams Charts即時榜一度居首80分鐘斗內突破200萬元 放言Fount Media\n沈伯洋直播玩什麼？14萬人在線圍觀 這款台灣遊戲大有來頭 自由娛樂\n小水滴超狂！沈伯洋直播14萬人同時觀看 80分鐘「抖內突破200萬元」 三立新聞"
+        "title": "紐約華裔廚師遭青少年襲擊身亡！林佳龍證實外交部已提供家屬協助",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE54NWF3dTlJeGRIeS1iamhnaDhXQjhmVXpsQjdpenZhbGswODc1aXA4Zk9WNnlWR1I4WnZhTmotZGxHY1J5eGtwcw?oc=5",
+        "published_at": "2026-12-09T10:39:00+08:00",
+        "summary": "紐約華裔廚師遭青少年襲擊身亡！林佳龍證實外交部已提供家屬協助| 政治 三立新聞 華裔廚師之死：正視「黑人犯罪率高」的事實，美國才能面對真正問題 TNL The News Lens 關鍵評論網 梁傑財案燒回中國！美媒：75歲老母仍不知死訊 網民拿他與黃仁勳對比 Yahoo新聞 周杰倫聲援！梁傑財遇襲案為何引發紐約人眾怒？疫後反亞裔仇恨犯罪沒變少？ 遠見雜誌 華裔廚師遭3青少年毆打身亡！王嘉爾捐330萬最多 劉亦菲也出手了 Yahoo新聞",
+        "rss_text": "紐約華裔廚師遭青少年襲擊身亡！林佳龍證實外交部已提供家屬協助| 政治 三立新聞\n華裔廚師之死：正視「黑人犯罪率高」的事實，美國才能面對真正問題 TNL The News Lens 關鍵評論網\n梁傑財案燒回中國！美媒：75歲老母仍不知死訊 網民拿他與黃仁勳對比 Yahoo新聞\n周杰倫聲援！梁傑財遇襲案為何引發紐約人眾怒？疫後反亞裔仇恨犯罪沒變少？ 遠見雜誌\n華裔廚師遭3青少年毆打身亡！王嘉爾捐330萬最多 劉亦菲也出手了 Yahoo新聞"
       },
-      "supplemental_refs": [
+      "supplemental_refs": [],
+      "related_coverage": [
         {
-          "batch_code": "N2",
-          "id": "https://news.google.com/rss/articles/CBMigwNBVV95cUxORE5rdHJ1M0k4WWV1WWxFN3c0NXV2cGg4ZjRSNGRzVUdYeW9xUGRuYkMza0IwZDFRelY1aThKWXVTYVNkMHZLWm10eVpneE80OWF4Z3R1TXFkWXZmeUdXZzJqSUpJbGNkcFhyQjRlV3dLaUNEMG92YlQxUjFoRGFyVWp5NFpfZm9SVlJBV2c3NkZFeXpVZkhZaEZDQTktS2stZ3lJOVp6ZFhaV09XdldxWWxwUndjOF9qVkkwSUg0U0h6N2xSMEl2Zmt3UzdVbnh6b3o4MlRMX0t3a2JfdElvSEpRQi1aYmIzNl93WWxvb3lHVnVNalFKUkFDTjVRTERTVmUyR2hLRC1YOHBrS2p1cW44b3JZNkpCQ25Wd2VrZkQzV1JQUnQ5RGZvOWtJZTM5ZWt0WUhxUUxINTc5bDZnVk9VYkFKYnFtaE1WWEpNVG10a2hjeDJiN2ZqRldYSm5oU1J5cVJvLUtGcjVIVm9OeWJfNS1VdjVRM0hBbzFKTDQwd1k?oc=5",
-          "source": "Google新聞台灣焦點",
-          "title": "蘿莉塔遭炎上停工逾1週！沈伯洋直播重提風波：不應該針對她",
-          "url": "https://news.google.com/rss/articles/CBMigwNBVV95cUxORE5rdHJ1M0k4WWV1WWxFN3c0NXV2cGg4ZjRSNGRzVUdYeW9xUGRuYkMza0IwZDFRelY1aThKWXVTYVNkMHZLWm10eVpneE80OWF4Z3R1TXFkWXZmeUdXZzJqSUpJbGNkcFhyQjRlV3dLaUNEMG92YlQxUjFoRGFyVWp5NFpfZm9SVlJBV2c3NkZFeXpVZkhZaEZDQTktS2stZ3lJOVp6ZFhaV09XdldxWWxwUndjOF9qVkkwSUg0U0h6N2xSMEl2Zmt3UzdVbnh6b3o4MlRMX0t3a2JfdElvSEpRQi1aYmIzNl93WWxvb3lHVnVNalFKUkFDTjVRTERTVmUyR2hLRC1YOHBrS2p1cW44b3JZNkpCQ25Wd2VrZkQzV1JQUnQ5RGZvOWtJZTM5ZWt0WUhxUUxINTc5bDZnVk9VYkFKYnFtaE1WWEpNVG10a2hjeDJiN2ZqRldYSm5oU1J5cVJvLUtGcjVIVm9OeWJfNS1VdjVRM0hBbzFKTDQwd1k?oc=5",
-          "published_at": "2026-12-08T23:51:00+08:00",
-          "summary": "蘿莉塔遭炎上停工逾1週！沈伯洋直播重提風波：不應該針對她 Yahoo新聞 蘿莉塔失言風波延燒！《大學生了沒》出櫃班底揭過往言論：就是愛狡辯 | 娛樂 | CTWANT CTWANT 夜路走多遇鬼終於出事！《大學生》男星嗆聲蘿莉塔 自由娛樂 「大學生」男星揭20年前內幕 怒轟蘿莉塔「該跟所有受害者道歉」 噓！星聞 沈伯洋談藍色天空 指蘿莉塔發文立意良善：她在講闢謠很困難 | 太報 LINE TODAY",
-          "rss_text": "蘿莉塔遭炎上停工逾1週！沈伯洋直播重提風波：不應該針對她 Yahoo新聞\n蘿莉塔失言風波延燒！《大學生了沒》出櫃班底揭過往言論：就是愛狡辯 | 娛樂 | CTWANT CTWANT\n夜路走多遇鬼終於出事！《大學生》男星嗆聲蘿莉塔 自由娛樂\n「大學生」男星揭20年前內幕 怒轟蘿莉塔「該跟所有受害者道歉」 噓！星聞\n沈伯洋談藍色天空 指蘿莉塔發文立意良善：她在講闢謠很困難 | 太報 LINE TODAY"
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "中國移民廚師地鐵遇害 楊紫瓊、王嘉爾等名人慷慨解囊助家屬",
+          "url": "https://www.cna.com.tw/news/aopl/202612090086.aspx",
+          "published_at": "2026-12-09T11:58:40+08:00",
+          "summary": "（中央社紐約8日綜合外電報導）為遭人在紐約市地鐵毆打致死的中國移民廚師家屬發起的線上募款活動，獲得多名知名人士慷慨解囊，包括演員楊紫瓊、鄭肯及歌手王嘉爾。"
         }
-      ],
+      ]
+    },
+    {
+      "fp": "1209_食藥署_外送平台餐飲稽查腸桿菌超標",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N13",
+        "id": "https://www.cna.com.tw/news/ahel/202612090105.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "食藥署查外送平台 知名平價牛排店紅茶腸桿菌超標",
+        "url": "https://www.cna.com.tw/news/ahel/202612090105.aspx",
+        "published_at": "2026-12-09T12:25:21+08:00",
+        "summary": "（中央社記者沈佩瑤台北9日電）叫外送已成日常，食藥署今天公布最新專案稽查結果，其中包括知名平價牛排連鎖加盟體系的紅茶，初抽驗檢出腸桿菌科超標，複驗數據不減反增等，總計開出新台幣33萬元罰單。",
+        "rss_text": "（中央社記者沈佩瑤台北9日電）叫外送已成日常，食藥署今天公布最新專案稽查結果，其中包括知名平價牛排連鎖加盟體系的紅茶，初抽驗檢出腸桿菌科超標，複驗數據不減反增等，總計開出新台幣33萬元罰單。"
+      },
+      "supplemental_refs": [],
       "related_coverage": []
     },
     {
-      "fp": "1208_日本_中國女子街頭攻擊事件",
+      "fp": "1209_教育部_教師心理諮商經費調升",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/ahel/202612090087.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "教師心理諮商費增至1億 教團：難滅現場火源",
+        "url": "https://www.cna.com.tw/news/ahel/202612090087.aspx",
+        "published_at": "2026-12-09T11:59:42+08:00",
+        "summary": "（中央社記者陳至中台北9日電）近來接連發生教師輕生事件，教育部長鄭英耀昨天在立法院宣布，教師心理諮商輔導經費將調升至1億元。但教育團體認為，校園壓力火源未滅，諮商猶如「燙傷藥膏」，恐治標不治本。",
+        "rss_text": "（中央社記者陳至中台北9日電）近來接連發生教師輕生事件，教育部長鄭英耀昨天在立法院宣布，教師心理諮商輔導經費將調升至1億元。但教育團體認為，校園壓力火源未滅，諮商猶如「燙傷藥膏」，恐治標不治本。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "在野立委促為教師輕生道歉 教長：對不幸事件感到不捨",
+          "url": "https://www.cna.com.tw/news/ahel/202612090068.aspx",
+          "published_at": "2026-12-09T11:32:02+08:00",
+          "summary": "（中央社記者陳至中台北9日電）近年發生多起教師輕生事件，在野立委今天不滿教育部長鄭英耀未公開道歉，提案通過暫緩審議該部預算案。鄭英耀則認為是「多數暴力」，強調對不幸事件感到不捨，會從政策面給予更大支持。"
+        }
+      ]
+    },
+    {
+      "fp": "1209_北市建管處_公安既存違建掉落開罰",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N17",
+        "id": "https://www.cna.com.tw/news/ahel/202612090066.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "影響公安違建若掉落 北市府：立即拆除並重罰30萬",
+        "url": "https://www.cna.com.tw/news/ahel/202612090066.aspx",
+        "published_at": "2026-12-09T11:27:58+08:00",
+        "summary": "（中央社記者劉建邦台北9日電）台北市建管處表示，極端氣候等災害讓建物易現災情，針對影響公安既存違建，除專案列管優先處理，如發生掉落狀況，為維護公共安全，除立即派員拆除並可依法開罰最高30萬元。",
+        "rss_text": "（中央社記者劉建邦台北9日電）台北市建管處表示，極端氣候等災害讓建物易現災情，針對影響公安既存違建，除專案列管優先處理，如發生掉落狀況，為維護公共安全，除立即派員拆除並可依法開罰最高30萬元。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "雙城論壇敲定！上海副市長率團時間、備忘錄和可能參訪點曝光",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE50TW96ZWRuWGlJYXV3Mi05bVpPdmgtN2NkM1d6NzJrOTFlRDdROUYyLXo0aThtbnpCVjhCSGU0bEFKazZjeWt1eUVSdmdlT0pa0gFWQVVfeXFMT0lhOFFXTjQ3Q0ZNeGJwblNHRjlnRDBrQ1Q1d3o3RW56UXp1UkpRWk4xbnFtdDBIV3hwM054QjlSTERhVnJ6Q2dUMVg4MVJjb1ZrNkE2THc?oc=5",
+          "published_at": "2026-12-09T08:18:45+08:00",
+          "summary": "獨／雙城論壇敲定！上海副市長率團時間、備忘錄和可能參訪點曝光 UDN 上海台辦主任未能來台北市府表遺憾 民進黨團：涉對台統戰工作 Rti 中央廣播電臺 上海台辦入境申請遭駁回 北市府表示遺憾 公視新聞 陸委會海基會赴陸難 國台辦仍稱積極推動兩岸交流 經濟日報 雙城論壇將登場！林俊憲酸蔣萬安：辦了共機共艦還在繞台，有什麼意義？ 三立新聞"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "雙城論壇上海台辦正副主任未能來台 北市府遺憾：首次不允許",
+          "url": "https://www.cna.com.tw/news/aipl/202612090102.aspx",
+          "published_at": "2026-12-09T12:22:14+08:00",
+          "summary": "（中央社記者葉蓁芸台北9日電）台北市政府今天宣布，將於12月16日舉辦雙城論壇。副市長林奕華表示，這次應是第一次上海台辦主任、副主任都不被允許來台，雙城論壇有很多工作內容需討論，對此感到遺憾。"
+        },
+        {
+          "source": "公視新聞網",
+          "title": "雙城論壇12/16台北登場 聯審會准上海副市長盧山訪台",
+          "url": "https://news.pts.org.tw/article/839234",
+          "published_at": "2026-12-09T10:41:35+08:00",
+          "summary": "雙城論壇今（2026）年輪到台北舉辦，陸委會、內政部移民署等單位，昨（8）日下午召開聯合審查會，決議同意上海市副市長盧山率團訪台。不過由於中方發布「懲獨22條」，影響兩岸交流，陸委會表示我方原則上禁止中方、台辦主任、副主任來台，加上這一次上海市台辦，都沒有台商推薦，所以依慣例就是禁止來台。另外中國海警船持續在金門海域對我進行侵擾，海巡也採取併航監控驅離。"
+        }
+      ]
+    },
+    {
+      "fp": "1209_衛福部_幼兒專責醫師延伸至六歲",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/ahel/202612090040.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "幼兒專責醫照護延到6歲 免費諮商降至12歲將建指引",
+        "url": "https://www.cna.com.tw/news/ahel/202612090040.aspx",
+        "published_at": "2026-12-09T10:19:02+08:00",
+        "summary": "（中央社記者曾以寧台北9日電）衛生福利部規劃將幼兒專責醫師照護年齡從3歲延伸至6歲，並將一年3次免費諮商適用年齡下修至12歲。衛福部長石崇良今天說，將建立知情表意相關指引，助有需要青少年得到支持。",
+        "rss_text": "（中央社記者曾以寧台北9日電）衛生福利部規劃將幼兒專責醫師照護年齡從3歲延伸至6歲，並將一年3次免費諮商適用年齡下修至12歲。衛福部長石崇良今天說，將建立知情表意相關指引，助有需要青少年得到支持。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1209_北檢_徐巧芯大姑涉詐欺洗錢案追加起訴",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N19",
+        "id": "https://www.cna.com.tw/news/asoc/202612090069.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "徐巧芯大姑夫妻涉助詐團洗錢680萬 北檢起訴求重刑",
+        "url": "https://www.cna.com.tw/news/asoc/202612090069.aspx",
+        "published_at": "2026-12-09T11:35:04+08:00",
+        "summary": "（中央社記者李念庭台北9日電）國民黨立委徐巧芯的大姑劉向婕與丈夫杜秉澄涉助詐團洗錢，一審遭判10年、15年徒刑。北檢查出2名新被害人遭詐50萬元、630萬元，今天再依詐欺、洗錢等罪起訴杜、劉等人並求處重刑。",
+        "rss_text": "（中央社記者李念庭台北9日電）國民黨立委徐巧芯的大姑劉向婕與丈夫杜秉澄涉助詐團洗錢，一審遭判10年、15年徒刑。北檢查出2名新被害人遭詐50萬元、630萬元，今天再依詐欺、洗錢等罪起訴杜、劉等人並求處重刑。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1209_刑事局_南台灣人口販運集團主嫌遣返",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N20",
+        "id": "https://www.cna.com.tw/news/asoc/202612090062.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "刑事局打擊跨國人口販運集團 主嫌泰國落網遭遣返回台",
+        "url": "https://www.cna.com.tw/news/asoc/202612090062.aspx",
+        "published_at": "2026-12-09T11:11:49+08:00",
+        "summary": "（中央社記者黃麗芸台北9日電）南台灣的人口販運集團涉送至少12名台人至緬甸、柬埔寨詐騙園區從事不法行為，刑事局追查發現陳姓主嫌潛藏境外遙控犯案，經跨國合作，陳嫌5月在泰國落網、10月遣返回台。",
+        "rss_text": "（中央社記者黃麗芸台北9日電）南台灣的人口販運集團涉送至少12名台人至緬甸、柬埔寨詐騙園區從事不法行為，刑事局追查發現陳姓主嫌潛藏境外遙控犯案，經跨國合作，陳嫌5月在泰國落網、10月遣返回台。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1209_台鐵_車站假日竊嫌外套掩蓋遭逮",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N1",
+        "id": "https://www.cna.com.tw/news/asoc/202612090055.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "鎖定台鐵新竹台中地區車站行竊 男子外套掩護下手遭逮",
+        "url": "https://www.cna.com.tw/news/asoc/202612090055.aspx",
+        "published_at": "2026-12-09T10:55:35+08:00",
+        "summary": "（中央社記者蘇木春台中9日電）唐姓男子近期涉嫌在台鐵新竹及台中地區多個車站，在假日趁旅客上下車之際，以外套掩蓋雙手竊取其後背包內皮夾，案經警方循線日前將他逮捕到案，全案警詢後依法送辦。",
+        "rss_text": "（中央社記者蘇木春台中9日電）唐姓男子近期涉嫌在台鐵新竹及台中地區多個車站，在假日趁旅客上下車之際，以外套掩蓋雙手竊取其後背包內皮夾，案經警方循線日前將他逮捕到案，全案警詢後依法送辦。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "利雅德王國塔遭攻擊 青年運動襲擊造成13傷",
+          "url": "https://www.cna.com.tw/news/aopl/202612090109.aspx",
+          "published_at": "2026-12-09T12:39:29+08:00",
+          "summary": "（中央社利雅德9日綜合外電報導）沙烏地阿拉伯地標摩天大樓「王國塔」今天凌晨遭葉門叛軍青年運動攻擊受損。這座以開瓶器般倒拱造型聞名的大樓遇襲，也是與伊朗結盟的青年運動近期再度鎖定沙國地標下手。"
+        }
+      ]
+    },
+    {
+      "fp": "1209_航警局_桃機旅客託運行李自稱有炸彈",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N2",
+        "id": "https://www.cna.com.tw/news/asoc/202612090047.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "赴日男子稱行李有炸彈 航警依涉違民航法帶回送辦",
+        "url": "https://www.cna.com.tw/news/asoc/202612090047.aspx",
+        "published_at": "2026-12-09T10:30:17+08:00",
+        "summary": "（中央社記者吳睿騏桃園機場9日電）航空警察局今天表示，8日下午發生旅客報到時自稱託運行李裝有炸彈，航警接獲通報後，派員前往帶回男子及同行友人，並會同相關單位安檢，調查後依涉嫌違反民航法送辦。",
+        "rss_text": "（中央社記者吳睿騏桃園機場9日電）航空警察局今天表示，8日下午發生旅客報到時自稱託運行李裝有炸彈，航警接獲通報後，派員前往帶回男子及同行友人，並會同相關單位安檢，調查後依涉嫌違反民航法送辦。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "廣島診所槍擊案2死 警研判其中1名死者恐為槍手",
+          "url": "https://www.cna.com.tw/news/aopl/202612090061.aspx",
+          "published_at": "2026-12-09T11:10:47+08:00",
+          "summary": "（中央社東京9日綜合外電報導）日本廣島縣警方表示，今天上午獲報廣島市安佐南區一間牙科診所「被槍擊」，建築物內有兩人倒下，均已死亡。現場發現疑似為槍枝的物品，警方將調查死者身分與詳情。"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "三星豪擲145億美元收購Modexus 拚資料中心冷卻市場",
+          "url": "https://www.cna.com.tw/news/aopl/202612090022.aspx",
+          "published_at": "2026-12-09T08:31:24+08:00",
+          "summary": "（中央社首爾9日綜合外電報導）韓國科技巨擘三星電子今天表示，將以約145億美元現金收購美國冷卻系統製造商Modexus Solutions，盼藉此擴大其在快速成長的人工智慧（AI）資料中心冷卻市場版圖。"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "長榮航空工會陳情大量聘外籍空服員排擠本國勞工 勞動部將邀協商",
+          "url": "https://www.cna.com.tw/news/ahel/202612090081.aspx",
+          "published_at": "2026-12-09T11:40:29+08:00",
+          "summary": "（中央社記者張雄風台北9日電）桃園市空服員職業工會、長榮航空企業工會今天赴勞動部陳情，指長榮大量聘僱低薪外籍空服員衝擊台籍工作權；勞動部回應，將會同交通部、航空公司與工會充分溝通協商，尋求妥適處理方式。"
+        }
+      ]
+    },
+    {
+      "fp": "1209_嘉檢_KTV口角砸車械鬥重傷害起訴",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N3",
-        "id": "https://news.google.com/rss/articles/CBMiygNBVV95cUxQSFBvQkJJelk5T0JkX0daUmxvYUs1UDJMLU5mRGoyTUdaUk1WRXhHSTdEN3FrWGNYRjUwVVpTSlF6V2QzWVpWR3U5ZDVkZWlSWDRHbldlamNlT2xKMnFaOXVRdXVBN2NwcXVxOXQzSkZza3BJOG1zTEN3WEN4X0xPM0JnWGJsVnZoc1Iwd2s1YjA4WVJ0aXlKV3hfVmhScTV5cjJjTUtQejJ5Qm4yMTRLcHFxMW4zS3Rsbi1WQ2pHTDQ5S1lzN3hwWXB4cEVWRF9ILU9JLWJSX3hqVTVlVDhRRmJFeWtrU25JbjVfZDc1NGtjUHcxNTdMN2g3eTRsUTRwaGRqN2dNZnJwdzdQeTBVQm9EbV9OWHdDRDdJUXB0cFVydEg1Zzd1VUU5UE1RN1Y1VndvRzEzY2J3S3UwaXJBVXFSOXc0eHhWMGh4TWVvYTNTbmREMDFfRkR0UUJoOFFYQ3BPRlJ2YnpHOHppeVJmQnFWazh6ZmdIOThfa09KRzdfNi1QUTk2UUJkLWhVelZMSTFpVzFjYS0yOEtFODhEd2lpS3ZZaDk4WW4xY2hPY3BEOGFKS25FbmtGbXpYX0wyRVdnMlgtakdndw?oc=5",
-        "source": "Google新聞台灣焦點",
-        "title": "中國女日本街頭遭陌生男攻擊！顱腦重創送醫搶救 中使館籲公民提高警覺",
-        "url": "https://news.google.com/rss/articles/CBMiygNBVV95cUxQSFBvQkJJelk5T0JkX0daUmxvYUs1UDJMLU5mRGoyTUdaUk1WRXhHSTdEN3FrWGNYRjUwVVpTSlF6V2QzWVpWR3U5ZDVkZWlSWDRHbldlamNlT2xKMnFaOXVRdXVBN2NwcXVxOXQzSkZza3BJOG1zTEN3WEN4X0xPM0JnWGJsVnZoc1Iwd2s1YjA4WVJ0aXlKV3hfVmhScTV5cjJjTUtQejJ5Qm4yMTRLcHFxMW4zS3Rsbi1WQ2pHTDQ5S1lzN3hwWXB4cEVWRF9ILU9JLWJSX3hqVTVlVDhRRmJFeWtrU25JbjVfZDc1NGtjUHcxNTdMN2g3eTRsUTRwaGRqN2dNZnJwdzdQeTBVQm9EbV9OWHdDRDdJUXB0cFVydEg1Zzd1VUU5UE1RN1Y1VndvRzEzY2J3S3UwaXJBVXFSOXc0eHhWMGh4TWVvYTNTbmREMDFfRkR0UUJoOFFYQ3BPRlJ2YnpHOHppeVJmQnFWazh6ZmdIOThfa09KRzdfNi1QUTk2UUJkLWhVelZMSTFpVzFjYS0yOEtFODhEd2lpS3ZZaDk4WW4xY2hPY3BEOGFKS25FbmtGbXpYX0wyRVdnMlgtakdndw?oc=5",
-        "published_at": "2026-12-08T23:50:00+08:00",
-        "summary": "中國女日本街頭遭陌生男攻擊！顱腦重創送醫搶救 中使館籲公民提高警覺 Yahoo新聞 中國女日本遭攻擊重傷！中使館籲公民警覺 鏡週刊Mirror Media 影片｜日本商店街帽T男「尾隨暴打陌生中國婦人」 眾人驚訝圍觀 壹蘋新聞網 中國公民日本橫濱遇襲重傷 使館促嚴懲施暴者 Singtaousa 一中國公民在日本橫濱被毆打至嚴重顱腦損傷中使館發布提醒- 內地 大公文匯網",
-        "rss_text": "中國女日本街頭遭陌生男攻擊！顱腦重創送醫搶救 中使館籲公民提高警覺 Yahoo新聞\n中國女日本遭攻擊重傷！中使館籲公民警覺 鏡週刊Mirror Media\n影片｜日本商店街帽T男「尾隨暴打陌生中國婦人」 眾人驚訝圍觀 壹蘋新聞網\n中國公民日本橫濱遇襲重傷 使館促嚴懲施暴者 Singtaousa\n一中國公民在日本橫濱被毆打至嚴重顱腦損傷中使館發布提醒- 內地 大公文匯網"
+        "id": "https://www.cna.com.tw/news/asoc/202612090031.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "KTV衝突男開車撞人斷腿 嘉檢依重傷害罪起訴",
+        "url": "https://www.cna.com.tw/news/asoc/202612090031.aspx",
+        "published_at": "2026-12-09T09:26:43+08:00",
+        "summary": "（中央社記者黃國芳嘉義市9日電）張姓男子等5人被控與陳姓男子等人於去年11月間僅因口角後，又在KTV前狹路相逢，雙方演變砸車、械鬥，張男駕車衝撞陳男致斷腿未痊癒，嘉檢偵結，依重傷害等罪嫌起訴5人。",
+        "rss_text": "（中央社記者黃國芳嘉義市9日電）張姓男子等5人被控與陳姓男子等人於去年11月間僅因口角後，又在KTV前狹路相逢，雙方演變砸車、械鬥，張男駕車衝撞陳男致斷腿未痊癒，嘉檢偵結，依重傷害等罪嫌起訴5人。"
       },
       "supplemental_refs": [],
       "related_coverage": []
     },
     {
-      "fp": "1208_輝達_晶片走私起訴高層涉國安",
+      "fp": "1209_海委會_管碧玲國際研討會談國際法脅迫",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N4",
-        "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5GMzJzVjFOTFM5YlVqS1UyQUtjamJ2YlJtc2trRjdwV05naW96RVFPczEtWFQtVWFDZzdJV2lJcUFFVFNoMHk2TDN6bk1HUDg?oc=5",
-        "source": "Google新聞台灣焦點",
-        "title": "黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Megaspeed高層傳接觸中國國安部",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5GMzJzVjFOTFM5YlVqS1UyQUtjamJ2YlJtc2trRjdwV05naW96RVFPczEtWFQtVWFDZzdJV2lJcUFFVFNoMHk2TDN6bk1HUDg?oc=5",
-        "published_at": "2026-12-09T01:24:06+08:00",
-        "summary": "黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Megaspeed高層傳接觸中國國安部 鉅亨網 前往 Google 新聞瀏覽更多頭條新聞和觀點",
-        "rss_text": "黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Megaspeed高層傳接觸中國國安部 鉅亨網 前往 Google 新聞瀏覽更多頭條新聞和觀點"
+        "id": "https://www.cna.com.tw/news/aipl/202612090123.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "管碧玲提3議題 籲國際防止國際法遭選擇性解釋",
+        "url": "https://www.cna.com.tw/news/aipl/202612090123.aspx",
+        "published_at": "2026-12-09T13:23:59+08:00",
+        "summary": "（中央社記者張已亷高雄9日電）海委會主委管碧玲今天出席國際研討會提出3項議題，呼籲國際社會須防止國際法遭選擇性解釋，以及被用作掩護脅迫及改變現狀的工具，盼藉國際對話凝聚共識，建立具體合作機制。",
+        "rss_text": "（中央社記者張已亷高雄9日電）海委會主委管碧玲今天出席國際研討會提出3項議題，呼籲國際社會須防止國際法遭選擇性解釋，以及被用作掩護脅迫及改變現狀的工具，盼藉國際對話凝聚共識，建立具體合作機制。"
       },
       "supplemental_refs": [],
       "related_coverage": []
     },
     {
-      "fp": "1208_美國財政部_伊朗攻擊美軍毀滅性回應",
+      "fp": "1209_盧秀燕_八年市長做滿立委改選危機",
       "needs_online_search": false,
       "primary": {
         "batch_code": "N5",
-        "id": "https://www.cna.com.tw/news/aopl/202612090005.aspx",
+        "id": "https://www.cna.com.tw/news/aipl/202612090091.aspx",
         "source": "中央社總覽(國際/生活/社會/政治)",
-        "title": "伊朗若攻擊美軍或盟友 將招致毀滅性回應",
-        "url": "https://www.cna.com.tw/news/aopl/202612090005.aspx",
-        "published_at": "2026-12-09T03:00:41+08:00",
-        "summary": "（中央社華盛頓8日綜合外電報導）美國財政部長貝森特（Scott Bessent）今天揚言說，若伊朗攻擊美軍或美軍區域盟友，藉此報復華府對德黑蘭日益緊縮的制裁網，美方將會祭出「毀滅性的回應」。",
-        "rss_text": "（中央社華盛頓8日綜合外電報導）美國財政部長貝森特（Scott Bessent）今天揚言說，若伊朗攻擊美軍或美軍區域盟友，藉此報復華府對德黑蘭日益緊縮的制裁網，美方將會祭出「毀滅性的回應」。"
+        "title": "國民黨若不大刀闊斧 2028立委改選有危機",
+        "url": "https://www.cna.com.tw/news/aipl/202612090091.aspx",
+        "published_at": "2026-12-09T12:03:51+08:00",
+        "summary": "（中央社記者趙麗妍台中9日電）台中市長盧秀燕卸任後動向備受關注，她今天重申8年市長任期會做好做滿。盧秀燕提到，現在國民黨雖是立法院最大黨，但情勢對國民黨不利，若不能大刀闊斧，2028年立委改選有危機。",
+        "rss_text": "（中央社記者趙麗妍台中9日電）台中市長盧秀燕卸任後動向備受關注，她今天重申8年市長任期會做好做滿。盧秀燕提到，現在國民黨雖是立法院最大黨，但情勢對國民黨不利，若不能大刀闊斧，2028年立委改選有危機。"
       },
       "supplemental_refs": [],
       "related_coverage": []
+    },
+    {
+      "fp": "1209_陳玉珍_金門縣長當選兩岸和平先行",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N6",
+        "id": "https://www.cna.com.tw/news/aipl/202612090054.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "接縣長當選證書 陳玉珍喊「兩岸和平金門先行」",
+        "url": "https://www.cna.com.tw/news/aipl/202612090054.aspx",
+        "published_at": "2026-12-09T10:54:32+08:00",
+        "summary": "（中央社記者吳玟嶸金門9日電）金門縣長當選人陳玉珍今天接受中選會致送當選證書後於媒體聯訪表示，金門位於兩岸特殊位置，兩岸官員也能到金門交流，金門可扮演「兩岸和平，金門先行」角色。",
+        "rss_text": "（中央社記者吳玟嶸金門9日電）金門縣長當選人陳玉珍今天接受中選會致送當選證書後於媒體聯訪表示，金門位於兩岸特殊位置，兩岸官員也能到金門交流，金門可扮演「兩岸和平，金門先行」角色。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "上海台辦未獲准來台 綠：工作性質不同",
+          "url": "https://www.cna.com.tw/news/aipl/202612090108.aspx",
+          "published_at": "2026-12-09T12:38:27+08:00",
+          "summary": "（中央社記者林敬殷台北9日電）內政部移民署昨天同意上海市副市長盧山率團來台參加台北上海雙城論壇，上海台辦官員則未獲許可。民進黨立院黨團幹事長莊瑞雄今天說，台辦與上海市政府官員的工作性質有所不同。地方政府有權進行城市交流，但涉及入境審查及國家安全，中央政府會嚴格把關。"
+        }
+      ]
+    },
+    {
+      "fp": "1209_外交部_林佳龍澄清立陶宛代表處無離境",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N7",
+        "id": "https://www.cna.com.tw/news/aipl/202612090051.aspx",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "title": "立陶宛欲改善對中關係 不應犧牲台灣利益",
+        "url": "https://www.cna.com.tw/news/aipl/202612090051.aspx",
+        "published_at": "2026-12-09T10:45:26+08:00",
+        "summary": "（中央社記者楊堯茹台北9日電）朝野立委關切台灣與立陶宛關係，外交部長林佳龍今天澄清，沒有所謂立方召見台灣駐立陶宛代表、要求離境等情事，目前也不會更改台灣代表處名稱；立陶宛新政府也許想與中國改善關係，但這不應該犧牲台灣利益。",
+        "rss_text": "（中央社記者楊堯茹台北9日電）朝野立委關切台灣與立陶宛關係，外交部長林佳龍今天澄清，沒有所謂立方召見台灣駐立陶宛代表、要求離境等情事，目前也不會更改台灣代表處名稱；立陶宛新政府也許想與中國改善關係，但這不應該犧牲台灣利益。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "川普數度要求放人未果 傳中國閉門審判華裔美籍地震學家",
+          "url": "https://www.cna.com.tw/news/aopl/202612090044.aspx",
+          "published_at": "2026-12-09T10:23:11+08:00",
+          "summary": "（中央社華盛頓8日綜合外電報導）在美國總統川普與中國國家主席習近平本月舉行備受矚目的會晤前，中國據傳已將華裔美籍地震學家陳友麟送上法庭受審，無視美方多次要求放人，恐使美中關係再添變數。"
+        },
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "班克斯將任美參院台灣連線共同主席 駐美代表處：挺台重要友人",
+          "url": "https://www.cna.com.tw/news/aipl/202612090110.aspx",
+          "published_at": "2026-12-09T12:40:31+08:00",
+          "summary": "（中央社記者侯姿瑩華盛頓8日專電）共和黨籍聯邦參議員班克斯將接任美國聯邦參議院台灣連線共同主席。駐美代表處表示，有關新任共同主席人選，將尊重台灣連線決定；代表處也說，班克斯為力挺台灣的重要友人，將持續與他一起促進台美夥伴關係、強化台灣自我防衛能力。"
+        }
+      ]
+    },
+    {
+      "fp": "1209_台中地院_跨國詐騙主嫌交保潛逃",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N9",
+        "id": "https://news.pts.org.tw/article/839261",
+        "source": "公視新聞網",
+        "title": "詐團首腦詐逾5億遭求刑30年 500萬交保後疑潛逃",
+        "url": "https://news.pts.org.tw/article/839261",
+        "published_at": "2026-12-09T13:26:19+08:00",
+        "summary": "跨國詐騙集團首腦涉嫌在柬埔寨設立機房，2年多詐得超過5億元，檢方起訴李姓主嫌並求刑30年，沒想到台中地院裁定500萬元交保後，李嫌卻遲遲未能到案。檢方抗告、法院撤銷交保，如今李姓主嫌行蹤成謎，12月8日羈押庭也未現身，疑似已經潛逃。",
+        "rss_text": "跨國詐騙集團首腦涉嫌在柬埔寨設立機房，2年多詐得超過5億元，檢方起訴李姓主嫌並求刑30年，沒想到台中地院裁定500萬元交保後，李嫌卻遲遲未能到案。檢方抗告、法院撤銷交保，如今李姓主嫌行蹤成謎，12月8日羈押庭也未現身，疑似已經潛逃。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": []
+    },
+    {
+      "fp": "1209_花蓮消防局_搜救犬Wilson死因疑雲搜索",
+      "needs_online_search": false,
+      "primary": {
+        "batch_code": "N10",
+        "id": "https://news.pts.org.tw/article/839235",
+        "source": "公視新聞網",
+        "title": "花檢警查搜救犬Wilson死亡案 曾姓領犬員訊後5萬元交保",
+        "url": "https://news.pts.org.tw/article/839235",
+        "published_at": "2026-12-09T09:37:18+08:00",
+        "summary": "花蓮縣消防局搜救犬Wilson去（2025）年5月在訓練期間墜樓死亡，當時認定為意外事件，不過近日網路流出相關對話截圖，再度引發外界對死因的質疑，花蓮檢警昨（8）日搜索吉安消防分隊，並且約談曾姓領犬員，訊後依涉犯《動保法》及偽造文書罪，諭知5萬元交保。",
+        "rss_text": "花蓮縣消防局搜救犬Wilson去（2025）年5月在訓練期間墜樓死亡，當時認定為意外事件，不過近日網路流出相關對話截圖，再度引發外界對死因的質疑，花蓮檢警昨（8）日搜索吉安消防分隊，並且約談曾姓領犬員，訊後依涉犯《動保法》及偽造文書罪，諭知5萬元交保。"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [
+        {
+          "source": "中央社總覽(國際/生活/社會/政治)",
+          "title": "美行政專機3天2度赴俄 外界疑高層來往但雙方未證實",
+          "url": "https://www.cna.com.tw/news/aopl/202612090020.aspx",
+          "published_at": "2026-12-09T08:24:19+08:00",
+          "summary": "（中央社倫敦8日綜合外電報導）美國司法部一架行政專機，飛抵俄羅斯後今天返回倫敦，這架飛機3天內來往莫斯科2次，不過美俄均未說明行程內容。克里姆林宮僅表示，美國特使魏科夫近日應無訪俄計畫。"
+        }
+      ]
     }
   ],
   "total_usage": {
-    "prompt_tokens": 1390,
-    "candidates_tokens": 246,
-    "total_tokens": 1636
+    "prompt_tokens": 4203,
+    "candidates_tokens": 1117,
+    "total_tokens": 5320
   },
   "batches": [
     {
       "batch_index": 1,
       "status": "ok",
       "error": "",
-      "input_count": 8,
+      "input_count": 20,
       "entries": [
         {
-          "fp": "1208_沈伯洋_選後直播抖內風波",
+          "fp": "1209_外交部_紐約華裔廚師遇襲身亡",
           "primary_id": "N1",
-          "duplicate_ids": [
-            "N2"
-          ],
-          "needs_online_search": false
-        },
-        {
-          "fp": "1208_日本_中國女子街頭攻擊事件",
-          "primary_id": "N3",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_輝達_晶片走私起訴高層涉國安",
-          "primary_id": "N4",
+          "fp": "1209_食藥署_外送平台餐飲稽查腸桿菌超標",
+          "primary_id": "N13",
           "duplicate_ids": [],
           "needs_online_search": false
         },
         {
-          "fp": "1208_美國財政部_伊朗攻擊美軍毀滅性回應",
-          "primary_id": "N5",
+          "fp": "1209_教育部_教師心理諮商經費調升",
+          "primary_id": "N16",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_北市建管處_公安既存違建掉落開罰",
+          "primary_id": "N17",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_衛福部_幼兒專責醫師延伸至六歲",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_北檢_徐巧芯大姑涉詐欺洗錢案追加起訴",
+          "primary_id": "N19",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_刑事局_南台灣人口販運集團主嫌遣返",
+          "primary_id": "N20",
           "duplicate_ids": [],
           "needs_online_search": false
         }
       ],
       "usage": {
-        "prompt_tokens": 1390,
-        "candidates_tokens": 246,
-        "total_tokens": 1636
+        "prompt_tokens": 2256,
+        "candidates_tokens": 433,
+        "total_tokens": 2689
       },
-      "raw_text": "[\n  {\n    \"fp\": \"1208_沈伯洋_選後直播抖內風波\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [\n      \"N2\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_日本_中國女子街頭攻擊事件\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_輝達_晶片走私起訴高層涉國安\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_美國財政部_伊朗攻擊美軍毀滅性回應\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  }\n]"
+      "raw_text": "[\n  {\n    \"fp\": \"1209_外交部_紐約華裔廚師遇襲身亡\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_食藥署_外送平台餐飲稽查腸桿菌超標\",\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_教育部_教師心理諮商經費調升\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_北市建管處_公安既存違建掉落開罰\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_衛福部_幼兒專責醫師延伸至六歲\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_北檢_徐巧芯大姑涉詐欺洗錢案追加起訴\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_刑事局_南台灣人口販運集團主嫌遣返\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  }\n]"
+    },
+    {
+      "batch_index": 2,
+      "status": "ok",
+      "error": "",
+      "input_count": 11,
+      "entries": [
+        {
+          "fp": "1209_台鐵_車站假日竊嫌外套掩蓋遭逮",
+          "primary_id": "N1",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_航警局_桃機旅客託運行李自稱有炸彈",
+          "primary_id": "N2",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_嘉檢_KTV口角砸車械鬥重傷害起訴",
+          "primary_id": "N3",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_海委會_管碧玲國際研討會談國際法脅迫",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_盧秀燕_八年市長做滿立委改選危機",
+          "primary_id": "N5",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_陳玉珍_金門縣長當選兩岸和平先行",
+          "primary_id": "N6",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_外交部_林佳龍澄清立陶宛代表處無離境",
+          "primary_id": "N7",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_花蓮地院_縣長選舉驗票疏失",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N8"
+          ],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_台中地院_跨國詐騙主嫌交保潛逃",
+          "primary_id": "N9",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1209_花蓮消防局_搜救犬Wilson死因疑雲搜索",
+          "primary_id": "N10",
+          "duplicate_ids": [],
+          "needs_online_search": false
+        },
+        {
+          "fp": "1208_英國_16歲以下禁社群",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N11"
+          ],
+          "needs_online_search": false
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1947,
+        "candidates_tokens": 684,
+        "total_tokens": 2631
+      },
+      "raw_text": "[\n  {\n    \"fp\": \"1209_台鐵_車站假日竊嫌外套掩蓋遭逮\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_航警局_桃機旅客託運行李自稱有炸彈\",\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_嘉檢_KTV口角砸車械鬥重傷害起訴\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_海委會_管碧玲國際研討會談國際法脅迫\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_盧秀燕_八年市長做滿立委改選危機\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_陳玉珍_金門縣長當選兩岸和平先行\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_外交部_林佳龍澄清立陶宛代表處無離境\",\n    \"primary_id\": \"N7\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_花蓮地院_縣長選舉驗票疏失\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N8\"\n    ],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_台中地院_跨國詐騙主嫌交保潛逃\",\n    \"primary_id\": \"N9\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1209_花蓮消防局_搜救犬Wilson死因疑雲搜索\",\n    \"primary_id\": \"N10\",\n    \"duplicate_ids\": [],\n    \"needs_online_search\": false\n  },\n  {\n    \"fp\": \"1208_英國_16歲以下禁社群\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N11\"\n    ],\n    \"needs_online_search\": false\n  }\n]"
     }
   ],
-  "slot": "morning",
-  "generated_at": "2026-12-09T05:38:40+08:00"
+  "slot": "noon",
+  "generated_at": "2026-12-09T14:17:02+08:00"
 }
