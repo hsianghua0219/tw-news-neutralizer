@@ -6,6 +6,11 @@ on:
     - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
+      clean_test_env:
+        description: "乾淨測試環境（執行前僅刪除舊 .json，其他一律不動）"
+        required: false
+        default: false
+        type: boolean
       mode:
         description: "執行模式 (full / digest / neutralize / dry-run)"
         required: true
@@ -66,6 +71,10 @@ jobs:
           else
             pip install google-genai requests
           fi
+
+      - name: Clean test JSON environment
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_test_env }}
+        run: python scripts/reset_data.py
 
       - name: Run news pipeline
         env:
