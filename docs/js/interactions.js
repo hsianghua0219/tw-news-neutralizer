@@ -5,7 +5,7 @@
     els,
     fetchJsonOrNull,
     toggleArticleDetail,
-    loadFeedsAndPhenomena,
+    loadFeedsAndTopics,
     applyPreferences,
     syncNavUI,
     updateTabIndicator,
@@ -84,10 +84,10 @@
           return;
         }
 
-        const phBtn = e.target.closest("[data-toggle-phenomenon]");
-        if (phBtn) {
-          const id = phBtn.getAttribute("data-toggle-phenomenon") || "";
-          state.expandedPhenomenonId = state.expandedPhenomenonId === id ? "" : id;
+        const topicBtn = e.target.closest("[data-toggle-topic]");
+        if (topicBtn) {
+          const id = topicBtn.getAttribute("data-toggle-topic") || "";
+          state.expandedTopicId = state.expandedTopicId === id ? "" : id;
           renderStories();
           return;
         }
@@ -193,7 +193,7 @@
 
     state.systemStatus = await fetchJsonOrNull("./system_status.json");
     renderDashboard();
-    await loadFeedsAndPhenomena(renderStories);
+    await loadFeedsAndTopics(renderStories);
     renderDashboard();
     requestAnimationFrame(updateTabIndicator);
   }
