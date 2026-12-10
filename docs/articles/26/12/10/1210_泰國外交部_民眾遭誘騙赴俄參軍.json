@@ -1,0 +1,42 @@
+{
+  "fp": "1210_泰國外交部_民眾遭誘騙赴俄參軍",
+  "content_type": "digest",
+  "slot": "run_1902",
+  "generated_at": "2026-12-10T19:02:56+08:00",
+  "title": "泰國公民赴俄工作遭詐騙參軍 泰國外交部向俄表達關切",
+  "category": "國際",
+  "published_at": "2026-12-10T16:48:21+08:00",
+  "background": "泰國外交部接獲民眾赴海外工作卻被騙至俄羅斯接受軍事訓練並部署至前線的案件，已向俄方提出交涉。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "民眾遭誘騙赴俄參軍 泰國外交部向俄方表達關切",
+      "url": "https://www.cna.com.tw/news/aopl/202612100221.aspx",
+      "published_at": "2026-12-10T16:48:21+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_泰國外交部_民眾遭誘騙赴俄參軍.json",
+  "primary_source": {
+    "batch_code": "N9",
+    "id": "https://www.cna.com.tw/news/aopl/202612100221.aspx",
+    "source": "中央社總覽(國際/生活/社會/政治)",
+    "title": "民眾遭誘騙赴俄參軍 泰國外交部向俄方表達關切",
+    "url": "https://www.cna.com.tw/news/aopl/202612100221.aspx",
+    "published_at": "2026-12-10T16:48:21+08:00",
+    "summary": "（中央社記者李宗憲曼谷10日專電）泰國外交部表示，近期接獲泰國民眾遭海外工作廣告誘騙前往俄羅斯，接著被送往接受軍事訓練並部署至衝突地區的案例，已向俄方提出關切，並將協助受害者，採取措施打擊非法招募。"
+  },
+  "supplemental_refs": []
+}

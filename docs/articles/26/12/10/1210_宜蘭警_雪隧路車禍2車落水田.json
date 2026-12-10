@@ -1,0 +1,42 @@
+{
+  "fp": "1210_宜蘭警_雪隧路車禍2車落水田",
+  "content_type": "digest",
+  "slot": "run_1902",
+  "generated_at": "2026-12-10T19:02:56+08:00",
+  "title": "宜蘭雪隧路口2車擦撞衝入水田與溝渠釀3傷",
+  "category": "社會",
+  "published_at": "2026-12-10T16:57:30+08:00",
+  "background": "宜蘭市雪隧路口發生自小客車與計程車擦撞事故，兩車分別失控衝入路旁溝渠與水田，造成3人受傷送醫。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "宜蘭2車擦撞衝落水田及溝渠 3人受傷送醫",
+      "url": "https://www.cna.com.tw/news/asoc/202612100225.aspx",
+      "published_at": "2026-12-10T16:57:30+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_宜蘭警_雪隧路車禍2車落水田.json",
+  "primary_source": {
+    "batch_code": "N18",
+    "id": "https://www.cna.com.tw/news/asoc/202612100225.aspx",
+    "source": "中央社總覽(國際/生活/社會/政治)",
+    "title": "宜蘭2車擦撞衝落水田及溝渠 3人受傷送醫",
+    "url": "https://www.cna.com.tw/news/asoc/202612100225.aspx",
+    "published_at": "2026-12-10T16:57:30+08:00",
+    "summary": "（中央社記者沈如峰宜蘭縣10日電）宜蘭縣宜蘭市雪隧路1處路口今天發生自小客車與計程車擦撞車禍後，2車分別衝落溝渠及水田，共造成3人受傷，由救護車送醫治療，幸無生命危險，詳細肇事原因待警方調查釐清。"
+  },
+  "supplemental_refs": []
+}

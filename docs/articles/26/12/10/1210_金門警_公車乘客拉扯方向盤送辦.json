@@ -1,0 +1,42 @@
+{
+  "fp": "1210_金門警_公車乘客拉扯方向盤送辦",
+  "content_type": "digest",
+  "slot": "run_1902",
+  "generated_at": "2026-12-10T19:02:56+08:00",
+  "title": "金門公車乘客疑坐過站 拉扯方向盤遭警方送辦",
+  "category": "社會",
+  "published_at": "2026-12-10T17:09:40+08:00",
+  "background": "金門一名乘客因疑坐過站情緒失控，竟出手拉扯公車駕駛座方向盤導致車輛偏移，警方已依公共危險等罪嫌送辦。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "搭公車疑坐過站拉扯方向盤 金門警逮人送辦",
+      "url": "https://www.cna.com.tw/news/asoc/202612100230.aspx",
+      "published_at": "2026-12-10T17:09:40+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_金門警_公車乘客拉扯方向盤送辦.json",
+  "primary_source": {
+    "batch_code": "N17",
+    "id": "https://www.cna.com.tw/news/asoc/202612100230.aspx",
+    "source": "中央社總覽(國際/生活/社會/政治)",
+    "title": "搭公車疑坐過站拉扯方向盤 金門警逮人送辦",
+    "url": "https://www.cna.com.tw/news/asoc/202612100230.aspx",
+    "published_at": "2026-12-10T17:09:40+08:00",
+    "summary": "（中央社記者吳玟嶸金門10日電）1名公車乘客疑坐過站竟拉扯駕駛座方向盤，導致公車偏離原行駛車道並緊急煞車；金門縣警察局金湖分局今天表示，已查獲涉案犯嫌，依涉強制罪、公共危險罪移送檢方偵辦。"
+  },
+  "supplemental_refs": []
+}

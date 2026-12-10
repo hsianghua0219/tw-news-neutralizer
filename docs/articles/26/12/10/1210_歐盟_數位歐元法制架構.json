@@ -1,0 +1,42 @@
+{
+  "fp": "1210_歐盟_數位歐元法制架構",
+  "content_type": "digest",
+  "slot": "run_1902",
+  "generated_at": "2026-12-10T19:02:56+08:00",
+  "title": "歐盟敲定數位歐元法制架構 降低依賴美支付系統",
+  "category": "國際",
+  "published_at": "2026-12-10T17:18:55+08:00",
+  "background": "歐盟達成協議敲定數位歐元法制架構，旨在推動數位貨幣發展並降低對美國支付系統的依賴。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "歐盟敲定數位歐元法制架構 盼降低對美支付系統依賴",
+      "url": "https://www.cna.com.tw/news/aopl/202612100237.aspx",
+      "published_at": "2026-12-10T17:18:55+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_歐盟_數位歐元法制架構.json",
+  "primary_source": {
+    "batch_code": "N8",
+    "id": "https://www.cna.com.tw/news/aopl/202612100237.aspx",
+    "source": "中央社總覽(國際/生活/社會/政治)",
+    "title": "歐盟敲定數位歐元法制架構 盼降低對美支付系統依賴",
+    "url": "https://www.cna.com.tw/news/aopl/202612100237.aspx",
+    "published_at": "2026-12-10T17:18:55+08:00",
+    "summary": "（中央社布魯塞爾10日綜合外電報導）歐洲聯盟（EU）今天達成協議，敲定數位歐元法制架構，以推動數位歐元。歐盟認為，此舉有助降低對美國支付系統的依賴。"
+  },
+  "supplemental_refs": []
+}

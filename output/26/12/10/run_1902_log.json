@@ -1,0 +1,110 @@
+{
+  "date": "26/12/10",
+  "slot": "run_1902",
+  "mode": "full",
+  "recorded_at": "2026-12-10T19:02:56+08:00",
+  "collection_log": {
+    "raw_count": 51,
+    "already_published_skipped": 0,
+    "deduped_skipped": 27,
+    "filtered_out_skipped": 0,
+    "candidate_count": 23,
+    "source_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "kept": 11,
+        "scanned": 34,
+        "errors": 0
+      },
+      {
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "kept": 37,
+        "scanned": 80,
+        "errors": 0
+      },
+      {
+        "source": "公視新聞網",
+        "kept": 3,
+        "scanned": 25,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 23,
+    "edition_candidate_count": 3,
+    "usage": {
+      "prompt_tokens": 5621,
+      "candidates_tokens": 3501,
+      "total_tokens": 9122
+    }
+  },
+  "stage2_log": {
+    "total_events": 3,
+    "edition_ok_count": 3,
+    "failed_count": 0,
+    "edition_file": "./editions/26/12/10/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 3797,
+      "candidates_tokens": 1611,
+      "total_tokens": 5408
+    },
+    "articles": [
+      {
+        "fp": "1210_童子賢_台灣缺電矽盾回應",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 870,
+          "candidates_tokens": 420,
+          "total_tokens": 1290
+        },
+        "article_file": "./articles/26/12/10/1210_童子賢_台灣缺電矽盾回應.json",
+        "error": null
+      },
+      {
+        "fp": "1210_行政院_核安3原則入法非核家園修正",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1527,
+          "candidates_tokens": 624,
+          "total_tokens": 2151
+        },
+        "article_file": "./articles/26/12/10/1210_行政院_核安3原則入法非核家園修正.json",
+        "error": null
+      },
+      {
+        "fp": "1210_蕭美琴_台美避免雙重課稅法案突圍",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1400,
+          "candidates_tokens": 567,
+          "total_tokens": 1967
+        },
+        "article_file": "./articles/26/12/10/1210_蕭美琴_台美避免雙重課稅法案突圍.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "ok",
+    "keyword_used": "童子賢 張忠謀 缺電 台灣",
+    "recorded": true,
+    "phenomenon_id": "lt_a9d448ae2a",
+    "usage": {
+      "prompt_tokens": 1036,
+      "candidates_tokens": 194,
+      "total_tokens": 1230
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 9122,
+    "stage2_tokens": 5408,
+    "phenomenon_tokens": 1230,
+    "total_tokens": 15760
+  },
+  "errors": []
+}

@@ -1,0 +1,69 @@
+{
+  "fp": "1210_行政院_核安3原則入法非核家園修正",
+  "content_type": "edition",
+  "slot": "run_1902",
+  "generated_at": "2026-12-10T19:02:56+08:00",
+  "title": "行政院通過修法將核安三原則入法 配合公投調整非核家園目標",
+  "category": "政治",
+  "published_at": "2026-12-10T17:09:42+08:00",
+  "background": "行政院會於10日討論通過環境基本法及氣候變遷因應法等修法草案。此次修法主要配合廢除非核家園公投結果，將現行「非核家園」目標的規定，修正為推動能源多元化及能源效率提升，逐步達成溫室氣體淨零排放目標，並將核安三原則正式入法。\n\n根據草案內容，環境基本法第23條修正草案增訂，政府處理核能與核電重啟時，應確保核能安全無虞、放射性廢棄物能妥善處理，且獲得民眾的理解與共識；同時氣候變遷因應法相關條文也將「逐步落實非核家園願景」等文字修正為「逐步落實溫室氣體淨零排放目標」，並配合組織改造調整相關部會名稱。\n\n針對外界關注的核安標準與核廢料處理議題，行政院發言人李慧芝表示，核安標準將根據科學數據做專業判斷。經濟部次長賴建信則補充，台電除自主安全檢查外，也會經過國際同儕安全審認，並參考國際成熟處理方式處理核廢料，尊重核安會審查意見辦理。新北市長侯友宜列席行政院會時肯定核安3原則入法，並表示核安與核廢料議題與新北市息息相關。行政院強調，修法除尊重公投結果外，也是為因應全球新興產業發展與地緣政治因素。",
+  "perspectives": {
+    "side_a": {
+      "label": "行政院與相關部會",
+      "points": [
+        "為尊重公投結果並因應全球新興產業發展與地緣政治需求，修正環境基本法與氣候變遷因應法。",
+        "將核安三原則入法，確保核能安全無虞、放射性廢棄物妥善處理並獲得公眾共識。",
+        "核安標準將依據科學數據進行專業判斷，核廢料處理則將參考國際成熟作法並遵循核安會審查意見。"
+      ]
+    },
+    "side_b": {
+      "label": "地方政府意見",
+      "points": [
+        "新北市長侯友宜於行政院會中指出核廢料與核安議題均與新北市有關，表達肯定核安3原則入法之立場。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": true,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "核安3原則將入法 行政院：根據科學數據做專業判斷",
+      "url": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
+      "published_at": "2026-12-10T17:09:42+08:00"
+    },
+    {
+      "tag": "多源補充",
+      "source": "中央社 CNA",
+      "title": "核安3原則將入法行政院：根據科學數據做專業判斷| 政治 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WNWJUQTd2LU9ES2Q0TVBmQ3UzR1BsWWNRaVFuSnJjYlhNeC1lOGJFU1ZjUjdBb3RPY0twbzlna0hlSUJrcEhtbmt2WEFGaUx5T0dIdG92dHFLT1R3SjRv?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "published_at": "Thu, 10 Dec 2026 09:09:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_行政院_核安3原則入法非核家園修正.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
+    "source": "中央社總覽(國際/生活/社會/政治)",
+    "title": "核安3原則將入法 行政院：根據科學數據做專業判斷",
+    "url": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
+    "published_at": "2026-12-10T17:09:42+08:00",
+    "summary": "（中央社記者賴于榛台北10日電）行政院會今天討論通過環境基本法、氣候變遷因應法等修法，將現行「非核家園」目標的規定，修正為逐步達成溫室氣體淨零排放，同時把核安3原則入法。行政院強調，核安標準將根據科學數據做專業判斷；至於核廢料處理，經濟部表示會參考國際成熟處理方式。"
+  },
+  "supplemental_refs": [
+    {
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "核安3原則將入法 行政院：根據科學數據做專業判斷",
+      "url": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
+      "published_at": "2026-12-10T17:09:42+08:00"
+    },
+    {
+      "source": "中央社 CNA",
+      "title": "核安3原則將入法行政院：根據科學數據做專業判斷| 政治 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WNWJUQTd2LU9ES2Q0TVBmQ3UzR1BsWWNRaVFuSnJjYlhNeC1lOGJFU1ZjUjdBb3RPY0twbzlna0hlSUJrcEhtbmt2WEFGaUx5T0dIdG92dHFLT1R3SjRv?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "published_at": "Thu, 10 Dec 2026 09:09:00 GMT"
+    }
+  ],
+  "related_coverage": []
+}

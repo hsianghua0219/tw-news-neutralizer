@@ -1,0 +1,42 @@
+{
+  "fp": "1210_氣象署_北台灣大雨降溫",
+  "content_type": "digest",
+  "slot": "run_1902",
+  "generated_at": "2026-12-10T19:02:56+08:00",
+  "title": "基隆北海岸宜花防大雨 北部下週低溫探16度",
+  "category": "民生",
+  "published_at": "2026-12-10T17:38:23+08:00",
+  "background": "氣象署表示東北季風影響且水氣偏多，基隆北海岸及宜蘭花蓮防局部大雨，下週冷空氣增強低溫下探16度。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央社總覽(國際/生活/社會/政治)",
+      "title": "基隆北海岸、宜花11日防大雨 下週北部與東北部低溫探16度",
+      "url": "https://www.cna.com.tw/news/ahel/202612100250.aspx",
+      "published_at": "2026-12-10T17:38:23+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_氣象署_北台灣大雨降溫.json",
+  "primary_source": {
+    "batch_code": "N10",
+    "id": "https://www.cna.com.tw/news/ahel/202612100250.aspx",
+    "source": "中央社總覽(國際/生活/社會/政治)",
+    "title": "基隆北海岸、宜花11日防大雨 下週北部與東北部低溫探16度",
+    "url": "https://www.cna.com.tw/news/ahel/202612100250.aspx",
+    "published_at": "2026-12-10T17:38:23+08:00",
+    "summary": "（中央社記者張雄風台北10日電）氣象署今天表示，明天、12日東北季風影響且水氣偏多，基隆北海岸及宜蘭、花蓮防局部大雨，北部與東北部整天偏涼；14日、15日冷空氣稍強，北部與東北部低溫下探至攝氏16度。"
+  },
+  "supplemental_refs": []
+}
