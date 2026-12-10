@@ -20,7 +20,7 @@ from gemini_core import (
     trim_text,
 )
 
-_ALLOWED_CATEGORIES = {"政治", "民生", "社會", "國際", "科技"}
+_ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
 
 
 def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integrate: int) -> list[list[dict[str, Any]]]:
@@ -116,6 +116,11 @@ def _normalize_category(raw: Any) -> str:
     return cat if cat in _ALLOWED_CATEGORIES else "社會"
 
 
+def _normalize_tag(raw: Any) -> str:
+    tag = re.sub(r"\s+", "", str(raw or "").strip())
+    return tag[:4] if len(tag) > 4 else tag
+
+
 def _normalize_keywords(raw: Any) -> list[str]:
     if not isinstance(raw, list):
         return []
@@ -149,6 +154,7 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                     "primary_id": "",
                     "duplicate_ids": [],
                     "category": "社會",
+                    "tag": "",
                     "title": "",
                     "digest": "",
                     "promote_to_edition": False,
@@ -182,6 +188,7 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 "primary_id": primary_id,
                 "duplicate_ids": list(dict.fromkeys(dup_ids)),
                 "category": _normalize_category(elem.get("category")),
+                "tag": _normalize_tag(elem.get("tag")),
                 "title": str(elem.get("title") or "").strip(),
                 "digest": str(elem.get("digest") or elem.get("summary") or "").strip(),
                 "promote_to_edition": promote,
@@ -331,6 +338,8 @@ def run_stage1_scout(
                     matched_history_or_existing += 1
                     if matched_fp in event_records:
                         record = event_records[matched_fp]
+                        if not record.get("tag") and entry.get("tag"):
+                            record["tag"] = entry["tag"]
                         if promote:
                             record["promote_to_edition"] = True
                             for kw in keywords:
@@ -366,6 +375,7 @@ def run_stage1_scout(
                         "fp": raw_fp,
                         "content_type": "digest",
                         "category": entry.get("category") or "社會",
+                        "tag": entry.get("tag") or "",
                         "title": title,
                         "digest": digest_text,
                         "promote_to_edition": promote,
