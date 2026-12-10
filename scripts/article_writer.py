@@ -24,16 +24,7 @@ def sanitize_fp_filename(fp: str) -> str:
 def sanitize_slot_name(slot: str | None) -> str:
     cleaned = re.sub(r'[\\/:*?"<>|]+', "_", (slot or "").strip())
     cleaned = re.sub(r"\s+", "_", cleaned).strip(" .")
-    if cleaned:
-        return cleaned
-    h = now_taipei().hour
-    if 5 <= h < 11:
-        return "morning"
-    if 11 <= h < 16:
-        return "noon"
-    if 16 <= h < 21:
-        return "evening"
-    return "night"
+    return cleaned or now_taipei().strftime("run_%H%M")
 
 
 def _write_json_file(target: Path, payload: dict[str, Any]) -> str:
@@ -45,13 +36,8 @@ def _write_json_file(target: Path, payload: dict[str, Any]) -> str:
     return target.as_posix()
 
 
-def _resolve_article_dt(item_result: dict[str, Any], article: dict[str, Any]) -> datetime:
-    primary = item_result.get("primary") or item_result.get("primary_source") or {}
-    for raw in (
-        article.get("published_at"),
-        primary.get("published_at"),
-        item_result.get("published_at"),
-    ):
+def _resolve_dt_from_candidates(*raw_values: Any) -> datetime:
+    for raw in raw_values:
         if isinstance(raw, str) and raw.strip():
             try:
                 dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
@@ -61,8 +47,9 @@ def _resolve_article_dt(item_result: dict[str, Any], article: dict[str, Any]) ->
     return now_taipei()
 
 
-def extract_valid_sources(item: dict[str, Any], art: dict[str, Any]) -> list[dict[str, str]]:
-    """萃取具備有效網址的來源，排除 id 誤植與重複連結。"""
+def extract_valid_sources(item: dict[str, Any], art: dict[str, Any] | None = None) -> list[dict[str, str]]:
+    """萃取具備有效網址的來源，排除重複連結。"""
+    art = art or {}
     candidates: list[tuple[str, Any]] = []
     primary = (
         item.get("primary")
@@ -74,10 +61,9 @@ def extract_valid_sources(item: dict[str, Any], art: dict[str, Any]) -> list[dic
         candidates.append(("主來源", primary))
 
     for tag, key in (
-        ("同事件補充", "supplemental_refs"),
+        ("多源補充", "supplemental_refs"),
         ("相關報導", "related_coverage"),
         ("參考來源", "sources"),
-        ("引用來源", "citations"),
     ):
         for owner in (item, art):
             arr = owner.get(key)
@@ -90,9 +76,7 @@ def extract_valid_sources(item: dict[str, Any], art: dict[str, Any]) -> list[dic
     for tag, entry in candidates:
         if not isinstance(entry, dict):
             continue
-        raw_url = str(
-            entry.get("url") or entry.get("link") or entry.get("href") or ""
-        ).strip()
+        raw_url = str(entry.get("url") or entry.get("link") or entry.get("href") or "").strip()
         if not raw_url.startswith(("http://", "https://")):
             continue
         norm_key = raw_url.rstrip("/").lower()
@@ -119,20 +103,55 @@ def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     }
 
 
-def _build_canonical_article(
-    item: dict[str, Any],
+def _build_digest_canonical(
+    ev: dict[str, Any],
     fp: str,
-    slot_name: str,
+    run_label: str,
     base_dt: datetime,
     art_dt: datetime,
     article_rel_path: str,
 ) -> dict[str, Any]:
-    """統一標準化單篇文章的所有欄位與有效來源，供單篇歸檔與時段前端共用。"""
+    primary = ev.get("primary") or {}
+    title = str(ev.get("title") or primary.get("title") or "未命名摘要").strip()
+    digest_text = str(ev.get("digest") or primary.get("summary") or title).strip()
+    published_at = str(primary.get("published_at") or art_dt.isoformat()).strip()
+    valid_sources = extract_valid_sources(ev)
+
+    return {
+        "fp": fp,
+        "content_type": "digest",
+        "slot": run_label,
+        "generated_at": base_dt.isoformat(timespec="seconds"),
+        "title": title,
+        "category": str(ev.get("category") or "社會").strip(),
+        "published_at": published_at,
+        "background": digest_text,
+        "perspectives": {
+            "side_a": {"label": "重點摘要", "points": []},
+            "side_b": {"label": "", "points": []},
+        },
+        "notice": "",
+        "needs_followup": bool(ev.get("promote_to_edition", False)),
+        "sources": valid_sources,
+        "article_file": article_rel_path,
+        "primary_source": primary,
+        "supplemental_refs": ev.get("supplemental_refs") or [],
+    }
+
+
+def _build_edition_canonical(
+    item: dict[str, Any],
+    fp: str,
+    run_label: str,
+    base_dt: datetime,
+    art_dt: datetime,
+    article_rel_path: str,
+) -> dict[str, Any]:
     art = item.get("article") if isinstance(item.get("article"), dict) else {}
     persp = art.get("perspectives") if isinstance(art.get("perspectives"), dict) else {}
     primary = item.get("primary") or item.get("primary_source") or {}
 
-    title = str(art.get("title") or item.get("title") or "未命名報導").strip() or "未命名報導"
+    title = str(art.get("title") or item.get("title") or "未命名正刊報導").strip() or "未命名正刊報導"
     published_at = str(
         art.get("published_at") or primary.get("published_at") or item.get("published_at") or art_dt.isoformat()
     ).strip()
@@ -140,11 +159,11 @@ def _build_canonical_article(
 
     return {
         "fp": fp,
-        "mode": str(item.get("mode") or "offline_rss").strip(),
-        "slot": slot_name,
+        "content_type": "edition",
+        "slot": run_label,
         "generated_at": base_dt.isoformat(timespec="seconds"),
         "title": title,
-        "category": str(art.get("category") or "綜合").strip(),
+        "category": str(art.get("category") or "社會").strip(),
         "published_at": published_at,
         "background": str(art.get("background") or "").strip(),
         "perspectives": {
@@ -155,7 +174,6 @@ def _build_canonical_article(
         "needs_followup": bool(art.get("needs_followup", False)),
         "sources": valid_sources,
         "article_file": article_rel_path,
-        # 以下為單篇完整歸檔保留的原始追蹤資訊
         "primary_source": primary,
         "supplemental_refs": item.get("supplemental_refs") or [],
         "related_coverage": item.get("related_coverage") or [],
@@ -163,12 +181,11 @@ def _build_canonical_article(
 
 
 def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
-    """從標準化文章物件抽取前端時段 JSON 需要的精簡欄位，省略原始追蹤冗餘。"""
     return {
         "fp": canonical["fp"],
+        "content_type": canonical["content_type"],
         "title": canonical["title"],
         "category": canonical["category"],
-        "mode": canonical["mode"],
         "published_at": canonical["published_at"],
         "background": canonical["background"],
         "perspectives": canonical["perspectives"],
@@ -179,19 +196,58 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _merge_daily_feed(feed_path: Path, yymmdd: str, run_label: str, base_dt: datetime, new_cards: list[dict[str, Any]]) -> int:
+    """合併更新當日整合流 JSON，同一 fp 升級為正刊時平滑覆蓋舊摘要，其餘保留不遺失。"""
+    existing_articles: list[dict[str, Any]] = []
+    if feed_path.is_file():
+        try:
+            loaded = json.loads(feed_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("articles"), list):
+                existing_articles = loaded["articles"]
+        except Exception:
+            existing_articles = []
+
+    by_fp: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    for old in existing_articles:
+        if isinstance(old, dict) and old.get("fp"):
+            fp = str(old["fp"])
+            by_fp[fp] = old
+            order.append(fp)
+
+    for card in new_cards:
+        fp = str(card["fp"])
+        if fp in by_fp:
+            by_fp[fp] = card
+        else:
+            by_fp[fp] = card
+            order.insert(0, fp)
+
+    merged_list = [by_fp[fp] for fp in order if fp in by_fp]
+    payload = {
+        "date": yymmdd,
+        "slot": run_label,
+        "generated_at": base_dt.isoformat(timespec="seconds"),
+        "count": len(merged_list),
+        "digest_count": sum(1 for x in merged_list if x.get("content_type") == "digest"),
+        "edition_count": sum(1 for x in merged_list if x.get("content_type") == "edition"),
+        "articles": merged_list,
+    }
+    _write_json_file(feed_path, payload)
+    return len(merged_list)
+
+
 def _update_system_status(
     docs_root: Path,
     edition_rel_path: str,
     yymmdd: str,
-    slot: str,
+    run_label: str,
     writer_model: str,
-    online_ok: int,
-    offline_ok: int,
+    digest_count: int,
+    edition_count: int,
     total_usage: dict[str, int],
-    article_count: int,
     run_dt: datetime,
 ) -> str:
-    """更新 docs/system_status.json 供前端整體系統運作板塊使用。"""
     status_path = docs_root / "system_status.json"
     existing: dict[str, Any] = {}
     if status_path.is_file():
@@ -203,30 +259,30 @@ def _update_system_status(
             existing = {}
 
     now_iso = run_dt.isoformat(timespec="seconds")
-    history_slots = list(existing.get("recent_editions") or [])
+    history_runs = list(existing.get("recent_editions") or [])
     entry = {
         "date": yymmdd,
-        "slot": slot,
+        "slot": run_label,
         "generated_at": now_iso,
-        "article_count": article_count,
-        "online_ok_count": online_ok,
-        "offline_ok_count": offline_ok,
+        "article_count": digest_count + edition_count,
+        "digest_count": digest_count,
+        "edition_count": edition_count,
         "total_tokens": int((total_usage or {}).get("total_tokens") or 0),
         "edition_file": edition_rel_path,
     }
-    history_slots = [x for x in history_slots if not (x.get("date") == yymmdd and x.get("slot") == slot)]
-    history_slots.insert(0, entry)
-    history_slots = history_slots[:28]
+    history_runs = [x for x in history_runs if not (x.get("date") == yymmdd and x.get("slot") == run_label)]
+    history_runs.insert(0, entry)
+    history_runs = history_runs[:36]
 
     status_payload = {
         "updated_at": now_iso,
         "writer_model": writer_model,
         "latest_edition": entry,
-        "latest_article_count": article_count,
-        "online_ok_count": online_ok,
-        "offline_ok_count": offline_ok,
+        "latest_article_count": digest_count + edition_count,
+        "digest_count": digest_count,
+        "edition_count": edition_count,
         "total_usage": total_usage or {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
-        "recent_editions": history_slots,
+        "recent_editions": history_runs,
     }
     _write_json_file(status_path, status_payload)
     return f"./{status_path.relative_to(docs_root.parent).as_posix()}"
@@ -236,100 +292,114 @@ def persist_stage1_digest(
     stage1_report: dict[str, Any],
     digest_output: str = "output/digest_preview.json",
 ) -> str:
-    """將第一階段 Scout 結果統一交由 article_writer 寫入暫存檔。"""
     target = resolve_path(digest_output)
     return _write_json_file(target, stage1_report)
 
 
-def persist_stage2_outputs(
-    stage2_report: dict[str, Any],
+def persist_pipeline_outputs(
+    stage1_report: dict[str, Any] | None,
+    stage2_report: dict[str, Any] | None,
     docs_dir: str = "docs",
     slot: str | None = None,
     run_dt: datetime | None = None,
 ) -> dict[str, Any]:
     """
-    統一寫入：
+    統一寫入摘要（digest）與正刊長文（edition）：
     1. 單篇完整 JSON：docs/articles/YY/MM/DD/<fp>.json
-    2. 時段前端 JSON：docs/editions/YY/MM/DD/<slot>.json（僅前端所需欄位）
+    2. 當日合併前端 JSON：docs/editions/YY/MM/DD/latest.json
     3. 整體系統運作板塊：docs/system_status.json
     """
     base_dt = run_dt or now_taipei()
     yymmdd = base_dt.strftime("%y/%m/%d")
-    slot_name = sanitize_slot_name(slot)
-
+    run_label = sanitize_slot_name(slot)
     docs_root = resolve_path(docs_dir)
-    editions_day_dir = docs_root / "editions" / yymmdd
 
-    articles = stage2_report.get("articles") or []
+    edition_by_fp: dict[str, dict[str, Any]] = {}
+    for item in (stage2_report or {}).get("articles") or []:
+        if isinstance(item, dict) and item.get("status") == "ok" and isinstance(item.get("article"), dict):
+            fp = str(item.get("fp") or "").strip()
+            if fp:
+                edition_by_fp[fp] = item
+
     saved_article_files: list[str] = []
-    frontend_cards: list[dict[str, Any]] = []
+    new_cards: list[dict[str, Any]] = []
+    digest_saved = 0
+    edition_saved = 0
 
-    for item in articles:
-        if not isinstance(item, dict) or item.get("status") != "ok" or not isinstance(item.get("article"), dict):
+    # 先寫入未被升級為正刊的第一階段即時摘要
+    for ev in (stage1_report or {}).get("events") or []:
+        if not isinstance(ev, dict):
             continue
-        art = item["article"]
-        title = str(art.get("title") or item.get("title") or "未命名報導").strip() or "未命名報導"
-        primary = item.get("primary") or item.get("primary_source") or {}
-        fp = str(item.get("fp") or "").strip()
-        if not fp:
-            seed = f"{title}|{primary.get('url', '')}"
-            fp = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
-
-        art_dt = _resolve_article_dt(item, art)
+        fp = str(ev.get("fp") or "").strip()
+        if not fp or fp in edition_by_fp:
+            continue
+        primary = ev.get("primary") or {}
+        art_dt = _resolve_dt_from_candidates(primary.get("published_at"))
         art_yymmdd = art_dt.strftime("%y/%m/%d")
         fp_filename = sanitize_fp_filename(fp)
         single_file = docs_root / "articles" / art_yymmdd / fp_filename
         single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
 
-        canonical = _build_canonical_article(
-            item=item,
-            fp=fp,
-            slot_name=slot_name,
-            base_dt=base_dt,
-            art_dt=art_dt,
-            article_rel_path=single_rel,
-        )
+        canonical = _build_digest_canonical(ev, fp, run_label, base_dt, art_dt, single_rel)
+        _write_json_file(single_file, canonical)
+        saved_article_files.append(single_rel)
+        new_cards.append(_to_frontend_card(canonical))
+        digest_saved += 1
+
+    # 再寫入第二階段產出的正刊長文（若同 fp 已有摘要則直接升級為正刊）
+    for fp, item in edition_by_fp.items():
+        art = item["article"]
+        primary = item.get("primary") or {}
+        if not fp:
+            seed = f"{art.get('title', '')}|{primary.get('url', '')}"
+            fp = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
+
+        art_dt = _resolve_dt_from_candidates(art.get("published_at"), primary.get("published_at"))
+        art_yymmdd = art_dt.strftime("%y/%m/%d")
+        fp_filename = sanitize_fp_filename(fp)
+        single_file = docs_root / "articles" / art_yymmdd / fp_filename
+        single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
+
+        canonical = _build_edition_canonical(item, fp, run_label, base_dt, art_dt, single_rel)
         _write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         item["article_file"] = single_rel
+        new_cards.append(_to_frontend_card(canonical))
+        edition_saved += 1
 
-        frontend_cards.append(_to_frontend_card(canonical))
+    daily_feed_file = docs_root / "editions" / yymmdd / "latest.json"
+    daily_feed_rel = f"./editions/{yymmdd}/latest.json"
+    _merge_daily_feed(daily_feed_file, yymmdd, run_label, base_dt, new_cards)
 
-    edition_file = editions_day_dir / f"{slot_name}.json"
-    edition_rel = f"./editions/{yymmdd}/{slot_name}.json"
-    edition_payload = {
-        "date": yymmdd,
-        "slot": slot_name,
-        "generated_at": base_dt.isoformat(timespec="seconds"),
-        "count": len(frontend_cards),
-        "articles": frontend_cards,
+    s1_usage = (stage1_report or {}).get("total_usage") or {}
+    s2_usage = (stage2_report or {}).get("total_usage") or {}
+    combined_usage = {
+        "prompt_tokens": int(s1_usage.get("prompt_tokens") or 0) + int(s2_usage.get("prompt_tokens") or 0),
+        "candidates_tokens": int(s1_usage.get("candidates_tokens") or 0) + int(s2_usage.get("candidates_tokens") or 0),
+        "total_tokens": int(s1_usage.get("total_tokens") or 0) + int(s2_usage.get("total_tokens") or 0),
     }
-    _write_json_file(edition_file, edition_payload)
-
-    writer_model = str(stage2_report.get("writer_model") or DEFAULT_WRITER_MODEL)
-    online_ok = int(stage2_report.get("online_ok_count") or 0)
-    offline_ok = int(stage2_report.get("offline_ok_count") or 0)
-    total_usage = stage2_report.get("total_usage") or {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    writer_model = str((stage2_report or {}).get("writer_model") or (stage1_report or {}).get("model") or DEFAULT_WRITER_MODEL)
 
     status_rel = _update_system_status(
         docs_root=docs_root,
-        edition_rel_path=edition_rel,
+        edition_rel_path=daily_feed_rel,
         yymmdd=yymmdd,
-        slot=slot_name,
+        run_label=run_label,
         writer_model=writer_model,
-        online_ok=online_ok,
-        offline_ok=offline_ok,
-        total_usage=total_usage,
-        article_count=len(frontend_cards),
+        digest_count=digest_saved,
+        edition_count=edition_saved,
+        total_usage=combined_usage,
         run_dt=base_dt,
     )
 
     return {
-        "slot": slot_name,
+        "slot": run_label,
         "date": yymmdd,
-        "edition_file": edition_rel,
+        "edition_file": daily_feed_rel,
         "saved_article_files": saved_article_files,
         "saved_article_count": len(saved_article_files),
+        "digest_saved_count": digest_saved,
+        "edition_saved_count": edition_saved,
         "system_status_file": status_rel,
     }
 
@@ -341,15 +411,16 @@ def persist_pipeline_log(
     collected: dict[str, Any] | None,
     stage1_report: dict[str, Any] | None,
     stage2_report: dict[str, Any] | None,
+    phenomenon_report: dict[str, Any] | None = None,
     log_dir: str = "output",
 ) -> str:
-    """按 YY/MM/DD 寫入運行診斷日誌（抓取統計/查重/省略/報錯/Token），不存完整文章複本。"""
     yymmdd = run_dt.strftime("%y/%m/%d")
-    slot_name = sanitize_slot_name(slot)
+    run_label = sanitize_slot_name(slot)
     col = collected or {}
     fetch_rep = col.get("fetch_report") if isinstance(col.get("fetch_report"), dict) else {}
     s1 = stage1_report or {}
     s2 = stage2_report or {}
+    ph = phenomenon_report or {}
 
     errors: list[dict[str, Any]] = []
     for err_str in fetch_rep.get("errors") or []:
@@ -364,22 +435,27 @@ def persist_pipeline_log(
         err_msg = str(rec.get("error") or "")
         article_trace.append({
             "fp": fp,
-            "mode": rec.get("mode"),
+            "content_type": "edition",
             "status": status,
             "usage": rec.get("usage") or {},
             "article_file": rec.get("article_file"),
             "error": err_msg or None,
         })
         if status == "error" or err_msg:
-            errors.append({"stage": "stage2", "fp": fp, "mode": rec.get("mode"), "error": err_msg})
+            errors.append({"stage": "stage2_edition", "fp": fp, "error": err_msg})
 
-    s1_usage = s1.get("total_usage") or s1.get("usage") or {}
+    s1_usage = s1.get("total_usage") or {}
     s2_usage = s2.get("total_usage") or {}
-    combined_tokens = int(s1_usage.get("total_tokens") or 0) + int(s2_usage.get("total_tokens") or 0)
+    ph_usage = ph.get("usage") or {}
+    combined_tokens = (
+        int(s1_usage.get("total_tokens") or 0)
+        + int(s2_usage.get("total_tokens") or 0)
+        + int(ph_usage.get("total_tokens") or 0)
+    )
 
     log_payload = {
         "date": yymmdd,
-        "slot": slot_name,
+        "slot": run_label,
         "mode": mode_label,
         "recorded_at": run_dt.isoformat(timespec="seconds"),
         "collection_log": {
@@ -389,38 +465,36 @@ def persist_pipeline_log(
             "filtered_out_skipped": int(col.get("filtered_out") or 0),
             "candidate_count": len(col.get("candidates") or []),
             "source_stats": fetch_rep.get("source_stats") or [],
-            "skipped_items": [
-                {
-                    "title": x.get("title"),
-                    "source": x.get("source"),
-                    "url": x.get("url"),
-                    "status": x.get("status"),
-                }
-                for x in (col.get("deduped_items") or [])
-                if isinstance(x, dict)
-            ],
         },
         "stage1_log": {
             "event_count": len(s1.get("events") or []),
+            "edition_candidate_count": int(s1.get("edition_candidate_count") or 0),
             "usage": s1_usage,
         },
         "stage2_log": {
             "total_events": int(s2.get("total_events") or 0),
-            "online_ok_count": int(s2.get("online_ok_count") or 0),
-            "offline_ok_count": int(s2.get("offline_ok_count") or 0),
+            "edition_ok_count": int(s2.get("edition_ok_count") or 0),
             "failed_count": int(s2.get("failed_count") or 0),
             "edition_file": s2.get("edition_file"),
             "system_status_file": s2.get("system_status_file"),
             "usage": s2_usage,
             "articles": article_trace,
         },
+        "phenomenon_log": {
+            "status": ph.get("status", "skipped"),
+            "keyword_used": ph.get("keyword_used", ""),
+            "recorded": bool(ph.get("recorded", False)),
+            "phenomenon_id": ph.get("phenomenon_id", ""),
+            "usage": ph_usage,
+        },
         "token_summary": {
             "stage1_tokens": int(s1_usage.get("total_tokens") or 0),
             "stage2_tokens": int(s2_usage.get("total_tokens") or 0),
+            "phenomenon_tokens": int(ph_usage.get("total_tokens") or 0),
             "total_tokens": combined_tokens,
         },
         "errors": errors,
     }
 
-    log_file = resolve_path(log_dir) / yymmdd / f"{slot_name}_log.json"
+    log_file = resolve_path(log_dir) / yymmdd / f"{run_label}_log.json"
     return _write_json_file(log_file, log_payload)
