@@ -91,7 +91,7 @@ def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> st
         if not prev_tokens:
             continue
         overlap = len(cand_tokens & prev_tokens) / min(len(cand_tokens), len(prev_tokens))
-        if overlap >= 0.72 and overlap > best_score:
+        if overlap >= 0.85 and overlap > best_score:
             best_score = overlap
             best_fp = prev_fp
     return best_fp
@@ -129,7 +129,7 @@ def _normalize_keywords(raw: Any) -> list[str]:
     return out
 
 
-def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
+def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
     text = (raw_text or "").strip()
     if text.startswith("```"):
         text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```")).strip()
@@ -139,6 +139,7 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
         raise ValueError("模型回傳非 JSON 陣列")
 
     entries: list[dict[str, Any]] = []
+    advertorial_skipped = 0
     for elem in parsed:
         if isinstance(elem, str):
             fp = _sanitize_fp(elem)
@@ -154,6 +155,10 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
                     "search_keywords": [],
                 })
         elif isinstance(elem, dict):
+            if _parse_bool_flag(elem.get("is_advertorial"), default=False):
+                advertorial_skipped += 1
+                continue
+
             fp = _sanitize_fp(str(elem.get("fp") or ""))
             if not fp:
                 continue
@@ -182,7 +187,7 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
                 "promote_to_edition": promote,
                 "search_keywords": keywords,
             })
-    return entries
+    return entries, advertorial_skipped
 
 
 def _item_to_ref(code: str, item: dict[str, Any]) -> dict[str, str]:
@@ -240,6 +245,7 @@ def run_offline_fp_batch(
             "error": str(exc),
             "input_count": len(lines),
             "entries": [],
+            "advertorial_skipped": 0,
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
             "raw_text": "",
         }
@@ -247,10 +253,10 @@ def run_offline_fp_batch(
     raw_text = (getattr(response, "text", "") or "").strip()
     usage = extract_usage(response)
     try:
-        entries = _parse_scout_entries(raw_text)
+        entries, ad_skipped = _parse_scout_entries(raw_text)
         status, error_msg = "ok", ""
     except Exception as exc:
-        entries, status, error_msg = [], "json_parse_error", str(exc)
+        entries, ad_skipped, status, error_msg = [], 0, "json_parse_error", str(exc)
         print(f"[警告] 第 {batch_index} 批解析失敗：{exc}")
 
     return {
@@ -259,6 +265,7 @@ def run_offline_fp_batch(
         "error": error_msg,
         "input_count": len(lines),
         "entries": entries,
+        "advertorial_skipped": ad_skipped,
         "usage": usage,
         "raw_text": raw_text,
     }
@@ -289,6 +296,7 @@ def run_stage1_scout(
     known_fps: list[str] = list(inherited_fps)
     new_fps: list[str] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    total_ad_skipped = 0
 
     for idx, batch in enumerate(batches, start=1):
         id_map = {f"N{i}": item for i, item in enumerate(batch, start=1)}
@@ -303,6 +311,7 @@ def run_stage1_scout(
             max_retries=max_retries,
         )
         batch_results.append(res)
+        total_ad_skipped += int(res.get("advertorial_skipped") or 0)
 
         added_events = 0
         matched_history_or_existing = 0
@@ -377,7 +386,7 @@ def run_stage1_scout(
     print(
         f"=== Scout 摘要完成｜成功批次：{ok_batches}/{len(batches)}｜"
         f"本輪新摘要：{len(new_fps)}（正刊候選：{edition_candidates_count}、僅摘要：{len(new_fps) - edition_candidates_count}）｜"
-        f"Tokens：{total_usage['total_tokens']} ==="
+        f"業配嫌隙剔除：{total_ad_skipped}｜Tokens：{total_usage['total_tokens']} ==="
     )
 
     return {
@@ -391,6 +400,7 @@ def run_stage1_scout(
         "inherited_fp_count": len(inherited_fps),
         "filtered_out": collected["filtered_out"],
         "deduped_count": collected["deduped_count"],
+        "advertorial_skipped": total_ad_skipped,
         "candidate_count": len(candidates),
         "processed_batch_count": len(batch_results),
         "planned_batch_count": len(batches),
