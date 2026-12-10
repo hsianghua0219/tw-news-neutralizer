@@ -1,10 +1,11 @@
 (() => {
-  const VIEW_ORDER = ["live", "editions", "topics", "timeline"];
+  const VIEW_ORDER = ["live", "editions", "topics", "timeline", "about"];
   const VIEW_LABELS = {
     live: "即時",
     editions: "正刊",
     topics: "議題",
     timeline: "時間軸",
+    about: "關於",
   };
   const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
   const CATEGORY_ALIASES = {
@@ -14,13 +15,13 @@
     社會公共: "社會公共",
     社會安全: "社會公共",
     社會: "社會公共",
-    台灣政治: "台灣政治",
-    臺灣政治: "台灣政治",
-    政治局勢: "台灣政治",
-    政治: "台灣政治",
+    臺灣政治: "臺灣政治",
+    台灣政治: "臺灣政治",
+    政治局勢: "臺灣政治",
+    政治: "臺灣政治",
     科技產業: "科技產業",
     科技: "科技產業",
-    國際局勢: "國際動態",
+    國際動態: "國際動態",
     國際新聞: "國際動態",
     國際: "國際動態",
   };
@@ -52,7 +53,7 @@
   const storedPrefs = loadStoredPrefs();
 
   const state = {
-    view: "live", // "live" | "editions" | "topics" | "timeline"
+    view: "live", // "live" | "editions" | "topics" | "timeline" | "about"
     category: "ALL",
     hidePolitics: false,
     readerToolsOpen: false,
@@ -72,6 +73,8 @@
 
   const els = {
     navInner: document.querySelector(".publication-nav-inner"),
+    categoryBar: document.querySelector(".category-bar"),
+    controlsWrap: document.querySelector(".news-controls-wrap"),
     editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
     viewButtons: [...document.querySelectorAll("[data-view]")],
@@ -92,6 +95,8 @@
     metricModesNote: document.getElementById("metric-modes-note"),
     metricTokens: document.getElementById("metric-tokens"),
     metricUpdated: document.getElementById("metric-updated"),
+    metricMonthlyTokens: document.getElementById("metric-monthly-tokens"),
+    metricMonthlyNote: document.getElementById("metric-monthly-note"),
   };
 
   function escapeHtml(val) {
@@ -119,7 +124,7 @@
   function isPoliticsCategory(item) {
     const raw = String(item?.category || "").trim();
     const mapped = getCategory(item);
-    return mapped === "台灣政治" || raw === "政治" || raw === "政治局勢";
+    return mapped === "臺灣政治" || raw === "台灣政治" || raw === "政治" || raw === "政治局勢";
   }
 
   function getContentType(item) {
