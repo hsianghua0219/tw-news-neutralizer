@@ -1,0 +1,103 @@
+{
+  "date": "26/12/11",
+  "slot": "run_0405",
+  "generated_at": "2026-12-11T04:05:41+08:00",
+  "count": 3,
+  "digest_count": 3,
+  "edition_count": 0,
+  "articles": [
+    {
+      "fp": "1211_營養午餐團膳廠房_鼠害稽查說明",
+      "content_type": "digest",
+      "title": "營養午餐團膳廠房疑有鼠害 北市教育局說明稽查時序",
+      "category": "民生",
+      "tag": "食安稽查",
+      "published_at": "2026-12-11T00:21:47+08:00",
+      "background": "針對團膳業者廠房被爆有鼠糞且雙北市府通報時間遭質疑，北市教育局說明歷次獲報與到場稽查時序。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點摘要",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "營養午餐業者廠房疑有鼠害 北市教育局說明稽查時序",
+          "url": "https://www.cna.com.tw/news/aloc/202612110002.aspx",
+          "published_at": "2026-12-11T00:21:47+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_營養午餐團膳廠房_鼠害稽查說明.json"
+    },
+    {
+      "fp": "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
+      "content_type": "digest",
+      "title": "澤倫斯基示警 俄羅斯擬在加里寧格勒部署逾4萬兵力",
+      "category": "國際",
+      "tag": "俄烏衝突",
+      "published_at": "2026-12-11T01:27:53+08:00",
+      "background": "烏克蘭總統澤倫斯基引述情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力，使周邊局勢日益緊張。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點摘要",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "澤倫斯基示警：俄擬在飛地加里寧格勒部署逾4萬兵力",
+          "url": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
+          "published_at": "2026-12-11T01:27:53+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_烏克蘭總統澤倫斯基_俄軍部署兵力.json"
+    },
+    {
+      "fp": "1211_聯準會升息與人事_川普評論",
+      "content_type": "digest",
+      "title": "川普對聯準會升息表失望 仍挺華許不願衝突",
+      "category": "國際",
+      "tag": "美國政經",
+      "published_at": "2026-12-11T02:36:00+08:00",
+      "background": "美國總統川普批評聯準會升息表示失望，但為親自任命的聯準會主席華許緩頰，稱其不想與理事會正面衝突。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點摘要",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "對聯準會升息表失望 川普仍挺華許稱不願與理事會衝突",
+          "url": "https://www.cna.com.tw/news/aopl/202612110007.aspx",
+          "published_at": "2026-12-11T02:36:00+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_聯準會升息與人事_川普評論.json"
+    }
+  ]
+}

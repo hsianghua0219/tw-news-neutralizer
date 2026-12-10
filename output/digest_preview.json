@@ -2,1086 +2,148 @@
   "phase": "stage1_scout_digest",
   "model": "gemini-3.5-flash-lite",
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/prompts/scout.md",
-  "hours": 6,
+  "hours": 4,
   "threshold": 0.42,
-  "raw_count": 85,
+  "raw_count": 4,
   "already_published_count": 0,
   "inherited_fp_count": 0,
-  "filtered_out": 4,
+  "filtered_out": 0,
   "deduped_count": 0,
   "advertorial_skipped": 0,
-  "candidate_count": 76,
-  "processed_batch_count": 3,
-  "planned_batch_count": 3,
-  "ok_batch_count": 3,
+  "candidate_count": 4,
+  "processed_batch_count": 1,
+  "planned_batch_count": 1,
+  "ok_batch_count": 1,
   "failed_batch_count": 0,
-  "fp_count": 29,
+  "fp_count": 3,
   "fps": [
-    "1210_內政部_政治人物直播抖內禁令",
-    "1210_韓國國會_大法院長曹喜大彈劾案",
-    "1210_日本政府_研議修非核三原則",
-    "1210_美國國會_國防授權法案對中晶片管制",
-    "1210_時代雜誌_Anthropic執行長風雲人物",
-    "1210_中共中央經濟工作會議_擴大內需與就業",
-    "1210_陸委會_藝人赴中任職與證件規範",
-    "1210_衛福部_德國器捐推定同意制",
-    "1210_疾管署_印度立百病毒疫情",
-    "1210_台北地院_瓊斯盃出賽費敗訴",
-    "1210_宜蘭地院_虐嬰案國民法官宣判",
-    "1210_花蓮地方法院_花蓮縣長選舉驗票",
-    "1210_台北高等行政法院_國民黨追徵黨產敗訴",
-    "1210_台北地檢署_如興前董座涉掏空案",
-    "1210_桃園機場_D11候機室管道間漏水",
-    "1210_台北市環保局_景美溪白色泡沫污染",
-    "1210_台北流行音樂中心_永續規劃國際組織",
-    "1210_台中市政府_捷克跨黨派國會議員參訪",
-    "1210_高雄市政府_賴瑞隆公布首波副市長人事",
-    "1210_新北地檢署_賣場食用油供應稽查",
-    "1210_雲林縣長選舉_驗票與選舉無效爭議",
-    "1210_新北市教育局_營養午餐團膳鼠害稽查",
-    "1210_台北市教育局_仁愛國小學生身體不適",
-    "1210_台南市政府_黃偉哲參訪菲律賓吉杜爾曼市",
-    "1210_屏東縣政府_醫院到家長照主題策展",
-    "1210_苗栗縣立苑裡高中_綠色採購原木床組",
-    "1210_日本廣島牙科診所_韓籍病患槍擊案",
-    "1210_哥倫比亞總統府_座機無人機攻擊事件",
-    "1210_行政院_修法納核安3原則與廢除核家園"
+    "1211_聯準會升息與人事_川普評論",
+    "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
+    "1211_營養午餐團膳廠房_鼠害稽查說明"
   ],
   "known_fps": [
-    "1210_內政部_政治人物直播抖內禁令",
-    "1210_韓國國會_大法院長曹喜大彈劾案",
-    "1210_日本政府_研議修非核三原則",
-    "1210_美國國會_國防授權法案對中晶片管制",
-    "1210_時代雜誌_Anthropic執行長風雲人物",
-    "1210_中共中央經濟工作會議_擴大內需與就業",
-    "1210_陸委會_藝人赴中任職與證件規範",
-    "1210_衛福部_德國器捐推定同意制",
-    "1210_疾管署_印度立百病毒疫情",
-    "1210_台北地院_瓊斯盃出賽費敗訴",
-    "1210_宜蘭地院_虐嬰案國民法官宣判",
-    "1210_花蓮地方法院_花蓮縣長選舉驗票",
-    "1210_台北高等行政法院_國民黨追徵黨產敗訴",
-    "1210_台北地檢署_如興前董座涉掏空案",
-    "1210_桃園機場_D11候機室管道間漏水",
-    "1210_台北市環保局_景美溪白色泡沫污染",
-    "1210_台北流行音樂中心_永續規劃國際組織",
-    "1210_台中市政府_捷克跨黨派國會議員參訪",
-    "1210_高雄市政府_賴瑞隆公布首波副市長人事",
-    "1210_新北地檢署_賣場食用油供應稽查",
-    "1210_雲林縣長選舉_驗票與選舉無效爭議",
-    "1210_新北市教育局_營養午餐團膳鼠害稽查",
-    "1210_台北市教育局_仁愛國小學生身體不適",
-    "1210_台南市政府_黃偉哲參訪菲律賓吉杜爾曼市",
-    "1210_屏東縣政府_醫院到家長照主題策展",
-    "1210_苗栗縣立苑裡高中_綠色採購原木床組",
-    "1210_日本廣島牙科診所_韓籍病患槍擊案",
-    "1210_哥倫比亞總統府_座機無人機攻擊事件",
-    "1210_行政院_修法納核安3原則與廢除核家園"
+    "1211_聯準會升息與人事_川普評論",
+    "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
+    "1211_營養午餐團膳廠房_鼠害稽查說明"
   ],
-  "edition_candidate_count": 4,
+  "edition_candidate_count": 0,
   "events": [
     {
-      "fp": "1210_內政部_政治人物直播抖內禁令",
-      "content_type": "digest",
-      "category": "政治",
-      "title": "政治人物直播收抖內 內政部朝禁止方向研議",
-      "digest": "內政部表示，考量境外資金影響疑慮及實務查核困難，與會機關初步認為朝禁止政治人物透過直播收取抖內方向研議，以達到政治獻金透明化目的。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N6",
-        "id": "https://www.cna.com.tw/news/aipl/202612100290.aspx",
-        "source": "中央通訊社",
-        "title": "政治人物直播收抖內 內政部：金流難勾稽朝禁止研議",
-        "url": "https://www.cna.com.tw/news/aipl/202612100290.aspx",
-        "published_at": "2026-12-10T18:24:48+08:00",
-        "summary": "（中央社記者游凱翔台北10日電）外界關切政治人物是否能透過直播收取「抖內」，內政部今天表示，考量境外資金影響疑慮及實務查核上的阻礙，與會機關初步認為「朝禁止方向」較能達到政治獻金透明化目的；至於是否改採納管，因執行難度很高，將廣納各界意見與其他機關研議。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_韓國國會_大法院長曹喜大彈劾案",
+      "fp": "1211_聯準會升息與人事_川普評論",
       "content_type": "digest",
       "category": "國際",
-      "title": "韓國國會首度通過大法院長彈劾案 曹喜大表遺憾",
-      "digest": "韓國國會今天表決通過大法院長曹喜大彈劾案，創下憲政史首例，曹喜大發表談話表示遺憾並憂心影響法官獨立審判。",
-      "promote_to_edition": true,
-      "search_keywords": [
-        "南韓國會",
-        "曹喜大彈劾",
-        "南韓戒嚴"
-      ],
-      "primary": {
-        "batch_code": "N13",
-        "id": "https://www.cna.com.tw/news/aopl/202612100317.aspx",
-        "source": "中央通訊社",
-        "title": "韓國國會首度通過大法院長彈劾案 曹喜大表遺憾",
-        "url": "https://www.cna.com.tw/news/aopl/202612100317.aspx",
-        "published_at": "2026-12-10T19:37:46+08:00",
-        "summary": "（中央社記者楊啟芳首爾10日專電）韓國國會今天召開全體會議表決大法院（最高法院）院長曹喜大的彈劾案，最終以169票贊成通過，創韓國憲政史上首例。隨後曹喜大也發表談話，表示深感遺憾，並憂心彈劾可能影響法官獨立審判。"
-      },
-      "supplemental_refs": [
-        {
-          "batch_code": "N17",
-          "id": "https://news.pts.org.tw/article/839536",
-          "source": "公視新聞網",
-          "title": "南韓國會通過最高法院長彈劾案 追責2024戒嚴事件",
-          "url": "https://news.pts.org.tw/article/839536",
-          "published_at": "2026-12-10T21:20:08+08:00",
-          "summary": "南韓國會今（10）日執政黨主導下，通過彈劾最高法院院長曹喜大，主要理由是他在2年前尹錫悅發動戒嚴的時候，沒有維護司法獨立。但是在彈劾案表決之前，國會門外有民眾自焚，送醫時已經沒有呼吸心跳。"
-        }
-      ]
-    },
-    {
-      "fp": "1210_日本政府_研議修非核三原則",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "日本擬修非核三原則 允許緊急時引進核武",
-      "digest": "根據日媒取得草案，日本政府研議修改非核三原則中「不引進」核武的規定，若發生緊急事態將例外性允許引進核武。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N17",
-        "id": "https://www.cna.com.tw/news/aopl/202612100289.aspx",
-        "source": "中央通訊社",
-        "title": "日本擬修非核三原則 允許緊急時引進核武",
-        "url": "https://www.cna.com.tw/news/aopl/202612100289.aspx",
-        "published_at": "2026-12-10T18:22:45+08:00",
-        "summary": "（中央社東京10日綜合外電報導）根據日媒近期取得的草案顯示，關於日本核子基本方針「非核三原則」之中「不引進」核武部分，日本政府研議改成若發生緊急事態，將會例外性地允許引進核武。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_美國國會_國防授權法案對中晶片管制",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "美國防授權法案擬加強對中晶片管制 北京揚言反制",
-      "digest": "美國國會公布國防授權法案草案納入多項限制中國取得AI晶片措施，中國商務部對此表達堅決反對並揚言反制。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N19",
-        "id": "https://www.cna.com.tw/news/acn/202612100359.aspx",
-        "source": "中央通訊社",
-        "title": "美國防授權法案擬加強對中晶片管制 北京揚言反制",
-        "url": "https://www.cna.com.tw/news/acn/202612100359.aspx",
-        "published_at": "2026-12-10T22:41:22+08:00",
-        "summary": "（中央社台北10日電）美國國會公布國防授權法案（NDAA）草案，其中納入多項加強限制中國取得AI晶片的法案。中國商務部今晚表示「堅決反對」，批美方泛化國家安全，揚言「如美方一意孤行，中方必將堅決採取措施予以反制」。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_時代雜誌_Anthropic執行長風雲人物",
-      "content_type": "digest",
-      "category": "科技",
-      "title": "時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選",
-      "digest": "美國時代雜誌公布2026年年度風雲人物，由人工智慧公司Anthropic執行長阿莫戴獲得殊榮。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N8",
-        "id": "https://www.cna.com.tw/news/aopl/202612100356.aspx",
-        "source": "中央通訊社",
-        "title": "時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選",
-        "url": "https://www.cna.com.tw/news/aopl/202612100356.aspx",
-        "published_at": "2026-12-10T22:09:15+08:00",
-        "summary": "（中央社紐約10日綜合外電報導）美國「時代雜誌」（TIME）今天公布2026年年度風雲人物，由人工智慧（AI）公司Anthropic執行長阿莫戴（Dario Amodei）獲得殊榮。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_中共中央經濟工作會議_擴大內需與就業",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "中共中央經濟工作會議閉幕 聚焦擴大內需與就業優先",
-      "digest": "中共中央經濟工作會議9日至10日舉行，定調明年經濟工作堅持穩中求進，將擴大內需和就業優先擺在突出位置，並重新提及共同富裕與新質生產力。",
-      "promote_to_edition": true,
-      "search_keywords": [
-        "中央經濟工作會議",
-        "擴大內需",
-        "中國經濟"
-      ],
-      "primary": {
-        "batch_code": "N3",
-        "id": "https://www.cna.com.tw/news/acn/202612100316.aspx",
-        "source": "中央通訊社",
-        "title": "中共召開中央經濟工作會議 2027年強調擴大內需與就業",
-        "url": "https://www.cna.com.tw/news/acn/202612100316.aspx",
-        "published_at": "2026-12-10T19:32:44+08:00",
-        "summary": "（中央社台北10日電）中共中央經濟工作會議9日至10日在北京舉行。會議表示，明年經濟工作要堅持「穩中求進」基調，統籌發展和安全，把擴大內需和就業優先擺在突出位置，實施積極有為宏觀政策，並主動引領新一輪科技革命。"
-      },
-      "supplemental_refs": [
-        {
-          "batch_code": "N1",
-          "id": "https://www.cna.com.tw/news/acn/202612100347.aspx",
-          "source": "中央通訊社",
-          "title": "中央經濟工作會議拉動內需擺首位 分析指成效難見",
-          "url": "https://www.cna.com.tw/news/acn/202612100347.aspx",
-          "published_at": "2026-12-10T21:27:51+08:00",
-          "summary": "（中央社記者呂佳蓉台北10日電）中共中央經濟工作會議9至10日在北京舉行，中國官方將擴大內需擺在工作之首。分析認為，中國目前仍以擴大投資、發展新質生產力等供給側政策為主，並未真正觸及提高居民收入、改善社會福利等需求側改革。由於醫療、教育與養老等民生負擔沉重，加上地方官員偏重短期經濟政績，若未能改變既有政策思維，擴大內需恐怕仍難見實質成效。"
-        },
-        {
-          "batch_code": "N2",
-          "id": "https://www.cna.com.tw/news/acn/202612100346.aspx",
-          "source": "中央通訊社",
-          "title": "中央經濟工作會議重提「共同富裕」 分析：反映中國經濟困境",
-          "url": "https://www.cna.com.tw/news/acn/202612100346.aspx",
-          "published_at": "2026-12-10T21:18:49+08:00",
-          "summary": "（中央社記者呂佳蓉台北10日電）中共中央經濟工作會議9至10日在北京舉行，會議照慣例部署明年經濟工作，並且重新提及「共同富裕」。分析指出，明年是中共21大，因此不意外通報內容強調「穩定」，預判中國對美的態度會從鬥爭轉向談判與拖；而「共同富裕」重回通報，反映當前中國經濟與就業困境。"
-        }
-      ]
-    },
-    {
-      "fp": "1210_陸委會_藝人赴中任職與證件規範",
-      "content_type": "digest",
-      "category": "政治",
-      "title": "台藝人出席中國文聯引關注 陸委會重申違法將依法處置",
-      "digest": "台灣藝人明道、吳克群以代表身分出席中國文聯及中國作協大會。陸委會表示，若擔任大陸黨政軍機關成員將違反兩岸條例；此外統計今年已有132人因申領中國證件喪失台灣身分。",
-      "promote_to_edition": true,
-      "search_keywords": [
-        "陸委會",
-        "梁文傑",
-        "中國文聯"
-      ],
-      "primary": {
-        "batch_code": "N4",
-        "id": "https://www.cna.com.tw/news/acn/202612100307.aspx",
-        "source": "中央通訊社",
-        "title": "明道、吳克群出席中國文聯大會 梁文傑：可能採取處置",
-        "url": "https://www.cna.com.tw/news/acn/202612100307.aspx",
-        "published_at": "2026-12-10T19:17:25+08:00",
-        "summary": "（中央社記者呂佳蓉台北10日電）台灣藝人明道、吳克群日前以代表身分參加中國文聯及中國作協全國代表大會。陸委會發言人梁文傑今天表示，陸委會有公告一批大陸地區的黨政軍機關，台灣地區人民不得任職也不可擔任其成員，否則將違反「兩岸人民關係條例」第33條，名單包含中國文聯以及中國作家協會，因此可能要做必要的處置。"
-      },
-      "supplemental_refs": [
-        {
-          "batch_code": "N5",
-          "id": "https://www.cna.com.tw/news/acn/202612100291.aspx",
-          "source": "中央通訊社",
-          "title": "G20期間美中領導人會晤 梁文傑：政府關注程度高於雙城論壇",
-          "url": "https://www.cna.com.tw/news/acn/202612100291.aspx",
-          "published_at": "2026-12-10T18:26:50+08:00",
-          "summary": "（中央社記者呂佳蓉台北10日電）G20將於14至15日舉行，預計美國總統川普與中國國家主席習近平將會面。陸委會發言人梁文傑說，G20舉辦的時間點與雙城論壇差不多，政府對於G20川習會關注程度遠高於雙城論壇，會特別注意下週的發展。"
-        },
-        {
-          "batch_code": "N6",
-          "id": "https://www.cna.com.tw/news/acn/202612100287.aspx",
-          "source": "中央通訊社",
-          "title": "因領中國4種證件 自2025年已132人喪失台灣身分",
-          "url": "https://www.cna.com.tw/news/acn/202612100287.aspx",
-          "published_at": "2026-12-10T18:19:41+08:00",
-          "summary": "（中央社記者呂佳蓉台北10日電）陸委會副主委兼發言人梁文傑今天表示，從2025年開始，有132名國人因申領中國身份證、定居證、護照與一次性「邊境旅遊護照」，因造成雙重身分情況，政府依法取消其台灣身分。"
-        }
-      ]
-    },
-    {
-      "fp": "1210_衛福部_德國器捐推定同意制",
-      "content_type": "digest",
-      "category": "民生",
-      "title": "德國通過器捐推定同意制 衛福部：持開放態度需社會共識",
-      "digest": "德國將實施未拒絕即視為同意的器捐新制。衛福部表示持開放態度，但因涉及文化、民情與家庭價值觀，推動前仍需凝聚國內社會共識。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N8",
-        "id": "https://www.cna.com.tw/news/ahel/202612100323.aspx",
-        "source": "中央通訊社",
-        "title": "德國通過器捐推定同意制 莊人祥：衛福部持開放態度、需共識",
-        "url": "https://www.cna.com.tw/news/ahel/202612100323.aspx",
-        "published_at": "2026-12-10T19:54:59+08:00",
-        "summary": "（中央社記者沈佩瑤台北10日電）德國通過器官捐贈新制，2030年起未拒絕視為同意。器官捐贈移植登錄及病人自主推廣中心董事長莊人祥今天說，衛福部持開放態度，但文化、民情、家庭價值觀都不同，還需要共識。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_疾管署_印度立百病毒疫情",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "印度南部爆發立百病毒疫情 疾管署發布醫界通函示警",
-      "digest": "印度南部泰倫加納州出現立百病毒確診並釀成5死，初判與飲用受污染棕櫚酒有關。疾管署已第三度發布醫界通函示警，旅遊疫情建議維持第一級注意。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N16",
-        "id": "https://www.cna.com.tw/news/ahel/202612100288.aspx",
-        "source": "中央通訊社",
-        "title": "印度立百病毒6人確診5死 疾管署發布醫界通函示警",
-        "url": "https://www.cna.com.tw/news/ahel/202612100288.aspx",
-        "published_at": "2026-12-10T18:21:43+08:00",
-        "summary": "（中央社記者沈佩瑤台北10日電）印度南部泰倫加納州立百病毒疫情持續，近期通報5例死亡，初判可能與飲用受污染棕櫚酒有關。疾管署今天第三度發布醫界通函示警，目前旅遊疫情建議等級維持第一級注意。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台北地院_瓊斯盃出賽費敗訴",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "職籃工會爭取瓊斯盃出賽費勝訴 台北地院判籃協賠償326萬",
-      "digest": "職籃工會先前指控中華籃協未給付瓊斯盃出賽費而提起訴訟，台北地院一審宣判籃協應給付曾文鼎等59名球員共計326萬元，全案仍可上訴。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N19",
-        "id": "https://www.cna.com.tw/news/asoc/202612100348.aspx",
-        "source": "中央通訊社",
-        "title": "瓊斯盃出賽費爭議 北院判籃協給付曾文鼎等59人共326萬元",
-        "url": "https://www.cna.com.tw/news/asoc/202612100348.aspx",
-        "published_at": "2026-12-10T21:32:56+08:00",
-        "summary": "（中央社記者李念庭台北10日電）職籃工會114年指控中華籃協未依法給予3屆瓊斯盃出賽費，提起民事訴訟。台北地方法院一審判籃協應給付曾文鼎、曾祥鈞等59名球員各2.5萬元至12萬元不等出賽費，共計326萬元。可上訴。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_宜蘭地院_虐嬰案國民法官宣判",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "宜蘭男施虐滿月女兒致腦麻 國民法官重判11年徒刑",
-      "digest": "宜蘭李姓男子去年因情緒控管不佳，對1個多月大的女兒施虐導致腦性麻痺重傷。宜蘭地院國民法官法庭一審依妨害幼童發育致重傷罪，重判11年徒刑，可上訴。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N20",
-        "id": "https://www.cna.com.tw/news/asoc/202612100343.aspx",
-        "source": "中央通訊社",
-        "title": "宜蘭男施虐女兒致腦性麻痺 一審重判11年",
-        "url": "https://www.cna.com.tw/news/asoc/202612100343.aspx",
-        "published_at": "2026-12-10T21:10:43+08:00",
-        "summary": "（中央社記者沈如峰宜蘭縣10日電）宜蘭李姓男子因情緒控管不佳，去年對1個多月大的女兒施虐，導致女兒腦性麻痺重傷。宜蘭地院國民法官法庭一審宣判，依妨害幼童發育致重傷罪，重判11年徒刑，可上訴。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_花蓮地方法院_花蓮縣長選舉驗票",
-      "content_type": "digest",
-      "category": "政治",
-      "title": "花蓮縣長選舉重新計票進入尾聲 預計11日完成",
-      "digest": "花蓮縣長選舉重新計票作業進行中，花蓮地院表示選務狀況及瑕疵與前幾日相同，預計11日全數完成。",
+      "tag": "美國政經",
+      "title": "川普對聯準會升息表失望 仍挺華許不願衝突",
+      "digest": "美國總統川普批評聯準會升息表示失望，但為親自任命的聯準會主席華許緩頰，稱其不想與理事會正面衝突。",
       "promote_to_edition": false,
       "search_keywords": [],
       "primary": {
         "batch_code": "N1",
-        "id": "https://www.cna.com.tw/news/asoc/202612100332.aspx",
+        "id": "https://www.cna.com.tw/news/aopl/202612110007.aspx",
         "source": "中央通訊社",
-        "title": "花蓮縣長選舉驗票剩62箱 最快11日完成",
-        "url": "https://www.cna.com.tw/news/asoc/202612100332.aspx",
-        "published_at": "2026-12-10T20:24:19+08:00",
-        "summary": "（中央社記者張祈花蓮縣10日電）花蓮縣長選舉重新計票作業第5天，花蓮地院表示，選務狀況及瑕疵，與前幾日相同，預計明天全數完成，若沒驗完則順延至下週一。張峻競選團隊表示，預計明天說明後續規劃。"
+        "title": "對聯準會升息表失望 川普仍挺華許稱不願與理事會衝突",
+        "url": "https://www.cna.com.tw/news/aopl/202612110007.aspx",
+        "published_at": "2026-12-11T02:36:00+08:00",
+        "summary": "（中央社華盛頓10日綜合外電報導）美國總統川普今天批評聯準會（Fed）升息，直言「失望」，但同時為他親自任命的聯準會主席華許緩頰，稱華許「不想跟理事會正面衝突」。"
       },
       "supplemental_refs": []
     },
     {
-      "fp": "1210_台北高等行政法院_國民黨追徵黨產敗訴",
+      "fp": "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
       "content_type": "digest",
-      "category": "政治",
-      "title": "國民黨訴請撤銷追徵8.6億處分敗訴 提再審遭駁回",
-      "digest": "國民黨不服黨產會認定458筆土地為不當黨產並追徵8.6億元，提起行政訴訟敗訴確定後再提再審，日前遭北高行駁回。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N2",
-        "id": "https://www.cna.com.tw/news/asoc/202612100296.aspx",
-        "source": "中央通訊社",
-        "title": "國民黨訴請撤銷追徵8.6億處分敗訴確定 提再審遭駁回",
-        "url": "https://www.cna.com.tw/news/asoc/202612100296.aspx",
-        "published_at": "2026-12-10T18:36:00+08:00",
-        "summary": "（中央社記者劉世怡台北10日電）國民黨不服黨產會認定458筆土地為不當黨產並追徵新台幣8.6億元，提起行政訴訟敗訴確定，為國民黨與黨產會間首件敗訴確定案。國民黨提起再審，日前遭北高行駁回。可上訴。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台北地檢署_如興前董座涉掏空案",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "如興前董座陳仕修涉掏空4.3億 檢調約談配合廠商",
-      "digest": "如興前董事長陳仕修涉嫌掏空如興及中和羊毛4.3億餘元，檢調約談涉嫌配合的廠商負責人夫妻複訊。",
+      "category": "國際",
+      "tag": "俄烏衝突",
+      "title": "澤倫斯基示警 俄羅斯擬在加里寧格勒部署逾4萬兵力",
+      "digest": "烏克蘭總統澤倫斯基引述情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力，使周邊局勢日益緊張。",
       "promote_to_edition": false,
       "search_keywords": [],
       "primary": {
         "batch_code": "N3",
-        "id": "https://www.cna.com.tw/news/asoc/202612100283.aspx",
+        "id": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
         "source": "中央通訊社",
-        "title": "如興前董事長陳仕修涉掏空4.3億元 檢調約談配合廠商負責人",
-        "url": "https://www.cna.com.tw/news/asoc/202612100283.aspx",
-        "published_at": "2026-12-10T18:14:33+08:00",
-        "summary": "（中央社記者李念庭台北10日電）如興公司前董事長陳仕修涉併購玖地集團案棄保潛逃，檢調另查出陳仕修於107、108年間疑掏空如興、中和羊毛共4.3億餘元，今天約談涉嫌配合的廠商興宇企業陳姓負責人夫妻，稍晚移送北檢複訊。"
+        "title": "澤倫斯基示警：俄擬在飛地加里寧格勒部署逾4萬兵力",
+        "url": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
+        "published_at": "2026-12-11T01:27:53+08:00",
+        "summary": "（中央社基輔10日綜合外電報導）烏克蘭總統澤倫斯基今天引述烏國情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力。這塊夾在北約成員國之間與波羅的海沿岸的飛地，周邊局勢正日益緊張。"
       },
       "supplemental_refs": []
     },
     {
-      "fp": "1210_桃園機場_D11候機室管道間漏水",
+      "fp": "1211_營養午餐團膳廠房_鼠害稽查說明",
       "content_type": "digest",
       "category": "民生",
-      "title": "桃機D11候機室男廁水管破裂積水 已止漏未影響航班",
-      "digest": "桃園機場D11候機室3樓因管道間消防水管閥門墊片破裂導致漏水積水，已完成止水清理，未影響出境航班。",
+      "tag": "食安稽查",
+      "title": "營養午餐團膳廠房疑有鼠害 北市教育局說明稽查時序",
+      "digest": "針對團膳業者廠房被爆有鼠糞且雙北市府通報時間遭質疑，北市教育局說明歷次獲報與到場稽查時序。",
       "promote_to_edition": false,
       "search_keywords": [],
       "primary": {
         "batch_code": "N4",
-        "id": "https://www.cna.com.tw/news/aloc/202612100360.aspx",
+        "id": "https://www.cna.com.tw/news/aloc/202612110002.aspx",
         "source": "中央通訊社",
-        "title": "桃機男廁水管破裂積水 已止漏未影響航班",
-        "url": "https://www.cna.com.tw/news/aloc/202612100360.aspx",
-        "published_at": "2026-12-10T22:56:27+08:00",
-        "summary": "（中央社記者葉臻桃園機場10日電）桃園國際機場股份有限公司今天表示，桃園機場D11候機室3樓晚間因男廁管道間消防水管閥門墊片破裂造成漏水、積水，已完成止水作業、清理中，事件未影響出境航班作業。"
+        "title": "營養午餐業者廠房疑有鼠害 北市教育局說明稽查時序",
+        "url": "https://www.cna.com.tw/news/aloc/202612110002.aspx",
+        "published_at": "2026-12-11T00:21:47+08:00",
+        "summary": "（中央社記者葉蓁芸台北10日電）營養午餐團膳業者「新北食品」廠房爆有鼠糞，有媒體報導質疑雙北市府通報時間不一致。北市教育局說，11月18日獲報後，隔日到場稽查確認無異常，於12月2日通知新北強化追蹤，新北再於12月3日、10日二度稽查。"
       },
       "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台北市環保局_景美溪白色泡沫污染",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "景美溪遭白色泡沫污染 北市環保局溯源開罰5萬",
-      "digest": "北市環保局查獲文山區萬芳抽水站白色泡沫污染景美溪，源自某社區消防測試操作不慎，依法開罰5萬餘元。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N5",
-        "id": "https://www.cna.com.tw/news/aloc/202612100344.aspx",
-        "source": "中央通訊社",
-        "title": "景美溪遭白色泡沫污染 北市環保局：已溯源開罰",
-        "url": "https://www.cna.com.tw/news/aloc/202612100344.aspx",
-        "published_at": "2026-12-10T21:11:45+08:00",
-        "summary": "（中央社記者葉蓁芸台北10日電）北市環保局今天表示，日前獲報文山區萬芳抽水站排出白色泡沫，污染景美溪。經追蹤查出信義富境社區消防測試操作不慎，泡沫流入側溝導致污染，依法處新台幣5萬2500元罰鍰。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台北流行音樂中心_永續規劃國際組織",
-      "content_type": "digest",
-      "category": "民生",
-      "title": "北流啟動永續規劃加入國際組織 預計2027年迎永續元年",
-      "digest": "台北流行音樂中心宣布啟動永續規劃、設立相關職位並加入國際組織，盼為2027年永續元年奠定基礎。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N6",
-        "id": "https://www.cna.com.tw/news/aloc/202612100326.aspx",
-        "source": "中央通訊社",
-        "title": "北流啟動永續規劃、加入國際組織 2027年迎永續元年",
-        "url": "https://www.cna.com.tw/news/aloc/202612100326.aspx",
-        "published_at": "2026-12-10T20:15:06+08:00",
-        "summary": "（中央社記者葉蓁芸台北10日電）台北流行音樂中心今天表示，今年啟動永續規劃，設立相關職位、加入國際組織等。北流董事長梁序倫表示，盼透過自身實踐，為2027永續元年奠定基礎，未來將持續推動永續策略、深化國內外合作。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台中市政府_捷克跨黨派國會議員參訪",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "捷克跨黨派國會議員訪台中 盧秀燕盼拓展互惠合作",
-      "digest": "捷克政黨人士率跨黨派國會議員拜訪台中市政府，市長盧秀燕期盼深化台捷民主友誼與互惠合作。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N7",
-        "id": "https://www.cna.com.tw/news/aloc/202612100324.aspx",
-        "source": "中央通訊社",
-        "title": "捷克跨黨派國會議員訪台中 盧秀燕盼拓展互惠合作",
-        "url": "https://www.cna.com.tw/news/aloc/202612100324.aspx",
-        "published_at": "2026-12-10T19:55:01+08:00",
-        "summary": "（中央社記者郝雪卿台中10日電）捷克「市長及獨立人士黨」（STAN）主席拉庫森今天率跨黨派國會議員拜訪台中市政府，台中市長盧秀燕表示，台捷因共享民主自由價值而緊密相連，盼深化友誼、拓展互惠合作。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_高雄市政府_賴瑞隆公布首波副市長人事",
-      "content_type": "digest",
-      "category": "政治",
-      "title": "高雄市長當選人賴瑞隆公布首波人事 3副市長留任",
-      "digest": "高雄市長當選人賴瑞隆公布新市府首波人事，宣布由楊明州、羅達生、郭添貴出任副市長。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N8",
-        "id": "https://www.cna.com.tw/news/aloc/202612100320.aspx",
-        "source": "中央通訊社",
-        "title": "賴瑞隆公布新市府首波人事 3名副市長均熟悉市政",
-        "url": "https://www.cna.com.tw/news/aloc/202612100320.aspx",
-        "published_at": "2026-12-10T19:47:52+08:00",
-        "summary": "（中央社記者蔡孟妤高雄10日電）高雄市長當選人賴瑞隆今天公布新市府首波人事，楊明州、羅達生、郭添貴出任副市長。賴瑞隆表示，3人都是「熟高雄、熟市政、熟悉市民需求」的一時之選。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_新北地檢署_賣場食用油供應稽查",
-      "content_type": "digest",
-      "category": "民生",
-      "title": "新北檢稽查賣場營業用油 供應漸穩無囤積哄抬",
-      "digest": "針對營業用桶裝食用油短缺與價格波動，新北地檢署率隊聯合稽查賣場，確認供應漸趨穩定且無不法囤積。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N9",
-        "id": "https://www.cna.com.tw/news/aloc/202612100313.aspx",
-        "source": "中央通訊社",
-        "title": "新北檢稽查賣場食用油 供應漸穩定、無不法囤積",
-        "url": "https://www.cna.com.tw/news/aloc/202612100313.aspx",
-        "published_at": "2026-12-10T19:25:37+08:00",
-        "summary": "（中央社記者曹亞沿新北10日電）近期市場上營業用桶裝食用油出現供應短缺、價格波動，新北地檢署主任檢察官今天率隊前往多家賣場聯合稽查，供應情形漸趨穩定，也未發現不法囤積或哄抬物價情形。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_雲林縣長選舉_驗票與選舉無效爭議",
-      "content_type": "digest",
-      "category": "政治",
-      "title": "雲林縣長選舉重新計票持續 綠營呼籲藍營慎思訴訟",
-      "digest": "雲林縣長選舉重新計票進行中，國民黨陣營表示現階段以驗票為主，民進黨則對外傳可能提選舉無效之訴呼籲慎思。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N10",
-        "id": "https://www.cna.com.tw/news/aloc/202612100305.aspx",
-        "source": "中央通訊社",
-        "title": "雲林縣長選舉藍提選舉無效之訴？綠籲慎思",
-        "url": "https://www.cna.com.tw/news/aloc/202612100305.aspx",
-        "published_at": "2026-12-10T19:13:20+08:00",
-        "summary": "（中央社記者姜宜菁雲林縣10日電）雲林縣長選舉重新計票今天第4天，中國國民黨陣營表示，提出選務瑕疵是希望外界正視，現階段仍以驗票為主；至於外傳藍營可能提選舉無效之訴，民主進步黨方面呼籲慎思。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_新北市教育局_營養午餐團膳鼠害稽查",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "團膳業者廠房疑有鼠害 新北派員至22校持續督導",
-      "digest": "供應雙北學校的團膳業者廠房爆發食安疑慮，新北市教育局已派員至相關學校了解供餐情形並持續督導。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N11",
-        "id": "https://www.cna.com.tw/news/aloc/202612100301.aspx",
-        "source": "中央通訊社",
-        "title": "營養午餐業者廠房疑有鼠害 新北派員至22校督導",
-        "url": "https://www.cna.com.tw/news/aloc/202612100301.aspx",
-        "published_at": "2026-12-10T18:57:11+08:00",
-        "summary": "（中央社記者曹亞沿、黃旭昇新北10日電）供應雙北學校營養午餐團膳業者「新北食品」廠房爆有鼠糞、食材包裝遭啃咬等食安疑慮，議員質疑市府行政怠惰。新北教育局表示，今已再派員至22校了解供餐情形並持續督導。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台北市教育局_仁愛國小學生身體不適",
-      "content_type": "digest",
-      "category": "社會",
-      "title": "仁愛國小學生營養午餐後不適 教育局將檢體送驗",
-      "digest": "北市仁愛國小傳出多名學生身體不適，教育局已督導學校調查，並將3家供餐廠商的午餐留樣送衛生局檢驗。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N12",
-        "id": "https://www.cna.com.tw/news/aloc/202612100300.aspx",
-        "source": "中央通訊社",
-        "title": "北市仁愛國小學生身體不適 教育局：3家供餐廠商午餐留樣送驗",
-        "url": "https://www.cna.com.tw/news/aloc/202612100300.aspx",
-        "published_at": "2026-12-10T18:53:09+08:00",
-        "summary": "（中央社記者葉蓁芸、劉建邦台北10日電）民進黨北市議員當選人劉品妡表示，仁愛國小營養午餐疑出狀況，多名孩子身體不適。教育局今天表示，已督導學校調查、落實防疫措施，校方也將3家供餐廠商的午餐留樣送衛生局檢驗。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_台南市政府_黃偉哲參訪菲律賓吉杜爾曼市",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "黃偉哲參訪菲律賓吉杜爾曼市 交流地方政要盼深化合作",
-      "digest": "台南市長黃偉哲參訪菲律賓吉杜爾曼市並拜會當地政要，期盼為未來城市交流創造契機。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N13",
-        "id": "https://www.cna.com.tw/news/aloc/202612100295.aspx",
-        "source": "中央通訊社",
-        "title": "黃偉哲參訪菲律賓吉杜爾曼市 盼創造交流契機",
-        "url": "https://www.cna.com.tw/news/aloc/202612100295.aspx",
-        "published_at": "2026-12-10T18:32:58+08:00",
-        "summary": "（中央社記者張榮祥台南10日電）台南市長黃偉哲今天參訪菲律賓中部吉杜爾曼市（Guindulman），且拜會市長布桑諾（Jimmy Busano）及菲律賓國會議員圖特（Alexie Tutor）等當地政要，盼創造未來交流契機。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_屏東縣政府_醫院到家長照主題策展",
-      "content_type": "digest",
-      "category": "民生",
-      "title": "屏東推出長照主題策展 結合實地走讀認識社區服務",
-      "digest": "屏東好屏生活長照館推出「從醫院到家」策展，結合大武營區走讀，帶領民眾認識長照服務自醫院延伸至社區的歷程。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N14",
-        "id": "https://www.cna.com.tw/news/aloc/202612100281.aspx",
-        "source": "中央通訊社",
-        "title": "屏東「從醫院到家」展覽 結合走讀認識長照",
-        "url": "https://www.cna.com.tw/news/aloc/202612100281.aspx",
-        "published_at": "2026-12-10T18:09:28+08:00",
-        "summary": "（中央社記者黃郁菁屏東縣10日電）屏東好屏生活長照館即日起推出「從醫院到家」主題策展活動，展期至明年2月28日；今天結合大武營區實地走讀，帶領民眾認識長照服務如何從醫院延伸至社區及日常生活。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_苗栗縣立苑裡高中_綠色採購原木床組",
-      "content_type": "digest",
-      "category": "民生",
-      "title": "苑裡高中體育班宿舍採國產原木床組 實踐固碳減排",
-      "digest": "苗栗縣立苑裡高中響應綠色採購，全面採用國產疏伐木更新體育班宿舍床組，支持原鄉經濟並達成減碳目標。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N15",
-        "id": "https://www.cna.com.tw/news/aloc/202612100277.aspx",
-        "source": "中央通訊社",
-        "title": "苗縣苑中綠色採購國產原木床組 體育班宿舍有溫度",
-        "url": "https://www.cna.com.tw/news/aloc/202612100277.aspx",
-        "published_at": "2026-12-10T18:05:20+08:00",
-        "summary": "（中央社記者管瑞平苗栗縣10日電）苗栗縣立苑裡高中響應綠色採購，全面採用在地疏伐木與合法林產的國產原木更新體育班宿舍床組，較以往常見金屬床架更具溫潤質感，也達到支持原鄉經濟、實現固碳減排目標。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_日本廣島牙科診所_韓籍病患槍擊案",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "日本廣島牙科診所爆槍擊 韓籍病患射殺院長後自盡",
-      "digest": "日本廣島市發生槍擊案，一名85歲韓國籍病患疑似不滿治療方案，開槍射殺診所院長後自盡，兩人皆宣告不治。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N16",
-        "id": "https://news.pts.org.tw/article/839537",
-        "source": "公視新聞網",
-        "title": "日本廣島牙科診所槍擊案 韓籍病患射殺院長後自盡",
-        "url": "https://news.pts.org.tw/article/839537",
-        "published_at": "2026-12-10T21:10:09+08:00",
-        "summary": "日本廣島市一間牙科診所週三發生槍擊案，1名85歲韓國籍男性病患，疑似因為對治療方案不滿意，開槍射殺診所院長後自盡，2人都宣告不治。警方目前正在釐清槍枝來源，以及詳細作案過程。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_哥倫比亞總統府_座機無人機攻擊事件",
-      "content_type": "digest",
-      "category": "國際",
-      "title": "哥倫比亞總統宣稱座機遭無人機攻擊 懷疑武裝團體所為",
-      "digest": "哥倫比亞總統艾思普雷雅稱視察行程中直升機遭無人機攻擊未擊中，但墜落民宅造成死傷，懷疑為當地武裝團體發動。",
-      "promote_to_edition": false,
-      "search_keywords": [],
-      "primary": {
-        "batch_code": "N18",
-        "id": "https://news.pts.org.tw/article/839535",
-        "source": "公視新聞網",
-        "title": "哥倫比亞總統宣稱躲過暗殺 控座機遭無人機攻擊",
-        "url": "https://news.pts.org.tw/article/839535",
-        "published_at": "2026-12-10T21:15:16+08:00",
-        "summary": "哥倫比亞總統艾思普雷雅週三宣稱，他在西南部的一場視察行程當中，差一點遭到暗殺。當時，他搭乘的直升機遭到無人機攻擊，雖然沒有被擊中，但是無人墜落在附近的民宅，造成1人死亡、1人重傷。艾思普雷雅懷疑是當地的武裝團體發動攻擊，強調自己絕對不會退縮。"
-      },
-      "supplemental_refs": []
-    },
-    {
-      "fp": "1210_行政院_修法納核安3原則與廢除核家園",
-      "content_type": "digest",
-      "category": "政治",
-      "title": "政院修法刪非核家園納核安三原則 在野與團體存疑",
-      "digest": "行政院會通過法案刪除「非核家園」文字並將重啟核電之「核安三原則」入法，在野黨與廢核團體質疑標準模糊與延宕時程。",
-      "promote_to_edition": true,
-      "search_keywords": [
-        "行政院",
-        "核安三原則",
-        "重啟核電"
-      ],
-      "primary": {
-        "batch_code": "N19",
-        "id": "https://news.pts.org.tw/article/839529",
-        "source": "公視新聞網",
-        "title": "政院提修法納核安3原則 在野質疑拖延核二、核三重啟",
-        "url": "https://news.pts.org.tw/article/839529",
-        "published_at": "2026-12-10T20:29:18+08:00",
-        "summary": "配合「廢除非核家園」公投結果，行政院會今（10）日通過《環境基本法》和《氣候變遷因應法》修正草案，刪除「非核家園」等文字，改以「淨零碳排為目標」，並將作為「重啟核電」依據的「核安三原則」入法。不過，在野質疑，這可能會延緩「核二、核三」重啟進度；接下來，藍白黨團各提的版本，有望跟政院版一併到委員會討論。"
-      },
-      "supplemental_refs": [
-        {
-          "batch_code": "N20",
-          "id": "https://news.pts.org.tw/article/839528",
-          "source": "公視新聞網",
-          "title": "政院提修法納核安無虞等3原則 廢核團體質疑無檢驗標準",
-          "url": "https://news.pts.org.tw/article/839528",
-          "published_at": "2026-12-10T20:29:02+08:00",
-          "summary": "重啟核電公投過關，行政院提出修法，要將重啟核電3原則入法。針對「核安無虞」原則，廢核行動平台質疑，政府始終未提具體、可檢驗的標準，要如何達到？而針對「核廢有解」原則，有學者指出，至今連高放射性核廢料處理的法律都沒有，要如何解？支持核電方則批評3原則是廢話，政府應具體提出能源配比調整。"
-        }
-      ]
     }
   ],
   "total_usage": {
-    "prompt_tokens": 7883,
-    "candidates_tokens": 4765,
-    "total_tokens": 12648
+    "prompt_tokens": 858,
+    "candidates_tokens": 479,
+    "total_tokens": 1337
   },
   "batches": [
     {
       "batch_index": 1,
       "status": "ok",
       "error": "",
-      "input_count": 20,
+      "input_count": 4,
       "entries": [
         {
-          "fp": "1210_內政部_政治人物直播抖內禁令",
-          "primary_id": "N6",
-          "duplicate_ids": [],
-          "category": "政治",
-          "title": "政治人物直播收抖內 內政部朝禁止方向研議",
-          "digest": "內政部表示，考量境外資金影響疑慮及實務查核困難，與會機關初步認為朝禁止政治人物透過直播收取抖內方向研議，以達到政治獻金透明化目的。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_韓國國會_大法院長曹喜大彈劾案",
-          "primary_id": "N13",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "韓國國會首度通過大法院長彈劾案 曹喜大表遺憾",
-          "digest": "韓國國會今天表決通過大法院長曹喜大彈劾案，創下憲政史首例，曹喜大發表談話表示遺憾並憂心影響法官獨立審判。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_日本政府_研議修非核三原則",
-          "primary_id": "N17",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "日本擬修非核三原則 允許緊急時引進核武",
-          "digest": "根據日媒取得草案，日本政府研議修改非核三原則中「不引進」核武的規定，若發生緊急事態將例外性允許引進核武。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_美國國會_國防授權法案對中晶片管制",
-          "primary_id": "N19",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "美國防授權法案擬加強對中晶片管制 北京揚言反制",
-          "digest": "美國國會公布國防授權法案草案納入多項限制中國取得AI晶片措施，中國商務部對此表達堅決反對並揚言反制。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_時代雜誌_Anthropic執行長風雲人物",
-          "primary_id": "N8",
-          "duplicate_ids": [],
-          "category": "科技",
-          "title": "時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選",
-          "digest": "美國時代雜誌公布2026年年度風雲人物，由人工智慧公司Anthropic執行長阿莫戴獲得殊榮。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        }
-      ],
-      "advertorial_skipped": 0,
-      "usage": {
-        "prompt_tokens": 2394,
-        "candidates_tokens": 741,
-        "total_tokens": 3135
-      },
-      "raw_text": "[\n  {\n    \"fp\": \"1210_內政部_政治人物直播抖內禁令\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"title\": \"政治人物直播收抖內 內政部朝禁止方向研議\",\n    \"digest\": \"內政部表示，考量境外資金影響疑慮及實務查核困難，與會機關初步認為朝禁止政治人物透過直播收取抖內方向研議，以達到政治獻金透明化目的。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_韓國國會_大法院長曹喜大彈劾案\",\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"韓國國會首度通過大法院長彈劾案 曹喜大表遺憾\",\n    \"digest\": \"韓國國會今天表決通過大法院長曹喜大彈劾案，創下憲政史首例，曹喜大發表談話表示遺憾並憂心影響法官獨立審判。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_日本政府_研議修非核三原則\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"日本擬修非核三原則 允許緊急時引進核武\",\n    \"digest\": \"根據日媒取得草案，日本政府研議修改非核三原則中「不引進」核武的規定，若發生緊急事態將例外性允許引進核武。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_美國國會_國防授權法案對中晶片管制\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"美國防授權法案擬加強對中晶片管制 北京揚言反制\",\n    \"digest\": \"美國國會公布國防授權法案草案納入多項限制中國取得AI晶片措施，中國商務部對此表達堅決反對並揚言反制。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_時代雜誌_Anthropic執行長風雲人物\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"title\": \"時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選\",\n    \"digest\": \"美國時代雜誌公布2026年年度風雲人物，由人工智慧公司Anthropic執行長阿莫戴獲得殊榮。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
-    },
-    {
-      "batch_index": 2,
-      "status": "ok",
-      "error": "",
-      "input_count": 20,
-      "entries": [
-        {
-          "fp": "1210_中共中央經濟工作會議_擴大內需與就業",
-          "primary_id": "N3",
-          "duplicate_ids": [
-            "N1",
-            "N2"
-          ],
-          "category": "國際",
-          "title": "中共中央經濟工作會議閉幕 聚焦擴大內需與就業優先",
-          "digest": "中共中央經濟工作會議9日至10日舉行，定調明年經濟工作堅持穩中求進，將擴大內需和就業優先擺在突出位置，並重新提及共同富裕與新質生產力。",
-          "promote_to_edition": true,
-          "search_keywords": [
-            "中央經濟工作會議",
-            "擴大內需",
-            "中國經濟"
-          ]
-        },
-        {
-          "fp": "1210_陸委會_藝人赴中任職與證件規範",
-          "primary_id": "N4",
-          "duplicate_ids": [
-            "N5",
-            "N6"
-          ],
-          "category": "政治",
-          "title": "台藝人出席中國文聯引關注 陸委會重申違法將依法處置",
-          "digest": "台灣藝人明道、吳克群以代表身分出席中國文聯及中國作協大會。陸委會表示，若擔任大陸黨政軍機關成員將違反兩岸條例；此外統計今年已有132人因申領中國證件喪失台灣身分。",
-          "promote_to_edition": true,
-          "search_keywords": [
-            "陸委會",
-            "梁文傑",
-            "中國文聯"
-          ]
-        },
-        {
-          "fp": "1210_衛福部_德國器捐推定同意制",
-          "primary_id": "N8",
-          "duplicate_ids": [],
-          "category": "民生",
-          "title": "德國通過器捐推定同意制 衛福部：持開放態度需社會共識",
-          "digest": "德國將實施未拒絕即視為同意的器捐新制。衛福部表示持開放態度，但因涉及文化、民情與家庭價值觀，推動前仍需凝聚國內社會共識。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_疾管署_印度立百病毒疫情",
-          "primary_id": "N16",
-          "duplicate_ids": [],
-          "category": "社會",
-          "title": "印度南部爆發立百病毒疫情 疾管署發布醫界通函示警",
-          "digest": "印度南部泰倫加納州出現立百病毒確診並釀成5死，初判與飲用受污染棕櫚酒有關。疾管署已第三度發布醫界通函示警，旅遊疫情建議維持第一級注意。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_台北地院_瓊斯盃出賽費敗訴",
-          "primary_id": "N19",
-          "duplicate_ids": [],
-          "category": "社會",
-          "title": "職籃工會爭取瓊斯盃出賽費勝訴 台北地院判籃協賠償326萬",
-          "digest": "職籃工會先前指控中華籃協未給付瓊斯盃出賽費而提起訴訟，台北地院一審宣判籃協應給付曾文鼎等59名球員共計326萬元，全案仍可上訴。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_宜蘭地院_虐嬰案國民法官宣判",
-          "primary_id": "N20",
-          "duplicate_ids": [],
-          "category": "社會",
-          "title": "宜蘭男施虐滿月女兒致腦麻 國民法官重判11年徒刑",
-          "digest": "宜蘭李姓男子去年因情緒控管不佳，對1個多月大的女兒施虐導致腦性麻痺重傷。宜蘭地院國民法官法庭一審依妨害幼童發育致重傷罪，重判11年徒刑，可上訴。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        }
-      ],
-      "advertorial_skipped": 0,
-      "usage": {
-        "prompt_tokens": 2714,
-        "candidates_tokens": 1085,
-        "total_tokens": 3799
-      },
-      "raw_text": "[\n  {\n    \"fp\": \"1210_中共中央經濟工作會議_擴大內需與就業\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [\n      \"N1\",\n      \"N2\"\n    ],\n    \"category\": \"國際\",\n    \"title\": \"中共中央經濟工作會議閉幕 聚焦擴大內需與就業優先\",\n    \"digest\": \"中共中央經濟工作會議9日至10日舉行，定調明年經濟工作堅持穩中求進，將擴大內需和就業優先擺在突出位置，並重新提及共同富裕與新質生產力。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"中央經濟工作會議\",\n      \"擴大內需\",\n      \"中國經濟\"\n    ]\n  },\n  {\n    \"fp\": \"1210_陸委會_藝人赴中任職與證件規範\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [\n      \"N5\",\n      \"N6\"\n    ],\n    \"category\": \"政治\",\n    \"title\": \"台藝人出席中國文聯引關注 陸委會重申違法將依法處置\",\n    \"digest\": \"台灣藝人明道、吳克群以代表身分出席中國文聯及中國作協大會。陸委會表示，若擔任大陸黨政軍機關成員將違反兩岸條例；此外統計今年已有132人因申領中國證件喪失台灣身分。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"陸委會\",\n      \"梁文傑\",\n      \"中國文聯\"\n    ]\n  },\n  {\n    \"fp\": \"1210_衛福部_德國器捐推定同意制\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"title\": \"德國通過器捐推定同意制 衛福部：持開放態度需社會共識\",\n    \"digest\": \"德國將實施未拒絕即視為同意的器捐新制。衛福部表示持開放態度，但因涉及文化、民情與家庭價值觀，推動前仍需凝聚國內社會共識。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_疾管署_印度立百病毒疫情\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"印度南部爆發立百病毒疫情 疾管署發布醫界通函示警\",\n    \"digest\": \"印度南部泰倫加納州出現立百病毒確診並釀成5死，初判與飲用受污染棕櫚酒有關。疾管署已第三度發布醫界通函示警，旅遊疫情建議維持第一級注意。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台北地院_瓊斯盃出賽費敗訴\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"職籃工會爭取瓊斯盃出賽費勝訴 台北地院判籃協賠償326萬\",\n    \"digest\": \"職籃工會先前指控中華籃協未給付瓊斯盃出賽費而提起訴訟，台北地院一審宣判籃協應給付曾文鼎等59名球員共計326萬元，全案仍可上訴。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_宜蘭地院_虐嬰案國民法官宣判\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"宜蘭男施虐滿月女兒致腦麻 國民法官重判11年徒刑\",\n    \"digest\": \"宜蘭李姓男子去年因情緒控管不佳，對1個多月大的女兒施虐導致腦性麻痺重傷。宜蘭地院國民法官法庭一審依妨害幼童發育致重傷罪，重判11年徒刑，可上訴。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
-    },
-    {
-      "batch_index": 3,
-      "status": "ok",
-      "error": "",
-      "input_count": 20,
-      "entries": [
-        {
-          "fp": "1210_花蓮地方法院_花蓮縣長選舉驗票",
+          "fp": "1211_聯準會升息與人事_川普評論",
           "primary_id": "N1",
           "duplicate_ids": [],
-          "category": "政治",
-          "title": "花蓮縣長選舉重新計票進入尾聲 預計11日完成",
-          "digest": "花蓮縣長選舉重新計票作業進行中，花蓮地院表示選務狀況及瑕疵與前幾日相同，預計11日全數完成。",
+          "category": "國際",
+          "tag": "美國政經",
+          "title": "川普對聯準會升息表失望 仍挺華許不願衝突",
+          "digest": "美國總統川普批評聯準會升息表示失望，但為親自任命的聯準會主席華許緩頰，稱其不想與理事會正面衝突。",
           "promote_to_edition": false,
           "search_keywords": []
         },
         {
-          "fp": "1210_台北高等行政法院_國民黨追徵黨產敗訴",
-          "primary_id": "N2",
-          "duplicate_ids": [],
-          "category": "政治",
-          "title": "國民黨訴請撤銷追徵8.6億處分敗訴 提再審遭駁回",
-          "digest": "國民黨不服黨產會認定458筆土地為不當黨產並追徵8.6億元，提起行政訴訟敗訴確定後再提再審，日前遭北高行駁回。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_台北地檢署_如興前董座涉掏空案",
+          "fp": "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
           "primary_id": "N3",
           "duplicate_ids": [],
-          "category": "社會",
-          "title": "如興前董座陳仕修涉掏空4.3億 檢調約談配合廠商",
-          "digest": "如興前董事長陳仕修涉嫌掏空如興及中和羊毛4.3億餘元，檢調約談涉嫌配合的廠商負責人夫妻複訊。",
+          "category": "國際",
+          "tag": "俄烏衝突",
+          "title": "澤倫斯基示警 俄羅斯擬在加里寧格勒部署逾4萬兵力",
+          "digest": "烏克蘭總統澤倫斯基引述情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力，使周邊局勢日益緊張。",
           "promote_to_edition": false,
           "search_keywords": []
         },
         {
-          "fp": "1210_桃園機場_D11候機室管道間漏水",
+          "fp": "1211_營養午餐團膳廠房_鼠害稽查說明",
           "primary_id": "N4",
           "duplicate_ids": [],
           "category": "民生",
-          "title": "桃機D11候機室男廁水管破裂積水 已止漏未影響航班",
-          "digest": "桃園機場D11候機室3樓因管道間消防水管閥門墊片破裂導致漏水積水，已完成止水清理，未影響出境航班。",
+          "tag": "食安稽查",
+          "title": "營養午餐團膳廠房疑有鼠害 北市教育局說明稽查時序",
+          "digest": "針對團膳業者廠房被爆有鼠糞且雙北市府通報時間遭質疑，北市教育局說明歷次獲報與到場稽查時序。",
           "promote_to_edition": false,
           "search_keywords": []
-        },
-        {
-          "fp": "1210_台北市環保局_景美溪白色泡沫污染",
-          "primary_id": "N5",
-          "duplicate_ids": [],
-          "category": "社會",
-          "title": "景美溪遭白色泡沫污染 北市環保局溯源開罰5萬",
-          "digest": "北市環保局查獲文山區萬芳抽水站白色泡沫污染景美溪，源自某社區消防測試操作不慎，依法開罰5萬餘元。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_台北流行音樂中心_永續規劃國際組織",
-          "primary_id": "N6",
-          "duplicate_ids": [],
-          "category": "民生",
-          "title": "北流啟動永續規劃加入國際組織 預計2027年迎永續元年",
-          "digest": "台北流行音樂中心宣布啟動永續規劃、設立相關職位並加入國際組織，盼為2027年永續元年奠定基礎。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_台中市政府_捷克跨黨派國會議員參訪",
-          "primary_id": "N7",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "捷克跨黨派國會議員訪台中 盧秀燕盼拓展互惠合作",
-          "digest": "捷克政黨人士率跨黨派國會議員拜訪台中市政府，市長盧秀燕期盼深化台捷民主友誼與互惠合作。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_高雄市政府_賴瑞隆公布首波副市長人事",
-          "primary_id": "N8",
-          "duplicate_ids": [],
-          "category": "政治",
-          "title": "高雄市長當選人賴瑞隆公布首波人事 3副市長留任",
-          "digest": "高雄市長當選人賴瑞隆公布新市府首波人事，宣布由楊明州、羅達生、郭添貴出任副市長。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_新北地檢署_賣場食用油供應稽查",
-          "primary_id": "N9",
-          "duplicate_ids": [],
-          "category": "民生",
-          "title": "新北檢稽查賣場營業用油 供應漸穩無囤積哄抬",
-          "digest": "針對營業用桶裝食用油短缺與價格波動，新北地檢署率隊聯合稽查賣場，確認供應漸趨穩定且無不法囤積。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_雲林縣長選舉_驗票與選舉無效爭議",
-          "primary_id": "N10",
-          "duplicate_ids": [],
-          "category": "政治",
-          "title": "雲林縣長選舉重新計票持續 綠營呼籲藍營慎思訴訟",
-          "digest": "雲林縣長選舉重新計票進行中，國民黨陣營表示現階段以驗票為主，民進黨則對外傳可能提選舉無效之訴呼籲慎思。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_新北市教育局_營養午餐團膳鼠害稽查",
-          "primary_id": "N11",
-          "duplicate_ids": [],
-          "category": "社會",
-          "title": "團膳業者廠房疑有鼠害 新北派員至22校持續督導",
-          "digest": "供應雙北學校的團膳業者廠房爆發食安疑慮，新北市教育局已派員至相關學校了解供餐情形並持續督導。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_台北市教育局_仁愛國小學生身體不適",
-          "primary_id": "N12",
-          "duplicate_ids": [],
-          "category": "社會",
-          "title": "仁愛國小學生營養午餐後不適 教育局將檢體送驗",
-          "digest": "北市仁愛國小傳出多名學生身體不適，教育局已督導學校調查，並將3家供餐廠商的午餐留樣送衛生局檢驗。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_台南市政府_黃偉哲參訪菲律賓吉杜爾曼市",
-          "primary_id": "N13",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "黃偉哲參訪菲律賓吉杜爾曼市 交流地方政要盼深化合作",
-          "digest": "台南市長黃偉哲參訪菲律賓吉杜爾曼市並拜會當地政要，期盼為未來城市交流創造契機。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_屏東縣政府_醫院到家長照主題策展",
-          "primary_id": "N14",
-          "duplicate_ids": [],
-          "category": "民生",
-          "title": "屏東推出長照主題策展 結合實地走讀認識社區服務",
-          "digest": "屏東好屏生活長照館推出「從醫院到家」策展，結合大武營區走讀，帶領民眾認識長照服務自醫院延伸至社區的歷程。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_苗栗縣立苑裡高中_綠色採購原木床組",
-          "primary_id": "N15",
-          "duplicate_ids": [],
-          "category": "民生",
-          "title": "苑裡高中體育班宿舍採國產原木床組 實踐固碳減排",
-          "digest": "苗栗縣立苑裡高中響應綠色採購，全面採用國產疏伐木更新體育班宿舍床組，支持原鄉經濟並達成減碳目標。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_日本廣島牙科診所_韓籍病患槍擊案",
-          "primary_id": "N16",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "日本廣島牙科診所爆槍擊 韓籍病患射殺院長後自盡",
-          "digest": "日本廣島市發生槍擊案，一名85歲韓國籍病患疑似不滿治療方案，開槍射殺診所院長後自盡，兩人皆宣告不治。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_韓國國會_大法院長曹喜大彈劾案",
-          "primary_id": "N17",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "南韓國會通過最高法院長曹喜大彈劾案 追責戒嚴事件",
-          "digest": "南韓國會執政黨主導通過最高法院院長曹喜大彈劾案，理由為其在戒嚴期間未能維護司法獨立，投票前國會外有民眾自焚。",
-          "promote_to_edition": true,
-          "search_keywords": [
-            "南韓國會",
-            "曹喜大彈劾",
-            "南韓戒嚴"
-          ]
-        },
-        {
-          "fp": "1210_哥倫比亞總統府_座機無人機攻擊事件",
-          "primary_id": "N18",
-          "duplicate_ids": [],
-          "category": "國際",
-          "title": "哥倫比亞總統宣稱座機遭無人機攻擊 懷疑武裝團體所為",
-          "digest": "哥倫比亞總統艾思普雷雅稱視察行程中直升機遭無人機攻擊未擊中，但墜落民宅造成死傷，懷疑為當地武裝團體發動。",
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1210_行政院_修法納核安3原則與廢除核家園",
-          "primary_id": "N19",
-          "duplicate_ids": [
-            "N20"
-          ],
-          "category": "政治",
-          "title": "政院修法刪非核家園納核安三原則 在野與團體存疑",
-          "digest": "行政院會通過法案刪除「非核家園」文字並將重啟核電之「核安三原則」入法，在野黨與廢核團體質疑標準模糊與延宕時程。",
-          "promote_to_edition": true,
-          "search_keywords": [
-            "行政院",
-            "核安三原則",
-            "重啟核電"
-          ]
         }
       ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 2775,
-        "candidates_tokens": 2939,
-        "total_tokens": 5714
+        "prompt_tokens": 858,
+        "candidates_tokens": 479,
+        "total_tokens": 1337
       },
-      "raw_text": "[\n  {\n    \"fp\": \"1210_花蓮地方法院_花蓮縣長選舉驗票\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"title\": \"花蓮縣長選舉重新計票進入尾聲 預計11日完成\",\n    \"digest\": \"花蓮縣長選舉重新計票作業進行中，花蓮地院表示選務狀況及瑕疵與前幾日相同，預計11日全數完成。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台北高等行政法院_國民黨追徵黨產敗訴\",\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"title\": \"國民黨訴請撤銷追徵8.6億處分敗訴 提再審遭駁回\",\n    \"digest\": \"國民黨不服黨產會認定458筆土地為不當黨產並追徵8.6億元，提起行政訴訟敗訴確定後再提再審，日前遭北高行駁回。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台北地檢署_如興前董座涉掏空案\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"如興前董座陳仕修涉掏空4.3億 檢調約談配合廠商\",\n    \"digest\": \"如興前董事長陳仕修涉嫌掏空如興及中和羊毛4.3億餘元，檢調約談涉嫌配合的廠商負責人夫妻複訊。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_桃園機場_D11候機室管道間漏水\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"title\": \"桃機D11候機室男廁水管破裂積水 已止漏未影響航班\",\n    \"digest\": \"桃園機場D11候機室3樓因管道間消防水管閥門墊片破裂導致漏水積水，已完成止水清理，未影響出境航班。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台北市環保局_景美溪白色泡沫污染\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"景美溪遭白色泡沫污染 北市環保局溯源開罰5萬\",\n    \"digest\": \"北市環保局查獲文山區萬芳抽水站白色泡沫污染景美溪，源自某社區消防測試操作不慎，依法開罰5萬餘元。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台北流行音樂中心_永續規劃國際組織\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"title\": \"北流啟動永續規劃加入國際組織 預計2027年迎永續元年\",\n    \"digest\": \"台北流行音樂中心宣布啟動永續規劃、設立相關職位並加入國際組織，盼為2027年永續元年奠定基礎。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台中市政府_捷克跨黨派國會議員參訪\",\n    \"primary_id\": \"N7\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"捷克跨黨派國會議員訪台中 盧秀燕盼拓展互惠合作\",\n    \"digest\": \"捷克政黨人士率跨黨派國會議員拜訪台中市政府，市長盧秀燕期盼深化台捷民主友誼與互惠合作。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_高雄市政府_賴瑞隆公布首波副市長人事\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"title\": \"高雄市長當選人賴瑞隆公布首波人事 3副市長留任\",\n    \"digest\": \"高雄市長當選人賴瑞隆公布新市府首波人事，宣布由楊明州、羅達生、郭添貴出任副市長。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_新北地檢署_賣場食用油供應稽查\",\n    \"primary_id\": \"N9\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"title\": \"新北檢稽查賣場營業用油 供應漸穩無囤積哄抬\",\n    \"digest\": \"針對營業用桶裝食用油短缺與價格波動，新北地檢署率隊聯合稽查賣場，確認供應漸趨穩定且無不法囤積。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_雲林縣長選舉_驗票與選舉無效爭議\",\n    \"primary_id\": \"N10\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"title\": \"雲林縣長選舉重新計票持續 綠營呼籲藍營慎思訴訟\",\n    \"digest\": \"雲林縣長選舉重新計票進行中，國民黨陣營表示現階段以驗票為主，民進黨則對外傳可能提選舉無效之訴呼籲慎思。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_新北市教育局_營養午餐團膳鼠害稽查\",\n    \"primary_id\": \"N11\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"團膳業者廠房疑有鼠害 新北派員至22校持續督導\",\n    \"digest\": \"供應雙北學校的團膳業者廠房爆發食安疑慮，新北市教育局已派員至相關學校了解供餐情形並持續督導。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台北市教育局_仁愛國小學生身體不適\",\n    \"primary_id\": \"N12\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"title\": \"仁愛國小學生營養午餐後不適 教育局將檢體送驗\",\n    \"digest\": \"北市仁愛國小傳出多名學生身體不適，教育局已督導學校調查，並將3家供餐廠商的午餐留樣送衛生局檢驗。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_台南市政府_黃偉哲參訪菲律賓吉杜爾曼市\",\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"黃偉哲參訪菲律賓吉杜爾曼市 交流地方政要盼深化合作\",\n    \"digest\": \"台南市長黃偉哲參訪菲律賓吉杜爾曼市並拜會當地政要，期盼為未來城市交流創造契機。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_屏東縣政府_醫院到家長照主題策展\",\n    \"primary_id\": \"N14\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"title\": \"屏東推出長照主題策展 結合實地走讀認識社區服務\",\n    \"digest\": \"屏東好屏生活長照館推出「從醫院到家」策展，結合大武營區走讀，帶領民眾認識長照服務自醫院延伸至社區的歷程。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_苗栗縣立苑裡高中_綠色採購原木床組\",\n    \"primary_id\": \"N15\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"title\": \"苑裡高中體育班宿舍採國產原木床組 實踐固碳減排\",\n    \"digest\": \"苗栗縣立苑裡高中響應綠色採購，全面採用國產疏伐木更新體育班宿舍床組，支持原鄉經濟並達成減碳目標。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_日本廣島牙科診所_韓籍病患槍擊案\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"日本廣島牙科診所爆槍擊 韓籍病患射殺院長後自盡\",\n    \"digest\": \"日本廣島市發生槍擊案，一名85歲韓國籍病患疑似不滿治療方案，開槍射殺診所院長後自盡，兩人皆宣告不治。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_韓國國會_大法院長曹喜大彈劾案\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"南韓國會通過最高法院長曹喜大彈劾案 追責戒嚴事件\",\n    \"digest\": \"南韓國會執政黨主導通過最高法院院長曹喜大彈劾案，理由為其在戒嚴期間未能維護司法獨立，投票前國會外有民眾自焚。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"南韓國會\",\n      \"曹喜大彈劾\",\n      \"南韓戒嚴\"\n    ]\n  },\n  {\n    \"fp\": \"1210_哥倫比亞總統府_座機無人機攻擊事件\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"title\": \"哥倫比亞總統宣稱座機遭無人機攻擊 懷疑武裝團體所為\",\n    \"digest\": \"哥倫比亞總統艾思普雷雅稱視察行程中直升機遭無人機攻擊未擊中，但墜落民宅造成死傷，懷疑為當地武裝團體發動。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1210_行政院_修法納核安3原則與廢除核家園\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [\n      \"N20\"\n    ],\n    \"category\": \"政治\",\n    \"title\": \"政院修法刪非核家園納核安三原則 在野與團體存疑\",\n    \"digest\": \"行政院會通過法案刪除「非核家園」文字並將重啟核電之「核安三原則」入法，在野黨與廢核團體質疑標準模糊與延宕時程。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"行政院\",\n      \"核安三原則\",\n      \"重啟核電\"\n    ]\n  }\n]"
+      "raw_text": "[\n  {\n    \"fp\": \"1211_聯準會升息與人事_川普評論\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"美國政經\",\n    \"title\": \"川普對聯準會升息表失望 仍挺華許不願衝突\",\n    \"digest\": \"美國總統川普批評聯準會升息表示失望，但為親自任命的聯準會主席華許緩頰，稱其不想與理事會正面衝突。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_烏克蘭總統澤倫斯基_俄軍部署兵力\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"俄烏衝突\",\n    \"title\": \"澤倫斯基示警 俄羅斯擬在加里寧格勒部署逾4萬兵力\",\n    \"digest\": \"烏克蘭總統澤倫斯基引述情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力，使周邊局勢日益緊張。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_營養午餐團膳廠房_鼠害稽查說明\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"食安稽查\",\n    \"title\": \"營養午餐團膳廠房疑有鼠害 北市教育局說明稽查時序\",\n    \"digest\": \"針對團膳業者廠房被爆有鼠糞且雙北市府通報時間遭質疑，北市教育局說明歷次獲報與到場稽查時序。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
     }
   ],
-  "slot": "run_2357",
-  "generated_at": "2026-12-10T23:57:35+08:00"
+  "slot": "run_0405",
+  "generated_at": "2026-12-11T04:05:41+08:00"
 }

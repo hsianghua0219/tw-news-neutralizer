@@ -1,0 +1,43 @@
+{
+  "fp": "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
+  "content_type": "digest",
+  "slot": "run_0405",
+  "generated_at": "2026-12-11T04:05:41+08:00",
+  "title": "澤倫斯基示警 俄羅斯擬在加里寧格勒部署逾4萬兵力",
+  "category": "國際",
+  "tag": "俄烏衝突",
+  "published_at": "2026-12-11T01:27:53+08:00",
+  "background": "烏克蘭總統澤倫斯基引述情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力，使周邊局勢日益緊張。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "澤倫斯基示警：俄擬在飛地加里寧格勒部署逾4萬兵力",
+      "url": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
+      "published_at": "2026-12-11T01:27:53+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1211_烏克蘭總統澤倫斯基_俄軍部署兵力.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
+    "source": "中央通訊社",
+    "title": "澤倫斯基示警：俄擬在飛地加里寧格勒部署逾4萬兵力",
+    "url": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
+    "published_at": "2026-12-11T01:27:53+08:00",
+    "summary": "（中央社基輔10日綜合外電報導）烏克蘭總統澤倫斯基今天引述烏國情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力。這塊夾在北約成員國之間與波羅的海沿岸的飛地，周邊局勢正日益緊張。"
+  },
+  "supplemental_refs": []
+}
