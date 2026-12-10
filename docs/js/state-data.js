@@ -2,41 +2,18 @@
   const VIEW_ORDER = ["live", "editions", "topics", "timeline", "about"];
   const VIEW_LABELS = {
     live: "即時",
-    editions: "正刊",
+    editions: "多源彙整",
     topics: "議題",
     timeline: "時間軸",
     about: "關於",
   };
   const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
-  const CATEGORY_ALIASES = {
-    民生經濟: "民生經濟",
-    民生: "民生經濟",
-    經濟: "民生經濟",
-    社會公共: "社會公共",
-    社會安全: "社會公共",
-    社會: "社會公共",
-    臺灣政治: "臺灣政治",
-    台灣政治: "臺灣政治",
-    政治局勢: "臺灣政治",
-    政治: "臺灣政治",
-    科技產業: "科技產業",
-    科技: "科技產業",
-    國際動態: "國際動態",
-    國際新聞: "國際動態",
-    國際: "國際動態",
-  };
-  const PREF_STORAGE_KEY = "toner_reader_prefs_v2";
+  const PREF_STORAGE_KEY = "toner_reader_prefs_v3";
   const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000;
-
-  function replaceTaiwanWithTai(text) {
-    return String(text ?? "").replace(/台灣/g, "臺灣");
-  }
 
   function loadStoredPrefs() {
     try {
-      const raw = localStorage.getItem(PREF_STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
+      const parsed = JSON.parse(localStorage.getItem(PREF_STORAGE_KEY) || "null");
       return parsed && typeof parsed === "object" ? parsed : null;
     } catch {
       return null;
@@ -46,19 +23,15 @@
   function saveStoredPrefs(prefs) {
     try {
       localStorage.setItem(PREF_STORAGE_KEY, JSON.stringify(prefs));
-    } catch {
-      // 忽略儲存限制錯誤
-    }
+    } catch {}
   }
 
   const storedPrefs = loadStoredPrefs();
 
   const state = {
-    view: "live", // "live" | "editions" | "topics" | "timeline" | "about"
+    view: "live",
     category: "ALL",
-    hidePolitics: false,
-    readerToolsOpen: false,
-    timelineZoom: "day", // "year" | "month" | "week" | "day"
+    timelineZoom: "day",
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
     textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
@@ -81,11 +54,6 @@
     viewButtons: [...document.querySelectorAll("[data-view]")],
     catButtons: [...document.querySelectorAll(".category-bar [data-cat]")],
     prefButtons: [...document.querySelectorAll(".preference-button[data-pref]")],
-    readerToolsToggle: document.getElementById("reader-tools-toggle"),
-    readerToolControls: document.getElementById("reader-tool-controls"),
-    feedTools: document.getElementById("feed-tools"),
-    politicsToggle: document.getElementById("politics-toggle"),
-    politicsToggleLabel: document.getElementById("politics-toggle-label"),
     zoomBar: document.getElementById("timeline-zoom-bar"),
     zoomButtons: [...document.querySelectorAll(".zoom-btn[data-zoom]")],
     zoomHint: document.getElementById("timeline-zoom-hint"),
@@ -101,7 +69,7 @@
   };
 
   function escapeHtml(val) {
-    return replaceTaiwanWithTai(String(val ?? ""))
+    return String(val ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -117,37 +85,44 @@
   }
 
   function getCategory(item) {
-    const raw = String(item?.category || "").trim();
-    if (!raw) return "社會公共";
-    return CATEGORY_ALIASES[raw] || raw;
+    return String(item?.category || "").trim() || "未分類";
   }
 
-  function isPoliticsCategory(item) {
-    const raw = String(item?.category || "").trim();
-    const mapped = getCategory(item);
-    return mapped === "臺灣政治" || raw === "台灣政治" || raw === "政治" || raw === "政治局勢";
+  function getTags(item) {
+    const rawList = Array.isArray(item?.tags)
+      ? item.tags
+      : Array.isArray(item?.keywords)
+        ? item.keywords
+        : item?.tag
+          ? [item.tag]
+          : [];
+    const seen = new Set();
+    const out = [];
+    for (const t of rawList) {
+      const clean = String(t || "").replace(/^#+\s*/, "").trim();
+      if (!clean || seen.has(clean)) continue;
+      seen.add(clean);
+      out.push(clean);
+    }
+    return out;
   }
 
   function getContentType(item) {
-    const ct = String(item?.content_type || "").trim().toLowerCase();
-    if (ct === "edition" || item?.mode === "online_search" || item?.mode === "full_ai") {
-      return "edition";
-    }
-    return "digest";
+    return String(item?.content_type || "").trim().toLowerCase() === "edition" ? "edition" : "digest";
   }
 
   function buildShortLead(text) {
-    const clean = replaceTaiwanWithTai(String(text || "").trim());
+    const clean = String(text || "").trim();
     if (!clean) return "";
     const firstSentence = clean.split(/[。！？!?]/)[0]?.trim();
-    if (!firstSentence) return clean.slice(0, 90);
+    if (!firstSentence) return clean.slice(0, 94);
     return firstSentence.length > 94 ? `${firstSentence.slice(0, 94)}…` : `${firstSentence}。`;
   }
 
   function formatTime(isoStr) {
     if (!isoStr) return "";
     const d = new Date(isoStr);
-    if (Number.isNaN(d.getTime())) return replaceTaiwanWithTai(String(isoStr));
+    if (Number.isNaN(d.getTime())) return String(isoStr);
     return d.toLocaleString("zh-TW", {
       timeZone: "Asia/Taipei",
       month: "2-digit",
@@ -159,22 +134,16 @@
   }
 
   function formatFullEditionDate(yymmddStr) {
-    const raw = String(yymmddStr || "").trim();
-    const parts = raw.split("/").map((n) => Number(n));
-    if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+    const parts = String(yymmddStr || "").trim().split("/").map(Number);
+    if (parts.length === 3 && parts.every(Number.isFinite)) {
       const year = parts[0] < 100 ? 2000 + parts[0] : parts[0];
       const month = parts[1];
       const day = parts[2];
-      const dt = new Date(Date.UTC(year, month - 1, day, 0, 0, 0));
-      const taipeiWeekday = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Taipei",
-        weekday: "short",
-      }).format(dt);
-      const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-      const wd = WEEKDAY_LABELS[map[taipeiWeekday] ?? dt.getUTCDay()];
+      const dt = new Date(Date.UTC(year, month - 1, day));
+      const wd = WEEKDAY_LABELS[dt.getUTCDay()] || "";
       return `${year} 年 ${String(month).padStart(2, "0")} 月 ${String(day).padStart(2, "0")} 日（${wd}）`;
     }
-    return raw;
+    return String(yymmddStr || "");
   }
 
   function getTaipeiTodayYYMMDD() {
@@ -190,18 +159,14 @@
 
   function getResetAnchorInfo(nowMs = Date.now(), resetHourRaw = 0) {
     const resetHour = Math.min(23, Math.max(0, Number(resetHourRaw) || 0));
-    const resetMs = resetHour * 60 * 60 * 1000;
-    const shifted = new Date(nowMs + TAIPEI_OFFSET_MS - resetMs);
-
+    const shifted = new Date(nowMs + TAIPEI_OFFSET_MS - resetHour * 3600000);
     const yy = String(shifted.getUTCFullYear()).slice(-2);
     const mm = String(shifted.getUTCMonth() + 1).padStart(2, "0");
     const dd = String(shifted.getUTCDate()).padStart(2, "0");
-    const hh = String(resetHour).padStart(2, "0");
-
     return {
       cycleYYMMDD: `${yy}/${mm}/${dd}`,
       cycleYM: `${yy}/${mm}`,
-      resetLabel: `${hh}:00 重置`,
+      resetLabel: `${String(resetHour).padStart(2, "0")}:00 重置`,
     };
   }
 
@@ -211,24 +176,21 @@
     try {
       const sep = target.includes("?") ? "&" : "?";
       const res = await fetch(`${target}${sep}t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return null;
-      return await res.json();
+      return res.ok ? await res.json() : null;
     } catch {
       return null;
     }
   }
 
   function normalizeSources(detail) {
-    const prebuilt = Array.isArray(detail?.sources)
+    const rawList = Array.isArray(detail?.sources)
       ? detail.sources
       : Array.isArray(detail?.recent_links)
-        ? detail.recent_links.map((x) => ({ ...x, tag: "新聞報導" }))
-        : null;
-
-    if (!prebuilt) return [];
+        ? detail.recent_links
+        : [];
     const seen = new Set();
     const out = [];
-    for (const s of prebuilt) {
+    for (const s of rawList) {
       if (!s || typeof s !== "object") continue;
       const url = String(s.url || s.link || s.href || "").trim();
       if (!/^https?:\/\//i.test(url)) continue;
@@ -236,8 +198,7 @@
       if (seen.has(key)) continue;
       seen.add(key);
       out.push({
-        tag: String(s.tag || "來源").trim(),
-        source: String(s.source || s.publisher || "來源").trim(),
+        source: String(s.source || s.publisher || "新聞來源").trim(),
         title: String(s.title || s.headline || url).trim(),
         url,
         publishedAt: String(s.published_at || "").trim(),
@@ -246,34 +207,20 @@
     return out;
   }
 
-  function getPrimaryDigestLink(item) {
-    const primary = item?.primary_source || item?.primary || null;
-    const sources = normalizeSources(item);
-    const firstSrc = sources[0] || null;
-    const rawUrl = String(primary?.url || primary?.link || firstSrc?.url || "").trim();
-    if (!/^https?:\/\//i.test(rawUrl)) return null;
-
-    const publisher = String(primary?.source || firstSrc?.source || "新聞來源").trim();
-    const origTitle = String(primary?.title || firstSrc?.title || item?.title || "查看原文").trim();
-    return {
-      url: rawUrl,
-      title: origTitle,
-      publisher,
-    };
+  function getDigestLink(item) {
+    const primary = item?.primary || null;
+    const firstSrc = normalizeSources(item)[0] || null;
+    const url = String(primary?.url || primary?.link || firstSrc?.url || item?.url || "").trim();
+    if (!/^https?:\/\//i.test(url)) return null;
+    const publisher = String(primary?.source || firstSrc?.source || item?.source || "原站").trim();
+    return { url, publisher };
   }
 
   function getFilteredArticles() {
     return (state.articles || []).filter((item) => {
       if (!item) return false;
-      if (state.view === "editions" && getContentType(item) !== "edition") {
-        return false;
-      }
-      if (state.category !== "ALL" && getCategory(item) !== state.category) {
-        return false;
-      }
-      if (state.hidePolitics && isPoliticsCategory(item)) {
-        return false;
-      }
+      if (state.view === "editions" && getContentType(item) !== "edition") return false;
+      if (state.category !== "ALL" && getCategory(item) !== state.category) return false;
       return true;
     });
   }
@@ -282,25 +229,18 @@
     return (state.topics || []).filter((t) => {
       if (!t || typeof t !== "object") return false;
       if (state.category !== "ALL" && getCategory(t) !== state.category) return false;
-      if (state.hidePolitics && isPoliticsCategory(t)) return false;
       return true;
     });
   }
 
   function getTimelineNodes() {
     return (state.articles || [])
-      .filter((item) => {
-        if (!item || getContentType(item) !== "edition") return false;
-        if (state.category !== "ALL" && getCategory(item) !== state.category) return false;
-        return true;
-      })
+      .filter((item) => item && getContentType(item) === "edition" && (state.category === "ALL" || getCategory(item) === state.category))
       .map((item) => ({
-        nodeType: "edition",
         id: String(item.fp || ""),
-        title: item.title || "未命名正刊報導",
+        title: item.title || "未命名多源彙整",
         category: getCategory(item),
         timestamp: item.published_at || "",
-        observation: buildShortLead(item.background),
         scoreBase: 8 + normalizeSources(item).length,
       }))
       .sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
@@ -317,10 +257,7 @@
 
     const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
     if (baseItem && !state.detailCache.has(fp)) {
-      let fullObj = null;
-      if (baseItem.article_file) {
-        fullObj = await fetchJsonOrNull(baseItem.article_file);
-      }
+      let fullObj = baseItem.article_file ? await fetchJsonOrNull(baseItem.article_file) : null;
       if (!fullObj && baseItem.published_at) {
         const d = new Date(baseItem.published_at);
         if (!Number.isNaN(d.getTime())) {
@@ -347,10 +284,7 @@
     const targetDate = latest.date || getTaipeiTodayYYMMDD();
     state.editionDateYYMMDD = targetDate;
 
-    const recent = Array.isArray(state.systemStatus?.recent_editions)
-      ? state.systemStatus.recent_editions
-      : [];
-
+    const recent = Array.isArray(state.systemStatus?.recent_editions) ? state.systemStatus.recent_editions : [];
     const candidatePaths = new Set();
     if (latest.edition_file) candidatePaths.add(normalizeRelPath(latest.edition_file));
     candidatePaths.add(`./editions/${targetDate}/latest.json`);
@@ -362,7 +296,6 @@
     const feedResults = await Promise.all([...candidatePaths].map((p) => fetchJsonOrNull(p)));
     const seen = new Set();
     const merged = [];
-
     for (const ed of feedResults) {
       if (!ed || !Array.isArray(ed.articles)) continue;
       for (const art of ed.articles) {
@@ -383,8 +316,7 @@
     if (typeof onAfterRender === "function") onAfterRender();
   }
 
-  window.TonerApp = window.TonerApp || {};
-  Object.assign(window.TonerApp, {
+  window.TonerApp = {
     VIEW_ORDER,
     VIEW_LABELS,
     WEEKDAY_LABELS,
@@ -393,7 +325,7 @@
     saveStoredPrefs,
     escapeHtml,
     getCategory,
-    isPoliticsCategory,
+    getTags,
     getContentType,
     buildShortLead,
     formatTime,
@@ -402,11 +334,11 @@
     getResetAnchorInfo,
     fetchJsonOrNull,
     normalizeSources,
-    getPrimaryDigestLink,
+    getDigestLink,
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
     toggleArticleDetail,
     loadFeedsAndTopics,
-  });
+  };
 })();
