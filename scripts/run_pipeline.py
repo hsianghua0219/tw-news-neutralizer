@@ -28,30 +28,30 @@ from gemini_core import (
     now_taipei,
     resolve_path,
 )
-from phenomenon_tracker import run_phenomenon_tracker
 from stage1_scout import run_stage1_scout
 from stage2_neutralizer import run_stage2_pipeline
+from topic_tracker import run_topic_tracker
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="RSS 抓取、去重與離線 Gemini 摘要／正刊／現象脈絡管線")
+    parser = argparse.ArgumentParser(description="RSS 抓取、去重與離線 Gemini 摘要／正刊／議題追蹤管線")
     parser.add_argument("--dry-run", action="store_true", help="只做本地抓取與去重預覽，不呼叫 Gemini")
     parser.add_argument("--digest", action="store_true", help="僅執行第一階段即時摘要與正刊線索篩選")
     parser.add_argument("--neutralize", action="store_true", help="僅執行第二階段正刊長文生成")
-    parser.add_argument("--full", action="store_true", help="完整執行摘要 ＋ 正刊長文 ＋ 現象脈絡")
-    parser.add_argument("--skip-phenomenon", action="store_true", help="略過第四順位現象脈絡追蹤")
+    parser.add_argument("--full", action="store_true", help="完整執行摘要 ＋ 正刊長文 ＋ 議題追蹤")
+    parser.add_argument("--skip-topic", action="store_true", help="略過議題追蹤")
     parser.add_argument("--slot", type=str, default="", help="執行批次標籤（留空自動以時間戳記命名）")
     parser.add_argument("--hours", type=int, default=4, help="時間窗（小時，預設 4）")
     parser.add_argument("--threshold", type=float, default=0.42, help="關聯建圖門檻")
     parser.add_argument("--max-integrate", type=int, default=3, help="第一階段最多處理幾個批次（0 為全數，預設 3）")
     parser.add_argument("--batch-size", type=int, default=20, help="第一階段每批候選筆數（預設 20）")
     parser.add_argument("--summary-max-chars", type=int, default=120, help="第一階段輸入摘要最大字元數")
-    parser.add_argument("--max-editions", type=int, default=6, help="單輪最多生成的正刊長文篇數（分散配額，預設 3）")
-    parser.add_argument("--model", type=str, default=DEFAULT_SCOUT_MODEL, help="第一階段與脈絡模型")
+    parser.add_argument("--max-editions", type=int, default=6, help="單輪最多生成的正刊長文篇數（分散配額，預設 6）")
+    parser.add_argument("--model", type=str, default=DEFAULT_SCOUT_MODEL, help="第一階段與議題追蹤模型")
     parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段正刊模型")
     parser.add_argument("--prompt-file", type=str, default=DEFAULT_SCOUT_PROMPT_FILE, help="第一階段提示詞路徑")
     parser.add_argument("--edition-prompt-file", type=str, default=DEFAULT_EDITION_PROMPT_FILE, help="第二階段正刊提示詞路徑")
-    parser.add_argument("--phenomenon-prompt-file", type=str, default=DEFAULT_PHENOMENON_PROMPT_FILE, help="現象脈絡提示詞路徑")
+    parser.add_argument("--topic-prompt-file", type=str, default=DEFAULT_PHENOMENON_PROMPT_FILE, help="議題追蹤提示詞路徑")
     parser.add_argument("--max-retries", type=int, default=3, help="503 最大退避重試次數")
     parser.add_argument("--docs-dir", type=str, default="docs", help="前端目錄")
     parser.add_argument("--log-dir", type=str, default="output", help="運行診斷日誌目錄")
@@ -74,6 +74,7 @@ def main() -> None:
     run_dt = now_taipei()
     run_label = sanitize_slot_name(args.slot or run_dt.strftime("run_%H%M"))
     articles_dir = (Path(args.docs_dir) / "articles").as_posix()
+    issues_file = (Path(args.docs_dir) / "issues.json").as_posix()
 
     run_stage1 = args.digest or args.full
     run_stage2 = args.neutralize or args.full
@@ -154,13 +155,16 @@ def main() -> None:
     if stage2_report is not None:
         stage2_report.update(persisted)
 
-    phenomenon_report: dict[str, Any] | None = None
-    if args.full and not args.skip_phenomenon:
-        phenomenon_report = run_phenomenon_tracker(
+    articles_for_topic = (stage2_report or {}).get("articles") or []
+    topic_report: dict[str, Any] | None = None
+    if args.full and not args.skip_topic:
+        topic_report = run_topic_tracker(
             events=events_for_downstream,
-            docs_dir=args.docs_dir,
+            articles=articles_for_topic,
+            issues_file=issues_file,
             model=args.model,
-            prompt_file=args.phenomenon_prompt_file,
+            prompt_file=args.topic_prompt_file,
+            run_dt=run_dt,
             max_retries=args.max_retries,
         )
 
@@ -171,18 +175,18 @@ def main() -> None:
         collected=collected,
         stage1_report=stage1_report,
         stage2_report=stage2_report,
-        phenomenon_report=phenomenon_report,
+        phenomenon_report=topic_report,
         log_dir=args.log_dir,
     )
 
     s1_tokens = int((((stage1_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
     s2_tokens = int((((stage2_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
-    ph_tokens = int((((phenomenon_report or {}).get("usage") or {}).get("total_tokens")) or 0)
+    tp_tokens = int((((topic_report or {}).get("usage") or {}).get("total_tokens")) or 0)
     print(
         f"=== 完成｜更新檔案：{persisted['edition_file']}｜"
         f"摘要：{persisted['digest_saved_count']} 篇｜正刊：{persisted['edition_saved_count']} 篇｜"
-        f"脈絡狀態：{(phenomenon_report or {}).get('status', 'skipped')}｜"
-        f"日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens + ph_tokens} ==="
+        f"議題狀態：{(topic_report or {}).get('status', 'skipped')}｜"
+        f"日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens + tp_tokens} ==="
     )
 
 
