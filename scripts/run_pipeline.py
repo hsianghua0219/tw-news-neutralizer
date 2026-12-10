@@ -74,7 +74,7 @@ def main() -> None:
     run_dt = now_taipei()
     run_label = sanitize_slot_name(args.slot or run_dt.strftime("run_%H%M"))
     articles_dir = (Path(args.docs_dir) / "articles").as_posix()
-    issues_file = (Path(args.docs_dir) / "issues.json").as_posix()
+    topics_file = (Path(args.docs_dir) / "topics.json").as_posix()
 
     run_stage1 = args.digest or args.full
     run_stage2 = args.neutralize or args.full
@@ -161,7 +161,7 @@ def main() -> None:
         topic_report = run_topic_tracker(
             events=events_for_downstream,
             articles=articles_for_topic,
-            issues_file=issues_file,
+            topics_file=topics_file,
             model=args.model,
             prompt_file=args.topic_prompt_file,
             run_dt=run_dt,
