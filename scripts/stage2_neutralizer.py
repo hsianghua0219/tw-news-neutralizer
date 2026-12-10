@@ -246,6 +246,16 @@ def _preprocess_edition_materials(event: dict[str, Any]) -> tuple[str, list[dict
     return "\n\n---\n\n".join(context_blocks), valid_refs
 
 
+def _is_flagged_advertorial(parsed: dict[str, Any]) -> bool:
+    for key in ("is_advertorial", "skip_advertorial", "rejected_advertorial"):
+        val = parsed.get(key)
+        if isinstance(val, bool) and val:
+            return True
+        if isinstance(val, str) and val.strip().lower() in {"true", "1", "yes"}:
+            return True
+    return False
+
+
 def run_stage2_neutralize_event(
     client: genai.Client,
     event: dict[str, Any],
@@ -256,10 +266,12 @@ def run_stage2_neutralize_event(
 ) -> dict[str, Any]:
     fp = str(event.get("fp") or "unknown_fp")
     current_time = (ref_dt or now_taipei()).strftime("%Y-%m-%d %H:%M:%S %z")
+    digest_hint = str(event.get("digest") or "").strip()
 
     source_ctx, searched_refs = _preprocess_edition_materials(event)
     prompt = (
         edition_prompt_tpl.replace("{fingerprint}", fp).replace("{current_time}", current_time)
+        + f"\n\nStage 1 Digest:\n{digest_hint}"
         + f"\n\nPreprocessed Multi-Source Context:\n{source_ctx}"
     )
     cfg = types.GenerateContentConfig(
@@ -272,6 +284,17 @@ def run_stage2_neutralize_event(
         parsed = parse_json_object(getattr(resp, "text", "") or "")
         if not isinstance(parsed, dict):
             raise ValueError("正刊模型回傳內容非 JSON 物件")
+        if _is_flagged_advertorial(parsed):
+            return {
+                "fp": fp,
+                "content_type": "edition",
+                "status": "skipped_advertorial",
+                "article": None,
+                "usage": extract_usage(resp),
+                "primary": event.get("primary"),
+                "supplemental_refs": searched_refs,
+                "related_coverage": event.get("supplemental_refs") or [],
+            }
         return {
             "fp": fp,
             "content_type": "edition",
@@ -317,6 +340,7 @@ def run_stage2_pipeline(
             "total_events": 0,
             "edition_ok_count": 0,
             "failed_count": 0,
+            "skipped_advertorial_count": 0,
             "total_usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
             "articles": [],
         }
@@ -328,6 +352,8 @@ def run_stage2_pipeline(
     results: list[dict[str, Any]] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
     edition_ok = 0
+    failed_count = 0
+    ad_skipped_count = 0
 
     for ev in promoted:
         out = run_stage2_neutralize_event(
@@ -341,8 +367,13 @@ def run_stage2_pipeline(
         results.append(out)
         for k in total_usage:
             total_usage[k] += out["usage"].get(k, 0)
-        if out.get("status") == "ok":
+        st = out.get("status")
+        if st == "ok":
             edition_ok += 1
+        elif st == "skipped_advertorial":
+            ad_skipped_count += 1
+        else:
+            failed_count += 1
 
     return {
         "phase": "stage2_edition_articles",
@@ -350,7 +381,8 @@ def run_stage2_pipeline(
         "edition_prompt_source": edition_src,
         "total_events": len(promoted),
         "edition_ok_count": edition_ok,
-        "failed_count": len(promoted) - edition_ok,
+        "failed_count": failed_count,
+        "skipped_advertorial_count": ad_skipped_count,
         "total_usage": total_usage,
         "articles": results,
     }
