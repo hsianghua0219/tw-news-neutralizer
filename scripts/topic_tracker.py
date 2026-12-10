@@ -56,21 +56,21 @@ def _write_json(path: Path, payload: dict[str, Any]) -> str:
     return path.as_posix()
 
 
-def _load_issues_store(store_path: Path) -> list[dict[str, Any]]:
+def _load_topics_store(store_path: Path) -> list[dict[str, Any]]:
     data = _load_json_dict(store_path)
-    items = data.get("issues")
+    items = data.get("topics")
     if isinstance(items, list):
         return [x for x in items if isinstance(x, dict)]
     return []
 
 
-def _save_issues_store(store_path: Path, items: list[dict[str, Any]], updated_at: str) -> str:
+def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at: str) -> str:
     return _write_json(
         store_path,
         {
             "updated_at": updated_at,
             "count": len(items),
-            "issues": items,
+            "topics": items,
         },
     )
 
@@ -302,7 +302,7 @@ def run_topic_tracker(
     events: list[dict[str, Any]] | None = None,
     articles: list[dict[str, Any]] | None = None,
     rss_items: list[dict[str, Any]] | None = None,
-    issues_file: str = "docs/issues.json",
+    topics_file: str = "docs/topics.json",
     model: str = DEFAULT_PHENOMENON_MODEL,
     prompt_file: str = DEFAULT_PHENOMENON_PROMPT_FILE,
     run_dt: datetime | None = None,
@@ -316,8 +316,8 @@ def run_topic_tracker(
     """
     base_dt = run_dt or now_taipei()
     now_iso = base_dt.isoformat(timespec="seconds")
-    store_path = resolve_path(issues_file)
-    existing_items = _load_issues_store(store_path)
+    store_path = resolve_path(topics_file)
+    existing_items = _load_topics_store(store_path)
 
     candidates = _collect_candidate_reports(
         events=events,
@@ -331,7 +331,7 @@ def run_topic_tracker(
             "reason": "no_candidate_reports",
             "recorded": False,
             "issue_id": "",
-            "issues_file": store_path.as_posix(),
+            "topics_file": store_path.as_posix(),
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
         }
 
@@ -396,7 +396,7 @@ def run_topic_tracker(
             "error": str(exc),
             "recorded": False,
             "issue_id": "",
-            "issues_file": store_path.as_posix(),
+            "topics_file": store_path.as_posix(),
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
         }
 
@@ -407,7 +407,7 @@ def run_topic_tracker(
             "candidate_count": len(candidates),
             "recorded": False,
             "issue_id": "",
-            "issues_file": store_path.as_posix(),
+            "topics_file": store_path.as_posix(),
             "usage": usage,
         }
 
@@ -417,7 +417,7 @@ def run_topic_tracker(
         candidates=candidates,
         now_dt=base_dt,
     )
-    _save_issues_store(store_path, existing_items[:150], now_iso)
+    _save_topics_store(store_path, existing_items[:150], now_iso)
 
     return {
         "status": "ok",
@@ -427,6 +427,6 @@ def run_topic_tracker(
         "issue_id": issue_id,
         "category": (saved_item or {}).get("category", ""),
         "tag": (saved_item or {}).get("tag", ""),
-        "issues_file": store_path.as_posix(),
+        "topics_file": store_path.as_posix(),
         "usage": usage,
     }
