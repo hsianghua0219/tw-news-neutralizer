@@ -37,7 +37,7 @@ DEFAULT_FEEDS = [
     },
     {
         "source": "環境資訊中心",
-        "url": "https://e-info.org.tw/rss/all.xml",
+        "url": "https://e-info.org.tw/rss/eic.xml",
     },
     {
         "source": "Google新聞台灣焦點",
