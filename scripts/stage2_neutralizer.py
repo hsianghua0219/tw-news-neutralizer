@@ -17,6 +17,8 @@ from gemini_core import (
     trim_text,
 )
 
+MAX_SUPP_REFS = 5
+
 
 def _sanitize_tag(raw: Any) -> str:
     tag = re.sub(r"\s+", "", str(raw or "").strip())
@@ -33,9 +35,32 @@ def _select_edition_candidates(
     return promoted
 
 
-def _format_event_for_writer(ev: dict[str, Any], summary_max_chars: int = 240) -> str:
+def _build_ref_registry(ev: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
+    """建立來源 ID 對照表與有序補充來源清單（ID 固定為 main 與 supp_1..supp_N）。"""
     primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
     supps = ev.get("supplemental_refs") if isinstance(ev.get("supplemental_refs"), list) else []
+
+    registry: dict[str, dict[str, Any]] = {}
+    ordered_supps: list[tuple[str, dict[str, Any]]] = []
+
+    if primary:
+        registry["main"] = primary
+
+    for idx, ref in enumerate(supps[:MAX_SUPP_REFS], start=1):
+        if isinstance(ref, dict):
+            ref_id = f"supp_{idx}"
+            registry[ref_id] = ref
+            ordered_supps.append((ref_id, ref))
+
+    return registry, ordered_supps
+
+
+def _format_event_for_writer(
+    ev: dict[str, Any],
+    ordered_supps: list[tuple[str, dict[str, Any]]],
+    summary_max_chars: int = 240,
+) -> str:
+    primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
 
     lines = [
         f"指紋：{ev.get('fp') or ''}",
@@ -43,20 +68,29 @@ def _format_event_for_writer(ev: dict[str, Any], summary_max_chars: int = 240) -
         f"上游標籤：{_sanitize_tag(ev.get('tag'))}",
         f"初擬標題：{ev.get('title') or primary.get('title') or ''}",
         f"初擬摘要：{ev.get('digest') or ''}",
-        f"主來源：{primary.get('source') or '未知'}｜{primary.get('title') or ''}｜{primary.get('url') or ''}",
     ]
-    p_sum = trim_text(str(primary.get("summary") or ""), summary_max_chars)
-    if p_sum:
-        lines.append(f"主來源摘要：{p_sum}")
 
-    for idx, ref in enumerate(supps[:5], start=1):
-        if not isinstance(ref, dict):
-            continue
+    if primary:
+        lines.append(
+            f"[ID: main] 主來源：{primary.get('source') or '未知'}｜{primary.get('title') or ''}｜{primary.get('url') or ''}"
+        )
+        p_sum = trim_text(str(primary.get("summary") or ""), summary_max_chars)
+        if p_sum:
+            lines.append(f"[ID: main] 主來源摘要：{p_sum}")
+    else:
+        lines.append("主來源：無")
+
+    for ref_id, ref in ordered_supps:
         r_sum = trim_text(str(ref.get("summary") or ""), 140)
         lines.append(
-            f"補充來源 {idx}：{ref.get('source') or '未知'}｜{ref.get('title') or ''}｜{ref.get('url') or ''}"
+            f"[ID: {ref_id}] 補充來源：{ref.get('source') or '未知'}｜{ref.get('title') or ''}｜{ref.get('url') or ''}"
             + (f"｜{r_sum}" if r_sum else "")
         )
+
+    lines.append(
+        "請在 JSON 中回傳 used_ref_ids（字串陣列，僅填入實際融入報導且有效之來源 ID，例如 [\"main\", \"supp_1\"]；"
+        "若某補充來源無關、錯誤或未採用，請勿放入 used_ref_ids，也勿在閱讀提醒中提及剔除或錯誤引用）。"
+    )
     return "\n".join(lines)
 
 
@@ -78,10 +112,37 @@ def _normalize_perspectives(raw_persp: Any) -> dict[str, Any]:
     }
 
 
+def _filter_sources_by_ids(
+    parsed: dict[str, Any],
+    registry: dict[str, dict[str, Any]],
+    ordered_supps: list[tuple[str, dict[str, Any]]],
+    fallback_primary: dict[str, Any],
+    fallback_supps: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[dict[str, Any]], list[str]]:
+    """
+    依據模型回傳的 used_ref_ids 反查來源對照表，過濾掉未採用或錯誤來源。
+    若模型未回傳 used_ref_ids 欄位，則維持原始來源清單以確保向下相容。
+    """
+    if "used_ref_ids" not in parsed or not isinstance(parsed.get("used_ref_ids"), list):
+        return fallback_primary, fallback_supps, []
+
+    valid_ids: list[str] = []
+    seen_ids: set[str] = set()
+    for raw_id in parsed["used_ref_ids"]:
+        ref_id = str(raw_id or "").strip()
+        if ref_id in registry and ref_id not in seen_ids:
+            seen_ids.add(ref_id)
+            valid_ids.append(ref_id)
+
+    filtered_primary = registry["main"] if "main" in seen_ids else fallback_primary
+    filtered_supps = [ref for ref_id, ref in ordered_supps if ref_id in seen_ids]
+    return filtered_primary, filtered_supps, valid_ids
+
+
 def _parse_writer_article(
     raw_text: str,
     fallback_ev: dict[str, Any],
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], list[Any]]:
     text = (raw_text or "").strip()
     if text.startswith("```"):
         text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```")).strip()
@@ -115,7 +176,9 @@ def _parse_writer_article(
     inherited_category = str(fallback_ev.get("category") or "社會").strip() or "社會"
     inherited_tag = _sanitize_tag(fallback_ev.get("tag"))
 
-    return {
+    raw_used_ids = parsed.get("used_ref_ids") if isinstance(parsed.get("used_ref_ids"), list) else []
+
+    article_obj = {
         "title": title,
         "category": inherited_category,
         "tag": inherited_tag,
@@ -125,6 +188,7 @@ def _parse_writer_article(
         "notice": str(parsed.get("notice") or "").strip(),
         "needs_followup": bool(parsed.get("needs_followup", False)),
     }
+    return article_obj, raw_used_ids
 
 
 def run_stage2_pipeline(
@@ -166,7 +230,14 @@ def run_stage2_pipeline(
         fp = str(ev.get("fp") or "").strip()
         inherited_category = str(ev.get("category") or "社會").strip() or "社會"
         inherited_tag = _sanitize_tag(ev.get("tag"))
-        user_prompt = "請依據以下事件資料撰寫平衡正刊 JSON（分類與標籤已由上游決定，無需另行分類）：\n\n" + _format_event_for_writer(ev)
+        fallback_primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+        fallback_supps = ev.get("supplemental_refs") if isinstance(ev.get("supplemental_refs"), list) else []
+
+        registry, ordered_supps = _build_ref_registry(ev)
+        user_prompt = (
+            "請依據以下事件資料撰寫平衡正刊 JSON（分類與標籤已由上游決定，無需另行分類）：\n\n"
+            + _format_event_for_writer(ev, ordered_supps)
+        )
 
         try:
             response = call_with_503_retry(client, writer_model, user_prompt, config, max_retries)
@@ -175,7 +246,24 @@ def run_stage2_pipeline(
             for k in total_usage:
                 total_usage[k] += int(usage.get(k) or 0)
 
-            article_obj = _parse_writer_article(raw_text, ev)
+            cleaned_json_text = raw_text
+            if cleaned_json_text.startswith("```"):
+                cleaned_json_text = "\n".join(
+                    line for line in cleaned_json_text.splitlines() if not line.strip().startswith("```")
+                ).strip()
+            parsed_obj = json.loads(cleaned_json_text)
+            if not isinstance(parsed_obj, dict):
+                raise ValueError("正刊模型回傳非 JSON 物件")
+
+            article_obj, _ = _parse_writer_article(cleaned_json_text, ev)
+            out_primary, out_supps, used_ids = _filter_sources_by_ids(
+                parsed=parsed_obj,
+                registry=registry,
+                ordered_supps=ordered_supps,
+                fallback_primary=fallback_primary,
+                fallback_supps=fallback_supps,
+            )
+
             articles_out.append({
                 "fp": fp,
                 "status": "ok",
@@ -184,8 +272,9 @@ def run_stage2_pipeline(
                 "tag": inherited_tag,
                 "title": article_obj["title"],
                 "published_at": article_obj["published_at"],
-                "primary": ev.get("primary") or {},
-                "supplemental_refs": ev.get("supplemental_refs") or [],
+                "primary": out_primary,
+                "supplemental_refs": out_supps,
+                "used_ref_ids": used_ids,
                 "article": article_obj,
                 "usage": usage,
             })
@@ -201,8 +290,9 @@ def run_stage2_pipeline(
                 "tag": inherited_tag,
                 "title": str(ev.get("title") or "").strip(),
                 "published_at": "",
-                "primary": ev.get("primary") or {},
-                "supplemental_refs": ev.get("supplemental_refs") or [],
+                "primary": fallback_primary,
+                "supplemental_refs": fallback_supps,
+                "used_ref_ids": [],
                 "article": None,
                 "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
             })
