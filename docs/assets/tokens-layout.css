@@ -3,8 +3,7 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --heading-font: var(--font-serif);
   --body-font: var(--font-sans);
-  --body-size: 16.5px;
-  --edition-body-size: 16.5px;
+  --base-size: 16.5px;
 
   --bg: #f6f3ec;
   --surface: #fbf9f4;
@@ -53,11 +52,10 @@ html[data-font="classic"] { --heading-font: var(--font-serif); --body-font: var(
 html[data-font="sans"]    { --heading-font: var(--font-sans);  --body-font: var(--font-sans); }
 html[data-font="serif"]   { --heading-font: var(--font-serif); --body-font: var(--font-serif); }
 
-/* 僅控制「正刊內文」字級，不影響全站或正刊預覽 */
-html[data-text-size="small"]    { --edition-body-size: 15px; }
-html[data-text-size="standard"] { --edition-body-size: 16.5px; }
-html[data-text-size="large"]    { --edition-body-size: 18.5px; }
-html[data-text-size="xlarge"]   { --edition-body-size: 20.5px; }
+html[data-text-size="small"]    { --base-size: 15px; }
+html[data-text-size="standard"] { --base-size: 16.5px; }
+html[data-text-size="large"]    { --base-size: 18.5px; }
+html[data-text-size="xlarge"]   { --base-size: 20.5px; }
 
 * { box-sizing: border-box; }
 
@@ -66,7 +64,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body-font);
-  font-size: var(--body-size);
+  font-size: var(--base-size);
   line-height: 1.74;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
