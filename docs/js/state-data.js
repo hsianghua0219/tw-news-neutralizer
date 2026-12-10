@@ -26,6 +26,7 @@
     國際: "國際動態",
   };
   const PREF_STORAGE_KEY = "toner_reader_prefs_v2";
+  const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000;
 
   function replaceTaiwanWithTai(text) {
     return String(text ?? "").replace(/台灣/g, "臺灣");
@@ -185,6 +186,23 @@
     });
     const parts = Object.fromEntries(fmt.formatToParts(new Date()).map((p) => [p.type, p.value]));
     return `${parts.year}/${parts.month}/${parts.day}`;
+  }
+
+  function getResetAnchorInfo(nowMs = Date.now(), resetHourRaw = 0) {
+    const resetHour = Math.min(23, Math.max(0, Number(resetHourRaw) || 0));
+    const resetMs = resetHour * 60 * 60 * 1000;
+    const shifted = new Date(nowMs + TAIPEI_OFFSET_MS - resetMs);
+
+    const yy = String(shifted.getUTCFullYear()).slice(-2);
+    const mm = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+    const dd = String(shifted.getUTCDate()).padStart(2, "0");
+    const hh = String(resetHour).padStart(2, "0");
+
+    return {
+      cycleYYMMDD: `${yy}/${mm}/${dd}`,
+      cycleYM: `${yy}/${mm}`,
+      resetLabel: `${hh}:00 重置`,
+    };
   }
 
   async function fetchJsonOrNull(url) {
@@ -400,6 +418,7 @@
     formatTime,
     formatFullEditionDate,
     getTaipeiTodayYYMMDD,
+    getResetAnchorInfo,
     fetchJsonOrNull,
     normalizeSources,
     getPrimaryDigestLink,
