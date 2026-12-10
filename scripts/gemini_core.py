@@ -21,6 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_SCOUT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_WRITER_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_PHENOMENON_MODEL = DEFAULT_SCOUT_MODEL
 
 DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
 DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
