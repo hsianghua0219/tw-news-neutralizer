@@ -27,6 +27,11 @@ def sanitize_slot_name(slot: str | None) -> str:
     return cleaned or now_taipei().strftime("run_%H%M")
 
 
+def _sanitize_tag(raw: Any) -> str:
+    tag = re.sub(r"\s+", "", str(raw or "").strip())
+    return tag[:4] if len(tag) > 4 else tag
+
+
 def _write_json_file(target: Path, payload: dict[str, Any]) -> str:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
@@ -124,6 +129,7 @@ def _build_digest_canonical(
         "generated_at": base_dt.isoformat(timespec="seconds"),
         "title": title,
         "category": str(ev.get("category") or "社會").strip(),
+        "tag": _sanitize_tag(ev.get("tag")),
         "published_at": published_at,
         "background": digest_text,
         "perspectives": {
@@ -157,13 +163,17 @@ def _build_edition_canonical(
     ).strip()
     valid_sources = extract_valid_sources(item, art)
 
+    resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
+    resolved_tag = _sanitize_tag(item.get("tag") or art.get("tag"))
+
     return {
         "fp": fp,
         "content_type": "edition",
         "slot": run_label,
         "generated_at": base_dt.isoformat(timespec="seconds"),
         "title": title,
-        "category": str(art.get("category") or "社會").strip(),
+        "category": resolved_category,
+        "tag": resolved_tag,
         "published_at": published_at,
         "background": str(art.get("background") or "").strip(),
         "perspectives": {
@@ -186,6 +196,7 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "content_type": canonical["content_type"],
         "title": canonical["title"],
         "category": canonical["category"],
+        "tag": canonical.get("tag", ""),
         "published_at": canonical["published_at"],
         "background": canonical["background"],
         "perspectives": canonical["perspectives"],
