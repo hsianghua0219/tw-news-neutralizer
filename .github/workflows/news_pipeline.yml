@@ -100,7 +100,7 @@ jobs:
               python scripts/run_pipeline.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
               ;;
             neutralize)
-              python scripts/run_pipeline.py --neutralize --slot "$RUN_LABEL" --max-editions "$MAX_EDITIONS"
+              python scripts/run_pipeline.py --neutralize --slot "$RUN_LABEL" --max_editions "$MAX_EDITIONS"
               ;;
             dry-run)
               python scripts/run_pipeline.py --dry-run --slot "$RUN_LABEL" --hours "$HOURS"
@@ -116,7 +116,7 @@ jobs:
             output/
             docs/articles/
             docs/editions/
-            docs/phenomena.json
+            docs/issues.json
             docs/system_status.json
           if-no-files-found: ignore
 
@@ -127,7 +127,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add docs/articles/ docs/editions/ docs/phenomena.json docs/system_status.json 2>/dev/null || true
+          git add docs/articles/ docs/editions/ docs/issues.json docs/system_status.json 2>/dev/null || true
           git add -f output/ 2>/dev/null || true
 
           if git diff --cached --quiet; then
@@ -136,6 +136,6 @@ jobs:
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(pipeline): update digest, edition & phenomena (${STAMP})"
+          git commit -m "chore(pipeline): update digest, edition & topics (${STAMP})"
           git pull --rebase --autostash origin HEAD
           git push
