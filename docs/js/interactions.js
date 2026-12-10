@@ -125,7 +125,7 @@
       });
     }
 
-    // 全頁觸控左右滑移切換分頁（即時 / 正刊 / 議題 / 時間軸）
+    // 全頁觸控左右滑移切換分頁（即時 / 正刊 / 議題 / 時間軸 / 關於）
     let touchStartX = 0;
     let touchStartY = 0;
     let swipeLocked = false;
