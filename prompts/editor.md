@@ -8,7 +8,6 @@
 
 僅輸出 raw JSON（no markdown fence）：
 {
-  "category": "政治|民生|社會|國際|科技",
   "title": "20-35字中性標題 no ?/!",
   "background": "完整整合多源事實、制度脈絡與影響的正刊內文（分段以 \\n\\n 分隔）",
   "perspectives": {
