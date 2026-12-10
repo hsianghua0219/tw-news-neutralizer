@@ -1,11 +1,73 @@
 {
   "date": "26/12/11",
-  "slot": "run_0435",
-  "generated_at": "2026-12-11T04:35:39+08:00",
-  "count": 35,
-  "digest_count": 27,
+  "slot": "run_0638",
+  "generated_at": "2026-12-11T06:38:21+08:00",
+  "count": 37,
+  "digest_count": 29,
   "edition_count": 8,
   "articles": [
+    {
+      "fp": "1211_美國總統川普_紐約命案與未成年犯罪修法",
+      "content_type": "digest",
+      "title": "中國廚師紐約地鐵遇害 川普下令推動未成年以成人起訴",
+      "category": "社會",
+      "tag": "美國治安",
+      "published_at": "2026-12-11T04:50:13+08:00",
+      "background": "針對中國移民廚師在紐約地鐵遇害身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年人以成人身分起訴，打擊暴力犯罪。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點摘要",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "中國廚師紐約遇害 川普下令尋求未成年暴行以成人身分起訴",
+          "url": "https://www.cna.com.tw/news/aopl/202612110012.aspx",
+          "published_at": "2026-12-11T04:50:13+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_美國總統川普_紐約命案與未成年犯罪修法.json"
+    },
+    {
+      "fp": "1211_以色列前參謀總長艾森科特_新任總理信任投票",
+      "content_type": "digest",
+      "title": "以色列前參謀總長艾森科特勝出 宣誓就任總理",
+      "category": "國際",
+      "tag": "以色列政",
+      "published_at": "2026-12-11T05:24:17+08:00",
+      "background": "以色列前參謀總長艾森科特在國會信任投票中勝出，正式取代尼坦雅胡出任總理，終結其長期掌權局面。新政府基礎脆弱，國內外面臨諸多艱鉅挑戰。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點摘要",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "終結尼坦雅胡時代 前參謀總長艾森科特任以色列總理",
+          "url": "https://www.cna.com.tw/news/aopl/202612110014.aspx",
+          "published_at": "2026-12-11T05:24:17+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_以色列前參謀總長艾森科特_新任總理信任投票.json"
+    },
     {
       "fp": "1210_花蓮縣長選舉驗票_爭議票勝負差距",
       "content_type": "edition",

@@ -1,0 +1,100 @@
+{
+  "date": "26/12/11",
+  "slot": "run_0638",
+  "mode": "full",
+  "recorded_at": "2026-12-11T06:38:21+08:00",
+  "collection_log": {
+    "raw_count": 2,
+    "already_published_skipped": 0,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 2,
+    "source_stats": [
+      {
+        "source": "中央通訊社",
+        "kept": 2,
+        "scanned": 140,
+        "errors": 0
+      },
+      {
+        "source": "公視新聞網",
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "kept": 0,
+        "scanned": 0,
+        "errors": 1
+      },
+      {
+        "source": "上下游 News&Market",
+        "kept": 0,
+        "scanned": 0,
+        "errors": 1
+      },
+      {
+        "source": "環境資訊中心",
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "kept": 0,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 2,
+    "edition_candidate_count": 0,
+    "usage": {
+      "prompt_tokens": 1293,
+      "candidates_tokens": 350,
+      "total_tokens": 1643
+    }
+  },
+  "stage2_log": {
+    "total_events": 0,
+    "edition_ok_count": 0,
+    "failed_count": 0,
+    "edition_file": "./editions/26/12/11/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    },
+    "articles": []
+  },
+  "phenomenon_log": {
+    "status": "error",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 1643,
+    "stage2_tokens": 0,
+    "phenomenon_tokens": 0,
+    "total_tokens": 1643
+  },
+  "errors": [
+    {
+      "stage": "fetch_rss",
+      "error": "中央廣播電臺 Rti (https://www.rti.org.tw/rss): 403 Client Error: Forbidden for url: https://www.rti.org.tw/rss"
+    },
+    {
+      "stage": "fetch_rss",
+      "error": "上下游 News&Market (https://www.newsmarket.com.tw/feed/): 403 Client Error: Forbidden for url: https://www.newsmarket.com.tw/feed/"
+    }
+  ]
+}
