@@ -12,12 +12,15 @@ TZ_TAIPEI = timezone(timedelta(hours=8))
 
 DEFAULT_FEEDS = [
     {
-        "source": "中央社總覽(國際/生活/社會/政治)",
+        "source": "中央通訊社",
         "urls": [
+            "https://feeds.feedburner.com/rsscna/politics",
             "https://feeds.feedburner.com/rsscna/intworld",
+            "https://feeds.feedburner.com/rsscna/mainland",
             "https://feeds.feedburner.com/rsscna/lifehealth",
             "https://feeds.feedburner.com/rsscna/social",
-            "https://feeds.feedburner.com/rsscna/politics",
+            "https://feeds.feedburner.com/rsscna/local",
+            "https://feeds.feedburner.com/rsscna/culture",
         ],
     },
     {
