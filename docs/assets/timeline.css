@@ -1,4 +1,3 @@
-/* 由下而上大事記時間軸版面 */
 .chronicle-axis {
   position: relative;
   display: flex;
@@ -31,23 +30,18 @@
   color: var(--ink-secondary);
 }
 
-.chronicle-cap--top {
-  margin-bottom: 12px;
-}
-
-.chronicle-cap--bottom {
-  margin-top: 12px;
-}
+.chronicle-cap--top { margin-bottom: 12px; }
+.chronicle-cap--bottom { margin-top: 12px; }
 
 .chronicle-stamp {
   position: relative;
   display: flex;
   align-items: baseline;
-  gap: 8px;
   margin: 12px 0 5px;
   padding: 3px 8px;
   border-bottom: 1px solid var(--border);
-  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
 }
 
 .chronicle-stamp::before {
@@ -62,25 +56,10 @@
   background: var(--ink-secondary);
 }
 
-.chronicle-stamp--year {
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
-  font-weight: 900;
-}
-
-.chronicle-stamp--month {
-  font-family: var(--font-serif);
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
+.chronicle-stamp--year { font-size: 1.02rem; font-weight: 900; }
+.chronicle-stamp--month { font-size: 0.92rem; }
 .chronicle-stamp--week,
-.chronicle-stamp--day {
-  font-family: var(--font-serif);
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--ink-secondary);
-}
+.chronicle-stamp--day { font-size: 0.84rem; color: var(--ink-secondary); }
 
 .chronicle-item {
   position: relative;
@@ -102,9 +81,7 @@
   background: var(--border-strong);
 }
 
-.chronicle-item:hover {
-  background: var(--surface-subtle);
-}
+.chronicle-item:hover { background: var(--surface-subtle); }
 
 .chronicle-item--prominent::before {
   width: 7px;
@@ -113,21 +90,12 @@
   background: var(--ink);
 }
 
-.chronicle-item--minor {
-  opacity: 0.82;
-}
-
-.chronicle-time {
+.chronicle-time,
+.chronicle-cat {
   flex-shrink: 0;
   font-size: 0.73rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-
-.chronicle-cat {
-  flex-shrink: 0;
-  font-size: 0.72rem;
-  color: var(--muted);
 }
 
 .chronicle-link {
@@ -139,36 +107,8 @@
   color: var(--ink);
   cursor: pointer;
   line-height: 1.42;
-  text-decoration: none;
 }
 
-.chronicle-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.chronicle-item--tier-lg .chronicle-link {
-  font-size: 1.06rem;
-  font-weight: 700;
-}
-
-.chronicle-item--tier-md .chronicle-link {
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.chronicle-item--tier-sm .chronicle-link {
-  font-size: 0.81rem;
-  font-weight: 400;
-  color: var(--ink-secondary);
-}
-
-.timeline-phenomenon-note {
-  margin: 2px 0 6px 66px;
-  padding: 6px 10px;
-  border-left: 2px solid var(--border-strong);
-  background: var(--surface);
-  font-size: 0.83rem;
-  color: var(--ink-secondary);
-  border-radius: 0 3px 3px 0;
-}
+.chronicle-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.chronicle-item--tier-lg .chronicle-link { font-size: 1.06rem; font-weight: 700; }
+.chronicle-item--tier-md .chronicle-link { font-size: 0.92rem; font-weight: 600; }
