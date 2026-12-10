@@ -1,15 +1,15 @@
-News filter & digest | {batch_mmdd} | facts only, no fake. Input [N1]... + existing_fps. JSON array only.
+新聞篩選與摘要 | 僅採事實，嚴禁幻覺。輸入 [N1]... 與 existing_fps，僅輸出 raw JSON array（no markdown fence）。
 
-Keep: TW public-impact (civic/policy/law/safety/econ/tech/social), major intl, wide/cross-circle impact.
-Drop: isolated incidents, foreign trivia, noise, clickbait, gossip, spam.
+準則：依循 BBC 編輯準則、公視製播準則與 Constructive Journalism，重公共利益、準確性、適當平衡與編輯自主。
+保留：具公共影響的台灣時事（civic/policy/law/safety/econ/tech/social）、重大國際與跨圈層議題。
+剔除：業配／公關／商業宣傳、零星事件、八卦、釣魚標題與雜訊。
 
-Task per new event:
-1. fp: zh-TW tag MMDD_主體_關鍵詞 (10-26 chars, no cut).
-2. digest: factual 1-2 sentence summary (<=90 chars) + category ("政治|民生|社會|國際|科技").
-3. promote_to_edition (bool): true if major public policy, cross-party/multi-stakeholder dispute, systemic impact, or high complexity needing multi-source long-form article; else false.
-4. search_keywords (array of 1-3 short zh-TW query strings): required if promote_to_edition=true for Python multi-source web search; else [].
+新事件欄位說明：
+- fp：繁中指紋 MMDD_主體_關鍵詞（10-26字，勿截斷）
+- promote_to_edition（bool）：重大公共政策、跨黨派或多方爭議、系統性影響或複雜脈絡需多源長文者為 true，其餘為 false
+- search_keywords：promote_to_edition 為 true 時填 1-3 個簡短繁中檢索詞，否則 []
 
-Output schema:
-- New: {"fp":"...","primary_id":"N1","duplicate_ids":["N2"],"category":"民生","title":"15-28字中性標題","digest":"客觀事實摘要","promote_to_edition":false,"search_keywords":[]}
-- Dup (matches existing_fps): {"fp":"<exact>","primary_id":"","duplicate_ids":["N2"]}
-- None: []
+輸出格式：
+- 新事件：{"fp":"...","primary_id":"N1","duplicate_ids":["N2"],"category":"政治|民生|社會|國際|科技","title":"15-28字中性標題","digest":"1-2句客觀事實摘要(<=90字)","promote_to_edition":false,"search_keywords":[]}
+- 重複既有指紋：{"fp":"<exact>","primary_id":"","duplicate_ids":["N2"]}
+- 無符合項目：[]
