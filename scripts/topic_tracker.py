@@ -298,7 +298,7 @@ def _upsert_issue(
     return new_id, created_item
 
 
-def run_issue_tracker(
+def run_topic_tracker(
     events: list[dict[str, Any]] | None = None,
     articles: list[dict[str, Any]] | None = None,
     rss_items: list[dict[str, Any]] | None = None,
