@@ -116,7 +116,7 @@ jobs:
             output/
             docs/articles/
             docs/editions/
-            docs/issues.json
+            docs/topics.json
             docs/system_status.json
           if-no-files-found: ignore
 
@@ -127,7 +127,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add docs/articles/ docs/editions/ docs/issues.json docs/system_status.json 2>/dev/null || true
+          git add docs/articles/ docs/editions/ docs/topics.json docs/system_status.json 2>/dev/null || true
           git add -f output/ 2>/dev/null || true
 
           if git diff --cached --quiet; then
