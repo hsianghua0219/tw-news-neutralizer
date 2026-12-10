@@ -1,0 +1,43 @@
+{
+  "fp": "1210_新加坡樟宜機場_護照資料外洩",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "新加坡樟宜機場雲端遭駭 約170萬旅客護照資料外洩",
+  "category": "社會",
+  "tag": "資安外洩",
+  "published_at": "2026-12-10T23:06:31+08:00",
+  "background": "新加坡樟宜機場集團表示，支援系統的雲端運算環境遭未經授權存取，約170萬名旅客護照資料遭竊，民航局強調關鍵系統及航班未受影響。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "新加坡樟宜機場遭駭 170萬旅客護照資料外洩",
+      "url": "https://www.cna.com.tw/news/aopl/202612100362.aspx",
+      "published_at": "2026-12-10T23:06:31+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_新加坡樟宜機場_護照資料外洩.json",
+  "primary_source": {
+    "batch_code": "N15",
+    "id": "https://www.cna.com.tw/news/aopl/202612100362.aspx",
+    "source": "中央通訊社",
+    "title": "新加坡樟宜機場遭駭 170萬旅客護照資料外洩",
+    "url": "https://www.cna.com.tw/news/aopl/202612100362.aspx",
+    "published_at": "2026-12-10T23:06:31+08:00",
+    "summary": "（中央社記者吳昇鴻新加坡10日專電）新加坡樟宜機場集團今天表示，一個雲端平台承載支援系統的運算環境遭未經授權存取，約170萬名旅客的護照資料遭竊。新加坡民航局強調，機場關鍵系統及航班未受影響，已指示航空業提高警惕，加強系統監控與防護。"
+  },
+  "supplemental_refs": []
+}

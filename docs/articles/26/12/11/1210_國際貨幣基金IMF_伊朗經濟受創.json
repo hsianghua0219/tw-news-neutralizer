@@ -1,0 +1,43 @@
+{
+  "fp": "1210_國際貨幣基金IMF_伊朗經濟受創",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "IMF：美以戰爭重創伊朗經濟 海運石油出口歸零",
+  "category": "社會",
+  "tag": "伊朗經濟",
+  "published_at": "2026-12-11T03:39:05+08:00",
+  "background": "國際貨幣基金表示，美國與以色列對伊朗發動的戰爭已對其經濟造成沉重打擊，在美軍封鎖下，伊朗目前已無石油經海運出口。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "IMF：伊朗經濟受戰爭重創 海運石油出口歸零",
+      "url": "https://www.cna.com.tw/news/aopl/202612110009.aspx",
+      "published_at": "2026-12-11T03:39:05+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1210_國際貨幣基金IMF_伊朗經濟受創.json",
+  "primary_source": {
+    "batch_code": "N11",
+    "id": "https://www.cna.com.tw/news/aopl/202612110009.aspx",
+    "source": "中央通訊社",
+    "title": "IMF：伊朗經濟受戰爭重創 海運石油出口歸零",
+    "url": "https://www.cna.com.tw/news/aopl/202612110009.aspx",
+    "published_at": "2026-12-11T03:39:05+08:00",
+    "summary": "（中央社華盛頓10日綜合外電報導）國際貨幣基金（IMF）今天表示，美國與以色列對伊朗發動的戰爭，已對伊朗經濟造成「沉重打擊」。在美國海軍封鎖下，伊朗目前已無石油經海運出口。"
+  },
+  "supplemental_refs": []
+}

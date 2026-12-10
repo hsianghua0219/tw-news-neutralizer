@@ -1,0 +1,43 @@
+{
+  "fp": "1210_珠海航展_中國人形機器兵",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "中國人形機器兵亮相珠海航展 專家估實戰需5至10年",
+  "category": "社會",
+  "tag": "無人裝備",
+  "published_at": "2026-12-10T18:08:24+08:00",
+  "background": "中國珠海航展首次展出可遠端操控的人形機器兵，分析認為雖然具規模化生產優勢，但投入實戰支援仍需5至10年。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "中國人形機器兵亮相珠海航展 專家估實戰部署仍需5至10年",
+      "url": "https://www.cna.com.tw/news/acn/202612100279.aspx",
+      "published_at": "2026-12-10T18:08:24+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_珠海航展_中國人形機器兵.json",
+  "primary_source": {
+    "batch_code": "N14",
+    "id": "https://www.cna.com.tw/news/acn/202612100279.aspx",
+    "source": "中央通訊社",
+    "title": "中國人形機器兵亮相珠海航展 專家估實戰部署仍需5至10年",
+    "url": "https://www.cna.com.tw/news/acn/202612100279.aspx",
+    "published_at": "2026-12-10T18:08:24+08:00",
+    "summary": "（中央社台北10日電）本屆中國珠海航展首次展出人形機器兵，可透過遠端操控同步執行動作，但展示時仍出現前進方向偏移等狀況。分析認為，人形機器人至少還需5至10年才能投入實戰支援，但中國具備機器人規模化生產優勢，整體無人裝備建構的協同作戰體系值得關注。"
+  },
+  "supplemental_refs": []
+}

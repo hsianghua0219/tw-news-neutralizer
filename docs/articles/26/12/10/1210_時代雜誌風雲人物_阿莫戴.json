@@ -1,0 +1,43 @@
+{
+  "fp": "1210_時代雜誌風雲人物_阿莫戴",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "AI公司執行長阿莫戴獲選時代雜誌2026風雲人物",
+  "category": "社會",
+  "tag": "時代風雲",
+  "published_at": "2026-12-10T23:57:41+08:00",
+  "background": "美國時代雜誌公布2026年年度風雲人物為AI公司Anthropic執行長阿莫戴，形容其開創新型態智慧，決策將形塑未來AI使用方式與安全防護。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "阿莫戴獲選2026風雲人物 時代雜誌：開創新型態智慧",
+      "url": "https://www.cna.com.tw/news/aopl/202612100366.aspx",
+      "published_at": "2026-12-10T23:57:41+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_時代雜誌風雲人物_阿莫戴.json",
+  "primary_source": {
+    "batch_code": "N13",
+    "id": "https://www.cna.com.tw/news/aopl/202612100366.aspx",
+    "source": "中央通訊社",
+    "title": "阿莫戴獲選2026風雲人物 時代雜誌：開創新型態智慧",
+    "url": "https://www.cna.com.tw/news/aopl/202612100366.aspx",
+    "published_at": "2026-12-10T23:57:41+08:00",
+    "summary": "（中央社紐約10日綜合外電報導）美國「時代雜誌」（TIME）今天稍早公布2026年年度風雲人物為AI公司Anthropic執行長阿莫戴，並形容他開創新型態智慧，且其決策將形塑未來AI使用方式及安全防護措施。"
+  },
+  "supplemental_refs": []
+}

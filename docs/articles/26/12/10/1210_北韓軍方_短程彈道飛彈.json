@@ -1,0 +1,43 @@
+{
+  "fp": "1210_北韓軍方_短程彈道飛彈",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "南韓軍方：北韓連續兩天發射多枚短程彈道飛彈",
+  "category": "社會",
+  "tag": "朝鮮半島",
+  "published_at": "2026-12-10T18:58:14+08:00",
+  "background": "南韓軍方表示北韓連續兩天發射多枚短程彈道飛彈，而華府與首爾官員數小時前才剛重申實現北韓無核化承諾。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "南韓軍方：北韓連續兩天發射多枚短程彈道飛彈",
+      "url": "https://www.cna.com.tw/news/aopl/202612100302.aspx",
+      "published_at": "2026-12-10T18:58:14+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_北韓軍方_短程彈道飛彈.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/aopl/202612100302.aspx",
+    "source": "中央通訊社",
+    "title": "南韓軍方：北韓連續兩天發射多枚短程彈道飛彈",
+    "url": "https://www.cna.com.tw/news/aopl/202612100302.aspx",
+    "published_at": "2026-12-10T18:58:14+08:00",
+    "summary": "（中央社首爾10日綜合外電報導）南韓軍方表示，北韓今天連續第二天發射多枚短程彈道飛彈。華府與首爾官員數小時前剛發表聲明，重申雙方致力於實現北韓無核化的承諾。"
+  },
+  "supplemental_refs": []
+}

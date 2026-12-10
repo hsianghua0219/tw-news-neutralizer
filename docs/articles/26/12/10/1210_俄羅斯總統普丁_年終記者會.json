@@ -1,0 +1,43 @@
+{
+  "fp": "1210_俄羅斯總統普丁_年終記者會",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "普丁召開年終記者會 拒絕提出結束俄烏戰爭時間表",
+  "category": "社會",
+  "tag": "俄烏戰爭",
+  "published_at": "2026-12-10T20:56:36+08:00",
+  "background": "俄羅斯總統普丁在莫斯科召開年終記者會，在戰事將近5年之際，面對媒體提問，他明確拒絕提出結束俄烏戰爭的時間表。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "俄烏戰火近5年 普丁開年終記者會未提終戰時間表",
+      "url": "https://www.cna.com.tw/news/aopl/202612100340.aspx",
+      "published_at": "2026-12-10T20:56:36+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_俄羅斯總統普丁_年終記者會.json",
+  "primary_source": {
+    "batch_code": "N18",
+    "id": "https://www.cna.com.tw/news/aopl/202612100340.aspx",
+    "source": "中央通訊社",
+    "title": "俄烏戰火近5年 普丁開年終記者會未提終戰時間表",
+    "url": "https://www.cna.com.tw/news/aopl/202612100340.aspx",
+    "published_at": "2026-12-10T20:56:36+08:00",
+    "summary": "（中央社莫斯科10日綜合外電報導）俄羅斯總統普丁（Vladimir Putin）今天在首都莫斯科召開年終記者會，期間他拒絕提出結束俄烏戰爭的時間表。"
+  },
+  "supplemental_refs": []
+}

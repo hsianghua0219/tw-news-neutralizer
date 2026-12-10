@@ -1,0 +1,43 @@
+{
+  "fp": "1210_陸委會_台北上海雙城論壇",
+  "content_type": "digest",
+  "slot": "run_0435",
+  "generated_at": "2026-12-11T04:35:39+08:00",
+  "title": "雙城論壇16日舉行 陸委會：已核准100人來台",
+  "category": "社會",
+  "tag": "雙城論壇",
+  "published_at": "2026-12-10T17:15:49+08:00",
+  "background": "台北上海雙城論壇將於16日舉行，陸委會表示包含上海市副市長盧山在內共有100人獲准來台，不公開不准來台人員原因。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "雙城論壇16日舉行 陸委會：核准100人來台",
+      "url": "https://www.cna.com.tw/news/acn/202612100234.aspx",
+      "published_at": "2026-12-10T17:15:49+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_陸委會_台北上海雙城論壇.json",
+  "primary_source": {
+    "batch_code": "N18",
+    "id": "https://www.cna.com.tw/news/acn/202612100234.aspx",
+    "source": "中央通訊社",
+    "title": "雙城論壇16日舉行 陸委會：核准100人來台",
+    "url": "https://www.cna.com.tw/news/acn/202612100234.aspx",
+    "published_at": "2026-12-10T17:15:49+08:00",
+    "summary": "（中央社記者呂佳蓉台北10日電）台北-上海雙城論壇將於16日舉行。陸委會副主委兼發言人梁文傑今天表示，這次包含上海市副市長盧山在內共有100人獲准來台，但對於不准來台的人員狀況，政府不會對外特別公布原因。"
+  },
+  "supplemental_refs": []
+}
