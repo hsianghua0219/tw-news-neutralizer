@@ -31,22 +31,20 @@
     </div>
   </header>
 
-  <nav id="slot-nav" class="publication-nav" aria-label="刊物時段與版面切換">
+  <nav id="slot-nav" class="publication-nav" aria-label="版面分頁切換">
     <div class="publication-nav-inner">
-      <button class="pub-tab" type="button" data-view="live" data-slot="all" aria-current="page">即時</button>
-      <button class="pub-tab" type="button" data-view="editions" data-slot="morning" aria-current="false">早刊</button>
-      <button class="pub-tab" type="button" data-view="editions" data-slot="noon" aria-current="false">午刊</button>
-      <button class="pub-tab" type="button" data-view="editions" data-slot="evening" aria-current="false">晚刊</button>
-      <button class="pub-tab" type="button" data-view="editions" data-slot="night" aria-current="false">夜刊</button>
-      <button class="pub-tab pub-tab--timeline" type="button" data-view="timeline" data-slot="all" aria-current="false">時間軸</button>
+      <button class="pub-tab" type="button" data-view="live" aria-current="page">即時</button>
+      <button class="pub-tab" type="button" data-view="editions" aria-current="false">正刊</button>
+      <button class="pub-tab" type="button" data-view="topics" aria-current="false">議題</button>
+      <button class="pub-tab pub-tab--timeline" type="button" data-view="timeline" aria-current="false">時間軸</button>
     </div>
   </nav>
 
   <main>
-    <section class="news-section" aria-label="本報刊物閱覽">
+    <section class="news-section" aria-label="本報內容閱覽">
       <div class="section-header-row">
         <span id="edition-date" class="edition-date" aria-live="polite"></span>
-        <h2 id="edition-heading" class="edition-heading" aria-live="polite">即時新聞</h2>
+        <h2 id="edition-heading" class="edition-heading" aria-live="polite">即時</h2>
       </div>
 
       <nav class="category-bar" aria-label="門類篩選">
@@ -55,7 +53,7 @@
         <button class="cat-chip" type="button" data-cat="社會公共" title="社會公共" aria-pressed="false">社會</button>
         <button class="cat-chip" type="button" data-cat="台灣政治" title="臺灣政治" aria-pressed="false">政治</button>
         <button class="cat-chip" type="button" data-cat="科技產業" title="科技產業" aria-pressed="false">科技</button>
-        <button class="cat-chip" type="button" data-cat="國際局勢" title="國際局勢" aria-pressed="false">國際</button>
+        <button class="cat-chip" type="button" data-cat="國際動態" title="國際動態" aria-pressed="false">國際</button>
       </nav>
 
       <div class="news-controls-wrap">
@@ -107,12 +105,12 @@
         <div class="metric">
           <span>載錄篇目</span>
           <strong id="metric-articles">—</strong>
-          <span id="metric-articles-note" class="status-note">依指紋去重後歸檔</span>
+          <span id="metric-articles-note" class="status-note">摘要與正刊歸檔</span>
         </div>
         <div class="metric">
-          <span>編纂體例</span>
+          <span>體例分佈</span>
           <strong id="metric-modes">—</strong>
-          <span id="metric-modes-note" class="status-note">深編綜述 / 據聞潤色 / 直錄快訊</span>
+          <span id="metric-modes-note" class="status-note">正刊長文 / 即時摘要</span>
         </div>
         <div class="metric">
           <span>本日耗用字元量</span>
