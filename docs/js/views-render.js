@@ -20,6 +20,33 @@
     getTimelineNodes,
   } = window.TonerApp;
 
+  const RESOURCE_CREDITS = [
+    {
+      name: "GitHub Pages & Actions",
+      role: "靜態發布與自動化排程工作流",
+      url: "https://docs.github.com/pages",
+      icon: "git",
+    },
+    {
+      name: "Google Gemini API",
+      role: "新聞彙整、觀點整理與脈絡歸納",
+      url: "https://ai.google.dev/",
+      icon: "spark",
+    },
+    {
+      name: "各新聞媒體與公開 RSS／報導來源",
+      role: "即時快訊、正刊多方觀點與原文溯源",
+      url: "https://news.google.com/",
+      icon: "news",
+    },
+    {
+      name: "Noto 字型與開源 Web 規範",
+      role: "繁體中文襯線／黑體排版與無障礙互動",
+      url: "https://fonts.google.com/noto",
+      icon: "type",
+    },
+  ];
+
   let indicatorEl = null;
 
   function ensureTabIndicator() {
@@ -72,6 +99,8 @@
   }
 
   function syncNavUI() {
+    const isAbout = state.view === "about";
+
     for (const btn of els.viewButtons) {
       const v = btn.getAttribute("data-view");
       btn.setAttribute("aria-current", v === state.view ? "true" : "false");
@@ -82,6 +111,13 @@
       btn.setAttribute("aria-pressed", state.category === c ? "true" : "false");
     }
 
+    if (els.categoryBar) {
+      els.categoryBar.hidden = isAbout;
+    }
+    if (els.controlsWrap) {
+      els.controlsWrap.hidden = isAbout;
+    }
+
     if (els.readerToolsToggle) {
       els.readerToolsToggle.setAttribute("aria-expanded", state.readerToolsOpen ? "true" : "false");
     }
@@ -89,7 +125,7 @@
       els.readerToolControls.hidden = !state.readerToolsOpen;
     }
 
-    const showPoliticsControl = state.category === "ALL" && state.view !== "timeline";
+    const showPoliticsControl = state.category === "ALL" && state.view !== "timeline" && !isAbout;
     if (els.feedTools) {
       els.feedTools.hidden = !showPoliticsControl;
     }
@@ -117,26 +153,54 @@
     return Number((st?.total_usage || {}).total_tokens || 0);
   }
 
+  function computeMonthlyTokens(st, refYYMMDD) {
+    const refParts = String(refYYMMDD || getTaipeiTodayYYMMDD()).split("/");
+    const ymPrefix = refParts.length >= 2 ? `${refParts[0]}/${refParts[1]}` : "";
+
+    if (ymPrefix && st?.monthly_usage && typeof st.monthly_usage === "object") {
+      const directVal = Number(st.monthly_usage[ymPrefix] ?? st.monthly_usage[ymPrefix.replace("/", "-")] ?? NaN);
+      if (Number.isFinite(directVal) && directVal >= 0) {
+        return { tokens: directVal, ym: ymPrefix };
+      }
+    }
+
+    const recent = Array.isArray(st?.recent_editions) ? st.recent_editions : [];
+    const monthEntries = recent.filter(
+      (e) => e && typeof e === "object" && String(e.date || "").startsWith(`${ymPrefix}/`)
+    );
+    if (monthEntries.length > 0) {
+      const sum = monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0);
+      return { tokens: sum, ym: ymPrefix };
+    }
+
+    const fallbackTotal = Number((st?.total_usage || {}).total_tokens || 0);
+    return { tokens: fallbackTotal, ym: ymPrefix || "本月" };
+  }
+
   function renderDashboard() {
     const st = state.systemStatus;
     if (!st) {
       if (els.metricArticles) els.metricArticles.textContent = "—";
       if (els.metricModes) els.metricModes.textContent = "—";
       if (els.metricTokens) els.metricTokens.textContent = "—";
+      if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = "—";
       if (els.metricUpdated) els.metricUpdated.textContent = "尚無 system_status.json";
+      if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = "尚無月計量資料";
       return;
     }
 
     const latest = st.latest_edition || {};
     const todayYYMMDD = getTaipeiTodayYYMMDD();
+    const refDate = latest.date || state.editionDateYYMMDD || todayYYMMDD;
     const editionCount = Number(st.edition_count ?? latest.edition_count ?? 0);
     const digestCount = Number(st.digest_count ?? latest.digest_count ?? 0);
     const totalArticles = Number(st.latest_article_count ?? editionCount + digestCount ?? state.articles.length ?? 0);
     const dailyTokens = computeDailyTokens(st, todayYYMMDD);
+    const monthlyInfo = computeMonthlyTokens(st, refDate);
 
     if (els.metricArticles) els.metricArticles.textContent = `${totalArticles} 篇`;
     if (els.metricArticlesNote) {
-      els.metricArticlesNote.textContent = `${latest.date || state.editionDateYYMMDD} · 摘要與正刊歸檔`;
+      els.metricArticlesNote.textContent = `${refDate} · 摘要與正刊歸檔`;
     }
     if (els.metricModes) els.metricModes.textContent = `${editionCount} / ${digestCount}`;
     if (els.metricModesNote) els.metricModesNote.textContent = "正刊長文 / 即時摘要";
@@ -144,6 +208,12 @@
     if (els.metricUpdated) {
       const ts = st.updated_at || latest.generated_at;
       els.metricUpdated.textContent = ts ? `本日累積 · 更新於 ${formatTime(ts)}` : "本日累積";
+    }
+    if (els.metricMonthlyTokens) {
+      els.metricMonthlyTokens.textContent = Number(monthlyInfo.tokens || 0).toLocaleString();
+    }
+    if (els.metricMonthlyNote) {
+      els.metricMonthlyNote.textContent = `${monthlyInfo.ym} 累積用量`;
     }
   }
 
@@ -217,6 +287,70 @@
           <span class="sources-heading">可追溯來源</span>
           ${sourcesHtml}
         </div>
+      </div>
+    `;
+  }
+
+  function renderResourceIcon(type) {
+    if (type === "git") {
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M12 8.5v7"/></svg>`;
+    }
+    if (type === "spark") {
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>`;
+    }
+    if (type === "type") {
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13M8 19h8"/></svg>`;
+    }
+    return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>`;
+  }
+
+  function renderAboutPage() {
+    if (!els.storyList) return;
+
+    const creditCardsHtml = RESOURCE_CREDITS.map(
+      (c) => `
+      <a class="credit-link-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="credit-link-main">
+          <span class="credit-icon">${renderResourceIcon(c.icon)}</span>
+          <span class="credit-text">
+            <span class="credit-name">${escapeHtml(c.name)}</span>
+            <span class="credit-role">${escapeHtml(c.role)}</span>
+          </span>
+        </span>
+        <span class="credit-arrow" aria-hidden="true">↗</span>
+      </a>`
+    ).join("");
+
+    els.storyList.innerHTML = `
+      <div class="about-stack">
+        <section class="about-panel">
+          <h3 class="about-panel-title">本站理念</h3>
+          <p>以低干擾的報刊閱讀節奏整理公共資訊，區分即時快訊摘要與正刊深度脈絡，降低情緒渲染與單一視角盲點，讓日常閱讀能回到事實本身與多方說法對照。</p>
+        </section>
+
+        <section class="about-panel">
+          <h3 class="about-panel-title">技術概要</h3>
+          <ul class="about-list">
+            <li>採自動化排程與靜態 JSON 歸檔架構，前端以原生 HTML、拆分 CSS 與模組化 JavaScript 渲染，無需重型框架即可快速載入。</li>
+            <li>整合即時快訊、正刊長文、長期結構性議題與由下而上大事記時間軸，並支援低彩度紙本／深色夜讀主題與字體字級調整。</li>
+          </ul>
+        </section>
+
+        <section class="about-panel">
+          <h3 class="about-panel-title">溯源與足跡保存</h3>
+          <ul class="about-list">
+            <li>正刊報導保留可追溯來源清單與發布時間紀錄，摘要卡片則直接對應原始媒體連結，方便讀者回查原始報導。</li>
+            <li>透過分期歸檔與時間軸節點保存事件演變足跡，讓重要政策、產業動態與公共議題能跨日、跨月回看。</li>
+          </ul>
+        </section>
+
+        <section class="about-panel">
+          <h3 class="about-panel-title">資源感謝</h3>
+          <p>感謝所有公開新聞媒體、原始報導作者與開源基礎設施提供的資訊與技術支持，使本刊得以持續彙整與保存公共紀錄。</p>
+          <div class="credits-grid">
+            ${creditCardsHtml}
+          </div>
+        </section>
       </div>
     `;
   }
@@ -439,6 +573,11 @@
       els.editionDate.textContent = state.editionDateYYMMDD
         ? formatFullEditionDate(state.editionDateYYMMDD)
         : formatFullEditionDate(getTaipeiTodayYYMMDD());
+    }
+
+    if (state.view === "about") {
+      renderAboutPage();
+      return;
     }
 
     if (state.view === "timeline") {
