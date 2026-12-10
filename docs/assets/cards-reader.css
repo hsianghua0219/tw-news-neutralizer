@@ -64,6 +64,7 @@
   border-color: var(--cat-econ-bd);
 }
 
+.category-badge[data-category="臺灣政治"],
 .category-badge[data-category="台灣政治"],
 .category-badge[data-category="政治局勢"] {
   background: var(--cat-pol-bg);
