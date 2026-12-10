@@ -31,6 +31,14 @@
   }
 
   function bindEvents() {
+    const closeToolsBtn = document.querySelector(".reader-tools-close");
+    if (closeToolsBtn) {
+      closeToolsBtn.addEventListener("click", () => {
+        const detailsEl = closeToolsBtn.closest("details.news-controls-wrap");
+        if (detailsEl) detailsEl.open = false;
+      });
+    }
+    
     for (const btn of els.viewButtons) {
       btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
     }
