@@ -21,17 +21,8 @@
   }
 
   function bindEvents() {
-    if (els.readerToolsToggle) {
-      els.readerToolsToggle.addEventListener("click", () => {
-        state.readerToolsOpen = !state.readerToolsOpen;
-        syncNavUI();
-      });
-    }
-
     for (const btn of els.viewButtons) {
-      btn.addEventListener("click", () => {
-        switchView(btn.getAttribute("data-view"));
-      });
+      btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
     }
 
     for (const btn of els.catButtons) {
@@ -66,24 +57,8 @@
       });
     }
 
-    if (els.politicsToggle) {
-      els.politicsToggle.addEventListener("change", () => {
-        state.hidePolitics = Boolean(els.politicsToggle.checked);
-        renderStories();
-      });
-    }
-
     if (els.storyList) {
       els.storyList.addEventListener("click", async (e) => {
-        const digestBox = e.target.closest("[data-open-url]");
-        if (digestBox) {
-          const url = digestBox.getAttribute("data-open-url") || "";
-          if (/^https?:\/\//i.test(url)) {
-            window.open(url, "_blank", "noopener,noreferrer");
-          }
-          return;
-        }
-
         const topicBtn = e.target.closest("[data-toggle-topic]");
         if (topicBtn) {
           const id = topicBtn.getAttribute("data-toggle-topic") || "";
@@ -109,78 +84,44 @@
 
         const btn = e.target.closest("[data-toggle-fp]");
         if (!btn) return;
-        const fp = btn.getAttribute("data-toggle-fp");
-        await toggleArticleDetail(fp, renderStories);
-      });
-
-      els.storyList.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
-        const digestBox = e.target.closest("[data-open-url]");
-        if (!digestBox) return;
-        e.preventDefault();
-        const url = digestBox.getAttribute("data-open-url") || "";
-        if (/^https?:\/\//i.test(url)) {
-          window.open(url, "_blank", "noopener,noreferrer");
-        }
+        await toggleArticleDetail(btn.getAttribute("data-toggle-fp"), renderStories);
       });
     }
 
-    // 全頁觸控左右滑移切換分頁（即時 / 正刊 / 議題 / 時間軸 / 關於）
     let touchStartX = 0;
     let touchStartY = 0;
     let swipeLocked = false;
 
-    document.addEventListener(
-      "touchstart",
-      (e) => {
-        if (e.touches.length !== 1) return;
-        const t = e.touches[0];
-        touchStartX = t.clientX;
-        touchStartY = t.clientY;
-        swipeLocked = false;
-      },
-      { passive: true }
-    );
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      swipeLocked = false;
+    }, { passive: true });
 
-    document.addEventListener(
-      "touchmove",
-      (e) => {
-        if (e.touches.length !== 1 || swipeLocked) return;
-        const t = e.touches[0];
-        const dx = t.clientX - touchStartX;
-        const dy = t.clientY - touchStartY;
-        if (Math.abs(dy) > Math.abs(dx) * 1.15) {
-          swipeLocked = true;
-        }
-      },
-      { passive: true }
-    );
+    document.addEventListener("touchmove", (e) => {
+      if (e.touches.length !== 1 || swipeLocked) return;
+      const t = e.touches[0];
+      if (Math.abs(t.clientY - touchStartY) > Math.abs(t.clientX - touchStartX) * 1.15) {
+        swipeLocked = true;
+      }
+    }, { passive: true });
 
-    document.addEventListener(
-      "touchend",
-      (e) => {
-        if (swipeLocked || !e.changedTouches.length) return;
-        const t = e.changedTouches[0];
-        const dx = t.clientX - touchStartX;
-        const dy = t.clientY - touchStartY;
+    document.addEventListener("touchend", (e) => {
+      if (swipeLocked || !e.changedTouches.length) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
 
-        if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+      const idx = VIEW_ORDER.indexOf(state.view);
+      if (idx === -1) return;
+      if (dx < 0 && idx < VIEW_ORDER.length - 1) switchView(VIEW_ORDER[idx + 1]);
+      else if (dx > 0 && idx > 0) switchView(VIEW_ORDER[idx - 1]);
+    }, { passive: true });
 
-        const currentIdx = VIEW_ORDER.indexOf(state.view);
-        if (currentIdx === -1) return;
-
-        if (dx < 0 && currentIdx < VIEW_ORDER.length - 1) {
-          switchView(VIEW_ORDER[currentIdx + 1]);
-        } else if (dx > 0 && currentIdx > 0) {
-          switchView(VIEW_ORDER[currentIdx - 1]);
-        }
-      },
-      { passive: true }
-    );
-
-    window.addEventListener("resize", () => {
-      requestAnimationFrame(updateTabIndicator);
-    });
+    window.addEventListener("resize", () => requestAnimationFrame(updateTabIndicator));
   }
 
   async function init() {
@@ -199,7 +140,5 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
-  if (document.readyState !== "loading") {
-    init();
-  }
+  if (document.readyState !== "loading") init();
 })();
