@@ -1,0 +1,174 @@
+/* 由下而上大事記時間軸版面 */
+.chronicle-axis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0 10px 22px;
+}
+
+.chronicle-axis::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.chronicle-cap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.chronicle-cap--top {
+  margin-bottom: 12px;
+}
+
+.chronicle-cap--bottom {
+  margin-top: 12px;
+}
+
+.chronicle-stamp {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 12px 0 5px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.chronicle-stamp::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-secondary);
+}
+
+.chronicle-stamp--year {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+
+.chronicle-stamp--month {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.chronicle-stamp--week,
+.chronicle-stamp--day {
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.chronicle-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+.chronicle-item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.chronicle-item:hover {
+  background: var(--surface-subtle);
+}
+
+.chronicle-item--prominent::before {
+  width: 7px;
+  height: 7px;
+  left: -19px;
+  background: var(--ink);
+}
+
+.chronicle-item--minor {
+  opacity: 0.82;
+}
+
+.chronicle-time {
+  flex-shrink: 0;
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chronicle-cat {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.chronicle-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font-family: var(--heading-font);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.42;
+  text-decoration: none;
+}
+
+.chronicle-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chronicle-item--tier-lg .chronicle-link {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.chronicle-item--tier-md .chronicle-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.chronicle-item--tier-sm .chronicle-link {
+  font-size: 0.81rem;
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.timeline-phenomenon-note {
+  margin: 2px 0 6px 66px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  border-radius: 0 3px 3px 0;
+}
