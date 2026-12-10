@@ -70,6 +70,23 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.brand-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-cat-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .masthead, main, footer {
   max-width: 920px;
   margin: 0 auto;
