@@ -8,8 +8,8 @@ from google import genai
 from google.genai import types
 
 from gemini_core import (
+    DEFAULT_EDITION_PROMPT_FILE,
     DEFAULT_WRITER_MODEL,
-    DEFAULT_WRITER_PROMPT_FILE,
     call_with_503_retry,
     extract_usage,
     load_prompt_text,
@@ -127,18 +127,18 @@ def _parse_writer_article(
     }
 
 
-def run_stage2_neutralize(
+def run_stage2_pipeline(
     events: list[dict[str, Any]],
-    max_editions: int = 3,
-    model: str = DEFAULT_WRITER_MODEL,
-    prompt_file: str = DEFAULT_WRITER_PROMPT_FILE,
+    max_editions_per_run: int = 3,
+    writer_model: str = DEFAULT_WRITER_MODEL,
+    edition_prompt_file: str = DEFAULT_EDITION_PROMPT_FILE,
     max_retries: int = 3,
 ) -> dict[str, Any]:
-    candidates = _select_edition_candidates(events, max_editions=max_editions)
+    candidates = _select_edition_candidates(events, max_editions=max_editions_per_run)
     if not candidates:
         return {
             "phase": "stage2_neutralize_edition",
-            "writer_model": model,
+            "writer_model": writer_model,
             "total_events": 0,
             "edition_ok_count": 0,
             "failed_count": 0,
@@ -147,8 +147,8 @@ def run_stage2_neutralize(
         }
 
     writer_key = resolve_api_key("GEMINI_KEY_WRITER", "GEMINI_API_KEY")
-    system_instruction, prompt_source = load_prompt_text(prompt_file)
-    print(f"[Editor 正刊] 模型：{model} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
+    system_instruction, prompt_source = load_prompt_text(edition_prompt_file)
+    print(f"[Editor 正刊] 模型：{writer_model} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
 
     client = genai.Client(api_key=writer_key)
     config = types.GenerateContentConfig(
@@ -169,7 +169,7 @@ def run_stage2_neutralize(
         user_prompt = "請依據以下事件資料撰寫平衡正刊 JSON（分類與標籤已由上游決定，無需另行分類）：\n\n" + _format_event_for_writer(ev)
 
         try:
-            response = call_with_503_retry(client, model, user_prompt, config, max_retries)
+            response = call_with_503_retry(client, writer_model, user_prompt, config, max_retries)
             raw_text = (getattr(response, "text", "") or "").strip()
             usage = extract_usage(response)
             for k in total_usage:
@@ -209,7 +209,7 @@ def run_stage2_neutralize(
 
     return {
         "phase": "stage2_neutralize_edition",
-        "writer_model": model,
+        "writer_model": writer_model,
         "prompt_source": prompt_source,
         "total_events": len(candidates),
         "edition_ok_count": ok_count,
@@ -217,3 +217,7 @@ def run_stage2_neutralize(
         "articles": articles_out,
         "total_usage": total_usage,
     }
+
+
+# 保留舊函式別名，避免其他地方直接呼叫時報 AttributeError
+run_stage2_neutralize = run_stage2_pipeline
