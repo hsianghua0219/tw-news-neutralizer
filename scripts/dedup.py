@@ -18,21 +18,13 @@ _TAIL_SEP_PATTERN = re.compile(
 # 純結構規則：若尾端含句末標點、數字漲跌或算術符號，視為正文而非來源標籤
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
 
-# 純結構特徵：過度符號、導流尾句、機械開獎/漲跌短訊、運勢、論壇/外貌與停車糾紛模板
+# 純結構特徵：過度符號與明顯非新聞模板（不在此做業配詞彙窮舉，交由 AI 依整篇摘要語意判斷）
 _EXCESS_PUNCT_PATTERN = re.compile(r"[!！?？]{2,}|[★☆♥♡◆◇►▶]{2,}")
-_PROMO_TAIL_PATTERN = re.compile(r"(?:一次看|懶人包|搶先看|手刀|限時|免費領|抽獎|直播平台|開播)[^。！？]*$")
 _LOTTERY_TICKER_PATTERN = re.compile(
     r"第?\d{2,4}期.{0,12}(?:頭獎|中獎|開出|派彩)|(?:加權|台股|指數).{0,10}(?:漲|跌)\d+[\d,.]*點"
 )
 _HOROSCOPE_PATTERN = re.compile(
     r"(?:白羊|金牛|雙子|巨蟹|獅子|處女|天秤|天蠍|射手|摩羯|水瓶|雙魚|牡羊|魔羯)座?.{0,6}(?:運勢|貴人|財運|桃花|注意)"
-)
-_FORUM_BEAUTY_PATTERN = re.compile(
-    r"(?:批踢踢|ptt|鄉民|dcard).{0,10}(?:發文|問卦|爆卦|吵翻|戰翻|推爆|怒轟)|"
-    r"(?:正妹|辣模|車模|啦啦隊|女神|showgirl|比基尼|美腿|傲人|上圍).{0,10}(?:吸睛|暴紅|掀議|辣照|現身|應援|圈粉)"
-)
-_TRAFFIC_CLASH_PATTERN = re.compile(
-    r"(?:搶車位|停路中|佔車位|逆向|逼車|三寶).{0,12}(?:互毆|開嗆|大怒|傻眼|扯髮|砸車|肉搜)"
 )
 
 
@@ -83,7 +75,7 @@ def strip_media_and_noise(title: str) -> str:
 
 
 def _is_structural_spam(title: str, summary: str = "") -> bool:
-    """純結構/模板初篩：攔截明顯行銷符號、導流尾句、機械快訊、運勢、論壇/外貌與停車糾紛模板。"""
+    """純結構初篩：只過濾明顯非新聞模板，避免誤殺不重複新聞與業配語意交由 AI 判別。"""
     t = _clean_text(title)
     s = _clean_text(summary)[:120]
     combined = f"{t} {s}".strip()
@@ -91,15 +83,9 @@ def _is_structural_spam(title: str, summary: str = "") -> bool:
         return True
     if _EXCESS_PUNCT_PATTERN.search(combined):
         return True
-    if _PROMO_TAIL_PATTERN.search(t):
-        return True
     if _LOTTERY_TICKER_PATTERN.search(combined) and len(t) <= 32:
         return True
     if _HOROSCOPE_PATTERN.search(combined):
-        return True
-    if _FORUM_BEAUTY_PATTERN.search(combined):
-        return True
-    if _TRAFFIC_CLASH_PATTERN.search(combined) and len(t) <= 36:
         return True
     return False
 
@@ -110,7 +96,7 @@ def normalize_title(title: str) -> str:
 
 
 def _text_to_weights(text: str, scale: float = 1.0) -> dict[str, float]:
-    """從單段文字抽取詞塊權重（英數 >=2、中文 2-gram / 3-gram），可依 scale 調整輔助權重。"""
+    """從單段文字抽取詞塊權重（英數 >=2、中文 2-gram / 3-gram）。"""
     cleaned = _clean_text(text).lower()
     if not cleaned or scale <= 0:
         return {}
@@ -127,17 +113,17 @@ def _text_to_weights(text: str, scale: float = 1.0) -> dict[str, float]:
         if len(seg) >= 3:
             for i in range(len(seg) - 2):
                 g3 = seg[i : i + 3]
-                weights[g3] = max(weights.get(g3, 0.0), 1.5 * scale)
+                weights[g3] = max(weights.get(g3, 0.0), 1.3 * scale)
     return weights
 
 
 def _extract_weighted_tokens(
     title: str,
     summary: str = "",
-    summary_limit: int = 160,
-    summary_scale: float = 0.45,
+    summary_limit: int = 120,
+    summary_scale: float = 0.25,
 ) -> dict[str, float]:
-    """結合標題（主）與摘要前段（輔）抽取詞塊權重。"""
+    """以標題為主、摘要為低權重輔助抽取詞塊，避免不同事件因摘要背景詞相似而被誤併。"""
     title_weights = _text_to_weights(strip_media_and_noise(title), scale=1.0)
     if not summary:
         return title_weights
@@ -183,8 +169,8 @@ def similarity(
         return 1.0
     if na in nb or nb in na:
         shorter, longer = (na, nb) if len(na) <= len(nb) else (nb, na)
-        if len(shorter) >= 6:
-            return max(0.75, len(shorter) / len(longer))
+        if len(shorter) >= 10:
+            return max(0.80, len(shorter) / len(longer))
 
     wa = wa if wa is not None else _extract_weighted_tokens(a_title, a_summary)
     wb = wb if wb is not None else _extract_weighted_tokens(b_title, b_summary)
@@ -213,20 +199,19 @@ def similarity(
             sum_wb += wb[tok] * idf_w
         if tok in shared_tokens:
             inter_weight += w
-            if len(tok) >= 3 and idf_w >= 1.2:
+            if len(tok) >= 3 and idf_w >= 1.3:
                 high_specificity_hits += 1
 
     weighted_jaccard = (inter_weight / union_weight) if union_weight > 0 else 0.0
     min_side = min(sum_wa, sum_wb)
     overlap_coeff = (inter_weight / min_side) if min_side > 0 else 0.0
 
+    # 提高高專有名詞加成門檻，避免不同事件因 1~2 個共用詞被誤併
     boost = 0.0
-    if high_specificity_hits >= 3:
-        boost = 0.25
-    elif high_specificity_hits == 2:
-        boost = 0.17
-    elif high_specificity_hits == 1 and overlap_coeff >= 0.30:
-        boost = 0.10
+    if high_specificity_hits >= 4:
+        boost = 0.22
+    elif high_specificity_hits == 3:
+        boost = 0.14
 
     score = weighted_jaccard * 0.45 + overlap_coeff * 0.30 + boost
     return round(min(1.0, score), 4)
@@ -244,7 +229,7 @@ def _refine_component(
     group_freq: Counter[str] = Counter()
     for idx in indices:
         for tok in token_sets[idx]:
-            if len(tok) >= 3 and idf.get(tok, 1.0) >= 1.2:
+            if len(tok) >= 3 and idf.get(tok, 1.0) >= 1.3:
                 group_freq[tok] += 1
 
     consensus_tokens = {tok for tok, cnt in group_freq.items() if cnt >= 2}
@@ -279,10 +264,10 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
 
 def deduplicate_items(
     items: list[dict[str, Any]],
-    threshold: float = 0.24,
+    threshold: float = 0.42,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
-    """純結構初篩＋兩輪多新聞打包聚類（結合標題與摘要）。"""
+    """純結構初篩＋保守多新聞打包聚類（避免誤殺不重複新聞）。"""
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     filtered_out = 0
