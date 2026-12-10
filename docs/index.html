@@ -60,8 +60,15 @@
         <button class="cat-chip" type="button" data-cat="國際" aria-pressed="false">國際</button>
       </nav>
 
-            <details class="news-controls-wrap">
-        <summary class="reader-tools-trigger"><span class="reader-tools-label">字體與字級設定</span></summary>
+      <details class="news-controls-wrap">
+        <summary class="reader-tools-trigger" aria-label="字體與字級設定" title="字體與字級設定">
+          <svg class="icon reader-tools-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h10M9 6v13"/>
+            <path d="M14 12h6M17 12v7"/>
+            <path d="M15.5 19h3"/>
+          </svg>
+          <span class="reader-tools-label">字體與字級設定</span>
+        </summary>
         <div class="reader-tool-controls">
           <div class="segmented-control" role="group" aria-label="字體風格">
             <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅</button>
