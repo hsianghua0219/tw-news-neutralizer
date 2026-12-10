@@ -13,6 +13,16 @@
     renderStories,
   } = window.TonerApp;
 
+  function scrollCardIntoView(selector) {
+    if (!els.storyList || !selector) return;
+    requestAnimationFrame(() => {
+      const card = els.storyList.querySelector(selector);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+  }
+
   function switchView(nextView) {
     if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
     state.view = nextView;
@@ -62,8 +72,12 @@
         const topicBtn = e.target.closest("[data-toggle-topic]");
         if (topicBtn) {
           const id = topicBtn.getAttribute("data-toggle-topic") || "";
-          state.expandedTopicId = state.expandedTopicId === id ? "" : id;
+          const wasExpanded = state.expandedTopicId === id;
+          state.expandedTopicId = wasExpanded ? "" : id;
           renderStories();
+          if (wasExpanded && id) {
+            scrollCardIntoView(`[data-topic-id="${CSS.escape(id)}"]`);
+          }
           return;
         }
 
@@ -73,9 +87,12 @@
           state.view = "editions";
           syncNavUI();
           if (fp) {
-            await toggleArticleDetail(fp, renderStories);
-            const targetCard = els.storyList.querySelector(`[data-fp="${CSS.escape(fp)}"]`);
-            if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (state.expandedFp !== fp) {
+              await toggleArticleDetail(fp, renderStories);
+            } else {
+              renderStories();
+            }
+            scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
           } else {
             renderStories();
           }
@@ -84,7 +101,12 @@
 
         const btn = e.target.closest("[data-toggle-fp]");
         if (!btn) return;
-        await toggleArticleDetail(btn.getAttribute("data-toggle-fp"), renderStories);
+        const fp = btn.getAttribute("data-toggle-fp") || "";
+        const wasExpanded = state.expandedFp === fp;
+        await toggleArticleDetail(fp, renderStories);
+        if (wasExpanded && fp) {
+          scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
+        }
       });
     }
 
