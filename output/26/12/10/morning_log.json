@@ -1,0 +1,184 @@
+{
+  "date": "26/12/10",
+  "slot": "morning",
+  "mode": "full",
+  "recorded_at": "2026-12-10T08:27:55+08:00",
+  "collection_log": {
+    "raw_count": 18,
+    "already_published_skipped": 0,
+    "deduped_skipped": 4,
+    "filtered_out_skipped": 2,
+    "candidate_count": 12,
+    "source_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "kept": 10,
+        "scanned": 34,
+        "errors": 0
+      },
+      {
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "kept": 8,
+        "scanned": 80,
+        "errors": 0
+      },
+      {
+        "source": "公視新聞網",
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      }
+    ],
+    "skipped_items": [
+      {
+        "title": "Fed決策不是重頭戲？今晚CPI恐改寫明年升息路徑",
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtMENYMDd1N0EtRnFFdWtJNktXZWFEMEo4b1hDSUk4OGdjSWtDNkxuLS1VVkJXVUd3SzhIX0NscXB3eFduYUV0SXNVZzlhc2s?oc=5",
+        "status": "deduped"
+      },
+      {
+        "title": "聯準會升息並預期明年續升 美國房市交易急凍",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612100011.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "美通膨壓力未歇 聯準會升息1碼",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612100009.aspx",
+        "status": "deduped"
+      },
+      {
+        "title": "輝達晶片流入中國 盧比歐：美國出口管制須落實",
+        "source": "中央社總覽(國際/生活/社會/政治)",
+        "url": "https://www.cna.com.tw/news/aopl/202612100008.aspx",
+        "status": "deduped"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 8,
+    "usage": {
+      "prompt_tokens": 1991,
+      "candidates_tokens": 489,
+      "total_tokens": 2480
+    }
+  },
+  "stage2_log": {
+    "total_events": 8,
+    "online_ok_count": 0,
+    "offline_ok_count": 8,
+    "failed_count": 0,
+    "edition_file": "./editions/26/12/10/morning.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 6963,
+      "candidates_tokens": 3413,
+      "total_tokens": 10376
+    },
+    "articles": [
+      {
+        "fp": "1210_輝達_補交季報內控缺陷",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 809,
+          "candidates_tokens": 471,
+          "total_tokens": 1280
+        },
+        "article_file": "./articles/26/12/10/1210_輝達_補交季報內控缺陷.json",
+        "error": null
+      },
+      {
+        "fp": "1210_沈伯洋_洋流敗選檢討政見",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1015,
+          "candidates_tokens": 466,
+          "total_tokens": 1481
+        },
+        "article_file": "./articles/26/12/10/1210_沈伯洋_洋流敗選檢討政見.json",
+        "error": null
+      },
+      {
+        "fp": "1210_清華女大生_抖音曬雙重身分證",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 903,
+          "candidates_tokens": 458,
+          "total_tokens": 1361
+        },
+        "article_file": "./articles/26/12/10/1210_清華女大生_抖音曬雙重身分證.json",
+        "error": null
+      },
+      {
+        "fp": "1210_Spotify_業務重組裁員百分之五",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 594,
+          "candidates_tokens": 394,
+          "total_tokens": 988
+        },
+        "article_file": "./articles/26/12/10/1210_Spotify_業務重組裁員百分之五.json",
+        "error": null
+      },
+      {
+        "fp": "1210_馬斯克_AI奇點解決老化國債",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 610,
+          "candidates_tokens": 448,
+          "total_tokens": 1058
+        },
+        "article_file": "./articles/26/12/10/1210_馬斯克_AI奇點解決老化國債.json",
+        "error": null
+      },
+      {
+        "fp": "1210_聯準會_升息一碼華許稱通膨高",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1704,
+          "candidates_tokens": 469,
+          "total_tokens": 2173
+        },
+        "article_file": "./articles/26/12/10/1210_聯準會_升息一碼華許稱通膨高.json",
+        "error": null
+      },
+      {
+        "fp": "1210_盧比歐_願赴國會作證輝達晶片",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 704,
+          "candidates_tokens": 365,
+          "total_tokens": 1069
+        },
+        "article_file": "./articles/26/12/10/1210_盧比歐_願赴國會作證輝達晶片.json",
+        "error": null
+      },
+      {
+        "fp": "1210_黛安娜王妃_復仇洋裝拍賣高價",
+        "mode": "offline_rss",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 624,
+          "candidates_tokens": 342,
+          "total_tokens": 966
+        },
+        "article_file": "./articles/26/12/10/1210_黛安娜王妃_復仇洋裝拍賣高價.json",
+        "error": null
+      }
+    ]
+  },
+  "token_summary": {
+    "stage1_tokens": 2480,
+    "stage2_tokens": 10376,
+    "total_tokens": 12856
+  },
+  "errors": []
+}
