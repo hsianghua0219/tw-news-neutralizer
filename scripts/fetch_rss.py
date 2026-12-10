@@ -12,10 +12,6 @@ TZ_TAIPEI = timezone(timedelta(hours=8))
 
 DEFAULT_FEEDS = [
     {
-        "source": "Google新聞台灣焦點",
-        "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-    },
-    {
         "source": "中央社總覽(國際/生活/社會/政治)",
         "urls": [
             "https://feeds.feedburner.com/rsscna/intworld",
@@ -27,6 +23,23 @@ DEFAULT_FEEDS = [
     {
         "source": "公視新聞網",
         "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+    },
+    {
+        "source": "中央廣播電臺 Rti",
+        "url": "https://www.rti.org.tw/rss",
+    },
+    {
+        "source": "上下游 News&Market",
+        "url": "https://www.newsmarket.com.tw/feed/",
+    },
+    {
+        "source": "環境資訊中心",
+        "url": "https://e-info.org.tw/rss/all.xml",
+    },
+    {
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "max_items": 15,
     },
 ]
 
@@ -130,6 +143,7 @@ def fetch_recent_rss(
     for feed in feeds:
         source = feed["source"]
         urls = feed["urls"] if "urls" in feed else [feed["url"]]
+        feed_cap = int(feed.get("max_items") or max_items_per_feed)
         kept_count = 0
         scanned_count = 0
         feed_errors = 0
@@ -143,7 +157,7 @@ def fetch_recent_rss(
                 continue
 
             entries = (root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry"))[
-                :max_items_per_feed
+                :feed_cap
             ]
             scanned_count += len(entries)
 
