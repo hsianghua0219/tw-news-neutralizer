@@ -1,25 +1,9 @@
 (() => {
-  const SLOT_ORDER = ["morning", "noon", "evening", "night"];
-  const SLOT_LABELS = {
-    all: "即時新聞",
-    morning: "早刊",
-    noon: "午刊",
-    evening: "晚刊",
-    night: "夜刊",
-  };
-  const SLOT_ALIASES = {
-    morning: "morning",
-    早刊: "morning",
-    早: "morning",
-    noon: "noon",
-    午刊: "noon",
-    午: "noon",
-    evening: "evening",
-    晚刊: "evening",
-    晚: "evening",
-    night: "night",
-    夜刊: "night",
-    夜: "night",
+  const VIEW_LABELS = {
+    live: "即時",
+    editions: "正刊",
+    topics: "議題",
+    timeline: "時間軸",
   };
   const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
   const CATEGORY_ALIASES = {
@@ -39,7 +23,7 @@
     國際新聞: "國際動態",
     國際: "國際動態",
   };
-  const PREF_STORAGE_KEY = "toner_reader_prefs_v1";
+  const PREF_STORAGE_KEY = "toner_reader_prefs_v2";
 
   function replaceTaiwanWithTai(text) {
     return String(text ?? "").replace(/台灣/g, "臺灣");
@@ -67,8 +51,7 @@
   const storedPrefs = loadStoredPrefs();
 
   const state = {
-    view: "live", // "live" | "editions" | "timeline"
-    slot: "all", // "all" | "morning" | "noon" | "evening" | "night"
+    view: "live", // "live" | "editions" | "topics" | "timeline"
     category: "ALL",
     hidePolitics: false,
     readerToolsOpen: false,
@@ -79,7 +62,9 @@
     systemStatus: null,
     editionDateYYMMDD: "",
     articles: [],
+    phenomena: [],
     expandedFp: "",
+    expandedPhenomenonId: "",
     detailCache: new Map(),
   };
 
@@ -87,8 +72,6 @@
     editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
     viewButtons: [...document.querySelectorAll("[data-view]")],
-    slotNav: document.getElementById("slot-nav"),
-    slotButtons: [...document.querySelectorAll("#slot-nav [data-slot]")],
     catButtons: [...document.querySelectorAll(".category-bar [data-cat]")],
     prefButtons: [...document.querySelectorAll(".preference-button[data-pref]")],
     readerToolsToggle: document.getElementById("reader-tools-toggle"),
@@ -128,7 +111,7 @@
 
   function getCategory(item) {
     const raw = String(item?.category || "").trim();
-    if (!raw) return "綜合";
+    if (!raw) return "社會公共";
     return CATEGORY_ALIASES[raw] || raw;
   }
 
@@ -138,24 +121,12 @@
     return mapped === "台灣政治" || raw === "政治" || raw === "政治局勢";
   }
 
-  function isTrackingArticle(item) {
-    if (!item || typeof item !== "object") return false;
-    return Boolean(item.is_tracking ?? item.tracking ?? item.follow_up);
-  }
-
-  function getItemSlot(item) {
-    const raw = String(item?.slot || "").trim().toLowerCase();
-    return SLOT_ALIASES[raw] || "";
-  }
-
-  function getModeMeta(mode) {
-    if (mode === "online_search" || mode === "full_ai" || mode === "deep_ai") {
-      return { modifier: "deep", label: "深編綜述" };
+  function getContentType(item) {
+    const ct = String(item?.content_type || "").trim().toLowerCase();
+    if (ct === "edition" || item?.mode === "online_search" || item?.mode === "full_ai") {
+      return "edition";
     }
-    if (mode === "direct_rss" || mode === "quake_alert") {
-      return { modifier: "direct", label: "直錄快訊" };
-    }
-    return { modifier: "polish", label: "據聞潤色" };
+    return "digest";
   }
 
   function buildShortLead(text) {
@@ -210,19 +181,6 @@
     return `${parts.year}/${parts.month}/${parts.day}`;
   }
 
-  function detectCurrentSlot() {
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Taipei",
-      hour: "2-digit",
-      hour12: false,
-    });
-    const h = Number(fmt.format(new Date()) || 0);
-    if (h >= 5 && h < 11) return "morning";
-    if (h >= 11 && h < 16) return "noon";
-    if (h >= 16 && h < 21) return "evening";
-    return "night";
-  }
-
   async function fetchJsonOrNull(url) {
     const target = normalizeRelPath(url);
     if (!target) return null;
@@ -261,16 +219,7 @@
   function syncNavUI() {
     for (const btn of els.viewButtons) {
       const v = btn.getAttribute("data-view");
-      const s = btn.getAttribute("data-slot");
-      const isActive =
-        (v === "live" && state.view === "live") ||
-        (v === "editions" && state.view === "editions" && s === state.slot) ||
-        (v === "timeline" && state.view === "timeline");
-      btn.setAttribute("aria-current", isActive ? "true" : "false");
-    }
-
-    if (els.slotNav) {
-      els.slotNav.hidden = false;
+      btn.setAttribute("aria-current", v === state.view ? "true" : "false");
     }
 
     for (const btn of els.catButtons) {
@@ -318,23 +267,22 @@
       if (els.metricModes) els.metricModes.textContent = "—";
       if (els.metricTokens) els.metricTokens.textContent = "—";
       if (els.metricUpdated) els.metricUpdated.textContent = "尚無 system_status.json";
-      if (els.metricModesNote) els.metricModesNote.textContent = "深編綜述 / 據聞潤色 / 直錄快訊";
       return;
     }
 
     const latest = st.latest_edition || {};
     const todayYYMMDD = getTaipeiTodayYYMMDD();
-    const count = Number(st.latest_article_count ?? latest.article_count ?? state.articles.length ?? 0);
-    const onlineOk = Number(st.online_ok_count ?? latest.online_ok_count ?? 0);
-    const offlineOk = Number(st.offline_ok_count ?? latest.offline_ok_count ?? 0);
+    const editionCount = Number(st.edition_count ?? latest.edition_count ?? 0);
+    const digestCount = Number(st.digest_count ?? latest.digest_count ?? 0);
+    const totalArticles = Number(st.latest_article_count ?? editionCount + digestCount ?? state.articles.length ?? 0);
     const dailyTokens = computeDailyTokens(st, todayYYMMDD);
 
-    if (els.metricArticles) els.metricArticles.textContent = `${count} 篇`;
+    if (els.metricArticles) els.metricArticles.textContent = `${totalArticles} 篇`;
     if (els.metricArticlesNote) {
-      els.metricArticlesNote.textContent = `${latest.date || state.editionDateYYMMDD} · ${SLOT_LABELS[latest.slot] || latest.slot || "刊物"}`;
+      els.metricArticlesNote.textContent = `${latest.date || state.editionDateYYMMDD} · 摘要與正刊歸檔`;
     }
-    if (els.metricModes) els.metricModes.textContent = `${onlineOk} / ${offlineOk}`;
-    if (els.metricModesNote) els.metricModesNote.textContent = "深編綜述 / 據聞潤色 / 直錄快訊";
+    if (els.metricModes) els.metricModes.textContent = `${editionCount} / ${digestCount}`;
+    if (els.metricModesNote) els.metricModesNote.textContent = "正刊長文 / 即時摘要";
     if (els.metricTokens) els.metricTokens.textContent = dailyTokens.toLocaleString();
     if (els.metricUpdated) {
       const ts = st.updated_at || latest.generated_at;
@@ -345,49 +293,27 @@
   function normalizeSources(detail) {
     const prebuilt = Array.isArray(detail?.sources)
       ? detail.sources
-      : Array.isArray(detail?.valid_sources)
-        ? detail.valid_sources
+      : Array.isArray(detail?.recent_links)
+        ? detail.recent_links.map((x) => ({ ...x, tag: "新聞報導" }))
         : null;
 
-    if (prebuilt) {
-      return prebuilt
-        .filter((s) => s && typeof s === "object" && /^https?:\/\//i.test(String(s.url || "").trim()))
-        .map((s) => ({
-          tag: String(s.tag || "來源").trim(),
-          source: String(s.source || "來源").trim(),
-          title: String(s.title || s.url).trim(),
-          url: String(s.url).trim(),
-          publishedAt: String(s.published_at || "").trim(),
-        }));
-    }
-
+    if (!prebuilt) return [];
     const seen = new Set();
     const out = [];
-    const pushEntry = (tag, obj) => {
-      if (!obj || typeof obj !== "object") return;
-      const url = String(obj.url || obj.link || obj.href || "").trim();
-      if (!/^https?:\/\//i.test(url)) return;
+    for (const s of prebuilt) {
+      if (!s || typeof s !== "object") continue;
+      const url = String(s.url || s.link || s.href || "").trim();
+      if (!/^https?:\/\//i.test(url)) continue;
       const key = url.replace(/\/+$/, "").toLowerCase();
-      if (seen.has(key)) return;
+      if (seen.has(key)) continue;
       seen.add(key);
       out.push({
-        tag,
-        source: String(obj.source || obj.publisher || "來源").trim(),
-        title: String(obj.title || obj.headline || url).trim(),
+        tag: String(s.tag || "來源").trim(),
+        source: String(s.source || s.publisher || "來源").trim(),
+        title: String(s.title || s.headline || url).trim(),
         url,
-        publishedAt: String(obj.published_at || "").trim(),
+        publishedAt: String(s.published_at || "").trim(),
       });
-    };
-
-    pushEntry("主來源", detail?.primary_source || detail?.primary);
-    for (const [k, tag] of [
-      ["supplemental_refs", "同事件補充"],
-      ["related_coverage", "相關報導"],
-      ["citations", "引用來源"],
-    ]) {
-      if (Array.isArray(detail?.[k])) {
-        detail[k].forEach((entry) => pushEntry(tag, entry));
-      }
     }
     return out;
   }
@@ -416,14 +342,22 @@
           .join("")}</ul>`
       : `<p class="muted">此篇暫無可追溯來源連結。</p>`;
 
+    const isDigest = getContentType(item) === "digest";
+
     return `
       <div class="story-expanded-body">
         ${item.background ? `<p class="story-background">${escapeHtml(item.background)}</p>` : ""}
-        <h4 class="detail-subheading">多方觀點對照</h4>
-        <div class="perspectives-grid">
-          ${renderSideBox(item.perspectives?.side_a, "相關方甲")}
-          ${renderSideBox(item.perspectives?.side_b, "相關方乙")}
-        </div>
+        ${
+          isDigest
+            ? ""
+            : `
+          <h4 class="detail-subheading">多方觀點對照</h4>
+          <div class="perspectives-grid">
+            ${renderSideBox(item.perspectives?.side_a, "相關方甲")}
+            ${renderSideBox(item.perspectives?.side_b, "相關方乙")}
+          </div>
+        `
+        }
         ${item.notice ? `<div class="notice-card"><span class="notice-title">判讀提醒</span><span>${escapeHtml(item.notice)}</span></div>` : ""}
         <div class="sources-panel">
           <span class="sources-heading">可追溯來源</span>
@@ -433,36 +367,72 @@
     `;
   }
 
-  function getPageScopedArticles() {
+  function getFilteredArticles() {
     return (state.articles || []).filter((item) => {
       if (!item) return false;
-      if (state.view === "editions" && SLOT_ORDER.includes(state.slot)) {
-        if (getItemSlot(item) !== state.slot) return false;
+      if (state.view === "editions" && getContentType(item) !== "edition") {
+        return false;
       }
-      const cat = getCategory(item);
-      if (state.category !== "ALL" && cat !== state.category) return false;
+      if (state.category !== "ALL" && getCategory(item) !== state.category) {
+        return false;
+      }
+      if (state.hidePolitics && isPoliticsCategory(item)) {
+        return false;
+      }
       return true;
     });
   }
 
-  function getFilteredArticles() {
-    return getPageScopedArticles().filter((item) => {
-      if (state.hidePolitics && isPoliticsCategory(item)) return false;
+  function getLongTermTopics() {
+    return (state.phenomena || []).filter((p) => {
+      if (!p || p.horizon !== "long_term") return false;
+      if (state.category !== "ALL" && getCategory(p) !== state.category) return false;
+      if (state.hidePolitics && isPoliticsCategory(p)) return false;
       return true;
     });
   }
 
-  function getArticleImportanceScore(item, indexFromTop, totalCount) {
-    const srcCount = normalizeSources(item).length;
-    const isDeep = item.mode === "online_search" || item.mode === "full_ai" || item.mode === "deep_ai";
-    const recencyBonus = totalCount > 1 ? Math.round(((totalCount - 1 - indexFromTop) / (totalCount - 1)) * 4) : 4;
-    const trackingBonus = isTrackingArticle(item) ? 2 : 0;
-    const deepBonus = isDeep ? 2 : 0;
-    return srcCount * 2 + recencyBonus + trackingBonus + deepBonus;
+  function getTimelineNodes() {
+    // 時間軸納入：正刊（content_type === "edition"）＋ 短期現象（horizon === "short_term"）
+    const editionNodes = (state.articles || [])
+      .filter((item) => {
+        if (!item || getContentType(item) !== "edition") return false;
+        if (state.category !== "ALL" && getCategory(item) !== state.category) return false;
+        return true;
+      })
+      .map((item) => ({
+        nodeType: "edition",
+        id: String(item.fp || ""),
+        title: item.title || "未命名正刊報導",
+        category: getCategory(item),
+        timestamp: item.published_at || "",
+        observation: buildShortLead(item.background),
+        scoreBase: 8 + normalizeSources(item).length,
+      }));
+
+    const shortTermNodes = (state.phenomena || [])
+      .filter((p) => {
+        if (!p || p.horizon !== "short_term") return false;
+        if (state.category !== "ALL" && getCategory(p) !== state.category) return false;
+        return true;
+      })
+      .map((p) => ({
+        nodeType: "short_term",
+        id: String(p.id || ""),
+        title: p.title || "未命名短期現象",
+        category: getCategory(p),
+        timestamp: p.observed_at || p.updated_at || p.created_at || "",
+        observation: p.latest_observation || "",
+        scoreBase: 6 + Number(p.hit_count || 1),
+      }));
+
+    return [...editionNodes, ...shortTermNodes].sort((a, b) =>
+      String(b.timestamp || "").localeCompare(String(a.timestamp || ""))
+    );
   }
 
-  function getDateStampInfo(item, zoom) {
-    const d = new Date(item?.published_at || "");
+  function getDateStampInfo(isoStr, zoom) {
+    const d = new Date(isoStr || "");
     if (Number.isNaN(d.getTime())) {
       const fallback = state.editionDateYYMMDD || getTaipeiTodayYYMMDD();
       return { key: fallback, label: fallback, level: "day" };
@@ -501,40 +471,34 @@
     };
   }
 
-  function renderChronicleTimeline(list) {
+  function renderChronicleTimeline() {
     if (!els.storyList) return;
-    if (!list.length) {
-      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的時間軸報導。</div>`;
+    const nodes = getTimelineNodes();
+    if (!nodes.length) {
+      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的正刊或短期現象時間節點。</div>`;
       if (els.zoomHint) els.zoomHint.textContent = "";
       return;
     }
 
-    const newestFirst = [...list].sort((a, b) =>
-      String(b.published_at || "").localeCompare(String(a.published_at || ""))
-    );
-    const total = newestFirst.length;
-    const scored = newestFirst.map((item, idx) => ({
-      item,
-      idx,
-      score: getArticleImportanceScore(item, idx, total),
-    }));
-
+    const total = nodes.length;
     const zoom = state.timelineZoom;
-    const keepThreshold = zoom === "year" ? 8 : zoom === "month" ? 5 : zoom === "week" ? 3 : 0;
-    const visibleEntries = scored.filter((entry, idx) => {
+    const keepThreshold = zoom === "year" ? 9 : zoom === "month" ? 7 : zoom === "week" ? 5 : 0;
+
+    const visible = nodes.filter((n, idx) => {
       if (idx === 0 || idx === total - 1) return true;
-      return entry.score >= keepThreshold;
+      return n.scoreBase >= keepThreshold;
     });
 
     if (els.zoomHint) {
-      const omitted = total - visibleEntries.length;
-      els.zoomHint.textContent = omitted > 0
-        ? `顯示 ${visibleEntries.length} / ${total} 則（此級距省略 ${omitted} 則次要條目）`
-        : `完整顯示 ${visibleEntries.length} 則`;
+      const omitted = total - visible.length;
+      els.zoomHint.textContent =
+        omitted > 0
+          ? `顯示 ${visible.length} / ${total} 個節點（此級距省略 ${omitted} 個節點）`
+          : `完整顯示 ${visible.length} 個節點（正刊＋短期現象）`;
     }
 
-    const oldestItem = newestFirst[total - 1];
-    const originStamp = oldestItem?.published_at
+    const oldest = nodes[total - 1];
+    const originStamp = oldest?.timestamp
       ? formatFullEditionDate(
           new Intl.DateTimeFormat("en-CA", {
             timeZone: "Asia/Taipei",
@@ -542,63 +506,139 @@
             month: "2-digit",
             day: "2-digit",
           })
-            .format(new Date(oldestItem.published_at))
+            .format(new Date(oldest.timestamp))
             .replace(/-/g, "/")
         )
       : formatFullEditionDate(state.editionDateYYMMDD || getTaipeiTodayYYMMDD());
 
     let prevStampKey = "";
-    const bodyHtml = visibleEntries
-      .map(({ item, score }) => {
-        const fp = String(item.fp || "");
-        const cat = getCategory(item);
-        const stamp = getDateStampInfo(item, zoom);
+    const bodyHtml = visible
+      .map((node) => {
+        const stamp = getDateStampInfo(node.timestamp, zoom);
         const stampHtml =
           stamp.key !== prevStampKey
             ? ((prevStampKey = stamp.key),
               `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
             : "";
 
+        const badgeText = node.nodeType === "short_term" ? "短期現象" : "正刊";
         const tierClass =
-          score >= 8 ? "chronicle-item--tier-lg chronicle-item--prominent" : score >= 4 ? "chronicle-item--tier-md" : "chronicle-item--tier-sm chronicle-item--minor";
+          node.scoreBase >= 9 ? "chronicle-item--tier-lg chronicle-item--prominent" : "chronicle-item--tier-md";
+
+        const actionAttr =
+          node.nodeType === "edition"
+            ? `data-open-from-timeline="${escapeHtml(node.id)}"`
+            : `data-toggle-phenomenon="${escapeHtml(node.id)}"`;
+
+        const isPhenomenonExpanded =
+          node.nodeType === "short_term" && state.expandedPhenomenonId === node.id;
 
         return `
           ${stampHtml}
           <div class="chronicle-item ${tierClass}">
-            <span class="chronicle-time">${escapeHtml(formatTime(item.published_at))}</span>
-            <span class="chronicle-cat">${escapeHtml(cat)}</span>
-            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(fp)}">${escapeHtml(item.title || "未命名報導")}</button>
+            <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
+            <span class="chronicle-cat">[${escapeHtml(badgeText)}] ${escapeHtml(node.category)}</span>
+            <button type="button" class="chronicle-link" ${actionAttr}>${escapeHtml(node.title)}</button>
           </div>
+          ${
+            isPhenomenonExpanded && node.observation
+              ? `<div class="timeline-phenomenon-note">${escapeHtml(node.observation)}</div>`
+              : ""
+          }
         `;
       })
       .join("");
 
     els.storyList.innerHTML = `
       <div class="chronicle-axis" aria-label="由下而上大事記時間軸">
-        <div class="chronicle-cap chronicle-cap--top">▲ 最新載錄</div>
+        <div class="chronicle-cap chronicle-cap--top">▲ 最新節點</div>
         ${bodyHtml}
-        <div class="chronicle-cap chronicle-cap--bottom">▼ 創站起點・${escapeHtml(originStamp)}</div>
+        <div class="chronicle-cap chronicle-cap--bottom">▼ 記錄起點・${escapeHtml(originStamp)}</div>
       </div>
     `;
   }
 
+  function renderLongTermTopics() {
+    if (!els.storyList) return;
+    const topics = getLongTermTopics();
+    if (!topics.length) {
+      els.storyList.innerHTML = `<div class="empty-state">目前尚無符合條件的長期結構性議題紀錄。</div>`;
+      return;
+    }
+
+    els.storyList.innerHTML = topics
+      .map((topic, idx) => {
+        const id = String(topic.id || `topic-${idx}`);
+        const cat = getCategory(topic);
+        const isExpanded = state.expandedPhenomenonId === id;
+        const kws = Array.isArray(topic.keywords) ? topic.keywords : [];
+        const sources = normalizeSources(topic);
+
+        return `
+          <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-topic-id="${escapeHtml(id)}">
+            <div class="story-meta">
+              <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+              <span class="generation-badge generation-badge--edition">長期議題</span>
+              <span class="tracking-badge">追蹤 ${Number(topic.hit_count || 1)} 次</span>
+              <time class="story-time">${escapeHtml(formatTime(topic.updated_at || topic.created_at))}</time>
+            </div>
+            <h3 class="story-title">${escapeHtml(topic.title || "未命名長期議題")}</h3>
+            ${topic.latest_observation ? `<p class="story-lead">${escapeHtml(topic.latest_observation)}</p>` : ""}
+            ${
+              kws.length
+                ? `<div class="topic-keywords">${kws.map((k) => `<span class="topic-kw-chip"># ${escapeHtml(k)}</span>`).join("")}</div>`
+                : ""
+            }
+            ${
+              isExpanded
+                ? `
+              <div class="story-expanded-body">
+                ${topic.latest_observation ? `<p class="story-background">${escapeHtml(topic.latest_observation)}</p>` : ""}
+                <div class="sources-panel">
+                  <span class="sources-heading">近期相關新聞報導</span>
+                  ${
+                    sources.length
+                      ? `<ul class="source-timeline">${sources
+                          .map(
+                            (s) => `
+                        <li>
+                          <span class="source-tag">${escapeHtml(s.source)}</span>
+                          <a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)}</a>
+                        </li>`
+                          )
+                          .join("")}</ul>`
+                      : `<p class="muted">尚無相關報導連結。</p>`
+                  }
+                </div>
+              </div>
+            `
+                : ""
+            }
+            <div class="story-footer">
+              <button type="button" class="further-reading-btn" data-toggle-phenomenon="${escapeHtml(id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+                <span>${isExpanded ? "收合脈絡詳情" : "查看脈絡詳情"}</span>
+                <span class="further-reading-arrow" aria-hidden="true">${isExpanded ? "▲" : "▼"}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
   function renderStories() {
     if (!els.storyList) return;
-    const pageScoped = getPageScopedArticles();
-    const politicsCount = pageScoped.filter((item) => isPoliticsCategory(item)).length;
-    const list = getFilteredArticles();
+
+    const politicsCount = (state.articles || []).filter(
+      (item) => item && (state.view !== "editions" || getContentType(item) === "edition") && isPoliticsCategory(item)
+    ).length;
 
     if (els.politicsToggleLabel) {
       els.politicsToggleLabel.textContent = `隱藏 ${politicsCount} 篇政治`;
     }
 
     if (els.editionHeading) {
-      els.editionHeading.textContent =
-        state.view === "timeline"
-          ? "大事記時間軸"
-          : state.view === "editions"
-            ? (SLOT_LABELS[state.slot] || state.slot)
-            : "即時新聞";
+      els.editionHeading.textContent = VIEW_LABELS[state.view] || "即時";
     }
 
     if (els.editionDate) {
@@ -608,10 +648,16 @@
     }
 
     if (state.view === "timeline") {
-      renderChronicleTimeline(list);
+      renderChronicleTimeline();
       return;
     }
 
+    if (state.view === "topics") {
+      renderLongTermTopics();
+      return;
+    }
+
+    const list = getFilteredArticles();
     if (!list.length) {
       els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的報導。</div>`;
       return;
@@ -621,21 +667,18 @@
       .map((item, idx) => {
         const fp = String(item.fp || `item-${idx}`);
         const cat = getCategory(item);
-        const modeMeta = getModeMeta(item.mode);
+        const ctype = getContentType(item);
+        const badgeLabel = ctype === "edition" ? "正刊長文" : "即時摘要";
         const isExpanded = Boolean(fp && state.expandedFp === fp);
         const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
         const srcCount = normalizeSources(detailSource).length;
         const leadText = buildShortLead(item.background);
-        const showTracking = isTrackingArticle(detailSource) || isTrackingArticle(item);
-        const itemSlot = getItemSlot(item);
 
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
             <div class="story-meta">
               <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
-              <span class="generation-badge generation-badge--${escapeHtml(modeMeta.modifier)}">${escapeHtml(modeMeta.label)}</span>
-              ${showTracking ? `<span class="tracking-badge">追蹤報導</span>` : ""}
-              ${itemSlot ? `<span class="story-slot">${escapeHtml(SLOT_LABELS[itemSlot] || itemSlot)}</span>` : ""}
+              <span class="generation-badge generation-badge--${escapeHtml(ctype)}">${escapeHtml(badgeLabel)}</span>
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               <span class="story-source-count">${srcCount} 則來源</span>
             </div>
@@ -690,87 +733,44 @@
     renderStories();
   }
 
-  function resolveEditionTargets(targetDate) {
-    const recent = Array.isArray(state.systemStatus?.recent_editions)
-      ? state.systemStatus.recent_editions
-      : [];
-
-    if (state.view === "editions" && state.slot !== "all") {
-      const matchedRecent = recent.find((e) => e?.date === targetDate && e?.slot === state.slot);
-      return [
-        {
-          date: targetDate,
-          slot: state.slot,
-          path: matchedRecent?.edition_file || `./editions/${targetDate}/${state.slot}.json`,
-        },
-      ];
-    }
-
-    const targets = [];
-    const seenPaths = new Set();
-    const pushTarget = (dateStr, slotStr, filePath) => {
-      const p = normalizeRelPath(filePath || (dateStr && slotStr ? `./editions/${dateStr}/${slotStr}.json` : ""));
-      if (!p || seenPaths.has(p)) return;
-      seenPaths.add(p);
-      targets.push({ date: dateStr || targetDate, slot: slotStr || "", path: p });
-    };
-
-    for (const s of SLOT_ORDER) {
-      const found = recent.find((e) => e?.date === targetDate && e?.slot === s);
-      pushTarget(targetDate, s, found?.edition_file || `./editions/${targetDate}/${s}.json`);
-    }
-
-    if (state.view === "live" || state.view === "timeline") {
-      for (const e of recent.slice(0, 12)) {
-        if (!e || typeof e !== "object") continue;
-        pushTarget(e.date || targetDate, e.slot || "", e.edition_file);
-      }
-    }
-
-    return targets;
-  }
-
-  async function loadDataForCurrentMode() {
+  async function loadFeedsAndPhenomena() {
     const latest = state.systemStatus?.latest_edition || {};
     const targetDate = latest.date || getTaipeiTodayYYMMDD();
     state.editionDateYYMMDD = targetDate;
 
-    const targets = resolveEditionTargets(targetDate);
-    const editions = await Promise.all(targets.map((t) => fetchJsonOrNull(t.path)));
+    const recent = Array.isArray(state.systemStatus?.recent_editions)
+      ? state.systemStatus.recent_editions
+      : [];
 
+    const candidatePaths = new Set();
+    if (latest.edition_file) candidatePaths.add(normalizeRelPath(latest.edition_file));
+    candidatePaths.add(`./editions/${targetDate}/latest.json`);
+    for (const entry of recent.slice(0, 7)) {
+      if (entry?.edition_file) candidatePaths.add(normalizeRelPath(entry.edition_file));
+      else if (entry?.date) candidatePaths.add(`./editions/${entry.date}/latest.json`);
+    }
+
+    const feedResults = await Promise.all([...candidatePaths].map((p) => fetchJsonOrNull(p)));
     const seen = new Set();
     const merged = [];
 
-    for (let i = 0; i < targets.length; i += 1) {
-      const ed = editions[i];
+    for (const ed of feedResults) {
       if (!ed || !Array.isArray(ed.articles)) continue;
       for (const art of ed.articles) {
         if (!art || typeof art !== "object") continue;
         const key = String(art.fp || `${art.title}|${art.published_at}`);
         if (seen.has(key)) continue;
         seen.add(key);
-        const resolvedSlot = getItemSlot(art) || getItemSlot(ed) || targets[i].slot || "";
-        merged.push({ ...art, slot: resolvedSlot });
-      }
-    }
-
-    if (!merged.length && latest.edition_file) {
-      const fallbackEd = await fetchJsonOrNull(latest.edition_file);
-      if (fallbackEd && Array.isArray(fallbackEd.articles)) {
-        state.editionDateYYMMDD = fallbackEd.date || targetDate;
-        for (const art of fallbackEd.articles) {
-          if (!art || typeof art !== "object") continue;
-          const key = String(art.fp || `${art.title}|${art.published_at}`);
-          if (seen.has(key)) continue;
-          seen.add(key);
-          const resolvedSlot = getItemSlot(art) || getItemSlot(fallbackEd) || "";
-          merged.push({ ...art, slot: resolvedSlot });
-        }
+        merged.push(art);
       }
     }
 
     merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
     state.articles = merged;
+
+    const phData = await fetchJsonOrNull("./phenomena.json");
+    state.phenomena = Array.isArray(phData?.phenomena) ? phData.phenomena : [];
+
     renderStories();
   }
 
@@ -782,13 +782,8 @@
     syncNavUI();
 
     state.systemStatus = await fetchJsonOrNull("./system_status.json");
-    state.slot = state.view === "editions"
-      ? (state.systemStatus?.latest_edition?.slot || detectCurrentSlot())
-      : "all";
-
-    syncNavUI();
     renderDashboard();
-    await loadDataForCurrentMode();
+    await loadFeedsAndPhenomena();
     renderDashboard();
   }
 
@@ -800,37 +795,12 @@
   }
 
   for (const btn of els.viewButtons) {
-    btn.addEventListener("click", async () => {
+    btn.addEventListener("click", () => {
       const nextView = btn.getAttribute("data-view");
-      const nextSlot = btn.getAttribute("data-slot");
       if (!nextView) return;
       state.view = nextView;
-      if (nextView === "editions" && nextSlot) {
-        state.slot = nextSlot;
-      } else {
-        state.slot = "all";
-      }
       syncNavUI();
-      await loadDataForCurrentMode();
-    });
-  }
-
-  for (const btn of els.slotButtons) {
-    btn.addEventListener("click", async () => {
-      const nextSlot = btn.getAttribute("data-slot");
-      if (!nextSlot) return;
-      if (btn.getAttribute("data-view") === "timeline") {
-        state.view = "timeline";
-        state.slot = "all";
-      } else if (nextSlot === "all") {
-        state.view = "live";
-        state.slot = "all";
-      } else {
-        state.view = "editions";
-        state.slot = nextSlot;
-      }
-      syncNavUI();
-      await loadDataForCurrentMode();
+      renderStories();
     });
   }
 
@@ -875,11 +845,18 @@
 
   if (els.storyList) {
     els.storyList.addEventListener("click", async (e) => {
+      const phBtn = e.target.closest("[data-toggle-phenomenon]");
+      if (phBtn) {
+        const id = phBtn.getAttribute("data-toggle-phenomenon") || "";
+        state.expandedPhenomenonId = state.expandedPhenomenonId === id ? "" : id;
+        renderStories();
+        return;
+      }
+
       const timelineLink = e.target.closest("[data-open-from-timeline]");
       if (timelineLink) {
         const fp = timelineLink.getAttribute("data-open-from-timeline");
-        state.view = "live";
-        state.slot = "all";
+        state.view = "editions";
         syncNavUI();
         if (fp) {
           await toggleArticleDetail(fp);
