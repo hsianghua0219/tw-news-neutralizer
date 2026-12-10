@@ -23,8 +23,8 @@ DEFAULT_SCOUT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_WRITER_MODEL = "gemini-3.5-flash-lite"
 
 DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
-DEFAULT_ONLINE_PROMPT_FILE = "prompts/editor.md"
-DEFAULT_OFFLINE_PROMPT_FILE = "prompts/editor_offline.md"
+DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
+DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/phenomenon.md"
 
 
 def resolve_api_key(*env_names: str) -> str:
