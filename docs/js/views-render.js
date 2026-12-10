@@ -13,6 +13,7 @@
     formatTime,
     formatFullEditionDate,
     getTaipeiTodayYYMMDD,
+    getResetAnchorInfo,
     normalizeSources,
     getPrimaryDigestLink,
     getFilteredArticles,
@@ -144,76 +145,118 @@
     requestAnimationFrame(updateTabIndicator);
   }
 
-  function computeDailyTokens(st, todayYYMMDD) {
+  function computeEditionTotal(st) {
+    const direct = Number(st?.edition_total_count ?? st?.total_edition_count ?? NaN);
+    if (Number.isFinite(direct) && direct >= 0) {
+      return direct;
+    }
     const recent = Array.isArray(st?.recent_editions) ? st.recent_editions : [];
-    const todayEntries = recent.filter((e) => e && typeof e === "object" && e.date === todayYYMMDD);
-    if (todayEntries.length > 0) {
-      return todayEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0);
+    if (recent.length > 0) {
+      const fromRecent = recent.reduce((sum, e) => sum + Number(e?.edition_count || 0), 0);
+      if (fromRecent > 0) return fromRecent;
+    }
+    return (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
+  }
+
+  function computeLast24hBreakdown() {
+    const cutoffMs = Date.now() - 24 * 60 * 60 * 1000;
+    let edition24h = 0;
+    let digest24h = 0;
+
+    for (const item of state.articles || []) {
+      if (!item) continue;
+      const ts = new Date(item.published_at || "").getTime();
+      if (!Number.isFinite(ts) || ts >= cutoffMs) {
+        if (getContentType(item) === "edition") edition24h += 1;
+        else digest24h += 1;
+      }
+    }
+    return { edition24h, digest24h };
+  }
+
+  function computeDailyTokens(st, cycleYYMMDD) {
+    const recent = Array.isArray(st?.recent_editions) ? st.recent_editions : [];
+    const cycleEntries = recent.filter((e) => e && typeof e === "object" && e.date === cycleYYMMDD);
+    if (cycleEntries.length > 0) {
+      return cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0);
+    }
+    const latestDate = st?.latest_edition?.date || "";
+    if (latestDate && latestDate !== cycleYYMMDD) {
+      return 0;
     }
     return Number((st?.total_usage || {}).total_tokens || 0);
   }
 
-  function computeMonthlyTokens(st, refYYMMDD) {
-    const refParts = String(refYYMMDD || getTaipeiTodayYYMMDD()).split("/");
-    const ymPrefix = refParts.length >= 2 ? `${refParts[0]}/${refParts[1]}` : "";
-
-    if (ymPrefix && st?.monthly_usage && typeof st.monthly_usage === "object") {
-      const directVal = Number(st.monthly_usage[ymPrefix] ?? st.monthly_usage[ymPrefix.replace("/", "-")] ?? NaN);
+  function computeMonthlyTokens(st, cycleYM) {
+    if (cycleYM && st?.monthly_usage && typeof st.monthly_usage === "object") {
+      const directVal = Number(
+        st.monthly_usage[cycleYM] ?? st.monthly_usage[cycleYM.replace("/", "-")] ?? NaN
+      );
       if (Number.isFinite(directVal) && directVal >= 0) {
-        return { tokens: directVal, ym: ymPrefix };
+        return directVal;
       }
     }
 
     const recent = Array.isArray(st?.recent_editions) ? st.recent_editions : [];
     const monthEntries = recent.filter(
-      (e) => e && typeof e === "object" && String(e.date || "").startsWith(`${ymPrefix}/`)
+      (e) => e && typeof e === "object" && String(e.date || "").startsWith(`${cycleYM}/`)
     );
     if (monthEntries.length > 0) {
-      const sum = monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0);
-      return { tokens: sum, ym: ymPrefix };
+      return monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0);
     }
 
-    const fallbackTotal = Number((st?.total_usage || {}).total_tokens || 0);
-    return { tokens: fallbackTotal, ym: ymPrefix || "本月" };
+    const latestDate = st?.latest_edition?.date || "";
+    if (latestDate && !String(latestDate).startsWith(`${cycleYM}/`)) {
+      return 0;
+    }
+    return Number((st?.total_usage || {}).total_tokens || 0);
   }
 
   function renderDashboard() {
     const st = state.systemStatus;
+    const resetHour = st?.daily_reset_hour ?? st?.quota_reset_hour ?? 0;
+    const anchor = getResetAnchorInfo(Date.now(), resetHour);
+
     if (!st) {
       if (els.metricArticles) els.metricArticles.textContent = "—";
+      if (els.metricArticlesNote) els.metricArticlesNote.textContent = "歷史正刊累積";
       if (els.metricModes) els.metricModes.textContent = "—";
-      if (els.metricTokens) els.metricTokens.textContent = "—";
-      if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = "—";
-      if (els.metricUpdated) els.metricUpdated.textContent = "尚無 system_status.json";
-      if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = "尚無月計量資料";
+      if (els.metricModesNote) els.metricModesNote.textContent = "近 24 小時（正刊 / 摘要）";
+      if (els.metricTokens) els.metricTokens.textContent = "0 tokens";
+      if (els.metricUpdated) els.metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
+      if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = "0 tokens";
+      if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
       return;
     }
 
     const latest = st.latest_edition || {};
-    const todayYYMMDD = getTaipeiTodayYYMMDD();
-    const refDate = latest.date || state.editionDateYYMMDD || todayYYMMDD;
-    const editionCount = Number(st.edition_count ?? latest.edition_count ?? 0);
-    const digestCount = Number(st.digest_count ?? latest.digest_count ?? 0);
-    const totalArticles = Number(st.latest_article_count ?? editionCount + digestCount ?? state.articles.length ?? 0);
-    const dailyTokens = computeDailyTokens(st, todayYYMMDD);
-    const monthlyInfo = computeMonthlyTokens(st, refDate);
+    const editionTotal = computeEditionTotal(st);
+    const { edition24h, digest24h } = computeLast24hBreakdown();
+    const dailyTokens = computeDailyTokens(st, anchor.cycleYYMMDD);
+    const monthlyTokens = computeMonthlyTokens(st, anchor.cycleYM);
 
-    if (els.metricArticles) els.metricArticles.textContent = `${totalArticles} 篇`;
+    if (els.metricArticles) els.metricArticles.textContent = `${editionTotal} 篇`;
     if (els.metricArticlesNote) {
-      els.metricArticlesNote.textContent = `${refDate} · 摘要與正刊歸檔`;
+      els.metricArticlesNote.textContent = "歷史正刊累積";
     }
-    if (els.metricModes) els.metricModes.textContent = `${editionCount} / ${digestCount}`;
-    if (els.metricModesNote) els.metricModesNote.textContent = "正刊長文 / 即時摘要";
-    if (els.metricTokens) els.metricTokens.textContent = dailyTokens.toLocaleString();
+    if (els.metricModes) els.metricModes.textContent = `${edition24h} / ${digest24h}`;
+    if (els.metricModesNote) {
+      els.metricModesNote.textContent = "近 24 小時（正刊 / 摘要）";
+    }
+    if (els.metricTokens) {
+      els.metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
+    }
     if (els.metricUpdated) {
       const ts = st.updated_at || latest.generated_at;
-      els.metricUpdated.textContent = ts ? `本日累積 · 更新於 ${formatTime(ts)}` : "本日累積";
+      els.metricUpdated.textContent = ts
+        ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
+        : `本日用量（${anchor.resetLabel}）`;
     }
     if (els.metricMonthlyTokens) {
-      els.metricMonthlyTokens.textContent = Number(monthlyInfo.tokens || 0).toLocaleString();
+      els.metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
     }
     if (els.metricMonthlyNote) {
-      els.metricMonthlyNote.textContent = `${monthlyInfo.ym} 累積用量`;
+      els.metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
     }
   }
 
