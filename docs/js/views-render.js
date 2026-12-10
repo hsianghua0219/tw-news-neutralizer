@@ -375,7 +375,7 @@
           <h3 class="about-panel-title">技術概要</h3>
           <ul class="about-list">
             <li>採自動化排程與靜態 JSON 歸檔架構，前端以原生 HTML、拆分 CSS 與模組化 JavaScript 渲染，無需重型框架即可快速載入。</li>
-            <li>整合即時快訊、正刊長文、長期結構性議題與由下而上大事記時間軸，並支援低彩度紙本／深色夜讀主題與字體字級調整。</li>
+            <li>整合即時快訊、正刊長文、長期公共議題與由下而上大事記時間軸，並支援低彩度紙本／深色夜讀主題與字體字級調整。</li>
           </ul>
         </section>
 
@@ -442,7 +442,7 @@
     if (!els.storyList) return;
     const nodes = getTimelineNodes();
     if (!nodes.length) {
-      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的正刊或短期現象時間節點。</div>`;
+      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的正刊時間節點。</div>`;
       if (els.zoomHint) els.zoomHint.textContent = "";
       return;
     }
@@ -461,7 +461,7 @@
       els.zoomHint.textContent =
         omitted > 0
           ? `顯示 ${visible.length} / ${total} 個節點（此級距省略 ${omitted} 個節點）`
-          : `完整顯示 ${visible.length} 個節點（正刊＋短期現象）`;
+          : `完整顯示 ${visible.length} 個正刊節點`;
     }
 
     const oldest = nodes[total - 1];
@@ -488,34 +488,16 @@
               `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
             : "";
 
-        const catText =
-          node.nodeType === "short_term"
-            ? `[短期現象] ${node.category}`
-            : node.category;
-
         const tierClass =
           node.scoreBase >= 9 ? "chronicle-item--tier-lg chronicle-item--prominent" : "chronicle-item--tier-md";
-
-        const actionAttr =
-          node.nodeType === "edition"
-            ? `data-open-from-timeline="${escapeHtml(node.id)}"`
-            : `data-toggle-phenomenon="${escapeHtml(node.id)}"`;
-
-        const isPhenomenonExpanded =
-          node.nodeType === "short_term" && state.expandedPhenomenonId === node.id;
 
         return `
           ${stampHtml}
           <div class="chronicle-item ${tierClass}">
             <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
-            <span class="chronicle-cat">${escapeHtml(catText)}</span>
-            <button type="button" class="chronicle-link" ${actionAttr}>${escapeHtml(node.title)}</button>
+            <span class="chronicle-cat">${escapeHtml(node.category)}</span>
+            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}">${escapeHtml(node.title)}</button>
           </div>
-          ${
-            isPhenomenonExpanded && node.observation
-              ? `<div class="timeline-phenomenon-note">${escapeHtml(node.observation)}</div>`
-              : ""
-          }
         `;
       })
       .join("");
@@ -533,7 +515,7 @@
     if (!els.storyList) return;
     const topics = getLongTermTopics();
     if (!topics.length) {
-      els.storyList.innerHTML = `<div class="empty-state">目前尚無符合條件的長期結構性議題紀錄。</div>`;
+      els.storyList.innerHTML = `<div class="empty-state">目前尚無符合條件的議題追蹤紀錄。</div>`;
       return;
     }
 
@@ -541,32 +523,41 @@
       .map((topic, idx) => {
         const id = String(topic.id || `topic-${idx}`);
         const cat = getCategory(topic);
-        const isExpanded = state.expandedPhenomenonId === id;
-        const kws = Array.isArray(topic.keywords) ? topic.keywords : [];
+        const tag = String(topic.tag || "").trim();
+        const title = topic.issue_title || topic.title || "未命名議題";
+        const summary = topic.summary || topic.latest_observation || "";
+        const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
+        const isExpanded = state.expandedTopicId === id;
         const sources = normalizeSources(topic);
+        const recentTitles = Array.isArray(topic.recent_titles)
+          ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
+          : [];
+        const sourceNames = Array.isArray(topic.sources)
+          ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
+          : [];
 
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-topic-id="${escapeHtml(id)}">
             <div class="story-meta">
               <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
-              <span class="generation-badge generation-badge--edition">長期議題</span>
-              <span class="tracking-badge">追蹤 ${Number(topic.hit_count || 1)} 次</span>
+              ${tag ? `<span class="topic-kw-chip"># ${escapeHtml(tag)}</span>` : ""}
+              <span class="tracking-badge">整合 ${reportCount} 則報導</span>
               <time class="story-time">${escapeHtml(formatTime(topic.updated_at || topic.created_at))}</time>
             </div>
-            <h3 class="story-title">${escapeHtml(topic.title || "未命名長期議題")}</h3>
-            ${topic.latest_observation ? `<p class="story-lead">${escapeHtml(topic.latest_observation)}</p>` : ""}
-            ${
-              kws.length
-                ? `<div class="topic-keywords">${kws.map((k) => `<span class="topic-kw-chip"># ${escapeHtml(k)}</span>`).join("")}</div>`
-                : ""
-            }
+            <h3 class="story-title">${escapeHtml(title)}</h3>
+            ${summary ? `<p class="story-lead">${escapeHtml(summary)}</p>` : ""}
             ${
               isExpanded
                 ? `
               <div class="story-expanded-body">
-                ${topic.latest_observation ? `<p class="story-background">${escapeHtml(topic.latest_observation)}</p>` : ""}
+                ${summary ? `<p class="story-background">${escapeHtml(summary)}</p>` : ""}
+                ${
+                  sourceNames.length
+                    ? `<div class="topic-keywords">${sourceNames.map((s) => `<span class="topic-kw-chip">${escapeHtml(s)}</span>`).join("")}</div>`
+                    : ""
+                }
                 <div class="sources-panel">
-                  <span class="sources-heading">近期相關新聞報導</span>
+                  <span class="sources-heading">相關報導脈絡</span>
                   ${
                     sources.length
                       ? `<ul class="source-timeline">${sources
@@ -578,7 +569,11 @@
                         </li>`
                           )
                           .join("")}</ul>`
-                      : `<p class="muted">尚無相關報導連結。</p>`
+                      : recentTitles.length
+                        ? `<ul class="source-timeline">${recentTitles
+                            .map((t) => `<li><span class="source-tag">報導</span><span>${escapeHtml(t)}</span></li>`)
+                            .join("")}</ul>`
+                        : `<p class="muted">尚無相關報導明細。</p>`
                   }
                 </div>
               </div>
@@ -586,7 +581,7 @@
                 : ""
             }
             <div class="story-footer">
-              <button type="button" class="further-reading-btn" data-toggle-phenomenon="${escapeHtml(id)}" aria-expanded="${isExpanded ? "true" : "false"}">
+              <button type="button" class="further-reading-btn" data-toggle-topic="${escapeHtml(id)}" aria-expanded="${isExpanded ? "true" : "false"}">
                 <span>${isExpanded ? "收合脈絡詳情" : "查看脈絡詳情"}</span>
                 <span class="further-reading-arrow" aria-hidden="true">${isExpanded ? "▲" : "▼"}</span>
               </button>
