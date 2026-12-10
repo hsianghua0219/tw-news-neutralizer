@@ -10,6 +10,6 @@
 - search_keywords：promote_to_edition 為 true 時填 1-3 個簡短繁中檢索詞，否則 []
 
 輸出格式：
-- 新事件：{"fp":"...","primary_id":"N1","duplicate_ids":["N2"],"category":"政治|民生|社會|國際|科技","title":"15-28字中性標題","digest":"1-2句客觀事實摘要(<=90字)","promote_to_edition":false,"search_keywords":[]}
+- 新事件：{"fp":"...","primary_id":"N1","duplicate_ids":["N2"],"category":"國際=科技>民生=社會>政策=政治; 擇一(2字)","tag":"2-4字精準標籤" ,"title":"15-28字中性標題","digest":"1-2句客觀事實摘要(<=90字)","promote_to_edition":false,"search_keywords":[]}
 - 重複既有指紋：{"fp":"<exact>","primary_id":"","duplicate_ids":["N2"]}
 - 無符合項目：[]
