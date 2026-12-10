@@ -20,6 +20,8 @@ from gemini_core import (
     trim_text,
 )
 
+_ALLOWED_CATEGORIES = {"政治", "民生", "社會", "國際", "科技"}
+
 
 def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integrate: int) -> list[list[dict[str, Any]]]:
     safe_size = max(1, batch_size)
@@ -28,8 +30,12 @@ def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integr
 
 
 def _format_compact_line(code: str, item: dict[str, Any], summary_max_chars: int) -> str:
-    raw_body = item.get("summary") or item.get("rss_text") or item.get("title") or ""
-    return f"[{code}]{trim_text(str(raw_body), summary_max_chars)}"
+    title = str(item.get("title") or "").strip()
+    raw_body = item.get("summary") or item.get("rss_text") or ""
+    snippet = trim_text(str(raw_body), summary_max_chars)
+    if snippet and snippet != title:
+        return f"[{code}] {title}｜{snippet}"
+    return f"[{code}] {trim_text(title, summary_max_chars)}"
 
 
 def _resolve_batch_mmdd(batch_items: list[dict[str, Any]]) -> str:
@@ -105,6 +111,24 @@ def _parse_bool_flag(val: Any, default: bool = False) -> bool:
     return default
 
 
+def _normalize_category(raw: Any) -> str:
+    cat = str(raw or "").strip()
+    return cat if cat in _ALLOWED_CATEGORIES else "社會"
+
+
+def _normalize_keywords(raw: Any) -> list[str]:
+    if not isinstance(raw, list):
+        return []
+    out: list[str] = []
+    for k in raw:
+        kw = " ".join(str(k or "").split()).strip()
+        if kw and kw not in out:
+            out.append(kw[:24])
+        if len(out) >= 3:
+            break
+    return out
+
+
 def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
     text = (raw_text or "").strip()
     if text.startswith("```"):
@@ -123,7 +147,11 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
                     "fp": fp,
                     "primary_id": "",
                     "duplicate_ids": [],
-                    "needs_online_search": False,
+                    "category": "社會",
+                    "title": "",
+                    "digest": "",
+                    "promote_to_edition": False,
+                    "search_keywords": [],
                 })
         elif isinstance(elem, dict):
             fp = _sanitize_fp(str(elem.get("fp") or ""))
@@ -137,15 +165,22 @@ def _parse_scout_entries(raw_text: str) -> list[dict[str, Any]]:
                 for d in dup_list
                 if str(d).strip().upper() and str(d).strip().upper() != primary_id
             ]
-            raw_online = elem.get("needs_online_search")
-            if raw_online is None:
-                raw_online = elem.get("needs_online")
+            raw_promote = elem.get("promote_to_edition")
+            if raw_promote is None:
+                raw_promote = elem.get("needs_edition") or elem.get("needs_online_search")
+
+            promote = _parse_bool_flag(raw_promote, default=False)
+            keywords = _normalize_keywords(elem.get("search_keywords")) if promote else []
 
             entries.append({
                 "fp": fp,
                 "primary_id": primary_id,
                 "duplicate_ids": list(dict.fromkeys(dup_ids)),
-                "needs_online_search": _parse_bool_flag(raw_online, default=False),
+                "category": _normalize_category(elem.get("category")),
+                "title": str(elem.get("title") or "").strip(),
+                "digest": str(elem.get("digest") or elem.get("summary") or "").strip(),
+                "promote_to_edition": promote,
+                "search_keywords": keywords,
             })
     return entries
 
@@ -159,7 +194,6 @@ def _item_to_ref(code: str, item: dict[str, Any]) -> dict[str, str]:
         "url": str(item.get("url") or ""),
         "published_at": str(item.get("published_at") or ""),
         "summary": str(item.get("summary") or ""),
-        "rss_text": str(item.get("rss_text") or ""),
     }
 
 
@@ -169,85 +203,6 @@ def _append_unique_ref(ref_list: list[dict[str, str]], ref: dict[str, str]) -> b
         return False
     ref_list.append(ref)
     return True
-
-
-def _extract_match_terms(text: str) -> set[str]:
-    cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", " ", (text or "").lower())
-    terms: set[str] = set()
-    for seg in cleaned.split():
-        if len(seg) >= 2:
-            terms.add(seg)
-        if re.fullmatch(r"[\u4e00-\u9fff]+", seg) and len(seg) >= 2:
-            for i in range(len(seg) - 1):
-                terms.add(seg[i : i + 2])
-    return terms
-
-
-def _attach_deduped_related_coverage(
-    event_records: dict[str, dict[str, Any]],
-    new_fps: list[str],
-    deduped_items: list[dict[str, Any]],
-    max_per_event: int = 3,
-) -> int:
-    for fp in new_fps:
-        event_records[fp].setdefault("related_coverage", [])
-    if not new_fps or not deduped_items:
-        return 0
-
-    event_terms_map: dict[str, set[str]] = {}
-    for fp in new_fps:
-        primary = event_records[fp].get("primary") or {}
-        fp_body = re.sub(r"^\d{4}_", "", fp.replace("_", " "))
-        event_terms_map[fp] = (
-            _extract_match_terms(fp_body)
-            | _extract_match_terms(str(primary.get("title") or ""))
-            | _extract_match_terms(str(primary.get("summary") or "")[:120])
-        )
-
-    attached_count = 0
-    for item in deduped_items:
-        url = str(item.get("url") or "").strip()
-        if not url:
-            continue
-        item_terms = _extract_match_terms(str(item.get("title") or "")) | _extract_match_terms(
-            str(item.get("summary") or "")[:120]
-        )
-        if not item_terms:
-            continue
-
-        best_fp: str | None = None
-        best_hits = 0
-        for fp in new_fps:
-            hits = len(event_terms_map[fp] & item_terms)
-            if hits >= 3 and hits > best_hits:
-                best_hits = hits
-                best_fp = fp
-
-        if not best_fp:
-            continue
-        rec = event_records[best_fp]
-        if len(rec["related_coverage"]) >= max_per_event:
-            continue
-
-        existing_urls = {
-            str((rec.get("primary") or {}).get("url") or ""),
-            *(str(r.get("url") or "") for r in (rec.get("supplemental_refs") or [])),
-            *(str(r.get("url") or "") for r in rec["related_coverage"]),
-        }
-        if url in existing_urls:
-            continue
-
-        rec["related_coverage"].append(
-            {
-                "source": str(item.get("source") or ""),
-                "title": str(item.get("title") or ""),
-                "url": url,
-                "published_at": str(item.get("published_at") or ""),
-                "summary": str(item.get("summary") or ""),
-            }
-        )
-        attached_count += 1
-    return attached_count
 
 
 def run_offline_fp_batch(
@@ -324,7 +279,7 @@ def run_stage1_scout(
     candidates = collected["candidates"]
     system_instruction, prompt_source = load_prompt_text(prompt_file)
     batches = _build_batches(candidates, batch_size=batch_size, max_integrate=max_integrate)
-    print(f"[Scout FP] 模型：{model} | 提示詞：{prompt_source} | 候選：{len(candidates)} | 批次：{len(batches)}")
+    print(f"[Scout 摘要] 模型：{model} | 提示詞：{prompt_source} | 候選：{len(candidates)} | 批次：{len(batches)}")
 
     client = genai.Client(api_key=scout_key)
     batch_results: list[dict[str, Any]] = []
@@ -360,14 +315,18 @@ def run_stage1_scout(
                 matched_fp = _find_matching_existing_fp(raw_fp, known_fps)
                 primary_code = entry.get("primary_id", "")
                 dup_codes = entry.get("duplicate_ids", [])
-                needs_online = bool(entry.get("needs_online_search", False))
+                promote = bool(entry.get("promote_to_edition", False))
+                keywords = entry.get("search_keywords") or []
 
                 if matched_fp:
                     matched_history_or_existing += 1
                     if matched_fp in event_records:
                         record = event_records[matched_fp]
-                        if needs_online:
-                            record["needs_online_search"] = True
+                        if promote:
+                            record["promote_to_edition"] = True
+                            for kw in keywords:
+                                if kw not in record["search_keywords"] and len(record["search_keywords"]) < 3:
+                                    record["search_keywords"].append(kw)
                         for code in ([primary_code] if primary_code else []) + dup_codes:
                             if code in id_map:
                                 _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code]))
@@ -388,12 +347,22 @@ def run_stage1_scout(
                         if code in id_map:
                             _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code]))
 
+                    primary_ref = _item_to_ref(primary_code, primary_item)
+                    title = entry.get("title") or primary_ref["title"]
+                    digest_text = entry.get("digest") or primary_ref["summary"] or title
+                    if promote and not keywords:
+                        keywords = [re.sub(r"^\d{4}_", "", raw_fp).replace("_", " ").strip()]
+
                     event_records[raw_fp] = {
                         "fp": raw_fp,
-                        "needs_online_search": needs_online,
-                        "primary": _item_to_ref(primary_code, primary_item),
+                        "content_type": "digest",
+                        "category": entry.get("category") or "社會",
+                        "title": title,
+                        "digest": digest_text,
+                        "promote_to_edition": promote,
+                        "search_keywords": keywords,
+                        "primary": primary_ref,
                         "supplemental_refs": supp_refs,
-                        "related_coverage": [],
                     }
 
         print(
@@ -401,19 +370,18 @@ def run_stage1_scout(
             f"新增事件：{added_events}（本輪累計 {len(new_fps)}）| 命中既有/歷史指紋略過：{matched_history_or_existing}"
         )
 
-    attached_related = _attach_deduped_related_coverage(event_records, new_fps, collected["deduped_items"])
     ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
-    events_for_stage2 = [event_records[fp] for fp in new_fps]
-    online_needed_count = sum(1 for ev in events_for_stage2 if ev.get("needs_online_search"))
+    events_for_downstream = [event_records[fp] for fp in new_fps]
+    edition_candidates_count = sum(1 for ev in events_for_downstream if ev.get("promote_to_edition"))
 
     print(
-        f"=== Scout 關鍵字指紋完成｜成功批次：{ok_batches}/{len(batches)}｜"
-        f"本輪新事件：{len(new_fps)}（需聯網：{online_needed_count}、離線RSS：{len(new_fps) - online_needed_count}）｜"
-        f"掛載查重相關報導：{attached_related}｜Tokens：{total_usage['total_tokens']} ==="
+        f"=== Scout 摘要完成｜成功批次：{ok_batches}/{len(batches)}｜"
+        f"本輪新摘要：{len(new_fps)}（正刊候選：{edition_candidates_count}、僅摘要：{len(new_fps) - edition_candidates_count}）｜"
+        f"Tokens：{total_usage['total_tokens']} ==="
     )
 
     return {
-        "phase": "stage1_scout_keyword_fp_bound",
+        "phase": "stage1_scout_digest",
         "model": model,
         "prompt_source": prompt_source,
         "hours": hours,
@@ -423,7 +391,6 @@ def run_stage1_scout(
         "inherited_fp_count": len(inherited_fps),
         "filtered_out": collected["filtered_out"],
         "deduped_count": collected["deduped_count"],
-        "attached_related_coverage_count": attached_related,
         "candidate_count": len(candidates),
         "processed_batch_count": len(batch_results),
         "planned_batch_count": len(batches),
@@ -432,8 +399,8 @@ def run_stage1_scout(
         "fp_count": len(new_fps),
         "fps": new_fps,
         "known_fps": known_fps,
-        "needs_online_search_count": online_needed_count,
-        "events": events_for_stage2,
+        "edition_candidate_count": edition_candidates_count,
+        "events": events_for_downstream,
         "total_usage": total_usage,
         "batches": batch_results,
     }
