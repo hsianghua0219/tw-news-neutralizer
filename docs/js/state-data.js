@@ -65,9 +65,9 @@
     systemStatus: null,
     editionDateYYMMDD: "",
     articles: [],
-    phenomena: [],
+    topics: [],
     expandedFp: "",
-    expandedPhenomenonId: "",
+    expandedTopicId: "",
     detailCache: new Map(),
     initialized: false,
   };
@@ -279,16 +279,16 @@
   }
 
   function getLongTermTopics() {
-    return (state.phenomena || []).filter((p) => {
-      if (!p || p.horizon !== "long_term") return false;
-      if (state.category !== "ALL" && getCategory(p) !== state.category) return false;
-      if (state.hidePolitics && isPoliticsCategory(p)) return false;
+    return (state.topics || []).filter((t) => {
+      if (!t || typeof t !== "object") return false;
+      if (state.category !== "ALL" && getCategory(t) !== state.category) return false;
+      if (state.hidePolitics && isPoliticsCategory(t)) return false;
       return true;
     });
   }
 
   function getTimelineNodes() {
-    const editionNodes = (state.articles || [])
+    return (state.articles || [])
       .filter((item) => {
         if (!item || getContentType(item) !== "edition") return false;
         if (state.category !== "ALL" && getCategory(item) !== state.category) return false;
@@ -302,27 +302,8 @@
         timestamp: item.published_at || "",
         observation: buildShortLead(item.background),
         scoreBase: 8 + normalizeSources(item).length,
-      }));
-
-    const shortTermNodes = (state.phenomena || [])
-      .filter((p) => {
-        if (!p || p.horizon !== "short_term") return false;
-        if (state.category !== "ALL" && getCategory(p) !== state.category) return false;
-        return true;
-      })
-      .map((p) => ({
-        nodeType: "short_term",
-        id: String(p.id || ""),
-        title: p.title || "未命名短期現象",
-        category: getCategory(p),
-        timestamp: p.observed_at || p.updated_at || p.created_at || "",
-        observation: p.latest_observation || "",
-        scoreBase: 6 + Number(p.hit_count || 1),
-      }));
-
-    return [...editionNodes, ...shortTermNodes].sort((a, b) =>
-      String(b.timestamp || "").localeCompare(String(a.timestamp || ""))
-    );
+      }))
+      .sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
   }
 
   async function toggleArticleDetail(fp, onAfterRender) {
@@ -361,7 +342,7 @@
     if (typeof onAfterRender === "function") onAfterRender();
   }
 
-  async function loadFeedsAndPhenomena(onAfterRender) {
+  async function loadFeedsAndTopics(onAfterRender) {
     const latest = state.systemStatus?.latest_edition || {};
     const targetDate = latest.date || getTaipeiTodayYYMMDD();
     state.editionDateYYMMDD = targetDate;
@@ -396,8 +377,8 @@
     merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
     state.articles = merged;
 
-    const phData = await fetchJsonOrNull("./phenomena.json");
-    state.phenomena = Array.isArray(phData?.phenomena) ? phData.phenomena : [];
+    const topicsData = await fetchJsonOrNull("./topics.json");
+    state.topics = Array.isArray(topicsData?.topics) ? topicsData.topics : [];
 
     if (typeof onAfterRender === "function") onAfterRender();
   }
@@ -426,6 +407,6 @@
     getLongTermTopics,
     getTimelineNodes,
     toggleArticleDetail,
-    loadFeedsAndPhenomena,
+    loadFeedsAndTopics,
   });
 })();
