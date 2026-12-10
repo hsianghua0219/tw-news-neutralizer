@@ -10,6 +10,22 @@ import requests
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/rss+xml, application/xml, text/xml, */*",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+}
+
+READER_HEADERS = {
+    "User-Agent": "Feedly/1.0 (+http://www.feedly.com/fetcher.html; like FeedFetcher-Google)",
+    "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+}
+
 DEFAULT_FEEDS = [
     {
         "source": "中央通訊社",
@@ -30,10 +46,14 @@ DEFAULT_FEEDS = [
     {
         "source": "中央廣播電臺 Rti",
         "url": "https://www.rti.org.tw/rss",
+        "channel": "reader",
+        "referer": "https://www.rti.org.tw/",
     },
     {
         "source": "上下游 News&Market",
         "url": "https://www.newsmarket.com.tw/feed/",
+        "channel": "reader",
+        "referer": "https://www.newsmarket.com.tw/",
     },
     {
         "source": "環境資訊中心",
@@ -116,14 +136,23 @@ def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
     return ""
 
 
-def _fetch_single_xml(url: str, timeout: int) -> ET.Element:
+def _build_headers(channel: str = "browser", referer: str = "") -> dict[str, str]:
+    base = dict(READER_HEADERS if channel == "reader" else BROWSER_HEADERS)
+    if referer:
+        base["Referer"] = referer
+    return base
+
+
+def _fetch_single_xml(
+    url: str,
+    timeout: int,
+    channel: str = "browser",
+    referer: str = "",
+) -> ET.Element:
     resp = requests.get(
         url,
         timeout=timeout,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            "Accept": "application/rss+xml, application/xml, text/xml, */*",
-        },
+        headers=_build_headers(channel=channel, referer=referer),
     )
     resp.raise_for_status()
     return ET.fromstring(resp.content)
@@ -147,13 +176,15 @@ def fetch_recent_rss(
         source = feed["source"]
         urls = feed["urls"] if "urls" in feed else [feed["url"]]
         feed_cap = int(feed.get("max_items") or max_items_per_feed)
+        channel = str(feed.get("channel") or "browser").strip().lower()
+        referer = str(feed.get("referer") or "").strip()
         kept_count = 0
         scanned_count = 0
         feed_errors = 0
 
         for url in urls:
             try:
-                root = _fetch_single_xml(url, timeout)
+                root = _fetch_single_xml(url, timeout, channel=channel, referer=referer)
             except Exception as exc:
                 feed_errors += 1
                 errors.append(f"{source} ({url}): {exc}")
