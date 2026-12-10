@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/tokens-layout.css" />
-  <link rel="stylesheet" href="./assets/cards-reader.css" />
-  <link rel="stylesheet" href="./assets/timeline.css" />
+  <link rel="stylesheet" href="./assets/tokens-layout.css">
+  <link rel="stylesheet" href="./assets/cards-reader.css">
+  <link rel="stylesheet" href="./assets/timeline.css">
   <script defer src="./js/state-data.js"></script>
   <script defer src="./js/views-render.js"></script>
   <script defer src="./js/interactions.js"></script>
@@ -23,25 +23,23 @@
         <h1>臺灣觀聞摘錄</h1>
       </a>
     </div>
-    <div class="masthead-actions">
-      <div class="theme-switch" role="group" aria-label="色彩主題">
-        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-        </button>
-        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-      </div>
+    <div class="theme-switch" role="group" aria-label="色彩主題">
+      <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      </button>
+      <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
   </header>
 
   <nav id="slot-nav" class="publication-nav" aria-label="版面分頁切換">
     <div class="publication-nav-inner">
       <button class="pub-tab" type="button" data-view="live" aria-current="page">即時</button>
-      <button class="pub-tab" type="button" data-view="editions" aria-current="false">正刊</button>
+      <button class="pub-tab" type="button" data-view="editions" aria-current="false">多源彙整</button>
       <button class="pub-tab" type="button" data-view="topics" aria-current="false">議題</button>
-      <button class="pub-tab pub-tab--timeline" type="button" data-view="timeline" aria-current="false">時間軸</button>
-      <button type="button" class="pub-tab" data-view="about">關於</button>
+      <button class="pub-tab" type="button" data-view="timeline" aria-current="false">時間軸</button>
+      <button class="pub-tab" type="button" data-view="about" aria-current="false">關於</button>
     </div>
   </nav>
 
@@ -53,31 +51,19 @@
       </div>
 
       <nav class="category-bar" aria-label="門類篩選">
-        <button class="cat-chip" type="button" data-cat="ALL" title="全部門類" aria-pressed="true">全部</button>
-        <button class="cat-chip" type="button" data-cat="民生經濟" title="民生經濟" aria-pressed="false">民生</button>
-        <button class="cat-chip" type="button" data-cat="社會公共" title="社會公共" aria-pressed="false">社會</button>
-        <button class="cat-chip" type="button" data-cat="台灣政治" title="臺灣政治" aria-pressed="false">政治</button>
-        <button class="cat-chip" type="button" data-cat="科技產業" title="科技產業" aria-pressed="false">科技</button>
-        <button class="cat-chip" type="button" data-cat="國際動態" title="國際動態" aria-pressed="false">國際</button>
+        <button class="cat-chip" type="button" data-cat="ALL" aria-pressed="true">全部</button>
+        <button class="cat-chip" type="button" data-cat="民生經濟" aria-pressed="false">民生</button>
+        <button class="cat-chip" type="button" data-cat="社會公共" aria-pressed="false">社會</button>
+        <button class="cat-chip" type="button" data-cat="臺灣政治" aria-pressed="false">政治</button>
+        <button class="cat-chip" type="button" data-cat="科技產業" aria-pressed="false">科技</button>
+        <button class="cat-chip" type="button" data-cat="國際動態" aria-pressed="false">國際</button>
       </nav>
 
-      <div class="news-controls-wrap">
-        <div class="news-top-bar">
-          <button type="button" id="reader-tools-toggle" class="reader-tools-trigger" aria-expanded="false" aria-controls="reader-tool-controls">
-            字體與字級設定
-          </button>
-
-          <div id="feed-tools" class="feed-tools">
-            <label class="toggle politics-toggle" for="politics-toggle">
-              <input class="toggle-input" id="politics-toggle" type="checkbox" aria-label="隱藏政治">
-              <span id="politics-toggle-label" class="politics-toggle-text" aria-live="polite">隱藏 0 篇政治</span>
-            </label>
-          </div>
-        </div>
-
-        <div id="reader-tool-controls" class="reader-tool-controls" hidden>
+      <details class="news-controls-wrap">
+        <summary class="reader-tools-trigger">字體與字級設定</summary>
+        <div class="reader-tool-controls">
           <div class="segmented-control" role="group" aria-label="字體風格">
-            <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">報刊經典（襯線標／黑體文）</button>
+            <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">報刊經典</button>
             <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代黑體</button>
             <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅明體</button>
           </div>
@@ -88,7 +74,7 @@
             <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
           </div>
         </div>
-      </div>
+      </details>
 
       <div id="timeline-zoom-bar" class="timeline-zoom-bar" hidden aria-label="時間軸級距縮放">
         <span class="zoom-label">時間軸級距</span>
@@ -110,12 +96,12 @@
         <div class="metric">
           <span>載錄篇目</span>
           <strong id="metric-articles">—</strong>
-          <span id="metric-articles-note" class="status-note">摘要與正刊歸檔</span>
+          <span id="metric-articles-note" class="status-note">多源彙整累積</span>
         </div>
         <div class="metric">
           <span>體例分佈</span>
           <strong id="metric-modes">—</strong>
-          <span id="metric-modes-note" class="status-note">正刊長文 / 即時摘要</span>
+          <span id="metric-modes-note" class="status-note">近 24 小時（多源彙整 / 選讀）</span>
         </div>
         <div class="metric">
           <span>本日耗用字元量</span>
@@ -125,8 +111,8 @@
         <div class="metric">
           <span>本月計量</span>
           <strong id="metric-monthly-tokens">—</strong>
-          <span class="status-note" id="metric-monthly-note">當月累積</span>
-</div>
+          <span id="metric-monthly-note" class="status-note">當月累積</span>
+        </div>
       </div>
     </section>
   </main>
