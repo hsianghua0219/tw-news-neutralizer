@@ -1,0 +1,42 @@
+{
+  "fp": "1210_日本政府_研議修非核三原則",
+  "content_type": "digest",
+  "slot": "run_2357",
+  "generated_at": "2026-12-10T23:57:35+08:00",
+  "title": "日本擬修非核三原則 允許緊急時引進核武",
+  "category": "國際",
+  "published_at": "2026-12-10T18:22:45+08:00",
+  "background": "根據日媒取得草案，日本政府研議修改非核三原則中「不引進」核武的規定，若發生緊急事態將例外性允許引進核武。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "日本擬修非核三原則 允許緊急時引進核武",
+      "url": "https://www.cna.com.tw/news/aopl/202612100289.aspx",
+      "published_at": "2026-12-10T18:22:45+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_日本政府_研議修非核三原則.json",
+  "primary_source": {
+    "batch_code": "N17",
+    "id": "https://www.cna.com.tw/news/aopl/202612100289.aspx",
+    "source": "中央通訊社",
+    "title": "日本擬修非核三原則 允許緊急時引進核武",
+    "url": "https://www.cna.com.tw/news/aopl/202612100289.aspx",
+    "published_at": "2026-12-10T18:22:45+08:00",
+    "summary": "（中央社東京10日綜合外電報導）根據日媒近期取得的草案顯示，關於日本核子基本方針「非核三原則」之中「不引進」核武部分，日本政府研議改成若發生緊急事態，將會例外性地允許引進核武。"
+  },
+  "supplemental_refs": []
+}

@@ -1,0 +1,87 @@
+{
+  "fp": "1210_行政院_修法納核安3原則與廢除核家園",
+  "content_type": "edition",
+  "slot": "run_2357",
+  "generated_at": "2026-12-10T23:57:35+08:00",
+  "title": "行政院通過修法刪除環境基本法非核家園並將核安三原則入法",
+  "category": "政治",
+  "published_at": "2026-12-10T20:29:18+08:00",
+  "background": "為配合「廢除非核家園」公投結果，行政院會於10日通過修法草案，正式刪除《環境基本法》第23條中的「非核家園」文字，並增訂核安無虞、核廢有解與社會共識等「核安三原則」入法；同步修正《氣候變遷因應法》，將非核家園願景調整為逐步落實溫室氣體淨零排放目標。\n\n此修法牽動國內整體能源轉型、核電廠重啟評估及產業發展脈絡。由於核二與核四廠皆位於新北市境內，新北市長侯榮宜出席行政院會時強調核安為重，並應回應民意。同時，能源議題也引發產業界對供電穩定的關注，經濟部則對此回應表示，經定期會議確認，2035年前整體供電量能可滿足民生及半導體等供應鏈需求。",
+  "perspectives": {
+    "side_a": {
+      "label": "行政院與官方立場",
+      "points": [
+        "處理核能與核電重啟秉持核安無虞、核廢有解與社會共識三原則，並正式推動入法。",
+        "氣候變遷因應法修正為逐步落實溫室氣體淨零排放目標。",
+        "經濟部強調2035年前整體供電量能可滿足民生、半導體與AI供應鏈需求。"
+      ]
+    },
+    "side_b": {
+      "label": "在野黨與團體立場",
+      "points": [
+        "國民黨團質疑三大原則入法標準與定義模糊，恐變相拖延核二、核三重啟，將全民支持核電共識無限期卡關。",
+        "民眾黨團主張應以低碳電力取代非核家園並首度明定排放門檻，認為核安與核廢屬工程問題無需入法，能源政策錯誤應儘速修正。"
+      ]
+    }
+  },
+  "notice": "多源交叉比對顯示來源2為無關之黃仁勳訪台行程新聞，已依法過濾剔除，僅保留核安修法相關實質內容。",
+  "needs_followup": true,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "公視新聞網",
+      "title": "政院提修法納核安3原則 在野質疑拖延核二、核三重啟",
+      "url": "https://news.pts.org.tw/article/839529",
+      "published_at": "2026-12-10T20:29:18+08:00"
+    },
+    {
+      "tag": "多源補充",
+      "source": "三立新聞",
+      "title": "黃仁勳稱訪台40次從未見過官員 行政院：尊重黃仁勳個人行程安排與說法 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1lMTI4Rmo3a2JtdFU0LUtuNTZ1ZWFFQ015S1hlNExkYUVzQjIxdGJnUjl1eWx0OEMxSU9nak1pQ2FnS0JHVlI5T9IBTEFVX3lxTFBmWS1TUldVa0VPSHBHalVrbzBXRU51YVJHYXJJamZjdU9kTU9HUnd1eC1pb0pQcE1yRTcwdnlveldMUVpNUXlaM3RBYk4?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "published_at": "Thu, 10 Dec 2026 05:42:00 GMT"
+    },
+    {
+      "tag": "相關報導",
+      "source": "公視新聞網",
+      "title": "政院提修法納核安無虞等3原則 廢核團體質疑無檢驗標準",
+      "url": "https://news.pts.org.tw/article/839528",
+      "published_at": "2026-12-10T20:29:02+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_行政院_修法納核安3原則與廢除核家園.json",
+  "primary_source": {
+    "batch_code": "N19",
+    "id": "https://news.pts.org.tw/article/839529",
+    "source": "公視新聞網",
+    "title": "政院提修法納核安3原則 在野質疑拖延核二、核三重啟",
+    "url": "https://news.pts.org.tw/article/839529",
+    "published_at": "2026-12-10T20:29:18+08:00",
+    "summary": "配合「廢除非核家園」公投結果，行政院會今（10）日通過《環境基本法》和《氣候變遷因應法》修正草案，刪除「非核家園」等文字，改以「淨零碳排為目標」，並將作為「重啟核電」依據的「核安三原則」入法。不過，在野質疑，這可能會延緩「核二、核三」重啟進度；接下來，藍白黨團各提的版本，有望跟政院版一併到委員會討論。"
+  },
+  "supplemental_refs": [
+    {
+      "source": "公視新聞網",
+      "title": "政院提修法納核安3原則 在野質疑拖延核二、核三重啟",
+      "url": "https://news.pts.org.tw/article/839529",
+      "published_at": "2026-12-10T20:29:18+08:00"
+    },
+    {
+      "source": "三立新聞",
+      "title": "黃仁勳稱訪台40次從未見過官員 行政院：尊重黃仁勳個人行程安排與說法 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1lMTI4Rmo3a2JtdFU0LUtuNTZ1ZWFFQ015S1hlNExkYUVzQjIxdGJnUjl1eWx0OEMxSU9nak1pQ2FnS0JHVlI5T9IBTEFVX3lxTFBmWS1TUldVa0VPSHBHalVrbzBXRU51YVJHYXJJamZjdU9kTU9HUnd1eC1pb0pQcE1yRTcwdnlveldMUVpNUXlaM3RBYk4?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "published_at": "Thu, 10 Dec 2026 05:42:00 GMT"
+    }
+  ],
+  "related_coverage": [
+    {
+      "batch_code": "N20",
+      "id": "https://news.pts.org.tw/article/839528",
+      "source": "公視新聞網",
+      "title": "政院提修法納核安無虞等3原則 廢核團體質疑無檢驗標準",
+      "url": "https://news.pts.org.tw/article/839528",
+      "published_at": "2026-12-10T20:29:02+08:00",
+      "summary": "重啟核電公投過關，行政院提出修法，要將重啟核電3原則入法。針對「核安無虞」原則，廢核行動平台質疑，政府始終未提具體、可檢驗的標準，要如何達到？而針對「核廢有解」原則，有學者指出，至今連高放射性核廢料處理的法律都沒有，要如何解？支持核電方則批評3原則是廢話，政府應具體提出能源配比調整。"
+    }
+  ]
+}

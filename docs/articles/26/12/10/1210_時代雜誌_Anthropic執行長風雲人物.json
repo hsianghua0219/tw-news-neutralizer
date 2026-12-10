@@ -1,0 +1,42 @@
+{
+  "fp": "1210_時代雜誌_Anthropic執行長風雲人物",
+  "content_type": "digest",
+  "slot": "run_2357",
+  "generated_at": "2026-12-10T23:57:35+08:00",
+  "title": "時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選",
+  "category": "科技",
+  "published_at": "2026-12-10T22:09:15+08:00",
+  "background": "美國時代雜誌公布2026年年度風雲人物，由人工智慧公司Anthropic執行長阿莫戴獲得殊榮。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選",
+      "url": "https://www.cna.com.tw/news/aopl/202612100356.aspx",
+      "published_at": "2026-12-10T22:09:15+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_時代雜誌_Anthropic執行長風雲人物.json",
+  "primary_source": {
+    "batch_code": "N8",
+    "id": "https://www.cna.com.tw/news/aopl/202612100356.aspx",
+    "source": "中央通訊社",
+    "title": "時代雜誌2026風雲人物 Anthropic執行長阿莫戴獲選",
+    "url": "https://www.cna.com.tw/news/aopl/202612100356.aspx",
+    "published_at": "2026-12-10T22:09:15+08:00",
+    "summary": "（中央社紐約10日綜合外電報導）美國「時代雜誌」（TIME）今天公布2026年年度風雲人物，由人工智慧（AI）公司Anthropic執行長阿莫戴（Dario Amodei）獲得殊榮。"
+  },
+  "supplemental_refs": []
+}

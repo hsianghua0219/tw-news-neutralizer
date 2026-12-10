@@ -1,0 +1,42 @@
+{
+  "fp": "1210_桃園機場_D11候機室管道間漏水",
+  "content_type": "digest",
+  "slot": "run_2357",
+  "generated_at": "2026-12-10T23:57:35+08:00",
+  "title": "桃機D11候機室男廁水管破裂積水 已止漏未影響航班",
+  "category": "民生",
+  "published_at": "2026-12-10T22:56:27+08:00",
+  "background": "桃園機場D11候機室3樓因管道間消防水管閥門墊片破裂導致漏水積水，已完成止水清理，未影響出境航班。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "桃機男廁水管破裂積水 已止漏未影響航班",
+      "url": "https://www.cna.com.tw/news/aloc/202612100360.aspx",
+      "published_at": "2026-12-10T22:56:27+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_桃園機場_D11候機室管道間漏水.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/aloc/202612100360.aspx",
+    "source": "中央通訊社",
+    "title": "桃機男廁水管破裂積水 已止漏未影響航班",
+    "url": "https://www.cna.com.tw/news/aloc/202612100360.aspx",
+    "published_at": "2026-12-10T22:56:27+08:00",
+    "summary": "（中央社記者葉臻桃園機場10日電）桃園國際機場股份有限公司今天表示，桃園機場D11候機室3樓晚間因男廁管道間消防水管閥門墊片破裂造成漏水、積水，已完成止水作業、清理中，事件未影響出境航班作業。"
+  },
+  "supplemental_refs": []
+}

@@ -1,0 +1,100 @@
+{
+  "fp": "1210_中共中央經濟工作會議_擴大內需與就業",
+  "content_type": "edition",
+  "slot": "run_2357",
+  "generated_at": "2026-12-10T23:57:35+08:00",
+  "title": "中共中央經濟工作會議定調明年工作 聚焦擴大內需與就業優先",
+  "category": "民生",
+  "published_at": "2026-12-10T19:32:44+08:00",
+  "background": "中共中央經濟工作會議於12日至10日在北京舉行，總結2026年經濟形勢並部署2027年經濟工作。會議指出，當前中國經濟處於轉型發展關鍵時期，面對國內外環境變化與結構性挑戰，明年經濟工作將堅持「穩中求進」基調，把實施擴大內需戰略和就業優先戰略擺在突出位置，並實施積極有為的宏觀政策。\n\n在財政與貨幣政策方面，會議要求實施更加積極有效的財政政策，保持適當財政赤字與支出強度，兜牢基層「三保」底線；同時實施適度寬鬆的貨幣政策，綜合運用降準降息等工具保持流動性充裕，引導金融機構支持科技創新等領域。針對產業轉型與風險防範，會議強調推動科技與產業創新深度融合、深入推進「人工智能+」行動、整治內捲式競爭、努力穩住房地產市場，並化解地方政府債務風險。\n\n在民生保障與社會治理方面，會議關注重點群體就業，包括高校畢業生與農民工，並加強人工智慧對就業影響的監測評估、保障靈活就業人員權益。此外，會議重新提及共同富裕與新質生產力，提出適當提高城鄉居民基礎養老金與退休人員基本養老金，統籌推進近中遠期經濟社會發展目標。",
+  "perspectives": {
+    "side_a": {
+      "label": "官方政策立場",
+      "points": [
+        "堅持穩中求進工作總基調，統籌發展和安全，實施積極有為的宏觀政策。",
+        "將擴大內需與就業優先擺在突出位置，推動消費擴容提質與投資止跌回穩。",
+        "透過積極財政與適度寬鬆貨幣政策，加大對科技創新與基層三保的支持力度。"
+      ]
+    },
+    "side_b": {
+      "label": "相關方乙",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": true,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "中共召開中央經濟工作會議 2027年強調擴大內需與就業",
+      "url": "https://www.cna.com.tw/news/acn/202612100316.aspx",
+      "published_at": "2026-12-10T19:32:44+08:00"
+    },
+    {
+      "tag": "多源補充",
+      "source": "Rti 中央廣播電臺",
+      "title": "中國擴大內需列經濟工作首位 專家：關鍵在穩就業、增收入 - Rti 中央廣播電臺",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5jenRzbG5la044ZGZaYXJzWHZjQWlBS1dMaGVScy1lX0ljVUlYOVF2dmdQcUROcm9MejhNd2ktcWxNc2k1U0pXNEQ4bTA4VndZSFY4UGg1Smw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "published_at": "Thu, 10 Dec 2026 14:06:59 GMT"
+    },
+    {
+      "tag": "相關報導",
+      "source": "中央通訊社",
+      "title": "中央經濟工作會議拉動內需擺首位 分析指成效難見",
+      "url": "https://www.cna.com.tw/news/acn/202612100347.aspx",
+      "published_at": "2026-12-10T21:27:51+08:00"
+    },
+    {
+      "tag": "相關報導",
+      "source": "中央通訊社",
+      "title": "中央經濟工作會議重提「共同富裕」 分析：反映中國經濟困境",
+      "url": "https://www.cna.com.tw/news/acn/202612100346.aspx",
+      "published_at": "2026-12-10T21:18:49+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_中共中央經濟工作會議_擴大內需與就業.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/acn/202612100316.aspx",
+    "source": "中央通訊社",
+    "title": "中共召開中央經濟工作會議 2027年強調擴大內需與就業",
+    "url": "https://www.cna.com.tw/news/acn/202612100316.aspx",
+    "published_at": "2026-12-10T19:32:44+08:00",
+    "summary": "（中央社台北10日電）中共中央經濟工作會議9日至10日在北京舉行。會議表示，明年經濟工作要堅持「穩中求進」基調，統籌發展和安全，把擴大內需和就業優先擺在突出位置，實施積極有為宏觀政策，並主動引領新一輪科技革命。"
+  },
+  "supplemental_refs": [
+    {
+      "source": "中央通訊社",
+      "title": "中共召開中央經濟工作會議 2027年強調擴大內需與就業",
+      "url": "https://www.cna.com.tw/news/acn/202612100316.aspx",
+      "published_at": "2026-12-10T19:32:44+08:00"
+    },
+    {
+      "source": "Rti 中央廣播電臺",
+      "title": "中國擴大內需列經濟工作首位 專家：關鍵在穩就業、增收入 - Rti 中央廣播電臺",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5jenRzbG5la044ZGZaYXJzWHZjQWlBS1dMaGVScy1lX0ljVUlYOVF2dmdQcUROcm9MejhNd2ktcWxNc2k1U0pXNEQ4bTA4VndZSFY4UGg1Smw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "published_at": "Thu, 10 Dec 2026 14:06:59 GMT"
+    }
+  ],
+  "related_coverage": [
+    {
+      "batch_code": "N1",
+      "id": "https://www.cna.com.tw/news/acn/202612100347.aspx",
+      "source": "中央通訊社",
+      "title": "中央經濟工作會議拉動內需擺首位 分析指成效難見",
+      "url": "https://www.cna.com.tw/news/acn/202612100347.aspx",
+      "published_at": "2026-12-10T21:27:51+08:00",
+      "summary": "（中央社記者呂佳蓉台北10日電）中共中央經濟工作會議9至10日在北京舉行，中國官方將擴大內需擺在工作之首。分析認為，中國目前仍以擴大投資、發展新質生產力等供給側政策為主，並未真正觸及提高居民收入、改善社會福利等需求側改革。由於醫療、教育與養老等民生負擔沉重，加上地方官員偏重短期經濟政績，若未能改變既有政策思維，擴大內需恐怕仍難見實質成效。"
+    },
+    {
+      "batch_code": "N2",
+      "id": "https://www.cna.com.tw/news/acn/202612100346.aspx",
+      "source": "中央通訊社",
+      "title": "中央經濟工作會議重提「共同富裕」 分析：反映中國經濟困境",
+      "url": "https://www.cna.com.tw/news/acn/202612100346.aspx",
+      "published_at": "2026-12-10T21:18:49+08:00",
+      "summary": "（中央社記者呂佳蓉台北10日電）中共中央經濟工作會議9至10日在北京舉行，會議照慣例部署明年經濟工作，並且重新提及「共同富裕」。分析指出，明年是中共21大，因此不意外通報內容強調「穩定」，預判中國對美的態度會從鬥爭轉向談判與拖；而「共同富裕」重回通報，反映當前中國經濟與就業困境。"
+    }
+  ]
+}

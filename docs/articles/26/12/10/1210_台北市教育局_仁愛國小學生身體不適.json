@@ -1,0 +1,42 @@
+{
+  "fp": "1210_台北市教育局_仁愛國小學生身體不適",
+  "content_type": "digest",
+  "slot": "run_2357",
+  "generated_at": "2026-12-10T23:57:35+08:00",
+  "title": "仁愛國小學生營養午餐後不適 教育局將檢體送驗",
+  "category": "社會",
+  "published_at": "2026-12-10T18:53:09+08:00",
+  "background": "北市仁愛國小傳出多名學生身體不適，教育局已督導學校調查，並將3家供餐廠商的午餐留樣送衛生局檢驗。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "北市仁愛國小學生身體不適 教育局：3家供餐廠商午餐留樣送驗",
+      "url": "https://www.cna.com.tw/news/aloc/202612100300.aspx",
+      "published_at": "2026-12-10T18:53:09+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/10/1210_台北市教育局_仁愛國小學生身體不適.json",
+  "primary_source": {
+    "batch_code": "N12",
+    "id": "https://www.cna.com.tw/news/aloc/202612100300.aspx",
+    "source": "中央通訊社",
+    "title": "北市仁愛國小學生身體不適 教育局：3家供餐廠商午餐留樣送驗",
+    "url": "https://www.cna.com.tw/news/aloc/202612100300.aspx",
+    "published_at": "2026-12-10T18:53:09+08:00",
+    "summary": "（中央社記者葉蓁芸、劉建邦台北10日電）民進黨北市議員當選人劉品妡表示，仁愛國小營養午餐疑出狀況，多名孩子身體不適。教育局今天表示，已督導學校調查、落實防疫措施，校方也將3家供餐廠商的午餐留樣送衛生局檢驗。"
+  },
+  "supplemental_refs": []
+}
