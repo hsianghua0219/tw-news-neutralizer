@@ -13,13 +13,13 @@ if str(CURRENT_DIR) not in sys.path:
 
 from article_writer import (
     persist_pipeline_log,
+    persist_pipeline_outputs,
     persist_stage1_digest,
-    persist_stage2_outputs,
     sanitize_slot_name,
 )
 from gemini_core import (
-    DEFAULT_OFFLINE_PROMPT_FILE,
-    DEFAULT_ONLINE_PROMPT_FILE,
+    DEFAULT_EDITION_PROMPT_FILE,
+    DEFAULT_PHENOMENON_PROMPT_FILE,
     DEFAULT_SCOUT_MODEL,
     DEFAULT_SCOUT_PROMPT_FILE,
     DEFAULT_WRITER_MODEL,
@@ -28,28 +28,30 @@ from gemini_core import (
     now_taipei,
     resolve_path,
 )
+from phenomenon_tracker import run_phenomenon_tracker
 from stage1_scout import run_stage1_scout
 from stage2_neutralizer import run_stage2_pipeline
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="RSS 抓取、去重與兩階段 Gemini 處理")
+    parser = argparse.ArgumentParser(description="RSS 抓取、去重與離線 Gemini 摘要／正刊／現象脈絡管線")
     parser.add_argument("--dry-run", action="store_true", help="只做本地抓取與去重預覽，不呼叫 Gemini")
-    parser.add_argument("--digest", action="store_true", help="執行第一階段 Scout 產出事件指紋")
-    parser.add_argument("--neutralize", action="store_true", help="執行第二階段 Neutralizer 產出報導")
-    parser.add_argument("--full", action="store_true", help="完整執行第一階段 + 第二階段")
-    parser.add_argument("--force-offline", action="store_true", help="第二階段強制走離線 RSS 模式")
-    parser.add_argument("--slot", type=str, default="", help="時段名稱（由工作流定時命名）")
-    parser.add_argument("--hours", type=int, default=6, help="時間窗（小時，預設 6）")
+    parser.add_argument("--digest", action="store_true", help="僅執行第一階段即時摘要與正刊線索篩選")
+    parser.add_argument("--neutralize", action="store_true", help="僅執行第二階段正刊長文生成")
+    parser.add_argument("--full", action="store_true", help="完整執行摘要 ＋ 正刊長文 ＋ 現象脈絡")
+    parser.add_argument("--skip-phenomenon", action="store_true", help="略過第四順位現象脈絡追蹤")
+    parser.add_argument("--slot", type=str, default="", help="執行批次標籤（留空自動以時間戳記命名）")
+    parser.add_argument("--hours", type=int, default=4, help="時間窗（小時，預設 4）")
     parser.add_argument("--threshold", type=float, default=0.24, help="關聯建圖門檻")
     parser.add_argument("--max-integrate", type=int, default=3, help="第一階段最多處理幾個批次（0 為全數，預設 3）")
     parser.add_argument("--batch-size", type=int, default=20, help="第一階段每批候選筆數（預設 20）")
-    parser.add_argument("--summary-max-chars", type=int, default=120, help="第一階段摘要最大字元數（0 不截斷）")
-    parser.add_argument("--model", type=str, default=DEFAULT_SCOUT_MODEL, help="第一階段模型")
-    parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段模型")
+    parser.add_argument("--summary-max-chars", type=int, default=120, help="第一階段輸入摘要最大字元數")
+    parser.add_argument("--max-editions", type=int, default=3, help="單輪最多生成的正刊長文篇數（分散配額，預設 3）")
+    parser.add_argument("--model", type=str, default=DEFAULT_SCOUT_MODEL, help="第一階段與脈絡模型")
+    parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段正刊模型")
     parser.add_argument("--prompt-file", type=str, default=DEFAULT_SCOUT_PROMPT_FILE, help="第一階段提示詞路徑")
-    parser.add_argument("--online-prompt-file", type=str, default=DEFAULT_ONLINE_PROMPT_FILE, help="第二階段聯網提示詞路徑")
-    parser.add_argument("--offline-prompt-file", type=str, default=DEFAULT_OFFLINE_PROMPT_FILE, help="第二階段離線提示詞路徑")
+    parser.add_argument("--edition-prompt-file", type=str, default=DEFAULT_EDITION_PROMPT_FILE, help="第二階段正刊提示詞路徑")
+    parser.add_argument("--phenomenon-prompt-file", type=str, default=DEFAULT_PHENOMENON_PROMPT_FILE, help="現象脈絡提示詞路徑")
     parser.add_argument("--max-retries", type=int, default=3, help="503 最大退避重試次數")
     parser.add_argument("--docs-dir", type=str, default="docs", help="前端目錄")
     parser.add_argument("--log-dir", type=str, default="output", help="運行診斷日誌目錄")
@@ -70,7 +72,7 @@ def _parse_iso_taipei(raw: Any) -> datetime | None:
 def main() -> None:
     args = parse_args()
     run_dt = now_taipei()
-    slot = sanitize_slot_name(args.slot)
+    run_label = sanitize_slot_name(args.slot or run_dt.strftime("run_%H%M"))
     articles_dir = (Path(args.docs_dir) / "articles").as_posix()
 
     run_stage1 = args.digest or args.full
@@ -84,11 +86,12 @@ def main() -> None:
         )
         log_file = persist_pipeline_log(
             run_dt=run_dt,
-            slot=slot,
+            slot=run_label,
             mode_label="dry-run",
             collected=collected,
             stage1_report=None,
             stage2_report=None,
+            phenomenon_report=None,
             log_dir=args.log_dir,
         )
         print(f"=== 本地預覽完成（未呼叫 Gemini）｜日誌：{log_file} ===")
@@ -96,7 +99,7 @@ def main() -> None:
 
     collected: dict[str, Any] | None = None
     stage1_report: dict[str, Any] | None = None
-    events_for_stage2: list[dict[str, Any]] = []
+    events_for_downstream: list[dict[str, Any]] = []
 
     if run_stage1:
         collected = collect_candidates(
@@ -115,10 +118,10 @@ def main() -> None:
             prompt_file=args.prompt_file,
             max_retries=args.max_retries,
         )
-        stage1_report["slot"] = slot
+        stage1_report["slot"] = run_label
         stage1_report["generated_at"] = run_dt.isoformat(timespec="seconds")
         persist_stage1_digest(stage1_report=stage1_report, digest_output=args.digest_output)
-        events_for_stage2 = stage1_report.get("events") or []
+        events_for_downstream = stage1_report.get("events") or []
     elif run_stage2:
         digest_path = resolve_path(args.digest_output)
         if not digest_path.is_file():
@@ -126,59 +129,60 @@ def main() -> None:
         digest_data = json.loads(digest_path.read_text(encoding="utf-8"))
         if isinstance(digest_data, dict):
             stage1_report = digest_data
-            events_for_stage2 = digest_data.get("events") or []
-            if not (args.slot or "").strip() and isinstance(digest_data.get("slot"), str) and digest_data["slot"].strip():
-                slot = sanitize_slot_name(digest_data["slot"])
+            events_for_downstream = digest_data.get("events") or []
             parsed_dt = _parse_iso_taipei(digest_data.get("generated_at"))
             if parsed_dt is not None:
                 run_dt = parsed_dt
 
-    if not run_stage2:
-        log_file = persist_pipeline_log(
-            run_dt=run_dt,
-            slot=slot,
-            mode_label="digest",
-            collected=collected,
-            stage1_report=stage1_report,
-            stage2_report=None,
-            log_dir=args.log_dir,
+    stage2_report: dict[str, Any] | None = None
+    if run_stage2:
+        stage2_report = run_stage2_pipeline(
+            events=events_for_downstream,
+            writer_model=args.writer_model,
+            edition_prompt_file=args.edition_prompt_file,
+            max_retries=args.max_retries,
+            max_editions_per_run=args.max_editions,
         )
-        print(f"=== 第一階段完成｜事件數：{len(events_for_stage2)}｜日誌：{log_file} ===")
-        return
 
-    print(f"[Neutralizer] 事件數：{len(events_for_stage2)} | 強制離線：{args.force_offline}")
-    stage2_report = run_stage2_pipeline(
-        events=events_for_stage2,
-        writer_model=args.writer_model,
-        online_prompt_file=args.online_prompt_file,
-        offline_prompt_file=args.offline_prompt_file,
-        force_offline=args.force_offline,
-        max_retries=args.max_retries,
-    )
-    persisted = persist_stage2_outputs(
+    persisted = persist_pipeline_outputs(
+        stage1_report=stage1_report if run_stage1 else None,
         stage2_report=stage2_report,
         docs_dir=args.docs_dir,
-        slot=slot,
+        slot=run_label,
         run_dt=run_dt,
     )
-    stage2_report.update(persisted)
+    if stage2_report is not None:
+        stage2_report.update(persisted)
+
+    phenomenon_report: dict[str, Any] | None = None
+    if args.full and not args.skip_phenomenon:
+        phenomenon_report = run_phenomenon_tracker(
+            events=events_for_downstream,
+            docs_dir=args.docs_dir,
+            model=args.model,
+            prompt_file=args.phenomenon_prompt_file,
+            max_retries=args.max_retries,
+        )
 
     log_file = persist_pipeline_log(
         run_dt=run_dt,
-        slot=slot,
-        mode_label="full" if args.full else "neutralize",
+        slot=run_label,
+        mode_label="full" if args.full else ("digest" if run_stage1 else "neutralize"),
         collected=collected,
         stage1_report=stage1_report,
         stage2_report=stage2_report,
+        phenomenon_report=phenomenon_report,
         log_dir=args.log_dir,
     )
+
     s1_tokens = int((((stage1_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
-    s2_tokens = int(((stage2_report.get("total_usage") or {}).get("total_tokens")) or 0)
+    s2_tokens = int((((stage2_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
+    ph_tokens = int((((phenomenon_report or {}).get("usage") or {}).get("total_tokens")) or 0)
     print(
-        f"=== 完成｜時段版面：{persisted['edition_file']}｜"
-        f"單篇歸檔：{persisted['saved_article_count']} 篇｜"
-        f"系統板塊：{persisted['system_status_file']}｜"
-        f"運行日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens}（S1:{s1_tokens} / S2:{s2_tokens}）==="
+        f"=== 完成｜更新檔案：{persisted['edition_file']}｜"
+        f"摘要：{persisted['digest_saved_count']} 篇｜正刊：{persisted['edition_saved_count']} 篇｜"
+        f"脈絡狀態：{(phenomenon_report or {}).get('status', 'skipped')}｜"
+        f"日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens + ph_tokens} ==="
     )
 
 
