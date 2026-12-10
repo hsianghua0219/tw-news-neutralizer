@@ -634,6 +634,46 @@ h2 {
   display: none;
 }
 
+/* 摘要文：整塊 div 來源跳轉按鈕 */
+.digest-source-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--heading-font);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.48;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.digest-source-box:hover,
+.digest-source-box:focus-visible {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+}
+
+.digest-source-label {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.digest-source-arrow {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .topic-keywords {
   display: flex;
   flex-wrap: wrap;
