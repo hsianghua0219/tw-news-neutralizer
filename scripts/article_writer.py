@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -247,6 +247,7 @@ def _update_system_status(
     edition_count: int,
     total_usage: dict[str, int],
     run_dt: datetime,
+    daily_reset_hour: int = 0,
 ) -> str:
     status_path = docs_root / "system_status.json"
     existing: dict[str, Any] = {}
@@ -259,29 +260,93 @@ def _update_system_status(
             existing = {}
 
     now_iso = run_dt.isoformat(timespec="seconds")
-    history_runs = list(existing.get("recent_editions") or [])
+    run_tokens = int((total_usage or {}).get("total_tokens") or 0)
+
+    # 依每日重置時間計算所屬重置日 (YY/MM/DD) 與重置月 (YY/MM)
+    reset_hour = min(23, max(0, int(daily_reset_hour or 0)))
+    shifted_dt = run_dt.astimezone(TAIPEI_TZ)
+    if shifted_dt.hour < reset_hour:
+        shifted_dt = shifted_dt - timedelta(days=1)
+    cycle_yymmdd = shifted_dt.strftime("%y/%m/%d")
+    cycle_ym = shifted_dt.strftime("%y/%m")
+
     entry = {
         "date": yymmdd,
+        "cycle_date": cycle_yymmdd,
         "slot": run_label,
         "generated_at": now_iso,
         "article_count": digest_count + edition_count,
         "digest_count": digest_count,
         "edition_count": edition_count,
-        "total_tokens": int((total_usage or {}).get("total_tokens") or 0),
+        "total_tokens": run_tokens,
         "edition_file": edition_rel_path,
     }
-    history_runs = [x for x in history_runs if not (x.get("date") == yymmdd and x.get("slot") == run_label)]
-    history_runs.insert(0, entry)
-    history_runs = history_runs[:36]
+
+    # 清理舊制欄位並避免重複同日同 slot
+    cleaned_runs: list[dict[str, Any]] = []
+    for raw_item in existing.get("recent_editions") or []:
+        if not isinstance(raw_item, dict):
+            continue
+        item_date = str(raw_item.get("date") or "").strip()
+        item_slot = str(raw_item.get("slot") or "").strip()
+        if item_date == yymmdd and item_slot == run_label:
+            continue
+        cleaned_item = {
+            "date": item_date,
+            "cycle_date": str(raw_item.get("cycle_date") or item_date).strip(),
+            "slot": item_slot,
+            "generated_at": str(raw_item.get("generated_at") or "").strip(),
+            "article_count": int(raw_item.get("article_count") or 0),
+            "digest_count": int(raw_item.get("digest_count") or 0),
+            "edition_count": int(raw_item.get("edition_count") or 0),
+            "total_tokens": int(raw_item.get("total_tokens") or 0),
+            "edition_file": str(raw_item.get("edition_file") or "").strip(),
+        }
+        cleaned_runs.append(cleaned_item)
+
+    history_runs = [entry, *cleaned_runs][:36]
+
+    # 正刊歷史總量：以既有 edition_total_count 為底加上本次新增正刊數（若首次建立則從現有紀錄估算）
+    prev_total = int(existing.get("edition_total_count") or 0)
+    if prev_total <= 0 and cleaned_runs:
+        prev_total = sum(int(x.get("edition_count") or 0) for x in cleaned_runs)
+    edition_total_count = prev_total + int(edition_count)
+
+    # 按月累積用量（以重置週期所屬 YY/MM 為鍵，同日同 slot 重跑時先扣除舊值再加新值）
+    monthly_usage: dict[str, int] = {
+        str(k): int(v or 0)
+        for k, v in (existing.get("monthly_usage") or {}).items()
+        if str(k).strip()
+    }
+    prev_same_run = next(
+        (
+            x
+            for x in (existing.get("recent_editions") or [])
+            if isinstance(x, dict)
+            and str(x.get("date") or "").strip() == yymmdd
+            and str(x.get("slot") or "").strip() == run_label
+        ),
+        None,
+    )
+    prev_run_tokens = int((prev_same_run or {}).get("total_tokens") or 0)
+    prev_run_ym = str((prev_same_run or {}).get("cycle_date") or (prev_same_run or {}).get("date") or "")[:5]
+
+    if prev_run_ym and prev_run_ym in monthly_usage:
+        monthly_usage[prev_run_ym] = max(0, monthly_usage[prev_run_ym] - prev_run_tokens)
+
+    monthly_usage[cycle_ym] = int(monthly_usage.get(cycle_ym) or 0) + run_tokens
 
     status_payload = {
         "updated_at": now_iso,
+        "daily_reset_hour": reset_hour,
         "writer_model": writer_model,
         "latest_edition": entry,
         "latest_article_count": digest_count + edition_count,
+        "edition_total_count": edition_total_count,
         "digest_count": digest_count,
         "edition_count": edition_count,
         "total_usage": total_usage or {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+        "monthly_usage": monthly_usage,
         "recent_editions": history_runs,
     }
     _write_json_file(status_path, status_payload)
@@ -302,6 +367,7 @@ def persist_pipeline_outputs(
     docs_dir: str = "docs",
     slot: str | None = None,
     run_dt: datetime | None = None,
+    daily_reset_hour: int = 0,
 ) -> dict[str, Any]:
     """
     統一寫入摘要（digest）與正刊長文（edition）：
@@ -326,7 +392,6 @@ def persist_pipeline_outputs(
     digest_saved = 0
     edition_saved = 0
 
-    # 先寫入未被升級為正刊的第一階段即時摘要
     for ev in (stage1_report or {}).get("events") or []:
         if not isinstance(ev, dict):
             continue
@@ -346,7 +411,6 @@ def persist_pipeline_outputs(
         new_cards.append(_to_frontend_card(canonical))
         digest_saved += 1
 
-    # 再寫入第二階段產出的正刊長文（若同 fp 已有摘要則直接升級為正刊）
     for fp, item in edition_by_fp.items():
         art = item["article"]
         primary = item.get("primary") or {}
@@ -378,7 +442,11 @@ def persist_pipeline_outputs(
         "candidates_tokens": int(s1_usage.get("candidates_tokens") or 0) + int(s2_usage.get("candidates_tokens") or 0),
         "total_tokens": int(s1_usage.get("total_tokens") or 0) + int(s2_usage.get("total_tokens") or 0),
     }
-    writer_model = str((stage2_report or {}).get("writer_model") or (stage1_report or {}).get("model") or DEFAULT_WRITER_MODEL)
+    writer_model = str(
+        (stage2_report or {}).get("writer_model")
+        or (stage1_report or {}).get("model")
+        or DEFAULT_WRITER_MODEL
+    )
 
     status_rel = _update_system_status(
         docs_root=docs_root,
@@ -390,6 +458,7 @@ def persist_pipeline_outputs(
         edition_count=edition_saved,
         total_usage=combined_usage,
         run_dt=base_dt,
+        daily_reset_hour=daily_reset_hour,
     )
 
     return {
