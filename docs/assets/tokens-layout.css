@@ -317,6 +317,10 @@ h2 {
   margin: 10px 0 10px;
 }
 
+.category-bar[hidden] {
+  display: none;
+}
+
 .cat-chip {
   appearance: none;
   border: 1px solid var(--border);
@@ -350,6 +354,10 @@ h2 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+}
+
+.news-controls-wrap[hidden] {
+  display: none;
 }
 
 .news-top-bar {
@@ -524,7 +532,7 @@ h2 {
   color: var(--muted);
 }
 
-/* 報社印務摘要：三張卡橫向並行 */
+/* 報社印務摘要：四張卡橫向並行（含按月計量） */
 .system-status-section {
   margin-top: 24px;
   padding-top: 12px;
@@ -533,7 +541,7 @@ h2 {
 
 .dashboard {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
 }
@@ -557,7 +565,7 @@ h2 {
 
 .metric strong {
   font-family: var(--heading-font);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   display: block;
   margin: 2px 0;
   white-space: nowrap;
@@ -572,12 +580,135 @@ h2 {
   line-height: 1.3;
 }
 
+@media (max-width: 720px) {
+  .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 520px) {
   .dashboard { gap: 6px; }
   .metric { padding: 7px 8px; }
   .metric span:first-child { font-size: 0.68rem; }
   .metric strong { font-size: 0.88rem; }
   .status-note { font-size: 0.64rem; }
+}
+
+/* 關於分頁：理念、技術、溯源與足跡、資源感謝 */
+.about-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-panel-title {
+  margin: 0 0 8px;
+  font-family: var(--heading-font);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.about-panel p {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.about-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.about-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.about-list li + li {
+  margin-top: 5px;
+}
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.credit-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.credit-link-card:hover,
+.credit-link-card:focus-visible {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+}
+
+.credit-link-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.credit-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.credit-text {
+  min-width: 0;
+}
+
+.credit-name {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.credit-role {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.credit-arrow {
+  flex-shrink: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
 }
 
 .empty-state {
