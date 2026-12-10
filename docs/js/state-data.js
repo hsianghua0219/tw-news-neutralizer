@@ -8,7 +8,7 @@
     about: "關於",
   };
   const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
-  const PREF_STORAGE_KEY = "toner_reader_prefs_v3";
+  const PREF_STORAGE_KEY = "toner_reader_prefs_v4";
   const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000;
 
   function loadStoredPrefs() {
@@ -59,9 +59,7 @@
     zoomHint: document.getElementById("timeline-zoom-hint"),
     storyList: document.getElementById("story-list"),
     metricArticles: document.getElementById("metric-articles"),
-    metricArticlesNote: document.getElementById("metric-articles-note"),
     metricModes: document.getElementById("metric-modes"),
-    metricModesNote: document.getElementById("metric-modes-note"),
     metricTokens: document.getElementById("metric-tokens"),
     metricUpdated: document.getElementById("metric-updated"),
     metricMonthlyTokens: document.getElementById("metric-monthly-tokens"),
@@ -85,7 +83,7 @@
   }
 
   function getCategory(item) {
-    return String(item?.category || "").trim() || "未分類";
+    return String(item?.category ?? item?.main_category ?? "").trim() || "未分類";
   }
 
   function getTags(item) {
