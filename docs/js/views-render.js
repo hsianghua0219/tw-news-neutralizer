@@ -30,6 +30,52 @@
 
   let indicatorEl = null;
 
+  function hashTag(str) {
+    let h = 2166136261;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function getComfortTagStyle(tagText) {
+    const h = hashTag(tagText) % 360;
+    const satBucket = hashTag(`${tagText}:s`) % 13; // 0..12
+    const lumBucket = hashTag(`${tagText}:l`) % 5;  // 0..4
+
+    if (state.theme === "dark") {
+      const s = 20 + satBucket; // 20%..32%
+      const bgL = 18 + lumBucket; // 18%..22%
+      const fgL = 77 + lumBucket * 2; // 77%..85%
+      const bdL = 29 + lumBucket; // 29%..33%
+      return `--tag-bg:hsl(${h} ${s}% ${bgL}%);--tag-fg:hsl(${h} ${s + 4}% ${fgL}%);--tag-bd:hsl(${h} ${s}% ${bdL}%);`;
+    }
+
+    const s = 24 + satBucket; // 24%..36%
+    const bgL = 89 + Math.min(4, lumBucket); // 89%..93%
+    const fgL = 25 + lumBucket * 2; // 25%..33%
+    const bdL = 77 + Math.min(4, lumBucket); // 77%..81%
+    return `--tag-bg:hsl(${h} ${s}% ${bgL}%);--tag-fg:hsl(${h} ${s + 5}% ${fgL}%);--tag-bd:hsl(${h} ${s}% ${bdL}%);`;
+  }
+
+  function renderArticleTagBadges(item) {
+    const tags = getTags(item);
+    const labels = tags.length ? tags : [getCategory(item)];
+    return labels
+      .map(
+        (t) =>
+          `<span class="badge tag-badge" style="${escapeHtml(getComfortTagStyle(t))}">${escapeHtml(t)}</span>`
+      )
+      .join("");
+  }
+
+  function renderTopicKeywords(tags) {
+    if (!tags.length) return "";
+    return `<div class="tag-row">${tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`;
+  }
+
   function updateTabIndicator() {
     if (!els.navInner) return;
     if (!indicatorEl) {
@@ -62,6 +108,9 @@
     }
 
     saveStoredPrefs({ theme: state.theme, font: state.font, textSize: state.textSize });
+    if (state.view === "live" || state.view === "editions") {
+      renderStories();
+    }
   }
 
   function syncNavUI() {
@@ -83,11 +132,6 @@
     }
 
     requestAnimationFrame(updateTabIndicator);
-  }
-
-  function renderTagsHtml(tags) {
-    if (!tags.length) return "";
-    return `<div class="tag-row">${tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`;
   }
 
   function renderExternalLinkHtml(url, publisher) {
@@ -238,7 +282,7 @@
           <h3 class="panel-title">技術概要</h3>
           <ul class="about-list">
             <li>採自動化排程與靜態 JSON 歸檔架構，前端以原生 HTML5、CSS3 與模組化 JavaScript 渲染。</li>
-            <li>整合即時選讀、多源彙整、長期公共議題與由下而上大事記時間軸，支援明暗主題、字體與字級設定。</li>
+            <li>整合即時選讀、多源彙整、長期公共議題與由下而上大事記時間軸，支援明暗主題、字體與正刊內文字級設定。</li>
           </ul>
         </section>
         <section class="panel-card">
@@ -356,7 +400,6 @@
     els.storyList.innerHTML = topics
       .map((topic, idx) => {
         const id = String(topic.id || `topic-${idx}`);
-        const cat = getCategory(topic);
         const tags = getTags(topic);
         const title = topic.issue_title || topic.title || "未命名議題";
         const contextText = topic.context || topic.summary || topic.latest_observation || "";
@@ -398,12 +441,11 @@
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-topic-id="${escapeHtml(id)}">
             <div class="story-meta">
-              <span class="badge category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
               <span class="badge">整合 ${reportCount} 則報導</span>
               <time class="story-time">${escapeHtml(formatTime(topic.updated_at || topic.created_at))}</time>
             </div>
             <h3 class="story-title">${escapeHtml(title)}</h3>
-            ${renderTagsHtml(tags)}
+            ${renderTopicKeywords(tags)}
             ${contextText ? `<p class="story-lead">${escapeHtml(contextText)}</p>` : ""}
             ${
               isExpanded
@@ -452,9 +494,8 @@
     els.storyList.innerHTML = list
       .map((item, idx) => {
         const fp = String(item.fp || `item-${idx}`);
-        const cat = getCategory(item);
-        const tags = getTags(item);
         const ctype = getContentType(item);
+        const tagBadgesHtml = renderArticleTagBadges(item);
 
         if (ctype === "digest") {
           const digestText = item.background || item.digest || item.summary || "";
@@ -462,18 +503,13 @@
           return `
             <article class="story-card" data-fp="${escapeHtml(fp)}">
               <div class="story-meta">
-                <span class="badge category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+                ${tagBadgesHtml}
                 <span class="badge">選讀</span>
                 <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               </div>
               <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
-              ${renderTagsHtml(tags)}
               ${digestText ? `<p class="story-lead">${escapeHtml(digestText)}</p>` : ""}
-              ${
-                link
-                  ? `<div class="story-footer">${renderExternalLinkHtml(link.url, link.publisher)}</div>`
-                  : ""
-              }
+              ${link ? `<div class="story-footer">${renderExternalLinkHtml(link.url, link.publisher)}</div>` : ""}
             </article>
           `;
         }
@@ -486,13 +522,12 @@
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
             <div class="story-meta">
-              <span class="badge category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+              ${tagBadgesHtml}
               <span class="badge badge--strong">多源彙整</span>
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               <span class="story-source-count">${srcCount} 則來源</span>
             </div>
             <h3 class="story-title">${escapeHtml(item.title || "未命名多源彙整")}</h3>
-            ${renderTagsHtml(tags)}
             ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
             ${isExpanded ? renderExpandedBody(detailSource) : ""}
             <div class="story-footer">
