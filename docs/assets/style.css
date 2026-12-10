@@ -204,7 +204,7 @@ body {
   stroke-linejoin: round;
 }
 
-/* 通欄延伸至兩旁不留邊、Google 極簡風無按鈕框的刊物分欄列 */
+/* 通欄延伸至兩旁不留邊、Google 極簡風無按鈕框的分頁列 */
 .publication-nav {
   width: 100%;
   border-top: 1px solid var(--border);
@@ -266,7 +266,7 @@ body {
   border-radius: 2px 2px 0 0;
 }
 
-/* 日期與大標題一起靠右對齊：「空空空空空空 YYMMDD 即時新聞」 */
+/* 日期與大標題靠右對齊 */
 .section-header-row {
   display: flex;
   flex-wrap: wrap;
@@ -341,7 +341,7 @@ h2 {
   font-weight: 700;
 }
 
-/* 閱讀控制列：第一橫列固定左右，展開選項佔整列不擠壓 */
+/* 閱讀控制列 */
 .news-controls-wrap {
   margin: 10px 0 16px;
   padding: 8px 12px;
@@ -568,6 +568,12 @@ h2 {
   border: 1px solid var(--badge-bd);
 }
 
+.generation-badge--edition {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
 /* 五大門類專屬低彩度色彩 */
 .category-badge[data-category="社會公共"],
 .category-badge[data-category="社會安全"] {
@@ -595,7 +601,7 @@ h2 {
   border-color: var(--cat-tech-bd);
 }
 
-.category-badge[data-category="國際局勢"],
+.category-badge[data-category="國際動態"],
 .category-badge[data-category="國際新聞"] {
   background: var(--cat-intl-bg);
   color: var(--cat-intl-fg);
@@ -626,6 +632,22 @@ h2 {
 
 .story-card.is-expanded .story-lead {
   display: none;
+}
+
+.topic-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.topic-kw-chip {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 8px;
 }
 
 .story-footer {
@@ -675,6 +697,7 @@ h2 {
   margin: 0 0 16px;
   color: var(--ink);
   text-align: justify;
+  white-space: pre-line;
 }
 
 .detail-subheading {
@@ -727,7 +750,6 @@ h2 {
   font-style: italic;
 }
 
-/* 判讀提醒：微弱暖色底與左邊框微微高亮，不刺眼也不消失 */
 .notice-card {
   padding: 10px 14px;
   border-radius: var(--radius-md);
@@ -975,6 +997,16 @@ h2 {
   font-size: 0.81rem;
   font-weight: 400;
   color: var(--ink-secondary);
+}
+
+.timeline-phenomenon-note {
+  margin: 2px 0 6px 66px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  border-radius: 0 3px 3px 0;
 }
 
 /* 報社印務摘要：三張卡橫向並行 */
