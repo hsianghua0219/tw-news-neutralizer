@@ -318,6 +318,21 @@
     return out;
   }
 
+  function getPrimaryDigestLink(item) {
+    const primary = item?.primary_source || item?.primary || null;
+    const sources = normalizeSources(item);
+    const firstSrc = sources[0] || null;
+    const rawUrl = String(primary?.url || primary?.link || firstSrc?.url || "").trim();
+    if (!/^https?:\/\//i.test(rawUrl)) return null;
+
+    const mediaName = String(primary?.source || firstSrc?.source || "新聞來源").trim();
+    const origTitle = String(primary?.title || firstSrc?.title || item?.title || "查看原文").trim();
+    return {
+      url: rawUrl,
+      label: `【［${mediaName}］${origTitle}】`,
+    };
+  }
+
   function renderSideBox(sideObj, fallbackLabel) {
     const label = escapeHtml(sideObj?.label || fallbackLabel);
     const points = Array.isArray(sideObj?.points) ? sideObj.points : [];
@@ -342,22 +357,14 @@
           .join("")}</ul>`
       : `<p class="muted">此篇暫無可追溯來源連結。</p>`;
 
-    const isDigest = getContentType(item) === "digest";
-
     return `
       <div class="story-expanded-body">
         ${item.background ? `<p class="story-background">${escapeHtml(item.background)}</p>` : ""}
-        ${
-          isDigest
-            ? ""
-            : `
-          <h4 class="detail-subheading">多方觀點對照</h4>
-          <div class="perspectives-grid">
-            ${renderSideBox(item.perspectives?.side_a, "相關方甲")}
-            ${renderSideBox(item.perspectives?.side_b, "相關方乙")}
-          </div>
-        `
-        }
+        <h4 class="detail-subheading">多方觀點對照</h4>
+        <div class="perspectives-grid">
+          ${renderSideBox(item.perspectives?.side_a, "相關方甲")}
+          ${renderSideBox(item.perspectives?.side_b, "相關方乙")}
+        </div>
         ${item.notice ? `<div class="notice-card"><span class="notice-title">判讀提醒</span><span>${escapeHtml(item.notice)}</span></div>` : ""}
         <div class="sources-panel">
           <span class="sources-heading">可追溯來源</span>
@@ -393,7 +400,6 @@
   }
 
   function getTimelineNodes() {
-    // 時間軸納入：正刊（content_type === "edition"）＋ 短期現象（horizon === "short_term"）
     const editionNodes = (state.articles || [])
       .filter((item) => {
         if (!item || getContentType(item) !== "edition") return false;
@@ -668,7 +674,28 @@
         const fp = String(item.fp || `item-${idx}`);
         const cat = getCategory(item);
         const ctype = getContentType(item);
-        const badgeLabel = ctype === "edition" ? "正刊長文" : "即時摘要";
+
+        if (ctype === "digest") {
+          const digestSummary = escapeHtml(item.background || item.title || "");
+          const srcLink = getPrimaryDigestLink(item);
+          return `
+            <article class="story-card" data-fp="${escapeHtml(fp)}">
+              <div class="story-meta">
+                <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
+                <span class="generation-badge generation-badge--digest">摘要</span>
+                <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
+              </div>
+              <h3 class="story-title">${escapeHtml(item.title || "未命名摘要")}</h3>
+              ${digestSummary ? `<p class="story-lead">${digestSummary}</p>` : ""}
+              ${
+                srcLink
+                  ? `<div class="digest-source-box" role="button" tabindex="0" data-open-url="${escapeHtml(srcLink.url)}" aria-label="前往原文：${escapeHtml(srcLink.label)}"><span class="digest-source-label">${escapeHtml(srcLink.label)}</span><span class="digest-source-arrow" aria-hidden="true">↗</span></div>`
+                  : ""
+              }
+            </article>
+          `;
+        }
+
         const isExpanded = Boolean(fp && state.expandedFp === fp);
         const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
         const srcCount = normalizeSources(detailSource).length;
@@ -678,7 +705,7 @@
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
             <div class="story-meta">
               <span class="category-badge" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</span>
-              <span class="generation-badge generation-badge--${escapeHtml(ctype)}">${escapeHtml(badgeLabel)}</span>
+              <span class="generation-badge generation-badge--edition">正刊</span>
               <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
               <span class="story-source-count">${srcCount} 則來源</span>
             </div>
@@ -845,6 +872,15 @@
 
   if (els.storyList) {
     els.storyList.addEventListener("click", async (e) => {
+      const digestBox = e.target.closest("[data-open-url]");
+      if (digestBox) {
+        const url = digestBox.getAttribute("data-open-url") || "";
+        if (/^https?:\/\//i.test(url)) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+        return;
+      }
+
       const phBtn = e.target.closest("[data-toggle-phenomenon]");
       if (phBtn) {
         const id = phBtn.getAttribute("data-toggle-phenomenon") || "";
@@ -872,6 +908,17 @@
       if (!btn) return;
       const fp = btn.getAttribute("data-toggle-fp");
       await toggleArticleDetail(fp);
+    });
+
+    els.storyList.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const digestBox = e.target.closest("[data-open-url]");
+      if (!digestBox) return;
+      e.preventDefault();
+      const url = digestBox.getAttribute("data-open-url") || "";
+      if (/^https?:\/\//i.test(url)) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
     });
   }
 
