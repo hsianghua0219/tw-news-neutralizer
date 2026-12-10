@@ -103,14 +103,6 @@ def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     }
 
 
-def _has_expandable_edition_body(background: str, side_a: dict[str, Any], side_b: dict[str, Any]) -> bool:
-    """檢查正刊是否具備可展開的完整脈絡或正反論點，避免議題式短摘要誤成殘缺正刊。"""
-    a_pts = side_a.get("points") or []
-    b_pts = side_b.get("points") or []
-    has_perspectives = bool(a_pts) or bool(b_pts)
-    return len(background.strip()) >= 80 or (len(background.strip()) >= 35 and has_perspectives)
-
-
 def _build_digest_canonical(
     ev: dict[str, Any],
     fp: str,
@@ -165,35 +157,6 @@ def _build_edition_canonical(
     ).strip()
     valid_sources = extract_valid_sources(item, art)
 
-    background = str(art.get("background") or art.get("summary") or art.get("digest") or "").strip()
-    side_a = _normalize_side(persp.get("side_a"), "相關方甲")
-    side_b = _normalize_side(persp.get("side_b"), "相關方乙")
-
-    # 議題式或結構不完整的正刊若缺少可展開內文，補齊背景或降級為完整 digest，避免前端出現無法展開的正刊卡片
-    if not _has_expandable_edition_body(background, side_a, side_b):
-        fallback_bg = background or str(primary.get("summary") or title).strip()
-        return {
-            "fp": fp,
-            "content_type": "digest",
-            "slot": run_label,
-            "generated_at": base_dt.isoformat(timespec="seconds"),
-            "title": title,
-            "category": str(art.get("category") or item.get("category") or "社會").strip(),
-            "published_at": published_at,
-            "background": fallback_bg,
-            "perspectives": {
-                "side_a": {"label": "重點摘要", "points": []},
-                "side_b": {"label": "", "points": []},
-            },
-            "notice": str(art.get("notice") or "").strip(),
-            "needs_followup": False,
-            "sources": valid_sources,
-            "article_file": article_rel_path,
-            "primary_source": primary,
-            "supplemental_refs": item.get("supplemental_refs") or [],
-            "related_coverage": item.get("related_coverage") or [],
-        }
-
     return {
         "fp": fp,
         "content_type": "edition",
@@ -202,10 +165,10 @@ def _build_edition_canonical(
         "title": title,
         "category": str(art.get("category") or "社會").strip(),
         "published_at": published_at,
-        "background": background,
+        "background": str(art.get("background") or "").strip(),
         "perspectives": {
-            "side_a": side_a,
-            "side_b": side_b,
+            "side_a": _normalize_side(persp.get("side_a"), "相關方甲"),
+            "side_b": _normalize_side(persp.get("side_b"), "相關方乙"),
         },
         "notice": str(art.get("notice") or "").strip(),
         "needs_followup": bool(art.get("needs_followup", False)),
@@ -462,10 +425,7 @@ def persist_pipeline_outputs(
         saved_article_files.append(single_rel)
         item["article_file"] = single_rel
         new_cards.append(_to_frontend_card(canonical))
-        if canonical["content_type"] == "edition":
-            edition_saved += 1
-        else:
-            digest_saved += 1
+        edition_saved += 1
 
     daily_feed_file = docs_root / "editions" / yymmdd / "latest.json"
     daily_feed_rel = f"./editions/{yymmdd}/latest.json"
@@ -574,14 +534,12 @@ def persist_pipeline_log(
         "stage1_log": {
             "event_count": len(s1.get("events") or []),
             "edition_candidate_count": int(s1.get("edition_candidate_count") or 0),
-            "advertorial_skipped": int(s1.get("advertorial_skipped") or 0),
             "usage": s1_usage,
         },
         "stage2_log": {
             "total_events": int(s2.get("total_events") or 0),
             "edition_ok_count": int(s2.get("edition_ok_count") or 0),
             "failed_count": int(s2.get("failed_count") or 0),
-            "skipped_advertorial_count": int(s2.get("skipped_advertorial_count") or 0),
             "edition_file": s2.get("edition_file"),
             "system_status_file": s2.get("system_status_file"),
             "usage": s2_usage,
