@@ -1,0 +1,43 @@
+{
+  "fp": "1211_油品囤積哄抬價格_台東檢警",
+  "content_type": "digest",
+  "slot": "run_1731",
+  "generated_at": "2026-12-11T17:31:17+08:00",
+  "title": "防囤積哄抬價格 台東檢警調查訪油品業者",
+  "category": "社會",
+  "tag": "查緝囤積",
+  "published_at": "2026-12-11T16:33:13+08:00",
+  "background": "台東地檢署近日偵辦油品囤積哄抬價格案，指揮調查站與警方前往台東市中央市場查訪油品業者，目前尚無不法案件。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "防囤積哄抬價格 台東檢警調查訪油品業者",
+      "url": "https://www.cna.com.tw/news/asoc/202612110174.aspx",
+      "published_at": "2026-12-11T16:33:13+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1211_油品囤積哄抬價格_台東檢警.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/asoc/202612110174.aspx",
+    "source": "中央通訊社",
+    "title": "防囤積哄抬價格 台東檢警調查訪油品業者",
+    "url": "https://www.cna.com.tw/news/asoc/202612110174.aspx",
+    "published_at": "2026-12-11T16:33:13+08:00",
+    "summary": "（中央社記者盧太城台東縣11日電）台東地檢署近日密集偵辦油品囤積哄抬價格案，10日帶領調查局台東縣調查站、台東縣警察局人員前往台東市中央市場查訪油品業者，目前尚無不法案件。"
+  },
+  "supplemental_refs": []
+}

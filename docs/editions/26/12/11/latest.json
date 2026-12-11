@@ -1,19 +1,19 @@
 {
   "date": "26/12/11",
-  "slot": "run_1727",
-  "generated_at": "2026-12-11T17:27:10+08:00",
-  "count": 17,
-  "digest_count": 17,
-  "edition_count": 0,
+  "slot": "run_1731",
+  "generated_at": "2026-12-11T17:31:17+08:00",
+  "count": 52,
+  "digest_count": 48,
+  "edition_count": 4,
   "articles": [
     {
-      "fp": "1211_美製車進口檢測_交通部",
+      "fp": "1211_雙城論壇上海台辦_蔣萬安",
       "content_type": "digest",
-      "title": "美製車將進台灣 交通部：須建置監管檢測能量",
+      "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
       "category": "社會",
-      "tag": "美製車檢",
-      "published_at": "2026-12-11T15:46:43+08:00",
-      "background": "立委質疑台美對等貿易協定尚未生效，交通部如何執行美製車檢測預算。交通部長陳世凱表示美製車一定會進來，若協定生效但國內無檢測量能將成漏洞，正積極建置相關機制。",
+      "tag": "雙城論壇",
+      "published_at": "2026-12-11T11:51:49+08:00",
+      "background": "台北市長蔣萬安今天表示，上海市副市長盧山等100人獲准來台參加雙城論壇，但部分上海台辦人員未獲准，由於雙城論壇是目前僅存的官方交流平台，他直言不希望有美中不足之處。陸委會則表示，針對未獲准來台人員不會特別公布原因。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -30,21 +30,21 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "美製車一定會進台灣 須建置監管檢測能量",
-          "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
-          "published_at": "2026-12-11T15:46:43+08:00"
+          "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
+          "url": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+          "published_at": "2026-12-11T11:51:49+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_美製車進口檢測_交通部.json"
+      "article_file": "./articles/26/12/11/1211_雙城論壇上海台辦_蔣萬安.json"
     },
     {
-      "fp": "1211_核安3原則修法_行政院",
+      "fp": "1211_川習會G20峰會_謝鋒",
       "content_type": "digest",
-      "title": "民團反對刪非核家園 籲政院提完整核能政策評估",
+      "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
       "category": "社會",
-      "tag": "非核家園",
-      "published_at": "2026-12-11T15:06:11+08:00",
-      "background": "針對公投後行政院規劃將核安3原則入法，全國廢核行動平台要求撤回修正草案，並提出完整核能政策評估，完善核廢最終處置與核損賠償法制。",
+      "tag": "中美關係",
+      "published_at": "2026-12-11T11:24:30+08:00",
+      "background": "中國駐美大使謝鋒預告，針對即將在美國邁阿密舉行的G20峰會，中國國家主席習近平與美國總統川普有望在會期內實現今年第四次會晤。雙方持續保持溝通，引發國際社會高度關注。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -61,35 +61,21 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
-          "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
-          "published_at": "2026-12-11T15:06:11+08:00"
-        },
-        {
-          "tag": "多源補充",
-          "source": "公視新聞網",
-          "title": "反核團體質疑政院修法美化核電 擁核方：因應未來供電穩定",
-          "url": "https://news.pts.org.tw/article/839597",
-          "published_at": "2026-12-11T14:53:23+08:00"
-        },
-        {
-          "tag": "多源補充",
-          "source": "公視新聞網",
-          "title": "政院配合公投修法刪非核家園 藍白質疑「玩文字遊戲」",
-          "url": "https://news.pts.org.tw/article/839596",
-          "published_at": "2026-12-11T14:24:51+08:00"
+          "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
+          "url": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+          "published_at": "2026-12-11T11:24:30+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_核安3原則修法_行政院.json"
+      "article_file": "./articles/26/12/11/1211_川習會G20峰會_謝鋒.json"
     },
     {
-      "fp": "1211_藝人赴中任代表_邱議瑩",
+      "fp": "1211_王毅會晤法外長_多邊主義",
       "content_type": "digest",
-      "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
+      "title": "王毅會晤法外長、幕安會主席 強調務實合作多邊主義",
       "category": "社會",
-      "tag": "國安修法",
-      "published_at": "2026-12-11T14:13:32+08:00",
-      "background": "台灣藝人以代表身分參加中國文聯大會引發議論。綠委邱議瑩擬提國安修法討論撤銷國籍，行政院長卓榮泰強調政府不反對兩岸交流，但應秉持對等尊嚴。",
+      "tag": "國際外交",
+      "published_at": "2026-12-11T11:06:02+08:00",
+      "background": "中國外交部長王毅日前分別會晤法國外交部長巴霍與慕尼黑安全會議主席伊辛格，會中強調應維持各層級對話、推進務實合作，並堅持多邊主義以透過對話協商解決國際衝突。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -106,21 +92,21 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
-          "url": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
-          "published_at": "2026-12-11T14:13:32+08:00"
+          "title": "王毅會晤法外長、幕安會主席 強調務實合作多邊主義",
+          "url": "https://www.cna.com.tw/news/acn/202612110059.aspx",
+          "published_at": "2026-12-11T11:06:02+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_藝人赴中任代表_邱議瑩.json"
+      "article_file": "./articles/26/12/11/1211_王毅會晤法外長_多邊主義.json"
     },
     {
-      "fp": "1211_國1楊梅頭份段拓寬_卓榮泰",
+      "fp": "1211_浙大撤基督教研究中心_宗教學術空間",
       "content_type": "digest",
-      "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
+      "title": "浙大撤基督教研究中心 港媒：引發對宗教學術空間擔憂",
       "category": "社會",
-      "tag": "國道拓寬",
-      "published_at": "2026-12-11T13:42:08+08:00",
-      "background": "立委關切國1楊梅至頭份段拓寬工程多次流標，行政院長卓榮泰回應，用地取得已解決，目前問題在造價調整，已請交通部核實精算並了解廠商意見。",
+      "tag": "宗教研究",
+      "published_at": "2026-12-11T10:05:26+08:00",
+      "background": "中國浙江大學哲學學院日前撤銷基督教與跨文化研究中心，並將佛教文化研究中心更名。港媒報導指出，此舉引發外界對當地基督教學術空間可能收窄的擔憂。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -137,21 +123,21 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
-          "url": "https://www.cna.com.tw/news/aipl/202612110116.aspx",
-          "published_at": "2026-12-11T13:42:08+08:00"
+          "title": "浙大撤基督教研究中心 港媒：引發對宗教學術空間擔憂",
+          "url": "https://www.cna.com.tw/news/acn/202612110042.aspx",
+          "published_at": "2026-12-11T10:05:26+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_國1楊梅頭份段拓寬_卓榮泰.json"
+      "article_file": "./articles/26/12/11/1211_浙大撤基督教研究中心_宗教學術空間.json"
     },
     {
-      "fp": "1211_中國廠區火災_浙江寧波",
+      "fp": "1211_大考中心學測徵募試務_不實訊息",
       "content_type": "digest",
-      "title": "中國浙江寧波一處廠區火災 釀3死33傷",
+      "title": "網傳徵募學測試務人員 大考中心：不實訊息勿受騙",
       "category": "社會",
-      "tag": "廠區火災",
-      "published_at": "2026-12-11T14:15:34+08:00",
-      "background": "中國浙江寧波北侖區一處廠區發生火災，現場堆放大量易燃物致火勢迅速蔓延，目前已造成3死33傷，起火原因正由有關單位調查中。",
+      "tag": "大考中心",
+      "published_at": "2026-12-11T16:17:03+08:00",
+      "background": "網路流傳徵募116學年度學科能力測驗試務人員訊息，大考中心澄清此為不實訊息並已報案，呼籲民眾切勿提供身分證號、銀行帳戶等個資以免受騙。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -168,21 +154,52 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "中國浙江寧波一處廠區火災 釀3死33傷",
-          "url": "https://www.cna.com.tw/news/acn/202612110128.aspx",
-          "published_at": "2026-12-11T14:15:34+08:00"
+          "title": "網傳徵募學測試務人員 大考中心：不實訊息勿受騙",
+          "url": "https://www.cna.com.tw/news/ahel/202612110169.aspx",
+          "published_at": "2026-12-11T16:17:03+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_中國廠區火災_浙江寧波.json"
+      "article_file": "./articles/26/12/11/1211_大考中心學測徵募試務_不實訊息.json"
     },
     {
-      "fp": "1211_台鐵青少年優惠_對號列車",
+      "fp": "1211_邱再興辭世_總統褒揚令",
+      "content_type": "digest",
+      "title": "鳳甲美術館創辦人邱再興辭世 李遠頒贈總統褒揚令",
+      "category": "社會",
+      "tag": "文化部",
+      "published_at": "2026-12-11T16:15:58+08:00",
+      "background": "鳳甲美術館創辦人邱再興日前辭世享壽86歲，文化部長李遠今天前往代表頒贈總統褒揚令，表彰其一生對台灣文化藝術與美術館營運的重大貢獻。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "鳳甲美術館創辦人邱再興辭世 李遠頒贈總統褒揚令",
+          "url": "https://www.cna.com.tw/news/acul/202612110167.aspx",
+          "published_at": "2026-12-11T16:15:58+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_邱再興辭世_總統褒揚令.json"
+    },
+    {
+      "fp": "1211_台鐵青少年優惠票_5折起",
       "content_type": "digest",
       "title": "台鐵青少年優惠12/15起開放訂票 對號列車最低5折",
       "category": "社會",
       "tag": "台鐵優惠",
       "published_at": "2026-12-11T15:38:39+08:00",
-      "background": "台鐵擴大學生優惠方案，納入12歲以上未滿19歲青少年。15日起開放預訂明年1月12日起車票，指定對號車次享5折起優惠。",
+      "background": "台鐵擴大大專學生優惠方案，自12月15日起將滿12歲至未滿19歲青少年納入，開放預訂明年1月12日起車票，指定對號車次享最低5折起優惠。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -204,16 +221,16 @@
           "published_at": "2026-12-11T15:38:39+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_台鐵青少年優惠_對號列車.json"
+      "article_file": "./articles/26/12/11/1211_台鐵青少年優惠票_5折起.json"
     },
     {
-      "fp": "1211_政治人物抖內禁令_內政部",
+      "fp": "1211_漁訓3號漁建3號交船_漁業署",
       "content_type": "digest",
-      "title": "內政部擬修法禁政治人物收抖內 憂境外金流與查核漏洞",
+      "title": "漁訓3號、漁建3號交船 王茂城：讓漁業成有魅力產業",
       "category": "社會",
-      "tag": "政治獻金",
-      "published_at": "2026-12-11T14:50:20+08:00",
-      "background": "針對政治人物透過直播平台收取「抖內」贊助，內政部考量境外資金影響與實務查核困難，初步研議朝禁止方向修法，以確保政治獻金透明化。",
+      "tag": "農業部",
+      "published_at": "2026-12-11T15:16:22+08:00",
+      "background": "農業部漁業署時隔30年再建新型多功能漁業訓練船「漁訓3號」及巡護船「漁建3號」，署長王茂城期盼藉此改善硬體與待遇，讓漁業成為有魅力的產業。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -229,22 +246,22 @@
       "sources": [
         {
           "tag": "主來源",
-          "source": "公視新聞網",
-          "title": "政治人物收「抖內」擬修法禁止 內政部：有境外金流查核疑慮",
-          "url": "https://news.pts.org.tw/article/839592",
-          "published_at": "2026-12-11T14:50:20+08:00"
+          "source": "中央通訊社",
+          "title": "漁訓3號、漁建3號交船 王茂城：讓漁業成有魅力產業",
+          "url": "https://www.cna.com.tw/news/ahel/202612110150.aspx",
+          "published_at": "2026-12-11T15:16:22+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_政治人物抖內禁令_內政部.json"
+      "article_file": "./articles/26/12/11/1211_漁訓3號漁建3號交船_漁業署.json"
     },
     {
-      "fp": "1211_禽流感撲殺_雲林斗南",
+      "fp": "1211_華航長榮週年優惠_機票集章",
       "content_type": "digest",
-      "title": "雲林斗南肉雞場確診H5N1禽流感 撲殺近2萬隻雞",
+      "title": "華航慶67週年限時優惠抽機票 長榮航空推集章活動",
       "category": "社會",
-      "tag": "禽流感",
-      "published_at": "2026-12-11T14:22:52+08:00",
-      "background": "雲林縣斗南鎮一處肉雞場確診H5N1亞型高病原性禽流感，防疫所已撲殺近2萬隻雞，並完成場區消毒及擴大周邊家禽場疫情監測。",
+      "tag": "航空旅遊",
+      "published_at": "2026-12-11T15:10:15+08:00",
+      "background": "中華航空推出67週年限時機票優惠與抽獎活動；長榮航空則與日本藝術場館合作推出集章活動，提供旅客免稅店折扣等優惠。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -260,22 +277,22 @@
       "sources": [
         {
           "tag": "主來源",
-          "source": "公視新聞網",
-          "title": "入冬雲林首起H5N1禽流感案例 雲林斗南撲殺近2萬隻雞",
-          "url": "https://news.pts.org.tw/article/839591",
-          "published_at": "2026-12-11T14:22:52+08:00"
+          "source": "中央通訊社",
+          "title": "華航慶67週年限時優惠抽機票 長榮航空推集章活動",
+          "url": "https://www.cna.com.tw/news/ahel/202612110147.aspx",
+          "published_at": "2026-12-11T15:10:15+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_禽流感撲殺_雲林斗南.json"
+      "article_file": "./articles/26/12/11/1211_華航長榮週年優惠_機票集章.json"
     },
     {
-      "fp": "1211_以色列總理換屆_艾森科特",
+      "fp": "1211_鄭明進兒童文學貢獻_文化部",
       "content_type": "digest",
-      "title": "以色列新總理艾森科特宣誓就職 終結納坦雅胡長期執政",
+      "title": "承繼繪本作家鄭明進貢獻 文化部將啟動籌備兒童文學館",
       "category": "社會",
-      "tag": "以國政壇",
-      "published_at": "2026-12-11T15:05:48+08:00",
-      "background": "前國防軍參謀總長艾森科特在國會信任投票中險勝，宣誓就任以色列新總理，正式終結納坦雅胡超過19年的執政。納坦雅胡則痛批新政府並誓言推翻。",
+      "tag": "文化部",
+      "published_at": "2026-12-11T14:56:09+08:00",
+      "background": "文化部長李遠今天頒發總統褒揚令予已故繪本作家鄭明進家屬，並宣布文化部將正式啟動兒童文學館籌備工作，以承繼其一生對兒童文學的卓越貢獻。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -291,22 +308,22 @@
       "sources": [
         {
           "tag": "主來源",
-          "source": "公視新聞網",
-          "title": "以色列新總理艾森科特宣誓就職 終結納坦雅胡逾19年執政",
-          "url": "https://news.pts.org.tw/article/839588",
-          "published_at": "2026-12-11T15:05:48+08:00"
+          "source": "中央通訊社",
+          "title": "承繼繪本作家鄭明進貢獻 文化部將啟動籌備兒童文學館",
+          "url": "https://www.cna.com.tw/news/acul/202612110144.aspx",
+          "published_at": "2026-12-11T14:56:09+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_以色列總理換屆_艾森科特.json"
+      "article_file": "./articles/26/12/11/1211_鄭明進兒童文學貢獻_文化部.json"
     },
     {
-      "fp": "1211_南韓最高法院院長遭彈劾_國會",
+      "fp": "1211_青山國中小樂團新加坡_台灣民謠",
       "content_type": "digest",
-      "title": "南韓憲政史首例 國會表決通過彈劾最高法院院長曹喜大",
+      "title": "新北青山國中小樂團赴新加坡演出 台星民謠交織驚豔全場",
       "category": "社會",
-      "tag": "南韓司法",
-      "published_at": "2026-12-11T15:06:31+08:00",
-      "background": "南韓立法與司法權爆發嚴重衝突，國會表決通過彈劾最高法院院長曹喜大，執政黨指控其違反憲法，在野黨則批評此舉為政治報復，恐損害司法獨立。",
+      "tag": "國際交流",
+      "published_at": "2026-12-11T14:49:04+08:00",
+      "background": "新北市青山國中小直笛團與弦樂團赴新加坡國家圖書館演出，融合台灣經典民謠與星國馬來民謠，獲得當地民眾與國際遊客熱烈迴響。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -322,22 +339,835 @@
       "sources": [
         {
           "tag": "主來源",
-          "source": "公視新聞網",
-          "title": "南韓最高法院院長首度遭彈劾 推翻戒嚴案部分判決成關鍵",
-          "url": "https://news.pts.org.tw/article/839587",
-          "published_at": "2026-12-11T15:06:31+08:00"
+          "source": "中央通訊社",
+          "title": "新北青山國中小樂團赴新加坡演出 台星民謠交織驚豔全場",
+          "url": "https://www.cna.com.tw/news/acul/202612110142.aspx",
+          "published_at": "2026-12-11T14:49:04+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_南韓最高法院院長遭彈劾_國會.json"
+      "article_file": "./articles/26/12/11/1211_青山國中小樂團新加坡_台灣民謠.json"
     },
     {
-      "fp": "1211_國小學生腸胃不適_台北市",
+      "fp": "1211_東華大學教師撤假記曠職_高教工會",
       "content_type": "digest",
-      "title": "北市某國小學生傳腸胃不適 3家營養午餐留樣送驗",
+      "title": "高教工會指教師撤假卻被記曠職 東華：皆依法行政",
       "category": "社會",
-      "tag": "校園食安",
+      "tag": "高教工會",
+      "published_at": "2026-12-11T14:31:47+08:00",
+      "background": "高教工會指控東華大學3名老師遭「撤假記曠職」等不合理處置，要求返還扣薪；東華大學則回應表示，校方一切程序皆依法行政。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "高教工會指教師撤假卻被記曠職 東華：皆依法行政",
+          "url": "https://www.cna.com.tw/news/ahel/202612110134.aspx",
+          "published_at": "2026-12-11T14:31:47+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_東華大學教師撤假記曠職_高教工會.json"
+    },
+    {
+      "fp": "1211_中國遊客騎單車闖快道_屏東警方",
+      "content_type": "digest",
+      "title": "中國遊客騎自行車環台 誤信導航闖快速道路、屏東警助脫困",
+      "category": "社會",
+      "tag": "道路救援",
+      "published_at": "2026-12-11T13:51:17+08:00",
+      "background": "一名中國籍遊客環台時誤信導航系統，將自行車騎上台88線快速道路竹田路段，屏東警方獲報後緊急前往現場協助引導，順利協助其脫困。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "中國遊客騎自行車環台 誤信導航闖快速道路、屏東警助脫困",
+          "url": "https://www.cna.com.tw/news/ahel/202612110120.aspx",
+          "published_at": "2026-12-11T13:51:17+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_中國遊客騎單車闖快道_屏東警方.json"
+    },
+    {
+      "fp": "1211_台灣酒精成癮推估10萬人_戒酒模式",
+      "content_type": "digest",
+      "title": "全台估10萬人酒精成癮 新戒酒模式請家屬幫忙",
+      "category": "社會",
+      "tag": "酒癮防治",
+      "published_at": "2026-12-11T13:16:49+08:00",
+      "background": "國內推估至少10萬人酒精成癮，近年民眾主動求助意識提升。專家指出，除專線諮詢外，也引進國際戒治模式，透過指導家屬一同協助患者戒酒。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "全台估10萬人酒精成癮 新戒酒模式請家屬幫忙",
+          "url": "https://www.cna.com.tw/news/ahel/202612110108.aspx",
+          "published_at": "2026-12-11T13:16:49+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_台灣酒精成癮推估10萬人_戒酒模式.json"
+    },
+    {
+      "fp": "1211_屏東發放物資衍生亂象_縣府整合",
+      "content_type": "digest",
+      "title": "民眾自發送物資予街友引亂象 屏縣府籲整合",
+      "category": "社會",
+      "tag": "街友關懷",
+      "published_at": "2026-12-11T12:32:23+08:00",
+      "background": "屏東火車站周邊因民眾自發性發放物資與金錢給街友，衍生垃圾堆置與佔用通道等亂象。屏東縣政府呼籲愛心民眾透過既有社會福利網絡進行資源整合。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "民眾自發送物資予街友引亂象 屏縣府籲整合",
+          "url": "https://www.cna.com.tw/news/ahel/202612110097.aspx",
+          "published_at": "2026-12-11T12:32:23+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_屏東發放物資衍生亂象_縣府整合.json"
+    },
+    {
+      "fp": "1211_AI時代高等教育人才_鄭英耀",
+      "content_type": "digest",
+      "title": "AI讓知識取得更便利 也重視人的存在價值",
+      "category": "社會",
+      "tag": "教育部",
+      "published_at": "2026-12-11T12:25:17+08:00",
+      "background": "教育部長鄭英耀今天談及AI浪潮對教育的影響，強調教育部正規劃種子教師培訓與短期課程培養學生AI能力，並指出高教在科技之外，更須重視人的存在價值。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "AI讓知識取得更便利 也重視人的存在價值",
+          "url": "https://www.cna.com.tw/news/ahel/202612110094.aspx",
+          "published_at": "2026-12-11T12:25:17+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_AI時代高等教育人才_鄭英耀.json"
+    },
+    {
+      "fp": "1211_全國語文競賽基隆登場_教育部",
+      "content_type": "digest",
+      "title": "全國語文競賽12日基隆登場 2697人參與決賽",
+      "category": "社會",
+      "tag": "本土語言",
+      "published_at": "2026-12-11T12:24:15+08:00",
+      "background": "教育部宣布115年度全國語文競賽決賽將於12日起在基隆市盛大登場，涵蓋國語、台語、客語及原住民族語，共計2,697名選手參賽。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "全國語文競賽12日基隆登場 2697人參與決賽",
+          "url": "https://www.cna.com.tw/news/ahel/202612110093.aspx",
+          "published_at": "2026-12-11T12:24:15+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_全國語文競賽基隆登場_教育部.json"
+    },
+    {
+      "fp": "1211_唐獎榮耀展國資圖揭幕_數位互動",
+      "content_type": "digest",
+      "title": "唐獎榮耀展國資圖揭幕 數位互動呈現歷屆得主學術成果",
+      "category": "社會",
+      "tag": "唐獎",
+      "published_at": "2026-12-11T11:54:51+08:00",
+      "background": "唐獎教育基金會與國立公共資訊圖書館合作舉辦「唐獎榮耀展」，即日起展出歷屆得主研究成果，並結合數位互動設計，盼啟發民眾對學術探索的興趣。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "唐獎榮耀展國資圖揭幕 數位互動呈現歷屆得主學術成果",
+          "url": "https://www.cna.com.tw/news/ahel/202612110082.aspx",
+          "published_at": "2026-12-11T11:54:51+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_唐獎榮耀展國資圖揭幕_數位互動.json"
+    },
+    {
+      "fp": "1211_影視製作安全衛生指引_勞動部",
+      "content_type": "digest",
+      "title": "拍攝職安新制2027年上路 職安署、影視局推指引與工作手冊",
+      "category": "社會",
+      "tag": "影視職安",
+      "published_at": "2026-12-11T11:42:45+08:00",
+      "background": "勞動部與文化部為強化影視作業安全，今天同步發布安全衛生管理指引及工作手冊，盼具體落實於影視製作的每一個環節，避免工作期間墜落等職災事故。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "拍攝職安新制2027年上路 職安署、影視局推指引與工作手冊",
+          "url": "https://www.cna.com.tw/news/acul/202612110079.aspx",
+          "published_at": "2026-12-11T11:42:45+08:00"
+        },
+        {
+          "tag": "多源補充",
+          "source": "中央通訊社",
+          "title": "強化影視作業安全 勞動部攜文化部發布指引及工作手冊",
+          "url": "https://www.cna.com.tw/news/ahel/202612110053.aspx",
+          "published_at": "2026-12-11T10:44:49+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_影視製作安全衛生指引_勞動部.json"
+    },
+    {
+      "fp": "1211_田代安定紀念園區_林試所",
+      "content_type": "digest",
+      "title": "田代安定研究台灣熱帶植物 林試所籌設紀念園區",
+      "category": "社會",
+      "tag": "林試所",
+      "published_at": "2026-12-11T11:41:43+08:00",
+      "background": "為紀念日籍植物調查先驅田代安定百年前在恆春半島的殖產研究貢獻，農業部林業試驗所宣布將於恆春熱帶植物園籌設「田代安定紀念園區」。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "田代安定研究台灣熱帶植物 林試所籌設紀念園區",
+          "url": "https://www.cna.com.tw/news/ahel/202612110078.aspx",
+          "published_at": "2026-12-11T11:41:43+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_田代安定紀念園區_林試所.json"
+    },
+    {
+      "fp": "1211_台灣虎航增班日本航網_鳥取岡山",
+      "content_type": "digest",
+      "title": "台灣虎航加密日本航網布局 鳥取、岡山航線再增班",
+      "category": "社會",
+      "tag": "航線增班",
+      "published_at": "2026-12-11T11:40:41+08:00",
+      "background": "台灣虎航宣布加密日本航網布局，其中桃園至米子航線將於明年4月起增班，桃園至岡山航線則增加至每週10班，即日起正式開賣。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "台灣虎航加密日本航網布局 鳥取、岡山航線再增班",
+          "url": "https://www.cna.com.tw/news/ahel/202612110077.aspx",
+          "published_at": "2026-12-11T11:40:41+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_台灣虎航增班日本航網_鳥取岡山.json"
+    },
+    {
+      "fp": "1211_油品囤積哄抬價格_台東檢警",
+      "content_type": "digest",
+      "title": "防囤積哄抬價格 台東檢警調查訪油品業者",
+      "category": "社會",
+      "tag": "查緝囤積",
+      "published_at": "2026-12-11T16:33:13+08:00",
+      "background": "台東地檢署近日偵辦油品囤積哄抬價格案，指揮調查站與警方前往台東市中央市場查訪油品業者，目前尚無不法案件。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "防囤積哄抬價格 台東檢警調查訪油品業者",
+          "url": "https://www.cna.com.tw/news/asoc/202612110174.aspx",
+          "published_at": "2026-12-11T16:33:13+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_油品囤積哄抬價格_台東檢警.json"
+    },
+    {
+      "fp": "1211_四叉貓涉洩迷因台式民主個資_新北檢",
+      "content_type": "digest",
+      "title": "四叉貓涉揭露迷因台式民主版主個資 新北檢起訴",
+      "category": "社會",
+      "tag": "個人資料",
+      "published_at": "2026-12-11T15:18:28+08:00",
+      "background": "網紅四叉貓因去年在社群轉發「迷因台式民主」版主個資及照片挨告，新北地檢署認定涉嫌違反個人資料保護法，依法將其起訴。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "四叉貓涉揭露「迷因台式民主」版主個資 新北檢起訴",
+          "url": "https://www.cna.com.tw/news/asoc/202612110153.aspx",
+          "published_at": "2026-12-11T15:18:28+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_四叉貓涉洩迷因台式民主個資_新北檢.json"
+    },
+    {
+      "fp": "1211_台中集體飆車翹孤輪_公共危險",
+      "content_type": "digest",
+      "title": "集體占用車道飆車翹孤輪 台中9男涉公危遭起訴",
+      "category": "社會",
+      "tag": "危險駕駛",
+      "published_at": "2026-12-11T15:08:13+08:00",
+      "background": "張姓男子等人今年3月在網路號召同好於台中道路集體飆車並翹孤輪，台中地檢署偵結，依公共危險等罪嫌起訴9人，並分別求處重刑。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "集體占用車道飆車翹孤輪 台中9男涉公危遭起訴",
+          "url": "https://www.cna.com.tw/news/asoc/202612110146.aspx",
+          "published_at": "2026-12-11T15:08:13+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_台中集體飆車翹孤輪_公共危險.json"
+    },
+    {
+      "fp": "1211_林宸佑涉共諜案交保_橋檢抗告",
+      "content_type": "digest",
+      "title": "林宸佑涉共諜案50萬交保 橋檢提抗告",
+      "category": "社會",
+      "tag": "共諜案",
+      "published_at": "2026-12-11T14:34:51+08:00",
+      "background": "中天記者林宸佑涉收受境外勢力資金製播影片並行賄軍人遭羈押，日前獲法院裁定50萬元交保釋放，橋檢已提出抗告，目前全案審理中。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "林宸佑涉共諜案50萬交保 橋檢提抗告",
+          "url": "https://www.cna.com.tw/news/asoc/202612110136.aspx",
+          "published_at": "2026-12-11T14:34:51+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_林宸佑涉共諜案交保_橋檢抗告.json"
+    },
+    {
+      "fp": "1211_奇萊東稜山難領隊過失_法院判賠",
+      "content_type": "digest",
+      "title": "男攀奇萊東稜落隊失溫亡 領隊過失判賠家屬167萬多元",
+      "category": "社會",
+      "tag": "登山山難",
+      "published_at": "2026-12-11T13:30:56+08:00",
+      "background": "李姓男子參加奇萊東稜登山團落隊失溫身亡，家屬提告求償。高雄地院認定翁姓領隊未盡看顧與通訊義務，判決應賠償家屬167萬多元。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "男攀奇萊東稜落隊失溫亡 領隊過失判賠家屬167萬多元",
+          "url": "https://www.cna.com.tw/news/asoc/202612110111.aspx",
+          "published_at": "2026-12-11T13:30:56+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_奇萊東稜山難領隊過失_法院判賠.json"
+    },
+    {
+      "fp": "1211_中和獨居男疑燒炭取暖亡_新北警方",
+      "content_type": "digest",
+      "title": "新北獨居男疑天冷燒炭取暖亡 母進屋打掃見兒陳屍床上",
+      "category": "社會",
+      "tag": "意外身亡",
+      "published_at": "2026-12-11T13:05:42+08:00",
+      "background": "新北市中和區8旬婦人前往兒子住處打掃時，發現兒子陳屍床上，現場留有木炭及炭桶，無外力介入痕跡，疑似天冷燒炭取暖釀意外，死因待查。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "新北獨居男疑天冷燒炭取暖亡 母進屋打掃見兒陳屍床上",
+          "url": "https://www.cna.com.tw/news/asoc/202612110106.aspx",
+          "published_at": "2026-12-11T13:05:42+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_中和獨居男疑燒炭取暖亡_新北警方.json"
+    },
+    {
+      "fp": "1211_高雄旗山里長當選人遭毆_橋檢偵辦",
+      "content_type": "digest",
+      "title": "高雄旗山里長當選人遭圍毆2傷 檢聲押4嫌均交保",
+      "category": "社會",
+      "tag": "暴力事件",
+      "published_at": "2026-12-11T12:55:40+08:00",
+      "background": "高雄旗山謝姓里長當選人因網路言論引發不滿遭人毆傷，橋檢將涉案4人聲請羈押，法院裁定分別以1萬至5萬元交保。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "高雄旗山里長當選人遭圍毆2傷 檢聲押4嫌均交保",
+          "url": "https://www.cna.com.tw/news/asoc/202612110105.aspx",
+          "published_at": "2026-12-11T12:55:40+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_高雄旗山里長當選人遭毆_橋檢偵辦.json"
+    },
+    {
+      "fp": "1211_華山司法園區新建工程動土_司法院",
+      "content_type": "digest",
+      "title": "華山司法園區動土 地上19層地下5層建築預計122年完工",
+      "category": "社會",
+      "tag": "司法園區",
+      "published_at": "2026-12-11T12:39:34+08:00",
+      "background": "華山司法園區新建工程今天動土，規劃興建地上19層、地下5層建築，預計民國122年完工、123年完成搬遷，兼顧司法服務與文史保存。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "華山司法園區動土 地上19層地下5層建築預計122年完工",
+          "url": "https://www.cna.com.tw/news/asoc/202612110102.aspx",
+          "published_at": "2026-12-11T12:39:34+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_華山司法園區新建工程動土_司法院.json"
+    },
+    {
+      "fp": "1211_非純金項鍊兜售銀樓詐欺_北市警",
+      "content_type": "digest",
+      "title": "持2條非純金項鍊向銀樓兜售 警逮女依詐欺罪送辦",
+      "category": "社會",
+      "tag": "詐欺案件",
+      "published_at": "2026-12-11T12:37:30+08:00",
+      "background": "何姓女子持含錸非純金項鍊向銀樓兜售，店家初步判定收購後經公會提醒報警，警方循線將何女逮捕並依詐欺罪嫌送辦。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "持2條非純金項鍊向銀樓兜售 警逮女依詐欺罪送辦",
+          "url": "https://www.cna.com.tw/news/asoc/202612110100.aspx",
+          "published_at": "2026-12-11T12:37:30+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_非純金項鍊兜售銀樓詐欺_北市警.json"
+    },
+    {
+      "fp": "1211_忠仁達祿斯餐會涉賄選_新北檢起訴",
+      "content_type": "digest",
+      "title": "新北前議員忠仁．達祿斯宴請選民涉賄 檢方起訴",
+      "category": "社會",
+      "tag": "賄選起訴",
+      "published_at": "2026-12-11T12:24:13+08:00",
+      "background": "前新北市平地原住民議員參選人忠仁．達祿斯涉嫌借款舉辦餐會邀請選民並尋求支持，遭新北地檢署依違反公職人員選舉罷免法投票行賄罪起訴。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "新北前議員忠仁．達祿斯宴請選民涉賄 檢方起訴",
+          "url": "https://www.cna.com.tw/news/asoc/202612110092.aspx",
+          "published_at": "2026-12-11T12:24:13+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_忠仁達祿斯餐會涉賄選_新北檢起訴.json"
+    },
+    {
+      "fp": "1211_兒福中心社工涉盜領院生款項_北檢",
+      "content_type": "digest",
+      "title": "涉盜領院生7萬餘元 台北兒童福利中心社工遭訴",
+      "category": "社會",
+      "tag": "社工涉貪",
+      "published_at": "2026-12-11T12:04:04+08:00",
+      "background": "台北兒童福利中心李姓社工員涉嫌利用保管存摺機會，盜領院生生活補助費共計7萬3500元，台北地檢署依詐欺等罪起訴並建請加重其刑。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "涉盜領院生7萬餘元 台北兒童福利中心社工遭訴",
+          "url": "https://www.cna.com.tw/news/asoc/202612110088.aspx",
+          "published_at": "2026-12-11T12:04:04+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_兒福中心社工涉盜領院生款項_北檢.json"
+    },
+    {
+      "fp": "1211_彰化鹿港里長毆妻致死案_最高法院",
+      "content_type": "digest",
+      "title": "彰化鹿港里長毆妻致死 最高法院依殺人罪判13年定讞",
+      "category": "社會",
+      "tag": "家庭暴力",
+      "published_at": "2026-12-11T12:02:00+08:00",
+      "background": "彰化縣鹿港鎮里長吳順和涉嫌在土地公廟毆打妻子致死，歷審皆依殺人罪判處有期徒刑13年，最高法院駁回上訴，全案定讞。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "彰化鹿港里長毆妻致死 最高法院依殺人罪判13年定讞",
+          "url": "https://www.cna.com.tw/news/asoc/202612110086.aspx",
+          "published_at": "2026-12-11T12:02:00+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_彰化鹿港里長毆妻致死案_最高法院.json"
+    },
+    {
+      "fp": "1211_北市刑大科偵隊長涉受賄洩密_北檢",
+      "content_type": "digest",
+      "title": "原北市刑大科偵隊長涉受賄查通聯 北檢偵結起訴",
+      "category": "社會",
+      "tag": "警紀案件",
+      "published_at": "2026-12-11T10:58:58+08:00",
+      "background": "原台北市刑大科偵隊長陳冠良涉嫌收賄替放貸集團查詢通聯紀錄，台北地檢署今天依貪污、洩密及個資法等罪起訴陳冠良等8人。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "原北市刑大科偵隊長涉受賄查通聯 北檢偵結起訴",
+          "url": "https://www.cna.com.tw/news/asoc/202612110057.aspx",
+          "published_at": "2026-12-11T10:58:58+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_北市刑大科偵隊長涉受賄洩密_北檢.json"
+    },
+    {
+      "fp": "1211_神壇掩護毒品分裝場_北市警逮捕",
+      "content_type": "digest",
+      "title": "神壇當掩護樓上做毒品分裝場 北市警逮10人到案",
+      "category": "社會",
+      "tag": "毒品查緝",
+      "published_at": "2026-12-11T10:45:51+08:00",
+      "background": "通緝犯郭姓女子加入毒品集團，以租屋處1樓神壇作掩護、樓上分裝毒品，警方透過跨國郵包線索循線逮捕郭女等10人送辦。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "神壇當掩護樓上做毒品分裝場 北市警逮10人到案",
+          "url": "https://www.cna.com.tw/news/asoc/202612110054.aspx",
+          "published_at": "2026-12-11T10:45:51+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_神壇掩護毒品分裝場_北市警逮捕.json"
+    },
+    {
+      "fp": "1211_嘉義縣議會寒冬送暖_身障機構",
+      "content_type": "digest",
+      "title": "嘉義縣議會寒冬送暖 邀身障機構百名院生餐敘",
+      "category": "社會",
+      "tag": "寒冬送暖",
+      "published_at": "2026-12-11T16:25:07+08:00",
+      "background": "嘉義縣議會舉辦寒冬送暖活動，邀請10家身障福利機構約百名院生餐敘，並由議長致贈物資與現金，傳遞社會溫暖。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "嘉義縣議會寒冬送暖 邀身障機構百名院生餐敘",
+          "url": "https://www.cna.com.tw/news/aloc/202612110171.aspx",
+          "published_at": "2026-12-11T16:25:07+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_嘉義縣議會寒冬送暖_身障機構.json"
+    },
+    {
+      "fp": "1211_屏東正副議長選舉藍營人選_盧文瑞",
+      "content_type": "digest",
+      "title": "屏東正副議長選舉 國民黨推盧文瑞、周芸均角逐",
+      "category": "社會",
+      "tag": "議長選舉",
+      "published_at": "2026-12-11T16:02:52+08:00",
+      "background": "國民黨屏東縣黨部通過由盧文瑞搭檔周芸均參選屏東縣議會正副議長。因藍綠議員席次均不過半，20席無黨籍議員動向成為關鍵。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "屏東正副議長選舉 國民黨推盧文瑞、周芸均角逐",
+          "url": "https://www.cna.com.tw/news/aloc/202612110164.aspx",
+          "published_at": "2026-12-11T16:02:52+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_屏東正副議長選舉藍營人選_盧文瑞.json"
+    },
+    {
+      "fp": "1211_北市國小學生腸胃不適_供餐廠商",
+      "content_type": "digest",
+      "title": "北市國小多名學生腸胃不適 3家供餐廠商午餐留樣送驗",
+      "category": "社會",
+      "tag": "學童食安",
       "published_at": "2026-12-11T14:12:19+08:00",
-      "background": "台北市某國小傳出多名學生出現腸胃不適症狀，教育局已介入了解，校方並將3家供餐廠商的午餐留樣全數送交衛生局檢驗，以釐清確切原因。",
+      "background": "台北市某國小傳出多名學生出現腸胃不適症狀，教育局已介入了解。校方已將3家供餐廠商的午餐留樣全數送交衛生局化驗，確切原因仍待進一步釐清。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -359,16 +1189,16 @@
           "published_at": "2026-12-11T14:12:19+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_國小學生腸胃不適_台北市.json"
+      "article_file": "./articles/26/12/11/1211_北市國小學生腸胃不適_供餐廠商.json"
     },
     {
       "fp": "1211_個人AI代理Muse上線_Meta",
       "content_type": "digest",
-      "title": "Meta個人AI代理Muse在台上線 敏感操作須使用者同意",
+      "title": "個人AI代理Muse在台上線 Meta：敏感操作仍須使用者同意",
       "category": "社會",
-      "tag": "生成式A",
+      "tag": "人工智慧",
       "published_at": "2026-12-11T15:47:38+08:00",
-      "background": "Meta旗下個人AI代理Muse於台灣正式上線，除提供資訊外還能代為執行任務，但其深入日常應用的特性也引發個資安全與隱私疑慮。",
+      "background": "Meta旗下的個人AI代理Muse正式在台灣上線，不僅能提供資訊還能代為執行任務。隨著生成式AI深入日常生活，其帶來的個資安全與隱私疑慮也備受關注。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -393,13 +1223,13 @@
       "article_file": "./articles/26/12/11/1211_個人AI代理Muse上線_Meta.json"
     },
     {
-      "fp": "1211_離島小型飛機禁用3C_台東地檢署",
+      "fp": "1211_蘭嶼飛台東小型飛機禁用3C_民航法",
       "content_type": "digest",
-      "title": "搭蘭嶼小型飛機拍照挨罰 遊客不知情遭起訴判罰2萬元",
+      "title": "蘭嶼飛台東小型飛機禁用3C 民眾不知情拍照遭罰2萬",
       "category": "社會",
-      "tag": "飛航安全",
+      "tag": "離島交通",
       "published_at": "2026-12-11T15:12:33+08:00",
-      "background": "多名遊客搭乘德安航空台東往返蘭嶼小型飛機時使用手機拍照遭檢舉，依違反《民航法》送辦並各被處2萬元罰鍰及緩起訴，凸顯民眾對離島航線禁用3C規定認知不足。",
+      "background": "台東地檢署偵辦民眾搭乘德安航空小型飛機時使用手機拍照案件，依違反《民航法》各開罰2萬元並緩起訴。檢警與民航單位呼籲民眾注意，搭乘離島小型班機嚴禁使用3C產品拍照。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -421,16 +1251,16 @@
           "published_at": "2026-12-11T15:12:33+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_離島小型飛機禁用3C_台東地檢署.json"
+      "article_file": "./articles/26/12/11/1211_蘭嶼飛台東小型飛機禁用3C_民航法.json"
     },
     {
-      "fp": "1211_全民安全包_設研院消防署",
+      "fp": "1211_設研院攜手消防署全民安全包_防災物資",
       "content_type": "digest",
-      "title": "設研院攜手消防署推全民安全包 整合防災物資明年初上市",
+      "title": "設研院攜手消防署推全民安全包 整合防災物資估明年初上市",
       "category": "社會",
-      "tag": "防災準備",
+      "tag": "防災整備",
       "published_at": "2026-12-11T15:48:30+08:00",
-      "background": "台灣設計研究院與消防署合作推出「全民安全包」，整合口糧與醫療等防災物資，並透過圖卡指導正確收納，預計明年初上市以推廣防災準備觀念。",
+      "background": "台灣設計研究院與消防署等單位合作推出「全民安全包」，整合口糧與醫療用品等防災物資，並透過圖卡教導民眾正確收納。未來將開放業者運用設計降低開發成本，推廣災防準備觀念。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -452,16 +1282,16 @@
           "published_at": "2026-12-11T15:48:30+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_全民安全包_設研院消防署.json"
+      "article_file": "./articles/26/12/11/1211_設研院攜手消防署全民安全包_防災物資.json"
     },
     {
-      "fp": "1211_假車牌拒檢毒駕_桃園警方",
+      "fp": "1211_桃園假車牌拒檢毒駕_破窗制伏",
       "content_type": "digest",
-      "title": "桃園男掛假車牌拒檢企圖衝撞 警破窗制伏驗出毒駕",
+      "title": "桃園男子掛假車牌上路拒攔檢 警破窗制伏驗出毒駕反應",
       "category": "社會",
-      "tag": "毒駕取締",
+      "tag": "交通治安",
       "published_at": "2026-12-11T15:50:55+08:00",
-      "background": "桃園市林姓男子懸掛假車牌上路遇警攔檢心虛，企圖倒車衝撞並波及後方車輛，遭警方果斷破窗制伏，經檢驗確有吸毒後開車情事。",
+      "background": "桃園警方盤查懸掛假車牌車輛時，駕駛心虛拒檢並企圖倒車衝撞逃逸。警方果斷破窗將嫌犯制伏，經檢驗發現其涉嫌吸毒後開車上路，全案依法偵辦。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -483,16 +1313,16 @@
           "published_at": "2026-12-11T15:50:55+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_假車牌拒檢毒駕_桃園警方.json"
+      "article_file": "./articles/26/12/11/1211_桃園假車牌拒檢毒駕_破窗制伏.json"
     },
     {
-      "fp": "1211_公車失控撞飲料店_高雄楠梓",
+      "fp": "1211_高雄公車撞飲料店方向盤卡住_楠梓區",
       "content_type": "digest",
-      "title": "高雄市區公車疑方向盤卡住衝撞飲料店 釀4人擦挫傷",
+      "title": "高雄公車失控撞飲料店釀4傷 駕駛稱行駛途中方向盤突卡住",
       "category": "社會",
       "tag": "交通事故",
       "published_at": "2026-12-11T15:51:29+08:00",
-      "background": "高雄一輛市區公車行經楠梓區時無預警衝向轉角飲料店，造成車上4名乘客擦挫傷及車頭毀損。駕駛稱行駛中方向盤突卡住，詳細原因待客運公司與警方釐清。",
+      "background": "高雄一輛市區公車行經楠梓區時無預警衝撞轉角飲料店，造成4名乘客擦挫傷。駕駛聲稱行駛途中方向盤突然卡住，客運公司則表示該車無異常紀錄，確切肇事原因尚待調查。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -514,16 +1344,47 @@
           "published_at": "2026-12-11T15:51:29+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_公車失控撞飲料店_高雄楠梓.json"
+      "article_file": "./articles/26/12/11/1211_高雄公車撞飲料店方向盤卡住_楠梓區.json"
     },
     {
-      "fp": "1211_廢棄物濫倒麻豆私地_台南警方",
+      "fp": "1211_花蓮公職交通補助未納基層教師_縣府研議",
       "content_type": "digest",
-      "title": "台南麻豆私地遭濫倒5百噸廢棄物 警跨縣市逮5嫌",
+      "title": "花蓮公職交通補助未納基層教師 縣府：會研議是否比照辦理",
       "category": "社會",
-      "tag": "環境汙染",
+      "tag": "教育權益",
+      "published_at": "2026-12-11T15:52:59+08:00",
+      "background": "花蓮縣府為吸引公務人才將擴大交通補助，但因未涵蓋縣立國中小教師引發基層不滿。教師會要求一視同仁，縣府則回應將針對是否比照辦理進行研議。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "花蓮公職交通補助未納基層教師 縣府：會研議是否比照辦理",
+          "url": "https://news.pts.org.tw/article/839579",
+          "published_at": "2026-12-11T15:52:59+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_花蓮公職交通補助未納基層教師_縣府研議.json"
+    },
+    {
+      "fp": "1211_台南麻豆私有地濫倒廢棄物_跨縣市逮嫌",
+      "content_type": "digest",
+      "title": "台南麻豆私有地遭濫倒廢棄物 警跨縣市赴台中、苗栗逮5嫌犯",
+      "category": "社會",
+      "tag": "環境犯罪",
       "published_at": "2026-12-11T15:53:49+08:00",
-      "background": "台南麻豆工業區私人土地遭不肖人士跨縣市傾倒逾500噸廢棄物，嚴重破壞環境。台南警方組成專案小組，分別前往苗栗與台中拘提彭姓主嫌等5人到案。",
+      "background": "台南麻豆工業區私有地遭人多次跨縣市傾倒逾500噸廢棄物，嚴重破壞環境。警方組成專案小組跨縣市前往苗栗與台中等地搜索，順利拘提5名嫌犯到案追查幕後主使。",
       "perspectives": {
         "side_a": {
           "label": "重點整理",
@@ -545,7 +1406,249 @@
           "published_at": "2026-12-11T15:53:49+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_廢棄物濫倒麻豆私地_台南警方.json"
+      "article_file": "./articles/26/12/11/1211_台南麻豆私有地濫倒廢棄物_跨縣市逮嫌.json"
+    },
+    {
+      "fp": "1211_南澳溪出海口小燕鷗築巢減少_野鳥學會",
+      "content_type": "digest",
+      "title": "南澳溪出海口小燕鷗築巢數下降 野鳥學會：遊憩行為影響生態",
+      "category": "社會",
+      "tag": "生態保育",
+      "published_at": "2026-12-11T15:54:41+08:00",
+      "background": "宜蘭野鳥學會調查指出，南澳溪出海口小燕鷗築巢數逐年下降，主因係遊憩需求導致管制範圍內移。宜蘭縣政府回應，明年將針對南澳溪相關保護措施進行檢討。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "南澳溪出海口小燕鷗築巢數下降 野鳥學會：遊憩行為影響生態",
+          "url": "https://news.pts.org.tw/article/839577",
+          "published_at": "2026-12-11T15:54:41+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_南澳溪出海口小燕鷗築巢減少_野鳥學會.json"
+    },
+    {
+      "fp": "1211_燒燙傷發展遲緩小陽光畫家_陽光基金會",
+      "content_type": "digest",
+      "title": "1歲意外燒燙傷導致發展遲緩 「小陽光畫家」靠繪畫重建自信",
+      "category": "社會",
+      "tag": "社會關懷",
+      "published_at": "2026-12-11T15:55:09+08:00",
+      "background": "陽光基金會舉辦小陽光巡迴畫展，協助顏面損傷及燒燙傷孩子探索潛能。孩童透過繪畫展現天賦與自信，基金會藉此宣揚臉部平權與社會包容理念。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "1歲意外燒燙傷導致發展遲緩 「小陽光畫家」靠繪畫重建自信",
+          "url": "https://news.pts.org.tw/article/839576",
+          "published_at": "2026-12-11T15:55:09+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_燒燙傷發展遲緩小陽光畫家_陽光基金會.json"
+    },
+    {
+      "fp": "1211_雲林縣長選舉重新計票_張嘉郡劉建國",
+      "content_type": "digest",
+      "title": "雲林驗票尚有190開票所待清點 張嘉郡陣營稱雙方差距縮小",
+      "category": "社會",
+      "tag": "選務爭議",
+      "published_at": "2026-12-11T09:35:39+08:00",
+      "background": "雲林縣長選舉重新計票已完成多數投開票所清點。綠營呼籲對手慎思是否提起選舉無效訴訟，藍營張嘉郡陣營則強調首要任務是確實清點每張選票，並無刻意刁難之意。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "雲林驗票尚有190開票所待清點 張嘉郡陣營稱雙方差距縮小",
+          "url": "https://news.pts.org.tw/article/839568",
+          "published_at": "2026-12-11T09:35:39+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_雲林縣長選舉重新計票_張嘉郡劉建國.json"
+    },
+    {
+      "fp": "1211_兒少法強制收養媒合服務_憲法法庭",
+      "content_type": "edition",
+      "title": "兒少法收養強制媒合機制 憲法法庭判部分違憲",
+      "category": "社會",
+      "tag": "憲法法庭",
+      "published_at": "2026-12-11T16:59:28+08:00",
+      "background": "憲法法庭今天做出115年憲判字第8號判決，針對兒童及少年福利與權益保障法第16條第1項規定進行審理。判決認定，除法律但書規定的情形外，當父母或監護人已自行覓得適當收養人時，若仍一概強制規定須由媒合服務者代覓收養人，不符兒童及少年最佳利益，因此宣告該部分違憲，並自判決公告日起失效。\n\n此項判決影響現行收養制度的實務運作。針對憲法法庭做出的判決結果，司法院於同日下午召開記者會，由憲法法庭書記廳廳長許碧惠與新聞及法治宣導處處長兼發言人吳定亞共同說明判決理由與後續因應方向。",
+      "perspectives": {
+        "side_a": {
+          "label": "憲法法庭立場",
+          "points": [
+            "認定兒少法規定父母或監護人已覓得適當收養人時，仍一概強制由媒合服務者代覓收養人，不符兒少最佳利益。",
+            "宣告相關強制規定違憲，並自判決公告日起失其效力。"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "兒少法收養強制媒合服務機制 憲法法庭判部分違憲",
+          "url": "https://www.cna.com.tw/news/asoc/202612110181.aspx",
+          "published_at": "2026-12-11T16:59:28+08:00"
+        },
+        {
+          "tag": "多源補充",
+          "source": "中央通訊社",
+          "title": "收養兒少強制媒合服務案 憲法法庭下午說明判決",
+          "url": "https://www.cna.com.tw/news/asoc/202612110096.aspx",
+          "published_at": "2026-12-11T12:31:21+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_兒少法強制收養媒合服務_憲法法庭.json"
+    },
+    {
+      "fp": "1211_以色列新總理宣誓就職_艾森科特",
+      "content_type": "edition",
+      "title": "以色列新總理艾森科特宣誓就職 終結納坦雅胡逾19年執政",
+      "category": "社會",
+      "tag": "以色列政",
+      "published_at": "2026-12-11T15:05:48+08:00",
+      "background": "以色列政壇出現重大變革，前國防軍參謀總長艾森科特在國會信任投票中，以58票贊成、50票反對、11票棄權的險勝結果，正式宣誓就任以色列新總理，此舉終結了納坦雅胡累計超過19年的執政紀錄，艾森科特隨即主持首次內閣會議。\n\n針對新政府的成立，國際社會給予高度關注與不同反應。美國總統川普公開表示看好艾森科特的表現，法國總統馬克宏亦發文表達祝賀，期盼雙邊關係能開啟合作新篇章。",
+      "perspectives": {
+        "side_a": {
+          "label": "艾森科特新政府",
+          "points": [
+            "透過國會信任投票程序，以58票贊成取得執政正當性。",
+            "宣誓就職後隨即召開首次內閣會議，推動新政局運作。"
+          ]
+        },
+        "side_b": {
+          "label": "納坦雅胡陣營",
+          "points": [
+            "公開痛批新政府欺騙選民。",
+            "誓言將全力推翻現有新政府。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "以色列新總理艾森科特宣誓就職 終結納坦雅胡逾19年執政",
+          "url": "https://news.pts.org.tw/article/839588",
+          "published_at": "2026-12-11T15:05:48+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_以色列新總理宣誓就職_艾森科特.json"
+    },
+    {
+      "fp": "1211_南韓最高法院院長遭彈劾_曹喜大",
+      "content_type": "edition",
+      "title": "南韓憲政史首例國會表決通過彈劾最高法院院長曹喜大",
+      "category": "社會",
+      "tag": "南韓司法",
+      "published_at": "2026-12-11T15:06:31+08:00",
+      "background": "南韓立法與司法權爆發嚴重衝突，國會於10日表決通過彈劾最高法院院長曹喜大，創下南韓憲政史上首度有最高法院院長遭到彈劾的紀錄。\n\n此次彈劾案導因於最高法院先前推翻戒嚴案部分判決，引發執政黨不滿。彈劾案通過後，曹喜大隨即遭到停職，全案後續將交由南韓憲法法院進行審理，對國家司法獨立與憲政體制運作帶來深遠影響。",
+      "perspectives": {
+        "side_a": {
+          "label": "執政黨立場",
+          "points": [
+            "指控最高法院院長曹喜大違反憲法與法律。",
+            "認為其主導推翻戒嚴案部分判決之舉動有違法理，需透過國會彈劾機制究責。"
+          ]
+        },
+        "side_b": {
+          "label": "在野黨立場",
+          "points": [
+            "批評國會彈劾最高法院院長之舉為政治報復。",
+            "擔憂此舉將嚴重損害南韓司法獨立與法治精神。"
+          ]
+        }
+      },
+      "notice": "本案後續將由南韓憲法法院進行審理，司法與立法權之衝突發展仍待持續關注。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "南韓最高法院院長首度遭彈劾 推翻戒嚴案部分判決成關鍵",
+          "url": "https://news.pts.org.tw/article/839587",
+          "published_at": "2026-12-11T15:06:31+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_南韓最高法院院長遭彈劾_曹喜大.json"
+    },
+    {
+      "fp": "1211_黃仁勳赴聽證會改革營運模式_輝達營運",
+      "content_type": "edition",
+      "title": "輝達執行長黃仁勳赴聽證會 宣布將改革營運模式",
+      "category": "社會",
+      "tag": "科技監管",
+      "published_at": "2026-12-11T12:13:53+08:00",
+      "background": "輝達執行長黃仁勳於美國時間10日第三度赴國會出席閉門聽證會，並對外發表事先擬好的聲明。除了針對個人相關私人情感風波公開致歉外，亦在會中宣布將全面改革輝達的商業營運模式。\n\n在營運改革方面，輝達未來將採取更嚴格的追蹤機制，以精準掌握每套系統設備的實際所在地以及具體使用者身分，此舉旨在強化出口與流向管控，防堵晶片遭到非法轉運，回應外界對於科技供應鏈安全的關切。",
+      "perspectives": {
+        "side_a": {
+          "label": "輝達公司",
+          "points": [
+            "執行長黃仁勳親赴聽證會發表聲明，主動宣布將改革商業營運模式。",
+            "承諾落實系統設備與使用者身分的精準追蹤，以遏止非法轉運情事。"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "擬改革輝達營運模式 黃仁勳第三度赴聽證會聲明重點一次看",
+          "url": "https://news.pts.org.tw/article/839569",
+          "published_at": "2026-12-11T12:13:53+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_黃仁勳赴聽證會改革營運模式_輝達營運.json"
     }
   ]
 }

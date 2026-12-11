@@ -1,13 +1,13 @@
 {
   "fp": "1211_個人AI代理Muse上線_Meta",
   "content_type": "digest",
-  "slot": "run_1727",
-  "generated_at": "2026-12-11T17:27:10+08:00",
-  "title": "Meta個人AI代理Muse在台上線 敏感操作須使用者同意",
+  "slot": "run_1731",
+  "generated_at": "2026-12-11T17:31:17+08:00",
+  "title": "個人AI代理Muse在台上線 Meta：敏感操作仍須使用者同意",
   "category": "社會",
-  "tag": "生成式A",
+  "tag": "人工智慧",
   "published_at": "2026-12-11T15:47:38+08:00",
-  "background": "Meta旗下個人AI代理Muse於台灣正式上線，除提供資訊外還能代為執行任務，但其深入日常應用的特性也引發個資安全與隱私疑慮。",
+  "background": "Meta旗下的個人AI代理Muse正式在台灣上線，不僅能提供資訊還能代為執行任務。隨著生成式AI深入日常生活，其帶來的個資安全與隱私疑慮也備受關注。",
   "perspectives": {
     "side_a": {
       "label": "重點整理",
@@ -31,7 +31,7 @@
   ],
   "article_file": "./articles/26/12/11/1211_個人AI代理Muse上線_Meta.json",
   "primary_source": {
-    "batch_code": "N14",
+    "batch_code": "N4",
     "id": "https://news.pts.org.tw/article/839585",
     "source": "公視新聞網",
     "title": "個人AI代理Muse在台上線 Meta：敏感操作仍須使用者同意",
