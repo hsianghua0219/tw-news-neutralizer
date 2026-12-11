@@ -5,6 +5,9 @@ import json
 from pathlib import Path
 import re
 from typing import Any
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
 
 from google import genai
 from google.genai import types
@@ -24,9 +27,9 @@ from gemini_core import (
 _DEFAULT_ISSUE_SYSTEM_INSTRUCTION = """{current_time} 公共事務與時事議題編輯。依循 BBC 編輯準則、公視製播準則與 Constructive Journalism，重公共利益、準確性與平衡，嚴禁幻覺、腦補或硬湊。
 
 任務：
-檢視當批次新聞／事件／正刊報導與既有議題紀錄，判斷是否有具公共、政策、法制、經濟或社會價值的議題正在形成或延續，並整合多篇報導脈絡。
-- 若符合既有議題，請填入 matched_existing_id 並更新議題標題與整合摘要。
-- 若為新的公共／政策／社會議題，請建立新議題（matched_existing_id 留空字串），提供精準議題名稱與客觀整合摘要。
+檢視當批次新聞／事件／正刊報導、外部預查線索與既有議題紀錄，判斷是否有具公共、政策、法制、經濟或社會價值的議題正在形成或延續，並整合多篇報導脈絡。單次最多聚焦 1 個核心議題。
+- 若符合既有議題，請填入 matched_existing_id 並更新議題標題與整合摘要，並在 related_indices 列出相關候選索引。
+- 若為新的公共／政策／社會議題，請建立新議題（matched_existing_id 留空字串），提供 10-22 字中性議題名稱與 40-100 字客觀整合摘要，並列出 related_indices。
 - 純娛樂八卦或缺乏公共價值的零星雜訊，請設 confirmed=false。
 - 勿輸出 category 或 tag，分類與標籤由系統沿用上游或既有議題設定。
 
@@ -74,13 +77,94 @@ def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at
     )
 
 
+def _collect_search_keywords(
+    events: list[dict[str, Any]] | None = None,
+    articles: list[dict[str, Any]] | None = None,
+    max_keywords: int = 4,
+) -> list[str]:
+    """從上游 events / articles 收集 search_keywords，供 Python 預查外部資料。"""
+    keywords: list[str] = []
+    seen: set[str] = set()
+
+    def _add_list(raw_list: Any) -> None:
+        if not isinstance(raw_list, list):
+            return
+        for kw in raw_list:
+            cleaned = " ".join(str(kw or "").split()).strip()
+            if len(cleaned) >= 2 and cleaned not in seen:
+                seen.add(cleaned)
+                keywords.append(cleaned)
+                if len(keywords) >= max_keywords:
+                    return
+
+    for ev in events or []:
+        if isinstance(ev, dict):
+            _add_list(ev.get("search_keywords"))
+            if len(keywords) >= max_keywords:
+                return keywords
+
+    for art in articles or []:
+        if isinstance(art, dict):
+            a = art.get("article") if isinstance(art.get("article"), dict) else {}
+            _add_list(art.get("search_keywords") or a.get("search_keywords"))
+            if len(keywords) >= max_keywords:
+                return keywords
+
+    return keywords
+
+
+def _fetch_external_evidence_by_keywords(
+    keywords: list[str],
+    per_keyword_limit: int = 3,
+    timeout_sec: int = 8,
+) -> list[dict[str, str]]:
+    """純 Python 依關鍵字查詢公開 Google News RSS，不呼叫 Gemini 搜尋工具。"""
+    results: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+
+    for kw in keywords:
+        encoded = quote(kw)
+        url = f"https://news.google.com/rss/search?q={encoded}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urlopen(req, timeout=timeout_sec) as resp:
+                xml_bytes = resp.read()
+            root = ET.fromstring(xml_bytes)
+        except Exception:
+            continue
+
+        count_for_kw = 0
+        for item in root.findall("./channel/item"):
+            title = " ".join((item.findtext("title") or "").split()).strip()
+            link = (item.findtext("link") or "").strip()
+            pub_date = (item.findtext("pubDate") or "").strip()
+            source_el = item.find("source")
+            source = " ".join(((source_el.text if source_el is not None else "") or "").split()).strip()
+            if not title or not link or link in seen_urls:
+                continue
+            seen_urls.add(link)
+            results.append({
+                "keyword": kw,
+                "title": trim_text(title, 50),
+                "source": source,
+                "url": link,
+                "published_at": pub_date,
+            })
+            count_for_kw += 1
+            if count_for_kw >= per_keyword_limit:
+                break
+
+    return results
+
+
 def _collect_candidate_reports(
     events: list[dict[str, Any]] | None = None,
     articles: list[dict[str, Any]] | None = None,
     rss_items: list[dict[str, Any]] | None = None,
-    max_items: int = 30,
+    external_evidence: list[dict[str, str]] | None = None,
+    max_items: int = 35,
 ) -> list[dict[str, str]]:
-    """彙整當批次可整合的報導／事件候選，保留上游 category / tag 與指紋。"""
+    """彙整當批次可整合的報導／事件／外部預查線索，展開同事件多篇報導。"""
     candidates: list[dict[str, str]] = []
     seen_keys: set[str] = set()
 
@@ -92,25 +176,30 @@ def _collect_candidate_reports(
         tag: Any,
         fp: Any,
         published_at: Any,
+        url: Any = "",
+        kind: str = "report",
     ) -> None:
         t = " ".join(str(title or "").split()).strip()
         s = " ".join(str(summary or "").split()).strip()
+        u = str(url or "").strip()
         if not t and not s:
             return
         cat = str(category or "").strip()
         clean_tag = _sanitize_tag(tag)
         clean_fp = str(fp or "").strip()
-        dedup_key = clean_fp or f"{t}|{s[:40]}"
+        dedup_key = u or f"{t}|{s[:40]}"
         if dedup_key in seen_keys:
             return
         seen_keys.add(dedup_key)
         candidates.append({
+            "kind": kind,
             "title": trim_text(t or s, 45),
             "summary": trim_text(s or t, 110),
             "source": str(source or "").strip(),
             "category": cat,
             "tag": clean_tag,
             "fp": clean_fp,
+            "url": u,
             "published_at": str(published_at or "").strip(),
         })
 
@@ -118,34 +207,83 @@ def _collect_candidate_reports(
         if not isinstance(ev, dict):
             continue
         p = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+        base_cat = ev.get("category")
+        base_tag = ev.get("tag")
+        base_fp = ev.get("fp")
+
         _add(
             title=ev.get("title") or p.get("title"),
             summary=ev.get("digest") or ev.get("summary") or p.get("summary") or p.get("rss_text"),
             source=p.get("source"),
-            category=ev.get("category"),
-            tag=ev.get("tag"),
-            fp=ev.get("fp"),
+            category=base_cat,
+            tag=base_tag,
+            fp=base_fp,
             published_at=p.get("published_at"),
+            url=p.get("url") or p.get("link") or ev.get("url"),
+            kind="event_primary",
         )
         if len(candidates) >= max_items:
             return candidates
+
+        dups = ev.get("duplicates")
+        if isinstance(dups, list):
+            for dup in dups:
+                if not isinstance(dup, dict):
+                    continue
+                _add(
+                    title=dup.get("title"),
+                    summary=dup.get("summary") or dup.get("rss_text") or ev.get("digest"),
+                    source=dup.get("source"),
+                    category=base_cat,
+                    tag=base_tag,
+                    fp=base_fp,
+                    published_at=dup.get("published_at"),
+                    url=dup.get("url") or dup.get("link"),
+                    kind="event_duplicate",
+                )
+                if len(candidates) >= max_items:
+                    return candidates
 
     for art in articles or []:
         if not isinstance(art, dict):
             continue
         a = art.get("article") if isinstance(art.get("article"), dict) else {}
         p = art.get("primary") if isinstance(art.get("primary"), dict) else {}
+        art_cat = art.get("category") or a.get("category")
+        art_tag = art.get("tag") or a.get("tag")
+        art_fp = art.get("fp") or a.get("fp")
+
         _add(
             title=a.get("title") or art.get("title") or p.get("title"),
             summary=a.get("background") or a.get("summary") or art.get("summary") or p.get("summary"),
             source=p.get("source") or a.get("source"),
-            category=art.get("category") or a.get("category"),
-            tag=art.get("tag") or a.get("tag"),
-            fp=art.get("fp") or a.get("fp"),
+            category=art_cat,
+            tag=art_tag,
+            fp=art_fp,
             published_at=a.get("published_at") or art.get("published_at"),
+            url=a.get("url") or p.get("url") or art.get("url"),
+            kind="edition_article",
         )
         if len(candidates) >= max_items:
             return candidates
+
+        extra_sources = art.get("sources") or a.get("sources")
+        if isinstance(extra_sources, list):
+            for src_item in extra_sources:
+                if isinstance(src_item, dict):
+                    _add(
+                        title=src_item.get("title") or a.get("title") or art.get("title"),
+                        summary=src_item.get("summary") or src_item.get("snippet") or a.get("summary"),
+                        source=src_item.get("source") or src_item.get("name"),
+                        category=art_cat,
+                        tag=art_tag,
+                        fp=art_fp,
+                        published_at=src_item.get("published_at"),
+                        url=src_item.get("url") or src_item.get("link"),
+                        kind="edition_source",
+                    )
+                    if len(candidates) >= max_items:
+                        return candidates
 
     for it in rss_items or []:
         if not isinstance(it, dict):
@@ -158,6 +296,27 @@ def _collect_candidate_reports(
             tag=it.get("tag"),
             fp=it.get("fp"),
             published_at=it.get("published_at"),
+            url=it.get("url") or it.get("link"),
+            kind="rss",
+        )
+        if len(candidates) >= max_items:
+            return candidates
+
+    for ext in external_evidence or []:
+        if not isinstance(ext, dict):
+            continue
+        kw = str(ext.get("keyword") or "").strip()
+        ext_title = str(ext.get("title") or "").strip()
+        _add(
+            title=ext_title,
+            summary=f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
+            source=ext.get("source"),
+            category="",
+            tag="",
+            fp="",
+            published_at=ext.get("published_at"),
+            url=ext.get("url"),
+            kind="external_search",
         )
         if len(candidates) >= max_items:
             break
@@ -244,10 +403,56 @@ def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]
     }
 
 
+def _merge_external_links(
+    existing_links: Any,
+    matched_candidates: list[dict[str, str]],
+    external_evidence: list[dict[str, str]],
+) -> list[dict[str, str]]:
+    links: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+
+    if isinstance(existing_links, list):
+        for item in existing_links:
+            if not isinstance(item, dict):
+                continue
+            u = str(item.get("url") or "").strip()
+            if u and u not in seen_urls:
+                seen_urls.add(u)
+                links.append({
+                    "title": str(item.get("title") or "").strip(),
+                    "source": str(item.get("source") or "").strip(),
+                    "url": u,
+                })
+
+    for c in matched_candidates:
+        u = str(c.get("url") or "").strip()
+        if u and u not in seen_urls:
+            seen_urls.add(u)
+            links.append({
+                "title": str(c.get("title") or "").strip(),
+                "source": str(c.get("source") or "").strip(),
+                "url": u,
+            })
+
+    if not matched_candidates:
+        for ext in external_evidence[:5]:
+            u = str(ext.get("url") or "").strip()
+            if u and u not in seen_urls:
+                seen_urls.add(u)
+                links.append({
+                    "title": str(ext.get("title") or "").strip(),
+                    "source": str(ext.get("source") or "").strip(),
+                    "url": u,
+                })
+
+    return links[-20:]
+
+
 def _upsert_issue(
     existing_items: list[dict[str, Any]],
     parsed: dict[str, Any],
     candidates: list[dict[str, str]],
+    external_evidence: list[dict[str, str]],
     now_dt: datetime,
 ) -> tuple[str, dict[str, Any] | None]:
     now_iso = now_dt.isoformat(timespec="seconds")
@@ -306,6 +511,12 @@ def _upsert_issue(
                 recent_titles.append(hl)
         target_item["recent_titles"] = recent_titles[-15:]
 
+        target_item["external_links"] = _merge_external_links(
+            target_item.get("external_links"),
+            matched_candidates,
+            external_evidence,
+        )
+
         return str(target_item.get("id") or matched_id), target_item
 
     new_id = f"iss_{now_dt.strftime('%Y%m%d_%H%M%S')}_{len(existing_items) + 1}"
@@ -319,6 +530,7 @@ def _upsert_issue(
         "source_fps": new_fps[:50],
         "sources": new_sources[:20],
         "recent_titles": new_headlines[:15],
+        "external_links": _merge_external_links([], matched_candidates, external_evidence),
         "created_at": now_iso,
         "updated_at": now_iso,
     }
@@ -334,23 +546,28 @@ def run_topic_tracker(
     model: str = DEFAULT_PHENOMENON_MODEL,
     prompt_file: str = DEFAULT_PHENOMENON_PROMPT_FILE,
     run_dt: datetime | None = None,
-    max_candidates: int = 30,
+    max_candidates: int = 35,
     max_retries: int = 3,
 ) -> dict[str, Any]:
     """
     專責議題長期追蹤與多篇報導脈絡整合：
     - 沿用上游既有 category / tag 與指紋
-    - 不抓外部搜尋、不做抽象現象判斷
+    - 展開同事件／正刊多篇報導，並由 Python 依關鍵字預查外部連結
+    - 不呼叫 Gemini 搜尋工具
     """
     base_dt = run_dt or now_taipei()
     now_iso = base_dt.isoformat(timespec="seconds")
     store_path = resolve_path(topics_file)
     existing_items = _load_topics_store(store_path)
 
+    keywords = _collect_search_keywords(events=events, articles=articles, max_keywords=4)
+    external_evidence = _fetch_external_evidence_by_keywords(keywords, per_keyword_limit=3)
+
     candidates = _collect_candidate_reports(
         events=events,
         articles=articles,
         rss_items=rss_items,
+        external_evidence=external_evidence,
         max_items=max_candidates,
     )
     if not candidates:
@@ -388,9 +605,11 @@ def run_topic_tracker(
     compact_candidates = [
         {
             "idx": i,
+            "kind": c["kind"],
             "title": c["title"],
             "summary": c["summary"],
             "source": c["source"],
+            "url": c["url"],
             "category": c["category"],
             "tag": c["tag"],
         }
@@ -398,8 +617,8 @@ def run_topic_tracker(
     ]
 
     user_prompt = (
-        "請比對以下當批次報導與既有議題，判斷是否形成或延續公共／政策／社會議題，並整合相關報導脈絡：\n\n"
-        "當批次報導清單：\n"
+        "請比對以下當批次候選報導／外部預查線索與既有議題，判斷是否形成或延續公共／政策／社會議題（單次最多 1 個），並整合相關報導脈絡：\n\n"
+        "候選報導與外部預查清單：\n"
         + json.dumps(compact_candidates, ensure_ascii=False, separators=(",", ":"))
         + "\n\n既有議題清單（勿重新生成 category 或 tag）：\n"
         + json.dumps(compact_existing, ensure_ascii=False, separators=(",", ":"))
@@ -443,6 +662,7 @@ def run_topic_tracker(
         existing_items=existing_items,
         parsed=parsed,
         candidates=candidates,
+        external_evidence=external_evidence,
         now_dt=base_dt,
     )
     _save_topics_store(store_path, existing_items[:150], now_iso)
@@ -451,6 +671,7 @@ def run_topic_tracker(
         "status": "ok",
         "prompt_source": prompt_source,
         "candidate_count": len(candidates),
+        "external_count": len(external_evidence),
         "recorded": True,
         "issue_id": issue_id,
         "category": (saved_item or {}).get("category", ""),
