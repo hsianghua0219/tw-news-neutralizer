@@ -13,7 +13,6 @@ from zoneinfo import ZoneInfo
 from google import genai
 from google.genai import errors, types
 
-from dedup import deduplicate_items
 from fetch_rss import fetch_recent_rss, print_run_report
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
@@ -26,6 +25,11 @@ DEFAULT_PHENOMENON_MODEL = DEFAULT_SCOUT_MODEL
 DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
 DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
 DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
+
+_JUNK_TITLE_PATTERNS = (
+    re.compile(r"(限時特賣|免運|折扣碼|團購|抽獎|點此領取|免費領|贈品|業配|贊助廣告)", re.IGNORECASE),
+    re.compile(r"^(廣告|特企|快訊直播|影音)$"),
+)
 
 
 def resolve_api_key(*env_names: str) -> str:
@@ -130,6 +134,16 @@ def normalize_url(raw_url: str) -> str:
     )
 
 
+def _is_junk_item(item: dict[str, Any]) -> bool:
+    title = " ".join(str(item.get("title") or "").split()).strip()
+    summary = " ".join(str(item.get("summary") or item.get("rss_text") or "").split()).strip()
+    if len(title) < 4 and len(summary) < 8:
+        return True
+    if title and any(p.search(title) for p in _JUNK_TITLE_PATTERNS):
+        return True
+    return False
+
+
 def _collect_urls_and_fps_from_record(
     record: dict[str, Any],
     published_urls: set[str],
@@ -203,21 +217,38 @@ def collect_candidates(
     threshold: float,
     articles_dir: str = "docs/articles",
 ) -> dict[str, Any]:
+    """
+    本地源頭整理：
+    1. 排除歷史已發連結
+    2. 僅做正規化 URL 去重與明顯垃圾文過濾，其餘交由預處理 AI 建指紋、查重歸併與價值判斷
+    """
     history = load_published_history(articles_dir=articles_dir)
     published_urls: set[str] = history["urls"]
 
     raw_items, run_report = fetch_recent_rss(hours=hours)
 
-    # 源頭過濾：剔除歷史已發過的連結，不進後續去重與 Gemini 呼叫
-    fresh_raw_items = [
-        item for item in raw_items if normalize_url(str(item.get("url") or "")) not in published_urls
-    ]
-    already_published_count = len(raw_items) - len(fresh_raw_items)
+    seen_urls: set[str] = set()
+    filtered_out = 0
+    deduped_items: list[dict[str, Any]] = []
+    candidates: list[dict[str, Any]] = []
+    already_published_count = 0
 
-    dedup_res = deduplicate_items(fresh_raw_items, threshold=threshold, max_candidates=None)
-    candidates = dedup_res["candidates"]
-    related_links = dedup_res["related_links"]
-    deduped_items = [x for x in related_links if x.get("status") == "deduped"]
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        norm_u = normalize_url(str(item.get("url") or item.get("link") or ""))
+        if norm_u and norm_u in published_urls:
+            already_published_count += 1
+            continue
+        if norm_u:
+            if norm_u in seen_urls:
+                deduped_items.append(item)
+                continue
+            seen_urls.add(norm_u)
+        if _is_junk_item(item):
+            filtered_out += 1
+            continue
+        candidates.append(item)
 
     print_run_report(
         run_report,
@@ -235,9 +266,9 @@ def collect_candidates(
         "fetch_report": run_report,
         "already_published_count": already_published_count,
         "published_fps": history["fps"],
-        "filtered_out": dedup_res.get("filtered_out", 0),
+        "filtered_out": filtered_out,
         "candidates": candidates,
-        "related_links": related_links,
+        "related_links": [],
         "deduped_items": deduped_items,
         "deduped_count": len(deduped_items),
     }
