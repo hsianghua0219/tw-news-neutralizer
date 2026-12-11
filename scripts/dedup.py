@@ -348,12 +348,19 @@ def deduplicate_items(
     clusters: list[dict[str, Any]] = []
     for group in final_groups:
         rep_idx = group[0]
-        rep_item = unique_items[rep_idx]
+        rep_item = dict(unique_items[rep_idx])
         extras = [
             _to_link_record(unique_items[idx], status="deduped")
             for idx in group
             if idx != rep_idx
         ]
+        cluster_sources: list[str] = []
+        for src in [rep_item.get("source")] + [ex.get("source") for ex in extras]:
+            s_clean = " ".join(str(src or "").split()).strip()
+            if s_clean and s_clean not in cluster_sources:
+                cluster_sources.append(s_clean)
+        rep_item["local_dup_count"] = len(extras)
+        rep_item["local_sources"] = cluster_sources
         clusters.append({"representative": rep_item, "extras": extras})
 
     candidates: list[dict[str, Any]] = []
