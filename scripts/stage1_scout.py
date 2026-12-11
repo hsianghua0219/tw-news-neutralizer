@@ -201,6 +201,10 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                     "tag": "",
                     "title": "",
                     "digest": "",
+                    "has_public_value": True,
+                    "to_digest": True,
+                    "to_edition": False,
+                    "is_topic_candidate": False,
                     "promote_to_edition": False,
                     "search_keywords": [],
                 })
@@ -225,7 +229,14 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 raw_promote = elem.get("needs_edition") or elem.get("needs_online_search")
 
             promote = _parse_bool_flag(raw_promote, default=False)
-            keywords = _normalize_keywords(elem.get("search_keywords")) if promote else []
+            has_public_value = _parse_bool_flag(elem.get("has_public_value"), default=True)
+            to_digest = _parse_bool_flag(elem.get("to_digest"), default=True)
+            to_edition = _parse_bool_flag(elem.get("to_edition"), default=promote) or promote
+            is_topic_candidate = _parse_bool_flag(
+                elem.get("is_topic_candidate"),
+                default=(has_public_value and (to_edition or len(dup_ids) >= 1)),
+            )
+            keywords = _normalize_keywords(elem.get("search_keywords")) if to_edition else []
 
             entries.append({
                 "fp": fp,
@@ -235,7 +246,11 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 "tag": _normalize_tag(elem.get("tag")),
                 "title": str(elem.get("title") or "").strip(),
                 "digest": str(elem.get("digest") or elem.get("summary") or "").strip(),
-                "promote_to_edition": promote,
+                "has_public_value": has_public_value,
+                "to_digest": to_digest,
+                "to_edition": to_edition,
+                "is_topic_candidate": is_topic_candidate,
+                "promote_to_edition": to_edition,
                 "search_keywords": keywords,
             })
     return entries, advertorial_skipped
@@ -259,6 +274,37 @@ def _append_unique_ref(ref_list: list[dict[str, str]], ref: dict[str, str]) -> b
         return False
     ref_list.append(ref)
     return True
+
+
+def _build_multi_source_fields(primary_ref: dict[str, str], supp_refs: list[dict[str, str]]) -> tuple[list[str], list[dict[str, str]]]:
+    sources: list[str] = []
+    source_links: list[dict[str, str]] = []
+    seen_links: set[str] = set()
+
+    for ref in [primary_ref, *supp_refs]:
+        if not isinstance(ref, dict):
+            continue
+        src = " ".join(str(ref.get("source") or "").split()).strip()
+        title = " ".join(str(ref.get("title") or "").split()).strip()
+        url = str(ref.get("url") or "").strip()
+        if src and src not in sources:
+            sources.append(src)
+        key = url or f"{src}:{title}"
+        if (url or title) and key not in seen_links:
+            seen_links.add(key)
+            source_links.append({
+                "source": src,
+                "title": title,
+                "url": url,
+            })
+    return sources, source_links
+
+
+def _compute_event_weight(has_public_value: bool, dup_count: int, source_count: int, to_edition: bool) -> float:
+    if not has_public_value:
+        return 0.1
+    multi_source_bonus = max(0, source_count - 1) * 0.5
+    return round(1.0 + dup_count * 1.0 + multi_source_bonus + (2.0 if to_edition else 0.0), 2)
 
 
 def run_offline_fp_batch(
@@ -375,8 +421,11 @@ def run_stage1_scout(
                 matched_fp = _find_matching_existing_fp(raw_fp, known_fps)
                 primary_code = entry.get("primary_id", "")
                 dup_codes = entry.get("duplicate_ids", [])
-                promote = bool(entry.get("promote_to_edition", False))
-                keywords = entry.get("search_keywords") or []
+                to_edition = bool(entry.get("to_edition", entry.get("promote_to_edition", False)))
+                has_public_value = bool(entry.get("has_public_value", True))
+                to_digest = bool(entry.get("to_digest", True))
+                is_topic_candidate = bool(entry.get("is_topic_candidate", has_public_value and (to_edition or bool(dup_codes))))
+                keywords = list(entry.get("search_keywords") or [])
 
                 if matched_fp:
                     matched_history_or_existing += 1
@@ -386,14 +435,27 @@ def run_stage1_scout(
                             record["tag"] = entry["tag"]
                         if len(entry.get("digest") or "") > len(record.get("digest") or ""):
                             record["digest"] = entry["digest"]
-                        if promote:
+                        if to_edition:
                             record["promote_to_edition"] = True
+                            record["to_edition"] = True
                             for kw in keywords:
                                 if kw not in record["search_keywords"] and len(record["search_keywords"]) < 3:
                                     record["search_keywords"].append(kw)
                         for code in ([primary_code] if primary_code else []) + dup_codes:
                             if code in id_map:
                                 _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code]))
+                        record["duplicates"] = list(record["supplemental_refs"])
+                        sources, source_links = _build_multi_source_fields(record["primary"], record["supplemental_refs"])
+                        record["sources"] = sources
+                        record["source_links"] = source_links
+                        record["has_public_value"] = bool(record.get("has_public_value", True) and has_public_value)
+                        record["is_topic_candidate"] = bool(record.get("is_topic_candidate") or is_topic_candidate)
+                        record["candidate_weight"] = _compute_event_weight(
+                            has_public_value=record["has_public_value"],
+                            dup_count=len(record["supplemental_refs"]),
+                            source_count=len(sources),
+                            to_edition=bool(record.get("to_edition")),
+                        )
                 else:
                     primary_item = id_map.get(primary_code)
                     if not primary_item and dup_codes:
@@ -412,9 +474,10 @@ def run_stage1_scout(
                             _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code]))
 
                     primary_ref = _item_to_ref(primary_code, primary_item)
+                    sources, source_links = _build_multi_source_fields(primary_ref, supp_refs)
                     title = entry.get("title") or primary_ref["title"]
                     digest_text = entry.get("digest") or primary_ref["summary"] or title
-                    if promote and not keywords:
+                    if to_edition and not keywords:
                         keywords = [re.sub(r"^\d{4}_?", "", raw_fp).replace("_", " ").strip()]
 
                     event_records[raw_fp] = {
@@ -424,10 +487,23 @@ def run_stage1_scout(
                         "tag": entry.get("tag") or "",
                         "title": title,
                         "digest": digest_text,
-                        "promote_to_edition": promote,
+                        "has_public_value": has_public_value,
+                        "to_digest": to_digest,
+                        "to_edition": to_edition,
+                        "is_topic_candidate": is_topic_candidate,
+                        "promote_to_edition": to_edition,
+                        "candidate_weight": _compute_event_weight(
+                            has_public_value=has_public_value,
+                            dup_count=len(supp_refs),
+                            source_count=len(sources),
+                            to_edition=to_edition,
+                        ),
                         "search_keywords": keywords,
                         "primary": primary_ref,
                         "supplemental_refs": supp_refs,
+                        "duplicates": list(supp_refs),
+                        "sources": sources,
+                        "source_links": source_links,
                     }
 
         print(
@@ -437,7 +513,7 @@ def run_stage1_scout(
 
     ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
     events_for_downstream = [event_records[fp] for fp in new_fps]
-    edition_candidates_count = sum(1 for ev in events_for_downstream if ev.get("promote_to_edition"))
+    edition_candidates_count = sum(1 for ev in events_for_downstream if ev.get("to_edition", ev.get("promote_to_edition")))
 
     print(
         f"=== Scout 摘要完成｜成功批次：{ok_batches}/{len(batches)}｜"
