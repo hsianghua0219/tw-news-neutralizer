@@ -16,6 +16,7 @@
     getTaipeiTodayYYMMDD,
     getResetAnchorInfo,
     normalizeSources,
+    parseTopicPerspectives,
     getDigestLink,
     getRelatedNewsLinks,
     findMatchingEdition,
@@ -143,32 +144,31 @@
     return `<a class="visit-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
   }
 
+  /**
+   * 單行精簡來源列：媒體標籤 + 單行標題（超出自動變 … 不換行）
+   */
   function renderDirectSourceDivLink(entry, extraClass = "") {
     const href = isSafeHttpUrl(entry.url) ? entry.url : "";
     const publisher = String(entry.source || "新聞來源").trim();
-    const headline = String(entry.title || "").trim();
-    const timeStr = entry.publishedAt ? formatTime(entry.publishedAt) : "";
-    const badgeHtml = entry.isEdition ? `<span class="source-edition-tag">對應正刊</span>` : "";
+    const headline = String(entry.title || href || "查看報導").trim();
+    const editionBadge = entry.isEdition ? `<span class="source-edition-tag">正刊</span>` : "";
 
     const innerHtml = `
-      <span class="source-link-main">
-        ${badgeHtml}
-        <span class="source-publisher">${escapeHtml(publisher)}</span>
-        ${headline ? `<span class="source-headline">${escapeHtml(headline)}</span>` : ""}
-      </span>
-      ${timeStr ? `<span class="source-meta">${escapeHtml(timeStr)}</span>` : ""}
+      ${editionBadge}
+      <span class="source-publisher">${escapeHtml(publisher)}</span>
+      <span class="source-headline">${escapeHtml(headline)}</span>
     `;
 
     if (href) {
       return `
-        <a class="source-link-div ${extraClass}".trim() href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+        <a class="source-link-div ${extraClass}".trim() href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
           ${innerHtml}
         </a>
       `;
     }
 
     return `
-      <div class="source-link-div is-unlinked ${extraClass}".trim()>
+      <div class="source-link-div is-unlinked ${extraClass}".trim() title="${escapeHtml(`${publisher}：${headline}`)}">
         ${innerHtml}
       </div>
     `;
@@ -263,9 +263,7 @@
     }
 
     const sourcesHtml = sources.length
-      ? `<div class="source-link-list">${sources
-          .map((s) => renderDirectSourceDivLink(s))
-          .join("")}</div>`
+      ? `<div class="source-link-list">${sources.map((s) => renderDirectSourceDivLink(s)).join("")}</div>`
       : `<p class="muted">此篇暫無可追溯來源連結。</p>`;
 
     return `
@@ -458,6 +456,27 @@
     return entries;
   }
 
+  function renderTopicPerspectivesList(perspectives) {
+    if (!perspectives.length) return "";
+    return `
+      <div class="topic-perspectives-block">
+        <h4 class="detail-subheading">各方立場與觀點</h4>
+        <div class="topic-perspectives-list">
+          ${perspectives
+            .map(
+              (p) => `
+            <div class="topic-perspective-row">
+              <div class="topic-perspective-actor">${escapeHtml(p.actor)}</div>
+              ${p.content ? `<p class="topic-perspective-content">${escapeHtml(p.content)}</p>` : ""}
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderLongTermTopics() {
     if (!els.storyList) return;
     const topics = getLongTermTopics();
@@ -471,10 +490,11 @@
         const id = String(topic.id || `topic-${idx}`);
         const tags = getTags(topic);
         const title = topic.issue_title || topic.title || "未命名議題";
-        const contextText = topic.context || topic.summary || topic.latest_observation || "";
+        const contextText = topic.summary || topic.context || topic.latest_observation || "";
         const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
         const isExpanded = state.expandedTopicId === id;
         const sourceEntries = buildTopicSourceEntries(topic);
+        const perspectives = parseTopicPerspectives(topic.perspectives);
 
         const sourceItemsHtml = sourceEntries.length
           ? `<div class="source-link-list">${sourceEntries
@@ -485,21 +505,23 @@
           : `<p class="muted">尚無相關來源報導。</p>`;
 
         return `
-          <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-topic-id="${escapeHtml(id)}">
-            <div class="story-meta">
+          <article class="story-card topic-dossier-card ${isExpanded ? "is-expanded" : ""}" data-topic-id="${escapeHtml(id)}">
+            <div class="story-meta topic-dossier-meta">
+              <span class="topic-dossier-tag">議題檔案</span>
               <span class="badge">整合 ${reportCount} 則報導</span>
               <time class="story-time">${escapeHtml(formatTime(topic.updated_at || topic.created_at))}</time>
             </div>
-            <h3 class="story-title">${escapeHtml(title)}</h3>
+            <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
             ${renderTopicKeywords(tags)}
             ${contextText ? `<p class="story-lead">${escapeHtml(contextText)}</p>` : ""}
             ${
               isExpanded
                 ? `
-              <div class="story-expanded-body">
-                ${contextText ? `<h4 class="detail-subheading">事件脈絡</h4><p class="story-background">${escapeHtml(contextText)}</p>` : ""}
+              <div class="story-expanded-body topic-expanded-body">
+                ${contextText ? `<h4 class="detail-subheading">議題摘要</h4><p class="story-background">${escapeHtml(contextText)}</p>` : ""}
+                ${renderTopicPerspectivesList(perspectives)}
                 <div class="sources-panel">
-                  <span class="sources-heading">源新聞與媒體</span>
+                  <span class="sources-heading">相關報導與來源（${sourceEntries.length}）</span>
                   ${sourceItemsHtml}
                 </div>
               </div>
@@ -508,7 +530,7 @@
             }
             <div class="story-footer">
               <button type="button" class="action-btn" data-toggle-topic="${escapeHtml(id)}" aria-expanded="${isExpanded ? "true" : "false"}">
-                <span>${isExpanded ? "收合脈絡與來源 ▲" : "查看脈絡與來源 ▼"}</span>
+                <span>${isExpanded ? "收合議題脈絡與來源 ▲" : "查看立場與來源 ▼"}</span>
               </button>
             </div>
           </article>
