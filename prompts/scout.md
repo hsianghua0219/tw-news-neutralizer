@@ -20,9 +20,10 @@
       return true
   ELSE:
       return false
-- search_keywords：promote_to_edition 為 true 時填 1-3 個繁中檢索詞組（須結合核心標的與錨點，避免單一寬泛名詞），否則 []。
+- search_keywords: promote_to_edition 為 true 時填 1-3 個繁中檢索詞組（須結合核心標的與錨點，避免單一寬泛名詞），否則 []。
+- category: 國際 >= 科技 > 民生 >= 社會 > 政策 >= 政治; 六選一
 
 輸出格式：
-- 新事件：{"fp":"...","primary_id":"N1","duplicate_ids":["N2"],"category":"國際>=科技>民生>=社會>政策>=政治; 擇一(2字)","tag":"2-4字精準標籤","title":"15-28字中性標題","digest":"2-3句客觀事實摘要(<=160字)","promote_to_edition":false,"search_keywords":[]}
+- 新事件：{"fp":"...","primary_id":"N1","duplicate_ids":["N2"],"category":"民生","tag":"2-4字精準標籤","title":"15-28字中性標題","digest":"2-3句客觀事實摘要(<=160字)","promote_to_edition":false,"search_keywords":[]}
 - 重複既有指紋：{"fp":"<exact>","primary_id":"","duplicate_ids":["N2","N4"]}
 - 無符合項目：[]
