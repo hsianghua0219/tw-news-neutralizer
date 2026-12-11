@@ -1,0 +1,54 @@
+{
+  "fp": "1212_台北市營養午餐鼠蹤事件_楊植斗",
+  "content_type": "edition",
+  "slot": "run_0636",
+  "generated_at": "2026-12-12T06:36:18+08:00",
+  "title": "台北市國小營養午餐傳疑現鼠蹤 議員要求檢討究責",
+  "category": "民生",
+  "tag": "校園食安",
+  "published_at": "2026-12-12T05:33:00+08:00",
+  "background": "台北市多所國小傳出營養午餐疑現鼠蹤及異物，並有學生食用後出現腸胃不適等身體狀況，引發外界對校園食品安全的關注。針對此事件，相關供餐廠商已被要求針對午餐進行留樣送驗，以釐清實際原因與責任歸屬。事件爆發後，市府相關單位已著手進行調查與處置，確保學童飲食衛生與安全。民意代表則公開要求市府與相關主管機關應徹底檢討校園食安把關機制，並針對管理疏失追究相關人員責任，以防止類似事件再度發生。",
+  "perspectives": {
+    "side_a": {
+      "label": "民意代表觀點",
+      "points": [
+        "指出台北市多所國小營養午餐出現鼠蹤與異物，導致學生腸胃不適，顯示校園食安把關出現漏洞。",
+        "要求市府相關單位徹底檢討現行機制，並認為相關失職人員應下台負責。"
+      ]
+    },
+    "side_b": {
+      "label": "相關主管機關與廠商",
+      "points": [
+        "已要求涉及供餐的相關廠商進行午餐留樣送驗，配合調查以釐清問題源頭。"
+      ]
+    }
+  },
+  "notice": "學童如因校園餐點食用後出現腸胃不適等症狀，請儘速就醫並保留相關醫療證明與食餘檢體，以利衛生單位後續採樣調查。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "Google新聞台灣焦點",
+      "title": "不挺蔣萬安了？台北營養午餐爆「鼠糞」 楊植斗放話：該有人下台負責了 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxNSVNNVllncjZOaWsxT21NbFJpUzFFd294b0JnTVloS0lhby1fbUtBcS10Vk5QaGVYenVWU0cxWXRCZ0c2dDhPb1h4a3FJbFBxeVJtOVF4a1V6VXREa3c1MFlVYXNSbnowcmRDT0NXRzllN1pYa1htOTBPRG00b3JrWlBPRjlwVHU3U2tCaUIwYmZYVFdmRTRFaWRBXzB0Rlk5XzZjTTNrREZxQkFhWTZZMEMtYkRIOV83S2hZMUp2Qkx0U0dWdzhtb29JelFMR1p0OHhLblBGX0ZrVDhMOTIydjdHUU1Ra19HR0p1OHVMMFRfXzYzTno5Zy1xWnZwSjlEUmxZeHJrUmdMekVCSmRfNlJrdUlLUTJLd25Ybk5OQWl6bkp3UTgzb3B1WEpqMHVIYjluSmpWQzROMWh2VHdTRkRtZjRieTE3WW1mWWdSN3lxQTNTclhBTzhUMTZQazYtVndwZGtHUUVfOHprMXBtR09tMG1NZ2IwM2twbWRadGdlS1lVaWxELVZXV0RRd3VjUENsYnhvQ25QRGpNRF9IUVp0TmlnUGJ6?oc=5",
+      "published_at": "2026-12-12T05:33:00+08:00"
+    }
+  ],
+  "source_names": [
+    "Google新聞台灣焦點"
+  ],
+  "article_file": "./articles/26/12/12/1212_台北市營養午餐鼠蹤事件_楊植斗.json",
+  "primary_source": {
+    "batch_code": "N5",
+    "id": "https://news.google.com/rss/articles/CBMiqANBVV95cUxNSVNNVllncjZOaWsxT21NbFJpUzFFd294b0JnTVloS0lhby1fbUtBcS10Vk5QaGVYenVWU0cxWXRCZ0c2dDhPb1h4a3FJbFBxeVJtOVF4a1V6VXREa3c1MFlVYXNSbnowcmRDT0NXRzllN1pYa1htOTBPRG00b3JrWlBPRjlwVHU3U2tCaUIwYmZYVFdmRTRFaWRBXzB0Rlk5XzZjTTNrREZxQkFhWTZZMEMtYkRIOV83S2hZMUp2Qkx0U0dWdzhtb29JelFMR1p0OHhLblBGX0ZrVDhMOTIydjdHUU1Ra19HR0p1OHVMMFRfXzYzTno5Zy1xWnZwSjlEUmxZeHJrUmdMekVCSmRfNlJrdUlLUTJLd25Ybk5OQWl6bkp3UTgzb3B1WEpqMHVIYjluSmpWQzROMWh2VHdTRkRtZjRieTE3WW1mWWdSN3lxQTNTclhBTzhUMTZQazYtVndwZGtHUUVfOHprMXBtR09tMG1NZ2IwM2twbWRadGdlS1lVaWxELVZXV0RRd3VjUENsYnhvQ25QRGpNRF9IUVp0TmlnUGJ6?oc=5",
+    "source": "Google新聞台灣焦點",
+    "title": "不挺蔣萬安了？台北營養午餐爆「鼠糞」 楊植斗放話：該有人下台負責了 - Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxNSVNNVllncjZOaWsxT21NbFJpUzFFd294b0JnTVloS0lhby1fbUtBcS10Vk5QaGVYenVWU0cxWXRCZ0c2dDhPb1h4a3FJbFBxeVJtOVF4a1V6VXREa3c1MFlVYXNSbnowcmRDT0NXRzllN1pYa1htOTBPRG00b3JrWlBPRjlwVHU3U2tCaUIwYmZYVFdmRTRFaWRBXzB0Rlk5XzZjTTNrREZxQkFhWTZZMEMtYkRIOV83S2hZMUp2Qkx0U0dWdzhtb29JelFMR1p0OHhLblBGX0ZrVDhMOTIydjdHUU1Ra19HR0p1OHVMMFRfXzYzTno5Zy1xWnZwSjlEUmxZeHJrUmdMekVCSmRfNlJrdUlLUTJLd25Ybk5OQWl6bkp3UTgzb3B1WEpqMHVIYjluSmpWQzROMWh2VHdTRkRtZjRieTE3WW1mWWdSN3lxQTNTclhBTzhUMTZQazYtVndwZGtHUUVfOHprMXBtR09tMG1NZ2IwM2twbWRadGdlS1lVaWxELVZXV0RRd3VjUENsYnhvQ25QRGpNRF9IUVp0TmlnUGJ6?oc=5",
+    "published_at": "2026-12-12T05:33:00+08:00",
+    "summary": "不挺蔣萬安了？台北營養午餐爆「鼠糞」 楊植斗放話：該有人下台負責了 Yahoo新聞 自由廣場》選前掌握校園食安問題 卻選後才說 自由評論網 北市國小多名學生腸胃不適 3家供餐廠商午餐留樣送驗 公視新聞 北市營養午餐疑現鼠蹤 楊植斗撂重話「再做不好 該有人下台負責」 UDN 台北市營養午餐再爆食安事件！仁愛國小傳多人身體不適供應商留樣本送檢| 社會 Newtalk新聞",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": []
+}
