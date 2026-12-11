@@ -5,9 +5,14 @@ from email.utils import parsedate_to_datetime
 import html
 import re
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 import xml.etree.ElementTree as ET
 import requests
+
+try:
+    from curl_cffi import requests as cffi_requests  # type: ignore
+except Exception:
+    cffi_requests = None
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 
@@ -27,6 +32,12 @@ READER_HEADERS = {
     "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
     "Cache-Control": "no-cache",
 }
+
+
+def _google_news_site_rss(domain: str) -> str:
+    query = quote(f"site:{domain}")
+    return f"https://news.google.com/rss/search?q={query}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+
 
 DEFAULT_FEEDS = [
     {
@@ -50,14 +61,20 @@ DEFAULT_FEEDS = [
         "url": "https://www.rti.org.tw/rss",
         "channel": "reader",
         "referer": "https://www.rti.org.tw/",
-        "fallback_urls": ["https://www.rti.org.tw/rss/news"],
+        "fallback_urls": [
+            "https://www.rti.org.tw/rss/news",
+            _google_news_site_rss("rti.org.tw"),
+        ],
     },
     {
         "source": "上下游 News&Market",
         "url": "https://www.newsmarket.com.tw/feed/",
         "channel": "reader",
         "referer": "https://www.newsmarket.com.tw/",
-        "fallback_urls": ["https://www.newsmarket.com.tw/feed/atom/"],
+        "fallback_urls": [
+            "https://www.newsmarket.com.tw/feed/atom/",
+            _google_news_site_rss("newsmarket.com.tw"),
+        ],
     },
     {
         "source": "環境資訊中心",
@@ -154,9 +171,44 @@ def _parse_xml_bytes(raw_bytes: bytes) -> ET.Element:
         return ET.fromstring(cleaned)
     except ET.ParseError:
         text = cleaned.decode("utf-8", errors="replace")
-        # 去除常見非法控制字元後再解析一次
         sanitized = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text).strip()
         return ET.fromstring(sanitized.encode("utf-8"))
+
+
+def _http_get_bytes(
+    url: str,
+    timeout: int,
+    headers: dict[str, str],
+    session: requests.Session | None = None,
+    cffi_session: Any | None = None,
+) -> bytes:
+    """
+    優先走 curl_cffi（Chrome TLS 指紋）抓網；若未安裝 curl_cffi 則改用 requests。
+    """
+    if cffi_requests is not None:
+        client = cffi_session if cffi_session is not None else cffi_requests
+        resp = client.get(
+            url,
+            timeout=timeout,
+            headers=headers,
+            impersonate="chrome",
+            allow_redirects=True,
+        )
+        status = int(getattr(resp, "status_code", 0) or 0)
+        if status >= 400:
+            raise requests.HTTPError(f"HTTP {status} for {url}")
+        content = getattr(resp, "content", b"")
+        return content if isinstance(content, (bytes, bytearray)) else str(content).encode("utf-8")
+
+    client = session if session is not None else requests
+    resp = client.get(
+        url,
+        timeout=timeout,
+        headers=headers,
+        allow_redirects=True,
+    )
+    resp.raise_for_status()
+    return resp.content
 
 
 def _fetch_reader_xml(
@@ -165,39 +217,42 @@ def _fetch_reader_xml(
     timeout: int,
     referer: str = "",
     fallback_urls: list[str] | None = None,
+    cffi_session: Any | None = None,
 ) -> ET.Element:
     """
-    正式閱讀器抓取規則：
-    1. 先用同 Session 預熱網域（若提供 referer 且尚無 Cookie），再以閱讀器請求抓 Feed。
-    2. 若主網址失敗或非 XML，依序嘗試 fallback_urls。
+    閱讀器抓取策略：
+    1. 先預熱網域（若提供 referer）。
+    2. 依序嘗試主網址與 fallback_urls（含 site: Google News RSS 備援）。
     """
     candidate_urls = [url] + [u for u in (fallback_urls or []) if u and u != url]
     last_exc: Exception | None = None
 
     if referer:
         try:
-            session.get(
+            _http_get_bytes(
                 referer,
                 timeout=min(timeout, 10),
                 headers={
-                    "User-Agent": READER_HEADERS["User-Agent"],
+                    "User-Agent": BROWSER_HEADERS["User-Agent"] if cffi_requests else READER_HEADERS["User-Agent"],
                     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                     "Accept-Language": READER_HEADERS["Accept-Language"],
                 },
+                session=session,
+                cffi_session=cffi_session,
             )
         except Exception:
             pass
 
     for target_url in candidate_urls:
         try:
-            resp = session.get(
+            raw_bytes = _http_get_bytes(
                 target_url,
                 timeout=timeout,
                 headers=_build_headers(channel="reader", referer=referer or urljoin(target_url, "/")),
-                allow_redirects=True,
+                session=session,
+                cffi_session=cffi_session,
             )
-            resp.raise_for_status()
-            return _parse_xml_bytes(resp.content)
+            return _parse_xml_bytes(raw_bytes)
         except Exception as exc:
             last_exc = exc
             continue
@@ -213,6 +268,7 @@ def _fetch_single_xml(
     referer: str = "",
     fallback_urls: list[str] | None = None,
     session: requests.Session | None = None,
+    cffi_session: Any | None = None,
 ) -> ET.Element:
     if channel == "reader":
         active_session = session or requests.Session()
@@ -222,16 +278,17 @@ def _fetch_single_xml(
             timeout=timeout,
             referer=referer,
             fallback_urls=fallback_urls,
+            cffi_session=cffi_session,
         )
 
-    resp = requests.get(
+    raw_bytes = _http_get_bytes(
         url,
         timeout=timeout,
         headers=_build_headers(channel=channel, referer=referer),
-        allow_redirects=True,
+        session=session,
+        cffi_session=cffi_session,
     )
-    resp.raise_for_status()
-    return _parse_xml_bytes(resp.content)
+    return _parse_xml_bytes(raw_bytes)
 
 
 def fetch_recent_rss(
@@ -248,79 +305,93 @@ def fetch_recent_rss(
     source_stats: list[dict[str, Any]] = []
     errors: list[str] = []
     reader_session = requests.Session()
+    cffi_session = cffi_requests.Session() if cffi_requests is not None else None
 
-    for feed in feeds:
-        source = feed["source"]
-        urls = feed["urls"] if "urls" in feed else [feed["url"]]
-        fallback_urls = list(feed.get("fallback_urls") or [])
-        feed_cap = int(feed.get("max_items") or max_items_per_feed)
-        channel = str(feed.get("channel") or "browser").strip().lower()
-        referer = str(feed.get("referer") or "").strip()
-        kept_count = 0
-        scanned_count = 0
-        feed_errors = 0
+    try:
+        for feed in feeds:
+            source = feed["source"]
+            urls = feed["urls"] if "urls" in feed else [feed["url"]]
+            fallback_urls = list(feed.get("fallback_urls") or [])
+            feed_cap = int(feed.get("max_items") or max_items_per_feed)
+            channel = str(feed.get("channel") or "browser").strip().lower()
+            referer = str(feed.get("referer") or "").strip()
+            kept_count = 0
+            scanned_count = 0
+            feed_errors = 0
 
-        for url in urls:
+            for url in urls:
+                try:
+                    root = _fetch_single_xml(
+                        url=url,
+                        timeout=timeout,
+                        channel=channel,
+                        referer=referer,
+                        fallback_urls=fallback_urls,
+                        session=reader_session,
+                        cffi_session=cffi_session,
+                    )
+                except Exception as exc:
+                    feed_errors += 1
+                    errors.append(f"{source} ({url}): {exc}")
+                    continue
+
+                entries = (
+                    root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
+                )[:feed_cap]
+                scanned_count += len(entries)
+
+                for entry in entries:
+                    title = " ".join(
+                        _clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")).split()
+                    )
+                    link = " ".join(
+                        _clean_text(_child_text(entry, "link", "{http://www.w3.org/2005/Atom}link")).split()
+                    )
+                    raw_summary = _clean_text(
+                        _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
+                    )
+                    rss_body = _extract_rss_body(entry, max_chars=rss_text_max_chars)
+                    raw_date = _child_text(
+                        entry,
+                        "pubDate",
+                        "{http://purl.org/dc/elements/1.1/}date",
+                        "updated",
+                        "{http://www.w3.org/2005/Atom}updated",
+                    )
+                    pub_dt = _parse_dt(raw_date)
+
+                    if not title or not link:
+                        continue
+                    if pub_dt is not None and pub_dt < cutoff:
+                        continue
+
+                    collected.append(
+                        {
+                            "title": title,
+                            "summary": " ".join(raw_summary.split())[:240],
+                            "rss_text": rss_body,
+                            "source": source,
+                            "url": link,
+                            "published_at": pub_dt.isoformat() if pub_dt else "",
+                        }
+                    )
+                    kept_count += 1
+
+            source_stats.append(
+                {
+                    "source": source,
+                    "kept": kept_count,
+                    "scanned": scanned_count,
+                    "errors": feed_errors,
+                }
+            )
+    finally:
+        reader_session.close()
+        if cffi_session is not None and hasattr(cffi_session, "close"):
             try:
-                root = _fetch_single_xml(
-                    url=url,
-                    timeout=timeout,
-                    channel=channel,
-                    referer=referer,
-                    fallback_urls=fallback_urls,
-                    session=reader_session,
-                )
-            except Exception as exc:
-                feed_errors += 1
-                errors.append(f"{source} ({url}): {exc}")
-                continue
-
-            entries = (root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry"))[
-                :feed_cap
-            ]
-            scanned_count += len(entries)
-
-            for entry in entries:
-                title = " ".join(_clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")).split())
-                link = " ".join(_clean_text(_child_text(entry, "link", "{http://www.w3.org/2005/Atom}link")).split())
-                raw_summary = _clean_text(
-                    _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
-                )
-                rss_body = _extract_rss_body(entry, max_chars=rss_text_max_chars)
-                raw_date = _child_text(
-                    entry,
-                    "pubDate",
-                    "{http://purl.org/dc/elements/1.1/}date",
-                    "updated",
-                    "{http://www.w3.org/2005/Atom}updated",
-                )
-                pub_dt = _parse_dt(raw_date)
-
-                if not title or not link:
-                    continue
-                if pub_dt is not None and pub_dt < cutoff:
-                    continue
-
-                collected.append(
-                    {
-                        "title": title,
-                        "summary": " ".join(raw_summary.split())[:240],
-                        "rss_text": rss_body,
-                        "source": source,
-                        "url": link,
-                        "published_at": pub_dt.isoformat() if pub_dt else "",
-                    }
-                )
-                kept_count += 1
-
-        source_stats.append(
-            {
-                "source": source,
-                "kept": kept_count,
-                "scanned": scanned_count,
-                "errors": feed_errors,
-            }
-        )
+                cffi_session.close()
+            except Exception:
+                pass
 
     report = {
         "now_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S %z"),
