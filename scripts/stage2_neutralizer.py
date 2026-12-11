@@ -97,18 +97,20 @@ def _format_event_for_writer(
 def _normalize_perspectives(raw_persp: Any) -> dict[str, Any]:
     persp = raw_persp if isinstance(raw_persp, dict) else {}
 
-    def _norm_side(side_key: str, default_label: str) -> dict[str, Any]:
+    def _norm_side(side_key: str, default_label: str, allow_empty: bool) -> dict[str, Any]:
         side_obj = persp.get(side_key)
         if not isinstance(side_obj, dict):
-            return {"label": default_label, "points": []}
-        label = str(side_obj.get("label") or default_label).strip() or default_label
+            return {"label": "" if allow_empty else default_label, "points": []}
+        label = str(side_obj.get("label") or "").strip()
         raw_pts = side_obj.get("points") if isinstance(side_obj.get("points"), list) else []
         points = [str(p).strip() for p in raw_pts if str(p).strip()]
-        return {"label": label, "points": points}
+        if allow_empty and not points and not label:
+            return {"label": "", "points": []}
+        return {"label": label or default_label, "points": points}
 
     return {
-        "side_a": _norm_side("side_a", "相關方甲"),
-        "side_b": _norm_side("side_b", "相關方乙"),
+        "side_a": _norm_side("side_a", "重點整理", allow_empty=False),
+        "side_b": _norm_side("side_b", "", allow_empty=True),
     }
 
 
@@ -140,17 +142,9 @@ def _filter_sources_by_ids(
 
 
 def _parse_writer_article(
-    raw_text: str,
+    parsed: dict[str, Any],
     fallback_ev: dict[str, Any],
 ) -> tuple[dict[str, Any], list[Any]]:
-    text = (raw_text or "").strip()
-    if text.startswith("```"):
-        text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```")).strip()
-
-    parsed = json.loads(text)
-    if not isinstance(parsed, dict):
-        raise ValueError("正刊模型回傳非 JSON 物件")
-
     primary = fallback_ev.get("primary") if isinstance(fallback_ev.get("primary"), dict) else {}
     title = str(
         parsed.get("title")
@@ -255,7 +249,7 @@ def run_stage2_pipeline(
             if not isinstance(parsed_obj, dict):
                 raise ValueError("正刊模型回傳非 JSON 物件")
 
-            article_obj, _ = _parse_writer_article(cleaned_json_text, ev)
+            article_obj, _ = _parse_writer_article(parsed_obj, ev)
             out_primary, out_supps, used_ids = _filter_sources_by_ids(
                 parsed=parsed_obj,
                 registry=registry,
