@@ -67,7 +67,9 @@ def extract_valid_sources(item: dict[str, Any], art: dict[str, Any] | None = Non
 
     for tag, key in (
         ("多源補充", "supplemental_refs"),
+        ("多源補充", "duplicates"),
         ("相關報導", "related_coverage"),
+        ("參考來源", "source_links"),
         ("參考來源", "sources"),
     ):
         for owner in (item, art):
@@ -98,6 +100,20 @@ def extract_valid_sources(item: dict[str, Any], art: dict[str, Any] | None = Non
     return valid
 
 
+def _collect_source_names(valid_sources: list[dict[str, str]], item: dict[str, Any]) -> list[str]:
+    names: list[str] = []
+    for src_obj in valid_sources:
+        s = " ".join(str(src_obj.get("source") or "").split()).strip()
+        if s and s not in names:
+            names.append(s)
+    for raw_s in item.get("sources") or []:
+        if isinstance(raw_s, str):
+            s = " ".join(raw_s.split()).strip()
+            if s and s not in names:
+                names.append(s)
+    return names
+
+
 def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     d = side_obj if isinstance(side_obj, dict) else {}
     raw_points = d.get("points") if isinstance(d.get("points"), list) else []
@@ -124,6 +140,7 @@ def _build_digest_canonical(
     digest_text = str(ev.get("digest") or primary.get("summary") or title).strip()
     published_at = str(primary.get("published_at") or art_dt.isoformat()).strip()
     valid_sources = extract_valid_sources(ev)
+    source_names = _collect_source_names(valid_sources, ev)
 
     return {
         "fp": fp,
@@ -140,8 +157,9 @@ def _build_digest_canonical(
             "side_b": {"label": "", "points": []},
         },
         "notice": "",
-        "needs_followup": bool(ev.get("promote_to_edition", False)),
+        "needs_followup": bool(ev.get("to_edition", ev.get("promote_to_edition", False))),
         "sources": valid_sources,
+        "source_names": source_names,
         "article_file": article_rel_path,
         "primary_source": primary,
         "supplemental_refs": ev.get("supplemental_refs") or [],
@@ -165,6 +183,7 @@ def _build_edition_canonical(
         art.get("published_at") or primary.get("published_at") or item.get("published_at") or art_dt.isoformat()
     ).strip()
     valid_sources = extract_valid_sources(item, art)
+    source_names = _collect_source_names(valid_sources, item)
 
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
     resolved_tag = _sanitize_tag(item.get("tag") or art.get("tag"))
@@ -186,6 +205,7 @@ def _build_edition_canonical(
         "notice": str(art.get("notice") or "").strip(),
         "needs_followup": bool(art.get("needs_followup", False)),
         "sources": valid_sources,
+        "source_names": source_names,
         "article_file": article_rel_path,
         "primary_source": primary,
         "supplemental_refs": item.get("supplemental_refs") or [],
@@ -206,6 +226,7 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "notice": canonical["notice"],
         "needs_followup": canonical["needs_followup"],
         "sources": canonical["sources"],
+        "source_names": canonical.get("source_names", []),
         "article_file": canonical["article_file"],
     }
 
@@ -413,6 +434,8 @@ def persist_pipeline_outputs(
 
     for ev in (stage1_report or {}).get("events") or []:
         if not isinstance(ev, dict):
+            continue
+        if ev.get("to_digest") is False:
             continue
         fp = str(ev.get("fp") or "").strip()
         if not fp or fp in edition_by_fp:
