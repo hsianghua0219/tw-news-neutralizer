@@ -1,0 +1,76 @@
+{
+  "fp": "1211_核安3原則修法_行政院",
+  "content_type": "digest",
+  "slot": "run_1727",
+  "generated_at": "2026-12-11T17:27:10+08:00",
+  "title": "民團反對刪非核家園 籲政院提完整核能政策評估",
+  "category": "社會",
+  "tag": "非核家園",
+  "published_at": "2026-12-11T15:06:11+08:00",
+  "background": "針對公投後行政院規劃將核安3原則入法，全國廢核行動平台要求撤回修正草案，並提出完整核能政策評估，完善核廢最終處置與核損賠償法制。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+      "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+      "published_at": "2026-12-11T15:06:11+08:00"
+    },
+    {
+      "tag": "多源補充",
+      "source": "公視新聞網",
+      "title": "反核團體質疑政院修法美化核電 擁核方：因應未來供電穩定",
+      "url": "https://news.pts.org.tw/article/839597",
+      "published_at": "2026-12-11T14:53:23+08:00"
+    },
+    {
+      "tag": "多源補充",
+      "source": "公視新聞網",
+      "title": "政院配合公投修法刪非核家園 藍白質疑「玩文字遊戲」",
+      "url": "https://news.pts.org.tw/article/839596",
+      "published_at": "2026-12-11T14:24:51+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1211_核安3原則修法_行政院.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+    "source": "中央通訊社",
+    "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+    "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+    "published_at": "2026-12-11T15:06:11+08:00",
+    "summary": "（中央社記者黎婧台北11日電）廢除非核家園公投通過，行政院規劃把核安3原則入法。全國廢核行動平台今天表示，要求行政院撤回修正草案，並提出完整的核能政策評估，並且完善核廢最終處置與核損賠償等相關法制。"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N4",
+      "id": "https://news.pts.org.tw/article/839597",
+      "source": "公視新聞網",
+      "title": "反核團體質疑政院修法美化核電 擁核方：因應未來供電穩定",
+      "url": "https://news.pts.org.tw/article/839597",
+      "published_at": "2026-12-11T14:53:23+08:00",
+      "summary": "使用核電、廢除非核家園公投過關，行政院回應民意，提出修法。11日上午全國廢核行動平台舉行記者會，有律師指出本次公投，並非屬於法律複決，沒有修法必要，行政院此舉恐怕是以公投之名、做政治卸責，也有團體質疑修法在美化核電，可解決氣候變遷問題。但支持核電的團體則認為，政府應是因應未來供電吃緊，在政策上有所調整。"
+    },
+    {
+      "batch_code": "N5",
+      "id": "https://news.pts.org.tw/article/839596",
+      "source": "公視新聞網",
+      "title": "政院配合公投修法刪非核家園 藍白質疑「玩文字遊戲」",
+      "url": "https://news.pts.org.tw/article/839596",
+      "published_at": "2026-12-11T14:24:51+08:00",
+      "summary": "配合廢除非核家園公投案通過，行政院昨（10）日拍板通過修法，刪除非核家園等文字，但環團批評能源轉型政策倒退。針對台積電創辦人張忠謀說，台積電赴海外設廠是因為台灣缺電，行政院長卓榮泰回應，會跟社會再多溝通。依照公投結果，政府必定要有因應作為。"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "fp": "1211_公車失控撞飲料店_高雄楠梓",
+  "content_type": "digest",
+  "slot": "run_1727",
+  "generated_at": "2026-12-11T17:27:10+08:00",
+  "title": "高雄市區公車疑方向盤卡住衝撞飲料店 釀4人擦挫傷",
+  "category": "社會",
+  "tag": "交通事故",
+  "published_at": "2026-12-11T15:51:29+08:00",
+  "background": "高雄一輛市區公車行經楠梓區時無預警衝向轉角飲料店，造成車上4名乘客擦挫傷及車頭毀損。駕駛稱行駛中方向盤突卡住，詳細原因待客運公司與警方釐清。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "公視新聞網",
+      "title": "高雄公車失控撞飲料店釀4傷 駕駛稱行駛途中方向盤突卡住",
+      "url": "https://news.pts.org.tw/article/839580",
+      "published_at": "2026-12-11T15:51:29+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1211_公車失控撞飲料店_高雄楠梓.json",
+  "primary_source": {
+    "batch_code": "N18",
+    "id": "https://news.pts.org.tw/article/839580",
+    "source": "公視新聞網",
+    "title": "高雄公車失控撞飲料店釀4傷 駕駛稱行駛途中方向盤突卡住",
+    "url": "https://news.pts.org.tw/article/839580",
+    "published_at": "2026-12-11T15:51:29+08:00",
+    "summary": "昨（10）日晚間高雄一輛市區公車行經楠梓區右昌路時，無預警衝向轉角處飲料店，造成車上4名乘客擦挫傷，公車車頭毀損嚴重。客運公司表示，這輛車出廠不到8年，雖然有換過煞車皮等耗材但沒有異常紀錄，由於駕駛長當下有反應行駛間方向盤卡住，公司也將請第3方公證單位協助調查可能原因，傷者以及店家損失也會負責到底。"
+  },
+  "supplemental_refs": []
+}

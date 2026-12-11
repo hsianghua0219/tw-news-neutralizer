@@ -1,0 +1,43 @@
+{
+  "fp": "1211_美製車進口檢測_交通部",
+  "content_type": "digest",
+  "slot": "run_1727",
+  "generated_at": "2026-12-11T17:27:10+08:00",
+  "title": "美製車將進台灣 交通部：須建置監管檢測能量",
+  "category": "社會",
+  "tag": "美製車檢",
+  "published_at": "2026-12-11T15:46:43+08:00",
+  "background": "立委質疑台美對等貿易協定尚未生效，交通部如何執行美製車檢測預算。交通部長陳世凱表示美製車一定會進來，若協定生效但國內無檢測量能將成漏洞，正積極建置相關機制。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "美製車一定會進台灣 須建置監管檢測能量",
+      "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+      "published_at": "2026-12-11T15:46:43+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1211_美製車進口檢測_交通部.json",
+  "primary_source": {
+    "batch_code": "N2",
+    "id": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+    "source": "中央通訊社",
+    "title": "美製車一定會進台灣 須建置監管檢測能量",
+    "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+    "published_at": "2026-12-11T15:46:43+08:00",
+    "summary": "（中央社記者王承中台北11日電）國民黨立委邱若華今天質疑，台美對等貿易協定尚未生效，交通部明年度編列建置美製車監管檢測機制預算如何執行。交通部長陳世凱說，現在無法評估多少美製車會進入台灣，但美製車一定會進來；如果協定生效，國內還沒有檢測量能，就必須委託國外，計畫是未來國內要有自己的檢測能量。"
+  },
+  "supplemental_refs": []
+}

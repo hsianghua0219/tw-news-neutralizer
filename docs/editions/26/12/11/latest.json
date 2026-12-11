@@ -1,100 +1,98 @@
 {
   "date": "26/12/11",
-  "slot": "run_0849",
-  "generated_at": "2026-12-11T08:49:50+08:00",
-  "count": 6,
-  "digest_count": 4,
-  "edition_count": 2,
+  "slot": "run_1727",
+  "generated_at": "2026-12-11T17:27:10+08:00",
+  "count": 17,
+  "digest_count": 17,
+  "edition_count": 0,
   "articles": [
     {
-      "fp": "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
-      "content_type": "edition",
-      "title": "黃仁勳坦承婚外情涉共諜案 美議員關切反情報與晶片安全",
+      "fp": "1211_美製車進口檢測_交通部",
+      "content_type": "digest",
+      "title": "美製車將進台灣 交通部：須建置監管檢測能量",
       "category": "社會",
-      "tag": "科技安全",
-      "published_at": "2026-12-11T06:54:25+08:00",
-      "background": "輝達（Nvidia）執行長黃仁勳坦承，曾與一名疑似具中國情報機關背景的女子發生婚外情，並承認自身判斷失當。此事件隨即引發美國政壇高度關注，美國聯邦眾議院情報委員會民主黨首席議員海姆斯（Jim Himes）公開批評，此案凸顯出相關反情報工作出現重大失敗。\n\n在面臨國安與情報爭議的同時，此事件也進一步牽動美國對高科技供應鏈與先進晶片的管控機制。相關討論指出，科技產業巨擘在面對地緣政治與情報滲透風險時，其個人行為與企業治理已直接衝擊國家安全防線，促使美國各界重新檢視並要求強化晶片出口管制與產業安全防護。",
+      "tag": "美製車檢",
+      "published_at": "2026-12-11T15:46:43+08:00",
+      "background": "立委質疑台美對等貿易協定尚未生效，交通部如何執行美製車檢測預算。交通部長陳世凱表示美製車一定會進來，若協定生效但國內無檢測量能將成漏洞，正積極建置相關機制。",
       "perspectives": {
         "side_a": {
-          "label": "美國國會議員與官員",
-          "points": [
-            "認為高階科技企業負責人涉及疑似與外國情報關聯的人員，顯示反情報工作出現重大失敗。",
-            "高度關注事件對先進晶片流向與國家安全所造成的潛在風險。"
-          ]
+          "label": "重點整理",
+          "points": []
         },
         "side_b": {
-          "label": "輝達及黃仁勳方面",
-          "points": [
-            "坦承與該名女子有婚外情，並公開承認自身判斷失當。",
-            "面對國安與供應鏈疑慮，承諾將進一步加強先進晶片管控與相關銷售模式的防護機制。"
-          ]
+          "label": "",
+          "points": []
         }
       },
-      "notice": "本報導涉及跨國科技安全、情報調查與地緣政治敏感議題，相關發展與實際國安影響仍待美國官方進一步查證與釐清。",
+      "notice": "",
       "needs_followup": false,
       "sources": [
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "黃仁勳婚外情疑涉共諜案 美議員批反情報工作重大失敗",
-          "url": "https://www.cna.com.tw/news/aopl/202612110017.aspx",
-          "published_at": "2026-12-11T06:54:25+08:00"
+          "title": "美製車一定會進台灣 須建置監管檢測能量",
+          "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+          "published_at": "2026-12-11T15:46:43+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_美製車進口檢測_交通部.json"
+    },
+    {
+      "fp": "1211_核安3原則修法_行政院",
+      "content_type": "digest",
+      "title": "民團反對刪非核家園 籲政院提完整核能政策評估",
+      "category": "社會",
+      "tag": "非核家園",
+      "published_at": "2026-12-11T15:06:11+08:00",
+      "background": "針對公投後行政院規劃將核安3原則入法，全國廢核行動平台要求撤回修正草案，並提出完整核能政策評估，完善核廢最終處置與核損賠償法制。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+          "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+          "published_at": "2026-12-11T15:06:11+08:00"
         },
         {
           "tag": "多源補充",
-          "source": "Google新聞台灣焦點",
-          "title": "黃仁勳承諾加強先進晶片管控，只租不賣新模式牽動AI產業鏈",
-          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxOQXA4NEFzV3hzLVRnSlJFemh0bURHdWZvRGYxUnpVM1oyTVVUSWJGNXY5TFVsQ25YalZreVZhSTYwbkUzamxQdnkyX0d6bGVIb1hJazI0ZU95V1N4dmdnVGFnUjdfZDdhMXhJZVpwYVhMQUdwb1FhdTU5R0syMzJFMXhickxRU1I3bTBGUld2NFBTTzhrMVJOTEE3WHM1eTJlSG5Lam1MZHV1WWdLNFp1SWVoODJiVjBwdF9yTmhwN28wWklKOGVxZERzcEhKSVpHN1Nac0dUeWg0LU8wZmlGemJwVTF1MXhKcEp5ckdQbmNYX0pqekVhci10WmFuUThUMnBjcWNhdXdsUHRDOGhoOGdWREVPcU5TaFgweE9ackdsSmxja2VsWGVjdEMwQnQ3WEk1RGk3MHR3bEtPQnlJdjVFMlRNcVUwQmdma19XOU8xTnNMNWhYLWktSW10UGR1SjVKdlIzSEs5R2tsanM5TkdNZFRsVGh0M0VnRGhtVEdwdlR1TE9lM25oQQ?oc=5",
-          "published_at": "2026-12-11T07:29:17+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/11/1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗.json"
-    },
-    {
-      "fp": "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
-      "content_type": "edition",
-      "title": "立陶宛28位議員發表聯合聲明 籲勿因中國犧牲對台關係",
-      "category": "社會",
-      "tag": "外交關係",
-      "published_at": "2026-12-11T07:36:35+08:00",
-      "background": "立陶宛28名國會議員於10日發表聯合聲明指出，與中國恢復正常外交關係不應以犧牲與台灣的實質關係為代價。\n\n針對近期外交動向與駐立陶宛代表處的名稱議論，該跨黨派議員呼籲立國總統及政府在處理相關涉台議題時，應與台灣當局保持密切溝通，並尋求經雙方協商一致的解決方案，維持外交決策的透明與穩定。",
-      "perspectives": {
-        "side_a": {
-          "label": "立陶宛國會議員",
-          "points": [
-            "與中國恢復正常外交不應以犧牲對台關係為代價",
-            "處理對台關係及代表處名稱時應與台灣協商一致"
-          ]
+          "source": "公視新聞網",
+          "title": "反核團體質疑政院修法美化核電 擁核方：因應未來供電穩定",
+          "url": "https://news.pts.org.tw/article/839597",
+          "published_at": "2026-12-11T14:53:23+08:00"
         },
-        "side_b": {
-          "label": "立陶宛政府與其他陣營",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
         {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "立陶宛28議員共同聲明 籲政府勿因中國犧牲對台關係",
-          "url": "https://www.cna.com.tw/news/aipl/202612110020.aspx",
-          "published_at": "2026-12-11T07:36:35+08:00"
+          "tag": "多源補充",
+          "source": "公視新聞網",
+          "title": "政院配合公投修法刪非核家園 藍白質疑「玩文字遊戲」",
+          "url": "https://news.pts.org.tw/article/839596",
+          "published_at": "2026-12-11T14:24:51+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處.json"
+      "article_file": "./articles/26/12/11/1211_核安3原則修法_行政院.json"
     },
     {
-      "fp": "1211_川普下令紐約遇害案未成年兇嫌以成年人起訴",
+      "fp": "1211_藝人赴中任代表_邱議瑩",
       "content_type": "digest",
-      "title": "中國廚師紐約遇害 川普簽署行政命令推動嚴懲暴力犯罪",
+      "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
       "category": "社會",
-      "tag": "美國治安",
-      "published_at": "2026-12-11T04:50:13+08:00",
-      "background": "針對中國移民廚師梁傑財在紐約地鐵遭青少年攻擊身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年以成年人身分起訴。",
+      "tag": "國安修法",
+      "published_at": "2026-12-11T14:13:32+08:00",
+      "background": "台灣藝人以代表身分參加中國文聯大會引發議論。綠委邱議瑩擬提國安修法討論撤銷國籍，行政院長卓榮泰強調政府不反對兩岸交流，但應秉持對等尊嚴。",
       "perspectives": {
         "side_a": {
-          "label": "重點摘要",
+          "label": "重點整理",
           "points": []
         },
         "side_b": {
@@ -108,24 +106,24 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "中國廚師紐約遇害 川普下令尋求未成年暴行以成人身分起訴",
-          "url": "https://www.cna.com.tw/news/aopl/202612110012.aspx",
-          "published_at": "2026-12-11T04:50:13+08:00"
+          "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
+          "url": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+          "published_at": "2026-12-11T14:13:32+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_川普下令紐約遇害案未成年兇嫌以成年人起訴.json"
+      "article_file": "./articles/26/12/11/1211_藝人赴中任代表_邱議瑩.json"
     },
     {
-      "fp": "1211_艾森科特出任以色列總理_終結尼坦雅胡掌權",
+      "fp": "1211_國1楊梅頭份段拓寬_卓榮泰",
       "content_type": "digest",
-      "title": "前參謀總長艾森科特勝出任以色列總理 尼坦雅胡時代告終",
+      "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
       "category": "社會",
-      "tag": "以色列政",
-      "published_at": "2026-12-11T05:24:17+08:00",
-      "background": "以色列前參謀總長艾森科特在國會信任投票中勝出，接替尼坦雅胡出任總理，終結其長期掌權局面，但新少數政府在國內外仍面臨艱鉅挑戰。",
+      "tag": "國道拓寬",
+      "published_at": "2026-12-11T13:42:08+08:00",
+      "background": "立委關切國1楊梅至頭份段拓寬工程多次流標，行政院長卓榮泰回應，用地取得已解決，目前問題在造價調整，已請交通部核實精算並了解廠商意見。",
       "perspectives": {
         "side_a": {
-          "label": "重點摘要",
+          "label": "重點整理",
           "points": []
         },
         "side_b": {
@@ -139,24 +137,24 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "前參謀總長艾森科特任以色列總理 尼坦雅胡時代終結",
-          "url": "https://www.cna.com.tw/news/aopl/202612110014.aspx",
-          "published_at": "2026-12-11T05:24:17+08:00"
+          "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
+          "url": "https://www.cna.com.tw/news/aipl/202612110116.aspx",
+          "published_at": "2026-12-11T13:42:08+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_艾森科特出任以色列總理_終結尼坦雅胡掌權.json"
+      "article_file": "./articles/26/12/11/1211_國1楊梅頭份段拓寬_卓榮泰.json"
     },
     {
-      "fp": "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
+      "fp": "1211_中國廠區火災_浙江寧波",
       "content_type": "digest",
-      "title": "普丁年度記者會後俄軍彈襲基輔 澤倫斯基嚴厲譴責",
+      "title": "中國浙江寧波一處廠區火災 釀3死33傷",
       "category": "社會",
-      "tag": "俄烏戰爭",
-      "published_at": "2026-12-11T06:28:23+08:00",
-      "background": "在俄羅斯總統普丁結束年度記者會數小時後，俄軍以多枚彈道飛彈攻擊烏克蘭首都基輔與第聶伯羅市等地，烏克蘭總統澤倫斯基對此提出指控與譴責。",
+      "tag": "廠區火災",
+      "published_at": "2026-12-11T14:15:34+08:00",
+      "background": "中國浙江寧波北侖區一處廠區發生火災，現場堆放大量易燃物致火勢迅速蔓延，目前已造成3死33傷，起火原因正由有關單位調查中。",
       "perspectives": {
         "side_a": {
-          "label": "重點摘要",
+          "label": "重點整理",
           "points": []
         },
         "side_b": {
@@ -170,24 +168,24 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "普丁年度記者會甫結束 澤倫斯基控俄軍彈襲烏克蘭",
-          "url": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
-          "published_at": "2026-12-11T06:28:23+08:00"
+          "title": "中國浙江寧波一處廠區火災 釀3死33傷",
+          "url": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+          "published_at": "2026-12-11T14:15:34+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭.json"
+      "article_file": "./articles/26/12/11/1211_中國廠區火災_浙江寧波.json"
     },
     {
-      "fp": "1211_美國眾院否決軍事政策法案_115兆美元軍事計畫",
+      "fp": "1211_台鐵青少年優惠_對號列車",
       "content_type": "digest",
-      "title": "美眾院否決1.15兆美元國防授權法案 民主黨要求設限伊朗戰爭",
+      "title": "台鐵青少年優惠12/15起開放訂票 對號列車最低5折",
       "category": "社會",
-      "tag": "美國軍事",
-      "published_at": "2026-12-11T06:55:27+08:00",
-      "background": "美國聯邦眾議院否決總額1.15兆美元的軍事政策法案，主因民主黨要求對總統川普的伊朗戰爭設限，加上部分共和黨議員倒戈，導致關鍵程序性表決受挫。",
+      "tag": "台鐵優惠",
+      "published_at": "2026-12-11T15:38:39+08:00",
+      "background": "台鐵擴大學生優惠方案，納入12歲以上未滿19歲青少年。15日起開放預訂明年1月12日起車票，指定對號車次享5折起優惠。",
       "perspectives": {
         "side_a": {
-          "label": "重點摘要",
+          "label": "重點整理",
           "points": []
         },
         "side_b": {
@@ -201,12 +199,353 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "美國防授權法案闖關失敗 1.15兆美元軍事計畫受阻",
-          "url": "https://www.cna.com.tw/news/aopl/202612110018.aspx",
-          "published_at": "2026-12-11T06:55:27+08:00"
+          "title": "台鐵青少年優惠12/15起開放訂票 對號列車最低5折",
+          "url": "https://www.cna.com.tw/news/ahel/202612110158.aspx",
+          "published_at": "2026-12-11T15:38:39+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_美國眾院否決軍事政策法案_115兆美元軍事計畫.json"
+      "article_file": "./articles/26/12/11/1211_台鐵青少年優惠_對號列車.json"
+    },
+    {
+      "fp": "1211_政治人物抖內禁令_內政部",
+      "content_type": "digest",
+      "title": "內政部擬修法禁政治人物收抖內 憂境外金流與查核漏洞",
+      "category": "社會",
+      "tag": "政治獻金",
+      "published_at": "2026-12-11T14:50:20+08:00",
+      "background": "針對政治人物透過直播平台收取「抖內」贊助，內政部考量境外資金影響與實務查核困難，初步研議朝禁止方向修法，以確保政治獻金透明化。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "政治人物收「抖內」擬修法禁止 內政部：有境外金流查核疑慮",
+          "url": "https://news.pts.org.tw/article/839592",
+          "published_at": "2026-12-11T14:50:20+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_政治人物抖內禁令_內政部.json"
+    },
+    {
+      "fp": "1211_禽流感撲殺_雲林斗南",
+      "content_type": "digest",
+      "title": "雲林斗南肉雞場確診H5N1禽流感 撲殺近2萬隻雞",
+      "category": "社會",
+      "tag": "禽流感",
+      "published_at": "2026-12-11T14:22:52+08:00",
+      "background": "雲林縣斗南鎮一處肉雞場確診H5N1亞型高病原性禽流感，防疫所已撲殺近2萬隻雞，並完成場區消毒及擴大周邊家禽場疫情監測。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "入冬雲林首起H5N1禽流感案例 雲林斗南撲殺近2萬隻雞",
+          "url": "https://news.pts.org.tw/article/839591",
+          "published_at": "2026-12-11T14:22:52+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_禽流感撲殺_雲林斗南.json"
+    },
+    {
+      "fp": "1211_以色列總理換屆_艾森科特",
+      "content_type": "digest",
+      "title": "以色列新總理艾森科特宣誓就職 終結納坦雅胡長期執政",
+      "category": "社會",
+      "tag": "以國政壇",
+      "published_at": "2026-12-11T15:05:48+08:00",
+      "background": "前國防軍參謀總長艾森科特在國會信任投票中險勝，宣誓就任以色列新總理，正式終結納坦雅胡超過19年的執政。納坦雅胡則痛批新政府並誓言推翻。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "以色列新總理艾森科特宣誓就職 終結納坦雅胡逾19年執政",
+          "url": "https://news.pts.org.tw/article/839588",
+          "published_at": "2026-12-11T15:05:48+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_以色列總理換屆_艾森科特.json"
+    },
+    {
+      "fp": "1211_南韓最高法院院長遭彈劾_國會",
+      "content_type": "digest",
+      "title": "南韓憲政史首例 國會表決通過彈劾最高法院院長曹喜大",
+      "category": "社會",
+      "tag": "南韓司法",
+      "published_at": "2026-12-11T15:06:31+08:00",
+      "background": "南韓立法與司法權爆發嚴重衝突，國會表決通過彈劾最高法院院長曹喜大，執政黨指控其違反憲法，在野黨則批評此舉為政治報復，恐損害司法獨立。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "南韓最高法院院長首度遭彈劾 推翻戒嚴案部分判決成關鍵",
+          "url": "https://news.pts.org.tw/article/839587",
+          "published_at": "2026-12-11T15:06:31+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_南韓最高法院院長遭彈劾_國會.json"
+    },
+    {
+      "fp": "1211_國小學生腸胃不適_台北市",
+      "content_type": "digest",
+      "title": "北市某國小學生傳腸胃不適 3家營養午餐留樣送驗",
+      "category": "社會",
+      "tag": "校園食安",
+      "published_at": "2026-12-11T14:12:19+08:00",
+      "background": "台北市某國小傳出多名學生出現腸胃不適症狀，教育局已介入了解，校方並將3家供餐廠商的午餐留樣全數送交衛生局檢驗，以釐清確切原因。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "北市國小多名學生腸胃不適 3家供餐廠商午餐留樣送驗",
+          "url": "https://news.pts.org.tw/article/839586",
+          "published_at": "2026-12-11T14:12:19+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_國小學生腸胃不適_台北市.json"
+    },
+    {
+      "fp": "1211_個人AI代理Muse上線_Meta",
+      "content_type": "digest",
+      "title": "Meta個人AI代理Muse在台上線 敏感操作須使用者同意",
+      "category": "社會",
+      "tag": "生成式A",
+      "published_at": "2026-12-11T15:47:38+08:00",
+      "background": "Meta旗下個人AI代理Muse於台灣正式上線，除提供資訊外還能代為執行任務，但其深入日常應用的特性也引發個資安全與隱私疑慮。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "個人AI代理Muse在台上線 Meta：敏感操作仍須使用者同意",
+          "url": "https://news.pts.org.tw/article/839585",
+          "published_at": "2026-12-11T15:47:38+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_個人AI代理Muse上線_Meta.json"
+    },
+    {
+      "fp": "1211_離島小型飛機禁用3C_台東地檢署",
+      "content_type": "digest",
+      "title": "搭蘭嶼小型飛機拍照挨罰 遊客不知情遭起訴判罰2萬元",
+      "category": "社會",
+      "tag": "飛航安全",
+      "published_at": "2026-12-11T15:12:33+08:00",
+      "background": "多名遊客搭乘德安航空台東往返蘭嶼小型飛機時使用手機拍照遭檢舉，依違反《民航法》送辦並各被處2萬元罰鍰及緩起訴，凸顯民眾對離島航線禁用3C規定認知不足。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "蘭嶼飛台東小型飛機禁用3C 民眾不知情拍照遭罰2萬",
+          "url": "https://news.pts.org.tw/article/839584",
+          "published_at": "2026-12-11T15:12:33+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_離島小型飛機禁用3C_台東地檢署.json"
+    },
+    {
+      "fp": "1211_全民安全包_設研院消防署",
+      "content_type": "digest",
+      "title": "設研院攜手消防署推全民安全包 整合防災物資明年初上市",
+      "category": "社會",
+      "tag": "防災準備",
+      "published_at": "2026-12-11T15:48:30+08:00",
+      "background": "台灣設計研究院與消防署合作推出「全民安全包」，整合口糧與醫療等防災物資，並透過圖卡指導正確收納，預計明年初上市以推廣防災準備觀念。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "設研院攜手消防署推全民安全包 整合防災物資估明年初上市",
+          "url": "https://news.pts.org.tw/article/839583",
+          "published_at": "2026-12-11T15:48:30+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_全民安全包_設研院消防署.json"
+    },
+    {
+      "fp": "1211_假車牌拒檢毒駕_桃園警方",
+      "content_type": "digest",
+      "title": "桃園男掛假車牌拒檢企圖衝撞 警破窗制伏驗出毒駕",
+      "category": "社會",
+      "tag": "毒駕取締",
+      "published_at": "2026-12-11T15:50:55+08:00",
+      "background": "桃園市林姓男子懸掛假車牌上路遇警攔檢心虛，企圖倒車衝撞並波及後方車輛，遭警方果斷破窗制伏，經檢驗確有吸毒後開車情事。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "桃園男子掛假車牌上路拒攔檢 警破窗制伏驗出毒駕反應",
+          "url": "https://news.pts.org.tw/article/839582",
+          "published_at": "2026-12-11T15:50:55+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_假車牌拒檢毒駕_桃園警方.json"
+    },
+    {
+      "fp": "1211_公車失控撞飲料店_高雄楠梓",
+      "content_type": "digest",
+      "title": "高雄市區公車疑方向盤卡住衝撞飲料店 釀4人擦挫傷",
+      "category": "社會",
+      "tag": "交通事故",
+      "published_at": "2026-12-11T15:51:29+08:00",
+      "background": "高雄一輛市區公車行經楠梓區時無預警衝向轉角飲料店，造成車上4名乘客擦挫傷及車頭毀損。駕駛稱行駛中方向盤突卡住，詳細原因待客運公司與警方釐清。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "高雄公車失控撞飲料店釀4傷 駕駛稱行駛途中方向盤突卡住",
+          "url": "https://news.pts.org.tw/article/839580",
+          "published_at": "2026-12-11T15:51:29+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_公車失控撞飲料店_高雄楠梓.json"
+    },
+    {
+      "fp": "1211_廢棄物濫倒麻豆私地_台南警方",
+      "content_type": "digest",
+      "title": "台南麻豆私地遭濫倒5百噸廢棄物 警跨縣市逮5嫌",
+      "category": "社會",
+      "tag": "環境汙染",
+      "published_at": "2026-12-11T15:53:49+08:00",
+      "background": "台南麻豆工業區私人土地遭不肖人士跨縣市傾倒逾500噸廢棄物，嚴重破壞環境。台南警方組成專案小組，分別前往苗栗與台中拘提彭姓主嫌等5人到案。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "公視新聞網",
+          "title": "台南麻豆私有地遭濫倒廢棄物 警跨縣市赴台中、苗栗逮5嫌犯",
+          "url": "https://news.pts.org.tw/article/839578",
+          "published_at": "2026-12-11T15:53:49+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_廢棄物濫倒麻豆私地_台南警方.json"
     }
   ]
 }
