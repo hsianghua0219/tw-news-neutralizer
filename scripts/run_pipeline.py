@@ -19,6 +19,7 @@ from article_writer import (
     persist_stage1_digest,
     sanitize_slot_name,
 )
+from dedup import is_lottery_or_promo_noise
 from gemini_core import (
     DEFAULT_EDITION_PROMPT_FILE,
     DEFAULT_PHENOMENON_PROMPT_FILE,
@@ -27,6 +28,7 @@ from gemini_core import (
     DEFAULT_WRITER_MODEL,
     TAIPEI_TZ,
     collect_candidates,
+    compact_text_for_ai,
     now_taipei,
     resolve_path,
 )
@@ -96,6 +98,8 @@ def _is_junk_candidate(item: dict[str, Any]) -> bool:
     summary = " ".join(str(item.get("summary") or item.get("rss_text") or "").split()).strip()
     if len(title) < 4 and len(summary) < 8:
         return True
+    if is_lottery_or_promo_noise(title, summary):
+        return True
     if title and any(p.search(title) for p in _JUNK_TITLE_PATTERNS):
         return True
     return False
@@ -143,7 +147,7 @@ def _preprocess_py_filter(collected: dict[str, Any]) -> dict[str, Any]:
 def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
     預處理後段 Python：
-    - 彙整同事件多源頭導引（sources / source_links）供摘要與下游使用
+    - 彙整同事件多源頭導引（sources / source_links）並標記「整合採納 / 相關新聞」
     - 依歸併後重複數、正刊旗標與公共價值計算候選權重與分流旗標
     """
     routed: list[dict[str, Any]] = []
@@ -158,26 +162,36 @@ def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]
         source_links: list[dict[str, str]] = []
         seen_links: set[str] = set()
 
-        def _add_ref(ref: dict[str, Any]) -> None:
+        def _add_ref(ref: dict[str, Any], is_primary: bool = False) -> None:
             src = " ".join(str(ref.get("source") or "").split()).strip()
-            title = " ".join(str(ref.get("title") or item.get("title") or "").split()).strip()
+            title = compact_text_for_ai(str(ref.get("title") or item.get("title") or ""), max_chars=90)
             url = str(ref.get("url") or ref.get("link") or "").strip()
             if src and src not in sources:
                 sources.append(src)
             dedup_key = url or f"{src}:{title}"
             if (url or title) and dedup_key not in seen_links:
                 seen_links.add(dedup_key)
-                source_links.append({"source": src, "title": title, "url": url})
+                role = "整合採納" if (is_primary or ref.get("role") == "整合採納") else "相關新聞"
+                source_links.append({
+                    "source": src,
+                    "title": title,
+                    "url": url,
+                    "role": role,
+                    "tag": role,
+                })
 
         if primary:
-            _add_ref(primary)
+            _add_ref(primary, is_primary=True)
         for d in dups:
             if isinstance(d, dict):
-                _add_ref(d)
+                _add_ref(d, is_primary=False)
 
         ev_url = str(item.get("url") or "").strip()
         if ev_url:
-            _add_ref({"source": item.get("source") or "", "title": item.get("title") or "", "url": ev_url})
+            _add_ref(
+                {"source": item.get("source") or "", "title": item.get("title") or "", "url": ev_url},
+                is_primary=not bool(primary),
+            )
 
         item["sources"] = sources
         item["source_links"] = source_links
