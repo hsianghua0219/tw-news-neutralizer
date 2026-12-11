@@ -94,7 +94,7 @@ jobs:
 
           case "$MODE" in
             full)
-              python scripts/run_pipeline.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max-editions "$MAX_EDITIONS"
+              python scripts/run_pipeline.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max_editions "$MAX_EDITIONS"
               ;;
             digest)
               python scripts/run_pipeline.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
@@ -127,8 +127,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A docs/articles/ docs/editions/ docs/topics.json docs/system_status.json 2>/dev/null || true
-          git add -f output/ 2>/dev/null || true
+          git check-ignore -v docs/articles docs/editions docs/topics.json docs/system_status.json || true
+          git add -f docs/articles/ docs/editions/ docs/topics.json docs/system_status.json output/
           git status --short
 
           if git diff --cached --quiet; then
