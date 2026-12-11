@@ -15,6 +15,7 @@ from google.genai import types
 from gemini_core import (
     DEFAULT_PHENOMENON_MODEL,
     DEFAULT_PHENOMENON_PROMPT_FILE,
+    TAIPEI_TZ,
     call_with_503_retry,
     extract_usage,
     load_prompt_text,
@@ -27,11 +28,11 @@ from gemini_core import (
 _DEFAULT_ISSUE_SYSTEM_INSTRUCTION = """{current_time} 公共事務與時事議題編輯。依循 BBC 編輯準則、公視製播準則與 Constructive Journalism，重公共利益、準確性與平衡，嚴禁幻覺、腦補或硬湊。
 
 任務：
-檢視當批次新聞／事件／正刊報導、外部預查線索與既有議題紀錄，判斷是否有具公共、政策、法制、經濟或社會價值的議題正在形成或延續，並整合多篇報導脈絡。單次最多聚焦 1 個核心議題。
-- 若符合既有議題，請填入 matched_existing_id 並更新議題標題與整合摘要，並在 related_indices 列出相關候選索引。
-- 若為新的公共／政策／社會議題，請建立新議題（matched_existing_id 留空字串），提供 10-22 字中性議題名稱與 40-100 字客觀整合摘要，並列出 related_indices。
-- 純娛樂八卦或缺乏公共價值的零星雜訊，請設 confirmed=false。
-- 勿輸出 category 或 tag，分類與標籤由系統沿用上游或既有議題設定。
+檢視高權重候選報導、外部預查線索與既有議題紀錄，判斷是否有具公共、政策、法制、經濟或社會價值的議題正在形成或延續，並整合相關報導脈絡。單日最多聚焦 1 個最具價值的議題；若無足夠公共價值，請設 confirmed=false，寧缺勿濫。
+- 擴大補充既有議題：僅當候選報導對既有議題帶來「實質新進展、新數據或新表態」時，設 confirmed=true，填寫 matched_existing_id，更新 issue_title 與整合後的 summary，並在 related_indices 列出相關候選索引。若僅重複已收錄舊聞且無新進展，請跳過改評估其他高分候選。
+- 形成新公共議題：confirmed=true，matched_existing_id 留空字串，填寫 10-22 字中性 issue_title 與 40-100 字客觀 summary，列出 related_indices。
+- 缺乏公共價值或純零星雜訊：confirmed=false，issue_title=""，summary=""，related_indices=[]。
+- 禁止輸出 category 或 tag，分類與標籤由系統沿用上游或既有議題設定。
 
 僅輸出 raw JSON（no markdown fence）：
 {"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","related_indices":[]}"""
@@ -58,12 +59,13 @@ def _write_json(path: Path, payload: dict[str, Any]) -> str:
     return path.as_posix()
 
 
-def _load_topics_store(store_path: Path) -> list[dict[str, Any]]:
+def _load_topics_store(store_path: Path) -> tuple[list[dict[str, Any]], str]:
     data = _load_json_dict(store_path)
+    updated_at = str(data.get("updated_at") or "").strip()
     items = data.get("topics")
     if isinstance(items, list):
-        return [x for x in items if isinstance(x, dict)]
-    return []
+        return [x for x in items if isinstance(x, dict)], updated_at
+    return [], updated_at
 
 
 def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at: str) -> str:
@@ -77,39 +79,252 @@ def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at
     )
 
 
-def _collect_search_keywords(
+def _parse_iso_dt(raw_dt: Any) -> datetime | None:
+    text = str(raw_dt or "").strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return dt.astimezone(TAIPEI_TZ) if dt.tzinfo else dt.replace(tzinfo=TAIPEI_TZ)
+    except ValueError:
+        return None
+
+
+def _to_taipei_date_str(raw_dt: Any) -> str:
+    dt = _parse_iso_dt(raw_dt)
+    if dt is not None:
+        return dt.strftime("%Y-%m-%d")
+    text = str(raw_dt or "").strip()
+    return text[:10] if len(text) >= 10 else ""
+
+
+def _has_processed_today(existing_items: list[dict[str, Any]], store_updated_at: str, today_str: str) -> bool:
+    if store_updated_at and _to_taipei_date_str(store_updated_at) == today_str:
+        return True
+    for it in existing_items[:10]:
+        if not isinstance(it, dict):
+            continue
+        if _to_taipei_date_str(it.get("updated_at")) == today_str or _to_taipei_date_str(it.get("created_at")) == today_str:
+            return True
+    return False
+
+
+def _load_pool(pool_path: Path) -> dict[str, dict[str, Any]]:
+    data = _load_json_dict(pool_path)
+    raw_items = data.get("items")
+    if not isinstance(raw_items, dict):
+        return {}
+    clean: dict[str, dict[str, Any]] = {}
+    for k, v in raw_items.items():
+        if isinstance(k, str) and isinstance(v, dict):
+            clean[k] = v
+    return clean
+
+
+def _save_pool(pool_path: Path, pool: dict[str, dict[str, Any]], updated_at: str, base_dt: datetime) -> str:
+    # 僅淘汰超過 7 天且始終低於 3 分的零星雜訊；未入選的高權重候選完整保留排隊
+    kept: list[tuple[str, dict[str, Any]]] = []
+    for k, v in pool.items():
+        weight = float(v.get("weight") or 0.0)
+        last_dt = _parse_iso_dt(v.get("updated_at"))
+        age_days = ((base_dt - last_dt).total_seconds() / 86400.0) if last_dt is not None else 0.0
+        if age_days > 7.0 and weight < 3.0:
+            continue
+        kept.append((k, v))
+
+    sorted_items = dict(
+        sorted(
+            kept,
+            key=lambda kv: float((kv[1] or {}).get("weight") or 0.0),
+            reverse=True,
+        )[:150]
+    )
+    return _write_json(
+        pool_path,
+        {
+            "updated_at": updated_at,
+            "count": len(sorted_items),
+            "items": sorted_items,
+        },
+    )
+
+
+def _accumulate_candidate_pool(
+    pool: dict[str, dict[str, Any]],
     events: list[dict[str, Any]] | None = None,
     articles: list[dict[str, Any]] | None = None,
-    max_keywords: int = 4,
-) -> list[str]:
-    """從上游 events / articles 收集 search_keywords，供 Python 預查外部資料。"""
+    rss_items: list[dict[str, Any]] | None = None,
+    now_iso: str = "",
+) -> None:
+    """
+    將當批事件、正刊與重複報導折算為權重並累積進候選池：
+    - 未入選過的高權重候選完整保留權重，供隔日繼續排隊
+    - 已納入議題（used_in_issue=True）的同一批舊聞不再因洗重複而搶佔前排
+    """
+    promoted_fps: set[str] = set()
+    article_by_fp: dict[str, dict[str, Any]] = {}
+
+    for art in articles or []:
+        if not isinstance(art, dict):
+            continue
+        a = art.get("article") if isinstance(art.get("article"), dict) else {}
+        fp = str(art.get("fp") or a.get("fp") or "").strip()
+        if fp:
+            article_by_fp[fp] = art
+
+    def _upsert_entry(
+        *,
+        fp: str,
+        title: str,
+        summary: str,
+        source: str,
+        category: str,
+        tag: str,
+        url: str,
+        published_at: str,
+        keywords: list[str],
+        weight_delta: float,
+    ) -> str:
+        clean_title = " ".join(str(title or "").split()).strip()
+        clean_summary = " ".join(str(summary or "").split()).strip()
+        if not clean_title and not clean_summary:
+            return ""
+        key = fp or url or f"{clean_title[:30]}|{clean_summary[:30]}"
+        entry = pool.get(key) or {
+            "key": key,
+            "fp": fp,
+            "title": trim_text(clean_title or clean_summary, 45),
+            "summary": trim_text(clean_summary or clean_title, 110),
+            "category": str(category or "").strip(),
+            "tag": _sanitize_tag(tag),
+            "url": str(url or "").strip(),
+            "published_at": str(published_at or "").strip(),
+            "weight": 0.0,
+            "hits": 0,
+            "used_in_issue": False,
+            "sources": [],
+            "keywords": [],
+            "updated_at": now_iso,
+        }
+        # 若該事件已納入議題，重複洗稿只微幅加分，不讓舊聞重複霸榜
+        effective_delta = 0.1 if entry.get("used_in_issue") else max(0.5, weight_delta)
+        entry["weight"] = round(float(entry.get("weight") or 0.0) + effective_delta, 2)
+        entry["hits"] = int(entry.get("hits") or 0) + 1
+        if clean_title:
+            entry["title"] = trim_text(clean_title, 45)
+        if clean_summary:
+            entry["summary"] = trim_text(clean_summary, 110)
+        if category and not entry.get("category"):
+            entry["category"] = str(category).strip()
+        if tag and not entry.get("tag"):
+            entry["tag"] = _sanitize_tag(tag)
+        if url and not entry.get("url"):
+            entry["url"] = str(url).strip()
+
+        srcs = list(entry.get("sources") or [])
+        if source and str(source).strip() not in srcs:
+            srcs.append(str(source).strip())
+        entry["sources"] = srcs[-15:]
+
+        kws = list(entry.get("keywords") or [])
+        for kw in keywords:
+            k_clean = " ".join(str(kw or "").split()).strip()
+            if len(k_clean) >= 2 and k_clean not in kws:
+                kws.append(k_clean)
+        entry["keywords"] = kws[:6]
+        entry["updated_at"] = now_iso
+        pool[key] = entry
+        return key
+
+    for ev in events or []:
+        if not isinstance(ev, dict):
+            continue
+        p = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+        dups = ev.get("duplicates") if isinstance(ev.get("duplicates"), list) else []
+        fp = str(ev.get("fp") or "").strip()
+        promoted = bool(ev.get("promote_to_edition"))
+        if promoted and fp:
+            promoted_fps.add(fp)
+
+        dup_count = len([d for d in dups if isinstance(d, dict)])
+        base_weight = 1.0 + (dup_count * 1.0) + (2.0 if promoted else 0.0)
+        ev_kws = ev.get("search_keywords") if isinstance(ev.get("search_keywords"), list) else []
+
+        key = _upsert_entry(
+            fp=fp,
+            title=str(ev.get("title") or p.get("title") or ""),
+            summary=str(ev.get("digest") or ev.get("summary") or p.get("summary") or p.get("rss_text") or ""),
+            source=str(p.get("source") or ""),
+            category=str(ev.get("category") or ""),
+            tag=str(ev.get("tag") or ""),
+            url=str(p.get("url") or p.get("link") or ev.get("url") or ""),
+            published_at=str(p.get("published_at") or ""),
+            keywords=[str(k) for k in ev_kws],
+            weight_delta=base_weight,
+        )
+        if key and key in pool:
+            srcs = list(pool[key].get("sources") or [])
+            for d in dups:
+                if isinstance(d, dict):
+                    d_src = str(d.get("source") or "").strip()
+                    if d_src and d_src not in srcs:
+                        srcs.append(d_src)
+            pool[key]["sources"] = srcs[-15:]
+
+    for art in articles or []:
+        if not isinstance(art, dict):
+            continue
+        a = art.get("article") if isinstance(art.get("article"), dict) else {}
+        p = art.get("primary") if isinstance(art.get("primary"), dict) else {}
+        fp = str(art.get("fp") or a.get("fp") or "").strip()
+        art_kws = art.get("search_keywords") or a.get("search_keywords") or []
+        _upsert_entry(
+            fp=fp,
+            title=str(a.get("title") or art.get("title") or p.get("title") or ""),
+            summary=str(a.get("background") or a.get("summary") or art.get("summary") or p.get("summary") or ""),
+            source=str(p.get("source") or a.get("source") or ""),
+            category=str(art.get("category") or a.get("category") or ""),
+            tag=str(art.get("tag") or a.get("tag") or ""),
+            url=str(a.get("url") or p.get("url") or art.get("url") or ""),
+            published_at=str(a.get("published_at") or art.get("published_at") or ""),
+            keywords=[str(k) for k in art_kws] if isinstance(art_kws, list) else [],
+            weight_delta=2.0 if fp not in promoted_fps else 1.0,
+        )
+
+    for it in rss_items or []:
+        if not isinstance(it, dict):
+            continue
+        fp = str(it.get("fp") or "").strip()
+        if fp and fp in article_by_fp:
+            continue
+        _upsert_entry(
+            fp=fp,
+            title=str(it.get("title") or ""),
+            summary=str(it.get("summary") or it.get("rss_text") or ""),
+            source=str(it.get("source") or ""),
+            category=str(it.get("category") or ""),
+            tag=str(it.get("tag") or ""),
+            url=str(it.get("url") or it.get("link") or ""),
+            published_at=str(it.get("published_at") or ""),
+            keywords=[],
+            weight_delta=0.6,
+        )
+
+
+def _collect_search_keywords_from_top(top_candidates: list[dict[str, Any]], max_keywords: int = 4) -> list[str]:
     keywords: list[str] = []
     seen: set[str] = set()
-
-    def _add_list(raw_list: Any) -> None:
-        if not isinstance(raw_list, list):
-            return
-        for kw in raw_list:
+    for c in top_candidates:
+        raw_kws = c.get("keywords")
+        if not isinstance(raw_kws, list):
+            continue
+        for kw in raw_kws:
             cleaned = " ".join(str(kw or "").split()).strip()
             if len(cleaned) >= 2 and cleaned not in seen:
                 seen.add(cleaned)
                 keywords.append(cleaned)
                 if len(keywords) >= max_keywords:
-                    return
-
-    for ev in events or []:
-        if isinstance(ev, dict):
-            _add_list(ev.get("search_keywords"))
-            if len(keywords) >= max_keywords:
-                return keywords
-
-    for art in articles or []:
-        if isinstance(art, dict):
-            a = art.get("article") if isinstance(art.get("article"), dict) else {}
-            _add_list(art.get("search_keywords") or a.get("search_keywords"))
-            if len(keywords) >= max_keywords:
-                return keywords
-
+                    return keywords
     return keywords
 
 
@@ -118,7 +333,7 @@ def _fetch_external_evidence_by_keywords(
     per_keyword_limit: int = 3,
     timeout_sec: int = 8,
 ) -> list[dict[str, str]]:
-    """純 Python 依關鍵字查詢公開 Google News RSS，不呼叫 Gemini 搜尋工具。"""
+    """純 Python 依高權重候選的關鍵字預查公開 Google News RSS，不呼叫 Gemini 搜尋工具。"""
     results: list[dict[str, str]] = []
     seen_urls: set[str] = set()
 
@@ -157,179 +372,11 @@ def _fetch_external_evidence_by_keywords(
     return results
 
 
-def _collect_candidate_reports(
-    events: list[dict[str, Any]] | None = None,
-    articles: list[dict[str, Any]] | None = None,
-    rss_items: list[dict[str, Any]] | None = None,
-    external_evidence: list[dict[str, str]] | None = None,
-    max_items: int = 35,
-) -> list[dict[str, str]]:
-    """彙整當批次可整合的報導／事件／外部預查線索，展開同事件多篇報導。"""
-    candidates: list[dict[str, str]] = []
-    seen_keys: set[str] = set()
-
-    def _add(
-        title: Any,
-        summary: Any,
-        source: Any,
-        category: Any,
-        tag: Any,
-        fp: Any,
-        published_at: Any,
-        url: Any = "",
-        kind: str = "report",
-    ) -> None:
-        t = " ".join(str(title or "").split()).strip()
-        s = " ".join(str(summary or "").split()).strip()
-        u = str(url or "").strip()
-        if not t and not s:
-            return
-        cat = str(category or "").strip()
-        clean_tag = _sanitize_tag(tag)
-        clean_fp = str(fp or "").strip()
-        dedup_key = u or f"{t}|{s[:40]}"
-        if dedup_key in seen_keys:
-            return
-        seen_keys.add(dedup_key)
-        candidates.append({
-            "kind": kind,
-            "title": trim_text(t or s, 45),
-            "summary": trim_text(s or t, 110),
-            "source": str(source or "").strip(),
-            "category": cat,
-            "tag": clean_tag,
-            "fp": clean_fp,
-            "url": u,
-            "published_at": str(published_at or "").strip(),
-        })
-
-    for ev in events or []:
-        if not isinstance(ev, dict):
-            continue
-        p = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
-        base_cat = ev.get("category")
-        base_tag = ev.get("tag")
-        base_fp = ev.get("fp")
-
-        _add(
-            title=ev.get("title") or p.get("title"),
-            summary=ev.get("digest") or ev.get("summary") or p.get("summary") or p.get("rss_text"),
-            source=p.get("source"),
-            category=base_cat,
-            tag=base_tag,
-            fp=base_fp,
-            published_at=p.get("published_at"),
-            url=p.get("url") or p.get("link") or ev.get("url"),
-            kind="event_primary",
-        )
-        if len(candidates) >= max_items:
-            return candidates
-
-        dups = ev.get("duplicates")
-        if isinstance(dups, list):
-            for dup in dups:
-                if not isinstance(dup, dict):
-                    continue
-                _add(
-                    title=dup.get("title"),
-                    summary=dup.get("summary") or dup.get("rss_text") or ev.get("digest"),
-                    source=dup.get("source"),
-                    category=base_cat,
-                    tag=base_tag,
-                    fp=base_fp,
-                    published_at=dup.get("published_at"),
-                    url=dup.get("url") or dup.get("link"),
-                    kind="event_duplicate",
-                )
-                if len(candidates) >= max_items:
-                    return candidates
-
-    for art in articles or []:
-        if not isinstance(art, dict):
-            continue
-        a = art.get("article") if isinstance(art.get("article"), dict) else {}
-        p = art.get("primary") if isinstance(art.get("primary"), dict) else {}
-        art_cat = art.get("category") or a.get("category")
-        art_tag = art.get("tag") or a.get("tag")
-        art_fp = art.get("fp") or a.get("fp")
-
-        _add(
-            title=a.get("title") or art.get("title") or p.get("title"),
-            summary=a.get("background") or a.get("summary") or art.get("summary") or p.get("summary"),
-            source=p.get("source") or a.get("source"),
-            category=art_cat,
-            tag=art_tag,
-            fp=art_fp,
-            published_at=a.get("published_at") or art.get("published_at"),
-            url=a.get("url") or p.get("url") or art.get("url"),
-            kind="edition_article",
-        )
-        if len(candidates) >= max_items:
-            return candidates
-
-        extra_sources = art.get("sources") or a.get("sources")
-        if isinstance(extra_sources, list):
-            for src_item in extra_sources:
-                if isinstance(src_item, dict):
-                    _add(
-                        title=src_item.get("title") or a.get("title") or art.get("title"),
-                        summary=src_item.get("summary") or src_item.get("snippet") or a.get("summary"),
-                        source=src_item.get("source") or src_item.get("name"),
-                        category=art_cat,
-                        tag=art_tag,
-                        fp=art_fp,
-                        published_at=src_item.get("published_at"),
-                        url=src_item.get("url") or src_item.get("link"),
-                        kind="edition_source",
-                    )
-                    if len(candidates) >= max_items:
-                        return candidates
-
-    for it in rss_items or []:
-        if not isinstance(it, dict):
-            continue
-        _add(
-            title=it.get("title"),
-            summary=it.get("summary") or it.get("rss_text"),
-            source=it.get("source"),
-            category=it.get("category"),
-            tag=it.get("tag"),
-            fp=it.get("fp"),
-            published_at=it.get("published_at"),
-            url=it.get("url") or it.get("link"),
-            kind="rss",
-        )
-        if len(candidates) >= max_items:
-            return candidates
-
-    for ext in external_evidence or []:
-        if not isinstance(ext, dict):
-            continue
-        kw = str(ext.get("keyword") or "").strip()
-        ext_title = str(ext.get("title") or "").strip()
-        _add(
-            title=ext_title,
-            summary=f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
-            source=ext.get("source"),
-            category="",
-            tag="",
-            fp="",
-            published_at=ext.get("published_at"),
-            url=ext.get("url"),
-            kind="external_search",
-        )
-        if len(candidates) >= max_items:
-            break
-
-    return candidates
-
-
 def _resolve_category_and_tag(
     existing_item: dict[str, Any] | None,
-    candidates: list[dict[str, str]],
+    candidates: list[dict[str, Any]],
     related_indices: list[int],
 ) -> tuple[str, str]:
-    """沿用既有議題或上游候選已確定的 category 與 tag，不在本模組重算。"""
     if existing_item is not None:
         ex_cat = str(existing_item.get("category") or "").strip()
         ex_tag = _sanitize_tag(existing_item.get("tag"))
@@ -405,7 +452,7 @@ def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]
 
 def _merge_external_links(
     existing_links: Any,
-    matched_candidates: list[dict[str, str]],
+    matched_candidates: list[dict[str, Any]],
     external_evidence: list[dict[str, str]],
 ) -> list[dict[str, str]]:
     links: list[dict[str, str]] = []
@@ -434,16 +481,15 @@ def _merge_external_links(
                 "url": u,
             })
 
-    if not matched_candidates:
-        for ext in external_evidence[:5]:
-            u = str(ext.get("url") or "").strip()
-            if u and u not in seen_urls:
-                seen_urls.add(u)
-                links.append({
-                    "title": str(ext.get("title") or "").strip(),
-                    "source": str(ext.get("source") or "").strip(),
-                    "url": u,
-                })
+    for ext in external_evidence[:5]:
+        u = str(ext.get("url") or "").strip()
+        if u and u not in seen_urls:
+            seen_urls.add(u)
+            links.append({
+                "title": str(ext.get("title") or "").strip(),
+                "source": str(ext.get("source") or "").strip(),
+                "url": u,
+            })
 
     return links[-20:]
 
@@ -451,7 +497,7 @@ def _merge_external_links(
 def _upsert_issue(
     existing_items: list[dict[str, Any]],
     parsed: dict[str, Any],
-    candidates: list[dict[str, str]],
+    candidates: list[dict[str, Any]],
     external_evidence: list[dict[str, str]],
     now_dt: datetime,
 ) -> tuple[str, dict[str, Any] | None]:
@@ -468,11 +514,16 @@ def _upsert_issue(
     matched_candidates = (
         [candidates[i] for i in parsed["related_indices"]]
         if parsed["related_indices"]
-        else candidates[:5]
+        else candidates[:3]
     )
-    new_fps = [c["fp"] for c in matched_candidates if c.get("fp")]
-    new_sources = [c["source"] for c in matched_candidates if c.get("source")]
-    new_headlines = [c["title"] for c in matched_candidates if c.get("title")]
+    new_fps = [str(c.get("fp") or "").strip() for c in matched_candidates if str(c.get("fp") or "").strip()]
+    new_sources: list[str] = []
+    for c in matched_candidates:
+        for s in (c.get("sources") or []):
+            s_clean = str(s or "").strip()
+            if s_clean and s_clean not in new_sources:
+                new_sources.append(s_clean)
+    new_headlines = [str(c.get("title") or "").strip() for c in matched_candidates if str(c.get("title") or "").strip()]
 
     category, tag = _resolve_category_and_tag(target_item, candidates, parsed["related_indices"])
     fallback_summary = "；".join(h for h in new_headlines[:3] if h)
@@ -543,34 +594,58 @@ def run_topic_tracker(
     articles: list[dict[str, Any]] | None = None,
     rss_items: list[dict[str, Any]] | None = None,
     topics_file: str = "docs/topics.json",
+    pool_file: str = "output/topic_candidate_pool.json",
     model: str = DEFAULT_PHENOMENON_MODEL,
     prompt_file: str = DEFAULT_PHENOMENON_PROMPT_FILE,
     run_dt: datetime | None = None,
-    max_candidates: int = 35,
+    max_candidates: int = 10,
     max_retries: int = 3,
+    once_per_day: bool = True,
 ) -> dict[str, Any]:
     """
-    專責議題長期追蹤與多篇報導脈絡整合：
-    - 沿用上游既有 category / tag 與指紋
-    - 展開同事件／正刊多篇報導，並由 Python 依關鍵字預查外部連結
-    - 不呼叫 Gemini 搜尋工具
+    議題追蹤邏輯：
+    1. 每輪將事件／重複報導／正刊升權累積進候選池
+    2. 每日最多執行一次（once_per_day=True 時，今天已產出或更新過議題就跳過）
+    3. 未入選的高權重候選完整保留原權重排隊到隔天（不做時間衰減）
+    4. 僅對「本次真正被納入議題的候選」降權標記，避免同一批舊聞隔日重複霸榜
     """
     base_dt = run_dt or now_taipei()
     now_iso = base_dt.isoformat(timespec="seconds")
+    today_str = base_dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d")
+
     store_path = resolve_path(topics_file)
-    existing_items = _load_topics_store(store_path)
+    pool_path = resolve_path(pool_file)
+    existing_items, store_updated_at = _load_topics_store(store_path)
+    pool = _load_pool(pool_path)
 
-    keywords = _collect_search_keywords(events=events, articles=articles, max_keywords=4)
-    external_evidence = _fetch_external_evidence_by_keywords(keywords, per_keyword_limit=3)
-
-    candidates = _collect_candidate_reports(
+    _accumulate_candidate_pool(
+        pool=pool,
         events=events,
         articles=articles,
         rss_items=rss_items,
-        external_evidence=external_evidence,
-        max_items=max_candidates,
+        now_iso=now_iso,
     )
-    if not candidates:
+
+    if once_per_day and _has_processed_today(existing_items, store_updated_at, today_str):
+        _save_pool(pool_path, pool, now_iso, base_dt)
+        return {
+            "status": "skipped",
+            "reason": "already_processed_today",
+            "recorded": False,
+            "issue_id": "",
+            "pool_size": len(pool),
+            "topics_file": store_path.as_posix(),
+            "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+        }
+
+    ranked_pool = sorted(
+        pool.values(),
+        key=lambda item: float(item.get("weight") or 0.0),
+        reverse=True,
+    )
+    top_candidates = ranked_pool[:max(1, max_candidates)]
+    if not top_candidates:
+        _save_pool(pool_path, pool, now_iso, base_dt)
         return {
             "status": "skipped",
             "reason": "no_candidate_reports",
@@ -579,6 +654,25 @@ def run_topic_tracker(
             "topics_file": store_path.as_posix(),
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
         }
+
+    keywords = _collect_search_keywords_from_top(top_candidates, max_keywords=4)
+    external_evidence = _fetch_external_evidence_by_keywords(keywords, per_keyword_limit=3)
+
+    combined_candidates: list[dict[str, Any]] = list(top_candidates)
+    for ext in external_evidence:
+        kw = str(ext.get("keyword") or "").strip()
+        ext_title = str(ext.get("title") or "").strip()
+        combined_candidates.append({
+            "kind": "external_search",
+            "title": ext_title,
+            "summary": f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
+            "sources": [str(ext.get("source") or "").strip()] if ext.get("source") else [],
+            "url": str(ext.get("url") or "").strip(),
+            "category": "",
+            "tag": "",
+            "fp": "",
+            "weight": 0.0,
+        })
 
     api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     try:
@@ -605,20 +699,20 @@ def run_topic_tracker(
     compact_candidates = [
         {
             "idx": i,
-            "kind": c["kind"],
-            "title": c["title"],
-            "summary": c["summary"],
-            "source": c["source"],
-            "url": c["url"],
-            "category": c["category"],
-            "tag": c["tag"],
+            "title": c.get("title", ""),
+            "summary": c.get("summary", ""),
+            "weight": c.get("weight", 0.0),
+            "sources": c.get("sources", []),
+            "url": c.get("url", ""),
+            "category": c.get("category", ""),
+            "tag": c.get("tag", ""),
         }
-        for i, c in enumerate(candidates)
+        for i, c in enumerate(combined_candidates)
     ]
 
     user_prompt = (
-        "請比對以下當批次候選報導／外部預查線索與既有議題，判斷是否形成或延續公共／政策／社會議題（單次最多 1 個），並整合相關報導脈絡：\n\n"
-        "候選報導與外部預查清單：\n"
+        "以下為累積權重最高的候選報導與外部預查線索（單日最多產出 1 個議題，未入選高分候選會留待隔日排隊）：\n\n"
+        "高權重候選清單：\n"
         + json.dumps(compact_candidates, ensure_ascii=False, separators=(",", ":"))
         + "\n\n既有議題清單（勿重新生成 category 或 tag）：\n"
         + json.dumps(compact_existing, ensure_ascii=False, separators=(",", ":"))
@@ -635,8 +729,9 @@ def run_topic_tracker(
         response = call_with_503_retry(client, model, user_prompt, config, max_retries)
         raw_text = (getattr(response, "text", "") or "").strip()
         usage = extract_usage(response)
-        parsed = _parse_issue_response(raw_text, len(candidates))
+        parsed = _parse_issue_response(raw_text, len(combined_candidates))
     except Exception as exc:
+        _save_pool(pool_path, pool, now_iso, base_dt)
         print(f"[警告] 議題追蹤失敗：{exc}")
         return {
             "status": "error",
@@ -648,20 +743,32 @@ def run_topic_tracker(
         }
 
     if not parsed["confirmed"] or not parsed["issue_title"]:
+        _save_pool(pool_path, pool, now_iso, base_dt)
         return {
             "status": "not_confirmed",
             "prompt_source": prompt_source,
-            "candidate_count": len(candidates),
+            "candidate_count": len(top_candidates),
+            "external_count": len(external_evidence),
             "recorded": False,
             "issue_id": "",
             "topics_file": store_path.as_posix(),
             "usage": usage,
         }
 
+    # 僅將「本次真正納入議題的候選」標記為已收錄並降權；其餘同日高分重大議題完整保留權重排隊到隔天
+    used_indices = parsed["related_indices"] or list(range(min(3, len(top_candidates))))
+    for idx in used_indices:
+        if 0 <= idx < len(top_candidates):
+            k = str(top_candidates[idx].get("key") or "")
+            if k in pool:
+                pool[k]["weight"] = 0.2
+                pool[k]["used_in_issue"] = True
+    _save_pool(pool_path, pool, now_iso, base_dt)
+
     issue_id, saved_item = _upsert_issue(
         existing_items=existing_items,
         parsed=parsed,
-        candidates=candidates,
+        candidates=combined_candidates,
         external_evidence=external_evidence,
         now_dt=base_dt,
     )
@@ -670,7 +777,7 @@ def run_topic_tracker(
     return {
         "status": "ok",
         "prompt_source": prompt_source,
-        "candidate_count": len(candidates),
+        "candidate_count": len(top_candidates),
         "external_count": len(external_evidence),
         "recorded": True,
         "issue_id": issue_id,
