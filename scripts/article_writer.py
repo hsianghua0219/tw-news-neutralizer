@@ -471,7 +471,8 @@ def persist_pipeline_outputs(
     return {
         "slot": run_label,
         "date": yymmdd,
-        "edition_file": daily_feed_rel,
+        "edition_file": f"./{docs_root.name}/editions/{yymmdd}/latest.json",
+        "site_edition_file": daily_feed_rel,
         "saved_article_files": saved_article_files,
         "saved_article_count": len(saved_article_files),
         "digest_saved_count": digest_saved,
