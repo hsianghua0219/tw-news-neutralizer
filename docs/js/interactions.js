@@ -30,6 +30,21 @@
     renderStories();
   }
 
+  async function openEditionArticleByFp(fp) {
+    state.view = "editions";
+    syncNavUI();
+    if (!fp) {
+      renderStories();
+      return;
+    }
+    if (state.expandedFp !== fp) {
+      await toggleArticleDetail(fp, renderStories);
+    } else {
+      renderStories();
+    }
+    scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
+  }
+
   function bindEvents() {
     const closeToolsBtn = document.querySelector(".reader-tools-close");
     if (closeToolsBtn) {
@@ -38,7 +53,7 @@
         if (detailsEl) detailsEl.open = false;
       });
     }
-    
+
     for (const btn of els.viewButtons) {
       btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
     }
@@ -89,21 +104,18 @@
           return;
         }
 
+        const editionJumpLink = e.target.closest("[data-open-edition-fp]");
+        if (editionJumpLink) {
+          e.preventDefault();
+          const fp = editionJumpLink.getAttribute("data-open-edition-fp") || "";
+          await openEditionArticleByFp(fp);
+          return;
+        }
+
         const timelineLink = e.target.closest("[data-open-from-timeline]");
         if (timelineLink) {
-          const fp = timelineLink.getAttribute("data-open-from-timeline");
-          state.view = "editions";
-          syncNavUI();
-          if (fp) {
-            if (state.expandedFp !== fp) {
-              await toggleArticleDetail(fp, renderStories);
-            } else {
-              renderStories();
-            }
-            scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
-          } else {
-            renderStories();
-          }
+          const fp = timelineLink.getAttribute("data-open-from-timeline") || "";
+          await openEditionArticleByFp(fp);
           return;
         }
 
