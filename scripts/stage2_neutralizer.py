@@ -11,10 +11,10 @@ from gemini_core import (
     DEFAULT_EDITION_PROMPT_FILE,
     DEFAULT_WRITER_MODEL,
     call_with_503_retry,
+    compact_text_for_ai,
     extract_usage,
     load_prompt_text,
     resolve_api_key,
-    trim_text,
 )
 
 MAX_SUPP_REFS = 5
@@ -48,12 +48,12 @@ def _build_ref_registry(ev: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], 
     ordered_supps: list[tuple[str, dict[str, Any]]] = []
 
     if primary:
-        registry["main"] = primary
+        registry["main"] = {**primary, "role": primary.get("role") or "整合採納"}
 
     for idx, ref in enumerate(supps[:MAX_SUPP_REFS], start=1):
         if isinstance(ref, dict):
             ref_id = f"supp_{idx}"
-            registry[ref_id] = ref
+            registry[ref_id] = {**ref, "role": ref.get("role") or "相關新聞"}
             ordered_supps.append((ref_id, ref))
 
     return registry, ordered_supps
@@ -63,14 +63,22 @@ def _collect_source_meta(
     primary: dict[str, Any],
     supps: list[dict[str, Any]],
     fallback_ev: dict[str, Any],
+    adopted_ids: set[str] | None = None,
 ) -> tuple[list[str], list[dict[str, str]]]:
     sources: list[str] = []
     source_links: list[dict[str, str]] = []
     seen_links: set[str] = set()
+    adopted_set = adopted_ids or set()
 
-    for ref in ([primary] if isinstance(primary, dict) and primary else []) + [
-        r for r in supps if isinstance(r, dict)
-    ]:
+    ordered_entries: list[tuple[str, dict[str, Any], bool]] = []
+    if isinstance(primary, dict) and primary:
+        ordered_entries.append(("main", primary, True))
+    for idx, ref in enumerate(supps or [], start=1):
+        if isinstance(ref, dict):
+            ref_id = str(ref.get("ref_id") or f"supp_{idx}")
+            ordered_entries.append((ref_id, ref, False))
+
+    for ref_id, ref, is_primary in ordered_entries:
         src = " ".join(str(ref.get("source") or "").split()).strip()
         title = " ".join(str(ref.get("title") or fallback_ev.get("title") or "").split()).strip()
         url = str(ref.get("url") or ref.get("link") or "").strip()
@@ -79,7 +87,13 @@ def _collect_source_meta(
         key = url or f"{src}:{title}"
         if (url or title) and key not in seen_links:
             seen_links.add(key)
-            source_links.append({"source": src, "title": title, "url": url})
+            is_adopted = is_primary or (ref_id in adopted_set) or (ref.get("role") == "整合採納")
+            source_links.append({
+                "source": src,
+                "title": title,
+                "url": url,
+                "role": "整合採納" if is_adopted else "相關新聞",
+            })
 
     return sources, source_links
 
@@ -95,24 +109,24 @@ def _format_event_for_writer(
         f"指紋：{ev.get('fp') or ''}",
         f"上游分類：{ev.get('category') or '社會'}",
         f"上游標籤：{_sanitize_tag(ev.get('tag'))}",
-        f"初擬標題：{ev.get('title') or primary.get('title') or ''}",
-        f"初擬摘要：{ev.get('digest') or ''}",
+        f"初擬標題：{compact_text_for_ai(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
+        f"初擬摘要：{compact_text_for_ai(str(ev.get('digest') or ''), max_chars=300)}",
     ]
 
     if primary:
         lines.append(
-            f"[ID: main] 主來源：{primary.get('source') or '未知'}｜{primary.get('title') or ''}｜{primary.get('url') or ''}"
+            f"[ID: main] 來源：{primary.get('source') or '未知'}｜{compact_text_for_ai(str(primary.get('title') or ''), max_chars=90)}｜{primary.get('url') or ''}"
         )
-        p_sum = trim_text(str(primary.get("summary") or ""), summary_max_chars)
+        p_sum = compact_text_for_ai(str(primary.get("summary") or ""), max_chars=summary_max_chars)
         if p_sum:
-            lines.append(f"[ID: main] 主來源摘要：{p_sum}")
+            lines.append(f"[ID: main] 來源摘要：{p_sum}")
     else:
         lines.append("主來源：無")
 
     for ref_id, ref in ordered_supps:
-        r_sum = trim_text(str(ref.get("summary") or ""), 140)
+        r_sum = compact_text_for_ai(str(ref.get("summary") or ""), max_chars=160)
         lines.append(
-            f"[ID: {ref_id}] 補充來源：{ref.get('source') or '未知'}｜{ref.get('title') or ''}｜{ref.get('url') or ''}"
+            f"[ID: {ref_id}] 來源：{ref.get('source') or '未知'}｜{compact_text_for_ai(str(ref.get('title') or ''), max_chars=90)}｜{ref.get('url') or ''}"
             + (f"｜{r_sum}" if r_sum else "")
         )
 
@@ -132,7 +146,7 @@ def _normalize_perspectives(raw_persp: Any) -> dict[str, Any]:
             return {"label": "" if allow_empty else default_label, "points": []}
         label = str(side_obj.get("label") or "").strip()
         raw_pts = side_obj.get("points") if isinstance(side_obj.get("points"), list) else []
-        points = [str(p).strip() for p in raw_pts if str(p).strip()]
+        points = [compact_text_for_ai(str(p), max_chars=220) for p in raw_pts if str(p).strip()]
         if allow_empty and not points and not label:
             return {"label": "", "points": []}
         return {"label": label or default_label, "points": points}
@@ -188,12 +202,15 @@ def _parse_writer_article(
         or ""
     ).strip()
 
-    background = str(
-        parsed.get("background")
-        or parsed.get("summary")
-        or fallback_ev.get("digest")
-        or ""
-    ).strip()
+    background = compact_text_for_ai(
+        str(
+            parsed.get("background")
+            or parsed.get("summary")
+            or fallback_ev.get("digest")
+            or ""
+        ),
+        max_chars=500,
+    )
 
     # 嚴格沿用上游第一階段確定的 category 與 tag，不採用模型另行產出的分類或標籤
     inherited_category = str(fallback_ev.get("category") or "社會").strip() or "社會"
@@ -208,7 +225,7 @@ def _parse_writer_article(
         "published_at": published_at,
         "background": background,
         "perspectives": _normalize_perspectives(parsed.get("perspectives")),
-        "notice": str(parsed.get("notice") or "").strip(),
+        "notice": compact_text_for_ai(str(parsed.get("notice") or ""), max_chars=240),
         "needs_followup": bool(parsed.get("needs_followup", False)),
     }
     return article_obj, raw_used_ids
@@ -286,7 +303,12 @@ def run_stage2_pipeline(
                 fallback_primary=fallback_primary,
                 fallback_supps=fallback_supps,
             )
-            sources, source_links = _collect_source_meta(out_primary, out_supps, ev)
+            sources, source_links = _collect_source_meta(
+                out_primary,
+                out_supps,
+                ev,
+                adopted_ids=set(used_ids),
+            )
 
             articles_out.append({
                 "fp": fp,
