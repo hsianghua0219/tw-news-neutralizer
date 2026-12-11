@@ -191,12 +191,37 @@
     }
   }
 
+  function inferPublisherFromTitleOrUrl(title = "", url = "") {
+    const t = String(title || "").trim();
+    const dashMatch = t.match(/\s[-–—|]\s*([^–—|-]{2,24})$/);
+    if (dashMatch && dashMatch[1]) {
+      return dashMatch[1].trim();
+    }
+    try {
+      const host = new URL(url).hostname.replace(/^www\./i, "");
+      if (host.includes("cna.com.tw")) return "中央通訊社";
+      if (host.includes("rti.org.tw")) return "Rti 中央廣播電臺";
+      if (host.includes("newsmarket.com.tw")) return "上下游";
+      if (host.includes("pts.org.tw")) return "公視新聞網";
+      if (host.includes("e-info.org.tw")) return "環境資訊中心";
+      if (host.includes("udn.com")) return "UDN";
+      if (host.includes("tvbs.com.tw")) return "TVBS新聞";
+      if (host.includes("ltn.com.tw")) return "自由時報";
+      if (host.includes("newtalk.tw")) return "Newtalk新聞";
+      if (host.includes("yahoo.com")) return "Yahoo新聞";
+      if (host.includes("pchome.com.tw")) return "PChome新聞";
+      return host;
+    } catch {
+      return "新聞來源";
+    }
+  }
+
   function normalizeSources(detail) {
-    const rawList = Array.isArray(detail?.sources)
-      ? detail.sources
-      : Array.isArray(detail?.recent_links)
-        ? detail.recent_links
-        : [];
+    const rawList = [];
+    if (Array.isArray(detail?.external_links)) rawList.push(...detail.external_links);
+    if (Array.isArray(detail?.sources)) rawList.push(...detail.sources);
+    if (Array.isArray(detail?.recent_links)) rawList.push(...detail.recent_links);
+
     const seen = new Set();
     const out = [];
     for (const s of rawList) {
@@ -206,14 +231,72 @@
       const key = url.replace(/\/+$/, "").toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
+
+      const title = String(s.title || s.headline || url).trim();
+      const source =
+        String(s.source || s.publisher || s.name || "").trim() ||
+        inferPublisherFromTitleOrUrl(title, url);
+
       out.push({
-        source: String(s.source || s.publisher || s.name || "新聞來源").trim(),
-        title: String(s.title || s.headline || url).trim(),
+        source,
+        title,
         url,
         publishedAt: String(s.published_at || "").trim(),
       });
     }
     return out;
+  }
+
+  function parseTopicPerspectives(rawPersp) {
+    if (!rawPersp) return [];
+
+    if (Array.isArray(rawPersp)) {
+      const items = [];
+      for (const entry of rawPersp) {
+        if (entry && typeof entry === "object") {
+          const actor = String(entry.actor || entry.label || entry.side || "相關立場").trim();
+          const content = String(
+            entry.content ||
+              entry.text ||
+              entry.summary ||
+              (Array.isArray(entry.points) ? entry.points.join("；") : "")
+          ).trim();
+          if (actor || content) items.push({ actor: actor || "相關立場", content });
+          continue;
+        }
+
+        if (typeof entry === "string") {
+          const s = entry.trim();
+          if (!s) continue;
+
+          // 容錯解析類 Python 字典字串，例如 "{'actor': '...', 'content': '...'}"（含缺尾引號或缺大括號）
+          const actorMatch = s.match(/['"]actor['"]\s*:\s*['"]([^'"]*)['"]/);
+          const contentMatch = s.match(/['"]content['"]\s*:\s*['"]([\s\S]*?)(?:['"]\s*(?:,|\})|$)/);
+
+          if (actorMatch || contentMatch) {
+            const actor = String(actorMatch?.[1] || "相關立場").trim();
+            let content = String(contentMatch?.[1] || "").trim();
+            content = content.replace(/['"]?\s*\}?\s*$/, "").trim();
+            if (actor || content) {
+              items.push({ actor: actor || "相關立場", content });
+              continue;
+            }
+          }
+
+          items.push({ actor: "相關立場", content: s });
+        }
+      }
+      return items;
+    }
+
+    if (typeof rawPersp === "object") {
+      return Object.entries(rawPersp).map(([k, v]) => ({
+        actor: String(k || "相關立場").trim(),
+        content: typeof v === "string" ? v.trim() : String(v?.content || v?.text || "").trim(),
+      }));
+    }
+
+    return [];
   }
 
   function getDigestLink(item) {
@@ -263,9 +346,11 @@
     ).trim();
     const explicitTitle = String(topic?.edition_title || topic?.linked_edition_title || "").trim();
     const explicitFp = String(topic?.edition_fp || topic?.article_fp || "").trim();
+    const sourceFps = Array.isArray(topic?.source_fps) ? topic.source_fps.map((x) => String(x || "").trim()) : [];
 
-    if (explicitFp) {
-      const hit = editions.find((e) => String(e.fp || "").trim() === explicitFp);
+    const fpCandidates = [explicitFp, ...sourceFps].filter(Boolean);
+    for (const fp of fpCandidates) {
+      const hit = editions.find((e) => String(e.fp || "").trim() === fp);
       if (hit) {
         const hitSrc = normalizeSources(hit)[0];
         return {
@@ -435,6 +520,7 @@
     getResetAnchorInfo,
     fetchJsonOrNull,
     normalizeSources,
+    parseTopicPerspectives,
     getDigestLink,
     getRelatedNewsLinks,
     findMatchingEdition,
