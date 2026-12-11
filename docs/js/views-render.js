@@ -132,10 +132,7 @@
     }
 
     if (els.categoryBar) els.categoryBar.hidden = isAbout;
-    if (els.controlsWrap) {
-      els.controlsWrap.hidden = isAbout;
-      if (isAbout) els.controlsWrap.classList.remove("is-scrolled-floating");
-    }
+    if (els.controlsWrap) els.controlsWrap.hidden = isAbout;
     if (els.zoomBar) els.zoomBar.hidden = state.view !== "timeline";
 
     for (const btn of els.zoomButtons) {
