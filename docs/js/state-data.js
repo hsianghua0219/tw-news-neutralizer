@@ -75,6 +75,17 @@
       .replace(/'/g, "&#39;");
   }
 
+  function isSafeHttpUrl(rawUrl) {
+    const u = String(rawUrl || "").trim();
+    if (!u) return false;
+    try {
+      const parsed = new URL(u, window.location.origin);
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }
+
   function normalizeRelPath(relOrUrl) {
     const raw = String(relOrUrl || "").trim();
     if (!raw) return "";
@@ -191,12 +202,12 @@
     for (const s of rawList) {
       if (!s || typeof s !== "object") continue;
       const url = String(s.url || s.link || s.href || "").trim();
-      if (!/^https?:\/\//i.test(url)) continue;
+      if (!isSafeHttpUrl(url)) continue;
       const key = url.replace(/\/+$/, "").toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
       out.push({
-        source: String(s.source || s.publisher || "新聞來源").trim(),
+        source: String(s.source || s.publisher || s.name || "新聞來源").trim(),
         title: String(s.title || s.headline || url).trim(),
         url,
         publishedAt: String(s.published_at || "").trim(),
@@ -209,9 +220,100 @@
     const primary = item?.primary || null;
     const firstSrc = normalizeSources(item)[0] || null;
     const url = String(primary?.url || primary?.link || firstSrc?.url || item?.url || "").trim();
-    if (!/^https?:\/\//i.test(url)) return null;
+    if (!isSafeHttpUrl(url)) return null;
     const publisher = String(primary?.source || firstSrc?.source || item?.source || "原站").trim();
     return { url, publisher };
+  }
+
+  function getRelatedNewsLinks(item) {
+    const mainUrl = getDigestLink(item)?.url || "";
+    const mainKey = mainUrl.replace(/\/+$/, "").toLowerCase();
+    const rawList = Array.isArray(item?.related_links)
+      ? item.related_links
+      : Array.isArray(item?.related_news)
+        ? item.related_news
+        : Array.isArray(item?.related_articles)
+          ? item.related_articles
+          : [];
+
+    const seen = new Set(mainKey ? [mainKey] : []);
+    const out = [];
+    for (const r of rawList) {
+      if (!r || typeof r !== "object") continue;
+      const url = String(r.url || r.link || r.href || "").trim();
+      if (!isSafeHttpUrl(url)) continue;
+      const key = url.replace(/\/+$/, "").toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const title = String(r.title || r.headline || r.name || r.source || url).trim();
+      if (!title) continue;
+      out.push({
+        title,
+        source: String(r.source || r.publisher || "").trim(),
+        url,
+      });
+    }
+    return out;
+  }
+
+  function findMatchingEdition(topic) {
+    const editions = (state.articles || []).filter((a) => a && getContentType(a) === "edition");
+    const explicitUrl = String(
+      topic?.edition_url || topic?.article_url || topic?.related_edition_url || topic?.linked_edition_url || ""
+    ).trim();
+    const explicitTitle = String(topic?.edition_title || topic?.linked_edition_title || "").trim();
+    const explicitFp = String(topic?.edition_fp || topic?.article_fp || "").trim();
+
+    if (explicitFp) {
+      const hit = editions.find((e) => String(e.fp || "").trim() === explicitFp);
+      if (hit) {
+        const hitSrc = normalizeSources(hit)[0];
+        return {
+          fp: String(hit.fp || ""),
+          title: explicitTitle || hit.title || "對應正刊報導",
+          source: hitSrc?.source || "多源彙整正刊",
+          url: isSafeHttpUrl(explicitUrl) ? explicitUrl : hitSrc?.url || "",
+          publishedAt: hit.published_at || "",
+        };
+      }
+    }
+
+    if (isSafeHttpUrl(explicitUrl)) {
+      const matchedArt = editions.find((e) =>
+        normalizeSources(e).some((s) => s.url.replace(/\/+$/, "").toLowerCase() === explicitUrl.replace(/\/+$/, "").toLowerCase())
+      );
+      return {
+        fp: String(matchedArt?.fp || ""),
+        title: explicitTitle || matchedArt?.title || "對應正刊報導",
+        source: "正刊報導",
+        url: explicitUrl,
+        publishedAt: matchedArt?.published_at || "",
+      };
+    }
+
+    const topicTitle = String(topic?.issue_title || topic?.title || "").trim();
+    const topicUrls = new Set(normalizeSources(topic).map((s) => s.url.replace(/\/+$/, "").toLowerCase()));
+
+    for (const ed of editions) {
+      const edSources = normalizeSources(ed);
+      const sharedUrl = edSources.find((s) => topicUrls.has(s.url.replace(/\/+$/, "").toLowerCase()));
+      const titleOverlap =
+        topicTitle &&
+        ed.title &&
+        (String(ed.title).includes(topicTitle) || topicTitle.includes(String(ed.title)));
+
+      if (sharedUrl || titleOverlap) {
+        return {
+          fp: String(ed.fp || ""),
+          title: ed.title || topicTitle || "對應正刊報導",
+          source: sharedUrl?.source || edSources[0]?.source || "正刊報導",
+          url: sharedUrl?.url || edSources[0]?.url || "",
+          publishedAt: ed.published_at || "",
+        };
+      }
+    }
+
+    return null;
   }
 
   function getFilteredArticles() {
@@ -322,6 +424,7 @@
     els,
     saveStoredPrefs,
     escapeHtml,
+    isSafeHttpUrl,
     getCategory,
     getTags,
     getContentType,
@@ -333,6 +436,8 @@
     fetchJsonOrNull,
     normalizeSources,
     getDigestLink,
+    getRelatedNewsLinks,
+    findMatchingEdition,
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
