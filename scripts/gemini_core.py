@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from google import genai
 from google.genai import errors, types
 
+from dedup import is_lottery_or_promo_noise
 from fetch_rss import fetch_recent_rss, print_run_report
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
@@ -101,6 +102,31 @@ def trim_text(text: str, max_chars: int) -> str:
     return cleaned
 
 
+def compact_text_for_ai(text: str, max_chars: int = 600) -> str:
+    """所有送進 AI 的文字共用精簡壓縮：清空白/連續換行、去重覆句段並控字數上限。"""
+    if not text:
+        return ""
+    cleaned = re.sub(r"\r\n?", "\n", str(text))
+    cleaned = re.sub(r"[ \t]+", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+    parts = [p.strip() for p in re.split(r"(?<=[。！？；\n])", cleaned) if p.strip()]
+    seen_parts: set[str] = set()
+    deduped_parts: list[str] = []
+    for part in parts:
+        key = re.sub(r"[\s\W_]+", "", part)
+        if not key or key in seen_parts:
+            continue
+        seen_parts.add(key)
+        deduped_parts.append(part)
+
+    merged = "".join(deduped_parts) if deduped_parts else cleaned
+    merged = re.sub(r"\n{3,}", "\n\n", merged).strip()
+    if max_chars > 0 and len(merged) > max_chars:
+        return merged[: max_chars - 1].rstrip() + "…"
+    return merged
+
+
 def parse_json_object(raw_text: str) -> dict[str, Any]:
     text = (raw_text or "").strip()
     text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
@@ -135,9 +161,13 @@ def normalize_url(raw_url: str) -> str:
 
 
 def _is_junk_item(item: dict[str, Any]) -> bool:
+    if not isinstance(item, dict):
+        return True
     title = " ".join(str(item.get("title") or "").split()).strip()
     summary = " ".join(str(item.get("summary") or item.get("rss_text") or "").split()).strip()
     if len(title) < 4 and len(summary) < 8:
+        return True
+    if is_lottery_or_promo_noise(title, summary):
         return True
     if title and any(p.search(title) for p in _JUNK_TITLE_PATTERNS):
         return True
