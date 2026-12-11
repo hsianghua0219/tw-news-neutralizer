@@ -45,16 +45,6 @@
     scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
   }
 
-  function syncReaderToolsScrollPosition() {
-    if (!els.controlsWrap) return;
-    if (state.view === "about" || els.controlsWrap.hidden) {
-      els.controlsWrap.classList.remove("is-scrolled-floating");
-      return;
-    }
-    const shouldFloat = window.scrollY > 180;
-    els.controlsWrap.classList.toggle("is-scrolled-floating", shouldFloat);
-  }
-
   function bindEvents() {
     const closeToolsBtn = document.querySelector(".reader-tools-close");
     if (closeToolsBtn) {
@@ -177,11 +167,7 @@
       else if (dx > 0 && idx > 0) switchView(VIEW_ORDER[idx - 1]);
     }, { passive: true });
 
-    window.addEventListener("scroll", syncReaderToolsScrollPosition, { passive: true });
-    window.addEventListener("resize", () => {
-      requestAnimationFrame(updateTabIndicator);
-      syncReaderToolsScrollPosition();
-    });
+    window.addEventListener("resize", () => requestAnimationFrame(updateTabIndicator));
   }
 
   async function init() {
@@ -191,7 +177,6 @@
     applyPreferences();
     bindEvents();
     syncNavUI();
-    syncReaderToolsScrollPosition();
 
     state.systemStatus = await fetchJsonOrNull("./system_status.json");
     renderDashboard();
