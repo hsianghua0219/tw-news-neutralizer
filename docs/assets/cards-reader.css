@@ -2,7 +2,7 @@
 .about-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
 }
 
 .story-card,
@@ -20,9 +20,31 @@
   box-shadow: var(--shadow-md);
 }
 
-/* 獨立開關分類按鈕：預設高亮（.is-active / [aria-pressed="true"]），取消則降為未啟用態 */
+/* 六類均衡排列：不換行、改字體大小不折行，超出視窗寬度則左右滑動 */
+.category-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.category-bar::-webkit-scrollbar {
+  display: none;
+}
+
 .category-bar .cat-chip {
-  opacity: 0.48;
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 6px 12px;
+  opacity: 0.45;
   transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -35,8 +57,8 @@
   font-weight: 700;
 }
 
-/* 字體與字級設定：隨捲動切換到右下角精簡懸浮，不擋上方標題與導覽 */
-.news-controls-wrap.is-scrolled-floating {
+/* 字體與字級設定：預設即在右下角合適位置，不佔主文上方空間 */
+.news-controls-wrap {
   position: fixed;
   right: 16px;
   bottom: 16px;
@@ -44,7 +66,7 @@
   margin: 0;
 }
 
-.news-controls-wrap.is-scrolled-floating .reader-tools-trigger {
+.news-controls-wrap .reader-tools-trigger {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-md);
@@ -52,7 +74,7 @@
   padding: 7px 12px;
 }
 
-.news-controls-wrap.is-scrolled-floating[open] .reader-tool-controls {
+.news-controls-wrap[open] .reader-tool-controls {
   position: fixed;
   right: 16px;
   bottom: 58px;
