@@ -29,7 +29,11 @@ def _select_edition_candidates(
     events: list[dict[str, Any]],
     max_editions: int,
 ) -> list[dict[str, Any]]:
-    promoted = [ev for ev in events if isinstance(ev, dict) and bool(ev.get("promote_to_edition"))]
+    promoted = [
+        ev
+        for ev in events
+        if isinstance(ev, dict) and bool(ev.get("to_edition", ev.get("promote_to_edition")))
+    ]
     if max_editions > 0:
         return promoted[:max_editions]
     return promoted
@@ -53,6 +57,31 @@ def _build_ref_registry(ev: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], 
             ordered_supps.append((ref_id, ref))
 
     return registry, ordered_supps
+
+
+def _collect_source_meta(
+    primary: dict[str, Any],
+    supps: list[dict[str, Any]],
+    fallback_ev: dict[str, Any],
+) -> tuple[list[str], list[dict[str, str]]]:
+    sources: list[str] = []
+    source_links: list[dict[str, str]] = []
+    seen_links: set[str] = set()
+
+    for ref in ([primary] if isinstance(primary, dict) and primary else []) + [
+        r for r in supps if isinstance(r, dict)
+    ]:
+        src = " ".join(str(ref.get("source") or "").split()).strip()
+        title = " ".join(str(ref.get("title") or fallback_ev.get("title") or "").split()).strip()
+        url = str(ref.get("url") or ref.get("link") or "").strip()
+        if src and src not in sources:
+            sources.append(src)
+        key = url or f"{src}:{title}"
+        if (url or title) and key not in seen_links:
+            seen_links.add(key)
+            source_links.append({"source": src, "title": title, "url": url})
+
+    return sources, source_links
 
 
 def _format_event_for_writer(
@@ -257,6 +286,7 @@ def run_stage2_pipeline(
                 fallback_primary=fallback_primary,
                 fallback_supps=fallback_supps,
             )
+            sources, source_links = _collect_source_meta(out_primary, out_supps, ev)
 
             articles_out.append({
                 "fp": fp,
@@ -268,6 +298,8 @@ def run_stage2_pipeline(
                 "published_at": article_obj["published_at"],
                 "primary": out_primary,
                 "supplemental_refs": out_supps,
+                "sources": sources,
+                "source_links": source_links,
                 "used_ref_ids": used_ids,
                 "article": article_obj,
                 "usage": usage,
@@ -276,6 +308,7 @@ def run_stage2_pipeline(
         except Exception as exc:
             failed_count += 1
             print(f"[警告] 正刊產出失敗（fp={fp}）：{exc}")
+            sources, source_links = _collect_source_meta(fallback_primary, fallback_supps, ev)
             articles_out.append({
                 "fp": fp,
                 "status": "error",
@@ -286,6 +319,8 @@ def run_stage2_pipeline(
                 "published_at": "",
                 "primary": fallback_primary,
                 "supplemental_refs": fallback_supps,
+                "sources": sources,
+                "source_links": source_links,
                 "used_ref_ids": [],
                 "article": None,
                 "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
