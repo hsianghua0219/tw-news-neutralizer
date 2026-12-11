@@ -4,6 +4,7 @@
     WEEKDAY_LABELS,
     state,
     els,
+    isCategoryEnabled,
     saveStoredPrefs,
     escapeHtml,
     isSafeHttpUrl,
@@ -124,11 +125,17 @@
       btn.setAttribute("aria-current", btn.getAttribute("data-view") === state.view ? "true" : "false");
     }
     for (const btn of els.catButtons) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-cat") === state.category ? "true" : "false");
+      const cat = String(btn.getAttribute("data-cat") || "").trim();
+      const enabled = isCategoryEnabled(cat);
+      btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+      btn.classList.toggle("is-active", enabled);
     }
 
     if (els.categoryBar) els.categoryBar.hidden = isAbout;
-    if (els.controlsWrap) els.controlsWrap.hidden = isAbout;
+    if (els.controlsWrap) {
+      els.controlsWrap.hidden = isAbout;
+      if (isAbout) els.controlsWrap.classList.remove("is-scrolled-floating");
+    }
     if (els.zoomBar) els.zoomBar.hidden = state.view !== "timeline";
 
     for (const btn of els.zoomButtons) {
@@ -144,9 +151,6 @@
     return `<a class="visit-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
   }
 
-  /**
-   * 單行不換行來源列：標籤 + 標題（超出自動變 … 不換行）
-   */
   function renderDirectSourceDivLink(entry) {
     const href = isSafeHttpUrl(entry.url) ? entry.url : "";
     const publisher = String(entry.source || "新聞來源").trim();
@@ -172,15 +176,12 @@
     `;
   }
 
-  /**
-   * 議題額外導向「站內已生成正刊」的單行連結
-   */
   function renderTopicGeneratedEditionLink(edition) {
     if (!edition || !edition.fp) return "";
     return `
       <div class="topic-edition-jump-wrap">
         <a class="topic-edition-jump-link" href="#edition-${escapeHtml(edition.fp)}" data-open-edition-fp="${escapeHtml(edition.fp)}" title="${escapeHtml(edition.title)}">
-          <span class="topic-edition-badge">已生成正刊</span>
+          <span class="topic-edition-badge">原始報導</span>
           <span class="topic-edition-title">${escapeHtml(edition.title)}</span>
           <span class="topic-edition-arrow" aria-hidden="true">→</span>
         </a>
