@@ -21,6 +21,7 @@ from gemini_core import (
 )
 
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
+_MAX_FP_LEN = 24
 
 
 def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integrate: int) -> list[list[dict[str, Any]]]:
@@ -53,47 +54,90 @@ def _resolve_batch_mmdd(batch_items: list[dict[str, Any]]) -> str:
 
 
 def _sanitize_fp(raw_fp: str) -> str:
-    fp = re.sub(r"[^\w\u4e00-\u9fff]", "", str(raw_fp or "").strip())
-    return fp[:30] if len(fp) > 30 else fp
+    cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", "_", str(raw_fp or "").strip())
+    cleaned = re.sub(r"_+", "_", cleaned).strip("_")
+    return cleaned[:_MAX_FP_LEN].rstrip("_") if len(cleaned) > _MAX_FP_LEN else cleaned
 
 
-def _extract_mmdd_prefix(fp: str) -> str:
-    m = re.match(r"^(\d{4})_", (fp or "").strip())
-    return m.group(1) if m else ""
+def _split_fp_slots(fp: str) -> tuple[str, str, str]:
+    """拆解 MMDD_核心標的_錨點 為 (mmdd, target, anchor)。"""
+    s = (fp or "").strip()
+    m = re.match(r"^(\d{4})_(.*)$", s)
+    if m:
+        mmdd = m.group(1)
+        rest = m.group(2)
+    else:
+        mmdd = ""
+        rest = s
+
+    parts = [p for p in rest.split("_") if p]
+    target = parts[0] if len(parts) >= 1 else ""
+    anchor = "_".join(parts[1:]) if len(parts) >= 2 else ""
+    return mmdd, target, anchor
 
 
-def _fp_core_tokens(fp: str) -> set[str]:
-    body = re.sub(r"^\d{4}_", "", (fp or "").strip()).lower()
-    parts = [p for p in re.split(r"[_\W]+", body) if p]
-    tokens: set[str] = set()
-    for part in parts:
-        if len(part) >= 2:
-            tokens.add(part)
-        for i in range(len(part) - 1):
-            tokens.add(part[i : i + 2])
+def _text_tokens(text: str) -> set[str]:
+    norm = re.sub(r"[^\w\u4e00-\u9fff]+", "", (text or "").lower())
+    if not norm:
+        return set()
+    if len(norm) == 1:
+        return {norm}
+    tokens = {norm[i : i + 2] for i in range(len(norm) - 1)}
+    if len(norm) >= 2:
+        tokens.add(norm)
     return tokens
+
+
+def _slot_similarity(a: str, b: str) -> float:
+    sa = re.sub(r"[^\w\u4e00-\u9fff]+", "", (a or "").lower())
+    sb = re.sub(r"[^\w\u4e00-\u9fff]+", "", (b or "").lower())
+    if not sa or not sb:
+        return 0.0
+    if sa == sb:
+        return 1.0
+    if sa in sb or sb in sa:
+        return min(len(sa), len(sb)) / max(len(sa), len(sb))
+    ta = _text_tokens(sa)
+    tb = _text_tokens(sb)
+    if not ta or not tb:
+        return 0.0
+    return len(ta & tb) / min(len(ta), len(tb))
 
 
 def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> str | None:
     if candidate_fp in existing_fps:
         return candidate_fp
-    cand_mmdd = _extract_mmdd_prefix(candidate_fp)
-    cand_tokens = _fp_core_tokens(candidate_fp)
-    if not cand_tokens:
+
+    cand_mmdd, cand_target, cand_anchor = _split_fp_slots(candidate_fp)
+    if not cand_target and not cand_anchor:
         return None
+
     best_fp: str | None = None
     best_score = 0.0
+
     for prev_fp in existing_fps:
-        prev_mmdd = _extract_mmdd_prefix(prev_fp)
+        prev_mmdd, prev_target, prev_anchor = _split_fp_slots(prev_fp)
         if cand_mmdd and prev_mmdd and cand_mmdd != prev_mmdd:
             continue
-        prev_tokens = _fp_core_tokens(prev_fp)
-        if not prev_tokens:
+
+        target_sim = _slot_similarity(cand_target, prev_target)
+        anchor_sim = _slot_similarity(cand_anchor, prev_anchor)
+
+        # 核心標的高度吻合時，即使錨點不同也可視為同一事件
+        if target_sim >= 0.65:
+            score = 0.75 * target_sim + 0.25 * anchor_sim
+            if score > best_score:
+                best_score = score
+                best_fp = prev_fp
             continue
-        overlap = len(cand_tokens & prev_tokens) / min(len(cand_tokens), len(prev_tokens))
-        if overlap >= 0.85 and overlap > best_score:
-            best_score = overlap
-            best_fp = prev_fp
+
+        # 核心標的略有出入但錨點高度吻合，且整體語意重疊足夠時合併
+        if cand_anchor and prev_anchor and anchor_sim >= 0.75 and target_sim >= 0.45:
+            score = 0.5 * target_sim + 0.5 * anchor_sim
+            if score > best_score:
+                best_score = score
+                best_fp = prev_fp
+
     return best_fp
 
 
@@ -231,7 +275,7 @@ def run_offline_fp_batch(
     batch_mmdd = _resolve_batch_mmdd(batch_items)
     prompt = (
         f"日期提示: {batch_mmdd}\n"
-        f"既有已發布或已收錄關鍵字指紋(勿重複開新事件，若重複請回傳該fp並將編號填入duplicate_ids): "
+        f"既有已發布或已收錄指紋(同一事件請沿用相同fp並將編號填入duplicate_ids，勿為同一事件拆出多個fp): "
         f"{json.dumps(existing_fps, ensure_ascii=False, separators=(',', ':'))}\n"
         "候選清單:\n"
         + "\n".join(lines)
