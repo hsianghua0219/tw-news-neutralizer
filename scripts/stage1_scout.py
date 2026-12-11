@@ -62,7 +62,7 @@ def _sanitize_fp(raw_fp: str) -> str:
 def _split_fp_slots(fp: str) -> tuple[str, str, str]:
     """拆解 MMDD_核心標的_錨點 為 (mmdd, target, anchor)。"""
     s = (fp or "").strip()
-    m = re.match(r"^(\d{4})_(.*)$", s)
+    m = re.match(r"^(\d{4})_?(.+)$", s)
     if m:
         mmdd = m.group(1)
         rest = m.group(2)
@@ -384,6 +384,8 @@ def run_stage1_scout(
                         record = event_records[matched_fp]
                         if not record.get("tag") and entry.get("tag"):
                             record["tag"] = entry["tag"]
+                        if len(entry.get("digest") or "") > len(record.get("digest") or ""):
+                            record["digest"] = entry["digest"]
                         if promote:
                             record["promote_to_edition"] = True
                             for kw in keywords:
@@ -413,7 +415,7 @@ def run_stage1_scout(
                     title = entry.get("title") or primary_ref["title"]
                     digest_text = entry.get("digest") or primary_ref["summary"] or title
                     if promote and not keywords:
-                        keywords = [re.sub(r"^\d{4}_", "", raw_fp).replace("_", " ").strip()]
+                        keywords = [re.sub(r"^\d{4}_?", "", raw_fp).replace("_", " ").strip()]
 
                     event_records[raw_fp] = {
                         "fp": raw_fp,
