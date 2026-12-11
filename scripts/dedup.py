@@ -21,16 +21,16 @@ _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+�
 
 # 純結構特徵：過度符號與明顯非新聞模板（不在此做業配詞彙窮舉，交由 AI 依整篇摘要語意判斷）
 _EXCESS_PUNCT_PATTERN = re.compile(r"[!！?？]{2,}|[★☆♥♡◆◇►▶]{2,}")
-_LOTTERY_DIRECT_PATTERN = re.compile(r"(第\d+期|彩券)")
-_LOTTERY_TRIGGER_PATTERN = re.compile(r"(開獎|大獎|中獎)")
-_LOTTERY_CONTEXT_PATTERN = re.compile(
+_LOTTERY_DIRECT_RE = re.compile(r"(第\d+期|彩券)")
+_LOTTERY_TRIGGER_RE = re.compile(r"(開獎|大獎|中獎)")
+_LOTTERY_CONTEXT_RE = re.compile(
     r"(派彩|頭獎|貳獎|參獎|槓龜|獎號|開出|抽獎|刮刮樂|樂透|威力彩|今彩539|雙贏彩|賓果|登錄發票|加碼送)"
 )
-_LOTTERY_SAFE_PATTERN = re.compile(
+_LOTTERY_SAFE_RE = re.compile(
     r"(內定|黑箱|造假|弊端|爭議|疑雲|調查|檢調|起訴|修法|制度|漏洞|查獲|詐騙)"
 )
 _LOTTERY_TICKER_PATTERN = re.compile(
-    r"第?\d+期.{0,12}(?:頭獎|中獎|開出|派彩)|(?:加權|台股|指數).{0,10}(?:漲|跌)\d+[\d,.]*點"
+    r"第?\d{2,4}期.{0,12}(?:頭獎|中獎|開出|派彩)|(?:加權|台股|指數).{0,10}(?:漲|跌)\d+[\d,.]*點"
 )
 _HOROSCOPE_PATTERN = re.compile(
     r"(?:白羊|金牛|雙子|巨蟹|獅子|處女|天秤|天蠍|射手|摩羯|水瓶|雙魚|牡羊|魔羯)座?.{0,6}(?:運勢|貴人|財運|桃花|注意)"
@@ -83,13 +83,14 @@ def strip_media_and_noise(title: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _is_lottery_noise(blob: str) -> bool:
+def is_lottery_or_promo_noise(title: str = "", summary: str = "", text: str = "") -> bool:
+    blob = f"{title or ''} {summary or ''} {text or ''}".strip()
     if not blob:
         return False
-    if _LOTTERY_DIRECT_PATTERN.search(blob):
+    if _LOTTERY_DIRECT_RE.search(blob):
         return True
-    if _LOTTERY_TRIGGER_PATTERN.search(blob) and _LOTTERY_CONTEXT_PATTERN.search(blob):
-        if _LOTTERY_SAFE_PATTERN.search(blob):
+    if _LOTTERY_TRIGGER_RE.search(blob) and _LOTTERY_CONTEXT_RE.search(blob):
+        if _LOTTERY_SAFE_RE.search(blob):
             return False
         return True
     return False
@@ -102,7 +103,7 @@ def _is_structural_spam(title: str, summary: str = "") -> bool:
     combined = f"{t} {s}".strip()
     if not combined:
         return True
-    if _is_lottery_noise(combined):
+    if is_lottery_or_promo_noise(t, s):
         return True
     if _EXCESS_PUNCT_PATTERN.search(combined):
         return True
