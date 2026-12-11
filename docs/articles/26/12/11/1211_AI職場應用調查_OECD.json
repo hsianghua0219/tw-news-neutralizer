@@ -1,0 +1,48 @@
+{
+  "fp": "1211_AI職場應用調查_OECD",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+  "category": "科技",
+  "tag": "AI應用",
+  "published_at": "2026-12-11T21:16:56+08:00",
+  "background": "OECD發布報告指出AI已開始提升職場生產力，但低收入及新興國家的AI採用率偏低，恐面臨落後風險。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+      "url": "https://www.cna.com.tw/news/aopl/202612110276.aspx",
+      "published_at": "2026-12-11T21:16:56+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_AI職場應用調查_OECD.json",
+  "primary_source": {
+    "batch_code": "N9",
+    "id": "https://www.cna.com.tw/news/aopl/202612110276.aspx",
+    "source": "中央通訊社",
+    "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+    "url": "https://www.cna.com.tw/news/aopl/202612110276.aspx",
+    "published_at": "2026-12-11T21:16:56+08:00",
+    "summary": "（中央社倫敦11日綜合外電報導）OECD今天發布調查報告指出，人工智慧（AI）目前在職場的採用程度雖然不高，但已開始提升生產力。低收入開發中國家及新興國家的AI採用率明顯偏低，恐有落後之虞。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

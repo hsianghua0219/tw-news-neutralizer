@@ -1,0 +1,194 @@
+{
+  "date": "26/12/12",
+  "slot": "run_0458",
+  "mode": "full",
+  "recorded_at": "2026-12-12T04:58:36+08:00",
+  "collection_log": {
+    "raw_count": 172,
+    "already_published_skipped": 0,
+    "deduped_skipped": 8,
+    "filtered_out_skipped": 4,
+    "candidate_count": 160,
+    "source_stats": [
+      {
+        "source": "中央通訊社",
+        "kept": 123,
+        "scanned": 140,
+        "errors": 0
+      },
+      {
+        "source": "公視新聞網",
+        "kept": 25,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "kept": 11,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "kept": 13,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 19,
+    "edition_candidate_count": 8,
+    "usage": {
+      "prompt_tokens": 8906,
+      "candidates_tokens": 3375,
+      "total_tokens": 12281
+    }
+  },
+  "stage2_log": {
+    "total_events": 8,
+    "edition_ok_count": 7,
+    "failed_count": 1,
+    "edition_file": "./docs/editions/26/12/12/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 5990,
+      "candidates_tokens": 2850,
+      "total_tokens": 8840
+    },
+    "articles": [
+      {
+        "fp": "1211_花蓮縣長選舉_重新計票",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 710,
+          "candidates_tokens": 290,
+          "total_tokens": 1000
+        },
+        "article_file": "./articles/26/12/11/1211_花蓮縣長選舉_重新計票.json",
+        "error": null
+      },
+      {
+        "fp": "1211_非核家園修法_核能政策",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 891,
+          "candidates_tokens": 374,
+          "total_tokens": 1265
+        },
+        "article_file": "./articles/26/12/11/1211_非核家園修法_核能政策.json",
+        "error": null
+      },
+      {
+        "fp": "1211_美製車進口監管_交通部",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 755,
+          "candidates_tokens": 363,
+          "total_tokens": 1118
+        },
+        "article_file": "./articles/26/12/11/1211_美製車進口監管_交通部.json",
+        "error": null
+      },
+      {
+        "fp": "1211_藝人赴中任代表_國安修法",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 762,
+          "candidates_tokens": 402,
+          "total_tokens": 1164
+        },
+        "article_file": "./articles/26/12/11/1211_藝人赴中任代表_國安修法.json",
+        "error": null
+      },
+      {
+        "fp": "1211_雙城論壇上海台辦_蔣萬安",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 736,
+          "candidates_tokens": 373,
+          "total_tokens": 1109
+        },
+        "article_file": "./articles/26/12/11/1211_雙城論壇上海台辦_蔣萬安.json",
+        "error": null
+      },
+      {
+        "fp": "1211_藥品差額負擔制度_製藥公會",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 742,
+          "candidates_tokens": 373,
+          "total_tokens": 1115
+        },
+        "article_file": "./articles/26/12/11/1211_藥品差額負擔制度_製藥公會.json",
+        "error": null
+      },
+      {
+        "fp": "1211_台灣碳交易試行平台_淨零轉型",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 689,
+          "candidates_tokens": 270,
+          "total_tokens": 959
+        },
+        "article_file": "./articles/26/12/11/1211_台灣碳交易試行平台_淨零轉型.json",
+        "error": null
+      },
+      {
+        "fp": "1211_特教師攻擊公傷假_全教產",
+        "content_type": "edition",
+        "status": "error",
+        "usage": {
+          "prompt_tokens": 0,
+          "candidates_tokens": 0,
+          "total_tokens": 0
+        },
+        "article_file": null,
+        "error": "Extra data: line 4 column 2 (char 267)"
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "ok",
+    "keyword_used": "",
+    "recorded": true,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 5229,
+      "candidates_tokens": 326,
+      "total_tokens": 5555
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 12281,
+    "stage2_tokens": 8840,
+    "phenomenon_tokens": 5555,
+    "total_tokens": 26676
+  },
+  "errors": [
+    {
+      "stage": "stage2_edition",
+      "fp": "1211_特教師攻擊公傷假_全教產",
+      "error": "Extra data: line 4 column 2 (char 267)"
+    }
+  ]
+}

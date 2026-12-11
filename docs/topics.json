@@ -1,118 +1,97 @@
 {
-  "updated_at": "2026-12-12T02:35:15+08:00",
-  "count": 2,
+  "updated_at": "2026-12-12T04:58:36+08:00",
+  "count": 1,
   "topics": [
     {
-      "id": "iss_20261212_023515_2",
-      "category": "政治",
-      "tag": "議長選舉",
-      "issue_title": "新北議長選舉綠營開放副議長合作",
-      "summary": "新北市議會正副議長選舉登記截止，民進黨內部共有3人登記爭取議長，副議長部分則未有人登記，朝野與無黨籍陣營展開角力。民進黨規劃在副議長選舉採取跨黨派保留空間策略，研擬與民眾黨及無黨籍合作，引發地方政壇對議會龍頭之爭與在野互動局勢的關注。",
-      "report_count": 7,
+      "id": "iss_20261212_045836_1",
+      "category": "政策",
+      "tag": "能源政策",
+      "issue_title": "廢除非核家園修法與核安入法爭議",
+      "summary": "針對廢除非核家園公投通過後，行政院規劃將核安三原則納入法案引發社會討論。全國廢核行動平台與環保團體要求撤回草案並進行全面評估；在野黨與產業界則呼應修法、關切長期國家能源戰略與供電穩定，各界對我國未來能源政策走向與核能轉型路徑意見分歧。",
+      "perspectives": [
+        "{'actor': '環境與公民團體（如全國廢核行動平台）', 'content': '主張公投案屬重大政策方向，行政院不應率爾修法卸責，應撤回修正草案並針對核能政策與安全進行全面且完整的評估。",
+        "{'actor': '政府部門（行政院、經濟部）', 'content': '回應公投結果與社會期待，規劃將核安三原則納入法案，強調依法行政，並重申國內電力供應無虞、推動能源轉型。",
+        "{'actor': '在野黨與產業界代表', 'content': '肯定非核家園政策調整，呼應產界對於供電穩定的關切，並呼籲政府應藉此機會建立長期的國家能源戰略，避免缺電風險。"
+      ],
+      "report_count": 9,
       "source_fps": [
-        "1211_新北市議長選舉綠營登記_副議長合作"
+        "1211_非核家園修法_核能政策"
       ],
       "sources": [
         "中央通訊社",
-        "Yahoo新聞",
-        "中時新聞網",
-        "LINE TODAY",
-        "中央社 CNA",
         "UDN",
-        "自由時報"
+        "TVBS新聞",
+        "自由財經",
+        "Newtalk新聞",
+        "Rti 中央廣播電臺",
+        "Yahoo新聞",
+        "PChome Online 新聞"
       ],
       "recent_titles": [
-        "新北議長選舉綠營3人登記 副議長擬跨黨派合作",
-        "新北議會龍頭之爭 傳「藍正白副」配 - Yahoo新聞",
-        "藍營新北議員選舉7人落馬 黃志雄請辭 陳家琪示警：在野合恐傷小雞 - 中時新聞網",
-        "張維倩登記參選新北議長傳「這2人」也有意願 黨團共識副議長跨黨合作 | 自由電子報 - LINE T…",
-        "新北議長選舉綠營3人登記副議長擬與白營、無黨合作| 地方 - 中央社 CNA",
-        "席次多1席拚了！綠搶攻新北議長 擬讓出副議長與民眾黨、無黨籍談合作 - UDN",
-        "張維倩登記參選新北議長傳「這2人」也有意願 黨團共識副議長跨黨合作 - 自由時報"
+        "廢除非核家園修法引發爭議 民團籲撤回草案並提完整評估",
+        "回應公投…政院修法刪除 「非核家園」走入歷史 - UDN",
+        "張忠謀示警台灣缺電 蔣萬安談政院刪非核家園：中央別再自欺欺人 - TVBS新聞",
+        "廢除非核家園公投過關 核四前廠長問：為什麼核四就不能重啓？- UDN",
+        "經長重申：台灣不缺電 政院已修法將核電三原則入法 - 自由財經",
+        "公投過關就修法？環團轟政院卸責：第22案屬重大政策、無修法義務| 政治 - Newtalk新聞",
+        "核安3原則將入法 鄭麗文籲建立長期國家能源戰略 - Rti 中央廣播電臺",
+        "張忠謀曝缺電 戳破能源政策錯誤 - Yahoo新聞",
+        "張忠謀談台灣電力問題王鴻薇促政府檢討能源政策- 政治新聞 - PChome Online 新聞"
       ],
       "external_links": [
         {
-          "title": "新北議長選舉綠營3人登記 副議長擬跨黨派合作",
+          "title": "廢除非核家園修法引發爭議 民團籲撤回草案並提完整評估",
           "source": "",
-          "url": "https://www.cna.com.tw/news/aipl/202612110245.aspx"
+          "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx"
         },
         {
-          "title": "新北議會龍頭之爭 傳「藍正白副」配 - Yahoo新聞",
+          "title": "回應公投…政院修法刪除 「非核家園」走入歷史 - UDN",
           "source": "",
-          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOV3ZTRzJEMVE1QlROVWU4bHlaV1l1UFhUeTBNdEhFRE93cXF6TU9VeVpKZWhJWXQzdlVqTkdoNlJab3Rkc2tNdWVhNXluZVp0clJrMU10ZXFpR1FvN2Z2dThTbEd2RkEwTDRwRE1kS1Znc0VVelpPQlVZcnpEMHZ1Tjc2cms2VGNzcDN5UW41dTVwaVlIdmhiUGwwVjgybmdCQ2VCNzVXRkRNZGFoWExkUEd0ZzBCa2lyTHpYZUt4d1ZQOGhURWhPVUJQYVVWNFdhUEhKSFh0dnEtTnprQXV6ako2bnpMQTRYeExvbTZHaXN3RzliaElzbXJnRjByNjA?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBXY2hrUU1MLUllcnR1c0d5MGE2NGZONENjMS1oc3R4Qm93YUViLVE0dFN4bWJram01bmF1Yk53MTEtNU9nMkF0cHpoT3VMWEdj0gFWQVVfeXFMTjNQaWtyMm5UNDZHZ19RR2lWR0lwR2lSX1RZSnJDQWlIOWRGS29sZ3dxSlRtd2ZmOWFuaEF2d0RiVWQtUjIySEdtNUs5ZERnM0FvNVFEdHc?oc=5"
         },
         {
-          "title": "藍營新北議員選舉7人落馬 黃志雄請辭 陳家琪示警：在野合恐傷小雞 - 中時新聞網",
+          "title": "張忠謀示警台灣缺電 蔣萬安談政院刪非核家園：中央別再自欺欺人 - TVBS新聞",
           "source": "",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SZnRtMVFXZkpodmtSTlJOdmxUN2xiVVBWdzVJb2dPZTd0RmdfeEg0ZTZfeUhKZ0VCNVVsbEM5dnNLVl9UZ1B1clBmd2tSRHJhS2hyMDRYVFh2dVMyUXEtZ0tLVXd0QmdtQWxWTENR?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOZl9LWTNWN2o0dDRBQklUMmVBQy1lSERqRFBZSTREMnp6ZllIV3lTdHh6M2k5Q3NGcW10RTNIb3l6dnlHeXpUWmNEYjVIRndrcmRZ?oc=5"
         },
         {
-          "title": "張維倩登記參選新北議長傳「這2人」也有意願 黨團共識副議長跨黨合作 | 自由電子報 - LINE T…",
+          "title": "廢除非核家園公投過關 核四前廠長問：為什麼核四就不能重啓？- UDN",
           "source": "",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPR0F6NnpoRWNGdFQyanZabHZpQkFpWXJCZnA0emlGQnpRN0xNQTNad1RMbjJqWS1DZVVOdC1YVzBWbm8xd3VFRlZqYXNsZlRaaG5vRUdmUmU5bmNLcU96QnV2Vng1cGU1Zm1jMzRucmVrR2lreWxtcWJYUTg5SUtqS1JUc0M0aVN1a1E?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1hcXozdm1XVGFqMF92ZHpFa3ZMOW00VEVickpZOWtVQng0dmRBczVvdGJhOUhkcmhmX2s3aW1vLXdNcEVMTkxCOTJLTUoyNWp6RjlJ0gFYQVVfeXFMT0xjUkFhSFNabUlDRU1nYl9tR0RJMzZseDhnLWs1RzExc3Nta3R0ZXA0azY4Q0NWZmFYQUVlZTd3WnFUSFJxcFBtVWdDQVNFTUFTNWZYOE9Uag?oc=5"
         },
         {
-          "title": "新北議長選舉綠營3人登記副議長擬與白營、無黨合作| 地方 - 中央社 CNA",
+          "title": "經長重申：台灣不缺電 政院已修法將核電三原則入法 - 自由財經",
           "source": "",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBoNW5kSVMwU1YtSHJsdVpGazZvVl9keWItb3pyZVB4aWNDMjJPOEdkYzFEdFhFX0tJOXU2VkZjXzN5bXIteEFWcE9GbGU5dExHcmtNZzBRcXRPc2hzWUxr?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkYTFJbzRSdkI1WVhSa2R5dG5vQ0JWSm9VR29XMzFnbEJQTUh2RkMwN1pBcHUwMzFBRmF6Q0s2d2J0ZlJvNGhnam9CR1Z5M0xmcVhfTmh2Q0l4bWRXYXJv0gFkQVVfeXFMT0VsUlBTcVVIc3RIMEJacm9VQlpfRUktXzNIeDJKTVYtNU9YdWlLX2RnOTQ5VUFObnRyb2Q2dEd0eWo5OXlQdGUzS21ibkZYcXBhSnJjd1AzQ3J3bmkzZXg2azREbw?oc=5"
         },
         {
-          "title": "席次多1席拚了！綠搶攻新北議長 擬讓出副議長與民眾黨、無黨籍談合作 - UDN",
+          "title": "公投過關就修法？環團轟政院卸責：第22案屬重大政策、無修法義務| 政治 - Newtalk新聞",
           "source": "",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE55WXhjMFpTOVZQSGZfMzRYVDVRMWRnMzU5SWhUUXhMa0dKQW01Mkh5OFdtVFRkMEdsSjZ0NkRQQ2x1N3dCSFV5dkhObXZtbHE30gFWQVVfeXFMUG5obnhWcmFnY2NPRFVlWU1iWkVjWGNiYXh5V3pzTTk0aWdBOXBYaFJwOUh0SlA2dUVyMWxhVkw2bmoxc0owM0hwQ1ZmdjdzV2ZDTS1IckE?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05SHQzc0RMTHZNVmZFUjlpVld0aGthTVdQR2s2Mnd0aDdhZ0hIMEJ3Y01PaHJVVjBBOEhLUE5kMTBJazc5c0lyN1NxeGN5Wm5mR3RKaFcwTE1tOHM?oc=5"
         },
         {
-          "title": "張維倩登記參選新北議長傳「這2人」也有意願 黨團共識副議長跨黨合作 - 自由時報",
+          "title": "核安3原則將入法 鄭麗文籲建立長期國家能源戰略 - Rti 中央廣播電臺",
           "source": "",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE94T0JqckhJa2NScEFSMGNaNEZfQThkSXlDVm1JY1JMdk5HNkx5cDhGb2hkcW9tV0ZfbmxWSmx0SExsalo4dDg5OTR1ZkV0MHhja1NDMDhBczB3SHVCN1JOR1hhajlaZms3akHSAW9BVV95cUxPY2VJWFloSXp5ZU5uTEt4XzMwNktBLS13dU04RmN6UGF0WG1NM0hfclVodE5mNTFLejMyVm5LWnVEN0lKQTZ0dnJBQ3hLVFBORlZqdjJITmp2bEgyQWhQdEs5TmFwTHh3aHZmckpYMzQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0zc3ZOOFA5aTU5UlVzQk0zWVZSZ21wVkNrbEJSdXc1VDNYcTlmM25Rc184V2ZDaHk5UExlRHdxWklvVmxjcE1BQmlfR3VKNE94RGVYWDk0VjQ?oc=5"
         },
         {
-          "title": "台港交流策進會：2027年力促經貿、觀光交流互訪| 兩岸 - 中央社 CNA",
-          "source": "中央社 CNA",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9zdFlIZ0FOb1JGVHVTMVp3bDBWTl9OVlNKSmw4bi1Cc3Q0RW5FY0l5UEk4RTlUckpjdndIU3FmbTduY29RTVE0aXFmSDJMZ0FaRTMyLWM3WjdvNS1xSFE?oc=5"
+          "title": "張忠謀曝缺電 戳破能源政策錯誤 - Yahoo新聞",
+          "source": "",
+          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMmIyaTg3ekZqWUxpdmthWHphaDRmWVJwdmNtRTcyTVBLZk5HWG0yYlVxaERZdjhIYWk4b3dtbU5GTTVHNEp2OFpfUHlUeDU2NFMyYWI1T1FZY0owOFpPQTE5Z2c4OG5iTVk2UFBTa1FKU1NCVlpnRE5uMGI0VGY0b0JrTklaZ19Ga3I5SXFmTjc4b1lURHBBNDJvWEp1RFQ0ckpLU2s1SWRxbXQ3SkhUeE81NHloeUNIekxvcUxyUnEyZllib25Ia21fUEtxaVh1OWxfREE5OGtJOUVBWlpTUDhjeXE0djdqY2tsZDR3Z0kzX0FTazdCUWZyMGw?oc=5"
         },
         {
-          "title": "策進會經合會台港交流：明年聚焦經貿、觀光及文創產業互訪 共創經濟互利 - 台灣好報",
-          "source": "台灣好報",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5SbFk4RDZDeEFocV9tOWh5ZU5uR3I1ZFBLMzJrUV9wUUVuUFY3NXhUdXZsUGJXUDRfemRfdU1QTkpDbnJPRm9IV292U3l5MlVaaldv?oc=5"
+          "title": "張忠謀談台灣電力問題王鴻薇促政府檢討能源政策- 政治新聞 - PChome Online 新聞",
+          "source": "",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUFV0MG9hM0tTYmxyOVpnMG5HWXNqYldNQ0YzZjdPZF9aSHhfVy1hejdvU2ZfSFZ1dzFkUFl3X09CcmhwWXI5ZlBQOFRsemVTWXc5UnhnbmQzbUQwQjUtVWhBVGlITEt0eHIwN2U1UmhOMV9vSGl0MkVCMHBnb000aXRuRzA5SmF2NWw3dw?oc=5"
         },
         {
-          "title": "台港策進會經濟合作委員會舉行年度會議 (圖) - Yahoo新聞",
-          "source": "Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQYTBLMGx1VXJsZWF2eWtrdVV0U2lxUElEaVhzOU1PdFpFV1JKc0gxNFU2VkhkWnhZdWNxUWZ3ckF3YW0wSWtKb0dER2p0UnNOWnlOOXpZdXNvRGdPdmJXWTY2d3VHd2wwOXJpYktiMUpKX1VYZng5WVpteUl4X3Rrbktlam5fN0hNeVBZaGRxQk5DU3pjWnhJaUl6QlBEYzg4am1Mcm1zVTd5cE5NekFHVWlHVlo0ci1KMVpObTJXNEdjOGFTdUg3clZNMHV6NFl1N3l6OVp5MVhnUkFtX1ZyQS1vR2VxcUxaLXV2U09PMVFPcjh3SGdBcGZ5UkJRNUlpdlVHMURSb3hBRy10NDJyNUwydmdIT3ZvaWhxWjE3UXkzRTFOdDFfNlI3alZRME83enM4amJIanA?oc=5"
-        },
-        {
-          "title": "策進會經合會台港交流 明年聚焦經貿、觀光及文創互訪 - 蕃新聞",
-          "source": "蕃新聞",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA0R3E0TG1sbm0wcGlKaXdROWZZS1JOSjVYUTRFUWo0Vi1TWGVQbjBKVW5jNERBcl9EOXROOXFEVDQyb2RPdy05SlloQWw4T2Jtc3c?oc=5"
-        },
-        {
-          "title": "陳玉珍選後赴北京拜會宋濤！梁文傑提醒應顧及台灣民眾觀感及國民黨形象兩岸政策非地方政府可自行決定 - …",
-          "source": "放言Fount Media",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1XY2JpVTg5NTNxWldzbHh2aldpLUNfbm01ekhXelNkVndFaURmOFo3eTRBY1Y0WkVUZW4zWTFNbGkxOUhCS0hQR1plQktROTRUR3c?oc=5"
+          "title": "明道、吳克群出席中國文聯大會 立委邱議瑩籲修法撤銷國籍 - 公視新聞",
+          "source": "公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9jNDE5dFI3bXJSaWpZdHFLTkFwSi1SS2xTcmV6ZnMwdnI4VWRzVHRheVlHVGpmemZ6QUlTZ081bURnVnhKclNpNDRCeFJ6ZEU?oc=5"
         }
       ],
-      "created_at": "2026-12-12T02:35:15+08:00",
-      "updated_at": "2026-12-12T02:35:15+08:00"
-    },
-    {
-      "id": "iss_20261211_173117_1",
-      "category": "社會",
-      "tag": "憲法法庭",
-      "issue_title": "憲法法庭判決兒少法強制收養媒合規定違憲",
-      "summary": "憲法法庭作出憲判字第8號判決，針對《兒童及少年福利與權益保障法》規定，當父母或監護人已自行覓得適當收養人時，仍一概強制須由媒合服務者代覓收養人的機制，認定不符兒少最佳利益，宣告部分違憲並自公告日起失效，引發社會對收養制度與家庭自主權益的關注。",
-      "report_count": 1,
-      "source_fps": [
-        "1211_兒少法強制收養媒合服務_憲法法庭"
-      ],
-      "sources": [
-        "中央通訊社"
-      ],
-      "recent_titles": [
-        "兒少法收養強制媒合服務機制 憲法法庭判部分違憲"
-      ],
-      "created_at": "2026-12-11T17:31:17+08:00",
-      "updated_at": "2026-12-11T17:31:17+08:00"
+      "created_at": "2026-12-12T04:58:36+08:00",
+      "updated_at": "2026-12-12T04:58:36+08:00"
     }
   ]
 }

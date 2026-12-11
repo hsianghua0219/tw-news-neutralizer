@@ -1,0 +1,52 @@
+{
+  "fp": "1211_台灣碳交易試行平台_淨零轉型",
+  "content_type": "edition",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "台灣碳交易試行平台啟動 盼助淨零轉型具競爭力",
+  "category": "民生",
+  "tag": "碳交易平",
+  "published_at": "2026-12-11T19:18:50+08:00",
+  "background": "環境部長彭啓明出席「台灣碳交易試行平台啟動典禮」時表示，推動碳交易與減碳機制的初衷，在於將企業過去視為負擔的減碳成本，轉化為實質的發展機會。隨著全球淨零轉型趨勢加速，台灣透過試行平台的啟動，旨在建立相應的減碳制度與市場機制，期盼引導產業投入綠色轉型，並讓台灣在國際供應鏈與淨零浪潮中維持產業競爭力。",
+  "perspectives": {
+    "side_a": {
+      "label": "環境部",
+      "points": [
+        "希望將減碳從成本轉化為機會",
+        "使台灣的淨零轉型走出一條具競爭力的道路"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "彭啓明：減碳從成本變機會 提升淨零競爭力",
+      "url": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+      "published_at": "2026-12-11T19:18:50+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_台灣碳交易試行平台_淨零轉型.json",
+  "primary_source": {
+    "batch_code": "N17",
+    "id": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+    "source": "中央通訊社",
+    "title": "彭啓明：減碳從成本變機會 提升淨零競爭力",
+    "url": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+    "published_at": "2026-12-11T19:18:50+08:00",
+    "summary": "（中央社記者汪淑芬台北11日電）環境部長彭啓明今天出席「台灣碳交易試行平台啟動典禮」，他說，希望將減碳從成本變成機會，讓台灣的淨零轉型，走成一條有競爭力的路。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": []
+}

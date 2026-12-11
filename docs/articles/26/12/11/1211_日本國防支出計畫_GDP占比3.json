@@ -1,0 +1,48 @@
+{
+  "fp": "1211_日本國防支出計畫_GDP占比3",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+  "category": "國際",
+  "tag": "日本國防",
+  "published_at": "2026-12-11T22:01:16+08:00",
+  "background": "日本首相高市早苗公布為期5年的國防支出計畫，目標在2032年3月前將年度國安相關支出提高至GDP的3%。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+      "url": "https://www.cna.com.tw/news/aopl/202612110283.aspx",
+      "published_at": "2026-12-11T22:01:16+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_日本國防支出計畫_GDP占比3.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/aopl/202612110283.aspx",
+    "source": "中央通訊社",
+    "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+    "url": "https://www.cna.com.tw/news/aopl/202612110283.aspx",
+    "published_at": "2026-12-11T22:01:16+08:00",
+    "summary": "（中央社東京11日綜合外電報導）日本首相高市早苗今天公布為期5年的國防支出計畫，目標是在2032年3月前，將年度國家安全相關支出提高至國內生產毛額（GDP）的3%。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

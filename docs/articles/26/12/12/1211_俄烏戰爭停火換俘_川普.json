@@ -1,0 +1,48 @@
+{
+  "fp": "1211_俄烏戰爭停火換俘_川普",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+  "category": "國際",
+  "tag": "俄烏停火",
+  "published_at": "2026-12-12T03:04:55+08:00",
+  "background": "美國總統川普表示，俄羅斯總統普丁同意本月底開始實施數天停火，雙方也敲定新一波共3404人的戰俘交換協議。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+      "url": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+      "published_at": "2026-12-12T03:04:55+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/12/1211_俄烏戰爭停火換俘_川普.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+    "source": "中央通訊社",
+    "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+    "url": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+    "published_at": "2026-12-12T03:04:55+08:00",
+    "summary": "（中央社記者侯姿瑩華盛頓11日專電）俄烏戰爭持續近5年，美國總統川普今天發文表示，俄羅斯總統普丁同意本月底開始實施數天的停火；另外，川普還說，已敲定俄烏雙方新一波的戰俘交換協議，將有3404名戰俘獲准返家與家人團聚，俄烏各1702人。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

@@ -1,0 +1,48 @@
+{
+  "fp": "1211_浙江寧波廠區火災_3死33傷",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "中國浙江寧波北侖區廠區火災 釀成3死33傷",
+  "category": "社會",
+  "tag": "工安事故",
+  "published_at": "2026-12-11T14:15:34+08:00",
+  "background": "中國浙江寧波北侖區一處堆放珍珠棉等易燃物的廠區發生火災，火勢蔓延迅速，雖已於凌晨撲滅，但仍造成3死33傷，起火原因正由有關單位調查中。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "中國浙江寧波一處廠區火災 釀3死33傷",
+      "url": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+      "published_at": "2026-12-11T14:15:34+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_浙江寧波廠區火災_3死33傷.json",
+  "primary_source": {
+    "batch_code": "N10",
+    "id": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+    "source": "中央通訊社",
+    "title": "中國浙江寧波一處廠區火災 釀3死33傷",
+    "url": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+    "published_at": "2026-12-11T14:15:34+08:00",
+    "summary": "（中央社記者李雅雯上海11日電）中國浙江寧波北侖區一處廠區發生火災，現場堆放珍珠棉等大量易燃物，火勢蔓延迅速，今天凌晨3時39分火勢撲滅，截至目前造成3死33傷，有關單位正在釐清起火原因。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

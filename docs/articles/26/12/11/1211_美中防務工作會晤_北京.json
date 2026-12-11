@@ -1,0 +1,67 @@
+{
+  "fp": "1211_美中防務工作會晤_北京",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "川習4會前夕 中美防務工作會晤北京登場",
+  "category": "國際",
+  "tag": "美中會晤",
+  "published_at": "2026-12-11T23:01:36+08:00",
+  "background": "在美中元首「川習會」即將登場前，中國官方公布第20次中美國防部工作會晤於10日至11日在北京舉行，雙方就落實兩國元首共識等議題交換意見。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "川習4會前 中美舉行國防部工作會晤",
+      "url": "https://www.cna.com.tw/news/acn/202612110291.aspx",
+      "published_at": "2026-12-11T23:01:36+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央通訊社",
+      "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
+      "url": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+      "published_at": "2026-12-11T11:24:30+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_美中防務工作會晤_北京.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/acn/202612110291.aspx",
+    "source": "中央通訊社",
+    "title": "川習4會前 中美舉行國防部工作會晤",
+    "url": "https://www.cna.com.tw/news/acn/202612110291.aspx",
+    "published_at": "2026-12-11T23:01:36+08:00",
+    "summary": "（中央社台北11日電）在今年第4次美中元首「川習會」即將登場前，中國官方今天公布，第20次中美國防部工作會晤10日至11日在北京舉行，會中對於落實兩國元首重要共識等交換意見。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N13",
+      "id": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+      "source": "中央通訊社",
+      "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
+      "url": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+      "published_at": "2026-12-11T11:24:30+08:00",
+      "summary": "（中央社台北11日電）對於即將於14日、15日在美國邁阿密舉行的二十國集團（G20）峰會，中國駐美大使謝鋒預告，中國國家主席習近平與美國總統川普有望在峰會期間實現今年第4次會晤。",
+      "role": "相關新聞"
+    }
+  ]
+}

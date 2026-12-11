@@ -1,0 +1,48 @@
+{
+  "fp": "1211_2027台灣燈會_苗栗動土",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "2027台灣燈會在苗栗 主燈長鬃山羊造型動土祈福",
+  "category": "民生",
+  "tag": "台灣燈會",
+  "published_at": "2026-12-11T18:44:32+08:00",
+  "background": "2027台灣燈會將於苗栗後龍高鐵特區登場，主燈設計以台灣野山羊長鬃山羊為原型打造高達23公尺光影地標，今天舉行基座動土祈福儀式。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "2027台灣燈會在苗栗 主燈「昂首飛揚」祈福動土",
+      "url": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+      "published_at": "2026-12-11T18:44:32+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_2027台灣燈會_苗栗動土.json",
+  "primary_source": {
+    "batch_code": "N20",
+    "id": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+    "source": "中央通訊社",
+    "title": "2027台灣燈會在苗栗 主燈「昂首飛揚」祈福動土",
+    "url": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+    "published_at": "2026-12-11T18:44:32+08:00",
+    "summary": "（中央社記者管瑞平苗栗縣11日電）2027台灣燈會明年2月將在苗栗後龍高鐵特區登場，主燈設計「昂首飛揚」以台灣野山羊（長鬃山羊）為原型，打造高達23公尺的光影地標，今天舉行基座動土祈福儀式。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

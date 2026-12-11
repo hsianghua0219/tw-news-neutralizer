@@ -1,0 +1,67 @@
+{
+  "fp": "1211_中共中央經濟工作會議_房市內需",
+  "content_type": "digest",
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00",
+  "title": "中共中央經濟會議閉幕 房市新定位列經濟轉型環節",
+  "category": "國際",
+  "tag": "經濟轉型",
+  "published_at": "2026-12-11T20:19:23+08:00",
+  "background": "中共中央經濟工作會議閉幕，中國官媒引述專家分析指出，房地產市場被賦予新定位，不再只是短期化解風險的對象，且擴大內需與共同富裕目標將有助改善消費。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "中共中央經濟會議 解讀：房市新定位列經濟轉型一環",
+      "url": "https://www.cna.com.tw/news/acn/202612110261.aspx",
+      "published_at": "2026-12-11T20:19:23+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央通訊社",
+      "title": "中共中央經濟會議關注內需 學者：共同富裕有助消費",
+      "url": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+      "published_at": "2026-12-11T19:13:46+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_中共中央經濟工作會議_房市內需.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/acn/202612110261.aspx",
+    "source": "中央通訊社",
+    "title": "中共中央經濟會議 解讀：房市新定位列經濟轉型一環",
+    "url": "https://www.cna.com.tw/news/acn/202612110261.aspx",
+    "published_at": "2026-12-11T20:19:23+08:00",
+    "summary": "（中央社台北11日電）部署中國明年經濟工作的中共中央經濟工作會議昨天閉幕。中國官媒今天引述專家分析，房地產市場被賦予新定位，不再只是短期要化解風險的對象，可能成為經濟模式切換的一環。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N5",
+      "id": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+      "source": "中央通訊社",
+      "title": "中共中央經濟會議關注內需 學者：共同富裕有助消費",
+      "url": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+      "published_at": "2026-12-11T19:13:46+08:00",
+      "summary": "（中央社記者張淑伶北京11日）部署明年經濟工作的中共中央經濟工作會議昨天閉幕，中國學者指出，從通報來看，中國經濟穩健成長，同時面臨多方面困難，擴大內需等政策會持續，「共同富裕」目標有助改善消費。",
+      "role": "相關新聞"
+    }
+  ]
+}

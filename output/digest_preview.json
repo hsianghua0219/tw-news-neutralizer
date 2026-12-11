@@ -2,153 +2,1300 @@
   "phase": "stage1_scout_digest",
   "model": "gemini-3.5-flash-lite",
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/prompts/scout.md",
-  "hours": 3,
+  "hours": 18,
   "threshold": 0.42,
-  "raw_count": 1,
+  "raw_count": 172,
   "already_published_count": 0,
-  "inherited_fp_count": 107,
-  "filtered_out": 0,
-  "deduped_count": 0,
+  "inherited_fp_count": 0,
+  "filtered_out": 4,
+  "deduped_count": 8,
   "advertorial_skipped": 0,
-  "candidate_count": 1,
-  "processed_batch_count": 1,
-  "planned_batch_count": 1,
-  "ok_batch_count": 1,
+  "candidate_count": 160,
+  "processed_batch_count": 3,
+  "planned_batch_count": 3,
+  "ok_batch_count": 3,
   "failed_batch_count": 0,
-  "fp_count": 0,
-  "fps": [],
-  "known_fps": [
-    "1211_白沙屯媽祖進校園惹議_家長會致歉",
-    "1211_南澳溪出海口小燕鷗築巢減少_野鳥學會",
-    "1211_泰國曼谷空氣污染_PM2_5超標",
-    "1211_基輔汽車爆炸案釀死_烏克蘭指控俄羅斯",
-    "1211_菲律賓副總統彈劾案門檻_最高法院裁定",
-    "1211_影視製作安全衛生指引_勞動部",
-    "1211_油品囤積哄抬價格_台東檢警",
-    "1211_北韓金正恩領導權繼承_金主愛亮相",
-    "1211_OpenAI上海設子公司_消費電子",
-    "1211_視障調香師成果展_松山文創園區",
-    "1211_浙大撤基督教研究中心_宗教學術空間",
-    "1211_泰國人權參議員安卡娜_強迫失蹤",
-    "1211_特教師遭攻擊公傷假受阻_全教產",
-    "1211_暨大修法校長連任_高教工會",
-    "1211_OECD調查AI職場應用_生產力落後",
-    "1211_邱再興辭世_總統褒揚令",
-    "1211_屏東發放物資衍生亂象_縣府整合",
-    "1211_兒少法強制收養媒合服務_憲法法庭",
+  "fp_count": 19,
+  "fps": [
+    "1211_花蓮縣長選舉_重新計票",
+    "1211_非核家園修法_核能政策",
+    "1211_美製車進口監管_交通部",
+    "1211_藝人赴中任代表_國安修法",
+    "1211_國道楊頭段拓寬_行政院",
+    "1211_俄烏戰爭停火換俘_川普",
+    "1211_日本國防支出計畫_GDP占比3",
+    "1211_邊境管理系統漏洞_知名人士護照",
+    "1211_AI職場應用調查_OECD",
     "1211_美國海軍第9艦隊_核武潛艦",
-    "1211_華航長榮週年優惠_機票集章",
-    "1211_台中議員選舉驗票_豐原后里",
-    "1211_燒燙傷發展遲緩小陽光畫家_陽光基金會",
-    "1211_國道車隊競速遮牌_警開罰20車",
-    "1211_雲林縣長選舉驗票進度_尋獲用餘票",
-    "1211_漁訓3號漁建3號交船_漁業署",
-    "1211_台灣碳交易試行平台_淨零減碳",
-    "1211_G20峰會川普主持_貿易能源戰爭",
-    "1211_蔡顯國島鄉神韻攝影集_金門信仰",
-    "1211_資安研究員駭入邊境系統_名人護照曝光",
-    "1211_彰化鹿港里長毆妻致死案_最高法院",
-    "1211_奇萊東稜山難領隊過失_法院判賠",
-    "1211_以色列新總理宣誓就職_艾森科特",
-    "1211_高雄公車撞飲料店方向盤卡住_楠梓區",
-    "1211_政院修法刪非核家園_國家能源戰略",
-    "1211_藥品差額負擔制度_製藥公會",
-    "1211_川習會G20峰會_謝鋒",
-    "1211_北市刑大科偵隊長涉受賄洩密_北檢",
-    "1211_華山司法園區新建工程動土_司法院",
-    "1211_王毅會晤法外長_多邊主義",
-    "1211_兒福中心社工涉盜領院生款項_北檢",
-    "1211_四叉貓涉洩迷因台式民主個資_新北檢",
-    "1211_巴黎法院外掌摑億萬富豪_鐵路專家",
-    "1211_總統府音樂會多元展現_蕭美琴",
-    "1211_田代安定紀念園區_林試所",
-    "1211_李四川新北市府就職準備_交接",
+    "1211_美中防務工作會晤_北京",
+    "1211_中共中央經濟工作會議_房市內需",
+    "1211_浙江寧波廠區火災_3死33傷",
     "1211_雙城論壇上海台辦_蔣萬安",
-    "1211_鄭明進兒童文學貢獻_文化部",
-    "1211_神壇掩護毒品分裝場_北市警逮捕",
-    "1211_唐獎榮耀展國資圖揭幕_數位互動",
-    "1211_美伊戰爭燃料短缺伊朗放假_節能措施",
-    "1211_中和超商店員遭攻擊_夫妻送辦",
-    "1211_歐洲政要接連訪中_G20峰會",
-    "1211_蘭嶼飛台東小型飛機禁用3C_民航法",
-    "1211_聯合國阿拉伯地區飢餓加劇_農業投資",
-    "1211_中美防部工作會晤_川習會前",
-    "1211_美國務卿盧比歐辭職_2028大選",
-    "1211_台灣酒精成癮推估10萬人_戒酒模式",
-    "1211_新北耶誕城演唱會交通_公車疏運",
-    "1211_世界氣象組織聖嬰現象_2027年",
-    "1211_AI時代高等教育人才_鄭英耀",
-    "1211_日本新五年國防支出計畫_GDP占比",
-    "1211_大樂透開獎號碼_115113期",
-    "1211_彰捷路網修正爭議_鐵道局說明",
-    "1211_高雄旗山里長當選人遭毆_橋檢偵辦",
-    "1211_人權館白色恐怖漫畫_誰在深邃處吟唱",
-    "1211_雲林縣長選舉重新計票_張嘉郡劉建國",
-    "1211_南韓最高法院院長遭彈劾_曹喜大",
-    "1211_桃園假車牌拒檢毒駕_破窗制伏",
-    "1211_花蓮縣長重新計票完成_張峻陣營提訴訟",
-    "1211_忠仁達祿斯餐會涉賄選_新北檢起訴",
-    "1211_中國貸款免還誘台人騙貸_海基會",
-    "1211_德國漢堡車站鴿患天花板_鴿糞堆積",
-    "1211_中和獨居男疑燒炭取暖亡_新北警方",
-    "1211_學者藏人知識戰爭防衛_西藏學者",
-    "1211_前央視記者王志安案_敗訴確定",
-    "1211_嘉義縣議會寒冬送暖_身障機構",
-    "1211_德國前副總理訪中監控_私人照片",
-    "1211_陽明山磁山協會虐死案_法院裁定羈押",
-    "1211_花蓮公職交通補助未納基層教師_縣府研議",
-    "1211_台中集體飆車翹孤輪_公共危險",
-    "1211_以色列總理更換牽動局勢_國際油價",
-    "1211_馬祖閩東語字辭典發表_陳高志",
-    "1211_新北市議長選舉綠營登記_副議長合作",
-    "1211_中央經濟工作會議_房市新定位",
-    "1211_東華大學教師撤假記曠職_高教工會",
-    "1211_個人AI代理Muse上線_Meta",
-    "1211_中國遊客騎單車闖快道_屏東警方",
-    "1211_今彩539開獎號碼_115299期",
-    "1211_台灣虎航增班日本航網_鳥取岡山",
-    "1211_谷關大橋重建動工_台中和平",
-    "1211_台鐵南港站公共鋼琴_藝文走入生活",
-    "1211_北市國小學生腸胃不適_供餐廠商",
-    "1211_116年度宜蘭總預算_三讀通過",
-    "1211_屏東正副議長選舉藍營人選_盧文瑞",
-    "1211_台南麻豆私有地濫倒廢棄物_跨縣市逮嫌",
-    "1211_林宸佑涉共諜案交保_橋檢抗告",
-    "1211_全國語文競賽基隆登場_教育部",
-    "1211_2027台灣燈會_苗栗後龍",
-    "1211_黃仁勳赴聽證會改革營運模式_輝達營運",
-    "1211_非純金項鍊兜售銀樓詐欺_北市警",
-    "1211_台港策進會經合會_經貿觀光交流",
-    "1211_台鐵青少年優惠票_5折起",
-    "1211_青山國中小樂團新加坡_台灣民謠",
-    "1211_戴錫欽不爭取北市議長連任_交棒",
-    "1211_大考中心學測徵募試務_不實訊息",
-    "1211_立法院長韓國瑜大愛獎_弱勢照顧",
-    "1211_設研院攜手消防署全民安全包_防災物資"
+    "1211_藥品差額負擔制度_製藥公會",
+    "1211_台灣碳交易試行平台_淨零轉型",
+    "1211_台灣全民安全包_經濟部",
+    "1211_特教師攻擊公傷假_全教產",
+    "1211_2027台灣燈會_苗栗動土"
   ],
-  "edition_candidate_count": 0,
-  "events": [],
+  "known_fps": [
+    "1211_花蓮縣長選舉_重新計票",
+    "1211_非核家園修法_核能政策",
+    "1211_美製車進口監管_交通部",
+    "1211_藝人赴中任代表_國安修法",
+    "1211_國道楊頭段拓寬_行政院",
+    "1211_俄烏戰爭停火換俘_川普",
+    "1211_日本國防支出計畫_GDP占比3",
+    "1211_邊境管理系統漏洞_知名人士護照",
+    "1211_AI職場應用調查_OECD",
+    "1211_美國海軍第9艦隊_核武潛艦",
+    "1211_美中防務工作會晤_北京",
+    "1211_中共中央經濟工作會議_房市內需",
+    "1211_浙江寧波廠區火災_3死33傷",
+    "1211_雙城論壇上海台辦_蔣萬安",
+    "1211_藥品差額負擔制度_製藥公會",
+    "1211_台灣碳交易試行平台_淨零轉型",
+    "1211_台灣全民安全包_經濟部",
+    "1211_特教師攻擊公傷假_全教產",
+    "1211_2027台灣燈會_苗栗動土"
+  ],
+  "edition_candidate_count": 8,
+  "events": [
+    {
+      "fp": "1211_花蓮縣長選舉_重新計票",
+      "content_type": "digest",
+      "category": "政策",
+      "tag": "選舉訴訟",
+      "title": "花蓮縣長選舉重新計票完成 張峻陣營將提選舉無效之訴",
+      "digest": "花蓮縣長選舉完成重新計票作業，張峻陣營表示票數雖未翻轉，但選務工作違法缺失多，將在法定期間內提起選舉無效之訴。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "花蓮縣長選舉",
+        "重新計票",
+        "選舉無效"
+      ],
+      "primary": {
+        "batch_code": "N4",
+        "id": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+        "source": "中央通訊社",
+        "title": "花蓮縣長選舉重新計票作業完成 張峻陣營將提選舉無效訴訟",
+        "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+        "published_at": "2026-12-11T18:32:24+08:00",
+        "summary": "（中央社記者張祈花蓮縣11日電）花蓮縣長選舉今天完成重新計票作業，張峻委任律師團表示，票數追近百票，雖不到翻轉結果，但選務工作違法缺失多，非常反常，將於在法定期間內，提起選舉無效之訴。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "花蓮縣長選舉重新計票作業完成 張峻陣營將提選舉無效訴訟",
+          "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_非核家園修法_核能政策",
+      "content_type": "digest",
+      "category": "政策",
+      "tag": "能源政策",
+      "title": "廢除非核家園修法引爭議 民團籲政院撤回並提完整評估",
+      "digest": "針對廢除非核家園公投後行政院規劃修法，民團要求撤回草案並提出完整核能政策評估；國民黨則呼籲朝野建立超越政黨輪替的長期國家能源戰略。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 4.0,
+      "search_keywords": [
+        "非核家園",
+        "修法",
+        "能源政策"
+      ],
+      "primary": {
+        "batch_code": "N15",
+        "id": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+        "source": "中央通訊社",
+        "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+        "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+        "published_at": "2026-12-11T15:06:11+08:00",
+        "summary": "（中央社記者黎婧台北11日電）廢除非核家園公投通過，行政院規劃把核安3原則入法。全國廢核行動平台今天表示，要求行政院撤回修正草案，並提出完整的核能政策評估，並且完善核廢最終處置與核損賠償等相關法制。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "source": "中央通訊社",
+          "title": "政院修法刪非核家園 鄭麗文籲建立長期國家能源戰略",
+          "url": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "published_at": "2026-12-11T18:19:19+08:00",
+          "summary": "（中央社記者王承中台北11日電）國民黨主席鄭麗文今天表示，廢除非核家園公投獲得通過，是跨越黨派的全民共識，朝野應共同建立超越政黨輪替的長期國家能源戰略；讓這次公投成為能源政策內耗的終點、國家合作的起點，凝聚跨黨派共識，共同打造能源安全、經濟繁榮、環境永續的零碳家園。",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "source": "中央通訊社",
+          "title": "政院修法刪非核家園 鄭麗文籲建立長期國家能源戰略",
+          "url": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "published_at": "2026-12-11T18:19:19+08:00",
+          "summary": "（中央社記者王承中台北11日電）國民黨主席鄭麗文今天表示，廢除非核家園公投獲得通過，是跨越黨派的全民共識，朝野應共同建立超越政黨輪替的長期國家能源戰略；讓這次公投成為能源政策內耗的終點、國家合作的起點，凝聚跨黨派共識，共同打造能源安全、經濟繁榮、環境永續的零碳家園。",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+          "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "政院修法刪非核家園 鄭麗文籲建立長期國家能源戰略",
+          "url": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ]
+    },
+    {
+      "fp": "1211_美製車進口監管_交通部",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "美製車檢",
+      "title": "美製車未來將進口台灣 交通部：須建置監管檢測能量",
+      "digest": "立委關切台美貿易協定與美製車進口預算，交通部長陳世凱表示美製車一定會進台灣，若協定生效國內必須具備相應的監管檢測能量。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "美製車",
+        "交通部",
+        "檢測能量"
+      ],
+      "primary": {
+        "batch_code": "N13",
+        "id": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+        "source": "中央通訊社",
+        "title": "陳世凱：美製車一定會進台灣 須建置監管檢測能量",
+        "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+        "published_at": "2026-12-11T15:46:43+08:00",
+        "summary": "（中央社記者王承中台北11日電）國民黨立委邱若華今天質疑，台美對等貿易協定尚未生效，交通部明年度編列建置美製車監管檢測機制預算如何執行。交通部長陳世凱說，現在無法評估多少美製車會進入台灣，但美製車一定會進來；如果協定生效，國內還沒有檢測量能，就必須委託國外，計畫是未來國內要有自己的檢測能量。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "陳世凱：美製車一定會進台灣 須建置監管檢測能量",
+          "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_藝人赴中任代表_國安修法",
+      "content_type": "digest",
+      "category": "政治",
+      "tag": "兩岸交流",
+      "title": "藝人赴中任代表惹議 綠委擬修法閣揆籲交流對等",
+      "digest": "針對台灣藝人赴中國參加活動擔任代表，民進黨立委將提案修正國安相關法規；行政院長卓榮泰重申政府不反對兩岸交流，但呼籲應秉持對等尊嚴原則。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "藝人赴中",
+        "國安修法",
+        "卓榮泰"
+      ],
+      "primary": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+        "source": "中央通訊社",
+        "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
+        "url": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+        "published_at": "2026-12-11T14:13:32+08:00",
+        "summary": "（中央社記者許維庭台北11日電）台灣藝人吳克群等人以代表身分參加中國文聯、作協全國代表大會。民進黨立委邱議瑩今天表示，中國統戰已從地下浮上檯面，將提出國安修法，討論哪些嚴重危害國家安全的行為應撤銷國籍；行政院長卓榮泰說，政府不反對兩岸交流，但應秉持對等、尊嚴原則，並站在台灣立場、要有國家觀念。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
+          "url": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_國道楊頭段拓寬_行政院",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "交通建設",
+      "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
+      "digest": "針對國道1號楊梅至頭份段拓寬工程多次流標，行政院長卓榮泰表示用地取得已解決，目前問題在造價調整，已請交通部核實精算並了解廠商意見。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/aipl/202612110116.aspx",
+        "source": "中央通訊社",
+        "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
+        "url": "https://www.cna.com.tw/news/aipl/202612110116.aspx",
+        "published_at": "2026-12-11T13:42:08+08:00",
+        "summary": "（中央社記者黎婧台北11日電）國民黨立委凃權吉今天質詢，關切國道1號楊梅至頭份段拓寬工程多次流標，以及桃園航空城安置問題。行政院長卓榮泰說，楊頭段用地取得已解決，目前問題在造價調整，已請交通部核實精算，並了解廠商意見。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
+          "url": "https://www.cna.com.tw/news/aipl/202612110116.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_俄烏戰爭停火換俘_川普",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "俄烏停火",
+      "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+      "digest": "美國總統川普表示，俄羅斯總統普丁同意本月底開始實施數天停火，雙方也敲定新一波共3404人的戰俘交換協議。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N1",
+        "id": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+        "source": "中央通訊社",
+        "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+        "url": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+        "published_at": "2026-12-12T03:04:55+08:00",
+        "summary": "（中央社記者侯姿瑩華盛頓11日專電）俄烏戰爭持續近5年，美國總統川普今天發文表示，俄羅斯總統普丁同意本月底開始實施數天的停火；另外，川普還說，已敲定俄烏雙方新一波的戰俘交換協議，將有3404名戰俘獲准返家與家人團聚，俄烏各1702人。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+          "url": "https://www.cna.com.tw/news/aopl/202612120005.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_日本國防支出計畫_GDP占比3",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "日本國防",
+      "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+      "digest": "日本首相高市早苗公布為期5年的國防支出計畫，目標在2032年3月前將年度國安相關支出提高至GDP的3%。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N4",
+        "id": "https://www.cna.com.tw/news/aopl/202612110283.aspx",
+        "source": "中央通訊社",
+        "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+        "url": "https://www.cna.com.tw/news/aopl/202612110283.aspx",
+        "published_at": "2026-12-11T22:01:16+08:00",
+        "summary": "（中央社東京11日綜合外電報導）日本首相高市早苗今天公布為期5年的國防支出計畫，目標是在2032年3月前，將年度國家安全相關支出提高至國內生產毛額（GDP）的3%。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+          "url": "https://www.cna.com.tw/news/aopl/202612110283.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_邊境管理系統漏洞_知名人士護照",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "資安漏洞",
+      "title": "資安研究員稱駭入6國系統 公布阿特曼等人護照",
+      "digest": "一名資安研究員表示他駭入6國線上邊境管理系統，並公布包括OpenAI執行長阿特曼、英國哈利王子夫婦等知名人士的護照與簽證資料。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N6",
+        "id": "https://www.cna.com.tw/news/aopl/202612110279.aspx",
+        "source": "中央通訊社",
+        "title": "資安研究員稱駭入6國系統 公布阿特曼、哈利王子夫婦等名人護照",
+        "url": "https://www.cna.com.tw/news/aopl/202612110279.aspx",
+        "published_at": "2026-12-11T21:38:05+08:00",
+        "summary": "（中央社倫敦11日綜合外電報導）住在美國的資安研究員茲維爾表示，他駭入6個國家的線上邊境管理系統，並公布他指稱屬於多位知名人士的護照資料和簽證申請文件，包括OpenAI執行長阿特曼、英國哈利王子夫婦及法國總統馬克宏。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "資安研究員稱駭入6國系統 公布阿特曼、哈利王子夫婦等名人護照",
+          "url": "https://www.cna.com.tw/news/aopl/202612110279.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_AI職場應用調查_OECD",
+      "content_type": "digest",
+      "category": "科技",
+      "tag": "AI應用",
+      "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+      "digest": "OECD發布報告指出AI已開始提升職場生產力，但低收入及新興國家的AI採用率偏低，恐面臨落後風險。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N9",
+        "id": "https://www.cna.com.tw/news/aopl/202612110276.aspx",
+        "source": "中央通訊社",
+        "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+        "url": "https://www.cna.com.tw/news/aopl/202612110276.aspx",
+        "published_at": "2026-12-11T21:16:56+08:00",
+        "summary": "（中央社倫敦11日綜合外電報導）OECD今天發布調查報告指出，人工智慧（AI）目前在職場的採用程度雖然不高，但已開始提升生產力。低收入開發中國家及新興國家的AI採用率明顯偏低，恐有落後之虞。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+          "url": "https://www.cna.com.tw/news/aopl/202612110276.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_美國海軍第9艦隊_核武潛艦",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "美國海軍",
+      "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+      "digest": "美國海軍宣布成立第9艦隊，專責統籌14艘攜帶核彈頭的彈道飛彈潛艦及相關指揮管制，強化核武部隊部署。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/aopl/202612110222.aspx",
+        "source": "中央通訊社",
+        "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+        "url": "https://www.cna.com.tw/news/aopl/202612110222.aspx",
+        "published_at": "2026-12-11T17:59:57+08:00",
+        "summary": "（中央社華盛頓11日綜合外電報導）美國海軍近日宣布成立第9艦隊，以強化對彈道飛彈潛艦的指揮與管制，這些潛艦攜帶美國逾7成已部署核武；新艦隊將統籌14艘配備核彈頭飛彈的潛艦，以及有「末日飛機」之稱的E-6B水星飛機。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+          "url": "https://www.cna.com.tw/news/aopl/202612110222.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_美中防務工作會晤_北京",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "美中會晤",
+      "title": "川習4會前夕 中美防務工作會晤北京登場",
+      "digest": "在美中元首「川習會」即將登場前，中國官方公布第20次中美國防部工作會晤於10日至11日在北京舉行，雙方就落實兩國元首共識等議題交換意見。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": true,
+      "promote_to_edition": false,
+      "candidate_weight": 2.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N1",
+        "id": "https://www.cna.com.tw/news/acn/202612110291.aspx",
+        "source": "中央通訊社",
+        "title": "川習4會前 中美舉行國防部工作會晤",
+        "url": "https://www.cna.com.tw/news/acn/202612110291.aspx",
+        "published_at": "2026-12-11T23:01:36+08:00",
+        "summary": "（中央社台北11日電）在今年第4次美中元首「川習會」即將登場前，中國官方今天公布，第20次中美國防部工作會晤10日至11日在北京舉行，會中對於落實兩國元首重要共識等交換意見。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N13",
+          "id": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+          "source": "中央通訊社",
+          "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
+          "url": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+          "published_at": "2026-12-11T11:24:30+08:00",
+          "summary": "（中央社台北11日電）對於即將於14日、15日在美國邁阿密舉行的二十國集團（G20）峰會，中國駐美大使謝鋒預告，中國國家主席習近平與美國總統川普有望在峰會期間實現今年第4次會晤。",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N13",
+          "id": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+          "source": "中央通訊社",
+          "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
+          "url": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+          "published_at": "2026-12-11T11:24:30+08:00",
+          "summary": "（中央社台北11日電）對於即將於14日、15日在美國邁阿密舉行的二十國集團（G20）峰會，中國駐美大使謝鋒預告，中國國家主席習近平與美國總統川普有望在峰會期間實現今年第4次會晤。",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "川習4會前 中美舉行國防部工作會晤",
+          "url": "https://www.cna.com.tw/news/acn/202612110291.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "中國駐美大使謝鋒預告 川習四會G20期間有望登場",
+          "url": "https://www.cna.com.tw/news/acn/202612110072.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ]
+    },
+    {
+      "fp": "1211_中共中央經濟工作會議_房市內需",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "經濟轉型",
+      "title": "中共中央經濟會議閉幕 房市新定位列經濟轉型環節",
+      "digest": "中共中央經濟工作會議閉幕，中國官媒引述專家分析指出，房地產市場被賦予新定位，不再只是短期化解風險的對象，且擴大內需與共同富裕目標將有助改善消費。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": true,
+      "promote_to_edition": false,
+      "candidate_weight": 2.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N4",
+        "id": "https://www.cna.com.tw/news/acn/202612110261.aspx",
+        "source": "中央通訊社",
+        "title": "中共中央經濟會議 解讀：房市新定位列經濟轉型一環",
+        "url": "https://www.cna.com.tw/news/acn/202612110261.aspx",
+        "published_at": "2026-12-11T20:19:23+08:00",
+        "summary": "（中央社台北11日電）部署中國明年經濟工作的中共中央經濟工作會議昨天閉幕。中國官媒今天引述專家分析，房地產市場被賦予新定位，不再只是短期要化解風險的對象，可能成為經濟模式切換的一環。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+          "source": "中央通訊社",
+          "title": "中共中央經濟會議關注內需 學者：共同富裕有助消費",
+          "url": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+          "published_at": "2026-12-11T19:13:46+08:00",
+          "summary": "（中央社記者張淑伶北京11日）部署明年經濟工作的中共中央經濟工作會議昨天閉幕，中國學者指出，從通報來看，中國經濟穩健成長，同時面臨多方面困難，擴大內需等政策會持續，「共同富裕」目標有助改善消費。",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+          "source": "中央通訊社",
+          "title": "中共中央經濟會議關注內需 學者：共同富裕有助消費",
+          "url": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+          "published_at": "2026-12-11T19:13:46+08:00",
+          "summary": "（中央社記者張淑伶北京11日）部署明年經濟工作的中共中央經濟工作會議昨天閉幕，中國學者指出，從通報來看，中國經濟穩健成長，同時面臨多方面困難，擴大內需等政策會持續，「共同富裕」目標有助改善消費。",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "中共中央經濟會議 解讀：房市新定位列經濟轉型一環",
+          "url": "https://www.cna.com.tw/news/acn/202612110261.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "中共中央經濟會議關注內需 學者：共同富裕有助消費",
+          "url": "https://www.cna.com.tw/news/acn/202612110244.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ]
+    },
+    {
+      "fp": "1211_浙江寧波廠區火災_3死33傷",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "工安事故",
+      "title": "中國浙江寧波北侖區廠區火災 釀成3死33傷",
+      "digest": "中國浙江寧波北侖區一處堆放珍珠棉等易燃物的廠區發生火災，火勢蔓延迅速，雖已於凌晨撲滅，但仍造成3死33傷，起火原因正由有關單位調查中。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N10",
+        "id": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+        "source": "中央通訊社",
+        "title": "中國浙江寧波一處廠區火災 釀3死33傷",
+        "url": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+        "published_at": "2026-12-11T14:15:34+08:00",
+        "summary": "（中央社記者李雅雯上海11日電）中國浙江寧波北侖區一處廠區發生火災，現場堆放珍珠棉等大量易燃物，火勢蔓延迅速，今天凌晨3時39分火勢撲滅，截至目前造成3死33傷，有關單位正在釐清起火原因。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "中國浙江寧波一處廠區火災 釀3死33傷",
+          "url": "https://www.cna.com.tw/news/acn/202612110128.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_雙城論壇上海台辦_蔣萬安",
+      "content_type": "digest",
+      "category": "政策",
+      "tag": "兩岸交流",
+      "title": "雙城論壇上海台辦未獲准來台 蔣萬安表遺憾",
+      "digest": "針對上海市副市長盧山等100人獲准來台，但部分人員未獲准且陸委會未公布原因，台北市長蔣萬安表示，雙城論壇是僅存官方平台，不希望有美中不足之處。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "雙城論壇",
+        "上海台辦",
+        "蔣萬安"
+      ],
+      "primary": {
+        "batch_code": "N12",
+        "id": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+        "source": "中央通訊社",
+        "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
+        "url": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+        "published_at": "2026-12-11T11:51:49+08:00",
+        "summary": "（中央社記者葉蓁芸台北11日電）陸委會副主委兼發言人梁文傑昨天說，上海市副市長盧山等100人獲准來台，針對不准來台人員不會特別公布原因；台北市長蔣萬安今天表示，雙城論壇是最高且僅存的官方平台，不希望有美中不足之處。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
+          "url": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_藥品差額負擔制度_製藥公會",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "健保改革",
+      "title": "反對藥品差額負擔一刀切 製藥公會籲維護公平競爭",
+      "digest": "衛福部研議推動藥品差額負擔制度，國產製藥產業團體表示不應一刀切，若逾專利期藥品再開放差額負擔，等同給予二次專利保護，不利國產學名藥公平競爭。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "藥品差額負擔",
+        "製藥公會",
+        "健保"
+      ],
+      "primary": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/ahel/202612110253.aspx",
+        "source": "中央通訊社",
+        "title": "反對藥品差額負擔「一刀切」 製藥公會：不利公平競爭",
+        "url": "https://www.cna.com.tw/news/ahel/202612110253.aspx",
+        "published_at": "2026-12-11T19:50:06+08:00",
+        "summary": "（中央社記者沈佩瑤台北11日電）衛福部研議推「藥品差額負擔」制度，國產製藥產業團體表示，健保藥品差額負擔不應「一刀切」，逾專利期藥品若再開放差額負擔，等同給予「二次專利保護」，不利國產學名藥公平競爭。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "反對藥品差額負擔「一刀切」 製藥公會：不利公平競爭",
+          "url": "https://www.cna.com.tw/news/ahel/202612110253.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_台灣碳交易試行平台_淨零轉型",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "碳交易平",
+      "title": "台灣碳交易試行平台啟動 彭啓明：減碳變機會",
+      "digest": "環境部長彭啓明出席台灣碳交易試行平台啟動典禮表示，希望將減碳從成本變成機會，讓台灣的淨零轉型走成一條具競爭力的道路。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "台灣碳交易試行平台",
+        "彭啓明",
+        "淨零轉型"
+      ],
+      "primary": {
+        "batch_code": "N17",
+        "id": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+        "source": "中央通訊社",
+        "title": "彭啓明：減碳從成本變機會 提升淨零競爭力",
+        "url": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+        "published_at": "2026-12-11T19:18:50+08:00",
+        "summary": "（中央社記者汪淑芬台北11日電）環境部長彭啓明今天出席「台灣碳交易試行平台啟動典禮」，他說，希望將減碳從成本變成機會，讓台灣的淨零轉型，走成一條有競爭力的路。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "彭啓明：減碳從成本變機會 提升淨零競爭力",
+          "url": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_台灣全民安全包_經濟部",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "防災物資",
+      "title": "台灣全民安全包推雙色版 融入哨子與更新圖卡",
+      "digest": "經濟部產發署攜手設研院推出橘、黑雙色款「台灣全民安全包」，由設計師操刀將哨子融入扣件，並附贈圖卡方便民眾即時更新背包物品。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/acul/202612110243.aspx",
+        "source": "中央通訊社",
+        "title": "「台灣全民安全包」推雙色版 設計暗藏貼心小巧思",
+        "url": "https://www.cna.com.tw/news/acul/202612110243.aspx",
+        "published_at": "2026-12-11T19:09:43+08:00",
+        "summary": "（中央社記者王寶兒台北11日電）從「小橘書」出發，經濟部產發署今天攜手設研院推出橘、黑雙色款「台灣全民安全包」，由設計師徐景亭與田修銓操刀，將哨子融入扣件，附贈圖卡也方便民眾即時更新背包物品。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "「台灣全民安全包」推雙色版 設計暗藏貼心小巧思",
+          "url": "https://www.cna.com.tw/news/acul/202612110243.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_特教師攻擊公傷假_全教產",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "教育權益",
+      "title": "特教師遭攻擊請公傷假受阻 全教產籲正視身心壓力",
+      "digest": "全教產指出特教師遭學生攻擊請公傷假受阻，學校評估時忽略身心壓力；教育部回應，依法公傷假核給由學校就個案具體事實認定。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "特教師",
+        "公傷假",
+        "全教產"
+      ],
+      "primary": {
+        "batch_code": "N19",
+        "id": "https://www.cna.com.tw/news/ahel/202612110239.aspx",
+        "source": "中央通訊社",
+        "title": "特教師遭攻擊請公傷假受阻 全教產籲重視身心壓力",
+        "url": "https://www.cna.com.tw/news/ahel/202612110239.aspx",
+        "published_at": "2026-12-11T18:58:35+08:00",
+        "summary": "（中央社記者陳至中台北11日電）全國教育產業總工會今天指出，近來有特教師遭學生攻擊，想請公傷假卻受阻，學校評估准假時，忽略了身心壓力。教育部表示，依法公傷假的核給，由學校就個案具體事實認定。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "特教師遭攻擊請公傷假受阻 全教產籲重視身心壓力",
+          "url": "https://www.cna.com.tw/news/ahel/202612110239.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    },
+    {
+      "fp": "1211_2027台灣燈會_苗栗動土",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "台灣燈會",
+      "title": "2027台灣燈會在苗栗 主燈長鬃山羊造型動土祈福",
+      "digest": "2027台灣燈會將於苗栗後龍高鐵特區登場，主燈設計以台灣野山羊長鬃山羊為原型打造高達23公尺光影地標，今天舉行基座動土祈福儀式。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N20",
+        "id": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+        "source": "中央通訊社",
+        "title": "2027台灣燈會在苗栗 主燈「昂首飛揚」祈福動土",
+        "url": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+        "published_at": "2026-12-11T18:44:32+08:00",
+        "summary": "（中央社記者管瑞平苗栗縣11日電）2027台灣燈會明年2月將在苗栗後龍高鐵特區登場，主燈設計「昂首飛揚」以台灣野山羊（長鬃山羊）為原型，打造高達23公尺的光影地標，今天舉行基座動土祈福儀式。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "2027台灣燈會在苗栗 主燈「昂首飛揚」祈福動土",
+          "url": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ]
+    }
+  ],
   "total_usage": {
-    "prompt_tokens": 2949,
-    "candidates_tokens": 1,
-    "total_tokens": 2950
+    "prompt_tokens": 8906,
+    "candidates_tokens": 3375,
+    "total_tokens": 12281
   },
   "batches": [
     {
       "batch_index": 1,
       "status": "ok",
       "error": "",
-      "input_count": 1,
-      "entries": [],
+      "input_count": 20,
+      "entries": [
+        {
+          "fp": "1211_花蓮縣長選舉_重新計票",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "category": "政策",
+          "tag": "選舉訴訟",
+          "title": "花蓮縣長選舉重新計票完成 張峻陣營將提選舉無效之訴",
+          "digest": "花蓮縣長選舉完成重新計票作業，張峻陣營表示票數雖未翻轉，但選務工作違法缺失多，將在法定期間內提起選舉無效之訴。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "花蓮縣長選舉",
+            "重新計票",
+            "選舉無效"
+          ]
+        },
+        {
+          "fp": "1211_非核家園修法_核能政策",
+          "primary_id": "N15",
+          "duplicate_ids": [
+            "N5"
+          ],
+          "category": "政策",
+          "tag": "能源政策",
+          "title": "廢除非核家園修法引爭議 民團籲政院撤回並提完整評估",
+          "digest": "針對廢除非核家園公投後行政院規劃修法，民團要求撤回草案並提出完整核能政策評估；國民黨則呼籲朝野建立超越政黨輪替的長期國家能源戰略。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "非核家園",
+            "修法",
+            "能源政策"
+          ]
+        },
+        {
+          "fp": "1211_美製車進口監管_交通部",
+          "primary_id": "N13",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "美製車檢",
+          "title": "美製車未來將進口台灣 交通部：須建置監管檢測能量",
+          "digest": "立委關切台美貿易協定與美製車進口預算，交通部長陳世凱表示美製車一定會進台灣，若協定生效國內必須具備相應的監管檢測能量。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "美製車",
+            "交通部",
+            "檢測能量"
+          ]
+        },
+        {
+          "fp": "1211_藝人赴中任代表_國安修法",
+          "primary_id": "N16",
+          "duplicate_ids": [],
+          "category": "政治",
+          "tag": "兩岸交流",
+          "title": "藝人赴中任代表惹議 綠委擬修法閣揆籲交流對等",
+          "digest": "針對台灣藝人赴中國參加活動擔任代表，民進黨立委將提案修正國安相關法規；行政院長卓榮泰重申政府不反對兩岸交流，但呼籲應秉持對等尊嚴原則。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "藝人赴中",
+            "國安修法",
+            "卓榮泰"
+          ]
+        },
+        {
+          "fp": "1211_國道楊頭段拓寬_行政院",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "交通建設",
+          "title": "國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中",
+          "digest": "針對國道1號楊梅至頭份段拓寬工程多次流標，行政院長卓榮泰表示用地取得已解決，目前問題在造價調整，已請交通部核實精算並了解廠商意見。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        }
+      ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 2949,
-        "candidates_tokens": 1,
-        "total_tokens": 2950
+        "prompt_tokens": 3006,
+        "candidates_tokens": 953,
+        "total_tokens": 3959
       },
-      "raw_text": "[]"
+      "raw_text": "[\n  {\n    \"fp\": \"1211_花蓮縣長選舉_重新計票\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"政策\",\n    \"tag\": \"選舉訴訟\",\n    \"title\": \"花蓮縣長選舉重新計票完成 張峻陣營將提選舉無效之訴\",\n    \"digest\": \"花蓮縣長選舉完成重新計票作業，張峻陣營表示票數雖未翻轉，但選務工作違法缺失多，將在法定期間內提起選舉無效之訴。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"花蓮縣長選舉\",\n      \"重新計票\",\n      \"選舉無效\"\n    ]\n  },\n  {\n    \"fp\": \"1211_非核家園修法_核能政策\",\n    \"primary_id\": \"N15\",\n    \"duplicate_ids\": [\n      \"N5\"\n    ],\n    \"category\": \"政策\",\n    \"tag\": \"能源政策\",\n    \"title\": \"廢除非核家園修法引爭議 民團籲政院撤回並提完整評估\",\n    \"digest\": \"針對廢除非核家園公投後行政院規劃修法，民團要求撤回草案並提出完整核能政策評估；國民黨則呼籲朝野建立超越政黨輪替的長期國家能源戰略。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"非核家園\",\n      \"修法\",\n      \"能源政策\"\n    ]\n  },\n  {\n    \"fp\": \"1211_美製車進口監管_交通部\",\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"美製車檢測\",\n    \"title\": \"美製車未來將進口台灣 交通部：須建置監管檢測能量\",\n    \"digest\": \"立委關切台美貿易協定與美製車進口預算，交通部長陳世凱表示美製車一定會進台灣，若協定生效國內必須具備相應的監管檢測能量。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"美製車\",\n      \"交通部\",\n      \"檢測能量\"\n    ]\n  },\n  {\n    \"fp\": \"1211_藝人赴中任代表_國安修法\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"tag\": \"兩岸交流\",\n    \"title\": \"藝人赴中任代表惹議 綠委擬修法閣揆籲交流對等\",\n    \"digest\": \"針對台灣藝人赴中國參加活動擔任代表，民進黨立委將提案修正國安相關法規；行政院長卓榮泰重申政府不反對兩岸交流，但呼籲應秉持對等尊嚴原則。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"藝人赴中\",\n      \"國安修法\",\n      \"卓榮泰\"\n    ]\n  },\n  {\n    \"fp\": \"1211_國道楊頭段拓寬_行政院\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"交通建設\",\n    \"title\": \"國1楊梅頭份段拓寬多次流標 卓榮泰：造價精算調整中\",\n    \"digest\": \"針對國道1號楊梅至頭份段拓寬工程多次流標，行政院長卓榮泰表示用地取得已解決，目前問題在造價調整，已請交通部核實精算並了解廠商意見。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
+    },
+    {
+      "batch_index": 2,
+      "status": "ok",
+      "error": "",
+      "input_count": 20,
+      "entries": [
+        {
+          "fp": "1211_俄烏戰爭停火換俘_川普",
+          "primary_id": "N1",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "俄烏停火",
+          "title": "川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人",
+          "digest": "美國總統川普表示，俄羅斯總統普丁同意本月底開始實施數天停火，雙方也敲定新一波共3404人的戰俘交換協議。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_日本國防支出計畫_GDP占比3",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "日本國防",
+          "title": "高市揭日本新5年國防支出計畫 2032年前拚占GDP3%",
+          "digest": "日本首相高市早苗公布為期5年的國防支出計畫，目標在2032年3月前將年度國安相關支出提高至GDP的3%。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_邊境管理系統漏洞_知名人士護照",
+          "primary_id": "N6",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "資安漏洞",
+          "title": "資安研究員稱駭入6國系統 公布阿特曼等人護照",
+          "digest": "一名資安研究員表示他駭入6國線上邊境管理系統，並公布包括OpenAI執行長阿特曼、英國哈利王子夫婦等知名人士的護照與簽證資料。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_AI職場應用調查_OECD",
+          "primary_id": "N9",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "AI應用",
+          "title": "OECD：AI職場應用已提升生產力 窮國採用率低恐落後",
+          "digest": "OECD發布報告指出AI已開始提升職場生產力，但低收入及新興國家的AI採用率偏低，恐面臨落後風險。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_美國海軍第9艦隊_核武潛艦",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "美國海軍",
+          "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+          "digest": "美國海軍宣布成立第9艦隊，專責統籌14艘攜帶核彈頭的彈道飛彈潛艦及相關指揮管制，強化核武部隊部署。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        }
+      ],
+      "advertorial_skipped": 0,
+      "usage": {
+        "prompt_tokens": 2911,
+        "candidates_tokens": 785,
+        "total_tokens": 3696
+      },
+      "raw_text": "[\n  {\n    \"fp\": \"1211_俄烏戰爭停火換俘_川普\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"俄烏停火\",\n    \"title\": \"川普稱普丁同意新年假期俄烏停火 敲定新一波換俘3404人\",\n    \"digest\": \"美國總統川普表示，俄羅斯總統普丁同意本月底開始實施數天停火，雙方也敲定新一波共3404人的戰俘交換協議。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_日本國防支出計畫_GDP占比3%\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"日本國防\",\n    \"title\": \"高市揭日本新5年國防支出計畫 2032年前拚占GDP3%\",\n    \"digest\": \"日本首相高市早苗公布為期5年的國防支出計畫，目標在2032年3月前將年度國安相關支出提高至GDP的3%。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_邊境管理系統漏洞_知名人士護照\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"資安漏洞\",\n    \"title\": \"資安研究員稱駭入6國系統 公布阿特曼等人護照\",\n    \"digest\": \"一名資安研究員表示他駭入6國線上邊境管理系統，並公布包括OpenAI執行長阿特曼、英國哈利王子夫婦等知名人士的護照與簽證資料。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_AI職場應用調查_OECD\",\n    \"primary_id\": \"N9\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"AI應用\",\n    \"title\": \"OECD：AI職場應用已提升生產力 窮國採用率低恐落後\",\n    \"digest\": \"OECD發布報告指出AI已開始提升職場生產力，但低收入及新興國家的AI採用率偏低，恐面臨落後風險。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_美國海軍第9艦隊_核武潛艦\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"美國海軍\",\n    \"title\": \"美國海軍成立第9艦隊 統籌搭載核武潛艦部隊\",\n    \"digest\": \"美國海軍宣布成立第9艦隊，專責統籌14艘攜帶核彈頭的彈道飛彈潛艦及相關指揮管制，強化核武部隊部署。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
+    },
+    {
+      "batch_index": 3,
+      "status": "ok",
+      "error": "",
+      "input_count": 20,
+      "entries": [
+        {
+          "fp": "1211_美中防務工作會晤_北京",
+          "primary_id": "N1",
+          "duplicate_ids": [
+            "N13"
+          ],
+          "category": "國際",
+          "tag": "美中會晤",
+          "title": "川習4會前夕 中美防務工作會晤北京登場",
+          "digest": "在美中元首「川習會」即將登場前，中國官方公布第20次中美國防部工作會晤於10日至11日在北京舉行，雙方就落實兩國元首共識等議題交換意見。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_中共中央經濟工作會議_房市內需",
+          "primary_id": "N4",
+          "duplicate_ids": [
+            "N5"
+          ],
+          "category": "國際",
+          "tag": "經濟轉型",
+          "title": "中共中央經濟會議閉幕 房市新定位列經濟轉型環節",
+          "digest": "中共中央經濟工作會議閉幕，中國官媒引述專家分析指出，房地產市場被賦予新定位，不再只是短期化解風險的對象，且擴大內需與共同富裕目標將有助改善消費。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_浙江寧波廠區火災_3死33傷",
+          "primary_id": "N10",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "工安事故",
+          "title": "中國浙江寧波北侖區廠區火災 釀成3死33傷",
+          "digest": "中國浙江寧波北侖區一處堆放珍珠棉等易燃物的廠區發生火災，火勢蔓延迅速，雖已於凌晨撲滅，但仍造成3死33傷，起火原因正由有關單位調查中。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_雙城論壇上海台辦_蔣萬安",
+          "primary_id": "N12",
+          "duplicate_ids": [],
+          "category": "政策",
+          "tag": "兩岸交流",
+          "title": "雙城論壇上海台辦未獲准來台 蔣萬安表遺憾",
+          "digest": "針對上海市副市長盧山等100人獲准來台，但部分人員未獲准且陸委會未公布原因，台北市長蔣萬安表示，雙城論壇是僅存官方平台，不希望有美中不足之處。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "雙城論壇",
+            "上海台辦",
+            "蔣萬安"
+          ]
+        },
+        {
+          "fp": "1211_藥品差額負擔制度_製藥公會",
+          "primary_id": "N16",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "健保改革",
+          "title": "反對藥品差額負擔一刀切 製藥公會籲維護公平競爭",
+          "digest": "衛福部研議推動藥品差額負擔制度，國產製藥產業團體表示不應一刀切，若逾專利期藥品再開放差額負擔，等同給予二次專利保護，不利國產學名藥公平競爭。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "藥品差額負擔",
+            "製藥公會",
+            "健保"
+          ]
+        },
+        {
+          "fp": "1211_台灣碳交易試行平台_淨零轉型",
+          "primary_id": "N17",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "碳交易平",
+          "title": "台灣碳交易試行平台啟動 彭啓明：減碳變機會",
+          "digest": "環境部長彭啓明出席台灣碳交易試行平台啟動典禮表示，希望將減碳從成本變成機會，讓台灣的淨零轉型走成一條具競爭力的道路。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "台灣碳交易試行平台",
+            "彭啓明",
+            "淨零轉型"
+          ]
+        },
+        {
+          "fp": "1211_台灣全民安全包_經濟部",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "防災物資",
+          "title": "台灣全民安全包推雙色版 融入哨子與更新圖卡",
+          "digest": "經濟部產發署攜手設研院推出橘、黑雙色款「台灣全民安全包」，由設計師操刀將哨子融入扣件，並附贈圖卡方便民眾即時更新背包物品。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_特教師攻擊公傷假_全教產",
+          "primary_id": "N19",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "教育權益",
+          "title": "特教師遭攻擊請公傷假受阻 全教產籲正視身心壓力",
+          "digest": "全教產指出特教師遭學生攻擊請公傷假受阻，學校評估時忽略身心壓力；教育部回應，依法公傷假核給由學校就個案具體事實認定。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "特教師",
+            "公傷假",
+            "全教產"
+          ]
+        },
+        {
+          "fp": "1211_2027台灣燈會_苗栗動土",
+          "primary_id": "N20",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "台灣燈會",
+          "title": "2027台灣燈會在苗栗 主燈長鬃山羊造型動土祈福",
+          "digest": "2027台灣燈會將於苗栗後龍高鐵特區登場，主燈設計以台灣野山羊長鬃山羊為原型打造高達23公尺光影地標，今天舉行基座動土祈福儀式。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        }
+      ],
+      "advertorial_skipped": 0,
+      "usage": {
+        "prompt_tokens": 2989,
+        "candidates_tokens": 1637,
+        "total_tokens": 4626
+      },
+      "raw_text": "[\n  {\n    \"fp\": \"1211_美中防務工作會晤_北京\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [\"N13\"],\n    \"category\": \"國際\",\n    \"tag\": \"美中會晤\",\n    \"title\": \"川習4會前夕 中美防務工作會晤北京登場\",\n    \"digest\": \"在美中元首「川習會」即將登場前，中國官方公布第20次中美國防部工作會晤於10日至11日在北京舉行，雙方就落實兩國元首共識等議題交換意見。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_中共中央經濟工作會議_房市內需\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [\"N5\"],\n    \"category\": \"國際\",\n    \"tag\": \"經濟轉型\",\n    \"title\": \"中共中央經濟會議閉幕 房市新定位列經濟轉型環節\",\n    \"digest\": \"中共中央經濟工作會議閉幕，中國官媒引述專家分析指出，房地產市場被賦予新定位，不再只是短期化解風險的對象，且擴大內需與共同富裕目標將有助改善消費。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_浙江寧波廠區火災_3死33傷\",\n    \"primary_id\": \"N10\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"工安事故\",\n    \"title\": \"中國浙江寧波北侖區廠區火災 釀成3死33傷\",\n    \"digest\": \"中國浙江寧波北侖區一處堆放珍珠棉等易燃物的廠區發生火災，火勢蔓延迅速，雖已於凌晨撲滅，但仍造成3死33傷，起火原因正由有關單位調查中。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_雙城論壇上海台辦_蔣萬安\",\n    \"primary_id\": \"N12\",\n    \"duplicate_ids\": [],\n    \"category\": \"政策\",\n    \"tag\": \"兩岸交流\",\n    \"title\": \"雙城論壇上海台辦未獲准來台 蔣萬安表遺憾\",\n    \"digest\": \"針對上海市副市長盧山等100人獲准來台，但部分人員未獲准且陸委會未公布原因，台北市長蔣萬安表示，雙城論壇是僅存官方平台，不希望有美中不足之處。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"雙城論壇\",\n      \"上海台辦\",\n      \"蔣萬安\"\n    ]\n  },\n  {\n    \"fp\": \"1211_藥品差額負擔制度_製藥公會\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"健保改革\",\n    \"title\": \"反對藥品差額負擔一刀切 製藥公會籲維護公平競爭\",\n    \"digest\": \"衛福部研議推動藥品差額負擔制度，國產製藥產業團體表示不應一刀切，若逾專利期藥品再開放差額負擔，等同給予二次專利保護，不利國產學名藥公平競爭。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"藥品差額負擔\",\n      \"製藥公會\",\n      \"健保\"\n    ]\n  },\n  {\n    \"fp\": \"1211_台灣碳交易試行平台_淨零轉型\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"碳交易平台\",\n    \"title\": \"台灣碳交易試行平台啟動 彭啓明：減碳變機會\",\n    \"digest\": \"環境部長彭啓明出席台灣碳交易試行平台啟動典禮表示，希望將減碳從成本變成機會，讓台灣的淨零轉型走成一條具競爭力的道路。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"台灣碳交易試行平台\",\n      \"彭啓明\",\n      \"淨零轉型\"\n    ]\n  },\n  {\n    \"fp\": \"1211_台灣全民安全包_經濟部\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"防災物資\",\n    \"title\": \"台灣全民安全包推雙色版 融入哨子與更新圖卡\",\n    \"digest\": \"經濟部產發署攜手設研院推出橘、黑雙色款「台灣全民安全包」，由設計師操刀將哨子融入扣件，並附贈圖卡方便民眾即時更新背包物品。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_特教師攻擊公傷假_全教產\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"教育權益\",\n    \"title\": \"特教師遭攻擊請公傷假受阻 全教產籲正視身心壓力\",\n    \"digest\": \"全教產指出特教師遭學生攻擊請公傷假受阻，學校評估時忽略身心壓力；教育部回應，依法公傷假核給由學校就個案具體事實認定。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"特教師\",\n      \"公傷假\",\n      \"全教產\"\n    ]\n  },\n  {\n    \"fp\": \"1211_2027台灣燈會_苗栗動土\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"台灣燈會\",\n    \"title\": \"2027台灣燈會在苗栗 主燈長鬃山羊造型動土祈福\",\n    \"digest\": \"2027台灣燈會將於苗栗後龍高鐵特區登場，主燈設計以台灣野山羊長鬃山羊為原型打造高達23公尺光影地標，今天舉行基座動土祈福儀式。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
     }
   ],
-  "slot": "run_0432",
-  "generated_at": "2026-12-12T04:32:37+08:00"
+  "slot": "run_0458",
+  "generated_at": "2026-12-12T04:58:36+08:00"
 }

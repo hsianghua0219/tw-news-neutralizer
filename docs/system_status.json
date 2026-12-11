@@ -1,63 +1,41 @@
 {
-  "updated_at": "2026-12-12T04:32:37+08:00",
+  "updated_at": "2026-12-12T04:58:36+08:00",
   "daily_reset_hour": 0,
   "writer_model": "gemini-3.5-flash-lite",
   "latest_edition": {
     "date": "26/12/12",
     "cycle_date": "26/12/12",
-    "slot": "run_0432",
-    "generated_at": "2026-12-12T04:32:37+08:00",
-    "article_count": 0,
-    "digest_count": 0,
-    "edition_count": 0,
-    "total_tokens": 2950,
+    "slot": "run_0458",
+    "generated_at": "2026-12-12T04:58:36+08:00",
+    "article_count": 19,
+    "digest_count": 12,
+    "edition_count": 7,
+    "total_tokens": 21121,
     "edition_file": "./editions/26/12/12/latest.json"
   },
-  "latest_article_count": 0,
-  "edition_total_count": 14,
-  "digest_count": 0,
-  "edition_count": 0,
+  "latest_article_count": 19,
+  "edition_total_count": 7,
+  "digest_count": 12,
+  "edition_count": 7,
   "total_usage": {
-    "prompt_tokens": 2949,
-    "candidates_tokens": 1,
-    "total_tokens": 2950
+    "prompt_tokens": 14896,
+    "candidates_tokens": 6225,
+    "total_tokens": 21121
   },
   "monthly_usage": {
-    "26/12": 58896
+    "26/12": 21121
   },
   "recent_editions": [
     {
       "date": "26/12/12",
       "cycle_date": "26/12/12",
-      "slot": "run_0432",
-      "generated_at": "2026-12-12T04:32:37+08:00",
-      "article_count": 0,
-      "digest_count": 0,
-      "edition_count": 0,
-      "total_tokens": 2950,
+      "slot": "run_0458",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "article_count": 19,
+      "digest_count": 12,
+      "edition_count": 7,
+      "total_tokens": 21121,
       "edition_file": "./editions/26/12/12/latest.json"
-    },
-    {
-      "date": "26/12/12",
-      "cycle_date": "26/12/12",
-      "slot": "run_0235",
-      "generated_at": "2026-12-12T02:35:15+08:00",
-      "article_count": 55,
-      "digest_count": 45,
-      "edition_count": 10,
-      "total_tokens": 32677,
-      "edition_file": "./editions/26/12/12/latest.json"
-    },
-    {
-      "date": "26/12/11",
-      "cycle_date": "26/12/11",
-      "slot": "run_1731",
-      "generated_at": "2026-12-11T17:31:17+08:00",
-      "article_count": 52,
-      "digest_count": 48,
-      "edition_count": 4,
-      "total_tokens": 23269,
-      "edition_file": "./editions/26/12/11/latest.json"
     }
   ]
 }
