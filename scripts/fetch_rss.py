@@ -39,9 +39,49 @@ def _google_news_site_rss(domain: str) -> str:
     return f"https://news.google.com/rss/search?q={query}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
 
 
+# 優先順序數字越小越先抓、越優先保住名額；max_kept 限制單一來源本次最多保留幾筆，避免海量來源擠壓其他媒體
 DEFAULT_FEEDS = [
     {
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+        "priority": 10,
+        "max_kept": 25,
+    },
+    {
+        "source": "環境資訊中心",
+        "url": "https://e-info.org.tw/rss/eic.xml",
+        "priority": 20,
+        "max_kept": 15,
+    },
+    {
+        "source": "上下游 News&Market",
+        "url": "https://www.newsmarket.com.tw/feed/",
+        "channel": "reader",
+        "referer": "https://www.newsmarket.com.tw/",
+        "priority": 25,
+        "max_kept": 15,
+        "fallback_urls": [
+            "https://www.newsmarket.com.tw/feed/atom/",
+            _google_news_site_rss("newsmarket.com.tw"),
+        ],
+    },
+    {
+        "source": "中央廣播電臺 Rti",
+        "url": "https://www.rti.org.tw/rss",
+        "channel": "reader",
+        "referer": "https://www.rti.org.tw/",
+        "priority": 30,
+        "max_kept": 15,
+        "fallback_urls": [
+            "https://www.rti.org.tw/rss/news",
+            _google_news_site_rss("rti.org.tw"),
+        ],
+    },
+    {
         "source": "中央通訊社",
+        "priority": 50,
+        "max_kept": 28,
+        "max_items_per_url": 8,
         "urls": [
             "https://feeds.feedburner.com/rsscna/politics",
             "https://feeds.feedburner.com/rsscna/intworld",
@@ -53,37 +93,11 @@ DEFAULT_FEEDS = [
         ],
     },
     {
-        "source": "公視新聞網",
-        "url": "https://news.pts.org.tw/xml/newsfeed.xml",
-    },
-    {
-        "source": "中央廣播電臺 Rti",
-        "url": "https://www.rti.org.tw/rss",
-        "channel": "reader",
-        "referer": "https://www.rti.org.tw/",
-        "fallback_urls": [
-            "https://www.rti.org.tw/rss/news",
-            _google_news_site_rss("rti.org.tw"),
-        ],
-    },
-    {
-        "source": "上下游 News&Market",
-        "url": "https://www.newsmarket.com.tw/feed/",
-        "channel": "reader",
-        "referer": "https://www.newsmarket.com.tw/",
-        "fallback_urls": [
-            "https://www.newsmarket.com.tw/feed/atom/",
-            _google_news_site_rss("newsmarket.com.tw"),
-        ],
-    },
-    {
-        "source": "環境資訊中心",
-        "url": "https://e-info.org.tw/rss/eic.xml",
-    },
-    {
         "source": "Google新聞台灣焦點",
         "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "priority": 60,
         "max_items": 15,
+        "max_kept": 10,
     },
 ]
 
@@ -291,14 +305,35 @@ def _fetch_single_xml(
     return _parse_xml_bytes(raw_bytes)
 
 
+def _order_feeds_by_priority(
+    feeds: list[dict[str, Any]],
+    prioritize_sources: bool = True,
+) -> list[dict[str, Any]]:
+    indexed = list(enumerate(feeds))
+    if not prioritize_sources:
+        return feeds
+    indexed.sort(
+        key=lambda pair: (
+            int(pair[1].get("priority", 50)),
+            0 if "公視" in str(pair[1].get("source", "")) else 1,
+            pair[0],
+        )
+    )
+    return [feed for _, feed in indexed]
+
+
 def fetch_recent_rss(
     feeds: list[dict[str, Any]] | None = None,
     hours: int = 12,
     max_items_per_feed: int = 40,
     timeout: int = 15,
     rss_text_max_chars: int = 1200,
+    prioritize_sources: bool = True,
+    max_total_items: int | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    feeds = feeds or DEFAULT_FEEDS
+    raw_feeds = feeds or DEFAULT_FEEDS
+    ordered_feeds = _order_feeds_by_priority(raw_feeds, prioritize_sources=prioritize_sources)
+
     now_tw = datetime.now(TZ_TAIPEI)
     cutoff = now_tw - timedelta(hours=hours)
     collected: list[dict[str, Any]] = []
@@ -308,11 +343,16 @@ def fetch_recent_rss(
     cffi_session = cffi_requests.Session() if cffi_requests is not None else None
 
     try:
-        for feed in feeds:
+        for feed in ordered_feeds:
+            if max_total_items is not None and len(collected) >= max_total_items:
+                break
+
             source = feed["source"]
             urls = feed["urls"] if "urls" in feed else [feed["url"]]
             fallback_urls = list(feed.get("fallback_urls") or [])
-            feed_cap = int(feed.get("max_items") or max_items_per_feed)
+            per_url_cap = int(feed.get("max_items_per_url") or feed.get("max_items") or max_items_per_feed)
+            source_keep_cap = feed.get("max_kept")
+            source_keep_limit = int(source_keep_cap) if source_keep_cap is not None else None
             channel = str(feed.get("channel") or "browser").strip().lower()
             referer = str(feed.get("referer") or "").strip()
             kept_count = 0
@@ -320,6 +360,11 @@ def fetch_recent_rss(
             feed_errors = 0
 
             for url in urls:
+                if max_total_items is not None and len(collected) >= max_total_items:
+                    break
+                if source_keep_limit is not None and kept_count >= source_keep_limit:
+                    break
+
                 try:
                     root = _fetch_single_xml(
                         url=url,
@@ -337,10 +382,15 @@ def fetch_recent_rss(
 
                 entries = (
                     root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
-                )[:feed_cap]
+                )[:per_url_cap]
                 scanned_count += len(entries)
 
                 for entry in entries:
+                    if max_total_items is not None and len(collected) >= max_total_items:
+                        break
+                    if source_keep_limit is not None and kept_count >= source_keep_limit:
+                        break
+
                     title = " ".join(
                         _clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")).split()
                     )
@@ -380,6 +430,7 @@ def fetch_recent_rss(
             source_stats.append(
                 {
                     "source": source,
+                    "priority": int(feed.get("priority", 50)),
                     "kept": kept_count,
                     "scanned": scanned_count,
                     "errors": feed_errors,
@@ -416,7 +467,7 @@ def print_run_report(
         "=== RSS 抓取與查重報告 ===",
         f"基準時間：{report['now_tw']}（近 {report['hours']} 小時，門檻：{report['cutoff_tw']}）",
         f"統計結果：時間窗內 {report['raw_kept']} 筆 -> 候選 {deduped_count} 筆（去重/略過 {dropped_count} 筆）",
-        "來源分佈：",
+        "來源分佈（依抓取優先序）：",
     ]
 
     for s in report["source_stats"]:
