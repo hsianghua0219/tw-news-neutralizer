@@ -52,10 +52,24 @@ def _resolve_dt_from_candidates(*raw_values: Any) -> datetime:
     return now_taipei()
 
 
-def extract_valid_sources(item: dict[str, Any], art: dict[str, Any] | None = None) -> list[dict[str, str]]:
-    """萃取具備有效網址的來源，排除重複連結。"""
+def _normalize_source_role(raw_tag: Any, is_primary: bool = False, is_adopted: bool = False) -> str:
+    if is_primary or is_adopted:
+        return "整合採納"
+    s = str(raw_tag or "").strip()
+    if s in {"整合採納", "相關新聞"}:
+        return s
+    return "相關新聞"
+
+
+def extract_valid_sources(
+    item: dict[str, Any],
+    art: dict[str, Any] | None = None,
+    adopted_urls: set[str] | None = None,
+) -> list[dict[str, str]]:
+    """萃取具備有效網址的來源，排除重複連結，並以「整合採納 / 相關新聞」標記。"""
     art = art or {}
-    candidates: list[tuple[str, Any]] = []
+    adopted_set = {u.rstrip("/").lower() for u in (adopted_urls or set()) if str(u or "").strip()}
+    candidates: list[tuple[str, Any, bool]] = []
     primary = (
         item.get("primary")
         or item.get("primary_source")
@@ -63,24 +77,24 @@ def extract_valid_sources(item: dict[str, Any], art: dict[str, Any] | None = Non
         or art.get("primary_source")
     )
     if primary:
-        candidates.append(("主來源", primary))
+        candidates.append(("整合採納", primary, True))
 
-    for tag, key in (
-        ("多源補充", "supplemental_refs"),
-        ("多源補充", "duplicates"),
-        ("相關報導", "related_coverage"),
-        ("參考來源", "source_links"),
-        ("參考來源", "sources"),
+    for default_role, key in (
+        ("相關新聞", "supplemental_refs"),
+        ("相關新聞", "duplicates"),
+        ("相關新聞", "related_coverage"),
+        ("相關新聞", "source_links"),
+        ("相關新聞", "sources"),
     ):
         for owner in (item, art):
             arr = owner.get(key)
             if isinstance(arr, list):
                 for entry in arr:
-                    candidates.append((tag, entry))
+                    candidates.append((default_role, entry, False))
 
     seen_urls: set[str] = set()
     valid: list[dict[str, str]] = []
-    for tag, entry in candidates:
+    for default_role, entry, is_primary in candidates:
         if not isinstance(entry, dict):
             continue
         raw_url = str(entry.get("url") or entry.get("link") or entry.get("href") or "").strip()
@@ -90,8 +104,15 @@ def extract_valid_sources(item: dict[str, Any], art: dict[str, Any] | None = Non
         if norm_key in seen_urls:
             continue
         seen_urls.add(norm_key)
+        entry_role = entry.get("role") or entry.get("tag") or default_role
+        role = _normalize_source_role(
+            entry_role,
+            is_primary=is_primary,
+            is_adopted=(norm_key in adopted_set),
+        )
         valid.append({
-            "tag": tag,
+            "role": role,
+            "tag": role,
             "source": str(entry.get("source") or entry.get("publisher") or "來源").strip(),
             "title": str(entry.get("title") or entry.get("headline") or raw_url).strip(),
             "url": raw_url,
@@ -182,7 +203,12 @@ def _build_edition_canonical(
     published_at = str(
         art.get("published_at") or primary.get("published_at") or item.get("published_at") or art_dt.isoformat()
     ).strip()
-    valid_sources = extract_valid_sources(item, art)
+    adopted_urls: set[str] = set()
+    for src_link in item.get("source_links") or []:
+        if isinstance(src_link, dict) and src_link.get("role") == "整合採納" and src_link.get("url"):
+            adopted_urls.add(str(src_link["url"]).strip())
+
+    valid_sources = extract_valid_sources(item, art, adopted_urls=adopted_urls)
     source_names = _collect_source_names(valid_sources, item)
 
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
