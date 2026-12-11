@@ -12,7 +12,6 @@ from google.genai import types
 from gemini_core import (
     DEFAULT_PHENOMENON_MODEL,
     DEFAULT_PHENOMENON_PROMPT_FILE,
-    TAIPEI_TZ,
     call_with_503_retry,
     extract_usage,
     load_prompt_text,
@@ -121,7 +120,7 @@ def _collect_candidate_reports(
         p = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
         _add(
             title=ev.get("title") or p.get("title"),
-            summary=ev.get("summary") or p.get("summary") or p.get("rss_text"),
+            summary=ev.get("digest") or ev.get("summary") or p.get("summary") or p.get("rss_text"),
             source=p.get("source"),
             category=ev.get("category"),
             tag=ev.get("tag"),
@@ -138,7 +137,7 @@ def _collect_candidate_reports(
         p = art.get("primary") if isinstance(art.get("primary"), dict) else {}
         _add(
             title=a.get("title") or art.get("title") or p.get("title"),
-            summary=a.get("summary") or art.get("summary") or p.get("summary"),
+            summary=a.get("background") or a.get("summary") or art.get("summary") or p.get("summary"),
             source=p.get("source") or a.get("source"),
             category=art.get("category") or a.get("category"),
             tag=art.get("tag") or a.get("tag"),
@@ -191,23 +190,49 @@ def _resolve_category_and_tag(
     return "社會", ""
 
 
-def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]:
+def _extract_json_object(raw_text: str) -> dict[str, Any]:
     text = (raw_text or "").strip()
+    if not text:
+        raise ValueError("議題模型回傳空白內容")
     if text.startswith("```"):
         text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```")).strip()
-    parsed = json.loads(text)
+
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            parsed = json.loads(text[start : end + 1])
+        else:
+            raise
+
+    if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+        parsed = parsed[0]
+
     if not isinstance(parsed, dict):
         raise ValueError("議題模型回傳非 JSON 物件")
+    return parsed
+
+
+def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]:
+    parsed = _extract_json_object(raw_text)
 
     confirmed = bool(parsed.get("confirmed", False))
     matched_id = str(parsed.get("matched_existing_id") or "").strip()
-    issue_title = str(parsed.get("issue_title") or "").strip()
+    issue_title = str(parsed.get("issue_title") or parsed.get("title") or "").strip()
     summary = str(parsed.get("summary") or "").strip()
 
     raw_indices = parsed.get("related_indices") if isinstance(parsed.get("related_indices"), list) else []
     related_indices: list[int] = []
-    for idx in raw_indices:
-        if isinstance(idx, int) and 0 <= idx < candidate_count and idx not in related_indices:
+    for raw_idx in raw_indices:
+        if isinstance(raw_idx, bool):
+            continue
+        try:
+            idx = int(raw_idx)
+        except (ValueError, TypeError):
+            continue
+        if 0 <= idx < candidate_count and idx not in related_indices:
             related_indices.append(idx)
 
     return {
@@ -245,6 +270,7 @@ def _upsert_issue(
     new_headlines = [c["title"] for c in matched_candidates if c.get("title")]
 
     category, tag = _resolve_category_and_tag(target_item, candidates, parsed["related_indices"])
+    fallback_summary = "；".join(h for h in new_headlines[:3] if h)
 
     if target_item is not None:
         target_item["category"] = category
@@ -253,6 +279,8 @@ def _upsert_issue(
             target_item["issue_title"] = parsed["issue_title"]
         if parsed["summary"]:
             target_item["summary"] = parsed["summary"]
+        elif not str(target_item.get("summary") or "").strip() and fallback_summary:
+            target_item["summary"] = fallback_summary
         target_item["updated_at"] = now_iso
 
         fps = list(target_item.get("source_fps") or [])
@@ -286,7 +314,7 @@ def _upsert_issue(
         "category": category,
         "tag": tag,
         "issue_title": parsed["issue_title"],
-        "summary": parsed["summary"],
+        "summary": parsed["summary"] or fallback_summary,
         "report_count": max(1, len(matched_candidates)),
         "source_fps": new_fps[:50],
         "sources": new_sources[:20],
