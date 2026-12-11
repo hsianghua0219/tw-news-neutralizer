@@ -19,7 +19,7 @@
     parseTopicPerspectives,
     getDigestLink,
     getRelatedNewsLinks,
-    findMatchingEdition,
+    findGeneratedEdition,
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
@@ -145,31 +145,45 @@
   }
 
   /**
-   * 單行精簡來源列：媒體標籤 + 單行標題（超出自動變 … 不換行）
+   * 單行不換行來源列：標籤 + 標題（超出自動變 … 不換行）
    */
-  function renderDirectSourceDivLink(entry, extraClass = "") {
+  function renderDirectSourceDivLink(entry) {
     const href = isSafeHttpUrl(entry.url) ? entry.url : "";
     const publisher = String(entry.source || "新聞來源").trim();
     const headline = String(entry.title || href || "查看報導").trim();
-    const editionBadge = entry.isEdition ? `<span class="source-edition-tag">正刊</span>` : "";
 
     const innerHtml = `
-      ${editionBadge}
       <span class="source-publisher">${escapeHtml(publisher)}</span>
       <span class="source-headline">${escapeHtml(headline)}</span>
     `;
 
     if (href) {
       return `
-        <a class="source-link-div ${extraClass}".trim() href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
+        <a class="source-link-div" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
           ${innerHtml}
         </a>
       `;
     }
 
     return `
-      <div class="source-link-div is-unlinked ${extraClass}".trim() title="${escapeHtml(`${publisher}：${headline}`)}">
+      <div class="source-link-div is-unlinked" title="${escapeHtml(`${publisher}：${headline}`)}">
         ${innerHtml}
+      </div>
+    `;
+  }
+
+  /**
+   * 議題額外導向「站內已生成正刊」的單行連結
+   */
+  function renderTopicGeneratedEditionLink(edition) {
+    if (!edition || !edition.fp) return "";
+    return `
+      <div class="topic-edition-jump-wrap">
+        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(edition.fp)}" data-open-edition-fp="${escapeHtml(edition.fp)}" title="${escapeHtml(edition.title)}">
+          <span class="topic-edition-badge">已生成正刊</span>
+          <span class="topic-edition-title">${escapeHtml(edition.title)}</span>
+          <span class="topic-edition-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     `;
   }
@@ -409,51 +423,23 @@
     `;
   }
 
-  function buildTopicSourceEntries(topic) {
-    const entries = [];
-    const seenUrls = new Set();
-
-    const matchedEdition = findMatchingEdition(topic);
-    if (matchedEdition && isSafeHttpUrl(matchedEdition.url)) {
-      const key = matchedEdition.url.replace(/\/+$/, "").toLowerCase();
-      seenUrls.add(key);
-      entries.push({
-        source: matchedEdition.source || "多源彙整正刊",
-        title: matchedEdition.title || "對應正刊報導",
-        url: matchedEdition.url,
-        publishedAt: matchedEdition.publishedAt || "",
-        isEdition: true,
-      });
-    }
-
+  function buildTopicExternalSourceEntries(topic) {
     const objectSources = normalizeSources(topic);
-    for (const s of objectSources) {
-      const key = s.url.replace(/\/+$/, "").toLowerCase();
-      if (seenUrls.has(key)) continue;
-      seenUrls.add(key);
-      entries.push({ ...s, isEdition: false });
-    }
+    if (objectSources.length) return objectSources;
 
-    if (!entries.length) {
-      const recentTitles = Array.isArray(topic.recent_titles)
-        ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
-        : [];
-      const sourceNames = Array.isArray(topic.sources)
-        ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
-        : [];
+    const recentTitles = Array.isArray(topic.recent_titles)
+      ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
+      : [];
+    const sourceNames = Array.isArray(topic.sources)
+      ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
+      : [];
 
-      recentTitles.forEach((t, i) => {
-        entries.push({
-          source: sourceNames[i] || sourceNames[0] || "媒體來源",
-          title: t,
-          url: matchedEdition?.url || "",
-          publishedAt: "",
-          isEdition: i === 0 && Boolean(matchedEdition?.url),
-        });
-      });
-    }
-
-    return entries;
+    return recentTitles.map((t, i) => ({
+      source: sourceNames[i] || sourceNames[0] || "媒體來源",
+      title: t,
+      url: "",
+      publishedAt: "",
+    }));
   }
 
   function renderTopicPerspectivesList(perspectives) {
@@ -493,15 +479,12 @@
         const contextText = topic.summary || topic.context || topic.latest_observation || "";
         const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
         const isExpanded = state.expandedTopicId === id;
-        const sourceEntries = buildTopicSourceEntries(topic);
+        const generatedEdition = findGeneratedEdition(topic);
+        const sourceEntries = buildTopicExternalSourceEntries(topic);
         const perspectives = parseTopicPerspectives(topic.perspectives);
 
         const sourceItemsHtml = sourceEntries.length
-          ? `<div class="source-link-list">${sourceEntries
-              .map((entry, entryIdx) =>
-                renderDirectSourceDivLink(entry, entryIdx === 0 && entry.isEdition ? "is-edition-first" : "")
-              )
-              .join("")}</div>`
+          ? `<div class="source-link-list">${sourceEntries.map((entry) => renderDirectSourceDivLink(entry)).join("")}</div>`
           : `<p class="muted">尚無相關來源報導。</p>`;
 
         return `
@@ -514,6 +497,7 @@
             <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
             ${renderTopicKeywords(tags)}
             ${contextText ? `<p class="story-lead">${escapeHtml(contextText)}</p>` : ""}
+            ${renderTopicGeneratedEditionLink(generatedEdition)}
             ${
               isExpanded
                 ? `
@@ -521,7 +505,7 @@
                 ${contextText ? `<h4 class="detail-subheading">議題摘要</h4><p class="story-background">${escapeHtml(contextText)}</p>` : ""}
                 ${renderTopicPerspectivesList(perspectives)}
                 <div class="sources-panel">
-                  <span class="sources-heading">相關報導與來源（${sourceEntries.length}）</span>
+                  <span class="sources-heading">相關來源（${sourceEntries.length}）</span>
                   ${sourceItemsHtml}
                 </div>
               </div>
