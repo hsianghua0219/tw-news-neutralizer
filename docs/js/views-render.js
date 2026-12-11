@@ -6,6 +6,7 @@
     els,
     saveStoredPrefs,
     escapeHtml,
+    isSafeHttpUrl,
     getCategory,
     getTags,
     getContentType,
@@ -16,6 +17,8 @@
     getResetAnchorInfo,
     normalizeSources,
     getDigestLink,
+    getRelatedNewsLinks,
+    findMatchingEdition,
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
@@ -42,21 +45,21 @@
 
   function getComfortTagStyle(tagText) {
     const h = hashTag(tagText) % 360;
-    const satBucket = hashTag(`${tagText}:s`) % 13; // 0..12
-    const lumBucket = hashTag(`${tagText}:l`) % 5;  // 0..4
+    const satBucket = hashTag(`${tagText}:s`) % 13;
+    const lumBucket = hashTag(`${tagText}:l`) % 5;
 
     if (state.theme === "dark") {
-      const s = 20 + satBucket; // 20%..32%
-      const bgL = 18 + lumBucket; // 18%..22%
-      const fgL = 77 + lumBucket * 2; // 77%..85%
-      const bdL = 29 + lumBucket; // 29%..33%
+      const s = 20 + satBucket;
+      const bgL = 18 + lumBucket;
+      const fgL = 77 + lumBucket * 2;
+      const bdL = 29 + lumBucket;
       return `--tag-bg:hsl(${h} ${s}% ${bgL}%);--tag-fg:hsl(${h} ${s + 4}% ${fgL}%);--tag-bd:hsl(${h} ${s}% ${bdL}%);`;
     }
 
-    const s = 24 + satBucket; // 24%..36%
-    const bgL = 89 + Math.min(4, lumBucket); // 89%..93%
-    const fgL = 25 + lumBucket * 2; // 25%..33%
-    const bdL = 77 + Math.min(4, lumBucket); // 77%..81%
+    const s = 24 + satBucket;
+    const bgL = 89 + Math.min(4, lumBucket);
+    const fgL = 25 + lumBucket * 2;
+    const bdL = 77 + Math.min(4, lumBucket);
     return `--tag-bg:hsl(${h} ${s}% ${bgL}%);--tag-fg:hsl(${h} ${s + 5}% ${fgL}%);--tag-bd:hsl(${h} ${s}% ${bdL}%);`;
   }
 
@@ -135,9 +138,40 @@
   }
 
   function renderExternalLinkHtml(url, publisher) {
-    if (!url || !/^https?:\/\//i.test(url)) return "";
+    if (!isSafeHttpUrl(url)) return "";
     const label = `訪問${String(publisher || "原站").trim()}閱讀全文 ↗`;
     return `<a class="visit-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  }
+
+  function renderDirectSourceDivLink(entry, extraClass = "") {
+    const href = isSafeHttpUrl(entry.url) ? entry.url : "";
+    const publisher = String(entry.source || "新聞來源").trim();
+    const headline = String(entry.title || "").trim();
+    const timeStr = entry.publishedAt ? formatTime(entry.publishedAt) : "";
+    const badgeHtml = entry.isEdition ? `<span class="source-edition-tag">對應正刊</span>` : "";
+
+    const innerHtml = `
+      <span class="source-link-main">
+        ${badgeHtml}
+        <span class="source-publisher">${escapeHtml(publisher)}</span>
+        ${headline ? `<span class="source-headline">${escapeHtml(headline)}</span>` : ""}
+      </span>
+      ${timeStr ? `<span class="source-meta">${escapeHtml(timeStr)}</span>` : ""}
+    `;
+
+    if (href) {
+      return `
+        <a class="source-link-div ${extraClass}".trim() href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+          ${innerHtml}
+        </a>
+      `;
+    }
+
+    return `
+      <div class="source-link-div is-unlinked ${extraClass}".trim()>
+        ${innerHtml}
+      </div>
+    `;
   }
 
   function renderDashboard() {
@@ -229,21 +263,9 @@
     }
 
     const sourcesHtml = sources.length
-      ? `<ul class="source-list">${sources
-          .map(
-            (s) => `
-          <li>
-            <div class="source-item-head">
-              <span class="source-publisher">${escapeHtml(s.source)}</span>
-              <span class="source-headline">${escapeHtml(s.title)}</span>
-            </div>
-            <div class="source-item-foot">
-              ${s.publishedAt ? `<span class="source-meta">${escapeHtml(formatTime(s.publishedAt))}</span>` : ""}
-              ${renderExternalLinkHtml(s.url, s.source)}
-            </div>
-          </li>`
-          )
-          .join("")}</ul>`
+      ? `<div class="source-link-list">${sources
+          .map((s) => renderDirectSourceDivLink(s))
+          .join("")}</div>`
       : `<p class="muted">此篇暫無可追溯來源連結。</p>`;
 
     return `
@@ -389,6 +411,53 @@
     `;
   }
 
+  function buildTopicSourceEntries(topic) {
+    const entries = [];
+    const seenUrls = new Set();
+
+    const matchedEdition = findMatchingEdition(topic);
+    if (matchedEdition && isSafeHttpUrl(matchedEdition.url)) {
+      const key = matchedEdition.url.replace(/\/+$/, "").toLowerCase();
+      seenUrls.add(key);
+      entries.push({
+        source: matchedEdition.source || "多源彙整正刊",
+        title: matchedEdition.title || "對應正刊報導",
+        url: matchedEdition.url,
+        publishedAt: matchedEdition.publishedAt || "",
+        isEdition: true,
+      });
+    }
+
+    const objectSources = normalizeSources(topic);
+    for (const s of objectSources) {
+      const key = s.url.replace(/\/+$/, "").toLowerCase();
+      if (seenUrls.has(key)) continue;
+      seenUrls.add(key);
+      entries.push({ ...s, isEdition: false });
+    }
+
+    if (!entries.length) {
+      const recentTitles = Array.isArray(topic.recent_titles)
+        ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
+        : [];
+      const sourceNames = Array.isArray(topic.sources)
+        ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
+        : [];
+
+      recentTitles.forEach((t, i) => {
+        entries.push({
+          source: sourceNames[i] || sourceNames[0] || "媒體來源",
+          title: t,
+          url: matchedEdition?.url || "",
+          publishedAt: "",
+          isEdition: i === 0 && Boolean(matchedEdition?.url),
+        });
+      });
+    }
+
+    return entries;
+  }
+
   function renderLongTermTopics() {
     if (!els.storyList) return;
     const topics = getLongTermTopics();
@@ -405,38 +474,15 @@
         const contextText = topic.context || topic.summary || topic.latest_observation || "";
         const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
         const isExpanded = state.expandedTopicId === id;
-        const sources = normalizeSources(topic);
-        const recentTitles = Array.isArray(topic.recent_titles)
-          ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
-          : [];
-        const sourceNames = Array.isArray(topic.sources)
-          ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
-          : [];
+        const sourceEntries = buildTopicSourceEntries(topic);
 
-        const sourceItemsHtml = sources.length
-          ? `<ul class="source-list">${sources
-              .map(
-                (s) => `
-              <li>
-                <div class="source-item-head">
-                  <span class="source-publisher">${escapeHtml(s.source)}</span>
-                  <span class="source-headline">${escapeHtml(s.title)}</span>
-                </div>
-                <div class="source-item-foot">
-                  ${s.publishedAt ? `<span class="source-meta">${escapeHtml(formatTime(s.publishedAt))}</span>` : ""}
-                  ${renderExternalLinkHtml(s.url, s.source)}
-                </div>
-              </li>`
+        const sourceItemsHtml = sourceEntries.length
+          ? `<div class="source-link-list">${sourceEntries
+              .map((entry, entryIdx) =>
+                renderDirectSourceDivLink(entry, entryIdx === 0 && entry.isEdition ? "is-edition-first" : "")
               )
-              .join("")}</ul>`
-          : recentTitles.length
-            ? `<ul class="source-list">${recentTitles
-                .map((t, i) => {
-                  const pub = sourceNames[i] || sourceNames[0] || "媒體來源";
-                  return `<li><div class="source-item-head"><span class="source-publisher">${escapeHtml(pub)}</span><span class="source-headline">${escapeHtml(t)}</span></div></li>`;
-                })
-                .join("")}</ul>`
-            : `<p class="muted">尚無相關來源報導。</p>`;
+              .join("")}</div>`
+          : `<p class="muted">尚無相關來源報導。</p>`;
 
         return `
           <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-topic-id="${escapeHtml(id)}">
@@ -471,6 +517,18 @@
       .join("");
   }
 
+  function renderDigestRelatedLinks(item) {
+    const related = getRelatedNewsLinks(item);
+    if (!related.length) return "";
+    const linksHtml = related
+      .map((r) => {
+        const prefix = r.source ? `${r.source}：` : "";
+        return `<a class="digest-related-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(`${prefix}${r.title}`)}</a>`;
+      })
+      .join("");
+    return `<div class="digest-related-list" aria-label="相關新聞">${linksHtml}</div>`;
+  }
+
   function renderStories() {
     if (!els.storyList) return;
 
@@ -500,6 +558,9 @@
         if (ctype === "digest") {
           const digestText = item.background || item.digest || item.summary || "";
           const link = getDigestLink(item);
+          const relatedHtml = renderDigestRelatedLinks(item);
+          const hasFooter = Boolean(link || relatedHtml);
+
           return `
             <article class="story-card" data-fp="${escapeHtml(fp)}">
               <div class="story-meta">
@@ -509,7 +570,16 @@
               </div>
               <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
               ${digestText ? `<p class="story-lead">${escapeHtml(digestText)}</p>` : ""}
-              ${link ? `<div class="story-footer">${renderExternalLinkHtml(link.url, link.publisher)}</div>` : ""}
+              ${
+                hasFooter
+                  ? `
+                <div class="story-footer story-footer--digest">
+                  ${link ? renderExternalLinkHtml(link.url, link.publisher) : ""}
+                  ${relatedHtml}
+                </div>
+              `
+                  : ""
+              }
             </article>
           `;
         }
