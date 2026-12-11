@@ -158,6 +158,7 @@ def _accumulate_candidate_pool(
 ) -> None:
     """
     將當批事件、正刊與重複報導折算為權重並累積進候選池：
+    - 優先沿用預處理算出的 candidate_weight；無則依歸併後重複數與正刊旗標折算
     - 未入選過的高權重候選完整保留權重，供隔日繼續排隊
     - 已納入議題（used_in_issue=True）的同一批舊聞不再因洗重複而搶佔前排
     """
@@ -178,12 +179,14 @@ def _accumulate_candidate_pool(
         title: str,
         summary: str,
         source: str,
+        extra_sources: list[str] | None,
         category: str,
         tag: str,
         url: str,
         published_at: str,
         keywords: list[str],
         weight_delta: float,
+        has_public_value: bool = True,
     ) -> str:
         clean_title = " ".join(str(title or "").split()).strip()
         clean_summary = " ".join(str(summary or "").split()).strip()
@@ -206,8 +209,24 @@ def _accumulate_candidate_pool(
             "keywords": [],
             "updated_at": now_iso,
         }
+
+        srcs = list(entry.get("sources") or [])
+        new_src_added = 0
+        for s in ([source] if source else []) + list(extra_sources or []):
+            s_clean = " ".join(str(s or "").split()).strip()
+            if s_clean and s_clean not in srcs:
+                srcs.append(s_clean)
+                new_src_added += 1
+        entry["sources"] = srcs[-15:]
+
         # 若該事件已納入議題，重複洗稿只微幅加分，不讓舊聞重複霸榜
-        effective_delta = 0.1 if entry.get("used_in_issue") else max(0.5, weight_delta)
+        if entry.get("used_in_issue"):
+            effective_delta = 0.1
+        elif not has_public_value:
+            effective_delta = 0.1
+        else:
+            effective_delta = max(0.5, weight_delta + (new_src_added * 0.25))
+
         entry["weight"] = round(float(entry.get("weight") or 0.0) + effective_delta, 2)
         entry["hits"] = int(entry.get("hits") or 0) + 1
         if clean_title:
@@ -220,11 +239,6 @@ def _accumulate_candidate_pool(
             entry["tag"] = _sanitize_tag(tag)
         if url and not entry.get("url"):
             entry["url"] = str(url).strip()
-
-        srcs = list(entry.get("sources") or [])
-        if source and str(source).strip() not in srcs:
-            srcs.append(str(source).strip())
-        entry["sources"] = srcs[-15:]
 
         kws = list(entry.get("keywords") or [])
         for kw in keywords:
@@ -241,35 +255,44 @@ def _accumulate_candidate_pool(
             continue
         p = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
         dups = ev.get("duplicates") if isinstance(ev.get("duplicates"), list) else []
+        supp = ev.get("supplemental_refs") if isinstance(ev.get("supplemental_refs"), list) else []
         fp = str(ev.get("fp") or "").strip()
-        promoted = bool(ev.get("promote_to_edition"))
+        promoted = bool(ev.get("to_edition", ev.get("promote_to_edition")))
+        has_public_value = bool(ev.get("has_public_value", True))
         if promoted and fp:
             promoted_fps.add(fp)
 
-        dup_count = len([d for d in dups if isinstance(d, dict)])
-        base_weight = 1.0 + (dup_count * 1.0) + (2.0 if promoted else 0.0)
+        dup_items = dups if dups else [d for d in supp if isinstance(d, dict)]
+        dup_count = len([d for d in dup_items if isinstance(d, dict)])
+        ev_sources = [str(s) for s in (ev.get("sources") or []) if str(s).strip()]
+        for d in dup_items:
+            if isinstance(d, dict) and str(d.get("source") or "").strip():
+                ev_sources.append(str(d.get("source") or "").strip())
+
+        if "candidate_weight" in ev and ev.get("candidate_weight") is not None:
+            try:
+                base_weight = float(ev.get("candidate_weight") or 0.0)
+            except (ValueError, TypeError):
+                base_weight = 1.0 + (dup_count * 1.0) + (2.0 if promoted else 0.0)
+        else:
+            base_weight = 1.0 + (dup_count * 1.0) + (2.0 if promoted else 0.0)
+
         ev_kws = ev.get("search_keywords") if isinstance(ev.get("search_keywords"), list) else []
 
-        key = _upsert_entry(
+        _upsert_entry(
             fp=fp,
             title=str(ev.get("title") or p.get("title") or ""),
             summary=str(ev.get("digest") or ev.get("summary") or p.get("summary") or p.get("rss_text") or ""),
-            source=str(p.get("source") or ""),
+            source=str(p.get("source") or ev.get("source") or ""),
+            extra_sources=ev_sources,
             category=str(ev.get("category") or ""),
             tag=str(ev.get("tag") or ""),
             url=str(p.get("url") or p.get("link") or ev.get("url") or ""),
             published_at=str(p.get("published_at") or ""),
             keywords=[str(k) for k in ev_kws],
             weight_delta=base_weight,
+            has_public_value=has_public_value,
         )
-        if key and key in pool:
-            srcs = list(pool[key].get("sources") or [])
-            for d in dups:
-                if isinstance(d, dict):
-                    d_src = str(d.get("source") or "").strip()
-                    if d_src and d_src not in srcs:
-                        srcs.append(d_src)
-            pool[key]["sources"] = srcs[-15:]
 
     for art in articles or []:
         if not isinstance(art, dict):
@@ -283,12 +306,14 @@ def _accumulate_candidate_pool(
             title=str(a.get("title") or art.get("title") or p.get("title") or ""),
             summary=str(a.get("background") or a.get("summary") or art.get("summary") or p.get("summary") or ""),
             source=str(p.get("source") or a.get("source") or ""),
+            extra_sources=[str(s) for s in (art.get("sources") or []) if str(s).strip()],
             category=str(art.get("category") or a.get("category") or ""),
             tag=str(art.get("tag") or a.get("tag") or ""),
             url=str(a.get("url") or p.get("url") or art.get("url") or ""),
             published_at=str(a.get("published_at") or art.get("published_at") or ""),
             keywords=[str(k) for k in art_kws] if isinstance(art_kws, list) else [],
             weight_delta=2.0 if fp not in promoted_fps else 1.0,
+            has_public_value=True,
         )
 
     for it in rss_items or []:
@@ -302,12 +327,14 @@ def _accumulate_candidate_pool(
             title=str(it.get("title") or ""),
             summary=str(it.get("summary") or it.get("rss_text") or ""),
             source=str(it.get("source") or ""),
+            extra_sources=[],
             category=str(it.get("category") or ""),
             tag=str(it.get("tag") or ""),
             url=str(it.get("url") or it.get("link") or ""),
             published_at=str(it.get("published_at") or ""),
             keywords=[],
             weight_delta=0.6,
+            has_public_value=True,
         )
 
 
