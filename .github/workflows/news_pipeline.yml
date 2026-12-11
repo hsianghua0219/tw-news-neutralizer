@@ -94,7 +94,7 @@ jobs:
 
           case "$MODE" in
             full)
-              python scripts/run_pipeline.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max_editions "$MAX_EDITIONS"
+              python scripts/run_pipeline.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max-editions "$MAX_EDITIONS"
               ;;
             digest)
               python scripts/run_pipeline.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
