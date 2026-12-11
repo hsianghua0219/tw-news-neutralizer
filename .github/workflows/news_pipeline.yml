@@ -2,7 +2,7 @@ name: Balanced News Pipeline
 
 on:
   schedule:
-    # 台灣時間 (UTC+8) 每 2 小時執行一次（00:00, 02:00, 04:00 ... 22:00），分散產出摘要與正刊
+    # GitHub Actions cron 為 UTC；每 2 小時執行一次
     - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
@@ -127,8 +127,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add docs/articles/ docs/editions/ docs/topics.json docs/system_status.json 2>/dev/null || true
+          git add -A docs/articles/ docs/editions/ docs/topics.json docs/system_status.json 2>/dev/null || true
           git add -f output/ 2>/dev/null || true
+          git status --short
 
           if git diff --cached --quiet; then
             echo "沒有新的產物變更，略過 commit 與 push。"
