@@ -28,23 +28,6 @@
 
   const storedPrefs = loadStoredPrefs();
 
-  const state = {
-    view: "live",
-    category: "ALL",
-    timelineZoom: "day",
-    theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
-    font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
-    textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
-    systemStatus: null,
-    editionDateYYMMDD: "",
-    articles: [],
-    topics: [],
-    expandedFp: "",
-    expandedTopicId: "",
-    detailCache: new Map(),
-    initialized: false,
-  };
-
   const els = {
     navInner: document.querySelector(".publication-nav-inner"),
     categoryBar: document.querySelector(".category-bar"),
@@ -65,6 +48,34 @@
     metricMonthlyTokens: document.getElementById("metric-monthly-tokens"),
     metricMonthlyNote: document.getElementById("metric-monthly-note"),
   };
+
+  const defaultCategoryList = els.catButtons
+    .map((btn) => String(btn.getAttribute("data-cat") || "").trim())
+    .filter(Boolean);
+
+  const state = {
+    view: "live",
+    activeCategories: new Set(defaultCategoryList),
+    timelineZoom: "day",
+    theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
+    font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
+    textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
+    systemStatus: null,
+    editionDateYYMMDD: "",
+    articles: [],
+    topics: [],
+    expandedFp: "",
+    expandedTopicId: "",
+    detailCache: new Map(),
+    initialized: false,
+  };
+
+  function isCategoryEnabled(cat) {
+    const clean = String(cat || "").trim() || "未分類";
+    if (!state.activeCategories || state.activeCategories.size === 0) return false;
+    if (clean === "未分類") return state.activeCategories.size === defaultCategoryList.length;
+    return state.activeCategories.has(clean);
+  }
 
   function escapeHtml(val) {
     return String(val ?? "")
@@ -338,9 +349,6 @@
     return out;
   }
 
-  /**
-   * 尋找站內「已經生成的正刊文章」（content_type === "edition"）
-   */
   function findGeneratedEdition(topic) {
     const editions = (state.articles || []).filter((a) => a && getContentType(a) === "edition");
     if (!editions.length) return null;
@@ -390,7 +398,7 @@
     return (state.articles || []).filter((item) => {
       if (!item) return false;
       if (state.view === "editions" && getContentType(item) !== "edition") return false;
-      if (state.category !== "ALL" && getCategory(item) !== state.category) return false;
+      if (!isCategoryEnabled(getCategory(item))) return false;
       return true;
     });
   }
@@ -398,14 +406,14 @@
   function getLongTermTopics() {
     return (state.topics || []).filter((t) => {
       if (!t || typeof t !== "object") return false;
-      if (state.category !== "ALL" && getCategory(t) !== state.category) return false;
+      if (!isCategoryEnabled(getCategory(t))) return false;
       return true;
     });
   }
 
   function getTimelineNodes() {
     return (state.articles || [])
-      .filter((item) => item && getContentType(item) === "edition" && (state.category === "ALL" || getCategory(item) === state.category))
+      .filter((item) => item && getContentType(item) === "edition" && isCategoryEnabled(getCategory(item)))
       .map((item) => ({
         id: String(item.fp || ""),
         title: item.title || "未命名多源彙整",
@@ -492,6 +500,7 @@
     WEEKDAY_LABELS,
     state,
     els,
+    isCategoryEnabled,
     saveStoredPrefs,
     escapeHtml,
     isSafeHttpUrl,
