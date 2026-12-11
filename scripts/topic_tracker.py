@@ -17,25 +17,29 @@ from gemini_core import (
     DEFAULT_PHENOMENON_PROMPT_FILE,
     TAIPEI_TZ,
     call_with_503_retry,
+    compact_text_for_ai,
     extract_usage,
     load_prompt_text,
     now_taipei,
     resolve_api_key,
     resolve_path,
-    trim_text,
 )
 
 _DEFAULT_ISSUE_SYSTEM_INSTRUCTION = """{current_time} 公共事務與時事議題編輯。依循 BBC 編輯準則、公視製播準則與 Constructive Journalism，重公共利益、準確性與平衡，嚴禁幻覺、腦補或硬湊。
 
 任務：
-檢視高權重候選報導、外部預查線索與既有議題紀錄，判斷是否有具公共、政策、法制、經濟或社會價值的議題正在形成或延續，並整合相關報導脈絡。單日最多聚焦 1 個最具價值的議題；若無足夠公共價值，請設 confirmed=false，寧缺勿濫。
-- 擴大補充既有議題：僅當候選報導對既有議題帶來「實質新進展、新數據或新表態」時，設 confirmed=true，填寫 matched_existing_id，更新 issue_title 與整合後的 summary，並在 related_indices 列出相關候選索引。若僅重複已收錄舊聞且無新進展，請跳過改評估其他高分候選。
-- 形成新公共議題：confirmed=true，matched_existing_id 留空字串，填寫 10-22 字中性 issue_title 與 40-100 字客觀 summary，列出 related_indices。
-- 缺乏公共價值或純零星雜訊：confirmed=false，issue_title=""，summary=""，related_indices=[]。
-- 禁止輸出 category 或 tag，分類與標籤由系統沿用上游或既有議題設定。
+比對當批次報導、外部預查線索與既有議題，判斷是否有具長期結構、制度脈絡或實質大眾利益價值的公共議題正在形成或延續，並整合相關報導脈絡。單日最多聚焦 1 個核心議題。
+- 符合既有議題：須具實質新進展、新數據或新表態方設 confirmed=true，填寫 matched_existing_id，更新 issue_title、60-120 字 summary 與精簡 perspectives，並在 related_indices 列出相關報導整數 idx；僅重複已收錄舊聞則跳過。
+- 形成新公共議題：僅限涉及大眾利益、制度治理或跨群體影響之議題，設 confirmed=true，matched_existing_id 留空字串，填寫 10-22 字中性 issue_title、60-120 字客觀 summary 與精簡 perspectives（有對立寫各方立場，共識議題寫推動阻力／限制如成本預算、用地限制、境外壓力或既得利益阻礙，不硬湊反方），列出 related_indices 整數 idx。
+- 缺乏公共價值、純零星雜訊或政黨派系／議會人事互動：confirmed=false，issue_title=""，summary=""，perspectives=[]，related_indices=[]。
+- 禁止輸出 category 或 tag，分類與標籤由系統沿用上游或既有議題。
 
 僅輸出 raw JSON（no markdown fence）：
-{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","related_indices":[]}"""
+{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[],"related_indices":[]}"""
+
+_CATEGORY_WEIGHT_MULTIPLIER: dict[str, float] = {
+    "政治": 0.5,
+}
 
 
 def _sanitize_tag(raw: Any) -> str:
@@ -149,6 +153,11 @@ def _save_pool(pool_path: Path, pool: dict[str, dict[str, Any]], updated_at: str
     )
 
 
+def _apply_category_multiplier(weight: float, category: str) -> float:
+    mult = _CATEGORY_WEIGHT_MULTIPLIER.get(str(category or "").strip(), 1.0)
+    return round(float(weight or 0.0) * mult, 2)
+
+
 def _accumulate_candidate_pool(
     pool: dict[str, dict[str, Any]],
     events: list[dict[str, Any]] | None = None,
@@ -159,6 +168,7 @@ def _accumulate_candidate_pool(
     """
     將當批事件、正刊與重複報導折算為權重並累積進候選池：
     - 優先沿用預處理算出的 candidate_weight；無則依歸併後重複數與正刊旗標折算
+    - 政治類權重乘以 0.5，抑制純派系／議會人事動態洗榜
     - 未入選過的高權重候選完整保留權重，供隔日繼續排隊
     - 已納入議題（used_in_issue=True）的同一批舊聞不再因洗重複而搶佔前排
     """
@@ -188,16 +198,16 @@ def _accumulate_candidate_pool(
         weight_delta: float,
         has_public_value: bool = True,
     ) -> str:
-        clean_title = " ".join(str(title or "").split()).strip()
-        clean_summary = " ".join(str(summary or "").split()).strip()
+        clean_title = compact_text_for_ai(str(title or ""), max_chars=90)
+        clean_summary = compact_text_for_ai(str(summary or ""), max_chars=220)
         if not clean_title and not clean_summary:
             return ""
         key = fp or url or f"{clean_title[:30]}|{clean_summary[:30]}"
         entry = pool.get(key) or {
             "key": key,
             "fp": fp,
-            "title": trim_text(clean_title or clean_summary, 45),
-            "summary": trim_text(clean_summary or clean_title, 110),
+            "title": compact_text_for_ai(clean_title or clean_summary, max_chars=45),
+            "summary": compact_text_for_ai(clean_summary or clean_title, max_chars=110),
             "category": str(category or "").strip(),
             "tag": _sanitize_tag(tag),
             "url": str(url or "").strip(),
@@ -219,20 +229,23 @@ def _accumulate_candidate_pool(
                 new_src_added += 1
         entry["sources"] = srcs[-15:]
 
+        resolved_cat = str(category or entry.get("category") or "").strip()
+
         # 若該事件已納入議題，重複洗稿只微幅加分，不讓舊聞重複霸榜
         if entry.get("used_in_issue"):
             effective_delta = 0.1
         elif not has_public_value:
             effective_delta = 0.1
         else:
-            effective_delta = max(0.5, weight_delta + (new_src_added * 0.25))
+            raw_delta = max(0.5, weight_delta + (new_src_added * 0.25))
+            effective_delta = max(0.25, _apply_category_multiplier(raw_delta, resolved_cat))
 
         entry["weight"] = round(float(entry.get("weight") or 0.0) + effective_delta, 2)
         entry["hits"] = int(entry.get("hits") or 0) + 1
         if clean_title:
-            entry["title"] = trim_text(clean_title, 45)
+            entry["title"] = compact_text_for_ai(clean_title, max_chars=45)
         if clean_summary:
-            entry["summary"] = trim_text(clean_summary, 110)
+            entry["summary"] = compact_text_for_ai(clean_summary, max_chars=110)
         if category and not entry.get("category"):
             entry["category"] = str(category).strip()
         if tag and not entry.get("tag"):
@@ -377,7 +390,7 @@ def _fetch_external_evidence_by_keywords(
 
         count_for_kw = 0
         for item in root.findall("./channel/item"):
-            title = " ".join((item.findtext("title") or "").split()).strip()
+            title = compact_text_for_ai(item.findtext("title") or "", max_chars=80)
             link = (item.findtext("link") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
             source_el = item.find("source")
@@ -387,7 +400,7 @@ def _fetch_external_evidence_by_keywords(
             seen_urls.add(link)
             results.append({
                 "keyword": kw,
-                "title": trim_text(title, 50),
+                "title": title,
                 "source": source,
                 "url": link,
                 "published_at": pub_date,
@@ -448,13 +461,37 @@ def _extract_json_object(raw_text: str) -> dict[str, Any]:
     return parsed
 
 
+def _normalize_perspectives(raw_persp: Any) -> list[str]:
+    if isinstance(raw_persp, list):
+        items = raw_persp
+    elif isinstance(raw_persp, dict):
+        items = []
+        for v in raw_persp.values():
+            if isinstance(v, list):
+                items.extend(v)
+            elif v:
+                items.append(v)
+    elif raw_persp:
+        items = [raw_persp]
+    else:
+        items = []
+
+    out: list[str] = []
+    for p in items:
+        cleaned = compact_text_for_ai(str(p or ""), max_chars=140)
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out
+
+
 def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]:
     parsed = _extract_json_object(raw_text)
 
     confirmed = bool(parsed.get("confirmed", False))
     matched_id = str(parsed.get("matched_existing_id") or "").strip()
-    issue_title = str(parsed.get("issue_title") or parsed.get("title") or "").strip()
-    summary = str(parsed.get("summary") or "").strip()
+    issue_title = compact_text_for_ai(str(parsed.get("issue_title") or parsed.get("title") or ""), max_chars=30)
+    summary = compact_text_for_ai(str(parsed.get("summary") or ""), max_chars=180)
+    perspectives = _normalize_perspectives(parsed.get("perspectives"))
 
     raw_indices = parsed.get("related_indices") if isinstance(parsed.get("related_indices"), list) else []
     related_indices: list[int] = []
@@ -473,6 +510,7 @@ def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]
         "matched_existing_id": matched_id,
         "issue_title": issue_title,
         "summary": summary,
+        "perspectives": perspectives,
         "related_indices": related_indices,
     }
 
@@ -564,6 +602,8 @@ def _upsert_issue(
             target_item["summary"] = parsed["summary"]
         elif not str(target_item.get("summary") or "").strip() and fallback_summary:
             target_item["summary"] = fallback_summary
+        if parsed.get("perspectives"):
+            target_item["perspectives"] = parsed["perspectives"]
         target_item["updated_at"] = now_iso
 
         fps = list(target_item.get("source_fps") or [])
@@ -604,6 +644,7 @@ def _upsert_issue(
         "tag": tag,
         "issue_title": parsed["issue_title"],
         "summary": parsed["summary"] or fallback_summary,
+        "perspectives": parsed.get("perspectives") or [],
         "report_count": max(1, len(matched_candidates)),
         "source_fps": new_fps[:50],
         "sources": new_sources[:20],
@@ -631,7 +672,7 @@ def run_topic_tracker(
 ) -> dict[str, Any]:
     """
     議題追蹤邏輯：
-    1. 每輪將事件／重複報導／正刊升權累積進候選池
+    1. 每輪將事件／重複報導／正刊升權累積進候選池（政治類權重 ×0.5）
     2. 每日最多執行一次（once_per_day=True 時，今天已產出或更新過議題就跳過）
     3. 未入選的高權重候選完整保留原權重排隊到隔天（不做時間衰減）
     4. 僅對「本次真正被納入議題的候選」降權標記，避免同一批舊聞隔日重複霸榜
@@ -688,11 +729,14 @@ def run_topic_tracker(
     combined_candidates: list[dict[str, Any]] = list(top_candidates)
     for ext in external_evidence:
         kw = str(ext.get("keyword") or "").strip()
-        ext_title = str(ext.get("title") or "").strip()
+        ext_title = compact_text_for_ai(str(ext.get("title") or ""), max_chars=80)
         combined_candidates.append({
             "kind": "external_search",
             "title": ext_title,
-            "summary": f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
+            "summary": compact_text_for_ai(
+                f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
+                max_chars=140,
+            ),
             "sources": [str(ext.get("source") or "").strip()] if ext.get("source") else [],
             "url": str(ext.get("url") or "").strip(),
             "category": "",
@@ -716,8 +760,8 @@ def run_topic_tracker(
             "id": str(it.get("id") or ""),
             "category": str(it.get("category") or ""),
             "tag": str(it.get("tag") or ""),
-            "issue_title": str(it.get("issue_title") or ""),
-            "summary": trim_text(str(it.get("summary") or ""), 110),
+            "issue_title": compact_text_for_ai(str(it.get("issue_title") or ""), max_chars=30),
+            "summary": compact_text_for_ai(str(it.get("summary") or ""), max_chars=110),
             "report_count": int(it.get("report_count") or 1),
         }
         for it in existing_items[:20]
@@ -726,8 +770,8 @@ def run_topic_tracker(
     compact_candidates = [
         {
             "idx": i,
-            "title": c.get("title", ""),
-            "summary": c.get("summary", ""),
+            "title": compact_text_for_ai(str(c.get("title") or ""), max_chars=60),
+            "summary": compact_text_for_ai(str(c.get("summary") or ""), max_chars=130),
             "weight": c.get("weight", 0.0),
             "sources": c.get("sources", []),
             "url": c.get("url", ""),
