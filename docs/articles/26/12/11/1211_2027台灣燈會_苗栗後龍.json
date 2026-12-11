@@ -1,0 +1,63 @@
+{
+  "fp": "1211_2027台灣燈會_苗栗後龍",
+  "content_type": "digest",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "2027台灣燈會在苗栗後龍登場 主燈昂首飛揚動土祈福",
+  "category": "民生",
+  "tag": "台灣燈會",
+  "published_at": "2026-12-11T18:44:32+08:00",
+  "background": "2027台灣燈會將於苗栗後龍高鐵特區舉行，主燈以台灣長鬃山羊為原型打造高達23公尺的「昂首飛揚」，並於11日舉行基座動土祈福儀式；縣府也規劃特色燈區融入在地產業故事。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "2027台灣燈會在苗栗 主燈「昂首飛揚」祈福動土",
+      "url": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+      "published_at": "2026-12-11T18:44:32+08:00"
+    },
+    {
+      "tag": "多源補充",
+      "source": "中央通訊社",
+      "title": "2027台灣燈會智慧燈區 廣源光亭承載產業故事",
+      "url": "https://www.cna.com.tw/news/aloc/202612110255.aspx",
+      "published_at": "2026-12-11T19:57:10+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_2027台灣燈會_苗栗後龍.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+    "source": "中央通訊社",
+    "title": "2027台灣燈會在苗栗 主燈「昂首飛揚」祈福動土",
+    "url": "https://www.cna.com.tw/news/ahel/202612110238.aspx",
+    "published_at": "2026-12-11T18:44:32+08:00",
+    "summary": "（中央社記者管瑞平苗栗縣11日電）2027台灣燈會明年2月將在苗栗後龍高鐵特區登場，主燈設計「昂首飛揚」以台灣野山羊（長鬃山羊）為原型，打造高達23公尺的光影地標，今天舉行基座動土祈福儀式。"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N13",
+      "id": "https://www.cna.com.tw/news/aloc/202612110255.aspx",
+      "source": "中央通訊社",
+      "title": "2027台灣燈會智慧燈區 廣源光亭承載產業故事",
+      "url": "https://www.cna.com.tw/news/aloc/202612110255.aspx",
+      "published_at": "2026-12-11T19:57:10+08:00",
+      "summary": "（中央社記者管瑞平苗栗縣11日電）2027台灣燈會在苗栗，縣府規劃13個特色燈區，其中智慧城市燈區中，以水波光影設計的「廣源光亭」，除提供遊客逛燈會的歇腳處，背後也承載一段竹南在地產業故事。"
+    }
+  ]
+}

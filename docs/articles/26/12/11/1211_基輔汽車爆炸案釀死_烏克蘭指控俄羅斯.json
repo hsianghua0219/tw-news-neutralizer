@@ -1,0 +1,49 @@
+{
+  "fp": "1211_基輔汽車爆炸案釀死_烏克蘭指控俄羅斯",
+  "content_type": "edition",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "基輔市中心發生汽車爆炸案釀4死 烏克蘭指控俄羅斯主使",
+  "category": "國際",
+  "tag": "基輔爆炸",
+  "published_at": "2026-12-11T22:28:27+08:00",
+  "background": "烏克蘭首都基輔市中心發生一起汽車爆炸事件，造成4人喪生，死者之中包含軍方高階官員。針對這起爆炸事件，烏克蘭官方已公開指控俄羅斯為幕後黑手。\n\n此類針對軍方高階官員的爆炸事件加劇了當地的安全疑慮與地緣政治緊張局勢，相關單位的調查與各界後續反應仍有待進一步釐清。",
+  "perspectives": {
+    "side_a": {
+      "label": "烏克蘭官方",
+      "points": [
+        "指控俄羅斯為基輔汽車爆炸案的幕後黑手"
+      ]
+    },
+    "side_b": {
+      "label": "俄羅斯方面",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "基輔汽車爆炸案釀4死含軍官 烏克蘭指控俄羅斯主使",
+      "url": "https://www.cna.com.tw/news/aopl/202612110288.aspx",
+      "published_at": "2026-12-11T22:28:27+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_基輔汽車爆炸案釀死_烏克蘭指控俄羅斯.json",
+  "primary_source": {
+    "batch_code": "N9",
+    "id": "https://www.cna.com.tw/news/aopl/202612110288.aspx",
+    "source": "中央通訊社",
+    "title": "基輔汽車爆炸案釀4死含軍官 烏克蘭指控俄羅斯主使",
+    "url": "https://www.cna.com.tw/news/aopl/202612110288.aspx",
+    "published_at": "2026-12-11T22:28:27+08:00",
+    "summary": "（中央社基輔11日綜合外電報導）烏克蘭首都基輔市中心今天發生一起汽車爆炸事件，造成4人喪生，死者包括軍方高階官員，烏克蘭指控，俄羅斯是幕後黑手。"
+  },
+  "supplemental_refs": [],
+  "related_coverage": []
+}

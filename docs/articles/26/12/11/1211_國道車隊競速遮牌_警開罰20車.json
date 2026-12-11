@@ -1,0 +1,46 @@
+{
+  "fp": "1211_國道車隊競速遮牌_警開罰20車",
+  "content_type": "digest",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "車隊國道狂飆競速並遮掩車牌逃避取締 國道警方耗時3月揪20車開罰",
+  "category": "社會",
+  "tag": "國道競速",
+  "published_at": "2026-12-11T17:42:34+08:00",
+  "background": "國道公路警察局查獲有車隊今年8月在國道3號及國6高速路段集體競速並遮掩車牌，警方歷時3個多月追查鎖定違規車輛，共對20輛車依法開罰。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "車隊國道狂飆競速 警耗時3月揪20車開罰",
+      "url": "https://www.cna.com.tw/news/asoc/202612110211.aspx",
+      "published_at": "2026-12-11T17:42:34+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_國道車隊競速遮牌_警開罰20車.json",
+  "primary_source": {
+    "batch_code": "N8",
+    "id": "https://www.cna.com.tw/news/asoc/202612110211.aspx",
+    "source": "中央通訊社",
+    "title": "車隊國道狂飆競速 警耗時3月揪20車開罰",
+    "url": "https://www.cna.com.tw/news/asoc/202612110211.aspx",
+    "published_at": "2026-12-11T17:42:34+08:00",
+    "summary": "（中央社記者吳哲豪南投11日電）內政部警政署國道公路警察局第七公路警察大隊今天說，有車隊今年8月在國道3號草屯到中投路段及國6高速競速，還遮掩車牌逃避取締，警方花3個多月找到違規的20輛車開罰。"
+  },
+  "supplemental_refs": []
+}

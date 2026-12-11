@@ -1,0 +1,46 @@
+{
+  "fp": "1211_以色列總理更換牽動局勢_國際油價",
+  "content_type": "digest",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "以色列換總理牽動伊朗戰局 國際油價重挫近5%",
+  "category": "國際",
+  "tag": "能源經濟",
+  "published_at": "2026-12-11T17:52:45+08:00",
+  "background": "在艾森科特接任以色列總理後，市場重新評估區域衝突風險，加上人工智慧概念股修正拖累經濟前景，導致國際油價大幅下跌近5%。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "以色列換總理牽動伊朗戰局 國際油價重挫近5%",
+      "url": "https://www.cna.com.tw/news/aopl/202612110216.aspx",
+      "published_at": "2026-12-11T17:52:45+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_以色列總理更換牽動局勢_國際油價.json",
+  "primary_source": {
+    "batch_code": "N6",
+    "id": "https://www.cna.com.tw/news/aopl/202612110216.aspx",
+    "source": "中央通訊社",
+    "title": "以色列換總理牽動伊朗戰局 國際油價重挫近5%",
+    "url": "https://www.cna.com.tw/news/aopl/202612110216.aspx",
+    "published_at": "2026-12-11T17:52:45+08:00",
+    "summary": "（中央社倫敦11日綜合外電報導）全球油價今天大幅下跌，市場日益擔憂人工智慧（AI）股票修正可能拖累整體經濟；此外，在艾森科特取代尼坦雅胡出任以色列總理後，投資人重新評估伊朗戰爭升級的風險。"
+  },
+  "supplemental_refs": []
+}

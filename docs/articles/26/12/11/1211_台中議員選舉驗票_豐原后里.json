@@ -1,0 +1,46 @@
+{
+  "fp": "1211_台中議員選舉驗票_豐原后里",
+  "content_type": "digest",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "台中議員選舉豐原后里選區驗票完成 落選頭未翻盤順位不變",
+  "category": "政治",
+  "tag": "議員驗票",
+  "published_at": "2026-12-11T21:47:09+08:00",
+  "background": "台中地方法院完成台中市議員第四選舉區（豐原、后里）的選舉驗票程序，各候選人得票順位維持不變，代表原以些微票數落敗的無黨籍候選人確定無緣遞補。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "台中議員選舉驗票完成 豐原后里選區落選頭未翻盤",
+      "url": "https://www.cna.com.tw/news/aloc/202612110281.aspx",
+      "published_at": "2026-12-11T21:47:09+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_台中議員選舉驗票_豐原后里.json",
+  "primary_source": {
+    "batch_code": "N10",
+    "id": "https://www.cna.com.tw/news/aloc/202612110281.aspx",
+    "source": "中央通訊社",
+    "title": "台中議員選舉驗票完成 豐原后里選區落選頭未翻盤",
+    "url": "https://www.cna.com.tw/news/aloc/202612110281.aspx",
+    "published_at": "2026-12-11T21:47:09+08:00",
+    "summary": "（中央社記者蘇木春台中11日電）台灣台中地方法院今天表示，完成台中市議員第4選舉區（豐原區與后里區）選舉驗票，各候選人得票順位不變；這也代表以298票落敗的落選頭無黨籍候選人王朝坤無緣當選。"
+  },
+  "supplemental_refs": []
+}

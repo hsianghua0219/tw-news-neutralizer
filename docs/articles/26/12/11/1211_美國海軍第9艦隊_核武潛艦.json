@@ -1,0 +1,46 @@
+{
+  "fp": "1211_美國海軍第9艦隊_核武潛艦",
+  "content_type": "digest",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+  "category": "國際",
+  "tag": "國防安全",
+  "published_at": "2026-12-11T17:59:57+08:00",
+  "background": "美國海軍近日宣布成立第9艦隊，旨在強化彈道飛彈潛艦的指揮與管制，統籌全美超過七成已部署的核武潛艦戰力及相關空中指揮機。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+      "url": "https://www.cna.com.tw/news/aopl/202612110222.aspx",
+      "published_at": "2026-12-11T17:59:57+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_美國海軍第9艦隊_核武潛艦.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/aopl/202612110222.aspx",
+    "source": "中央通訊社",
+    "title": "美國海軍成立第9艦隊 統籌搭載核武潛艦部隊",
+    "url": "https://www.cna.com.tw/news/aopl/202612110222.aspx",
+    "published_at": "2026-12-11T17:59:57+08:00",
+    "summary": "（中央社華盛頓11日綜合外電報導）美國海軍近日宣布成立第9艦隊，以強化對彈道飛彈潛艦的指揮與管制，這些潛艦攜帶美國逾7成已部署核武；新艦隊將統籌14艘配備核彈頭飛彈的潛艦，以及有「末日飛機」之稱的E-6B水星飛機。"
+  },
+  "supplemental_refs": []
+}

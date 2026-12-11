@@ -1,0 +1,46 @@
+{
+  "fp": "1211_前央視記者王志安案_敗訴確定",
+  "content_type": "digest",
+  "slot": "run_0235",
+  "generated_at": "2026-12-12T02:35:15+08:00",
+  "title": "前央視記者王志安不服入出境許可證遭廢 提起行政訴訟敗訴確定",
+  "category": "政策",
+  "tag": "入境管制",
+  "published_at": "2026-12-11T17:47:36+08:00",
+  "background": "前央視記者王志安因觀光名義來台卻上脫口秀節目遭移民署廢止入境許可並管制5年，他提起行政訴訟請求撤銷遭一審駁回，最高行政法院日前裁定上訴駁回確定。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": true,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "前央視記者王志安不服入出境許可證遭廢 敗訴確定",
+      "url": "https://www.cna.com.tw/news/asoc/202612110212.aspx",
+      "published_at": "2026-12-11T17:47:36+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "article_file": "./articles/26/12/11/1211_前央視記者王志安案_敗訴確定.json",
+  "primary_source": {
+    "batch_code": "N7",
+    "id": "https://www.cna.com.tw/news/asoc/202612110212.aspx",
+    "source": "中央通訊社",
+    "title": "前央視記者王志安不服入出境許可證遭廢 敗訴確定",
+    "url": "https://www.cna.com.tw/news/asoc/202612110212.aspx",
+    "published_at": "2026-12-11T17:47:36+08:00",
+    "summary": "（中央社記者劉世怡台北11日電）前央視記者王志安前年以觀光名義抵台卻上脫口秀節目，遭移民署廢止入境許可、管制5年不得來台觀光。他提起行政訴訟，一審敗訴，最高行政法院日前裁定駁回上訴確定。"
+  },
+  "supplemental_refs": []
+}
