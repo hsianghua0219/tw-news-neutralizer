@@ -13,7 +13,12 @@ from zoneinfo import ZoneInfo
 from google import genai
 from google.genai import errors, types
 
-from dedup import is_lottery_or_promo_noise
+try:
+    from dedup import is_lottery_or_promo_noise
+except ImportError:
+    def is_lottery_or_promo_noise(title: str = "", summary: str = "", text: str = "") -> bool:
+        return False
+
 from fetch_rss import fetch_recent_rss, print_run_report
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
@@ -71,7 +76,7 @@ def extract_usage(response: Any) -> dict[str, int]:
     return {
         "prompt_tokens": int(getattr(usage, "prompt_token_count", 0) or 0),
         "candidates_tokens": int(getattr(usage, "candidates_token_count", 0) or 0),
-        "total_tokens": int(getattr(usage, "total_token_count", 0) or 0),
+        "total_tokens": int(getattr(usage, "total_tokens", getattr(usage, "total_token_count", 0)) or 0),
     }
 
 
