@@ -1,0 +1,43 @@
+{
+  "fp": "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
+  "content_type": "digest",
+  "slot": "run_0849",
+  "generated_at": "2026-12-11T08:49:50+08:00",
+  "title": "普丁年度記者會後俄軍彈襲基輔 澤倫斯基嚴厲譴責",
+  "category": "社會",
+  "tag": "俄烏戰爭",
+  "published_at": "2026-12-11T06:28:23+08:00",
+  "background": "在俄羅斯總統普丁結束年度記者會數小時後，俄軍以多枚彈道飛彈攻擊烏克蘭首都基輔與第聶伯羅市等地，烏克蘭總統澤倫斯基對此提出指控與譴責。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點摘要",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "tag": "主來源",
+      "source": "中央通訊社",
+      "title": "普丁年度記者會甫結束 澤倫斯基控俄軍彈襲烏克蘭",
+      "url": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
+      "published_at": "2026-12-11T06:28:23+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/11/1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭.json",
+  "primary_source": {
+    "batch_code": "N6",
+    "id": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
+    "source": "中央通訊社",
+    "title": "普丁年度記者會甫結束 澤倫斯基控俄軍彈襲烏克蘭",
+    "url": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
+    "published_at": "2026-12-11T06:28:23+08:00",
+    "summary": "（中央社基輔10日綜合外電報導）烏克蘭總統澤倫斯基今天表示，在俄羅斯總統普丁（Vladimir Putin）的年度記者會結束數小時後，俄軍以16枚彈道飛彈攻擊烏國首都基輔與第聶伯羅市，並襲擊烏克蘭其他城市。"
+  },
+  "supplemental_refs": []
+}

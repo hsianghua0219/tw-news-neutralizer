@@ -1,19 +1,97 @@
 {
   "date": "26/12/11",
-  "slot": "run_0638",
-  "generated_at": "2026-12-11T06:38:21+08:00",
-  "count": 37,
-  "digest_count": 29,
-  "edition_count": 8,
+  "slot": "run_0849",
+  "generated_at": "2026-12-11T08:49:50+08:00",
+  "count": 6,
+  "digest_count": 4,
+  "edition_count": 2,
   "articles": [
     {
-      "fp": "1211_美國總統川普_紐約命案與未成年犯罪修法",
+      "fp": "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
+      "content_type": "edition",
+      "title": "黃仁勳坦承婚外情涉共諜案 美議員關切反情報與晶片安全",
+      "category": "社會",
+      "tag": "科技安全",
+      "published_at": "2026-12-11T06:54:25+08:00",
+      "background": "輝達（Nvidia）執行長黃仁勳坦承，曾與一名疑似具中國情報機關背景的女子發生婚外情，並承認自身判斷失當。此事件隨即引發美國政壇高度關注，美國聯邦眾議院情報委員會民主黨首席議員海姆斯（Jim Himes）公開批評，此案凸顯出相關反情報工作出現重大失敗。\n\n在面臨國安與情報爭議的同時，此事件也進一步牽動美國對高科技供應鏈與先進晶片的管控機制。相關討論指出，科技產業巨擘在面對地緣政治與情報滲透風險時，其個人行為與企業治理已直接衝擊國家安全防線，促使美國各界重新檢視並要求強化晶片出口管制與產業安全防護。",
+      "perspectives": {
+        "side_a": {
+          "label": "美國國會議員與官員",
+          "points": [
+            "認為高階科技企業負責人涉及疑似與外國情報關聯的人員，顯示反情報工作出現重大失敗。",
+            "高度關注事件對先進晶片流向與國家安全所造成的潛在風險。"
+          ]
+        },
+        "side_b": {
+          "label": "輝達及黃仁勳方面",
+          "points": [
+            "坦承與該名女子有婚外情，並公開承認自身判斷失當。",
+            "面對國安與供應鏈疑慮，承諾將進一步加強先進晶片管控與相關銷售模式的防護機制。"
+          ]
+        }
+      },
+      "notice": "本報導涉及跨國科技安全、情報調查與地緣政治敏感議題，相關發展與實際國安影響仍待美國官方進一步查證與釐清。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "黃仁勳婚外情疑涉共諜案 美議員批反情報工作重大失敗",
+          "url": "https://www.cna.com.tw/news/aopl/202612110017.aspx",
+          "published_at": "2026-12-11T06:54:25+08:00"
+        },
+        {
+          "tag": "多源補充",
+          "source": "Google新聞台灣焦點",
+          "title": "黃仁勳承諾加強先進晶片管控，只租不賣新模式牽動AI產業鏈",
+          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxOQXA4NEFzV3hzLVRnSlJFemh0bURHdWZvRGYxUnpVM1oyTVVUSWJGNXY5TFVsQ25YalZreVZhSTYwbkUzamxQdnkyX0d6bGVIb1hJazI0ZU95V1N4dmdnVGFnUjdfZDdhMXhJZVpwYVhMQUdwb1FhdTU5R0syMzJFMXhickxRU1I3bTBGUld2NFBTTzhrMVJOTEE3WHM1eTJlSG5Lam1MZHV1WWdLNFp1SWVoODJiVjBwdF9yTmhwN28wWklKOGVxZERzcEhKSVpHN1Nac0dUeWg0LU8wZmlGemJwVTF1MXhKcEp5ckdQbmNYX0pqekVhci10WmFuUThUMnBjcWNhdXdsUHRDOGhoOGdWREVPcU5TaFgweE9ackdsSmxja2VsWGVjdEMwQnQ3WEk1RGk3MHR3bEtPQnlJdjVFMlRNcVUwQmdma19XOU8xTnNMNWhYLWktSW10UGR1SjVKdlIzSEs5R2tsanM5TkdNZFRsVGh0M0VnRGhtVEdwdlR1TE9lM25oQQ?oc=5",
+          "published_at": "2026-12-11T07:29:17+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗.json"
+    },
+    {
+      "fp": "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
+      "content_type": "edition",
+      "title": "立陶宛28位議員發表聯合聲明 籲勿因中國犧牲對台關係",
+      "category": "社會",
+      "tag": "外交關係",
+      "published_at": "2026-12-11T07:36:35+08:00",
+      "background": "立陶宛28名國會議員於10日發表聯合聲明指出，與中國恢復正常外交關係不應以犧牲與台灣的實質關係為代價。\n\n針對近期外交動向與駐立陶宛代表處的名稱議論，該跨黨派議員呼籲立國總統及政府在處理相關涉台議題時，應與台灣當局保持密切溝通，並尋求經雙方協商一致的解決方案，維持外交決策的透明與穩定。",
+      "perspectives": {
+        "side_a": {
+          "label": "立陶宛國會議員",
+          "points": [
+            "與中國恢復正常外交不應以犧牲對台關係為代價",
+            "處理對台關係及代表處名稱時應與台灣協商一致"
+          ]
+        },
+        "side_b": {
+          "label": "立陶宛政府與其他陣營",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "主來源",
+          "source": "中央通訊社",
+          "title": "立陶宛28議員共同聲明 籲政府勿因中國犧牲對台關係",
+          "url": "https://www.cna.com.tw/news/aipl/202612110020.aspx",
+          "published_at": "2026-12-11T07:36:35+08:00"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處.json"
+    },
+    {
+      "fp": "1211_川普下令紐約遇害案未成年兇嫌以成年人起訴",
       "content_type": "digest",
-      "title": "中國廚師紐約地鐵遇害 川普下令推動未成年以成人起訴",
+      "title": "中國廚師紐約遇害 川普簽署行政命令推動嚴懲暴力犯罪",
       "category": "社會",
       "tag": "美國治安",
       "published_at": "2026-12-11T04:50:13+08:00",
-      "background": "針對中國移民廚師在紐約地鐵遇害身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年人以成人身分起訴，打擊暴力犯罪。",
+      "background": "針對中國移民廚師梁傑財在紐約地鐵遭青少年攻擊身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年以成年人身分起訴。",
       "perspectives": {
         "side_a": {
           "label": "重點摘要",
@@ -35,16 +113,16 @@
           "published_at": "2026-12-11T04:50:13+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_美國總統川普_紐約命案與未成年犯罪修法.json"
+      "article_file": "./articles/26/12/11/1211_川普下令紐約遇害案未成年兇嫌以成年人起訴.json"
     },
     {
-      "fp": "1211_以色列前參謀總長艾森科特_新任總理信任投票",
+      "fp": "1211_艾森科特出任以色列總理_終結尼坦雅胡掌權",
       "content_type": "digest",
-      "title": "以色列前參謀總長艾森科特勝出 宣誓就任總理",
-      "category": "國際",
+      "title": "前參謀總長艾森科特勝出任以色列總理 尼坦雅胡時代告終",
+      "category": "社會",
       "tag": "以色列政",
       "published_at": "2026-12-11T05:24:17+08:00",
-      "background": "以色列前參謀總長艾森科特在國會信任投票中勝出，正式取代尼坦雅胡出任總理，終結其長期掌權局面。新政府基礎脆弱，國內外面臨諸多艱鉅挑戰。",
+      "background": "以色列前參謀總長艾森科特在國會信任投票中勝出，接替尼坦雅胡出任總理，終結其長期掌權局面，但新少數政府在國內外仍面臨艱鉅挑戰。",
       "perspectives": {
         "side_a": {
           "label": "重點摘要",
@@ -61,862 +139,21 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "終結尼坦雅胡時代 前參謀總長艾森科特任以色列總理",
+          "title": "前參謀總長艾森科特任以色列總理 尼坦雅胡時代終結",
           "url": "https://www.cna.com.tw/news/aopl/202612110014.aspx",
           "published_at": "2026-12-11T05:24:17+08:00"
         }
       ],
-      "article_file": "./articles/26/12/11/1211_以色列前參謀總長艾森科特_新任總理信任投票.json"
+      "article_file": "./articles/26/12/11/1211_艾森科特出任以色列總理_終結尼坦雅胡掌權.json"
     },
     {
-      "fp": "1210_花蓮縣長選舉驗票_爭議票勝負差距",
-      "content_type": "edition",
-      "title": "花蓮縣長選舉重新計票作業近尾聲 競總指爭議票數超差距",
-      "category": "社會",
-      "tag": "重新計票",
-      "published_at": "2026-12-10T23:44:36+08:00",
-      "background": "花蓮縣長選舉重新計票作業進入尾聲，花蓮地方法院指出，計票作業已進行至第5天，目前僅剩最後62個票箱尚未完成查驗，選務狀況及相關瑕疵與前幾日大致相同，預計最快於次日全數完成，若未能在期限內驗完則將順延至下週一。\n\n針對驗票過程中的爭議，無黨籍候選人張峻的競選團隊於10日晚間表示，經清查後發現，選務過程中涉及重大違失的爭議票數，已經遠超過雙方原本357票的勝負差距。原定於驗票告一段落後對外舉行的說明記者會，將延後至全面清查完成後再行對外說明後續規劃。",
-      "perspectives": {
-        "side_a": {
-          "label": "張峻競選團隊",
-          "points": [
-            "指出重新計票過程中發現重大違失，所涉爭議票數已遠超雙方357票的勝負差距。",
-            "原訂對外說明的記者會將延後，待全面清查完成後統一對外公布後續規劃。"
-          ]
-        },
-        "side_b": {
-          "label": "花蓮地方法院",
-          "points": [
-            "說明重新計票作業已進入尾聲，僅剩最後62個票箱待查驗。",
-            "指出目前的選務狀況及瑕疵與前幾日相同，預計最快於次日完成全數查驗，若未完成則順延至下週一。"
-          ]
-        }
-      },
-      "notice": "重新計票結果與後續法律程序仍待花蓮地方法院正式公告及雙方陣營進一步說明。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "花蓮縣長驗票近尾聲 張峻競辦：爭議票遠超勝負差距",
-          "url": "https://www.cna.com.tw/news/asoc/202612100364.aspx",
-          "published_at": "2026-12-10T23:44:36+08:00"
-        },
-        {
-          "tag": "多源補充",
-          "source": "中央通訊社",
-          "title": "花蓮縣長選舉驗票剩62箱 最快11日完成",
-          "url": "https://www.cna.com.tw/news/asoc/202612100332.aspx",
-          "published_at": "2026-12-10T20:24:19+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_花蓮縣長選舉驗票_爭議票勝負差距.json"
-    },
-    {
-      "fp": "1210_中共中央經濟工作會議_擴大內需",
-      "content_type": "edition",
-      "title": "中共中央經濟工作會議落幕 擴大內需列明年首位",
-      "category": "社會",
-      "tag": "中國經濟",
-      "published_at": "2026-12-10T21:47:02+08:00",
-      "background": "中共中央經濟工作會議於12月9日至10在北京舉行，會中定調明年經濟工作要堅持「穩中求進」基調，並將「擴大內需」與「就業優先」擺在突出位置，實施積極有為的宏觀政策，同時重新提及「共同富裕」。\n\n部分專家分析指出，讓民眾穩定就業、提高收入、完善社保並增強信心，是將消費潛力轉化為持續消費需求的關鍵；然而也有觀點認為，會議內容仍以擴大投資、發展新質生產力等供給側政策為主，未必真正觸及提高居民收入與改善社會福利等需求側改革。在醫療、教育與養老等民生負擔沉重的背景下，擴大內需的實際成效仍有待觀察。\n\n此外，分析指出，由於明年將迎來中共二十大，本次會議通報強調「穩定」，重新納入「共同富裕」則反映了當前中國面臨的經濟與就業困境。",
-      "perspectives": {
-        "side_a": {
-          "label": "官方政策方向",
-          "points": [
-            "將擴大內需與就業優先列為明年經濟工作首位。",
-            "堅持穩中求進基調，統籌發展和安全，實施積極有為的宏觀政策。",
-            "主動引領新一輪科技革命，部署相關經濟與發展任務。"
-          ]
-        },
-        "side_b": {
-          "label": "專家與市場分析",
-          "points": [
-            "認為須落實穩定就業、提高收入、完善社保與增強信心，方能真正將潛力轉化為持續消費需求。",
-            "指出政策多偏重供給側的投資與新質生產力，未完全觸及需求側改革，且民生負擔使擴大內需成效面臨挑戰。",
-            "認為重提「共同富裕」反映出當前經濟與就業困境，且在政治議程下格外強調穩定。"
-          ]
-        }
-      },
-      "notice": "本報導綜合官方會議公報與專家分析，持續關注後續相關政策落實與實際經濟數據表現。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "中國擴大內需列經濟工作首位 專家：關鍵在穩就業、增收入",
-          "url": "https://www.cna.com.tw/news/acn/202612100351.aspx",
-          "published_at": "2026-12-10T21:47:02+08:00"
-        },
-        {
-          "tag": "多源補充",
-          "source": "中央通訊社",
-          "title": "中央經濟工作會議拉動內需擺首位 分析指成效難見",
-          "url": "https://www.cna.com.tw/news/acn/202612100347.aspx",
-          "published_at": "2026-12-10T21:27:51+08:00"
-        },
-        {
-          "tag": "多源補充",
-          "source": "中央通訊社",
-          "title": "中央經濟工作會議重提「共同富裕」 分析：反映中國經濟困境",
-          "url": "https://www.cna.com.tw/news/acn/202612100346.aspx",
-          "published_at": "2026-12-10T21:18:49+08:00"
-        },
-        {
-          "tag": "多源補充",
-          "source": "中央通訊社",
-          "title": "中共召開中央經濟工作會議 2027年強調擴大內需與就業",
-          "url": "https://www.cna.com.tw/news/acn/202612100316.aspx",
-          "published_at": "2026-12-10T19:32:44+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_中共中央經濟工作會議_擴大內需.json"
-    },
-    {
-      "fp": "1210_美國國會_國防授權法案晶片管制",
-      "content_type": "edition",
-      "title": "美防授權法案擬加強對中晶片管制 北京揚言反制",
-      "category": "社會",
-      "tag": "晶片管制",
-      "published_at": "2026-12-10T22:41:22+08:00",
-      "background": "美國國會公布新年度國防授權法案（NDAA）草案，內容納入多項旨在加強限制中國取得人工智慧（AI）晶片的關鍵條文，引發國際社會對美中科技競逐的持續關注。\n\n針對美國國會的立法動向，中國商務部於10日晚間發出聲明表達「堅決反對」，批評美方再度泛化國家安全概念，濫用出口管制措施。北京並揚言，若美方一意孤行推動相關限制，中方必將採取堅決措施予以反制，以維護自身合法權益。",
-      "perspectives": {
-        "side_a": {
-          "label": "美國國會",
-          "points": [
-            "透過國防授權法案草案納入多項條文。",
-            "旨在加強限制中國取得關鍵AI晶片，防範技術外流與安全風險。"
-          ]
-        },
-        "side_b": {
-          "label": "中國商務部",
-          "points": [
-            "對美方草案表示堅決反對。",
-            "批評美方泛化國家安全概念，並警告若美方一意孤行將採取反制措施。"
-          ]
-        }
-      },
-      "notice": "法案仍處於草案階段，後續立法進展與實際執行細節仍待持續觀察。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "美國防授權法案擬加強對中晶片管制 北京揚言反制",
-          "url": "https://www.cna.com.tw/news/acn/202612100359.aspx",
-          "published_at": "2026-12-10T22:41:22+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_美國國會_國防授權法案晶片管制.json"
-    },
-    {
-      "fp": "1210_日本政府_非核三原則草案",
-      "content_type": "edition",
-      "title": "日本研議調整非核三原則 緊急事態擬例外引進核武",
-      "category": "社會",
-      "tag": "國防安全",
-      "published_at": "2026-12-10T18:22:45+08:00",
-      "background": "日本政府針對長年奉行的核子基本方針「非核三原則」展開研議。根據媒體取得的最新草案內容顯示，官方正研擬在發生緊急事態的情況下，針對「不引進」核武的方針進行調整，例外性地允許引進核武。\n\n「非核三原則」為日本戰後國防安全與外交政策的重要基石，涵蓋「不擁有、不製造、不引進」核武器。此次草案涉及「不引進」原則的例外調整，觸動日本國內外對於國家安全、區域和平及防衛政策轉變的敏感神經，引發各界對其戰略走向的關注與討論。",
-      "perspectives": {
-        "side_a": {
-          "label": "政府研議陣營",
-          "points": [
-            "研議在發生緊急事態時，例外性允許引進核武，以因應變局。",
-            "針對核子基本方針提出草案，作為政策調整與防衛評估的討論基礎。"
-          ]
-        },
-        "side_b": {
-          "label": "社會與外部關注",
-          "points": []
-        }
-      },
-      "notice": "相關政策草案尚在研議階段，具體實施細節與各界正式反應仍待後續追蹤。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "日本擬修非核三原則 允許緊急時引進核武",
-          "url": "https://www.cna.com.tw/news/aopl/202612100289.aspx",
-          "published_at": "2026-12-10T18:22:45+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_日本政府_非核三原則草案.json"
-    },
-    {
-      "fp": "1210_韓國國會_大法院長彈劾案",
-      "content_type": "edition",
-      "title": "韓國國會首度通過大法院長彈劾案 曹喜大表遺憾",
-      "category": "社會",
-      "tag": "司法彈劾",
-      "published_at": "2026-12-10T19:37:46+08:00",
-      "background": "韓國國會於10日召開全體會議，針對最高法院院長曹喜大之彈劾案進行表決，最終在出席議員中以169票贊成通過，創下韓國憲政史上的首例。\n\n面對國會通過彈劾案，大法院長曹喜大隨後發表公開談話，對此結果表達深感遺憾，並同時憂心此舉可能對司法體系及法官獨立審判造成衝擊與影響。",
-      "perspectives": {
-        "side_a": {
-          "label": "贊成彈劾方",
-          "points": [
-            "國會透過全體會議表決，以169票贊成通過大法院長彈劾案。"
-          ]
-        },
-        "side_b": {
-          "label": "司法回應方",
-          "points": [
-            "大法院長曹喜大對彈劾案通過深感遺憾。",
-            "憂心此彈劾先例可能影響基層法官的獨立審判權限。"
-          ]
-        }
-      },
-      "notice": "此為韓國憲政史上首例最高法院院長遭國會彈劾事件，後續發展對司法獨立與政局互動之影響仍需持續關注。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "韓國國會首度通過大法院長彈劾案 曹喜大表遺憾",
-          "url": "https://www.cna.com.tw/news/aopl/202612100317.aspx",
-          "published_at": "2026-12-10T19:37:46+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_韓國國會_大法院長彈劾案.json"
-    },
-    {
-      "fp": "1210_美中領導人會晤_貿易休戰延長",
-      "content_type": "edition",
-      "title": "美中領導人預計下週會晤 川普稱將延長貿易休戰協議",
-      "category": "社會",
-      "tag": "美中貿易",
-      "published_at": "2026-12-10T23:49:38+08:00",
-      "background": "隨著美中雙方領導人預計於下週再度會晤，美國總統川普於10日表示，將延長原定於明年1月到期的美中貿易休戰協議。\n\n在此次會晤前夕，美中之間的貿易互動備受國際關注。川普在談話中指出，預期中國將在雙方協議框架下，向美國採購包括黃豆在內的大宗商品，此舉被視為緩解雙邊經貿緊張局勢的具體互動。相關協議的延期與採購細節仍有待進一步落實與觀察。",
-      "perspectives": {
-        "side_a": {
-          "label": "美國立場",
-          "points": [
-            "總統川普表示將延長預計明年1月到期的貿易休戰協議。",
-            "預期中國將向美國採購更多黃豆等商品。"
-          ]
-        },
-        "side_b": {
-          "label": "中國立場",
-          "points": []
-        }
-      },
-      "notice": "相關協議延期與具體採購內容尚待雙方領導人會晤後進一步證實。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "川習下週再度會晤 川普：將延長美中貿易休戰",
-          "url": "https://www.cna.com.tw/news/aopl/202612100365.aspx",
-          "published_at": "2026-12-10T23:49:38+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_美中領導人會晤_貿易休戰延長.json"
-    },
-    {
-      "fp": "1210_行政院_核安三原則入法",
-      "content_type": "edition",
-      "title": "行政院通過修法將核安三原則入法 調整非核家園目標",
-      "category": "社會",
-      "tag": "能源政策",
-      "published_at": "2026-12-10T17:09:42+08:00",
-      "background": "行政院會於12月10日討論通過環境基本法與氣候變遷因應法等相關修法草案，將現行「非核家園」目標文字，修正調整為逐步達成溫室氣體淨零排放，並正式將核安三原則納入法律規範。\n\n針對此次修法變動，行政院強調相關核安標準未來皆會根據科學數據進行專業判斷。而在外界長期關注的核廢料處理議題上，經濟部表示後續將參考國際間成熟的處理方式與經驗辦理。",
-      "perspectives": {
-        "side_a": {
-          "label": "行政院與部會",
-          "points": [
-            "修法將非核家園目標修正為逐步達成淨零排放，更符合國際氣候變遷因應趨勢。",
-            "將核安三原則正式入法，確保相關標準皆依據科學數據進行專業判斷。",
-            "核廢料處理將參考國際成熟處理方式推動。"
-          ]
-        },
-        "side_b": {
-          "label": "其他社會各界",
-          "points": []
-        }
-      },
-      "notice": "核廢料處理與具體修法執行細節仍待後續國會審議與相關部會進一步說明。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "核安3原則將入法 行政院：根據科學數據做專業判斷",
-          "url": "https://www.cna.com.tw/news/aipl/202612100231.aspx",
-          "published_at": "2026-12-10T17:09:42+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_行政院_核安三原則入法.json"
-    },
-    {
-      "fp": "1210_內政部_政治人物直播抖內",
-      "content_type": "edition",
-      "title": "政治人物直播收抖內 內政部：考量金流難勾稽朝禁止研議",
-      "category": "社會",
-      "tag": "政治獻金",
-      "published_at": "2026-12-10T18:24:48+08:00",
-      "background": "針對外界關注政治人物是否能透過網路直播收取「抖內」（贊助），內政部於10日表示，考量實務上金流難以勾稽、境外資金介入的影響疑慮，以及查核機關在技術與執行上面臨的實質阻礙，與會相關機關初步認為，朝禁止方向研議較能達到政治獻金透明化的立法目的。\n\n對於社會各界關切是否可能透過完善法規改採納管方式處理，內政部指出，由於相關交易與金流的執行難度極高，後續將持續廣納社會各界意見，並與相關部會進一步研議最合適的規範方向。",
-      "perspectives": {
-        "side_a": {
-          "label": "內政部與相關機關",
-          "points": [
-            "考量實務查核阻礙與境外資金影響疑慮，初步認為朝禁止方向較能落實政治獻金透明化。",
-            "針對部分意見建議改採納管，因金流追蹤與勾稽的執行難度極高，將廣納各界意見並與相關機關持續研議。"
-          ]
-        },
-        "side_b": {
-          "label": "相關方乙",
-          "points": []
-        }
-      },
-      "notice": "本案涉及政治獻金法規與新興數位金流的交錯議題，其實務執行細節與最終修法方向仍待跨部會進一步釐清與凝聚共識。",
-      "needs_followup": true,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "政治人物直播收抖內 內政部：金流難勾稽朝禁止研議",
-          "url": "https://www.cna.com.tw/news/aipl/202612100290.aspx",
-          "published_at": "2026-12-10T18:24:48+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_內政部_政治人物直播抖內.json"
-    },
-    {
-      "fp": "1210_前如興董座陳仕修_涉掏空案約談",
+      "fp": "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
       "content_type": "digest",
-      "title": "前如興董座陳仕修涉掏空4.3億 檢調約談配合廠商負責人",
-      "category": "社會",
-      "tag": "掏空疑雲",
-      "published_at": "2026-12-10T18:14:33+08:00",
-      "background": "前如興公司董事長陳仕修另涉於107年間掏空如興及中和羊毛共4.3億餘元，檢調今日約談涉嫌配合的廠商負責人夫妻到案，訊後移送北檢複訊。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "如興前董事長陳仕修涉掏空4.3億元 檢調約談配合廠商負責人",
-          "url": "https://www.cna.com.tw/news/asoc/202612100283.aspx",
-          "published_at": "2026-12-10T18:14:33+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_前如興董座陳仕修_涉掏空案約談.json"
-    },
-    {
-      "fp": "1210_國民黨不當黨產追徵_86億再審駁回",
-      "content_type": "digest",
-      "title": "國民黨不服黨產會追徵8.6億元 提行政訴訟再審遭駁回",
-      "category": "社會",
-      "tag": "黨產追徵",
-      "published_at": "2026-12-10T18:36:00+08:00",
-      "background": "國民黨不服黨產會認定458筆土地為不當黨產並追徵8.6億元，行政訴訟敗訴確定後提起再審，日前遭台北高等行政法院駁回，全案仍可上訴。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "國民黨訴請撤銷追徵8.6億處分敗訴確定 提再審遭駁回",
-          "url": "https://www.cna.com.tw/news/asoc/202612100296.aspx",
-          "published_at": "2026-12-10T18:36:00+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_國民黨不當黨產追徵_86億再審駁回.json"
-    },
-    {
-      "fp": "1210_瓊斯盃球員出賽費案_法院判決籃協",
-      "content_type": "digest",
-      "title": "職籃工會爭取瓊斯盃出賽費勝訴 北院判籃協給付59人326萬",
-      "category": "社會",
-      "tag": "出賽費案",
-      "published_at": "2026-12-10T21:32:56+08:00",
-      "background": "職籃工會先前指控中華籃協未依法給予3屆瓊斯盃出賽費而提起訴訟，台北地方法院一審宣判籃協應給付59名球員共計326萬元，全案仍可上訴。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "瓊斯盃出賽費爭議 北院判籃協給付曾文鼎等59人共326萬元",
-          "url": "https://www.cna.com.tw/news/asoc/202612100348.aspx",
-          "published_at": "2026-12-10T21:32:56+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_瓊斯盃球員出賽費案_法院判決籃協.json"
-    },
-    {
-      "fp": "1210_教育部校園毒品防制_唾液快篩修法",
-      "content_type": "digest",
-      "title": "防制新興毒品入侵校園 教育部：修法完成後唾液快篩可上路",
-      "category": "社會",
-      "tag": "校園毒品",
-      "published_at": "2026-12-10T17:01:36+08:00",
-      "background": "為防制俗稱喪屍煙彈的依托咪酯等新興毒品，教育部表示相關培訓與試劑採購已備妥，待毒品危害防制條例修法完成後即可於校園實施唾液快篩。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "校園唾液快篩防毒 教部：修法完成後可立刻上路",
-          "url": "https://www.cna.com.tw/news/ahel/202612100228.aspx",
-          "published_at": "2026-12-10T17:01:36+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_教育部校園毒品防制_唾液快篩修法.json"
-    },
-    {
-      "fp": "1210_印度立百病毒疫情_疾管署醫界通函",
-      "content_type": "digest",
-      "title": "印度南部立百病毒疫情擴散 疾管署發布醫界通函示警",
-      "category": "社會",
-      "tag": "立百病毒",
-      "published_at": "2026-12-10T18:21:43+08:00",
-      "background": "印度南部泰倫加納州立百病毒疫情持續並通報死亡病例，疾管署已第三度發布醫界通函示警，呼籲醫界提高警覺，目前旅遊疫情建議維持第一級。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "印度立百病毒6人確診5死 疾管署發布醫界通函示警",
-          "url": "https://www.cna.com.tw/news/ahel/202612100288.aspx",
-          "published_at": "2026-12-10T18:21:43+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_印度立百病毒疫情_疾管署醫界通函.json"
-    },
-    {
-      "fp": "1210_衛福部莊人祥_德國器官捐贈新制",
-      "content_type": "digest",
-      "title": "德國通過器捐推定同意制 衛福部持開放態度盼獲共識",
-      "category": "社會",
-      "tag": "器官捐贈",
-      "published_at": "2026-12-10T19:54:59+08:00",
-      "background": "德國通過2030年起實施器捐推定同意制，衛福部次長莊人祥表示持開放態度，但因文化與價值觀不同仍需社會共識。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "德國通過器捐推定同意制 莊人祥：衛福部持開放態度、需共識",
-          "url": "https://www.cna.com.tw/news/ahel/202612100323.aspx",
-          "published_at": "2026-12-10T19:54:59+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_衛福部莊人祥_德國器官捐贈新制.json"
-    },
-    {
-      "fp": "1210_中國汽車工業協會_汽車出口量",
-      "content_type": "digest",
-      "title": "首次突破千萬輛 中國汽車1至11月出口量年增62.4%",
-      "category": "社會",
-      "tag": "汽車產業",
-      "published_at": "2026-12-10T16:36:10+08:00",
-      "background": "統計顯示今年1至11月中國汽車出口量達1030.3萬輛，較去年同期成長62.4%首破千萬輛，新能源車占過半。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "首次突破千萬輛 中國汽車1至11月出口量年增62.4%",
-          "url": "https://www.cna.com.tw/news/acn/202612100215.aspx",
-          "published_at": "2026-12-10T16:36:10+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_中國汽車工業協會_汽車出口量.json"
-    },
-    {
-      "fp": "1210_陸委會_台北上海雙城論壇",
-      "content_type": "digest",
-      "title": "雙城論壇16日舉行 陸委會：已核准100人來台",
-      "category": "社會",
-      "tag": "雙城論壇",
-      "published_at": "2026-12-10T17:15:49+08:00",
-      "background": "台北上海雙城論壇將於16日舉行，陸委會表示包含上海市副市長盧山在內共有100人獲准來台，不公開不准來台人員原因。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "雙城論壇16日舉行 陸委會：核准100人來台",
-          "url": "https://www.cna.com.tw/news/acn/202612100234.aspx",
-          "published_at": "2026-12-10T17:15:49+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_陸委會_台北上海雙城論壇.json"
-    },
-    {
-      "fp": "1210_陸委會_海基會官員赴陸交流",
-      "content_type": "digest",
-      "title": "海基會官員赴陸交流受阻 陸委會盼增加日常互動",
-      "category": "社會",
-      "tag": "兩岸交流",
-      "published_at": "2026-12-10T17:39:25+08:00",
-      "background": "陸委會表示過去大型國際賽事可派員隨團赴陸，但台商協會邀請海基會官員赴陸通常受阻，期盼能增加日常性互動。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "海基會官員赴陸交流受阻 梁文傑：盼增加日常性互動",
-          "url": "https://www.cna.com.tw/news/acn/202612100251.aspx",
-          "published_at": "2026-12-10T17:39:25+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_陸委會_海基會官員赴陸交流.json"
-    },
-    {
-      "fp": "1210_陸委會_兩岸共同打擊犯罪",
-      "content_type": "digest",
-      "title": "落實兩岸共同打擊犯罪 陸委會：經協商目前運作順暢",
-      "category": "社會",
-      "tag": "兩岸治安",
-      "published_at": "2026-12-10T17:46:40+08:00",
-      "background": "陸委會發言人梁文傑指出，先前兩岸共同打擊犯罪的橫向聯繫未做好，經雙方協商後目前運作相當順暢。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "落實兩岸共同打擊犯罪 梁文傑：經雙方協商目前運作順暢",
-          "url": "https://www.cna.com.tw/news/acn/202612100258.aspx",
-          "published_at": "2026-12-10T17:46:40+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_陸委會_兩岸共同打擊犯罪.json"
-    },
-    {
-      "fp": "1210_中國商務部副部長李成鋼_貿易順差",
-      "content_type": "digest",
-      "title": "貿易順差創新高 陸商務部：中國願擴大進口做大蛋糕",
-      "category": "社會",
-      "tag": "對外貿易",
-      "published_at": "2026-12-10T17:47:42+08:00",
-      "background": "中國商務部副部長李成鋼表示，中國身為超級買家願擴大進口與貿易夥伴合作，若不濫用國安概念進口規模將更大。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "貿易順差創新高 李成鋼：中國是超級買家願意擴大進口",
-          "url": "https://www.cna.com.tw/news/acn/202612100259.aspx",
-          "published_at": "2026-12-10T17:47:42+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_中國商務部副部長李成鋼_貿易順差.json"
-    },
-    {
-      "fp": "1210_珠海航展_中國人形機器兵",
-      "content_type": "digest",
-      "title": "中國人形機器兵亮相珠海航展 專家估實戰需5至10年",
-      "category": "社會",
-      "tag": "無人裝備",
-      "published_at": "2026-12-10T18:08:24+08:00",
-      "background": "中國珠海航展首次展出可遠端操控的人形機器兵，分析認為雖然具規模化生產優勢，但投入實戰支援仍需5至10年。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "中國人形機器兵亮相珠海航展 專家估實戰部署仍需5至10年",
-          "url": "https://www.cna.com.tw/news/acn/202612100279.aspx",
-          "published_at": "2026-12-10T18:08:24+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_珠海航展_中國人形機器兵.json"
-    },
-    {
-      "fp": "1210_陸委會_喪失台灣身分統計",
-      "content_type": "digest",
-      "title": "因領中國4種證件 2025年已132人喪失台灣身分",
-      "category": "社會",
-      "tag": "戶籍法規",
-      "published_at": "2026-12-10T18:19:41+08:00",
-      "background": "陸委會表示，今年起已有132名國人因申領中國身分證、定居證、護照等證件，因雙重身分依法被取消台灣身分。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "因領中國4種證件 自2025年已132人喪失台灣身分",
-          "url": "https://www.cna.com.tw/news/acn/202612100287.aspx",
-          "published_at": "2026-12-10T18:19:41+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_陸委會_喪失台灣身分統計.json"
-    },
-    {
-      "fp": "1210_陸委會_G20川習會與雙城論壇",
-      "content_type": "digest",
-      "title": "G20川習會將登場 陸委會：政府關注度高於雙城論壇",
-      "category": "社會",
-      "tag": "兩岸外交",
-      "published_at": "2026-12-10T18:26:50+08:00",
-      "background": "陸委會發言人梁文傑表示，政府對G20期間可能舉行的美中領導人會晤關注程度遠高於雙城論壇，將特別注意下週發展。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "G20期間美中領導人會晤 梁文傑：政府關注程度高於雙城論壇",
-          "url": "https://www.cna.com.tw/news/acn/202612100291.aspx",
-          "published_at": "2026-12-10T18:26:50+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_陸委會_G20川習會與雙城論壇.json"
-    },
-    {
-      "fp": "1210_陸委會_台灣藝人中國文聯",
-      "content_type": "digest",
-      "title": "台藝人赴中國文聯大會 陸委會：可能依法採取處置",
-      "category": "社會",
-      "tag": "兩岸交流",
-      "published_at": "2026-12-10T19:17:25+08:00",
-      "background": "針對台灣藝人明道、吳克群以代表身分參加中國文聯大會，陸委會表示若違反兩岸條例規定擔任黨政軍機關成員將依法處置。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "明道、吳克群出席中國文聯大會 梁文傑：可能採取處置",
-          "url": "https://www.cna.com.tw/news/acn/202612100307.aspx",
-          "published_at": "2026-12-10T19:17:25+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_陸委會_台灣藝人中國文聯.json"
-    },
-    {
-      "fp": "1210_泰國曼谷機場_緬甸叛軍拘留",
-      "content_type": "digest",
-      "title": "泰國拘留緬甸叛軍高層 陷入緬甸軍政府與國際角力",
-      "category": "社會",
-      "tag": "外交角力",
-      "published_at": "2026-12-10T18:40:03+08:00",
-      "background": "泰國在曼谷機場拘留緬甸武裝組織若開軍高層，面臨緬甸軍政府遣返要求與國際人權團體關切，成外交拔河戰場。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "拘留緬甸叛軍高層牽動各方角力 泰國成外交拔河戰場",
-          "url": "https://www.cna.com.tw/news/aopl/202612100297.aspx",
-          "published_at": "2026-12-10T18:40:03+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_泰國曼谷機場_緬甸叛軍拘留.json"
-    },
-    {
-      "fp": "1210_北韓軍方_短程彈道飛彈",
-      "content_type": "digest",
-      "title": "南韓軍方：北韓連續兩天發射多枚短程彈道飛彈",
-      "category": "社會",
-      "tag": "朝鮮半島",
-      "published_at": "2026-12-10T18:58:14+08:00",
-      "background": "南韓軍方表示北韓連續兩天發射多枚短程彈道飛彈，而華府與首爾官員數小時前才剛重申實現北韓無核化承諾。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "南韓軍方：北韓連續兩天發射多枚短程彈道飛彈",
-          "url": "https://www.cna.com.tw/news/aopl/202612100302.aspx",
-          "published_at": "2026-12-10T18:58:14+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_北韓軍方_短程彈道飛彈.json"
-    },
-    {
-      "fp": "1210_俄羅斯總統普丁_年終記者會",
-      "content_type": "digest",
-      "title": "普丁召開年終記者會 拒絕提出結束俄烏戰爭時間表",
+      "title": "普丁年度記者會後俄軍彈襲基輔 澤倫斯基嚴厲譴責",
       "category": "社會",
       "tag": "俄烏戰爭",
-      "published_at": "2026-12-10T20:56:36+08:00",
-      "background": "俄羅斯總統普丁在莫斯科召開年終記者會，在戰事將近5年之際，面對媒體提問，他明確拒絕提出結束俄烏戰爭的時間表。",
+      "published_at": "2026-12-11T06:28:23+08:00",
+      "background": "在俄羅斯總統普丁結束年度記者會數小時後，俄軍以多枚彈道飛彈攻擊烏克蘭首都基輔與第聶伯羅市等地，烏克蘭總統澤倫斯基對此提出指控與譴責。",
       "perspectives": {
         "side_a": {
           "label": "重點摘要",
@@ -933,21 +170,21 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "俄烏戰火近5年 普丁開年終記者會未提終戰時間表",
-          "url": "https://www.cna.com.tw/news/aopl/202612100340.aspx",
-          "published_at": "2026-12-10T20:56:36+08:00"
+          "title": "普丁年度記者會甫結束 澤倫斯基控俄軍彈襲烏克蘭",
+          "url": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
+          "published_at": "2026-12-11T06:28:23+08:00"
         }
       ],
-      "article_file": "./articles/26/12/10/1210_俄羅斯總統普丁_年終記者會.json"
+      "article_file": "./articles/26/12/11/1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭.json"
     },
     {
-      "fp": "1210_美國11月CPI_符合市場預期",
+      "fp": "1211_美國眾院否決軍事政策法案_115兆美元軍事計畫",
       "content_type": "digest",
-      "title": "美國11月CPI年增3.7% 月減0.1%均符預期",
+      "title": "美眾院否決1.15兆美元國防授權法案 民主黨要求設限伊朗戰爭",
       "category": "社會",
-      "tag": "美國通膨",
-      "published_at": "2026-12-10T22:01:09+08:00",
-      "background": "美國政府公布數據顯示，11月消費者物價指數年比攀升3.7%、月減0.1%，均符合市場預期，能源成本下滑稍微減輕持續存在的通膨壓力。",
+      "tag": "美國軍事",
+      "published_at": "2026-12-11T06:55:27+08:00",
+      "background": "美國聯邦眾議院否決總額1.15兆美元的軍事政策法案，主因民主黨要求對總統川普的伊朗戰爭設限，加上部分共和黨議員倒戈，導致關鍵程序性表決受挫。",
       "perspectives": {
         "side_a": {
           "label": "重點摘要",
@@ -964,260 +201,12 @@
         {
           "tag": "主來源",
           "source": "中央通訊社",
-          "title": "美國11月CPI年增3.7%、月減0.1% 均符合市場預期",
-          "url": "https://www.cna.com.tw/news/aopl/202612100353.aspx",
-          "published_at": "2026-12-10T22:01:09+08:00"
+          "title": "美國防授權法案闖關失敗 1.15兆美元軍事計畫受阻",
+          "url": "https://www.cna.com.tw/news/aopl/202612110018.aspx",
+          "published_at": "2026-12-11T06:55:27+08:00"
         }
       ],
-      "article_file": "./articles/26/12/10/1210_美國11月CPI_符合市場預期.json"
-    },
-    {
-      "fp": "1210_新加坡樟宜機場_護照資料外洩",
-      "content_type": "digest",
-      "title": "新加坡樟宜機場雲端遭駭 約170萬旅客護照資料外洩",
-      "category": "社會",
-      "tag": "資安外洩",
-      "published_at": "2026-12-10T23:06:31+08:00",
-      "background": "新加坡樟宜機場集團表示，支援系統的雲端運算環境遭未經授權存取，約170萬名旅客護照資料遭竊，民航局強調關鍵系統及航班未受影響。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "新加坡樟宜機場遭駭 170萬旅客護照資料外洩",
-          "url": "https://www.cna.com.tw/news/aopl/202612100362.aspx",
-          "published_at": "2026-12-10T23:06:31+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_新加坡樟宜機場_護照資料外洩.json"
-    },
-    {
-      "fp": "1210_時代雜誌風雲人物_阿莫戴",
-      "content_type": "digest",
-      "title": "AI公司執行長阿莫戴獲選時代雜誌2026風雲人物",
-      "category": "社會",
-      "tag": "時代風雲",
-      "published_at": "2026-12-10T23:57:41+08:00",
-      "background": "美國時代雜誌公布2026年年度風雲人物為AI公司Anthropic執行長阿莫戴，形容其開創新型態智慧，決策將形塑未來AI使用方式與安全防護。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "阿莫戴獲選2026風雲人物 時代雜誌：開創新型態智慧",
-          "url": "https://www.cna.com.tw/news/aopl/202612100366.aspx",
-          "published_at": "2026-12-10T23:57:41+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_時代雜誌風雲人物_阿莫戴.json"
-    },
-    {
-      "fp": "1210_國際貨幣基金IMF_伊朗經濟受創",
-      "content_type": "digest",
-      "title": "IMF：美以戰爭重創伊朗經濟 海運石油出口歸零",
-      "category": "社會",
-      "tag": "伊朗經濟",
-      "published_at": "2026-12-11T03:39:05+08:00",
-      "background": "國際貨幣基金表示，美國與以色列對伊朗發動的戰爭已對其經濟造成沉重打擊，在美軍封鎖下，伊朗目前已無石油經海運出口。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "IMF：伊朗經濟受戰爭重創 海運石油出口歸零",
-          "url": "https://www.cna.com.tw/news/aopl/202612110009.aspx",
-          "published_at": "2026-12-11T03:39:05+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/11/1210_國際貨幣基金IMF_伊朗經濟受創.json"
-    },
-    {
-      "fp": "1210_輝達執行長黃仁勳_美國會聽證會",
-      "content_type": "digest",
-      "title": "黃仁勳赴美眾院閉門聽證 坦承安全判斷失當並提防堵計畫",
-      "category": "社會",
-      "tag": "輝達聽證",
-      "published_at": "2026-12-11T03:50:07+08:00",
-      "background": "輝達執行長黃仁勳出席聯邦眾議院情報委員會閉門聽證會，預計向國會議員坦承個人安全問題判斷失當，並提出防堵中國獲取先進晶片的計畫。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "黃仁勳再赴美國會 擬就出軌坦承判斷失當、提計畫防堵中國獲晶片",
-          "url": "https://www.cna.com.tw/news/aopl/202612110010.aspx",
-          "published_at": "2026-12-11T03:50:07+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/11/1210_輝達執行長黃仁勳_美國會聽證會.json"
-    },
-    {
-      "fp": "1210_荷蘭國會眾議院_貿易協定",
-      "content_type": "digest",
-      "title": "荷蘭眾院促與台簽署貿易協定 外交部：深化民主供應鏈",
-      "category": "社會",
-      "tag": "台荷貿易",
-      "published_at": "2026-12-10T23:03:29+08:00",
-      "background": "荷蘭國會眾議院日前通過動議案，籲請荷蘭政府在歐盟層級積極尋求與台灣簽署貿易及投資協定。外交部表示歡迎，並將持續深化台荷及台歐半導體合作。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "荷蘭眾院促與台簽署貿易協定 外交部：共同打造民主供應鏈",
-          "url": "https://www.cna.com.tw/news/aipl/202612100361.aspx",
-          "published_at": "2026-12-10T23:03:29+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/10/1210_荷蘭國會眾議院_貿易協定.json"
-    },
-    {
-      "fp": "1211_營養午餐團膳廠房_鼠害稽查說明",
-      "content_type": "digest",
-      "title": "營養午餐團膳廠房疑有鼠害 北市教育局說明稽查時序",
-      "category": "民生",
-      "tag": "食安稽查",
-      "published_at": "2026-12-11T00:21:47+08:00",
-      "background": "針對團膳業者廠房被爆有鼠糞且雙北市府通報時間遭質疑，北市教育局說明歷次獲報與到場稽查時序。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "營養午餐業者廠房疑有鼠害 北市教育局說明稽查時序",
-          "url": "https://www.cna.com.tw/news/aloc/202612110002.aspx",
-          "published_at": "2026-12-11T00:21:47+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/11/1211_營養午餐團膳廠房_鼠害稽查說明.json"
-    },
-    {
-      "fp": "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
-      "content_type": "digest",
-      "title": "澤倫斯基示警 俄羅斯擬在加里寧格勒部署逾4萬兵力",
-      "category": "國際",
-      "tag": "俄烏衝突",
-      "published_at": "2026-12-11T01:27:53+08:00",
-      "background": "烏克蘭總統澤倫斯基引述情報指出，俄羅斯計劃在加里寧格勒部署超過4萬名兵力，使周邊局勢日益緊張。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "澤倫斯基示警：俄擬在飛地加里寧格勒部署逾4萬兵力",
-          "url": "https://www.cna.com.tw/news/aopl/202612110004.aspx",
-          "published_at": "2026-12-11T01:27:53+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/11/1211_烏克蘭總統澤倫斯基_俄軍部署兵力.json"
-    },
-    {
-      "fp": "1211_聯準會升息與人事_川普評論",
-      "content_type": "digest",
-      "title": "川普對聯準會升息表失望 仍挺華許不願衝突",
-      "category": "國際",
-      "tag": "美國政經",
-      "published_at": "2026-12-11T02:36:00+08:00",
-      "background": "美國總統川普批評聯準會升息表示失望，但為親自任命的聯準會主席華許緩頰，稱其不想與理事會正面衝突。",
-      "perspectives": {
-        "side_a": {
-          "label": "重點摘要",
-          "points": []
-        },
-        "side_b": {
-          "label": "",
-          "points": []
-        }
-      },
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "tag": "主來源",
-          "source": "中央通訊社",
-          "title": "對聯準會升息表失望 川普仍挺華許稱不願與理事會衝突",
-          "url": "https://www.cna.com.tw/news/aopl/202612110007.aspx",
-          "published_at": "2026-12-11T02:36:00+08:00"
-        }
-      ],
-      "article_file": "./articles/26/12/11/1211_聯準會升息與人事_川普評論.json"
+      "article_file": "./articles/26/12/11/1211_美國眾院否決軍事政策法案_115兆美元軍事計畫.json"
     }
   ]
 }

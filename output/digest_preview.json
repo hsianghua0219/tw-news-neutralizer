@@ -2,79 +2,148 @@
   "phase": "stage1_scout_digest",
   "model": "gemini-3.5-flash-lite",
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/prompts/scout.md",
-  "hours": 2,
+  "hours": 4,
   "threshold": 0.42,
-  "raw_count": 2,
+  "raw_count": 12,
   "already_published_count": 0,
-  "inherited_fp_count": 35,
+  "inherited_fp_count": 0,
   "filtered_out": 0,
-  "deduped_count": 0,
+  "deduped_count": 1,
   "advertorial_skipped": 0,
-  "candidate_count": 2,
+  "candidate_count": 11,
   "processed_batch_count": 1,
   "planned_batch_count": 1,
   "ok_batch_count": 1,
   "failed_batch_count": 0,
-  "fp_count": 2,
+  "fp_count": 6,
   "fps": [
-    "1211_以色列前參謀總長艾森科特_新任總理信任投票",
-    "1211_美國總統川普_紐約命案與未成年犯罪修法"
+    "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
+    "1211_美國眾院否決軍事政策法案_115兆美元軍事計畫",
+    "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
+    "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
+    "1211_艾森科特出任以色列總理_終結尼坦雅胡掌權",
+    "1211_川普下令紐約遇害案未成年兇嫌以成年人起訴"
   ],
   "known_fps": [
-    "1210_俄羅斯總統普丁_年終記者會",
-    "1211_烏克蘭總統澤倫斯基_俄軍部署兵力",
-    "1210_陸委會_喪失台灣身分統計",
-    "1210_美國11月CPI_符合市場預期",
-    "1210_內政部_政治人物直播抖內",
-    "1210_珠海航展_中國人形機器兵",
-    "1210_荷蘭國會眾議院_貿易協定",
-    "1210_陸委會_海基會官員赴陸交流",
-    "1210_北韓軍方_短程彈道飛彈",
-    "1210_中國商務部副部長李成鋼_貿易順差",
-    "1210_印度立百病毒疫情_疾管署醫界通函",
-    "1211_聯準會升息與人事_川普評論",
-    "1210_陸委會_兩岸共同打擊犯罪",
-    "1210_瓊斯盃球員出賽費案_法院判決籃協",
-    "1211_營養午餐團膳廠房_鼠害稽查說明",
-    "1210_新加坡樟宜機場_護照資料外洩",
-    "1210_衛福部莊人祥_德國器官捐贈新制",
-    "1210_輝達執行長黃仁勳_美國會聽證會",
-    "1210_教育部校園毒品防制_唾液快篩修法",
-    "1210_時代雜誌風雲人物_阿莫戴",
-    "1210_日本政府_非核三原則草案",
-    "1210_泰國曼谷機場_緬甸叛軍拘留",
-    "1210_美國國會_國防授權法案晶片管制",
-    "1210_行政院_核安三原則入法",
-    "1210_國際貨幣基金IMF_伊朗經濟受創",
-    "1210_前如興董座陳仕修_涉掏空案約談",
-    "1210_中共中央經濟工作會議_擴大內需",
-    "1210_陸委會_台北上海雙城論壇",
-    "1210_花蓮縣長選舉驗票_爭議票勝負差距",
-    "1210_陸委會_G20川習會與雙城論壇",
-    "1210_美中領導人會晤_貿易休戰延長",
-    "1210_陸委會_台灣藝人中國文聯",
-    "1210_韓國國會_大法院長彈劾案",
-    "1210_國民黨不當黨產追徵_86億再審駁回",
-    "1210_中國汽車工業協會_汽車出口量",
-    "1211_以色列前參謀總長艾森科特_新任總理信任投票",
-    "1211_美國總統川普_紐約命案與未成年犯罪修法"
+    "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
+    "1211_美國眾院否決軍事政策法案_115兆美元軍事計畫",
+    "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
+    "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
+    "1211_艾森科特出任以色列總理_終結尼坦雅胡掌權",
+    "1211_川普下令紐約遇害案未成年兇嫌以成年人起訴"
   ],
-  "edition_candidate_count": 0,
+  "edition_candidate_count": 2,
   "events": [
     {
-      "fp": "1211_以色列前參謀總長艾森科特_新任總理信任投票",
+      "fp": "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
       "content_type": "digest",
-      "category": "國際",
-      "tag": "以色列政",
-      "title": "以色列前參謀總長艾森科特勝出 宣誓就任總理",
-      "digest": "以色列前參謀總長艾森科特在國會信任投票中勝出，正式取代尼坦雅胡出任總理，終結其長期掌權局面。新政府基礎脆弱，國內外面臨諸多艱鉅挑戰。",
+      "category": "社會",
+      "tag": "外交關係",
+      "title": "立陶宛28位議員發表聯合聲明 籲政府勿因中國犧牲對台關係",
+      "digest": "立陶宛28名國會議員發表聯合聲明，指出與中國恢復正常外交關係不應以犧牲台灣關係為代價，並呼籲政府處理對台關係及代表處名稱時應與台灣協商。",
+      "promote_to_edition": true,
+      "search_keywords": [
+        "立陶宛 議員 台灣 中國",
+        "駐立陶宛代表處 名稱"
+      ],
+      "primary": {
+        "batch_code": "N2",
+        "id": "https://www.cna.com.tw/news/aipl/202612110020.aspx",
+        "source": "中央通訊社",
+        "title": "立陶宛28議員共同聲明 籲政府勿因中國犧牲對台關係",
+        "url": "https://www.cna.com.tw/news/aipl/202612110020.aspx",
+        "published_at": "2026-12-11T07:36:35+08:00",
+        "summary": "（中央社記者游堯茹維爾紐斯10日專電）立陶宛28名國會議員10日發表聯合聲明，指出與中國恢復正常外交關係，不應以犧牲台灣關係為代價，並呼籲立國總統及政府處理與台灣關係議題時，應尋求與台灣協商一致的解決方案，尤其是駐立陶宛代表處名稱問題。"
+      },
+      "supplemental_refs": []
+    },
+    {
+      "fp": "1211_美國眾院否決軍事政策法案_115兆美元軍事計畫",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "美國軍事",
+      "title": "美眾院否決1.15兆美元國防授權法案 民主黨要求設限伊朗戰爭",
+      "digest": "美國聯邦眾議院否決總額1.15兆美元的軍事政策法案，主因民主黨要求對總統川普的伊朗戰爭設限，加上部分共和黨議員倒戈，導致關鍵程序性表決受挫。",
       "promote_to_edition": false,
       "search_keywords": [],
       "primary": {
-        "batch_code": "N1",
+        "batch_code": "N4",
+        "id": "https://www.cna.com.tw/news/aopl/202612110018.aspx",
+        "source": "中央通訊社",
+        "title": "美國防授權法案闖關失敗 1.15兆美元軍事計畫受阻",
+        "url": "https://www.cna.com.tw/news/aopl/202612110018.aspx",
+        "published_at": "2026-12-11T06:55:27+08:00",
+        "summary": "（中央社華盛頓10日綜合外電報導）美國聯邦眾議院今天否決一項總額達1.15兆美元的大規模軍事政策法案。民主黨議員要求對總統川普的伊朗戰爭設下限制，加上部分共和黨議員倒戈加入反對行列，導致法案在關鍵程序性表決中遭到否決。"
+      },
+      "supplemental_refs": []
+    },
+    {
+      "fp": "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "科技安全",
+      "title": "黃仁勳坦承婚外情涉共諜案 美議員批評反情報工作重大失敗",
+      "digest": "輝達執行長黃仁勳坦承與疑似中國情報關聯女子有婚外情且判斷失當，美國參眾議員與官員對此高度關注，牽動先進晶片管控與產業鏈發展。",
+      "promote_to_edition": true,
+      "search_keywords": [
+        "黃仁勳 共諜 婚外情",
+        "黃仁勳 晶片 管控"
+      ],
+      "primary": {
+        "batch_code": "N5",
+        "id": "https://www.cna.com.tw/news/aopl/202612110017.aspx",
+        "source": "中央通訊社",
+        "title": "黃仁勳婚外情疑涉共諜案 美議員批反情報工作重大失敗",
+        "url": "https://www.cna.com.tw/news/aopl/202612110017.aspx",
+        "published_at": "2026-12-11T06:54:25+08:00",
+        "summary": "（中央社華盛頓10日綜合外電報導）美國聯邦眾議院情報委員會民主黨首席議員海姆斯今天表示，輝達（Nvidia）執行長黃仁勳與一名疑似與中國情報機關有關聯的女子有婚外情，是反情報工作的重大失敗。"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N9",
+          "id": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxOQXA4NEFzV3hzLVRnSlJFemh0bURHdWZvRGYxUnpVM1oyTVVUSWJGNXY5TFVsQ25YalZreVZhSTYwbkUzamxQdnkyX0d6bGVIb1hJazI0ZU95V1N4dmdnVGFnUjdfZDdhMXhJZVpwYVhMQUdwb1FhdTU5R0syMzJFMXhickxRU1I3bTBGUld2NFBTTzhrMVJOTEE3WHM1eTJlSG5Lam1MZHV1WWdLNFp1SWVoODJiVjBwdF9yTmhwN28wWklKOGVxZERzcEhKSVpHN1Nac0dUeWg0LU8wZmlGemJwVTF1MXhKcEp5ckdQbmNYX0pqekVhci10WmFuUThUMnBjcWNhdXdsUHRDOGhoOGdWREVPcU5TaFgweE9ackdsSmxja2VsWGVjdEMwQnQ3WEk1RGk3MHR3bEtPQnlJdjVFMlRNcVUwQmdma19XOU8xTnNMNWhYLWktSW10UGR1SjVKdlIzSEs5R2tsanM5TkdNZFRsVGh0M0VnRGhtVEdwdlR1TE9lM25oQQ?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "黃仁勳承諾加強先進晶片管控，只租不賣新模式牽動AI產業鏈",
+          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxOQXA4NEFzV3hzLVRnSlJFemh0bURHdWZvRGYxUnpVM1oyTVVUSWJGNXY5TFVsQ25YalZreVZhSTYwbkUzamxQdnkyX0d6bGVIb1hJazI0ZU95V1N4dmdnVGFnUjdfZDdhMXhJZVpwYVhMQUdwb1FhdTU5R0syMzJFMXhickxRU1I3bTBGUld2NFBTTzhrMVJOTEE3WHM1eTJlSG5Lam1MZHV1WWdLNFp1SWVoODJiVjBwdF9yTmhwN28wWklKOGVxZERzcEhKSVpHN1Nac0dUeWg0LU8wZmlGemJwVTF1MXhKcEp5ckdQbmNYX0pqekVhci10WmFuUThUMnBjcWNhdXdsUHRDOGhoOGdWREVPcU5TaFgweE9ackdsSmxja2VsWGVjdEMwQnQ3WEk1RGk3MHR3bEtPQnlJdjVFMlRNcVUwQmdma19XOU8xTnNMNWhYLWktSW10UGR1SjVKdlIzSEs5R2tsanM5TkdNZFRsVGh0M0VnRGhtVEdwdlR1TE9lM25oQQ?oc=5",
+          "published_at": "2026-12-11T07:29:17+08:00",
+          "summary": "黃仁勳承諾加強先進晶片管控，只租不賣新模式牽動AI產業鏈 Yahoo股市 黃仁勳三赴國會作證！遭轟不該當執行長 民主黨議員：重大反情報失敗 UDN 黃仁勳認判斷失當！鬆口晶片流向中國 川普發聲了 Yahoo新聞 黃仁勳坦承婚外情屬「判斷失當」 輝達將改變銷售模式、防晶片流入中國- 國際 工商時報 黃仁勳再赴美國會 擬就出軌坦承判斷失當、提計畫防堵中國獲晶片 Rti 中央廣播電臺"
+        }
+      ]
+    },
+    {
+      "fp": "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "俄烏戰爭",
+      "title": "普丁年度記者會後俄軍彈襲基輔 澤倫斯基嚴厲譴責",
+      "digest": "在俄羅斯總統普丁結束年度記者會數小時後，俄軍以多枚彈道飛彈攻擊烏克蘭首都基輔與第聶伯羅市等地，烏克蘭總統澤倫斯基對此提出指控與譴責。",
+      "promote_to_edition": false,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N6",
+        "id": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
+        "source": "中央通訊社",
+        "title": "普丁年度記者會甫結束 澤倫斯基控俄軍彈襲烏克蘭",
+        "url": "https://www.cna.com.tw/news/aopl/202612110016.aspx",
+        "published_at": "2026-12-11T06:28:23+08:00",
+        "summary": "（中央社基輔10日綜合外電報導）烏克蘭總統澤倫斯基今天表示，在俄羅斯總統普丁（Vladimir Putin）的年度記者會結束數小時後，俄軍以16枚彈道飛彈攻擊烏國首都基輔與第聶伯羅市，並襲擊烏克蘭其他城市。"
+      },
+      "supplemental_refs": []
+    },
+    {
+      "fp": "1211_艾森科特出任以色列總理_終結尼坦雅胡掌權",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "以色列政",
+      "title": "前參謀總長艾森科特勝出任以色列總理 尼坦雅胡時代告終",
+      "digest": "以色列前參謀總長艾森科特在國會信任投票中勝出，接替尼坦雅胡出任總理，終結其長期掌權局面，但新少數政府在國內外仍面臨艱鉅挑戰。",
+      "promote_to_edition": false,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N7",
         "id": "https://www.cna.com.tw/news/aopl/202612110014.aspx",
         "source": "中央通訊社",
-        "title": "終結尼坦雅胡時代 前參謀總長艾森科特任以色列總理",
+        "title": "前參謀總長艾森科特任以色列總理 尼坦雅胡時代終結",
         "url": "https://www.cna.com.tw/news/aopl/202612110014.aspx",
         "published_at": "2026-12-11T05:24:17+08:00",
         "summary": "（中央社耶路撒冷10日綜合外電報導）以色列前參謀總長艾森科特今天在國會信任投票中勝出，取代尼坦雅胡出任總理，終結這位政壇老將的掌權局面；但他所領導的少數政府基礎脆弱，在國內外都面臨艱鉅挑戰。"
@@ -82,16 +151,16 @@
       "supplemental_refs": []
     },
     {
-      "fp": "1211_美國總統川普_紐約命案與未成年犯罪修法",
+      "fp": "1211_川普下令紐約遇害案未成年兇嫌以成年人起訴",
       "content_type": "digest",
       "category": "社會",
       "tag": "美國治安",
-      "title": "中國廚師紐約地鐵遇害 川普下令推動未成年以成人起訴",
-      "digest": "針對中國移民廚師在紐約地鐵遇害身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年人以成人身分起訴，打擊暴力犯罪。",
+      "title": "中國廚師紐約遇害 川普簽署行政命令推動嚴懲暴力犯罪",
+      "digest": "針對中國移民廚師梁傑財在紐約地鐵遭青少年攻擊身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年以成年人身分起訴。",
       "promote_to_edition": false,
       "search_keywords": [],
       "primary": {
-        "batch_code": "N2",
+        "batch_code": "N8",
         "id": "https://www.cna.com.tw/news/aopl/202612110012.aspx",
         "source": "中央通訊社",
         "title": "中國廚師紐約遇害 川普下令尋求未成年暴行以成人身分起訴",
@@ -103,49 +172,101 @@
     }
   ],
   "total_usage": {
-    "prompt_tokens": 1293,
-    "candidates_tokens": 350,
-    "total_tokens": 1643
+    "prompt_tokens": 1697,
+    "candidates_tokens": 1154,
+    "total_tokens": 2851
   },
   "batches": [
     {
       "batch_index": 1,
       "status": "ok",
       "error": "",
-      "input_count": 2,
+      "input_count": 11,
       "entries": [
         {
-          "fp": "1211_以色列前參謀總長艾森科特_新任總理信任投票",
-          "primary_id": "N1",
+          "fp": "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
+          "primary_id": "N2",
           "duplicate_ids": [],
-          "category": "國際",
-          "tag": "以色列政",
-          "title": "以色列前參謀總長艾森科特勝出 宣誓就任總理",
-          "digest": "以色列前參謀總長艾森科特在國會信任投票中勝出，正式取代尼坦雅胡出任總理，終結其長期掌權局面。新政府基礎脆弱，國內外面臨諸多艱鉅挑戰。",
+          "category": "社會",
+          "tag": "外交關係",
+          "title": "立陶宛28位議員發表聯合聲明 籲政府勿因中國犧牲對台關係",
+          "digest": "立陶宛28名國會議員發表聯合聲明，指出與中國恢復正常外交關係不應以犧牲台灣關係為代價，並呼籲政府處理對台關係及代表處名稱時應與台灣協商。",
+          "promote_to_edition": true,
+          "search_keywords": [
+            "立陶宛 議員 台灣 中國",
+            "駐立陶宛代表處 名稱"
+          ]
+        },
+        {
+          "fp": "1211_美國眾院否決軍事政策法案_115兆美元軍事計畫",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "美國軍事",
+          "title": "美眾院否決1.15兆美元國防授權法案 民主黨要求設限伊朗戰爭",
+          "digest": "美國聯邦眾議院否決總額1.15兆美元的軍事政策法案，主因民主黨要求對總統川普的伊朗戰爭設限，加上部分共和黨議員倒戈，導致關鍵程序性表決受挫。",
           "promote_to_edition": false,
           "search_keywords": []
         },
         {
-          "fp": "1211_美國總統川普_紐約命案與未成年犯罪修法",
-          "primary_id": "N2",
+          "fp": "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
+          "primary_id": "N5",
+          "duplicate_ids": [
+            "N9"
+          ],
+          "category": "社會",
+          "tag": "科技安全",
+          "title": "黃仁勳坦承婚外情涉共諜案 美議員批評反情報工作重大失敗",
+          "digest": "輝達執行長黃仁勳坦承與疑似中國情報關聯女子有婚外情且判斷失當，美國參眾議員與官員對此高度關注，牽動先進晶片管控與產業鏈發展。",
+          "promote_to_edition": true,
+          "search_keywords": [
+            "黃仁勳 共諜 婚外情",
+            "黃仁勳 晶片 管控"
+          ]
+        },
+        {
+          "fp": "1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭",
+          "primary_id": "N6",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "俄烏戰爭",
+          "title": "普丁年度記者會後俄軍彈襲基輔 澤倫斯基嚴厲譴責",
+          "digest": "在俄羅斯總統普丁結束年度記者會數小時後，俄軍以多枚彈道飛彈攻擊烏克蘭首都基輔與第聶伯羅市等地，烏克蘭總統澤倫斯基對此提出指控與譴責。",
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_艾森科特出任以色列總理_終結尼坦雅胡掌權",
+          "primary_id": "N7",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "以色列政",
+          "title": "前參謀總長艾森科特勝出任以色列總理 尼坦雅胡時代告終",
+          "digest": "以色列前參謀總長艾森科特在國會信任投票中勝出，接替尼坦雅胡出任總理，終結其長期掌權局面，但新少數政府在國內外仍面臨艱鉅挑戰。",
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_川普下令紐約遇害案未成年兇嫌以成年人起訴",
+          "primary_id": "N8",
           "duplicate_ids": [],
           "category": "社會",
           "tag": "美國治安",
-          "title": "中國廚師紐約地鐵遇害 川普下令推動未成年以成人起訴",
-          "digest": "針對中國移民廚師在紐約地鐵遇害身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年人以成人身分起訴，打擊暴力犯罪。",
+          "title": "中國廚師紐約遇害 川普簽署行政命令推動嚴懲暴力犯罪",
+          "digest": "針對中國移民廚師梁傑財在紐約地鐵遭青少年攻擊身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年以成年人身分起訴。",
           "promote_to_edition": false,
           "search_keywords": []
         }
       ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 1293,
-        "candidates_tokens": 350,
-        "total_tokens": 1643
+        "prompt_tokens": 1697,
+        "candidates_tokens": 1154,
+        "total_tokens": 2851
       },
-      "raw_text": "[\n  {\n    \"fp\": \"1211_以色列前參謀總長艾森科特_新任總理信任投票\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"以色列政局\",\n    \"title\": \"以色列前參謀總長艾森科特勝出 宣誓就任總理\",\n    \"digest\": \"以色列前參謀總長艾森科特在國會信任投票中勝出，正式取代尼坦雅胡出任總理，終結其長期掌權局面。新政府基礎脆弱，國內外面臨諸多艱鉅挑戰。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_美國總統川普_紐約命案與未成年犯罪修法\",\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"美國治安\",\n    \"title\": \"中國廚師紐約地鐵遇害 川普下令推動未成年以成人起訴\",\n    \"digest\": \"針對中國移民廚師在紐約地鐵遇害身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年人以成人身分起訴，打擊暴力犯罪。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
+      "raw_text": "[\n  {\n    \"fp\": \"1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處\",\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"category\": \"政策=政治\",\n    \"tag\": \"外交關係\",\n    \"title\": \"立陶宛28位議員發表聯合聲明 籲政府勿因中國犧牲對台關係\",\n    \"digest\": \"立陶宛28名國會議員發表聯合聲明，指出與中國恢復正常外交關係不應以犧牲台灣關係為代價，並呼籲政府處理對台關係及代表處名稱時應與台灣協商。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"立陶宛 議員 台灣 中國\",\n      \"駐立陶宛代表處 名稱\"\n    ]\n  },\n  {\n    \"fp\": \"1211_美國眾院否決軍事政策法案_1.15兆美元軍事計畫\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際=科技\",\n    \"tag\": \"美國軍事\",\n    \"title\": \"美眾院否決1.15兆美元國防授權法案 民主黨要求設限伊朗戰爭\",\n    \"digest\": \"美國聯邦眾議院否決總額1.15兆美元的軍事政策法案，主因民主黨要求對總統川普的伊朗戰爭設限，加上部分共和黨議員倒戈，導致關鍵程序性表決受挫。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [\n      \"N9\"\n    ],\n    \"category\": \"國際=科技\",\n    \"tag\": \"科技安全\",\n    \"title\": \"黃仁勳坦承婚外情涉共諜案 美議員批評反情報工作重大失敗\",\n    \"digest\": \"輝達執行長黃仁勳坦承與疑似中國情報關聯女子有婚外情且判斷失當，美國參眾議員與官員對此高度關注，牽動先進晶片管控與產業鏈發展。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"黃仁勳 共諜 婚外情\",\n      \"黃仁勳 晶片 管控\"\n    ]\n  },\n  {\n    \"fp\": \"1211_普丁年度記者會結束_澤倫斯基控俄軍彈襲烏克蘭\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際=科技\",\n    \"tag\": \"俄烏戰爭\",\n    \"title\": \"普丁年度記者會後俄軍彈襲基輔 澤倫斯基嚴厲譴責\",\n    \"digest\": \"在俄羅斯總統普丁結束年度記者會數小時後，俄軍以多枚彈道飛彈攻擊烏克蘭首都基輔與第聶伯羅市等地，烏克蘭總統澤倫斯基對此提出指控與譴責。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_艾森科特出任以色列總理_終結尼坦雅胡掌權\",\n    \"primary_id\": \"N7\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際=科技\",\n    \"tag\": \"以色列政局\",\n    \"title\": \"前參謀總長艾森科特勝出任以色列總理 尼坦雅胡時代告終\",\n    \"digest\": \"以色列前參謀總長艾森科特在國會信任投票中勝出，接替尼坦雅胡出任總理，終結其長期掌權局面，但新少數政府在國內外仍面臨艱鉅挑戰。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_川普下令紐約遇害案未成年兇嫌以成年人起訴\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際=科技\",\n    \"tag\": \"美國治安\",\n    \"title\": \"中國廚師紐約遇害 川普簽署行政命令推動嚴懲暴力犯罪\",\n    \"digest\": \"針對中國移民廚師梁傑財在紐約地鐵遭青少年攻擊身亡案，美國總統川普簽署行政命令，推動將犯下嚴重暴力罪行的未成年以成年人身分起訴。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
     }
   ],
-  "slot": "run_0638",
-  "generated_at": "2026-12-11T06:38:21+08:00"
+  "slot": "run_0849",
+  "generated_at": "2026-12-11T08:49:50+08:00"
 }

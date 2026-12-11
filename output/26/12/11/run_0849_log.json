@@ -1,18 +1,18 @@
 {
   "date": "26/12/11",
-  "slot": "run_0638",
+  "slot": "run_0849",
   "mode": "full",
-  "recorded_at": "2026-12-11T06:38:21+08:00",
+  "recorded_at": "2026-12-11T08:49:50+08:00",
   "collection_log": {
-    "raw_count": 2,
+    "raw_count": 12,
     "already_published_skipped": 0,
-    "deduped_skipped": 0,
+    "deduped_skipped": 1,
     "filtered_out_skipped": 0,
-    "candidate_count": 2,
+    "candidate_count": 11,
     "source_stats": [
       {
         "source": "中央通訊社",
-        "kept": 2,
+        "kept": 8,
         "scanned": 140,
         "errors": 0
       },
@@ -42,50 +42,75 @@
       },
       {
         "source": "Google新聞台灣焦點",
-        "kept": 0,
+        "kept": 4,
         "scanned": 15,
         "errors": 0
       }
     ]
   },
   "stage1_log": {
-    "event_count": 2,
-    "edition_candidate_count": 0,
+    "event_count": 6,
+    "edition_candidate_count": 2,
     "usage": {
-      "prompt_tokens": 1293,
-      "candidates_tokens": 350,
-      "total_tokens": 1643
+      "prompt_tokens": 1697,
+      "candidates_tokens": 1154,
+      "total_tokens": 2851
     }
   },
   "stage2_log": {
-    "total_events": 0,
-    "edition_ok_count": 0,
+    "total_events": 2,
+    "edition_ok_count": 2,
     "failed_count": 0,
     "edition_file": "./editions/26/12/11/latest.json",
     "system_status_file": "./docs/system_status.json",
     "usage": {
-      "prompt_tokens": 0,
-      "candidates_tokens": 0,
-      "total_tokens": 0
+      "prompt_tokens": 1993,
+      "candidates_tokens": 752,
+      "total_tokens": 2745
     },
-    "articles": []
+    "articles": [
+      {
+        "fp": "1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 753,
+          "candidates_tokens": 287,
+          "total_tokens": 1040
+        },
+        "article_file": "./articles/26/12/11/1211_立陶宛議員籲勿因中國犧牲對台關係_駐立陶宛代表處.json",
+        "error": null
+      },
+      {
+        "fp": "1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1240,
+          "candidates_tokens": 465,
+          "total_tokens": 1705
+        },
+        "article_file": "./articles/26/12/11/1211_黃仁勳認婚外情涉共諜案_美議員批反情報失敗.json",
+        "error": null
+      }
+    ]
   },
   "phenomenon_log": {
-    "status": "error",
+    "status": "not_confirmed",
     "keyword_used": "",
     "recorded": false,
     "phenomenon_id": "",
     "usage": {
-      "prompt_tokens": 0,
-      "candidates_tokens": 0,
-      "total_tokens": 0
+      "prompt_tokens": 1112,
+      "candidates_tokens": 30,
+      "total_tokens": 1142
     }
   },
   "token_summary": {
-    "stage1_tokens": 1643,
-    "stage2_tokens": 0,
-    "phenomenon_tokens": 0,
-    "total_tokens": 1643
+    "stage1_tokens": 2851,
+    "stage2_tokens": 2745,
+    "phenomenon_tokens": 1142,
+    "total_tokens": 6738
   },
   "errors": [
     {
