@@ -102,8 +102,11 @@ def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     d = side_obj if isinstance(side_obj, dict) else {}
     raw_points = d.get("points") if isinstance(d.get("points"), list) else []
     points = [str(p).strip() for p in raw_points if str(p).strip()]
+    label = str(d.get("label") or "").strip()
+    if not points and not label:
+        return {"label": "", "points": []}
     return {
-        "label": str(d.get("label") or fallback_label).strip() or fallback_label,
+        "label": label or fallback_label,
         "points": points,
     }
 
@@ -133,7 +136,7 @@ def _build_digest_canonical(
         "published_at": published_at,
         "background": digest_text,
         "perspectives": {
-            "side_a": {"label": "重點摘要", "points": []},
+            "side_a": {"label": "重點整理", "points": []},
             "side_b": {"label": "", "points": []},
         },
         "notice": "",
@@ -177,8 +180,8 @@ def _build_edition_canonical(
         "published_at": published_at,
         "background": str(art.get("background") or "").strip(),
         "perspectives": {
-            "side_a": _normalize_side(persp.get("side_a"), "相關方甲"),
-            "side_b": _normalize_side(persp.get("side_b"), "相關方乙"),
+            "side_a": _normalize_side(persp.get("side_a"), "重點整理"),
+            "side_b": _normalize_side(persp.get("side_b"), ""),
         },
         "notice": str(art.get("notice") or "").strip(),
         "needs_followup": bool(art.get("needs_followup", False)),
@@ -207,7 +210,13 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _merge_daily_feed(feed_path: Path, yymmdd: str, run_label: str, base_dt: datetime, new_cards: list[dict[str, Any]]) -> int:
+def _merge_daily_feed(
+    feed_path: Path,
+    yymmdd: str,
+    run_label: str,
+    base_dt: datetime,
+    new_cards: list[dict[str, Any]],
+) -> int:
     """合併更新當日整合流 JSON，同一 fp 升級為正刊時平滑覆蓋舊摘要，其餘保留不遺失。"""
     existing_articles: list[dict[str, Any]] = []
     if feed_path.is_file():
@@ -226,13 +235,13 @@ def _merge_daily_feed(feed_path: Path, yymmdd: str, run_label: str, base_dt: dat
             by_fp[fp] = old
             order.append(fp)
 
+    fresh_fps: list[str] = []
     for card in new_cards:
         fp = str(card["fp"])
-        if fp in by_fp:
-            by_fp[fp] = card
-        else:
-            by_fp[fp] = card
-            order.insert(0, fp)
+        by_fp[fp] = card
+        if fp not in order:
+            fresh_fps.append(fp)
+    order = [*fresh_fps, *order]
 
     merged_list = [by_fp[fp] for fp in order if fp in by_fp]
     payload = {
@@ -292,6 +301,20 @@ def _update_system_status(
         "edition_file": edition_rel_path,
     }
 
+    prev_same_run = next(
+        (
+            x
+            for x in (existing.get("recent_editions") or [])
+            if isinstance(x, dict)
+            and str(x.get("date") or "").strip() == yymmdd
+            and str(x.get("slot") or "").strip() == run_label
+        ),
+        None,
+    )
+    prev_run_edition_count = int((prev_same_run or {}).get("edition_count") or 0)
+    prev_run_tokens = int((prev_same_run or {}).get("total_tokens") or 0)
+    prev_run_ym = str((prev_same_run or {}).get("cycle_date") or (prev_same_run or {}).get("date") or "")[:5]
+
     cleaned_runs: list[dict[str, Any]] = []
     for raw_item in existing.get("recent_editions") or []:
         if not isinstance(raw_item, dict):
@@ -315,29 +338,18 @@ def _update_system_status(
 
     history_runs = [entry, *cleaned_runs][:36]
 
-    prev_total = int(existing.get("edition_total_count") or 0)
-    if prev_total <= 0 and cleaned_runs:
-        prev_total = sum(int(x.get("edition_count") or 0) for x in cleaned_runs)
-    edition_total_count = prev_total + int(edition_count)
+    rebuilt_prev_total = sum(int(x.get("edition_count") or 0) for x in cleaned_runs)
+    base_prev_total = max(
+        rebuilt_prev_total,
+        int(existing.get("edition_total_count") or 0) - prev_run_edition_count,
+    )
+    edition_total_count = max(0, base_prev_total) + int(edition_count)
 
     monthly_usage: dict[str, int] = {
         str(k): int(v or 0)
         for k, v in (existing.get("monthly_usage") or {}).items()
         if str(k).strip()
     }
-    prev_same_run = next(
-        (
-            x
-            for x in (existing.get("recent_editions") or [])
-            if isinstance(x, dict)
-            and str(x.get("date") or "").strip() == yymmdd
-            and str(x.get("slot") or "").strip() == run_label
-        ),
-        None,
-    )
-    prev_run_tokens = int((prev_same_run or {}).get("total_tokens") or 0)
-    prev_run_ym = str((prev_same_run or {}).get("cycle_date") or (prev_same_run or {}).get("date") or "")[:5]
-
     if prev_run_ym and prev_run_ym in monthly_usage:
         monthly_usage[prev_run_ym] = max(0, monthly_usage[prev_run_ym] - prev_run_tokens)
 
