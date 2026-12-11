@@ -13,11 +13,11 @@ from gemini_core import (
     DEFAULT_SCOUT_PROMPT_FILE,
     TAIPEI_TZ,
     call_with_503_retry,
+    compact_text_for_ai,
     extract_usage,
     load_prompt_text,
     now_taipei,
     resolve_api_key,
-    trim_text,
 )
 
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
@@ -31,12 +31,12 @@ def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integr
 
 
 def _format_compact_line(code: str, item: dict[str, Any], summary_max_chars: int) -> str:
-    title = str(item.get("title") or "").strip()
+    title = compact_text_for_ai(str(item.get("title") or ""), max_chars=90)
     raw_body = item.get("summary") or item.get("rss_text") or ""
-    snippet = trim_text(str(raw_body), summary_max_chars)
+    snippet = compact_text_for_ai(str(raw_body), max_chars=summary_max_chars)
     if snippet and snippet != title:
         return f"[{code}] {title}｜{snippet}"
-    return f"[{code}] {trim_text(title, summary_max_chars)}"
+    return f"[{code}] {compact_text_for_ai(title, max_chars=summary_max_chars)}"
 
 
 def _resolve_batch_mmdd(batch_items: list[dict[str, Any]]) -> str:
@@ -256,7 +256,7 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
     return entries, advertorial_skipped
 
 
-def _item_to_ref(code: str, item: dict[str, Any]) -> dict[str, str]:
+def _item_to_ref(code: str, item: dict[str, Any], role: str = "相關新聞") -> dict[str, str]:
     return {
         "batch_code": code,
         "id": str(item.get("id") or item.get("url") or ""),
@@ -265,6 +265,7 @@ def _item_to_ref(code: str, item: dict[str, Any]) -> dict[str, str]:
         "url": str(item.get("url") or ""),
         "published_at": str(item.get("published_at") or ""),
         "summary": str(item.get("summary") or ""),
+        "role": role,
     }
 
 
@@ -276,12 +277,18 @@ def _append_unique_ref(ref_list: list[dict[str, str]], ref: dict[str, str]) -> b
     return True
 
 
-def _build_multi_source_fields(primary_ref: dict[str, str], supp_refs: list[dict[str, str]]) -> tuple[list[str], list[dict[str, str]]]:
+def _build_multi_source_fields(
+    primary_ref: dict[str, str],
+    supp_refs: list[dict[str, str]],
+    adopted_urls: set[str] | None = None,
+) -> tuple[list[str], list[dict[str, str]]]:
     sources: list[str] = []
     source_links: list[dict[str, str]] = []
     seen_links: set[str] = set()
+    adopted_set = adopted_urls or set()
 
-    for ref in [primary_ref, *supp_refs]:
+    all_refs = [(primary_ref, True)] + [(r, False) for r in (supp_refs or [])]
+    for ref, is_primary in all_refs:
         if not isinstance(ref, dict):
             continue
         src = " ".join(str(ref.get("source") or "").split()).strip()
@@ -292,10 +299,12 @@ def _build_multi_source_fields(primary_ref: dict[str, str], supp_refs: list[dict
         key = url or f"{src}:{title}"
         if (url or title) and key not in seen_links:
             seen_links.add(key)
+            is_adopted = is_primary or (url in adopted_set) or (ref.get("role") == "整合採納")
             source_links.append({
                 "source": src,
                 "title": title,
                 "url": url,
+                "role": "整合採納" if is_adopted else "相關新聞",
             })
     return sources, source_links
 
@@ -443,7 +452,7 @@ def run_stage1_scout(
                                     record["search_keywords"].append(kw)
                         for code in ([primary_code] if primary_code else []) + dup_codes:
                             if code in id_map:
-                                _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code]))
+                                _append_unique_ref(record["supplemental_refs"], _item_to_ref(code, id_map[code], role="相關新聞"))
                         record["duplicates"] = list(record["supplemental_refs"])
                         sources, source_links = _build_multi_source_fields(record["primary"], record["supplemental_refs"])
                         record["sources"] = sources
@@ -471,9 +480,9 @@ def run_stage1_scout(
                     supp_refs: list[dict[str, str]] = []
                     for code in dup_codes:
                         if code in id_map:
-                            _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code]))
+                            _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code], role="相關新聞"))
 
-                    primary_ref = _item_to_ref(primary_code, primary_item)
+                    primary_ref = _item_to_ref(primary_code, primary_item, role="整合採納")
                     sources, source_links = _build_multi_source_fields(primary_ref, supp_refs)
                     title = entry.get("title") or primary_ref["title"]
                     digest_text = entry.get("digest") or primary_ref["summary"] or title
