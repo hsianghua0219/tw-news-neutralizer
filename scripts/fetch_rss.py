@@ -5,6 +5,7 @@ from email.utils import parsedate_to_datetime
 import html
 import re
 from typing import Any
+from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 import requests
 
@@ -21,9 +22,10 @@ BROWSER_HEADERS = {
 }
 
 READER_HEADERS = {
-    "User-Agent": "Feedly/1.0 (+http://www.feedly.com/fetcher.html; like FeedFetcher-Google)",
+    "User-Agent": "NetNewsWire (RSS Reader; https://netnewswire.com/; like FeedFetcher-Google)",
     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
     "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+    "Cache-Control": "no-cache",
 }
 
 DEFAULT_FEEDS = [
@@ -48,12 +50,14 @@ DEFAULT_FEEDS = [
         "url": "https://www.rti.org.tw/rss",
         "channel": "reader",
         "referer": "https://www.rti.org.tw/",
+        "fallback_urls": ["https://www.rti.org.tw/rss/news"],
     },
     {
         "source": "上下游 News&Market",
         "url": "https://www.newsmarket.com.tw/feed/",
         "channel": "reader",
         "referer": "https://www.newsmarket.com.tw/",
+        "fallback_urls": ["https://www.newsmarket.com.tw/feed/atom/"],
     },
     {
         "source": "環境資訊中心",
@@ -143,19 +147,91 @@ def _build_headers(channel: str = "browser", referer: str = "") -> dict[str, str
     return base
 
 
+def _parse_xml_bytes(raw_bytes: bytes) -> ET.Element:
+    """解析 RSS/Atom XML；遇到常見 BOM 或前導空白時做寬容清理。"""
+    cleaned = raw_bytes.lstrip(b"\xef\xbb\xbf \t\r\n")
+    try:
+        return ET.fromstring(cleaned)
+    except ET.ParseError:
+        text = cleaned.decode("utf-8", errors="replace")
+        # 去除常見非法控制字元後再解析一次
+        sanitized = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text).strip()
+        return ET.fromstring(sanitized.encode("utf-8"))
+
+
+def _fetch_reader_xml(
+    session: requests.Session,
+    url: str,
+    timeout: int,
+    referer: str = "",
+    fallback_urls: list[str] | None = None,
+) -> ET.Element:
+    """
+    正式閱讀器抓取規則：
+    1. 先用同 Session 預熱網域（若提供 referer 且尚無 Cookie），再以閱讀器請求抓 Feed。
+    2. 若主網址失敗或非 XML，依序嘗試 fallback_urls。
+    """
+    candidate_urls = [url] + [u for u in (fallback_urls or []) if u and u != url]
+    last_exc: Exception | None = None
+
+    if referer:
+        try:
+            session.get(
+                referer,
+                timeout=min(timeout, 10),
+                headers={
+                    "User-Agent": READER_HEADERS["User-Agent"],
+                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                    "Accept-Language": READER_HEADERS["Accept-Language"],
+                },
+            )
+        except Exception:
+            pass
+
+    for target_url in candidate_urls:
+        try:
+            resp = session.get(
+                target_url,
+                timeout=timeout,
+                headers=_build_headers(channel="reader", referer=referer or urljoin(target_url, "/")),
+                allow_redirects=True,
+            )
+            resp.raise_for_status()
+            return _parse_xml_bytes(resp.content)
+        except Exception as exc:
+            last_exc = exc
+            continue
+
+    assert last_exc is not None
+    raise last_exc
+
+
 def _fetch_single_xml(
     url: str,
     timeout: int,
     channel: str = "browser",
     referer: str = "",
+    fallback_urls: list[str] | None = None,
+    session: requests.Session | None = None,
 ) -> ET.Element:
+    if channel == "reader":
+        active_session = session or requests.Session()
+        return _fetch_reader_xml(
+            session=active_session,
+            url=url,
+            timeout=timeout,
+            referer=referer,
+            fallback_urls=fallback_urls,
+        )
+
     resp = requests.get(
         url,
         timeout=timeout,
         headers=_build_headers(channel=channel, referer=referer),
+        allow_redirects=True,
     )
     resp.raise_for_status()
-    return ET.fromstring(resp.content)
+    return _parse_xml_bytes(resp.content)
 
 
 def fetch_recent_rss(
@@ -171,10 +247,12 @@ def fetch_recent_rss(
     collected: list[dict[str, Any]] = []
     source_stats: list[dict[str, Any]] = []
     errors: list[str] = []
+    reader_session = requests.Session()
 
     for feed in feeds:
         source = feed["source"]
         urls = feed["urls"] if "urls" in feed else [feed["url"]]
+        fallback_urls = list(feed.get("fallback_urls") or [])
         feed_cap = int(feed.get("max_items") or max_items_per_feed)
         channel = str(feed.get("channel") or "browser").strip().lower()
         referer = str(feed.get("referer") or "").strip()
@@ -184,7 +262,14 @@ def fetch_recent_rss(
 
         for url in urls:
             try:
-                root = _fetch_single_xml(url, timeout, channel=channel, referer=referer)
+                root = _fetch_single_xml(
+                    url=url,
+                    timeout=timeout,
+                    channel=channel,
+                    referer=referer,
+                    fallback_urls=fallback_urls,
+                    session=reader_session,
+                )
             except Exception as exc:
                 feed_errors += 1
                 errors.append(f"{source} ({url}): {exc}")
