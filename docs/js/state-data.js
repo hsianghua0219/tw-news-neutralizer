@@ -269,7 +269,6 @@
           const s = entry.trim();
           if (!s) continue;
 
-          // 容錯解析類 Python 字典字串，例如 "{'actor': '...', 'content': '...'}"（含缺尾引號或缺大括號）
           const actorMatch = s.match(/['"]actor['"]\s*:\s*['"]([^'"]*)['"]/);
           const contentMatch = s.match(/['"]content['"]\s*:\s*['"]([\s\S]*?)(?:['"]\s*(?:,|\})|$)/);
 
@@ -339,60 +338,46 @@
     return out;
   }
 
-  function findMatchingEdition(topic) {
+  /**
+   * 尋找站內「已經生成的正刊文章」（content_type === "edition"）
+   */
+  function findGeneratedEdition(topic) {
     const editions = (state.articles || []).filter((a) => a && getContentType(a) === "edition");
-    const explicitUrl = String(
-      topic?.edition_url || topic?.article_url || topic?.related_edition_url || topic?.linked_edition_url || ""
-    ).trim();
-    const explicitTitle = String(topic?.edition_title || topic?.linked_edition_title || "").trim();
-    const explicitFp = String(topic?.edition_fp || topic?.article_fp || "").trim();
-    const sourceFps = Array.isArray(topic?.source_fps) ? topic.source_fps.map((x) => String(x || "").trim()) : [];
+    if (!editions.length) return null;
 
-    const fpCandidates = [explicitFp, ...sourceFps].filter(Boolean);
-    for (const fp of fpCandidates) {
+    const explicitFp = String(topic?.edition_fp || topic?.article_fp || "").trim();
+    const sourceFps = Array.isArray(topic?.source_fps)
+      ? topic.source_fps.map((x) => String(x || "").trim()).filter(Boolean)
+      : [];
+
+    for (const fp of [explicitFp, ...sourceFps].filter(Boolean)) {
       const hit = editions.find((e) => String(e.fp || "").trim() === fp);
       if (hit) {
-        const hitSrc = normalizeSources(hit)[0];
         return {
           fp: String(hit.fp || ""),
-          title: explicitTitle || hit.title || "對應正刊報導",
-          source: hitSrc?.source || "多源彙整正刊",
-          url: isSafeHttpUrl(explicitUrl) ? explicitUrl : hitSrc?.url || "",
+          title: hit.title || "已生成正刊報導",
           publishedAt: hit.published_at || "",
         };
       }
     }
 
-    if (isSafeHttpUrl(explicitUrl)) {
-      const matchedArt = editions.find((e) =>
-        normalizeSources(e).some((s) => s.url.replace(/\/+$/, "").toLowerCase() === explicitUrl.replace(/\/+$/, "").toLowerCase())
-      );
-      return {
-        fp: String(matchedArt?.fp || ""),
-        title: explicitTitle || matchedArt?.title || "對應正刊報導",
-        source: "正刊報導",
-        url: explicitUrl,
-        publishedAt: matchedArt?.published_at || "",
-      };
-    }
-
+    const explicitTitle = String(topic?.edition_title || topic?.linked_edition_title || "").trim();
     const topicTitle = String(topic?.issue_title || topic?.title || "").trim();
     const topicUrls = new Set(normalizeSources(topic).map((s) => s.url.replace(/\/+$/, "").toLowerCase()));
 
     for (const ed of editions) {
       const edSources = normalizeSources(ed);
       const sharedUrl = edSources.find((s) => topicUrls.has(s.url.replace(/\/+$/, "").toLowerCase()));
-      const titleOverlap =
-        topicTitle &&
-        ed.title &&
-        (String(ed.title).includes(topicTitle) || topicTitle.includes(String(ed.title)));
+      const titleMatch =
+        (explicitTitle && String(ed.title || "").includes(explicitTitle)) ||
+        (topicTitle &&
+          ed.title &&
+          (String(ed.title).includes(topicTitle) || topicTitle.includes(String(ed.title))));
 
-      if (sharedUrl || titleOverlap) {
+      if (sharedUrl || titleMatch) {
         return {
           fp: String(ed.fp || ""),
-          title: ed.title || topicTitle || "對應正刊報導",
-          source: sharedUrl?.source || edSources[0]?.source || "正刊報導",
-          url: sharedUrl?.url || edSources[0]?.url || "",
+          title: ed.title || explicitTitle || topicTitle || "已生成正刊報導",
           publishedAt: ed.published_at || "",
         };
       }
@@ -523,7 +508,7 @@
     parseTopicPerspectives,
     getDigestLink,
     getRelatedNewsLinks,
-    findMatchingEdition,
+    findGeneratedEdition,
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
