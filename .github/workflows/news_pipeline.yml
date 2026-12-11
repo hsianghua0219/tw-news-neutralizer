@@ -128,7 +128,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git check-ignore -v docs/articles docs/editions docs/topics.json docs/system_status.json || true
-          git add -f docs/articles/ docs/editions/ docs/topics.json docs/system_status.json output/
+          for p in docs/articles docs/editions docs/topics.json docs/system_status.json output; do
+            if [ -e "$p" ]; then
+              git add -f "$p"
+            fi
+          done
           git status --short
 
           if git diff --cached --quiet; then
