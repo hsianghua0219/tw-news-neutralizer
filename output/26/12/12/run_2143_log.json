@@ -1,0 +1,134 @@
+{
+  "date": "26/12/12",
+  "slot": "run_2143",
+  "mode": "full",
+  "recorded_at": "2026-12-12T21:43:28+08:00",
+  "collection_log": {
+    "raw_count": 31,
+    "already_published_skipped": 2,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 29,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 10,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 2,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 14,
+        "scanned": 56,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 5,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 18,
+    "edition_candidate_count": 3,
+    "usage": {
+      "prompt_tokens": 7003,
+      "candidates_tokens": 3495,
+      "total_tokens": 10498
+    }
+  },
+  "stage2_log": {
+    "total_events": 3,
+    "edition_ok_count": 3,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/12/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 4960,
+      "candidates_tokens": 1479,
+      "total_tokens": 6439
+    },
+    "articles": [
+      {
+        "fp": "1212_基隆港國際郵輪客_年度百萬人次",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1423,
+          "candidates_tokens": 405,
+          "total_tokens": 1828
+        },
+        "article_file": "./articles/26/12/12/1212_基隆港國際郵輪客_年度百萬人次.json",
+        "error": null
+      },
+      {
+        "fp": "1212_台中預售屋解約案_Q3賠售",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1816,
+          "candidates_tokens": 557,
+          "total_tokens": 2373
+        },
+        "article_file": "./articles/26/12/12/1212_台中預售屋解約案_Q3賠售.json",
+        "error": null
+      },
+      {
+        "fp": "1212_台南立委補選與陳亭妃_陳水扁",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1721,
+          "candidates_tokens": 517,
+          "total_tokens": 2238
+        },
+        "article_file": "./articles/26/12/12/1212_台南立委補選與陳亭妃_陳水扁.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 10498,
+    "stage2_tokens": 6439,
+    "phenomenon_tokens": 0,
+    "total_tokens": 16937
+  },
+  "errors": []
+}

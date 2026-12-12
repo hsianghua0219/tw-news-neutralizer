@@ -1,11 +1,1652 @@
 {
   "date": "26/12/12",
-  "slot": "run_1856",
-  "generated_at": "2026-12-12T18:56:46+08:00",
-  "count": 64,
-  "digest_count": 47,
-  "edition_count": 17,
+  "slot": "run_2143",
+  "generated_at": "2026-12-12T21:43:28+08:00",
+  "count": 82,
+  "digest_count": 62,
+  "edition_count": 20,
   "articles": [
+    {
+      "fp": "1212_松嶺之星觀光景點_南投名間",
+      "content_type": "digest",
+      "title": "南投新景點松嶺之星首度開放 塔身設透明玻璃步道",
+      "category": "民生",
+      "tag": "觀光景點",
+      "published_at": "2026-12-12T20:10:00+08:00",
+      "background": "南投名間新景點松嶺之星12日首度對外開放，塔身50公尺處設有高空透明玻璃步道，站在塔頂可遠眺彰化平原與濁水溪。不過園區目前仍在進行委外招商，尚未全面開放。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "南投新景點松嶺之星首度開放 塔身50公尺處設透明玻璃步道",
+          "url": "https://news.pts.org.tw/article/839767",
+          "published_at": "2026-12-12T20:10:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "南投新景點松嶺之星首度開放 塔身50公尺處設透明玻璃步道",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f948bb94301b0adb393dfbca0be&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258D%2597%25E6%258A%2595%25E6%2596%25B0%25E6%2599%25AF%25E9%25BB%259E%25E6%259D%25BE%25E5%25B6%25BA%25E4%25B9%258B%25E6%2598%259F%25E9%25A6%2596%25E5%25BA%25A6%25E9%2596%258B%25E6%2594%25BE-%25E5%25A1%2594%25E8%25BA%25AB50%25E5%2585%25AC%25E5%25B0%25BA%25E8%2599%2595%25E8%25A8%25AD%25E9%2580%258F%25E6%2598%258E%25E7%258E%25BB%25E7%2592%2583%25E6%25AD%25A5%25E9%2581%2593-111740741.html&c=7911535697980818924&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:17:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "玄天上帝的麥克風 南投松嶺之星開放",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f948bb94301b0adb393dfbca0be&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%258E%2584%25E5%25A4%25A9%25E4%25B8%258A%25E5%25B8%259D%25E7%259A%2584%25E9%25BA%25A5%25E5%2585%258B%25E9%25A2%25A8-%25E5%258D%2597%25E6%258A%2595%25E6%259D%25BE%25E5%25B6%25BA%25E4%25B9%258B%25E6%2598%259F%25E9%2596%258B%25E6%2594%25BE-123249657.html&c=4581195589853162335&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:31:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "南投新景點松嶺之星首度開放 塔身50公尺處設透明玻璃步道 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBCZkZoNTJrb2NfQ2xEYVpZUHVEQVJMa0xrMC1JTDRINVgweEludGhJcnlwYmV6YmJ2ckNOc0laOFZtelFfVWFzQkdZZ19ndlU?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:17:40 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "公視新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "南投新景點松嶺之星首度開放 塔身50公尺處設透明玻璃步道",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f948bb94301b0adb393dfbca0be&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258D%2597%25E6%258A%2595%25E6%2596%25B0%25E6%2599%25AF%25E9%25BB%259E%25E6%259D%25BE%25E5%25B6%25BA%25E4%25B9%258B%25E6%2598%259F%25E9%25A6%2596%25E5%25BA%25A6%25E9%2596%258B%25E6%2594%25BE-%25E5%25A1%2594%25E8%25BA%25AB50%25E5%2585%25AC%25E5%25B0%25BA%25E8%2599%2595%25E8%25A8%25AD%25E9%2580%258F%25E6%2598%258E%25E7%258E%25BB%25E7%2592%2583%25E6%25AD%25A5%25E9%2581%2593-111740741.html&c=7911535697980818924&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:17:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "玄天上帝的麥克風 南投松嶺之星開放",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f948bb94301b0adb393dfbca0be&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%258E%2584%25E5%25A4%25A9%25E4%25B8%258A%25E5%25B8%259D%25E7%259A%2584%25E9%25BA%25A5%25E5%2585%258B%25E9%25A2%25A8-%25E5%258D%2597%25E6%258A%2595%25E6%259D%25BE%25E5%25B6%25BA%25E4%25B9%258B%25E6%2598%259F%25E9%2596%258B%25E6%2594%25BE-123249657.html&c=4581195589853162335&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:31:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "南投新景點松嶺之星首度開放 塔身50公尺處設透明玻璃步道 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBCZkZoNTJrb2NfQ2xEYVpZUHVEQVJMa0xrMC1JTDRINVgweEludGhJcnlwYmV6YmJ2ckNOc0laOFZtelFfVWFzQkdZZ19ndlU?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:17:40 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_松嶺之星觀光景點_南投名間.json"
+    },
+    {
+      "fp": "1212_學童早餐飲食習慣_癌症關懷基金會",
+      "content_type": "digest",
+      "title": "調查指84%學童天天吃早餐 精神不濟與排便不順風險降",
+      "category": "民生",
+      "tag": "學童健康",
+      "published_at": "2026-12-12T20:09:06+08:00",
+      "background": "癌症關懷基金會公布學童飲食調查，84%受訪學童天天吃早餐，且打瞌睡、心情不好等風險較低。但調查也發現有4成學童早餐完全沒吃蔬菜，飲食均衡仍有進步空間。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "調查：84%學童天天吃早餐 打瞌睡、心情差等風險降低",
+          "url": "https://news.pts.org.tw/article/839765",
+          "published_at": "2026-12-12T20:09:06+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "比率比10年前高⋯調查曝4成學童早餐不吃蔬菜 心情低落風險高5成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f946edb49f4a9f778e14faf4c79&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936499&c=9502784984852043941&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:18:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "調查：84%學童天天吃早餐 打瞌睡、心情差等風險降低",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f946edb49f4a9f778e14faf4c79&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839765&c=2609758085096008517&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:20:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "調查：84%學童天天吃早餐 打瞌睡、心情差等風險降低 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1XZV94NTU3ekhkdG9odlZabS1KM2x2SWlCTnVWamFyZUhLczd1VHBrZFVGd2NpMTYzOXRGa1F2YmZhYm1CUlFVclVPQnNJNXc?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:21:45 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "聯合新聞網",
+        "公視新聞網 PNN",
+        "公視新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "比率比10年前高⋯調查曝4成學童早餐不吃蔬菜 心情低落風險高5成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f946edb49f4a9f778e14faf4c79&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936499&c=9502784984852043941&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:18:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "調查：84%學童天天吃早餐 打瞌睡、心情差等風險降低",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f946edb49f4a9f778e14faf4c79&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839765&c=2609758085096008517&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:20:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "調查：84%學童天天吃早餐 打瞌睡、心情差等風險降低 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1XZV94NTU3ekhkdG9odlZabS1KM2x2SWlCTnVWamFyZUhLczd1VHBrZFVGd2NpMTYzOXRGa1F2YmZhYm1CUlFVclVPQnNJNXc?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:21:45 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_學童早餐飲食習慣_癌症關懷基金會.json"
+    },
+    {
+      "fp": "1212_全聯冷藏飲品事件_法務處理",
+      "content_type": "digest",
+      "title": "男子擅喝冷藏架上飲料再放回 全聯：已留存事證處理",
+      "category": "社會",
+      "tag": "消費爭議",
+      "published_at": "2026-12-12T19:14:41+08:00",
+      "background": "一名男子在全聯賣場拿起冷藏架上飲料直接喝一口後再放回，影片在網路上流傳引發批評。當事男子隨後道歉並澄清已結帳，全聯則回應已留存相關事證並交由法務處理。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "男子擅喝冷藏架上飲料再放回 全聯：已留存事證交由法務處理",
+          "url": "https://news.pts.org.tw/article/839764",
+          "published_at": "2026-12-12T19:14:41+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "男子擅喝冷藏架上飲料再放回 全聯：已留存事證交由法務處理",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f95f9b54517b18143adfc970d9d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839764&c=3991484842333116361&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "NOWnews今日新聞",
+          "title": "逛全聯惡搞發Threads完蛋了！飲料喝一口放回架上 業者出手喊告",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f95f9b54517b18143adfc970d9d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6900241&c=15205665037468403436&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:42:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "男子擅喝冷藏架上飲料再放回 全聯：已留存事證交由法務處理 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1UZGc0akt3X1ZIVFdqYmowMkttNXZrV0hISGxNaWV3WEZDbmtVTXhESlBpVkdMeDBXbWpta1NKazJ6THQ4aWVxRTRkRHBaWmM?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:14:41 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "NOWnews今日新聞",
+        "公視新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "男子擅喝冷藏架上飲料再放回 全聯：已留存事證交由法務處理",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f95f9b54517b18143adfc970d9d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839764&c=3991484842333116361&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "NOWnews今日新聞",
+          "title": "逛全聯惡搞發Threads完蛋了！飲料喝一口放回架上 業者出手喊告",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f95f9b54517b18143adfc970d9d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6900241&c=15205665037468403436&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:42:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "男子擅喝冷藏架上飲料再放回 全聯：已留存事證交由法務處理 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1UZGc0akt3X1ZIVFdqYmowMkttNXZrV0hISGxNaWV3WEZDbmtVTXhESlBpVkdMeDBXbWpta1NKazJ6THQ4aWVxRTRkRHBaWmM?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:14:41 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_全聯冷藏飲品事件_法務處理.json"
+    },
+    {
+      "fp": "1212_美國清真寺槍擊案_威斯康辛州",
+      "content_type": "digest",
+      "title": "美國威州清真寺傳槍擊釀1死1傷 19歲嫌犯送醫不治",
+      "category": "國際",
+      "tag": "社會治安",
+      "published_at": "2026-12-12T20:10:55+08:00",
+      "background": "美國威斯康辛州密爾瓦基市一座清真寺發生槍擊事件，造成1死1傷。19歲嫌犯在攻擊後遭警衛開槍反擊，送醫後宣告不治，全案正由警方調查中。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治",
+          "url": "https://news.pts.org.tw/article/839763",
+          "published_at": "2026-12-12T20:10:55+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "美清真寺爆槍擊2死1傷 警認定「蓄意攻擊」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f96a59b4d6b8015800770f2117b&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612123111290.html&c=12854141271901866746&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:55:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PSFowUGdrajBNbXBiMnBPSm9ROUJubzREbWtWbHlpZ3VZaFluVUY4WDh1N2lTaXFhclhOVWJ1djRBSmpmUUZVUVh2eTBJdmc?oc=5",
+          "published_at": "Sat, 12 Dec 2026 12:10:55 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "美國密爾瓦基清真寺槍案 19歲槍手釀1死1傷後被擊斃 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoMzRGbmJwTGlDVVhUcUpOZWtGNW1GZDNYWkcwZXFwS0o2VGpNZGthbHJCMTlUNjdZdEJzUER0SERDT0wwYUctNFNzOV8zVkFIbFdJ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 04:49:56 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "華視新聞網",
+        "公視新聞",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "美清真寺爆槍擊2死1傷 警認定「蓄意攻擊」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f96a59b4d6b8015800770f2117b&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612123111290.html&c=12854141271901866746&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:55:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PSFowUGdrajBNbXBiMnBPSm9ROUJubzREbWtWbHlpZ3VZaFluVUY4WDh1N2lTaXFhclhOVWJ1djRBSmpmUUZVUVh2eTBJdmc?oc=5",
+          "published_at": "Sat, 12 Dec 2026 12:10:55 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "美國密爾瓦基清真寺槍案 19歲槍手釀1死1傷後被擊斃 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoMzRGbmJwTGlDVVhUcUpOZWtGNW1GZDNYWkcwZXFwS0o2VGpNZGthbHJCMTlUNjdZdEJzUER0SERDT0wwYUctNFNzOV8zVkFIbFdJ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 04:49:56 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_美國清真寺槍擊案_威斯康辛州.json"
+    },
+    {
+      "fp": "1212_美國關稅優惠效益_蕭美琴",
+      "content_type": "digest",
+      "title": "蕭副總統：受惠關稅優惠 美國訂單從他國轉回台灣",
+      "category": "政治",
+      "tag": "經貿外交",
+      "published_at": "2026-12-12T18:00:49+08:00",
+      "background": "副總統蕭美琴表示，受惠於台灣享有的關稅優惠，許多美國訂單已開始從其他國家轉回台灣。她肯定行政院副總統鄭麗君率領團隊與美方談判，為台灣爭取相對有利待遇。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "蕭副總統：受惠關稅優惠 美國訂單從他國轉回台灣",
+          "url": "https://www.cna.com.tw/news/aipl/202612120134.aspx",
+          "published_at": "2026-12-12T18:00:49+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "蕭副總統：受惠關稅優惠 美國訂單從他國轉回台灣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9710a7461795867decf6bd3aa8&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%2595%25AD%25E5%2589%25AF%25E7%25B8%25BD%25E7%25B5%25B1-%25E5%258F%2597%25E6%2583%25A0%25E9%2597%259C%25E7%25A8%2585%25E5%2584%25AA%25E6%2583%25A0-%25E7%25BE%258E%25E5%259C%258B%25E8%25A8%2582%25E5%2596%25AE%25E5%25BE%259E%25E4%25BB%2596%25E5%259C%258B%25E8%25BD%2589%25E5%259B%259E%25E5%258F%25B0%25E7%2581%25A3%2far-AA2joTrs&c=8415984138017783820&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:24:09 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "鄭麗君關稅談判爭取有利待遇 蕭美琴：美國訂單從他國轉回台灣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9710a7461795867decf6bd3aa8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2584%25AD%25E9%25BA%2597%25E5%2590%259B%25E9%2597%259C%25E7%25A8%2585%25E8%25AB%2587%25E5%2588%25A4%25E7%2588%25AD%25E5%258F%2596%25E6%259C%2589%25E5%2588%25A9%25E5%25BE%2585%25E9%2581%2587-%25E8%2595%25AD%25E7%25BE%258E%25E7%2590%25B4-%25E7%25BE%258E%25E5%259C%258B%25E8%25A8%2582%25E5%2596%25AE%25E5%25BE%259E%25E4%25BB%2596%25E5%259C%258B%25E8%25BD%2589%25E5%259B%259E%25E5%258F%25B0%25E7%2581%25A3-104345606.html&c=17286524318780726707&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 02:43:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "Yahoo奇摩新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "蕭副總統：受惠關稅優惠 美國訂單從他國轉回台灣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9710a7461795867decf6bd3aa8&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%2595%25AD%25E5%2589%25AF%25E7%25B8%25BD%25E7%25B5%25B1-%25E5%258F%2597%25E6%2583%25A0%25E9%2597%259C%25E7%25A8%2585%25E5%2584%25AA%25E6%2583%25A0-%25E7%25BE%258E%25E5%259C%258B%25E8%25A8%2582%25E5%2596%25AE%25E5%25BE%259E%25E4%25BB%2596%25E5%259C%258B%25E8%25BD%2589%25E5%259B%259E%25E5%258F%25B0%25E7%2581%25A3%2far-AA2joTrs&c=8415984138017783820&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:24:09 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "鄭麗君關稅談判爭取有利待遇 蕭美琴：美國訂單從他國轉回台灣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9710a7461795867decf6bd3aa8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2584%25AD%25E9%25BA%2597%25E5%2590%259B%25E9%2597%259C%25E7%25A8%2585%25E8%25AB%2587%25E5%2588%25A4%25E7%2588%25AD%25E5%258F%2596%25E6%259C%2589%25E5%2588%25A9%25E5%25BE%2585%25E9%2581%2587-%25E8%2595%25AD%25E7%25BE%258E%25E7%2590%25B4-%25E7%25BE%258E%25E5%259C%258B%25E8%25A8%2582%25E5%2596%25AE%25E5%25BE%259E%25E4%25BB%2596%25E5%259C%258B%25E8%25BD%2589%25E5%259B%259E%25E5%258F%25B0%25E7%2581%25A3-104345606.html&c=17286524318780726707&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 02:43:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_美國關稅優惠效益_蕭美琴.json"
+    },
+    {
+      "fp": "1212_緬甸移民遣返事件_馬來西亞",
+      "content_type": "digest",
+      "title": "馬來西亞再遣返近1500名緬甸移民 聯合國憂安危",
+      "category": "國際",
+      "tag": "人權移民",
+      "published_at": "2026-12-12T19:05:34+08:00",
+      "background": "馬來西亞透過海路將第二批近1500名緬甸移民遣返回國。由於緬甸國內持續動盪，外界擔憂這些遭遣返民眾回到母國後的安全與人權狀況。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "馬來西亞再遣返近1500名緬甸移民 回國安危引關注",
+          "url": "https://www.cna.com.tw/news/aopl/202612120154.aspx",
+          "published_at": "2026-12-12T19:05:34+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online新聞",
+          "title": "馬來西亞再遣返近1500名緬甸移民 回國安危引關注",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f979e984f51970348aa051ddbc8&url=https%3a%2f%2fnews.pchome.com.tw%2finternation%2fcna%2f20261212%2findex-17970735349258518011.html&c=7929235738856066767&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:05:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Rti 中央廣播電臺",
+          "title": "大馬遣返第2批緬甸難民 1450人乘軍艦抵仰光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f979e984f51970348aa051ddbc8&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057114&c=14910884728737857031&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 00:54:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Rti 中央廣播電臺",
+          "title": "大馬遣返第2批緬甸難民 1450人乘軍艦抵仰光 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqN3I4R1BpNlhJLVZjSGx0bmxPUE8zVjB3Z2tReGlvaEF6U2VwS2RlVHJpQXlBQmFRTEpsQ29OLXB1N1VwM0hEa0FMYjF4TUdpSjgwem5kQkE?oc=5",
+          "published_at": "Sat, 12 Dec 2026 08:54:17 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "PChome Online新聞",
+        "Rti 中央廣播電臺"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online新聞",
+          "title": "馬來西亞再遣返近1500名緬甸移民 回國安危引關注",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f979e984f51970348aa051ddbc8&url=https%3a%2f%2fnews.pchome.com.tw%2finternation%2fcna%2f20261212%2findex-17970735349258518011.html&c=7929235738856066767&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:05:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Rti 中央廣播電臺",
+          "title": "大馬遣返第2批緬甸難民 1450人乘軍艦抵仰光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f979e984f51970348aa051ddbc8&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057114&c=14910884728737857031&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 00:54:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Rti 中央廣播電臺",
+          "title": "大馬遣返第2批緬甸難民 1450人乘軍艦抵仰光 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqN3I4R1BpNlhJLVZjSGx0bmxPUE8zVjB3Z2tReGlvaEF6U2VwS2RlVHJpQXlBQmFRTEpsQ29OLXB1N1VwM0hEa0FMYjF4TUdpSjgwem5kQkE?oc=5",
+          "published_at": "Sat, 12 Dec 2026 08:54:17 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_緬甸移民遣返事件_馬來西亞.json"
+    },
+    {
+      "fp": "1212_菲律賓簽證詐騙案_自稱台籍",
+      "content_type": "digest",
+      "title": "菲國逮捕涉簽證詐欺嫌犯 1人自稱台籍代表處查證",
+      "category": "社會",
+      "tag": "海外犯罪",
+      "published_at": "2026-12-12T18:28:24+08:00",
+      "background": "菲律賓國家調查局逮捕兩名涉嫌以辦理簽證為由詐騙勒索的男子，其中一人自稱台灣人。駐菲代表處表示，因該嫌未提供身分證明文件，目前正積極查證其真實國籍。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "菲律賓逮簽證詐嫌自稱台灣籍 代表處查證中",
+          "url": "https://www.cna.com.tw/news/aopl/202612120151.aspx",
+          "published_at": "2026-12-12T18:28:24+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "菲律賓逮簽證詐嫌自稱台灣籍 代表處查證中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9845f340c691455f6802a69af1&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612123111383.html&c=2646565926180454531&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:28:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "news.pchome",
+          "title": "台灣詐騙犯躲菲律賓被逮！200多台人受害、涉案金額破億 移民局公開長相",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9845f340c691455f6802a69af1&url=https%3a%2f%2fnews.pchome.com.tw%2finternation%2fm00361%2f20261107%2findex-79404612840911361011.html&c=16188342088150141030&mkt=zh-tw",
+          "published_at": "Sat, 07 Nov 2026 10:08:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "菲律賓逮簽證詐嫌自稱台灣籍 代表處查證中 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQME9yU09iSmFOVEE3Z3NJQjVOZE1ZUF9lcks4NWtuRGV3NnRGYWZzVGJMU05fckpGUlppRDJVbGNOQllRd1BJTlJyLXF2YU5uSkVQa0VuUzNnblI1QU8tVERLYUxWaDRzQjFNVFNlZGtSRjc3UDFaVnJiMDIyM0hjd9IBX0FVX3lxTE83Y29WR2JfVE1tOWs3RWZ2ODgwV3FTNnJIYncxS1c5d0lRQ1lCam5hWEtScDFTVk01S2dReTZUdzNhc0c4TzFONEdORF9uQzEzdDdLM25ZRE1XVzlzRjBV?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:37:04 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "news.pchome",
+        "經濟日報"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "菲律賓逮簽證詐嫌自稱台灣籍 代表處查證中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9845f340c691455f6802a69af1&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612123111383.html&c=2646565926180454531&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:28:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "news.pchome",
+          "title": "台灣詐騙犯躲菲律賓被逮！200多台人受害、涉案金額破億 移民局公開長相",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9845f340c691455f6802a69af1&url=https%3a%2f%2fnews.pchome.com.tw%2finternation%2fm00361%2f20261107%2findex-79404612840911361011.html&c=16188342088150141030&mkt=zh-tw",
+          "published_at": "Sat, 07 Nov 2026 10:08:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "菲律賓逮簽證詐嫌自稱台灣籍 代表處查證中 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQME9yU09iSmFOVEE3Z3NJQjVOZE1ZUF9lcks4NWtuRGV3NnRGYWZzVGJMU05fckpGUlppRDJVbGNOQllRd1BJTlJyLXF2YU5uSkVQa0VuUzNnblI1QU8tVERLYUxWaDRzQjFNVFNlZGtSRjc3UDFaVnJiMDIyM0hjd9IBX0FVX3lxTE83Y29WR2JfVE1tOWs3RWZ2ODgwV3FTNnJIYncxS1c5d0lRQ1lCam5hWEtScDFTVk01S2dReTZUdzNhc0c4TzFONEdORF9uQzEzdDdLM25ZRE1XVzlzRjBV?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:37:04 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_菲律賓簽證詐騙案_自稱台籍.json"
+    },
+    {
+      "fp": "1212_加泰隆尼亞獨派領袖_普伊格蒙特",
+      "content_type": "digest",
+      "title": "加泰隆尼亞獨派領袖流亡9年返國 誓言續推獨立",
+      "category": "國際",
+      "tag": "政治動態",
+      "published_at": "2026-12-12T18:07:51+08:00",
+      "background": "加泰隆尼亞獨立運動領袖普伊格蒙特結束9年流亡生涯返抵巴塞隆納。在西班牙右翼中央政府即將形成之際，他期望藉此重新凝聚分離主義運動的力量。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "加泰隆尼亞獨派領袖流亡9年返抵西班牙 矢言續推獨立",
+          "url": "https://www.cna.com.tw/news/aopl/202612120135.aspx",
+          "published_at": "2026-12-12T18:07:51+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網",
+          "title": "加泰隆尼亞獨派勝選 前主席：打臉總理",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f99b9c24808aa529bd67f33f271&url=https%3a%2f%2fwww.setn.com%2fnews%2f328300&c=14497151828306901485&mkt=zh-tw",
+          "published_at": "Fri, 22 Dec 2017 03:02:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "加泰隆尼亞獨派領袖擬12/12返西班牙 結束近10年流亡",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f99b9c24808aa529bd67f33f271&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9902094&c=17733707258856806654&mkt=zh-tw",
+          "published_at": "Wed, 25 Nov 2026 13:21:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "結束9年流亡！加泰隆尼亞獨派領袖返抵西班牙矢言續推獨立| 國際焦點| 全球 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSGdNY0Zrb2xlRHdvYmh2X3lxakVwNC1uS01uSE1RZ05nbGNndkpWOVFBQ29xLVhLTlBTWVAzT0Fxc21BdExxV292VnFxTnFBaFRvVEFuQ1NhcVJyOElwWU9kUnBLaVVZUGRheE9veWZ5eVQzZ2QxV0dWZHNzRy15eQ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:15:21 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "三立新聞網",
+        "經濟日報",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網",
+          "title": "加泰隆尼亞獨派勝選 前主席：打臉總理",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f99b9c24808aa529bd67f33f271&url=https%3a%2f%2fwww.setn.com%2fnews%2f328300&c=14497151828306901485&mkt=zh-tw",
+          "published_at": "Fri, 22 Dec 2017 03:02:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "加泰隆尼亞獨派領袖擬12/12返西班牙 結束近10年流亡",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f99b9c24808aa529bd67f33f271&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9902094&c=17733707258856806654&mkt=zh-tw",
+          "published_at": "Wed, 25 Nov 2026 13:21:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "結束9年流亡！加泰隆尼亞獨派領袖返抵西班牙矢言續推獨立| 國際焦點| 全球 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOSGdNY0Zrb2xlRHdvYmh2X3lxakVwNC1uS01uSE1RZ05nbGNndkpWOVFBQ29xLVhLTlBTWVAzT0Fxc21BdExxV292VnFxTnFBaFRvVEFuQ1NhcVJyOElwWU9kUnBLaVVZUGRheE9veWZ5eVQzZ2QxV0dWZHNzRy15eQ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:15:21 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_加泰隆尼亞獨派領袖_普伊格蒙特.json"
+    },
+    {
+      "fp": "1212_復仇者聯盟5中國預售_電影票房",
+      "content_type": "digest",
+      "title": "復仇者聯盟5中國預售破億 業界盼帶動低迷影市",
+      "category": "國際",
+      "tag": "影視娛樂",
+      "published_at": "2026-12-12T19:21:36+08:00",
+      "background": "尚未上映的《復仇者聯盟5》在中國預售總票房已突破人民幣1.97億元，成為當地12月票房冠軍。業界期盼該片能為今年表現低迷的中國電影市場注入活力。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場",
+          "url": "https://www.cna.com.tw/news/acn/202612120155.aspx",
+          "published_at": "2026-12-12T19:21:36+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f991b5c4917a79c188f133ed704&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BE%25A9%25E4%25BB%2587%25E8%2580%2585%25E8%2581%25AF%25E7%259B%259F5%25E4%25B8%25AD%25E5%259C%258B%25E9%25A0%2590%25E5%2594%25AE%25E7%25A5%25A8%25E6%2588%25BF%25E8%25BF%259110%25E5%2584%2584-%25E6%25A5%25AD%25E7%2595%258C%25E7%259B%25BC%25E5%25B8%25B6%25E5%258B%2595%25E4%25BD%258E%25E8%25BF%25B7%25E9%259B%25BB%25E5%25BD%25B1%25E5%25B8%2582%25E5%25A0%25B4%2far-AA2jpcWj&c=3469304248962954092&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:21:36 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f991b5c4917a79c188f133ed704&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2facn%2f202612120155.aspx&c=7574497535046907331&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:20:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "噓！星聞",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場 - 噓！星聞",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UaTNodFdoUjlnZ28wYTRTb0Z5emJDbWhLWFd4azRCVzFJVFp4SU9OR2hTNHhGV3pDUFBFd1BWd2ZqSnhUWmVsT3huQ2ZXbTlEel9LVG1FWjkzUdIBX0FVX3lxTE55d0JPMFhjdndka1E4UF9xZXcwcHNWYUt2UF83SkhtZWZaWkNMajZGUHFMSGlMSFdidXUyWlVRdS1fRWhZcDExZEd6ZTl6bEh5V2RaTEI4d3NyOFVWdnZV?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:36:48 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "中央社",
+        "噓！星聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f991b5c4917a79c188f133ed704&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BE%25A9%25E4%25BB%2587%25E8%2580%2585%25E8%2581%25AF%25E7%259B%259F5%25E4%25B8%25AD%25E5%259C%258B%25E9%25A0%2590%25E5%2594%25AE%25E7%25A5%25A8%25E6%2588%25BF%25E8%25BF%259110%25E5%2584%2584-%25E6%25A5%25AD%25E7%2595%258C%25E7%259B%25BC%25E5%25B8%25B6%25E5%258B%2595%25E4%25BD%258E%25E8%25BF%25B7%25E9%259B%25BB%25E5%25BD%25B1%25E5%25B8%2582%25E5%25A0%25B4%2far-AA2jpcWj&c=3469304248962954092&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:21:36 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f991b5c4917a79c188f133ed704&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2facn%2f202612120155.aspx&c=7574497535046907331&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:20:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "噓！星聞",
+          "title": "復仇者聯盟5中國預售票房近10億 業界盼帶動低迷電影市場 - 噓！星聞",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UaTNodFdoUjlnZ28wYTRTb0Z5emJDbWhLWFd4azRCVzFJVFp4SU9OR2hTNHhGV3pDUFBFd1BWd2ZqSnhUWmVsT3huQ2ZXbTlEel9LVG1FWjkzUdIBX0FVX3lxTE55d0JPMFhjdndka1E4UF9xZXcwcHNWYUt2UF83SkhtZWZaWkNMajZGUHFMSGlMSFdidXUyWlVRdS1fRWhZcDExZEd6ZTl6bEh5V2RaTEI4d3NyOFVWdnZV?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:36:48 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_復仇者聯盟5中國預售_電影票房.json"
+    },
+    {
+      "fp": "1212_生物質零廢循環中心_彭啓明",
+      "content_type": "digest",
+      "title": "生物質零廢循環示範中心招商 彭啓明：污染變綠能",
+      "category": "政策",
+      "tag": "淨零轉型",
+      "published_at": "2026-12-12T19:24:38+08:00",
+      "background": "環境部與嘉義大學推動生物質零廢循環研發示範中心BOT案並舉行招商。環境部長彭啓明表示，此舉能將畜牧生物質從污染轉化為綠能，作為全台產官學合作示範。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "生物質零廢循環研發示範中心BOT招商 彭啓明：污染變綠能",
+          "url": "https://www.cna.com.tw/news/ahel/202612120156.aspx",
+          "published_at": "2026-12-12T19:24:38+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "生物質零廢循環研發示範中心BOT招商（2） (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9a13a24b43bd3305db6d43e80b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2594%259F%25E7%2589%25A9%25E8%25B3%25AA%25E9%259B%25B6%25E5%25BB%25A2%25E5%25BE%25AA%25E7%2592%25B0%25E7%25A0%2594%25E7%2599%25BC%25E7%25A4%25BA%25E7%25AF%2584%25E4%25B8%25AD%25E5%25BF%2583bot%25E6%258B%259B%25E5%2595%2586-2-%25E5%259C%2596-124940303.html&c=10903594521360362372&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:48:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "生物質零廢循環研發示範中心BOT招商 彭啓明：污染變綠能",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9a13a24b43bd3305db6d43e80b&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111391.html&c=2661228927247300087&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "環境部新聞專區",
+          "title": "環境部攜手嘉大廣發英雄帖，邀企業共創全臺首座零廢綠能研究示範新標竿 - 環境部新聞專區",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BQnZ5RGE0REo3MFYxaW9FdXZ3c2RRLTNQcGFkSjlla2FfSU50SWJGVi1oTFpicm5MblJGdDgxOHVGMEh3Y0tyaFp2V3FULTVMYnJtQXo5RzZLNFI1cnFZOGV1emQ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 09:15:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "華視新聞網",
+        "環境部新聞專區"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "生物質零廢循環研發示範中心BOT招商（2） (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9a13a24b43bd3305db6d43e80b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2594%259F%25E7%2589%25A9%25E8%25B3%25AA%25E9%259B%25B6%25E5%25BB%25A2%25E5%25BE%25AA%25E7%2592%25B0%25E7%25A0%2594%25E7%2599%25BC%25E7%25A4%25BA%25E7%25AF%2584%25E4%25B8%25AD%25E5%25BF%2583bot%25E6%258B%259B%25E5%2595%2586-2-%25E5%259C%2596-124940303.html&c=10903594521360362372&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:48:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "生物質零廢循環研發示範中心BOT招商 彭啓明：污染變綠能",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9a13a24b43bd3305db6d43e80b&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111391.html&c=2661228927247300087&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "環境部新聞專區",
+          "title": "環境部攜手嘉大廣發英雄帖，邀企業共創全臺首座零廢綠能研究示範新標竿 - 環境部新聞專區",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BQnZ5RGE0REo3MFYxaW9FdXZ3c2RRLTNQcGFkSjlla2FfSU50SWJGVi1oTFpicm5MblJGdDgxOHVGMEh3Y0tyaFp2V3FULTVMYnJtQXo5RzZLNFI1cnFZOGV1emQ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 09:15:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_生物質零廢循環中心_彭啓明.json"
+    },
+    {
+      "fp": "1212_都市林專法推動_彭啓明",
+      "content_type": "digest",
+      "title": "環境部擬推都市林專法 將樹木視為水電同等建設",
+      "category": "政策",
+      "tag": "環境治理",
+      "published_at": "2026-12-12T18:38:27+08:00",
+      "background": "環境部長彭啓明表示，政府正跨部會推動都市林專法，將都市樹木視為與水電同等重要的國家韌性基礎建設，未來將透過公私協力打造全民共享的綠蔭生活圈。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "彭啓明：推專法將都市樹木視為與水電同等重要建設",
+          "url": "https://www.cna.com.tw/news/ahel/202612120152.aspx",
+          "published_at": "2026-12-12T18:38:27+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "彭啓明：推專法將都市樹木視為與水電同等重要建設",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9ba2af4f0e839c406624b042f6&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111384.html&c=3395525294641208616&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:38:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中華新聞雲",
+          "title": "彭啟明：將打造全民綠蔭生活圈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9ba2af4f0e839c406624b042f6&url=https%3a%2f%2fwww.cdns.com.tw%2farticles%2f1504735&c=11570446779837320886&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 05:03:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "環境部新聞專區",
+          "title": "環境部攜手荒野保護協會推動國土綠蔭，串聯生態保育與公民行動，共築人與自然共融的韌性城市！- 環境部新聞專區",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1pWkw1d01GdkROM2JFU1ZHcS14NzZuTlY3Y2JSUVhyeUZPRC1CX3hCY3UwRkxnVDQyZ2lpTlp2X2t4SzY2R2lPa2FFekxzbFViYzhWd3F0eElENWpZR3Vad0d5Z3k?oc=5",
+          "published_at": "Sat, 12 Dec 2026 09:33:42 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "中華新聞雲",
+        "環境部新聞專區"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "彭啓明：推專法將都市樹木視為與水電同等重要建設",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9ba2af4f0e839c406624b042f6&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111384.html&c=3395525294641208616&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:38:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中華新聞雲",
+          "title": "彭啟明：將打造全民綠蔭生活圈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9ba2af4f0e839c406624b042f6&url=https%3a%2f%2fwww.cdns.com.tw%2farticles%2f1504735&c=11570446779837320886&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 05:03:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "環境部新聞專區",
+          "title": "環境部攜手荒野保護協會推動國土綠蔭，串聯生態保育與公民行動，共築人與自然共融的韌性城市！- 環境部新聞專區",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1pWkw1d01GdkROM2JFU1ZHcS14NzZuTlY3Y2JSUVhyeUZPRC1CX3hCY3UwRkxnVDQyZ2lpTlp2X2t4SzY2R2lPa2FFekxzbFViYzhWd3F0eElENWpZR3Vad0d5Z3k?oc=5",
+          "published_at": "Sat, 12 Dec 2026 09:33:42 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_都市林專法推動_彭啓明.json"
+    },
+    {
+      "fp": "1212_台灣虎航路跑_大佳河濱公園",
+      "content_type": "digest",
+      "title": "台灣虎航路跑吸引近7千人 現場祭出百張機票抽獎",
+      "category": "民生",
+      "tag": "虎航路跑",
+      "published_at": "2026-12-12T18:24:20+08:00",
+      "background": "台灣虎航年度路跑活動在大佳河濱公園登場，吸引近7000名跑者參與，現場並舉辦指定來回機票抽獎活動，炒熱現場氣氛。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "台灣虎航路跑吸引近7千人 抽百張機票",
+          "url": "https://www.cna.com.tw/news/ahel/202612120149.aspx",
+          "published_at": "2026-12-12T18:24:20+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "台灣虎航路跑吸引近7千人 抽百張機票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9bb9b7422ea6c5ee6388a31eb7&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111376.html&c=1444995177016707210&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "tw.sports",
+          "title": "2026 tigerrun大佳河濱公園登場 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9bb9b7422ea6c5ee6388a31eb7&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2f2026-tigerrun%25E5%25A4%25A7%25E4%25BD%25B3%25E6%25B2%25B3%25E6%25BF%25B1%25E5%2585%25AC%25E5%259C%2592%25E7%2599%25BB%25E5%25A0%25B4-%25E5%259C%2596-102510986.html&c=17186635675843868286&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 02:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "台灣虎航路跑吸引近7千人抽百張機票| 生活 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oN2VyckpTelc0U2NKcmJqelJ2SEpuUTRWZDcwSkFIcm1MU2tnRm5CVzBVRHZtcmZKYlZvSEdLb1lJLTlGN1RqM2dlcVFORi0yU1B2ai1RZEJfcWdha1pj?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:24:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "tw.sports",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "台灣虎航路跑吸引近7千人 抽百張機票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9bb9b7422ea6c5ee6388a31eb7&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111376.html&c=1444995177016707210&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "tw.sports",
+          "title": "2026 tigerrun大佳河濱公園登場 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9bb9b7422ea6c5ee6388a31eb7&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2f2026-tigerrun%25E5%25A4%25A7%25E4%25BD%25B3%25E6%25B2%25B3%25E6%25BF%25B1%25E5%2585%25AC%25E5%259C%2592%25E7%2599%25BB%25E5%25A0%25B4-%25E5%259C%2596-102510986.html&c=17186635675843868286&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 02:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "台灣虎航路跑吸引近7千人抽百張機票| 生活 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oN2VyckpTelc0U2NKcmJqelJ2SEpuUTRWZDcwSkFIcm1MU2tnRm5CVzBVRHZtcmZKYlZvSEdLb1lJLTlGN1RqM2dlcVFORi0yU1B2ai1RZEJfcWdha1pj?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:24:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_台灣虎航路跑_大佳河濱公園.json"
+    },
+    {
+      "fp": "1212_空審中心協調官勞保爭議_衛福部",
+      "content_type": "digest",
+      "title": "空審中心協調官勞保爭議 衛福部：已加保並將規範勞動條件",
+      "category": "民生",
+      "tag": "勞保爭議",
+      "published_at": "2026-12-12T18:19:18+08:00",
+      "background": "針對空審中心救護協調官勞保爭議，衛福部表示已全數加保，後續將邀協調官座談，明確規範勞動條件以兼顧員工權益。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "空審中心協調官勞保爭議 衛福部：已加保、新約說明勞動條件",
+          "url": "https://www.cna.com.tw/news/ahel/202612120148.aspx",
+          "published_at": "2026-12-12T18:19:18+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "空審中心協調官勞保爭議 衛福部：已加保、新約說明勞動條件",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9cc6d043428e032c796624d83b&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111375.html&c=11002649868795138696&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:19:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "衛福部9日開會 了解空審中心救護協調官勞保爭議",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9cc6d043428e032c796624d83b&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612073109464.html&c=12605098287522652693&mkt=zh-tw",
+          "published_at": "Mon, 07 Dec 2026 11:23:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "空審中心協調官勞保爭議 衛福部：已加保、新約說明勞動條件 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5aZzVMbWFnWXlRY2Fad1kycnkxUTliYURjaURSNXlXdE5sOUNDSzd3eXBRS195aXpUbGVnSkhkR2tpM2Q0VDhQeXNjeTFoRmlX?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:23:26 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "空審中心協調官勞保爭議 衛福部：已加保、新約說明勞動條件",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9cc6d043428e032c796624d83b&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612123111375.html&c=11002649868795138696&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 20:19:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "衛福部9日開會 了解空審中心救護協調官勞保爭議",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9cc6d043428e032c796624d83b&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612073109464.html&c=12605098287522652693&mkt=zh-tw",
+          "published_at": "Mon, 07 Dec 2026 11:23:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "空審中心協調官勞保爭議 衛福部：已加保、新約說明勞動條件 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5aZzVMbWFnWXlRY2Fad1kycnkxUTliYURjaURSNXlXdE5sOUNDSzd3eXBRS195aXpUbGVnSkhkR2tpM2Q0VDhQeXNjeTFoRmlX?oc=5",
+          "published_at": "Sat, 12 Dec 2026 11:23:26 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_空審中心協調官勞保爭議_衛福部.json"
+    },
+    {
+      "fp": "1212_平溪線落石事件_三貂嶺十分",
+      "content_type": "digest",
+      "title": "落石影響平溪線安全 台鐵三貂嶺至十分間暫時不通",
+      "category": "社會",
+      "tag": "台鐵落石",
+      "published_at": "2026-12-12T17:57:46+08:00",
+      "background": "台鐵自強號行經三貂嶺站南端時輕微撞及落石，雖列車無異狀續行，但落石位移導致平溪線三貂嶺至十分間暫時不通。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "落石影響 台鐵平溪線三貂嶺十分間暫不通",
+          "url": "https://www.cna.com.tw/news/ahel/202612120133.aspx",
+          "published_at": "2026-12-12T17:57:46+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "台鐵平溪線突發事故！自強號擦撞落石 三貂嶺至十分暫時不通 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxONzJzS0dlbXpjVVdUNGxxNFdXZzZWSnFmS1dXMjdFNkV2M2piN09Sd0d0YVVEWG9hQVgwb2xPMno3X0tKdkNoRFktZnRERlJQWDJHQTlJNHRLcHhYX25WQmQzN1pZWlZaelBxUnNkcDRUUnpxR2NQcHNuaEdURmpSclgtVmdPcGpxX0RzaUw1WjRrdEN3T212b20tREdlaEo4RDNHdzhQRThDdHlsSDdod3ZfMkRVcXRIYS1aRmg5SmJWUmg3dkdFY0tGUVVuZFRFWHROSkhVVVdDbW12X3N0bUJtR2JXcDN0QjI0cDFjODV4WExianB3ZUZGZk5YUl9wa3BOZ3FRXzQ4SEdHQjJvVDZmZ2hhaHpaVWpnRXctcUVFV1RSLXpvWG0yakF2ZzBXLVhwcThJZzdlZHptNFdrS2VMcHVIM2hYMjVsZ0lFcUhTd0QxbVBUSkZGdWt3d3BnbjVEdERybHROdFhuakN3Z29OTjBfaExGejBaLTFVeElMWmx1cUliYklDUmpBQQ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:15:05 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "自強號擦撞落石！台鐵：平溪線三貂嶺至十分暫停行駛 - 中天新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB4aFZ2ZnRKdmJJU2Z4ZTdOams3TGdMYzd1SzZ6em9ZVjhLSnIwSDdGbzVCaUtBZ2VIMUV5a0hEZEh3UjlNZnJieUUzV0J6bDRQeTVB?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:02:59 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo新聞",
+        "中天新聞網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "台鐵平溪線突發事故！自強號擦撞落石 三貂嶺至十分暫時不通 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxONzJzS0dlbXpjVVdUNGxxNFdXZzZWSnFmS1dXMjdFNkV2M2piN09Sd0d0YVVEWG9hQVgwb2xPMno3X0tKdkNoRFktZnRERlJQWDJHQTlJNHRLcHhYX25WQmQzN1pZWlZaelBxUnNkcDRUUnpxR2NQcHNuaEdURmpSclgtVmdPcGpxX0RzaUw1WjRrdEN3T212b20tREdlaEo4RDNHdzhQRThDdHlsSDdod3ZfMkRVcXRIYS1aRmg5SmJWUmg3dkdFY0tGUVVuZFRFWHROSkhVVVdDbW12X3N0bUJtR2JXcDN0QjI0cDFjODV4WExianB3ZUZGZk5YUl9wa3BOZ3FRXzQ4SEdHQjJvVDZmZ2hhaHpaVWpnRXctcUVFV1RSLXpvWG0yakF2ZzBXLVhwcThJZzdlZHptNFdrS2VMcHVIM2hYMjVsZ0lFcUhTd0QxbVBUSkZGdWt3d3BnbjVEdERybHROdFhuakN3Z29OTjBfaExGejBaLTFVeElMWmx1cUliYklDUmpBQQ?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:15:05 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "自強號擦撞落石！台鐵：平溪線三貂嶺至十分暫停行駛 - 中天新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB4aFZ2ZnRKdmJJU2Z4ZTdOams3TGdMYzd1SzZ6em9ZVjhLSnIwSDdGbzVCaUtBZ2VIMUV5a0hEZEh3UjlNZnJieUUzV0J6bDRQeTVB?oc=5",
+          "published_at": "Sat, 12 Dec 2026 10:02:59 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_平溪線落石事件_三貂嶺十分.json"
+    },
+    {
+      "fp": "1212_護照影印保險理賠爭議_旅遊泡湯",
+      "content_type": "digest",
+      "title": "幫夫影印護照釀登機遭拒6萬旅費泡湯 保險拒賠引發爭議",
+      "category": "社會",
+      "tag": "保險理賠",
+      "published_at": "2026-12-12T19:57:44+08:00",
+      "background": "民眾因不慎持影印護照準備出國遭航空公司拒絕登機，導致龐大旅費泡湯，向保險公司申請理賠卻遭拒絕。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "幫老公影印護照竟釀大禍！60萬旅費全泡湯 保險拒賠太慘了 - 自由財經",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqVUVJeVhLOUQ5LTM3ZGpYaGlRWTJMMzVleEpDZlA5Ty1pUmowN2VBWkVIUUt6ZU1XX0V4NkpHUVV5TUFyZHNqUExtRDdlcFdxTVd0cHRVX05WRTVXRk9R0gFkQVVfeXFMTjQwUzBGZ2cyOWp1aEhOWk12aGdielZkUWZJbVFJamF1UGdsV2RNVDNhNVRBUnV2LUl5eWtlWWhDeHAwM3VsSGZqWkFNSW00NXZnd3ZWbWNEUk1LNHhTczV1bkR4dw?oc=5",
+          "published_at": "2026-12-12T19:57:44+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由財經",
+          "title": "幫老公影印護照竟釀大禍！60萬旅費全泡湯 保險拒賠太慘了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa321d14cdcb3729e63fd194344&url=https%3a%2f%2fec.ltn.com.tw%2farticle%2fbreakingnews%2f5671101&c=1786553644105160798&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:57:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今日新聞",
+          "title": "旅行不便險理賠！滯留預繳費認定放寬 這情況適用20%給付上限",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa321d14cdcb3729e63fd194344&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6858097&c=3780828792905826705&mkt=zh-tw",
+          "published_at": "Sun, 19 Jul 2026 03:46:00 GMT"
+        }
+      ],
+      "source_names": [
+        "Google新聞台灣焦點",
+        "自由財經",
+        "今日新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由財經",
+          "title": "幫老公影印護照竟釀大禍！60萬旅費全泡湯 保險拒賠太慘了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa321d14cdcb3729e63fd194344&url=https%3a%2f%2fec.ltn.com.tw%2farticle%2fbreakingnews%2f5671101&c=1786553644105160798&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:57:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今日新聞",
+          "title": "旅行不便險理賠！滯留預繳費認定放寬 這情況適用20%給付上限",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa321d14cdcb3729e63fd194344&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6858097&c=3780828792905826705&mkt=zh-tw",
+          "published_at": "Sun, 19 Jul 2026 03:46:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_護照影印保險理賠爭議_旅遊泡湯.json"
+    },
+    {
+      "fp": "1212_基隆港國際郵輪客_年度百萬人次",
+      "content_type": "edition",
+      "title": "基隆港國際郵輪客首破百萬人次 創建港140年歷史紀錄",
+      "category": "民生",
+      "tag": "基隆港郵",
+      "published_at": "2026-12-12T17:47:40+08:00",
+      "background": "基隆港於12日迎來今年度國際郵輪第100萬人次旅客，不僅刷新整體旅客人次歷史紀錄，更是基隆港自建港140年以來，首度達成年度百萬人次大關的重要里程碑。\\n\\n當天抵達的幸運旅客為來自日本千葉縣的鈴木姬凜，她是搭乘地中海郵輪來台。鈴木姬凜表示，這是她第二次造訪台灣，因先前造訪時對九份老街的浪漫氛圍留下深刻印象，因此決定與友人再度來台觀光。\\n\\n為慶祝這項歷史性紀錄，臺灣港務公司董事長周永暉親自出席頒發多項大獎，基隆市副市長邱佩琳也代表市府出席慶祝活動。地方政府與港務單位期盼藉由郵輪旅運人次的突破，持續帶動基隆的城市觀光發展與在地商機。",
+      "perspectives": {
+        "side_a": {
+          "label": "臺灣港務公司與基隆市政府",
+          "points": [
+            "基隆港郵輪旅客人次首度突破百萬大關，寫下建港140年歷史新紀錄。",
+            "期盼藉由郵輪觀光熱潮，進一步帶動基隆在地商機與城市觀光發展。"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "基隆港國際郵輪客首破年度百萬人次 幸運兒來自日本",
+          "url": "https://www.cna.com.tw/news/ahel/202612120130.aspx",
+          "published_at": "2026-12-12T17:47:40+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "基隆港國際郵輪客首破年度百萬人次 幸運兒來自日本",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9d54e54ab79fd7c6e58ccf6c20&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%259F%25BA%25E9%259A%2586%25E6%25B8%25AF%25E5%259C%258B%25E9%259A%259B%25E9%2583%25B5%25E8%25BC%25AA%25E5%25AE%25A2%25E9%25A6%2596%25E7%25A0%25B4%25E5%25B9%25B4%25E5%25BA%25A6%25E7%2599%25BE%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1-%25E5%25B9%25B8%25E9%2581%258B%25E5%2585%2592%25E4%25BE%2586%25E8%2587%25AA%25E6%2597%25A5%25E6%259C%25AC%2far-AA2joJ4e&c=7078746261743006652&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:37:19 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "影／基隆港第100萬人次郵輪客是她 愛上九份老街浪漫第二次來台",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9d54e54ab79fd7c6e58ccf6c20&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7328%2f9936282&c=15931196151138807345&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:47:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "leho",
+          "title": "基隆港郵輪旅客破百萬 邱佩琳：港因市而生、市因港而榮",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9d54e54ab79fd7c6e58ccf6c20&url=https%3a%2f%2fleho.com.tw%2farchives%2f451110&c=18346986498843505006&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 05:15:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "基隆港年度國際郵輪旅客數量突破百萬人次大關 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9e274a44b2b39ae29589fdcf9d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259F%25BA%25E9%259A%2586%25E6%25B8%25AF%25E5%25B9%25B4%25E5%25BA%25A6%25E5%259C%258B%25E9%259A%259B%25E9%2583%25B5%25E8%25BC%25AA%25E6%2597%2585%25E5%25AE%25A2%25E6%2595%25B8%25E9%2587%258F%25E7%25AA%2581%25E7%25A0%25B4%25E7%2599%25BE%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1%25E5%25A4%25A7%25E9%2597%259C-%25E5%259C%2596-102408931.html&c=14982259244599785762&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 02:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "基隆港國際郵輪客首破年度百萬人次 幸運兒來自日本",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9e274a44b2b39ae29589fdcf9d&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%259F%25BA%25E9%259A%2586%25E6%25B8%25AF%25E5%259C%258B%25E9%259A%259B%25E9%2583%25B5%25E8%25BC%25AA%25E5%25AE%25A2%25E9%25A6%2596%25E7%25A0%25B4%25E5%25B9%25B4%25E5%25BA%25A6%25E7%2599%25BE%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1-%25E5%25B9%25B8%25E9%2581%258B%25E5%2585%2592%25E4%25BE%2586%25E8%2587%25AA%25E6%2597%25A5%25E6%259C%25AC%2far-AA2joJ4e&c=7078746261743006652&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:37:19 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "聯合新聞網",
+        "leho",
+        "Yahoo奇摩新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "基隆港國際郵輪客首破年度百萬人次 幸運兒來自日本",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9d54e54ab79fd7c6e58ccf6c20&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%259F%25BA%25E9%259A%2586%25E6%25B8%25AF%25E5%259C%258B%25E9%259A%259B%25E9%2583%25B5%25E8%25BC%25AA%25E5%25AE%25A2%25E9%25A6%2596%25E7%25A0%25B4%25E5%25B9%25B4%25E5%25BA%25A6%25E7%2599%25BE%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1-%25E5%25B9%25B8%25E9%2581%258B%25E5%2585%2592%25E4%25BE%2586%25E8%2587%25AA%25E6%2597%25A5%25E6%259C%25AC%2far-AA2joJ4e&c=7078746261743006652&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:37:19 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "影／基隆港第100萬人次郵輪客是她 愛上九份老街浪漫第二次來台",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9d54e54ab79fd7c6e58ccf6c20&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7328%2f9936282&c=15931196151138807345&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:47:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "leho",
+          "title": "基隆港郵輪旅客破百萬 邱佩琳：港因市而生、市因港而榮",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9d54e54ab79fd7c6e58ccf6c20&url=https%3a%2f%2fleho.com.tw%2farchives%2f451110&c=18346986498843505006&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 05:15:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "基隆港年度國際郵輪旅客數量突破百萬人次大關 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9e274a44b2b39ae29589fdcf9d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259F%25BA%25E9%259A%2586%25E6%25B8%25AF%25E5%25B9%25B4%25E5%25BA%25A6%25E5%259C%258B%25E9%259A%259B%25E9%2583%25B5%25E8%25BC%25AA%25E6%2597%2585%25E5%25AE%25A2%25E6%2595%25B8%25E9%2587%258F%25E7%25AA%2581%25E7%25A0%25B4%25E7%2599%25BE%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1%25E5%25A4%25A7%25E9%2597%259C-%25E5%259C%2596-102408931.html&c=14982259244599785762&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 02:24:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "基隆港國際郵輪客首破年度百萬人次 幸運兒來自日本",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f9e274a44b2b39ae29589fdcf9d&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%259F%25BA%25E9%259A%2586%25E6%25B8%25AF%25E5%259C%258B%25E9%259A%259B%25E9%2583%25B5%25E8%25BC%25AA%25E5%25AE%25A2%25E9%25A6%2596%25E7%25A0%25B4%25E5%25B9%25B4%25E5%25BA%25A6%25E7%2599%25BE%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1-%25E5%25B9%25B8%25E9%2581%258B%25E5%2585%2592%25E4%25BE%2586%25E8%2587%25AA%25E6%2597%25A5%25E6%259C%25AC%2far-AA2joJ4e&c=7078746261743006652&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 04:37:19 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_基隆港國際郵輪客_年度百萬人次.json"
+    },
+    {
+      "fp": "1212_台中預售屋解約案_Q3賠售",
+      "content_type": "edition",
+      "title": "台中第三季預售屋解約409件創新高 平均每天逾4件賠售",
+      "category": "民生",
+      "tag": "預售屋解",
+      "published_at": "2026-12-12T19:00:06+08:00",
+      "background": "受央行第七波選擇性信用管制措施持續發酵影響，台中市預售屋市場近期面臨嚴峻考驗。根據房仲業者統計實價登錄資料顯示，台中市預售屋解約量呈逐季攀升趨勢，今年第3季單季解約量高達409件，較去年同期的195件增加超過1倍，創下歷史單季新高紀錄，換算下來平均每天有超過4件預售屋解約賠售。在區域分布方面，解約潮並非全面均勻分布，其中又以西屯區高達143件最多，成為此波市場波動中的主要重災區，突顯部分熱門區域買家退場情況相對嚴峻。分析買家選擇認賠下車的原因，主要與金融環境緊縮息息相關。專家指出，在信用管制與銀行融資政策緊縮下，市場普遍出現銀行鑑價偏低、實際核貸成數不如預期的狀況；加上預售屋轉售受到相關法規與市場流動性限制，導致部分購屋族面臨「貸不滿、賣不掉」的財務壓力。從簽約至解約的平均持有時間也拉長至近兩年半，顯示許多買家在房屋即將完工之際，仍因資金籌措困難而不得不忍痛解約退場。",
+      "perspectives": {
+        "side_a": {
+          "label": "房仲與市場專家",
+          "points": [
+            "央行第七波選擇性信用管制上路後，銀行鑑價普遍偏低且核貸成數不如預期。",
+            "預售屋轉售受限，導致買家面臨貸不滿與資金周轉壓力，被迫認賠解約。",
+            "西屯區為解約件數最多的重災區，平均持有時間拉長至近兩年半。"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "房市信用管制與融資環境緊縮下，購屋族應審慎評估自身財務槓桿與貸款成數落差風險。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "解約409件創新高！台中Q3預售屋每天逾4件賠售 這區143件最慘烈 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxOS1JEaTdLeXN5d3k2UlhvME1tR1VOc1NFYjhNWnBEQTNYRzQ3ZEMzU0cteGFDTGhoelpJQWFPLXhqRThSc2JBeUw0Zzd6Z213VjlicXlEeWlVZTkyOEFHbDJUUnQyWFpEZkRucEtuRUlibm40MTZtMmo3andjY3Y0TDVROVJ4ZXZvR3FxQ05YMjBiWXRwNlltTXJaS3VCUWVUbEpLSGZiSlVkS1pfaGlmWXZEUHNqcUJ1a2hIMjY0ZzkteS1EZWVLTzlGcWp2WFZiamQwWlpyQXhDbGMwY09uM2lkWmJWYVRNQWhLbG44cEFubThteGdKUDk1NFJiZnBiV0g3V1JtT2hnMXByeTItakkwNENPeENGQmRvX1JuQ201cjNQQUZqRXBucHhLZ0pGTlAtaHZ4NWhtZ2FfZDRmQUZlSmxsYURwRWF3UlZLYWlyQ3Bucm9PekZQNWRLWGV4Y3BSbGhYODhGckVsRmlCZEJRVDBvZw?oc=5",
+          "published_at": "2026-12-12T19:00:06+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "熬兩年半仍得認賠下車！台中預售屋解約量翻倍 3類建案成重災區",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa098254f96b9591e8b36ae500b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2586%25AC%25E5%2585%25A9%25E5%25B9%25B4%25E5%258D%258A%25E4%25BB%258D%25E5%25BE%2597%25E8%25AA%258D%25E8%25B3%25A0%25E4%25B8%258B%25E8%25BB%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E8%25A7%25A3%25E7%25B4%2584%25E9%2587%258F%25E7%25BF%25BB%25E5%2580%258D-3%25E9%25A1%259E%25E5%25BB%25BA%25E6%25A1%2588%25E6%2588%2590%25E9%2587%258D%25E7%2581%25BD%25E5%258D%2580-045405835.html&c=1880472951734569053&mkt=zh-tw",
+          "published_at": "Thu, 10 Dec 2026 20:54:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "解約409件創新高！台中Q3預售屋每天逾4件賠售 這區143件最慘烈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa098254f96b9591e8b36ae500b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A7%25A3%25E7%25B4%2584409%25E4%25BB%25B6%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E5%258F%25B0%25E4%25B8%25ADq3%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E6%25AF%258F%25E5%25A4%25A9%25E9%2580%25BE4%25E4%25BB%25B6%25E8%25B3%25A0%25E5%2594%25AE-%25E9%2580%2599%25E5%258D%2580143%25E4%25BB%25B6%25E6%259C%2580%25E6%2585%2598%25E7%2583%2588-110006419.html&c=9596183649289547684&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森財經 on MSN",
+          "title": "貸不滿、賣不掉、養不起！台中預售屋解約潮升溫 單季409件創新高",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa098254f96b9591e8b36ae500b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%25B2%25B8%25E4%25B8%258D%25E6%25BB%25BF-%25E8%25B3%25A3%25E4%25B8%258D%25E6%258E%2589-%25E9%25A4%258A%25E4%25B8%258D%25E8%25B5%25B7-%25E5%258F%25B0%25E4%25B8%25AD%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E8%25A7%25A3%25E7%25B4%2584%25E6%25BD%25AE%25E5%258D%2587%25E6%25BA%25AB-%25E5%2596%25AE%25E5%25AD%25A3409%25E4%25BB%25B6%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598%2far-AA2jjDNo&c=6201596356489280946&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 08:57:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "解約409件創新高！台中Q3預售屋每天逾4件賠售 這區143件最慘烈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa1b96043cbace5f0deeed1783c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A7%25A3%25E7%25B4%2584409%25E4%25BB%25B6%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E5%258F%25B0%25E4%25B8%25ADq3%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E6%25AF%258F%25E5%25A4%25A9%25E9%2580%25BE4%25E4%25BB%25B6%25E8%25B3%25A0%25E5%2594%25AE-%25E9%2580%2599%25E5%258D%2580143%25E4%25BB%25B6%25E6%259C%2580%25E6%2585%2598%25E7%2583%2588-110006419.html&c=9596183649289547684&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online新聞",
+          "title": "台中西屯神話破滅？高樓層新屋驚爆賠售震撼彈！是斷頭潮，還是特殊個案？",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa1b96043cbace5f0deeed1783c&url=https%3a%2f%2fnews.pchome.com.tw%2frealestate%2frakuya%2f20261106%2findex-79395680593832312101.html&c=2957071977208976136&mkt=zh-tw",
+          "published_at": "Fri, 06 Nov 2026 09:20:00 GMT"
+        }
+      ],
+      "source_names": [
+        "Google新聞台灣焦點",
+        "Yahoo奇摩新聞",
+        "東森財經 on MSN",
+        "PChome Online新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "熬兩年半仍得認賠下車！台中預售屋解約量翻倍 3類建案成重災區",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa098254f96b9591e8b36ae500b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2586%25AC%25E5%2585%25A9%25E5%25B9%25B4%25E5%258D%258A%25E4%25BB%258D%25E5%25BE%2597%25E8%25AA%258D%25E8%25B3%25A0%25E4%25B8%258B%25E8%25BB%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E8%25A7%25A3%25E7%25B4%2584%25E9%2587%258F%25E7%25BF%25BB%25E5%2580%258D-3%25E9%25A1%259E%25E5%25BB%25BA%25E6%25A1%2588%25E6%2588%2590%25E9%2587%258D%25E7%2581%25BD%25E5%258D%2580-045405835.html&c=1880472951734569053&mkt=zh-tw",
+          "published_at": "Thu, 10 Dec 2026 20:54:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "解約409件創新高！台中Q3預售屋每天逾4件賠售 這區143件最慘烈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa098254f96b9591e8b36ae500b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A7%25A3%25E7%25B4%2584409%25E4%25BB%25B6%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E5%258F%25B0%25E4%25B8%25ADq3%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E6%25AF%258F%25E5%25A4%25A9%25E9%2580%25BE4%25E4%25BB%25B6%25E8%25B3%25A0%25E5%2594%25AE-%25E9%2580%2599%25E5%258D%2580143%25E4%25BB%25B6%25E6%259C%2580%25E6%2585%2598%25E7%2583%2588-110006419.html&c=9596183649289547684&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森財經 on MSN",
+          "title": "貸不滿、賣不掉、養不起！台中預售屋解約潮升溫 單季409件創新高",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa098254f96b9591e8b36ae500b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%25B2%25B8%25E4%25B8%258D%25E6%25BB%25BF-%25E8%25B3%25A3%25E4%25B8%258D%25E6%258E%2589-%25E9%25A4%258A%25E4%25B8%258D%25E8%25B5%25B7-%25E5%258F%25B0%25E4%25B8%25AD%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E8%25A7%25A3%25E7%25B4%2584%25E6%25BD%25AE%25E5%258D%2587%25E6%25BA%25AB-%25E5%2596%25AE%25E5%25AD%25A3409%25E4%25BB%25B6%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598%2far-AA2jjDNo&c=6201596356489280946&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 08:57:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "解約409件創新高！台中Q3預售屋每天逾4件賠售 這區143件最慘烈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa1b96043cbace5f0deeed1783c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A7%25A3%25E7%25B4%2584409%25E4%25BB%25B6%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E5%258F%25B0%25E4%25B8%25ADq3%25E9%25A0%2590%25E5%2594%25AE%25E5%25B1%258B%25E6%25AF%258F%25E5%25A4%25A9%25E9%2580%25BE4%25E4%25BB%25B6%25E8%25B3%25A0%25E5%2594%25AE-%25E9%2580%2599%25E5%258D%2580143%25E4%25BB%25B6%25E6%259C%2580%25E6%2585%2598%25E7%2583%2588-110006419.html&c=9596183649289547684&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online新聞",
+          "title": "台中西屯神話破滅？高樓層新屋驚爆賠售震撼彈！是斷頭潮，還是特殊個案？",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa1b96043cbace5f0deeed1783c&url=https%3a%2f%2fnews.pchome.com.tw%2frealestate%2frakuya%2f20261106%2findex-79395680593832312101.html&c=2957071977208976136&mkt=zh-tw",
+          "published_at": "Fri, 06 Nov 2026 09:20:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_台中預售屋解約案_Q3賠售.json"
+    },
+    {
+      "fp": "1212_台南立委補選與陳亭妃_陳水扁",
+      "content_type": "edition",
+      "title": "陳水扁析台南立委補選與陳亭妃局勢 建議交由總統決定",
+      "category": "政治",
+      "tag": "立委補選",
+      "published_at": "2026-12-12T19:18:00+08:00",
+      "background": "前總統陳水扁近日與台南媒體茶敘，針對準台南市長陳亭妃當選後黨內選後雜音不斷、負評未平的局勢進行分析。陳水扁直言，台南在選後出現其他縣市少見的批評與雜音，顯示陳亭妃未來推動市政「確實不好做」，如何整合地方、化解裂痕並與身兼黨主席的總統賴清德合作，將是首要課題。他並以自身過去興建台北101的經驗為例，強調地方市政推動必須獲得中央支持。針對陳亭妃留下的立委缺額補選，外界傳出黨中央可能徵召立委王義川，亦伴隨陳亭妃胞妹、市議員陳怡珍動向引發的提名爭議與傳聞。對此，陳水扁認為立委補選提名屬於總統職權，相關爭議交由總統決定最為圓滿。準台南市長陳亭妃日前陪同賴總統回到台南時則重申，會尊重黨中央決定，並為自己與胞妹抱屈，強調陳怡珍從未表態參選，期盼外界停止無情攻擊。",
+      "perspectives": {
+        "side_a": {
+          "label": "陳亭妃方立場",
+          "points": [
+            "重申尊重黨中央對於立委補選的提名與徵召程序。",
+            "澄清胞妹陳怡珍從未表態參選，呼籲外界停止無端攻擊與負面雜音。"
+          ]
+        },
+        "side_b": {
+          "label": "地方與黨政觀察",
+          "points": [
+            "前總統陳水扁認為選後雜音與負評顯示未來市政不好做，強調團結與中央合作最為重要。",
+            "外界高度關注立委補選布局，補選人選與提名權責引發各界不同解讀與討論。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "陳水扁分析陳亭妃「不好做」！選後雜音未平 談補選爭議：交給總統決定 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1XdERudGVXQkgta01oZEFZYjJoYkVCbGJEWWt6X0tyVWhDRzdFOTU5UXAxVTBHVlhKQjRRWFJtbXFaamY0djVzUNIBTEFVX3lxTE5qdEVxSXFBRnNwWTd5Vmp5NjFLQUwwaE1ab0pkZEFlU05EUjNYemlaaDBDSTNHZXAxamtMUS03Qm5wbFFseXNmX2pmVWo?oc=5",
+          "published_at": "2026-12-12T19:18:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "立委補選風波 陳亭妃：姊妹遭無情攻擊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2590148c6a6a67bf44a719bd1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E9%25A2%25A8%25E6%25B3%25A2-%25E9%2599%25B3%25E4%25BA%25AD%25E5%25A6%2583-%25E5%25A7%258A%25E5%25A6%25B9%25E9%2581%25AD%25E7%2584%25A1%25E6%2583%2585%25E6%2594%25BB%25E6%2593%258A-221350149.html&c=6394378435228597408&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 14:13:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "太報 TaiSounds",
+          "title": "直言陳亭妃「不好做」 扁籲與中央合作：立委補選提名應由賴總統決定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2590148c6a6a67bf44a719bd1&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f314931&c=52201819754643232&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 22:44:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網 on MSN",
+          "title": "陳水扁分析陳亭妃「不好做」！選後雜音未平 談補選爭議：交給總統決定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2590148c6a6a67bf44a719bd1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2599%25B3%25E6%25B0%25B4%25E6%2589%2581%25E5%2588%2586%25E6%259E%2590%25E9%2599%25B3%25E4%25BA%25AD%25E5%25A6%2583-%25E4%25B8%258D%25E5%25A5%25BD%25E5%2581%259A-%25E9%2581%25B8%25E5%25BE%258C%25E9%259B%259C%25E9%259F%25B3%25E6%259C%25AA%25E5%25B9%25B3-%25E8%25AB%2587%25E8%25A3%259C%25E9%2581%25B8%25E7%2588%25AD%25E8%25AD%25B0-%25E4%25BA%25A4%25E7%25B5%25A6%25E7%25B8%25BD%25E7%25B5%25B1%25E6%25B1%25BA%25E5%25AE%259A%2far-AA2jpCd3&c=12868592777725452829&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:18:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "陳水扁談陳亭妃當選後雜音多 「執政不好做」與賴總統要合作",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2f30249fcbcf025038faeb96a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9936506&c=8830560978999828806&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:30:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "「啊…扁錯了嗎？」陳水扁推AI迷因2027桌曆 笑果十足",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2f30249fcbcf025038faeb96a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2595%258A-%25E6%2589%2581%25E9%258C%25AF%25E4%25BA%2586%25E5%2597%258E-%25E9%2599%25B3%25E6%25B0%25B4%25E6%2589%2581%25E6%258E%25A8ai%25E8%25BF%25B7%25E5%259B%25A02027%25E6%25A1%258C%25E6%259B%2586-%25E7%25AC%2591%25E6%259E%259C%25E5%258D%2581%25E8%25B6%25B3-113431100.html&c=6601098260354754519&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:34:00 GMT"
+        }
+      ],
+      "source_names": [
+        "Google新聞台灣焦點",
+        "Yahoo奇摩新聞",
+        "太報 TaiSounds",
+        "三立新聞網 on MSN",
+        "聯合新聞網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "立委補選風波 陳亭妃：姊妹遭無情攻擊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2590148c6a6a67bf44a719bd1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E9%25A2%25A8%25E6%25B3%25A2-%25E9%2599%25B3%25E4%25BA%25AD%25E5%25A6%2583-%25E5%25A7%258A%25E5%25A6%25B9%25E9%2581%25AD%25E7%2584%25A1%25E6%2583%2585%25E6%2594%25BB%25E6%2593%258A-221350149.html&c=6394378435228597408&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 14:13:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "太報 TaiSounds",
+          "title": "直言陳亭妃「不好做」 扁籲與中央合作：立委補選提名應由賴總統決定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2590148c6a6a67bf44a719bd1&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f314931&c=52201819754643232&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 22:44:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網 on MSN",
+          "title": "陳水扁分析陳亭妃「不好做」！選後雜音未平 談補選爭議：交給總統決定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2590148c6a6a67bf44a719bd1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2599%25B3%25E6%25B0%25B4%25E6%2589%2581%25E5%2588%2586%25E6%259E%2590%25E9%2599%25B3%25E4%25BA%25AD%25E5%25A6%2583-%25E4%25B8%258D%25E5%25A5%25BD%25E5%2581%259A-%25E9%2581%25B8%25E5%25BE%258C%25E9%259B%259C%25E9%259F%25B3%25E6%259C%25AA%25E5%25B9%25B3-%25E8%25AB%2587%25E8%25A3%259C%25E9%2581%25B8%25E7%2588%25AD%25E8%25AD%25B0-%25E4%25BA%25A4%25E7%25B5%25A6%25E7%25B8%25BD%25E7%25B5%25B1%25E6%25B1%25BA%25E5%25AE%259A%2far-AA2jpCd3&c=12868592777725452829&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:18:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "陳水扁談陳亭妃當選後雜音多 「執政不好做」與賴總統要合作",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2f30249fcbcf025038faeb96a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9936506&c=8830560978999828806&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:30:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "「啊…扁錯了嗎？」陳水扁推AI迷因2027桌曆 笑果十足",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4fa2f30249fcbcf025038faeb96a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2595%258A-%25E6%2589%2581%25E9%258C%25AF%25E4%25BA%2586%25E5%2597%258E-%25E9%2599%25B3%25E6%25B0%25B4%25E6%2589%2581%25E6%258E%25A8ai%25E8%25BF%25B7%25E5%259B%25A02027%25E6%25A1%258C%25E6%259B%2586-%25E7%25AC%2591%25E6%259E%259C%25E5%258D%2581%25E8%25B6%25B3-113431100.html&c=6601098260354754519&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 03:34:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_台南立委補選與陳亭妃_陳水扁.json"
+    },
     {
       "fp": "1212_量子運算出口管制_美國聯邦公報",
       "content_type": "digest",

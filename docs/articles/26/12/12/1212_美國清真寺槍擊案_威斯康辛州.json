@@ -1,0 +1,101 @@
+{
+  "fp": "1212_美國清真寺槍擊案_威斯康辛州",
+  "content_type": "digest",
+  "slot": "run_2143",
+  "generated_at": "2026-12-12T21:43:28+08:00",
+  "title": "美國威州清真寺傳槍擊釀1死1傷 19歲嫌犯送醫不治",
+  "category": "國際",
+  "tag": "社會治安",
+  "published_at": "2026-12-12T20:10:55+08:00",
+  "background": "美國威斯康辛州密爾瓦基市一座清真寺發生槍擊事件，造成1死1傷。19歲嫌犯在攻擊後遭警衛開槍反擊，送醫後宣告不治，全案正由警方調查中。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治",
+      "url": "https://news.pts.org.tw/article/839763",
+      "published_at": "2026-12-12T20:10:55+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "美清真寺爆槍擊2死1傷 警認定「蓄意攻擊」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f96a59b4d6b8015800770f2117b&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612123111290.html&c=12854141271901866746&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 04:55:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PSFowUGdrajBNbXBiMnBPSm9ROUJubzREbWtWbHlpZ3VZaFluVUY4WDh1N2lTaXFhclhOVWJ1djRBSmpmUUZVUVh2eTBJdmc?oc=5",
+      "published_at": "Sat, 12 Dec 2026 12:10:55 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "美國密爾瓦基清真寺槍案 19歲槍手釀1死1傷後被擊斃 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoMzRGbmJwTGlDVVhUcUpOZWtGNW1GZDNYWkcwZXFwS0o2VGpNZGthbHJCMTlUNjdZdEJzUER0SERDT0wwYUctNFNzOV8zVkFIbFdJ?oc=5",
+      "published_at": "Sat, 12 Dec 2026 04:49:56 GMT"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "華視新聞網",
+    "公視新聞",
+    "中央社 CNA"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "美清真寺爆槍擊2死1傷 警認定「蓄意攻擊」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d4f96a59b4d6b8015800770f2117b&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612123111290.html&c=12854141271901866746&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 04:55:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PSFowUGdrajBNbXBiMnBPSm9ROUJubzREbWtWbHlpZ3VZaFluVUY4WDh1N2lTaXFhclhOVWJ1djRBSmpmUUZVUVh2eTBJdmc?oc=5",
+      "published_at": "Sat, 12 Dec 2026 12:10:55 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "美國密爾瓦基清真寺槍案 19歲槍手釀1死1傷後被擊斃 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBoMzRGbmJwTGlDVVhUcUpOZWtGNW1GZDNYWkcwZXFwS0o2VGpNZGthbHJCMTlUNjdZdEJzUER0SERDT0wwYUctNFNzOV8zVkFIbFdJ?oc=5",
+      "published_at": "Sat, 12 Dec 2026 04:49:56 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/12/1212_美國清真寺槍擊案_威斯康辛州.json",
+  "primary_source": {
+    "batch_code": "N7",
+    "id": "https://news.pts.org.tw/article/839763",
+    "source": "公視新聞網",
+    "title": "美威州清真寺槍擊案釀1死1傷 19歲嫌犯受傷送醫不治",
+    "url": "https://news.pts.org.tw/article/839763",
+    "published_at": "2026-12-12T20:10:55+08:00",
+    "summary": "台灣時間12日凌晨3時許，美國威斯康辛州密爾瓦基市區一座清真寺兼伊斯蘭中心，發生蓄意攻擊穆斯林的槍擊事件。19歲白人男子凱登菲特勒，槍殺1人並擊傷另1人後，遭到附近警衛開槍打傷，送醫後宣告不治。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}
