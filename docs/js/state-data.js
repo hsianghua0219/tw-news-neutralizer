@@ -68,13 +68,10 @@
     articles: [],
     topics: [],
     expandedFp: "",
-    // 清單模式下：目前展開中的條目 fp（預設第一篇）；點標題收合後為 ""，讓滑動自由
     activeItemFp: "",
-    // 清單正刊是否展開完整內文
+    highlightedFp: "", // 滑動時通過指定高度、底色微高亮的清單列 fp
     editionDetailExpanded: false,
-    // 首次進站時第一篇的頂部基準高度（px），固定展開位置高度
     anchorTopY: null,
-    // 點標題收合後是否暫停幅度跳換，直到下次滑動或點某篇展開
     freeScrollMode: false,
     expandedTopicId: "",
     detailCache: new Map(),
@@ -95,6 +92,29 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function normalizeNewlines(raw) {
+    return String(raw ?? "")
+      .replace(/\\r\\n/g, "\n")
+      .replace(/\\n/g, "\n")
+      .replace(/\\r/g, "\n")
+      .replace(/\r\n/g, "\n")
+      .replace(/\r/g, "\n");
+  }
+
+  function formatParagraphsHtml(raw, className = "story-paragraph") {
+    const normalized = normalizeNewlines(raw).trim();
+    if (!normalized) return "";
+    const blocks = normalized
+      .split(/\n\s*\n+/)
+      .map((b) => b.trim())
+      .filter(Boolean);
+
+    if (!blocks.length) return "";
+    return blocks
+      .map((block) => `<p class="${escapeHtml(className)}">${escapeHtml(block).replace(/\n/g, "<br>")}</p>`)
+      .join("");
   }
 
   function isSafeHttpUrl(rawUrl) {
@@ -143,10 +163,11 @@
   }
 
   function buildShortLead(text) {
-    const clean = String(text || "").trim();
+    const clean = normalizeNewlines(text).trim();
     if (!clean) return "";
-    const firstSentence = clean.split(/[。！？!?]/)[0]?.trim();
-    if (!firstSentence) return clean.slice(0, 94);
+    const firstParagraph = clean.split(/\n\s*\n+/)[0]?.trim() || clean;
+    const firstSentence = firstParagraph.split(/[。！？!?]/)[0]?.trim();
+    if (!firstSentence) return firstParagraph.slice(0, 94);
     return firstSentence.length > 94 ? `${firstSentence.slice(0, 94)}…` : `${firstSentence}。`;
   }
 
@@ -526,6 +547,7 @@
     isCategoryEnabled,
     saveStoredPrefs,
     escapeHtml,
+    formatParagraphsHtml,
     isSafeHttpUrl,
     getCategory,
     getTags,
