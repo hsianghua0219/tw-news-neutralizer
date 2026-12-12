@@ -234,7 +234,7 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 elem.get("is_topic_candidate"),
                 default=(has_public_value and (to_edition or len(dup_ids) >= 1)),
             )
-            keywords = _normalize_keywords(elem.get("search_keywords")) if to_edition else []
+            keywords = _normalize_keywords(elem.get("search_keywords")) if (to_edition or to_digest) else []
 
             entries.append({
                 "fp": fp,
@@ -314,15 +314,33 @@ def _compute_event_weight(has_public_value: bool, dup_count: int, source_count: 
     return round(1.0 + dup_count * 1.0 + multi_source_bonus + (2.0 if to_edition else 0.0), 2)
 
 
+def _estimate_length_hint(record: dict[str, Any]) -> str:
+    """依現有素材量估算合理新聞篇幅，抓一般媒體深度報導上限（約 750 字）避免無限發散。"""
+    supp_count = len(record.get("supplemental_refs") or [])
+    notes_count = len(record.get("search_comparison_notes") or [])
+    angles_count = len(record.get("google_cross_angles") or [])
+    digest_len = len(str(record.get("digest") or ""))
+    material_score = supp_count * 2 + notes_count * 2 + angles_count + (1 if digest_len >= 90 else 0)
+
+    if material_score >= 7:
+        return "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）"
+    if material_score >= 3:
+        return "素材中等，建議寫成標準新聞報導約 400-550 字（上限 750 字，緊扣現有事實與各方觀點）"
+    return "素材較精簡，建議寫成精煉新聞報導約 280-400 字（上限 750 字，不足處點出待釐清，不硬湊篇幅）"
+
+
 def _enrich_event_search(
     record: dict[str, Any],
+    is_edition: bool,
     enable_external_search: bool = True,
     enable_fulltext: bool = False,
 ) -> None:
+    record.setdefault("related_links", [])
+    record.setdefault("search_comparison_notes", [])
+    record.setdefault("google_cross_angles", [])
+
     if not enable_external_search:
-        record.setdefault("related_links", [])
-        record.setdefault("search_comparison_notes", [])
-        record.setdefault("google_cross_angles", [])
+        record["length_hint"] = _estimate_length_hint(record)
         return
 
     kws = [str(k).strip() for k in (record.get("search_keywords") or []) if str(k).strip()]
@@ -331,27 +349,33 @@ def _enrich_event_search(
         if base_title:
             kws = [compact_text_for_ai(base_title, max_chars=24)]
     if not kws:
+        record["length_hint"] = _estimate_length_hint(record)
         return
 
     bundle = fetch_dual_news_evidence(
-        keywords=kws[:3],
-        per_keyword_limit=3,
-        max_links=5,
-        enable_fulltext=enable_fulltext,
-        max_fulltext_items=1,
+        keywords=kws[:3] if is_edition else kws[:1],
+        per_keyword_limit=3 if is_edition else 2,
+        max_links=5 if is_edition else 3,
+        enable_fulltext=enable_fulltext if is_edition else False,
+        max_fulltext_items=1 if is_edition else 0,
         timeout_sec=6.0,
     )
     existing_links = list(record.get("related_links") or [])
     seen_urls = {str(x.get("url") or "").strip() for x in existing_links if isinstance(x, dict) and x.get("url")}
+    link_cap = 6 if is_edition else 3
     for rl in bundle["related_links"]:
         u = str(rl.get("url") or "").strip()
         if u and u not in seen_urls:
             seen_urls.add(u)
             existing_links.append(rl)
+        if len(existing_links) >= link_cap:
+            break
 
-    record["related_links"] = existing_links[:6]
-    record["search_comparison_notes"] = bundle["bing_notes"][:4]
-    record["google_cross_angles"] = bundle["google_angles"][:5]
+    record["related_links"] = existing_links[:link_cap]
+    if is_edition:
+        record["search_comparison_notes"] = bundle["bing_notes"][:4]
+        record["google_cross_angles"] = bundle["google_angles"][:5]
+        record["length_hint"] = _estimate_length_hint(record)
 
 
 def run_offline_fp_batch(
@@ -526,7 +550,7 @@ def run_stage1_scout(
                     sources, source_links = _build_multi_source_fields(primary_ref, supp_refs)
                     title = entry.get("title") or primary_ref["title"]
                     digest_text = entry.get("digest") or primary_ref["summary"] or title
-                    if to_edition and not keywords:
+                    if (to_edition or to_digest) and not keywords:
                         keywords = [re.sub(r"^\d{4}_?", "", raw_fp).replace("_", " ").strip()]
 
                     event_records[raw_fp] = {
@@ -556,6 +580,7 @@ def run_stage1_scout(
                         "related_links": [],
                         "search_comparison_notes": [],
                         "google_cross_angles": [],
+                        "length_hint": "",
                     }
 
         print(
@@ -565,9 +590,12 @@ def run_stage1_scout(
 
     events_for_downstream = [event_records[fp] for fp in new_fps]
     for ev in events_for_downstream:
-        if bool(ev.get("to_edition", ev.get("promote_to_edition"))):
+        is_ed = bool(ev.get("to_edition", ev.get("promote_to_edition")))
+        is_dg = bool(ev.get("to_digest", True))
+        if is_ed or is_dg:
             _enrich_event_search(
                 ev,
+                is_edition=is_ed,
                 enable_external_search=enable_external_search,
                 enable_fulltext=enable_fulltext,
             )
