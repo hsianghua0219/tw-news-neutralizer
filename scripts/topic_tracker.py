@@ -5,13 +5,11 @@ import json
 from pathlib import Path
 import re
 from typing import Any
-from urllib.parse import quote
-from urllib.request import Request, urlopen
-import xml.etree.ElementTree as ET
 
 from google import genai
 from google.genai import types
 
+from external_search import fetch_dual_news_evidence
 from gemini_core import (
     DEFAULT_PHENOMENON_MODEL,
     DEFAULT_PHENOMENON_PROMPT_FILE,
@@ -126,7 +124,6 @@ def _load_pool(pool_path: Path) -> dict[str, dict[str, Any]]:
 
 
 def _save_pool(pool_path: Path, pool: dict[str, dict[str, Any]], updated_at: str, base_dt: datetime) -> str:
-    # 僅淘汰超過 7 天且始終低於 3 分的零星雜訊；未入選的高權重候選完整保留排隊
     kept: list[tuple[str, dict[str, Any]]] = []
     for k, v in pool.items():
         weight = float(v.get("weight") or 0.0)
@@ -165,13 +162,6 @@ def _accumulate_candidate_pool(
     rss_items: list[dict[str, Any]] | None = None,
     now_iso: str = "",
 ) -> None:
-    """
-    將當批事件、正刊與重複報導折算為權重並累積進候選池：
-    - 優先沿用預處理算出的 candidate_weight；無則依歸併後重複數與正刊旗標折算
-    - 政治類權重乘以 0.5，抑制純派系／議會人事動態洗榜
-    - 未入選過的高權重候選完整保留權重，供隔日繼續排隊
-    - 已納入議題（used_in_issue=True）的同一批舊聞不再因洗重複而搶佔前排
-    """
     promoted_fps: set[str] = set()
     article_by_fp: dict[str, dict[str, Any]] = {}
 
@@ -231,7 +221,6 @@ def _accumulate_candidate_pool(
 
         resolved_cat = str(category or entry.get("category") or "").strip()
 
-        # 若該事件已納入議題，重複洗稿只微幅加分，不讓舊聞重複霸榜
         if entry.get("used_in_issue"):
             effective_delta = 0.1
         elif not has_public_value:
@@ -371,45 +360,17 @@ def _collect_search_keywords_from_top(top_candidates: list[dict[str, Any]], max_
 def _fetch_external_evidence_by_keywords(
     keywords: list[str],
     per_keyword_limit: int = 3,
-    timeout_sec: int = 8,
-) -> list[dict[str, str]]:
-    """純 Python 依高權重候選的關鍵字預查公開 Google News RSS，不呼叫 Gemini 搜尋工具。"""
-    results: list[dict[str, str]] = []
-    seen_urls: set[str] = set()
-
-    for kw in keywords:
-        encoded = quote(kw)
-        url = f"https://news.google.com/rss/search?q={encoded}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
-        req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        try:
-            with urlopen(req, timeout=timeout_sec) as resp:
-                xml_bytes = resp.read()
-            root = ET.fromstring(xml_bytes)
-        except Exception:
-            continue
-
-        count_for_kw = 0
-        for item in root.findall("./channel/item"):
-            title = compact_text_for_ai(item.findtext("title") or "", max_chars=80)
-            link = (item.findtext("link") or "").strip()
-            pub_date = (item.findtext("pubDate") or "").strip()
-            source_el = item.find("source")
-            source = " ".join(((source_el.text if source_el is not None else "") or "").split()).strip()
-            if not title or not link or link in seen_urls:
-                continue
-            seen_urls.add(link)
-            results.append({
-                "keyword": kw,
-                "title": title,
-                "source": source,
-                "url": link,
-                "published_at": pub_date,
-            })
-            count_for_kw += 1
-            if count_for_kw >= per_keyword_limit:
-                break
-
-    return results
+    timeout_sec: float = 8.0,
+    enable_fulltext: bool = False,
+) -> dict[str, Any]:
+    return fetch_dual_news_evidence(
+        keywords=keywords,
+        per_keyword_limit=per_keyword_limit,
+        max_links=6,
+        enable_fulltext=enable_fulltext,
+        max_fulltext_items=2,
+        timeout_sec=timeout_sec,
+    )
 
 
 def _resolve_category_and_tag(
@@ -531,6 +492,9 @@ def _merge_external_links(
             if u and u not in seen_urls:
                 seen_urls.add(u)
                 links.append({
+                    "role": str(item.get("role") or "相關新聞").strip(),
+                    "tag": str(item.get("tag") or "相關新聞").strip(),
+                    "origin": str(item.get("origin") or "search").strip(),
                     "title": str(item.get("title") or "").strip(),
                     "source": str(item.get("source") or "").strip(),
                     "url": u,
@@ -541,16 +505,22 @@ def _merge_external_links(
         if u and u not in seen_urls:
             seen_urls.add(u)
             links.append({
+                "role": "相關新聞",
+                "tag": "相關新聞",
+                "origin": "search",
                 "title": str(c.get("title") or "").strip(),
                 "source": str(c.get("source") or "").strip(),
                 "url": u,
             })
 
-    for ext in external_evidence[:5]:
+    for ext in external_evidence[:6]:
         u = str(ext.get("url") or "").strip()
         if u and u not in seen_urls:
             seen_urls.add(u)
             links.append({
+                "role": "相關新聞",
+                "tag": "相關新聞",
+                "origin": "search",
                 "title": str(ext.get("title") or "").strip(),
                 "source": str(ext.get("source") or "").strip(),
                 "url": u,
@@ -634,10 +604,12 @@ def _upsert_issue(
             matched_candidates,
             external_evidence,
         )
+        target_item["related_links"] = list(target_item["external_links"])
 
         return str(target_item.get("id") or matched_id), target_item
 
     new_id = f"iss_{now_dt.strftime('%Y%m%d_%H%M%S')}_{len(existing_items) + 1}"
+    merged_links = _merge_external_links([], matched_candidates, external_evidence)
     created_item: dict[str, Any] = {
         "id": new_id,
         "category": category,
@@ -649,7 +621,8 @@ def _upsert_issue(
         "source_fps": new_fps[:50],
         "sources": new_sources[:20],
         "recent_titles": new_headlines[:15],
-        "external_links": _merge_external_links([], matched_candidates, external_evidence),
+        "external_links": merged_links,
+        "related_links": list(merged_links),
         "created_at": now_iso,
         "updated_at": now_iso,
     }
@@ -669,14 +642,8 @@ def run_topic_tracker(
     max_candidates: int = 10,
     max_retries: int = 3,
     once_per_day: bool = True,
+    enable_fulltext: bool = False,
 ) -> dict[str, Any]:
-    """
-    議題追蹤邏輯：
-    1. 每輪將事件／重複報導／正刊升權累積進候選池（政治類權重 ×0.5）
-    2. 每日最多執行一次（once_per_day=True 時，今天已產出或更新過議題就跳過）
-    3. 未入選的高權重候選完整保留原權重排隊到隔天（不做時間衰減）
-    4. 僅對「本次真正被納入議題的候選」降權標記，避免同一批舊聞隔日重複霸榜
-    """
     base_dt = run_dt or now_taipei()
     now_iso = base_dt.isoformat(timespec="seconds")
     today_str = base_dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d")
@@ -724,10 +691,29 @@ def run_topic_tracker(
         }
 
     keywords = _collect_search_keywords_from_top(top_candidates, max_keywords=4)
-    external_evidence = _fetch_external_evidence_by_keywords(keywords, per_keyword_limit=3)
+    ev_bundle = _fetch_external_evidence_by_keywords(
+        keywords,
+        per_keyword_limit=3,
+        enable_fulltext=enable_fulltext,
+    )
+    external_evidence = ev_bundle["legacy_items"]
+    bing_notes = ev_bundle["bing_notes"]
+    google_angles = ev_bundle["google_angles"]
 
     combined_candidates: list[dict[str, Any]] = list(top_candidates)
-    for ext in external_evidence:
+    for note in bing_notes[:3]:
+        combined_candidates.append({
+            "kind": "bing_evidence",
+            "title": compact_text_for_ai(note, max_chars=70),
+            "summary": compact_text_for_ai(f"Bing 對照線索：{note}", max_chars=150),
+            "sources": ["Bing新聞"],
+            "url": "",
+            "category": "",
+            "tag": "",
+            "fp": "",
+            "weight": 0.0,
+        })
+    for ext in external_evidence[:6]:
         kw = str(ext.get("keyword") or "").strip()
         ext_title = compact_text_for_ai(str(ext.get("title") or ""), max_chars=80)
         combined_candidates.append({
@@ -785,6 +771,7 @@ def run_topic_tracker(
         "以下為累積權重最高的候選報導與外部預查線索（單日最多產出 1 個議題，未入選高分候選會留待隔日排隊）：\n\n"
         "高權重候選清單：\n"
         + json.dumps(compact_candidates, ensure_ascii=False, separators=(",", ":"))
+        + ("\n\nGoogle 新聞交叉視角：\n" + "\n".join(f"- {a}" for a in google_angles) if google_angles else "")
         + "\n\n既有議題清單（勿重新生成 category 或 tag）：\n"
         + json.dumps(compact_existing, ensure_ascii=False, separators=(",", ":"))
     )
@@ -826,7 +813,6 @@ def run_topic_tracker(
             "usage": usage,
         }
 
-    # 僅將「本次真正納入議題的候選」標記為已收錄並降權；其餘同日高分重大議題完整保留權重排隊到隔天
     used_indices = parsed["related_indices"] or list(range(min(3, len(top_candidates))))
     for idx in used_indices:
         if 0 <= idx < len(top_candidates):
