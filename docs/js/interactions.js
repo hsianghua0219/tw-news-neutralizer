@@ -19,19 +19,29 @@
   let touchStartY = 0;
   let swipeLocked = false;
 
-  function getHeaderSafeOffset() {
-    const navEl = document.getElementById("slot-nav");
-    const navHeight = navEl ? navEl.getBoundingClientRect().height : 48;
-    const isFixedTop = navEl && getComputedStyle(navEl).position === "fixed";
-    return (isFixedTop ? navHeight : 0) + 12;
+  // 在渲染展開前，先量出目標項目「上一篇清單列」的底部位置，讓展開卡片停在上一篇清單列下方
+  function measureAnchorBelowPrevRow(targetFp) {
+    if (!els.storyList || !targetFp) return null;
+    const rows = [...els.storyList.children];
+    const targetIdx = rows.findIndex((el) => el.getAttribute("data-fp") === targetFp);
+    if (targetIdx > 0) {
+      const prevEl = rows[targetIdx - 1];
+      const prevRect = prevEl.getBoundingClientRect();
+      // 保留上一篇清單列底部往下 10px 距離
+      return Math.max(0, prevRect.bottom + window.scrollY + 10);
+    }
+    const targetEl = rows[targetIdx];
+    if (targetEl) {
+      const rect = targetEl.getBoundingClientRect();
+      return Math.max(0, rect.top + window.scrollY);
+    }
+    return null;
   }
 
-  function scrollElementTopIntoView(el) {
-    if (!el) return;
+  function scrollToAnchorY(anchorY) {
+    if (typeof anchorY !== "number" || !Number.isFinite(anchorY)) return;
     requestAnimationFrame(() => {
-      const rect = el.getBoundingClientRect();
-      const targetY = Math.max(0, rect.top + window.scrollY - getHeaderSafeOffset());
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+      window.scrollTo({ top: Math.max(0, anchorY), behavior: "smooth" });
     });
   }
 
@@ -42,17 +52,47 @@
       requestAnimationFrame(() => {
         window.scrollTo({ top: Math.max(0, savedY), behavior: "smooth" });
       });
-      return;
     }
-    const targetEl = els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`);
-    if (targetEl) {
-      scrollElementTopIntoView(targetEl);
+  }
+
+  function syncHighlightDom() {
+    if (!els.storyList) return;
+    const rows = els.storyList.querySelectorAll(".list-two-line[data-fp]");
+    for (const row of rows) {
+      const fp = row.getAttribute("data-fp") || "";
+      row.classList.toggle("is-swipe-highlight", Boolean(state.highlightedFp && fp === state.highlightedFp));
     }
+  }
+
+  function detectRowAtFocusLine() {
+    if (!els.storyList) return "";
+    const rows = [...els.storyList.querySelectorAll(".list-two-line[data-fp]")];
+    if (!rows.length) return "";
+
+    const focusY = window.innerHeight * 0.35;
+    let bestFp = "";
+    let bestDist = Infinity;
+
+    for (const row of rows) {
+      const rect = row.getBoundingClientRect();
+      if (rect.top <= focusY && rect.bottom >= focusY) {
+        return row.getAttribute("data-fp") || "";
+      }
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - focusY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestFp = row.getAttribute("data-fp") || "";
+      }
+    }
+    return bestFp;
   }
 
   function switchView(nextView) {
     if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
     state.view = nextView;
+    state.freeScrollMode = false;
+    state.highlightedFp = "";
     state.editionDetailExpanded = false;
     state.activeItemFp = "";
     syncNavUI();
@@ -61,17 +101,20 @@
 
   async function openEditionArticleByFp(fp) {
     state.view = "editions";
+    state.freeScrollMode = false;
+    state.highlightedFp = "";
     syncNavUI();
     if (!fp) {
       renderStories();
       return;
     }
+    const anchorY = measureAnchorBelowPrevRow(fp);
     titleScrollByFp.set(fp, Math.max(0, window.scrollY));
     state.activeItemFp = fp;
     state.editionDetailExpanded = true;
     await ensureArticleDetail(fp);
     renderStories();
-    scrollElementTopIntoView(els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
+    scrollToAnchorY(anchorY);
   }
 
   function bindEvents() {
@@ -141,39 +184,40 @@
           }
           state.expandedTopicId = wasExpanded ? "" : id;
           renderStories();
-          if (id) {
-            if (!wasExpanded) {
-              scrollElementTopIntoView(els.storyList.querySelector(`[data-topic-panel="${CSS.escape(id)}"]`));
-            } else {
-              scrollToSavedTitlePosition(`topic:${id}`);
-            }
+          if (id && wasExpanded) {
+            scrollToSavedTitlePosition(`topic:${id}`);
           }
           return;
         }
 
-        // 點擊標題收合：自動跳回原本標題位置
+        // 點擊標題收合：自動跳回原本標題位置並讓滑動自由
         const collapseTitleBtn = e.target.closest("[data-list-collapse]");
         if (collapseTitleBtn) {
           const fp = collapseTitleBtn.getAttribute("data-list-collapse") || "";
           if (state.activeItemFp === fp) {
             state.activeItemFp = "";
           }
+          state.highlightedFp = "";
           state.editionDetailExpanded = false;
+          state.freeScrollMode = true;
           renderStories();
           scrollToSavedTitlePosition(fp);
           return;
         }
 
-        // 點擊清單列展開：記錄標題位置並讓卡片頂部從頭對齊
+        // 點擊清單列展開：保留上一篇清單列位置距離
         const listOpenBtn = e.target.closest("[data-list-open]");
         if (listOpenBtn) {
           const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
+          const anchorY = measureAnchorBelowPrevRow(fp);
           titleScrollByFp.set(fp, Math.max(0, window.scrollY));
+          state.freeScrollMode = false;
+          state.highlightedFp = "";
           state.activeItemFp = fp;
           state.editionDetailExpanded = false;
           renderStories();
-          scrollElementTopIntoView(els.storyList.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
+          scrollToAnchorY(anchorY);
           return;
         }
 
@@ -184,6 +228,7 @@
           if (!fp) return;
           const isClosing = state.editionDetailExpanded && state.activeItemFp === fp;
           if (!isClosing) {
+            const anchorY = measureAnchorBelowPrevRow(fp);
             if (!titleScrollByFp.has(fp)) {
               titleScrollByFp.set(fp, Math.max(0, window.scrollY));
             }
@@ -191,7 +236,7 @@
             state.editionDetailExpanded = true;
             await ensureArticleDetail(fp);
             renderStories();
-            scrollElementTopIntoView(els.storyList.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
+            scrollToAnchorY(anchorY);
           } else {
             state.editionDetailExpanded = false;
             renderStories();
@@ -216,7 +261,6 @@
       });
     }
 
-    // 僅保留水平左右滑動切換分頁，垂直滑動完全交由瀏覽器原生捲動
     document.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) return;
       const t = e.touches[0];
@@ -226,18 +270,52 @@
     }, { passive: true });
 
     document.addEventListener("touchmove", (e) => {
-      if (e.touches.length !== 1 || swipeLocked) return;
+      if (e.touches.length !== 1) return;
       const t = e.touches[0];
-      if (Math.abs(t.clientY - touchStartY) > Math.abs(t.clientX - touchStartX) * 1.15) {
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+
+      if (!swipeLocked && Math.abs(dy) > Math.abs(dx) * 1.15) {
         swipeLocked = true;
+      }
+
+      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
+        const hitFp = detectRowAtFocusLine();
+        if (hitFp && hitFp !== state.activeItemFp) {
+          if (hitFp !== state.highlightedFp) {
+            state.highlightedFp = hitFp;
+            syncHighlightDom();
+          }
+        } else if (state.highlightedFp) {
+          state.highlightedFp = "";
+          syncHighlightDom();
+        }
       }
     }, { passive: true });
 
     document.addEventListener("touchend", (e) => {
-      if (swipeLocked || !e.changedTouches.length) return;
+      if (!e.changedTouches.length) return;
       const t = e.changedTouches[0];
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
+
+      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
+        const targetFp = state.highlightedFp;
+        state.highlightedFp = "";
+        syncHighlightDom();
+
+        if (targetFp && targetFp !== state.activeItemFp) {
+          const anchorY = measureAnchorBelowPrevRow(targetFp);
+          titleScrollByFp.set(targetFp, Math.max(0, window.scrollY));
+          state.activeItemFp = targetFp;
+          state.editionDetailExpanded = false;
+          renderStories();
+          scrollToAnchorY(anchorY);
+          return;
+        }
+      }
+
+      if (swipeLocked) return;
       if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
 
       const idx = VIEW_ORDER.indexOf(state.view);
