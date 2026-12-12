@@ -7,6 +7,7 @@
     isCategoryEnabled,
     saveStoredPrefs,
     escapeHtml,
+    formatParagraphsHtml,
     isSafeHttpUrl,
     getCategory,
     getTags,
@@ -257,7 +258,7 @@
       ? sideObj.points.map((p) => String(p || "").trim()).filter(Boolean)
       : [];
     const body = points.length
-      ? `<ul>${points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`
+      ? `<ul>${points.map((p) => `<li>${formatParagraphsHtml(p, "side-point-para") || escapeHtml(p)}</li>`).join("")}</ul>`
       : `<p class="side-empty">尚無明確立場重點。</p>`;
     return `<div class="side-box"><span class="side-label">${label}</span>${body}</div>`;
   }
@@ -281,11 +282,14 @@
       ? `<div class="related-report-list">${sources.map((s) => renderRelatedReportRow(s)).join("")}</div>`
       : `<p class="muted">此篇暫無相關報導。</p>`;
 
+    const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
+    const noticeHtml = formatParagraphsHtml(item.notice, "notice-paragraph");
+
     return `
       <div class="story-expanded-body">
-        ${item.background ? `<p class="story-background">${escapeHtml(item.background)}</p>` : ""}
+        ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
         ${perspHtml ? `<h4 class="detail-subheading">觀點整理</h4><div class="perspectives-grid">${perspHtml}</div>` : ""}
-        ${item.notice ? `<div class="notice-card"><span class="notice-title">判讀提醒</span><span>${escapeHtml(item.notice)}</span></div>` : ""}
+        ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
         <div class="sources-panel">
           <span class="sources-heading">相關報導</span>
           ${sourcesHtml}
@@ -454,7 +458,7 @@
               (p) => `
             <div class="topic-perspective-row">
               <div class="topic-perspective-actor">${escapeHtml(p.actor)}</div>
-              ${p.content ? `<p class="topic-perspective-content">${escapeHtml(p.content)}</p>` : ""}
+              ${p.content ? `<div class="topic-perspective-content">${formatParagraphsHtml(p.content, "topic-para")}</div>` : ""}
             </div>
           `
             )
@@ -527,7 +531,7 @@
           </div>
           <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
           ${renderTopicKeywords(tags)}
-          ${contextText ? `<p class="story-background">${escapeHtml(contextText)}</p>` : ""}
+          ${contextText ? `<div class="story-background">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
           ${renderTopicGeneratedEditionLink(generatedEdition)}
           <div class="story-expanded-body topic-expanded-body">
             ${renderTopicPerspectivesList(perspectives)}
@@ -570,12 +574,12 @@
   }
 
   function renderTwoLineDigestRow(item, fp) {
-    const cat = getCategory(item);
     const tagBadgesHtml = renderArticleTagBadges(item);
     const title = item.title || "未命名選讀";
+    const isHighlighted = state.highlightedFp === fp;
 
     return `
-      <div class="list-two-line list-two-line--digest" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--digest ${isHighlighted ? "is-swipe-highlight" : ""}" data-fp="${escapeHtml(fp)}">
         <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
           <div class="two-line-info">
             ${tagBadgesHtml}
@@ -592,9 +596,10 @@
     const tagBadgesHtml = renderArticleTagBadges(item);
     const srcCount = normalizeSources(item).length;
     const title = item.title || "未命名多源彙整";
+    const isHighlighted = state.highlightedFp === fp;
 
     return `
-      <div class="list-two-line list-two-line--edition" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--edition ${isHighlighted ? "is-swipe-highlight" : ""}" data-fp="${escapeHtml(fp)}">
         <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
           <div class="two-line-info">
             ${tagBadgesHtml}
@@ -616,6 +621,7 @@
       const digestText = item.background || item.digest || item.summary || "";
       const link = getDigestLink(item);
       const relatedHtml = renderDigestRelatedLinks(item);
+      const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
 
       return `
         <article class="story-card list-active-card" data-fp="${escapeHtml(fp)}">
@@ -627,7 +633,7 @@
           <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
             <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
           </button>
-          ${digestText ? `<p class="story-lead">${escapeHtml(digestText)}</p>` : ""}
+          ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
             link || relatedHtml
               ? `
@@ -658,7 +664,7 @@
         <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
           <h3 class="story-title">${escapeHtml(item.title || "未命名多源彙整")}</h3>
         </button>
-        ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
+        ${!isFull && leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
         ${isFull ? renderExpandedBody(detailSource) : ""}
         <div class="story-footer">
           <button type="button" class="action-btn" data-edition-expand="${escapeHtml(fp)}" aria-expanded="${isFull ? "true" : "false"}">
