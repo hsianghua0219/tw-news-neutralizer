@@ -135,9 +135,6 @@
     if (els.categoryBar) els.categoryBar.hidden = isAbout;
     if (els.controlsWrap) els.controlsWrap.hidden = isAbout;
     if (els.zoomBar) els.zoomBar.hidden = state.view !== "timeline";
-    if (els.swipeHud && (isAbout || state.view === "timeline" || state.view === "topics")) {
-      els.swipeHud.hidden = true;
-    }
 
     for (const btn of els.zoomButtons) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-zoom") === state.timelineZoom ? "true" : "false");
@@ -576,10 +573,9 @@
   function renderTwoLineDigestRow(item, fp) {
     const tagBadgesHtml = renderArticleTagBadges(item);
     const title = item.title || "未命名選讀";
-    const isHighlighted = state.highlightedFp === fp;
 
     return `
-      <div class="list-two-line list-two-line--digest ${isHighlighted ? "is-swipe-highlight" : ""}" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--digest" data-fp="${escapeHtml(fp)}">
         <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
           <div class="two-line-info">
             ${tagBadgesHtml}
@@ -596,10 +592,9 @@
     const tagBadgesHtml = renderArticleTagBadges(item);
     const srcCount = normalizeSources(item).length;
     const title = item.title || "未命名多源彙整";
-    const isHighlighted = state.highlightedFp === fp;
 
     return `
-      <div class="list-two-line list-two-line--edition ${isHighlighted ? "is-swipe-highlight" : ""}" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--edition" data-fp="${escapeHtml(fp)}">
         <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
           <div class="two-line-info">
             ${tagBadgesHtml}
@@ -631,7 +626,7 @@
             <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
           </div>
           <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-            <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
+            <h3 class="story-title story-title--digest">${escapeHtml(item.title || "未命名選讀")}</h3>
           </button>
           ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
@@ -662,7 +657,7 @@
           <span class="story-source-count">${srcCount} 則來源</span>
         </div>
         <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-          <h3 class="story-title">${escapeHtml(item.title || "未命名多源彙整")}</h3>
+          <h3 class="story-title story-title--edition">${escapeHtml(item.title || "未命名多源彙整")}</h3>
         </button>
         ${!isFull && leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
         ${isFull ? renderExpandedBody(detailSource) : ""}
@@ -693,11 +688,6 @@
     if (!list.length) {
       els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的報導。</div>`;
       return;
-    }
-
-    const firstFp = String(list[0]?.fp || "item-0");
-    if (!state.activeItemFp && !state.freeScrollMode) {
-      state.activeItemFp = firstFp;
     }
 
     els.storyList.innerHTML = list
