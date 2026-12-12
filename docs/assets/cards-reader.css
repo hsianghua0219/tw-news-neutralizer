@@ -754,3 +754,83 @@ a.related-report-item:hover .related-report-title {
     transition: none;
   }
 }
+
+.pipeline-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.pipeline-step {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-muted, rgba(0, 0, 0, 0.05));
+  font-size: 0.9em;
+}
+
+.pipeline-arrow {
+  opacity: 0.65;
+}
+
+.about-boundary {
+  margin: 0;
+  font-size: 0.9em;
+  opacity: 0.88;
+}
+
+.rss-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.rss-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.rss-media-link {
+  font-size: 0.86em;
+  word-break: break-all;
+}
+
+.repo-storage-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
+}
+
+.repo-storage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.88em;
+  margin-bottom: 6px;
+}
+
+.repo-storage-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-muted, rgba(0, 0, 0, 0.08));
+}
+
+.repo-storage-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent, #2c5e4f);
+  transition: width 0.25s ease;
+}
+
+.repo-storage-meta {
+  margin-top: 6px;
+  font-size: 0.8em;
+  opacity: 0.82;
+}
