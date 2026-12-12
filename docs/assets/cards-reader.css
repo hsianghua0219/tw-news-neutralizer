@@ -889,3 +889,31 @@ a.related-report-item:hover .related-report-title {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* 滑動經過感測高度時的微高亮底色 */
+.list-two-line.is-swipe-highlight {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 段落與換行排版 */
+.story-paragraph,
+.topic-para,
+.notice-paragraph,
+.side-point-para {
+  margin: 0 0 0.72em;
+  line-height: 1.65;
+}
+
+.story-paragraph:last-child,
+.topic-para:last-child,
+.notice-paragraph:last-child,
+.side-point-para:last-child {
+  margin-bottom: 0;
+}
+
+.story-background .story-paragraph:first-child,
+.story-lead .story-paragraph:first-child {
+  margin-top: 0;
+}
