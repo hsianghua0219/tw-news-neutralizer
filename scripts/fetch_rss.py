@@ -19,8 +19,7 @@ TZ_TAIPEI = timezone(timedelta(hours=8))
 BROWSER_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     ),
     "Accept": "application/rss+xml, application/xml, text/xml, */*",
     "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
@@ -39,7 +38,6 @@ def _google_news_site_rss(domain: str) -> str:
     return f"https://news.google.com/rss/search?q={query}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
 
 
-# 優先順序數字越小越先抓、越優先保住名額；max_kept 限制單一來源本次最多保留幾筆，避免海量來源擠壓其他媒體
 DEFAULT_FEEDS = [
     {
         "source": "公視新聞網",
@@ -159,7 +157,6 @@ def _child_text(entry: ET.Element, *names: str) -> str:
 
 
 def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
-    """擷取最完整的 RSS 內文或摘要，供離線降級模式使用。"""
     for tag in _BODY_TAGS:
         elem = entry.find(tag)
         if elem is not None:
@@ -179,7 +176,6 @@ def _build_headers(channel: str = "browser", referer: str = "") -> dict[str, str
 
 
 def _parse_xml_bytes(raw_bytes: bytes) -> ET.Element:
-    """解析 RSS/Atom XML；遇到常見 BOM 或前導空白時做寬容清理。"""
     cleaned = raw_bytes.lstrip(b"\xef\xbb\xbf \t\r\n")
     try:
         return ET.fromstring(cleaned)
@@ -196,9 +192,6 @@ def _http_get_bytes(
     session: requests.Session | None = None,
     cffi_session: Any | None = None,
 ) -> bytes:
-    """
-    優先走 curl_cffi（Chrome TLS 指紋）抓網；若未安裝 curl_cffi 則改用 requests。
-    """
     if cffi_requests is not None:
         client = cffi_session if cffi_session is not None else cffi_requests
         resp = client.get(
@@ -233,11 +226,6 @@ def _fetch_reader_xml(
     fallback_urls: list[str] | None = None,
     cffi_session: Any | None = None,
 ) -> ET.Element:
-    """
-    閱讀器抓取策略：
-    1. 先預熱網域（若提供 referer）。
-    2. 依序嘗試主網址與 fallback_urls（含 site: Google News RSS 備援）。
-    """
     candidate_urls = [url] + [u for u in (fallback_urls or []) if u and u != url]
     last_exc: Exception | None = None
 
@@ -423,6 +411,7 @@ def fetch_recent_rss(
                             "source": source,
                             "url": link,
                             "published_at": pub_dt.isoformat() if pub_dt else "",
+                            "related_links": [],
                         }
                     )
                     kept_count += 1
@@ -461,7 +450,6 @@ def print_run_report(
     dropped_count: int,
     sample_items: list[dict[str, Any]] | None = None,
 ) -> None:
-    """輸出單一精簡且具可視化條狀的執行報告。"""
     max_kept = max((s["kept"] for s in report["source_stats"]), default=1) or 1
     lines = [
         "=== RSS 抓取與查重報告 ===",
