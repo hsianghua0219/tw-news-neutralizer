@@ -5,21 +5,17 @@ import re
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
-# 純結構規則：清理開頭括號標籤與「1~3字前綴 + 冒號/斜線」
 _PREFIX_PATTERN = re.compile(
     r"^(?:\[[^\]]{1,12}\]|【[^】]{1,12}】|（[^）]{1,12}）|\([^)]{1,12}\)|"
     r"[\u4e00-\u9fff]{1,3}[:：／/])\s*"
 )
 
-# 純結構規則：抓取尾端分隔符號與最後一段短片段
 _TAIL_SEP_PATTERN = re.compile(
     r"^(?P<head>.+?)(?:\s+[-–—|｜／/·•]\s*|\s*[-–—|｜／/]\s+)(?P<tail>[^\-–—|｜／/·•]+)$"
 )
 
-# 純結構規則：若尾端含句末標點、數字漲跌或算術符號，視為正文而非來源標籤
 _NON_SUFFIX_CHARS_PATTERN = re.compile(r"[！!？?。：:；;，,、\u3000%％+＋=＝]")
 
-# 純結構特徵：過度符號與明顯非新聞模板（不在此做業配詞彙窮舉，交由 AI 依整篇摘要語意判斷）
 _EXCESS_PUNCT_PATTERN = re.compile(r"[!！?？]{2,}|[★☆♥♡◆◇►▶]{2,}")
 _LOTTERY_DIRECT_RE = re.compile(r"(第\d+期|彩券)")
 _LOTTERY_TRIGGER_RE = re.compile(r"(開獎|大獎|中獎)")
@@ -58,7 +54,6 @@ def _looks_like_trailing_source(tail: str) -> bool:
 
 
 def strip_media_and_noise(title: str) -> str:
-    """純結構化清理標題開頭標籤與尾端來源分隔片段。"""
     text = (title or "").replace("\u3000", " ").strip()
     if not text:
         return ""
@@ -97,7 +92,6 @@ def is_lottery_or_promo_noise(title: str = "", summary: str = "", text: str = ""
 
 
 def _is_structural_spam(title: str, summary: str = "") -> bool:
-    """純結構初篩：只過濾明顯非新聞模板，避免誤殺不重複新聞與業配語意交由 AI 判別。"""
     t = _clean_text(title)
     s = _clean_text(summary)[:120]
     combined = f"{t} {s}".strip()
@@ -142,7 +136,6 @@ def normalize_title(title: str) -> str:
 
 
 def _text_to_weights(text: str, scale: float = 1.0) -> dict[str, float]:
-    """從單段文字抽取詞塊權重（英數 >=2、中文 2-gram / 3-gram）。"""
     cleaned = _clean_text(text).lower()
     if not cleaned or scale <= 0:
         return {}
@@ -169,7 +162,6 @@ def _extract_weighted_tokens(
     summary_limit: int = 120,
     summary_scale: float = 0.25,
 ) -> dict[str, float]:
-    """以標題為主、摘要為低權重輔助抽取詞塊，避免不同事件因摘要背景詞相似而被誤併。"""
     title_weights = _text_to_weights(strip_media_and_noise(title), scale=1.0)
     if not summary:
         return title_weights
@@ -252,7 +244,6 @@ def similarity(
     min_side = min(sum_wa, sum_wb)
     overlap_coeff = (inter_weight / min_side) if min_side > 0 else 0.0
 
-    # 提高高專有名詞加成門檻，避免不同事件因 1~2 個共用詞被誤併
     boost = 0.0
     if high_specificity_hits >= 4:
         boost = 0.22
@@ -268,7 +259,6 @@ def _refine_component(
     token_sets: list[set[str]],
     idf: dict[str, float],
 ) -> list[list[int]]:
-    """第二輪共識詞驗證：剔除僅靠單一橋接詞誤連的離群條目。"""
     if len(indices) <= 2:
         return [indices]
 
@@ -297,6 +287,7 @@ def _refine_component(
 
 
 def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
+    role = "整合採納" if status == "candidate" else "相關新聞"
     return {
         "title": item["title"],
         "raw_title": item.get("raw_title", item["title"]),
@@ -304,6 +295,9 @@ def _to_link_record(item: dict[str, Any], status: str) -> dict[str, str]:
         "url": item["url"],
         "published_at": item.get("published_at", ""),
         "summary": item.get("summary", ""),
+        "role": role,
+        "tag": role,
+        "origin": "rss_dedup",
         "status": status,
     }
 
@@ -313,7 +307,6 @@ def deduplicate_items(
     threshold: float = 0.42,
     max_candidates: int | None = None,
 ) -> dict[str, Any]:
-    """純結構初篩＋保守多新聞打包聚類（避免誤殺不重複新聞）。"""
     unique_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     filtered_out = 0
@@ -339,6 +332,7 @@ def deduplicate_items(
         normalized_item["title"] = cleaned_title
         normalized_item["summary"] = cleaned_summary
         normalized_item["url"] = url
+        normalized_item.setdefault("related_links", [])
         unique_items.append(normalized_item)
 
     n = len(unique_items)
