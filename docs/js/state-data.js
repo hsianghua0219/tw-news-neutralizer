@@ -31,8 +31,9 @@
   const els = {
     navInner: document.querySelector(".publication-nav-inner"),
     categoryBar: document.querySelector(".category-bar"),
-    listModeBar: document.getElementById("list-mode-bar"),
-    listModeButtons: [...document.querySelectorAll("[data-list-mode]")],
+    swipeHud: document.getElementById("swipe-jump-hud"),
+    swipeBar: document.getElementById("swipe-jump-bar"),
+    swipeLabel: document.getElementById("swipe-jump-label"),
     controlsWrap: document.querySelector(".news-controls-wrap"),
     editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
@@ -57,7 +58,6 @@
 
   const state = {
     view: "live",
-    listMode: "overview", // 'overview' 清單全覽 | 'card' 一般卡片
     activeCategories: new Set(defaultCategoryList),
     timelineZoom: "day",
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
@@ -68,8 +68,14 @@
     articles: [],
     topics: [],
     expandedFp: "",
-    overviewActiveFp: "", // 清單全覽中目前半展開的 fp（預設第一筆）
-    overviewFullFp: "",   // 清單全覽中目前全展開的 fp
+    // 清單模式下：目前展開中的條目 fp（預設第一篇）；點標題收合後為 ""，讓滑動自由
+    activeItemFp: "",
+    // 清單正刊是否展開完整內文
+    editionDetailExpanded: false,
+    // 首次進站時第一篇的頂部基準高度（px），固定展開位置高度
+    anchorTopY: null,
+    // 點標題收合後是否暫停幅度跳換，直到下次滑動或點某篇展開
+    freeScrollMode: false,
     expandedTopicId: "",
     detailCache: new Map(),
     initialized: false,
@@ -501,8 +507,8 @@
     state.articles = merged;
 
     const firstFp = String(merged[0]?.fp || "");
-    if (!state.overviewActiveFp && firstFp) {
-      state.overviewActiveFp = firstFp;
+    if (!state.activeItemFp && firstFp) {
+      state.activeItemFp = firstFp;
     }
 
     const topicsData = await fetchJsonOrNull("./topics.json");
