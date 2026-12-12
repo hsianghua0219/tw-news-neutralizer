@@ -637,3 +637,75 @@ a.related-report-item:hover .related-report-title {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+.list-two-line {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.two-line-trigger {
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px 14px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.two-line-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.two-line-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-family: var(--heading-font);
+  color: var(--ink);
+}
+
+/* 選讀清單列標題：單行超出範圍變 … 截斷 */
+.two-line-title--digest {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 選讀展開卡片標題：完整顯示、自動換行 */
+.story-title--digest {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* 正刊標題：自動換行不截斷 */
+.two-line-title--edition,
+.story-title--edition {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
