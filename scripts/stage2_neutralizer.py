@@ -40,7 +40,6 @@ def _select_edition_candidates(
 
 
 def _build_ref_registry(ev: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
-    """建立來源 ID 對照表與有序補充來源清單（ID 固定為 main 與 supp_1..supp_N）。"""
     primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
     supps = ev.get("supplemental_refs") if isinstance(ev.get("supplemental_refs"), list) else []
 
@@ -130,6 +129,16 @@ def _format_event_for_writer(
             + (f"｜{r_sum}" if r_sum else "")
         )
 
+    bing_notes = [compact_text_for_ai(str(n), max_chars=180) for n in (ev.get("search_comparison_notes") or []) if str(n).strip()]
+    if bing_notes:
+        lines.append("Bing 搜尋對照線索（僅供脈絡與細節核對，勿擅自擴編無依據事實）：")
+        lines.extend(f"- {n}" for n in bing_notes[:4])
+
+    google_angles = [compact_text_for_ai(str(a), max_chars=90) for a in (ev.get("google_cross_angles") or []) if str(a).strip()]
+    if google_angles:
+        lines.append("Google 新聞交叉視角（供多方切入點比對）：")
+        lines.extend(f"- {a}" for a in google_angles[:5])
+
     lines.append(
         "請在 JSON 中回傳 used_ref_ids（字串陣列，僅填入實際融入報導且有效之來源 ID，例如 [\"main\", \"supp_1\"]；"
         "若某補充來源無關、錯誤或未採用，請勿放入 used_ref_ids，也勿在閱讀提醒中提及剔除或錯誤引用）。"
@@ -164,10 +173,6 @@ def _filter_sources_by_ids(
     fallback_primary: dict[str, Any],
     fallback_supps: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], list[dict[str, Any]], list[str]]:
-    """
-    依據模型回傳的 used_ref_ids 反查來源對照表，過濾掉未採用或錯誤來源。
-    若模型未回傳 used_ref_ids 欄位，則維持原始來源清單以確保向下相容。
-    """
     if "used_ref_ids" not in parsed or not isinstance(parsed.get("used_ref_ids"), list):
         return fallback_primary, fallback_supps, []
 
@@ -212,7 +217,6 @@ def _parse_writer_article(
         max_chars=500,
     )
 
-    # 嚴格沿用上游第一階段確定的 category 與 tag，不採用模型另行產出的分類或標籤
     inherited_category = str(fallback_ev.get("category") or "社會").strip() or "社會"
     inherited_tag = _sanitize_tag(fallback_ev.get("tag"))
 
@@ -272,6 +276,7 @@ def run_stage2_pipeline(
         inherited_tag = _sanitize_tag(ev.get("tag"))
         fallback_primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
         fallback_supps = ev.get("supplemental_refs") if isinstance(ev.get("supplemental_refs"), list) else []
+        related_links = list(ev.get("related_links") or [])
 
         registry, ordered_supps = _build_ref_registry(ev)
         user_prompt = (
@@ -320,6 +325,7 @@ def run_stage2_pipeline(
                 "published_at": article_obj["published_at"],
                 "primary": out_primary,
                 "supplemental_refs": out_supps,
+                "related_links": related_links,
                 "sources": sources,
                 "source_links": source_links,
                 "used_ref_ids": used_ids,
@@ -341,6 +347,7 @@ def run_stage2_pipeline(
                 "published_at": "",
                 "primary": fallback_primary,
                 "supplemental_refs": fallback_supps,
+                "related_links": related_links,
                 "sources": sources,
                 "source_links": source_links,
                 "used_ref_ids": [],
@@ -360,5 +367,4 @@ def run_stage2_pipeline(
     }
 
 
-# 保留舊函式別名，避免其他地方直接呼叫時報 AttributeError
 run_stage2_neutralize = run_stage2_pipeline
