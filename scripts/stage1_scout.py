@@ -8,6 +8,7 @@ from typing import Any
 from google import genai
 from google.genai import types
 
+from external_search import fetch_dual_news_evidence
 from gemini_core import (
     DEFAULT_SCOUT_MODEL,
     DEFAULT_SCOUT_PROMPT_FILE,
@@ -60,7 +61,6 @@ def _sanitize_fp(raw_fp: str) -> str:
 
 
 def _split_fp_slots(fp: str) -> tuple[str, str, str]:
-    """拆解 MMDD_核心標的_錨點 為 (mmdd, target, anchor)。"""
     s = (fp or "").strip()
     m = re.match(r"^(\d{4})_?(.+)$", s)
     if m:
@@ -123,7 +123,6 @@ def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> st
         target_sim = _slot_similarity(cand_target, prev_target)
         anchor_sim = _slot_similarity(cand_anchor, prev_anchor)
 
-        # 核心標的高度吻合時，即使錨點不同也可視為同一事件
         if target_sim >= 0.65:
             score = 0.75 * target_sim + 0.25 * anchor_sim
             if score > best_score:
@@ -131,7 +130,6 @@ def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> st
                 best_fp = prev_fp
             continue
 
-        # 核心標的略有出入但錨點高度吻合，且整體語意重疊足夠時合併
         if cand_anchor and prev_anchor and anchor_sim >= 0.75 and target_sim >= 0.45:
             score = 0.5 * target_sim + 0.5 * anchor_sim
             if score > best_score:
@@ -316,6 +314,46 @@ def _compute_event_weight(has_public_value: bool, dup_count: int, source_count: 
     return round(1.0 + dup_count * 1.0 + multi_source_bonus + (2.0 if to_edition else 0.0), 2)
 
 
+def _enrich_event_search(
+    record: dict[str, Any],
+    enable_external_search: bool = True,
+    enable_fulltext: bool = False,
+) -> None:
+    if not enable_external_search:
+        record.setdefault("related_links", [])
+        record.setdefault("search_comparison_notes", [])
+        record.setdefault("google_cross_angles", [])
+        return
+
+    kws = [str(k).strip() for k in (record.get("search_keywords") or []) if str(k).strip()]
+    if not kws:
+        base_title = str(record.get("title") or "").strip()
+        if base_title:
+            kws = [compact_text_for_ai(base_title, max_chars=24)]
+    if not kws:
+        return
+
+    bundle = fetch_dual_news_evidence(
+        keywords=kws[:3],
+        per_keyword_limit=3,
+        max_links=5,
+        enable_fulltext=enable_fulltext,
+        max_fulltext_items=1,
+        timeout_sec=6.0,
+    )
+    existing_links = list(record.get("related_links") or [])
+    seen_urls = {str(x.get("url") or "").strip() for x in existing_links if isinstance(x, dict) and x.get("url")}
+    for rl in bundle["related_links"]:
+        u = str(rl.get("url") or "").strip()
+        if u and u not in seen_urls:
+            seen_urls.add(u)
+            existing_links.append(rl)
+
+    record["related_links"] = existing_links[:6]
+    record["search_comparison_notes"] = bundle["bing_notes"][:4]
+    record["google_cross_angles"] = bundle["google_angles"][:5]
+
+
 def run_offline_fp_batch(
     client: genai.Client,
     model: str,
@@ -387,6 +425,8 @@ def run_stage1_scout(
     model: str = DEFAULT_SCOUT_MODEL,
     prompt_file: str = DEFAULT_SCOUT_PROMPT_FILE,
     max_retries: int = 3,
+    enable_external_search: bool = True,
+    enable_fulltext: bool = False,
 ) -> dict[str, Any]:
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     candidates = collected["candidates"]
@@ -513,6 +553,9 @@ def run_stage1_scout(
                         "duplicates": list(supp_refs),
                         "sources": sources,
                         "source_links": source_links,
+                        "related_links": [],
+                        "search_comparison_notes": [],
+                        "google_cross_angles": [],
                     }
 
         print(
@@ -520,8 +563,16 @@ def run_stage1_scout(
             f"新增事件：{added_events}（本輪累計 {len(new_fps)}）| 命中既有/歷史指紋略過：{matched_history_or_existing}"
         )
 
-    ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
     events_for_downstream = [event_records[fp] for fp in new_fps]
+    for ev in events_for_downstream:
+        if bool(ev.get("to_edition", ev.get("promote_to_edition"))):
+            _enrich_event_search(
+                ev,
+                enable_external_search=enable_external_search,
+                enable_fulltext=enable_fulltext,
+            )
+
+    ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
     edition_candidates_count = sum(1 for ev in events_for_downstream if ev.get("to_edition", ev.get("promote_to_edition")))
 
     print(
