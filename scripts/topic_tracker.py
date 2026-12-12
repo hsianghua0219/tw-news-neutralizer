@@ -39,6 +39,9 @@ _CATEGORY_WEIGHT_MULTIPLIER: dict[str, float] = {
     "政治": 0.5,
 }
 
+MAX_TOPIC_SUMMARY_CHARS = 240
+MAX_TOPIC_PERSPECTIVES = 8
+
 
 def _sanitize_tag(raw: Any) -> str:
     tag = re.sub(r"\s+", "", str(raw or "").strip())
@@ -445,6 +448,38 @@ def _normalize_perspectives(raw_persp: Any) -> list[str]:
     return out
 
 
+def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: str) -> str:
+    old_clean = compact_text_for_ai(str(old_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
+    new_clean = compact_text_for_ai(str(new_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
+    fb_clean = compact_text_for_ai(str(fallback_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
+
+    if not old_clean:
+        return new_clean or fb_clean
+    if not new_clean:
+        return old_clean
+    if new_clean in old_clean:
+        return old_clean
+    if old_clean in new_clean:
+        return new_clean[:MAX_TOPIC_SUMMARY_CHARS]
+
+    merged = f"{old_clean}；{new_clean}"
+    if len(merged) <= MAX_TOPIC_SUMMARY_CHARS:
+        return merged
+    # 超過上限時保留舊脈絡前段＋新進展重點，避免整段被洗掉
+    keep_old = max(80, MAX_TOPIC_SUMMARY_CHARS - len(new_clean) - 2)
+    return f"{old_clean[:keep_old].rstrip('；，。 ')}；{new_clean}"[:MAX_TOPIC_SUMMARY_CHARS]
+
+
+def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[str]:
+    old_list = _normalize_perspectives(old_persp)
+    new_list = _normalize_perspectives(new_persp)
+    merged: list[str] = []
+    for item in old_list + new_list:
+        if item not in merged:
+            merged.append(item)
+    return merged[:MAX_TOPIC_PERSPECTIVES]
+
+
 def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]:
     parsed = _extract_json_object(raw_text)
 
@@ -566,14 +601,17 @@ def _upsert_issue(
     if target_item is not None:
         target_item["category"] = category
         target_item["tag"] = tag
-        if parsed["issue_title"]:
+        if parsed["issue_title"] and len(parsed["issue_title"]) >= len(str(target_item.get("issue_title") or "")):
             target_item["issue_title"] = parsed["issue_title"]
-        if parsed["summary"]:
-            target_item["summary"] = parsed["summary"]
-        elif not str(target_item.get("summary") or "").strip() and fallback_summary:
-            target_item["summary"] = fallback_summary
-        if parsed.get("perspectives"):
-            target_item["perspectives"] = parsed["perspectives"]
+        target_item["summary"] = _merge_topic_summary(
+            str(target_item.get("summary") or ""),
+            parsed["summary"],
+            fallback_summary,
+        )
+        target_item["perspectives"] = _merge_topic_perspectives(
+            target_item.get("perspectives"),
+            parsed.get("perspectives"),
+        )
         target_item["updated_at"] = now_iso
 
         fps = list(target_item.get("source_fps") or [])
@@ -615,8 +653,8 @@ def _upsert_issue(
         "category": category,
         "tag": tag,
         "issue_title": parsed["issue_title"],
-        "summary": parsed["summary"] or fallback_summary,
-        "perspectives": parsed.get("perspectives") or [],
+        "summary": _merge_topic_summary("", parsed["summary"], fallback_summary),
+        "perspectives": _merge_topic_perspectives([], parsed.get("perspectives")),
         "report_count": max(1, len(matched_candidates)),
         "source_fps": new_fps[:50],
         "sources": new_sources[:20],
@@ -747,7 +785,7 @@ def run_topic_tracker(
             "category": str(it.get("category") or ""),
             "tag": str(it.get("tag") or ""),
             "issue_title": compact_text_for_ai(str(it.get("issue_title") or ""), max_chars=30),
-            "summary": compact_text_for_ai(str(it.get("summary") or ""), max_chars=110),
+            "summary": compact_text_for_ai(str(it.get("summary") or ""), max_chars=140),
             "report_count": int(it.get("report_count") or 1),
         }
         for it in existing_items[:20]
