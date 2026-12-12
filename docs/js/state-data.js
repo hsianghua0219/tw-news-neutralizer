@@ -233,6 +233,11 @@
   }
 
   function resolveGitHubRepoSlug() {
+    try {
+      const qRepo = String(new URLSearchParams(window.location.search).get("repo") || "").trim();
+      if (/^[^/\s]+\/[^/\s]+$/.test(qRepo)) return qRepo;
+    } catch {}
+
     const fromStatus = String(state.systemStatus?.github_repo || "").trim();
     if (/^[^/\s]+\/[^/\s]+$/.test(fromStatus)) return fromStatus;
 
@@ -246,13 +251,20 @@
       const repo = pathParts[0] || "";
       if (owner && repo) return `${owner}/${repo}`;
     }
+
+    const metaRepo = document.querySelector('meta[name="github-repo"]')?.getAttribute("content")?.trim() || "";
+    if (/^[^/\s]+\/[^/\s]+$/.test(metaRepo)) return metaRepo;
+
     return "";
   }
 
   async function fetchGitHubRepoInfo() {
     const slug = resolveGitHubRepoSlug();
     state.githubRepo = slug;
-    if (!slug) return null;
+    if (!slug) {
+      state.githubMeta = null;
+      return null;
+    }
 
     const cacheKey = `toner_gh_repo_${slug}`;
     const ttlMs = 15 * 60 * 1000;
@@ -271,6 +283,7 @@
     try {
       const res = await fetch(`https://api.github.com/repos/${slug}`, {
         headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store",
       });
       if (!res.ok) return state.githubMeta || null;
       const json = await res.json();
