@@ -15,6 +15,8 @@
   } = window.TonerApp;
 
   const titleScrollByFp = new Map();
+  const MAX_AUTO_SCROLL_ROW_OFFSET = 5;
+
   let touchStartX = 0;
   let touchStartY = 0;
   let swipeLocked = false;
@@ -39,7 +41,7 @@
     isAutoScrolling = false;
   }
 
-  function smoothScrollToY(targetY, duration = 260) {
+  function smoothScrollToY(targetY, duration = 240) {
     stopAutoScrollForUser();
     const startY = window.scrollY || window.pageYOffset || 0;
     const clampedTargetY = Math.max(0, targetY);
@@ -82,20 +84,42 @@
     return navHeight + 10;
   }
 
+  // 取得目標項目的前一個清單列資訊（在渲染前呼叫）
   function capturePrevRowInfo(targetFp) {
     if (!els.storyList || !targetFp) return null;
     const rows = [...els.storyList.children];
     const targetIdx = rows.findIndex((el) => el.getAttribute("data-fp") === targetFp);
-    if (targetIdx <= 0) return { isFirst: targetIdx === 0, prevFp: "" };
+    if (targetIdx <= 0) return { isFirst: targetIdx === 0, prevFp: "", targetIdx };
     const prevEl = rows[targetIdx - 1];
     return {
       isFirst: false,
       prevFp: prevEl?.getAttribute("data-fp") || "",
+      targetIdx,
     };
   }
 
-  function alignExpandedCardBelowPrevRow(targetFp, prevInfo) {
+  // 判斷高亮或展開目標是否超過「前五後五」範圍；超過則放棄捲動定位，讓清單原地展開
+  function isBeyondFiveRowWindow(targetFp) {
+    const list = getFilteredArticles();
+    if (!list.length || !targetFp) return false;
+
+    const targetIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === targetFp);
+    if (targetIdx === -1) return false;
+
+    const anchorFp = state.activeItemFp || detectRowAtFocusLine();
+    if (!anchorFp) return false;
+
+    const anchorIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === anchorFp);
+    if (anchorIdx === -1) return false;
+
+    return Math.abs(targetIdx - anchorIdx) > MAX_AUTO_SCROLL_ROW_OFFSET;
+  }
+
+  // 渲染後以實際 DOM 定位：前一個完整清單列留在畫面上方，展開卡片從頭接續不往上過頭
+  function alignExpandedCardBelowPrevRow(targetFp, prevInfo, options = {}) {
     if (!els.storyList || !targetFp) return;
+    if (options.skipScroll) return;
+
     stopAutoScrollForUser();
     const topMargin = getTopMargin();
 
@@ -105,21 +129,31 @@
         const targetEl = els.storyList.querySelector(`[data-fp="${CSS.escape(targetFp)}"]`);
         if (!targetEl) return;
 
-        let desiredY = null;
+        const targetTopDocY = targetEl.getBoundingClientRect().top + window.scrollY;
+        const currentScrollY = window.scrollY || window.pageYOffset || 0;
+
+        let desiredY = targetTopDocY - topMargin;
+
         if (prevInfo && !prevInfo.isFirst && prevInfo.prevFp) {
           const prevEl = els.storyList.querySelector(`[data-fp="${CSS.escape(prevInfo.prevFp)}"]`);
           if (prevEl) {
             const prevRect = prevEl.getBoundingClientRect();
-            desiredY = prevRect.top + window.scrollY - topMargin;
+            const prevTopDocY = prevRect.top + window.scrollY;
+            const prevBottomDocY = prevRect.bottom + window.scrollY;
+
+            // 讓前一個完整清單列留在畫面上方（頂部不超出 topMargin），同時確保展開卡片起點不會往上過頭
+            const keepPrevTopY = prevTopDocY - topMargin;
+            const keepPrevAndTargetStartY = prevBottomDocY - topMargin + 8;
+            desiredY = Math.min(keepPrevTopY, keepPrevAndTargetStartY);
           }
         }
 
-        if (typeof desiredY !== "number" || !Number.isFinite(desiredY)) {
-          const targetRect = targetEl.getBoundingClientRect();
-          desiredY = targetRect.top + window.scrollY - topMargin;
+        // 防止展開時過度往上拉扯導致看過或上方的清單/內容往上跑過頭
+        if (desiredY < currentScrollY - window.innerHeight * 0.65) {
+          desiredY = Math.max(0, targetTopDocY - topMargin);
         }
 
-        smoothScrollToY(desiredY, 260);
+        smoothScrollToY(desiredY, 240);
       });
     });
   }
@@ -131,7 +165,7 @@
       stopAutoScrollForUser();
       pendingAlignRafId = requestAnimationFrame(() => {
         pendingAlignRafId = null;
-        smoothScrollToY(savedY, 240);
+        smoothScrollToY(savedY, 220);
       });
     }
   }
@@ -190,13 +224,14 @@
       renderStories();
       return;
     }
+    const skipScroll = isBeyondFiveRowWindow(fp);
     const prevInfo = capturePrevRowInfo(fp);
     titleScrollByFp.set(fp, Math.max(0, window.scrollY));
     state.activeItemFp = fp;
     state.editionDetailExpanded = true;
     await ensureArticleDetail(fp);
     renderStories();
-    alignExpandedCardBelowPrevRow(fp, prevInfo);
+    alignExpandedCardBelowPrevRow(fp, prevInfo, { skipScroll });
   }
 
   function bindEvents() {
@@ -292,6 +327,7 @@
         if (listOpenBtn) {
           const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
+          const skipScroll = isBeyondFiveRowWindow(fp);
           const prevInfo = capturePrevRowInfo(fp);
           titleScrollByFp.set(fp, Math.max(0, window.scrollY));
           state.freeScrollMode = false;
@@ -299,7 +335,7 @@
           state.activeItemFp = fp;
           state.editionDetailExpanded = false;
           renderStories();
-          alignExpandedCardBelowPrevRow(fp, prevInfo);
+          alignExpandedCardBelowPrevRow(fp, prevInfo, { skipScroll });
           return;
         }
 
@@ -309,6 +345,7 @@
           if (!fp) return;
           const isClosing = state.editionDetailExpanded && state.activeItemFp === fp;
           if (!isClosing) {
+            const skipScroll = isBeyondFiveRowWindow(fp);
             const prevInfo = capturePrevRowInfo(fp);
             if (!titleScrollByFp.has(fp)) {
               titleScrollByFp.set(fp, Math.max(0, window.scrollY));
@@ -317,7 +354,7 @@
             state.editionDetailExpanded = true;
             await ensureArticleDetail(fp);
             renderStories();
-            alignExpandedCardBelowPrevRow(fp, prevInfo);
+            alignExpandedCardBelowPrevRow(fp, prevInfo, { skipScroll });
           } else {
             state.editionDetailExpanded = false;
             renderStories();
@@ -409,12 +446,13 @@
         }
 
         if (targetFp && targetFp !== state.activeItemFp) {
+          const skipScroll = isBeyondFiveRowWindow(targetFp);
           const prevInfo = capturePrevRowInfo(targetFp);
           titleScrollByFp.set(targetFp, Math.max(0, window.scrollY));
           state.activeItemFp = targetFp;
           state.editionDetailExpanded = false;
           renderStories();
-          alignExpandedCardBelowPrevRow(targetFp, prevInfo);
+          alignExpandedCardBelowPrevRow(targetFp, prevInfo, { skipScroll });
           return;
         }
       }
