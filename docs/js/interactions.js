@@ -44,14 +44,13 @@
     });
   }
 
-  function showSwipeHud(progressRatio, targetTitle, stepCount) {
+  function showSwipeHud(progressRatio, targetTitle) {
     if (!els.swipeHud || !els.swipeBar || !els.swipeLabel) return;
     if (state.view !== "live" && state.view !== "editions") return;
     const clamped = Math.max(0, Math.min(1, progressRatio));
     els.swipeHud.hidden = false;
     els.swipeBar.style.width = `${Math.round(clamped * 100)}%`;
-    const directionText = stepCount > 0 ? `向下滑動 +${stepCount} 篇` : stepCount < 0 ? `向上滑動 ${stepCount} 篇` : "維持本篇";
-    els.swipeLabel.textContent = `${directionText} → ${targetTitle || ""}`;
+    els.swipeLabel.textContent = targetTitle ? `放開展開 → ${targetTitle}` : "滑動選取文章";
 
     clearTimeout(swipeHudTimer);
     swipeHudTimer = setTimeout(() => {
@@ -59,11 +58,53 @@
     }, 900);
   }
 
+  function syncHighlightDom() {
+    if (!els.storyList) return;
+    const rows = els.storyList.querySelectorAll(".list-two-line[data-fp]");
+    for (const row of rows) {
+      const fp = row.getAttribute("data-fp") || "";
+      row.classList.toggle("is-swipe-highlight", Boolean(state.highlightedFp && fp === state.highlightedFp));
+    }
+  }
+
+  function detectRowAtFocusLine() {
+    if (!els.storyList) return null;
+    const rows = [...els.storyList.querySelectorAll(".list-two-line[data-fp]")];
+    if (!rows.length) return null;
+
+    // 視窗中段偏上約 35% 處作為高亮感測線
+    const focusY = window.innerHeight * 0.35;
+    let hitRow = null;
+    let bestDist = Infinity;
+
+    for (const row of rows) {
+      const rect = row.getBoundingClientRect();
+      if (rect.top <= focusY && rect.bottom >= focusY) {
+        return {
+          fp: row.getAttribute("data-fp") || "",
+          title: row.querySelector(".two-line-title")?.textContent?.trim() || "",
+        };
+      }
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - focusY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        hitRow = {
+          fp: row.getAttribute("data-fp") || "",
+          title: row.querySelector(".two-line-title")?.textContent?.trim() || "",
+        };
+      }
+    }
+
+    return hitRow;
+  }
+
   function switchView(nextView) {
     if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
     state.view = nextView;
     state.freeScrollMode = false;
     state.editionDetailExpanded = false;
+    state.highlightedFp = "";
     const list = getFilteredArticles();
     state.activeItemFp = list[0] ? String(list[0].fp || "item-0") : "";
     syncNavUI();
@@ -77,6 +118,7 @@
   async function openEditionArticleByFp(fp) {
     state.view = "editions";
     state.freeScrollMode = false;
+    state.highlightedFp = "";
     syncNavUI();
     if (!fp) {
       renderStories();
@@ -113,6 +155,7 @@
           state.activeCategories.add(cat);
         }
         state.freeScrollMode = false;
+        state.highlightedFp = "";
         const list = getFilteredArticles();
         state.activeItemFp = list[0] ? String(list[0].fp || "item-0") : "";
         syncNavUI();
@@ -175,6 +218,7 @@
           if (state.activeItemFp === fp) {
             state.activeItemFp = "";
           }
+          state.highlightedFp = "";
           state.editionDetailExpanded = false;
           state.freeScrollMode = true;
           if (els.swipeHud) els.swipeHud.hidden = true;
@@ -189,6 +233,7 @@
           if (!fp) return;
           savedScrollByFp.set(fp, window.scrollY);
           state.freeScrollMode = false;
+          state.highlightedFp = "";
           state.activeItemFp = fp;
           state.editionDetailExpanded = false;
           renderStories();
@@ -246,15 +291,23 @@
       }
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        const list = getFilteredArticles();
-        if (list.length > 1) {
-          const curIdx = Math.max(0, list.findIndex((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp));
-          // 往上滑（dy < 0）代表想看下一篇；每 75px 滑動幅度跳 1 篇
-          const rawDelta = Math.round((-dy) / 75);
-          const nextIdx = Math.max(0, Math.min(list.length - 1, curIdx + rawDelta));
-          const stepCount = nextIdx - curIdx;
-          const ratio = Math.min(1, Math.abs(dy) / 220);
-          showSwipeHud(ratio, list[nextIdx]?.title || "", stepCount);
+        // 如果目前展開的是長文且尚未滑到底部，讓使用者正常往下讀長文
+        const activeCard = els.storyList?.querySelector(".list-active-card.is-expanded");
+        const isReadingLongArticle =
+          activeCard &&
+          dy < 0 &&
+          activeCard.getBoundingClientRect().bottom > window.innerHeight + 40;
+
+        if (!isReadingLongArticle && Math.abs(dy) > 18) {
+          const hit = detectRowAtFocusLine();
+          if (hit?.fp && hit.fp !== state.activeItemFp) {
+            state.highlightedFp = hit.fp;
+            syncHighlightDom();
+            showSwipeHud(Math.abs(dy) / 140, hit.title);
+          } else if (state.highlightedFp) {
+            state.highlightedFp = "";
+            syncHighlightDom();
+          }
         }
       }
     }, { passive: true });
@@ -265,31 +318,19 @@
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
 
-      // 垂直滑動：除非目前展開的是長文且尚未滑到底部，否則依滑動幅度直接跳換第 N 篇
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
         if (els.swipeHud) els.swipeHud.hidden = true;
-        const activeCard = els.storyList?.querySelector(".list-active-card.is-expanded");
-        const canStillReadLongArticle =
-          activeCard &&
-          dy < 0 &&
-          activeCard.getBoundingClientRect().bottom > window.innerHeight + 40;
+        const targetFp = state.highlightedFp;
+        state.highlightedFp = "";
 
-        if (!canStillReadLongArticle && Math.abs(dy) >= 55) {
-          const list = getFilteredArticles();
-          if (list.length > 1) {
-            const curIdx = Math.max(0, list.findIndex((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp));
-            const stepDelta = Math.round((-dy) / 75) || (dy < 0 ? 1 : -1);
-            const nextIdx = Math.max(0, Math.min(list.length - 1, curIdx + stepDelta));
-            if (nextIdx !== curIdx) {
-              const targetFp = String(list[nextIdx].fp || `item-${nextIdx}`);
-              state.activeItemFp = targetFp;
-              state.editionDetailExpanded = false;
-              renderStories();
-              jumpToFixedAnchor();
-              return;
-            }
-          }
+        if (targetFp && targetFp !== state.activeItemFp) {
+          state.activeItemFp = targetFp;
+          state.editionDetailExpanded = false;
+          renderStories();
+          jumpToFixedAnchor();
+          return;
         }
+        syncHighlightDom();
       }
 
       if (swipeLocked) return;
