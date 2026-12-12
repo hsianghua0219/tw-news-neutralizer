@@ -66,6 +66,8 @@
     topics: [],
     expandedFp: "",
     activeItemFp: "",
+    highlightedFp: "",
+    freeScrollMode: false,
     editionDetailExpanded: false,
     expandedTopicId: "",
     detailCache: new Map(),
@@ -520,11 +522,6 @@
 
     merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
     state.articles = merged;
-
-    const firstFp = String(merged[0]?.fp || "");
-    if (!state.activeItemFp && firstFp) {
-      state.activeItemFp = firstFp;
-    }
 
     const topicsData = await fetchJsonOrNull("./topics.json");
     state.topics = Array.isArray(topicsData?.topics) ? topicsData.topics : [];
