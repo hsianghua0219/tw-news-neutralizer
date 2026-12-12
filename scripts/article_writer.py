@@ -66,7 +66,6 @@ def extract_valid_sources(
     art: dict[str, Any] | None = None,
     adopted_urls: set[str] | None = None,
 ) -> list[dict[str, str]]:
-    """萃取具備有效網址的來源，排除重複連結，並以「整合採納 / 相關新聞」標記。"""
     art = art or {}
     adopted_set = {u.rstrip("/").lower() for u in (adopted_urls or set()) if str(u or "").strip()}
     candidates: list[tuple[str, Any, bool]] = []
@@ -82,6 +81,7 @@ def extract_valid_sources(
     for default_role, key in (
         ("相關新聞", "supplemental_refs"),
         ("相關新聞", "duplicates"),
+        ("相關新聞", "related_links"),
         ("相關新聞", "related_coverage"),
         ("相關新聞", "source_links"),
         ("相關新聞", "sources"),
@@ -162,6 +162,7 @@ def _build_digest_canonical(
     published_at = str(primary.get("published_at") or art_dt.isoformat()).strip()
     valid_sources = extract_valid_sources(ev)
     source_names = _collect_source_names(valid_sources, ev)
+    related_links = [x for x in valid_sources if x.get("role") == "相關新聞"]
 
     return {
         "fp": fp,
@@ -181,6 +182,7 @@ def _build_digest_canonical(
         "needs_followup": bool(ev.get("to_edition", ev.get("promote_to_edition", False))),
         "sources": valid_sources,
         "source_names": source_names,
+        "related_links": related_links,
         "article_file": article_rel_path,
         "primary_source": primary,
         "supplemental_refs": ev.get("supplemental_refs") or [],
@@ -210,6 +212,7 @@ def _build_edition_canonical(
 
     valid_sources = extract_valid_sources(item, art, adopted_urls=adopted_urls)
     source_names = _collect_source_names(valid_sources, item)
+    related_links = [x for x in valid_sources if x.get("role") == "相關新聞"]
 
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
     resolved_tag = _sanitize_tag(item.get("tag") or art.get("tag"))
@@ -232,10 +235,11 @@ def _build_edition_canonical(
         "needs_followup": bool(art.get("needs_followup", False)),
         "sources": valid_sources,
         "source_names": source_names,
+        "related_links": related_links,
         "article_file": article_rel_path,
         "primary_source": primary,
         "supplemental_refs": item.get("supplemental_refs") or [],
-        "related_coverage": item.get("related_coverage") or [],
+        "related_coverage": item.get("related_coverage") or related_links,
     }
 
 
@@ -253,6 +257,7 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "needs_followup": canonical["needs_followup"],
         "sources": canonical["sources"],
         "source_names": canonical.get("source_names", []),
+        "related_links": canonical.get("related_links", []),
         "article_file": canonical["article_file"],
     }
 
@@ -264,7 +269,6 @@ def _merge_daily_feed(
     base_dt: datetime,
     new_cards: list[dict[str, Any]],
 ) -> int:
-    """合併更新當日整合流 JSON，同一 fp 升級為正刊時平滑覆蓋舊摘要，其餘保留不遺失。"""
     existing_articles: list[dict[str, Any]] = []
     if feed_path.is_file():
         try:
@@ -435,12 +439,6 @@ def persist_pipeline_outputs(
     run_dt: datetime | None = None,
     daily_reset_hour: int = 0,
 ) -> dict[str, Any]:
-    """
-    統一寫入摘要（digest）與正刊長文（edition）：
-    1. 單篇完整 JSON：docs/articles/YY/MM/DD/<fp>.json
-    2. 當日合併前端 JSON：docs/editions/YY/MM/DD/latest.json
-    3. 整體系統運作板塊：docs/system_status.json
-    """
     base_dt = run_dt or now_taipei()
     yymmdd = base_dt.strftime("%y/%m/%d")
     run_label = sanitize_slot_name(slot)
