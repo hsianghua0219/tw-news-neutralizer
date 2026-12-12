@@ -50,6 +50,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--full", action="store_true", help="完整執行摘要 ＋ 正刊長文 ＋ 議題追蹤")
     parser.add_argument("--skip-topic", action="store_true", help="略過議題追蹤")
     parser.add_argument("--force-topic", action="store_true", help="忽略每日一次限制，強制執行議題追蹤")
+    parser.add_argument("--enable-fulltext", action="store_true", help="對搜尋連結啟用 trafilatura 正文擷取與壓縮")
     parser.add_argument("--slot", type=str, default="", help="執行批次標籤（留空自動以時間戳記命名）")
     parser.add_argument("--hours", type=int, default=4, help="時間窗（小時，預設 4）")
     parser.add_argument("--threshold", type=float, default=0.42, help="關聯建圖門檻")
@@ -106,7 +107,6 @@ def _is_junk_candidate(item: dict[str, Any]) -> bool:
 
 
 def _preprocess_py_filter(collected: dict[str, Any]) -> dict[str, Any]:
-    """預處理前段 Python：只做標準化 URL 去重與明顯垃圾文過濾，保留既有結構。"""
     if not isinstance(collected, dict):
         return collected
     seen_urls: set[str] = set()
@@ -145,11 +145,6 @@ def _preprocess_py_filter(collected: dict[str, Any]) -> dict[str, Any]:
 
 
 def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """
-    預處理後段 Python：
-    - 彙整同事件多源頭導引（sources / source_links）並標記「整合採納 / 相關新聞」
-    - 依歸併後重複數、正刊旗標與公共價值計算候選權重與分流旗標
-    """
     routed: list[dict[str, Any]] = []
     for ev in events:
         if not isinstance(ev, dict):
@@ -157,6 +152,7 @@ def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]
         item = dict(ev)
         primary = item.get("primary") if isinstance(item.get("primary"), dict) else {}
         dups = item.get("duplicates") if isinstance(item.get("duplicates"), list) else []
+        related_links = item.get("related_links") if isinstance(item.get("related_links"), list) else []
 
         sources: list[str] = []
         source_links: list[dict[str, str]] = []
@@ -185,6 +181,9 @@ def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]
         for d in dups:
             if isinstance(d, dict):
                 _add_ref(d, is_primary=False)
+        for rl in related_links:
+            if isinstance(rl, dict):
+                _add_ref(rl, is_primary=False)
 
         ev_url = str(item.get("url") or "").strip()
         if ev_url:
@@ -225,7 +224,6 @@ def main() -> None:
     run_stage1 = args.digest or args.full
     run_stage2 = args.neutralize or args.full
 
-    # 1. 預處理前段：抓文 + Python 網址去重與垃圾文過濾
     collected: dict[str, Any] | None = None
     if args.dry_run or (not run_stage1 and not run_stage2) or run_stage1:
         raw_collected = collect_candidates(
@@ -249,7 +247,6 @@ def main() -> None:
         print(f"=== 本地預覽完成（未呼叫 Gemini）｜日誌：{log_file} ===")
         return
 
-    # 2. 預處理中段＋後段：AI 批量指紋/價值/分流 -> Python 算權重、多源頭導引與分流定案
     stage1_report: dict[str, Any] | None = None
     events_for_downstream: list[dict[str, Any]] = []
 
@@ -264,6 +261,8 @@ def main() -> None:
             model=args.model,
             prompt_file=args.prompt_file,
             max_retries=args.max_retries,
+            enable_external_search=True,
+            enable_fulltext=args.enable_fulltext,
         )
         stage1_report["slot"] = run_label
         stage1_report["generated_at"] = run_dt.isoformat(timespec="seconds")
@@ -283,7 +282,6 @@ def main() -> None:
             if parsed_dt is not None:
                 run_dt = parsed_dt
 
-    # 3. 出文分支 A 與分支 B：批量摘要（帶多源頭導引）＋ 逐篇正刊
     edition_events = [ev for ev in events_for_downstream if bool(ev.get("to_edition", ev.get("promote_to_edition")))]
     stage2_report: dict[str, Any] | None = None
     if run_stage2:
@@ -305,7 +303,6 @@ def main() -> None:
     if stage2_report is not None:
         stage2_report.update(persisted)
 
-    # 4. 出文分支 C：日更議題確認（每日最多一次、單日最多一題可不出）
     articles_for_topic = (stage2_report or {}).get("articles") or []
     topic_events = [ev for ev in events_for_downstream if bool(ev.get("is_topic_candidate", True))]
     topic_report: dict[str, Any] | None = None
@@ -320,6 +317,7 @@ def main() -> None:
             run_dt=run_dt,
             max_retries=args.max_retries,
             once_per_day=not args.force_topic,
+            enable_fulltext=args.enable_fulltext,
         )
 
     log_file = persist_pipeline_log(
