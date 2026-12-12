@@ -30,6 +30,7 @@
   let wasFastOrLargeSwipe = false;
   let lastTouchEndTime = 0;
   let inContinuousSwipe = false;
+  let scrollDirection = 0; // 1 = 往上滑（看較上方）, -1 = 往下滑（看較下方）
 
   let activeScrollRafId = null;
   let pendingAlignRafId = null;
@@ -105,18 +106,19 @@
     };
   }
 
+  function getArticleIndexByFp(fp) {
+    if (!fp) return -1;
+    const list = getFilteredArticles();
+    return list.findIndex((it, i) => String(it.fp || `item-${i}`) === fp);
+  }
+
   // 判斷高亮或展開目標是否超過「前五後五」範圍；超過則放棄捲動定位，讓清單原地展開
   function isBeyondFiveRowWindow(targetFp) {
-    const list = getFilteredArticles();
-    if (!list.length || !targetFp) return false;
-
-    const targetIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === targetFp);
+    const targetIdx = getArticleIndexByFp(targetFp);
     if (targetIdx === -1) return false;
 
     const anchorFp = state.activeItemFp || detectSecondVisibleRowFp();
-    if (!anchorFp) return false;
-
-    const anchorIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === anchorFp);
+    const anchorIdx = getArticleIndexByFp(anchorFp);
     if (anchorIdx === -1) return false;
 
     return Math.abs(targetIdx - anchorIdx) > MAX_AUTO_SCROLL_ROW_OFFSET;
@@ -184,20 +186,38 @@
     }
   }
 
-  // 直接鎖定目前還在畫面上的清單列中的第二個（索引 1）
-  function detectSecondVisibleRowFp() {
+  // 只算完整落在視窗安全區內的清單列；往下滑時排除索引比目前基準列更小的列
+  function detectSecondVisibleRowFp(dir = scrollDirection) {
     if (!els.storyList) return "";
     const viewHeight = window.innerHeight || document.documentElement.clientHeight || 0;
-    const rows = [...els.storyList.querySelectorAll(".list-two-line[data-fp]")];
-    if (rows.length < 2) return "";
+    const topSafe = getTopMargin();
+    const bottomSafe = viewHeight - 8;
 
-    const visibleRows = rows.filter((row) => {
-      const rect = row.getBoundingClientRect();
-      return rect.bottom > 0 && rect.top < viewHeight;
-    });
+    const allChildren = [...els.storyList.children];
+    let minAllowedIdx = -1;
 
-    if (visibleRows.length < 2) return "";
-    return visibleRows[1].getAttribute("data-fp") || "";
+    if (dir < 0 && state.activeItemFp) {
+      const activeDomIdx = allChildren.findIndex((el) => el.getAttribute("data-fp") === state.activeItemFp);
+      if (activeDomIdx !== -1) {
+        minAllowedIdx = activeDomIdx + 1;
+      }
+    }
+
+    const fullyVisibleRows = [];
+    for (let i = 0; i < allChildren.length; i += 1) {
+      const el = allChildren[i];
+      if (!el.classList.contains("list-two-line")) continue;
+      if (dir < 0 && minAllowedIdx !== -1 && i < minAllowedIdx) continue;
+
+      const rect = el.getBoundingClientRect();
+      const isFullyInsideSafeArea = rect.top >= topSafe && rect.bottom <= bottomSafe;
+      if (isFullyInsideSafeArea) {
+        fullyVisibleRows.push(el);
+      }
+    }
+
+    if (fullyVisibleRows.length < 2) return "";
+    return fullyVisibleRows[1].getAttribute("data-fp") || "";
   }
 
   function switchView(nextView) {
@@ -208,6 +228,7 @@
     state.highlightedFp = "";
     state.editionDetailExpanded = false;
     state.activeItemFp = "";
+    scrollDirection = 0;
     syncNavUI();
     renderStories();
   }
@@ -390,6 +411,7 @@
       lastMoveTime = touchStartTime;
       swipeLocked = false;
       wasFastOrLargeSwipe = false;
+      scrollDirection = 0;
 
       if (inContinuousSwipe && state.highlightedFp) {
         state.highlightedFp = "";
@@ -405,7 +427,14 @@
       const dy = t.clientY - touchStartY;
       const absDy = Math.abs(dy);
 
-      const stepDy = Math.abs(t.clientY - lastMoveY);
+      const deltaFromLast = t.clientY - lastMoveY;
+      if (Math.abs(deltaFromLast) > 1) {
+        scrollDirection = deltaFromLast > 0 ? 1 : -1;
+      } else if (absDy > 2) {
+        scrollDirection = dy > 0 ? 1 : -1;
+      }
+
+      const stepDy = Math.abs(deltaFromLast);
       const stepDt = Math.max(1, now - lastMoveTime);
       const stepSpeed = stepDy / stepDt;
       const totalDt = Math.max(1, now - touchStartTime);
@@ -441,7 +470,7 @@
       }
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        const secondFp = detectSecondVisibleRowFp();
+        const secondFp = detectSecondVisibleRowFp(scrollDirection);
         const nextFp = secondFp && secondFp !== state.activeItemFp ? secondFp : "";
         if (nextFp !== state.highlightedFp) {
           state.highlightedFp = nextFp;
@@ -474,6 +503,7 @@
         if (inContinuousSwipe || isFastOrLarge) {
           inContinuousSwipe = false;
           wasFastOrLargeSwipe = false;
+          scrollDirection = 0;
           return;
         }
 
@@ -485,12 +515,14 @@
           state.editionDetailExpanded = false;
           renderStories();
           alignExpandedCardBelowPrevRow(targetFp, prevInfo, { skipScroll });
+          scrollDirection = 0;
           return;
         }
       }
 
       inContinuousSwipe = false;
       wasFastOrLargeSwipe = false;
+      scrollDirection = 0;
 
       if (swipeLocked) return;
       if (Math.abs(dx) < 64 || Math.abs(dx) < absDy * 1.45) return;
