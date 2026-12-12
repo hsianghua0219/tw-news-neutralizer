@@ -18,6 +18,62 @@
   let touchStartX = 0;
   let touchStartY = 0;
   let swipeLocked = false;
+  let lastTouchEndTime = 0;
+  let inContinuousSwipe = false;
+  const CONTINUOUS_SWIPE_WINDOW_MS = 350;
+
+  let activeScrollRafId = null;
+  let pendingAlignRafId = null;
+  let isAutoScrolling = false;
+
+  // 只要手指一接觸螢幕，立刻停止任何正在進行或排程中的自動捲動，完全讓步給使用者
+  function stopAutoScrollForUser() {
+    if (activeScrollRafId !== null) {
+      cancelAnimationFrame(activeScrollRafId);
+      activeScrollRafId = null;
+    }
+    if (pendingAlignRafId !== null) {
+      cancelAnimationFrame(pendingAlignRafId);
+      pendingAlignRafId = null;
+    }
+    isAutoScrolling = false;
+  }
+
+  function smoothScrollToY(targetY, duration = 260) {
+    stopAutoScrollForUser();
+    const startY = window.scrollY || window.pageYOffset || 0;
+    const clampedTargetY = Math.max(0, targetY);
+    const delta = clampedTargetY - startY;
+
+    if (Math.abs(delta) < 2 || duration <= 0) {
+      window.scrollTo({ top: clampedTargetY, behavior: "auto" });
+      return;
+    }
+
+    isAutoScrolling = true;
+    const startTime = performance.now();
+
+    function step(now) {
+      if (!isAutoScrolling) {
+        activeScrollRafId = null;
+        return;
+      }
+
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo({ top: startY + delta * eased, behavior: "auto" });
+
+      if (t < 1) {
+        activeScrollRafId = requestAnimationFrame(step);
+      } else {
+        activeScrollRafId = null;
+        isAutoScrolling = false;
+      }
+    }
+
+    activeScrollRafId = requestAnimationFrame(step);
+  }
 
   function getTopMargin() {
     const navEl = document.getElementById("slot-nav");
@@ -26,34 +82,45 @@
     return navHeight + 10;
   }
 
-  // 計算捲動目標：讓目標項目的「前一個完整清單列」留在畫面上方，展開新聞緊接在其下方
-  function computeScrollYKeepingPrevRow(targetFp) {
+  function capturePrevRowInfo(targetFp) {
     if (!els.storyList || !targetFp) return null;
     const rows = [...els.storyList.children];
     const targetIdx = rows.findIndex((el) => el.getAttribute("data-fp") === targetFp);
-    const topMargin = getTopMargin();
-
-    if (targetIdx > 0) {
-      const prevEl = rows[targetIdx - 1];
-      const prevRect = prevEl.getBoundingClientRect();
-      const isPrevEdition = prevEl.classList.contains("list-two-line--edition");
-      // 無論前一個是導讀（單行）或正刊（可能多行換行），都以 prevEl 實際高度與頂部位置為準，
-      // 讓前一個完整清單列頂部對齊 topMargin，完整出現在畫面上方，展開卡片緊接其後
-      const prevTopDocY = prevRect.top + window.scrollY;
-      return Math.max(0, prevTopDocY - topMargin);
-    }
-
-    const targetEl = rows[targetIdx];
-    if (targetEl) {
-      return Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - topMargin);
-    }
-    return null;
+    if (targetIdx <= 0) return { isFirst: targetIdx === 0, prevFp: "" };
+    const prevEl = rows[targetIdx - 1];
+    return {
+      isFirst: false,
+      prevFp: prevEl?.getAttribute("data-fp") || "",
+    };
   }
 
-  function scrollToAnchorY(anchorY) {
-    if (typeof anchorY !== "number" || !Number.isFinite(anchorY)) return;
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: Math.max(0, anchorY), behavior: "smooth" });
+  function alignExpandedCardBelowPrevRow(targetFp, prevInfo) {
+    if (!els.storyList || !targetFp) return;
+    stopAutoScrollForUser();
+    const topMargin = getTopMargin();
+
+    pendingAlignRafId = requestAnimationFrame(() => {
+      pendingAlignRafId = requestAnimationFrame(() => {
+        pendingAlignRafId = null;
+        const targetEl = els.storyList.querySelector(`[data-fp="${CSS.escape(targetFp)}"]`);
+        if (!targetEl) return;
+
+        let desiredY = null;
+        if (prevInfo && !prevInfo.isFirst && prevInfo.prevFp) {
+          const prevEl = els.storyList.querySelector(`[data-fp="${CSS.escape(prevInfo.prevFp)}"]`);
+          if (prevEl) {
+            const prevRect = prevEl.getBoundingClientRect();
+            desiredY = prevRect.top + window.scrollY - topMargin;
+          }
+        }
+
+        if (typeof desiredY !== "number" || !Number.isFinite(desiredY)) {
+          const targetRect = targetEl.getBoundingClientRect();
+          desiredY = targetRect.top + window.scrollY - topMargin;
+        }
+
+        smoothScrollToY(desiredY, 260);
+      });
     });
   }
 
@@ -61,8 +128,10 @@
     const savedY = fp && titleScrollByFp.has(fp) ? titleScrollByFp.get(fp) : null;
     if (fp) titleScrollByFp.delete(fp);
     if (typeof savedY === "number") {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: Math.max(0, savedY), behavior: "smooth" });
+      stopAutoScrollForUser();
+      pendingAlignRafId = requestAnimationFrame(() => {
+        pendingAlignRafId = null;
+        smoothScrollToY(savedY, 240);
       });
     }
   }
@@ -102,6 +171,7 @@
 
   function switchView(nextView) {
     if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
+    stopAutoScrollForUser();
     state.view = nextView;
     state.freeScrollMode = false;
     state.highlightedFp = "";
@@ -120,13 +190,13 @@
       renderStories();
       return;
     }
-    const anchorY = computeScrollYKeepingPrevRow(fp);
+    const prevInfo = capturePrevRowInfo(fp);
     titleScrollByFp.set(fp, Math.max(0, window.scrollY));
     state.activeItemFp = fp;
     state.editionDetailExpanded = true;
     await ensureArticleDetail(fp);
     renderStories();
-    scrollToAnchorY(anchorY);
+    alignExpandedCardBelowPrevRow(fp, prevInfo);
   }
 
   function bindEvents() {
@@ -146,6 +216,7 @@
       btn.addEventListener("click", () => {
         const cat = String(btn.getAttribute("data-cat") || "").trim();
         if (!cat) return;
+        stopAutoScrollForUser();
         if (state.activeCategories.has(cat)) {
           state.activeCategories.delete(cat);
         } else {
@@ -167,6 +238,7 @@
       btn.addEventListener("click", () => {
         const nextZoom = btn.getAttribute("data-zoom");
         if (!nextZoom || nextZoom === state.timelineZoom) return;
+        stopAutoScrollForUser();
         state.timelineZoom = nextZoom;
         syncNavUI();
         renderStories();
@@ -220,14 +292,14 @@
         if (listOpenBtn) {
           const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
-          const anchorY = computeScrollYKeepingPrevRow(fp);
+          const prevInfo = capturePrevRowInfo(fp);
           titleScrollByFp.set(fp, Math.max(0, window.scrollY));
           state.freeScrollMode = false;
           state.highlightedFp = "";
           state.activeItemFp = fp;
           state.editionDetailExpanded = false;
           renderStories();
-          scrollToAnchorY(anchorY);
+          alignExpandedCardBelowPrevRow(fp, prevInfo);
           return;
         }
 
@@ -237,7 +309,7 @@
           if (!fp) return;
           const isClosing = state.editionDetailExpanded && state.activeItemFp === fp;
           if (!isClosing) {
-            const anchorY = computeScrollYKeepingPrevRow(fp);
+            const prevInfo = capturePrevRowInfo(fp);
             if (!titleScrollByFp.has(fp)) {
               titleScrollByFp.set(fp, Math.max(0, window.scrollY));
             }
@@ -245,7 +317,7 @@
             state.editionDetailExpanded = true;
             await ensureArticleDetail(fp);
             renderStories();
-            scrollToAnchorY(anchorY);
+            alignExpandedCardBelowPrevRow(fp, prevInfo);
           } else {
             state.editionDetailExpanded = false;
             renderStories();
@@ -271,11 +343,20 @@
     }
 
     document.addEventListener("touchstart", (e) => {
+      stopAutoScrollForUser();
+
       if (e.touches.length !== 1) return;
       const t = e.touches[0];
+      const now = Date.now();
+      inContinuousSwipe = lastTouchEndTime > 0 && now - lastTouchEndTime <= CONTINUOUS_SWIPE_WINDOW_MS;
       touchStartX = t.clientX;
       touchStartY = t.clientY;
       swipeLocked = false;
+
+      if (inContinuousSwipe && state.highlightedFp) {
+        state.highlightedFp = "";
+        syncHighlightDom();
+      }
     }, { passive: true });
 
     document.addEventListener("touchmove", (e) => {
@@ -286,6 +367,14 @@
 
       if (!swipeLocked && Math.abs(dy) > Math.abs(dx) * 1.15) {
         swipeLocked = true;
+      }
+
+      if (inContinuousSwipe) {
+        if (state.highlightedFp) {
+          state.highlightedFp = "";
+          syncHighlightDom();
+        }
+        return;
       }
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
@@ -307,22 +396,30 @@
       const t = e.changedTouches[0];
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
+      lastTouchEndTime = Date.now();
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
         const targetFp = state.highlightedFp;
         state.highlightedFp = "";
         syncHighlightDom();
 
+        if (inContinuousSwipe) {
+          inContinuousSwipe = false;
+          return;
+        }
+
         if (targetFp && targetFp !== state.activeItemFp) {
-          const anchorY = computeScrollYKeepingPrevRow(targetFp);
+          const prevInfo = capturePrevRowInfo(targetFp);
           titleScrollByFp.set(targetFp, Math.max(0, window.scrollY));
           state.activeItemFp = targetFp;
           state.editionDetailExpanded = false;
           renderStories();
-          scrollToAnchorY(anchorY);
+          alignExpandedCardBelowPrevRow(targetFp, prevInfo);
           return;
         }
       }
+
+      inContinuousSwipe = false;
 
       if (swipeLocked) return;
       if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
@@ -331,6 +428,10 @@
       if (idx === -1) return;
       if (dx < 0 && idx < VIEW_ORDER.length - 1) switchView(VIEW_ORDER[idx + 1]);
       else if (dx > 0 && idx > 0) switchView(VIEW_ORDER[idx - 1]);
+    }, { passive: true });
+
+    window.addEventListener("wheel", () => {
+      stopAutoScrollForUser();
     }, { passive: true });
 
     window.addEventListener("resize", () => requestAnimationFrame(updateTabIndicator));
