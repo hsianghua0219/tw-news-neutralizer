@@ -69,9 +69,11 @@
         <button class="cat-chip" type="button" data-cat="國際" aria-pressed="true">國際</button>
       </nav>
 
-      <div id="list-mode-bar" class="list-mode-bar" aria-label="版面呈現方式">
-        <button type="button" class="mode-toggle-btn is-active" data-list-mode="overview" aria-pressed="true">清單全覽</button>
-        <button type="button" class="mode-toggle-btn" data-list-mode="card" aria-pressed="false">一般卡片</button>
+      <div id="swipe-jump-hud" class="swipe-jump-hud" aria-live="polite" hidden>
+        <div class="swipe-jump-track">
+          <div id="swipe-jump-bar" class="swipe-jump-bar"></div>
+        </div>
+        <span id="swipe-jump-label" class="swipe-jump-label"></span>
       </div>
 
       <details class="news-controls-wrap">
