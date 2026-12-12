@@ -5,123 +5,89 @@
     els,
     fetchJsonOrNull,
     ensureArticleDetail,
-    toggleArticleDetail,
     loadFeedsAndTopics,
     applyPreferences,
     syncNavUI,
     updateTabIndicator,
     renderDashboard,
     renderStories,
+    getFilteredArticles,
   } = window.TonerApp;
 
   const savedScrollByFp = new Map();
-  let scrollSpyTimer = null;
-  let lockScrollSpyUntil = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let swipeLocked = false;
+  let swipeHudTimer = null;
 
-  function lockScrollSpy(ms = 650) {
-    lockScrollSpyUntil = Date.now() + ms;
+  function captureFirstCardAnchorIfNeeded() {
+    if (typeof state.anchorTopY === "number") return;
+    if (!els.storyList) return;
+    const firstCard = els.storyList.querySelector(".list-active-card");
+    if (!firstCard) return;
+    state.anchorTopY = Math.max(0, firstCard.getBoundingClientRect().top + window.scrollY);
   }
 
-  function scrollToElementWithOffset(el, topOffset = 76) {
-    if (!el) return;
+  function jumpToFixedAnchor(fp = "") {
+    const snapY = fp && savedScrollByFp.has(fp) ? savedScrollByFp.get(fp) : null;
+    if (fp) savedScrollByFp.delete(fp);
+
+    const targetY =
+      typeof state.anchorTopY === "number"
+        ? state.anchorTopY
+        : typeof snapY === "number"
+          ? snapY
+          : 0;
+
     requestAnimationFrame(() => {
-      const rect = el.getBoundingClientRect();
-      const targetY = Math.max(0, rect.top + window.scrollY - topOffset);
-      lockScrollSpy(700);
       window.scrollTo({ top: targetY, behavior: "smooth" });
     });
   }
 
-  function scrollCardIntoView(selector) {
-    if (!els.storyList || !selector) return;
-    requestAnimationFrame(() => {
-      const card = els.storyList.querySelector(selector);
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-    });
+  function showSwipeHud(progressRatio, targetTitle, stepCount) {
+    if (!els.swipeHud || !els.swipeBar || !els.swipeLabel) return;
+    if (state.view !== "live" && state.view !== "editions") return;
+    const clamped = Math.max(0, Math.min(1, progressRatio));
+    els.swipeHud.hidden = false;
+    els.swipeBar.style.width = `${Math.round(clamped * 100)}%`;
+    const directionText = stepCount > 0 ? `向下滑動 +${stepCount} 篇` : stepCount < 0 ? `向上滑動 ${stepCount} 篇` : "維持本篇";
+    els.swipeLabel.textContent = `${directionText} → ${targetTitle || ""}`;
+
+    clearTimeout(swipeHudTimer);
+    swipeHudTimer = setTimeout(() => {
+      if (els.swipeHud) els.swipeHud.hidden = true;
+    }, 900);
   }
 
   function switchView(nextView) {
     if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
     state.view = nextView;
+    state.freeScrollMode = false;
+    state.editionDetailExpanded = false;
+    const list = getFilteredArticles();
+    state.activeItemFp = list[0] ? String(list[0].fp || "item-0") : "";
     syncNavUI();
     renderStories();
-  }
-
-  function setListMode(nextMode) {
-    if (!nextMode || nextMode === state.listMode) return;
-    state.listMode = nextMode;
-    if (nextMode === "overview" && !state.overviewActiveFp && state.articles.length) {
-      state.overviewActiveFp = String(state.articles[0].fp || "");
-    }
-    syncNavUI();
-    renderStories();
+    requestAnimationFrame(() => {
+      captureFirstCardAnchorIfNeeded();
+      jumpToFixedAnchor();
+    });
   }
 
   async function openEditionArticleByFp(fp) {
     state.view = "editions";
+    state.freeScrollMode = false;
     syncNavUI();
     if (!fp) {
       renderStories();
       return;
     }
-    if (state.listMode === "overview") {
-      savedScrollByFp.set(fp, window.scrollY);
-      state.overviewActiveFp = fp;
-      state.overviewFullFp = fp;
-      await ensureArticleDetail(fp);
-      renderStories();
-      scrollToElementWithOffset(els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
-      return;
-    }
-    if (state.expandedFp !== fp) {
-      await toggleArticleDetail(fp, renderStories);
-    } else {
-      renderStories();
-    }
-    scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
-  }
-
-  function runMobileScrollSpy() {
-    if (state.listMode !== "overview") return;
-    if (state.view !== "live" && state.view !== "editions") return;
-    if (Date.now() < lockScrollSpyUntil) return;
-    if (window.innerWidth > 768) return;
-    if (!els.storyList) return;
-
-    const rows = [...els.storyList.querySelectorAll(".overview-list [data-fp]")];
-    if (!rows.length) return;
-
-    // 若目前有全展開項目且仍停留在畫面中，不強制收起
-    if (state.overviewFullFp) {
-      const fullEl = els.storyList.querySelector(`.overview-list [data-fp="${CSS.escape(state.overviewFullFp)}"]`);
-      if (fullEl) {
-        const r = fullEl.getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.72 && r.bottom > window.innerHeight * 0.12) {
-          return;
-        }
-      }
-    }
-
-    const anchorY = window.innerHeight * 0.32;
-    let bestFp = "";
-    let bestDist = Infinity;
-
-    for (const row of rows) {
-      const rect = row.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
-      const dist = Math.abs(rect.top + rect.height * 0.35 - anchorY);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestFp = row.getAttribute("data-fp") || "";
-      }
-    }
-
-    if (bestFp && bestFp !== state.overviewActiveFp) {
-      state.overviewActiveFp = bestFp;
-      renderStories();
-    }
+    savedScrollByFp.set(fp, window.scrollY);
+    state.activeItemFp = fp;
+    state.editionDetailExpanded = true;
+    await ensureArticleDetail(fp);
+    renderStories();
+    jumpToFixedAnchor(fp);
   }
 
   function bindEvents() {
@@ -137,10 +103,6 @@
       btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
     }
 
-    for (const btn of els.listModeButtons || []) {
-      btn.addEventListener("click", () => setListMode(btn.getAttribute("data-list-mode")));
-    }
-
     for (const btn of els.catButtons) {
       btn.addEventListener("click", () => {
         const cat = String(btn.getAttribute("data-cat") || "").trim();
@@ -150,6 +112,9 @@
         } else {
           state.activeCategories.add(cat);
         }
+        state.freeScrollMode = false;
+        const list = getFilteredArticles();
+        state.activeItemFp = list[0] ? String(list[0].fp || "item-0") : "";
         syncNavUI();
         renderStories();
       });
@@ -190,78 +155,59 @@
           renderStories();
           if (id) {
             if (!wasExpanded) {
-              scrollToElementWithOffset(els.storyList.querySelector(`[data-topic-panel="${CSS.escape(id)}"]`));
+              jumpToFixedAnchor(`topic:${id}`);
             } else {
               const snapY = savedScrollByFp.get(`topic:${id}`);
               savedScrollByFp.delete(`topic:${id}`);
               if (typeof snapY === "number") {
-                lockScrollSpy(700);
                 window.scrollTo({ top: snapY, behavior: "smooth" });
-              } else {
-                scrollCardIntoView(`[data-toggle-topic="${CSS.escape(id)}"]`);
               }
             }
           }
           return;
         }
 
-        const selectOverviewBtn = e.target.closest("[data-overview-select]");
-        if (selectOverviewBtn) {
-          const fp = selectOverviewBtn.getAttribute("data-overview-select") || "";
+        // 點標題收合：讓滑動自由
+        const collapseTitleBtn = e.target.closest("[data-list-collapse]");
+        if (collapseTitleBtn) {
+          const fp = collapseTitleBtn.getAttribute("data-list-collapse") || "";
+          savedScrollByFp.set(fp, window.scrollY);
+          if (state.activeItemFp === fp) {
+            state.activeItemFp = "";
+          }
+          state.editionDetailExpanded = false;
+          state.freeScrollMode = true;
+          if (els.swipeHud) els.swipeHud.hidden = true;
+          renderStories();
+          return;
+        }
+
+        // 清單列點擊展開：回到固定首篇高度
+        const listOpenBtn = e.target.closest("[data-list-open]");
+        if (listOpenBtn) {
+          const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
           savedScrollByFp.set(fp, window.scrollY);
-          state.overviewActiveFp = fp;
-          if (state.overviewFullFp && state.overviewFullFp !== fp) {
-            state.overviewFullFp = "";
-          }
+          state.freeScrollMode = false;
+          state.activeItemFp = fp;
+          state.editionDetailExpanded = false;
           renderStories();
-          scrollToElementWithOffset(els.storyList.querySelector(`.overview-list [data-fp="${CSS.escape(fp)}"]`));
+          jumpToFixedAnchor(fp);
           return;
         }
 
-        const expandFullBtn = e.target.closest("[data-overview-expand-full]");
-        if (expandFullBtn) {
-          const fp = expandFullBtn.getAttribute("data-overview-expand-full") || "";
+        // 清單正刊的「展開 / 收合」切換完整內文
+        const editionExpandBtn = e.target.closest("[data-edition-expand]");
+        if (editionExpandBtn) {
+          const fp = editionExpandBtn.getAttribute("data-edition-expand") || "";
           if (!fp) return;
-          const isCurrentlyFull = state.overviewFullFp === fp;
-          if (!isCurrentlyFull) {
-            if (!savedScrollByFp.has(fp)) {
-              savedScrollByFp.set(fp, window.scrollY);
-            }
-            state.overviewActiveFp = fp;
-            state.overviewFullFp = fp;
+          const nextFull = !(state.editionDetailExpanded && state.activeItemFp === fp);
+          state.activeItemFp = fp;
+          state.editionDetailExpanded = nextFull;
+          if (nextFull) {
             await ensureArticleDetail(fp);
-            renderStories();
-            scrollToElementWithOffset(els.storyList.querySelector(`.overview-list [data-fp="${CSS.escape(fp)}"]`));
-          } else {
-            state.overviewFullFp = "";
-            state.overviewActiveFp = fp;
-            renderStories();
-            const snapY = savedScrollByFp.get(fp);
-            savedScrollByFp.delete(fp);
-            if (typeof snapY === "number") {
-              lockScrollSpy(700);
-              window.scrollTo({ top: snapY, behavior: "smooth" });
-            }
           }
-          return;
-        }
-
-        const collapseOverviewBtn = e.target.closest("[data-overview-collapse]");
-        if (collapseOverviewBtn) {
-          const fp = collapseOverviewBtn.getAttribute("data-overview-collapse") || "";
-          if (!fp) return;
-          if (state.overviewFullFp === fp) state.overviewFullFp = "";
-          if (state.overviewActiveFp === fp) state.overviewActiveFp = "";
           renderStories();
-          const snapY = savedScrollByFp.get(fp);
-          savedScrollByFp.delete(fp);
-          if (typeof snapY === "number") {
-            lockScrollSpy(700);
-            window.scrollTo({ top: snapY, behavior: "smooth" });
-          } else {
-            scrollCardIntoView(`.overview-list [data-fp="${CSS.escape(fp)}"]`);
-          }
           return;
         }
 
@@ -277,32 +223,9 @@
         if (timelineLink) {
           const fp = timelineLink.getAttribute("data-open-from-timeline") || "";
           await openEditionArticleByFp(fp);
-          return;
-        }
-
-        const btn = e.target.closest("[data-toggle-fp]");
-        if (!btn) return;
-        const fp = btn.getAttribute("data-toggle-fp") || "";
-        const wasExpanded = state.expandedFp === fp;
-        await toggleArticleDetail(fp, renderStories);
-        if (wasExpanded && fp) {
-          scrollCardIntoView(`[data-fp="${CSS.escape(fp)}"]`);
         }
       });
     }
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        clearTimeout(scrollSpyTimer);
-        scrollSpyTimer = setTimeout(runMobileScrollSpy, 80);
-      },
-      { passive: true }
-    );
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let swipeLocked = false;
 
     document.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) return;
@@ -313,18 +236,63 @@
     }, { passive: true });
 
     document.addEventListener("touchmove", (e) => {
-      if (e.touches.length !== 1 || swipeLocked) return;
+      if (e.touches.length !== 1) return;
       const t = e.touches[0];
-      if (Math.abs(t.clientY - touchStartY) > Math.abs(t.clientX - touchStartX) * 1.15) {
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+
+      if (!swipeLocked && Math.abs(dy) > Math.abs(dx) * 1.15) {
         swipeLocked = true;
+      }
+
+      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
+        const list = getFilteredArticles();
+        if (list.length > 1) {
+          const curIdx = Math.max(0, list.findIndex((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp));
+          // 往上滑（dy < 0）代表想看下一篇；每 75px 滑動幅度跳 1 篇
+          const rawDelta = Math.round((-dy) / 75);
+          const nextIdx = Math.max(0, Math.min(list.length - 1, curIdx + rawDelta));
+          const stepCount = nextIdx - curIdx;
+          const ratio = Math.min(1, Math.abs(dy) / 220);
+          showSwipeHud(ratio, list[nextIdx]?.title || "", stepCount);
+        }
       }
     }, { passive: true });
 
     document.addEventListener("touchend", (e) => {
-      if (swipeLocked || !e.changedTouches.length) return;
+      if (!e.changedTouches.length) return;
       const t = e.changedTouches[0];
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
+
+      // 垂直滑動：除非目前展開的是長文且尚未滑到底部，否則依滑動幅度直接跳換第 N 篇
+      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
+        if (els.swipeHud) els.swipeHud.hidden = true;
+        const activeCard = els.storyList?.querySelector(".list-active-card.is-expanded");
+        const canStillReadLongArticle =
+          activeCard &&
+          dy < 0 &&
+          activeCard.getBoundingClientRect().bottom > window.innerHeight + 40;
+
+        if (!canStillReadLongArticle && Math.abs(dy) >= 55) {
+          const list = getFilteredArticles();
+          if (list.length > 1) {
+            const curIdx = Math.max(0, list.findIndex((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp));
+            const stepDelta = Math.round((-dy) / 75) || (dy < 0 ? 1 : -1);
+            const nextIdx = Math.max(0, Math.min(list.length - 1, curIdx + stepDelta));
+            if (nextIdx !== curIdx) {
+              const targetFp = String(list[nextIdx].fp || `item-${nextIdx}`);
+              state.activeItemFp = targetFp;
+              state.editionDetailExpanded = false;
+              renderStories();
+              jumpToFixedAnchor();
+              return;
+            }
+          }
+        }
+      }
+
+      if (swipeLocked) return;
       if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
 
       const idx = VIEW_ORDER.indexOf(state.view);
@@ -348,7 +316,10 @@
     renderDashboard();
     await loadFeedsAndTopics(renderStories);
     renderDashboard();
-    requestAnimationFrame(updateTabIndicator);
+    requestAnimationFrame(() => {
+      captureFirstCardAnchorIfNeeded();
+      updateTabIndicator();
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);
