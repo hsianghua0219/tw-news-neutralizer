@@ -4,6 +4,7 @@
     state,
     els,
     fetchJsonOrNull,
+    fetchGitHubRepoInfo,
     ensureArticleDetail,
     loadFeedsAndTopics,
     applyPreferences,
@@ -16,7 +17,6 @@
 
   const titleScrollByFp = new Map();
   const MAX_AUTO_SCROLL_ROW_OFFSET = 5;
-  // 超過此滑動幅度（px）或滑動速度（px/ms）視為大幅快滑，不自動展開也不定位
   const FAST_SWIPE_DISTANCE_PX = 260;
   const FAST_SWIPE_SPEED_PX_PER_MS = 1.15;
   const CONTINUOUS_SWIPE_WINDOW_MS = 350;
@@ -30,13 +30,12 @@
   let wasFastOrLargeSwipe = false;
   let lastTouchEndTime = 0;
   let inContinuousSwipe = false;
-  let scrollDirection = 0; // 1 = 往上滑（看較上方）, -1 = 往下滑（看較下方）
+  let scrollDirection = 0;
 
   let activeScrollRafId = null;
   let pendingAlignRafId = null;
   let isAutoScrolling = false;
 
-  // 只要手指一接觸螢幕，立刻停止任何正在進行或排程中的自動捲動，完全讓步給使用者
   function stopAutoScrollForUser() {
     if (activeScrollRafId !== null) {
       cancelAnimationFrame(activeScrollRafId);
@@ -92,7 +91,6 @@
     return navHeight + 10;
   }
 
-  // 取得目標項目的前一個清單列資訊（在渲染前呼叫）
   function capturePrevRowInfo(targetFp) {
     if (!els.storyList || !targetFp) return null;
     const rows = [...els.storyList.children];
@@ -112,7 +110,6 @@
     return list.findIndex((it, i) => String(it.fp || `item-${i}`) === fp);
   }
 
-  // 判斷高亮或展開目標是否超過「前五後五」範圍；超過則放棄捲動定位，讓清單原地展開
   function isBeyondFiveRowWindow(targetFp) {
     const targetIdx = getArticleIndexByFp(targetFp);
     if (targetIdx === -1) return false;
@@ -124,7 +121,6 @@
     return Math.abs(targetIdx - anchorIdx) > MAX_AUTO_SCROLL_ROW_OFFSET;
   }
 
-  // 渲染後以實際 DOM 定位：前一個完整清單列留在畫面上方，展開卡片從頭接續不往上過頭
   function alignExpandedCardBelowPrevRow(targetFp, prevInfo, options = {}) {
     if (!els.storyList || !targetFp) return;
     if (options.skipScroll) return;
@@ -186,7 +182,6 @@
     }
   }
 
-  // 只算完整落在視窗安全區內的清單列；往下滑時排除索引比目前基準列更小的列
   function detectSecondVisibleRowFp(dir = scrollDirection) {
     if (!els.storyList) return "";
     const viewHeight = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -312,6 +307,17 @@
 
     if (els.storyList) {
       els.storyList.addEventListener("click", async (e) => {
+        const anchorBtn = e.target.closest("[data-scroll-anchor]");
+        if (anchorBtn) {
+          const targetId = anchorBtn.getAttribute("data-scroll-anchor") || "";
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl) {
+            const desiredY = targetEl.getBoundingClientRect().top + window.scrollY - getTopMargin();
+            smoothScrollToY(desiredY, 240);
+          }
+          return;
+        }
+
         const topicBtn = e.target.closest("[data-toggle-topic]");
         if (topicBtn) {
           const id = topicBtn.getAttribute("data-toggle-topic") || "";
@@ -550,7 +556,12 @@
 
     state.systemStatus = await fetchJsonOrNull("./system_status.json");
     renderDashboard();
-    await loadFeedsAndTopics(renderStories);
+
+    await Promise.all([
+      loadFeedsAndTopics(renderStories),
+      fetchGitHubRepoInfo(),
+    ]);
+
     renderDashboard();
     requestAnimationFrame(updateTabIndicator);
   }
