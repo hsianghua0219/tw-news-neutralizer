@@ -119,7 +119,6 @@
   }
 
   function syncNavUI() {
-    const isNewsView = state.view === "live" || state.view === "editions";
     const isAbout = state.view === "about";
 
     for (const btn of els.viewButtons) {
@@ -131,17 +130,13 @@
       btn.setAttribute("aria-pressed", enabled ? "true" : "false");
       btn.classList.toggle("is-active", enabled);
     }
-    for (const btn of els.listModeButtons || []) {
-      const mode = btn.getAttribute("data-list-mode");
-      const active = state.listMode === mode;
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.classList.toggle("is-active", active);
-    }
 
     if (els.categoryBar) els.categoryBar.hidden = isAbout;
-    if (els.listModeBar) els.listModeBar.hidden = !isNewsView;
     if (els.controlsWrap) els.controlsWrap.hidden = isAbout;
     if (els.zoomBar) els.zoomBar.hidden = state.view !== "timeline";
+    if (els.swipeHud && (isAbout || state.view === "timeline" || state.view === "topics")) {
+      els.swipeHud.hidden = true;
+    }
 
     for (const btn of els.zoomButtons) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-zoom") === state.timelineZoom ? "true" : "false");
@@ -153,29 +148,29 @@
   function renderExternalLinkHtml(url, publisher) {
     if (!isSafeHttpUrl(url)) return "";
     const label = `訪問${String(publisher || "原站").trim()}閱讀全文 ↗`;
-    return `<a class="visit-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+    return `<a class="visit-source-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
   }
 
-  function renderDirectSourceDivLink(entry) {
+  function renderRelatedReportRow(entry) {
     const href = isSafeHttpUrl(entry.url) ? entry.url : "";
     const publisher = String(entry.source || "新聞來源").trim();
     const headline = String(entry.title || href || "查看報導").trim();
 
     const innerHtml = `
-      <span class="source-publisher">${escapeHtml(publisher)}</span>
-      <span class="source-headline">${escapeHtml(headline)}</span>
+      <span class="related-report-pub">${escapeHtml(publisher)}</span>
+      <span class="related-report-title">${escapeHtml(headline)}</span>
     `;
 
     if (href) {
       return `
-        <a class="source-link-div" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
+        <a class="related-report-item" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
           ${innerHtml}
         </a>
       `;
     }
 
     return `
-      <div class="source-link-div is-unlinked" title="${escapeHtml(`${publisher}：${headline}`)}">
+      <div class="related-report-item is-unlinked" title="${escapeHtml(`${publisher}：${headline}`)}">
         ${innerHtml}
       </div>
     `;
@@ -283,8 +278,8 @@
     }
 
     const sourcesHtml = sources.length
-      ? `<div class="source-link-list">${sources.map((s) => renderDirectSourceDivLink(s)).join("")}</div>`
-      : `<p class="muted">此篇暫無可追溯來源連結。</p>`;
+      ? `<div class="related-report-list">${sources.map((s) => renderRelatedReportRow(s)).join("")}</div>`
+      : `<p class="muted">此篇暫無相關報導。</p>`;
 
     return `
       <div class="story-expanded-body">
@@ -292,7 +287,7 @@
         ${perspHtml ? `<h4 class="detail-subheading">觀點整理</h4><div class="perspectives-grid">${perspHtml}</div>` : ""}
         ${item.notice ? `<div class="notice-card"><span class="notice-title">判讀提醒</span><span>${escapeHtml(item.notice)}</span></div>` : ""}
         <div class="sources-panel">
-          <span class="sources-heading">可追溯來源</span>
+          <span class="sources-heading">相關報導</span>
           ${sourcesHtml}
         </div>
       </div>
@@ -520,8 +515,8 @@
       const perspectives = parseTopicPerspectives(selectedTopic.perspectives);
 
       const sourceItemsHtml = sourceEntries.length
-        ? `<div class="source-link-list">${sourceEntries.map((entry) => renderDirectSourceDivLink(entry)).join("")}</div>`
-        : `<p class="muted">尚無相關來源報導。</p>`;
+        ? `<div class="related-report-list">${sourceEntries.map((entry) => renderRelatedReportRow(entry)).join("")}</div>`
+        : `<p class="muted">尚無相關報導。</p>`;
 
       expandedPanelHtml = `
         <article class="story-card topic-dossier-card is-expanded" data-topic-panel="${escapeHtml(state.expandedTopicId)}">
@@ -537,13 +532,13 @@
           <div class="story-expanded-body topic-expanded-body">
             ${renderTopicPerspectivesList(perspectives)}
             <div class="sources-panel">
-              <span class="sources-heading">相關來源（${sourceEntries.length}）</span>
+              <span class="sources-heading">相關報導（${sourceEntries.length}）</span>
               ${sourceItemsHtml}
             </div>
           </div>
           <div class="story-footer">
             <button type="button" class="action-btn" data-toggle-topic="${escapeHtml(state.expandedTopicId)}" aria-expanded="true">
-              <span>收合議題脈絡與來源 ▲</span>
+              <span>收合</span>
             </button>
           </div>
         </article>
@@ -561,16 +556,59 @@
   function renderDigestRelatedLinks(item) {
     const related = getRelatedNewsLinks(item);
     if (!related.length) return "";
-    const linksHtml = related
-      .map((r) => {
-        const prefix = r.source ? `${r.source}：` : "";
-        return `<a class="digest-related-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(`${prefix}${r.title}`)}</a>`;
-      })
+    const rowsHtml = related
+      .slice(0, 3)
+      .map((r) =>
+        renderRelatedReportRow({
+          source: r.source || "相關媒體",
+          title: r.title,
+          url: r.url,
+        })
+      )
       .join("");
-    return `<div class="digest-related-list" aria-label="相關新聞">${linksHtml}</div>`;
+    return `<div class="related-report-list related-report-list--digest" aria-label="相關報導">${rowsHtml}</div>`;
   }
 
-  function renderFullCardHtml(item, fp) {
+  function renderTwoLineDigestRow(item, fp) {
+    const cat = getCategory(item);
+    const tagBadgesHtml = renderArticleTagBadges(item);
+    const title = item.title || "未命名選讀";
+
+    return `
+      <div class="list-two-line list-two-line--digest" data-fp="${escapeHtml(fp)}">
+        <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
+          <div class="two-line-info">
+            ${tagBadgesHtml}
+            <span class="badge">選讀</span>
+            <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
+          </div>
+          <div class="two-line-title two-line-title--digest">${escapeHtml(title)}</div>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderTwoLineEditionRow(item, fp) {
+    const tagBadgesHtml = renderArticleTagBadges(item);
+    const srcCount = normalizeSources(item).length;
+    const title = item.title || "未命名多源彙整";
+
+    return `
+      <div class="list-two-line list-two-line--edition" data-fp="${escapeHtml(fp)}">
+        <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
+          <div class="two-line-info">
+            ${tagBadgesHtml}
+            <span class="badge badge--strong">多源彙整</span>
+            <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
+            <span class="story-source-count">${srcCount} 則來源</span>
+          </div>
+          <div class="two-line-title two-line-title--edition">${escapeHtml(title)}</div>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderExpandedActiveCard(item, fp) {
     const ctype = getContentType(item);
     const tagBadgesHtml = renderArticleTagBadges(item);
 
@@ -578,19 +616,20 @@
       const digestText = item.background || item.digest || item.summary || "";
       const link = getDigestLink(item);
       const relatedHtml = renderDigestRelatedLinks(item);
-      const hasFooter = Boolean(link || relatedHtml);
 
       return `
-        <article class="story-card" data-fp="${escapeHtml(fp)}">
+        <article class="story-card list-active-card" data-fp="${escapeHtml(fp)}">
           <div class="story-meta">
             ${tagBadgesHtml}
             <span class="badge">選讀</span>
             <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
           </div>
-          <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
+          <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
+            <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
+          </button>
           ${digestText ? `<p class="story-lead">${escapeHtml(digestText)}</p>` : ""}
           ${
-            hasFooter
+            link || relatedHtml
               ? `
             <div class="story-footer story-footer--digest">
               ${link ? renderExternalLinkHtml(link.url, link.publisher) : ""}
@@ -603,112 +642,30 @@
       `;
     }
 
-    const isExpanded = Boolean(fp && state.expandedFp === fp);
-    const detailSource = isExpanded && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
+    const isFull = state.editionDetailExpanded && state.activeItemFp === fp;
+    const detailSource = isFull && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
     const srcCount = normalizeSources(detailSource).length;
     const leadText = buildShortLead(item.background);
 
     return `
-      <article class="story-card ${isExpanded ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
+      <article class="story-card list-active-card ${isFull ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
         <div class="story-meta">
           ${tagBadgesHtml}
           <span class="badge badge--strong">多源彙整</span>
           <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
           <span class="story-source-count">${srcCount} 則來源</span>
         </div>
-        <h3 class="story-title">${escapeHtml(item.title || "未命名多源彙整")}</h3>
+        <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
+          <h3 class="story-title">${escapeHtml(item.title || "未命名多源彙整")}</h3>
+        </button>
         ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
-        ${isExpanded ? renderExpandedBody(detailSource) : ""}
+        ${isFull ? renderExpandedBody(detailSource) : ""}
         <div class="story-footer">
-          <button type="button" class="action-btn" data-toggle-fp="${escapeHtml(fp)}" aria-expanded="${isExpanded ? "true" : "false"}">
-            <span>${isExpanded ? "收合彙整內容 ▲" : "展開彙整內容 ▼"}</span>
+          <button type="button" class="action-btn" data-edition-expand="${escapeHtml(fp)}" aria-expanded="${isFull ? "true" : "false"}">
+            <span>${isFull ? "收合" : "展開"}</span>
           </button>
         </div>
       </article>
-    `;
-  }
-
-  function renderOverviewItemHtml(item, fp, index) {
-    const ctype = getContentType(item);
-    const cat = getCategory(item);
-    const tagBadgesHtml = renderArticleTagBadges(item);
-
-    const isFull = state.overviewFullFp === fp;
-    const isHalf = !isFull && (state.overviewActiveFp === fp || (!state.overviewActiveFp && index === 0));
-    const levelClass = isFull ? "is-full" : isHalf ? "is-half" : "is-collapsed";
-
-    if (!isHalf && !isFull) {
-      return `
-        <div class="overview-row ${levelClass}" data-fp="${escapeHtml(fp)}">
-          <button type="button" class="overview-row-btn" data-overview-select="${escapeHtml(fp)}">
-            <span class="overview-row-cat">${escapeHtml(cat)}</span>
-            <span class="overview-row-title">${escapeHtml(item.title || "未命名報導")}</span>
-            <span class="overview-row-time">${escapeHtml(formatTime(item.published_at))}</span>
-          </button>
-        </div>
-      `;
-    }
-
-    if (ctype === "digest") {
-      const digestText = item.background || item.digest || item.summary || "";
-      const link = getDigestLink(item);
-      const relatedHtml = renderDigestRelatedLinks(item);
-      const hasFooter = Boolean(link || relatedHtml);
-
-      return `
-        <div class="overview-item ${levelClass}" data-fp="${escapeHtml(fp)}">
-          <article class="story-card ${isFull ? "is-expanded" : ""}">
-            <div class="story-meta">
-              ${tagBadgesHtml}
-              <span class="badge">選讀</span>
-              <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-            </div>
-            <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
-            ${digestText ? `<p class="story-lead">${escapeHtml(digestText)}</p>` : ""}
-            ${
-              hasFooter
-                ? `
-              <div class="story-footer story-footer--digest">
-                ${link ? renderExternalLinkHtml(link.url, link.publisher) : ""}
-                ${relatedHtml}
-              </div>
-            `
-                : ""
-            }
-            <div class="overview-item-bar">
-              <button type="button" class="action-btn" data-overview-collapse="${escapeHtml(fp)}">收合 ▲</button>
-            </div>
-          </article>
-        </div>
-      `;
-    }
-
-    const detailSource = isFull && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
-    const srcCount = normalizeSources(detailSource).length;
-    const leadText = buildShortLead(item.background);
-
-    return `
-      <div class="overview-item ${levelClass}" data-fp="${escapeHtml(fp)}">
-        <article class="story-card ${isFull ? "is-expanded" : ""}">
-          <div class="story-meta">
-            ${tagBadgesHtml}
-            <span class="badge badge--strong">多源彙整</span>
-            <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-            <span class="story-source-count">${srcCount} 則來源</span>
-          </div>
-          <h3 class="story-title">${escapeHtml(item.title || "未命名多源彙整")}</h3>
-          ${!isFull && leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
-          ${isFull ? renderExpandedBody(detailSource) : ""}
-          <div class="story-footer">
-            <button type="button" class="action-btn" data-overview-expand-full="${escapeHtml(fp)}" aria-expanded="${isFull ? "true" : "false"}">
-              <span>${isFull ? "回到半展開" : "全展開 ▼"}</span>
-            </button>
-            <button type="button" class="action-btn" data-overview-collapse="${escapeHtml(fp)}">
-              <span>收合 ▲</span>
-            </button>
-          </div>
-        </article>
-      </div>
     `;
   }
 
@@ -732,23 +689,21 @@
       return;
     }
 
-    if (state.listMode === "overview") {
-      const firstFp = String(list[0]?.fp || "item-0");
-      const hasActiveInList = list.some((it, i) => String(it.fp || `item-${i}`) === state.overviewActiveFp);
-      if (!hasActiveInList && !state.overviewFullFp) {
-        state.overviewActiveFp = firstFp;
-      }
-
-      els.storyList.innerHTML = `
-        <div class="overview-list">
-          ${list.map((item, idx) => renderOverviewItemHtml(item, String(item.fp || `item-${idx}`), idx)).join("")}
-        </div>
-      `;
-      return;
+    const firstFp = String(list[0]?.fp || "item-0");
+    if (!state.activeItemFp && !state.freeScrollMode) {
+      state.activeItemFp = firstFp;
     }
 
     els.storyList.innerHTML = list
-      .map((item, idx) => renderFullCardHtml(item, String(item.fp || `item-${idx}`)))
+      .map((item, idx) => {
+        const fp = String(item.fp || `item-${idx}`);
+        if (state.activeItemFp === fp) {
+          return renderExpandedActiveCard(item, fp);
+        }
+        return getContentType(item) === "edition"
+          ? renderTwoLineEditionRow(item, fp)
+          : renderTwoLineDigestRow(item, fp);
+      })
       .join("");
   }
 
