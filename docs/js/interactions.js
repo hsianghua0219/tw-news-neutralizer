@@ -30,7 +30,7 @@
   let wasFastOrLargeSwipe = false;
   let lastTouchEndTime = 0;
   let inContinuousSwipe = false;
-  let scrollDirection = 0;
+  let scrollDirection = 0; // 1 = 手指往下拉（頁面往上捲，看更上方新聞）, -1 = 手指往上推（頁面往下捲，看更下方新聞）
 
   let activeScrollRafId = null;
   let pendingAlignRafId = null;
@@ -114,7 +114,7 @@
     const targetIdx = getArticleIndexByFp(targetFp);
     if (targetIdx === -1) return false;
 
-    const anchorFp = state.activeItemFp || detectSecondVisibleRowFp();
+    const anchorFp = state.activeItemFp || detectTargetVisibleRowFp(scrollDirection);
     const anchorIdx = getArticleIndexByFp(anchorFp);
     if (anchorIdx === -1) return false;
 
@@ -182,27 +182,29 @@
     }
   }
 
-  function detectSecondVisibleRowFp(dir = scrollDirection) {
+  // 依據捲動方向篩選安全區內的完整清單列：
+  // 1. 往下捲（dir < 0）：排除目前展開列及更上方的列，直接選第一筆完整可見列（不跳篇抓第二個）
+  // 2. 往上捲（dir > 0）：排除目前展開列及更下方的列，選最靠近基準列上方的那一筆
+  function detectTargetVisibleRowFp(dir = scrollDirection) {
     if (!els.storyList) return "";
     const viewHeight = window.innerHeight || document.documentElement.clientHeight || 0;
     const topSafe = getTopMargin();
     const bottomSafe = viewHeight - 8;
 
     const allChildren = [...els.storyList.children];
-    let minAllowedIdx = -1;
-
-    if (dir < 0 && state.activeItemFp) {
-      const activeDomIdx = allChildren.findIndex((el) => el.getAttribute("data-fp") === state.activeItemFp);
-      if (activeDomIdx !== -1) {
-        minAllowedIdx = activeDomIdx + 1;
-      }
-    }
+    const activeDomIdx = state.activeItemFp
+      ? allChildren.findIndex((el) => el.getAttribute("data-fp") === state.activeItemFp)
+      : -1;
 
     const fullyVisibleRows = [];
     for (let i = 0; i < allChildren.length; i += 1) {
       const el = allChildren[i];
       if (!el.classList.contains("list-two-line")) continue;
-      if (dir < 0 && minAllowedIdx !== -1 && i < minAllowedIdx) continue;
+
+      if (activeDomIdx !== -1) {
+        if (dir < 0 && i <= activeDomIdx) continue;
+        if (dir > 0 && i >= activeDomIdx) continue;
+      }
 
       const rect = el.getBoundingClientRect();
       const isFullyInsideSafeArea = rect.top >= topSafe && rect.bottom <= bottomSafe;
@@ -211,8 +213,21 @@
       }
     }
 
-    if (fullyVisibleRows.length < 2) return "";
-    return fullyVisibleRows[1].getAttribute("data-fp") || "";
+    if (!fullyVisibleRows.length) return "";
+
+    if (dir > 0) {
+      // 往上捲看上方新聞：取基準列上方最接近的那一筆；若無展開基準列則取安全區第 1 筆
+      const picked = activeDomIdx !== -1 ? fullyVisibleRows[fullyVisibleRows.length - 1] : fullyVisibleRows[0];
+      return picked.getAttribute("data-fp") || "";
+    }
+
+    if (dir < 0) {
+      // 往下捲看下方新聞：直接取安全區內第 1 筆合格清單列，避免跳過一篇抓到第二個
+      return fullyVisibleRows[0].getAttribute("data-fp") || "";
+    }
+
+    const fallback = fullyVisibleRows[1] || fullyVisibleRows[0];
+    return fallback.getAttribute("data-fp") || "";
   }
 
   function switchView(nextView) {
@@ -476,8 +491,8 @@
       }
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        const secondFp = detectSecondVisibleRowFp(scrollDirection);
-        const nextFp = secondFp && secondFp !== state.activeItemFp ? secondFp : "";
+        const targetFp = detectTargetVisibleRowFp(scrollDirection);
+        const nextFp = targetFp && targetFp !== state.activeItemFp ? targetFp : "";
         if (nextFp !== state.highlightedFp) {
           state.highlightedFp = nextFp;
           syncHighlightDom();
