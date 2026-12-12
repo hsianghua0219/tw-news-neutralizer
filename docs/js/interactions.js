@@ -14,122 +14,64 @@
     getFilteredArticles,
   } = window.TonerApp;
 
-  const savedScrollByFp = new Map();
+  const titleScrollByFp = new Map();
   let touchStartX = 0;
   let touchStartY = 0;
   let swipeLocked = false;
-  let swipeHudTimer = null;
 
-  function captureFirstCardAnchorIfNeeded() {
-    if (typeof state.anchorTopY === "number") return;
-    if (!els.storyList) return;
-    const firstCard = els.storyList.querySelector(".list-active-card");
-    if (!firstCard) return;
-    state.anchorTopY = Math.max(0, firstCard.getBoundingClientRect().top + window.scrollY);
+  function getHeaderSafeOffset() {
+    const navEl = document.getElementById("slot-nav");
+    const navHeight = navEl ? navEl.getBoundingClientRect().height : 48;
+    const isFixedTop = navEl && getComputedStyle(navEl).position === "fixed";
+    return (isFixedTop ? navHeight : 0) + 12;
   }
 
-  function jumpToFixedAnchor(fp = "") {
-    const snapY = fp && savedScrollByFp.has(fp) ? savedScrollByFp.get(fp) : null;
-    if (fp) savedScrollByFp.delete(fp);
-
-    const targetY =
-      typeof state.anchorTopY === "number"
-        ? state.anchorTopY
-        : typeof snapY === "number"
-          ? snapY
-          : 0;
-
+  function scrollElementTopIntoView(el) {
+    if (!el) return;
     requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      const targetY = Math.max(0, rect.top + window.scrollY - getHeaderSafeOffset());
       window.scrollTo({ top: targetY, behavior: "smooth" });
     });
   }
 
-  function showSwipeHud(progressRatio, targetTitle) {
-    if (!els.swipeHud || !els.swipeBar || !els.swipeLabel) return;
-    if (state.view !== "live" && state.view !== "editions") return;
-    const clamped = Math.max(0, Math.min(1, progressRatio));
-    els.swipeHud.hidden = false;
-    els.swipeBar.style.width = `${Math.round(clamped * 100)}%`;
-    els.swipeLabel.textContent = targetTitle ? `放開展開 → ${targetTitle}` : "滑動選取文章";
-
-    clearTimeout(swipeHudTimer);
-    swipeHudTimer = setTimeout(() => {
-      if (els.swipeHud) els.swipeHud.hidden = true;
-    }, 900);
-  }
-
-  function syncHighlightDom() {
-    if (!els.storyList) return;
-    const rows = els.storyList.querySelectorAll(".list-two-line[data-fp]");
-    for (const row of rows) {
-      const fp = row.getAttribute("data-fp") || "";
-      row.classList.toggle("is-swipe-highlight", Boolean(state.highlightedFp && fp === state.highlightedFp));
+  function scrollToSavedTitlePosition(fp) {
+    const savedY = fp && titleScrollByFp.has(fp) ? titleScrollByFp.get(fp) : null;
+    if (fp) titleScrollByFp.delete(fp);
+    if (typeof savedY === "number") {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: Math.max(0, savedY), behavior: "smooth" });
+      });
+      return;
     }
-  }
-
-  function detectRowAtFocusLine() {
-    if (!els.storyList) return null;
-    const rows = [...els.storyList.querySelectorAll(".list-two-line[data-fp]")];
-    if (!rows.length) return null;
-
-    // 視窗中段偏上約 35% 處作為高亮感測線
-    const focusY = window.innerHeight * 0.35;
-    let hitRow = null;
-    let bestDist = Infinity;
-
-    for (const row of rows) {
-      const rect = row.getBoundingClientRect();
-      if (rect.top <= focusY && rect.bottom >= focusY) {
-        return {
-          fp: row.getAttribute("data-fp") || "",
-          title: row.querySelector(".two-line-title")?.textContent?.trim() || "",
-        };
-      }
-      const center = rect.top + rect.height / 2;
-      const dist = Math.abs(center - focusY);
-      if (dist < bestDist) {
-        bestDist = dist;
-        hitRow = {
-          fp: row.getAttribute("data-fp") || "",
-          title: row.querySelector(".two-line-title")?.textContent?.trim() || "",
-        };
-      }
+    const targetEl = els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`);
+    if (targetEl) {
+      scrollElementTopIntoView(targetEl);
     }
-
-    return hitRow;
   }
 
   function switchView(nextView) {
     if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
     state.view = nextView;
-    state.freeScrollMode = false;
     state.editionDetailExpanded = false;
-    state.highlightedFp = "";
-    const list = getFilteredArticles();
-    state.activeItemFp = list[0] ? String(list[0].fp || "item-0") : "";
+    state.activeItemFp = "";
     syncNavUI();
     renderStories();
-    requestAnimationFrame(() => {
-      captureFirstCardAnchorIfNeeded();
-      jumpToFixedAnchor();
-    });
   }
 
   async function openEditionArticleByFp(fp) {
     state.view = "editions";
-    state.freeScrollMode = false;
-    state.highlightedFp = "";
     syncNavUI();
     if (!fp) {
       renderStories();
       return;
     }
-    savedScrollByFp.set(fp, window.scrollY);
+    titleScrollByFp.set(fp, Math.max(0, window.scrollY));
     state.activeItemFp = fp;
     state.editionDetailExpanded = true;
     await ensureArticleDetail(fp);
     renderStories();
-    jumpToFixedAnchor(fp);
+    scrollElementTopIntoView(els.storyList?.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
   }
 
   function bindEvents() {
@@ -154,10 +96,13 @@
         } else {
           state.activeCategories.add(cat);
         }
-        state.freeScrollMode = false;
-        state.highlightedFp = "";
-        const list = getFilteredArticles();
-        state.activeItemFp = list[0] ? String(list[0].fp || "item-0") : "";
+        if (state.activeItemFp) {
+          const stillExists = getFilteredArticles().some((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp);
+          if (!stillExists) {
+            state.activeItemFp = "";
+            state.editionDetailExpanded = false;
+          }
+        }
         syncNavUI();
         renderStories();
       });
@@ -192,67 +137,66 @@
           const id = topicBtn.getAttribute("data-toggle-topic") || "";
           const wasExpanded = state.expandedTopicId === id;
           if (!wasExpanded && id) {
-            savedScrollByFp.set(`topic:${id}`, window.scrollY);
+            titleScrollByFp.set(`topic:${id}`, Math.max(0, window.scrollY));
           }
           state.expandedTopicId = wasExpanded ? "" : id;
           renderStories();
           if (id) {
             if (!wasExpanded) {
-              jumpToFixedAnchor(`topic:${id}`);
+              scrollElementTopIntoView(els.storyList.querySelector(`[data-topic-panel="${CSS.escape(id)}"]`));
             } else {
-              const snapY = savedScrollByFp.get(`topic:${id}`);
-              savedScrollByFp.delete(`topic:${id}`);
-              if (typeof snapY === "number") {
-                window.scrollTo({ top: snapY, behavior: "smooth" });
-              }
+              scrollToSavedTitlePosition(`topic:${id}`);
             }
           }
           return;
         }
 
-        // 點標題收合：讓滑動自由
+        // 點擊標題收合：自動跳回原本標題位置
         const collapseTitleBtn = e.target.closest("[data-list-collapse]");
         if (collapseTitleBtn) {
           const fp = collapseTitleBtn.getAttribute("data-list-collapse") || "";
-          savedScrollByFp.set(fp, window.scrollY);
           if (state.activeItemFp === fp) {
             state.activeItemFp = "";
           }
-          state.highlightedFp = "";
           state.editionDetailExpanded = false;
-          state.freeScrollMode = true;
-          if (els.swipeHud) els.swipeHud.hidden = true;
           renderStories();
+          scrollToSavedTitlePosition(fp);
           return;
         }
 
-        // 清單列點擊展開：回到固定首篇高度
+        // 點擊清單列展開：記錄標題位置並讓卡片頂部從頭對齊
         const listOpenBtn = e.target.closest("[data-list-open]");
         if (listOpenBtn) {
           const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
-          savedScrollByFp.set(fp, window.scrollY);
-          state.freeScrollMode = false;
-          state.highlightedFp = "";
+          titleScrollByFp.set(fp, Math.max(0, window.scrollY));
           state.activeItemFp = fp;
           state.editionDetailExpanded = false;
           renderStories();
-          jumpToFixedAnchor(fp);
+          scrollElementTopIntoView(els.storyList.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
           return;
         }
 
-        // 清單正刊的「展開 / 收合」切換完整內文
+        // 正刊「展開 / 收合」切換完整內文
         const editionExpandBtn = e.target.closest("[data-edition-expand]");
         if (editionExpandBtn) {
           const fp = editionExpandBtn.getAttribute("data-edition-expand") || "";
           if (!fp) return;
-          const nextFull = !(state.editionDetailExpanded && state.activeItemFp === fp);
-          state.activeItemFp = fp;
-          state.editionDetailExpanded = nextFull;
-          if (nextFull) {
+          const isClosing = state.editionDetailExpanded && state.activeItemFp === fp;
+          if (!isClosing) {
+            if (!titleScrollByFp.has(fp)) {
+              titleScrollByFp.set(fp, Math.max(0, window.scrollY));
+            }
+            state.activeItemFp = fp;
+            state.editionDetailExpanded = true;
             await ensureArticleDetail(fp);
+            renderStories();
+            scrollElementTopIntoView(els.storyList.querySelector(`[data-fp="${CSS.escape(fp)}"]`));
+          } else {
+            state.editionDetailExpanded = false;
+            renderStories();
+            scrollToSavedTitlePosition(fp);
           }
-          renderStories();
           return;
         }
 
@@ -272,6 +216,7 @@
       });
     }
 
+    // 僅保留水平左右滑動切換分頁，垂直滑動完全交由瀏覽器原生捲動
     document.addEventListener("touchstart", (e) => {
       if (e.touches.length !== 1) return;
       const t = e.touches[0];
@@ -281,59 +226,18 @@
     }, { passive: true });
 
     document.addEventListener("touchmove", (e) => {
-      if (e.touches.length !== 1) return;
+      if (e.touches.length !== 1 || swipeLocked) return;
       const t = e.touches[0];
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-
-      if (!swipeLocked && Math.abs(dy) > Math.abs(dx) * 1.15) {
+      if (Math.abs(t.clientY - touchStartY) > Math.abs(t.clientX - touchStartX) * 1.15) {
         swipeLocked = true;
-      }
-
-      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        // 如果目前展開的是長文且尚未滑到底部，讓使用者正常往下讀長文
-        const activeCard = els.storyList?.querySelector(".list-active-card.is-expanded");
-        const isReadingLongArticle =
-          activeCard &&
-          dy < 0 &&
-          activeCard.getBoundingClientRect().bottom > window.innerHeight + 40;
-
-        if (!isReadingLongArticle && Math.abs(dy) > 18) {
-          const hit = detectRowAtFocusLine();
-          if (hit?.fp && hit.fp !== state.activeItemFp) {
-            state.highlightedFp = hit.fp;
-            syncHighlightDom();
-            showSwipeHud(Math.abs(dy) / 140, hit.title);
-          } else if (state.highlightedFp) {
-            state.highlightedFp = "";
-            syncHighlightDom();
-          }
-        }
       }
     }, { passive: true });
 
     document.addEventListener("touchend", (e) => {
-      if (!e.changedTouches.length) return;
+      if (swipeLocked || !e.changedTouches.length) return;
       const t = e.changedTouches[0];
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
-
-      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        if (els.swipeHud) els.swipeHud.hidden = true;
-        const targetFp = state.highlightedFp;
-        state.highlightedFp = "";
-
-        if (targetFp && targetFp !== state.activeItemFp) {
-          state.activeItemFp = targetFp;
-          state.editionDetailExpanded = false;
-          renderStories();
-          jumpToFixedAnchor();
-          return;
-        }
-        syncHighlightDom();
-      }
-
-      if (swipeLocked) return;
       if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
 
       const idx = VIEW_ORDER.indexOf(state.view);
@@ -357,10 +261,7 @@
     renderDashboard();
     await loadFeedsAndTopics(renderStories);
     renderDashboard();
-    requestAnimationFrame(() => {
-      captureFirstCardAnchorIfNeeded();
-      updateTabIndicator();
-    });
+    requestAnimationFrame(updateTabIndicator);
   }
 
   document.addEventListener("DOMContentLoaded", init);
