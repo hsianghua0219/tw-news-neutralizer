@@ -1,0 +1,191 @@
+{
+  "date": "26/12/12",
+  "slot": "run_1631",
+  "mode": "full",
+  "recorded_at": "2026-12-12T16:31:21+08:00",
+  "collection_log": {
+    "raw_count": 49,
+    "already_published_skipped": 0,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 49,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 11,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 0,
+        "errors": 1
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 0,
+        "scanned": 0,
+        "errors": 1
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 28,
+        "scanned": 32,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 10,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 38,
+    "edition_candidate_count": 7,
+    "usage": {
+      "prompt_tokens": 10054,
+      "candidates_tokens": 7454,
+      "total_tokens": 17508
+    }
+  },
+  "stage2_log": {
+    "total_events": 7,
+    "edition_ok_count": 7,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/12/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 11415,
+      "candidates_tokens": 2923,
+      "total_tokens": 14338
+    },
+    "articles": [
+      {
+        "fp": "1212_三班護病比_衛福部",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1635,
+          "candidates_tokens": 423,
+          "total_tokens": 2058
+        },
+        "article_file": "./articles/26/12/12/1212_三班護病比_衛福部.json",
+        "error": null
+      },
+      {
+        "fp": "1212_台股單週跌點_金管會",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1499,
+          "candidates_tokens": 415,
+          "total_tokens": 1914
+        },
+        "article_file": "./articles/26/12/12/1212_台股單週跌點_金管會.json",
+        "error": null
+      },
+      {
+        "fp": "1212_國軍教召制度_國防部",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1524,
+          "candidates_tokens": 457,
+          "total_tokens": 1981
+        },
+        "article_file": "./articles/26/12/12/1212_國軍教召制度_國防部.json",
+        "error": null
+      },
+      {
+        "fp": "1212_台灣智慧國家方案_算力設施",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1351,
+          "candidates_tokens": 362,
+          "total_tokens": 1713
+        },
+        "article_file": "./articles/26/12/12/1212_台灣智慧國家方案_算力設施.json",
+        "error": null
+      },
+      {
+        "fp": "1212_中央總預算案_普發1萬元",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1436,
+          "candidates_tokens": 533,
+          "total_tokens": 1969
+        },
+        "article_file": "./articles/26/12/12/1212_中央總預算案_普發1萬元.json",
+        "error": null
+      },
+      {
+        "fp": "1212_議長選舉藍白合_黃國昌",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2290,
+          "candidates_tokens": 318,
+          "total_tokens": 2608
+        },
+        "article_file": "./articles/26/12/12/1212_議長選舉藍白合_黃國昌.json",
+        "error": null
+      },
+      {
+        "fp": "1212_海巡署驅離神器_灰色地帶衝突",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1680,
+          "candidates_tokens": 415,
+          "total_tokens": 2095
+        },
+        "article_file": "./articles/26/12/12/1212_海巡署驅離神器_灰色地帶衝突.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 17508,
+    "stage2_tokens": 14338,
+    "phenomenon_tokens": 0,
+    "total_tokens": 31846
+  },
+  "errors": [
+    {
+      "stage": "fetch_rss",
+      "error": "上下游 News&Market (https://www.newsmarket.com.tw/feed/): HTTP 429 for https://news.google.com/rss/search?q=site%3Anewsmarket.com.tw&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    },
+    {
+      "stage": "fetch_rss",
+      "error": "中央廣播電臺 Rti (https://www.rti.org.tw/rss): HTTP 429 for https://news.google.com/rss/search?q=site%3Arti.org.tw&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "fp": "1212_蛋價供需與種雞進口_農業部",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "因應春節蛋價短期吃緊 農業部擬增進口2萬隻蛋雞種雞",
+  "category": "民生",
+  "tag": "雞蛋供應",
+  "published_at": "2026-12-12T13:15:54+08:00",
+  "background": "針對近期因應春節將屆出現雞蛋短期吃緊情況，農業部表示明年預計增加進口2萬隻蛋雞種雞，以提高雞蛋產量，補足市場需求並穩定蛋價。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "蛋供不應求 農業部：116年擬增進口2萬隻蛋雞種雞",
+      "url": "https://www.cna.com.tw/news/ahel/202612120083.aspx",
+      "published_at": "2026-12-12T13:15:54+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_蛋價供需與種雞進口_農業部.json",
+  "primary_source": {
+    "batch_code": "N14",
+    "id": "https://www.cna.com.tw/news/ahel/202612120083.aspx",
+    "source": "中央通訊社",
+    "title": "蛋供不應求 農業部：116年擬增進口2萬隻蛋雞種雞",
+    "url": "https://www.cna.com.tw/news/ahel/202612120083.aspx",
+    "published_at": "2026-12-12T13:15:54+08:00",
+    "summary": "（中央社記者汪淑芬台北12日電）今年以來蛋價漲多跌少，農業部表示，主要是需求變大，尤其近期因應春節將屆，蛋出現短期吃緊；明年預計增加進口2萬隻蛋雞種雞，以提高雞蛋產量，補足市場需求。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

@@ -1,0 +1,49 @@
+{
+  "fp": "1211_國道行人違規_國道三號",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "男子闖國3南投路段反覆穿越雙向車道 遭自小客車擦撞送辦",
+  "category": "社會",
+  "tag": "國道行人",
+  "published_at": "2026-12-12T13:23:11+08:00",
+  "background": "國道3號南投路段昨日中午有男子直接跨越分隔島，反覆穿越南北雙向車道並遭自小客車擦撞。所幸熱心民眾將其牽制在路肩，警方到場後已將人控制並依法移送偵辦。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "男子闖國3反覆穿越雙向車道 自小客車閃避不及擦撞",
+      "url": "https://news.pts.org.tw/article/839755",
+      "published_at": "2026-12-12T13:23:11+08:00"
+    }
+  ],
+  "source_names": [
+    "公視新聞網"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1211_國道行人違規_國道三號.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://news.pts.org.tw/article/839755",
+    "source": "公視新聞網",
+    "title": "男子闖國3反覆穿越雙向車道 自小客車閃避不及擦撞",
+    "url": "https://news.pts.org.tw/article/839755",
+    "published_at": "2026-12-12T13:23:11+08:00",
+    "summary": "國道3號的南投路段，昨（11）日中午有行人直接穿越。一名33歲的男子，在車陣中跨越分隔島，反覆穿越南、北雙向車道好幾次，途中還遭自小客車擦撞。幸好有民眾見狀，趕緊將男子牽制在路肩，警方到場後也將人控制帶回，全案依法移送偵辦。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

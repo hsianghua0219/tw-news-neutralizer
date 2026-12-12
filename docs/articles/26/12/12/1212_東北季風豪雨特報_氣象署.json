@@ -1,0 +1,49 @@
+{
+  "fp": "1212_東北季風豪雨特報_氣象署",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "東北季風影響氣象署發布豪雨特報 宜蘭北海岸慎防積水",
+  "category": "民生",
+  "tag": "豪雨特報",
+  "published_at": "2026-12-12T13:12:52+08:00",
+  "background": "中央氣象署發布豪雨特報，受東北季風影響易有短延時強降雨，宜蘭縣有局部大雨或豪雨，北海岸亦有局部大雨發生的機率，低窪地區請慎防積水。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "氣象署發布豪雨特報 北海岸有局部大雨",
+      "url": "https://www.cna.com.tw/news/ahel/202612120082.aspx",
+      "published_at": "2026-12-12T13:12:52+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_東北季風豪雨特報_氣象署.json",
+  "primary_source": {
+    "batch_code": "N15",
+    "id": "https://www.cna.com.tw/news/ahel/202612120082.aspx",
+    "source": "中央通訊社",
+    "title": "氣象署發布豪雨特報 北海岸有局部大雨",
+    "url": "https://www.cna.com.tw/news/ahel/202612120082.aspx",
+    "published_at": "2026-12-12T13:12:52+08:00",
+    "summary": "（中央社台北12日電）中央氣象署發布豪雨特報，東北季風影響，易有短延時強降雨，今天宜蘭縣有局部大雨或豪雨，北海岸有局部大雨發生的機率，低窪地區請慎防積水，山區請慎防坍方及落石。（編輯：李錫璋）1151212",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

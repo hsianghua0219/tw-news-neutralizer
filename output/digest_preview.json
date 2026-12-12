@@ -2,66 +2,3379 @@
   "phase": "stage1_scout_digest",
   "model": "gemini-3.5-flash-lite",
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/prompts/scout.md",
-  "hours": 4,
+  "hours": 10,
   "threshold": 0.42,
-  "raw_count": 5,
-  "already_published_count": 2,
+  "raw_count": 49,
+  "already_published_count": 0,
   "inherited_fp_count": 20,
   "filtered_out": 0,
   "deduped_count": 0,
   "advertorial_skipped": 0,
-  "candidate_count": 3,
-  "processed_batch_count": 1,
-  "planned_batch_count": 1,
-  "ok_batch_count": 1,
+  "candidate_count": 49,
+  "processed_batch_count": 3,
+  "planned_batch_count": 3,
+  "ok_batch_count": 3,
   "failed_batch_count": 0,
-  "fp_count": 0,
-  "fps": [],
+  "fp_count": 38,
+  "fps": [
+    "1212_三班護病比_衛福部",
+    "1212_台股單週跌點_金管會",
+    "1211_國道行人違規_國道三號",
+    "1212_巴拉圭水患_13死",
+    "1212_國土綠蔭計畫_荒野協會",
+    "1212_台灣攝影大賽_國家地理雜誌",
+    "1212_宏道獎頒獎_郭泰源",
+    "1211_基輔汽車爆炸_烏克蘭",
+    "1212_休傑克曼投資_諾維奇",
+    "1212_保力溪口陸蟹_恆春半島",
+    "1212_國軍教召制度_國防部",
+    "1212_台灣智慧國家方案_算力設施",
+    "1212_中央總預算案_普發1萬元",
+    "1212_議長選舉藍白合_黃國昌",
+    "1212_以色列新總理_外交部",
+    "1212_民進黨感恩餐敘_沈伯洋",
+    "1212_松南營區文資評估_台北市文化局",
+    "1212_軟銀收購SkyVault_黃樂",
+    "1211_美國先進晶片出口管制_黃仁勳",
+    "1212_塞爾維亞炸藥廠爆炸_300傷",
+    "1212_古巴領導層流亡危機_川普政府",
+    "1212_美國簽證政策緊縮_印度人才",
+    "1212_英國商貿委員會主席訪歐_中國衝擊",
+    "1211_梁傑財紐約遇害案_13歲嫌犯",
+    "1212_中國加入世貿組織_25週年",
+    "1212_歐盟中國商會報告_營商環境",
+    "1212_王毅會晤英國安顧問_政治互信",
+    "1212_廈門翔安國際機場_2027營運",
+    "1212_蛋價供需與種雞進口_農業部",
+    "1212_東北季風豪雨特報_氣象署",
+    "1212_北市國原創歌劇姊妹_游源鏗",
+    "1212_國泰航空昆蟲叮咬疑慮_航班調查",
+    "1212_健康幣耶誕加碼抽獎_國健署",
+    "1212_冬至前冷空氣南下_氣象降溫",
+    "1212_中和清晨死亡車禍_12車輾壓",
+    "1212_海巡署驅離神器_灰色地帶衝突",
+    "1212_台灣說登頂不說攻頂_內政部",
+    "1212_印度洋雙氣旋災情_馬爾地夫斯里蘭卡"
+  ],
   "known_fps": [
-    "1211_特教師攻擊公傷假_全教產",
-    "1211_藝人赴中任代表_國安修法",
+    "1211_國道楊頭段拓寬_行政院",
+    "1211_美國海軍第9艦隊_核武潛艦",
     "1211_中共中央經濟工作會議_房市內需",
+    "1211_俄烏戰爭停火換俘_川普",
+    "1211_藝人赴中任代表_國安修法",
+    "1211_台灣全民安全包_經濟部",
+    "1211_花蓮縣長選舉_重新計票",
+    "1211_特教師攻擊公傷假_全教產",
+    "1211_非核家園修法_核能政策",
+    "1212_台北市營養午餐鼠蹤事件_楊植斗",
+    "1211_台灣碳交易試行平台_淨零轉型",
+    "1211_雙城論壇上海台辦_蔣萬安",
+    "1211_日本國防支出計畫_GDP占比3",
+    "1211_美中防務工作會晤_北京",
+    "1211_浙江寧波廠區火災_3死33傷",
     "1211_美製車進口監管_交通部",
+    "1211_AI職場應用調查_OECD",
     "1211_邊境管理系統漏洞_知名人士護照",
     "1211_2027台灣燈會_苗栗動土",
-    "1211_俄烏戰爭停火換俘_川普",
-    "1212_台北市營養午餐鼠蹤事件_楊植斗",
-    "1211_日本國防支出計畫_GDP占比3",
-    "1211_AI職場應用調查_OECD",
-    "1211_國道楊頭段拓寬_行政院",
-    "1211_台灣全民安全包_經濟部",
-    "1211_浙江寧波廠區火災_3死33傷",
-    "1211_非核家園修法_核能政策",
-    "1211_雙城論壇上海台辦_蔣萬安",
     "1211_藥品差額負擔制度_製藥公會",
-    "1211_美中防務工作會晤_北京",
-    "1211_花蓮縣長選舉_重新計票",
-    "1211_美國海軍第9艦隊_核武潛艦",
-    "1211_台灣碳交易試行平台_淨零轉型"
+    "1212_三班護病比_衛福部",
+    "1212_台股單週跌點_金管會",
+    "1211_國道行人違規_國道三號",
+    "1212_巴拉圭水患_13死",
+    "1212_國土綠蔭計畫_荒野協會",
+    "1212_台灣攝影大賽_國家地理雜誌",
+    "1212_宏道獎頒獎_郭泰源",
+    "1211_基輔汽車爆炸_烏克蘭",
+    "1212_休傑克曼投資_諾維奇",
+    "1212_保力溪口陸蟹_恆春半島",
+    "1212_國軍教召制度_國防部",
+    "1212_台灣智慧國家方案_算力設施",
+    "1212_中央總預算案_普發1萬元",
+    "1212_議長選舉藍白合_黃國昌",
+    "1212_以色列新總理_外交部",
+    "1212_民進黨感恩餐敘_沈伯洋",
+    "1212_松南營區文資評估_台北市文化局",
+    "1212_軟銀收購SkyVault_黃樂",
+    "1211_美國先進晶片出口管制_黃仁勳",
+    "1212_塞爾維亞炸藥廠爆炸_300傷",
+    "1212_古巴領導層流亡危機_川普政府",
+    "1212_美國簽證政策緊縮_印度人才",
+    "1212_英國商貿委員會主席訪歐_中國衝擊",
+    "1211_梁傑財紐約遇害案_13歲嫌犯",
+    "1212_中國加入世貿組織_25週年",
+    "1212_歐盟中國商會報告_營商環境",
+    "1212_王毅會晤英國安顧問_政治互信",
+    "1212_廈門翔安國際機場_2027營運",
+    "1212_蛋價供需與種雞進口_農業部",
+    "1212_東北季風豪雨特報_氣象署",
+    "1212_北市國原創歌劇姊妹_游源鏗",
+    "1212_國泰航空昆蟲叮咬疑慮_航班調查",
+    "1212_健康幣耶誕加碼抽獎_國健署",
+    "1212_冬至前冷空氣南下_氣象降溫",
+    "1212_中和清晨死亡車禍_12車輾壓",
+    "1212_海巡署驅離神器_灰色地帶衝突",
+    "1212_台灣說登頂不說攻頂_內政部",
+    "1212_印度洋雙氣旋災情_馬爾地夫斯里蘭卡"
   ],
-  "edition_candidate_count": 0,
-  "events": [],
+  "edition_candidate_count": 7,
+  "events": [
+    {
+      "fp": "1212_三班護病比_衛福部",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "三班護病",
+      "title": "三班護病比正式入法 醫學中心明年5月起分階段實施",
+      "digest": "衛福部今日表示已修正醫療機構設置標準，將三班護病比正式入法。考量人力資源差異，將自明（2027）年5月起分階段實施，由醫學中心率先上路。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 4.0,
+      "search_keywords": [
+        "三班護病比",
+        "衛福部",
+        "醫療機構設置標準"
+      ],
+      "primary": {
+        "batch_code": "N1",
+        "id": "https://news.pts.org.tw/article/839760",
+        "source": "公視新聞網",
+        "title": "三班護病比正式入法 醫學中心明年5月先實施",
+        "url": "https://news.pts.org.tw/article/839760",
+        "published_at": "2026-12-12T15:02:27+08:00",
+        "summary": "衛福部今（12）日表示，已修正《醫療機構設置標準》部分條文，將「三班護病比」正式入法。衛福部說明，考量不同層級醫院及區域護理人力資源差異，將自明（2027）年5月起分階段實施，由醫學中心先上路。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N16",
+          "id": "https://www.cna.com.tw/news/ahel/202612120076.aspx",
+          "source": "中央通訊社",
+          "title": "三班護病比正式入法 醫學中心2027年5月率先上路",
+          "url": "https://www.cna.com.tw/news/ahel/202612120076.aspx",
+          "published_at": "2026-12-12T12:49:36+08:00",
+          "summary": "（中央社記者沈佩瑤台北12日電）改善護理職場與維持照護品質，衛福部發布修正醫療機構設置標準部分條文，三班護病比正式入法，採分階段實施，醫學中心2027年先上路，區域、地區及離島偏鄉則是2028年才實施。",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N16",
+          "id": "https://www.cna.com.tw/news/ahel/202612120076.aspx",
+          "source": "中央通訊社",
+          "title": "三班護病比正式入法 醫學中心2027年5月率先上路",
+          "url": "https://www.cna.com.tw/news/ahel/202612120076.aspx",
+          "published_at": "2026-12-12T12:49:36+08:00",
+          "summary": "（中央社記者沈佩瑤台北12日電）改善護理職場與維持照護品質，衛福部發布修正醫療機構設置標準部分條文，三班護病比正式入法，採分階段實施，醫學中心2027年先上路，區域、地區及離島偏鄉則是2028年才實施。",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "公視新聞網",
+        "中央通訊社",
+        "風傳媒 on MSN",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "工商時報"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "三班護病比正式入法 醫學中心明年5月先實施",
+          "url": "https://news.pts.org.tw/article/839760",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "三班護病比正式入法 醫學中心2027年5月率先上路",
+          "url": "https://www.cna.com.tw/news/ahel/202612120076.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "風傳媒 on MSN",
+          "title": "三班護病比正式入法! 醫學中心明年5月先上路 衛福部4年砸275億搶救護理人力",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066da861452bb9cfae153226315d&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594%25E6%25AD%25A3%25E5%25BC%258F%25E5%2585%25A5%25E6%25B3%2595-%25E9%2586%25AB%25E5%25AD%25B8%25E4%25B8%25AD%25E5%25BF%2583%25E6%2598%258E%25E5%25B9%25B45%25E6%259C%2588%25E5%2585%2588%25E4%25B8%258A%25E8%25B7%25AF-%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A84%25E5%25B9%25B4%25E7%25A0%25B8275%25E5%2584%2584%25E6%2590%25B6%25E6%2595%2591%25E8%25AD%25B7%25E7%2590%2586%25E4%25BA%25BA%25E5%258A%259B%2far-AA2joljn&c=4380572813989901290&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "「三班護病比」納法規分階段上路！達標率已達90.1%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066da861452bb9cfae153226315d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594-%25E7%25B4%258D%25E6%25B3%2595%25E8%25A6%258F%25E5%2588%2586%25E9%259A%258E%25E6%25AE%25B5%25E4%25B8%258A%25E8%25B7%25AF-%25E9%2581%2594%25E6%25A8%2599%25E7%258E%2587%25E5%25B7%25B2%25E9%2581%259490-1-071147099.html&c=886354581315680029&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "三班護病比分階實施 地區醫院嘆：政策資源傾向醫中 對達標「沒把握」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066da861452bb9cfae153226315d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936280&c=4019454539955750835&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066e726a468aa93616ad011d2c1c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9935930&c=12561566770762714832&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "工商時報",
+          "title": "三班護病比正式入法！衛福部祭出重罰 醫院未達標恐停業",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066e726a468aa93616ad011d2c1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700563-431401&c=8577778146022194984&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "風傳媒 on MSN",
+          "title": "三班護病比正式入法! 醫學中心明年5月先上路 衛福部4年砸275億搶救護理人力",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066da861452bb9cfae153226315d&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594%25E6%25AD%25A3%25E5%25BC%258F%25E5%2585%25A5%25E6%25B3%2595-%25E9%2586%25AB%25E5%25AD%25B8%25E4%25B8%25AD%25E5%25BF%2583%25E6%2598%258E%25E5%25B9%25B45%25E6%259C%2588%25E5%2585%2588%25E4%25B8%258A%25E8%25B7%25AF-%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A84%25E5%25B9%25B4%25E7%25A0%25B8275%25E5%2584%2584%25E6%2590%25B6%25E6%2595%2591%25E8%25AD%25B7%25E7%2590%2586%25E4%25BA%25BA%25E5%258A%259B%2far-AA2joljn&c=4380572813989901290&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 23:01:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "「三班護病比」納法規分階段上路！達標率已達90.1%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066da861452bb9cfae153226315d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594-%25E7%25B4%258D%25E6%25B3%2595%25E8%25A6%258F%25E5%2588%2586%25E9%259A%258E%25E6%25AE%25B5%25E4%25B8%258A%25E8%25B7%25AF-%25E9%2581%2594%25E6%25A8%2599%25E7%258E%2587%25E5%25B7%25B2%25E9%2581%259490-1-071147099.html&c=886354581315680029&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "聯合新聞網",
+          "title": "三班護病比分階實施 地區醫院嘆：政策資源傾向醫中 對達標「沒把握」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066da861452bb9cfae153226315d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936280&c=4019454539955750835&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:47:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "聯合新聞網",
+          "title": "護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066e726a468aa93616ad011d2c1c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9935930&c=12561566770762714832&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 13:04:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "工商時報",
+          "title": "三班護病比正式入法！衛福部祭出重罰 醫院未達標恐停業",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066e726a468aa93616ad011d2c1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700563-431401&c=8577778146022194984&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[風傳媒 on MSN] 護理界爭取多年的三班護病比正式入法。衛福部11日發布修正《醫療機構設置標準》第12條之1及第23條，將2024年3月起實施的各層級醫院急性一般病床三班護病比標準正式納入法規，並依醫院層級分3階段上路，醫學中心自明年（2027年）5月1日起率先實施，最晚到2028年5月1日全面施行。衛福部表示，這象徵我國護理人力政策邁入重要新里程碑。三班護病比標準一次看三班…",
+        "[Yahoo奇摩新聞] 護理人員每班照顧病人數將有法規依據！衛福部12月11日修正《醫療機構設置標準》，正式將醫院急性一般病床三班護病比納入規範，並採分階段實施，醫學中心自116年5月1日起上路，區域醫院及地區醫院則依序於117年1月及5月實施。",
+        "[聯合新聞網] 立法院5月分通過「醫療法」修正案，三班護病比入法，衛福部昨公告「醫療機構設置標準」，明訂各級醫院三班護病比實施時間。目前全台未達標醫院共40家，以區域醫院最多、達22家。對此，台灣社區醫院協會理事長朱益宏感嘆，許多地區醫院規模小、地處偏鄉，非護理新人首選，三班護病比推動前，協會即表達反對立場，目前政策底定，但對於是否能趕在時效前達標，「我沒有把握。",
+        "[聯合新聞網] 立法院5月通過修正「醫療法」，三班護病比入法。護理團體曾至衛福部前陳情，要求盡速實施三班護病比，衛福部長石崇良承諾，將在民國116年12月31日前全面實施。衛福部時隔半年，昨正式公告醫療法子法「醫療機構設置辦法」，明訂醫學中心、區域醫院及地區醫院三班護病比上路時間，分別為明年5月1日、117年1月1日及117年5月1日，形同承諾跳票。對此，護理團體表示遺憾。"
+      ],
+      "google_cross_angles": [
+        "[Yahoo新聞] 「三班護病比」正式入法！護理界嘆「明年底實施跳票」：上路時間太慢 - Yahoo新聞",
+        "[太報 TaiSounds] 三班護病比正式入法醫學中心明年5月率先上路| 醫藥健康 - 太報 TaiSounds",
+        "[自由健康網] 改善護理血汗職場 三班護病比入法明年5月起分階段上路 - 自由健康網",
+        "[UDN] 護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票 - UDN",
+        "[自由健康網] 失智照護不能只靠衛福部 專家籲立專法及設失智症基金 - 自由健康網"
+      ]
+    },
+    {
+      "fp": "1212_台股單週跌點_金管會",
+      "content_type": "digest",
+      "category": "科技",
+      "tag": "台股重挫",
+      "title": "台股本週累計重挫4149點 金管會指非單一市場異常波動",
+      "digest": "受美國聯準會利率動向與AI基礎建設融資疑慮影響，台股本週累計重挫4149點，創下單週第2大跌點，總市值蒸發逾13兆。金管會表示，跌幅介於亞洲主要股市區間，並非單一市場異常波動。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "台股重挫",
+        "金管會",
+        "市值蒸發"
+      ],
+      "primary": {
+        "batch_code": "N3",
+        "id": "https://news.pts.org.tw/article/839756",
+        "source": "公視新聞網",
+        "title": "台股本週累計重挫4149點 金管會：非單一市場異常波動",
+        "url": "https://news.pts.org.tw/article/839756",
+        "published_at": "2026-12-12T13:23:47+08:00",
+        "summary": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素，本週台股累計重挫4149點，創下單週第2大跌點，上市公司總市值較上週蒸發了超過13兆。金管會表示，台股跌幅仍介於亞洲主要股市區間內，不是單一市場的異常波動。而有分析師表示，如果接下來外資期貨空單能減少，加上國安基金一旦確定擴大規模，則有助市場信心恢復，加權指數可望反攻，重返4萬點。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網",
+        "ETtoday新聞雲",
+        "東森新聞",
+        "Yahoo奇摩新聞",
+        "今周刊",
+        "經濟日報"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "台股本週累計重挫4149點 金管會：非單一市場異常波動",
+          "url": "https://news.pts.org.tw/article/839756",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "ETtoday新聞雲",
+          "title": "台股近5萬點暴跌剩3萬6！今年「最後悔買哪檔？」這些股全中槍",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261212%2f3287667.htm&c=3568843130074633351&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "東森新聞",
+          "title": "台股暴跌2065點！網哀號「最後悔買哪檔」 苦主全說了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f585245&c=11851279067191931101&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "台股重挫恐釀2333億財政缺口！許宇甄示警了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E9%2587%258D%25E6%258C%25AB%25E6%2581%2590%25E9%2587%25802333%25E5%2584%2584%25E8%25B2%25A1%25E6%2594%25BF%25E7%25BC%25BA%25E5%258F%25A3-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E7%25A4%25BA%25E8%25AD%25A6%25E4%25BA%2586-043039211.html&c=12204219355919932331&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "今周刊",
+          "title": "15銀行收回扣！銀行員勾結地政士「習以為常」，有人拿錢8年9個月…金管會痛斥主管帶頭：4家各罰400萬",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183017%2fpost%2f202612100039%2f&c=15032438055084590707&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "經濟日報",
+          "title": "台股重挫逾5%、失守3.7萬點 金管會回應了！",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9935000&c=4764921636028754115&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "ETtoday新聞雲",
+          "title": "台股近5萬點暴跌剩3萬6！今年「最後悔買哪檔？」這些股全中槍",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261212%2f3287667.htm&c=3568843130074633351&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 17:22:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "東森新聞",
+          "title": "台股暴跌2065點！網哀號「最後悔買哪檔」 苦主全說了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f585245&c=11851279067191931101&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:17:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "台股重挫恐釀2333億財政缺口！許宇甄示警了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E9%2587%258D%25E6%258C%25AB%25E6%2581%2590%25E9%2587%25802333%25E5%2584%2584%25E8%25B2%25A1%25E6%2594%25BF%25E7%25BC%25BA%25E5%258F%25A3-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E7%25A4%25BA%25E8%25AD%25A6%25E4%25BA%2586-043039211.html&c=12204219355919932331&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "今周刊",
+          "title": "15銀行收回扣！銀行員勾結地政士「習以為常」，有人拿錢8年9個月…金管會痛斥主管帶頭：4家各罰400萬",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183017%2fpost%2f202612100039%2f&c=15032438055084590707&mkt=zh-tw",
+          "published_at": "Thu, 10 Dec 2026 10:05:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "經濟日報",
+          "title": "台股重挫逾5%、失守3.7萬點 金管會回應了！",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9935000&c=4764921636028754115&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 10:34:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[ETtoday新聞雲] 台股11日重挫2065點，收在36814.39點，和10月一度逼近5萬點相比，已跌掉超過四分之一。一名網友在Threads問「今年您最後悔買哪隻股票？」引來股民排隊吐苦水，旺宏、合晶、新唐、聯電等個股都被點名，連槓桿型ETF「正2」也中槍。還有人直接報出自己的買進價，苦嘆「70元山頂群創」。",
+        "[東森新聞] 台股 11日單日重挫2065點、收在36814.39點，與10月盤中逼近5萬點的高點相比已跌掉超過四分之一；一名網友在社群平台Threads發問「今年您最後悔買哪隻股票？」，立刻吸引大批股民排隊吐苦水。",
+        "[Yahoo奇摩新聞] 溜馬目前僅以9勝14敗排名東區第10，球團也準備在交易大限前做出重大抉擇。據《The Athletic》記者Sam Amick報導，溜馬將利用未來一個月評估現有陣容是否具備爭冠實力，若答案是否定的，球團可能在明年2月11日交易大限前轉為「賣家」，包括Pascal Siakam在內的多名主力都可能被擺上貨架。",
+        "[今周刊] 銀行收回扣名單、銀行員收回扣、金管會週四（12/10）針對15家銀行行員涉嫌收受地政士回扣所涉內部控制缺失，開出3800萬元大額罰單；其中，永豐銀行、新光銀行、台中銀行及元大銀行因涉案期間長、人數較多且皆有主管帶頭涉案，各遭重罰400萬元；其餘11家銀行則各罰200萬元。收回扣的銀行名單包括：永豐商業銀行、臺灣新光商業銀行、台中商業銀行、元大商業銀行、台新…"
+      ],
+      "google_cross_angles": [
+        "[UDN] 台股重挫原因找到了？分析師：台積電創辦人張忠謀喊台灣缺電很關鍵 - UDN",
+        "[Yahoo股市] 台股重摔2065點「史上收盤第6大」！金管會說話了 - Yahoo股市",
+        "[ETtoday財經雲] 台股重挫量縮、市場成交量能不足 企業獲利依然正向 - ETtoday財經雲",
+        "[中時新聞網] 60名房貸行員勾結地政士收回扣 金管會罰15家銀行3800萬元 - 中時新聞網",
+        "[LINE TODAY] 中華郵政落實普惠金融 榮獲金管會四項政策性保險大獎 | 大媒體 - LINE TODAY"
+      ]
+    },
+    {
+      "fp": "1211_國道行人違規_國道三號",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "國道行人",
+      "title": "男子闖國3南投路段反覆穿越雙向車道 遭自小客車擦撞送辦",
+      "digest": "國道3號南投路段昨日中午有男子直接跨越分隔島，反覆穿越南北雙向車道並遭自小客車擦撞。所幸熱心民眾將其牽制在路肩，警方到場後已將人控制並依法移送偵辦。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N4",
+        "id": "https://news.pts.org.tw/article/839755",
+        "source": "公視新聞網",
+        "title": "男子闖國3反覆穿越雙向車道 自小客車閃避不及擦撞",
+        "url": "https://news.pts.org.tw/article/839755",
+        "published_at": "2026-12-12T13:23:11+08:00",
+        "summary": "國道3號的南投路段，昨（11）日中午有行人直接穿越。一名33歲的男子，在車陣中跨越分隔島，反覆穿越南、北雙向車道好幾次，途中還遭自小客車擦撞。幸好有民眾見狀，趕緊將男子牽制在路肩，警方到場後也將人控制帶回，全案依法移送偵辦。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "男子闖國3反覆穿越雙向車道 自小客車閃避不及擦撞",
+          "url": "https://news.pts.org.tw/article/839755",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_巴拉圭水患_13死",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "巴拉圭水",
+      "title": "巴拉圭豪雨水患釀13死 當地政府估逾2萬家庭待撤離",
+      "digest": "南美洲巴拉圭持續受豪雨災情所苦，水患造成的死亡人數已增加到13人，當地政府估計超過2萬個家庭等待撤離。同時加薩走廊也因連日大雨導致建築倒塌，釀成人員傷亡。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N5",
+        "id": "https://news.pts.org.tw/article/839753",
+        "source": "公視新聞網",
+        "title": "巴拉圭水患已釀13死 當地政府估逾2萬家庭待撤離",
+        "url": "https://news.pts.org.tw/article/839753",
+        "published_at": "2026-12-12T13:23:12+08:00",
+        "summary": "中東的加薩以及南美洲的巴拉圭，持續因為豪雨衍生的災情而困擾。在巴拉圭，這幾天水患造成的死亡人數，已經增加到13人。至於加薩連日的豪雨，更讓歷經空襲的建築也面臨倒塌，其中一棟破舊的公寓，就在大雨中天花板崩落，造成3人罹難。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "巴拉圭水患已釀13死 當地政府估逾2萬家庭待撤離",
+          "url": "https://news.pts.org.tw/article/839753",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_國土綠蔭計畫_荒野協會",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "都市種樹",
+      "title": "環境部推國土綠蔭氣候調適計畫 荒野協會籲都市種樹需配套",
+      "digest": "為因應極端高溫與都市熱島效應，環境部推動國土綠蔭氣候調適計畫並舉辦說明會。荒野保護協會表示支持都市多種樹，但強調需要有明確政策與跨部會配套措施。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N6",
+        "id": "https://news.pts.org.tw/article/839752",
+        "source": "公視新聞網",
+        "title": "環境部推國土綠蔭氣候調適計畫 荒野協會：都市種樹需有配套",
+        "url": "https://news.pts.org.tw/article/839752",
+        "published_at": "2026-12-12T13:22:21+08:00",
+        "summary": "極端高溫成了全球共同的挑戰，在都市，更因熱島效應，熱上加熱。要怎麼降溫？環境部就推動國土綠蔭氣候調適計畫，並在全國舉行說明會，今（12）日與長期關注生態議題的荒野保護協會進行交流，荒野協會代表表示，支持在都市多種樹，但需要明確的政策、與跨單位的合作，讓樹木別亂種、也別被亂砍。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "環境部推國土綠蔭氣候調適計畫 荒野協會：都市種樹需有配套",
+          "url": "https://news.pts.org.tw/article/839752",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_台灣攝影大賽_國家地理雜誌",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "攝影大賽",
+      "title": "國家地理雜誌台灣攝影大賽頒獎 逾1.6萬件參賽作品創新高",
+      "digest": "2026國家地理雜誌台灣攝影大賽今日舉行頒獎典禮。適逢競賽10週年，參賽作品突破1.6萬件創新高，題材從生態延伸至人文社會，盼喚起民眾對環境永續的重視。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N7",
+        "id": "https://news.pts.org.tw/article/839749",
+        "source": "公視新聞網",
+        "title": "國家地理雜誌台灣攝影大賽頒獎 逾1.6萬件參賽作品創新高",
+        "url": "https://news.pts.org.tw/article/839749",
+        "published_at": "2026-12-12T13:21:49+08:00",
+        "summary": "2026《國家地理》雜誌台灣攝影大賽，今（12）日上午舉行頒獎典禮。今（2026）年適逢競賽10週年，參賽作品更創下1.6萬多件的新高。攝影的題材也從生態，延伸到人文、與社會議題，期盼透過影像故事，喚起民眾對環境永續以及國土規劃的重視。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "國家地理雜誌台灣攝影大賽頒獎 逾1.6萬件參賽作品創新高",
+          "url": "https://news.pts.org.tw/article/839749",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_宏道獎頒獎_郭泰源",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "宏道獎",
+      "title": "第9屆宏道獎頒獎 棒球傳奇郭泰源獲頒終身成就獎",
+      "digest": "第9屆宏道獎今日舉行頒獎典禮，總統賴清德與運動部長李洋親臨現場。最佳運科實踐獎由張勝煇獲獎，周文毅獲選手照護貢獻獎，棒球傳奇郭泰源則獲頒終身成就獎。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N8",
+        "id": "https://news.pts.org.tw/article/839748",
+        "source": "公視新聞網",
+        "title": "張勝煇、周文毅獲頒宏道獎 棒球傳奇郭泰源得終身成就獎",
+        "url": "https://news.pts.org.tw/article/839748",
+        "published_at": "2026-12-12T13:21:21+08:00",
+        "summary": "為了致敬長期為台灣體育發展付出的體育工作者，第9屆宏道獎今（12）日頒獎。總統賴清德、運動部長李洋親臨現場。最佳運科實踐獎頒給基層田徑教練張勝煇，最佳選手照護貢獻獎是周文毅醫師，終身成就獎則是頒給有「東方特快車」稱號的棒球傳奇郭泰源。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "張勝煇、周文毅獲頒宏道獎 棒球傳奇郭泰源得終身成就獎",
+          "url": "https://news.pts.org.tw/article/839748",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1211_基輔汽車爆炸_烏克蘭",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "基輔爆炸",
+      "title": "基輔使館區汽車爆炸案釀4死 烏軍準將等3軍官罹難",
+      "digest": "烏克蘭首都基輔市中心近使館區11日發生汽車爆炸案造成4死，其中包括烏軍準將希爾琴科等3名軍官，烏方定調為俄羅斯主導的恐怖攻擊。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N9",
+        "id": "https://news.pts.org.tw/article/839743",
+        "source": "公視新聞網",
+        "title": "基輔使館區汽車爆炸 烏軍准將等4人罹難",
+        "url": "https://news.pts.org.tw/article/839743",
+        "published_at": "2026-12-12T12:41:30+08:00",
+        "summary": "烏克蘭首都基輔市中心，11日發生一起汽車爆炸案，地點靠近使館區與餐廳，造成4人死亡；其中包括曾任烏克蘭北方作戰司令部副司令，准將希爾琴科在內的3名軍官，烏方定調這是一起俄羅斯主導的恐怖攻擊。同一天，東南部的札波羅熱也傳出2輛公車遭俄軍襲擊，造成25人罹難。此外，美國總統川普表示，俄羅斯總統蒲亭已同意，在新年與東正教聖誕節期間停火，雙方也敲定將進行開戰以來最大規模，共3404人的戰俘交換。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "基輔使館區汽車爆炸 烏軍准將等4人罹難",
+          "url": "https://news.pts.org.tw/article/839743",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_休傑克曼投資_諾維奇",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "休傑克曼",
+      "title": "傳休傑克曼有意投資英冠球隊諾維奇 諾維奇股東證實洽談中",
+      "digest": "好萊塢影星休傑克曼傳出將跨足英格蘭足球圈，投資英冠球隊諾維奇，諾維奇股東已證實雙方洽談順利。這項投資也讓繼萊恩雷諾斯之後的另一位好萊塢巨星加入足壇經營行列。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N10",
+        "id": "https://news.pts.org.tw/article/839733",
+        "source": "公視新聞網",
+        "title": "休傑克曼有意投資英冠球隊 「諾維奇」股東證實洽談順利",
+        "url": "https://news.pts.org.tw/article/839733",
+        "published_at": "2026-12-12T12:40:43+08:00",
+        "summary": "好萊塢影星「金鋼狼」休傑克曼，將跨足英格蘭足球圈，投資英冠球隊諾維奇。巧合的是，另一位超級英雄「死侍」萊恩雷諾斯，也是英冠球隊雷克斯漢姆的共同持有人。休傑克曼與雷諾斯這兩位好萊塢好友，也因為足球投資，讓銀幕上的英雄對決延伸到球壇。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "休傑克曼有意投資英冠球隊 「諾維奇」股東證實洽談順利",
+          "url": "https://news.pts.org.tw/article/839733",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_保力溪口陸蟹_恆春半島",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "生態保育",
+      "title": "屏東恆春半島陸蟹繁殖季到來 車城保力溪口族群面臨生存危機",
+      "digest": "屏東恆春半島陸蟹迎來繁殖高峰期，陸蟹媽媽必須從棲息地遷徙至海邊產卵。對車城保力溪口的族群而言，這段護卵之路充滿交通與環境等生存考驗。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N11",
+        "id": "https://news.pts.org.tw/article/837075",
+        "source": "公視新聞網",
+        "title": "蟹蟹，再聯絡？恆春半島保力溪口陸蟹面臨的生存困境】【我們的島】",
+        "url": "https://news.pts.org.tw/article/837075",
+        "published_at": "2026-12-12T13:50:03+08:00",
+        "summary": "每年農曆5到8月，是屏東恆春半島陸蟹繁殖高峰期，在新月與滿月前後，陸蟹媽媽會從日常棲息的海岸灌木叢、礁岩下，遷徙到海邊生寶寶。這段路對車城保力溪口的族群來說，是充滿驚險的玩命關頭。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "公視新聞網"
+      ],
+      "source_links": [
+        {
+          "source": "公視新聞網",
+          "title": "蟹蟹，再聯絡？恆春半島保力溪口陸蟹面臨的生存困境】【我們的島】",
+          "url": "https://news.pts.org.tw/article/837075",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_國軍教召制度_國防部",
+      "content_type": "digest",
+      "category": "政策",
+      "tag": "後備教召",
+      "title": "國防部說明教召選員機制 非隨機抽籤將按階級專長等條件辦理",
+      "digest": "針對明年起後備軍人教召調整為1年1次、每次14天，國防部今天表示，教召選員機制是依各部隊任務需求，按後備軍人階級、軍職專長、退伍年限與召訓紀錄辦理，並非隨機抽籤。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "後備教召",
+        "國防部",
+        "教召選員機制"
+      ],
+      "primary": {
+        "batch_code": "N13",
+        "id": "https://www.cna.com.tw/news/aipl/202612120085.aspx",
+        "source": "中央通訊社",
+        "title": "誰會被選上教召？國防部：非隨機抽籤、按階級專長等條件",
+        "url": "https://www.cna.com.tw/news/aipl/202612120085.aspx",
+        "published_at": "2026-12-12T13:26:58+08:00",
+        "summary": "（中央社記者吳書緯台北12日電）針對明年起後備軍人教召調整為1年1次、連訓4年、每次14天，國防部今天表示，教召選員機制依各部隊任務需求，按後備軍人階級、軍職專長、退伍年限及召訓紀錄等條件辦理，並非隨機抽籤。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "風傳媒",
+        "聯合新聞網",
+        "風傳媒 on MSN"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "誰會被選上教召？國防部：非隨機抽籤、按階級專長等條件",
+          "url": "https://www.cna.com.tw/news/aipl/202612120085.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "教召新制每年1召連訓4年 國防部：依敵情威脅、戰力需要",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%25AF%258F%25E5%25B9%25B41%25E5%258F%25AC%25E9%2580%25A3%25E8%25A8%25934%25E5%25B9%25B4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8-%25E4%25BE%259D%25E6%2595%25B5%25E6%2583%2585%25E5%25A8%2581%25E8%2584%2585-%25E6%2588%25B0%25E5%258A%259B%25E9%259C%2580%25E8%25A6%2581-071412039.html&c=5830799528516303942&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "風傳媒",
+          "title": "教召不是隨機抽籤！國防部新制擴大規模，選員條件、免召資格曝，一鍵查詢自己有沒有中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190296&c=676424760073959803&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "教召一年一召新制挨批太擾民 怨選員不公、倒楣皆基層",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9935392&c=7510363720064180461&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "國防部認了！教召並非隨機抽籤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E8%25AA%258D%25E4%25BA%2586-%25E6%2595%2599%25E5%258F%25AC%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F%25E6%258A%25BD%25E7%25B1%25A4-044315048.html&c=6460710950909636329&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "風傳媒 on MSN",
+          "title": "教召新制會「重複中籤」? 國防部4點聲明澄清：選員並非隨機，不存在重複動員問題",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "教召新制每年1召連訓4年 國防部：依敵情威脅、戰力需要",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%25AF%258F%25E5%25B9%25B41%25E5%258F%25AC%25E9%2580%25A3%25E8%25A8%25934%25E5%25B9%25B4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8-%25E4%25BE%259D%25E6%2595%25B5%25E6%2583%2585%25E5%25A8%2581%25E8%2584%2585-%25E6%2588%25B0%25E5%258A%259B%25E9%259C%2580%25E8%25A6%2581-071412039.html&c=5830799528516303942&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 23:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "風傳媒",
+          "title": "教召不是隨機抽籤！國防部新制擴大規模，選員條件、免召資格曝，一鍵查詢自己有沒有中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190296&c=676424760073959803&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:39:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "聯合新聞網",
+          "title": "教召一年一召新制挨批太擾民 怨選員不公、倒楣皆基層",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9935392&c=7510363720064180461&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "國防部認了！教召並非隨機抽籤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E8%25AA%258D%25E4%25BA%2586-%25E6%2595%2599%25E5%258F%25AC%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F%25E6%258A%25BD%25E7%25B1%25A4-044315048.html&c=6460710950909636329&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "風傳媒 on MSN",
+          "title": "教召新制會「重複中籤」? 國防部4點聲明澄清：選員並非隨機，不存在重複動員問題",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 22:07:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[Yahoo奇摩新聞] 將 Yahoo 設為首選來源，在 Google 上查看更多我們的精彩報導 加入首選來源（另開新視窗） 後備軍人教召將自明年起改為1年1召、每次14天、連續4年，近日引發外界議論及後備役男反彈。對此，國防部再度有最新回應。國軍教召示意圖。(圖/宋玉寧攝) 國防部針對國軍教育召集作法的調整，今（12）日發布新聞稿表示，教召制度調整，主要是因應敵情威脅及強化戰力…",
+        "[風傳媒] 2027年（民國116年）後備軍人教育召集制度將迎來調整，教召改為連續4年、每年召集1次，每次訓練14天，消息公布後，引起不少後備軍人關注。國防部說明，新制主要是為了延續訓練成果、強化常備部隊與後備部隊的戰力銜接，並強調教召選員並非隨機抽籤，而是依照部隊任務需求、軍職專長及個人召訓紀錄等條件安排。此外，2027年度教召資訊已於2026年12月8日開放線上查…",
+        "[聯合新聞網] 後備軍人教召從明年起改為「一年一召」，民眾反彈，抱怨國防部擾民。有網友反映選員不公與訓練流於形式，國民黨立院黨團也提出四大教召亂象。國防部回應，教召是後備軍人的法定義務，這次調整除了能縮短訓練間隔、累積訓練成果外，也有利於後續的生涯規畫及工作安排。",
+        "[Yahoo奇摩新聞] 國防部實施一年一召政策後，教召頻率引發討論。近日一名網友發文崩潰表示，自己才剛結束教召12天，因好奇上網查詢，竟發現明年再度中獎，貼文引發熱議。許多苦主紛紛現身分享連續中獎經驗，更讓「沒事別查教召」的都市傳說再度甚囂塵上。有曾任預官的網友透露，動員單位常直接複製前一次名單，導致被教召過的人往往會一再中標。"
+      ],
+      "google_cross_angles": [
+        "[民報] 2027教召查詢系統開放！退伍召集年限、14天薪資與免召資格一次看 - 民報",
+        "[自由軍武頻道] 2027年教召開放查詢 網站上線1天塞爆「轉圈圈」 - 自由軍武頻道",
+        "[Newtalk新聞] 注意！後備教召新變革 明年起「固定編組、連訓4年、每次14天」 - Newtalk新聞",
+        "[中央社 CNA] 誰會被選上教召？國防部：非隨機抽籤、按階級專長等條件| 政治 - 中央社 CNA",
+        "[Yahoo新聞] 明年起教召改1年1次連訓4年 國防部：選員按階級、專長等條件 非隨機抽籤 - Yahoo新聞"
+      ]
+    },
+    {
+      "fp": "1212_台灣智慧國家方案_算力設施",
+      "content_type": "digest",
+      "category": "科技",
+      "tag": "算力設施",
+      "title": "政院：未來10年公私協力投入千億美元 建置2GW算力設施",
+      "digest": "行政院長卓榮泰今天表示，配合「台灣智慧國家行動方案」，未來10年公私部門將透過1000億美元，建置2GW規模的先進算力基礎設施，全面建構主權AI並促進產業轉型。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "算力基礎設施",
+        "行政院",
+        "台灣智慧國家行動方案"
+      ],
+      "primary": {
+        "batch_code": "N14",
+        "id": "https://www.cna.com.tw/news/aipl/202612120069.aspx",
+        "source": "中央通訊社",
+        "title": "卓榮泰：10年千億美元 公私協力推2GW算力設施",
+        "url": "https://www.cna.com.tw/news/aipl/202612120069.aspx",
+        "published_at": "2026-12-12T12:19:21+08:00",
+        "summary": "（中央社記者賴于榛台北12日電）總統賴清德昨天提出「台灣智慧國家行動方案」，行政院長卓榮泰今天說，方案包含建構主權AI基礎建設、強化核心關鍵技術、促進產業轉型升級，未來10年公私部門將透過1000億美元，建置2GW規模的先進算力基礎設施，讓大中小產業都能用到算力建設，民眾也能受惠智慧生活圈。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社",
+        "工商時報",
+        "聯合新聞網",
+        "CTWANT",
+        "Radio Taiwan International"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "卓榮泰：10年千億美元 公私協力推2GW算力設施",
+          "url": "https://www.cna.com.tw/news/aipl/202612120069.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "工商時報",
+          "title": "國科會AI先進算力基礎設施 動土",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700056-439901&c=12946331725226003069&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "總統：十年投資3.3兆建先進算力 三大支柱發展主權AI模型",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9935374&c=11322831409841448820&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "工商時報",
+          "title": "台灣主權AI大計曝光！卓榮泰：10年千億美元 公私協力打造2GW算力、傳產也能受惠",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700485-430101&c=8509001330154916996&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "CTWANT",
+          "title": "卓榮泰不副署普發2萬元 政院：恐舉債超過法定上限 籲立院速審1萬元預算",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f510600%2f&c=1860029150823444598&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Radio Taiwan International",
+          "title": "卓・行政院長、中国の選挙介入に警戒 2028年総統選に向け対策強化へ",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1056405&c=12293148528355980904&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "工商時報",
+          "title": "國科會AI先進算力基礎設施 動土",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700056-439901&c=12946331725226003069&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "聯合新聞網",
+          "title": "總統：十年投資3.3兆建先進算力 三大支柱發展主權AI模型",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9935374&c=11322831409841448820&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:49:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "工商時報",
+          "title": "台灣主權AI大計曝光！卓榮泰：10年千億美元 公私協力打造2GW算力、傳產也能受惠",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700485-430101&c=8509001330154916996&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:56:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "CTWANT",
+          "title": "卓榮泰不副署普發2萬元 政院：恐舉債超過法定上限 籲立院速審1萬元預算",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f510600%2f&c=1860029150823444598&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 04:20:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Radio Taiwan International",
+          "title": "卓・行政院長、中国の選挙介入に警戒 2028年総統選に向け対策強化へ",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1056405&c=12293148528355980904&mkt=zh-tw",
+          "published_at": "Tue, 08 Dec 2026 20:27:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[工商時報] 國科會強化台灣AI與高效能運算基礎設施，由轄下國研院國網中心建造的「智慧創新算力中心」，11日在台南沙崙舉行動土典禮。總統賴清德親臨主持，並宣布將推出台灣智慧國家行動方案，其中，建構主權AI基礎建設，規劃未來十年透過公私協力帶動1,000億美元投資，建置至少2GW規模先進算力基礎設施。",
+        "[聯合新聞網] 賴清德總統昨（11）日宣布推出「台灣智慧國家行動方案」，規劃未來十年內，透過公私協力帶動1,000億美元（約新台幣3.3兆元）投資，建置至少2GW（百萬瓩）規模先進算力基礎設施；同步發展主權AI模型與應用平台，提升自主發展AI能力。",
+        "[工商時報] 總統賴清德昨天提出「台灣智慧國家行動方案」，行政院長卓榮泰今天說，方案包含建構主權AI基礎建設、強化核心關鍵技術、促進產業轉型升級，未來10年公私部門將透過1000億美元，建置2GW規模的先進算力基礎設施，讓大中小產業都能用到算力建設，民眾也能受惠智慧生活圈。",
+        "[CTWANT] 行政院發言人李慧芝接受《POP撞新聞》專訪，說明卓榮泰不副署普發2萬元特別條例的原因，強調相關政策恐使政府舉債超過法定上限，並呼籲立法院儘速完成總預算審議，讓普發1萬元有機會在農曆春節前入帳。（圖／報系資料庫） ..."
+      ],
+      "google_cross_angles": [
+        "[工商時報] 國科會AI先進算力基礎設施動土- 日報 - 工商時報",
+        "[中時新聞網] 國科會AI先進算力基礎設施動土- 財經要聞- 工商時報 - 中時新聞網",
+        "[TechNews 科技新報] 台灣十年拚 2 GW 算力建設，沙崙智慧創新算力中心動土 - TechNews 科技新報",
+        "[Yahoo新聞] 黃仁勳來台40次都不願見我政府官員？行政院回應了 - Yahoo新聞",
+        "[工商時報] 黃仁勳稱來台40次未見過台灣官員行政院這樣說- 要聞 - 工商時報"
+      ]
+    },
+    {
+      "fp": "1212_中央總預算案_普發1萬元",
+      "content_type": "digest",
+      "category": "政治",
+      "tag": "總預算案",
+      "title": "賴總統盼立院盡快審竣總預算案 讓民眾春節前領取AI紅利1萬元",
+      "digest": "總統賴清德今天表示，希望立法院不分黨派盡快審竣116年度中央政府總預算案，讓國民在農曆春節前能順利拿到AI紅利新台幣1萬元。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "中央政府總預算案",
+        "賴清德",
+        "普發1萬元"
+      ],
+      "primary": {
+        "batch_code": "N15",
+        "id": "https://www.cna.com.tw/news/aipl/202612120061.aspx",
+        "source": "中央通訊社",
+        "title": "賴總統盼立院盡快審竣總預算案 春節前普發1萬元",
+        "url": "https://www.cna.com.tw/news/aipl/202612120061.aspx",
+        "published_at": "2026-12-12T11:44:03+08:00",
+        "summary": "（中央社台北12日電）總統賴清德今天表示，很希望立法院不分黨派，盡快審竣116年度中央政府總預算案，讓國民在農曆春節前拿到人工智慧（AI）紅利新台幣1萬元。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社",
+        "中央廣播電臺",
+        "Yahoo奇摩新聞",
+        "工商時報",
+        "NOWnews今日新聞"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "賴總統盼立院盡快審竣總預算案 春節前普發1萬元",
+          "url": "https://www.cna.com.tw/news/aipl/202612120061.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央廣播電臺",
+          "title": "賴總統再喊話立院儘速審議總預算 盼普發1萬農曆年前入袋",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0675daf346bea0ed8e89d84925cb&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057079&c=7429353117580865565&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "總預算審議進度落後恐影響普發現金 賴清德盼朝野盡速審查",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0675daf346bea0ed8e89d84925cb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E5%25AF%25A9%25E8%25AD%25B0%25E9%2580%25B2%25E5%25BA%25A6%25E8%2590%25BD%25E5%25BE%258C%25E6%2581%2590%25E5%25BD%25B1%25E9%259F%25BF%25E6%2599%25AE%25E7%2599%25BC%25E7%258F%25BE%25E9%2587%2591-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E7%259B%25BC%25E6%259C%259D%25E9%2587%258E%25E7%259B%25A1%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5-024000653.html&c=15015639539958791456&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "工商時報",
+          "title": "過年前能領到1萬元嗎？賴總統盼立院盡速審竣總預算案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0675daf346bea0ed8e89d84925cb&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700433-430101&c=18209769587068659792&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "賴清德細數棒球傳奇史！郭泰源笑稱聽到屁股發麻 王建民親自獻花",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0676ff434f2cbe4610f75bff90a8&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6900257&c=11024263409501016825&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "罕見一幕！賴清德被王金平邀來受訪 談年前普發1萬再喊話立院",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0676ff434f2cbe4610f75bff90a8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BD%2595%25E8%25A6%258B-%25E5%25B9%2595-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E8%25A2%25AB%25E7%258E%258B%25E9%2587%2591%25E5%25B9%25B3%25E9%2582%2580%25E4%25BE%2586%25E5%258F%2597%25E8%25A8%25AA-%25E8%25AB%2587%25E5%25B9%25B4%25E5%2589%258D%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2586%258D%25E5%2596%258A%25E8%25A9%25B1%25E7%25AB%258B%25E9%2599%25A2-024140317.html&c=12909199953879836414&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "中央廣播電臺",
+          "title": "賴總統再喊話立院儘速審議總預算 盼普發1萬農曆年前入袋",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0675daf346bea0ed8e89d84925cb&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057079&c=7429353117580865565&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "總預算審議進度落後恐影響普發現金 賴清德盼朝野盡速審查",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0675daf346bea0ed8e89d84925cb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E5%25AF%25A9%25E8%25AD%25B0%25E9%2580%25B2%25E5%25BA%25A6%25E8%2590%25BD%25E5%25BE%258C%25E6%2581%2590%25E5%25BD%25B1%25E9%259F%25BF%25E6%2599%25AE%25E7%2599%25BC%25E7%258F%25BE%25E9%2587%2591-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E7%259B%25BC%25E6%259C%259D%25E9%2587%258E%25E7%259B%25A1%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5-024000653.html&c=15015639539958791456&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:41:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "工商時報",
+          "title": "過年前能領到1萬元嗎？賴總統盼立院盡速審竣總預算案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0675daf346bea0ed8e89d84925cb&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700433-430101&c=18209769587068659792&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "NOWnews今日新聞",
+          "title": "賴清德細數棒球傳奇史！郭泰源笑稱聽到屁股發麻 王建民親自獻花",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0676ff434f2cbe4610f75bff90a8&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6900257&c=11024263409501016825&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "罕見一幕！賴清德被王金平邀來受訪 談年前普發1萬再喊話立院",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0676ff434f2cbe4610f75bff90a8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BD%2595%25E8%25A6%258B-%25E5%25B9%2595-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E8%25A2%25AB%25E7%258E%258B%25E9%2587%2591%25E5%25B9%25B3%25E9%2582%2580%25E4%25BE%2586%25E5%258F%2597%25E8%25A8%25AA-%25E8%25AB%2587%25E5%25B9%25B4%25E5%2589%258D%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2586%258D%25E5%2596%258A%25E8%25A9%25B1%25E7%25AB%258B%25E9%2599%25A2-024140317.html&c=12909199953879836414&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[中央廣播電臺] 行政院將「AI紅利全民共享」普發現金1萬元經費編入明年度中央政府總預算案，但總預算案至今仍未三讀。賴清德總統今天 (12日)再度向立法院朝野黨團喊話，希望立法院不分黨派，儘速完成總預算審議，讓國人能在農曆春節前領到AI紅利1萬元，也讓各項福國利民的預算順利推動。",
+        "[Yahoo奇摩新聞] 立法院審查116年度中央政府總預算案進度落後，目前約有3成機關預算提案尚未截止收件，恐影響普發現金1萬元。總統賴清德今天（12日）受訪表示，他們總是很希望立法院不分黨派都能夠盡速審議中央政府總預算，讓每一個國人可以在農曆過年前拿到AI紅利。",
+        "[工商時報] 賴總統上午在台北市出席「第9屆宏道獎頒獎典禮」，接受媒體聯訪表示，一些福國利民經費都編列在總預算案中，包括國防、經濟發展、教育、文化與交通建設等，對國家進步、經濟發展與人民生活至關重要，拜託立法院不分黨派都能在春節前盡快審竣總預算案。",
+        "[NOWnews今日新聞] 台灣棒球傳奇名將「東方特快車」郭泰源今（12）日榮獲第9屆宏道獎終身成就獎，由總統賴清德親自頒獎，旅美名將王建民也特別上台獻花。身為資深棒球迷的賴清德，致詞時從郭泰源高中棄打從投、1983年亞洲盃單日狂投17局擊敗日韓，到旅日117勝等傳奇事蹟如數家珍，更自曝曾夢想成為棒球選手，可惜沒能實現，後來才走上行醫及從政之路。郭泰源聽完則幽默直呼：「其實坐在那邊，…"
+      ],
+      "google_cross_angles": [
+        "[Rti 中央廣播電臺] 賴總統再喊話立院儘速審議總預算 盼普發1萬農曆年前入袋 - Rti 中央廣播電臺",
+        "[中央社 CNA] 賴總統盼立院盡快審竣總預算案春節前普發1萬元| 政治 - 中央社 CNA",
+        "[鏡週刊Mirror Media] 總預算審議進度落後恐影響普發現金 賴清德盼朝野盡速審查 - 鏡週刊Mirror Media",
+        "[三立新聞] 出席名單曝光！賴清德明圓山宴請綠營19選將 沈伯洋出席、兩女將請假 - 三立新聞",
+        "[台視新聞網] 傳賴清德有意徵召補選台南立委 王義川喊「會準備」 - 台視新聞網"
+      ]
+    },
+    {
+      "fp": "1212_議長選舉藍白合_黃國昌",
+      "content_type": "digest",
+      "category": "政治",
+      "tag": "議長選舉",
+      "title": "談正副議長選舉藍白合 黃國昌：未見國民黨中央參與",
+      "digest": "民眾黨主席黃國昌今天表示，正副議長選舉目前僅有國民黨地方人士與民眾黨溝通，未見國民黨中央參與；且台中黨籍候選人選舉委屈仍未獲交代，不知還有什麼談的基礎。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 5.0,
+      "search_keywords": [
+        "正副議長選舉",
+        "黃國昌",
+        "民眾黨"
+      ],
+      "primary": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/aipl/202612120055.aspx",
+        "source": "中央通訊社",
+        "title": "談議長選舉藍白合 黃國昌：未見國民黨中央參與",
+        "url": "https://www.cna.com.tw/news/aipl/202612120055.aspx",
+        "published_at": "2026-12-12T11:16:50+08:00",
+        "summary": "（中央社記者魯鋼駿新竹市12日電）民眾黨主席黃國昌今天說，正副議長選舉已有國民黨地方人士與民眾黨溝通，未見國民黨中央參與；台中民眾黨議員候選人選舉期間所受委屈，國民黨仍未給予交代，不知還有什麼談的基礎。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N6",
+          "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wNk9SMS1XVFF5RVN2U0dkckRmdmhBTjJmRVRvZXZwNUFyZkpvR3dfTEt0dnpENk5UY2RNRDZDS1dvOXVNSXNGTdIBTEFVX3lxTE8ybEpsTVBxSGZJTm9EVVBOMlVzYTdqcU9QRmwwa01lczBBUERpTHRBVFE4cVg4WkFRcU1DWFRGanllTVA5SWlfQnRzVDM?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "向民眾黨6席拋橄欖枝！議長選舉爭在野支持 林亮君：保有合作最大彈性 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wNk9SMS1XVFF5RVN2U0dkckRmdmhBTjJmRVRvZXZwNUFyZkpvR3dfTEt0dnpENk5UY2RNRDZDS1dvOXVNSXNGTdIBTEFVX3lxTE8ybEpsTVBxSGZJTm9EVVBOMlVzYTdqcU9QRmwwa01lczBBUERpTHRBVFE4cVg4WkFRcU1DWFRGanllTVA5SWlfQnRzVDM?oc=5",
+          "published_at": "2026-12-12T13:12:00+08:00",
+          "summary": "向民眾黨6席拋橄欖枝！議長選舉爭在野支持 林亮君：保有合作最大彈性 三立新聞 國民黨台北市議長初選 議員陳炳甫表態12/15登記 中央社 CNA 陳炳甫獲悉戴錫欽退選急致電！未接改傳訊 戴示警新議長一大難題：31席只是「脆弱過半」 Yahoo新聞 陳炳甫表態參選北市議長爭取友黨合作 要見柯文哲和黃國昌、新黨主席 UDN 陳炳甫選台北議長！鍾小平揭藍營策略：按兵不動看綠白是否合作 三立新聞",
+          "role": "相關新聞"
+        },
+        {
+          "batch_code": "N7",
+          "id": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPLVQ4dWJSdGxhU0NmQ2p4dHRDNi1SYTE2TGY0YWk1QU9aVDNfeHF6WWhDd1lQaVRmdVFWaG9OTmpPYWZXT1pnWnV6eDAyU1pJLUpzZVV5WDJNYUkxeFVURlYxTDBiN0pNSFRqSlZramh4LTd2VnVTQWQ1eHRmbjhpY0JpWFg5SjdmUGppTjRzSXRjMEhvSDhpWFFaZXNfYnhPZDl6TGtBY2xUSVlyWlVMajNPbE0tcXVmRTBSZXhEM2hEVHRDaTVxNUs1SmtLQjdwcU93Q3lKcjFqZGRTa2VmWFhxMGhJUDNvcTNmUjJPN3FRbTBLdTFjSFJZNHF6c3BPdDFvQjNGbndUWVNOS1FDV05CZG51WUZkT19XemJ6XzY5aVo0M1JqQU5vWGlpSVBMMWhhV29hdExZcDQ0cUp5NzE4RzFMeVFPZUUxa0tGSU1YTUlOZm52U1RkaDdLZDNQM0MweUZjY3lwLTRN?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "表態「選總統機率近於零」遭綠委酸 黃國昌：民進黨很奇怪、管很寬 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPLVQ4dWJSdGxhU0NmQ2p4dHRDNi1SYTE2TGY0YWk1QU9aVDNfeHF6WWhDd1lQaVRmdVFWaG9OTmpPYWZXT1pnWnV6eDAyU1pJLUpzZVV5WDJNYUkxeFVURlYxTDBiN0pNSFRqSlZramh4LTd2VnVTQWQ1eHRmbjhpY0JpWFg5SjdmUGppTjRzSXRjMEhvSDhpWFFaZXNfYnhPZDl6TGtBY2xUSVlyWlVMajNPbE0tcXVmRTBSZXhEM2hEVHRDaTVxNUs1SmtLQjdwcU93Q3lKcjFqZGRTa2VmWFhxMGhJUDNvcTNmUjJPN3FRbTBLdTFjSFJZNHF6c3BPdDFvQjNGbndUWVNOS1FDV05CZG51WUZkT19XemJ6XzY5aVo0M1JqQU5vWGlpSVBMMWhhV29hdExZcDQ0cUp5NzE4RzFMeVFPZUUxa0tGSU1YTUlOZm52U1RkaDdLZDNQM0MweUZjY3lwLTRN?oc=5",
+          "published_at": "2026-12-12T12:55:22+08:00",
+          "summary": "表態「選總統機率近於零」遭綠委酸 黃國昌：民進黨很奇怪、管很寬 Yahoo新聞 鄭麗文：為2028年政黨輪替國民黨要團結一致| 政治 中央社 CNA 參選「趨近於零」被疑 黃國昌轟賴清德：你叫林俊憲管這麼寬的嗎？ 自由時報 總統大選何時提名？ 藍委建議春節前確定提名辦法 Rti 中央廣播電臺 立委補選藍白怎麼談？黃國昌稱國民黨窗口「處於歇業狀態」無從溝通| 政治 Newtalk新聞",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N6",
+          "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wNk9SMS1XVFF5RVN2U0dkckRmdmhBTjJmRVRvZXZwNUFyZkpvR3dfTEt0dnpENk5UY2RNRDZDS1dvOXVNSXNGTdIBTEFVX3lxTE8ybEpsTVBxSGZJTm9EVVBOMlVzYTdqcU9QRmwwa01lczBBUERpTHRBVFE4cVg4WkFRcU1DWFRGanllTVA5SWlfQnRzVDM?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "向民眾黨6席拋橄欖枝！議長選舉爭在野支持 林亮君：保有合作最大彈性 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wNk9SMS1XVFF5RVN2U0dkckRmdmhBTjJmRVRvZXZwNUFyZkpvR3dfTEt0dnpENk5UY2RNRDZDS1dvOXVNSXNGTdIBTEFVX3lxTE8ybEpsTVBxSGZJTm9EVVBOMlVzYTdqcU9QRmwwa01lczBBUERpTHRBVFE4cVg4WkFRcU1DWFRGanllTVA5SWlfQnRzVDM?oc=5",
+          "published_at": "2026-12-12T13:12:00+08:00",
+          "summary": "向民眾黨6席拋橄欖枝！議長選舉爭在野支持 林亮君：保有合作最大彈性 三立新聞 國民黨台北市議長初選 議員陳炳甫表態12/15登記 中央社 CNA 陳炳甫獲悉戴錫欽退選急致電！未接改傳訊 戴示警新議長一大難題：31席只是「脆弱過半」 Yahoo新聞 陳炳甫表態參選北市議長爭取友黨合作 要見柯文哲和黃國昌、新黨主席 UDN 陳炳甫選台北議長！鍾小平揭藍營策略：按兵不動看綠白是否合作 三立新聞",
+          "role": "相關新聞"
+        },
+        {
+          "batch_code": "N7",
+          "id": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPLVQ4dWJSdGxhU0NmQ2p4dHRDNi1SYTE2TGY0YWk1QU9aVDNfeHF6WWhDd1lQaVRmdVFWaG9OTmpPYWZXT1pnWnV6eDAyU1pJLUpzZVV5WDJNYUkxeFVURlYxTDBiN0pNSFRqSlZramh4LTd2VnVTQWQ1eHRmbjhpY0JpWFg5SjdmUGppTjRzSXRjMEhvSDhpWFFaZXNfYnhPZDl6TGtBY2xUSVlyWlVMajNPbE0tcXVmRTBSZXhEM2hEVHRDaTVxNUs1SmtLQjdwcU93Q3lKcjFqZGRTa2VmWFhxMGhJUDNvcTNmUjJPN3FRbTBLdTFjSFJZNHF6c3BPdDFvQjNGbndUWVNOS1FDV05CZG51WUZkT19XemJ6XzY5aVo0M1JqQU5vWGlpSVBMMWhhV29hdExZcDQ0cUp5NzE4RzFMeVFPZUUxa0tGSU1YTUlOZm52U1RkaDdLZDNQM0MweUZjY3lwLTRN?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "表態「選總統機率近於零」遭綠委酸 黃國昌：民進黨很奇怪、管很寬 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPLVQ4dWJSdGxhU0NmQ2p4dHRDNi1SYTE2TGY0YWk1QU9aVDNfeHF6WWhDd1lQaVRmdVFWaG9OTmpPYWZXT1pnWnV6eDAyU1pJLUpzZVV5WDJNYUkxeFVURlYxTDBiN0pNSFRqSlZramh4LTd2VnVTQWQ1eHRmbjhpY0JpWFg5SjdmUGppTjRzSXRjMEhvSDhpWFFaZXNfYnhPZDl6TGtBY2xUSVlyWlVMajNPbE0tcXVmRTBSZXhEM2hEVHRDaTVxNUs1SmtLQjdwcU93Q3lKcjFqZGRTa2VmWFhxMGhJUDNvcTNmUjJPN3FRbTBLdTFjSFJZNHF6c3BPdDFvQjNGbndUWVNOS1FDV05CZG51WUZkT19XemJ6XzY5aVo0M1JqQU5vWGlpSVBMMWhhV29hdExZcDQ0cUp5NzE4RzFMeVFPZUUxa0tGSU1YTUlOZm52U1RkaDdLZDNQM0MweUZjY3lwLTRN?oc=5",
+          "published_at": "2026-12-12T12:55:22+08:00",
+          "summary": "表態「選總統機率近於零」遭綠委酸 黃國昌：民進黨很奇怪、管很寬 Yahoo新聞 鄭麗文：為2028年政黨輪替國民黨要團結一致| 政治 中央社 CNA 參選「趨近於零」被疑 黃國昌轟賴清德：你叫林俊憲管這麼寬的嗎？ 自由時報 總統大選何時提名？ 藍委建議春節前確定提名辦法 Rti 中央廣播電臺 立委補選藍白怎麼談？黃國昌稱國民黨窗口「處於歇業狀態」無從溝通| 政治 Newtalk新聞",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "中央通訊社",
+        "Google新聞台灣焦點",
+        "聯合新聞網",
+        "自由時報電子報",
+        "leho",
+        "Yahoo奇摩新聞"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "談議長選舉藍白合 黃國昌：未見國民黨中央參與",
+          "url": "https://www.cna.com.tw/news/aipl/202612120055.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "向民眾黨6席拋橄欖枝！議長選舉爭在野支持 林亮君：保有合作最大彈性 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4wNk9SMS1XVFF5RVN2U0dkckRmdmhBTjJmRVRvZXZwNUFyZkpvR3dfTEt0dnpENk5UY2RNRDZDS1dvOXVNSXNGTdIBTEFVX3lxTE8ybEpsTVBxSGZJTm9EVVBOMlVzYTdqcU9QRmwwa01lczBBUERpTHRBVFE4cVg4WkFRcU1DWFRGanllTVA5SWlfQnRzVDM?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "表態「選總統機率近於零」遭綠委酸 黃國昌：民進黨很奇怪、管很寬 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPLVQ4dWJSdGxhU0NmQ2p4dHRDNi1SYTE2TGY0YWk1QU9aVDNfeHF6WWhDd1lQaVRmdVFWaG9OTmpPYWZXT1pnWnV6eDAyU1pJLUpzZVV5WDJNYUkxeFVURlYxTDBiN0pNSFRqSlZramh4LTd2VnVTQWQ1eHRmbjhpY0JpWFg5SjdmUGppTjRzSXRjMEhvSDhpWFFaZXNfYnhPZDl6TGtBY2xUSVlyWlVMajNPbE0tcXVmRTBSZXhEM2hEVHRDaTVxNUs1SmtLQjdwcU93Q3lKcjFqZGRTa2VmWFhxMGhJUDNvcTNmUjJPN3FRbTBLdTFjSFJZNHF6c3BPdDFvQjNGbndUWVNOS1FDV05CZG51WUZkT19XemJ6XzY5aVo0M1JqQU5vWGlpSVBMMWhhV29hdExZcDQ0cUp5NzE4RzFMeVFPZUUxa0tGSU1YTUlOZm52U1RkaDdLZDNQM0MweUZjY3lwLTRN?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "台中正副議長選舉關鍵1票 無黨籍吳佩芸：可能參考民眾黨",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067793fe489a87731923c5671662&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9933604&c=13554395505770247403&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "自由時報電子報",
+          "title": "屏縣正副議長選舉 藍「盧周配」對決綠「李羅配」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067793fe489a87731923c5671662&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2flife%2fpaper%2f1781969&c=7368396941967724095&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "leho",
+          "title": "台中市議會正副議長選舉「藍白合」傳變數？江和樹：國民黨至今未表態、民眾黨3席將同進退",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067793fe489a87731923c5671662&url=https%3a%2f%2fleho.com.tw%2farchives%2f450884&c=14885937667603349079&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "立委補選藍白怎麼談？黃國昌稱國民黨窗口「處於歇業狀態」無從溝通",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067850c34cb8bca209e6b0602be9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E8%2597%258D%25E7%2599%25BD%25E6%2580%258E%25E9%25BA%25BC%25E8%25AB%2587-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E7%25A8%25B1%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E7%25AA%2597%25E5%258F%25A3-%25E8%2599%2595%25E6%2596%25BC%25E6%25AD%2587%25E6%25A5%25AD%25E7%258B%2580%25E6%2585%258B-%25E7%2584%25A1%25E5%25BE%259E%25E6%25BA%259D%25E9%2580%259A-034544224.html&c=16780381142852227393&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "民眾黨新竹辦民代共識營 黃國昌：當選高興一晚就好、延續認真文化",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067850c34cb8bca209e6b0602be9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7324%2f9935714&c=9270890163590765735&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "聯合新聞網",
+          "title": "台中正副議長選舉關鍵1票 無黨籍吳佩芸：可能參考民眾黨",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067793fe489a87731923c5671662&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9933604&c=13554395505770247403&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 00:50:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "自由時報電子報",
+          "title": "屏縣正副議長選舉 藍「盧周配」對決綠「李羅配」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067793fe489a87731923c5671662&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2flife%2fpaper%2f1781969&c=7368396941967724095&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:30:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "leho",
+          "title": "台中市議會正副議長選舉「藍白合」傳變數？江和樹：國民黨至今未表態、民眾黨3席將同進退",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067793fe489a87731923c5671662&url=https%3a%2f%2fleho.com.tw%2farchives%2f450884&c=14885937667603349079&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "立委補選藍白怎麼談？黃國昌稱國民黨窗口「處於歇業狀態」無從溝通",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067850c34cb8bca209e6b0602be9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E8%2597%258D%25E7%2599%25BD%25E6%2580%258E%25E9%25BA%25BC%25E8%25AB%2587-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E7%25A8%25B1%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E7%25AA%2597%25E5%258F%25A3-%25E8%2599%2595%25E6%2596%25BC%25E6%25AD%2587%25E6%25A5%25AD%25E7%258B%2580%25E6%2585%258B-%25E7%2584%25A1%25E5%25BE%259E%25E6%25BA%259D%25E9%2580%259A-034544224.html&c=16780381142852227393&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 19:45:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "聯合新聞網",
+          "title": "民眾黨新竹辦民代共識營 黃國昌：當選高興一晚就好、延續認真文化",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067850c34cb8bca209e6b0602be9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7324%2f9935714&c=9270890163590765735&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 11:21:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[聯合新聞網] 台中市本屆議員選舉，民進黨成為議會最大黨但未過半，正副議長選舉保持懸念，藍營希望維持前兩屆議長張清照、副議長顏莉敏的格局，民進黨嘗試與第三勢力合作爭取翻轉議會。無黨籍議員吳佩芸是關鍵一票，她表態，「或許會參考民眾黨的投票意向」。",
+        "[自由時報電子報] 國民黨屏東縣議會黨團昨召開會議，一致通過提名盧文瑞、周芸均角逐正副議長，嚴明要求「團進團出」，違者黨紀處分；屏東縣議會本月廿五日的正副議長選舉，國民黨「盧周配」，將對上民進黨李世斌與羅平道「李羅配」。國民黨提名盧文瑞、周芸均 一致通過 ...",
+        "[leho] 【Lai傳媒 記者爆料網 蔡智銘／台中報導】針對台中市議會正副議長選舉的「藍白合作」進展，台灣民眾黨台中市議員江和樹今（12）日受訪時公開表達關切，直言過去一直是「藍白合示範區」的台中市，此次合作卻出現變數。江和樹指出，問題在於國民黨主席鄭麗文至今仍未與民眾黨進行相關討論，甚至對民眾黨的提議不予理會。江和樹：國民黨至今未表態、民眾黨三席將同進退。翻攝畫面…",
+        "[Yahoo奇摩新聞] [Newtalk新聞] 九合一選舉落幕，全台共有8個區域立委需進行補選，引起外界關注各黨派的人手佈局。對此，黃國昌今（12）早與創黨主席柯文哲出席「2026台灣民眾黨民代培訓共識營」新竹場時表示，民眾黨有自己的節奏，相關的工作跟徵詢也有持續的在進行，與國民黨之間的問題是對方窗口請辭待命，「那大家就不用再問了，自然也沒有什麼溝通之可言，民眾黨會有民眾黨自己的…"
+      ],
+      "google_cross_angles": [
+        "[Yahoo新聞] 台南議會選舉 綠營議長2強對決 副議長呈現4搶1 - Yahoo新聞",
+        "[UDN] 台中正副議長選舉關鍵1票 無黨籍吳佩芸：可能參考民眾黨 - UDN",
+        "[Rti 中央廣播電臺] 李四川：新北小內閣19日前公布 議長選舉交由藍營黨團協調 - Rti 中央廣播電臺",
+        "[鏡週刊Mirror Media] 黃國昌稱選總統「可能趨近於零」 林俊憲驚呼：原來「機率」還能拿來算2028！- 鏡週刊Mirror Media",
+        "[Yahoo新聞] 盼白營支持議長！陳炳甫要見柯文哲、黃國昌 - Yahoo新聞"
+      ]
+    },
+    {
+      "fp": "1212_以色列新總理_外交部",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "以色列政",
+      "title": "以色列新總理艾森科特上任 外交部盼持續深化實質交流",
+      "digest": "以色列新任總理艾森科特於10日宣誓就任。外交部今天表示，駐以色列代表處已於第一時間表達祝賀，期盼未來在既有友好基礎上增進各領域實質合作。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N17",
+        "id": "https://www.cna.com.tw/news/aipl/202612120042.aspx",
+        "source": "中央通訊社",
+        "title": "以色列新總理上任 外交部盼增進各領域實質交流",
+        "url": "https://www.cna.com.tw/news/aipl/202612120042.aspx",
+        "published_at": "2026-12-12T11:09:23+08:00",
+        "summary": "（中央社記者賴于榛台北12日電）以色列政權更替，新任總理艾森科特10日宣誓就任為第15任總理。外交部今天表示，駐以色列代表處第一時間已向以色列政府及民眾表達由衷祝賀，未來盼在既有友好合作基礎上，持續深化、拓展，並增進各領域實質交流。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "以色列新總理上任 外交部盼增進各領域實質交流",
+          "url": "https://www.cna.com.tw/news/aipl/202612120042.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_民進黨感恩餐敘_沈伯洋",
+      "content_type": "digest",
+      "category": "政治",
+      "tag": "民進黨感",
+      "title": "賴清德將宴請沈伯洋等19位落選選將 感謝艱困選區承擔",
+      "digest": "民進黨主席賴清德明天將在圓山大飯店宴請立委沈伯洋等19名未能當選的選將。黨內人士指出，此舉是為感謝選將明知勝選不易仍為黨承擔的辛勞。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/aipl/202612120030.aspx",
+        "source": "中央通訊社",
+        "title": "賴清德13日圓山宴請沈伯洋等19選將 感謝為黨承擔",
+        "url": "https://www.cna.com.tw/news/aipl/202612120030.aspx",
+        "published_at": "2026-12-12T10:12:57+08:00",
+        "summary": "（中央社記者葉素萍台北12日電）兼任民進黨主席的總統賴清德明天將在圓山大飯店宴請立委沈伯洋等19名未能當選的縣市長及鄉鎮市長選將。黨內人士說，不少選將明知勝選不易，仍願意投入艱困選區、為黨承擔，賴總統相當重情義，希望藉由餐敘表達感謝。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "賴清德13日圓山宴請沈伯洋等19選將 感謝為黨承擔",
+          "url": "https://www.cna.com.tw/news/aipl/202612120030.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_松南營區文資評估_台北市文化局",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "松南營區",
+      "title": "松南營區4棟建物文資評估出爐 台北市文化局決議不予列冊",
+      "digest": "國防部先前依文資法提送松南營區4棟建物申請文資價值評估，台北市文化局會勘後認定不具文資價值潛力，已正式決議不予列冊。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N19",
+        "id": "https://www.cna.com.tw/news/aipl/202612120029.aspx",
+        "source": "中央通訊社",
+        "title": "松南營區4棟建物文資評估出爐 台北市文化局決議不予列冊",
+        "url": "https://www.cna.com.tw/news/aipl/202612120029.aspx",
+        "published_at": "2026-12-12T09:53:54+08:00",
+        "summary": "（中央社記者楊淑閔台北12日電）台北市文化局表示，國防部依文化資產保存法規定，提送松南營區4棟建物營產資料，包括碉堡、體育室等，申請文化資產價值評估，文化局於民國114年5月15日邀集文資委員現場會勘，經評估後認定不具文化資產價值潛力，決議不予列冊追蹤。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "松南營區4棟建物文資評估出爐 台北市文化局決議不予列冊",
+          "url": "https://www.cna.com.tw/news/aipl/202612120029.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_軟銀收購SkyVault_黃樂",
+      "content_type": "digest",
+      "category": "科技",
+      "tag": "軟銀收購",
+      "title": "外媒：軟銀收購SkyVault後 因擔憂與黃樂關聯迅速轉手",
+      "digest": "外媒報導，軟體銀行收購資料中心新創SkyVault後，因擔憂該公司可能與Megaspeed前主管黃樂有關聯，隨即迅速將其賣掉。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N20",
+        "id": "https://www.cna.com.tw/news/aopl/202612120104.aspx",
+        "source": "中央通訊社",
+        "title": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
+        "url": "https://www.cna.com.tw/news/aopl/202612120104.aspx",
+        "published_at": "2026-12-12T15:19:40+08:00",
+        "summary": "（中央社華盛頓11日綜合外電報導）「華爾街日報」報導，知情人士透露，軟體銀行（SoftBank）收購資料中心新創SkyVault後，因擔憂可能與Megaspeed前主管黃樂（Alice Huang）有關聯，隨即迅速賣掉這家公司。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "黃仁勳推薦下收購SkyVault 軟銀憂與黃樂有關又急售",
+          "url": "https://www.cna.com.tw/news/aopl/202612120104.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1211_美國先進晶片出口管制_黃仁勳",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "晶片管制",
+      "title": "美商務部長將出席聽證會 議員批輝達晶片外流重利輕國",
+      "digest": "美國商務部長盧特尼克將出席參議院聽證會說明輝達先進晶片流入中國事件，並試圖將責任轉嫁給財政部長貝森特。與此同時，聯邦眾議員高特海默批評輝達執行長黃仁勳在處理出口管制規定時，將金錢置於國家之上。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": true,
+      "promote_to_edition": false,
+      "candidate_weight": 2.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N1",
+        "id": "https://www.cna.com.tw/news/aopl/202612120098.aspx",
+        "source": "中央通訊社",
+        "title": "美商務部長盧特尼克備戰聽證 反指貝森特應為輝達晶片外流負責",
+        "url": "https://www.cna.com.tw/news/aopl/202612120098.aspx",
+        "published_at": "2026-12-12T15:04:27+08:00",
+        "summary": "（中央社華盛頓11日綜合外電報導）輝達（Nvidia）先進晶片流入中國，美國商務部長盧特尼克（Howard Lutnick）正準備出席下週的參議院聽證會，說明自己在這起事件中扮演的角色，同時試圖將責任轉嫁給長期政敵、財政部長貝森特（Scott Bessent）。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+          "source": "中央通訊社",
+          "title": "閉門聽證後批晶片管制漏洞 美眾議員指黃仁勳重利輕國",
+          "url": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+          "published_at": "2026-12-12T13:38:05+08:00",
+          "summary": "（中央社華盛頓11日綜合外電報導）美國聯邦眾議員高特海默（Josh Gottheimer）今天表示，輝達（Nvidia）執行長黃仁勳在處理先進晶片及遵守美國出口管制規定的問題上，似乎將「金錢置於國家之上」。",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+          "source": "中央通訊社",
+          "title": "閉門聽證後批晶片管制漏洞 美眾議員指黃仁勳重利輕國",
+          "url": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+          "published_at": "2026-12-12T13:38:05+08:00",
+          "summary": "（中央社華盛頓11日綜合外電報導）美國聯邦眾議員高特海默（Josh Gottheimer）今天表示，輝達（Nvidia）執行長黃仁勳在處理先進晶片及遵守美國出口管制規定的問題上，似乎將「金錢置於國家之上」。",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "美商務部長盧特尼克備戰聽證 反指貝森特應為輝達晶片外流負責",
+          "url": "https://www.cna.com.tw/news/aopl/202612120098.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "閉門聽證後批晶片管制漏洞 美眾議員指黃仁勳重利輕國",
+          "url": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_塞爾維亞炸藥廠爆炸_300傷",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "炸藥廠爆",
+      "title": "塞爾維亞炸藥廠發生多起爆炸釀約300傷 當局宣布緊急狀態",
+      "digest": "塞爾維亞首都貝爾格勒西南方一座炸藥工廠夜間傳出多起爆炸聲，造成約300人受傷。地方政府已宣布緊急狀態，並下令附近居民緊急撤離。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N2",
+        "id": "https://www.cna.com.tw/news/aopl/202612120097.aspx",
+        "source": "中央通訊社",
+        "title": "塞爾維亞炸藥廠傳爆炸300傷 當局宣布緊急狀態居民急撤",
+        "url": "https://www.cna.com.tw/news/aopl/202612120097.aspx",
+        "published_at": "2026-12-12T14:55:25+08:00",
+        "summary": "（中央社塞爾維亞貝爾格勒12日綜合外電報導）塞爾維亞首都貝爾格勒西南方一座炸藥工廠夜間傳出多起爆炸聲，地方政府今天表示，他們已宣布緊急狀態並下令附近居民撤離。報導說約有300人受傷。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "塞爾維亞炸藥廠傳爆炸300傷 當局宣布緊急狀態居民急撤",
+          "url": "https://www.cna.com.tw/news/aopl/202612120097.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_古巴領導層流亡危機_川普政府",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "古巴局勢",
+      "title": "美媒指川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+      "digest": "外媒報導指出，美國川普政府以軍事干預為威脅，呼籲古巴領導階層流亡海外。有媒體更引述消息稱，美軍可能在今年底前採取實際行動。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N3",
+        "id": "https://www.cna.com.tw/news/aopl/202612120096.aspx",
+        "source": "中央通訊社",
+        "title": "美媒：川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+        "url": "https://www.cna.com.tw/news/aopl/202612120096.aspx",
+        "published_at": "2026-12-12T14:50:23+08:00",
+        "summary": "（中央社華盛頓12日綜合外電報導）「紐約時報」與「大西洋月刊」今天分別報導，美國總統川普政府以軍事干預為威脅，呼籲古巴領導階層流亡海外；大西洋月刊更指出，美軍可能在今年底前採取行動。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "美媒：川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+          "url": "https://www.cna.com.tw/news/aopl/202612120096.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_美國簽證政策緊縮_印度人才",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "簽證緊縮",
+      "title": "受美簽證政策緊縮影響 預估大批印度專業人士返鄉薪資恐大減",
+      "digest": "受美國簽證政策緊縮影響，預料2026年將有逾1萬5千名印度專業人士返鄉工作。但報告指出其返國後不僅工作難尋，薪水甚至可能比在美國時減少高達40%。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N4",
+        "id": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
+        "source": "中央通訊社",
+        "title": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
+        "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
+        "published_at": "2026-12-12T13:56:11+08:00",
+        "summary": "（中央社記者李晉緯新德里12日專電）受美國簽證政策緊縮影響，印度預料2026年將有逾1萬5000名專業人士返鄉工作，但返國後要找到適合的工作並不容易，且即使能從事相同的工作，薪水甚至可能比在美國工作時最多減少40%。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
+          "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_英國商貿委員會主席訪歐_中國衝擊",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "中歐經貿",
+      "title": "英下議院商貿委員會主席專訪：英歐需一致應對中國衝擊2.0",
+      "digest": "英國國會下議院商業、創新、科學暨貿易事務委員會主席伯恩接受專訪表示，面對中國衝擊2.0，英國與歐盟有必要加強協調一致應對，對來自中國的不公平競爭採取更強硬態度。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N6",
+        "id": "https://www.cna.com.tw/news/aopl/202612120081.aspx",
+        "source": "中央通訊社",
+        "title": "英國會商貿委員會主席：英歐需一致應對中國衝擊2.0【專訪】",
+        "url": "https://www.cna.com.tw/news/aopl/202612120081.aspx",
+        "published_at": "2026-12-12T13:11:49+08:00",
+        "summary": "（中央社記者陳韻聿倫敦12日專電）英國國會下議院商業、創新、科學暨貿易事務委員會主席、執政黨工黨籍議員伯恩接受中央社專訪表示，面對「中國衝擊2.0」，英國與歐盟有必要加強協調一致應對，包括對來自中國的不公平競爭採取更強硬態度。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "英國會商貿委員會主席：英歐需一致應對中國衝擊2.0【專訪】",
+          "url": "https://www.cna.com.tw/news/aopl/202612120081.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1211_梁傑財紐約遇害案_13歲嫌犯",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "紐約命案",
+      "title": "中國廚師梁傑財紐約遇害 犯案少年傳出表達歉意家屬已抵美",
+      "digest": "中國籍廚師梁傑財日前在紐約地鐵遭未成年人襲擊身亡，涉案的13歲少年在拘留所首度發聲自稱感到抱歉。死者的家屬已順利獲得簽證並飛抵紐約處理後事，該案在中國社群引發高度關注與輿論議論。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": true,
+      "promote_to_edition": false,
+      "candidate_weight": 4.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N7",
+        "id": "https://www.cna.com.tw/news/aopl/202612120075.aspx",
+        "source": "中央通訊社",
+        "title": "梁傑財紐約遇害案 美媒：13歲犯嫌稱「我很抱歉」",
+        "url": "https://www.cna.com.tw/news/aopl/202612120075.aspx",
+        "published_at": "2026-12-12T12:44:34+08:00",
+        "summary": "（中央社紐約11日綜合外電報導）「紐約郵報」報導，一名13歲不良少年在紐約市街頭橫行一年，最終殘忍踩死布魯克林區中國移民廚師梁傑財；這名少年的友人透露，他在少年拘留所首度發聲，自稱感到「很抱歉」。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N9",
+          "id": "https://www.cna.com.tw/news/acn/202612120101.aspx",
+          "source": "中央通訊社",
+          "title": "梁傑財兒子、前妻、胞姐10日晚飛抵紐約 葬禮預定18日舉行",
+          "url": "https://www.cna.com.tw/news/acn/202612120101.aspx",
+          "published_at": "2026-12-12T15:15:34+08:00",
+          "summary": "（中央社台北12日電）據僑報網報導，中國籍廚師梁傑財11月25日於紐約地鐵上遭幾名黑人未成年人暴力襲擊，12月4日不治身亡，其葬禮預訂於18日舉行。消息稱，梁傑財的11歲兒子、前妻和胞姐已順利獲得簽證，並已於當地時間10日晚間飛抵紐約辦理梁傑財的身後事。",
+          "role": "相關新聞"
+        },
+        {
+          "batch_code": "N12",
+          "id": "https://www.cna.com.tw/news/acn/202612120040.aspx",
+          "source": "中央通訊社",
+          "title": "梁傑財紐約遇害案 中國網友遷怒谷愛凌表態不足",
+          "url": "https://www.cna.com.tw/news/acn/202612120040.aspx",
+          "published_at": "2026-12-12T11:03:19+08:00",
+          "summary": "（中央社台北12日電）綜合媒體報導，中國移民梁傑財在紐約地鐵遇害一事在中國持續發酵。在中國社群媒體上，一場原本圍繞案件本身的討論，逐漸演變成對亞裔名人的輿論審判，其中，美中混血的冬奧金牌得主谷愛凌受到的關注和批評最強烈。",
+          "role": "相關新聞"
+        },
+        {
+          "batch_code": "N1",
+          "id": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNREFIOTdQS0JmMFRfMFBlS3hsWU4wdGRqU2VicDg3SXozd3NWYTd0Q0N5LVpVaVZqTEtkZko1YWxrb0plUHo5bnF6VGh2VDVjM0lhSjYzeG1IemJ0WUQ2cUxnNjNUcTN3eHhpd21ieklBbzNYcjQ1T3VDelIwemNlYWxWLUJMY042UTRvWTJuQUdXeVFkaC1lR09La0RvNkk1U2c3NFVjSk90WTRpRXFKa2xnT0g2eThWRmRWcEFWNWRocDJzekM0OGJObHFlbGprbERRaGg4X0JxVThsTFhPMzY5OS1MUTNwQkd1VnlocnkwVF9XN3FvZ3FZZ0Y1eGQ0dGFJSTI2WXBJaURxWDBOOTRlSVJhWk90cFNOMUZDQXJTQ3NPV21fblBzTU9WbUNTQ053ei1venBubE54M0p3bXVON1pSSFJDd1g0aWl5OEd1ZFBWbmt2eUJibDNUZHNBMHQ2UmU1SFdDUW9tZjJN?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "紐約華裔廚師遭圍毆亡！3少年黑歷史起底 17歲嫌曾7度被捕 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNREFIOTdQS0JmMFRfMFBlS3hsWU4wdGRqU2VicDg3SXozd3NWYTd0Q0N5LVpVaVZqTEtkZko1YWxrb0plUHo5bnF6VGh2VDVjM0lhSjYzeG1IemJ0WUQ2cUxnNjNUcTN3eHhpd21ieklBbzNYcjQ1T3VDelIwemNlYWxWLUJMY042UTRvWTJuQUdXeVFkaC1lR09La0RvNkk1U2c3NFVjSk90WTRpRXFKa2xnT0g2eThWRmRWcEFWNWRocDJzekM0OGJObHFlbGprbERRaGg4X0JxVThsTFhPMzY5OS1MUTNwQkd1VnlocnkwVF9XN3FvZ3FZZ0Y1eGQ0dGFJSTI2WXBJaURxWDBOOTRlSVJhWk90cFNOMUZDQXJTQ3NPV21fblBzTU9WbUNTQ053ei1venBubE54M0p3bXVON1pSSFJDd1g0aWl5OEd1ZFBWbmt2eUJibDNUZHNBMHQ2UmU1SFdDUW9tZjJN?oc=5",
+          "published_at": "2026-12-12T12:30:43+08:00",
+          "summary": "紐約華裔廚師遭圍毆亡！3少年黑歷史起底 17歲嫌曾7度被捕 Yahoo新聞 梁傑財命案新畫面曝光！少年車廂嬉鬧談露骨話題 下一秒爆致命衝突 Yahoo新聞 梁傑財兒子、前妻、胞姐10日晚飛抵紐約 葬禮預定18日舉行 經濟日報 梁傑財紐約遇害案 中國網友遷怒谷愛凌表態不足 Rti 中央廣播電臺 梁傑財案13歲嫌犯獲裁定免出庭 川普擬修法加重未成年刑責 公視新聞",
+          "role": "相關新聞"
+        }
+      ],
+      "duplicates": [
+        {
+          "batch_code": "N9",
+          "id": "https://www.cna.com.tw/news/acn/202612120101.aspx",
+          "source": "中央通訊社",
+          "title": "梁傑財兒子、前妻、胞姐10日晚飛抵紐約 葬禮預定18日舉行",
+          "url": "https://www.cna.com.tw/news/acn/202612120101.aspx",
+          "published_at": "2026-12-12T15:15:34+08:00",
+          "summary": "（中央社台北12日電）據僑報網報導，中國籍廚師梁傑財11月25日於紐約地鐵上遭幾名黑人未成年人暴力襲擊，12月4日不治身亡，其葬禮預訂於18日舉行。消息稱，梁傑財的11歲兒子、前妻和胞姐已順利獲得簽證，並已於當地時間10日晚間飛抵紐約辦理梁傑財的身後事。",
+          "role": "相關新聞"
+        },
+        {
+          "batch_code": "N12",
+          "id": "https://www.cna.com.tw/news/acn/202612120040.aspx",
+          "source": "中央通訊社",
+          "title": "梁傑財紐約遇害案 中國網友遷怒谷愛凌表態不足",
+          "url": "https://www.cna.com.tw/news/acn/202612120040.aspx",
+          "published_at": "2026-12-12T11:03:19+08:00",
+          "summary": "（中央社台北12日電）綜合媒體報導，中國移民梁傑財在紐約地鐵遇害一事在中國持續發酵。在中國社群媒體上，一場原本圍繞案件本身的討論，逐漸演變成對亞裔名人的輿論審判，其中，美中混血的冬奧金牌得主谷愛凌受到的關注和批評最強烈。",
+          "role": "相關新聞"
+        },
+        {
+          "batch_code": "N1",
+          "id": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNREFIOTdQS0JmMFRfMFBlS3hsWU4wdGRqU2VicDg3SXozd3NWYTd0Q0N5LVpVaVZqTEtkZko1YWxrb0plUHo5bnF6VGh2VDVjM0lhSjYzeG1IemJ0WUQ2cUxnNjNUcTN3eHhpd21ieklBbzNYcjQ1T3VDelIwemNlYWxWLUJMY042UTRvWTJuQUdXeVFkaC1lR09La0RvNkk1U2c3NFVjSk90WTRpRXFKa2xnT0g2eThWRmRWcEFWNWRocDJzekM0OGJObHFlbGprbERRaGg4X0JxVThsTFhPMzY5OS1MUTNwQkd1VnlocnkwVF9XN3FvZ3FZZ0Y1eGQ0dGFJSTI2WXBJaURxWDBOOTRlSVJhWk90cFNOMUZDQXJTQ3NPV21fblBzTU9WbUNTQ053ei1venBubE54M0p3bXVON1pSSFJDd1g0aWl5OEd1ZFBWbmt2eUJibDNUZHNBMHQ2UmU1SFdDUW9tZjJN?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "紐約華裔廚師遭圍毆亡！3少年黑歷史起底 17歲嫌曾7度被捕 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNREFIOTdQS0JmMFRfMFBlS3hsWU4wdGRqU2VicDg3SXozd3NWYTd0Q0N5LVpVaVZqTEtkZko1YWxrb0plUHo5bnF6VGh2VDVjM0lhSjYzeG1IemJ0WUQ2cUxnNjNUcTN3eHhpd21ieklBbzNYcjQ1T3VDelIwemNlYWxWLUJMY042UTRvWTJuQUdXeVFkaC1lR09La0RvNkk1U2c3NFVjSk90WTRpRXFKa2xnT0g2eThWRmRWcEFWNWRocDJzekM0OGJObHFlbGprbERRaGg4X0JxVThsTFhPMzY5OS1MUTNwQkd1VnlocnkwVF9XN3FvZ3FZZ0Y1eGQ0dGFJSTI2WXBJaURxWDBOOTRlSVJhWk90cFNOMUZDQXJTQ3NPV21fblBzTU9WbUNTQ053ei1venBubE54M0p3bXVON1pSSFJDd1g0aWl5OEd1ZFBWbmt2eUJibDNUZHNBMHQ2UmU1SFdDUW9tZjJN?oc=5",
+          "published_at": "2026-12-12T12:30:43+08:00",
+          "summary": "紐約華裔廚師遭圍毆亡！3少年黑歷史起底 17歲嫌曾7度被捕 Yahoo新聞 梁傑財命案新畫面曝光！少年車廂嬉鬧談露骨話題 下一秒爆致命衝突 Yahoo新聞 梁傑財兒子、前妻、胞姐10日晚飛抵紐約 葬禮預定18日舉行 經濟日報 梁傑財紐約遇害案 中國網友遷怒谷愛凌表態不足 Rti 中央廣播電臺 梁傑財案13歲嫌犯獲裁定免出庭 川普擬修法加重未成年刑責 公視新聞",
+          "role": "相關新聞"
+        }
+      ],
+      "sources": [
+        "中央通訊社",
+        "Google新聞台灣焦點"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "梁傑財紐約遇害案 美媒：13歲犯嫌稱「我很抱歉」",
+          "url": "https://www.cna.com.tw/news/aopl/202612120075.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "梁傑財兒子、前妻、胞姐10日晚飛抵紐約 葬禮預定18日舉行",
+          "url": "https://www.cna.com.tw/news/acn/202612120101.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "中央通訊社",
+          "title": "梁傑財紐約遇害案 中國網友遷怒谷愛凌表態不足",
+          "url": "https://www.cna.com.tw/news/acn/202612120040.aspx",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "紐約華裔廚師遭圍毆亡！3少年黑歷史起底 17歲嫌曾7度被捕 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNREFIOTdQS0JmMFRfMFBlS3hsWU4wdGRqU2VicDg3SXozd3NWYTd0Q0N5LVpVaVZqTEtkZko1YWxrb0plUHo5bnF6VGh2VDVjM0lhSjYzeG1IemJ0WUQ2cUxnNjNUcTN3eHhpd21ieklBbzNYcjQ1T3VDelIwemNlYWxWLUJMY042UTRvWTJuQUdXeVFkaC1lR09La0RvNkk1U2c3NFVjSk90WTRpRXFKa2xnT0g2eThWRmRWcEFWNWRocDJzekM0OGJObHFlbGprbERRaGg4X0JxVThsTFhPMzY5OS1MUTNwQkd1VnlocnkwVF9XN3FvZ3FZZ0Y1eGQ0dGFJSTI2WXBJaURxWDBOOTRlSVJhWk90cFNOMUZDQXJTQ3NPV21fblBzTU9WbUNTQ053ei1venBubE54M0p3bXVON1pSSFJDd1g0aWl5OEd1ZFBWbmt2eUJibDNUZHNBMHQ2UmU1SFdDUW9tZjJN?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_中國加入世貿組織_25週年",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "WTO週",
+      "title": "中國加入世貿組織屆滿25週年 各方評估其國際經貿角色轉變",
+      "digest": "中國加入世界貿易組織滿25週年。外界回顧指出，西方當初期待中國融入國際經貿體系後能與國際接軌，但如今中國已從規則接受者轉變為具有重大影響力的經濟體。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N8",
+        "id": "https://www.cna.com.tw/news/acn/202612120105.aspx",
+        "source": "中央通訊社",
+        "title": "中國加入世貿組織25週年 各方評價不一",
+        "url": "https://www.cna.com.tw/news/acn/202612120105.aspx",
+        "published_at": "2026-12-12T15:27:43+08:00",
+        "summary": "（中央社台北12日電）昨天（12月11日）是中國加入世界貿易組織（WTO）屆滿25年的日子。2001年在中國加入時，西方相信融入國際經貿體系的中國，最終能與西方世界接軌。但美國之音（VOA）指出，25年後的中國，已然從規則的接受者搖身一變成為制定者，甚至為國際經貿體系帶來新的衝擊。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "中國加入世貿組織25週年 各方評價不一",
+          "url": "https://www.cna.com.tw/news/acn/202612120105.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_歐盟中國商會報告_營商環境",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "中歐商務",
+      "title": "歐盟中國商會發布報告 稱歐盟營商環境綜合評分連7年下降",
+      "digest": "歐盟中國商會發布報告指出，受到營商環境政治化加劇及政策不確定性增加影響，在歐中企投資決策趨於審慎，歐盟營商環境綜合評分已連續7年下降。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N10",
+        "id": "https://www.cna.com.tw/news/acn/202612120100.aspx",
+        "source": "中央通訊社",
+        "title": "歐盟中國商會：歐盟營商環境綜合評分連7年下降",
+        "url": "https://www.cna.com.tw/news/acn/202612120100.aspx",
+        "published_at": "2026-12-12T15:15:32+08:00",
+        "summary": "（中央社記者李雅雯上海12日電）歐盟中國商會（CCCEU）發布報告指出，受到營商環境政治化加劇、政策不確定性增加等因素影響，在歐中企投資決策趨於審慎，歐盟營商環境綜合評分連續7年下降。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "歐盟中國商會：歐盟營商環境綜合評分連7年下降",
+          "url": "https://www.cna.com.tw/news/acn/202612120100.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_王毅會晤英國安顧問_政治互信",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "外交會晤",
+      "title": "王毅在北京會晤英國國安顧問鮑爾 強調增進政治互信",
+      "digest": "中國外交部長王毅在北京會晤英國國家安全顧問鮑爾。王毅在會晤中表示，中方願與英方保持高層交往，增進政治互信並深化務實合作。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N11",
+        "id": "https://www.cna.com.tw/news/acn/202612120074.aspx",
+        "source": "中央通訊社",
+        "title": "王毅會晤英國安顧問鮑爾 強調增進政治互信",
+        "url": "https://www.cna.com.tw/news/acn/202612120074.aspx",
+        "published_at": "2026-12-12T12:40:32+08:00",
+        "summary": "（中央社記者李雅雯上海12日電）中國外交部長王毅在北京會晤英國國家安全顧問鮑爾（Jonathan Powell）。王毅在會晤中表示，中方願與英方保持高層交往，增進政治互信，深化務實合作。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "王毅會晤英國安顧問鮑爾 強調增進政治互信",
+          "url": "https://www.cna.com.tw/news/acn/202612120074.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_廈門翔安國際機場_2027營運",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "機場營運",
+      "title": "廈門翔安國際機場預計2027年1月營運 高崎機場將同步關閉",
+      "digest": "廈門翔業集團公告指出，廈門翔安國際機場已具備營運條件，計畫於2027年1月21日起投入營運，屆時現有的廈門高崎國際機場將同步關閉。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N13",
+        "id": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+        "source": "中央通訊社",
+        "title": "廈門翔安國際機場 2027年1月21日起營運",
+        "url": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+        "published_at": "2026-12-12T10:28:01+08:00",
+        "summary": "（中央社記者李雅雯上海12日電）廈門翔業集團今天公告，廈門翔安國際機場已具備營運條件，計畫於2027年1月21日零時起投入營運；屆時廈門高崎國際機場將同步關閉。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "廈門翔安國際機場 2027年1月21日起營運",
+          "url": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_蛋價供需與種雞進口_農業部",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "雞蛋供應",
+      "title": "因應春節蛋價短期吃緊 農業部擬增進口2萬隻蛋雞種雞",
+      "digest": "針對近期因應春節將屆出現雞蛋短期吃緊情況，農業部表示明年預計增加進口2萬隻蛋雞種雞，以提高雞蛋產量，補足市場需求並穩定蛋價。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N14",
+        "id": "https://www.cna.com.tw/news/ahel/202612120083.aspx",
+        "source": "中央通訊社",
+        "title": "蛋供不應求 農業部：116年擬增進口2萬隻蛋雞種雞",
+        "url": "https://www.cna.com.tw/news/ahel/202612120083.aspx",
+        "published_at": "2026-12-12T13:15:54+08:00",
+        "summary": "（中央社記者汪淑芬台北12日電）今年以來蛋價漲多跌少，農業部表示，主要是需求變大，尤其近期因應春節將屆，蛋出現短期吃緊；明年預計增加進口2萬隻蛋雞種雞，以提高雞蛋產量，補足市場需求。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "蛋供不應求 農業部：116年擬增進口2萬隻蛋雞種雞",
+          "url": "https://www.cna.com.tw/news/ahel/202612120083.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_東北季風豪雨特報_氣象署",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "豪雨特報",
+      "title": "東北季風影響氣象署發布豪雨特報 宜蘭北海岸慎防積水",
+      "digest": "中央氣象署發布豪雨特報，受東北季風影響易有短延時強降雨，宜蘭縣有局部大雨或豪雨，北海岸亦有局部大雨發生的機率，低窪地區請慎防積水。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N15",
+        "id": "https://www.cna.com.tw/news/ahel/202612120082.aspx",
+        "source": "中央通訊社",
+        "title": "氣象署發布豪雨特報 北海岸有局部大雨",
+        "url": "https://www.cna.com.tw/news/ahel/202612120082.aspx",
+        "published_at": "2026-12-12T13:12:52+08:00",
+        "summary": "（中央社台北12日電）中央氣象署發布豪雨特報，東北季風影響，易有短延時強降雨，今天宜蘭縣有局部大雨或豪雨，北海岸有局部大雨發生的機率，低窪地區請慎防積水，山區請慎防坍方及落石。（編輯：李錫璋）1151212",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "氣象署發布豪雨特報 北海岸有局部大雨",
+          "url": "https://www.cna.com.tw/news/ahel/202612120082.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_北市國原創歌劇姊妹_游源鏗",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "藝文演出",
+      "title": "北市國原創歌劇姊妹登場 編導游源鏗訴說戲班江湖歲月",
+      "digest": "台北市立國樂團推出原創歌劇「姊妹」，將台灣早期歌仔戲內台、外台與賣藥團的江湖歲月搬上當代舞台，編導游源鏗以田調為靈感展現戲班人的歸宿。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N17",
+        "id": "https://www.cna.com.tw/news/acul/202612120073.aspx",
+        "source": "中央通訊社",
+        "title": "北市國原創歌劇「姊妹」 編導游源鏗為戲班人尋歸宿",
+        "url": "https://www.cna.com.tw/news/acul/202612120073.aspx",
+        "published_at": "2026-12-12T12:32:30+08:00",
+        "summary": "（中央社記者趙靜瑜台北12日電）台北市立國樂團「TCO劇院」推出原創歌劇「姊妹」，將台灣早期歌仔戲內台戲、外台戲與賣藥團的江湖歲月，搬上當代歌劇舞台。編劇兼導演游源鏗以親身田調為靈感，訴說戲班人江湖歸宿。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "北市國原創歌劇「姊妹」 編導游源鏗為戲班人尋歸宿",
+          "url": "https://www.cna.com.tw/news/acul/202612120073.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_國泰航空昆蟲叮咬疑慮_航班調查",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "航班衛生",
+      "title": "旅客指搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+      "digest": "針對有乘客在社群指控搭乘國泰航空台北飛香港航班疑遭昆蟲叮咬，國泰航空表示未發現床蝨或蟲害跡象，已完成航機除蟲處理並將進一步檢查確保衛生。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N18",
+        "id": "https://www.cna.com.tw/news/ahel/202612120067.aspx",
+        "source": "中央通訊社",
+        "title": "旅客搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+        "url": "https://www.cna.com.tw/news/ahel/202612120067.aspx",
+        "published_at": "2026-12-12T12:06:16+08:00",
+        "summary": "（中央社記者黃巧雯台北12日電）有乘客在社群平台指搭國泰航空8日CX421台北飛香港航班疑遭昆蟲叮咬，國泰航空今天說，未發現床蝨或蟲害跡象，已完成相關航機除蟲處理，後續也將檢查，確保機艙環境清潔衛生。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "旅客搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+          "url": "https://www.cna.com.tw/news/ahel/202612120067.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_健康幣耶誕加碼抽獎_國健署",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "健康幣加",
+      "title": "國健署推健康幣耶誕加碼 註冊綁定即可抽超商大禮包",
+      "digest": "國健署宣布推出健康幣加碼抽活動，祭出2萬1千份超商健康大禮包。新會員在12月23日前完成指定註冊及綁定程序即可參加抽獎。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N19",
+        "id": "https://www.cna.com.tw/news/ahel/202612120064.aspx",
+        "source": "中央通訊社",
+        "title": "健康幣耶誕加碼2.1萬份超商大禮包 註冊綁定就能抽",
+        "url": "https://www.cna.com.tw/news/ahel/202612120064.aspx",
+        "published_at": "2026-12-12T11:56:10+08:00",
+        "summary": "（中央社記者沈佩瑤台北12日電）耶誕節腳步近，國健署今天宣布推出健康幣加碼抽，祭出2萬1000份超商健康大禮包，新會員只要在12月23日前完成指定註冊及綁定程序，免消費、免集點也免累幣，就能參加抽獎。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央通訊社"
+      ],
+      "source_links": [
+        {
+          "source": "中央通訊社",
+          "title": "健康幣耶誕加碼2.1萬份超商大禮包 註冊綁定就能抽",
+          "url": "https://www.cna.com.tw/news/ahel/202612120064.aspx",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_冬至前冷空氣南下_氣象降溫",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "天氣降溫",
+      "title": "冬至前冷空氣接力南下 氣象專家：未來一週降溫有感",
+      "digest": "氣象專頁與專家指出，隨著東北季風接力影響，冬至前將有明顯冷空氣抵達，降溫訊號顯著，連南部地區也能感受到明顯涼意。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N20",
+        "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Mc2Vvbkc5Tk9Ib3pxMF9rVWhMUFRFXzlsS29zNFEyWk5BblBXODRkOWJrYVdiQnlxZmdKMERxcm96N1RvQnBpOHZCN3dPamIt0gFWQVVfeXFMTzlnTzFMZGs3Y3VDX1VzbFZOVUl0MlUzWEk5eWhRLWluVmptbjd1WmhqSDBDU0dVckNVcGpiQ3lLOUZVcmdwTDY0MWJadlQ0UTZQYy1Rc1E?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "冬至前將有冷空氣抵達？粉專：降溫訊號明顯 連南部也有相當有感 - UDN",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Mc2Vvbkc5Tk9Ib3pxMF9rVWhMUFRFXzlsS29zNFEyWk5BblBXODRkOWJrYVdiQnlxZmdKMERxcm96N1RvQnBpOHZCN3dPamIt0gFWQVVfeXFMTzlnTzFMZGs3Y3VDX1VzbFZOVUl0MlUzWEk5eWhRLWluVmptbjd1WmhqSDBDU0dVckNVcGpiQ3lLOUZVcmdwTDY0MWJadlQ0UTZQYy1Rc1E?oc=5",
+        "published_at": "2026-12-12T12:30:15+08:00",
+        "summary": "冬至前將有冷空氣抵達？粉專：降溫訊號明顯 連南部也有相當有感 UDN 東北季風接力 吳德榮：未來一週「1天回暖2天轉涼」 Rti 中央廣播電臺 20261211 公視午間新聞 完整版（無網路版權內容除外）｜北、東地區受季風影響轉濕涼 週日深夜鋒面通過再變天 公視新聞 今南北天氣兩樣情！累積雨量前10名「都在宜蘭」下週又要變天 Yahoo新聞 快訊》雨彈狂炸！2縣市大雨特報氣象署：防局部積水| 生活 Newtalk新聞",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "Google新聞台灣焦點"
+      ],
+      "source_links": [
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "冬至前將有冷空氣抵達？粉專：降溫訊號明顯 連南部也有相當有感 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Mc2Vvbkc5Tk9Ib3pxMF9rVWhMUFRFXzlsS29zNFEyWk5BblBXODRkOWJrYVdiQnlxZmdKMERxcm96N1RvQnBpOHZCN3dPamIt0gFWQVVfeXFMTzlnTzFMZGs3Y3VDX1VzbFZOVUl0MlUzWEk5eWhRLWluVmptbjd1WmhqSDBDU0dVckNVcGpiQ3lLOUZVcmdwTDY0MWJadlQ0UTZQYy1Rc1E?oc=5",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_中和清晨死亡車禍_12車輾壓",
+      "content_type": "digest",
+      "category": "社會",
+      "tag": "死亡車禍",
+      "title": "新北中和清晨驚悚死亡車禍 女子站路中央遭12車輾壓身亡",
+      "digest": "新北市中和區清晨發生死亡車禍，一名女子疑誤闖或站立於車道中央遭車輛撞飛，隨後並遭到連續12車輾壓，倒臥現場不幸身亡。目前相關駕駛已陸續到案說明，詳細事發原因與女子詭異行為仍待警方調查釐清。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N3",
+        "id": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBJNjhyd1EwbmpJMUpMWTBPTWstQ1RmR3NOMWhNR1JraXJtallMMURVaWpFVjZudTVJeWw2ZTdjdXhjUlFfNVQ5UtIBTEFVX3lxTE9ONEFlT1pQOVhFLTNpNnFkb1NEc1E0b1hNVXJWb2t2dVBKbEZNUTU0QkZqTzZ5bXhtTGtFU3FQYlJUSm5fTzNlZERpM0Y?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "新北中和清晨死亡車禍！女子疑誤闖馬路遭撞飛、連續12車輾壓倒臥身亡 - 三立新聞",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBJNjhyd1EwbmpJMUpMWTBPTWstQ1RmR3NOMWhNR1JraXJtallMMURVaWpFVjZudTVJeWw2ZTdjdXhjUlFfNVQ5UtIBTEFVX3lxTE9ONEFlT1pQOVhFLTNpNnFkb1NEc1E0b1hNVXJWb2t2dVBKbEZNUTU0QkZqTzZ5bXhtTGtFU3FQYlJUSm5fTzNlZERpM0Y?oc=5",
+        "published_at": "2026-12-12T08:20:00+08:00",
+        "summary": "新北中和清晨死亡車禍！女子疑誤闖馬路遭撞飛、連續12車輾壓倒臥身亡 三立新聞 新北女「躺車道」遭12車輾斃！最後詭異身影曝 4駕駛到案 東森新聞 中和驚悚車禍！女站路中央攔車「遭12車輾斃」 最後身影曝光 Yahoo新聞 中和女子躺路中央遭12車輾過 警查出身分 自由時報 快訊》中和死亡車禍！女疑路中央攔車遭12車撞輾一地碎肉慘死- 社會 中時新聞網",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "Google新聞台灣焦點"
+      ],
+      "source_links": [
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "新北中和清晨死亡車禍！女子疑誤闖馬路遭撞飛、連續12車輾壓倒臥身亡 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBJNjhyd1EwbmpJMUpMWTBPTWstQ1RmR3NOMWhNR1JraXJtallMMURVaWpFVjZudTVJeWw2ZTdjdXhjUlFfNVQ5UtIBTEFVX3lxTE9ONEFlT1pQOVhFLTNpNnFkb1NEc1E0b1hNVXJWb2t2dVBKbEZNUTU0QkZqTzZ5bXhtTGtFU3FQYlJUSm5fTzNlZERpM0Y?oc=5",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_海巡署驅離神器_灰色地帶衝突",
+      "content_type": "digest",
+      "category": "政策",
+      "tag": "海巡裝備",
+      "title": "海巡署部署雷射與臭彈等驅離神器 反制中共海警船艦騷擾",
+      "digest": "面對中國海警船艦持續以灰色地帶戰術騷擾金門及台灣周邊海域，海巡署配備雷射、音爆彈及俗稱「臭彈」等反制裝備進行驅離。學者與日智庫關注中共海上騷擾態勢，強調海巡單位在應對海上侵擾時的實質防衛與反制能力。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
+      "candidate_weight": 3.0,
+      "search_keywords": [
+        "海巡署驅離神器",
+        "中國海警擾台",
+        "灰色地帶衝突"
+      ],
+      "primary": {
+        "batch_code": "N5",
+        "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1lMkMyZEswRVNfajJFeEpfN0RQVnIzMmo1RXdVdGVENWlZRjlOeW9jRVB6YUxrcEVYd2ViM2s3Qm1fR19SZWFuTmpncjNNUURtb0hfc1E2T2lKZ1NXZEw1U9IBZkFVX3lxTE9pMjFXdHJpcEM5ZDFocmxYX1o3YzVxUGFtbnVYY2lsS00xdWQwWlFURDBsMnVLVjBmaEROYlBVdi1GNndod3dIS2tSU3ZnQUlIWTRCejVrZGloMkdnb2xTN2lydHRxUQ?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "海巡有「驅離神器」！ 雷射、音爆彈及「臭彈」反制老共船艦騷擾 - 自由軍武頻道",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1lMkMyZEswRVNfajJFeEpfN0RQVnIzMmo1RXdVdGVENWlZRjlOeW9jRVB6YUxrcEVYd2ViM2s3Qm1fR19SZWFuTmpncjNNUURtb0hfc1E2T2lKZ1NXZEw1U9IBZkFVX3lxTE9pMjFXdHJpcEM5ZDFocmxYX1o3YzVxUGFtbnVYY2lsS00xdWQwWlFURDBsMnVLVjBmaEROYlBVdi1GNndod3dIS2tSU3ZnQUlIWTRCejVrZGloMkdnb2xTN2lydHRxUQ?oc=5",
+        "published_at": "2026-12-12T13:49:00+08:00",
+        "summary": "海巡有「驅離神器」！ 雷射、音爆彈及「臭彈」反制老共船艦騷擾 自由軍武頻道 日智庫：中國海警擾台 對金門放軟話 Yahoo新聞 自由開講》海警帶著漁船來，灰色地帶不能只看軍機- 尋夢新聞 尋夢園聊天室 中國海警今年43度侵擾金門海域 海巡署嚴斥「假執法、真侵擾」 PChome Online 新聞 嗆中華民國不存在 中國海警暗闖東沙 蕃新聞",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "Google新聞台灣焦點",
+        "Yahoo奇摩新聞",
+        "華人今日網"
+      ],
+      "source_links": [
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "海巡有「驅離神器」！雷射、音爆彈及「臭彈」反制老共船艦騷擾 - 自由軍武頻道",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1lMkMyZEswRVNfajJFeEpfN0RQVnIzMmo1RXdVdGVENWlZRjlOeW9jRVB6YUxrcEVYd2ViM2s3Qm1fR19SZWFuTmpncjNNUURtb0hfc1E2T2lKZ1NXZEw1U9IBZkFVX3lxTE9pMjFXdHJpcEM5ZDFocmxYX1o3YzVxUGFtbnVYY2lsS00xdWQwWlFURDBsMnVLVjBmaEROYlBVdi1GNndod3dIS2tSU3ZnQUlIWTRCejVrZGloMkdnb2xTN2lydHRxUQ?oc=5",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "海巡有「驅離神器」！雷射、音爆彈及「臭彈」反制老共船艦騷擾",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0679a2874b679e6cb4ebf12faef6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%25B7%25E5%25B7%25A1%25E6%259C%2589-%25E9%25A9%2585%25E9%259B%25A2%25E7%25A5%259E%25E5%2599%25A8-%25E9%259B%25B7%25E5%25B0%2584-%25E9%259F%25B3%25E7%2588%2586%25E5%25BD%2588%25E5%258F%258A-%25E8%2587%25AD%25E5%25BD%2588-054952933.html&c=10921366433849777540&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "華人今日網",
+          "title": "海巡「驅離神器」 反制老共船艦騷擾",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0679a2874b679e6cb4ebf12faef6&url=https%3a%2f%2fwww.chinesedaily.com%2farticle%2fdetail-716579.html&c=11892257237740069122&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "中國又擾台！4海警船艇闖金門限制海域 海巡署對峙3小時強勢驅離",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0679a2874b679e6cb4ebf12faef6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B%25E5%258F%2588%25E6%2593%25BE%25E5%258F%25B0-4%25E6%25B5%25B7%25E8%25AD%25A6%25E8%2588%25B9%25E8%2589%2587%25E9%2597%2596%25E9%2587%2591%25E9%2596%2580%25E9%2599%2590%25E5%2588%25B6%25E6%25B5%25B7%25E5%259F%259F-%25E6%25B5%25B7%25E5%25B7%25A1%25E7%25BD%25B2%25E5%25B0%258D%25E5%25B3%25993%25E5%25B0%258F%25E6%2599%2582%25E5%25BC%25B7%25E5%258B%25A2%25E9%25A9%2585%25E9%259B%25A2-115700738.html&c=3971531718951376958&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "日智庫：中國海警擾台 對金門放軟話",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067ad5464d239fd808bc00d923cb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E6%2599%25BA%25E5%25BA%25AB-%25E4%25B8%25AD%25E5%259C%258B%25E6%25B5%25B7%25E8%25AD%25A6%25E6%2593%25BE%25E5%258F%25B0-%25E5%25B0%258D%25E9%2587%2591%25E9%2596%2580%25E6%2594%25BE%25E8%25BB%259F%25E8%25A9%25B1-034000064.html&c=17041110012406291097&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "中國又擾台！4海警船艇闖金門限制海域 海巡署對峙3小時強勢驅離",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067ad5464d239fd808bc00d923cb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B%25E5%258F%2588%25E6%2593%25BE%25E5%258F%25B0-4%25E6%25B5%25B7%25E8%25AD%25A6%25E8%2588%25B9%25E8%2589%2587%25E9%2597%2596%25E9%2587%2591%25E9%2596%2580%25E9%2599%2590%25E5%2588%25B6%25E6%25B5%25B7%25E5%259F%259F-%25E6%25B5%25B7%25E5%25B7%25A1%25E7%25BD%25B2%25E5%25B0%258D%25E5%25B3%25993%25E5%25B0%258F%25E6%2599%2582%25E5%25BC%25B7%25E5%258B%25A2%25E9%25A9%2585%25E9%259B%25A2-115700738.html&c=3971531718951376958&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "海巡有「驅離神器」！雷射、音爆彈及「臭彈」反制老共船艦騷擾",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0679a2874b679e6cb4ebf12faef6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%25B7%25E5%25B7%25A1%25E6%259C%2589-%25E9%25A9%2585%25E9%259B%25A2%25E7%25A5%259E%25E5%2599%25A8-%25E9%259B%25B7%25E5%25B0%2584-%25E9%259F%25B3%25E7%2588%2586%25E5%25BD%2588%25E5%258F%258A-%25E8%2587%25AD%25E5%25BD%2588-054952933.html&c=10921366433849777540&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "華人今日網",
+          "title": "海巡「驅離神器」 反制老共船艦騷擾",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0679a2874b679e6cb4ebf12faef6&url=https%3a%2f%2fwww.chinesedaily.com%2farticle%2fdetail-716579.html&c=11892257237740069122&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 14:05:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "中國又擾台！4海警船艇闖金門限制海域 海巡署對峙3小時強勢驅離",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0679a2874b679e6cb4ebf12faef6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B%25E5%258F%2588%25E6%2593%25BE%25E5%258F%25B0-4%25E6%25B5%25B7%25E8%25AD%25A6%25E8%2588%25B9%25E8%2589%2587%25E9%2597%2596%25E9%2587%2591%25E9%2596%2580%25E9%2599%2590%25E5%2588%25B6%25E6%25B5%25B7%25E5%259F%259F-%25E6%25B5%25B7%25E5%25B7%25A1%25E7%25BD%25B2%25E5%25B0%258D%25E5%25B3%25993%25E5%25B0%258F%25E6%2599%2582%25E5%25BC%25B7%25E5%258B%25A2%25E9%25A9%2585%25E9%259B%25A2-115700738.html&c=3971531718951376958&mkt=zh-tw",
+          "published_at": "Tue, 08 Dec 2026 03:57:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "日智庫：中國海警擾台 對金門放軟話",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067ad5464d239fd808bc00d923cb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E6%2599%25BA%25E5%25BA%25AB-%25E4%25B8%25AD%25E5%259C%258B%25E6%25B5%25B7%25E8%25AD%25A6%25E6%2593%25BE%25E5%258F%25B0-%25E5%25B0%258D%25E9%2587%2591%25E9%2596%2580%25E6%2594%25BE%25E8%25BB%259F%25E8%25A9%25B1-034000064.html&c=17041110012406291097&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "Yahoo奇摩新聞",
+          "title": "中國又擾台！4海警船艇闖金門限制海域 海巡署對峙3小時強勢驅離",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067ad5464d239fd808bc00d923cb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B%25E5%258F%2588%25E6%2593%25BE%25E5%258F%25B0-4%25E6%25B5%25B7%25E8%25AD%25A6%25E8%2588%25B9%25E8%2589%2587%25E9%2597%2596%25E9%2587%2591%25E9%2596%2580%25E9%2599%2590%25E5%2588%25B6%25E6%25B5%25B7%25E5%259F%259F-%25E6%25B5%25B7%25E5%25B7%25A1%25E7%25BD%25B2%25E5%25B0%258D%25E5%25B3%25993%25E5%25B0%258F%25E6%2599%2582%25E5%25BC%25B7%25E5%258B%25A2%25E9%25A9%2585%25E9%259B%25A2-115700738.html&c=3971531718951376958&mkt=zh-tw",
+          "published_at": "Tue, 08 Dec 2026 03:57:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [
+        "[Yahoo奇摩新聞] 面對中共海警船與民兵漁船長期在台灣周邊海域發動「灰色地帶」騷擾，海巡署為了有效反制又不讓衝突直接擦槍走火，近年積極籌補多款非致命性武器。根據海巡署最新送交立法院報告案顯示，包含由中科院研發的雷射眩目系統、鎮海火箭音爆彈，以及人攜式拋射漆彈與臭彈都已陸續驗收到位，正式投入第一線海上執法。",
+        "[華人今日網] 〔台北報導〕面對中共海警船與民兵漁船長期在台灣周邊海域發動「灰色地帶」騷擾，海巡署為了有效反制又不讓衝突直接擦槍走火，近年積極籌補多款非致命性武器。根據海巡署最新送交立法院報告案顯示，包含由中科院研發的雷射眩目系統、鎮海火箭音爆彈，以及人攜式拋射漆彈與臭彈都已陸續驗收到位，正式投入第一線海上執法。海巡署「花蓮艦」負責水面近戰防禦任務。(圖源：總統府官網）…",
+        "[Yahoo奇摩新聞] 據氣象資料顯示，新一波東北季風即將影響台灣，不過在東北季風來臨前，中國海警船搶先在今（8日）下午侵襲我國金門限制海域。海巡署掌握狀況後，立即調派巡防艇全程併航監控、中英文廣播強勢驅離，雙方歷經近3小時對峙後，中方船隻終於在下午4點50分全數駛離。",
+        "[Yahoo奇摩新聞] 報告寫道，台灣海峽除了共軍，特別是2024年以後，海警也被投入成為施壓的主體。後藤洋平認為，台海、東海、南海都有中國主張主權的島嶼，中國把主權與權益問題當成「國內問題」，再把海警的行動定位為「執法」。"
+      ],
+      "google_cross_angles": [
+        "[自由軍武頻道] 海巡有「驅離神器」！雷射、音爆彈及「臭彈」反制老共船艦騷擾 - 自由軍武頻道",
+        "[Yahoo新聞] 中國「金鯊」拒離東沙遭水砲驅離 失去動力結局曝光 - Yahoo新聞",
+        "[華視新聞網] AIT：台海若衝突損失超越二戰 蕭：國防預算升GDP5% - 華視新聞網",
+        "[Yahoo新聞] 日智庫：中國海警擾台 對金門放軟話 - Yahoo新聞",
+        "[鏡報] 中國又擾台！4海警船艇闖金門限制海域 海巡署對峙3小時強勢驅離 - 鏡報"
+      ]
+    },
+    {
+      "fp": "1212_台灣說登頂不說攻頂_內政部",
+      "content_type": "digest",
+      "category": "民生",
+      "tag": "用語爭議",
+      "title": "內政部稱台灣說「登頂」不說「攻頂」引發熱議 挨批文化警察",
+      "digest": "內政部發文指台灣登山用語宜用「登頂」而非帶有征服意味的「攻頂」，引發社會各界與網路社群熱烈討論。有學者及網紅批評此舉為政府帶頭當「文化警察」，內政部則回應表示尊重多元看法。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N8",
+        "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQWXVSZklHZjhxQUhIVmFjemo2ajM5d212TkNiOTZPbEwycjFpVGp0RkhLQVJBcl9ZQWFVajZwNHdpOE1qRWhudkxNREtSOHFFNzkwYWNva3RfLS1DaFpMZzRIS1MtcWl0dDlrQlBVMGdMck1lcUt4cFprVldsd216eFZKTHlJaDNCeFphZUlxZ0NtSjRwXzJTR2dlYmo2UXNNRUQwVnE2cmY2ZktqSGFINXdzeVpyZXIwVThLWXBwMkROdG5OM3B0S3dja0tva3llX2tqYUZBWVE5eTRJ?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "台灣說「登頂」不說「攻頂」惹議 內政部：尊重多元看法 - Yahoo新聞",
+        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQWXVSZklHZjhxQUhIVmFjemo2ajM5d212TkNiOTZPbEwycjFpVGp0RkhLQVJBcl9ZQWFVajZwNHdpOE1qRWhudkxNREtSOHFFNzkwYWNva3RfLS1DaFpMZzRIS1MtcWl0dDlrQlBVMGdMck1lcUt4cFprVldsd216eFZKTHlJaDNCeFphZUlxZ0NtSjRwXzJTR2dlYmo2UXNNRUQwVnE2cmY2ZktqSGFINXdzeVpyZXIwVThLWXBwMkROdG5OM3B0S3dja0tva3llX2tqYUZBWVE5eTRJ?oc=5",
+        "published_at": "2026-12-12T10:49:33+08:00",
+        "summary": "台灣說「登頂」不說「攻頂」惹議 內政部：尊重多元看法 Yahoo新聞 「在台灣不說攻頂」惹議 Cheap酸內政部：笑死 政府帶頭當文化警察 UDN 揭攻頂、登頂差異 北一女退休國文老師轟內政部：哪條神經錯亂？ Yahoo新聞 內政部發文「在台灣不說攻頂，我們說登頂」 網路掀論戰：帶頭當文化警察？ | 蕭宥宸 | 新聞 風傳媒 「不說攻頂」被罵爛！內政部改口尊重山友 | NOWNEWS今日新聞 LINE TODAY",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "Google新聞台灣焦點"
+      ],
+      "source_links": [
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "台灣說「登頂」不說「攻頂」惹議 內政部：尊重多元看法 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQWXVSZklHZjhxQUhIVmFjemo2ajM5d212TkNiOTZPbEwycjFpVGp0RkhLQVJBcl9ZQWFVajZwNHdpOE1qRWhudkxNREtSOHFFNzkwYWNva3RfLS1DaFpMZzRIS1MtcWl0dDlrQlBVMGdMck1lcUt4cFprVldsd216eFZKTHlJaDNCeFphZUlxZ0NtSjRwXzJTR2dlYmo2UXNNRUQwVnE2cmY2ZktqSGFINXdzeVpyZXIwVThLWXBwMkROdG5OM3B0S3dja0tva3llX2tqYUZBWVE5eTRJ?oc=5",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    },
+    {
+      "fp": "1212_印度洋雙氣旋災情_馬爾地夫斯里蘭卡",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "天災受困",
+      "title": "印度洋雙氣旋重創馬爾地夫與斯里蘭卡 傳出台灣女星受困滯留",
+      "digest": "受印度洋雙氣旋影響，馬爾地夫與斯里蘭卡遭受嚴重洪災與風暴侵襲，當地緊急撤離數千人。有台灣女星在馬爾地夫受困，並怒控遭遇差別待遇，滯留期間每日燒掉高額費用。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "candidate_weight": 1.0,
+      "search_keywords": [],
+      "primary": {
+        "batch_code": "N9",
+        "id": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQTEllM1hXcGRIS0wyYUpNYXdoTmM2cUxaNzVjNXpDcklraTBmaGJ0eG5YOUxsc3NCRTU3MFN0dHVCOUxGNWtMdlFtZk1ySkltMnRndnhBd0VLUXNPS095cjFGeV9hUVB5T3JnT2tjaUxNVlVEVWdXdFhKaW9kblJUTjRXc2FSbl9ORlpDbVg3bnZPQ1llcVBvRXgyUmlPNVdjN29ianFHMXdpbmlOcno5U1E5SEpCcU9XRWF5SWlVMTFfN2lvenlDUEVlSHNnZTRjUWVfUE9yMWM0MVFuN0s1cEdUSmtMdVlBN3QzclktWEt1TnBMMlpyYUFnVTdMSkREckt1cmJjUUdlQzlSQm0tcFg2bko0RFJlUHlTQmc5THBza3ZYMjc3OW5ScjlncHlqTi1CQkVQMThYOHRhWF9GMHBpc3lWR0pWby1IU0pIa1dxN1o0VEtiYWhDRW9sS3gySEZueGdrQzdiMW43NHkzaVk2OVZoc3d0QUFpVm9iV3c1cHlidGFtRGJfVGxkM1laZUtzZGZYaVIxV0dGQnc4?oc=5",
+        "source": "Google新聞台灣焦點",
+        "title": "女星遇天災受困馬爾地夫！怒控中國人遭差別待遇 滯留一天狂燒4.5萬 - Yahoo新聞",
+        "url": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQTEllM1hXcGRIS0wyYUpNYXdoTmM2cUxaNzVjNXpDcklraTBmaGJ0eG5YOUxsc3NCRTU3MFN0dHVCOUxGNWtMdlFtZk1ySkltMnRndnhBd0VLUXNPS095cjFGeV9hUVB5T3JnT2tjaUxNVlVEVWdXdFhKaW9kblJUTjRXc2FSbl9ORlpDbVg3bnZPQ1llcVBvRXgyUmlPNVdjN29ianFHMXdpbmlOcno5U1E5SEpCcU9XRWF5SWlVMTFfN2lvenlDUEVlSHNnZTRjUWVfUE9yMWM0MVFuN0s1cEdUSmtMdVlBN3QzclktWEt1TnBMMlpyYUFnVTdMSkREckt1cmJjUUdlQzlSQm0tcFg2bko0RFJlUHlTQmc5THBza3ZYMjc3OW5ScjlncHlqTi1CQkVQMThYOHRhWF9GMHBpc3lWR0pWby1IU0pIa1dxN1o0VEtiYWhDRW9sS3gySEZueGdrQzdiMW43NHkzaVk2OVZoc3d0QUFpVm9iV3c1cHlidGFtRGJfVGxkM1laZUtzZGZYaVIxV0dGQnc4?oc=5",
+        "published_at": "2026-12-12T11:12:01+08:00",
+        "summary": "女星遇天災受困馬爾地夫！怒控中國人遭差別待遇 滯留一天狂燒4.5萬 Yahoo新聞 馬爾地夫急撤5千人！斯里蘭卡洪患肆虐 | NOWNEWS今日新聞 LINE TODAY 受印度洋雙氣旋影響 斯里蘭卡洪災、馬爾地夫風暴 公視新聞 遊馬爾地夫受困！女星轟「撤離差別待遇」只剩中國人 玻璃心碎引戰 自由娛樂 150年首例！馬爾地夫將遭熱帶氣旋「卡尼」直襲 中心直逼赤道 NOWnews今日新聞",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "Google新聞台灣焦點"
+      ],
+      "source_links": [
+        {
+          "source": "Google新聞台灣焦點",
+          "title": "女星遇天災受困馬爾地夫！怒控中國人遭差別待遇 滯留一天狂燒4.5萬 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQTEllM1hXcGRIS0wyYUpNYXdoTmM2cUxaNzVjNXpDcklraTBmaGJ0eG5YOUxsc3NCRTU3MFN0dHVCOUxGNWtMdlFtZk1ySkltMnRndnhBd0VLUXNPS095cjFGeV9hUVB5T3JnT2tjaUxNVlVEVWdXdFhKaW9kblJUTjRXc2FSbl9ORlpDbVg3bnZPQ1llcVBvRXgyUmlPNVdjN29ianFHMXdpbmlOcno5U1E5SEpCcU9XRWF5SWlVMTFfN2lvenlDUEVlSHNnZTRjUWVfUE9yMWM0MVFuN0s1cEdUSmtMdVlBN3QzclktWEt1TnBMMlpyYUFnVTdMSkREckt1cmJjUUdlQzlSQm0tcFg2bko0RFJlUHlTQmc5THBza3ZYMjc3OW5ScjlncHlqTi1CQkVQMThYOHRhWF9GMHBpc3lWR0pWby1IU0pIa1dxN1o0VEtiYWhDRW9sS3gySEZueGdrQzdiMW43NHkzaVk2OVZoc3d0QUFpVm9iV3c1cHlidGFtRGJfVGxkM1laZUtzZGZYaVIxV0dGQnc4?oc=5",
+          "role": "整合採納",
+          "tag": "整合採納"
+        }
+      ],
+      "related_links": [],
+      "search_comparison_notes": [],
+      "google_cross_angles": []
+    }
+  ],
   "total_usage": {
-    "prompt_tokens": 1359,
-    "candidates_tokens": 1,
-    "total_tokens": 1360
+    "prompt_tokens": 10054,
+    "candidates_tokens": 7454,
+    "total_tokens": 17508
   },
   "batches": [
     {
       "batch_index": 1,
       "status": "ok",
       "error": "",
-      "input_count": 3,
-      "entries": [],
+      "input_count": 20,
+      "entries": [
+        {
+          "fp": "1212_三班護病比_衛福部",
+          "primary_id": "N1",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "三班護病",
+          "title": "三班護病比正式入法 醫學中心明年5月起分階段實施",
+          "digest": "衛福部今日表示已修正醫療機構設置標準，將三班護病比正式入法。考量人力資源差異，將自明（2027）年5月起分階段實施，由醫學中心率先上路。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "三班護病比",
+            "衛福部",
+            "醫療機構設置標準"
+          ]
+        },
+        {
+          "fp": "1212_台股單週跌點_金管會",
+          "primary_id": "N3",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "台股重挫",
+          "title": "台股本週累計重挫4149點 金管會指非單一市場異常波動",
+          "digest": "受美國聯準會利率動向與AI基礎建設融資疑慮影響，台股本週累計重挫4149點，創下單週第2大跌點，總市值蒸發逾13兆。金管會表示，跌幅介於亞洲主要股市區間，並非單一市場異常波動。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "台股重挫",
+            "金管會",
+            "市值蒸發"
+          ]
+        },
+        {
+          "fp": "1211_國道行人違規_國道三號",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "國道行人",
+          "title": "男子闖國3南投路段反覆穿越雙向車道 遭自小客車擦撞送辦",
+          "digest": "國道3號南投路段昨日中午有男子直接跨越分隔島，反覆穿越南北雙向車道並遭自小客車擦撞。所幸熱心民眾將其牽制在路肩，警方到場後已將人控制並依法移送偵辦。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_巴拉圭水患_13死",
+          "primary_id": "N5",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "巴拉圭水",
+          "title": "巴拉圭豪雨水患釀13死 當地政府估逾2萬家庭待撤離",
+          "digest": "南美洲巴拉圭持續受豪雨災情所苦，水患造成的死亡人數已增加到13人，當地政府估計超過2萬個家庭等待撤離。同時加薩走廊也因連日大雨導致建築倒塌，釀成人員傷亡。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_國土綠蔭計畫_荒野協會",
+          "primary_id": "N6",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "都市種樹",
+          "title": "環境部推國土綠蔭氣候調適計畫 荒野協會籲都市種樹需配套",
+          "digest": "為因應極端高溫與都市熱島效應，環境部推動國土綠蔭氣候調適計畫並舉辦說明會。荒野保護協會表示支持都市多種樹，但強調需要有明確政策與跨部會配套措施。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_台灣攝影大賽_國家地理雜誌",
+          "primary_id": "N7",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "攝影大賽",
+          "title": "國家地理雜誌台灣攝影大賽頒獎 逾1.6萬件參賽作品創新高",
+          "digest": "2026國家地理雜誌台灣攝影大賽今日舉行頒獎典禮。適逢競賽10週年，參賽作品突破1.6萬件創新高，題材從生態延伸至人文社會，盼喚起民眾對環境永續的重視。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_宏道獎頒獎_郭泰源",
+          "primary_id": "N8",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "宏道獎",
+          "title": "第9屆宏道獎頒獎 棒球傳奇郭泰源獲頒終身成就獎",
+          "digest": "第9屆宏道獎今日舉行頒獎典禮，總統賴清德與運動部長李洋親臨現場。最佳運科實踐獎由張勝煇獲獎，周文毅獲選手照護貢獻獎，棒球傳奇郭泰源則獲頒終身成就獎。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_基輔汽車爆炸_烏克蘭",
+          "primary_id": "N9",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "基輔爆炸",
+          "title": "基輔使館區汽車爆炸案釀4死 烏軍準將等3軍官罹難",
+          "digest": "烏克蘭首都基輔市中心近使館區11日發生汽車爆炸案造成4死，其中包括烏軍準將希爾琴科等3名軍官，烏方定調為俄羅斯主導的恐怖攻擊。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_休傑克曼投資_諾維奇",
+          "primary_id": "N10",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "休傑克曼",
+          "title": "傳休傑克曼有意投資英冠球隊諾維奇 諾維奇股東證實洽談中",
+          "digest": "好萊塢影星休傑克曼傳出將跨足英格蘭足球圈，投資英冠球隊諾維奇，諾維奇股東已證實雙方洽談順利。這項投資也讓繼萊恩雷諾斯之後的另一位好萊塢巨星加入足壇經營行列。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_保力溪口陸蟹_恆春半島",
+          "primary_id": "N11",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "生態保育",
+          "title": "屏東恆春半島陸蟹繁殖季到來 車城保力溪口族群面臨生存危機",
+          "digest": "屏東恆春半島陸蟹迎來繁殖高峰期，陸蟹媽媽必須從棲息地遷徙至海邊產卵。對車城保力溪口的族群而言，這段護卵之路充滿交通與環境等生存考驗。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_國軍教召制度_國防部",
+          "primary_id": "N13",
+          "duplicate_ids": [],
+          "category": "政策",
+          "tag": "後備教召",
+          "title": "國防部說明教召選員機制 非隨機抽籤將按階級專長等條件辦理",
+          "digest": "針對明年起後備軍人教召調整為1年1次、每次14天，國防部今天表示，教召選員機制是依各部隊任務需求，按後備軍人階級、軍職專長、退伍年限與召訓紀錄辦理，並非隨機抽籤。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "後備教召",
+            "國防部",
+            "教召選員機制"
+          ]
+        },
+        {
+          "fp": "1212_台灣智慧國家方案_算力設施",
+          "primary_id": "N14",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "算力設施",
+          "title": "政院：未來10年公私協力投入千億美元 建置2GW算力設施",
+          "digest": "行政院長卓榮泰今天表示，配合「台灣智慧國家行動方案」，未來10年公私部門將透過1000億美元，建置2GW規模的先進算力基礎設施，全面建構主權AI並促進產業轉型。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "算力基礎設施",
+            "行政院",
+            "台灣智慧國家行動方案"
+          ]
+        },
+        {
+          "fp": "1212_中央總預算案_普發1萬元",
+          "primary_id": "N15",
+          "duplicate_ids": [],
+          "category": "政治",
+          "tag": "總預算案",
+          "title": "賴總統盼立院盡快審竣總預算案 讓民眾春節前領取AI紅利1萬元",
+          "digest": "總統賴清德今天表示，希望立法院不分黨派盡快審竣116年度中央政府總預算案，讓國民在農曆春節前能順利拿到AI紅利新台幣1萬元。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "中央政府總預算案",
+            "賴清德",
+            "普發1萬元"
+          ]
+        },
+        {
+          "fp": "1212_議長選舉藍白合_黃國昌",
+          "primary_id": "N16",
+          "duplicate_ids": [],
+          "category": "政治",
+          "tag": "議長選舉",
+          "title": "談正副議長選舉藍白合 黃國昌：未見國民黨中央參與",
+          "digest": "民眾黨主席黃國昌今天表示，正副議長選舉目前僅有國民黨地方人士與民眾黨溝通，未見國民黨中央參與；且台中黨籍候選人選舉委屈仍未獲交代，不知還有什麼談的基礎。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "正副議長選舉",
+            "黃國昌",
+            "民眾黨"
+          ]
+        },
+        {
+          "fp": "1212_以色列新總理_外交部",
+          "primary_id": "N17",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "以色列政",
+          "title": "以色列新總理艾森科特上任 外交部盼持續深化實質交流",
+          "digest": "以色列新任總理艾森科特於10日宣誓就任。外交部今天表示，駐以色列代表處已於第一時間表達祝賀，期盼未來在既有友好基礎上增進各領域實質合作。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_民進黨感恩餐敘_沈伯洋",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "category": "政治",
+          "tag": "民進黨感",
+          "title": "賴清德將宴請沈伯洋等19位落選選將 感謝艱困選區承擔",
+          "digest": "民進黨主席賴清德明天將在圓山大飯店宴請立委沈伯洋等19名未能當選的選將。黨內人士指出，此舉是為感謝選將明知勝選不易仍為黨承擔的辛勞。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_松南營區文資評估_台北市文化局",
+          "primary_id": "N19",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "松南營區",
+          "title": "松南營區4棟建物文資評估出爐 台北市文化局決議不予列冊",
+          "digest": "國防部先前依文資法提送松南營區4棟建物申請文資價值評估，台北市文化局會勘後認定不具文資價值潛力，已正式決議不予列冊。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_軟銀收購SkyVault_黃樂",
+          "primary_id": "N20",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "軟銀收購",
+          "title": "外媒：軟銀收購SkyVault後 因擔憂與黃樂關聯迅速轉手",
+          "digest": "外媒報導，軟體銀行收購資料中心新創SkyVault後，因擔憂該公司可能與Megaspeed前主管黃樂有關聯，隨即迅速將其賣掉。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        }
+      ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 1359,
-        "candidates_tokens": 1,
-        "total_tokens": 1360
+        "prompt_tokens": 3531,
+        "candidates_tokens": 3413,
+        "total_tokens": 6944
       },
-      "raw_text": "[]"
+      "raw_text": "[\n  {\n    \"fp\": \"\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N12\"\n    ]\n  },\n  {\n    \"fp\": \"1212_三班護病比_衛福部\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"三班護病比\",\n    \"title\": \"三班護病比正式入法 醫學中心明年5月起分階段實施\",\n    \"digest\": \"衛福部今日表示已修正醫療機構設置標準，將三班護病比正式入法。考量人力資源差異，將自明（2027）年5月起分階段實施，由醫學中心率先上路。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"三班護病比\",\n      \"衛福部\",\n      \"醫療機構設置標準\"\n    ]\n  },\n  {\n    \"fp\": \"1212_台股單週跌點_金管會\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"台股重挫\",\n    \"title\": \"台股本週累計重挫4149點 金管會指非單一市場異常波動\",\n    \"digest\": \"受美國聯準會利率動向與AI基礎建設融資疑慮影響，台股本週累計重挫4149點，創下單週第2大跌點，總市值蒸發逾13兆。金管會表示，跌幅介於亞洲主要股市區間，並非單一市場異常波動。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"台股重挫\",\n      \"金管會\",\n      \"市值蒸發\"\n    ]\n  },\n  {\n    \"fp\": \"1211_國道行人違規_國道三號\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"國道行人\",\n    \"title\": \"男子闖國3南投路段反覆穿越雙向車道 遭自小客車擦撞送辦\",\n    \"digest\": \"國道3號南投路段昨日中午有男子直接跨越分隔島，反覆穿越南北雙向車道並遭自小客車擦撞。所幸熱心民眾將其牽制在路肩，警方到場後已將人控制並依法移送偵辦。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_巴拉圭水患_13死\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"巴拉圭水患\",\n    \"title\": \"巴拉圭豪雨水患釀13死 當地政府估逾2萬家庭待撤離\",\n    \"digest\": \"南美洲巴拉圭持續受豪雨災情所苦，水患造成的死亡人數已增加到13人，當地政府估計超過2萬個家庭等待撤離。同時加薩走廊也因連日大雨導致建築倒塌，釀成人員傷亡。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_國土綠蔭計畫_荒野協會\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"都市種樹\",\n    \"title\": \"環境部推國土綠蔭氣候調適計畫 荒野協會籲都市種樹需配套\",\n    \"digest\": \"為因應極端高溫與都市熱島效應，環境部推動國土綠蔭氣候調適計畫並舉辦說明會。荒野保護協會表示支持都市多種樹，但強調需要有明確政策與跨部會配套措施。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_台灣攝影大賽_國家地理雜誌\",\n    \"primary_id\": \"N7\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"攝影大賽\",\n    \"title\": \"國家地理雜誌台灣攝影大賽頒獎 逾1.6萬件參賽作品創新高\",\n    \"digest\": \"2026國家地理雜誌台灣攝影大賽今日舉行頒獎典禮。適逢競賽10週年，參賽作品突破1.6萬件創新高，題材從生態延伸至人文社會，盼喚起民眾對環境永續的重視。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_宏道獎頒獎_郭泰源\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"宏道獎\",\n    \"title\": \"第9屆宏道獎頒獎 棒球傳奇郭泰源獲頒終身成就獎\",\n    \"digest\": \"第9屆宏道獎今日舉行頒獎典禮，總統賴清德與運動部長李洋親臨現場。最佳運科實踐獎由張勝煇獲獎，周文毅獲選手照護貢獻獎，棒球傳奇郭泰源則獲頒終身成就獎。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_基輔汽車爆炸_烏克蘭\",\n    \"primary_id\": \"N9\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"基輔爆炸\",\n    \"title\": \"基輔使館區汽車爆炸案釀4死 烏軍準將等3軍官罹難\",\n    \"digest\": \"烏克蘭首都基輔市中心近使館區11日發生汽車爆炸案造成4死，其中包括烏軍準將希爾琴科等3名軍官，烏方定調為俄羅斯主導的恐怖攻擊。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_休傑克曼投資_諾維奇\",\n    \"primary_id\": \"N10\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"休傑克曼\",\n    \"title\": \"傳休傑克曼有意投資英冠球隊諾維奇 諾維奇股東證實洽談中\",\n    \"digest\": \"好萊塢影星休傑克曼傳出將跨足英格蘭足球圈，投資英冠球隊諾維奇，諾維奇股東已證實雙方洽談順利。這項投資也讓繼萊恩雷諾斯之後的另一位好萊塢巨星加入足壇經營行列。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_保力溪口陸蟹_恆春半島\",\n    \"primary_id\": \"N11\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"生態保育\",\n    \"title\": \"屏東恆春半島陸蟹繁殖季到來 車城保力溪口族群面臨生存危機\",\n    \"digest\": \"屏東恆春半島陸蟹迎來繁殖高峰期，陸蟹媽媽必須從棲息地遷徙至海邊產卵。對車城保力溪口的族群而言，這段護卵之路充滿交通與環境等生存考驗。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_國軍教召制度_國防部\",\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"category\": \"政策\",\n    \"tag\": \"後備教召\",\n    \"title\": \"國防部說明教召選員機制 非隨機抽籤將按階級專長等條件辦理\",\n    \"digest\": \"針對明年起後備軍人教召調整為1年1次、每次14天，國防部今天表示，教召選員機制是依各部隊任務需求，按後備軍人階級、軍職專長、退伍年限與召訓紀錄辦理，並非隨機抽籤。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"後備教召\",\n      \"國防部\",\n      \"教召選員機制\"\n    ]\n  },\n  {\n    \"fp\": \"1212_台灣智慧國家方案_算力設施\",\n    \"primary_id\": \"N14\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"算力設施\",\n    \"title\": \"政院：未來10年公私協力投入千億美元 建置2GW算力設施\",\n    \"digest\": \"行政院長卓榮泰今天表示，配合「台灣智慧國家行動方案」，未來10年公私部門將透過1000億美元，建置2GW規模的先進算力基礎設施，全面建構主權AI並促進產業轉型。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"算力基礎設施\",\n      \"行政院\",\n      \"台灣智慧國家行動方案\"\n    ]\n  },\n  {\n    \"fp\": \"1212_中央總預算案_普發1萬元\",\n    \"primary_id\": \"N15\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"tag\": \"總預算案\",\n    \"title\": \"賴總統盼立院盡快審竣總預算案 讓民眾春節前領取AI紅利1萬元\",\n    \"digest\": \"總統賴清德今天表示，希望立法院不分黨派盡快審竣116年度中央政府總預算案，讓國民在農曆春節前能順利拿到AI紅利新台幣1萬元。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"中央政府總預算案\",\n      \"賴清德\",\n      \"普發1萬元\"\n    ]\n  },\n  {\n    \"fp\": \"1212_議長選舉藍白合_黃國昌\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"tag\": \"議長選舉\",\n    \"title\": \"談正副議長選舉藍白合 黃國昌：未見國民黨中央參與\",\n    \"digest\": \"民眾黨主席黃國昌今天表示，正副議長選舉目前僅有國民黨地方人士與民眾黨溝通，未見國民黨中央參與；且台中黨籍候選人選舉委屈仍未獲交代，不知還有什麼談的基礎。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"正副議長選舉\",\n      \"黃國昌\",\n      \"民眾黨\"\n    ]\n  },\n  {\n    \"fp\": \"1212_以色列新總理_外交部\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"以色列政權\",\n    \"title\": \"以色列新總理艾森科特上任 外交部盼持續深化實質交流\",\n    \"digest\": \"以色列新任總理艾森科特於10日宣誓就任。外交部今天表示，駐以色列代表處已於第一時間表達祝賀，期盼未來在既有友好基礎上增進各領域實質合作。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_民進黨感恩餐敘_沈伯洋\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"政治\",\n    \"tag\": \"民進黨感恩餐\",\n    \"title\": \"賴清德將宴請沈伯洋等19位落選選將 感謝艱困選區承擔\",\n    \"digest\": \"民進黨主席賴清德明天將在圓山大飯店宴請立委沈伯洋等19名未能當選的選將。黨內人士指出，此舉是為感謝選將明知勝選不易仍為黨承擔的辛勞。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_松南營區文資評估_台北市文化局\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"松南營區\",\n    \"title\": \"松南營區4棟建物文資評估出爐 台北市文化局決議不予列冊\",\n    \"digest\": \"國防部先前依文資法提送松南營區4棟建物申請文資價值評估，台北市文化局會勘後認定不具文資價值潛力，已正式決議不予列冊。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_軟銀收購SkyVault_黃樂\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"軟銀收購\",\n    \"title\": \"外媒：軟銀收購SkyVault後 因擔憂與黃樂關聯迅速轉手\",\n    \"digest\": \"外媒報導，軟體銀行收購資料中心新創SkyVault後，因擔憂該公司可能與Megaspeed前主管黃樂有關聯，隨即迅速將其賣掉。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
+    },
+    {
+      "batch_index": 2,
+      "status": "ok",
+      "error": "",
+      "input_count": 20,
+      "entries": [
+        {
+          "fp": "1211_美國先進晶片出口管制_黃仁勳",
+          "primary_id": "N1",
+          "duplicate_ids": [
+            "N5"
+          ],
+          "category": "國際",
+          "tag": "晶片管制",
+          "title": "美商務部長將出席聽證會 議員批輝達晶片外流重利輕國",
+          "digest": "美國商務部長盧特尼克將出席參議院聽證會說明輝達先進晶片流入中國事件，並試圖將責任轉嫁給財政部長貝森特。與此同時，聯邦眾議員高特海默批評輝達執行長黃仁勳在處理出口管制規定時，將金錢置於國家之上。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_塞爾維亞炸藥廠爆炸_300傷",
+          "primary_id": "N2",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "炸藥廠爆",
+          "title": "塞爾維亞炸藥廠發生多起爆炸釀約300傷 當局宣布緊急狀態",
+          "digest": "塞爾維亞首都貝爾格勒西南方一座炸藥工廠夜間傳出多起爆炸聲，造成約300人受傷。地方政府已宣布緊急狀態，並下令附近居民緊急撤離。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_古巴領導層流亡危機_川普政府",
+          "primary_id": "N3",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "古巴局勢",
+          "title": "美媒指川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+          "digest": "外媒報導指出，美國川普政府以軍事干預為威脅，呼籲古巴領導階層流亡海外。有媒體更引述消息稱，美軍可能在今年底前採取實際行動。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_美國簽證政策緊縮_印度人才",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "簽證緊縮",
+          "title": "受美簽證政策緊縮影響 預估大批印度專業人士返鄉薪資恐大減",
+          "digest": "受美國簽證政策緊縮影響，預料2026年將有逾1萬5千名印度專業人士返鄉工作。但報告指出其返國後不僅工作難尋，薪水甚至可能比在美國時減少高達40%。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_英國商貿委員會主席訪歐_中國衝擊",
+          "primary_id": "N6",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "中歐經貿",
+          "title": "英下議院商貿委員會主席專訪：英歐需一致應對中國衝擊2.0",
+          "digest": "英國國會下議院商業、創新、科學暨貿易事務委員會主席伯恩接受專訪表示，面對中國衝擊2.0，英國與歐盟有必要加強協調一致應對，對來自中國的不公平競爭採取更強硬態度。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_梁傑財紐約遇害案_13歲嫌犯",
+          "primary_id": "N7",
+          "duplicate_ids": [
+            "N9",
+            "N12"
+          ],
+          "category": "國際",
+          "tag": "紐約命案",
+          "title": "中國廚師梁傑財紐約遇害 犯案少年傳出表達歉意家屬已抵美",
+          "digest": "中國籍廚師梁傑財日前在紐約地鐵遭未成年人襲擊身亡，涉案的13歲少年在拘留所首度發聲自稱感到抱歉。死者的家屬已順利獲得簽證並飛抵紐約處理後事，該案在中國社群引發高度關注與輿論議論。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_中國加入世貿組織_25週年",
+          "primary_id": "N8",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "WTO週",
+          "title": "中國加入世貿組織屆滿25週年 各方評估其國際經貿角色轉變",
+          "digest": "中國加入世界貿易組織滿25週年。外界回顧指出，西方當初期待中國融入國際經貿體系後能與國際接軌，但如今中國已從規則接受者轉變為具有重大影響力的經濟體。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_歐盟中國商會報告_營商環境",
+          "primary_id": "N10",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "中歐商務",
+          "title": "歐盟中國商會發布報告 稱歐盟營商環境綜合評分連7年下降",
+          "digest": "歐盟中國商會發布報告指出，受到營商環境政治化加劇及政策不確定性增加影響，在歐中企投資決策趨於審慎，歐盟營商環境綜合評分已連續7年下降。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_王毅會晤英國安顧問_政治互信",
+          "primary_id": "N11",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "外交會晤",
+          "title": "王毅在北京會晤英國國安顧問鮑爾 強調增進政治互信",
+          "digest": "中國外交部長王毅在北京會晤英國國家安全顧問鮑爾。王毅在會晤中表示，中方願與英方保持高層交往，增進政治互信並深化務實合作。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_廈門翔安國際機場_2027營運",
+          "primary_id": "N13",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "機場營運",
+          "title": "廈門翔安國際機場預計2027年1月營運 高崎機場將同步關閉",
+          "digest": "廈門翔業集團公告指出，廈門翔安國際機場已具備營運條件，計畫於2027年1月21日起投入營運，屆時現有的廈門高崎國際機場將同步關閉。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_蛋價供需與種雞進口_農業部",
+          "primary_id": "N14",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "雞蛋供應",
+          "title": "因應春節蛋價短期吃緊 農業部擬增進口2萬隻蛋雞種雞",
+          "digest": "針對近期因應春節將屆出現雞蛋短期吃緊情況，農業部表示明年預計增加進口2萬隻蛋雞種雞，以提高雞蛋產量，補足市場需求並穩定蛋價。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_東北季風豪雨特報_氣象署",
+          "primary_id": "N15",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "豪雨特報",
+          "title": "東北季風影響氣象署發布豪雨特報 宜蘭北海岸慎防積水",
+          "digest": "中央氣象署發布豪雨特報，受東北季風影響易有短延時強降雨，宜蘭縣有局部大雨或豪雨，北海岸亦有局部大雨發生的機率，低窪地區請慎防積水。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_三班護病比正式入法_衛福部",
+          "primary_id": "N16",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "護病比入",
+          "title": "三班護病比正式入法 醫學中心2027年5月率先上路",
+          "digest": "為改善護理職場與維持照護品質，衛福部發布修正醫療機構設置標準，三班護病比正式入法並採分階段實施，醫學中心將於2027年率先上路。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "三班護病比",
+            "衛福部"
+          ]
+        },
+        {
+          "fp": "1212_北市國原創歌劇姊妹_游源鏗",
+          "primary_id": "N17",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "藝文演出",
+          "title": "北市國原創歌劇姊妹登場 編導游源鏗訴說戲班江湖歲月",
+          "digest": "台北市立國樂團推出原創歌劇「姊妹」，將台灣早期歌仔戲內台、外台與賣藥團的江湖歲月搬上當代舞台，編導游源鏗以田調為靈感展現戲班人的歸宿。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_國泰航空昆蟲叮咬疑慮_航班調查",
+          "primary_id": "N18",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "航班衛生",
+          "title": "旅客指搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+          "digest": "針對有乘客在社群指控搭乘國泰航空台北飛香港航班疑遭昆蟲叮咬，國泰航空表示未發現床蝨或蟲害跡象，已完成航機除蟲處理並將進一步檢查確保衛生。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_健康幣耶誕加碼抽獎_國健署",
+          "primary_id": "N19",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "健康幣加",
+          "title": "國健署推健康幣耶誕加碼 註冊綁定即可抽超商大禮包",
+          "digest": "國健署宣布推出健康幣加碼抽活動，祭出2萬1千份超商健康大禮包。新會員在12月23日前完成指定註冊及綁定程序即可參加抽獎。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_冬至前冷空氣南下_氣象降溫",
+          "primary_id": "N20",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "天氣降溫",
+          "title": "冬至前冷空氣接力南下 氣象專家：未來一週降溫有感",
+          "digest": "氣象專頁與專家指出，隨著東北季風接力影響，冬至前將有明顯冷空氣抵達，降溫訊號顯著，連南部地區也能感受到明顯涼意。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        }
+      ],
+      "advertorial_skipped": 0,
+      "usage": {
+        "prompt_tokens": 3617,
+        "candidates_tokens": 3045,
+        "total_tokens": 6662
+      },
+      "raw_text": "[\n  {\n    \"fp\": \"1211_美國先進晶片出口管制_黃仁勳\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [\n      \"N5\"\n    ],\n    \"category\": \"國際\",\n    \"tag\": \"晶片管制\",\n    \"title\": \"美商務部長將出席聽證會 議員批輝達晶片外流重利輕國\",\n    \"digest\": \"美國商務部長盧特尼克將出席參議院聽證會說明輝達先進晶片流入中國事件，並試圖將責任轉嫁給財政部長貝森特。與此同時，聯邦眾議員高特海默批評輝達執行長黃仁勳在處理出口管制規定時，將金錢置於國家之上。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_塞爾維亞炸藥廠爆炸_300傷\",\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"炸藥廠爆炸\",\n    \"title\": \"塞爾維亞炸藥廠發生多起爆炸釀約300傷 當局宣布緊急狀態\",\n    \"digest\": \"塞爾維亞首都貝爾格勒西南方一座炸藥工廠夜間傳出多起爆炸聲，造成約300人受傷。地方政府已宣布緊急狀態，並下令附近居民緊急撤離。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_古巴領導層流亡危機_川普政府\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"古巴局勢\",\n    \"title\": \"美媒指川普政府施壓古巴領導層流亡 不排除年底前軍事干預\",\n    \"digest\": \"外媒報導指出，美國川普政府以軍事干預為威脅，呼籲古巴領導階層流亡海外。有媒體更引述消息稱，美軍可能在今年底前採取實際行動。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_美國簽證政策緊縮_印度人才\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"簽證緊縮\",\n    \"title\": \"受美簽證政策緊縮影響 預估大批印度專業人士返鄉薪資恐大減\",\n    \"digest\": \"受美國簽證政策緊縮影響，預料2026年將有逾1萬5千名印度專業人士返鄉工作。但報告指出其返國後不僅工作難尋，薪水甚至可能比在美國時減少高達40%。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_英國商貿委員會主席訪歐_中國衝擊\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"中歐經貿\",\n    \"title\": \"英下議院商貿委員會主席專訪：英歐需一致應對中國衝擊2.0\",\n    \"digest\": \"英國國會下議院商業、創新、科學暨貿易事務委員會主席伯恩接受專訪表示，面對中國衝擊2.0，英國與歐盟有必要加強協調一致應對，對來自中國的不公平競爭採取更強硬態度。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1211_梁傑財紐約遇害案_13歲嫌犯\",\n    \"primary_id\": \"N7\",\n    \"duplicate_ids\": [\n      \"N9\",\n      \"N12\"\n    ],\n    \"category\": \"國際\",\n    \"tag\": \"紐約命案\",\n    \"title\": \"中國廚師梁傑財紐約遇害 犯案少年傳出表達歉意家屬已抵美\",\n    \"digest\": \"中國籍廚師梁傑財日前在紐約地鐵遭未成年人襲擊身亡，涉案的13歲少年在拘留所首度發聲自稱感到抱歉。死者的家屬已順利獲得簽證並飛抵紐約處理後事，該案在中國社群引發高度關注與輿論議論。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_中國加入世貿組織_25週年\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"WTO週年\",\n    \"title\": \"中國加入世貿組織屆滿25週年 各方評估其國際經貿角色轉變\",\n    \"digest\": \"中國加入世界貿易組織滿25週年。外界回顧指出，西方當初期待中國融入國際經貿體系後能與國際接軌，但如今中國已從規則接受者轉變為具有重大影響力的經濟體。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_歐盟中國商會報告_營商環境\",\n    \"primary_id\": \"N10\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"中歐商務\",\n    \"title\": \"歐盟中國商會發布報告 稱歐盟營商環境綜合評分連7年下降\",\n    \"digest\": \"歐盟中國商會發布報告指出，受到營商環境政治化加劇及政策不確定性增加影響，在歐中企投資決策趨於審慎，歐盟營商環境綜合評分已連續7年下降。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_王毅會晤英國安顧問_政治互信\",\n    \"primary_id\": \"N11\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"外交會晤\",\n    \"title\": \"王毅在北京會晤英國國安顧問鮑爾 強調增進政治互信\",\n    \"digest\": \"中國外交部長王毅在北京會晤英國國家安全顧問鮑爾。王毅在會晤中表示，中方願與英方保持高層交往，增進政治互信並深化務實合作。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_廈門翔安國際機場_2027營運\",\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"機場營運\",\n    \"title\": \"廈門翔安國際機場預計2027年1月營運 高崎機場將同步關閉\",\n    \"digest\": \"廈門翔業集團公告指出，廈門翔安國際機場已具備營運條件，計畫於2027年1月21日起投入營運，屆時現有的廈門高崎國際機場將同步關閉。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_蛋價供需與種雞進口_農業部\",\n    \"primary_id\": \"N14\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"雞蛋供應\",\n    \"title\": \"因應春節蛋價短期吃緊 農業部擬增進口2萬隻蛋雞種雞\",\n    \"digest\": \"針對近期因應春節將屆出現雞蛋短期吃緊情況，農業部表示明年預計增加進口2萬隻蛋雞種雞，以提高雞蛋產量，補足市場需求並穩定蛋價。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_東北季風豪雨特報_氣象署\",\n    \"primary_id\": \"N15\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"豪雨特報\",\n    \"title\": \"東北季風影響氣象署發布豪雨特報 宜蘭北海岸慎防積水\",\n    \"digest\": \"中央氣象署發布豪雨特報，受東北季風影響易有短延時強降雨，宜蘭縣有局部大雨或豪雨，北海岸亦有局部大雨發生的機率，低窪地區請慎防積水。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_三班護病比正式入法_衛福部\",\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"護病比入法\",\n    \"title\": \"三班護病比正式入法 醫學中心2027年5月率先上路\",\n    \"digest\": \"為改善護理職場與維持照護品質，衛福部發布修正醫療機構設置標準，三班護病比正式入法並採分階段實施，醫學中心將於2027年率先上路。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"三班護病比\",\n      \"衛福部\"\n    ]\n  },\n  {\n    \"fp\": \"1212_北市國原創歌劇姊妹_游源鏗\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"藝文演出\",\n    \"title\": \"北市國原創歌劇姊妹登場 編導游源鏗訴說戲班江湖歲月\",\n    \"digest\": \"台北市立國樂團推出原創歌劇「姊妹」，將台灣早期歌仔戲內台、外台與賣藥團的江湖歲月搬上當代舞台，編導游源鏗以田調為靈感展現戲班人的歸宿。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_國泰航空昆蟲叮咬疑慮_航班調查\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"航班衛生\",\n    \"title\": \"旅客指搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象\",\n    \"digest\": \"針對有乘客在社群指控搭乘國泰航空台北飛香港航班疑遭昆蟲叮咬，國泰航空表示未發現床蝨或蟲害跡象，已完成航機除蟲處理並將進一步檢查確保衛生。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_健康幣耶誕加碼抽獎_國健署\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"健康幣加碼\",\n    \"title\": \"國健署推健康幣耶誕加碼 註冊綁定即可抽超商大禮包\",\n    \"digest\": \"國健署宣布推出健康幣加碼抽活動，祭出2萬1千份超商健康大禮包。新會員在12月23日前完成指定註冊及綁定程序即可參加抽獎。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_冬至前冷空氣南下_氣象降溫\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"天氣降溫\",\n    \"title\": \"冬至前冷空氣接力南下 氣象專家：未來一週降溫有感\",\n    \"digest\": \"氣象專頁與專家指出，隨著東北季風接力影響，冬至前將有明顯冷空氣抵達，降溫訊號顯著，連南部地區也能感受到明顯涼意。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
+    },
+    {
+      "batch_index": 3,
+      "status": "ok",
+      "error": "",
+      "input_count": 9,
+      "entries": [
+        {
+          "fp": "1211_梁傑財紐約遇害案_13歲嫌犯",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N1"
+          ],
+          "category": "社會",
+          "tag": "",
+          "title": "",
+          "digest": "",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1211_花蓮縣長選舉_重新計票",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N2",
+            "N4"
+          ],
+          "category": "社會",
+          "tag": "",
+          "title": "",
+          "digest": "",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_中和清晨死亡車禍_12車輾壓",
+          "primary_id": "N3",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "死亡車禍",
+          "title": "新北中和清晨驚悚死亡車禍 女子站路中央遭12車輾壓身亡",
+          "digest": "新北市中和區清晨發生死亡車禍，一名女子疑誤闖或站立於車道中央遭車輛撞飛，隨後並遭到連續12車輾壓，倒臥現場不幸身亡。目前相關駕駛已陸續到案說明，詳細事發原因與女子詭異行為仍待警方調查釐清。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_海巡署驅離神器_灰色地帶衝突",
+          "primary_id": "N5",
+          "duplicate_ids": [],
+          "category": "政策",
+          "tag": "海巡裝備",
+          "title": "海巡署部署雷射與臭彈等驅離神器 反制中共海警船艦騷擾",
+          "digest": "面對中國海警船艦持續以灰色地帶戰術騷擾金門及台灣周邊海域，海巡署配備雷射、音爆彈及俗稱「臭彈」等反制裝備進行驅離。學者與日智庫關注中共海上騷擾態勢，強調海巡單位在應對海上侵擾時的實質防衛與反制能力。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "海巡署驅離神器",
+            "中國海警擾台",
+            "灰色地帶衝突"
+          ]
+        },
+        {
+          "fp": "1212_議長選舉藍白合_黃國昌",
+          "primary_id": "",
+          "duplicate_ids": [
+            "N6",
+            "N7"
+          ],
+          "category": "社會",
+          "tag": "",
+          "title": "",
+          "digest": "",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": true,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_台灣說登頂不說攻頂_內政部",
+          "primary_id": "N8",
+          "duplicate_ids": [],
+          "category": "民生",
+          "tag": "用語爭議",
+          "title": "內政部稱台灣說「登頂」不說「攻頂」引發熱議 挨批文化警察",
+          "digest": "內政部發文指台灣登山用語宜用「登頂」而非帶有征服意味的「攻頂」，引發社會各界與網路社群熱烈討論。有學者及網紅批評此舉為政府帶頭當「文化警察」，內政部則回應表示尊重多元看法。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_印度洋雙氣旋災情_馬爾地夫斯里蘭卡",
+          "primary_id": "N9",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "天災受困",
+          "title": "印度洋雙氣旋重創馬爾地夫與斯里蘭卡 傳出台灣女星受困滯留",
+          "digest": "受印度洋雙氣旋影響，馬爾地夫與斯里蘭卡遭受嚴重洪災與風暴侵襲，當地緊急撤離數千人。有台灣女星在馬爾地夫受困，並怒控遭遇差別待遇，滯留期間每日燒掉高額費用。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        }
+      ],
+      "advertorial_skipped": 0,
+      "usage": {
+        "prompt_tokens": 2906,
+        "candidates_tokens": 996,
+        "total_tokens": 3902
+      },
+      "raw_text": "[\n  {\n    \"fp\": \"1211_梁傑財紐約遇害案_13歲嫌犯\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N1\"\n    ]\n  },\n  {\n    \"fp\": \"1211_花蓮縣長選舉_重新計票\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N2\",\n      \"N4\"\n    ]\n  },\n  {\n    \"fp\": \"1212_中和清晨死亡車禍_12車輾壓\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"死亡車禍\",\n    \"title\": \"新北中和清晨驚悚死亡車禍 女子站路中央遭12車輾壓身亡\",\n    \"digest\": \"新北市中和區清晨發生死亡車禍，一名女子疑誤闖或站立於車道中央遭車輛撞飛，隨後並遭到連續12車輾壓，倒臥現場不幸身亡。目前相關駕駛已陸續到案說明，詳細事發原因與女子詭異行為仍待警方調查釐清。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_海巡署驅離神器_灰色地帶衝突\",\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"category\": \"政策\",\n    \"tag\": \"海巡裝備\",\n    \"title\": \"海巡署部署雷射與臭彈等驅離神器 反制中共海警船艦騷擾\",\n    \"digest\": \"面對中國海警船艦持續以灰色地帶戰術騷擾金門及台灣周邊海域，海巡署配備雷射、音爆彈及俗稱「臭彈」等反制裝備進行驅離。學者與日智庫關注中共海上騷擾態勢，強調海巡單位在應對海上侵擾時的實質防衛與反制能力。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"海巡署驅離神器\",\n      \"中國海警擾台\",\n      \"灰色地帶衝突\"\n    ]\n  },\n  {\n    \"fp\": \"1212_議長選舉藍白合_黃國昌\",\n    \"primary_id\": \"\",\n    \"duplicate_ids\": [\n      \"N6\",\n      \"N7\"\n    ]\n  },\n  {\n    \"fp\": \"1212_台灣說登頂不說攻頂_內政部\",\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"用語爭議\",\n    \"title\": \"內政部稱台灣說「登頂」不說「攻頂」引發熱議 挨批文化警察\",\n    \"digest\": \"內政部發文指台灣登山用語宜用「登頂」而非帶有征服意味的「攻頂」，引發社會各界與網路社群熱烈討論。有學者及網紅批評此舉為政府帶頭當「文化警察」，內政部則回應表示尊重多元看法。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"fp\": \"1212_印度洋雙氣旋災情_馬爾地夫斯里蘭卡\",\n    \"primary_id\": \"N9\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"天災受困\",\n    \"title\": \"印度洋雙氣旋重創馬爾地夫與斯里蘭卡 傳出台灣女星受困滯留\",\n    \"digest\": \"受印度洋雙氣旋影響，馬爾地夫與斯里蘭卡遭受嚴重洪災與風暴侵襲，當地緊急撤離數千人。有台灣女星在馬爾地夫受困，並怒控遭遇差別待遇，滯留期間每日燒掉高額費用。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
     }
   ],
-  "slot": "run_0653",
-  "generated_at": "2026-12-12T06:53:59+08:00"
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00"
 }

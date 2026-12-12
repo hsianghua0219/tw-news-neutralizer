@@ -1,0 +1,180 @@
+{
+  "fp": "1212_台股單週跌點_金管會",
+  "content_type": "edition",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "台股本週累計重挫4149點 金管會指非單一市場異常波動",
+  "category": "科技",
+  "tag": "台股重挫",
+  "published_at": "2026-12-12T13:23:47+08:00",
+  "background": "受美國聯準會利率動向與AI基礎建設融資疑慮等因素影響，台股本週累計重挫4149點，創下單週第2大跌點，上市公司總市值較上週蒸發超過13兆元。其中，台股於11日單日重挫2065點，收在36814.39點，與10月逼近5萬點的高點相比，已回檔超過四分之一，引發市場與社群討論。針對台股急跌與成交量能不足等現象，金管會表示，台股跌幅仍介於亞洲主要股市區間內，並非單一市場的異常波動，呼籲投資人理性看待市場變化，企業獲利基本面依然保持正向。",
+  "perspectives": {
+    "side_a": {
+      "label": "主管機關與分析師看法",
+      "points": [
+        "金管會強調台股跌幅介於亞洲主要股市區間，屬整體國際金融環境與市場波動，非單一市場異常。",
+        "分析師認為，若外資期貨空單減少、國安基金規模擴大等政策與籌碼面因素明朗，將有助於恢復市場信心並推動加權指數反攻。"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "投資理財具一定風險，股市短期劇烈波動宜審慎評估財務信用與槓桿操作。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "台股本週累計重挫4149點 金管會：非單一市場異常波動",
+      "url": "https://news.pts.org.tw/article/839756",
+      "published_at": "2026-12-12T13:23:47+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "台股近5萬點暴跌剩3萬6！今年「最後悔買哪檔？」這些股全中槍",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261212%2f3287667.htm&c=3568843130074633351&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 17:22:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞",
+      "title": "台股暴跌2065點！網哀號「最後悔買哪檔」 苦主全說了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f585245&c=11851279067191931101&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 18:17:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台股重挫恐釀2333億財政缺口！許宇甄示警了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E9%2587%258D%25E6%258C%25AB%25E6%2581%2590%25E9%2587%25802333%25E5%2584%2584%25E8%25B2%25A1%25E6%2594%25BF%25E7%25BC%25BA%25E5%258F%25A3-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E7%25A4%25BA%25E8%25AD%25A6%25E4%25BA%2586-043039211.html&c=12204219355919932331&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "15銀行收回扣！銀行員勾結地政士「習以為常」，有人拿錢8年9個月…金管會痛斥主管帶頭：4家各罰400萬",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183017%2fpost%2f202612100039%2f&c=15032438055084590707&mkt=zh-tw",
+      "published_at": "Thu, 10 Dec 2026 10:05:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "台股重挫逾5%、失守3.7萬點 金管會回應了！",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9935000&c=4764921636028754115&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 10:34:00 GMT"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "ETtoday新聞雲",
+    "東森新聞",
+    "Yahoo奇摩新聞",
+    "今周刊",
+    "經濟日報"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "台股近5萬點暴跌剩3萬6！今年「最後悔買哪檔？」這些股全中槍",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261212%2f3287667.htm&c=3568843130074633351&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 17:22:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞",
+      "title": "台股暴跌2065點！網哀號「最後悔買哪檔」 苦主全說了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f585245&c=11851279067191931101&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 18:17:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台股重挫恐釀2333億財政缺口！許宇甄示警了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E9%2587%258D%25E6%258C%25AB%25E6%2581%2590%25E9%2587%25802333%25E5%2584%2584%25E8%25B2%25A1%25E6%2594%25BF%25E7%25BC%25BA%25E5%258F%25A3-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E7%25A4%25BA%25E8%25AD%25A6%25E4%25BA%2586-043039211.html&c=12204219355919932331&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "15銀行收回扣！銀行員勾結地政士「習以為常」，有人拿錢8年9個月…金管會痛斥主管帶頭：4家各罰400萬",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183017%2fpost%2f202612100039%2f&c=15032438055084590707&mkt=zh-tw",
+      "published_at": "Thu, 10 Dec 2026 10:05:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "台股重挫逾5%、失守3.7萬點 金管會回應了！",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9935000&c=4764921636028754115&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 10:34:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/12/1212_台股單週跌點_金管會.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://news.pts.org.tw/article/839756",
+    "source": "公視新聞網",
+    "title": "台股本週累計重挫4149點 金管會：非單一市場異常波動",
+    "url": "https://news.pts.org.tw/article/839756",
+    "published_at": "2026-12-12T13:23:47+08:00",
+    "summary": "因為美國聯準會利率動向、和AI基礎建設融資疑慮等因素，本週台股累計重挫4149點，創下單週第2大跌點，上市公司總市值較上週蒸發了超過13兆。金管會表示，台股跌幅仍介於亞洲主要股市區間內，不是單一市場的異常波動。而有分析師表示，如果接下來外資期貨空單能減少，加上國安基金一旦確定擴大規模，則有助市場信心恢復，加權指數可望反攻，重返4萬點。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "台股近5萬點暴跌剩3萬6！今年「最後悔買哪檔？」這些股全中槍",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261212%2f3287667.htm&c=3568843130074633351&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 17:22:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞",
+      "title": "台股暴跌2065點！網哀號「最後悔買哪檔」 苦主全說了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f585245&c=11851279067191931101&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 18:17:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台股重挫恐釀2333億財政缺口！許宇甄示警了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066fe73940448cfe5bf7a3dfa78d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E9%2587%258D%25E6%258C%25AB%25E6%2581%2590%25E9%2587%25802333%25E5%2584%2584%25E8%25B2%25A1%25E6%2594%25BF%25E7%25BC%25BA%25E5%258F%25A3-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E7%25A4%25BA%25E8%25AD%25A6%25E4%25BA%2586-043039211.html&c=12204219355919932331&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "15銀行收回扣！銀行員勾結地政士「習以為常」，有人拿錢8年9個月…金管會痛斥主管帶頭：4家各罰400萬",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183017%2fpost%2f202612100039%2f&c=15032438055084590707&mkt=zh-tw",
+      "published_at": "Thu, 10 Dec 2026 10:05:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "台股重挫逾5%、失守3.7萬點 金管會回應了！",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d066f68024904b35cbdd508c9d4bb&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9935000&c=4764921636028754115&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 10:34:00 GMT"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "fp": "1212_以色列新總理_外交部",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "以色列新總理艾森科特上任 外交部盼持續深化實質交流",
+  "category": "國際",
+  "tag": "以色列政",
+  "published_at": "2026-12-12T11:09:23+08:00",
+  "background": "以色列新任總理艾森科特於10日宣誓就任。外交部今天表示，駐以色列代表處已於第一時間表達祝賀，期盼未來在既有友好基礎上增進各領域實質合作。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "以色列新總理上任 外交部盼增進各領域實質交流",
+      "url": "https://www.cna.com.tw/news/aipl/202612120042.aspx",
+      "published_at": "2026-12-12T11:09:23+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_以色列新總理_外交部.json",
+  "primary_source": {
+    "batch_code": "N17",
+    "id": "https://www.cna.com.tw/news/aipl/202612120042.aspx",
+    "source": "中央通訊社",
+    "title": "以色列新總理上任 外交部盼增進各領域實質交流",
+    "url": "https://www.cna.com.tw/news/aipl/202612120042.aspx",
+    "published_at": "2026-12-12T11:09:23+08:00",
+    "summary": "（中央社記者賴于榛台北12日電）以色列政權更替，新任總理艾森科特10日宣誓就任為第15任總理。外交部今天表示，駐以色列代表處第一時間已向以色列政府及民眾表達由衷祝賀，未來盼在既有友好合作基礎上，持續深化、拓展，並增進各領域實質交流。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

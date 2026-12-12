@@ -1,0 +1,49 @@
+{
+  "fp": "1211_基輔汽車爆炸_烏克蘭",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "基輔使館區汽車爆炸案釀4死 烏軍準將等3軍官罹難",
+  "category": "國際",
+  "tag": "基輔爆炸",
+  "published_at": "2026-12-12T12:41:30+08:00",
+  "background": "烏克蘭首都基輔市中心近使館區11日發生汽車爆炸案造成4死，其中包括烏軍準將希爾琴科等3名軍官，烏方定調為俄羅斯主導的恐怖攻擊。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "基輔使館區汽車爆炸 烏軍准將等4人罹難",
+      "url": "https://news.pts.org.tw/article/839743",
+      "published_at": "2026-12-12T12:41:30+08:00"
+    }
+  ],
+  "source_names": [
+    "公視新聞網"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1211_基輔汽車爆炸_烏克蘭.json",
+  "primary_source": {
+    "batch_code": "N9",
+    "id": "https://news.pts.org.tw/article/839743",
+    "source": "公視新聞網",
+    "title": "基輔使館區汽車爆炸 烏軍准將等4人罹難",
+    "url": "https://news.pts.org.tw/article/839743",
+    "published_at": "2026-12-12T12:41:30+08:00",
+    "summary": "烏克蘭首都基輔市中心，11日發生一起汽車爆炸案，地點靠近使館區與餐廳，造成4人死亡；其中包括曾任烏克蘭北方作戰司令部副司令，准將希爾琴科在內的3名軍官，烏方定調這是一起俄羅斯主導的恐怖攻擊。同一天，東南部的札波羅熱也傳出2輛公車遭俄軍襲擊，造成25人罹難。此外，美國總統川普表示，俄羅斯總統蒲亭已同意，在新年與東正教聖誕節期間停火，雙方也敲定將進行開戰以來最大規模，共3404人的戰俘交換。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

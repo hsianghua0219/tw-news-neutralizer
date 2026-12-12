@@ -1,0 +1,49 @@
+{
+  "fp": "1212_國泰航空昆蟲叮咬疑慮_航班調查",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "旅客指搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+  "category": "民生",
+  "tag": "航班衛生",
+  "published_at": "2026-12-12T12:06:16+08:00",
+  "background": "針對有乘客在社群指控搭乘國泰航空台北飛香港航班疑遭昆蟲叮咬，國泰航空表示未發現床蝨或蟲害跡象，已完成航機除蟲處理並將進一步檢查確保衛生。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "旅客搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+      "url": "https://www.cna.com.tw/news/ahel/202612120067.aspx",
+      "published_at": "2026-12-12T12:06:16+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_國泰航空昆蟲叮咬疑慮_航班調查.json",
+  "primary_source": {
+    "batch_code": "N18",
+    "id": "https://www.cna.com.tw/news/ahel/202612120067.aspx",
+    "source": "中央通訊社",
+    "title": "旅客搭機疑遭昆蟲叮咬 國泰航空：檢查未發現蟲害跡象",
+    "url": "https://www.cna.com.tw/news/ahel/202612120067.aspx",
+    "published_at": "2026-12-12T12:06:16+08:00",
+    "summary": "（中央社記者黃巧雯台北12日電）有乘客在社群平台指搭國泰航空8日CX421台北飛香港航班疑遭昆蟲叮咬，國泰航空今天說，未發現床蝨或蟲害跡象，已完成相關航機除蟲處理，後續也將檢查，確保機艙環境清潔衛生。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

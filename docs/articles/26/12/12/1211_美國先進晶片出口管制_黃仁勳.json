@@ -1,0 +1,77 @@
+{
+  "fp": "1211_美國先進晶片出口管制_黃仁勳",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "美商務部長將出席聽證會 議員批輝達晶片外流重利輕國",
+  "category": "國際",
+  "tag": "晶片管制",
+  "published_at": "2026-12-12T15:04:27+08:00",
+  "background": "美國商務部長盧特尼克將出席參議院聽證會說明輝達先進晶片流入中國事件，並試圖將責任轉嫁給財政部長貝森特。與此同時，聯邦眾議員高特海默批評輝達執行長黃仁勳在處理出口管制規定時，將金錢置於國家之上。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "美商務部長盧特尼克備戰聽證 反指貝森特應為輝達晶片外流負責",
+      "url": "https://www.cna.com.tw/news/aopl/202612120098.aspx",
+      "published_at": "2026-12-12T15:04:27+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央通訊社",
+      "title": "閉門聽證後批晶片管制漏洞 美眾議員指黃仁勳重利輕國",
+      "url": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+      "published_at": "2026-12-12T13:38:05+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央通訊社",
+      "title": "閉門聽證後批晶片管制漏洞 美眾議員指黃仁勳重利輕國",
+      "url": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+      "published_at": "2026-12-12T13:38:05+08:00"
+    }
+  ],
+  "article_file": "./articles/26/12/12/1211_美國先進晶片出口管制_黃仁勳.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/aopl/202612120098.aspx",
+    "source": "中央通訊社",
+    "title": "美商務部長盧特尼克備戰聽證 反指貝森特應為輝達晶片外流負責",
+    "url": "https://www.cna.com.tw/news/aopl/202612120098.aspx",
+    "published_at": "2026-12-12T15:04:27+08:00",
+    "summary": "（中央社華盛頓11日綜合外電報導）輝達（Nvidia）先進晶片流入中國，美國商務部長盧特尼克（Howard Lutnick）正準備出席下週的參議院聽證會，說明自己在這起事件中扮演的角色，同時試圖將責任轉嫁給長期政敵、財政部長貝森特（Scott Bessent）。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N5",
+      "id": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+      "source": "中央通訊社",
+      "title": "閉門聽證後批晶片管制漏洞 美眾議員指黃仁勳重利輕國",
+      "url": "https://www.cna.com.tw/news/aopl/202612120088.aspx",
+      "published_at": "2026-12-12T13:38:05+08:00",
+      "summary": "（中央社華盛頓11日綜合外電報導）美國聯邦眾議員高特海默（Josh Gottheimer）今天表示，輝達（Nvidia）執行長黃仁勳在處理先進晶片及遵守美國出口管制規定的問題上，似乎將「金錢置於國家之上」。",
+      "role": "相關新聞"
+    }
+  ]
+}

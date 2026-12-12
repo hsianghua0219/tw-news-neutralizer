@@ -1,0 +1,49 @@
+{
+  "fp": "1212_古巴領導層流亡危機_川普政府",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "美媒指川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+  "category": "國際",
+  "tag": "古巴局勢",
+  "published_at": "2026-12-12T14:50:23+08:00",
+  "background": "外媒報導指出，美國川普政府以軍事干預為威脅，呼籲古巴領導階層流亡海外。有媒體更引述消息稱，美軍可能在今年底前採取實際行動。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "美媒：川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+      "url": "https://www.cna.com.tw/news/aopl/202612120096.aspx",
+      "published_at": "2026-12-12T14:50:23+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_古巴領導層流亡危機_川普政府.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/aopl/202612120096.aspx",
+    "source": "中央通訊社",
+    "title": "美媒：川普政府施壓古巴領導層流亡 不排除年底前軍事干預",
+    "url": "https://www.cna.com.tw/news/aopl/202612120096.aspx",
+    "published_at": "2026-12-12T14:50:23+08:00",
+    "summary": "（中央社華盛頓12日綜合外電報導）「紐約時報」與「大西洋月刊」今天分別報導，美國總統川普政府以軍事干預為威脅，呼籲古巴領導階層流亡海外；大西洋月刊更指出，美軍可能在今年底前採取行動。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

@@ -1,0 +1,49 @@
+{
+  "fp": "1212_健康幣耶誕加碼抽獎_國健署",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "國健署推健康幣耶誕加碼 註冊綁定即可抽超商大禮包",
+  "category": "民生",
+  "tag": "健康幣加",
+  "published_at": "2026-12-12T11:56:10+08:00",
+  "background": "國健署宣布推出健康幣加碼抽活動，祭出2萬1千份超商健康大禮包。新會員在12月23日前完成指定註冊及綁定程序即可參加抽獎。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "健康幣耶誕加碼2.1萬份超商大禮包 註冊綁定就能抽",
+      "url": "https://www.cna.com.tw/news/ahel/202612120064.aspx",
+      "published_at": "2026-12-12T11:56:10+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_健康幣耶誕加碼抽獎_國健署.json",
+  "primary_source": {
+    "batch_code": "N19",
+    "id": "https://www.cna.com.tw/news/ahel/202612120064.aspx",
+    "source": "中央通訊社",
+    "title": "健康幣耶誕加碼2.1萬份超商大禮包 註冊綁定就能抽",
+    "url": "https://www.cna.com.tw/news/ahel/202612120064.aspx",
+    "published_at": "2026-12-12T11:56:10+08:00",
+    "summary": "（中央社記者沈佩瑤台北12日電）耶誕節腳步近，國健署今天宣布推出健康幣加碼抽，祭出2萬1000份超商健康大禮包，新會員只要在12月23日前完成指定註冊及綁定程序，免消費、免集點也免累幣，就能參加抽獎。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

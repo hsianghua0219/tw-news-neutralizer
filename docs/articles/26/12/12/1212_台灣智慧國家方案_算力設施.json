@@ -1,0 +1,180 @@
+{
+  "fp": "1212_台灣智慧國家方案_算力設施",
+  "content_type": "edition",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "政院推台灣智慧國家方案 規劃10年公私協力建置2GW算力設施",
+  "category": "科技",
+  "tag": "算力設施",
+  "published_at": "2026-12-12T12:19:21+08:00",
+  "background": "為因應人工智慧發展與產業轉型需求，行政院推動「台灣智慧國家行動方案」，規劃在未來10年內，透過公私部門協力帶動1000億美元（約新台幣3.3兆元）投資，建置至少2GW（百萬瓩）規模的先進算力基礎設施。此項政策包含建構主權AI基礎建設、強化核心關鍵技術及促進產業轉型升級。相關設施與計畫的推動，旨在讓台灣的大、中、小企業皆能運用算力資源，並透過主權AI模型與應用平台的發展，提升自主發展AI的能力，進一步擴大智慧生活圈的普及與應用。",
+  "perspectives": {
+    "side_a": {
+      "label": "行政院與相關部會",
+      "points": [
+        "透過公私協力投入1000億美元，於未來10年建置2GW先進算力基礎設施。",
+        "全面建構主權AI並強化核心關鍵技術，助攻產業轉型升級。",
+        "確保大小產業皆能共享算力資源，讓民眾實質受惠於智慧生活圈。"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "卓榮泰：10年千億美元 公私協力推2GW算力設施",
+      "url": "https://www.cna.com.tw/news/aipl/202612120069.aspx",
+      "published_at": "2026-12-12T12:19:21+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "國科會AI先進算力基礎設施 動土",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700056-439901&c=12946331725226003069&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "總統：十年投資3.3兆建先進算力 三大支柱發展主權AI模型",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9935374&c=11322831409841448820&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 18:49:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "台灣主權AI大計曝光！卓榮泰：10年千億美元 公私協力打造2GW算力、傳產也能受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700485-430101&c=8509001330154916996&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 16:56:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "卓榮泰不副署普發2萬元 政院：恐舉債超過法定上限 籲立院速審1萬元預算",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f510600%2f&c=1860029150823444598&mkt=zh-tw",
+      "published_at": "Wed, 09 Dec 2026 04:20:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Radio Taiwan International",
+      "title": "卓・行政院長、中国の選挙介入に警戒 2028年総統選に向け対策強化へ",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1056405&c=12293148528355980904&mkt=zh-tw",
+      "published_at": "Tue, 08 Dec 2026 20:27:00 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "工商時報",
+    "聯合新聞網",
+    "CTWANT",
+    "Radio Taiwan International"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "國科會AI先進算力基礎設施 動土",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700056-439901&c=12946331725226003069&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "總統：十年投資3.3兆建先進算力 三大支柱發展主權AI模型",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9935374&c=11322831409841448820&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 18:49:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "台灣主權AI大計曝光！卓榮泰：10年千億美元 公私協力打造2GW算力、傳產也能受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700485-430101&c=8509001330154916996&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 16:56:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "卓榮泰不副署普發2萬元 政院：恐舉債超過法定上限 籲立院速審1萬元預算",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f510600%2f&c=1860029150823444598&mkt=zh-tw",
+      "published_at": "Wed, 09 Dec 2026 04:20:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Radio Taiwan International",
+      "title": "卓・行政院長、中国の選挙介入に警戒 2028年総統選に向け対策強化へ",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1056405&c=12293148528355980904&mkt=zh-tw",
+      "published_at": "Tue, 08 Dec 2026 20:27:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/12/1212_台灣智慧國家方案_算力設施.json",
+  "primary_source": {
+    "batch_code": "N14",
+    "id": "https://www.cna.com.tw/news/aipl/202612120069.aspx",
+    "source": "中央通訊社",
+    "title": "卓榮泰：10年千億美元 公私協力推2GW算力設施",
+    "url": "https://www.cna.com.tw/news/aipl/202612120069.aspx",
+    "published_at": "2026-12-12T12:19:21+08:00",
+    "summary": "（中央社記者賴于榛台北12日電）總統賴清德昨天提出「台灣智慧國家行動方案」，行政院長卓榮泰今天說，方案包含建構主權AI基礎建設、強化核心關鍵技術、促進產業轉型升級，未來10年公私部門將透過1000億美元，建置2GW規模的先進算力基礎設施，讓大中小產業都能用到算力建設，民眾也能受惠智慧生活圈。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "國科會AI先進算力基礎設施 動土",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700056-439901&c=12946331725226003069&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "總統：十年投資3.3兆建先進算力 三大支柱發展主權AI模型",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9935374&c=11322831409841448820&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 18:49:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "台灣主權AI大計曝光！卓榮泰：10年千億美元 公私協力打造2GW算力、傳產也能受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0673037c46cfb9d6a69f8c384862&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700485-430101&c=8509001330154916996&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 16:56:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "卓榮泰不副署普發2萬元 政院：恐舉債超過法定上限 籲立院速審1萬元預算",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f510600%2f&c=1860029150823444598&mkt=zh-tw",
+      "published_at": "Wed, 09 Dec 2026 04:20:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Radio Taiwan International",
+      "title": "卓・行政院長、中国の選挙介入に警戒 2028年総統選に向け対策強化へ",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0674b2ca432ab193deae5be9b387&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1056405&c=12293148528355980904&mkt=zh-tw",
+      "published_at": "Tue, 08 Dec 2026 20:27:00 GMT"
+    }
+  ]
+}

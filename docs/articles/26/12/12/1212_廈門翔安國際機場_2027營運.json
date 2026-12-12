@@ -1,0 +1,49 @@
+{
+  "fp": "1212_廈門翔安國際機場_2027營運",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "廈門翔安國際機場預計2027年1月營運 高崎機場將同步關閉",
+  "category": "國際",
+  "tag": "機場營運",
+  "published_at": "2026-12-12T10:28:01+08:00",
+  "background": "廈門翔業集團公告指出，廈門翔安國際機場已具備營運條件，計畫於2027年1月21日起投入營運，屆時現有的廈門高崎國際機場將同步關閉。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "廈門翔安國際機場 2027年1月21日起營運",
+      "url": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+      "published_at": "2026-12-12T10:28:01+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_廈門翔安國際機場_2027營運.json",
+  "primary_source": {
+    "batch_code": "N13",
+    "id": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+    "source": "中央通訊社",
+    "title": "廈門翔安國際機場 2027年1月21日起營運",
+    "url": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+    "published_at": "2026-12-12T10:28:01+08:00",
+    "summary": "（中央社記者李雅雯上海12日電）廈門翔業集團今天公告，廈門翔安國際機場已具備營運條件，計畫於2027年1月21日零時起投入營運；屆時廈門高崎國際機場將同步關閉。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

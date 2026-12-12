@@ -1,0 +1,49 @@
+{
+  "fp": "1212_美國簽證政策緊縮_印度人才",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "受美簽證政策緊縮影響 預估大批印度專業人士返鄉薪資恐大減",
+  "category": "國際",
+  "tag": "簽證緊縮",
+  "published_at": "2026-12-12T13:56:11+08:00",
+  "background": "受美國簽證政策緊縮影響，預料2026年將有逾1萬5千名印度專業人士返鄉工作。但報告指出其返國後不僅工作難尋，薪水甚至可能比在美國時減少高達40%。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
+      "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
+      "published_at": "2026-12-12T13:56:11+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_美國簽證政策緊縮_印度人才.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
+    "source": "中央通訊社",
+    "title": "美國簽證政策緊縮 印度人才返鄉薪資恐跌不少",
+    "url": "https://www.cna.com.tw/news/aopl/202612120091.aspx",
+    "published_at": "2026-12-12T13:56:11+08:00",
+    "summary": "（中央社記者李晉緯新德里12日專電）受美國簽證政策緊縮影響，印度預料2026年將有逾1萬5000名專業人士返鄉工作，但返國後要找到適合的工作並不容易，且即使能從事相同的工作，薪水甚至可能比在美國工作時最多減少40%。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

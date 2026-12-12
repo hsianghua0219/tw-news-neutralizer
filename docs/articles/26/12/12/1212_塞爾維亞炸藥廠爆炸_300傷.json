@@ -1,0 +1,49 @@
+{
+  "fp": "1212_塞爾維亞炸藥廠爆炸_300傷",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "塞爾維亞炸藥廠發生多起爆炸釀約300傷 當局宣布緊急狀態",
+  "category": "國際",
+  "tag": "炸藥廠爆",
+  "published_at": "2026-12-12T14:55:25+08:00",
+  "background": "塞爾維亞首都貝爾格勒西南方一座炸藥工廠夜間傳出多起爆炸聲，造成約300人受傷。地方政府已宣布緊急狀態，並下令附近居民緊急撤離。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "塞爾維亞炸藥廠傳爆炸300傷 當局宣布緊急狀態居民急撤",
+      "url": "https://www.cna.com.tw/news/aopl/202612120097.aspx",
+      "published_at": "2026-12-12T14:55:25+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_塞爾維亞炸藥廠爆炸_300傷.json",
+  "primary_source": {
+    "batch_code": "N2",
+    "id": "https://www.cna.com.tw/news/aopl/202612120097.aspx",
+    "source": "中央通訊社",
+    "title": "塞爾維亞炸藥廠傳爆炸300傷 當局宣布緊急狀態居民急撤",
+    "url": "https://www.cna.com.tw/news/aopl/202612120097.aspx",
+    "published_at": "2026-12-12T14:55:25+08:00",
+    "summary": "（中央社塞爾維亞貝爾格勒12日綜合外電報導）塞爾維亞首都貝爾格勒西南方一座炸藥工廠夜間傳出多起爆炸聲，地方政府今天表示，他們已宣布緊急狀態並下令附近居民撤離。報導說約有300人受傷。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

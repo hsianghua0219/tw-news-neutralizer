@@ -1,0 +1,49 @@
+{
+  "fp": "1212_中國加入世貿組織_25週年",
+  "content_type": "digest",
+  "slot": "run_1631",
+  "generated_at": "2026-12-12T16:31:21+08:00",
+  "title": "中國加入世貿組織屆滿25週年 各方評估其國際經貿角色轉變",
+  "category": "國際",
+  "tag": "WTO週",
+  "published_at": "2026-12-12T15:27:43+08:00",
+  "background": "中國加入世界貿易組織滿25週年。外界回顧指出，西方當初期待中國融入國際經貿體系後能與國際接軌，但如今中國已從規則接受者轉變為具有重大影響力的經濟體。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "中國加入世貿組織25週年 各方評價不一",
+      "url": "https://www.cna.com.tw/news/acn/202612120105.aspx",
+      "published_at": "2026-12-12T15:27:43+08:00"
+    }
+  ],
+  "source_names": [
+    "中央通訊社"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/12/1212_中國加入世貿組織_25週年.json",
+  "primary_source": {
+    "batch_code": "N8",
+    "id": "https://www.cna.com.tw/news/acn/202612120105.aspx",
+    "source": "中央通訊社",
+    "title": "中國加入世貿組織25週年 各方評價不一",
+    "url": "https://www.cna.com.tw/news/acn/202612120105.aspx",
+    "published_at": "2026-12-12T15:27:43+08:00",
+    "summary": "（中央社台北12日電）昨天（12月11日）是中國加入世界貿易組織（WTO）屆滿25年的日子。2001年在中國加入時，西方相信融入國際經貿體系的中國，最終能與西方世界接軌。但美國之音（VOA）指出，25年後的中國，已然從規則的接受者搖身一變成為制定者，甚至為國際經貿體系帶來新的衝擊。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}
