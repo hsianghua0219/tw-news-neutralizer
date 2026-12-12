@@ -623,3 +623,269 @@ a.source-link-div:hover .source-headline {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* 滑動力度與跳轉目標提示條 */
+.swipe-jump-hud {
+  position: sticky;
+  top: 6px;
+  z-index: 30;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.swipe-jump-track {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.swipe-jump-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--ink);
+  transition: width 0.06s linear;
+}
+
+.swipe-jump-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 清單兩行列：一行資訊、一行標題 */
+.list-two-line {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.two-line-trigger {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 14px;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.two-line-trigger:hover {
+  background: var(--surface-subtle);
+}
+
+.two-line-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.two-line-title {
+  font-family: var(--heading-font);
+  color: var(--ink);
+  min-width: 0;
+}
+
+/* 導覽兩行：標題單行固定截斷 */
+.two-line-title--digest {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 正刊兩行：標題比照展開後大小且自動換行不遮蔽 */
+.two-line-title--edition {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.title-collapse-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.title-collapse-btn:hover .story-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 醒目的「訪問 媒體名 閱讀全文」按鈕 */
+.visit-source-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.visit-source-btn:hover {
+  opacity: 0.9;
+}
+
+/* 相關報導：媒體名與標題固定寬度、單行自動省略號、整齊對齊 */
+.related-report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.related-report-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+}
+
+a.related-report-item:hover .related-report-title {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.related-report-pub {
+  flex: 0 0 88px;
+  width: 88px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.related-report-title {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.84rem;
+  line-height: 1.32;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 議題迷你撲克牌網格（一行 3 張） */
+.poker-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.poker-topic-card {
+  appearance: none;
+  aspect-ratio: 2.5 / 3.5;
+  padding: 8px 7px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.poker-topic-card:hover {
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.poker-topic-card.is-selected {
+  background: var(--surface);
+  border-width: 2px;
+}
+
+.poker-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.poker-cat {
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.poker-tag {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poker-title {
+  font-family: var(--heading-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poker-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
