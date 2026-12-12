@@ -31,6 +31,8 @@
   const els = {
     navInner: document.querySelector(".publication-nav-inner"),
     categoryBar: document.querySelector(".category-bar"),
+    listModeBar: document.getElementById("list-mode-bar"),
+    listModeButtons: [...document.querySelectorAll("[data-list-mode]")],
     controlsWrap: document.querySelector(".news-controls-wrap"),
     editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
@@ -55,6 +57,7 @@
 
   const state = {
     view: "live",
+    listMode: "overview", // 'overview' 清單全覽 | 'card' 一般卡片
     activeCategories: new Set(defaultCategoryList),
     timelineZoom: "day",
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
@@ -65,6 +68,8 @@
     articles: [],
     topics: [],
     expandedFp: "",
+    overviewActiveFp: "", // 清單全覽中目前半展開的 fp（預設第一筆）
+    overviewFullFp: "",   // 清單全覽中目前全展開的 fp
     expandedTopicId: "",
     detailCache: new Map(),
     initialized: false,
@@ -424,6 +429,34 @@
       .sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
   }
 
+  async function ensureArticleDetail(fp) {
+    if (!fp) return null;
+    if (state.detailCache.has(fp)) return state.detailCache.get(fp);
+    const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
+    if (!baseItem) return null;
+
+    let fullObj = baseItem.article_file ? await fetchJsonOrNull(baseItem.article_file) : null;
+    if (!fullObj && baseItem.published_at) {
+      const d = new Date(baseItem.published_at);
+      if (!Number.isNaN(d.getTime())) {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Taipei",
+          year: "2-digit",
+          month: "2-digit",
+          day: "2-digit",
+        });
+        const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+        fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
+      }
+    }
+    if (fullObj && typeof fullObj === "object") {
+      const merged = { ...baseItem, ...fullObj };
+      state.detailCache.set(fp, merged);
+      return merged;
+    }
+    return baseItem;
+  }
+
   async function toggleArticleDetail(fp, onAfterRender) {
     if (!fp) return;
     if (state.expandedFp === fp) {
@@ -432,28 +465,7 @@
       return;
     }
     state.expandedFp = fp;
-
-    const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
-    if (baseItem && !state.detailCache.has(fp)) {
-      let fullObj = baseItem.article_file ? await fetchJsonOrNull(baseItem.article_file) : null;
-      if (!fullObj && baseItem.published_at) {
-        const d = new Date(baseItem.published_at);
-        if (!Number.isNaN(d.getTime())) {
-          const fmt = new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Taipei",
-            year: "2-digit",
-            month: "2-digit",
-            day: "2-digit",
-          });
-          const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-          fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
-        }
-      }
-      if (fullObj && typeof fullObj === "object") {
-        state.detailCache.set(fp, { ...baseItem, ...fullObj });
-      }
-    }
-
+    await ensureArticleDetail(fp);
     if (typeof onAfterRender === "function") onAfterRender();
   }
 
@@ -488,6 +500,11 @@
     merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
     state.articles = merged;
 
+    const firstFp = String(merged[0]?.fp || "");
+    if (!state.overviewActiveFp && firstFp) {
+      state.overviewActiveFp = firstFp;
+    }
+
     const topicsData = await fetchJsonOrNull("./topics.json");
     state.topics = Array.isArray(topicsData?.topics) ? topicsData.topics : [];
 
@@ -521,6 +538,7 @@
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
+    ensureArticleDetail,
     toggleArticleDetail,
     loadFeedsAndTopics,
   };
