@@ -848,6 +848,23 @@
           : renderTwoLineDigestRow(item, fp);
       })
       .join("");
+      // 在 views-render.js 的 renderStories() 尾端加上這段非同步封面填裝：
+if (state.activeItemFp && typeof window.TonerApp.generateCoverDataUrl === "function") {
+  const activeItem = list.find((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp);
+  if (activeItem) {
+    window.TonerApp.generateCoverDataUrl(activeItem, state.activeItemFp).then((dataUrl) => {
+      if (!dataUrl || state.activeItemFp !== String(activeItem.fp || "")) return;
+      const coverImg = els.storyList?.querySelector(
+        `img[data-cover-fp="${CSS.escape(state.activeItemFp)}"]`
+      );
+      if (coverImg) {
+        coverImg.src = dataUrl;
+        coverImg.alt = activeItem.title || "新聞封面";
+        coverImg.hidden = false;
+      }
+    });
+  }
+}
   }
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {
