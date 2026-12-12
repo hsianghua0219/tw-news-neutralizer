@@ -61,6 +61,8 @@
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
     textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
     systemStatus: null,
+    githubRepo: "",
+    githubMeta: null,
     editionDateYYMMDD: "",
     articles: [],
     topics: [],
@@ -227,6 +229,66 @@
       return res.ok ? await res.json() : null;
     } catch {
       return null;
+    }
+  }
+
+  function resolveGitHubRepoSlug() {
+    const fromStatus = String(state.systemStatus?.github_repo || "").trim();
+    if (/^[^/\s]+\/[^/\s]+$/.test(fromStatus)) return fromStatus;
+
+    const host = String(window.location.hostname || "").toLowerCase();
+    const pathParts = String(window.location.pathname || "")
+      .split("/")
+      .filter(Boolean);
+
+    if (host.endsWith(".github.io")) {
+      const owner = host.replace(/\.github\.io$/, "");
+      const repo = pathParts[0] || "";
+      if (owner && repo) return `${owner}/${repo}`;
+    }
+    return "";
+  }
+
+  async function fetchGitHubRepoInfo() {
+    const slug = resolveGitHubRepoSlug();
+    state.githubRepo = slug;
+    if (!slug) return null;
+
+    const cacheKey = `toner_gh_repo_${slug}`;
+    const ttlMs = 15 * 60 * 1000;
+
+    try {
+      const cachedRaw = sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Date.now() - Number(cached.ts || 0) < ttlMs && cached.data) {
+          state.githubMeta = cached.data;
+          return cached.data;
+        }
+      }
+    } catch {}
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${slug}`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) return state.githubMeta || null;
+      const json = await res.json();
+      const sizeKb = Number(json?.size);
+      const parsed = {
+        fullName: String(json?.full_name || slug),
+        usedMb: Number.isFinite(sizeKb) && sizeKb >= 0 ? sizeKb / 1024 : null,
+        pushedAt: String(json?.pushed_at || ""),
+        updatedAt: String(json?.updated_at || ""),
+        htmlUrl: String(json?.html_url || `https://github.com/${slug}`),
+      };
+      state.githubMeta = parsed;
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: parsed }));
+      } catch {}
+      return parsed;
+    } catch {
+      return state.githubMeta || null;
     }
   }
 
@@ -549,6 +611,7 @@
     getTaipeiTodayYYMMDD,
     getResetAnchorInfo,
     fetchJsonOrNull,
+    fetchGitHubRepoInfo,
     normalizeSources,
     parseTopicPerspectives,
     getDigestLink,
