@@ -1,7 +1,162 @@
 {
-  "updated_at": "2026-12-12T04:58:36+08:00",
-  "count": 1,
+  "updated_at": "2026-12-13T03:29:55+08:00",
+  "count": 2,
   "topics": [
+    {
+      "id": "iss_20261213_032955_2",
+      "category": "民生",
+      "tag": "三班護病",
+      "issue_title": "三班護病比正式入法與分階段實施爭議",
+      "summary": "衛福部正式發布修正《醫療機構設置標準》，將「三班護病比」正式入法並規劃分階段實施，醫學中心自明年5月起率先適用，其餘層級醫院於後續陸續上路。此政策雖試圖改善護理職場環境，但因時程未如預期全面落實而引發護理團體批評承諾跳票；同時，精神科病房與急診未納入規範也引發界別不平等與人力招募疑慮。",
+      "perspectives": [
+        "{'actor': '衛福部', 'stance': '透過將三班護病比正式入法並配合12項留人策略與275億元經費挹注，分階段循序漸進推動，兼顧護理勞動權益與醫療院所實際人力資源調度。",
+        "{'actor': '護理團體與基層代表', 'stance': '肯定三班護病比入法之方向，但批評政策全面落實期程較原先承諾延宕，且精神科及急診等高壓單位被排除在外，恐加劇人力分配不均與招募困難。"
+      ],
+      "report_count": 10,
+      "source_fps": [
+        "1212_三班護病比_衛福部"
+      ],
+      "sources": [
+        "公視新聞網",
+        "中央通訊社",
+        "風傳媒 on MSN",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "工商時報",
+        "Bing新聞",
+        "經濟日報"
+      ],
+      "recent_titles": [
+        "三班護病比正式入法 醫學中心明年五月起分階段實施",
+        "[聯合新聞網] 衛福部前天正式公告「醫療機構設置標準」，宣布三班護病比於明年五月起分階段上路，第一階段先適用於醫學中心，區域醫院於後年元旦…",
+        "[聯合新聞網] 三班護病比明年五月起分階段實施，精神科病房及急診卻未納入規範。台灣精神衛生護理學會理事長劉玟宜表示，精神科自三班護病比試辦…",
+        "[工商時報] 缺工成為近年來日趨嚴峻的社會議題，尤其護理師為首的醫界流失潮，直接影響到健康台灣政策藍圖的量能。為提供護理人力明確保障、兌現…",
+        "「三班護病比」上路延宕 石崇良承諾跳票…護團怒喊下台",
+        "未納入三班護病比…精神科護理師更難招 急診更壅塞",
+        "明年5月上路！三班護病比入法 分階實施",
+        "護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票",
+        "砸275億12項策略留人！衛福部這次玩真的 今公布「三班護病比」正式入法",
+        "醫界稱三班護病比上路醫院恐關床 護師全聯會籲衛福部公開關床原因"
+      ],
+      "external_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "三班護病比正式入法 醫學中心明年五月起分階段實施",
+          "source": "",
+          "url": "https://news.pts.org.tw/article/839760"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "「三班護病比」上路延宕 石崇良承諾跳票…護團怒喊下台",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936753&c=5255143103626271362&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "未納入三班護病比…精神科護理師更難招 急診更壅塞",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936785&c=17784616498459155867&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "明年5月上路！三班護病比入法 分階實施",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700041-439901&c=17235074206781344229&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9935930&c=13576025539971787198&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "砸275億12項策略留人！衛福部這次玩真的 今公布「三班護病比」正式入法",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A0%25B8275%25E5%2584%258412%25E9%25A0%2585%25E7%25AD%2596%25E7%2595%25A5%25E7%2595%2599%25E4%25BA%25BA-%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A8%25E9%2580%2599%25E6%25AC%25A1%25E7%258E%25A9%25E7%259C%259F%25E7%259A%2584-%25E4%25BB%258A%25E5%2585%25AC%25E5%2591%258A-%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594-%25E6%25AD%25A3%25E5%25BC%258F%25E5%2585%25A5%25E6%25B3%2595-025000700.html&c=11421651929099427380&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "醫界稱三班護病比上路醫院恐關床 護師全聯會籲衛福部公開關床原因",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936539&c=1231003012215476717&mkt=zh-tw"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "三班護病比正式入法 醫學中心明年五月起分階段實施",
+          "source": "",
+          "url": "https://news.pts.org.tw/article/839760"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "「三班護病比」上路延宕 石崇良承諾跳票…護團怒喊下台",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936753&c=5255143103626271362&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "未納入三班護病比…精神科護理師更難招 急診更壅塞",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936785&c=17784616498459155867&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "明年5月上路！三班護病比入法 分階實施",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700041-439901&c=17235074206781344229&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9935930&c=13576025539971787198&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "砸275億12項策略留人！衛福部這次玩真的 今公布「三班護病比」正式入法",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A0%25B8275%25E5%2584%258412%25E9%25A0%2585%25E7%25AD%2596%25E7%2595%25A5%25E7%2595%2599%25E4%25BA%25BA-%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A8%25E9%2580%2599%25E6%25AC%25A1%25E7%258E%25A9%25E7%259C%259F%25E7%259A%2584-%25E4%25BB%258A%25E5%2585%25AC%25E5%2591%258A-%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594-%25E6%25AD%25A3%25E5%25BC%258F%25E5%2585%25A5%25E6%25B3%2595-025000700.html&c=11421651929099427380&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "醫界稱三班護病比上路醫院恐關床 護師全聯會籲衛福部公開關床原因",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936539&c=1231003012215476717&mkt=zh-tw"
+        }
+      ],
+      "created_at": "2026-12-13T03:29:55+08:00",
+      "updated_at": "2026-12-13T03:29:55+08:00"
+    },
     {
       "id": "iss_20261212_045836_1",
       "category": "政策",

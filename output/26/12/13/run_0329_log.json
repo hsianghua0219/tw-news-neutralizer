@@ -1,0 +1,122 @@
+{
+  "date": "26/12/13",
+  "slot": "run_0329",
+  "mode": "full",
+  "recorded_at": "2026-12-13T03:29:55+08:00",
+  "collection_log": {
+    "raw_count": 36,
+    "already_published_skipped": 0,
+    "deduped_skipped": 2,
+    "filtered_out_skipped": 2,
+    "candidate_count": 32,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 7,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 22,
+        "scanned": 56,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 7,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 3,
+    "edition_candidate_count": 2,
+    "usage": {
+      "prompt_tokens": 7567,
+      "candidates_tokens": 497,
+      "total_tokens": 8064
+    }
+  },
+  "stage2_log": {
+    "total_events": 2,
+    "edition_ok_count": 2,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/13/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 2531,
+      "candidates_tokens": 802,
+      "total_tokens": 3333
+    },
+    "articles": [
+      {
+        "fp": "1212_移工就業安定費_勞動部澄清",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1505,
+          "candidates_tokens": 402,
+          "total_tokens": 1907
+        },
+        "article_file": "./articles/26/12/12/1212_移工就業安定費_勞動部澄清.json",
+        "error": null
+      },
+      {
+        "fp": "1212_營養午餐快篩補助_北市教育局",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1026,
+          "candidates_tokens": 400,
+          "total_tokens": 1426
+        },
+        "article_file": "./articles/26/12/12/1212_營養午餐快篩補助_北市教育局.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "ok",
+    "keyword_used": "",
+    "recorded": true,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 5543,
+      "candidates_tokens": 320,
+      "total_tokens": 5863
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 8064,
+    "stage2_tokens": 3333,
+    "phenomenon_tokens": 5863,
+    "total_tokens": 17260
+  },
+  "errors": []
+}
