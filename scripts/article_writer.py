@@ -14,6 +14,8 @@ from gemini_core import (
     resolve_path,
 )
 
+MAX_EDITION_BODY_CHARS = 750
+
 
 def sanitize_fp_filename(fp: str) -> str:
     cleaned = re.sub(r'[\\/:*?"<>|]+', "＿", (fp or "").strip())
@@ -162,7 +164,7 @@ def _build_digest_canonical(
     published_at = str(primary.get("published_at") or art_dt.isoformat()).strip()
     valid_sources = extract_valid_sources(ev)
     source_names = _collect_source_names(valid_sources, ev)
-    related_links = [x for x in valid_sources if x.get("role") == "相關新聞"]
+    related_links = [x for x in valid_sources if x.get("role") == "相關新聞"][:4]
 
     return {
         "fp": fp,
@@ -216,6 +218,7 @@ def _build_edition_canonical(
 
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
     resolved_tag = _sanitize_tag(item.get("tag") or art.get("tag"))
+    bg_text = str(art.get("background") or "").strip()[:MAX_EDITION_BODY_CHARS]
 
     return {
         "fp": fp,
@@ -226,7 +229,7 @@ def _build_edition_canonical(
         "category": resolved_category,
         "tag": resolved_tag,
         "published_at": published_at,
-        "background": str(art.get("background") or "").strip(),
+        "background": bg_text,
         "perspectives": {
             "side_a": _normalize_side(persp.get("side_a"), "重點整理"),
             "side_b": _normalize_side(persp.get("side_b"), ""),
