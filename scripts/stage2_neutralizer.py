@@ -18,6 +18,7 @@ from gemini_core import (
 )
 
 MAX_SUPP_REFS = 5
+MAX_ARTICLE_CHARS = 750
 
 
 def _sanitize_tag(raw: Any) -> str:
@@ -103,6 +104,7 @@ def _format_event_for_writer(
     summary_max_chars: int = 240,
 ) -> str:
     primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+    length_hint = str(ev.get("length_hint") or "").strip()
 
     lines = [
         f"指紋：{ev.get('fp') or ''}",
@@ -111,6 +113,8 @@ def _format_event_for_writer(
         f"初擬標題：{compact_text_for_ai(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
         f"初擬摘要：{compact_text_for_ai(str(ev.get('digest') or ''), max_chars=300)}",
     ]
+    if length_hint:
+        lines.append(f"篇幅評估建議：{length_hint}（全篇嚴格控制在 {MAX_ARTICLE_CHARS} 字以內，勿無限延伸發散）")
 
     if primary:
         lines.append(
@@ -155,7 +159,7 @@ def _normalize_perspectives(raw_persp: Any) -> dict[str, Any]:
             return {"label": "" if allow_empty else default_label, "points": []}
         label = str(side_obj.get("label") or "").strip()
         raw_pts = side_obj.get("points") if isinstance(side_obj.get("points"), list) else []
-        points = [compact_text_for_ai(str(p), max_chars=220) for p in raw_pts if str(p).strip()]
+        points = [compact_text_for_ai(str(p), max_chars=240) for p in raw_pts if str(p).strip()]
         if allow_empty and not points and not label:
             return {"label": "", "points": []}
         return {"label": label or default_label, "points": points}
@@ -214,7 +218,7 @@ def _parse_writer_article(
             or fallback_ev.get("digest")
             or ""
         ),
-        max_chars=500,
+        max_chars=MAX_ARTICLE_CHARS,
     )
 
     inherited_category = str(fallback_ev.get("category") or "社會").strip() or "社會"
