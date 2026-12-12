@@ -113,7 +113,7 @@
     const targetIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === targetFp);
     if (targetIdx === -1) return false;
 
-    const anchorFp = state.activeItemFp || detectRowAtFocusLine();
+    const anchorFp = state.activeItemFp || detectSecondVisibleRowFp();
     if (!anchorFp) return false;
 
     const anchorIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === anchorFp);
@@ -184,28 +184,20 @@
     }
   }
 
-  function detectRowAtFocusLine() {
+  // 直接鎖定目前還在畫面上的清單列中的第二個（索引 1）
+  function detectSecondVisibleRowFp() {
     if (!els.storyList) return "";
+    const viewHeight = window.innerHeight || document.documentElement.clientHeight || 0;
     const rows = [...els.storyList.querySelectorAll(".list-two-line[data-fp]")];
-    if (!rows.length) return "";
+    if (rows.length < 2) return "";
 
-    const focusY = window.innerHeight * 0.35;
-    let bestFp = "";
-    let bestDist = Infinity;
-
-    for (const row of rows) {
+    const visibleRows = rows.filter((row) => {
       const rect = row.getBoundingClientRect();
-      if (rect.top <= focusY && rect.bottom >= focusY) {
-        return row.getAttribute("data-fp") || "";
-      }
-      const center = rect.top + rect.height / 2;
-      const dist = Math.abs(center - focusY);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestFp = row.getAttribute("data-fp") || "";
-      }
-    }
-    return bestFp;
+      return rect.bottom > 0 && rect.top < viewHeight;
+    });
+
+    if (visibleRows.length < 2) return "";
+    return visibleRows[1].getAttribute("data-fp") || "";
   }
 
   function switchView(nextView) {
@@ -449,14 +441,10 @@
       }
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        const hitFp = detectRowAtFocusLine();
-        if (hitFp && hitFp !== state.activeItemFp) {
-          if (hitFp !== state.highlightedFp) {
-            state.highlightedFp = hitFp;
-            syncHighlightDom();
-          }
-        } else if (state.highlightedFp) {
-          state.highlightedFp = "";
+        const secondFp = detectSecondVisibleRowFp();
+        const nextFp = secondFp && secondFp !== state.activeItemFp ? secondFp : "";
+        if (nextFp !== state.highlightedFp) {
+          state.highlightedFp = nextFp;
           syncHighlightDom();
         }
       }
