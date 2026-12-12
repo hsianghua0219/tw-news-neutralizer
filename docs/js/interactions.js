@@ -19,21 +19,33 @@
   let touchStartY = 0;
   let swipeLocked = false;
 
-  // 在渲染展開前，先量出目標項目「上一篇清單列」的底部位置，讓展開卡片停在上一篇清單列下方
-  function measureAnchorBelowPrevRow(targetFp) {
+  function getTopMargin() {
+    const navEl = document.getElementById("slot-nav");
+    const isFixedTop = navEl && getComputedStyle(navEl).position === "fixed";
+    const navHeight = isFixedTop && navEl ? navEl.getBoundingClientRect().height : 0;
+    return navHeight + 10;
+  }
+
+  // 計算捲動目標：讓目標項目的「前一個完整清單列」留在畫面上方，展開新聞緊接在其下方
+  function computeScrollYKeepingPrevRow(targetFp) {
     if (!els.storyList || !targetFp) return null;
     const rows = [...els.storyList.children];
     const targetIdx = rows.findIndex((el) => el.getAttribute("data-fp") === targetFp);
+    const topMargin = getTopMargin();
+
     if (targetIdx > 0) {
       const prevEl = rows[targetIdx - 1];
       const prevRect = prevEl.getBoundingClientRect();
-      // 保留上一篇清單列底部往下 10px 距離
-      return Math.max(0, prevRect.bottom + window.scrollY + 10);
+      const isPrevEdition = prevEl.classList.contains("list-two-line--edition");
+      // 無論前一個是導讀（單行）或正刊（可能多行換行），都以 prevEl 實際高度與頂部位置為準，
+      // 讓前一個完整清單列頂部對齊 topMargin，完整出現在畫面上方，展開卡片緊接其後
+      const prevTopDocY = prevRect.top + window.scrollY;
+      return Math.max(0, prevTopDocY - topMargin);
     }
+
     const targetEl = rows[targetIdx];
     if (targetEl) {
-      const rect = targetEl.getBoundingClientRect();
-      return Math.max(0, rect.top + window.scrollY);
+      return Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - topMargin);
     }
     return null;
   }
@@ -108,7 +120,7 @@
       renderStories();
       return;
     }
-    const anchorY = measureAnchorBelowPrevRow(fp);
+    const anchorY = computeScrollYKeepingPrevRow(fp);
     titleScrollByFp.set(fp, Math.max(0, window.scrollY));
     state.activeItemFp = fp;
     state.editionDetailExpanded = true;
@@ -190,7 +202,6 @@
           return;
         }
 
-        // 點擊標題收合：自動跳回原本標題位置並讓滑動自由
         const collapseTitleBtn = e.target.closest("[data-list-collapse]");
         if (collapseTitleBtn) {
           const fp = collapseTitleBtn.getAttribute("data-list-collapse") || "";
@@ -205,12 +216,11 @@
           return;
         }
 
-        // 點擊清單列展開：保留上一篇清單列位置距離
         const listOpenBtn = e.target.closest("[data-list-open]");
         if (listOpenBtn) {
           const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
-          const anchorY = measureAnchorBelowPrevRow(fp);
+          const anchorY = computeScrollYKeepingPrevRow(fp);
           titleScrollByFp.set(fp, Math.max(0, window.scrollY));
           state.freeScrollMode = false;
           state.highlightedFp = "";
@@ -221,14 +231,13 @@
           return;
         }
 
-        // 正刊「展開 / 收合」切換完整內文
         const editionExpandBtn = e.target.closest("[data-edition-expand]");
         if (editionExpandBtn) {
           const fp = editionExpandBtn.getAttribute("data-edition-expand") || "";
           if (!fp) return;
           const isClosing = state.editionDetailExpanded && state.activeItemFp === fp;
           if (!isClosing) {
-            const anchorY = measureAnchorBelowPrevRow(fp);
+            const anchorY = computeScrollYKeepingPrevRow(fp);
             if (!titleScrollByFp.has(fp)) {
               titleScrollByFp.set(fp, Math.max(0, window.scrollY));
             }
@@ -305,7 +314,7 @@
         syncHighlightDom();
 
         if (targetFp && targetFp !== state.activeItemFp) {
-          const anchorY = measureAnchorBelowPrevRow(targetFp);
+          const anchorY = computeScrollYKeepingPrevRow(targetFp);
           titleScrollByFp.set(targetFp, Math.max(0, window.scrollY));
           state.activeItemFp = targetFp;
           state.editionDetailExpanded = false;
