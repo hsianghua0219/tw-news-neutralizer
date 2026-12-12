@@ -19,7 +19,7 @@ _HEADERS = {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
 }
 
 
@@ -166,7 +166,8 @@ def extract_fulltext_excerpt(url: str, max_chars: int = 240, timeout_sec: float 
             include_tables=False,
             favor_recall=False,
         )
-        return compact_text_for_ai(str(text or ""), max_chars=max_chars, min_len=30)
+        excerpt = compact_text_for_ai(str(text or ""), max_chars=max_chars)
+        return excerpt if len(excerpt) >= 30 else ""
     except Exception:
         return ""
 
@@ -194,7 +195,6 @@ def fetch_dual_news_evidence(
                 seen_urls.add(g_row["url"])
                 google_items.append(g_row)
 
-    # 相關新聞連結：優先拿 Bing，不足時以 Google News 容錯補齊
     related_links: list[dict[str, str]] = []
     for row in (bing_items + google_items)[:max_links]:
         related_links.append({
@@ -208,7 +208,6 @@ def fetch_dual_news_evidence(
             "published_at": row["published_at"],
         })
 
-    # Bing 組文對照線索（有啟用全文擷取時對前幾筆直連網址補壓縮正文）
     bing_notes: list[str] = []
     fulltext_used = 0
     for row in bing_items[:4]:
@@ -219,15 +218,14 @@ def fetch_dual_news_evidence(
                 bing_notes.append(f"[{row['source']}／摘錄] {excerpt}")
                 continue
         raw_note = row.get("snippet") or row.get("title") or ""
-        comp = compact_text_for_ai(raw_note, max_chars=180, min_len=8)
-        if comp:
+        comp = compact_text_for_ai(raw_note, max_chars=180)
+        if len(comp) >= 8:
             bing_notes.append(f"[{row['source']}] {comp}")
 
-    # Google News 交叉視角
     google_angles: list[str] = []
     for g_row in google_items[:5]:
-        t = compact_text_for_ai(g_row.get("title") or "", max_chars=90, min_len=4)
-        if t:
+        t = compact_text_for_ai(g_row.get("title") or "", max_chars=90)
+        if len(t) >= 4:
             google_angles.append(f"[{g_row['source']}] {t}")
 
     legacy_items: list[dict[str, str]] = [
