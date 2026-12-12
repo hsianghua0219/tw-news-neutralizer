@@ -42,15 +42,15 @@
     { name: "公視新聞網（PTS）", tag: "公共媒體", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
     { name: "環境資訊中心（E-info）", tag: "環境生態", url: "https://e-info.org.tw/rss/eic.xml" },
     { name: "上下游（News&Market）", tag: "農業食安", url: "https://www.newsmarket.com.tw/feed/" },
-    { name: "中央廣播電臺（Rti）", tag: "公共廣播", url: "https://www.rti.org.tw/rss/news" },
+    { name: "中央廣播電臺（Rti）", tag: "公共廣播", url: "https://www.rti.org.tw/rss/" },
   ];
 
   const RESOURCE_CREDITS = [
-    { name: "Bing API / 檢索工具", role: "新聞線索檢索", url: "https://www.bing.com/" },
-    { name: "Google Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/" },
-    { name: "GitHub Actions / Pages", role: "自動化排程與靜態發布", url: "https://docs.github.com/pages" },
-    { name: "Google Fonts（Noto 字型家族）", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto" },
-    { name: "各公開新聞媒體", role: "原始報導與公開 RSS 訂閱源", url: "https://www.cna.com.tw/" },
+    { name: "Bing API / 檢索工具", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
+    { name: "Google Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
+    { name: "GitHub Actions / Pages", role: "自動化排程與靜態發布", url: "https://docs.github.com/pages", anchorTarget: "" },
+    { name: "Google Fonts（Noto 字型家族）", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
+    { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
   ];
 
   let indicatorEl = null;
@@ -215,7 +215,7 @@
 
   function ensureStandaloneStorageCard() {
     const hostContainer =
-      els.metricMonthlyNote?.closest(".metrics-grid, .dashboard-grid, .summary-grid") ||
+      els.metricMonthlyNote?.closest(".metrics-grid, .dashboard-grid, .summary-grid, .status-grid") ||
       els.metricMonthlyNote?.parentElement?.parentElement;
     if (!hostContainer) return null;
 
@@ -227,14 +227,14 @@
       card.setAttribute("aria-label", "儲存庫容量");
       card.innerHTML = `
         <div class="metric-head">
-          <span class="metric-title">儲存庫容量</span>
-          <span class="metric-sub" id="storage-card-source">GitHub</span>
+          <span class="metric-label">儲存庫容量</span>
+          <span class="metric-note" id="storage-card-source">GitHub</span>
         </div>
-        <div class="storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
+        <div class="metric-value storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
         <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
           <div class="repo-storage-fill" id="storage-card-fill" style="width: 0%;"></div>
         </div>
-        <div class="repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
+        <div class="metric-note repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
       `;
       hostContainer.insertAdjacentElement("afterend", card);
     }
@@ -332,7 +332,7 @@
         storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
         storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
       } else {
-        storageUi.sourceEl.textContent = "GitHub";
+        storageUi.sourceEl.textContent = state.githubRepo ? `GitHub · ${state.githubRepo}` : "GitHub";
         storageUi.figuresEl.textContent = `已使用 — ／ 剩餘 —（基準 ${formatMb(safeCap)}）`;
         storageUi.fillEl.style.width = "0%";
         storageUi.trackEl.setAttribute("aria-valuenow", "0");
@@ -402,24 +402,36 @@
         }`
     ).join("");
 
-    const creditCardsHtml = RESOURCE_CREDITS.map(
-      (c) => `
-      <a class="about-item-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
-        <div class="about-item-main">
-          <strong class="about-item-title">${escapeHtml(c.name)}</strong>
-          <span class="about-item-sub">${escapeHtml(c.role)}</span>
-        </div>
-        <span class="about-item-arrow" aria-hidden="true">↗</span>
-      </a>`
-    ).join("");
+    const creditCardsHtml = RESOURCE_CREDITS.map((c) => {
+      if (c.anchorTarget) {
+        return `
+          <button type="button" class="about-item-card about-item-card--btn" data-scroll-anchor="${escapeHtml(c.anchorTarget)}">
+            <div class="about-item-main">
+              <strong class="about-item-title">${escapeHtml(c.name)}</strong>
+              <span class="about-item-sub">${escapeHtml(c.role)}</span>
+            </div>
+            <span class="about-item-arrow" aria-hidden="true">↓</span>
+          </button>
+        `;
+      }
+      return `
+        <a class="about-item-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="about-item-main">
+            <strong class="about-item-title">${escapeHtml(c.name)}</strong>
+            <span class="about-item-sub">${escapeHtml(c.role)}</span>
+          </div>
+          <span class="about-item-arrow" aria-hidden="true">↗</span>
+        </a>
+      `;
+    }).join("");
 
     const rssCardsHtml = MEDIA_RSS_LIST.map(
       (m) => `
-      <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer">
+      <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${m.name} — ${m.url}`)}">
         <div class="about-item-main">
           <div class="about-item-head">
-            <strong class="about-item-title">${escapeHtml(m.name)}</strong>
             ${m.tag ? `<span class="badge">${escapeHtml(m.tag)}</span>` : ""}
+            <strong class="about-item-title">${escapeHtml(m.name)}</strong>
           </div>
           <span class="about-item-url">${escapeHtml(m.url)}</span>
         </div>
@@ -446,7 +458,7 @@
             </div>
             <div class="about-principle-item">
               <strong class="about-principle-name">界線透明</strong>
-              <p class="about-principle-desc">整理摘要不等於原文全文或人工採訪。</p>
+              <p class="about-principle-desc">清楚標示哪些是系統彙整與摘要，哪些是媒體原文與採訪，不混為一談。</p>
             </div>
           </div>
         </section>
@@ -462,7 +474,7 @@
           <div class="about-cards-list">${creditCardsHtml}</div>
         </section>
 
-        <section class="panel-card about-section">
+        <section id="about-media-rss-section" class="panel-card about-section">
           <h3 class="panel-title">原始媒體 RSS 清單</h3>
           <div class="about-cards-list">${rssCardsHtml}</div>
         </section>
