@@ -31,9 +31,6 @@
   const els = {
     navInner: document.querySelector(".publication-nav-inner"),
     categoryBar: document.querySelector(".category-bar"),
-    swipeHud: document.getElementById("swipe-jump-hud"),
-    swipeBar: document.getElementById("swipe-jump-bar"),
-    swipeLabel: document.getElementById("swipe-jump-label"),
     controlsWrap: document.querySelector(".news-controls-wrap"),
     editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
@@ -69,10 +66,7 @@
     topics: [],
     expandedFp: "",
     activeItemFp: "",
-    highlightedFp: "", // 滑動時通過指定高度、底色微高亮的清單列 fp
     editionDetailExpanded: false,
-    anchorTopY: null,
-    freeScrollMode: false,
     expandedTopicId: "",
     detailCache: new Map(),
     initialized: false,
