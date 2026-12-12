@@ -1,0 +1,67 @@
+{
+  "fp": "1212_安眠藥使用情形_沈佩瑤",
+  "content_type": "digest",
+  "slot": "run_1856",
+  "generated_at": "2026-12-12T18:56:46+08:00",
+  "title": "台灣年吞11億顆安眠藥 醫師籲失眠逾3個月尋求專業診治",
+  "category": "民生",
+  "tag": "用藥安全",
+  "published_at": "2026-12-12T16:59:20+08:00",
+  "background": "台灣一年吞掉逾11億顆安眠鎮靜類藥物，醫師指出約8成失眠是身心疾病警訊，建議睡不好超過3個月應尋求專業診治找出病因。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+      "url": "https://www.cna.com.tw/news/ahel/202612120122.aspx",
+      "published_at": "2026-12-12T16:59:20+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 on MSN",
+      "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28887ea54ee58e02b8c97b3437fd&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fhealth%2fother%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25B9%25B4%25E5%2590%259E11%25E5%2584%2584%25E9%25A1%2586%25E5%25AE%2589%25E7%259C%25A0%25E8%2597%25A5-%25E9%2586%25AB%25E7%25B1%25B2%25E7%259D%25A1%25E4%25B8%258D%25E5%25A5%25BD%25E9%2580%25BE3%25E5%2580%258B%25E6%259C%2588%25E5%25B0%258B%25E6%25B1%2582%25E5%25B0%2588%25E6%25A5%25AD%25E8%25A8%25BA%25E6%25B2%25BB%2far-AA2joPGi&c=8560931233072804741&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 01:44:49 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "中央社 on MSN"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 on MSN",
+      "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28887ea54ee58e02b8c97b3437fd&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fhealth%2fother%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25B9%25B4%25E5%2590%259E11%25E5%2584%2584%25E9%25A1%2586%25E5%25AE%2589%25E7%259C%25A0%25E8%2597%25A5-%25E9%2586%25AB%25E7%25B1%25B2%25E7%259D%25A1%25E4%25B8%258D%25E5%25A5%25BD%25E9%2580%25BE3%25E5%2580%258B%25E6%259C%2588%25E5%25B0%258B%25E6%25B1%2582%25E5%25B0%2588%25E6%25A5%25AD%25E8%25A8%25BA%25E6%25B2%25BB%2far-AA2joPGi&c=8560931233072804741&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 01:44:49 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/12/1212_安眠藥使用情形_沈佩瑤.json",
+  "primary_source": {
+    "batch_code": "N9",
+    "id": "https://www.cna.com.tw/news/ahel/202612120122.aspx",
+    "source": "中央通訊社",
+    "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+    "url": "https://www.cna.com.tw/news/ahel/202612120122.aspx",
+    "published_at": "2026-12-12T16:59:20+08:00",
+    "summary": "（中央社記者沈佩瑤台北12日電）台灣人一年吞掉逾11億顆安眠鎮靜類藥物，醫師提醒，約8成失眠是身心疾病警訊，睡不好超過3個月就應尋求專業診治找出病因，從認知行為治療到適當用藥，讓心情和睡眠都好。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": []
+}

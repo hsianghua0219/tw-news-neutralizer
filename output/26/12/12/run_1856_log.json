@@ -1,0 +1,122 @@
+{
+  "date": "26/12/12",
+  "slot": "run_1856",
+  "mode": "full",
+  "recorded_at": "2026-12-12T18:56:46+08:00",
+  "collection_log": {
+    "raw_count": 25,
+    "already_published_skipped": 0,
+    "deduped_skipped": 2,
+    "filtered_out_skipped": 0,
+    "candidate_count": 23,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 1,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 19,
+        "scanned": 56,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 5,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 6,
+    "edition_candidate_count": 2,
+    "usage": {
+      "prompt_tokens": 6155,
+      "candidates_tokens": 1113,
+      "total_tokens": 7268
+    }
+  },
+  "stage2_log": {
+    "total_events": 2,
+    "edition_ok_count": 2,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/12/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 3426,
+      "candidates_tokens": 960,
+      "total_tokens": 4386
+    },
+    "articles": [
+      {
+        "fp": "1212_台日經濟貿易夥伴協定_林佳龍",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1443,
+          "candidates_tokens": 491,
+          "total_tokens": 1934
+        },
+        "article_file": "./articles/26/12/12/1212_台日經濟貿易夥伴協定_林佳龍.json",
+        "error": null
+      },
+      {
+        "fp": "1212_雲林縣長選舉驗票_張嘉郡劉建國",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1983,
+          "candidates_tokens": 469,
+          "total_tokens": 2452
+        },
+        "article_file": "./articles/26/12/12/1212_雲林縣長選舉驗票_張嘉郡劉建國.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 7268,
+    "stage2_tokens": 4386,
+    "phenomenon_tokens": 0,
+    "total_tokens": 11654
+  },
+  "errors": []
+}

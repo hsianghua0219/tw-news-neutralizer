@@ -1,11 +1,619 @@
 {
   "date": "26/12/12",
-  "slot": "run_1631",
-  "generated_at": "2026-12-12T16:31:21+08:00",
-  "count": 58,
-  "digest_count": 43,
-  "edition_count": 15,
+  "slot": "run_1856",
+  "generated_at": "2026-12-12T18:56:46+08:00",
+  "count": 64,
+  "digest_count": 47,
+  "edition_count": 17,
   "articles": [
+    {
+      "fp": "1212_量子運算出口管制_美國聯邦公報",
+      "content_type": "digest",
+      "title": "美國擴大出口管制項目 納入量子運算相關科技",
+      "category": "科技",
+      "tag": "出口管制",
+      "published_at": "2026-12-12T16:08:05+08:00",
+      "background": "美國聯邦公報公告，將針對特定關鍵量子與半導體商品實施全球出口許可管制，以防止這類技術威脅通用加密系統安全。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "美國擴大出口管制項目 納入量子運算相關科技",
+          "url": "https://www.cna.com.tw/news/aopl/202612120115.aspx",
+          "published_at": "2026-12-12T16:08:05+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央廣播電臺 Rti",
+          "title": "美國擴大出口管制項目 納入量子運算相關科技 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5pUTNQcE9GMm96QkhyWVVucUZ5Zzl2LXZ3b1hvekQ5MGd2dHkwZng4RUpDVkRDQUFRcmMxWGxNblNMN2dTcWtmc1RyV0tjRi1JVU5zM19USTM?oc=5",
+          "published_at": "2026-12-12T17:13:26+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online新聞",
+          "title": "美國擴大出口管制項目 納入量子運算相關科技",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288373a540adbc38e76758c2cd2b&url=https%3a%2f%2fnews.pchome.com.tw%2fscience%2fcna%2f20261212%2findex-17970628850837418005.html&c=9350659254370059635&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:08:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "量子運算引發國安憂慮 川普政府實施技術管制、出口前須獲許可",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288373a540adbc38e76758c2cd2b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2587%258F%25E5%25AD%2590%25E9%2581%258B%25E7%25AE%2597%25E5%25BC%2595%25E7%2599%25BC%25E5%259C%258B%25E5%25AE%2589%25E6%2586%2582%25E6%2585%25AE-%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25BF%25E5%25BA%259C%25E5%25AF%25A6%25E6%2596%25BD%25E6%258A%2580%25E8%25A1%2593%25E7%25AE%25A1%25E5%2588%25B6-%25E5%2587%25BA%25E5%258F%25A3%25E5%2589%258D%25E9%25A0%2588%25E7%258D%25B2%25E8%25A8%25B1%25E5%258F%25AF-021500176.html&c=14126892214873847765&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:15:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Rti 中央廣播電臺",
+          "title": "美國加強控管關鍵技術 量子與半導體商品實施全球出口管制 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE44ZTJIcHh6S1lFS09PUHJpaUlwaXc0a0pBOU1qR1NadFRPemd3TVBldjhTNUZmYVlNcF9HREhlZ3VmcFdDMkhyVWlLOXN0ODdDdkZMYVRXNG8?oc=5",
+          "published_at": "Sat, 12 Dec 2026 01:34:34 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央廣播電臺 Rti",
+        "PChome Online新聞",
+        "Yahoo奇摩新聞",
+        "Rti 中央廣播電臺"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央廣播電臺 Rti",
+          "title": "美國擴大出口管制項目 納入量子運算相關科技 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5pUTNQcE9GMm96QkhyWVVucUZ5Zzl2LXZ3b1hvekQ5MGd2dHkwZng4RUpDVkRDQUFRcmMxWGxNblNMN2dTcWtmc1RyV0tjRi1JVU5zM19USTM?oc=5",
+          "published_at": "2026-12-12T17:13:26+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online新聞",
+          "title": "美國擴大出口管制項目 納入量子運算相關科技",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288373a540adbc38e76758c2cd2b&url=https%3a%2f%2fnews.pchome.com.tw%2fscience%2fcna%2f20261212%2findex-17970628850837418005.html&c=9350659254370059635&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:08:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "量子運算引發國安憂慮 川普政府實施技術管制、出口前須獲許可",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288373a540adbc38e76758c2cd2b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2587%258F%25E5%25AD%2590%25E9%2581%258B%25E7%25AE%2597%25E5%25BC%2595%25E7%2599%25BC%25E5%259C%258B%25E5%25AE%2589%25E6%2586%2582%25E6%2585%25AE-%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25BF%25E5%25BA%259C%25E5%25AF%25A6%25E6%2596%25BD%25E6%258A%2580%25E8%25A1%2593%25E7%25AE%25A1%25E5%2588%25B6-%25E5%2587%25BA%25E5%258F%25A3%25E5%2589%258D%25E9%25A0%2588%25E7%258D%25B2%25E8%25A8%25B1%25E5%258F%25AF-021500176.html&c=14126892214873847765&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:15:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Rti 中央廣播電臺",
+          "title": "美國加強控管關鍵技術 量子與半導體商品實施全球出口管制 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE44ZTJIcHh6S1lFS09PUHJpaUlwaXc0a0pBOU1qR1NadFRPemd3TVBldjhTNUZmYVlNcF9HREhlZ3VmcFdDMkhyVWlLOXN0ODdDdkZMYVRXNG8?oc=5",
+          "published_at": "Sat, 12 Dec 2026 01:34:34 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_量子運算出口管制_美國聯邦公報.json"
+    },
+    {
+      "fp": "1212_安眠藥使用情形_沈佩瑤",
+      "content_type": "digest",
+      "title": "台灣年吞11億顆安眠藥 醫師籲失眠逾3個月尋求專業診治",
+      "category": "民生",
+      "tag": "用藥安全",
+      "published_at": "2026-12-12T16:59:20+08:00",
+      "background": "台灣一年吞掉逾11億顆安眠鎮靜類藥物，醫師指出約8成失眠是身心疾病警訊，建議睡不好超過3個月應尋求專業診治找出病因。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+          "url": "https://www.cna.com.tw/news/ahel/202612120122.aspx",
+          "published_at": "2026-12-12T16:59:20+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28887ea54ee58e02b8c97b3437fd&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fhealth%2fother%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25B9%25B4%25E5%2590%259E11%25E5%2584%2584%25E9%25A1%2586%25E5%25AE%2589%25E7%259C%25A0%25E8%2597%25A5-%25E9%2586%25AB%25E7%25B1%25B2%25E7%259D%25A1%25E4%25B8%258D%25E5%25A5%25BD%25E9%2580%25BE3%25E5%2580%258B%25E6%259C%2588%25E5%25B0%258B%25E6%25B1%2582%25E5%25B0%2588%25E6%25A5%25AD%25E8%25A8%25BA%25E6%25B2%25BB%2far-AA2joPGi&c=8560931233072804741&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:44:49 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "台灣年吞11億顆安眠藥 醫籲睡不好逾3個月尋求專業診治",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28887ea54ee58e02b8c97b3437fd&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fhealth%2fother%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25B9%25B4%25E5%2590%259E11%25E5%2584%2584%25E9%25A1%2586%25E5%25AE%2589%25E7%259C%25A0%25E8%2597%25A5-%25E9%2586%25AB%25E7%25B1%25B2%25E7%259D%25A1%25E4%25B8%258D%25E5%25A5%25BD%25E9%2580%25BE3%25E5%2580%258B%25E6%259C%2588%25E5%25B0%258B%25E6%25B1%2582%25E5%25B0%2588%25E6%25A5%25AD%25E8%25A8%25BA%25E6%25B2%25BB%2far-AA2joPGi&c=8560931233072804741&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:44:49 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_安眠藥使用情形_沈佩瑤.json"
+    },
+    {
+      "fp": "1212_鳳梨釋迦銷中價格_台東產農",
+      "content_type": "digest",
+      "title": "台東鳳梨釋迦銷中收購價跌 產農盼企業與民眾支持",
+      "category": "民生",
+      "tag": "農產銷中",
+      "published_at": "2026-12-12T16:03:00+08:00",
+      "background": "因中國自產釋迦價格較低影響外銷，台東鳳梨釋迦轉戰國內市場但收購價下跌，產農期盼國內企業與民眾消費支持以穩定價格。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "台東鳳梨釋迦銷中收購價跌 產農盼企業民眾支持",
+          "url": "https://www.cna.com.tw/news/aloc/202612120113.aspx",
+          "published_at": "2026-12-12T16:03:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "台東鳳梨釋迦銷中收購價跌 產農盼企業民眾支持",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2889f77c4e40b08b4fe0f6bddbb5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258F%25B0%25E6%259D%25B1%25E9%25B3%25B3%25E6%25A2%25A8%25E9%2587%258B%25E8%25BF%25A6%25E9%258A%25B7%25E4%25B8%25AD%25E6%2594%25B6%25E8%25B3%25BC%25E5%2583%25B9%25E8%25B7%258C-%25E7%2594%25A2%25E8%25BE%25B2%25E7%259B%25BC%25E4%25BC%2581%25E6%25A5%25AD%25E6%25B0%2591%25E7%259C%25BE%25E6%2594%25AF%25E6%258C%2581%2far-AA2job3f&c=4193693639144305235&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 00:03:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "減產3成卻不漲反跌！台東鳳梨釋迦跌破40元 農民轉內銷又卡關",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2889f77c4e40b08b4fe0f6bddbb5&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700561-431401&c=8980555114088425913&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "台東鳳梨釋迦銷中收購價跌產農盼企業民眾支持| 地方 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBIaXBtNXJiOE5TdmNydnM2b19jNGxHTFN0MXpIYzZqNWtEaU9na0p4ZU5KbjBJY213OG1HM2FpazBVbEJiRzJWRG1nY3pPczZHcFZaUHYwclkyLWFZbU5j?oc=5",
+          "published_at": "Sat, 12 Dec 2026 08:03:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "工商時報",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "台東鳳梨釋迦銷中收購價跌 產農盼企業民眾支持",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2889f77c4e40b08b4fe0f6bddbb5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258F%25B0%25E6%259D%25B1%25E9%25B3%25B3%25E6%25A2%25A8%25E9%2587%258B%25E8%25BF%25A6%25E9%258A%25B7%25E4%25B8%25AD%25E6%2594%25B6%25E8%25B3%25BC%25E5%2583%25B9%25E8%25B7%258C-%25E7%2594%25A2%25E8%25BE%25B2%25E7%259B%25BC%25E4%25BC%2581%25E6%25A5%25AD%25E6%25B0%2591%25E7%259C%25BE%25E6%2594%25AF%25E6%258C%2581%2far-AA2job3f&c=4193693639144305235&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 00:03:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "減產3成卻不漲反跌！台東鳳梨釋迦跌破40元 農民轉內銷又卡關",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2889f77c4e40b08b4fe0f6bddbb5&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700561-431401&c=8980555114088425913&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "台東鳳梨釋迦銷中收購價跌產農盼企業民眾支持| 地方 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBIaXBtNXJiOE5TdmNydnM2b19jNGxHTFN0MXpIYzZqNWtEaU9na0p4ZU5KbjBJY213OG1HM2FpazBVbEJiRzJWRG1nY3pPczZHcFZaUHYwclkyLWFZbU5j?oc=5",
+          "published_at": "Sat, 12 Dec 2026 08:03:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_鳳梨釋迦銷中價格_台東產農.json"
+    },
+    {
+      "fp": "1212_國內汽柴油價格_中油",
+      "content_type": "digest",
+      "title": "中油宣布下週國內汽、柴油價格不調整 採平穩措施照顧民生",
+      "category": "民生",
+      "tag": "油價調整",
+      "published_at": "2026-12-12T17:32:00+08:00",
+      "background": "台灣中油宣布下週國內汽、柴油價格維持不調整，持續啟動平穩措施吸收部分價差，減輕民生與通勤族的負擔。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "加油照常加！下週國內汽、柴油價格維持不調整 - 東森新聞",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aOFhMNXhSYUF2dVdnQzFlWERJd0pNRHRiMGZ3QUdMV08telpEUmI0UjRDajNkenh2NjRLU1NJTXBwb0QzVjF0cWJBZS1JajRPeUJQcw?oc=5",
+          "published_at": "2026-12-12T17:32:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "加油照常加！下週國內汽、柴油價格維持不調整",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28898f8342e19aee1f967dac0082&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E6%25B2%25B9%25E7%2585%25A7%25E5%25B8%25B8%25E5%258A%25A0-%25E4%25B8%258B%25E9%2580%25B1%25E5%259C%258B%25E5%2585%25A7%25E6%25B1%25BD-%25E6%259F%25B4%25E6%25B2%25B9%25E5%2583%25B9%25E6%25A0%25BC%25E7%25B6%25AD%25E6%258C%2581%25E4%25B8%258D%25E8%25AA%25BF%25E6%2595%25B4-093200457.html&c=17042481328076668273&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:32:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "中油宣布下周國內油價連13凍 續寫最長凍漲紀錄",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28898f8342e19aee1f967dac0082&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936401&c=8062799175650433320&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 19:27:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "台灣中油全球資訊網",
+          "title": "國際油價上漲 維持亞鄰最低價 擴大汽、柴油吸收13.0及13.4元 9/21-9/27國內汽、柴油價格皆不調整 - 台灣中油全球資訊網",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5vWUEwQkFSX2p2Z1pkZC1PelJvaHdPQUh4MEdYUzBrNWJlLWtma2c4MGQxNWlaVW9qajhDaTlnaHNiVkhweXVmdlhnOGdhZDR0UWtWNkZDNA?oc=5",
+          "published_at": "Wed, 09 Dec 2026 15:44:30 GMT"
+        }
+      ],
+      "source_names": [
+        "Google新聞台灣焦點",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "台灣中油全球資訊網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "加油照常加！下週國內汽、柴油價格維持不調整",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28898f8342e19aee1f967dac0082&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E6%25B2%25B9%25E7%2585%25A7%25E5%25B8%25B8%25E5%258A%25A0-%25E4%25B8%258B%25E9%2580%25B1%25E5%259C%258B%25E5%2585%25A7%25E6%25B1%25BD-%25E6%259F%25B4%25E6%25B2%25B9%25E5%2583%25B9%25E6%25A0%25BC%25E7%25B6%25AD%25E6%258C%2581%25E4%25B8%258D%25E8%25AA%25BF%25E6%2595%25B4-093200457.html&c=17042481328076668273&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:32:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "中油宣布下周國內油價連13凍 續寫最長凍漲紀錄",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28898f8342e19aee1f967dac0082&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936401&c=8062799175650433320&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 19:27:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "台灣中油全球資訊網",
+          "title": "國際油價上漲 維持亞鄰最低價 擴大汽、柴油吸收13.0及13.4元 9/21-9/27國內汽、柴油價格皆不調整 - 台灣中油全球資訊網",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5vWUEwQkFSX2p2Z1pkZC1PelJvaHdPQUh4MEdYUzBrNWJlLWtma2c4MGQxNWlaVW9qajhDaTlnaHNiVkhweXVmdlhnOGdhZDR0UWtWNkZDNA?oc=5",
+          "published_at": "Wed, 09 Dec 2026 15:44:30 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_國內汽柴油價格_中油.json"
+    },
+    {
+      "fp": "1212_台日經濟貿易夥伴協定_林佳龍",
+      "content_type": "edition",
+      "title": "林佳龍接見伊藤康一 盼加速推動台日經貿夥伴協定",
+      "category": "政治",
+      "tag": "台日經貿",
+      "published_at": "2026-12-12T16:13:09+08:00",
+      "background": "日本台灣交流協會台北事務所新任代表伊藤康一近日就任，外交部長林佳龍於日前予以接見，雙方就台日經貿、科技及區域安全等領域交換意見。林佳龍在會中表示，期盼台日雙方加速推動「經濟貿易夥伴協定」（EPA），並在半導體與人工智慧（AI）等關鍵領域深化合作，進一步走向第三國市場，共同打造可信賴的非紅供應鏈，強化整體區域經濟安全。針對近期外界關注的雙邊經貿進展，立法院與行政部門亦陸觀點交集。立委先前曾於立法院質詢時指出台日經貿協定有望推進，相關閣員出席備詢時針對經貿合作持正面態度，強調深化與日本的經貿夥伴關係為我國持續努力的方向。涉外人士則指出，未來台日經貿框架若持續推進，將有助於雙方在產業、金融及關鍵物資供應鏈等各方面堆疊實質合作，拓展互利互惠的經貿新局。",
+      "perspectives": {
+        "side_a": {
+          "label": "我國外交與行政部門",
+          "points": [
+            "期盼加速推動台日經濟貿易夥伴協定（EPA），深化半導體與AI等領域合作。",
+            "結合雙方優勢走向第三國市場，打造可信賴的非紅供應鏈以強化區域經濟安全。",
+            "強調日本為重要經貿夥伴，持續以拓展互利合作為努力方向。"
+          ]
+        },
+        "side_b": {
+          "label": "國會與涉外相關說法",
+          "points": [
+            "關切雙邊經貿協定簽署進展，期盼在關稅、投資及稀土等供應鏈合作取得實質突破。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "林佳龍接見伊藤康一 盼台日加速推動經濟貿易夥伴協定",
+          "url": "https://www.cna.com.tw/news/aipl/202612120117.aspx",
+          "published_at": "2026-12-12T16:13:09+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "林佳龍接見伊藤康一 盼台日加速推動經濟貿易夥伴協定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2884edf64e0cbead347418bd8b60&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612123111342.html&c=1324391399863953018&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:13:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "台日將簽經貿協定 聚焦三架構",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2884edf64e0cbead347418bd8b60&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261207700100-439901&c=13670241200375651527&mkt=zh-tw",
+          "published_at": "Sun, 06 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "深化合作 台日經貿協定傳下周簽署",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2884edf64e0cbead347418bd8b60&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9916621&c=4760751663058658286&mkt=zh-tw",
+          "published_at": "Wed, 02 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "太報 TaiSounds",
+          "title": "日本新任駐台代表秀20年舊名片！林佳龍感動：台日多年累積情誼攜手向前",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28845cae4eb8b897a3726afad478&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f314910&c=16705161605377807278&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:45:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "林佳龍接見伊藤康一 盼台日加速推動經濟貿易夥伴協定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28845cae4eb8b897a3726afad478&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f%25E6%259E%2597%25E4%25BD%25B3%25E9%25BE%258D%25E6%258E%25A5%25E8%25A6%258B%25E4%25BC%258A%25E8%2597%25A4%25E5%25BA%25B7%25E4%25B8%2580-%25E7%259B%25BC%25E5%258F%25B0%25E6%2597%25A5%25E5%258A%25A0%25E9%2580%259F%25E6%258E%25A8%25E5%258B%2595%25E7%25B6%2593%25E6%25BF%259F%25E8%25B2%25BF%25E6%2598%2593%25E5%25A4%25A5%25E4%25BC%25B4%25E5%258D%2594%25E5%25AE%259A%2far-AA2jovCH&c=9725946856108808450&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 00:13:09 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "工商時報",
+        "聯合新聞網",
+        "太報 TaiSounds",
+        "中央社 on MSN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "林佳龍接見伊藤康一 盼台日加速推動經濟貿易夥伴協定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2884edf64e0cbead347418bd8b60&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612123111342.html&c=1324391399863953018&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:13:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "台日將簽經貿協定 聚焦三架構",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2884edf64e0cbead347418bd8b60&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261207700100-439901&c=13670241200375651527&mkt=zh-tw",
+          "published_at": "Sun, 06 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "深化合作 台日經貿協定傳下周簽署",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2884edf64e0cbead347418bd8b60&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9916621&c=4760751663058658286&mkt=zh-tw",
+          "published_at": "Wed, 02 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "太報 TaiSounds",
+          "title": "日本新任駐台代表秀20年舊名片！林佳龍感動：台日多年累積情誼攜手向前",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28845cae4eb8b897a3726afad478&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f314910&c=16705161605377807278&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:45:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "林佳龍接見伊藤康一 盼台日加速推動經濟貿易夥伴協定",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d28845cae4eb8b897a3726afad478&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f%25E6%259E%2597%25E4%25BD%25B3%25E9%25BE%258D%25E6%258E%25A5%25E8%25A6%258B%25E4%25BC%258A%25E8%2597%25A4%25E5%25BA%25B7%25E4%25B8%2580-%25E7%259B%25BC%25E5%258F%25B0%25E6%2597%25A5%25E5%258A%25A0%25E9%2580%259F%25E6%258E%25A8%25E5%258B%2595%25E7%25B6%2593%25E6%25BF%259F%25E8%25B2%25BF%25E6%2598%2593%25E5%25A4%25A5%25E4%25BC%25B4%25E5%258D%2594%25E5%25AE%259A%2far-AA2jovCH&c=9725946856108808450&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 00:13:09 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_台日經濟貿易夥伴協定_林佳龍.json"
+    },
+    {
+      "fp": "1212_雲林縣長選舉驗票_張嘉郡劉建國",
+      "content_type": "edition",
+      "title": "雲林縣長選舉驗票完成 張嘉郡宣布不提選舉無效訴訟",
+      "category": "政治",
+      "tag": "選舉驗票",
+      "published_at": "2026-12-12T16:29:11+08:00",
+      "background": "雲林縣長選舉驗票作業於12日正式落幕，歷時數日的選票清點與查核後告一段落。根據雙方陣營與相關統計指出，驗票結果顯示得票差距維持與原開票結果相近的173票，當選維持不變，確切數據仍以法院及選委會正式公告為準。在選戰中落敗的國民黨籍立法委員張嘉郡表示，尊重法院的驗票結果，並宣布坦然接受敗選，不會提出選舉無效訴訟。張嘉郡強調，期望與新任縣長共同為雲林的未來打拚，並珍惜鄉親託付。另一方面，縣長當選人劉建國對法院、警察、選務人員及雙方驗票團隊的辛勞表達感謝，並指出民主機制再次經受檢驗。隨著驗票程序告一段落，劉建國團隊已著手推動縣政布局，外界關注的小內閣名單也將陸續公布。",
+      "perspectives": {
+        "side_a": {
+          "label": "張嘉郡陣營",
+          "points": [
+            "尊重法院驗票結果，坦然接受敗選。",
+            "正式表態不提選舉無效訴訟，期盼與新任縣長共同為雲林打拚。"
+          ]
+        },
+        "side_b": {
+          "label": "劉建國陣營",
+          "points": [
+            "感謝司法、警政與選務人員辛勞，讓民主機制再次接受檢驗。",
+            "驗票結果維持領先差距，目前已著手推動縣政與籌組小內閣。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "雲林縣長選舉驗票完成 張嘉郡不提選舉無效訴訟",
+          "url": "https://www.cna.com.tw/news/aloc/202612120118.aspx",
+          "published_at": "2026-12-12T16:29:11+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "劉建國著手布局雲林縣政 小內閣名單陸續公布",
+          "url": "https://www.cna.com.tw/news/aloc/202612120132.aspx",
+          "published_at": "2026-12-12T17:51:44+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "張嘉郡不提選舉無效訴訟！尊重驗票結果：與劉建國一起為雲林打拚| 九合一選後焦點| 要聞 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QTjdEQ3djNFlVc3FsU0phWUt0aDVUOTdxWDQ3ZjBnS1VpX2tGMkNHaDdOclpMMmdOUndZNVVaWEtya0tkcVptdTllemxqb0NrOThN?oc=5",
+          "published_at": "2026-12-12T16:12:37+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "雲林選戰落幕！張嘉郡不提選舉無效訴訟 劉建國：稍後致電張嘉郡",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2886f5bc42af839019fd304ff05d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9936380&c=7030871080688182946&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:56:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "承認雲林驗票敗選! 張嘉郡表態「不提選舉無效之訴」：與新縣長劉建國一起打拼",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2886f5bc42af839019fd304ff05d&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2589%25BF%25E8%25AA%258D%25E9%259B%25B2%25E6%259E%2597%25E9%25A9%2597%25E7%25A5%25A8%25E6%2595%2597%25E9%2581%25B8-%25E5%25BC%25B5%25E5%2598%2589%25E9%2583%25A1%25E8%25A1%25A8%25E6%2585%258B-%25E4%25B8%258D%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-%25E8%2588%2587%25E6%2596%25B0%25E7%25B8%25A3%25E9%2595%25B7%25E5%258A%2589%25E5%25BB%25BA%25E5%259C%258B%25E4%25B8%2580%25E8%25B5%25B7%25E6%2589%2593%25E6%258B%25BC%2far-AA2joViu&c=8905488251669022377&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "雲林縣長驗票出爐，劉建國仍贏約173票！張嘉郡會提選舉無效訴訟？最新聲明：坦然接受結果",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2886f5bc42af839019fd304ff05d&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612120007%2f&c=928629153362742632&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:36:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞 CH52 on MSN",
+          "title": "驗票結束 劉建國：贏173票 張嘉郡：不提無效訴訟",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288756134cfb821ec2a445324ad7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259D%259F-%25E5%258A%2589%25E5%25BB%25BA%25E5%259C%258B-%25E8%25B4%258F173%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%2598%2589%25E9%2583%25A1-%25E4%25B8%258D%25E6%258F%2590%25E7%2584%25A1%25E6%2595%2588%25E8%25A8%25B4%25E8%25A8%259F%2far-AA2joLaC&c=5970275664553185613&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:55:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮驗票追近逾120票！張峻控選務4大違失 宣布提「選舉無效之訴」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288756134cfb821ec2a445324ad7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E6%258E%25A7%25E9%2581%25B8%25E5%258B%25994%25E5%25A4%25A7%25E9%2581%2595%25E5%25A4%25B1-%25E5%25AE%25A3%25E5%25B8%2583%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-072428362.html&c=504315198103689528&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 23:53:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Google新聞台灣焦點",
+        "聯合新聞網",
+        "風傳媒 on MSN",
+        "今周刊",
+        "華視新聞 CH52 on MSN",
+        "Yahoo奇摩新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "雲林選戰落幕！張嘉郡不提選舉無效訴訟 劉建國：稍後致電張嘉郡",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2886f5bc42af839019fd304ff05d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9936380&c=7030871080688182946&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:56:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "承認雲林驗票敗選! 張嘉郡表態「不提選舉無效之訴」：與新縣長劉建國一起打拼",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2886f5bc42af839019fd304ff05d&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2589%25BF%25E8%25AA%258D%25E9%259B%25B2%25E6%259E%2597%25E9%25A9%2597%25E7%25A5%25A8%25E6%2595%2597%25E9%2581%25B8-%25E5%25BC%25B5%25E5%2598%2589%25E9%2583%25A1%25E8%25A1%25A8%25E6%2585%258B-%25E4%25B8%258D%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-%25E8%2588%2587%25E6%2596%25B0%25E7%25B8%25A3%25E9%2595%25B7%25E5%258A%2589%25E5%25BB%25BA%25E5%259C%258B%25E4%25B8%2580%25E8%25B5%25B7%25E6%2589%2593%25E6%258B%25BC%2far-AA2joViu&c=8905488251669022377&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "雲林縣長驗票出爐，劉建國仍贏約173票！張嘉郡會提選舉無效訴訟？最新聲明：坦然接受結果",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d2886f5bc42af839019fd304ff05d&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612120007%2f&c=928629153362742632&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 18:36:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞 CH52 on MSN",
+          "title": "驗票結束 劉建國：贏173票 張嘉郡：不提無效訴訟",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288756134cfb821ec2a445324ad7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259D%259F-%25E5%258A%2589%25E5%25BB%25BA%25E5%259C%258B-%25E8%25B4%258F173%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%2598%2589%25E9%2583%25A1-%25E4%25B8%258D%25E6%258F%2590%25E7%2584%25A1%25E6%2595%2588%25E8%25A8%25B4%25E8%25A8%259F%2far-AA2joLaC&c=5970275664553185613&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 01:55:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮驗票追近逾120票！張峻控選務4大違失 宣布提「選舉無效之訴」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d288756134cfb821ec2a445324ad7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E6%258E%25A7%25E9%2581%25B8%25E5%258B%25994%25E5%25A4%25A7%25E9%2581%2595%25E5%25A4%25B1-%25E5%25AE%25A3%25E5%25B8%2583%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-072428362.html&c=504315198103689528&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 23:53:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_雲林縣長選舉驗票_張嘉郡劉建國.json"
+    },
     {
       "fp": "1211_國道行人違規_國道三號",
       "content_type": "digest",
