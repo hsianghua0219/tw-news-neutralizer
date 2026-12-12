@@ -16,13 +16,20 @@
 
   const titleScrollByFp = new Map();
   const MAX_AUTO_SCROLL_ROW_OFFSET = 5;
+  // 超過此滑動幅度（px）或滑動速度（px/ms）視為大幅快滑，不自動展開也不定位
+  const FAST_SWIPE_DISTANCE_PX = 260;
+  const FAST_SWIPE_SPEED_PX_PER_MS = 1.15;
+  const CONTINUOUS_SWIPE_WINDOW_MS = 350;
 
   let touchStartX = 0;
   let touchStartY = 0;
+  let touchStartTime = 0;
+  let lastMoveY = 0;
+  let lastMoveTime = 0;
   let swipeLocked = false;
+  let wasFastOrLargeSwipe = false;
   let lastTouchEndTime = 0;
   let inContinuousSwipe = false;
-  const CONTINUOUS_SWIPE_WINDOW_MS = 350;
 
   let activeScrollRafId = null;
   let pendingAlignRafId = null;
@@ -141,14 +148,12 @@
             const prevTopDocY = prevRect.top + window.scrollY;
             const prevBottomDocY = prevRect.bottom + window.scrollY;
 
-            // 讓前一個完整清單列留在畫面上方（頂部不超出 topMargin），同時確保展開卡片起點不會往上過頭
             const keepPrevTopY = prevTopDocY - topMargin;
             const keepPrevAndTargetStartY = prevBottomDocY - topMargin + 8;
             desiredY = Math.min(keepPrevTopY, keepPrevAndTargetStartY);
           }
         }
 
-        // 防止展開時過度往上拉扯導致看過或上方的清單/內容往上跑過頭
         if (desiredY < currentScrollY - window.innerHeight * 0.65) {
           desiredY = Math.max(0, targetTopDocY - topMargin);
         }
@@ -388,7 +393,11 @@
       inContinuousSwipe = lastTouchEndTime > 0 && now - lastTouchEndTime <= CONTINUOUS_SWIPE_WINDOW_MS;
       touchStartX = t.clientX;
       touchStartY = t.clientY;
+      touchStartTime = performance.now();
+      lastMoveY = t.clientY;
+      lastMoveTime = touchStartTime;
       swipeLocked = false;
+      wasFastOrLargeSwipe = false;
 
       if (inContinuousSwipe && state.highlightedFp) {
         state.highlightedFp = "";
@@ -399,14 +408,39 @@
     document.addEventListener("touchmove", (e) => {
       if (e.touches.length !== 1) return;
       const t = e.touches[0];
+      const now = performance.now();
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
+      const absDy = Math.abs(dy);
 
-      if (!swipeLocked && Math.abs(dy) > Math.abs(dx) * 1.15) {
+      const stepDy = Math.abs(t.clientY - lastMoveY);
+      const stepDt = Math.max(1, now - lastMoveTime);
+      const stepSpeed = stepDy / stepDt;
+      const totalDt = Math.max(1, now - touchStartTime);
+      const avgSpeed = absDy / totalDt;
+
+      lastMoveY = t.clientY;
+      lastMoveTime = now;
+
+      if (!swipeLocked && absDy > Math.abs(dx) * 1.15) {
         swipeLocked = true;
       }
 
-      if (inContinuousSwipe) {
+      if (
+        swipeLocked &&
+        (absDy >= FAST_SWIPE_DISTANCE_PX ||
+          stepSpeed >= FAST_SWIPE_SPEED_PX_PER_MS ||
+          avgSpeed >= FAST_SWIPE_SPEED_PX_PER_MS)
+      ) {
+        wasFastOrLargeSwipe = true;
+        if (state.highlightedFp) {
+          state.highlightedFp = "";
+          syncHighlightDom();
+        }
+        return;
+      }
+
+      if (inContinuousSwipe || wasFastOrLargeSwipe) {
         if (state.highlightedFp) {
           state.highlightedFp = "";
           syncHighlightDom();
@@ -431,17 +465,27 @@
     document.addEventListener("touchend", (e) => {
       if (!e.changedTouches.length) return;
       const t = e.changedTouches[0];
+      const nowMs = performance.now();
       const dx = t.clientX - touchStartX;
       const dy = t.clientY - touchStartY;
+      const absDy = Math.abs(dy);
+      const totalDt = Math.max(1, nowMs - touchStartTime);
+      const releaseSpeed = absDy / totalDt;
       lastTouchEndTime = Date.now();
+
+      const isFastOrLarge =
+        wasFastOrLargeSwipe ||
+        absDy >= FAST_SWIPE_DISTANCE_PX ||
+        releaseSpeed >= FAST_SWIPE_SPEED_PX_PER_MS;
 
       if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
         const targetFp = state.highlightedFp;
         state.highlightedFp = "";
         syncHighlightDom();
 
-        if (inContinuousSwipe) {
+        if (inContinuousSwipe || isFastOrLarge) {
           inContinuousSwipe = false;
+          wasFastOrLargeSwipe = false;
           return;
         }
 
@@ -458,9 +502,10 @@
       }
 
       inContinuousSwipe = false;
+      wasFastOrLargeSwipe = false;
 
       if (swipeLocked) return;
-      if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+      if (Math.abs(dx) < 64 || Math.abs(dx) < absDy * 1.45) return;
 
       const idx = VIEW_ORDER.indexOf(state.view);
       if (idx === -1) return;
