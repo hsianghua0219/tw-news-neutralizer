@@ -469,29 +469,14 @@ a.related-report-item:hover .related-report-title {
 .panel-card p { margin: 0 0 8px; font-size: 0.94rem; color: var(--ink-secondary); }
 .panel-card p:last-child { margin-bottom: 0; }
 
-.credit-link-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.credit-link-card:hover { border-color: var(--border-strong); background: var(--surface); }
-.credit-name { display: block; font-family: var(--heading-font); font-size: 0.92rem; font-weight: 700; }
-.credit-role { display: block; font-size: 0.75rem; color: var(--muted); }
-
 /* 清單兩行列：一行資訊、一行標題 */
 .list-two-line {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow: hidden;
 }
 
 /* 滑動經過感測高度時的微高亮底色 */
@@ -503,17 +488,17 @@ a.related-report-item:hover .related-report-title {
 
 .two-line-trigger {
   appearance: none;
+  display: block;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  max-width: 100%;
+  min-width: 0;
   padding: 9px 14px;
   background: transparent;
   border: 0;
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  min-width: 0;
+  overflow: hidden;
 }
 
 .two-line-trigger:hover {
@@ -527,12 +512,16 @@ a.related-report-item:hover .related-report-title {
   gap: 6px;
   font-size: 0.74rem;
   color: var(--muted);
+  margin-bottom: 3px;
 }
 
 .two-line-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font-family: var(--heading-font);
   color: var(--ink);
-  min-width: 0;
 }
 
 /* 選讀清單列標題：單行超出範圍變 … 截斷 */
@@ -561,6 +550,51 @@ a.related-report-item:hover .related-report-title {
 .title-collapse-btn:hover .story-title {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* 清單展開成摘要或正刊卡片時的輕量過渡 */
+@keyframes cardExpandReveal {
+  0% {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.list-active-card {
+  animation: cardExpandReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.story-expanded-body,
+.story-lead {
+  animation: cardExpandReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.list-two-line,
+.two-line-trigger,
+.action-btn {
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list-active-card,
+  .story-expanded-body,
+  .story-lead {
+    animation: none;
+  }
+
+  .list-two-line,
+  .two-line-trigger,
+  .action-btn {
+    transition: none;
+  }
 }
 
 /* 議題：迷你撲克牌網格（一行 3 張） */
@@ -638,214 +672,11 @@ a.related-report-item:hover .related-report-title {
   font-variant-numeric: tabular-nums;
 }
 
-.list-two-line {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  min-width: 0;
-  overflow: hidden;
-}
-
-.two-line-trigger {
-  appearance: none;
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  padding: 9px 14px;
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-.two-line-info {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.74rem;
-  color: var(--muted);
-  margin-bottom: 3px;
-}
-
-.two-line-title {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  font-family: var(--heading-font);
-  color: var(--ink);
-}
-
-/* 選讀清單列標題：單行超出範圍變 … 截斷 */
-.two-line-title--digest {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* 選讀展開卡片標題：完整顯示、自動換行 */
-.story-title--digest {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-}
-
-/* 正刊標題：自動換行不截斷 */
-.two-line-title--edition,
-.story-title--edition {
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-}
-
-/* 清單展開成摘要或正刊卡片時的輕量過渡 */
-@keyframes cardExpandReveal {
-  0% {
-    opacity: 0.72;
-    transform: translateY(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.list-active-card {
-  animation: cardExpandReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.story-expanded-body,
-.story-lead {
-  animation: cardExpandReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.list-two-line,
-.two-line-trigger,
-.action-btn {
-  transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease,
-    color 0.16s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .list-active-card,
-  .story-expanded-body,
-  .story-lead {
-    animation: none;
-  }
-
-  .list-two-line,
-  .two-line-trigger,
-  .action-btn {
-    transition: none;
-  }
-}
-
-.pipeline-flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 8px 0 10px;
-}
-
-.pipeline-step {
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--surface-muted, rgba(0, 0, 0, 0.05));
-  font-size: 0.9em;
-}
-
-.pipeline-arrow {
-  opacity: 0.65;
-}
-
-.about-boundary {
-  margin: 0;
-  font-size: 0.9em;
-  opacity: 0.88;
-}
-
-.rss-list {
-  margin: 8px 0 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 6px;
-}
-
-.rss-list-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 12px;
-}
-
-.rss-media-link {
-  font-size: 0.86em;
-  word-break: break-all;
-}
-
-.repo-storage-box {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
-}
-
-.repo-storage-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 0.88em;
-  margin-bottom: 6px;
-}
-
-.repo-storage-track {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--surface-muted, rgba(0, 0, 0, 0.08));
-}
-
-.repo-storage-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--accent, #2c5e4f);
-  transition: width 0.25s ease;
-}
-
-.repo-storage-meta {
-  margin-top: 6px;
-  font-size: 0.8em;
-  opacity: 0.82;
-}
-
-.about-stack {
-  display: grid;
-  gap: 14px;
-}
-
+/* 「關於」頁面樣式 */
 .about-section .panel-title {
   margin: 0 0 10px;
-  font-size: 1em;
 }
 
-/* 理念與原則 2x2 靜態小格 */
 .about-principles-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -854,25 +685,27 @@ a.related-report-item:hover .related-report-title {
 
 .about-principle-item {
   padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
-  background: var(--surface-muted, rgba(0, 0, 0, 0.025));
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
 }
 
 .about-principle-name {
   display: block;
-  font-size: 0.92em;
+  font-family: var(--heading-font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
   margin-bottom: 3px;
 }
 
 .about-principle-desc {
   margin: 0;
-  font-size: 0.84em;
+  font-size: 0.84rem;
   line-height: 1.5;
-  opacity: 0.85;
+  color: var(--ink-secondary);
 }
 
-/* 技術流程線 */
 .pipeline-flow {
   display: flex;
   flex-wrap: wrap;
@@ -884,23 +717,24 @@ a.related-report-item:hover .related-report-title {
 .pipeline-step {
   padding: 5px 10px;
   border-radius: 6px;
-  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.1));
-  background: var(--surface-muted, rgba(0, 0, 0, 0.03));
-  font-size: 0.86em;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 0.86rem;
+  color: var(--ink);
 }
 
 .pipeline-arrow {
-  opacity: 0.55;
-  font-size: 0.86em;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .about-boundary {
   margin: 0;
   padding-top: 8px;
-  border-top: 1px dashed var(--border-subtle, rgba(0, 0, 0, 0.1));
-  font-size: 0.86em;
+  border-top: 1px dashed var(--border);
+  font-size: 0.86rem;
   line-height: 1.55;
-  opacity: 0.88;
+  color: var(--ink-secondary);
 }
 
 /* 感謝與工具、逐條 RSS 統一卡片列 */
@@ -914,22 +748,28 @@ a.related-report-item:hover .related-report-title {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.09));
-  background: var(--card-bg, transparent);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
   text-decoration: none;
-  color: inherit;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .about-item-card:hover {
-  background: var(--surface-muted, rgba(0, 0, 0, 0.035));
-  border-color: var(--border-strong, rgba(0, 0, 0, 0.2));
+  background: var(--surface);
+  border-color: var(--border-strong);
 }
 
 .about-item-main {
   min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -943,24 +783,66 @@ a.related-report-item:hover .related-report-title {
 }
 
 .about-item-title {
-  font-size: 0.92em;
-  font-weight: 600;
+  font-family: var(--heading-font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .about-item-sub {
-  font-size: 0.83em;
-  opacity: 0.8;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
+/* RSS 網址單行不換行，超出「…」截斷 */
 .about-item-url {
-  font-size: 0.8em;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.78rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  opacity: 0.78;
-  word-break: break-all;
+  color: var(--ink-secondary);
 }
 
 .about-item-arrow {
   flex-shrink: 0;
-  font-size: 0.9em;
-  opacity: 0.65;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* 獨立「儲存庫容量」卡片：對齊既有小卡字級與排版 */
+.storage-metric-card {
+  margin-top: 12px;
+}
+
+.metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.storage-card-figures {
+  margin: 6px 0 8px;
+}
+
+.repo-storage-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.repo-storage-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: width 0.25s ease;
+}
+
+.repo-storage-meta {
+  margin-top: 6px;
 }
