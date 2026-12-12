@@ -27,6 +27,8 @@
     getTimelineNodes,
   } = window.TonerApp;
 
+  const DEFAULT_STORAGE_CAP_MB = 1024;
+
   const TECH_PIPELINE_STEPS = [
     "RSS / Bing 檢索",
     "篩選去重",
@@ -36,18 +38,19 @@
   ];
 
   const MEDIA_RSS_LIST = [
-    { name: "中央通訊社（CNA）", url: "https://www.cna.com.tw/about/rss.aspx" },
-    { name: "公視新聞網（PTS）", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
-    { name: "環境資訊中心", url: "https://e-info.org.tw/rss/all.xml" },
-    { name: "上下游（News&Market）", url: "https://www.newsmarket.com.tw/feed/" },
-    { name: "中央廣播電臺（Rti）", url: "https://www.rti.org.tw/rss/news" },
+    { name: "中央通訊社（CNA）", tag: "綜合通訊社", url: "https://www.cna.com.tw/about/rss.aspx" },
+    { name: "公視新聞網（PTS）", tag: "公共媒體", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
+    { name: "環境資訊中心（E-info）", tag: "環境生態", url: "https://e-info.org.tw/rss/eic.xml" },
+    { name: "上下游（News&Market）", tag: "農業食安", url: "https://www.newsmarket.com.tw/feed/" },
+    { name: "中央廣播電臺（Rti）", tag: "公共廣播", url: "https://www.rti.org.tw/rss/news" },
   ];
 
   const RESOURCE_CREDITS = [
     { name: "Bing API / 檢索工具", role: "新聞線索檢索", url: "https://www.bing.com/" },
     { name: "Google Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/" },
-    { name: "GitHub Actions / Pages", role: "排程與靜態發布", url: "https://docs.github.com/pages" },
-    { name: "原始媒體 RSS 與開源工具", role: "來源訂閱與 Noto 字型排版", url: "https://fonts.google.com/noto" },
+    { name: "GitHub Actions / Pages", role: "自動化排程與靜態發布", url: "https://docs.github.com/pages" },
+    { name: "Google Fonts（Noto 字型家族）", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto" },
+    { name: "各公開新聞媒體", role: "原始報導與公開 RSS 訂閱源", url: "https://www.cna.com.tw/" },
   ];
 
   let indicatorEl = null;
@@ -210,37 +213,45 @@
     return `${num.toFixed(1)} MB`;
   }
 
-  function ensureStorageBarElements() {
-    if (!els.metricMonthlyNote || !els.metricMonthlyNote.parentElement) return null;
-    let wrap = document.getElementById("repo-storage-summary");
-    if (!wrap) {
-      wrap = document.createElement("div");
-      wrap.id = "repo-storage-summary";
-      wrap.className = "repo-storage-box";
-      wrap.innerHTML = `
-        <div class="repo-storage-head">
-          <span class="repo-storage-label">儲存庫空間</span>
-          <span class="repo-storage-text" id="repo-storage-text">—</span>
+  function ensureStandaloneStorageCard() {
+    const hostContainer =
+      els.metricMonthlyNote?.closest(".metrics-grid, .dashboard-grid, .summary-grid") ||
+      els.metricMonthlyNote?.parentElement?.parentElement;
+    if (!hostContainer) return null;
+
+    let card = document.getElementById("standalone-storage-card");
+    if (!card) {
+      card = document.createElement("section");
+      card.id = "standalone-storage-card";
+      card.className = "metric-card storage-metric-card";
+      card.setAttribute("aria-label", "儲存庫容量");
+      card.innerHTML = `
+        <div class="metric-head">
+          <span class="metric-title">儲存庫容量</span>
+          <span class="metric-sub" id="storage-card-source">GitHub</span>
         </div>
-        <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="repo-storage-track">
-          <div class="repo-storage-fill" id="repo-storage-fill" style="width: 0%;"></div>
+        <div class="storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
+        <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
+          <div class="repo-storage-fill" id="storage-card-fill" style="width: 0%;"></div>
         </div>
-        <div class="repo-storage-meta" id="repo-storage-meta">最近更新・保留範圍・配額狀態</div>
+        <div class="repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
       `;
-      els.metricMonthlyNote.parentElement.appendChild(wrap);
+      hostContainer.insertAdjacentElement("afterend", card);
     }
+
     return {
-      textEl: document.getElementById("repo-storage-text"),
-      trackEl: document.getElementById("repo-storage-track"),
-      fillEl: document.getElementById("repo-storage-fill"),
-      metaEl: document.getElementById("repo-storage-meta"),
+      sourceEl: document.getElementById("storage-card-source"),
+      figuresEl: document.getElementById("storage-card-figures"),
+      trackEl: document.getElementById("storage-card-track"),
+      fillEl: document.getElementById("storage-card-fill"),
+      metaEl: document.getElementById("storage-card-meta"),
     };
   }
 
   function renderDashboard() {
     const st = state.systemStatus;
     const anchor = getResetAnchorInfo(Date.now(), st?.daily_reset_hour ?? st?.quota_reset_hour ?? 0);
-    const storageUi = ensureStorageBarElements();
+    const storageUi = ensureStandaloneStorageCard();
 
     if (!st) {
       if (els.metricArticles) els.metricArticles.textContent = "—";
@@ -249,78 +260,88 @@
       if (els.metricUpdated) els.metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
       if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = "0 tokens";
       if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
-      if (storageUi) {
-        storageUi.textEl.textContent = "已使用 — / 剩餘 —";
-        storageUi.fillEl.style.width = "0%";
-        storageUi.trackEl.setAttribute("aria-valuenow", "0");
-        storageUi.metaEl.textContent = "最近更新：— · 歸檔依靜態儲存上限保留 · 配額達標時停更並保留既有歸檔";
+    } else {
+      const latest = st.latest_edition || {};
+      const editionTotal = Number.isFinite(Number(st.edition_total_count))
+        ? Number(st.edition_total_count)
+        : (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
+
+      const cutoffMs = Date.now() - 86400000;
+      let edition24h = 0;
+      let digest24h = 0;
+      for (const item of state.articles || []) {
+        if (!item) continue;
+        const ts = new Date(item.published_at || "").getTime();
+        if (!Number.isFinite(ts) || ts >= cutoffMs) {
+          if (getContentType(item) === "edition") edition24h += 1;
+          else digest24h += 1;
+        }
       }
-      return;
-    }
 
-    const latest = st.latest_edition || {};
-    const editionTotal = Number.isFinite(Number(st.edition_total_count))
-      ? Number(st.edition_total_count)
-      : (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
+      const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
+      const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
+      const dailyTokens = cycleEntries.length
+        ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
+        : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
+          ? 0
+          : Number(st.total_usage?.total_tokens || 0);
 
-    const cutoffMs = Date.now() - 86400000;
-    let edition24h = 0;
-    let digest24h = 0;
-    for (const item of state.articles || []) {
-      if (!item) continue;
-      const ts = new Date(item.published_at || "").getTime();
-      if (!Number.isFinite(ts) || ts >= cutoffMs) {
-        if (getContentType(item) === "edition") edition24h += 1;
-        else digest24h += 1;
+      const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
+      const monthlyTokens =
+        st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
+          ? Number(st.monthly_usage[anchor.cycleYM])
+          : monthEntries.length
+            ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
+            : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
+              ? 0
+              : Number(st.total_usage?.total_tokens || 0);
+
+      if (els.metricArticles) els.metricArticles.textContent = `${editionTotal} 篇`;
+      if (els.metricModes) els.metricModes.textContent = `${edition24h} / ${digest24h}`;
+      if (els.metricTokens) els.metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
+      if (els.metricUpdated) {
+        const ts = st.updated_at || latest.generated_at;
+        els.metricUpdated.textContent = ts
+          ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
+          : `本日用量（${anchor.resetLabel}）`;
       }
+      if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
+      if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
     }
-
-    const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
-    const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
-    const dailyTokens = cycleEntries.length
-      ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
-      : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
-        ? 0
-        : Number(st.total_usage?.total_tokens || 0);
-
-    const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
-    const monthlyTokens =
-      st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
-        ? Number(st.monthly_usage[anchor.cycleYM])
-        : monthEntries.length
-          ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
-          : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
-            ? 0
-            : Number(st.total_usage?.total_tokens || 0);
-
-    if (els.metricArticles) els.metricArticles.textContent = `${editionTotal} 篇`;
-    if (els.metricModes) els.metricModes.textContent = `${edition24h} / ${digest24h}`;
-    if (els.metricTokens) els.metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
-    if (els.metricUpdated) {
-      const ts = st.updated_at || latest.generated_at;
-      els.metricUpdated.textContent = ts
-        ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
-        : `本日用量（${anchor.resetLabel}）`;
-    }
-    if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
-    if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
 
     if (storageUi) {
-      const storage = st.storage || {};
-      const usedMb = Number(storage.used_mb ?? st.repo_used_mb ?? 0);
-      const totalMb = Number(storage.quota_mb ?? storage.total_mb ?? st.repo_quota_mb ?? 1024);
-      const safeTotal = Number.isFinite(totalMb) && totalMb > 0 ? totalMb : 1024;
-      const safeUsed = Number.isFinite(usedMb) && usedMb >= 0 ? Math.min(safeTotal, usedMb) : 0;
-      const remainingMb = Math.max(0, safeTotal - safeUsed);
-      const pct = Math.min(100, Math.max(0, (safeUsed / safeTotal) * 100));
+      const stStorage = st?.storage || {};
+      const gh = state.githubMeta;
+      const capMb = Number(
+        stStorage.quota_mb ?? stStorage.total_mb ?? st?.repo_quota_mb ?? DEFAULT_STORAGE_CAP_MB
+      );
+      const safeCap = Number.isFinite(capMb) && capMb > 0 ? capMb : DEFAULT_STORAGE_CAP_MB;
 
-      storageUi.textEl.textContent = `已使用 ${formatMb(safeUsed)}（${pct.toFixed(1)}%）／ 剩餘 ${formatMb(remainingMb)}`;
-      storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
-      storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
+      const rawUsed =
+        gh && typeof gh.usedMb === "number" && Number.isFinite(gh.usedMb)
+          ? gh.usedMb
+          : Number(stStorage.used_mb ?? st?.repo_used_mb ?? NaN);
 
-      const updatedStr = formatTime(st.updated_at || latest.generated_at) || "—";
-      const retentionStr = String(storage.retention_policy || st.retention_policy || "滾動歸檔").trim();
-      const quotaStatusStr = String(st.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
+      if (Number.isFinite(rawUsed) && rawUsed >= 0) {
+        const clampedUsed = Math.min(safeCap, rawUsed);
+        const remainingMb = Math.max(0, safeCap - clampedUsed);
+        const pct = Math.min(100, Math.max(0, (clampedUsed / safeCap) * 100));
+
+        storageUi.sourceEl.textContent = gh?.fullName ? `GitHub · ${gh.fullName}` : "系統紀錄";
+        storageUi.figuresEl.textContent = `已使用 ${formatMb(clampedUsed)}（${pct.toFixed(1)}%）／ 剩餘 ${formatMb(remainingMb)}（基準 ${formatMb(safeCap)}）`;
+        storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
+        storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
+      } else {
+        storageUi.sourceEl.textContent = "GitHub";
+        storageUi.figuresEl.textContent = `已使用 — ／ 剩餘 —（基準 ${formatMb(safeCap)}）`;
+        storageUi.fillEl.style.width = "0%";
+        storageUi.trackEl.setAttribute("aria-valuenow", "0");
+      }
+
+      const updatedTs = gh?.pushedAt || gh?.updatedAt || st?.updated_at || st?.latest_edition?.generated_at;
+      const updatedStr = updatedTs ? formatTime(updatedTs) : "—";
+      const retentionStr = String(stStorage.retention_policy || st?.retention_policy || "滾動歸檔").trim();
+      const quotaStatusStr = String(st?.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
       storageUi.metaEl.textContent = `最近更新：${updatedStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
     }
   }
@@ -381,51 +402,69 @@
         }`
     ).join("");
 
-    const rssListHtml = MEDIA_RSS_LIST.map(
-      (m) => `
-      <li class="rss-list-item">
-        <span class="rss-media-name">${escapeHtml(m.name)}</span>
-        <a class="rss-media-link" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.url)}</a>
-      </li>`
-    ).join("");
-
     const creditCardsHtml = RESOURCE_CREDITS.map(
       (c) => `
-      <a class="credit-link-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
-        <span>
-          <strong class="credit-name">${escapeHtml(c.name)}</strong>
-          <span class="credit-role">${escapeHtml(c.role)}</span>
-        </span>
-        <span aria-hidden="true">↗</span>
+      <a class="about-item-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="about-item-main">
+          <strong class="about-item-title">${escapeHtml(c.name)}</strong>
+          <span class="about-item-sub">${escapeHtml(c.role)}</span>
+        </div>
+        <span class="about-item-arrow" aria-hidden="true">↗</span>
+      </a>`
+    ).join("");
+
+    const rssCardsHtml = MEDIA_RSS_LIST.map(
+      (m) => `
+      <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer">
+        <div class="about-item-main">
+          <div class="about-item-head">
+            <strong class="about-item-title">${escapeHtml(m.name)}</strong>
+            ${m.tag ? `<span class="badge">${escapeHtml(m.tag)}</span>` : ""}
+          </div>
+          <span class="about-item-url">${escapeHtml(m.url)}</span>
+        </div>
+        <span class="about-item-arrow" aria-hidden="true">↗</span>
       </a>`
     ).join("");
 
     els.storyList.innerHTML = `
       <div class="about-stack">
-        <section class="panel-card">
+        <section class="panel-card about-section">
           <h3 class="panel-title">理念與原則</h3>
-          <ul class="about-list">
-            <li><strong>低干擾閱讀：</strong>少雜訊、少情緒渲染，專注事實與脈絡。</li>
-            <li><strong>多方對照：</strong>呈現不同立場，不替讀者下定論。</li>
-            <li><strong>可溯源留痕：</strong>保留來源與時間，讓資訊可回看。</li>
-            <li><strong>界線透明：</strong>整理摘要不等於原文全文或人工採訪。</li>
-          </ul>
+          <div class="about-principles-grid">
+            <div class="about-principle-item">
+              <strong class="about-principle-name">低干擾閱讀</strong>
+              <p class="about-principle-desc">少雜訊、少情緒渲染，專注事實與脈絡。</p>
+            </div>
+            <div class="about-principle-item">
+              <strong class="about-principle-name">多方對照</strong>
+              <p class="about-principle-desc">呈現不同立場，不替讀者下定論。</p>
+            </div>
+            <div class="about-principle-item">
+              <strong class="about-principle-name">可溯源留痕</strong>
+              <p class="about-principle-desc">保留來源與時間，讓資訊可回看。</p>
+            </div>
+            <div class="about-principle-item">
+              <strong class="about-principle-name">界線透明</strong>
+              <p class="about-principle-desc">整理摘要不等於原文全文或人工採訪。</p>
+            </div>
+          </div>
         </section>
 
-        <section class="panel-card">
+        <section class="panel-card about-section">
           <h3 class="panel-title">技術流程與邊界</h3>
           <div class="pipeline-flow" role="list" aria-label="技術流程">${pipelineHtml}</div>
           <p class="about-boundary"><strong>邊界：</strong>排程更新非即時直播；摘要僅供脈絡參考，詳情以原站為準；歸檔受儲存容量與保留規則限制。</p>
         </section>
 
-        <section class="panel-card">
+        <section class="panel-card about-section">
           <h3 class="panel-title">感謝與工具</h3>
-          <div class="credits-grid">${creditCardsHtml}</div>
+          <div class="about-cards-list">${creditCardsHtml}</div>
         </section>
 
-        <section class="panel-card">
+        <section class="panel-card about-section">
           <h3 class="panel-title">原始媒體 RSS 清單</h3>
-          <ul class="rss-list">${rssListHtml}</ul>
+          <div class="about-cards-list">${rssCardsHtml}</div>
         </section>
       </div>
     `;
