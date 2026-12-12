@@ -834,3 +834,133 @@ a.related-report-item:hover .related-report-title {
   font-size: 0.8em;
   opacity: 0.82;
 }
+
+.about-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.about-section .panel-title {
+  margin: 0 0 10px;
+  font-size: 1em;
+}
+
+/* 理念與原則 2x2 靜態小格 */
+.about-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.about-principle-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
+  background: var(--surface-muted, rgba(0, 0, 0, 0.025));
+}
+
+.about-principle-name {
+  display: block;
+  font-size: 0.92em;
+  margin-bottom: 3px;
+}
+
+.about-principle-desc {
+  margin: 0;
+  font-size: 0.84em;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* 技術流程線 */
+.pipeline-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.pipeline-step {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.1));
+  background: var(--surface-muted, rgba(0, 0, 0, 0.03));
+  font-size: 0.86em;
+}
+
+.pipeline-arrow {
+  opacity: 0.55;
+  font-size: 0.86em;
+}
+
+.about-boundary {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-subtle, rgba(0, 0, 0, 0.1));
+  font-size: 0.86em;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+/* 感謝與工具、逐條 RSS 統一卡片列 */
+.about-cards-list {
+  display: grid;
+  gap: 8px;
+}
+
+.about-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.09));
+  background: var(--card-bg, transparent);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.about-item-card:hover {
+  background: var(--surface-muted, rgba(0, 0, 0, 0.035));
+  border-color: var(--border-strong, rgba(0, 0, 0, 0.2));
+}
+
+.about-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.about-item-title {
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.about-item-sub {
+  font-size: 0.83em;
+  opacity: 0.8;
+}
+
+.about-item-url {
+  font-size: 0.8em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  opacity: 0.78;
+  word-break: break-all;
+}
+
+.about-item-arrow {
+  flex-shrink: 0;
+  font-size: 0.9em;
+  opacity: 0.65;
+}
