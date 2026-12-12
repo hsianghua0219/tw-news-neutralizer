@@ -27,11 +27,27 @@
     getTimelineNodes,
   } = window.TonerApp;
 
+  const TECH_PIPELINE_STEPS = [
+    "RSS / Bing 檢索",
+    "篩選去重",
+    "AI 整理",
+    "靜態 JSON 歸檔（GitHub Actions / Pages）",
+    "前端閱讀器",
+  ];
+
+  const MEDIA_RSS_LIST = [
+    { name: "中央通訊社（CNA）", url: "https://www.cna.com.tw/about/rss.aspx" },
+    { name: "公視新聞網（PTS）", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
+    { name: "環境資訊中心", url: "https://e-info.org.tw/rss/all.xml" },
+    { name: "上下游（News&Market）", url: "https://www.newsmarket.com.tw/feed/" },
+    { name: "中央廣播電臺（Rti）", url: "https://www.rti.org.tw/rss/news" },
+  ];
+
   const RESOURCE_CREDITS = [
-    { name: "GitHub Pages & Actions", role: "靜態發布與自動化排程工作流", url: "https://docs.github.com/pages" },
-    { name: "Google Gemini API", role: "新聞彙整、觀點整理與脈絡歸納", url: "https://ai.google.dev/" },
-    { name: "各新聞媒體與公開 RSS／報導來源", role: "即時選讀、多源彙整與原文溯源", url: "https://news.google.com/" },
-    { name: "Noto 字型與開源 Web 規範", role: "繁體中文襯線／黑體排版與無障礙互動", url: "https://fonts.google.com/noto" },
+    { name: "Bing API / 檢索工具", role: "新聞線索檢索", url: "https://www.bing.com/" },
+    { name: "Google Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/" },
+    { name: "GitHub Actions / Pages", role: "排程與靜態發布", url: "https://docs.github.com/pages" },
+    { name: "原始媒體 RSS 與開源工具", role: "來源訂閱與 Noto 字型排版", url: "https://fonts.google.com/noto" },
   ];
 
   let indicatorEl = null;
@@ -187,9 +203,44 @@
     `;
   }
 
+  function formatMb(mbVal) {
+    const num = Number(mbVal);
+    if (!Number.isFinite(num) || num < 0) return "—";
+    if (num >= 1024) return `${(num / 1024).toFixed(2)} GB`;
+    return `${num.toFixed(1)} MB`;
+  }
+
+  function ensureStorageBarElements() {
+    if (!els.metricMonthlyNote || !els.metricMonthlyNote.parentElement) return null;
+    let wrap = document.getElementById("repo-storage-summary");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "repo-storage-summary";
+      wrap.className = "repo-storage-box";
+      wrap.innerHTML = `
+        <div class="repo-storage-head">
+          <span class="repo-storage-label">儲存庫空間</span>
+          <span class="repo-storage-text" id="repo-storage-text">—</span>
+        </div>
+        <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="repo-storage-track">
+          <div class="repo-storage-fill" id="repo-storage-fill" style="width: 0%;"></div>
+        </div>
+        <div class="repo-storage-meta" id="repo-storage-meta">最近更新・保留範圍・配額狀態</div>
+      `;
+      els.metricMonthlyNote.parentElement.appendChild(wrap);
+    }
+    return {
+      textEl: document.getElementById("repo-storage-text"),
+      trackEl: document.getElementById("repo-storage-track"),
+      fillEl: document.getElementById("repo-storage-fill"),
+      metaEl: document.getElementById("repo-storage-meta"),
+    };
+  }
+
   function renderDashboard() {
     const st = state.systemStatus;
     const anchor = getResetAnchorInfo(Date.now(), st?.daily_reset_hour ?? st?.quota_reset_hour ?? 0);
+    const storageUi = ensureStorageBarElements();
 
     if (!st) {
       if (els.metricArticles) els.metricArticles.textContent = "—";
@@ -198,6 +249,12 @@
       if (els.metricUpdated) els.metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
       if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = "0 tokens";
       if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
+      if (storageUi) {
+        storageUi.textEl.textContent = "已使用 — / 剩餘 —";
+        storageUi.fillEl.style.width = "0%";
+        storageUi.trackEl.setAttribute("aria-valuenow", "0");
+        storageUi.metaEl.textContent = "最近更新：— · 歸檔依靜態儲存上限保留 · 配額達標時停更並保留既有歸檔";
+      }
       return;
     }
 
@@ -247,6 +304,25 @@
     }
     if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
     if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
+
+    if (storageUi) {
+      const storage = st.storage || {};
+      const usedMb = Number(storage.used_mb ?? st.repo_used_mb ?? 0);
+      const totalMb = Number(storage.quota_mb ?? storage.total_mb ?? st.repo_quota_mb ?? 1024);
+      const safeTotal = Number.isFinite(totalMb) && totalMb > 0 ? totalMb : 1024;
+      const safeUsed = Number.isFinite(usedMb) && usedMb >= 0 ? Math.min(safeTotal, usedMb) : 0;
+      const remainingMb = Math.max(0, safeTotal - safeUsed);
+      const pct = Math.min(100, Math.max(0, (safeUsed / safeTotal) * 100));
+
+      storageUi.textEl.textContent = `已使用 ${formatMb(safeUsed)}（${pct.toFixed(1)}%）／ 剩餘 ${formatMb(remainingMb)}`;
+      storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
+      storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
+
+      const updatedStr = formatTime(st.updated_at || latest.generated_at) || "—";
+      const retentionStr = String(storage.retention_policy || st.retention_policy || "滾動歸檔").trim();
+      const quotaStatusStr = String(st.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
+      storageUi.metaEl.textContent = `最近更新：${updatedStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
+    }
   }
 
   function renderPerspectiveCard(sideObj, fallbackLabel) {
@@ -297,6 +373,22 @@
 
   function renderAboutPage() {
     if (!els.storyList) return;
+
+    const pipelineHtml = TECH_PIPELINE_STEPS.map(
+      (step, idx) =>
+        `<span class="pipeline-step">${escapeHtml(step)}</span>${
+          idx < TECH_PIPELINE_STEPS.length - 1 ? `<span class="pipeline-arrow" aria-hidden="true">→</span>` : ""
+        }`
+    ).join("");
+
+    const rssListHtml = MEDIA_RSS_LIST.map(
+      (m) => `
+      <li class="rss-list-item">
+        <span class="rss-media-name">${escapeHtml(m.name)}</span>
+        <a class="rss-media-link" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.url)}</a>
+      </li>`
+    ).join("");
+
     const creditCardsHtml = RESOURCE_CREDITS.map(
       (c) => `
       <a class="credit-link-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
@@ -311,27 +403,29 @@
     els.storyList.innerHTML = `
       <div class="about-stack">
         <section class="panel-card">
-          <h3 class="panel-title">本站理念</h3>
-          <p>以低干擾的報刊閱讀節奏整理公共資訊，區分即時選讀與多源彙整脈絡，降低情緒渲染與單一視角盲點，讓日常閱讀回到事實本身與多方說法對照。</p>
-        </section>
-        <section class="panel-card">
-          <h3 class="panel-title">技術概要</h3>
+          <h3 class="panel-title">理念與原則</h3>
           <ul class="about-list">
-            <li>採自動化排程與靜態 JSON 歸檔架構，前端以原生 HTML5、CSS3 與模組化 JavaScript 渲染。</li>
-            <li>整合即時選讀、多源彙整、長期公共議題與由下而上大事記時間軸，支援明暗主題、字體與正刊內文字級設定。</li>
+            <li><strong>低干擾閱讀：</strong>少雜訊、少情緒渲染，專注事實與脈絡。</li>
+            <li><strong>多方對照：</strong>呈現不同立場，不替讀者下定論。</li>
+            <li><strong>可溯源留痕：</strong>保留來源與時間，讓資訊可回看。</li>
+            <li><strong>界線透明：</strong>整理摘要不等於原文全文或人工採訪。</li>
           </ul>
         </section>
+
         <section class="panel-card">
-          <h3 class="panel-title">溯源與足跡保存</h3>
-          <ul class="about-list">
-            <li>多源彙整保留可追溯來源與發布時間，選讀卡片直接提供前往原站閱讀全文連結。</li>
-            <li>透過分期歸檔與時間軸節點保存事件演變足跡，方便跨日、跨月回看。</li>
-          </ul>
+          <h3 class="panel-title">技術流程與邊界</h3>
+          <div class="pipeline-flow" role="list" aria-label="技術流程">${pipelineHtml}</div>
+          <p class="about-boundary"><strong>邊界：</strong>排程更新非即時直播；摘要僅供脈絡參考，詳情以原站為準；歸檔受儲存容量與保留規則限制。</p>
         </section>
+
         <section class="panel-card">
-          <h3 class="panel-title">資源感謝</h3>
-          <p>感謝公開新聞媒體、原始報導作者與開源基礎設施提供的資訊與技術支持。</p>
+          <h3 class="panel-title">感謝與工具</h3>
           <div class="credits-grid">${creditCardsHtml}</div>
+        </section>
+
+        <section class="panel-card">
+          <h3 class="panel-title">原始媒體 RSS 清單</h3>
+          <ul class="rss-list">${rssListHtml}</ul>
         </section>
       </div>
     `;
@@ -628,7 +722,7 @@
             <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
           </div>
           <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-            <h3 class="story-title">${escapeHtml(item.title || "未命名選讀")}</h3>
+            <h3 class="story-title story-title--digest">${escapeHtml(item.title || "未命名選讀")}</h3>
           </button>
           ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
