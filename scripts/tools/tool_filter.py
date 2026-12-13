@@ -274,3 +274,115 @@ def match_existing_fp(candidate_fp: str, existing_fps: list[str]) -> str | None:
                 best_fp = prev_fp
 
     return best_fp
+
+
+_TITLE_PREFIX_RE = re.compile(
+    r"^(?:【[^】]{1,10}】|［[^］]{1,10}］|\[[^\]]{1,10}\]|(?:獨|獨家|快訊|影|直播|專訪|即時)[／/》:：\s]+)\s*"
+)
+_TITLE_TRAILING_CAT_RE = re.compile(r"\s*[|｜]\s*(?:政治|社會|生活|國際|兩岸|產經|財經|地方|文化|運動|娛樂|科技|即時|新聞|焦點)\s*$")
+_TITLE_TRAILING_PUB_RE = re.compile(r"\s+-\s+[^-]{1,24}$")
+_BOILERPLATE_BIGRAMS = {
+    "表示", "指出", "回應", "最新", "曝光", "新聞", "今日", "今天", "昨日", "今年",
+    "報導", "網友", "民眾", "政府", "記者", "中央", "公視", "自由", "聯合",
+}
+
+
+def strip_media_title_suffix(title: str) -> str:
+    """
+    移除新聞標題常見之報導前綴標籤與尾端媒體／版塊後綴。
+
+    輸入：
+    - title: 原始新聞標題字串。
+
+    輸出：
+    - 清洗後的核心標題文字。
+    """
+    cleaned = " ".join(str(title or "").split()).strip()
+    if not cleaned:
+        return ""
+    cleaned = _TITLE_TRAILING_PUB_RE.sub("", cleaned).strip()
+    cleaned = _TITLE_TRAILING_CAT_RE.sub("", cleaned).strip()
+    cleaned = _TITLE_PREFIX_RE.sub("", cleaned).strip()
+    cleaned = _TITLE_TRAILING_CAT_RE.sub("", cleaned).strip()
+    return cleaned
+
+
+def _informative_ngrams(text: str, n: int) -> set[str]:
+    norm = re.sub(r"[^\w\u4e00-\u9fff]+", "", strip_media_title_suffix(text).lower())
+    if not norm:
+        return set()
+    if len(norm) < n:
+        return {norm}
+    grams = {norm[i : i + n] for i in range(len(norm) - n + 1)}
+    if n == 2:
+        grams = {g for g in grams if g not in _BOILERPLATE_BIGRAMS}
+    return grams
+
+
+def compute_title_match_score(title_a: str, title_b: str) -> float:
+    """
+    計算兩則新聞標題之跨媒體事件相似度（0.0 ~ 1.0）。
+
+    輸入：
+    - title_a, title_b: 兩則待比對的新聞標題。
+
+    輸出：
+    - 綜合雙連詞重疊率與三連詞實體重疊率的分數（0.0 ~ 1.0）。
+
+    邊界條件：
+    - 過濾常見新聞套語後若無足夠有效重疊（雙連詞 < 2 且無共同 3-gram），回傳 0.0。
+    """
+    ca = strip_media_title_suffix(title_a)
+    cb = strip_media_title_suffix(title_b)
+    if not ca or not cb:
+        return 0.0
+    if ca == cb:
+        return 1.0
+
+    b2_a = _informative_ngrams(ca, 2)
+    b2_b = _informative_ngrams(cb, 2)
+    b3_a = _informative_ngrams(ca, 3)
+    b3_b = _informative_ngrams(cb, 3)
+
+    shared_2 = len(b2_a & b2_b)
+    shared_3 = len(b3_a & b3_b)
+    if shared_2 < 2 and shared_3 < 1:
+        return 0.0
+
+    bg_score = (shared_2 / min(len(b2_a), len(b2_b))) if (b2_a and b2_b) else 0.0
+    tg_score = (shared_3 / min(len(b3_a), len(b3_b))) if (b3_a and b3_b) else 0.0
+    return min(1.0, round(max(bg_score, tg_score * 1.15), 4))
+
+
+def match_title_in_pool(
+    query_titles: list[str],
+    target_titles: list[str],
+    threshold: float = 0.30,
+) -> tuple[int, float] | None:
+    """
+    以一組相關標題（如聚類主標題與子新聞標題）比對候選標題池，回傳最高分命中索引。
+
+    輸入：
+    - query_titles: 查詢事件的一或多個標題字串。
+    - target_titles: 目標候選池標題串列。
+    - threshold: 最低命中分數門檻（預設 0.30）。
+
+    輸出：
+    - `(命中索引, 最高分數)`；無任一目標達標時回傳 None。
+    """
+    best_idx = -1
+    best_score = 0.0
+    clean_queries = [q for q in query_titles if str(q or "").strip()]
+    if not clean_queries or not target_titles:
+        return None
+
+    for idx, tgt in enumerate(target_titles):
+        if not str(tgt or "").strip():
+            continue
+        for q in clean_queries:
+            score = compute_title_match_score(q, tgt)
+            if score >= threshold and score > best_score:
+                best_score = score
+                best_idx = idx
+
+    return (best_idx, best_score) if best_idx >= 0 else None

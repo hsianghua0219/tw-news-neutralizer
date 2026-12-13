@@ -107,8 +107,8 @@ DEFAULT_FEEDS = [
         "source": "Google新聞台灣焦點",
         "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
         "priority": 60,
-        "max_items": 15,
-        "max_kept": 10,
+        "is_aggregator": True,
+        "full_feed": True,
     },
 ]
 
@@ -131,6 +131,10 @@ _BODY_TAGS = (
 _IMG_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
 _IMAGE_EXT_RE = re.compile(r"\.(?:jpe?g|png|webp|avif|gif)(?:$|\?)", re.IGNORECASE)
 _IMAGE_NOISE_RE = re.compile(r"(?:1x1|pixel|spacer|beacon|favicon|doubleclick|googlesyndication)", re.IGNORECASE)
+_CLUSTER_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*?\bhref\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>\s*(?:&nbsp;|\s)*<font[^>]*>(.*?)</font>',
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 def _clean_text(raw: str | None) -> str:
@@ -171,6 +175,51 @@ def _child_text(entry: ET.Element, *names: str) -> str:
             if val:
                 return val
     return ""
+
+
+def _extract_aggregator_meta(entry: ET.Element, raw_title: str) -> dict[str, Any]:
+    publisher = ""
+    publisher_url = ""
+    src_el = entry.find("source")
+    if src_el is not None:
+        publisher = " ".join(_clean_text(src_el.text).split()).strip()
+        publisher_url = str(src_el.attrib.get("url") or "").strip()
+
+    clean_title = raw_title
+    if " - " in clean_title:
+        left, right = clean_title.rsplit(" - ", 1)
+        right_clean = right.strip()
+        if right_clean and (not publisher or right_clean == publisher or len(right_clean) <= 24):
+            clean_title = left.strip()
+            if not publisher:
+                publisher = right_clean
+
+    raw_desc = _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
+    cluster_refs: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+    if raw_desc:
+        for href, anchor_html, font_html in _CLUSTER_ANCHOR_RE.findall(raw_desc):
+            sub_title = " ".join(_clean_text(anchor_html).split()).strip()
+            sub_source = " ".join(_clean_text(font_html).split()).strip()
+            sub_url = html.unescape(str(href or "")).strip()
+            if not sub_title:
+                continue
+            key = f"{sub_source}:{sub_title}"
+            if key in seen_titles:
+                continue
+            seen_titles.add(key)
+            cluster_refs.append({
+                "title": sub_title,
+                "source": sub_source,
+                "url": sub_url,
+            })
+
+    return {
+        "clean_title": clean_title or raw_title,
+        "publisher": publisher,
+        "publisher_url": publisher_url,
+        "cluster_refs": cluster_refs,
+    }
 
 
 def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
@@ -412,6 +461,8 @@ def fetch_recent_rss(
     rss_text_max_chars: int = 1200,
     prioritize_sources: bool = True,
     max_total_items: int | None = None,
+    split_aggregators: bool = False,
+    aggregator_hours: int | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """
     抓取指定時間窗內的 RSS/Atom 條目與來源統計。
@@ -419,48 +470,59 @@ def fetch_recent_rss(
     輸入：
     - feeds: 來源設定清單（預設使用 `DEFAULT_FEEDS`）。
     - hours: 台北時區往前回溯小時數。
-    - max_items_per_feed: 單一 URL 掃描上限。
+    - max_items_per_feed: 一般來源單一 URL 掃描上限。
     - timeout: HTTP 請求逾時秒數。
     - rss_text_max_chars: 內文擷取字元上限。
     - prioritize_sources: 是否依 priority 排序來源。
-    - max_total_items: 整體收集總篇數上限（None 表示不限制）。
+    - max_total_items: 一般來源收集總篇數上限（None 表示不限制）。
+    - split_aggregators: True 時將聚合來源（`is_aggregator`）單獨收錄於 `report['aggregator_items']`，不混入回傳清單。
+    - aggregator_hours: 聚合來源回溯小時數（預設為 `max(hours * 3, 24)`，以保留完整排名榜）。
 
     輸出：
     - `(正規化 RSS 條目清單, 抓取統計報告字典)`。
 
     邊界條件：
-    - 缺標題、缺連結或發布時間早於截止時間者自動略過；單一來源錯誤不中斷其餘抓取。
+    - 缺標題、缺連結或早於時間窗者自動略過；單一來源錯誤不中斷其餘抓取。
     """
     raw_feeds = feeds or DEFAULT_FEEDS
     ordered_feeds = _order_feeds_by_priority(raw_feeds, prioritize_sources=prioritize_sources)
 
     now_tw = datetime.now(TZ_TAIPEI)
     cutoff = now_tw - timedelta(hours=hours)
+    agg_window_hours = aggregator_hours if aggregator_hours is not None else max(hours * 3, 24)
+    agg_cutoff = now_tw - timedelta(hours=agg_window_hours)
     collected: list[dict[str, Any]] = []
+    aggregator_items: list[dict[str, Any]] = []
     source_stats: list[dict[str, Any]] = []
+    aggregator_stats: list[dict[str, Any]] = []
     errors: list[str] = []
     reader_session = requests.Session()
     cffi_session = cffi_requests.Session() if cffi_requests is not None else None
 
     try:
         for feed in ordered_feeds:
-            if max_total_items is not None and len(collected) >= max_total_items:
+            is_aggregator = bool(feed.get("is_aggregator", False))
+            if not is_aggregator and max_total_items is not None and len(collected) >= max_total_items:
                 break
 
             source = feed["source"]
             urls = feed["urls"] if "urls" in feed else [feed["url"]]
             fallback_urls = list(feed.get("fallback_urls") or [])
-            per_url_cap = int(feed.get("max_items_per_url") or feed.get("max_items") or max_items_per_feed)
+            full_feed = bool(feed.get("full_feed", False))
+            raw_cap = feed.get("max_items_per_url") if "max_items_per_url" in feed else feed.get("max_items")
+            per_url_cap = int(raw_cap) if raw_cap is not None else (None if full_feed else max_items_per_feed)
             source_keep_cap = feed.get("max_kept")
             source_keep_limit = int(source_keep_cap) if source_keep_cap is not None else None
             channel = str(feed.get("channel") or "browser").strip().lower()
             referer = str(feed.get("referer") or "").strip()
+            feed_priority = int(feed.get("priority", 50))
+            feed_cutoff = agg_cutoff if is_aggregator else cutoff
             kept_count = 0
             scanned_count = 0
             feed_errors = 0
 
             for url in urls:
-                if max_total_items is not None and len(collected) >= max_total_items:
+                if not is_aggregator and max_total_items is not None and len(collected) >= max_total_items:
                     break
                 if source_keep_limit is not None and kept_count >= source_keep_limit:
                     break
@@ -480,18 +542,18 @@ def fetch_recent_rss(
                     errors.append(f"{source} ({url}): {exc}")
                     continue
 
-                entries = (
-                    root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
-                )[:per_url_cap]
-                scanned_count += len(entries)
+                raw_entries = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
+                entries = raw_entries[:per_url_cap] if per_url_cap is not None else raw_entries
+                feed_total = len(entries)
+                scanned_count += feed_total
 
-                for entry in entries:
-                    if max_total_items is not None and len(collected) >= max_total_items:
+                for rank_idx, entry in enumerate(entries, start=1):
+                    if not is_aggregator and max_total_items is not None and len(collected) >= max_total_items:
                         break
                     if source_keep_limit is not None and kept_count >= source_keep_limit:
                         break
 
-                    title = " ".join(
+                    raw_title = " ".join(
                         _clean_text(_child_text(entry, "title", "{http://www.w3.org/2005/Atom}title")).split()
                     )
                     link = " ".join(
@@ -510,35 +572,54 @@ def fetch_recent_rss(
                     )
                     pub_dt = _parse_dt(raw_date)
 
-                    if not title or not link:
+                    if not raw_title or not link:
                         continue
-                    if pub_dt is not None and pub_dt < cutoff:
+                    if pub_dt is not None and pub_dt < feed_cutoff:
                         continue
 
                     image_url = _extract_entry_image_url(entry, base_url=link)
+                    item_record: dict[str, Any] = {
+                        "title": raw_title,
+                        "summary": " ".join(raw_summary.split())[:240],
+                        "rss_text": rss_body,
+                        "source": source,
+                        "feed_priority": feed_priority,
+                        "feed_rank": rank_idx,
+                        "feed_total": feed_total,
+                        "is_aggregator": is_aggregator,
+                        "url": link,
+                        "image": image_url,
+                        "published_at": pub_dt.isoformat() if pub_dt else "",
+                        "within_primary_window": pub_dt is None or pub_dt >= cutoff,
+                    }
 
-                    collected.append(
-                        {
-                            "title": title,
-                            "summary": " ".join(raw_summary.split())[:240],
-                            "rss_text": rss_body,
-                            "source": source,
-                            "url": link,
-                            "image": image_url,
-                            "published_at": pub_dt.isoformat() if pub_dt else "",
-                        }
-                    )
+                    if is_aggregator:
+                        agg_meta = _extract_aggregator_meta(entry, raw_title)
+                        item_record["raw_title"] = raw_title
+                        item_record["title"] = agg_meta["clean_title"]
+                        item_record["feed_source"] = source
+                        item_record["publisher"] = agg_meta["publisher"]
+                        item_record["publisher_url"] = agg_meta["publisher_url"]
+                        item_record["cluster_refs"] = agg_meta["cluster_refs"]
+
+                    if is_aggregator and split_aggregators:
+                        aggregator_items.append(item_record)
+                    else:
+                        collected.append(item_record)
                     kept_count += 1
 
-            source_stats.append(
-                {
-                    "source": source,
-                    "priority": int(feed.get("priority", 50)),
-                    "kept": kept_count,
-                    "scanned": scanned_count,
-                    "errors": feed_errors,
-                }
-            )
+            stat_row = {
+                "source": source,
+                "priority": feed_priority,
+                "kept": kept_count,
+                "scanned": scanned_count,
+                "errors": feed_errors,
+                "is_aggregator": is_aggregator,
+            }
+            if is_aggregator and split_aggregators:
+                aggregator_stats.append(stat_row)
+            else:
+                source_stats.append(stat_row)
     finally:
         reader_session.close()
         if cffi_session is not None and hasattr(cffi_session, "close"):
@@ -553,6 +634,8 @@ def fetch_recent_rss(
         "hours": hours,
         "raw_kept": len(collected),
         "source_stats": source_stats,
+        "aggregator_stats": aggregator_stats,
+        "aggregator_items": aggregator_items,
         "errors": errors,
     }
     return collected, report
@@ -579,12 +662,17 @@ def print_run_report(
         status = f"ERR:{s['errors']}" if s["errors"] else "OK"
         lines.append(f"  - {s['source']:<34} {s['kept']:>3} 筆/{s['scanned']:>3} 掃描 [{status}] {bar}")
 
+    for s in report.get("aggregator_stats") or []:
+        status = f"ERR:{s['errors']}" if s["errors"] else "OK"
+        lines.append(f"  * [熱度榜單] {s['source']:<24} {s['kept']:>3} 筆/{s['scanned']:>3} 掃描 [{status}]")
+
     if report["errors"]:
         lines.append(f"異常摘要（共 {len(report['errors'])} 筆）：" + " | ".join(report["errors"][:3]))
 
     if sample_items:
         lines.append("樣本預覽（前 3 筆）：")
         for idx, it in enumerate(sample_items[:3], 1):
-            lines.append(f"  {idx}. [{it['source']}] {it['title']}")
+            rank_tag = f" [Google#{it['google_hot_rank']}]" if it.get("google_hot_rank") else ""
+            lines.append(f"  {idx}. [{it['source']}]{rank_tag} {it['title']}")
 
     print("\n".join(lines))

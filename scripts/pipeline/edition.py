@@ -442,6 +442,10 @@ def run_edition(
                         "sources": sources,
                         "source_links": source_links,
                         "used_ref_ids": used_ids,
+                        "google_hot_rank": int(ev.get("google_hot_rank") or 0),
+                        "google_hot_score": float(ev.get("google_hot_score") or 0.0),
+                        "google_hot_matched": bool(ev.get("google_hot_matched", False)),
+                        "google_fallback": bool(ev.get("google_fallback", False)),
                         "update_payload": {
                             "update_note": update_note,
                             "side_a_new_points": side_a_pts,
@@ -531,6 +535,10 @@ def run_edition(
                 "sources": sources,
                 "source_links": source_links,
                 "used_ref_ids": used_ids,
+                "google_hot_rank": int(ev.get("google_hot_rank") or 0),
+                "google_hot_score": float(ev.get("google_hot_score") or 0.0),
+                "google_hot_matched": bool(ev.get("google_hot_matched", False)),
+                "google_fallback": bool(ev.get("google_fallback", False)),
                 "article": article_obj,
                 "usage": usage,
             }

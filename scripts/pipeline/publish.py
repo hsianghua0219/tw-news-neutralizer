@@ -233,7 +233,10 @@ def compute_article_importance_score(doc: dict[str, Any]) -> float:
     body_chars = len(str(doc.get("background") or "").strip())
     depth_score = (6 if dual_perspectives else 0) + (3 if total_points >= 4 else 0) + (3 if body_chars >= 420 else 0)
 
-    return round(float(outlet_score + corroboration_score + continuity_score + depth_score), 1)
+    hot_score = float(doc.get("google_hot_score") or 0.0)
+    google_hot_bonus = min(14.0, round(hot_score * 0.7, 1)) if hot_score > 0 else 0.0
+
+    return round(float(outlet_score + corroboration_score + continuity_score + depth_score + google_hot_bonus), 1)
 
 
 def _build_digest_canonical(
@@ -278,6 +281,14 @@ def _build_digest_canonical(
     }
     if image_url:
         canonical["image"] = image_url
+    if int(ev.get("google_hot_rank") or 0) > 0:
+        canonical["google_hot_rank"] = int(ev["google_hot_rank"])
+    if float(ev.get("google_hot_score") or 0.0) > 0:
+        canonical["google_hot_score"] = round(float(ev["google_hot_score"]), 2)
+    if ev.get("google_hot_matched"):
+        canonical["google_hot_matched"] = True
+    if ev.get("google_fallback"):
+        canonical["google_fallback"] = True
     canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
@@ -340,6 +351,14 @@ def _build_edition_canonical(
         canonical["image"] = image_url
     if isinstance(item.get("previous_edition"), dict) and item["previous_edition"].get("fp"):
         canonical["previous_edition"] = item["previous_edition"]
+    if int(item.get("google_hot_rank") or 0) > 0:
+        canonical["google_hot_rank"] = int(item["google_hot_rank"])
+    if float(item.get("google_hot_score") or 0.0) > 0:
+        canonical["google_hot_score"] = round(float(item["google_hot_score"]), 2)
+    if item.get("google_hot_matched"):
+        canonical["google_hot_matched"] = True
+    if item.get("google_fallback"):
+        canonical["google_fallback"] = True
     canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
@@ -364,6 +383,10 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
     }
     if canonical.get("image"):
         card["image"] = canonical["image"]
+    if int(canonical.get("google_hot_rank") or 0) > 0:
+        card["google_hot_rank"] = int(canonical["google_hot_rank"])
+    if float(canonical.get("google_hot_score") or 0.0) > 0:
+        card["google_hot_score"] = float(canonical["google_hot_score"])
     if isinstance(canonical.get("previous_edition"), dict):
         card["previous_edition"] = canonical["previous_edition"]
     if isinstance(canonical.get("updates"), list) and canonical["updates"]:
@@ -599,6 +622,13 @@ def _apply_edition_append_update(
         resolved_img = _resolve_canonical_image(item, valid_sources=merged_sources)
         if resolved_img:
             updated["image"] = resolved_img
+    new_rank = int(item.get("google_hot_rank") or 0)
+    old_rank = int(updated.get("google_hot_rank") or 0)
+    if new_rank > 0 and (old_rank <= 0 or new_rank < old_rank):
+        updated["google_hot_rank"] = new_rank
+    new_hot = float(item.get("google_hot_score") or 0.0)
+    if new_hot > float(updated.get("google_hot_score") or 0.0):
+        updated["google_hot_score"] = round(new_hot, 2)
     updated["updated_at"] = base_dt.isoformat(timespec="seconds")
     updated["slot"] = run_label
     updated["importance_score"] = compute_article_importance_score(updated)
@@ -853,6 +883,9 @@ def publish_run_log(
             "filtered_out_skipped": int(col.get("filtered_out") or 0),
             "candidate_count": len(col.get("candidates") or []),
             "source_stats": fetch_rep.get("source_stats") or [],
+            "aggregator_stats": fetch_rep.get("aggregator_stats") or [],
+            "google_hot_stats": col.get("google_hot_stats") or {},
+            "google_hot_ranking": col.get("google_hot_ranking") or [],
         },
         "stage1_log": {
             "event_count": len(s1.get("events") or []),
