@@ -845,17 +845,25 @@ def _estimate_length_hint(record: dict[str, Any]) -> str:
 def _resolve_event_image(record: dict[str, Any]) -> str:
     direct = str(record.get("image") or record.get("image_url") or "").strip()
     if direct.startswith(("http://", "https://")):
+        if not record.get("image_source"):
+            record["image_source"] = str(record.get("source") or "").strip()
+        if not record.get("image_link"):
+            record["image_link"] = str(record.get("url") or "").strip()
         return direct
     primary = record.get("primary")
     if isinstance(primary, dict):
         p_img = str(primary.get("image") or primary.get("image_url") or "").strip()
         if p_img.startswith(("http://", "https://")):
+            record["image_source"] = str(primary.get("source") or record.get("source") or "").strip()
+            record["image_link"] = str(primary.get("url") or record.get("url") or "").strip()
             return p_img
-    for key in ("supplemental_refs", "related_links"):
+    for key in ("supplemental_refs", "related_links", "sources"):
         for ref in record.get(key) or []:
             if isinstance(ref, dict):
                 r_img = str(ref.get("image") or ref.get("image_url") or "").strip()
                 if r_img.startswith(("http://", "https://")):
+                    record["image_source"] = str(ref.get("source") or ref.get("publisher") or "").strip()
+                    record["image_link"] = str(ref.get("url") or ref.get("link") or "").strip()
                     return r_img
     return ""
 
@@ -1532,9 +1540,13 @@ def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
             )
 
         if not str(item.get("image") or "").strip():
-            first_img = next((sl.get("image") for sl in source_links if sl.get("image")), "")
-            if first_img:
-                item["image"] = first_img
+            for sl in source_links:
+                sl_img = str(sl.get("image") or "").strip()
+                if sl_img.startswith(("http://", "https://")):
+                    item["image"] = sl_img
+                    item["image_source"] = str(sl.get("source") or "").strip()
+                    item["image_link"] = str(sl.get("url") or "").strip()
+                    break
 
         item["sources"] = sources
         item["source_links"] = source_links

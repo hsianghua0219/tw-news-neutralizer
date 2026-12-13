@@ -509,15 +509,17 @@ def run_edition(
             )
 
             resolved_image = str(ev.get("image") or out_primary.get("image") or "").strip()
+            resolved_image_src = str(ev.get("image_source") or out_primary.get("source") or "").strip()
+            resolved_image_link = str(ev.get("image_link") or out_primary.get("url") or "").strip()
             if not resolved_image:
-                resolved_image = next(
-                    (
-                        str(x.get("image") or "").strip()
-                        for x in (out_supps + related_links)
-                        if isinstance(x, dict) and str(x.get("image") or "").strip()
-                    ),
-                    "",
-                )
+                for x in (out_supps + related_links):
+                    if isinstance(x, dict):
+                        x_img = str(x.get("image") or "").strip()
+                        if x_img.startswith(("http://", "https://")):
+                            resolved_image = x_img
+                            resolved_image_src = str(x.get("source") or x.get("publisher") or "").strip()
+                            resolved_image_link = str(x.get("url") or "").strip()
+                            break
 
             out_record: dict[str, Any] = {
                 "fp": fp,
@@ -529,6 +531,8 @@ def run_edition(
                 "title": article_obj["title"],
                 "published_at": article_obj["published_at"],
                 "image": resolved_image,
+                "image_source": resolved_image_src,
+                "image_link": resolved_image_link,
                 "primary": out_primary,
                 "supplemental_refs": out_supps,
                 "related_links": related_links,

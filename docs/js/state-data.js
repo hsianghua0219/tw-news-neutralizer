@@ -358,6 +358,8 @@
     if (Array.isArray(detail?.external_links)) rawList.push(...detail.external_links);
     if (Array.isArray(detail?.sources)) rawList.push(...detail.sources);
     if (Array.isArray(detail?.recent_links)) rawList.push(...detail.recent_links);
+    if (Array.isArray(detail?.supplemental_refs)) rawList.push(...detail.supplemental_refs);
+    if (Array.isArray(detail?.related_links)) rawList.push(...detail.related_links);
 
     const seen = new Set();
     const out = [];
@@ -373,12 +375,14 @@
       const source =
         String(s.source || s.publisher || s.name || "").trim() ||
         inferPublisherFromTitleOrUrl(title, url);
+      const image = String(s.image || s.image_url || s.thumbnail || "").trim();
 
       out.push({
         source,
         title,
         url,
         publishedAt: String(s.published_at || "").trim(),
+        image: isSafeHttpUrl(image) ? image : "",
       });
     }
     return out;

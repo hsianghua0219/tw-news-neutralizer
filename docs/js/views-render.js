@@ -347,7 +347,27 @@
   }
 
   function renderExpandedBody(item) {
-    const sources = normalizeSources(item);
+    const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
+      ? window.TonerApp.extractRssMediaInfo(item)
+      : null;
+    let sources = normalizeSources(item);
+
+    const primaryLink = getDigestLink(item);
+    if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
+      const primaryNorm = primaryLink.url.replace(/\/+$/, "").toLowerCase();
+      const exists = sources.some((s) => String(s.url || "").replace(/\/+$/, "").toLowerCase() === primaryNorm);
+      if (!exists) {
+        sources = [
+          {
+            source: primaryLink.publisher || "主要來源",
+            title: item.title || "報導原文",
+            url: primaryLink.url,
+          },
+          ...sources,
+        ];
+      }
+    }
+
     const persp = item.perspectives || {};
     const hasA = Array.isArray(persp.side_a?.points) && persp.side_a.points.some((p) => String(p || "").trim());
     const hasB = Array.isArray(persp.side_b?.points) && persp.side_b.points.some((p) => String(p || "").trim());
@@ -439,28 +459,27 @@
           <h3 class="panel-title">理念與原則</h3>
           <div class="about-principles-grid">
             <div class="about-principle-item">
-              <strong class="about-principle-name">低干擾閱讀</strong>
-              <p class="about-principle-desc">少雜訊、少情緒渲染，專注事實與脈絡。</p>
+              <strong class="about-principle-name">據事直書</strong>
+              <p class="about-principle-desc">摒除浮誇煽情與情緒渲染，平實記載事實本末與公共脈絡。</p>
             </div>
             <div class="about-principle-item">
-              <strong class="about-principle-name">多方對照</strong>
-              <p class="about-principle-desc">呈現不同立場，不替讀者下定論。</p>
+              <strong class="about-principle-name">兼聽則明</strong>
+              <p class="about-principle-desc">平權並陳多元立場與各方論述，不預設結論，由讀者自為裁斷。</p>
             </div>
             <div class="about-principle-item">
-              <strong class="about-principle-name">可溯源留痕</strong>
-              <p class="about-principle-desc">保留來源與時間，讓資訊可回看。</p>
+              <strong class="about-principle-name">循跡溯源</strong>
+              <p class="about-principle-desc">嚴格標註發布時戳與原始出處，確保報導行文皆有跡可循、存案留痕。</p>
             </div>
             <div class="about-principle-item">
-              <strong class="about-principle-name">界線透明</strong>
-              <p class="about-principle-desc">清楚標示哪些是系統彙整與摘要，哪些是媒體原文與採訪，不混為一談。</p>
+              <strong class="about-principle-name">無偏自動彙編</strong>
+              <p class="about-principle-desc">無人運作、沒有管理員主觀傾向的彙整報導，純粹依可溯源新聞事實進行自動化整理。</p>
             </div>
           </div>
         </section>
 
         <section class="panel-card about-section">
-          <h3 class="panel-title">技術流程與邊界</h3>
+          <h3 class="panel-title">技術流程</h3>
           <div class="pipeline-flow" role="list" aria-label="技術流程">${pipelineHtml}</div>
-          <p class="about-boundary"><strong>邊界：</strong>排程更新非即時直播；摘要僅供脈絡參考，詳情以原站為準；歸檔受儲存容量與保留規則限制。</p>
         </section>
 
         <section class="panel-card about-section system-status-section" aria-labelledby="status-title">
@@ -775,11 +794,20 @@
     `;
   }
 
-  function renderDigestRelatedLinks(item) {
-    const related = getRelatedNewsLinks(item);
-    if (!related.length) return "";
-    const rowsHtml = related
-      .slice(0, 3)
+  function renderDigestRelatedLinks(item, extraPrependLinks = []) {
+    const rawList = [...(Array.isArray(extraPrependLinks) ? extraPrependLinks : []), ...getRelatedNewsLinks(item)];
+    if (!rawList.length) return "";
+    const seen = new Set();
+    const unique = [];
+    for (const r of rawList) {
+      const u = String(r.url || "").replace(/\/+$/, "").toLowerCase();
+      if (u && !seen.has(u)) {
+        seen.add(u);
+        unique.push(r);
+      }
+    }
+    const rowsHtml = unique
+      .slice(0, 4)
       .map((r) =>
         renderRelatedReportRow({
           source: r.source || "相關媒體",
@@ -899,11 +927,26 @@
 
     if (ctype === "digest") {
       const digestText = item.background || item.digest || item.summary || "";
-      const link = getDigestLink(item);
-      const relatedHtml = renderDigestRelatedLinks(item);
+      const primaryLink = getDigestLink(item);
+      const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
+        ? window.TonerApp.extractRssMediaInfo(item)
+        : null;
+      const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
       const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp) : "";
-      const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
+
+      // 圖片整合取代外連按鈕；若圖片非原始主要來源，將原本的來源往後列入相關報導
+      const prependList = [];
+      if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
+        prependList.push({
+          source: primaryLink.publisher || "原始來源",
+          title: item.title || "報導原文",
+          url: primaryLink.url,
+        });
+      }
+      const relatedHtml = renderDigestRelatedLinks(item, prependList);
+      // 有圖片關聯卡時由圖片整合外連；無圖片時才保留原先的獨立外連按鈕
+      const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
 
       return `
         <article class="story-card list-active-card" data-fp="${escapeHtml(fp)}">
@@ -918,10 +961,10 @@
           ${coverHtml}
           ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
-            link || externalMediaHtml || relatedHtml
+            showStandaloneBtn || externalMediaHtml || relatedHtml
               ? `
             <div class="story-footer story-footer--digest">
-              ${link ? renderExternalLinkHtml(link.url, link.publisher) : ""}
+              ${showStandaloneBtn ? renderExternalLinkHtml(primaryLink.url, primaryLink.publisher) : ""}
               ${externalMediaHtml}
               ${relatedHtml}
             </div>
