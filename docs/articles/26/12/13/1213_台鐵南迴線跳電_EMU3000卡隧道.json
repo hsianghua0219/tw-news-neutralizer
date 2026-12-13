@@ -1,0 +1,106 @@
+{
+  "fp": "1213_台鐵南迴線跳電_EMU3000卡隧道",
+  "content_type": "digest",
+  "slot": "run_0057",
+  "generated_at": "2026-12-14T00:57:14+08:00",
+  "title": "台鐵南迴線電車線跳電 EMU3000自強號暫停隧道內",
+  "category": "民生",
+  "tag": "台鐵跳電",
+  "published_at": "2026-12-13T21:49:12+08:00",
+  "background": "台鐵南迴線大武至瀧溪間電車線晚間發生不明原因跳電，導致428次EMU3000自強號暫停於隧道內。台鐵已調派柴電機車前往救援並啟動公路接駁。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "台鐵南迴線跳電 EMU3000卡隧道啟動公路接駁",
+      "url": "https://www.cna.com.tw/news/ahel/202612130160.aspx",
+      "published_at": "2026-12-13T21:49:12+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9937810&c=14943972626568010131&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._gYsg9jS8hwCkU5es8nOSw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "影／台鐵南廻線自強號卡在台東大武至瀧溪間隧道 車站擠滿人潮",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5648%2f9937841&c=16099573703633448956&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._6AUbtoMejljgoP5dl5I3g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MNnN5ZWlkRWlSalBoa0ZpSmRGdjkyRUN4OW13eXRaOS1IM1RsZXpXRWZ5RFBUWE5SMGtyVHZaZnRHS1FmQk0yNDlwS1hqTVdH?oc=5",
+      "published_at": "Sun, 13 Dec 2026 14:05:48 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "經濟日報",
+    "UDN"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9937810&c=14943972626568010131&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._gYsg9jS8hwCkU5es8nOSw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "影／台鐵南廻線自強號卡在台東大武至瀧溪間隧道 車站擠滿人潮",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5648%2f9937841&c=16099573703633448956&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._6AUbtoMejljgoP5dl5I3g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MNnN5ZWlkRWlSalBoa0ZpSmRGdjkyRUN4OW13eXRaOS1IM1RsZXpXRWZ5RFBUWE5SMGtyVHZaZnRHS1FmQk0yNDlwS1hqTVdH?oc=5",
+      "published_at": "Sun, 13 Dec 2026 14:05:48 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/13/1213_台鐵南迴線跳電_EMU3000卡隧道.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/ahel/202612130160.aspx",
+    "source": "中央通訊社",
+    "title": "台鐵南迴線跳電 EMU3000卡隧道啟動公路接駁",
+    "url": "https://www.cna.com.tw/news/ahel/202612130160.aspx",
+    "published_at": "2026-12-13T21:49:12+08:00",
+    "summary": "（中央社記者余曉涵台北13日電）台鐵今天晚間指出，因南迴線大武至瀧溪間電車線不明原因發生跳電，導致428次EMU3000自強號列車暫停於隧道內，目前已由台東開行柴電機車前往救援。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT._gYsg9jS8hwCkU5es8nOSw&pid=News"
+}

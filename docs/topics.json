@@ -1,7 +1,172 @@
 {
-  "updated_at": "2026-12-13T03:29:55+08:00",
-  "count": 2,
+  "updated_at": "2026-12-14T00:57:14+08:00",
+  "count": 3,
   "topics": [
+    {
+      "id": "iss_20261214_005714_3",
+      "category": "國際",
+      "tag": "川習會",
+      "issue_title": "G20峰會與川習會登場 牽動美中互動及全球經貿格局",
+      "summary": "G20領袖峰會於美國邁阿密登場，美國總統川普與中國國家主席習近平將舉行「川習四會」，美方雖為會談成果降低預期並劃定晶片管制等紅線，但雙方互動仍牽動全球地緣政治與經貿走向。同時，峰會期間亦促成多邊經貿布局，包括加拿大與印度完成自由貿易協定，越南等國也正與美方協商雙邊貿易協議，重塑全球供應鏈與關稅架構。",
+      "perspectives": [
+        "{'actor': '美國政府', 'standpoint': '透過G20峰會與盟友推進雙邊貿易協議，並在與中方會晤時堅守關鍵科技與國家安全紅線，力求維持戰略主導權並穩定區域局勢。",
+        "{'actor': '中國政府', 'standpoint': '藉由出席G20峰會與美方領導人會晤，尋求緩解經貿摩擦、延長貿易休戰期，並爭取國家發展與外部經濟穩定空間。",
+        "{'actor': '國際經貿與區域國家', 'standpoint': '關注美中兩大強權互動對全球經濟與供應鏈的溢出效應，並積極透過多邊或雙邊協定（如印加、美越貿易談判）降低關稅風險、確保出口動能。"
+      ],
+      "report_count": 10,
+      "source_fps": [
+        "1213_G20峰會川習會_延長貿易休戰"
+      ],
+      "sources": [
+        "中央廣播電臺 Rti",
+        "中央通訊社",
+        "華視新聞網",
+        "ETtoday新聞雲 on MSN",
+        "知新聞",
+        "Newtalk新聞 on MSN",
+        "中央廣播電臺",
+        "聯合新聞網",
+        "大紀元新聞網",
+        "鉅亨網",
+        "PChome Online 新聞",
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "MoneyDJ理財網",
+        "Bing新聞",
+        "新唐人電視台",
+        "自由時報電子報"
+      ],
+      "recent_titles": [
+        "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+        "[ETtoday新聞雲 on MSN] ▲中國國家主席習近平。（圖／路透） 記者趙蔡州／綜合報導 新華社最新消息指出，中國國家主席習近平在…",
+        "[公視新聞網 PNN] 美國14日將在邁阿密主辦兩天的G20領袖峰會。白宮官員證實，川普預計在峰會期間，與越南國家主席蘇林正式簽署雙邊貿易…",
+        "[聯合新聞網] 中國官媒央視11日發布快訊指出，應川普邀請，習近平將於13日至16日赴邁阿密出席第21次G20峰會。這將是習近平今年第二度…",
+        "快訊／習近平抵達邁阿密 將出席G20峰會",
+        "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+        "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
+        "川習會前劃紅線 芯片管制不談 議員催對台軍售",
+        "G20峰會：白宮為「川習會」降低預期",
+        "川習4會牽動4600億對台軍售？學者評估分階段交付時機點"
+      ],
+      "external_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+          "source": "",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057195"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "快訊／習近平抵達邁阿密 將出席G20峰會",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E6%258A%25B5%25E9%2581%2594%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E5%25B0%2587%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jsnAj&c=15648681295163762430&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937000&c=16635860197367889731&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "川習會前劃紅線 芯片管制不談 議員催對台軍售",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f13%2fa104158841.html&c=4057335738363121685&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937597&c=13163389234089288689&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+          "source": "",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057195"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "快訊／習近平抵達邁阿密 將出席G20峰會",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E6%258A%25B5%25E9%2581%2594%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E5%25B0%2587%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jsnAj&c=15648681295163762430&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937000&c=16635860197367889731&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "川習會前劃紅線 芯片管制不談 議員催對台軍售",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f13%2fa104158841.html&c=4057335738363121685&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937597&c=13163389234089288689&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
+          "source": "",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw"
+        }
+      ],
+      "created_at": "2026-12-14T00:57:14+08:00",
+      "updated_at": "2026-12-14T00:57:14+08:00"
+    },
     {
       "id": "iss_20261213_032955_2",
       "category": "民生",

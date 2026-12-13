@@ -1,0 +1,182 @@
+{
+  "date": "26/12/14",
+  "slot": "run_0057",
+  "mode": "full",
+  "recorded_at": "2026-12-14T00:57:14+08:00",
+  "collection_log": {
+    "raw_count": 37,
+    "already_published_skipped": 5,
+    "deduped_skipped": 1,
+    "filtered_out_skipped": 0,
+    "candidate_count": 31,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 10,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 5,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 18,
+        "scanned": 56,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 4,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 9,
+    "edition_candidate_count": 6,
+    "skipped_digest_hits": 10,
+    "skipped_edition_no_progress": 0,
+    "invalid_match_dropped": 1,
+    "append_update_count": 2,
+    "usage": {
+      "prompt_tokens": 18367,
+      "candidates_tokens": 4033,
+      "total_tokens": 22400
+    }
+  },
+  "stage2_log": {
+    "total_events": 6,
+    "edition_ok_count": 4,
+    "append_ok_count": 2,
+    "skipped_no_progress_count": 0,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/14/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 11886,
+      "candidates_tokens": 2247,
+      "total_tokens": 14133
+    },
+    "articles": [
+      {
+        "fp": "1213_貝里斯大使館新建工程_外交部機密預算",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2093,
+          "candidates_tokens": 516,
+          "total_tokens": 2609
+        },
+        "article_file": "./articles/26/12/13/1213_貝里斯大使館新建工程_外交部機密預算.json",
+        "error": null
+      },
+      {
+        "fp": "1213_衛星導航基準站誘招案_國安單位防範",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1776,
+          "candidates_tokens": 448,
+          "total_tokens": 2224
+        },
+        "article_file": "./articles/26/12/13/1213_衛星導航基準站誘招案_國安單位防範.json",
+        "error": null
+      },
+      {
+        "fp": "1213_OpenAI中國子公司_奧鏈上海",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1612,
+          "candidates_tokens": 427,
+          "total_tokens": 2039
+        },
+        "article_file": "./articles/26/12/13/1213_OpenAI中國子公司_奧鏈上海.json",
+        "error": null
+      },
+      {
+        "fp": "1213_北檢檢察官飲酒爭議_黃國昌質疑",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1891,
+          "candidates_tokens": 446,
+          "total_tokens": 2337
+        },
+        "article_file": "./articles/26/12/13/1213_北檢檢察官飲酒爭議_黃國昌質疑.json",
+        "error": null
+      },
+      {
+        "fp": "1213_G20峰會川習會_延長貿易休戰",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2271,
+          "candidates_tokens": 249,
+          "total_tokens": 2520
+        },
+        "article_file": "./articles/26/12/13/1213_G20峰會川習會_延長貿易休戰.json",
+        "error": null
+      },
+      {
+        "fp": "1211_雙城論壇上海台辦_蔣萬安",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2243,
+          "candidates_tokens": 161,
+          "total_tokens": 2404
+        },
+        "article_file": "./articles/26/12/11/1211_雙城論壇上海台辦_蔣萬安.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "ok",
+    "keyword_used": "",
+    "recorded": true,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 5047,
+      "candidates_tokens": 365,
+      "total_tokens": 5412
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 22400,
+    "stage2_tokens": 14133,
+    "phenomenon_tokens": 5412,
+    "total_tokens": 41945
+  },
+  "errors": []
+}

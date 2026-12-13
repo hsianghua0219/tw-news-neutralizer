@@ -1,0 +1,1270 @@
+{
+  "date": "26/12/14",
+  "slot": "run_0057",
+  "generated_at": "2026-12-14T00:57:14+08:00",
+  "count": 9,
+  "digest_count": 3,
+  "edition_count": 6,
+  "articles": [
+    {
+      "fp": "1213_台鐵南迴線跳電_EMU3000卡隧道",
+      "content_type": "digest",
+      "title": "台鐵南迴線電車線跳電 EMU3000自強號暫停隧道內",
+      "category": "民生",
+      "tag": "台鐵跳電",
+      "published_at": "2026-12-13T21:49:12+08:00",
+      "background": "台鐵南迴線大武至瀧溪間電車線晚間發生不明原因跳電，導致428次EMU3000自強號暫停於隧道內。台鐵已調派柴電機車前往救援並啟動公路接駁。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "台鐵南迴線跳電 EMU3000卡隧道啟動公路接駁",
+          "url": "https://www.cna.com.tw/news/ahel/202612130160.aspx",
+          "published_at": "2026-12-13T21:49:12+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9937810&c=14943972626568010131&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._gYsg9jS8hwCkU5es8nOSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "影／台鐵南廻線自強號卡在台東大武至瀧溪間隧道 車站擠滿人潮",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5648%2f9937841&c=16099573703633448956&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:48:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._6AUbtoMejljgoP5dl5I3g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MNnN5ZWlkRWlSalBoa0ZpSmRGdjkyRUN4OW13eXRaOS1IM1RsZXpXRWZ5RFBUWE5SMGtyVHZaZnRHS1FmQk0yNDlwS1hqTVdH?oc=5",
+          "published_at": "Sun, 13 Dec 2026 14:05:48 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "聯合新聞網",
+        "經濟日報",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9937810&c=14943972626568010131&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._gYsg9jS8hwCkU5es8nOSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "影／台鐵南廻線自強號卡在台東大武至瀧溪間隧道 車站擠滿人潮",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece889f8b4c7bb185122cc5caf6a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5648%2f9937841&c=16099573703633448956&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:48:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._6AUbtoMejljgoP5dl5I3g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "台鐵南迴線跳電EMU3000卡隧道內 啟動公路接駁 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MNnN5ZWlkRWlSalBoa0ZpSmRGdjkyRUN4OW13eXRaOS1IM1RsZXpXRWZ5RFBUWE5SMGtyVHZaZnRHS1FmQk0yNDlwS1hqTVdH?oc=5",
+          "published_at": "Sun, 13 Dec 2026 14:05:48 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_台鐵南迴線跳電_EMU3000卡隧道.json",
+      "image": "http://www.bing.com/th?id=ONUT._gYsg9jS8hwCkU5es8nOSw&pid=News"
+    },
+    {
+      "fp": "1213_新北歡樂耶誕城演唱會_逾4萬人",
+      "content_type": "digest",
+      "title": "新北耶誕城演唱會第2天登場 市民廣場湧入4萬人",
+      "category": "社會",
+      "tag": "新北耶誕",
+      "published_at": "2026-12-13T21:45:10+08:00",
+      "background": "新北歡樂耶誕城巨星耶誕演唱會第2場在市民廣場舉行，吸引超過4萬人潮湧入。市長侯友宜出席致詞表示，今年是他任內最後一年，感謝市民多年來的支持。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "新北耶誕城演唱會第2天 逾4萬人擠爆市民廣場",
+          "url": "https://www.cna.com.tw/news/aloc/202612130159.aspx",
+          "published_at": "2026-12-13T21:45:10+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新北耶誕城演唱會 玖壹壹壓軸合體火辣女舞者嗨翻4萬人次",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece89e1c047058812f0bda0156062&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%258C%2597%25E8%2580%25B6%25E8%25AA%2595%25E5%259F%258E%25E6%25BC%2594%25E5%2594%25B1%25E6%259C%2583-%25E7%258E%2596%25E5%25A3%25B9%25E5%25A3%25B9%25E5%25A3%2593%25E8%25BB%25B8%25E5%2590%2588%25E9%25AB%2594%25E7%2581%25AB%25E8%25BE%25A3%25E5%25A5%25B3%25E8%2588%259E%25E8%2580%2585%25E5%2597%25A8%25E7%25BF%25BB4%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1-155900421.html&c=3721125925420742300&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.WX-Ejre747osVZxsqAC8Aw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新北歡樂耶誕城演唱會 4萬多人擠爆市民廣場 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece89e1c047058812f0bda0156062&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%258C%2597%25E6%25AD%25A1%25E6%25A8%2582%25E8%2580%25B6%25E8%25AA%2595%25E5%259F%258E%25E6%25BC%2594%25E5%2594%25B1%25E6%259C%2583-4%25E8%2590%25AC%25E5%25A4%259A%25E4%25BA%25BA%25E6%2593%25A0%25E7%2588%2586%25E5%25B8%2582%25E6%25B0%2591%25E5%25BB%25A3%25E5%25A0%25B4-%25E5%259C%2596-134602858.html&c=9185197118946171017&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0WO1QQtL0RCBPCn9rnhqwA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "新北耶誕城演唱會第2天逾4萬人擠爆市民廣場| 地方 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA3YlRONVlvNVhMaGdyNERwMFVuZFZmWDYwcFhWX3J5MnZ5UnNYUlhhY2dnSkdNRFYxNGhGV1ZoWlZnSFp4M3F2SjF2d3VNaDV0RnpSSXpFS0lORjU5NnV3?oc=5",
+          "published_at": "Sun, 13 Dec 2026 13:45:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新北耶誕城演唱會 玖壹壹壓軸合體火辣女舞者嗨翻4萬人次",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece89e1c047058812f0bda0156062&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%258C%2597%25E8%2580%25B6%25E8%25AA%2595%25E5%259F%258E%25E6%25BC%2594%25E5%2594%25B1%25E6%259C%2583-%25E7%258E%2596%25E5%25A3%25B9%25E5%25A3%25B9%25E5%25A3%2593%25E8%25BB%25B8%25E5%2590%2588%25E9%25AB%2594%25E7%2581%25AB%25E8%25BE%25A3%25E5%25A5%25B3%25E8%2588%259E%25E8%2580%2585%25E5%2597%25A8%25E7%25BF%25BB4%25E8%2590%25AC%25E4%25BA%25BA%25E6%25AC%25A1-155900421.html&c=3721125925420742300&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.WX-Ejre747osVZxsqAC8Aw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新北歡樂耶誕城演唱會 4萬多人擠爆市民廣場 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece89e1c047058812f0bda0156062&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%258C%2597%25E6%25AD%25A1%25E6%25A8%2582%25E8%2580%25B6%25E8%25AA%2595%25E5%259F%258E%25E6%25BC%2594%25E5%2594%25B1%25E6%259C%2583-4%25E8%2590%25AC%25E5%25A4%259A%25E4%25BA%25BA%25E6%2593%25A0%25E7%2588%2586%25E5%25B8%2582%25E6%25B0%2591%25E5%25BB%25A3%25E5%25A0%25B4-%25E5%259C%2596-134602858.html&c=9185197118946171017&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0WO1QQtL0RCBPCn9rnhqwA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "新北耶誕城演唱會第2天逾4萬人擠爆市民廣場| 地方 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA3YlRONVlvNVhMaGdyNERwMFVuZFZmWDYwcFhWX3J5MnZ5UnNYUlhhY2dnSkdNRFYxNGhGV1ZoWlZnSFp4M3F2SjF2d3VNaDV0RnpSSXpFS0lORjU5NnV3?oc=5",
+          "published_at": "Sun, 13 Dec 2026 13:45:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_新北歡樂耶誕城演唱會_逾4萬人.json",
+      "image": "http://www.bing.com/th?id=ONUT.WX-Ejre747osVZxsqAC8Aw&pid=News"
+    },
+    {
+      "fp": "1213_台北捷運運量紀錄_230萬人次",
+      "content_type": "digest",
+      "title": "北捷12日運量突破230萬人次 創疫情後12月週六新高",
+      "category": "民生",
+      "tag": "台北捷運",
+      "published_at": "2026-12-13T19:11:38+08:00",
+      "background": "隨著年底大型活動陸續登場，台北捷運全系統運量突破230萬人次，創下疫情後12月份週六最高紀錄。北捷並針對國父紀念館站等人潮熱點調整閘門與燈號以利疏導。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "北捷12日運量破230萬人次 創疫情後12月週六新高",
+          "url": "https://www.cna.com.tw/news/aloc/202612130147.aspx",
+          "published_at": "2026-12-13T19:11:38+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "北捷12日運量破230萬人次 創疫情後12月周六新高",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8962c145fb996dfe42bd90ba77&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9937641&c=12054875897970847386&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:33:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "蕃新聞",
+          "title": "臺北捷運12月12日運量突破230萬人次 創疫情後週六新紀錄",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8962c145fb996dfe42bd90ba77&url=https%3a%2f%2fn.yam.com%2fArticle%2f20261213804734&c=7370099734291137684&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wLXUrh5e3ojQlA5cSaIkBA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "臺北市政府全球資訊網",
+          "title": "北捷運量再創新高！12月12日突破230萬人次 創疫情後12月週六紀錄 閘門「LED通行識別指示燈」運作順利 旅客進出站順暢 - 臺北市政府全球資訊網",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdEU4SWVZTGxGTU93eWFuaThNS0UzM2hVLU1jUFQxZUxKb0htV2UwdEZQWkY5LUV0dzhTTkhRSTlUVG9ZMmV5NndmcGlyZjJmWkFTb29uSHhSc21QRWZ1eW4zQXNhb28zd3I3YkcxcDV0d21WbFZUVWdFeFI0cTFLalYydW5kcGdETFIweFh6b3lsaG4wNE1HXzBybnJ2WWp0?oc=5",
+          "published_at": "Sun, 13 Dec 2026 06:13:14 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "聯合新聞網",
+        "蕃新聞",
+        "臺北市政府全球資訊網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "北捷12日運量破230萬人次 創疫情後12月周六新高",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8962c145fb996dfe42bd90ba77&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9937641&c=12054875897970847386&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:33:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "蕃新聞",
+          "title": "臺北捷運12月12日運量突破230萬人次 創疫情後週六新紀錄",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8962c145fb996dfe42bd90ba77&url=https%3a%2f%2fn.yam.com%2fArticle%2f20261213804734&c=7370099734291137684&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wLXUrh5e3ojQlA5cSaIkBA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "臺北市政府全球資訊網",
+          "title": "北捷運量再創新高！12月12日突破230萬人次 創疫情後12月週六紀錄 閘門「LED通行識別指示燈」運作順利 旅客進出站順暢 - 臺北市政府全球資訊網",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdEU4SWVZTGxGTU93eWFuaThNS0UzM2hVLU1jUFQxZUxKb0htV2UwdEZQWkY5LUV0dzhTTkhRSTlUVG9ZMmV5NndmcGlyZjJmWkFTb29uSHhSc21QRWZ1eW4zQXNhb28zd3I3YkcxcDV0d21WbFZUVWdFeFI0cTFLalYydW5kcGdETFIweFh6b3lsaG4wNE1HXzBybnJ2WWp0?oc=5",
+          "published_at": "Sun, 13 Dec 2026 06:13:14 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_台北捷運運量紀錄_230萬人次.json",
+      "image": "http://www.bing.com/th?id=ONUT.wLXUrh5e3ojQlA5cSaIkBA&pid=News"
+    },
+    {
+      "fp": "1213_貝里斯大使館新建工程_外交部機密預算",
+      "content_type": "edition",
+      "title": "藍營質疑貝里斯館舍招標未列預算 外交部：原列機密合併敘列",
+      "category": "政治",
+      "tag": "外交預算",
+      "published_at": "2026-12-13T20:43:59+08:00",
+      "background": "立法院近日審查外交部相關預算，國民黨立委馬文君及黨內質疑，「駐貝里斯大使館館宿舍自建計畫」未經立法院明確編列預算及法定預算程序，即逕行公開招標，並從「駐波士頓辦事處館舍購置計畫」等其他計畫預算中勻支經費，涉及預算用途變更與國會預算審議權爭議。對此，外交部說明指出，貝里斯館舍新建工程在預算籌編時列屬機密，為兼顧預算編列及相關保密規定，才在公開預算書中以「駐波士頓辦事處等」合併敘列計畫經費。針對此預算編列與執行程序爭議，外交部長林佳龍已在立法院審查時承諾檢討改進，經朝野協商後，同意凍結相關預算新台幣兩百萬元。",
+      "perspectives": {
+        "side_a": {
+          "label": "國民黨立委與在野陣營",
+          "points": [
+            "質疑駐貝里斯大使館宿舍自建計畫未經立法院審議通過，即公開招標並勻支波士頓辦事處等案預算。",
+            "認為此舉未經法定預算程序，適法性待商榷，並涉及侵犯國會預算審議權。"
+          ]
+        },
+        "side_b": {
+          "label": "外交部",
+          "points": [
+            "說明該案在預算籌編時列屬機密，為符合相關保密規定，才在公開預算書中與波士頓辦事處等案合併敘列經費。",
+            "針對外界質疑與程序爭議表示承諾檢討改進，並尊重立法院審查決議凍結相關預算。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "外交部：貝里斯使館自建案原列機密 預算併列波士頓處案",
+          "url": "https://www.cna.com.tw/news/aipl/202612130156.aspx",
+          "published_at": "2026-12-13T20:43:59+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央廣播電臺 Rti",
+          "title": "外交部：貝里斯使館自建案原列機密 預算併列波士頓處案 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBkR3RKSW43WnloU2lERC03N0Q0Zkd4SXNndW0xYkNDeTlLc2M3XzFFQ0lISHIzclVxODJvaHVDS3ctMkxJSVdJaXFJSFBmQS03V25Nd3dJWU8?oc=5",
+          "published_at": "2026-12-13T20:58:02+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "外交部：貝里斯使館自建案原列機密 預算併列波士頓處案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84648b4fe0b17d263b6eba708e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612133111610.html&c=6771462166803935460&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新建貝里斯使館沒編預算就發包遭凍200萬 林佳龍要屬下改進",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84648b4fe0b17d263b6eba708e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%25BB%25BA%25E8%25B2%259D%25E9%2587%258C%25E6%2596%25AF%25E4%25BD%25BF%25E9%25A4%25A8%25E6%25B2%2592%25E7%25B7%25A8%25E9%25A0%2590%25E7%25AE%2597%25E5%25B0%25B1%25E7%2599%25BC%25E5%258C%2585%25E9%2581%25AD%25E5%2587%258D200%25E8%2590%25AC-%25E6%259E%2597%25E4%25BD%25B3%25E9%25BE%258D%25E8%25A6%2581%25E5%25B1%25AC%25E4%25B8%258B%25E6%2594%25B9%25E9%2580%25B2-044442524.html&c=8566043452862762146&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 20:44:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中華新聞雲",
+          "title": "駐貝里斯使館宿舍興建預算遭質疑 朝野同意凍結外交部兩百萬元預算",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84648b4fe0b17d263b6eba708e&url=https%3a%2f%2fwww.cdns.com.tw%2farticles%2f1504250&c=9687333265692095481&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 03:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.5_uxC0e4I-N6_SEsDkHs0w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "藏1.2億元蓋大使館預算？外交部：原列屬機密內容",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84303b4a7cba3704267d67fdda&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9937715&c=4917399251819714389&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.UCcxBNOTIZUS14VmjQXB4w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "外交部：貝里斯使館自建案原列機密 預算併列波士頓處案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84303b4a7cba3704267d67fdda&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25A4%2596%25E4%25BA%25A4%25E9%2583%25A8-%25E8%25B2%259D%25E9%2587%258C%25E6%2596%25AF%25E4%25BD%25BF%25E9%25A4%25A8%25E8%2587%25AA%25E5%25BB%25BA%25E6%25A1%2588%25E5%258E%259F%25E5%2588%2597%25E6%25A9%259F%25E5%25AF%2586-%25E9%25A0%2590%25E7%25AE%2597%25E4%25BD%25B5%25E5%2588%2597%25E6%25B3%25A2%25E5%25A3%25AB%25E9%25A0%2593%25E8%2599%2595%25E6%25A1%2588%2far-AA2jrMzO&c=13463155547172564361&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:43:59 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aNFCYECymf1ztyu-_DcmQw&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央廣播電臺 Rti",
+        "華視新聞網",
+        "Yahoo奇摩新聞",
+        "中華新聞雲",
+        "經濟日報",
+        "中央社 on MSN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "外交部：貝里斯使館自建案原列機密 預算併列波士頓處案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84648b4fe0b17d263b6eba708e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612133111610.html&c=6771462166803935460&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新建貝里斯使館沒編預算就發包遭凍200萬 林佳龍要屬下改進",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84648b4fe0b17d263b6eba708e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%25BB%25BA%25E8%25B2%259D%25E9%2587%258C%25E6%2596%25AF%25E4%25BD%25BF%25E9%25A4%25A8%25E6%25B2%2592%25E7%25B7%25A8%25E9%25A0%2590%25E7%25AE%2597%25E5%25B0%25B1%25E7%2599%25BC%25E5%258C%2585%25E9%2581%25AD%25E5%2587%258D200%25E8%2590%25AC-%25E6%259E%2597%25E4%25BD%25B3%25E9%25BE%258D%25E8%25A6%2581%25E5%25B1%25AC%25E4%25B8%258B%25E6%2594%25B9%25E9%2580%25B2-044442524.html&c=8566043452862762146&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 20:44:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中華新聞雲",
+          "title": "駐貝里斯使館宿舍興建預算遭質疑 朝野同意凍結外交部兩百萬元預算",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84648b4fe0b17d263b6eba708e&url=https%3a%2f%2fwww.cdns.com.tw%2farticles%2f1504250&c=9687333265692095481&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 03:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.5_uxC0e4I-N6_SEsDkHs0w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "藏1.2億元蓋大使館預算？外交部：原列屬機密內容",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84303b4a7cba3704267d67fdda&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9937715&c=4917399251819714389&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.UCcxBNOTIZUS14VmjQXB4w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "外交部：貝里斯使館自建案原列機密 預算併列波士頓處案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece84303b4a7cba3704267d67fdda&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25A4%2596%25E4%25BA%25A4%25E9%2583%25A8-%25E8%25B2%259D%25E9%2587%258C%25E6%2596%25AF%25E4%25BD%25BF%25E9%25A4%25A8%25E8%2587%25AA%25E5%25BB%25BA%25E6%25A1%2588%25E5%258E%259F%25E5%2588%2597%25E6%25A9%259F%25E5%25AF%2586-%25E9%25A0%2590%25E7%25AE%2597%25E4%25BD%25B5%25E5%2588%2597%25E6%25B3%25A2%25E5%25A3%25AB%25E9%25A0%2593%25E8%2599%2595%25E6%25A1%2588%2far-AA2jrMzO&c=13463155547172564361&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:43:59 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aNFCYECymf1ztyu-_DcmQw&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_貝里斯大使館新建工程_外交部機密預算.json",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "fp": "1213_衛星導航基準站誘招案_國安單位防範",
+      "content_type": "edition",
+      "title": "境外業者利誘台民架設導航基準站 國安單位示警",
+      "category": "社會",
+      "tag": "資安防護",
+      "published_at": "2026-12-13T20:12:47+08:00",
+      "background": "境外業者近期以金錢報酬及免費高精度定位為誘因，招募台灣民眾在屋頂架設全球導航衛星系統（GNSS）基準站。台灣安全官員證實，相關設備與中國大陸軍工體系及「北斗衛星」系統高度關聯，恐遭利用以提升中共飛彈與無人機的攻擊精準度，對國家安全構成潛在威脅。根據安全與統計資訊，這套境外GNSS定位系統目前在全台已布建達47處基準站。相關單位指出，民眾若因誤信網路廣告而私自安裝未經許可的無線電或通訊相關設備，不僅可能淪為軍事定位的幫兇，亦已違反我國相關電信法規，將面臨主管機關的查處與重罰。",
+      "perspectives": {
+        "side_a": {
+          "label": "國安與主管機關",
+          "points": [
+            "指出境外業者以報酬與免費高精度定位利誘民眾架設基準站，實質連結中國軍工體系與北斗衛星。",
+            "警告相關設備與數據回傳行為，恐遭敵方應用於提升飛彈與無人機對台攻擊之精準度。",
+            "強調民眾私自安裝違法通訊設備將違反《電信法》並面臨重罰，呼籲民眾提高警覺切勿受騙。"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "民眾若發現周遭有不明人士招募設置通訊或定位設備，應主動向治安或安全單位通報，避免觸法並維護國家安全。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "境外業者誘架導航基準站 安全單位：恐助中共精準打擊",
+          "url": "https://www.cna.com.tw/news/aipl/202612130151.aspx",
+          "published_at": "2026-12-13T20:12:47+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "境外業者誘架導航基準站 安全單位：恐助中共精準打擊 安裝將重罰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece85676e486a89aa1ba618276cae&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E8%25AA%2598%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25EF%25BC%259A%25E6%2581%2590%25E5%258A%25A9%25E4%25B8%25AD%25E5%2585%25B1%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E5%25AE%2589%25E8%25A3%259D%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-124933957.html&c=9144833287583408291&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "境外業者誘架導航基準站 安全單位：恐助中共精準打擊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece85676e486a89aa1ba618276cae&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612133111605.html&c=945697087582469020&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:12:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "境外業者以報酬及免費高精度定位誘架導航基準站 安全單位：恐助中共精準打擊 安裝將重罰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece85676e486a89aa1ba618276cae&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2594%25BF%25E7%25B6%2593%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E4%25BB%25A5%25E5%25A0%25B1%25E9%2585%25AC%25E5%258F%258A%25E5%2585%258D%25E8%25B2%25BB%25E9%25AB%2598%25E7%25B2%25BE%25E5%25BA%25A6%25E5%25AE%259A%25E4%25BD%258D%25E8%25AA%2598%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25EF%25BC%259A%25E6%2581%2590%25E5%258A%25A9%25E4%25B8%25AD%25E5%2585%25B1%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E5%25AE%2589%25E8%25A3%259D%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-124407048.html&c=13534432429560603584&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "北斗衛星傳在台部署47個定位站 國安官員：提升飛彈、無人機精準度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece861eed4f5eada8cfd3f0db42b9&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2f2BnEYzBmnJ&c=3375554428257381042&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:52:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.K6mG1R2R0hoFI3BSN0F1qA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "網揭中共在台招募民眾架設「北斗定位系統」 安全單位曝國安風險：查獲將重罰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece861eed4f5eada8cfd3f0db42b9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E6%258F%25AD%25E4%25B8%25AD%25E5%2585%25B1%25E5%259C%25A8%25E5%258F%25B0%25E6%258B%259B%25E5%258B%259F%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E8%25A8%25AD-%25E5%258C%2597%25E6%2596%2597%25E5%25AE%259A%25E4%25BD%258D%25E7%25B3%25BB%25E7%25B5%25B1-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25E6%259B%259D%25E5%259C%258B%25E5%25AE%2589%25E9%25A2%25A8%25E9%259A%25AA-%25E6%259F%25A5%25E7%258D%25B2%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-134757590.html&c=284320979952807591&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:48:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0eB1PjrFPPY4Ml0oVu_hwQ&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "華視新聞網",
+        "中天新聞網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "境外業者誘架導航基準站 安全單位：恐助中共精準打擊 安裝將重罰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece85676e486a89aa1ba618276cae&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E8%25AA%2598%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25EF%25BC%259A%25E6%2581%2590%25E5%258A%25A9%25E4%25B8%25AD%25E5%2585%25B1%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E5%25AE%2589%25E8%25A3%259D%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-124933957.html&c=9144833287583408291&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "境外業者誘架導航基準站 安全單位：恐助中共精準打擊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece85676e486a89aa1ba618276cae&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612133111605.html&c=945697087582469020&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:12:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "境外業者以報酬及免費高精度定位誘架導航基準站 安全單位：恐助中共精準打擊 安裝將重罰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece85676e486a89aa1ba618276cae&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2594%25BF%25E7%25B6%2593%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E4%25BB%25A5%25E5%25A0%25B1%25E9%2585%25AC%25E5%258F%258A%25E5%2585%258D%25E8%25B2%25BB%25E9%25AB%2598%25E7%25B2%25BE%25E5%25BA%25A6%25E5%25AE%259A%25E4%25BD%258D%25E8%25AA%2598%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25EF%25BC%259A%25E6%2581%2590%25E5%258A%25A9%25E4%25B8%25AD%25E5%2585%25B1%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E5%25AE%2589%25E8%25A3%259D%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-124407048.html&c=13534432429560603584&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "北斗衛星傳在台部署47個定位站 國安官員：提升飛彈、無人機精準度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece861eed4f5eada8cfd3f0db42b9&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2f2BnEYzBmnJ&c=3375554428257381042&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:52:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.K6mG1R2R0hoFI3BSN0F1qA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "網揭中共在台招募民眾架設「北斗定位系統」 安全單位曝國安風險：查獲將重罰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece861eed4f5eada8cfd3f0db42b9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E6%258F%25AD%25E4%25B8%25AD%25E5%2585%25B1%25E5%259C%25A8%25E5%258F%25B0%25E6%258B%259B%25E5%258B%259F%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E8%25A8%25AD-%25E5%258C%2597%25E6%2596%2597%25E5%25AE%259A%25E4%25BD%258D%25E7%25B3%25BB%25E7%25B5%25B1-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25E6%259B%259D%25E5%259C%258B%25E5%25AE%2589%25E9%25A2%25A8%25E9%259A%25AA-%25E6%259F%25A5%25E7%258D%25B2%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-134757590.html&c=284320979952807591&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:48:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0eB1PjrFPPY4Ml0oVu_hwQ&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_衛星導航基準站誘招案_國安單位防範.json",
+      "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News"
+    },
+    {
+      "fp": "1213_OpenAI中國子公司_奧鏈上海",
+      "content_type": "edition",
+      "title": "OpenAI首設中國子公司奧鏈上海 聚焦硬體供應鏈布局",
+      "category": "科技",
+      "tag": "Open",
+      "published_at": "2026-12-13T21:44:08+08:00",
+      "background": "美國人工智慧（AI）企業OpenAI近日於中國設立首家子公司「奧鏈（上海）供應鏈管理有限公司」，正式將業務觸角延伸至中國市場。根據中國國家企業信用信息公示系統顯示以及財經媒體報導，該公司具備明確的供應鏈與硬體業務色彩，推測主要職能為就近對接並支援當地的消費性電子產品供應鏈管理業務。隨著OpenAI近年逐步拓展消費性電子硬體領域，並傳出與中國電子製造商接洽產品組裝及零組件供應事宜，其在中國設立據點的舉動引發外界高度關注。此舉一方面展現其強化硬體供應鏈韌性與布局的策略，另一方面也牽動著美中科技競爭與美國本土生產計畫之間的敏感神經，凸顯AI巨頭在推動硬體商業化過程中的全球化佈局考量。",
+      "perspectives": {
+        "side_a": {
+          "label": "OpenAI官方回應",
+          "points": [
+            "發言人已證實設立新公司「奧鏈（上海）供應鏈管理有限公司」，藉此支援相關業務發展。"
+          ]
+        },
+        "side_b": {
+          "label": "市場與外界觀察",
+          "points": [
+            "中國財經媒體與市場所指，該公司具有濃厚供應鏈與硬體業務色彩，主要負責本地供應鏈事務與對接電子製造商。",
+            "外界關注此舉在美中科技競合背景下的戰略意義，並同步審視其對美國本土生產計畫的潛在影響。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+          "url": "https://www.cna.com.tw/news/acn/202612130158.aspx",
+          "published_at": "2026-12-13T21:44:08+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700720-430804&c=2511568296868411923&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:15:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "ChatGPT不開放中國用戶 OpenAI卻首度赴陸設子公司！背後硬體布局曝光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700472-430704&c=195263735403642341&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.EYUgWNDywo-3akfzUPh6cg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "跨足消費性電子！OpenAI在中國設首家子公司",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E8%25B6%25B3%25E6%25B6%2588%25E8%25B2%25BB%25E6%2580%25A7%25E9%259B%25BB%25E5%25AD%2590-openai%25E5%259C%25A8%25E4%25B8%25AD%25E5%259C%258B%25E8%25A8%25AD%25E9%25A6%2596%25E5%25AE%25B6%25E5%25AD%2590%25E5%2585%25AC%25E5%258F%25B8-121351031.html&c=11997373071533177917&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 04:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.LptMWbDFROfCR_aYmu9YSA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "將解禁陸港澳用戶？OpenAI在上海設首個子公司",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lwRWY&c=16199497480908051995&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FPlLDJ8NUpAbS0N-EM6XaA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "曾控中國AI公司搭便車 OpenAI上海設子公司 布局硬體供應鏈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9936047&c=15981916553075749995&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 06:26:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.L1sIPVJqlGw_gCnUqXchdw&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "工商時報",
+        "Yahoo奇摩新聞",
+        "中天新聞網",
+        "聯合新聞網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700720-430804&c=2511568296868411923&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:15:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "ChatGPT不開放中國用戶 OpenAI卻首度赴陸設子公司！背後硬體布局曝光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700472-430704&c=195263735403642341&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.EYUgWNDywo-3akfzUPh6cg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "跨足消費性電子！OpenAI在中國設首家子公司",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E8%25B6%25B3%25E6%25B6%2588%25E8%25B2%25BB%25E6%2580%25A7%25E9%259B%25BB%25E5%25AD%2590-openai%25E5%259C%25A8%25E4%25B8%25AD%25E5%259C%258B%25E8%25A8%25AD%25E9%25A6%2596%25E5%25AE%25B6%25E5%25AD%2590%25E5%2585%25AC%25E5%258F%25B8-121351031.html&c=11997373071533177917&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 04:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.LptMWbDFROfCR_aYmu9YSA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "將解禁陸港澳用戶？OpenAI在上海設首個子公司",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lwRWY&c=16199497480908051995&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FPlLDJ8NUpAbS0N-EM6XaA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "曾控中國AI公司搭便車 OpenAI上海設子公司 布局硬體供應鏈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9936047&c=15981916553075749995&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 06:26:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.L1sIPVJqlGw_gCnUqXchdw&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_OpenAI中國子公司_奧鏈上海.json",
+      "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+    },
+    {
+      "fp": "1213_北檢檢察官飲酒爭議_黃國昌質疑",
+      "content_type": "edition",
+      "title": "民眾黨質疑北檢檢察官接受飲酒招待 批官箴腐敗",
+      "category": "政治",
+      "tag": "司法紀律",
+      "published_at": "2026-12-13T20:33:48+08:00",
+      "background": "民眾黨主席黃國昌公開質疑，台北地檢署有檢察官曾於2023年1月間接受涉案業者招待，前往西門町錢櫃唱歌、飲酒作樂。黃國昌批評相關行政調查拖延一年多仍未釐清，甚至有包庇、遮掩之嫌。針對後續人事發展，黃國昌指出，遭點名的檢察官朱立豪現為高檢署智財分署檢察官，李堯樺則於去年高升基隆地檢署主任檢察官，質疑相關人員在爭議爆發後不僅未受懲處，反而接連高升，批評檢調機關官箴腐敗、廉能掃地，並點名同樣被指接受招待的檢察官羅儀珊，追問是否也將獲得升遷。",
+      "perspectives": {
+        "side_a": {
+          "label": "民眾黨與黃國昌",
+          "points": [
+            "質疑檢察官接受涉案業者招待飲酒作樂，行政調查拖延一年未釐清。",
+            "批評遭點名之檢察官朱立豪、李堯樺在爭議後接連升遷，檢方涉嫌包庇護短。",
+            "公開追問同案被指接受招待的檢察官羅儀珊是否也將獲得升遷。"
+          ]
+        },
+        "side_b": {
+          "label": "台北地檢署與相關司法機關",
+          "points": []
+        }
+      },
+      "notice": "相關行政調查與人事升遷之具體細節與後續處置，仍待司法主管機關進一步調查與官方說明釐清。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "北檢遭爆檢察官接受招待飲酒作樂 黃國昌預測下一個高升的是這位 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9JLS1zMXEwR1pJMHdlTmFKMFN2UFVMZkloZ2JEVDMyVThaeHNzTnRKTVlTNGUxeTR1SjlBSWRkSVllQXBXTWtTT2VrMDJiNHJo0gFWQVVfeXFMUFh2WS1lQ1hidGpqd003MFBqMG1yZURoc1J2UHpCYUxDMVBkcGJUU0ZUY09ROE5WcVNVR2x2a19JeHlXdG1pMXRFeU1ZUmt5dGdHYzhuQ3c?oc=5",
+          "published_at": "2026-12-13T20:33:48+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "檢察官被爆喝花酒「接連升官」! 黃國昌轟北檢：拖一年還在釐清?",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8a7b1146848531a9c1781c1b89&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%25AA%25A2%25E5%25AF%259F%25E5%25AE%2598%25E8%25A2%25AB%25E7%2588%2586%25E5%2596%259D%25E8%258A%25B1%25E9%2585%2592-%25E6%258E%25A5%25E9%2580%25A3%25E5%258D%2587%25E5%25AE%2598-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E8%25BD%259F%25E5%258C%2597%25E6%25AA%25A2-%25E6%258B%2596%25E4%25B8%2580%25E5%25B9%25B4%25E9%2582%2584%25E5%259C%25A8%25E9%2587%2590%25E6%25B8%2585%2far-AA2jt0Vf&c=9277966422973935329&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:09:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.w6Gk2h4qK9W3aln97-vVow&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "檢察官遭爆喝花酒還接連升官?黃國昌轟北檢包庇：知道「恥」字怎麼寫嗎",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8a7b1146848531a9c1781c1b89&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25AA%25A2%25E5%25AF%259F%25E5%25AE%2598%25E9%2581%25AD%25E7%2588%2586%25E5%2596%259D%25E8%258A%25B1%25E9%2585%2592%25E9%2582%2584%25E6%258E%25A5%25E9%2580%25A3%25E5%258D%2587%25E5%25AE%2598%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E8%25BD%259F%25E5%258C%2597%25E6%25AA%25A2%25E5%258C%2585%25E5%25BA%2587-%25E7%259F%25A5%25E9%2581%2593-%25E6%2581%25A5-%25E5%25AD%2597%25E6%2580%258E%25E9%25BA%25BC%25E5%25AF%25AB%25E5%2597%258E%2far-AA2jrKdY&c=11326725313550175980&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.to3zKxz3dadF_Pvbrx4OVA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "北檢遭爆檢察官接受業者招待飲酒作樂 黃國昌預測下一位高升的是這位",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8a7b1146848531a9c1781c1b89&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9937720&c=1080100983408656520&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:33:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FzAqWwQAf_Wf184ssrW3Sw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "北檢遭爆檢察官接受業者招待飲酒作樂 黃國昌預測下一位高升的是這位 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zbVVURnVaNVQ3Y0F0U3JmTy1PZWJscXpfNlp1LTZhMTRzek1HbWJSNmhiUUw5OFBsa3ZTeEZFVUhmTzg4T012SmNGeTNjV1V2Y2U0SmFLdWdfaTdSOWl2V3REbzVKelRjMmZiSmNLNlM4QdIBVkFVX3lxTFBYdlktZUNYYnRqandNNzBQajBtcmVEaHNSdlB6QmFMQzFQZHBiVFNGVGNPUThOVnFTVUdsdmtfSXh5V3RtaTF0RXlNWVJreXRnR2M4bkN3?oc=5",
+          "published_at": "Sun, 13 Dec 2026 12:33:48 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Newtalk新聞",
+          "title": "檢察官遭爆喝花酒 黃國昌轟北檢：還知道「恥」字怎麼寫嗎？- Newtalk新聞",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VaENyUWZsVnZ2SkMyamh2T3dDOWw4enNDMEdiTzJ1OVhuYUJTNWEyYkFuczdraTQ0WFc5QXFtbFdSZFRFR0ZiaWpqRnRJNlp2RTdZcVE0ZC1Lanc?oc=5",
+          "published_at": "Sun, 13 Dec 2026 11:49:16 GMT"
+        }
+      ],
+      "source_names": [
+        "Google新聞台灣焦點",
+        "ETtoday新聞雲 on MSN",
+        "風傳媒 on MSN",
+        "聯合新聞網",
+        "UDN",
+        "Newtalk新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "檢察官被爆喝花酒「接連升官」! 黃國昌轟北檢：拖一年還在釐清?",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8a7b1146848531a9c1781c1b89&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%25AA%25A2%25E5%25AF%259F%25E5%25AE%2598%25E8%25A2%25AB%25E7%2588%2586%25E5%2596%259D%25E8%258A%25B1%25E9%2585%2592-%25E6%258E%25A5%25E9%2580%25A3%25E5%258D%2587%25E5%25AE%2598-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E8%25BD%259F%25E5%258C%2597%25E6%25AA%25A2-%25E6%258B%2596%25E4%25B8%2580%25E5%25B9%25B4%25E9%2582%2584%25E5%259C%25A8%25E9%2587%2590%25E6%25B8%2585%2far-AA2jt0Vf&c=9277966422973935329&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:09:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.w6Gk2h4qK9W3aln97-vVow&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "檢察官遭爆喝花酒還接連升官?黃國昌轟北檢包庇：知道「恥」字怎麼寫嗎",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8a7b1146848531a9c1781c1b89&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25AA%25A2%25E5%25AF%259F%25E5%25AE%2598%25E9%2581%25AD%25E7%2588%2586%25E5%2596%259D%25E8%258A%25B1%25E9%2585%2592%25E9%2582%2584%25E6%258E%25A5%25E9%2580%25A3%25E5%258D%2587%25E5%25AE%2598%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E8%25BD%259F%25E5%258C%2597%25E6%25AA%25A2%25E5%258C%2585%25E5%25BA%2587-%25E7%259F%25A5%25E9%2581%2593-%25E6%2581%25A5-%25E5%25AD%2597%25E6%2580%258E%25E9%25BA%25BC%25E5%25AF%25AB%25E5%2597%258E%2far-AA2jrKdY&c=11326725313550175980&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.to3zKxz3dadF_Pvbrx4OVA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "北檢遭爆檢察官接受業者招待飲酒作樂 黃國昌預測下一位高升的是這位",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8a7b1146848531a9c1781c1b89&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9937720&c=1080100983408656520&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 22:33:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FzAqWwQAf_Wf184ssrW3Sw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "北檢遭爆檢察官接受業者招待飲酒作樂 黃國昌預測下一位高升的是這位 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zbVVURnVaNVQ3Y0F0U3JmTy1PZWJscXpfNlp1LTZhMTRzek1HbWJSNmhiUUw5OFBsa3ZTeEZFVUhmTzg4T012SmNGeTNjV1V2Y2U0SmFLdWdfaTdSOWl2V3REbzVKelRjMmZiSmNLNlM4QdIBVkFVX3lxTFBYdlktZUNYYnRqandNNzBQajBtcmVEaHNSdlB6QmFMQzFQZHBiVFNGVGNPUThOVnFTVUdsdmtfSXh5V3RtaTF0RXlNWVJreXRnR2M4bkN3?oc=5",
+          "published_at": "Sun, 13 Dec 2026 12:33:48 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Newtalk新聞",
+          "title": "檢察官遭爆喝花酒 黃國昌轟北檢：還知道「恥」字怎麼寫嗎？- Newtalk新聞",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VaENyUWZsVnZ2SkMyamh2T3dDOWw4enNDMEdiTzJ1OVhuYUJTNWEyYkFuczdraTQ0WFc5QXFtbFdSZFRFR0ZiaWpqRnRJNlp2RTdZcVE0ZC1Lanc?oc=5",
+          "published_at": "Sun, 13 Dec 2026 11:49:16 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_北檢檢察官飲酒爭議_黃國昌質疑.json",
+      "image": "http://www.bing.com/th?id=ONUT.w6Gk2h4qK9W3aln97-vVow&pid=News"
+    },
+    {
+      "fp": "1213_G20峰會川習會_延長貿易休戰",
+      "content_type": "edition",
+      "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+      "category": "國際",
+      "tag": "川習會",
+      "published_at": "2026-12-13T12:13:00+08:00",
+      "background": "中國國家主席習近平於13日上午搭乘專機自北京啟程，前往美國邁阿密出席第21次20國集團（G20）領袖峰會。隨行官員包括中共中央政治局常委兼中央辦公廳主任蔡奇、外交部長王毅及國務院副總理何立峰等人。此次峰會期間，預料將與美國總統川普舉行今年第四次會晤，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。分析人士指出，這場「川習會」將是檢驗美中關係的年度期末考。儘管雙方在貿易領域近期較趨緩和，但科技領域的交鋒依然加劇，部分中國學者更預期未來幾年可能面臨新一輪科技戰。除了貿易與科技議題外，兩國領袖預料也將針對人工智慧（AI）相關風險等議題交換意見。此外，美國總統川普先前表示，美中預計於2027年1月10日期滿的貿易休戰期有望獲得延長，而美國農業部亦證實中國持續採購相關農產品。\n\n【後續進展｜12/14 00:57】在G20峰會開幕前夕，美國與周邊國際貿易布局持續推進。白宮官員證實，美國總統川普預計在峰會期間與越南簽署雙邊貿易協議，使越南有望擺脫最高35%關稅陰霾；同時，美印貿易協商也接近尾聲，而加拿大與印度則已於12日先一步完成自由貿易協定談判。",
+      "perspectives": {
+        "side_a": {
+          "label": "美方立場",
+          "points": [
+            "總統川普表示雙方貿易休戰期可能延長，並強調北京當局已承諾增加對美國大豆等商品的採購。",
+            "美方官員在G20峰會前夕淡化在晚宴中取得重大突破的可能，但持續就貿易緊張情勢與AI風險等議題與中方對話。",
+            "美方在G20峰會期間積極拓展多邊與雙邊經貿布局，除規劃與越南正式簽署貿易協議外，美印貿易協商亦迎來重大進展。"
+          ]
+        },
+        "side_b": {
+          "label": "中方觀點與學者看法",
+          "points": [
+            "習近平率領高規格黨政要員赴美出席G20峰會，尋求維持雙邊關係名義上的休戰與穩定。",
+            "中國學者認為，雖然美中貿易領域趨於緩和，但科技領域交鋒加劇，未來不排除透過科技交鋒達成新的平衡。",
+            "越南透過與美方簽署貿易協議，可望解除成衣與製鞋等出口產業面臨的最高35%關稅危機。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央廣播電臺 Rti",
+          "title": "[國際] 川習G20峰會將登場 美中力求延長貿易休戰穩定2027局勢",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057195",
+          "published_at": "2026-12-13T12:13:00+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央廣播電臺 Rti",
+          "title": "[國際] 美中科技交鋒加劇 中國學者：2027恐開打新一輪科技戰",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057193",
+          "published_at": "2026-12-13T11:55:33+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央廣播電臺 Rti",
+          "title": "[兩岸] 習近平啟程赴美 將出席2026川習四會",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057192",
+          "published_at": "2026-12-13T11:44:47+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "川習擬G20峰會場邊會晤 美中力求延長貿易休戰、穩定2027局勢",
+          "url": "https://www.cna.com.tw/news/aopl/202612130057.aspx",
+          "published_at": "2026-12-13T11:43:17+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央通訊社",
+          "title": "習近平啟程赴美 將出席2026川習四會",
+          "url": "https://www.cna.com.tw/news/acn/202612130041.aspx",
+          "published_at": "2026-12-13T10:49:42+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "G20峰會川習將共進晚餐 席間恐難有重大突破",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da41b2f4eaa919436506b45bed9&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612133111509.html&c=7919682500395621236&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 14:31:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "習近平啟程赴美出席G20峰會! 蔡奇、王毅、何立峰隨行",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da41b2f4eaa919436506b45bed9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E5%2595%259F%25E7%25A8%258B%25E8%25B5%25B4%25E7%25BE%258E%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583-%25E8%2594%25A1%25E5%25A5%2587-%25E7%258E%258B%25E6%25AF%2585-%25E4%25BD%2595%25E7%25AB%258B%25E5%25B3%25B0%25E9%259A%25A8%25E8%25A1%258C%2far-AA2jqCcd&c=7799745035228200558&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 19:58:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "習近平啟程赴美！G20會晤川普 美中領袖料將商議延長貿易休兵期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da41b2f4eaa919436506b45bed9&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2fA9E7B2339BC31226EFFE2BCEA31E49A7&c=1008585007447499514&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 15:06:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Newtalk新聞 on MSN",
+          "title": "2026第4次川習會將登場 川普預告延長對華貿易休戰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da521f84a2a8743f491f438bc52&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f2026%25E7%25AC%25AC4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%25B0%2587%25E7%2599%25BB%25E5%25A0%25B4-%25E5%25B7%259D%25E6%2599%25AE%25E9%25A0%2590%25E5%2591%258A%25E5%25BB%25B6%25E9%2595%25B7%25E5%25B0%258D%25E8%258F%25AF%25E8%25B2%25BF%25E6%2598%2593%25E4%25BC%2591%25E6%2588%25B0%2far-AA2jqWy4&c=3415499941013965876&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 20:56:46 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央廣播電臺",
+          "title": "習近平啟程赴美 將出席2026川習四會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da521f84a2a8743f491f438bc52&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057192&c=15289217453499065155&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "https://news.pts.org.tw/article/839839",
+          "published_at": "2026-12-13T19:52:41+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "快訊／習近平抵達邁阿密 將出席G20峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8bbde94fe0ac67b88ad2c38aab&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E6%258A%25B5%25E9%2581%2594%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E5%25B0%2587%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jsnAj&c=15648681295163762430&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 08:34:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.iT1Q8_Eyz3G2m_c6ZLtncQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8bbde94fe0ac67b88ad2c38aab&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8bbde94fe0ac67b88ad2c38aab&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937000&c=16635860197367889731&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 06:27:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.lnxdV_MZgn05x00Ngcrnug&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8b5716488296583cb7f84c5a52&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "MoneyDJ理財網",
+          "title": "英國、瑞士簽自由貿易協定，估每年帶動服務出口增加52億英鎊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8b5716488296583cb7f84c5a52&url=https%3a%2f%2fwww.moneydj.com%2fkmdj%2fnews%2fnewsviewer.aspx%3fa%3d5e4bb8a2-f4b1-42e0-8cb6-2f569dc13a17&c=16322205235926450357&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 04:03:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3K_WRIu4vaAZTtdaaoIOvw&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央廣播電臺 Rti",
+        "中央通訊社",
+        "華視新聞網",
+        "ETtoday新聞雲 on MSN",
+        "知新聞",
+        "Newtalk新聞 on MSN",
+        "中央廣播電臺",
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "聯合新聞網",
+        "MoneyDJ理財網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央通訊社",
+          "title": "習近平啟程赴美 將出席2026川習四會",
+          "url": "https://www.cna.com.tw/news/acn/202612130041.aspx",
+          "published_at": "2026-12-13T10:49:42+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "G20峰會川習將共進晚餐 席間恐難有重大突破",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da41b2f4eaa919436506b45bed9&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612133111509.html&c=7919682500395621236&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 14:31:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "習近平啟程赴美出席G20峰會! 蔡奇、王毅、何立峰隨行",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da41b2f4eaa919436506b45bed9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E5%2595%259F%25E7%25A8%258B%25E8%25B5%25B4%25E7%25BE%258E%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583-%25E8%2594%25A1%25E5%25A5%2587-%25E7%258E%258B%25E6%25AF%2585-%25E4%25BD%2595%25E7%25AB%258B%25E5%25B3%25B0%25E9%259A%25A8%25E8%25A1%258C%2far-AA2jqCcd&c=7799745035228200558&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 19:58:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "習近平啟程赴美！G20會晤川普 美中領袖料將商議延長貿易休兵期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da41b2f4eaa919436506b45bed9&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2fA9E7B2339BC31226EFFE2BCEA31E49A7&c=1008585007447499514&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 15:06:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Newtalk新聞 on MSN",
+          "title": "2026第4次川習會將登場 川普預告延長對華貿易休戰",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da521f84a2a8743f491f438bc52&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f2026%25E7%25AC%25AC4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%25B0%2587%25E7%2599%25BB%25E5%25A0%25B4-%25E5%25B7%259D%25E6%2599%25AE%25E9%25A0%2590%25E5%2591%258A%25E5%25BB%25B6%25E9%2595%25B7%25E5%25B0%258D%25E8%258F%25AF%25E8%25B2%25BF%25E6%2598%2593%25E4%25BC%2591%25E6%2588%25B0%2far-AA2jqWy4&c=3415499941013965876&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 20:56:46 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央廣播電臺",
+          "title": "習近平啟程赴美 將出席2026川習四會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e2da521f84a2a8743f491f438bc52&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057192&c=15289217453499065155&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 16:00:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "快訊／習近平抵達邁阿密 將出席G20峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8bbde94fe0ac67b88ad2c38aab&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E6%258A%25B5%25E9%2581%2594%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E5%25B0%2587%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jsnAj&c=15648681295163762430&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 08:34:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.iT1Q8_Eyz3G2m_c6ZLtncQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8bbde94fe0ac67b88ad2c38aab&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8bbde94fe0ac67b88ad2c38aab&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937000&c=16635860197367889731&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 06:27:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.lnxdV_MZgn05x00Ngcrnug&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8b5716488296583cb7f84c5a52&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "MoneyDJ理財網",
+          "title": "英國、瑞士簽自由貿易協定，估每年帶動服務出口增加52億英鎊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8b5716488296583cb7f84c5a52&url=https%3a%2f%2fwww.moneydj.com%2fkmdj%2fnews%2fnewsviewer.aspx%3fa%3d5e4bb8a2-f4b1-42e0-8cb6-2f569dc13a17&c=16322205235926450357&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 04:03:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3K_WRIu4vaAZTtdaaoIOvw&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1213_G20峰會川習會_延長貿易休戰.json",
+      "image": "http://www.bing.com/th?id=ONUT.iT1Q8_Eyz3G2m_c6ZLtncQ&pid=News",
+      "updates": [
+        {
+          "slot": "run_0057",
+          "updated_at": "2026-12-14T00:57:14+08:00",
+          "note": "在G20峰會開幕前夕，美國與周邊國際貿易布局持續推進。白宮官員證實，美國總統川普預計在峰會期間與越南簽署雙邊貿易協議，使越南有望擺脫最高35%關稅陰霾；同時，美印貿易協商也接近尾聲，而加拿大與印度則已於12日先一步完成自由貿易協定談判。"
+        }
+      ],
+      "updated_at": "2026-12-14T00:57:14+08:00"
+    },
+    {
+      "fp": "1211_雙城論壇上海台辦_蔣萬安",
+      "content_type": "edition",
+      "title": "雙城論壇上海台辦部分人員未獲准來台 蔣萬安表遺憾",
+      "category": "政策",
+      "tag": "兩岸交流",
+      "published_at": "2026-12-11T11:51:49+08:00",
+      "background": "台北市長蔣萬安針對雙城論壇相關人員來台審查結果表達看法。大陸委員會日前表示，上海市副市長盧山等100人已獲准來台出席雙城論壇，但針對部分未獲准來台的人員，主管機關依法未特別公布具體原因。雙城論壇作為目前維持兩岸互動的官方交流平台，其人員審查與核准狀況備受外界關注。台北市政府對此表示，雙城論壇是目前僅存的官方對話管道，各方皆期盼交流過程能順利圓滿，避免出現美中不足的情況。\n\n【後續進展｜12/14 00:57】台北上海雙城論壇預計於16日登場，由上海台辦聯絡處長徐皓率領的上海踩線團近10人已於13日抵台展開參訪行程。不過，踩線團在走訪民生水資源中心離場時，因故為躲避媒體拍攝，車隊當眾在馬路上違規倒車，引發外界議論與關注。",
+      "perspectives": {
+        "side_a": {
+          "label": "台北市政府",
+          "points": [
+            "認為雙城論壇是目前兩岸之間最高且僅存的官方交流平台。",
+            "對於部分上海台辦人員未獲准來台表達遺憾，期盼交流過程能更加圓滿、無美中不足之處。"
+          ]
+        },
+        "side_b": {
+          "label": "大陸委員會",
+          "points": [
+            "核准上海市副市長盧山等100人來台出席活動。",
+            "針對部分未能獲准來台的人員，依慣例與規定不特別對外公布具體原因。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
+          "url": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+          "published_at": "2026-12-11T11:51:49+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQy1aWVBUUW9DQVhGa1NIV21WNFluWllPRXBSb2lEWmJPLTJ2WEVhalYxMmx4cG55SjBGR3dpNUFPMVdMeEdQcXR2ZXk5c1R3bmRkS1FsaUpEU1llVnhyZDlHOHRmcVFVUzhYcG1sRzBCa21aVDhZWmRxMWdoeG9BQ1laQkNVTDA3cm1NMDJ5N1dvRU1DdVo1R3JGQzJHYVJGTDUxQ1N1aGlTVzlzLWxXR0NjaHZPQmZxYmZHQk9tMUtZQ2JXby1hOWoyOERPSTVaVUdnUUxYaWJTT0hCZGRxel9iV0pOQ1VRVTNQTGtSV2RfaFFsUlcyYUZkdnFWOFNrcTJRV1JKaXhQVXhjS0otTHFyMjNIOWRVSURWUkJ3bkp1d1RYRjlxRFFuUlFBZ1NscDJwdnZXRVRGVnI0eTA3ZTU3bWh1SXJpVGVwbTdxa2s4dEEzOEN2TlRSMWtzMTFpZU14eWZDM2drR1VzZi1aQnEwY0pVbGdu?oc=5",
+          "published_at": "2026-12-13T20:42:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E8%25BA%25B2%25E6%258B%258D%25E6%2594%259D-%25E7%2595%25B6%25E7%259C%25BE%25E9%2581%2595%25E8%25A6%258F-3%25E8%25BB%258A%25E9%25A6%25AC%25E8%25B7%25AF%25E4%25B8%258A%25E6%25BC%2594-%25E5%2580%2592%25E9%2580%2580%25E5%259A%2595-124200865.html&c=6128065368137744677&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jU0iAU3wv9wP9nYe2PbtOg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\"",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E9%2580%25B1%25E4%25B8%2589%25E7%2599%25BB%25E5%25A0%25B4-%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E6%258A%25B5%25E5%258F%25B0-%25E7%2582%25BA%25E8%25BA%25B2%25E5%25AA%2592%25E9%25AB%2594-%25E9%2581%2595%25E8%25A6%258F%25E5%2580%2592%25E8%25BB%258A-101140291.html&c=2722770883706900613&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 03:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.1o1IMNwJYnjCy0k3LV_YpA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "上海踩線團當眾違規 馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1955153&c=11365616485512877334&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 20:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.sSOyHQdTD5TdsMQaHHXejg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\" - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPMG9kX2dlb1BpQ1pRQlFkeDhiYzlSeVctYTlKZ1Y4aTE3TmdQTlRFV0l6cGpoY1B2bVBzMnh1dFduSFZWTUhlUFN6Rk5FdXBQUDV2QXhaRmhRMjFMZGFmZDZQS0pJcF8xbVB0WHNJaUpfSVprMGFrZTdXdTNOVUE3S3VwMlJWMlBIbV9ubi1hdzZ6bXpKb2tRYWNpdXRnVUIxckNCLW1FMXduY0UxckVRcnJMTkFjWF82QzFYYjhFc0J0TnRya2hQTk1jWWJhdVpPNmdCb3FXb0QwQ2dXN3J1YzgtOU9BSVVkNG5nTWZqTTJzRUhYOXp1OVRQX3FDbWtwb0VKSy1BTVpyRkFIOHBGQ0RGd0xyc1lHaXB4N0F1Wl9MRVFnYl9HSXIweGFtVWc1YUdzenZaa0lQRmUwVzY0cFFrZEpmMmx6cWFTSUY2dXVzdGdrM3pEWE1DRV90YXE3TDhja3YwSzdPb28?oc=5",
+          "published_at": "Sun, 13 Dec 2026 11:58:02 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1FSXdsQ0lhNU10WnpxQ3VZeC11SzRCTFBqNTlIRktLUWo5MlE4a3NYV3RuOC1QNjFIX3lVc0FQS3VGX2ZiSkItYtIBTEFVX3lxTE1xeGctNzA5WFRtS3pnUjJsUElobDFsUFduYzAxZlEtWTNpYTlQZ19namR3cDFDZmxtTmRkVHA4cGVNMzJJUmJNeVNEZ2s?oc=5",
+          "published_at": "Sun, 13 Dec 2026 12:37:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Google新聞台灣焦點",
+        "Yahoo奇摩新聞",
+        "鏡週刊",
+        "Yahoo新聞",
+        "三立新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E8%25BA%25B2%25E6%258B%258D%25E6%2594%259D-%25E7%2595%25B6%25E7%259C%25BE%25E9%2581%2595%25E8%25A6%258F-3%25E8%25BB%258A%25E9%25A6%25AC%25E8%25B7%25AF%25E4%25B8%258A%25E6%25BC%2594-%25E5%2580%2592%25E9%2580%2580%25E5%259A%2595-124200865.html&c=6128065368137744677&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jU0iAU3wv9wP9nYe2PbtOg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\"",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E9%2580%25B1%25E4%25B8%2589%25E7%2599%25BB%25E5%25A0%25B4-%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E6%258A%25B5%25E5%258F%25B0-%25E7%2582%25BA%25E8%25BA%25B2%25E5%25AA%2592%25E9%25AB%2594-%25E9%2581%2595%25E8%25A6%258F%25E5%2580%2592%25E8%25BB%258A-101140291.html&c=2722770883706900613&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 03:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.1o1IMNwJYnjCy0k3LV_YpA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "上海踩線團當眾違規 馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1955153&c=11365616485512877334&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 20:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.sSOyHQdTD5TdsMQaHHXejg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\" - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPMG9kX2dlb1BpQ1pRQlFkeDhiYzlSeVctYTlKZ1Y4aTE3TmdQTlRFV0l6cGpoY1B2bVBzMnh1dFduSFZWTUhlUFN6Rk5FdXBQUDV2QXhaRmhRMjFMZGFmZDZQS0pJcF8xbVB0WHNJaUpfSVprMGFrZTdXdTNOVUE3S3VwMlJWMlBIbV9ubi1hdzZ6bXpKb2tRYWNpdXRnVUIxckNCLW1FMXduY0UxckVRcnJMTkFjWF82QzFYYjhFc0J0TnRya2hQTk1jWWJhdVpPNmdCb3FXb0QwQ2dXN3J1YzgtOU9BSVVkNG5nTWZqTTJzRUhYOXp1OVRQX3FDbWtwb0VKSy1BTVpyRkFIOHBGQ0RGd0xyc1lHaXB4N0F1Wl9MRVFnYl9HSXIweGFtVWc1YUdzenZaa0lQRmUwVzY0cFFrZEpmMmx6cWFTSUY2dXVzdGdrM3pEWE1DRV90YXE3TDhja3YwSzdPb28?oc=5",
+          "published_at": "Sun, 13 Dec 2026 11:58:02 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1FSXdsQ0lhNU10WnpxQ3VZeC11SzRCTFBqNTlIRktLUWo5MlE4a3NYV3RuOC1QNjFIX3lVc0FQS3VGX2ZiSkItYtIBTEFVX3lxTE1xeGctNzA5WFRtS3pnUjJsUElobDFsUFduYzAxZlEtWTNpYTlQZ19namR3cDFDZmxtTmRkVHA4cGVNMzJJUmJNeVNEZ2s?oc=5",
+          "published_at": "Sun, 13 Dec 2026 12:37:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/11/1211_雙城論壇上海台辦_蔣萬安.json",
+      "image": "http://www.bing.com/th?id=ONUT.jU0iAU3wv9wP9nYe2PbtOg&pid=News",
+      "updates": [
+        {
+          "slot": "run_0057",
+          "updated_at": "2026-12-14T00:57:14+08:00",
+          "note": "台北上海雙城論壇預計於16日登場，由上海台辦聯絡處長徐皓率領的上海踩線團近10人已於13日抵台展開參訪行程。不過，踩線團在走訪民生水資源中心離場時，因故為躲避媒體拍攝，車隊當眾在馬路上違規倒車，引發外界議論與關注。"
+        }
+      ],
+      "updated_at": "2026-12-14T00:57:14+08:00"
+    }
+  ]
+}

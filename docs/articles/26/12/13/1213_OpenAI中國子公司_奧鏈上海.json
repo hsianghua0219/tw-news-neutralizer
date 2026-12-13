@@ -1,0 +1,197 @@
+{
+  "fp": "1213_OpenAI中國子公司_奧鏈上海",
+  "content_type": "edition",
+  "slot": "run_0057",
+  "generated_at": "2026-12-14T00:57:14+08:00",
+  "title": "OpenAI首設中國子公司奧鏈上海 聚焦硬體供應鏈布局",
+  "category": "科技",
+  "tag": "Open",
+  "published_at": "2026-12-13T21:44:08+08:00",
+  "background": "美國人工智慧（AI）企業OpenAI近日於中國設立首家子公司「奧鏈（上海）供應鏈管理有限公司」，正式將業務觸角延伸至中國市場。根據中國國家企業信用信息公示系統顯示以及財經媒體報導，該公司具備明確的供應鏈與硬體業務色彩，推測主要職能為就近對接並支援當地的消費性電子產品供應鏈管理業務。隨著OpenAI近年逐步拓展消費性電子硬體領域，並傳出與中國電子製造商接洽產品組裝及零組件供應事宜，其在中國設立據點的舉動引發外界高度關注。此舉一方面展現其強化硬體供應鏈韌性與布局的策略，另一方面也牽動著美中科技競爭與美國本土生產計畫之間的敏感神經，凸顯AI巨頭在推動硬體商業化過程中的全球化佈局考量。",
+  "perspectives": {
+    "side_a": {
+      "label": "OpenAI官方回應",
+      "points": [
+        "發言人已證實設立新公司「奧鏈（上海）供應鏈管理有限公司」，藉此支援相關業務發展。"
+      ]
+    },
+    "side_b": {
+      "label": "市場與外界觀察",
+      "points": [
+        "中國財經媒體與市場所指，該公司具有濃厚供應鏈與硬體業務色彩，主要負責本地供應鏈事務與對接電子製造商。",
+        "外界關注此舉在美中科技競合背景下的戰略意義，並同步審視其對美國本土生產計畫的潛在影響。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+      "url": "https://www.cna.com.tw/news/acn/202612130158.aspx",
+      "published_at": "2026-12-13T21:44:08+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700720-430804&c=2511568296868411923&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "ChatGPT不開放中國用戶 OpenAI卻首度赴陸設子公司！背後硬體布局曝光",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700472-430704&c=195263735403642341&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.EYUgWNDywo-3akfzUPh6cg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "跨足消費性電子！OpenAI在中國設首家子公司",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E8%25B6%25B3%25E6%25B6%2588%25E8%25B2%25BB%25E6%2580%25A7%25E9%259B%25BB%25E5%25AD%2590-openai%25E5%259C%25A8%25E4%25B8%25AD%25E5%259C%258B%25E8%25A8%25AD%25E9%25A6%2596%25E5%25AE%25B6%25E5%25AD%2590%25E5%2585%25AC%25E5%258F%25B8-121351031.html&c=11997373071533177917&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 04:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.LptMWbDFROfCR_aYmu9YSA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中天新聞網",
+      "title": "將解禁陸港澳用戶？OpenAI在上海設首個子公司",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lwRWY&c=16199497480908051995&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:39:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.FPlLDJ8NUpAbS0N-EM6XaA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "曾控中國AI公司搭便車 OpenAI上海設子公司 布局硬體供應鏈",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9936047&c=15981916553075749995&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 06:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.L1sIPVJqlGw_gCnUqXchdw&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "工商時報",
+    "Yahoo奇摩新聞",
+    "中天新聞網",
+    "聯合新聞網"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700720-430804&c=2511568296868411923&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "ChatGPT不開放中國用戶 OpenAI卻首度赴陸設子公司！背後硬體布局曝光",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700472-430704&c=195263735403642341&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.EYUgWNDywo-3akfzUPh6cg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "跨足消費性電子！OpenAI在中國設首家子公司",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E8%25B6%25B3%25E6%25B6%2588%25E8%25B2%25BB%25E6%2580%25A7%25E9%259B%25BB%25E5%25AD%2590-openai%25E5%259C%25A8%25E4%25B8%25AD%25E5%259C%258B%25E8%25A8%25AD%25E9%25A6%2596%25E5%25AE%25B6%25E5%25AD%2590%25E5%2585%25AC%25E5%258F%25B8-121351031.html&c=11997373071533177917&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 04:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.LptMWbDFROfCR_aYmu9YSA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中天新聞網",
+      "title": "將解禁陸港澳用戶？OpenAI在上海設首個子公司",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lwRWY&c=16199497480908051995&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:39:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.FPlLDJ8NUpAbS0N-EM6XaA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "曾控中國AI公司搭便車 OpenAI上海設子公司 布局硬體供應鏈",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9936047&c=15981916553075749995&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 06:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.L1sIPVJqlGw_gCnUqXchdw&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/13/1213_OpenAI中國子公司_奧鏈上海.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/acn/202612130158.aspx",
+    "source": "中央通訊社",
+    "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+    "url": "https://www.cna.com.tw/news/acn/202612130158.aspx",
+    "published_at": "2026-12-13T21:44:08+08:00",
+    "summary": "（中央社台北13日電）美國人工智慧（AI）公司OpenAI在中國設立首家子公司「奧鏈（上海）」。中國財經媒體報導，奧鏈有供應鏈和硬體業務色彩，推測主要負責本地供應鏈事務。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "OpenAI中國首家公司 陸媒：具供應鏈和硬體業務色彩",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700720-430804&c=2511568296868411923&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "ChatGPT不開放中國用戶 OpenAI卻首度赴陸設子公司！背後硬體布局曝光",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261212700472-430704&c=195263735403642341&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.EYUgWNDywo-3akfzUPh6cg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "跨足消費性電子！OpenAI在中國設首家子公司",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8719954c78b2a4ca4d4be93a50&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E8%25B6%25B3%25E6%25B6%2588%25E8%25B2%25BB%25E6%2580%25A7%25E9%259B%25BB%25E5%25AD%2590-openai%25E5%259C%25A8%25E4%25B8%25AD%25E5%259C%258B%25E8%25A8%25AD%25E9%25A6%2596%25E5%25AE%25B6%25E5%25AD%2590%25E5%2585%25AC%25E5%258F%25B8-121351031.html&c=11997373071533177917&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 04:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.LptMWbDFROfCR_aYmu9YSA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中天新聞網",
+      "title": "將解禁陸港澳用戶？OpenAI在上海設首個子公司",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lwRWY&c=16199497480908051995&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:39:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.FPlLDJ8NUpAbS0N-EM6XaA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "曾控中國AI公司搭便車 OpenAI上海設子公司 布局硬體供應鏈",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece87beca4ec5ba89582ddc68317f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9936047&c=15981916553075749995&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 06:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.L1sIPVJqlGw_gCnUqXchdw&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.CCcgSCN46ipR5m4gwkXEXw&pid=News"
+}
