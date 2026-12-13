@@ -2,7 +2,7 @@ name: Balanced News Pipeline
 
 on:
   schedule:
-    # GitHub Actions cron 為 UTC；每 2 小時執行一次（固定讀取主線排程設定，實際檢出並推送至 pages_publisher）
+    # GitHub Actions cron 為 UTC；每 2 小時執行一次（全程使用主線程式，產物、日誌與前端更新推送至 pages_publisher）
     - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
@@ -54,10 +54,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout pages_publisher branch
+      - name: Checkout main (code, prompts & frontend source)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-repo
+
+      - name: Checkout pages_publisher (existing data & logs)
         uses: actions/checkout@v4
         with:
           ref: pages_publisher
+          path: pages-repo
           fetch-depth: 0
 
       - name: Set up Python
@@ -65,8 +72,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: "pip"
+          cache-dependency-path: main-repo/requirements.txt
 
       - name: Install dependencies
+        working-directory: main-repo
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then
@@ -75,11 +84,36 @@ jobs:
             pip install google-genai requests
           fi
 
+      - name: Load existing runtime data from pages_publisher into main workspace
+        run: |
+          python3 - <<'PY'
+          import shutil
+          from pathlib import Path
+
+          main_root = Path("main-repo").resolve()
+          pages_root = Path("pages-repo").resolve()
+
+          for rel_dir in ("docs/articles", "docs/editions", "output"):
+              src = pages_root / rel_dir
+              dst = main_root / rel_dir
+              if src.is_dir():
+                  shutil.copytree(src, dst, dirs_exist_ok=True, copy_function=shutil.copy2)
+
+          for rel_file in ("docs/topics.json", "docs/system_status.json", "phenomena.json"):
+              src = pages_root / rel_file
+              dst = main_root / rel_file
+              if src.is_file():
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+          PY
+
       - name: Clean test JSON environment
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_test_env }}
+        working-directory: main-repo
         run: python scripts/pipeline/main.py --reset
 
       - name: Run news pipeline
+        working-directory: main-repo
         env:
           TZ: Asia/Taipei
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -116,34 +150,124 @@ jobs:
         with:
           name: news-pipeline-output-${{ github.run_id }}
           path: |
-            output/
-            docs/articles/
-            docs/editions/
-            docs/topics.json
-            docs/system_status.json
+            main-repo/output/
+            main-repo/docs/articles/
+            main-repo/docs/editions/
+            main-repo/docs/topics.json
+            main-repo/docs/system_status.json
           if-no-files-found: ignore
 
-      - name: Commit and push pipeline outputs to pages_publisher
+      - name: Sync outputs, logs & changed frontend HTML/CSS/JS to pages_publisher
+        run: |
+          python3 - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+
+          main_root = Path("main-repo").resolve()
+          pages_root = Path("pages-repo").resolve()
+
+          # 1. 確保 pages_publisher 分支只保留前端 (docs/) 與執行日誌產物 (output/)
+          keep_top_level = {".git", "docs", "output"}
+          for entry in list(pages_root.iterdir()):
+              if entry.name in keep_top_level:
+                  continue
+              if entry.is_dir() and not entry.is_symlink():
+                  shutil.rmtree(entry)
+              else:
+                  entry.unlink()
+
+          # 2. 同步管線產出的新聞 JSON 與執行 log（含 --reset 刪除同步）
+          for rel_dir in ("docs/articles", "docs/editions", "output"):
+              src_dir = main_root / rel_dir
+              dst_dir = pages_root / rel_dir
+              if dst_dir.exists():
+                  shutil.rmtree(dst_dir)
+              if src_dir.is_dir():
+                  shutil.copytree(src_dir, dst_dir, copy_function=shutil.copy2)
+
+          for rel_file in ("docs/topics.json", "docs/system_status.json"):
+              src_file = main_root / rel_file
+              dst_file = pages_root / rel_file
+              if src_file.is_file():
+                  dst_file.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src_file, dst_file)
+              elif dst_file.exists():
+                  dst_file.unlink()
+
+          # 3. 比對主線與分支的前端檔案（HTML/CSS/JS 及靜態資源），有修改則覆蓋分支
+          main_docs = main_root / "docs"
+          pages_docs = pages_root / "docs"
+          pages_docs.mkdir(parents=True, exist_ok=True)
+
+          runtime_dirs = {"articles", "editions"}
+          runtime_files = {"topics.json", "system_status.json"}
+          preserve_branch_files = {"CNAME", ".nojekyll"}
+
+          main_frontend_rels: set[Path] = set()
+          updated_frontend: list[str] = []
+          removed_frontend: list[str] = []
+
+          for root, dirs, files in os.walk(main_docs):
+              root_path = Path(root)
+              rel_dir = root_path.relative_to(main_docs)
+              if rel_dir == Path("."):
+                  dirs[:] = [d for d in dirs if d not in runtime_dirs]
+              for fname in files:
+                  rel_path = rel_dir / fname if rel_dir != Path(".") else Path(fname)
+                  if rel_dir == Path(".") and fname in runtime_files:
+                      continue
+                  main_frontend_rels.add(rel_path)
+                  src = main_docs / rel_path
+                  dst = pages_docs / rel_path
+                  if not dst.is_file() or src.read_bytes() != dst.read_bytes():
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(src, dst)
+                      updated_frontend.append(rel_path.as_posix())
+
+          for root, dirs, files in os.walk(pages_docs, topdown=False):
+              root_path = Path(root)
+              rel_dir = root_path.relative_to(pages_docs)
+              if rel_dir != Path(".") and rel_dir.parts[0] in runtime_dirs:
+                  continue
+              for fname in files:
+                  rel_path = rel_dir / fname if rel_dir != Path(".") else Path(fname)
+                  if rel_dir == Path(".") and (fname in runtime_files or fname in preserve_branch_files):
+                      continue
+                  if rel_path not in main_frontend_rels:
+                      (pages_docs / rel_path).unlink()
+                      removed_frontend.append(rel_path.as_posix())
+              for dname in dirs:
+                  rel_sub = rel_dir / dname if rel_dir != Path(".") else Path(dname)
+                  if rel_sub.parts[0] in runtime_dirs:
+                      continue
+                  sub_path = pages_docs / rel_sub
+                  if sub_path.is_dir() and not any(sub_path.iterdir()):
+                      sub_path.rmdir()
+
+          if updated_frontend or removed_frontend:
+              print(f"前端檔案已同步覆蓋：新增/更新 {updated_frontend}｜移除 {removed_frontend}")
+          else:
+              print("主線前端 HTML/CSS/JS 與分支一致，無需覆蓋。")
+          PY
+
+      - name: Commit and push outputs, logs & frontend updates to pages_publisher
+        working-directory: pages-repo
         env:
           TZ: Asia/Taipei
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git check-ignore -v docs/articles docs/editions docs/topics.json docs/system_status.json output || true
-          for p in docs/articles docs/editions docs/topics.json docs/system_status.json output; do
-            if [ -e "$p" ] || [ -n "$(git ls-files -- "$p")" ]; then
-              git add -A -f -- "$p"
-            fi
-          done
+          git add -A
           git status --short
 
           if git diff --cached --quiet; then
-            echo "沒有新的產物變更，略過 commit 與 push。"
+            echo "沒有新的產物、日誌或前端變更，略過 commit 與 push。"
             exit 0
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(pipeline): update digest, edition & topics (${STAMP})"
+          git commit -m "chore(pipeline): update news, logs & frontend (${STAMP})"
           git pull --rebase --autostash origin pages_publisher
           git push origin HEAD:pages_publisher
