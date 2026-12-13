@@ -1,3 +1,16 @@
+"""
+RSS / Atom 抓取、XML 容錯解析與外連圖片網址抽取工具模組。
+
+職責：
+- 依優先序透過瀏覽器或閱讀器雙通道抓取預設或自訂 RSS/Atom 來源。
+- 清洗 HTML 標籤、解析多格式發布時間至台北時區並篩選時間窗。
+- 從 Media RSS、enclosure、image 標籤或內文 `<img>` 抽取有效外連圖片網址。
+- 輸出終端機抓取統計報告。
+
+邊界條件：
+- 單一來源失敗時記錄錯誤並繼續抓取其餘來源，不中斷整體作業。
+- 嚴禁寫入前端角色欄位（如 `related_links`、`role`、`tag`）。
+"""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
@@ -115,6 +128,10 @@ _BODY_TAGS = (
     "summary",
 )
 
+_IMG_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
+_IMAGE_EXT_RE = re.compile(r"\.(?:jpe?g|png|webp|avif|gif)(?:$|\?)", re.IGNORECASE)
+_IMAGE_NOISE_RE = re.compile(r"(?:1x1|pixel|spacer|beacon|favicon|doubleclick|googlesyndication)", re.IGNORECASE)
+
 
 def _clean_text(raw: str | None) -> str:
     if not raw:
@@ -168,12 +185,17 @@ def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
     return ""
 
 
-_IMG_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
-_IMAGE_EXT_RE = re.compile(r"\.(?:jpe?g|png|webp|avif|gif)(?:$|\?)", re.IGNORECASE)
-_IMAGE_NOISE_RE = re.compile(r"(?:1x1|pixel|spacer|beacon|favicon|doubleclick|googlesyndication)", re.IGNORECASE)
+def normalize_external_image_url(raw_url: str, base_url: str = "") -> str:
+    """
+    正規化外連圖片網址並過濾 `data:` URI 與追蹤像素雜訊。
 
+    輸入：
+    - raw_url: 原始圖片路徑或網址。
+    - base_url: 相對路徑補全用基準網址。
 
-def _normalize_external_image_url(raw_url: str, base_url: str = "") -> str:
+    輸出：
+    - 合法的 `http(s)://` 圖片網址；無效或雜訊網址回傳空字串。
+    """
     u = html.unescape(str(raw_url or "")).strip()
     if not u or u.startswith("data:"):
         return ""
@@ -189,7 +211,6 @@ def _normalize_external_image_url(raw_url: str, base_url: str = "") -> str:
 
 
 def _extract_entry_image_url(entry: ET.Element, base_url: str = "") -> str:
-    # 1. media:content / media:thumbnail / enclosure / atom link[rel=enclosure]
     for elem in entry.iter():
         tag_local = elem.tag.split("}")[-1].lower()
         tag_ns = elem.tag.lower()
@@ -204,21 +225,21 @@ def _extract_entry_image_url(entry: ET.Element, base_url: str = "") -> str:
                 or _IMAGE_EXT_RE.search(url)
                 or (not medium and not mime)
             ):
-                norm = _normalize_external_image_url(url, base_url)
+                norm = normalize_external_image_url(url, base_url)
                 if norm:
                     return norm
         elif tag_local == "enclosure":
             url = (elem.attrib.get("url") or elem.attrib.get("href") or "").strip()
             mime = str(elem.attrib.get("type") or "").lower()
             if url and (mime.startswith("image/") or _IMAGE_EXT_RE.search(url)):
-                norm = _normalize_external_image_url(url, base_url)
+                norm = normalize_external_image_url(url, base_url)
                 if norm:
                     return norm
         elif tag_local == "link" and str(elem.attrib.get("rel") or "").lower() == "enclosure":
             url = (elem.attrib.get("href") or elem.attrib.get("url") or "").strip()
             mime = str(elem.attrib.get("type") or "").lower()
             if url and (mime.startswith("image/") or _IMAGE_EXT_RE.search(url)):
-                norm = _normalize_external_image_url(url, base_url)
+                norm = normalize_external_image_url(url, base_url)
                 if norm:
                     return norm
         elif tag_local == "image":
@@ -227,16 +248,15 @@ def _extract_entry_image_url(entry: ET.Element, base_url: str = "") -> str:
                 url_child = elem.find("url")
                 if url_child is not None:
                     url = (url_child.text or "").strip()
-            norm = _normalize_external_image_url(url, base_url)
+            norm = normalize_external_image_url(url, base_url)
             if norm:
                 return norm
 
-    # 2. 內文 HTML 的 <img> 標籤（如上下游、公視等全文 RSS）
     for tag in _BODY_TAGS:
         elem = entry.find(tag)
         if elem is not None and elem.text:
             for match in _IMG_SRC_RE.finditer(elem.text):
-                norm = _normalize_external_image_url(match.group(1), base_url)
+                norm = normalize_external_image_url(match.group(1), base_url)
                 if norm:
                     return norm
     return ""
@@ -393,6 +413,24 @@ def fetch_recent_rss(
     prioritize_sources: bool = True,
     max_total_items: int | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """
+    抓取指定時間窗內的 RSS/Atom 條目與來源統計。
+
+    輸入：
+    - feeds: 來源設定清單（預設使用 `DEFAULT_FEEDS`）。
+    - hours: 台北時區往前回溯小時數。
+    - max_items_per_feed: 單一 URL 掃描上限。
+    - timeout: HTTP 請求逾時秒數。
+    - rss_text_max_chars: 內文擷取字元上限。
+    - prioritize_sources: 是否依 priority 排序來源。
+    - max_total_items: 整體收集總篇數上限（None 表示不限制）。
+
+    輸出：
+    - `(正規化 RSS 條目清單, 抓取統計報告字典)`。
+
+    邊界條件：
+    - 缺標題、缺連結或發布時間早於截止時間者自動略過；單一來源錯誤不中斷其餘抓取。
+    """
     raw_feeds = feeds or DEFAULT_FEEDS
     ordered_feeds = _order_feeds_by_priority(raw_feeds, prioritize_sources=prioritize_sources)
 
@@ -488,7 +526,6 @@ def fetch_recent_rss(
                             "url": link,
                             "image": image_url,
                             "published_at": pub_dt.isoformat() if pub_dt else "",
-                            "related_links": [],
                         }
                     )
                     kept_count += 1
@@ -527,6 +564,7 @@ def print_run_report(
     dropped_count: int,
     sample_items: list[dict[str, Any]] | None = None,
 ) -> None:
+    """列印來源抓取統計與候選樣本摘要至標準輸出。"""
     max_kept = max((s["kept"] for s in report["source_stats"]), default=1) or 1
     lines = [
         "=== RSS 抓取與查重報告 ===",
@@ -550,8 +588,3 @@ def print_run_report(
             lines.append(f"  {idx}. [{it['source']}] {it['title']}")
 
     print("\n".join(lines))
-
-
-if __name__ == "__main__":
-    raw_items, run_report = fetch_recent_rss(hours=12)
-    print_run_report(run_report, deduped_count=len(raw_items), dropped_count=0, sample_items=raw_items)

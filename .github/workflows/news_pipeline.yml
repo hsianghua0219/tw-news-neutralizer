@@ -74,7 +74,7 @@ jobs:
 
       - name: Clean test JSON environment
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_test_env }}
-        run: python scripts/reset_data.py
+        run: python scripts/pipeline/main.py --reset
 
       - name: Run news pipeline
         env:
@@ -94,16 +94,16 @@ jobs:
 
           case "$MODE" in
             full)
-              python scripts/run_pipeline.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max-editions "$MAX_EDITIONS"
+              python scripts/pipeline/main.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max-editions "$MAX_EDITIONS"
               ;;
             digest)
-              python scripts/run_pipeline.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
+              python scripts/pipeline/main.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
               ;;
             neutralize)
-              python scripts/run_pipeline.py --neutralize --slot "$RUN_LABEL" --max_editions "$MAX_EDITIONS"
+              python scripts/pipeline/main.py --neutralize --slot "$RUN_LABEL" --max_editions "$MAX_EDITIONS"
               ;;
             dry-run)
-              python scripts/run_pipeline.py --dry-run --slot "$RUN_LABEL" --hours "$HOURS"
+              python scripts/pipeline/main.py --dry-run --slot "$RUN_LABEL" --hours "$HOURS"
               ;;
           esac
 

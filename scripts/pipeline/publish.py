@@ -1,56 +1,64 @@
+"""
+文章規範建檔、每日匯總發布、系統狀態統計、日誌落盤與測試環境清理模組。
+
+職責：
+- 組裝並寫入單篇導讀（digest）與正刊（edition）規範 JSON。
+- 執行舊文 `append_update` 追加時間軸注記、補齊新來源並同步更新原日期的 `latest.json`。
+- 合併當日 `editions/YY/MM/DD/latest.json` 與更新 `system_status.json`（含月配額與最近場次）。
+- 寫入第一階段暫存預覽檔與每次執行的完整診斷日誌。
+- 清理指定測試目錄（`docs/`、`output/`、`phenomena.json`）內的 `.json` 檔案。
+
+邊界條件：
+- 所有外部寫檔皆透由 `tool_storage` 執行；本模組專責前端與歸檔欄位規則。
+- 若舊文追加目標檔案不存在或損毀則安全略過，不中斷整體發布。
+"""
 from __future__ import annotations
 
 from datetime import datetime, timedelta
 import hashlib
-import json
 from pathlib import Path
 import re
 from typing import Any
 
-from gemini_core import (
-    DEFAULT_WRITER_MODEL,
-    TAIPEI_TZ,
-    now_taipei,
+from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
+from tools.tool_ai import now_taipei, parse_iso_taipei
+from tools.tool_filter import clamp_compact_label
+from tools.tool_storage import (
+    REPO_ROOT,
+    clean_json_targets,
+    load_json_dict,
     resolve_path,
+    write_json_file,
 )
 
-MAX_EDITION_BODY_CHARS = 750
+MAX_EDITION_BODY_CHARS = MAX_ARTICLE_CHARS
+
+RESET_SCAN_TARGETS: list[Path] = [
+    REPO_ROOT / "docs",
+    REPO_ROOT / "output",
+    REPO_ROOT / "phenomena.json",
+]
 
 
 def sanitize_fp_filename(fp: str) -> str:
+    """將事件指紋轉為安全檔名（`<fp>.json`）。"""
     cleaned = re.sub(r'[\\/:*?"<>|]+', "＿", (fp or "").strip())
     cleaned = re.sub(r"\s+", "_", cleaned).strip(" .")
     return f"{cleaned or 'unknown_fp'}.json"
 
 
 def sanitize_slot_name(slot: str | None) -> str:
+    """正規化批次執行標籤，留空時自動依台北現在時間生成 `run_HHMM`。"""
     cleaned = re.sub(r'[\\/:*?"<>|]+', "_", (slot or "").strip())
     cleaned = re.sub(r"\s+", "_", cleaned).strip(" .")
     return cleaned or now_taipei().strftime("run_%H%M")
 
 
-def _sanitize_tag(raw: Any) -> str:
-    tag = re.sub(r"\s+", "", str(raw or "").strip())
-    return tag[:4] if len(tag) > 4 else tag
-
-
-def _write_json_file(target: Path, payload: dict[str, Any]) -> str:
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return target.as_posix()
-
-
 def _resolve_dt_from_candidates(*raw_values: Any) -> datetime:
     for raw in raw_values:
-        if isinstance(raw, str) and raw.strip():
-            try:
-                dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-                return dt.astimezone(TAIPEI_TZ) if dt.tzinfo else dt.replace(tzinfo=TAIPEI_TZ)
-            except ValueError:
-                continue
+        parsed = parse_iso_taipei(raw)
+        if parsed is not None:
+            return parsed
     return now_taipei()
 
 
@@ -58,9 +66,7 @@ def _normalize_source_role(raw_tag: Any, is_primary: bool = False, is_adopted: b
     if is_primary or is_adopted:
         return "整合採納"
     s = str(raw_tag or "").strip()
-    if s in {"整合採納", "相關新聞"}:
-        return s
-    return "相關新聞"
+    return s if s in {"整合採納", "相關新聞"} else "相關新聞"
 
 
 def extract_valid_sources(
@@ -68,6 +74,17 @@ def extract_valid_sources(
     art: dict[str, Any] | None = None,
     adopted_urls: set[str] | None = None,
 ) -> list[dict[str, str]]:
+    """
+    彙整並去重事件內所有具合法 HTTP(S) 連結的來源，並標註「整合採納」或「相關新聞」。
+
+    輸入：
+    - item: 事件或文章產物字典。
+    - art: 可選內層文章字典。
+    - adopted_urls: 由模型 `used_ref_ids` 對應出的已採納連結集合。
+
+    輸出：
+    - 去重後的來源物件串列（保留 `image` 外連圖欄位若存在）。
+    """
     art = art or {}
     adopted_set = {u.rstrip("/").lower() for u in (adopted_urls or set()) if str(u or "").strip()}
     candidates: list[tuple[str, Any, bool]] = []
@@ -173,10 +190,7 @@ def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     label = str(d.get("label") or "").strip()
     if not points and not label:
         return {"label": "", "points": []}
-    return {
-        "label": label or fallback_label,
-        "points": points,
-    }
+    return {"label": label or fallback_label, "points": points}
 
 
 def _build_digest_canonical(
@@ -203,7 +217,7 @@ def _build_digest_canonical(
         "generated_at": base_dt.isoformat(timespec="seconds"),
         "title": title,
         "category": str(ev.get("category") or "社會").strip(),
-        "tag": _sanitize_tag(ev.get("tag")),
+        "tag": clamp_compact_label(ev.get("tag"), max_chars=4),
         "published_at": published_at,
         "background": digest_text,
         "perspectives": {
@@ -250,7 +264,7 @@ def _build_edition_canonical(
     related_links = [x for x in valid_sources if x.get("role") == "相關新聞"]
 
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
-    resolved_tag = _sanitize_tag(item.get("tag") or art.get("tag"))
+    resolved_tag = clamp_compact_label(item.get("tag") or art.get("tag"), max_chars=4)
     bg_text = str(art.get("background") or "").strip()[:MAX_EDITION_BODY_CHARS]
     image_url = _resolve_canonical_image(item, art=art, valid_sources=valid_sources)
 
@@ -295,8 +309,8 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "published_at": canonical["published_at"],
         "background": canonical["background"],
         "perspectives": canonical["perspectives"],
-        "notice": canonical["notice"],
-        "needs_followup": canonical["needs_followup"],
+        "notice": canonical.get("notice", ""),
+        "needs_followup": bool(canonical.get("needs_followup", False)),
         "sources": canonical["sources"],
         "source_names": canonical.get("source_names", []),
         "related_links": canonical.get("related_links", []),
@@ -320,14 +334,9 @@ def _merge_daily_feed(
     base_dt: datetime,
     new_cards: list[dict[str, Any]],
 ) -> int:
-    existing_articles: list[dict[str, Any]] = []
-    if feed_path.is_file():
-        try:
-            loaded = json.loads(feed_path.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict) and isinstance(loaded.get("articles"), list):
-                existing_articles = loaded["articles"]
-        except Exception:
-            existing_articles = []
+    loaded = load_json_dict(feed_path)
+    raw_existing = loaded.get("articles")
+    existing_articles = raw_existing if isinstance(raw_existing, list) else []
 
     by_fp: dict[str, dict[str, Any]] = {}
     order: list[str] = []
@@ -355,7 +364,7 @@ def _merge_daily_feed(
         "edition_count": sum(1 for x in merged_list if x.get("content_type") == "edition"),
         "articles": merged_list,
     }
-    _write_json_file(feed_path, payload)
+    write_json_file(feed_path, payload)
     return len(merged_list)
 
 
@@ -372,20 +381,13 @@ def _update_system_status(
     daily_reset_hour: int = 0,
 ) -> str:
     status_path = docs_root / "system_status.json"
-    existing: dict[str, Any] = {}
-    if status_path.is_file():
-        try:
-            loaded = json.loads(status_path.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                existing = loaded
-        except Exception:
-            existing = {}
+    existing = load_json_dict(status_path)
 
     now_iso = run_dt.isoformat(timespec="seconds")
     run_tokens = int((total_usage or {}).get("total_tokens") or 0)
 
     reset_hour = min(23, max(0, int(daily_reset_hour or 0)))
-    shifted_dt = run_dt.astimezone(TAIPEI_TZ)
+    shifted_dt = run_dt
     if shifted_dt.hour < reset_hour:
         shifted_dt = shifted_dt - timedelta(days=1)
     cycle_yymmdd = shifted_dt.strftime("%y/%m/%d")
@@ -425,7 +427,7 @@ def _update_system_status(
         item_slot = str(raw_item.get("slot") or "").strip()
         if item_date == yymmdd and item_slot == run_label:
             continue
-        cleaned_item = {
+        cleaned_runs.append({
             "date": item_date,
             "cycle_date": str(raw_item.get("cycle_date") or item_date).strip(),
             "slot": item_slot,
@@ -435,8 +437,7 @@ def _update_system_status(
             "edition_count": int(raw_item.get("edition_count") or 0),
             "total_tokens": int(raw_item.get("total_tokens") or 0),
             "edition_file": str(raw_item.get("edition_file") or "").strip(),
-        }
-        cleaned_runs.append(cleaned_item)
+        })
 
     history_runs = [entry, *cleaned_runs][:36]
 
@@ -470,16 +471,8 @@ def _update_system_status(
         "monthly_usage": monthly_usage,
         "recent_editions": history_runs,
     }
-    _write_json_file(status_path, status_payload)
+    write_json_file(status_path, status_payload)
     return f"./{status_path.relative_to(docs_root.parent).as_posix()}"
-
-
-def persist_stage1_digest(
-    stage1_report: dict[str, Any],
-    digest_output: str = "output/digest_preview.json",
-) -> str:
-    target = resolve_path(digest_output)
-    return _write_json_file(target, stage1_report)
 
 
 def _apply_edition_append_update(
@@ -565,7 +558,24 @@ def _apply_edition_append_update(
     return updated
 
 
-def persist_pipeline_outputs(
+def publish_triage_preview(
+    stage1_report: dict[str, Any],
+    digest_output: str = "output/digest_preview.json",
+) -> str:
+    """
+    寫入第一階段摘要與路由結果暫存檔，供獨立正刊階段讀取。
+
+    輸入：
+    - stage1_report: 第一階段完整報告字典。
+    - digest_output: 暫存檔路徑字串。
+
+    輸出：
+    - 實際寫入的 POSIX 路徑字串。
+    """
+    return write_json_file(resolve_path(digest_output), stage1_report)
+
+
+def publish_outputs(
     stage1_report: dict[str, Any] | None,
     stage2_report: dict[str, Any] | None,
     docs_dir: str = "docs",
@@ -573,6 +583,17 @@ def persist_pipeline_outputs(
     run_dt: datetime | None = None,
     daily_reset_hour: int = 0,
 ) -> dict[str, Any]:
+    """
+    發布導讀與正刊文章檔、執行舊文進展追加並更新當日 `latest.json` 與 `system_status.json`。
+
+    輸入：
+    - stage1_report: 第一階段報表（僅執行正刊模式時可為 None）。
+    - stage2_report: 第二階段報表（僅執行摘要模式時可為 None）。
+    - docs_dir, slot, run_dt, daily_reset_hour: 前端根目錄、執行標籤與時間基準。
+
+    輸出：
+    - 發布結果摘要字典，含已存檔清單、篇數統計與狀態檔路徑。
+    """
     base_dt = run_dt or now_taipei()
     yymmdd = base_dt.strftime("%y/%m/%d")
     run_label = sanitize_slot_name(slot)
@@ -613,7 +634,7 @@ def persist_pipeline_outputs(
         single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
 
         canonical = _build_digest_canonical(ev, fp, run_label, base_dt, art_dt, single_rel)
-        _write_json_file(single_file, canonical)
+        write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         new_cards.append(_to_frontend_card(canonical))
         digest_saved += 1
@@ -632,7 +653,7 @@ def persist_pipeline_outputs(
         single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
 
         canonical = _build_edition_canonical(item, fp, run_label, base_dt, art_dt, single_rel)
-        _write_json_file(single_file, canonical)
+        write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         item["article_file"] = single_rel
         new_cards.append(_to_frontend_card(canonical))
@@ -641,17 +662,12 @@ def persist_pipeline_outputs(
     for fp, item in append_updates_by_fp.items():
         existing_path_str = str(item.get("existing_file_path") or "").strip()
         target_file = resolve_path(existing_path_str) if existing_path_str else Path()
-        if not target_file.is_file():
-            continue
-        try:
-            existing_doc = json.loads(target_file.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if not isinstance(existing_doc, dict):
+        existing_doc = load_json_dict(target_file)
+        if not existing_doc:
             continue
 
         updated_doc = _apply_edition_append_update(existing_doc, item, run_label, base_dt)
-        _write_json_file(target_file, updated_doc)
+        write_json_file(target_file, updated_doc)
         rel_path = str(updated_doc.get("article_file") or "").strip()
         if not rel_path:
             try:
@@ -717,7 +733,7 @@ def persist_pipeline_outputs(
     }
 
 
-def persist_pipeline_log(
+def publish_run_log(
     run_dt: datetime,
     slot: str,
     mode_label: str,
@@ -727,6 +743,17 @@ def persist_pipeline_log(
     phenomenon_report: dict[str, Any] | None = None,
     log_dir: str = "output",
 ) -> str:
+    """
+    組裝當輪各階段執行指標、Token 總計與錯誤清單並寫入診斷日誌檔。
+
+    輸入：
+    - run_dt, slot, mode_label: 執行時間、批次標籤與模式名稱。
+    - collected, stage1_report, stage2_report, phenomenon_report: 各階段執行報告。
+    - log_dir: 日誌根目錄。
+
+    輸出：
+    - 實際寫入的日誌檔 POSIX 路徑。
+    """
     yymmdd = run_dt.strftime("%y/%m/%d")
     run_label = sanitize_slot_name(slot)
     col = collected or {}
@@ -817,4 +844,20 @@ def persist_pipeline_log(
     }
 
     log_file = resolve_path(log_dir) / yymmdd / f"{run_label}_log.json"
-    return _write_json_file(log_file, log_payload)
+    return write_json_file(log_file, log_payload)
+
+
+def clean_test_json(dry_run: bool = False) -> int:
+    """
+    清理測試環境範圍（`docs/`、`output/`、`phenomena.json`）內的 `.json` 檔案，保留其他檔案。
+
+    輸入：
+    - dry_run: True 時僅預覽待刪除清單而不實際刪除。
+
+    輸出：
+    - 刪除（或預計刪除）的 `.json` 檔案數量。
+    """
+    matched = clean_json_targets(RESET_SCAN_TARGETS, dry_run=dry_run, base_root=REPO_ROOT)
+    action = "預計刪除" if dry_run else "已刪除"
+    print(f"{action} {len(matched)} 個 .json 檔案（其餘檔案與目錄皆未更動）。")
+    return len(matched)

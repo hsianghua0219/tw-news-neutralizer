@@ -1,3 +1,15 @@
+"""
+候選新聞初篩、指紋比對、導讀／正刊分流與外部線索補全模組。
+
+職責：
+- 掃描既有文章建置已發連結與指紋索引，並清洗新進 RSS 候選清單。
+- 分批呼叫初篩模型建立指紋與歸併事件。
+- 執行既有指紋三路決策（命中導讀略過、命中正刊無進展略過、追加進展 `append_update` 或開新階段 `new_stage`）。
+- 補全雙搜尋引擎相關連結、正刊長度提示與外連新聞圖片網址，並輸出下游路由欄位。
+
+邊界條件：
+- 模型回傳比對既有指紋但實際庫內無對應紀錄時直接丟棄，避免誤建假事件。
+"""
 from __future__ import annotations
 
 from datetime import datetime
@@ -5,25 +17,258 @@ import json
 import re
 from typing import Any
 
-from google import genai
-from google.genai import types
-
-from external_search import extract_og_image_url, fetch_dual_news_evidence
-from gemini_core import (
-    DEFAULT_SCOUT_MODEL,
-    DEFAULT_SCOUT_PROMPT_FILE,
+from tools.tool_ai import (
+    DEFAULT_MODEL,
     TAIPEI_TZ,
+    build_json_generation_config,
     call_with_503_retry,
-    compact_text_for_ai,
+    compact_text,
+    create_genai_client,
     extract_usage,
-    is_placeholder_fp,
     load_prompt_text,
     now_taipei,
+    parse_json_list,
     resolve_api_key,
 )
+from tools.tool_filter import (
+    clamp_compact_label,
+    is_junk_item,
+    is_placeholder_fp,
+    match_existing_fp,
+    normalize_url,
+    sanitize_fp,
+    split_fp_slots,
+)
+from tools.tool_rss import fetch_recent_rss, print_run_report
+from tools.tool_storage import resolve_path, scan_recent_json_dicts
+from tools.tool_web import extract_og_image_url, fetch_dual_news_evidence
 
+DEFAULT_SCOUT_MODEL = DEFAULT_MODEL
+DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
-_MAX_FP_LEN = 24
+
+
+def _extract_record_history(
+    record: dict[str, Any],
+    published_urls: set[str],
+    published_fps: list[str],
+    fp_meta: dict[str, dict[str, Any]],
+    file_path: Any,
+    articles_root: Any,
+) -> None:
+    art = record.get("article") if isinstance(record.get("article"), dict) else {}
+    fp = str(
+        record.get("fp")
+        or record.get("fingerprint")
+        or art.get("fp")
+        or art.get("fingerprint")
+        or ""
+    ).strip()
+    if fp and not is_placeholder_fp(fp):
+        if fp not in published_fps:
+            published_fps.append(fp)
+
+        ctype = (
+            "edition"
+            if str(record.get("content_type") or art.get("content_type") or "").strip().lower() == "edition"
+            else "digest"
+        )
+        rel_path = str(record.get("article_file") or "").strip()
+        if not rel_path and file_path is not None and articles_root is not None:
+            try:
+                rel_path = f"./{file_path.relative_to(articles_root.parent).as_posix()}"
+            except Exception:
+                rel_path = ""
+        meta = {
+            "fp": fp,
+            "content_type": ctype,
+            "title": str(record.get("title") or art.get("title") or "").strip(),
+            "category": str(record.get("category") or art.get("category") or "").strip(),
+            "tag": str(record.get("tag") or art.get("tag") or "").strip(),
+            "published_at": str(record.get("published_at") or art.get("published_at") or "").strip(),
+            "generated_at": str(record.get("generated_at") or "").strip(),
+            "background": compact_text(
+                str(record.get("background") or art.get("background") or record.get("digest") or ""),
+                max_chars=260,
+            ),
+            "article_file": rel_path,
+            "file_path": str(file_path) if file_path is not None else "",
+        }
+        prev = fp_meta.get(fp)
+        if prev is None:
+            fp_meta[fp] = meta
+        elif prev.get("content_type") != "edition" and ctype == "edition":
+            fp_meta[fp] = meta
+        elif prev.get("content_type") == ctype and (meta["generated_at"] or meta["published_at"]) > (
+            prev.get("generated_at") or prev.get("published_at") or ""
+        ):
+            fp_meta[fp] = meta
+
+    primary = record.get("primary") or record.get("primary_source") or {}
+    refs = [
+        primary,
+        *(record.get("supplemental_refs") or []),
+        *(record.get("related_coverage") or []),
+        *(record.get("sources") or []),
+        *(record.get("valid_sources") or []),
+    ]
+    for ref in refs:
+        if isinstance(ref, dict):
+            raw_u = str(ref.get("url") or ref.get("link") or ref.get("href") or "").strip()
+            norm = normalize_url(raw_u)
+            if norm:
+                published_urls.add(norm)
+
+
+def load_published_history(
+    articles_dir: str = "docs/articles",
+    recent_files_limit: int = 400,
+) -> dict[str, Any]:
+    """
+    載入既有文章歸檔中的已發正規化網址與指紋中繼資料。
+
+    輸入：
+    - articles_dir: 文章 JSON 歸檔目錄。
+    - recent_files_limit: 依修改時間掃描的最近檔案上限。
+
+    輸出：
+    - 字典含 `urls` (已發網址集合)、`fps` (有效指紋清單)、`fp_meta` (指紋對應中繼資料)。
+    """
+    published_urls: set[str] = set()
+    published_fps: list[str] = []
+    fp_meta: dict[str, dict[str, Any]] = {}
+
+    root = resolve_path(articles_dir)
+    for jf, data in scan_recent_json_dicts(root, limit=recent_files_limit):
+        _extract_record_history(
+            data,
+            published_urls=published_urls,
+            published_fps=published_fps,
+            fp_meta=fp_meta,
+            file_path=jf,
+            articles_root=root,
+        )
+
+    return {"urls": published_urls, "fps": published_fps, "fp_meta": fp_meta}
+
+
+def collect_candidates(
+    hours: int,
+    threshold: float,
+    articles_dir: str = "docs/articles",
+) -> dict[str, Any]:
+    """
+    執行本地源頭抓取、歷史網址排除與垃圾文過濾。
+
+    輸入：
+    - hours: RSS 時間窗（小時）。
+    - threshold: 管線保留相容關聯門檻參數。
+    - articles_dir: 既有文章目錄。
+
+    輸出：
+    - 候選與統計包裝字典，供下游初篩或本地預覽日誌使用。
+    """
+    del threshold
+    history = load_published_history(articles_dir=articles_dir)
+    published_urls: set[str] = history["urls"]
+
+    raw_items, run_report = fetch_recent_rss(hours=hours)
+
+    seen_urls: set[str] = set()
+    filtered_out = 0
+    deduped_items: list[dict[str, Any]] = []
+    candidates: list[dict[str, Any]] = []
+    already_published_count = 0
+
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        norm_u = normalize_url(str(item.get("url") or item.get("link") or ""))
+        if norm_u and norm_u in published_urls:
+            already_published_count += 1
+            continue
+        if norm_u:
+            if norm_u in seen_urls:
+                deduped_items.append(item)
+                continue
+            seen_urls.add(norm_u)
+        if is_junk_item(item):
+            filtered_out += 1
+            continue
+        candidate_item = dict(item)
+        candidate_item.setdefault("related_links", [])
+        candidates.append(candidate_item)
+
+    print_run_report(
+        run_report,
+        deduped_count=len(candidates),
+        dropped_count=len(deduped_items),
+        sample_items=candidates,
+    )
+    print(
+        f"[源頭歷史過濾] 已排除歷史已發連結：{already_published_count} 筆"
+        f"（既有指紋：{len(history['fps'])} 組，來源目錄：{articles_dir}）"
+    )
+
+    return {
+        "raw_items": raw_items,
+        "fetch_report": run_report,
+        "already_published_count": already_published_count,
+        "published_fps": history["fps"],
+        "published_fp_meta": history["fp_meta"],
+        "filtered_out": filtered_out,
+        "candidates": candidates,
+        "related_links": [],
+        "deduped_items": deduped_items,
+        "deduped_count": len(deduped_items),
+    }
+
+
+def filter_raw_candidates(collected: dict[str, Any]) -> dict[str, Any]:
+    """
+    對預先收集的候選字典執行二次正規化網址去重與垃圾標題清洗。
+
+    輸入：
+    - collected: 候選包裝字典。
+
+    輸出：
+    - 清洗並更新 `stats.pre_py_filtered` 計數後的新字典。
+    """
+    if not isinstance(collected, dict):
+        return collected
+    seen_urls: set[str] = set()
+    filtered_count = 0
+
+    def _filter_list(raw_list: Any) -> list[Any]:
+        nonlocal filtered_count
+        if not isinstance(raw_list, list):
+            return []
+        out: list[Any] = []
+        for entry in raw_list:
+            if not isinstance(entry, dict):
+                out.append(entry)
+                continue
+            norm_u = normalize_url(str(entry.get("url") or entry.get("link") or ""))
+            if norm_u:
+                if norm_u in seen_urls:
+                    filtered_count += 1
+                    continue
+                seen_urls.add(norm_u)
+            if is_junk_item(entry):
+                filtered_count += 1
+                continue
+            out.append(entry)
+        return out
+
+    updated = dict(collected)
+    for key in ("candidates", "items", "articles", "news"):
+        if key in updated and isinstance(updated[key], list):
+            updated[key] = _filter_list(updated[key])
+
+    stats = dict(updated.get("stats") or {}) if isinstance(updated.get("stats"), dict) else {}
+    stats["pre_py_filtered"] = int(stats.get("pre_py_filtered") or 0) + filtered_count
+    updated["stats"] = stats
+    return updated
 
 
 def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integrate: int) -> list[list[dict[str, Any]]]:
@@ -33,12 +278,12 @@ def _build_batches(candidates: list[dict[str, Any]], batch_size: int, max_integr
 
 
 def _format_compact_line(code: str, item: dict[str, Any], summary_max_chars: int) -> str:
-    title = compact_text_for_ai(str(item.get("title") or ""), max_chars=90)
+    title = compact_text(str(item.get("title") or ""), max_chars=90)
     raw_body = item.get("summary") or item.get("rss_text") or ""
-    snippet = compact_text_for_ai(str(raw_body), max_chars=summary_max_chars)
+    snippet = compact_text(str(raw_body), max_chars=summary_max_chars)
     if snippet and snippet != title:
         return f"[{code}] {title}｜{snippet}"
-    return f"[{code}] {compact_text_for_ai(title, max_chars=summary_max_chars)}"
+    return f"[{code}] {compact_text(title, max_chars=summary_max_chars)}"
 
 
 def _resolve_batch_mmdd(batch_items: list[dict[str, Any]]) -> str:
@@ -53,91 +298,6 @@ def _resolve_batch_mmdd(batch_items: list[dict[str, Any]]) -> str:
         except Exception:
             continue
     return now_taipei().strftime("%m%d")
-
-
-def _sanitize_fp(raw_fp: str) -> str:
-    cleaned = re.sub(r"[^\w\u4e00-\u9fff]+", "_", str(raw_fp or "").strip())
-    cleaned = re.sub(r"_+", "_", cleaned).strip("_")
-    return cleaned[:_MAX_FP_LEN].rstrip("_") if len(cleaned) > _MAX_FP_LEN else cleaned
-
-
-def _split_fp_slots(fp: str) -> tuple[str, str, str]:
-    s = (fp or "").strip()
-    m = re.match(r"^(\d{4})_?(.+)$", s)
-    if m:
-        mmdd = m.group(1)
-        rest = m.group(2)
-    else:
-        mmdd = ""
-        rest = s
-
-    parts = [p for p in rest.split("_") if p]
-    target = parts[0] if len(parts) >= 1 else ""
-    anchor = "_".join(parts[1:]) if len(parts) >= 2 else ""
-    return mmdd, target, anchor
-
-
-def _text_tokens(text: str) -> set[str]:
-    norm = re.sub(r"[^\w\u4e00-\u9fff]+", "", (text or "").lower())
-    if not norm:
-        return set()
-    if len(norm) == 1:
-        return {norm}
-    tokens = {norm[i : i + 2] for i in range(len(norm) - 1)}
-    if len(norm) >= 2:
-        tokens.add(norm)
-    return tokens
-
-
-def _slot_similarity(a: str, b: str) -> float:
-    sa = re.sub(r"[^\w\u4e00-\u9fff]+", "", (a or "").lower())
-    sb = re.sub(r"[^\w\u4e00-\u9fff]+", "", (b or "").lower())
-    if not sa or not sb:
-        return 0.0
-    if sa == sb:
-        return 1.0
-    if sa in sb or sb in sa:
-        return min(len(sa), len(sb)) / max(len(sa), len(sb))
-    ta = _text_tokens(sa)
-    tb = _text_tokens(sb)
-    if not ta or not tb:
-        return 0.0
-    return len(ta & tb) / min(len(ta), len(tb))
-
-
-def _find_matching_existing_fp(candidate_fp: str, existing_fps: list[str]) -> str | None:
-    if candidate_fp in existing_fps:
-        return candidate_fp
-
-    cand_mmdd, cand_target, cand_anchor = _split_fp_slots(candidate_fp)
-    if not cand_target and not cand_anchor:
-        return None
-
-    best_fp: str | None = None
-    best_score = 0.0
-
-    for prev_fp in existing_fps:
-        prev_mmdd, prev_target, prev_anchor = _split_fp_slots(prev_fp)
-        if cand_mmdd and prev_mmdd and cand_mmdd != prev_mmdd:
-            continue
-
-        target_sim = _slot_similarity(cand_target, prev_target)
-        anchor_sim = _slot_similarity(cand_anchor, prev_anchor)
-
-        if target_sim >= 0.65:
-            score = 0.75 * target_sim + 0.25 * anchor_sim
-            if score > best_score:
-                best_score = score
-                best_fp = prev_fp
-            continue
-
-        if cand_anchor and prev_anchor and anchor_sim >= 0.75 and target_sim >= 0.45:
-            score = 0.5 * target_sim + 0.5 * anchor_sim
-            if score > best_score:
-                best_score = score
-                best_fp = prev_fp
-
-    return best_fp
 
 
 def _parse_bool_flag(val: Any, default: bool = False) -> bool:
@@ -157,11 +317,6 @@ def _parse_bool_flag(val: Any, default: bool = False) -> bool:
 def _normalize_category(raw: Any) -> str:
     cat = str(raw or "").strip()
     return cat if cat in _ALLOWED_CATEGORIES else "社會"
-
-
-def _normalize_tag(raw: Any) -> str:
-    tag = re.sub(r"\s+", "", str(raw or "").strip())
-    return tag[:4] if len(tag) > 4 else tag
 
 
 def _normalize_keywords(raw: Any) -> list[str]:
@@ -201,34 +356,28 @@ def _make_distinct_stage_fp(
     known_set = set(known_fps)
     if raw_fp and not is_placeholder_fp(raw_fp) and raw_fp != matched_fp and raw_fp not in known_set:
         return raw_fp
-    _, target, _ = _split_fp_slots(matched_fp)
+    _, target, _ = split_fp_slots(matched_fp)
     base_target = target or "後續進展"
     for suffix in ("新階段", "進展", "續報", "後續"):
-        cand = _sanitize_fp(f"{batch_mmdd}_{base_target}_{suffix}")
+        cand = sanitize_fp(f"{batch_mmdd}_{base_target}_{suffix}")
         if cand and cand != matched_fp and cand not in known_set:
             return cand
     idx = 2
     while True:
-        cand = _sanitize_fp(f"{batch_mmdd}_{base_target}_續{idx}")
+        cand = sanitize_fp(f"{batch_mmdd}_{base_target}_續{idx}")
         if cand and cand != matched_fp and cand not in known_set:
             return cand
         idx += 1
 
 
 def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
-    text = (raw_text or "").strip()
-    if text.startswith("```"):
-        text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```")).strip()
-
-    parsed = json.loads(text)
-    if not isinstance(parsed, list):
-        raise ValueError("模型回傳非 JSON 陣列")
-
+    parsed = parse_json_list(raw_text)
     entries: list[dict[str, Any]] = []
     advertorial_skipped = 0
+
     for elem in parsed:
         if isinstance(elem, str):
-            fp = _sanitize_fp(elem)
+            fp = sanitize_fp(elem)
             if fp and not is_placeholder_fp(fp):
                 entries.append({
                     "fp": fp,
@@ -255,8 +404,8 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 advertorial_skipped += 1
                 continue
 
-            raw_fp = _sanitize_fp(str(elem.get("fp") or ""))
-            raw_matched_fp = _sanitize_fp(str(elem.get("matched_fp") or ""))
+            raw_fp = sanitize_fp(str(elem.get("fp") or ""))
+            raw_matched_fp = sanitize_fp(str(elem.get("matched_fp") or ""))
             fp = "" if is_placeholder_fp(raw_fp) else raw_fp
             matched_fp = "" if is_placeholder_fp(raw_matched_fp) else raw_matched_fp
             if not fp and not matched_fp:
@@ -325,7 +474,7 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 "primary_id": primary_id,
                 "duplicate_ids": list(dict.fromkeys(dup_ids)),
                 "category": _normalize_category(elem.get("category")),
-                "tag": _normalize_tag(elem.get("tag")),
+                "tag": clamp_compact_label(elem.get("tag"), max_chars=4),
                 "title": str(elem.get("title") or "").strip(),
                 "digest": str(elem.get("digest") or elem.get("summary") or progress_summary).strip(),
                 "has_public_value": has_public_value,
@@ -403,7 +552,6 @@ def _compute_event_weight(has_public_value: bool, dup_count: int, source_count: 
 
 
 def _estimate_length_hint(record: dict[str, Any]) -> str:
-    """依現有素材量估算合理新聞篇幅，抓一般媒體深度報導上限（約 750 字）避免無限發散。"""
     supp_count = len(record.get("supplemental_refs") or [])
     notes_count = len(record.get("search_comparison_notes") or [])
     angles_count = len(record.get("google_cross_angles") or [])
@@ -435,6 +583,22 @@ def _resolve_event_image(record: dict[str, Any]) -> str:
     return ""
 
 
+def _to_related_link_record(search_row: dict[str, str]) -> dict[str, str]:
+    item = {
+        "role": "相關新聞",
+        "tag": "相關新聞",
+        "origin": "search",
+        "engine": str(search_row.get("engine") or ""),
+        "source": str(search_row.get("source") or ""),
+        "title": str(search_row.get("title") or ""),
+        "url": str(search_row.get("url") or ""),
+        "published_at": str(search_row.get("published_at") or ""),
+    }
+    if search_row.get("image"):
+        item["image"] = search_row["image"]
+    return item
+
+
 def _enrich_event_search(
     record: dict[str, Any],
     is_edition: bool,
@@ -454,7 +618,7 @@ def _enrich_event_search(
     if not kws:
         base_title = str(record.get("title") or "").strip()
         if base_title:
-            kws = [compact_text_for_ai(base_title, max_chars=24)]
+            kws = [compact_text(base_title, max_chars=24)]
 
     if kws:
         bundle = fetch_dual_news_evidence(
@@ -468,18 +632,18 @@ def _enrich_event_search(
         existing_links = list(record.get("related_links") or [])
         seen_urls = {str(x.get("url") or "").strip() for x in existing_links if isinstance(x, dict) and x.get("url")}
         link_cap = 6 if is_edition else 3
-        for rl in bundle["related_links"]:
-            u = str(rl.get("url") or "").strip()
+        for raw_row in bundle.get("search_results") or []:
+            u = str(raw_row.get("url") or "").strip()
             if u and u not in seen_urls:
                 seen_urls.add(u)
-                existing_links.append(rl)
+                existing_links.append(_to_related_link_record(raw_row))
             if len(existing_links) >= link_cap:
                 break
 
         record["related_links"] = existing_links[:link_cap]
         if is_edition:
-            record["search_comparison_notes"] = bundle["bing_notes"][:4]
-            record["google_cross_angles"] = bundle["google_angles"][:5]
+            record["search_comparison_notes"] = list(bundle.get("bing_notes") or [])[:4]
+            record["google_cross_angles"] = list(bundle.get("google_angles") or [])[:5]
 
     record["image"] = _resolve_event_image(record)
     if not record["image"]:
@@ -515,15 +679,15 @@ def _format_existing_fps_for_prompt(
         seen.add(clean_fp)
         meta = meta_map.get(clean_fp) or {}
         ctype = "edition" if str(meta.get("content_type") or "").strip().lower() == "edition" else "digest"
-        title = compact_text_for_ai(str(meta.get("title") or ""), max_chars=36)
+        title = compact_text(str(meta.get("title") or ""), max_chars=36)
         out.append({"fp": clean_fp, "type": ctype, "title": title})
         if len(out) >= limit:
             break
     return out
 
 
-def run_offline_fp_batch(
-    client: genai.Client,
+def _run_scout_batch(
+    client: Any,
     model: str,
     system_instruction: str,
     batch_items: list[dict[str, Any]],
@@ -543,11 +707,7 @@ def run_offline_fp_batch(
         "候選清單:\n"
         + "\n".join(lines)
     )
-    config = types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        temperature=0.1,
-        response_mime_type="application/json",
-    )
+    config = build_json_generation_config(system_instruction=system_instruction, temperature=0.1)
 
     try:
         response = call_with_503_retry(client, model, prompt, config, max_retries)
@@ -603,7 +763,7 @@ def _resolve_batch_items_for_entry(
     return p_code, p_item, remaining_dups
 
 
-def run_stage1_scout(
+def run_triage(
     collected: dict[str, Any],
     hours: int,
     threshold: float,
@@ -616,13 +776,25 @@ def run_stage1_scout(
     enable_external_search: bool = True,
     enable_fulltext: bool = False,
 ) -> dict[str, Any]:
+    """
+    執行第一階段初篩分流、既有指紋比對、三路決策與外部線索擴充。
+
+    輸入：
+    - collected: `collect_candidates` 輸出之候選與歷史指紋包裝字典。
+    - hours, threshold, batch_size, max_integrate, summary_max_chars: 批次與摘要長度參數。
+    - model, prompt_file, max_retries: Gemini 模型設定與 503 重試上限。
+    - enable_external_search, enable_fulltext: 是否啟用雙引擎檢索與正文摘錄。
+
+    輸出：
+    - 第一階段完整報告字典（含分流統計、Token 用量、批次細節與供下游使用的 `events`）。
+    """
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     candidates = collected["candidates"]
     system_instruction, prompt_source = load_prompt_text(prompt_file)
     batches = _build_batches(candidates, batch_size=batch_size, max_integrate=max_integrate)
     print(f"[Scout 摘要] 模型：{model} | 提示詞：{prompt_source} | 候選：{len(candidates)} | 批次：{len(batches)}")
 
-    client = genai.Client(api_key=scout_key)
+    client = create_genai_client(scout_key)
     batch_results: list[dict[str, Any]] = []
     event_records: dict[str, dict[str, Any]] = {}
 
@@ -648,7 +820,7 @@ def run_stage1_scout(
         id_map = {f"N{i}": item for i, item in enumerate(batch, start=1)}
         batch_mmdd = _resolve_batch_mmdd(batch)
         prompt_fps = list(dict.fromkeys(new_fps + known_fps))
-        res = run_offline_fp_batch(
+        res = _run_scout_batch(
             client=client,
             model=model,
             system_instruction=system_instruction,
@@ -688,7 +860,7 @@ def run_stage1_scout(
                 keywords = list(entry.get("search_keywords") or [])
 
                 lookup_fp = matched_fp_raw or raw_fp
-                matched_fp = _find_matching_existing_fp(lookup_fp, known_fps)
+                matched_fp = match_existing_fp(lookup_fp, known_fps)
 
                 if (match_existing or action in {"pass", "append_update", "new_stage"} or not primary_code) and not matched_fp:
                     invalid_match_dropped += 1
@@ -745,11 +917,9 @@ def run_stage1_scout(
                     prev_type = str(prev_meta.get("content_type") or "digest").strip().lower()
 
                     if prev_type != "edition":
-                        # 命中導讀 (digest)：直接 pass（不補源）
                         skipped_digest_hits += 1
                         continue
 
-                    # 命中正刊 (edition)：依是否有實質新進展分流
                     if action == "pass" or not has_new_progress:
                         skipped_edition_no_progress += 1
                         continue
@@ -819,7 +989,6 @@ def run_stage1_scout(
                             appended_updates += 1
                         continue
 
-                    # 進入全新階段 / 重大轉折 / 跨日長線演變 → 寫新文（並串接舊文脈絡）
                     new_stage_fp = _make_distinct_stage_fp(raw_fp, matched_fp, batch_mmdd, known_fps)
                     known_fps.append(new_stage_fp)
                     new_fps.append(new_stage_fp)
@@ -876,7 +1045,6 @@ def run_stage1_scout(
                     }
                     continue
 
-                # 全新事件
                 if not raw_fp or is_placeholder_fp(raw_fp):
                     continue
                 p_code, primary_item, rem_dups = _resolve_batch_items_for_entry(primary_code, dup_codes, id_map)
@@ -992,3 +1160,96 @@ def run_stage1_scout(
         "total_usage": total_usage,
         "batches": batch_results,
     }
+
+
+def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    正規化下游事件串列的來源清單、代表圖片與 `to_digest`/`to_edition`/議題候選權重旗標。
+
+    輸入：
+    - events: 第一階段輸出（或暫存檔載入）的事件字典串列。
+
+    輸出：
+    - 補齊 `sources`、`source_links`、`image` 與路由旗標後的事件串列。
+    """
+    routed: list[dict[str, Any]] = []
+    for ev in events:
+        if not isinstance(ev, dict):
+            continue
+        item = dict(ev)
+        primary = item.get("primary") if isinstance(item.get("primary"), dict) else {}
+        dups = item.get("duplicates") if isinstance(item.get("duplicates"), list) else []
+        related_links = item.get("related_links") if isinstance(item.get("related_links"), list) else []
+
+        sources: list[str] = []
+        source_links: list[dict[str, str]] = []
+        seen_links: set[str] = set()
+
+        def _add_ref(ref: dict[str, Any], is_primary: bool = False) -> None:
+            src = " ".join(str(ref.get("source") or "").split()).strip()
+            title = compact_text(str(ref.get("title") or item.get("title") or ""), max_chars=90)
+            url = str(ref.get("url") or ref.get("link") or "").strip()
+            img = str(ref.get("image") or ref.get("image_url") or "").strip()
+            if src and src not in sources:
+                sources.append(src)
+            dedup_key = url or f"{src}:{title}"
+            if (url or title) and dedup_key not in seen_links:
+                seen_links.add(dedup_key)
+                role = "整合採納" if (is_primary or ref.get("role") == "整合採納") else "相關新聞"
+                link_obj = {
+                    "source": src,
+                    "title": title,
+                    "url": url,
+                    "role": role,
+                    "tag": role,
+                }
+                if img.startswith(("http://", "https://")):
+                    link_obj["image"] = img
+                source_links.append(link_obj)
+
+        if primary:
+            _add_ref(primary, is_primary=True)
+        for d in dups:
+            if isinstance(d, dict):
+                _add_ref(d, is_primary=False)
+        for rl in related_links:
+            if isinstance(rl, dict):
+                _add_ref(rl, is_primary=False)
+
+        ev_url = str(item.get("url") or "").strip()
+        if ev_url:
+            _add_ref(
+                {"source": item.get("source") or "", "title": item.get("title") or "", "url": ev_url, "image": item.get("image") or ""},
+                is_primary=not bool(primary),
+            )
+
+        if not str(item.get("image") or "").strip():
+            first_img = next((sl.get("image") for sl in source_links if sl.get("image")), "")
+            if first_img:
+                item["image"] = first_img
+
+        item["sources"] = sources
+        item["source_links"] = source_links
+
+        dup_count = len([d for d in dups if isinstance(d, dict)])
+        event_action = str(item.get("event_action") or "new").strip().lower()
+        promoted = bool(item.get("to_edition", item.get("promote_to_edition")))
+        has_public_value = bool(item.get("has_public_value", True))
+
+        if event_action == "append_update":
+            item["to_digest"] = False
+            item["to_edition"] = True
+            item["promote_to_edition"] = True
+        else:
+            if "to_digest" not in item:
+                item["to_digest"] = True
+            if "to_edition" not in item:
+                item["to_edition"] = promoted
+        if "is_topic_candidate" not in item:
+            item["is_topic_candidate"] = has_public_value and (promoted or dup_count >= 1 or len(sources) >= 2)
+
+        weight = (1.0 + dup_count * 1.0 + (2.0 if promoted else 0.0)) if has_public_value else 0.1
+        item["candidate_weight"] = round(weight, 2)
+        routed.append(item)
+
+    return routed

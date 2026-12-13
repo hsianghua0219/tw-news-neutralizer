@@ -1,27 +1,43 @@
+"""
+長線公共議題候選權重累積、每日議題研判與議題庫維護模組。
+
+職責：
+- 累積多輪事件、正刊文章與原始條目至候選權重池，淘汰逾 7 日且權重過低條目。
+- 檢查每日一次節流閘門，避免單日重複建立多個核心議題。
+- 提取高權重關鍵字向雙搜尋引擎取得交叉線索，呼叫議題模型研判既有延續或新議題成形。
+- 更新或建立 `docs/topics.json`（保留最多 150 筆）並回降已入選候選權重。
+
+邊界條件：
+- 今日已處理且未指定強制執行時，僅保存更新後權重池並回傳 `skipped`。
+- 議題模型呼叫或解析失敗時保留權重池並回傳 `error`，不覆寫既有議題庫。
+"""
 from __future__ import annotations
 
 from datetime import datetime
 import json
 from pathlib import Path
-import re
 from typing import Any
 
-from google import genai
-from google.genai import types
-
-from external_search import fetch_dual_news_evidence
-from gemini_core import (
-    DEFAULT_PHENOMENON_MODEL,
-    DEFAULT_PHENOMENON_PROMPT_FILE,
+from tools.tool_ai import (
+    DEFAULT_MODEL,
     TAIPEI_TZ,
+    build_json_generation_config,
     call_with_503_retry,
-    compact_text_for_ai,
+    compact_text,
+    create_genai_client,
     extract_usage,
     load_prompt_text,
     now_taipei,
+    parse_iso_taipei,
+    parse_json_dict,
     resolve_api_key,
-    resolve_path,
 )
+from tools.tool_filter import clamp_compact_label
+from tools.tool_storage import load_json_dict, resolve_path, write_json_file
+from tools.tool_web import fetch_dual_news_evidence
+
+DEFAULT_PHENOMENON_MODEL = DEFAULT_MODEL
+DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
 
 _DEFAULT_ISSUE_SYSTEM_INSTRUCTION = """{current_time} 公共事務與時事議題編輯。依循 BBC 編輯準則、公視製播準則與 Constructive Journalism，重公共利益、準確性與平衡，嚴禁幻覺、腦補或硬湊。
 
@@ -43,29 +59,8 @@ MAX_TOPIC_SUMMARY_CHARS = 240
 MAX_TOPIC_PERSPECTIVES = 8
 
 
-def _sanitize_tag(raw: Any) -> str:
-    tag = re.sub(r"\s+", "", str(raw or "").strip())
-    return tag[:4] if len(tag) > 4 else tag
-
-
-def _load_json_dict(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        return {}
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
-
-
-def _write_json(path: Path, payload: dict[str, Any]) -> str:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return path.as_posix()
-
-
 def _load_topics_store(store_path: Path) -> tuple[list[dict[str, Any]], str]:
-    data = _load_json_dict(store_path)
+    data = load_json_dict(store_path)
     updated_at = str(data.get("updated_at") or "").strip()
     items = data.get("topics")
     if isinstance(items, list):
@@ -74,7 +69,7 @@ def _load_topics_store(store_path: Path) -> tuple[list[dict[str, Any]], str]:
 
 
 def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at: str) -> str:
-    return _write_json(
+    return write_json_file(
         store_path,
         {
             "updated_at": updated_at,
@@ -84,19 +79,8 @@ def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at
     )
 
 
-def _parse_iso_dt(raw_dt: Any) -> datetime | None:
-    text = str(raw_dt or "").strip()
-    if not text:
-        return None
-    try:
-        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
-        return dt.astimezone(TAIPEI_TZ) if dt.tzinfo else dt.replace(tzinfo=TAIPEI_TZ)
-    except ValueError:
-        return None
-
-
 def _to_taipei_date_str(raw_dt: Any) -> str:
-    dt = _parse_iso_dt(raw_dt)
+    dt = parse_iso_taipei(raw_dt)
     if dt is not None:
         return dt.strftime("%Y-%m-%d")
     text = str(raw_dt or "").strip()
@@ -115,22 +99,18 @@ def _has_processed_today(existing_items: list[dict[str, Any]], store_updated_at:
 
 
 def _load_pool(pool_path: Path) -> dict[str, dict[str, Any]]:
-    data = _load_json_dict(pool_path)
+    data = load_json_dict(pool_path)
     raw_items = data.get("items")
     if not isinstance(raw_items, dict):
         return {}
-    clean: dict[str, dict[str, Any]] = {}
-    for k, v in raw_items.items():
-        if isinstance(k, str) and isinstance(v, dict):
-            clean[k] = v
-    return clean
+    return {k: v for k, v in raw_items.items() if isinstance(k, str) and isinstance(v, dict)}
 
 
 def _save_pool(pool_path: Path, pool: dict[str, dict[str, Any]], updated_at: str, base_dt: datetime) -> str:
     kept: list[tuple[str, dict[str, Any]]] = []
     for k, v in pool.items():
         weight = float(v.get("weight") or 0.0)
-        last_dt = _parse_iso_dt(v.get("updated_at"))
+        last_dt = parse_iso_taipei(v.get("updated_at"))
         age_days = ((base_dt - last_dt).total_seconds() / 86400.0) if last_dt is not None else 0.0
         if age_days > 7.0 and weight < 3.0:
             continue
@@ -143,7 +123,7 @@ def _save_pool(pool_path: Path, pool: dict[str, dict[str, Any]], updated_at: str
             reverse=True,
         )[:150]
     )
-    return _write_json(
+    return write_json_file(
         pool_path,
         {
             "updated_at": updated_at,
@@ -191,18 +171,18 @@ def _accumulate_candidate_pool(
         weight_delta: float,
         has_public_value: bool = True,
     ) -> str:
-        clean_title = compact_text_for_ai(str(title or ""), max_chars=90)
-        clean_summary = compact_text_for_ai(str(summary or ""), max_chars=220)
+        clean_title = compact_text(str(title or ""), max_chars=90)
+        clean_summary = compact_text(str(summary or ""), max_chars=220)
         if not clean_title and not clean_summary:
             return ""
         key = fp or url or f"{clean_title[:30]}|{clean_summary[:30]}"
         entry = pool.get(key) or {
             "key": key,
             "fp": fp,
-            "title": compact_text_for_ai(clean_title or clean_summary, max_chars=45),
-            "summary": compact_text_for_ai(clean_summary or clean_title, max_chars=110),
+            "title": compact_text(clean_title or clean_summary, max_chars=45),
+            "summary": compact_text(clean_summary or clean_title, max_chars=110),
             "category": str(category or "").strip(),
-            "tag": _sanitize_tag(tag),
+            "tag": clamp_compact_label(tag, max_chars=4),
             "url": str(url or "").strip(),
             "published_at": str(published_at or "").strip(),
             "weight": 0.0,
@@ -224,9 +204,7 @@ def _accumulate_candidate_pool(
 
         resolved_cat = str(category or entry.get("category") or "").strip()
 
-        if entry.get("used_in_issue"):
-            effective_delta = 0.1
-        elif not has_public_value:
+        if entry.get("used_in_issue") or not has_public_value:
             effective_delta = 0.1
         else:
             raw_delta = max(0.5, weight_delta + (new_src_added * 0.25))
@@ -235,13 +213,13 @@ def _accumulate_candidate_pool(
         entry["weight"] = round(float(entry.get("weight") or 0.0) + effective_delta, 2)
         entry["hits"] = int(entry.get("hits") or 0) + 1
         if clean_title:
-            entry["title"] = compact_text_for_ai(clean_title, max_chars=45)
+            entry["title"] = compact_text(clean_title, max_chars=45)
         if clean_summary:
-            entry["summary"] = compact_text_for_ai(clean_summary, max_chars=110)
+            entry["summary"] = compact_text(clean_summary, max_chars=110)
         if category and not entry.get("category"):
             entry["category"] = str(category).strip()
         if tag and not entry.get("tag"):
-            entry["tag"] = _sanitize_tag(tag)
+            entry["tag"] = clamp_compact_label(tag, max_chars=4)
         if url and not entry.get("url"):
             entry["url"] = str(url).strip()
 
@@ -360,22 +338,6 @@ def _collect_search_keywords_from_top(top_candidates: list[dict[str, Any]], max_
     return keywords
 
 
-def _fetch_external_evidence_by_keywords(
-    keywords: list[str],
-    per_keyword_limit: int = 3,
-    timeout_sec: float = 8.0,
-    enable_fulltext: bool = False,
-) -> dict[str, Any]:
-    return fetch_dual_news_evidence(
-        keywords=keywords,
-        per_keyword_limit=per_keyword_limit,
-        max_links=6,
-        enable_fulltext=enable_fulltext,
-        max_fulltext_items=2,
-        timeout_sec=timeout_sec,
-    )
-
-
 def _resolve_category_and_tag(
     existing_item: dict[str, Any] | None,
     candidates: list[dict[str, Any]],
@@ -383,7 +345,7 @@ def _resolve_category_and_tag(
 ) -> tuple[str, str]:
     if existing_item is not None:
         ex_cat = str(existing_item.get("category") or "").strip()
-        ex_tag = _sanitize_tag(existing_item.get("tag"))
+        ex_tag = clamp_compact_label(existing_item.get("tag"), max_chars=4)
         if ex_cat or ex_tag:
             return ex_cat or "社會", ex_tag
 
@@ -391,38 +353,13 @@ def _resolve_category_and_tag(
         if 0 <= idx < len(candidates):
             c = candidates[idx]
             if c.get("category") or c.get("tag"):
-                return c.get("category") or "社會", _sanitize_tag(c.get("tag"))
+                return c.get("category") or "社會", clamp_compact_label(c.get("tag"), max_chars=4)
 
     for c in candidates:
         if c.get("category") or c.get("tag"):
-            return c.get("category") or "社會", _sanitize_tag(c.get("tag"))
+            return c.get("category") or "社會", clamp_compact_label(c.get("tag"), max_chars=4)
 
     return "社會", ""
-
-
-def _extract_json_object(raw_text: str) -> dict[str, Any]:
-    text = (raw_text or "").strip()
-    if not text:
-        raise ValueError("議題模型回傳空白內容")
-    if text.startswith("```"):
-        text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```")).strip()
-
-    try:
-        parsed = json.loads(text)
-    except json.JSONDecodeError:
-        start = text.find("{")
-        end = text.rfind("}")
-        if start != -1 and end != -1 and end > start:
-            parsed = json.loads(text[start : end + 1])
-        else:
-            raise
-
-    if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
-        parsed = parsed[0]
-
-    if not isinstance(parsed, dict):
-        raise ValueError("議題模型回傳非 JSON 物件")
-    return parsed
 
 
 def _normalize_perspectives(raw_persp: Any) -> list[str]:
@@ -442,16 +379,16 @@ def _normalize_perspectives(raw_persp: Any) -> list[str]:
 
     out: list[str] = []
     for p in items:
-        cleaned = compact_text_for_ai(str(p or ""), max_chars=140)
+        cleaned = compact_text(str(p or ""), max_chars=140)
         if cleaned and cleaned not in out:
             out.append(cleaned)
     return out
 
 
 def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: str) -> str:
-    old_clean = compact_text_for_ai(str(old_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
-    new_clean = compact_text_for_ai(str(new_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
-    fb_clean = compact_text_for_ai(str(fallback_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
+    old_clean = compact_text(str(old_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
+    new_clean = compact_text(str(new_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
+    fb_clean = compact_text(str(fallback_summary or ""), max_chars=MAX_TOPIC_SUMMARY_CHARS)
 
     if not old_clean:
         return new_clean or fb_clean
@@ -465,7 +402,6 @@ def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: s
     merged = f"{old_clean}；{new_clean}"
     if len(merged) <= MAX_TOPIC_SUMMARY_CHARS:
         return merged
-    # 超過上限時保留舊脈絡前段＋新進展重點，避免整段被洗掉
     keep_old = max(80, MAX_TOPIC_SUMMARY_CHARS - len(new_clean) - 2)
     return f"{old_clean[:keep_old].rstrip('；，。 ')}；{new_clean}"[:MAX_TOPIC_SUMMARY_CHARS]
 
@@ -481,12 +417,12 @@ def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[str]:
 
 
 def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]:
-    parsed = _extract_json_object(raw_text)
+    parsed = parse_json_dict(raw_text, extract_brace_fallback=True)
 
     confirmed = bool(parsed.get("confirmed", False))
     matched_id = str(parsed.get("matched_existing_id") or "").strip()
-    issue_title = compact_text_for_ai(str(parsed.get("issue_title") or parsed.get("title") or ""), max_chars=30)
-    summary = compact_text_for_ai(str(parsed.get("summary") or ""), max_chars=180)
+    issue_title = compact_text(str(parsed.get("issue_title") or parsed.get("title") or ""), max_chars=30)
+    summary = compact_text(str(parsed.get("summary") or ""), max_chars=180)
     perspectives = _normalize_perspectives(parsed.get("perspectives"))
 
     raw_indices = parsed.get("related_indices") if isinstance(parsed.get("related_indices"), list) else []
@@ -682,6 +618,18 @@ def run_topic_tracker(
     once_per_day: bool = True,
     enable_fulltext: bool = False,
 ) -> dict[str, Any]:
+    """
+    累積公共議題候選權重並於符合條件時研判新增或更新長期議題庫。
+
+    輸入：
+    - events, articles, rss_items: 本輪候選與產出文章。
+    - topics_file, pool_file: 議題庫與候選權重池檔案路徑。
+    - model, prompt_file, max_retries: 議題模型設定與重試次數。
+    - run_dt, max_candidates, once_per_day, enable_fulltext: 執行時間基準、候選上限與每日節流開關。
+
+    輸出：
+    - 執行結果字典（`status` 為 `ok`、`skipped`、`not_confirmed` 或 `error`，含 Token 用量）。
+    """
     base_dt = run_dt or now_taipei()
     now_iso = base_dt.isoformat(timespec="seconds")
     today_str = base_dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d")
@@ -729,21 +677,24 @@ def run_topic_tracker(
         }
 
     keywords = _collect_search_keywords_from_top(top_candidates, max_keywords=4)
-    ev_bundle = _fetch_external_evidence_by_keywords(
-        keywords,
+    ev_bundle = fetch_dual_news_evidence(
+        keywords=keywords,
         per_keyword_limit=3,
+        max_links=6,
         enable_fulltext=enable_fulltext,
+        max_fulltext_items=2,
+        timeout_sec=8.0,
     )
-    external_evidence = ev_bundle["legacy_items"]
-    bing_notes = ev_bundle["bing_notes"]
-    google_angles = ev_bundle["google_angles"]
+    external_evidence = list(ev_bundle.get("items") or [])
+    bing_notes = list(ev_bundle.get("bing_notes") or [])
+    google_angles = list(ev_bundle.get("google_angles") or [])
 
     combined_candidates: list[dict[str, Any]] = list(top_candidates)
     for note in bing_notes[:3]:
         combined_candidates.append({
             "kind": "bing_evidence",
-            "title": compact_text_for_ai(note, max_chars=70),
-            "summary": compact_text_for_ai(f"Bing 對照線索：{note}", max_chars=150),
+            "title": compact_text(note, max_chars=70),
+            "summary": compact_text(f"Bing 對照線索：{note}", max_chars=150),
             "sources": ["Bing新聞"],
             "url": "",
             "category": "",
@@ -753,11 +704,11 @@ def run_topic_tracker(
         })
     for ext in external_evidence[:6]:
         kw = str(ext.get("keyword") or "").strip()
-        ext_title = compact_text_for_ai(str(ext.get("title") or ""), max_chars=80)
+        ext_title = compact_text(str(ext.get("title") or ""), max_chars=80)
         combined_candidates.append({
             "kind": "external_search",
             "title": ext_title,
-            "summary": compact_text_for_ai(
+            "summary": compact_text(
                 f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
                 max_chars=140,
             ),
@@ -784,8 +735,8 @@ def run_topic_tracker(
             "id": str(it.get("id") or ""),
             "category": str(it.get("category") or ""),
             "tag": str(it.get("tag") or ""),
-            "issue_title": compact_text_for_ai(str(it.get("issue_title") or ""), max_chars=30),
-            "summary": compact_text_for_ai(str(it.get("summary") or ""), max_chars=140),
+            "issue_title": compact_text(str(it.get("issue_title") or ""), max_chars=30),
+            "summary": compact_text(str(it.get("summary") or ""), max_chars=140),
             "report_count": int(it.get("report_count") or 1),
         }
         for it in existing_items[:20]
@@ -794,8 +745,8 @@ def run_topic_tracker(
     compact_candidates = [
         {
             "idx": i,
-            "title": compact_text_for_ai(str(c.get("title") or ""), max_chars=60),
-            "summary": compact_text_for_ai(str(c.get("summary") or ""), max_chars=130),
+            "title": compact_text(str(c.get("title") or ""), max_chars=60),
+            "summary": compact_text(str(c.get("summary") or ""), max_chars=130),
             "weight": c.get("weight", 0.0),
             "sources": c.get("sources", []),
             "url": c.get("url", ""),
@@ -814,12 +765,8 @@ def run_topic_tracker(
         + json.dumps(compact_existing, ensure_ascii=False, separators=(",", ":"))
     )
 
-    client = genai.Client(api_key=api_key)
-    config = types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        temperature=0.15,
-        response_mime_type="application/json",
-    )
+    client = create_genai_client(api_key)
+    config = build_json_generation_config(system_instruction=system_instruction, temperature=0.15)
 
     try:
         response = call_with_503_retry(client, model, user_prompt, config, max_retries)

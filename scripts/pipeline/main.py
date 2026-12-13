@@ -1,49 +1,52 @@
+"""
+新聞去情緒化管線主控入口模組。
+
+職責：
+- 解析命令列參數並驗證模式（`--reset`、`--dry-run`、`--digest`、`--neutralize`、`--full`）。
+- 協調抓取收集、初篩分流（triage）、正刊編寫（edition）、發布落盤（publish）與議題追蹤（topic）之執行時序。
+- 彙總並輸出整體運行摘要與診斷日誌路徑。
+
+邊界條件：
+- `--reset` 模式僅清理測試環境 `.json` 檔案（可搭配 `--dry-run` 預覽）並立即結束。
+- `--neutralize` 獨立執行時須確保第一階段暫存預覽檔已存在，否則拋出 FileNotFoundError。
+"""
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import json
 from pathlib import Path
-import re
 import sys
 from typing import Any
-from urllib.parse import urlsplit, urlunsplit
 
-CURRENT_DIR = Path(__file__).resolve().parent
-if str(CURRENT_DIR) not in sys.path:
-    sys.path.insert(0, str(CURRENT_DIR))
+SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-from article_writer import (
-    persist_pipeline_log,
-    persist_pipeline_outputs,
-    persist_stage1_digest,
+from pipeline.edition import DEFAULT_EDITION_PROMPT_FILE, DEFAULT_WRITER_MODEL, run_edition
+from pipeline.publish import (
+    clean_test_json,
+    publish_outputs,
+    publish_run_log,
+    publish_triage_preview,
     sanitize_slot_name,
 )
-from dedup import is_lottery_or_promo_noise
-from gemini_core import (
-    DEFAULT_EDITION_PROMPT_FILE,
-    DEFAULT_PHENOMENON_PROMPT_FILE,
+from pipeline.topic import DEFAULT_PHENOMENON_PROMPT_FILE, run_topic_tracker
+from pipeline.triage import (
     DEFAULT_SCOUT_MODEL,
     DEFAULT_SCOUT_PROMPT_FILE,
-    DEFAULT_WRITER_MODEL,
-    TAIPEI_TZ,
+    apply_post_routing,
     collect_candidates,
-    compact_text_for_ai,
-    now_taipei,
-    resolve_path,
+    filter_raw_candidates,
+    run_triage,
 )
-from stage1_scout import run_stage1_scout
-from stage2_neutralizer import run_stage2_pipeline
-from topic_tracker import run_topic_tracker
-
-_JUNK_TITLE_PATTERNS = (
-    re.compile(r"(限時特賣|免運|折扣碼|團購|抽獎|點此領取|免費領|贈品|業配|贊助廣告)", re.IGNORECASE),
-    re.compile(r"^(廣告|特企|快訊直播|影音)$"),
-)
+from tools.tool_ai import now_taipei, parse_iso_taipei
+from tools.tool_storage import resolve_path
 
 
 def parse_args() -> argparse.Namespace:
+    """解析主控入口命令列旗標與預設參數。"""
     parser = argparse.ArgumentParser(description="RSS 抓取、去重與離線 Gemini 摘要／正刊／議題追蹤管線")
+    parser.add_argument("--reset", action="store_true", help="僅清理指定測試目錄內的 .json 檔（可搭配 --dry-run）")
     parser.add_argument("--dry-run", action="store_true", help="只做本地抓取與去重預覽，不呼叫 Gemini")
     parser.add_argument("--digest", action="store_true", help="僅執行第一階段即時摘要與正刊線索篩選")
     parser.add_argument("--neutralize", action="store_true", help="僅執行第二階段正刊長文生成")
@@ -70,166 +73,13 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def _parse_iso_taipei(raw: Any) -> datetime | None:
-    if not isinstance(raw, str) or not raw.strip():
-        return None
-    try:
-        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        return dt.astimezone(TAIPEI_TZ) if dt.tzinfo else dt.replace(tzinfo=TAIPEI_TZ)
-    except ValueError:
-        return None
-
-
-def _normalize_url(raw_url: Any) -> str:
-    text = str(raw_url or "").strip()
-    if not text:
-        return ""
-    try:
-        parts = urlsplit(text)
-        scheme = (parts.scheme or "https").lower()
-        netloc = (parts.netloc or "").lower()
-        path = re.sub(r"/+$", "", parts.path or "")
-        return urlunsplit((scheme, netloc, path, parts.query, ""))
-    except Exception:
-        return text
-
-
-def _is_junk_candidate(item: dict[str, Any]) -> bool:
-    title = " ".join(str(item.get("title") or "").split()).strip()
-    summary = " ".join(str(item.get("summary") or item.get("rss_text") or "").split()).strip()
-    if len(title) < 4 and len(summary) < 8:
-        return True
-    if is_lottery_or_promo_noise(title, summary):
-        return True
-    if title and any(p.search(title) for p in _JUNK_TITLE_PATTERNS):
-        return True
-    return False
-
-
-def _preprocess_py_filter(collected: dict[str, Any]) -> dict[str, Any]:
-    if not isinstance(collected, dict):
-        return collected
-    seen_urls: set[str] = set()
-    filtered_count = 0
-
-    def _filter_list(raw_list: Any) -> list[Any]:
-        nonlocal filtered_count
-        if not isinstance(raw_list, list):
-            return []
-        out: list[Any] = []
-        for entry in raw_list:
-            if not isinstance(entry, dict):
-                out.append(entry)
-                continue
-            norm_u = _normalize_url(entry.get("url") or entry.get("link"))
-            if norm_u:
-                if norm_u in seen_urls:
-                    filtered_count += 1
-                    continue
-                seen_urls.add(norm_u)
-            if _is_junk_candidate(entry):
-                filtered_count += 1
-                continue
-            out.append(entry)
-        return out
-
-    updated = dict(collected)
-    for key in ("candidates", "items", "articles", "news"):
-        if key in updated and isinstance(updated[key], list):
-            updated[key] = _filter_list(updated[key])
-
-    stats = dict(updated.get("stats") or {}) if isinstance(updated.get("stats"), dict) else {}
-    stats["pre_py_filtered"] = int(stats.get("pre_py_filtered") or 0) + filtered_count
-    updated["stats"] = stats
-    return updated
-
-
-def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    routed: list[dict[str, Any]] = []
-    for ev in events:
-        if not isinstance(ev, dict):
-            continue
-        item = dict(ev)
-        primary = item.get("primary") if isinstance(item.get("primary"), dict) else {}
-        dups = item.get("duplicates") if isinstance(item.get("duplicates"), list) else []
-        related_links = item.get("related_links") if isinstance(item.get("related_links"), list) else []
-
-        sources: list[str] = []
-        source_links: list[dict[str, str]] = []
-        seen_links: set[str] = set()
-
-        def _add_ref(ref: dict[str, Any], is_primary: bool = False) -> None:
-            src = " ".join(str(ref.get("source") or "").split()).strip()
-            title = compact_text_for_ai(str(ref.get("title") or item.get("title") or ""), max_chars=90)
-            url = str(ref.get("url") or ref.get("link") or "").strip()
-            img = str(ref.get("image") or ref.get("image_url") or "").strip()
-            if src and src not in sources:
-                sources.append(src)
-            dedup_key = url or f"{src}:{title}"
-            if (url or title) and dedup_key not in seen_links:
-                seen_links.add(dedup_key)
-                role = "整合採納" if (is_primary or ref.get("role") == "整合採納") else "相關新聞"
-                link_obj = {
-                    "source": src,
-                    "title": title,
-                    "url": url,
-                    "role": role,
-                    "tag": role,
-                }
-                if img.startswith(("http://", "https://")):
-                    link_obj["image"] = img
-                source_links.append(link_obj)
-
-        if primary:
-            _add_ref(primary, is_primary=True)
-        for d in dups:
-            if isinstance(d, dict):
-                _add_ref(d, is_primary=False)
-        for rl in related_links:
-            if isinstance(rl, dict):
-                _add_ref(rl, is_primary=False)
-
-        ev_url = str(item.get("url") or "").strip()
-        if ev_url:
-            _add_ref(
-                {"source": item.get("source") or "", "title": item.get("title") or "", "url": ev_url, "image": item.get("image") or ""},
-                is_primary=not bool(primary),
-            )
-
-        if not str(item.get("image") or "").strip():
-            first_img = next((sl.get("image") for sl in source_links if sl.get("image")), "")
-            if first_img:
-                item["image"] = first_img
-
-        item["sources"] = sources
-        item["source_links"] = source_links
-
-        dup_count = len([d for d in dups if isinstance(d, dict)])
-        event_action = str(item.get("event_action") or "new").strip().lower()
-        promoted = bool(item.get("to_edition", item.get("promote_to_edition")))
-        has_public_value = bool(item.get("has_public_value", True))
-
-        if event_action == "append_update":
-            item["to_digest"] = False
-            item["to_edition"] = True
-            item["promote_to_edition"] = True
-        else:
-            if "to_digest" not in item:
-                item["to_digest"] = True
-            if "to_edition" not in item:
-                item["to_edition"] = promoted
-        if "is_topic_candidate" not in item:
-            item["is_topic_candidate"] = has_public_value and (promoted or dup_count >= 1 or len(sources) >= 2)
-
-        weight = (1.0 + dup_count * 1.0 + (2.0 if promoted else 0.0)) if has_public_value else 0.1
-        item["candidate_weight"] = round(weight, 2)
-        routed.append(item)
-
-    return routed
-
-
 def main() -> None:
+    """依命令列參數執行測試環境重置或新聞去情緒化管線主流程。"""
     args = parse_args()
+    if args.reset:
+        clean_test_json(dry_run=args.dry_run)
+        return
+
     run_dt = now_taipei()
     run_label = sanitize_slot_name(args.slot or run_dt.strftime("run_%H%M"))
     articles_dir = (Path(args.docs_dir) / "articles").as_posix()
@@ -246,10 +96,10 @@ def main() -> None:
             threshold=args.threshold,
             articles_dir=articles_dir,
         )
-        collected = _preprocess_py_filter(raw_collected)
+        collected = filter_raw_candidates(raw_collected)
 
     if args.dry_run or (not run_stage1 and not run_stage2):
-        log_file = persist_pipeline_log(
+        log_file = publish_run_log(
             run_dt=run_dt,
             slot=run_label,
             mode_label="dry-run",
@@ -266,8 +116,8 @@ def main() -> None:
     events_for_downstream: list[dict[str, Any]] = []
 
     if run_stage1:
-        stage1_report = run_stage1_scout(
-            collected=collected,
+        stage1_report = run_triage(
+            collected=collected or {},
             hours=args.hours,
             threshold=args.threshold,
             batch_size=args.batch_size,
@@ -281,9 +131,9 @@ def main() -> None:
         )
         stage1_report["slot"] = run_label
         stage1_report["generated_at"] = run_dt.isoformat(timespec="seconds")
-        events_for_downstream = _postprocess_py_routing(stage1_report.get("events") or [])
+        events_for_downstream = apply_post_routing(stage1_report.get("events") or [])
         stage1_report["events"] = events_for_downstream
-        persist_stage1_digest(stage1_report=stage1_report, digest_output=args.digest_output)
+        publish_triage_preview(stage1_report=stage1_report, digest_output=args.digest_output)
     elif run_stage2:
         digest_path = resolve_path(args.digest_output)
         if not digest_path.is_file():
@@ -291,16 +141,16 @@ def main() -> None:
         digest_data = json.loads(digest_path.read_text(encoding="utf-8"))
         if isinstance(digest_data, dict):
             stage1_report = digest_data
-            events_for_downstream = _postprocess_py_routing(digest_data.get("events") or [])
+            events_for_downstream = apply_post_routing(digest_data.get("events") or [])
             stage1_report["events"] = events_for_downstream
-            parsed_dt = _parse_iso_taipei(digest_data.get("generated_at"))
+            parsed_dt = parse_iso_taipei(digest_data.get("generated_at"))
             if parsed_dt is not None:
                 run_dt = parsed_dt
 
     edition_events = [ev for ev in events_for_downstream if bool(ev.get("to_edition", ev.get("promote_to_edition")))]
     stage2_report: dict[str, Any] | None = None
     if run_stage2:
-        stage2_report = run_stage2_pipeline(
+        stage2_report = run_edition(
             events=edition_events,
             writer_model=args.writer_model,
             edition_prompt_file=args.edition_prompt_file,
@@ -308,7 +158,7 @@ def main() -> None:
             max_editions_per_run=args.max_editions,
         )
 
-    persisted = persist_pipeline_outputs(
+    persisted = publish_outputs(
         stage1_report=stage1_report if run_stage1 else None,
         stage2_report=stage2_report,
         docs_dir=args.docs_dir,
@@ -335,7 +185,7 @@ def main() -> None:
             enable_fulltext=args.enable_fulltext,
         )
 
-    log_file = persist_pipeline_log(
+    log_file = publish_run_log(
         run_dt=run_dt,
         slot=run_label,
         mode_label="full" if args.full else ("digest" if run_stage1 else "neutralize"),

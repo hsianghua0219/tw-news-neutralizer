@@ -1,13 +1,26 @@
+"""
+外部新聞搜尋、網頁正文摘錄與 Meta 圖片擷取工具模組。
+
+職責：
+- 搜尋 Bing News RSS 與 Google News RSS 回傳原始搜尋結果。
+- 使用 `trafilatura` 擷取外部網頁正文摘錄。
+- 解析 HTML `og:image` 與 `twitter:image` 取得代表圖網址。
+
+邊界條件：
+- 所有網路操作皆設逾時與靜默失敗保護，失敗時回傳空串列或空字串。
+- 嚴禁寫入前端版面角色標籤或業務狀態路由欄位。
+"""
 from __future__ import annotations
 
 import html
 import re
 from typing import Any
-from urllib.parse import parse_qs, quote, urljoin, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-from gemini_core import compact_text_for_ai
+from tools.tool_ai import compact_text
+from tools.tool_rss import normalize_external_image_url
 
 try:
     import trafilatura  # type: ignore
@@ -22,8 +35,16 @@ _HEADERS = {
     "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
 }
 
+_OG_IMAGE_PATTERNS = (
+    re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
+    re.compile(r'<meta[^>]+content\s*=\s*["\']([^"\']+)["\'][^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\']', re.IGNORECASE),
+    re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']twitter:image(?::src)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
+    re.compile(r'<meta[^>]+content\s*=\s*["\']([^"\']+)["\'][^>]+(?:property|name)\s*=\s*["\']twitter:image(?::src)?["\']', re.IGNORECASE),
+)
+
 
 def clean_html_text(raw: Any) -> str:
+    """移除 HTML 標籤、解碼實體並將空白合併為單一空白。"""
     if not raw:
         return ""
     s = html.unescape(str(raw))
@@ -34,28 +55,6 @@ def clean_html_text(raw: Any) -> str:
 def _is_valid_http_url(url: str) -> bool:
     u = (url or "").strip()
     return u.startswith(("http://", "https://"))
-
-
-_OG_IMAGE_PATTERNS = (
-    re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
-    re.compile(r'<meta[^>]+content\s*=\s*["\']([^"\']+)["\'][^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\']', re.IGNORECASE),
-    re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']twitter:image(?::src)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
-    re.compile(r'<meta[^>]+content\s*=\s*["\']([^"\']+)["\'][^>]+(?:property|name)\s*=\s*["\']twitter:image(?::src)?["\']', re.IGNORECASE),
-)
-_IMAGE_NOISE_RE = re.compile(r"(?:1x1|pixel|spacer|beacon|favicon|doubleclick|googlesyndication)", re.IGNORECASE)
-
-
-def _normalize_image_url(raw_url: str, base_url: str = "") -> str:
-    u = html.unescape(str(raw_url or "")).strip()
-    if not u or u.startswith("data:"):
-        return ""
-    if u.startswith("//"):
-        u = f"https:{u}"
-    elif base_url and not u.startswith(("http://", "https://")):
-        u = urljoin(base_url, u)
-    if not _is_valid_http_url(u) or _IMAGE_NOISE_RE.search(u):
-        return ""
-    return u
 
 
 def _unwrap_news_redirect_url(raw_url: str) -> str:
@@ -74,10 +73,18 @@ def _unwrap_news_redirect_url(raw_url: str) -> str:
 
 
 def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
+    """
+    擷取外部網頁前 64KB HTML 中的 `og:image` 或 `twitter:image` 網址。
+
+    輸入：
+    - url: 目標網頁連結（自動解包 Bing 跳轉連結）。
+    - timeout_sec: HTTP 逾時秒數。
+
+    輸出：
+    - 合法的 `http(s)://` 圖片網址；Google News 轉址頁、非 HTML 回應或失敗時回傳空字串。
+    """
     target = _unwrap_news_redirect_url(url)
-    if not _is_valid_http_url(target):
-        return ""
-    if "news.google.com" in target.lower():
+    if not _is_valid_http_url(target) or "news.google.com" in target.lower():
         return ""
     req = Request(target, headers=_HEADERS)
     try:
@@ -89,7 +96,7 @@ def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
         for pat in _OG_IMAGE_PATTERNS:
             m = pat.search(chunk)
             if m and m.group(1):
-                norm = _normalize_image_url(m.group(1), base_url=target)
+                norm = normalize_external_image_url(m.group(1), base_url=target)
                 if norm:
                     return norm
     except Exception:
@@ -102,9 +109,7 @@ def _fetch_xml_root(url: str, timeout_sec: float = 6.0) -> ET.Element | None:
     try:
         with urlopen(req, timeout=timeout_sec) as resp:
             raw = resp.read()
-        if not raw:
-            return None
-        return ET.fromstring(raw)
+        return ET.fromstring(raw) if raw else None
     except Exception:
         return None
 
@@ -114,6 +119,17 @@ def search_bing_news_rss(
     per_keyword_limit: int = 4,
     timeout_sec: float = 6.0,
 ) -> list[dict[str, str]]:
+    """
+    查詢 Bing News RSS 並回傳純搜尋條目串列。
+
+    輸入：
+    - keyword: 搜尋關鍵字。
+    - per_keyword_limit: 單次最多回傳筆數。
+    - timeout_sec: HTTP 逾時秒數。
+
+    輸出：
+    - 含 `keyword`, `engine`, `title`, `source`, `url`, `image`, `published_at`, `snippet` 的字典串列。
+    """
     kw = " ".join(str(keyword or "").split()).strip()
     if not kw:
         return []
@@ -125,10 +141,10 @@ def search_bing_news_rss(
     out: list[dict[str, str]] = []
     seen_urls: set[str] = set()
     for item in root.findall(".//item"):
-        title = compact_text_for_ai(clean_html_text(item.findtext("title")), max_chars=90)
+        title = compact_text(clean_html_text(item.findtext("title")), max_chars=90)
         link = (item.findtext("link") or "").strip()
         pub_date = (item.findtext("pubDate") or "").strip()
-        snippet = compact_text_for_ai(clean_html_text(item.findtext("description")), max_chars=200)
+        snippet = compact_text(clean_html_text(item.findtext("description")), max_chars=200)
 
         source = ""
         image_url = ""
@@ -138,7 +154,7 @@ def search_bing_news_rss(
                 source = " ".join(clean_html_text(child.text).split()).strip()
             elif tag_local in {"image", "thumbnail", "content"} and not image_url:
                 cand = (child.attrib.get("url") or child.attrib.get("href") or child.text or "").strip()
-                norm_img = _normalize_image_url(cand, base_url=link)
+                norm_img = normalize_external_image_url(cand, base_url=link)
                 if norm_img:
                     image_url = norm_img
 
@@ -148,9 +164,6 @@ def search_bing_news_rss(
         out.append({
             "keyword": kw,
             "engine": "bing",
-            "role": "相關新聞",
-            "tag": "相關新聞",
-            "origin": "search",
             "title": title,
             "source": source or "Bing新聞",
             "url": link,
@@ -168,13 +181,21 @@ def search_google_news_rss(
     per_keyword_limit: int = 4,
     timeout_sec: float = 6.0,
 ) -> list[dict[str, str]]:
+    """
+    查詢 Google News RSS 並回傳純搜尋條目串列（自動拆離標題尾端媒體名稱）。
+
+    輸入：
+    - keyword: 搜尋關鍵字。
+    - per_keyword_limit: 單次最多回傳筆數。
+    - timeout_sec: HTTP 逾時秒數。
+
+    輸出：
+    - 含 `keyword`, `engine`, `title`, `source`, `url`, `published_at`, `snippet` 的字典串列。
+    """
     kw = " ".join(str(keyword or "").split()).strip()
     if not kw:
         return []
-    url = (
-        f"https://news.google.com/rss/search?q={quote(kw)}"
-        "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
-    )
+    url = f"https://news.google.com/rss/search?q={quote(kw)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
     root = _fetch_xml_root(url, timeout_sec=timeout_sec)
     if root is None:
         return []
@@ -182,10 +203,10 @@ def search_google_news_rss(
     out: list[dict[str, str]] = []
     seen_urls: set[str] = set()
     for item in root.findall(".//item"):
-        title = compact_text_for_ai(clean_html_text(item.findtext("title")), max_chars=90)
+        title = compact_text(clean_html_text(item.findtext("title")), max_chars=90)
         link = (item.findtext("link") or "").strip()
         pub_date = (item.findtext("pubDate") or "").strip()
-        snippet = compact_text_for_ai(clean_html_text(item.findtext("description")), max_chars=160)
+        snippet = compact_text(clean_html_text(item.findtext("description")), max_chars=160)
 
         source = ""
         source_el = item.find("source")
@@ -202,9 +223,6 @@ def search_google_news_rss(
         out.append({
             "keyword": kw,
             "engine": "google",
-            "role": "相關新聞",
-            "tag": "相關新聞",
-            "origin": "search",
             "title": title,
             "source": source or "Google新聞",
             "url": link,
@@ -217,6 +235,17 @@ def search_google_news_rss(
 
 
 def extract_fulltext_excerpt(url: str, max_chars: int = 240, timeout_sec: float = 6.0) -> str:
+    """
+    透過 `trafilatura` 擷取並壓縮網頁正文摘錄。
+
+    輸入：
+    - url: 目標網頁連結。
+    - max_chars: 摘錄最大字元數。
+    - timeout_sec: 下載逾時秒數。
+
+    輸出：
+    - 字數 >= 30 的壓縮正文；未安裝套件或擷取不足時回傳空字串。
+    """
     if not _is_valid_http_url(url) or trafilatura is None:
         return ""
     try:
@@ -233,7 +262,7 @@ def extract_fulltext_excerpt(url: str, max_chars: int = 240, timeout_sec: float 
             include_tables=False,
             favor_recall=False,
         )
-        excerpt = compact_text_for_ai(str(text or ""), max_chars=max_chars)
+        excerpt = compact_text(str(text or ""), max_chars=max_chars)
         return excerpt if len(excerpt) >= 30 else ""
     except Exception:
         return ""
@@ -247,6 +276,20 @@ def fetch_dual_news_evidence(
     max_fulltext_items: int = 2,
     timeout_sec: float = 6.0,
 ) -> dict[str, Any]:
+    """
+    整合 Bing 與 Google 雙引擎新聞搜尋結果與摘要線索。
+
+    輸入：
+    - keywords: 搜尋關鍵字清單（最多取前 4 組）。
+    - per_keyword_limit: 每組關鍵字單一引擎筆數上限。
+    - max_links: `search_results` 回傳筆數上限。
+    - enable_fulltext: 是否啟用正文摘錄。
+    - max_fulltext_items: 最多進行正文摘錄的連結數。
+    - timeout_sec: 網路逾時秒數。
+
+    輸出：
+    - 字典含 `search_results`（去重後原始搜尋條目）、`bing_notes`、`google_angles`、`items`（最多 12 筆原始紀錄）。
+    """
     bing_items: list[dict[str, str]] = []
     google_items: list[dict[str, str]] = []
     seen_urls: set[str] = set()
@@ -262,12 +305,9 @@ def fetch_dual_news_evidence(
                 seen_urls.add(g_row["url"])
                 google_items.append(g_row)
 
-    related_links: list[dict[str, str]] = []
+    search_results: list[dict[str, str]] = []
     for row in (bing_items + google_items)[:max_links]:
-        rl_item = {
-            "role": "相關新聞",
-            "tag": "相關新聞",
-            "origin": "search",
+        entry: dict[str, str] = {
             "engine": row["engine"],
             "source": row["source"],
             "title": row["title"],
@@ -275,8 +315,8 @@ def fetch_dual_news_evidence(
             "published_at": row["published_at"],
         }
         if row.get("image"):
-            rl_item["image"] = row["image"]
-        related_links.append(rl_item)
+            entry["image"] = row["image"]
+        search_results.append(entry)
 
     bing_notes: list[str] = []
     fulltext_used = 0
@@ -288,17 +328,17 @@ def fetch_dual_news_evidence(
                 bing_notes.append(f"[{row['source']}／摘錄] {excerpt}")
                 continue
         raw_note = row.get("snippet") or row.get("title") or ""
-        comp = compact_text_for_ai(raw_note, max_chars=180)
+        comp = compact_text(raw_note, max_chars=180)
         if len(comp) >= 8:
             bing_notes.append(f"[{row['source']}] {comp}")
 
     google_angles: list[str] = []
     for g_row in google_items[:5]:
-        t = compact_text_for_ai(g_row.get("title") or "", max_chars=90)
+        t = compact_text(g_row.get("title") or "", max_chars=90)
         if len(t) >= 4:
             google_angles.append(f"[{g_row['source']}] {t}")
 
-    legacy_items: list[dict[str, str]] = [
+    items: list[dict[str, str]] = [
         {
             "keyword": r["keyword"],
             "title": r["title"],
@@ -312,8 +352,8 @@ def fetch_dual_news_evidence(
     ]
 
     return {
-        "related_links": related_links,
+        "search_results": search_results,
         "bing_notes": bing_notes,
         "google_angles": google_angles,
-        "legacy_items": legacy_items,
+        "items": items,
     }

@@ -1,45 +1,46 @@
+"""
+正刊長文生成、同事件進展追加與關聯脈絡組裝模組。
+
+職責：
+- 依配額挑選正刊候選並建立來源索引表（`main`, `supp_1..N`）。
+- 區分全新正刊（`new`）、跨階段續寫（`new_stage`，串接前篇脈絡）與同事件補充（`append_update`）三種編輯提示。
+- 呼叫編輯模型並依 `used_ref_ids` 嚴格回篩實際採納與相關連結，正規化雙觀點結構。
+
+邊界條件：
+- 候選筆數為 0 時直接回傳空報表而不讀取 API Key。
+- 單篇產出或解析失敗時記錄錯誤紀錄並繼續處理其餘候選。
+"""
 from __future__ import annotations
 
-import json
-from pathlib import Path
-import re
 from typing import Any
 
-from google import genai
-from google.genai import types
-
-from gemini_core import (
-    DEFAULT_EDITION_PROMPT_FILE,
-    DEFAULT_WRITER_MODEL,
+from tools.tool_ai import (
+    DEFAULT_MODEL,
+    build_json_generation_config,
     call_with_503_retry,
-    compact_text_for_ai,
+    compact_text,
+    create_genai_client,
     extract_usage,
     load_prompt_text,
+    parse_json_dict,
     resolve_api_key,
-    resolve_path,
 )
+from tools.tool_filter import clamp_compact_label
+from tools.tool_storage import load_json_dict, resolve_path
 
+DEFAULT_WRITER_MODEL = DEFAULT_MODEL
+DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
 MAX_SUPP_REFS = 5
 MAX_ARTICLE_CHARS = 750
 
 
-def _sanitize_tag(raw: Any) -> str:
-    tag = re.sub(r"\s+", "", str(raw or "").strip())
-    return tag[:4] if len(tag) > 4 else tag
-
-
-def _select_edition_candidates(
-    events: list[dict[str, Any]],
-    max_editions: int,
-) -> list[dict[str, Any]]:
+def _select_edition_candidates(events: list[dict[str, Any]], max_editions: int) -> list[dict[str, Any]]:
     promoted = [
         ev
         for ev in events
         if isinstance(ev, dict) and bool(ev.get("to_edition", ev.get("promote_to_edition")))
     ]
-    if max_editions > 0:
-        return promoted[:max_editions]
-    return promoted
+    return promoted[:max_editions] if max_editions > 0 else promoted
 
 
 def _build_ref_registry(ev: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
@@ -118,13 +119,9 @@ def _load_existing_edition_doc(meta: dict[str, Any] | None) -> tuple[dict[str, A
 
     for raw_path in candidates:
         p = resolve_path(raw_path)
-        if p.is_file():
-            try:
-                data = json.loads(p.read_text(encoding="utf-8"))
-                if isinstance(data, dict):
-                    return data, str(p)
-            except Exception:
-                continue
+        data = load_json_dict(p)
+        if data:
+            return data, str(p)
     return {}, ""
 
 
@@ -137,27 +134,27 @@ def _format_refs_block(
     lines: list[str] = []
     if primary:
         lines.append(
-            f"[ID: main] 來源：{primary.get('source') or '未知'}｜{compact_text_for_ai(str(primary.get('title') or ''), max_chars=90)}｜{primary.get('url') or ''}"
+            f"[ID: main] 來源：{primary.get('source') or '未知'}｜{compact_text(str(primary.get('title') or ''), max_chars=90)}｜{primary.get('url') or ''}"
         )
-        p_sum = compact_text_for_ai(str(primary.get("summary") or ""), max_chars=summary_max_chars)
+        p_sum = compact_text(str(primary.get("summary") or ""), max_chars=summary_max_chars)
         if p_sum:
             lines.append(f"[ID: main] 來源摘要：{p_sum}")
     else:
         lines.append("主來源：無")
 
     for ref_id, ref in ordered_supps:
-        r_sum = compact_text_for_ai(str(ref.get("summary") or ""), max_chars=160)
+        r_sum = compact_text(str(ref.get("summary") or ""), max_chars=160)
         lines.append(
-            f"[ID: {ref_id}] 來源：{ref.get('source') or '未知'}｜{compact_text_for_ai(str(ref.get('title') or ''), max_chars=90)}｜{ref.get('url') or ''}"
+            f"[ID: {ref_id}] 來源：{ref.get('source') or '未知'}｜{compact_text(str(ref.get('title') or ''), max_chars=90)}｜{ref.get('url') or ''}"
             + (f"｜{r_sum}" if r_sum else "")
         )
 
-    bing_notes = [compact_text_for_ai(str(n), max_chars=180) for n in (ev.get("search_comparison_notes") or []) if str(n).strip()]
+    bing_notes = [compact_text(str(n), max_chars=180) for n in (ev.get("search_comparison_notes") or []) if str(n).strip()]
     if bing_notes:
         lines.append("Bing 搜尋對照線索（僅供脈絡與細節核對，勿擅自擴編無依據事實）：")
         lines.extend(f"- {n}" for n in bing_notes[:4])
 
-    google_angles = [compact_text_for_ai(str(a), max_chars=90) for a in (ev.get("google_cross_angles") or []) if str(a).strip()]
+    google_angles = [compact_text(str(a), max_chars=90) for a in (ev.get("google_cross_angles") or []) if str(a).strip()]
     if google_angles:
         lines.append("Google 新聞交叉視角（供多方切入點比對）：")
         lines.extend(f"- {a}" for a in google_angles[:5])
@@ -176,16 +173,16 @@ def _format_event_for_writer(
     lines = [
         f"指紋：{ev.get('fp') or ''}",
         f"上游分類：{ev.get('category') or '社會'}",
-        f"上游標籤：{_sanitize_tag(ev.get('tag'))}",
-        f"初擬標題：{compact_text_for_ai(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
-        f"初擬摘要：{compact_text_for_ai(str(ev.get('digest') or ''), max_chars=300)}",
+        f"上游標籤：{clamp_compact_label(ev.get('tag'), max_chars=4)}",
+        f"初擬標題：{compact_text(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
+        f"初擬摘要：{compact_text(str(ev.get('digest') or ''), max_chars=300)}",
     ]
     if length_hint:
         lines.append(f"篇幅評估建議：{length_hint}（全篇嚴格控制在 {MAX_ARTICLE_CHARS} 字以內，勿無限延伸發散）")
 
     if prev_edition_doc:
         prev_title = str(prev_edition_doc.get("title") or "").strip()
-        prev_bg = compact_text_for_ai(str(prev_edition_doc.get("background") or ""), max_chars=320)
+        prev_bg = compact_text(str(prev_edition_doc.get("background") or ""), max_chars=320)
         prev_fp = str(ev.get("previous_fp") or prev_edition_doc.get("fp") or "").strip()
         lines.append(
             f"前情與舊文脈絡（new_stage｜前篇指紋：{prev_fp}｜前篇標題：{prev_title}）：\n"
@@ -194,7 +191,6 @@ def _format_event_for_writer(
         )
 
     lines.extend(_format_refs_block(ev, ordered_supps, summary_max_chars=summary_max_chars))
-
     lines.append(
         "請在 JSON 中回傳 used_ref_ids（字串陣列，僅填入實際融入報導且有效之來源 ID，例如 [\"main\", \"supp_1\"]；"
         "若某補充來源無關、錯誤或未採用，請勿放入 used_ref_ids，也勿在閱讀提醒中提及剔除或錯誤引用）。"
@@ -209,7 +205,7 @@ def _format_append_update_prompt(
     summary_max_chars: int = 240,
 ) -> str:
     existing_title = str(existing_doc.get("title") or ev.get("title") or "").strip()
-    existing_bg = compact_text_for_ai(str(existing_doc.get("background") or ""), max_chars=520)
+    existing_bg = compact_text(str(existing_doc.get("background") or ""), max_chars=520)
     existing_persp = existing_doc.get("perspectives") if isinstance(existing_doc.get("perspectives"), dict) else {}
     existing_pts: list[str] = []
     for sk in ("side_a", "side_b"):
@@ -228,7 +224,7 @@ def _format_append_update_prompt(
     ]
     if existing_pts:
         lines.append("既有觀點整理：" + " ｜ ".join(existing_pts))
-    progress_hint = compact_text_for_ai(str(ev.get("progress_summary") or ev.get("digest") or ""), max_chars=240)
+    progress_hint = compact_text(str(ev.get("progress_summary") or ev.get("digest") or ""), max_chars=240)
     if progress_hint:
         lines.append(f"上游初判新進展：{progress_hint}")
 
@@ -251,7 +247,7 @@ def _normalize_perspectives(raw_persp: Any) -> dict[str, Any]:
             return {"label": "" if allow_empty else default_label, "points": []}
         label = str(side_obj.get("label") or "").strip()
         raw_pts = side_obj.get("points") if isinstance(side_obj.get("points"), list) else []
-        points = [compact_text_for_ai(str(p), max_chars=240) for p in raw_pts if str(p).strip()]
+        points = [compact_text(str(p), max_chars=240) for p in raw_pts if str(p).strip()]
         if allow_empty and not points and not label:
             return {"label": "", "points": []}
         return {"label": label or default_label, "points": points}
@@ -297,25 +293,13 @@ def _parse_writer_article(
         or "未命名正刊報導"
     ).strip() or "未命名正刊報導"
 
-    published_at = str(
-        parsed.get("published_at")
-        or primary.get("published_at")
-        or ""
-    ).strip()
-
-    background = compact_text_for_ai(
-        str(
-            parsed.get("background")
-            or parsed.get("summary")
-            or fallback_ev.get("digest")
-            or ""
-        ),
+    published_at = str(parsed.get("published_at") or primary.get("published_at") or "").strip()
+    background = compact_text(
+        str(parsed.get("background") or parsed.get("summary") or fallback_ev.get("digest") or ""),
         max_chars=MAX_ARTICLE_CHARS,
     )
-
     inherited_category = str(fallback_ev.get("category") or "社會").strip() or "社會"
-    inherited_tag = _sanitize_tag(fallback_ev.get("tag"))
-
+    inherited_tag = clamp_compact_label(fallback_ev.get("tag"), max_chars=4)
     raw_used_ids = parsed.get("used_ref_ids") if isinstance(parsed.get("used_ref_ids"), list) else []
 
     article_obj = {
@@ -325,31 +309,30 @@ def _parse_writer_article(
         "published_at": published_at,
         "background": background,
         "perspectives": _normalize_perspectives(parsed.get("perspectives")),
-        "notice": compact_text_for_ai(str(parsed.get("notice") or ""), max_chars=240),
+        "notice": compact_text(str(parsed.get("notice") or ""), max_chars=240),
         "needs_followup": bool(parsed.get("needs_followup", False)),
     }
     return article_obj, raw_used_ids
 
 
-def _parse_json_dict_response(raw_text: str) -> dict[str, Any]:
-    cleaned_json_text = (raw_text or "").strip()
-    if cleaned_json_text.startswith("```"):
-        cleaned_json_text = "\n".join(
-            line for line in cleaned_json_text.splitlines() if not line.strip().startswith("```")
-        ).strip()
-    parsed_obj = json.loads(cleaned_json_text)
-    if not isinstance(parsed_obj, dict):
-        raise ValueError("正刊模型回傳非 JSON 物件")
-    return parsed_obj
-
-
-def run_stage2_pipeline(
+def run_edition(
     events: list[dict[str, Any]],
     max_editions_per_run: int = 3,
     writer_model: str = DEFAULT_WRITER_MODEL,
     edition_prompt_file: str = DEFAULT_EDITION_PROMPT_FILE,
     max_retries: int = 3,
 ) -> dict[str, Any]:
+    """
+    執行第二階段正刊長文生成與舊正刊進展追加判斷。
+
+    輸入：
+    - events: 經下游路由的正刊候選事件串列。
+    - max_editions_per_run: 單輪正刊生成筆數上限。
+    - writer_model, edition_prompt_file, max_retries: 編輯模型設定與重試次數。
+
+    輸出：
+    - 第二階段報告字典，含成功/跳過/失敗計數、Token 用量及 `articles` 產物陣列。
+    """
     candidates = _select_edition_candidates(events, max_editions=max_editions_per_run)
     if not candidates:
         return {
@@ -368,12 +351,8 @@ def run_stage2_pipeline(
     system_instruction, prompt_source = load_prompt_text(edition_prompt_file)
     print(f"[Editor 正刊] 模型：{writer_model} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
 
-    client = genai.Client(api_key=writer_key)
-    config = types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        temperature=0.2,
-        response_mime_type="application/json",
-    )
+    client = create_genai_client(writer_key)
+    config = build_json_generation_config(system_instruction=system_instruction, temperature=0.2)
 
     articles_out: list[dict[str, Any]] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
@@ -386,7 +365,7 @@ def run_stage2_pipeline(
         fp = str(ev.get("fp") or "").strip()
         event_action = str(ev.get("event_action") or "new").strip().lower()
         inherited_category = str(ev.get("category") or "社會").strip() or "社會"
-        inherited_tag = _sanitize_tag(ev.get("tag"))
+        inherited_tag = clamp_compact_label(ev.get("tag"), max_chars=4)
         fallback_primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
         fallback_supps = ev.get("supplemental_refs") if isinstance(ev.get("supplemental_refs"), list) else []
         related_links = list(ev.get("related_links") or [])
@@ -404,9 +383,9 @@ def run_stage2_pipeline(
                     for k in total_usage:
                         total_usage[k] += int(usage.get(k) or 0)
 
-                    parsed_obj = _parse_json_dict_response(raw_text)
+                    parsed_obj = parse_json_dict(raw_text)
                     has_new_progress = bool(parsed_obj.get("has_new_progress", False))
-                    update_note = compact_text_for_ai(str(parsed_obj.get("update_note") or ""), max_chars=240)
+                    update_note = compact_text(str(parsed_obj.get("update_note") or ""), max_chars=240)
                     if not has_new_progress or not update_note:
                         skipped_no_progress_count += 1
                         articles_out.append({
@@ -437,12 +416,12 @@ def run_stage2_pipeline(
                         adopted_ids=set(used_ids),
                     )
                     side_a_pts = [
-                        compact_text_for_ai(str(p), max_chars=240)
+                        compact_text(str(p), max_chars=240)
                         for p in (parsed_obj.get("side_a_new_points") or [])
                         if str(p).strip()
                     ]
                     side_b_pts = [
-                        compact_text_for_ai(str(p), max_chars=240)
+                        compact_text(str(p), max_chars=240)
                         for p in (parsed_obj.get("side_b_new_points") or [])
                         if str(p).strip()
                     ]
@@ -453,7 +432,7 @@ def run_stage2_pipeline(
                         "error": "",
                         "existing_file_path": existing_file_path,
                         "category": str(existing_doc.get("category") or inherited_category),
-                        "tag": _sanitize_tag(existing_doc.get("tag") or inherited_tag),
+                        "tag": clamp_compact_label(existing_doc.get("tag") or inherited_tag, max_chars=4),
                         "title": str(existing_doc.get("title") or ev.get("title") or "").strip(),
                         "published_at": str(existing_doc.get("published_at") or "").strip(),
                         "image": str(ev.get("image") or out_primary.get("image") or "").strip(),
@@ -467,7 +446,7 @@ def run_stage2_pipeline(
                             "update_note": update_note,
                             "side_a_new_points": side_a_pts,
                             "side_b_new_points": side_b_pts,
-                            "notice": compact_text_for_ai(str(parsed_obj.get("notice") or ""), max_chars=240),
+                            "notice": compact_text(str(parsed_obj.get("notice") or ""), max_chars=240),
                         },
                         "article": None,
                         "usage": usage,
@@ -509,8 +488,7 @@ def run_stage2_pipeline(
             for k in total_usage:
                 total_usage[k] += int(usage.get(k) or 0)
 
-            parsed_obj = _parse_json_dict_response(raw_text)
-
+            parsed_obj = parse_json_dict(raw_text)
             article_obj, _ = _parse_writer_article(parsed_obj, ev)
             out_primary, out_supps, used_ids = _filter_sources_by_ids(
                 parsed=parsed_obj,
@@ -601,6 +579,3 @@ def run_stage2_pipeline(
         "articles": articles_out,
         "total_usage": total_usage,
     }
-
-
-run_stage2_neutralize = run_stage2_pipeline
