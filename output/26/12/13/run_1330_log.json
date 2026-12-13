@@ -1,0 +1,134 @@
+{
+  "date": "26/12/13",
+  "slot": "run_1330",
+  "mode": "full",
+  "recorded_at": "2026-12-13T13:30:56+08:00",
+  "collection_log": {
+    "raw_count": 53,
+    "already_published_skipped": 0,
+    "deduped_skipped": 1,
+    "filtered_out_skipped": 0,
+    "candidate_count": 52,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 6,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 15,
+        "scanned": 40,
+        "errors": 0
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 28,
+        "scanned": 48,
+        "errors": 0
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 4,
+        "scanned": 15,
+        "errors": 0
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 22,
+    "edition_candidate_count": 5,
+    "usage": {
+      "prompt_tokens": 13198,
+      "candidates_tokens": 5171,
+      "total_tokens": 18369
+    }
+  },
+  "stage2_log": {
+    "total_events": 3,
+    "edition_ok_count": 3,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/13/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 5653,
+      "candidates_tokens": 1617,
+      "total_tokens": 7270
+    },
+    "articles": [
+      {
+        "fp": "1213_華航免稅品服務_停售規劃",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1442,
+          "candidates_tokens": 559,
+          "total_tokens": 2001
+        },
+        "article_file": "./articles/26/12/13/1213_華航免稅品服務_停售規劃.json",
+        "error": null
+      },
+      {
+        "fp": "1213_央廣四語文化美食音樂祭_新住民移工",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1836,
+          "candidates_tokens": 475,
+          "total_tokens": 2311
+        },
+        "article_file": "./articles/26/12/13/1213_央廣四語文化美食音樂祭_新住民移工.json",
+        "error": null
+      },
+      {
+        "fp": "1213_G20峰會川習會_延長貿易休戰",
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2375,
+          "candidates_tokens": 583,
+          "total_tokens": 2958
+        },
+        "article_file": "./articles/26/12/13/1213_G20峰會川習會_延長貿易休戰.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 18369,
+    "stage2_tokens": 7270,
+    "phenomenon_tokens": 0,
+    "total_tokens": 25639
+  },
+  "errors": []
+}

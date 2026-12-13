@@ -1,31 +1,42 @@
 {
-  "updated_at": "2026-12-13T03:29:55+08:00",
+  "updated_at": "2026-12-13T13:30:56+08:00",
   "daily_reset_hour": 0,
   "writer_model": "gemini-3.5-flash-lite",
   "latest_edition": {
     "date": "26/12/13",
     "cycle_date": "26/12/13",
-    "slot": "run_0329",
-    "generated_at": "2026-12-13T03:29:55+08:00",
-    "article_count": 3,
-    "digest_count": 1,
-    "edition_count": 2,
-    "total_tokens": 11397,
+    "slot": "run_1330",
+    "generated_at": "2026-12-13T13:30:56+08:00",
+    "article_count": 22,
+    "digest_count": 19,
+    "edition_count": 3,
+    "total_tokens": 25639,
     "edition_file": "./editions/26/12/13/latest.json"
   },
-  "latest_article_count": 3,
-  "edition_total_count": 22,
-  "digest_count": 1,
-  "edition_count": 2,
+  "latest_article_count": 22,
+  "edition_total_count": 25,
+  "digest_count": 19,
+  "edition_count": 3,
   "total_usage": {
-    "prompt_tokens": 10098,
-    "candidates_tokens": 1299,
-    "total_tokens": 11397
+    "prompt_tokens": 18851,
+    "candidates_tokens": 6788,
+    "total_tokens": 25639
   },
   "monthly_usage": {
-    "26/12": 97691
+    "26/12": 123330
   },
   "recent_editions": [
+    {
+      "date": "26/12/13",
+      "cycle_date": "26/12/13",
+      "slot": "run_1330",
+      "generated_at": "2026-12-13T13:30:56+08:00",
+      "article_count": 22,
+      "digest_count": 19,
+      "edition_count": 3,
+      "total_tokens": 25639,
+      "edition_file": "./editions/26/12/13/latest.json"
+    },
     {
       "date": "26/12/13",
       "cycle_date": "26/12/13",
