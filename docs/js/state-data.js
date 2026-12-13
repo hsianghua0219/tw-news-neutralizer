@@ -559,16 +559,114 @@
     });
   }
 
+  function getOutletCount(item) {
+    const rawNames = Array.isArray(item?.source_names)
+      ? item.source_names.map((x) => String(x || "").trim()).filter(Boolean)
+      : [];
+    if (rawNames.length) return new Set(rawNames).size;
+    const sources = normalizeSources(item);
+    return new Set(sources.map((s) => s.source).filter(Boolean)).size;
+  }
+
+  function computeIntrinsicImportanceScore(item) {
+    const explicit = Number(item?.importance_score);
+    if (Number.isFinite(explicit) && explicit >= 0) return explicit;
+
+    const outletCount = getOutletCount(item);
+    const outletScore = Math.min(28, Math.max(0, outletCount - 1) * 6 + (outletCount >= 1 ? 4 : 0));
+
+    const linkCount = normalizeSources(item).length;
+    const suppCount = Array.isArray(item?.supplemental_refs) ? item.supplemental_refs.length : 0;
+    const corrobScore = Math.min(20, suppCount * 4 + Math.max(0, linkCount - 1) * 2);
+
+    const updatesCount = Array.isArray(item?.updates) ? item.updates.length : 0;
+    const hasPrevStage = Boolean(item?.previous_edition && item.previous_edition.fp);
+    const needsFollowup = Boolean(item?.needs_followup);
+    const continuityScore = Math.min(
+      20,
+      updatesCount * 6 + (hasPrevStage ? 8 : 0) + (needsFollowup ? 2 : 0)
+    );
+
+    const persp = item?.perspectives || {};
+    const sideAPts = Array.isArray(persp.side_a?.points)
+      ? persp.side_a.points.filter((p) => String(p || "").trim()).length
+      : 0;
+    const sideBPts = Array.isArray(persp.side_b?.points)
+      ? persp.side_b.points.filter((p) => String(p || "").trim()).length
+      : 0;
+    const dualPersp = sideAPts > 0 && sideBPts > 0;
+    const bodyChars = String(item?.background || "").trim().length;
+    const depthScore = (dualPersp ? 6 : 0) + (sideAPts + sideBPts >= 4 ? 3 : 0) + (bodyChars >= 420 ? 3 : 0);
+
+    return outletScore + corrobScore + continuityScore + depthScore;
+  }
+
+  function buildTopicLinkMap() {
+    const byFp = new Map();
+    for (const topic of state.topics || []) {
+      if (!topic || typeof topic !== "object") continue;
+      const title = String(topic.issue_title || topic.title || "").trim();
+      const reportCount = Math.max(1, Number(topic.report_count ?? topic.hit_count ?? 1));
+
+      const register = (fp, isDirect) => {
+        const cleanFp = String(fp || "").trim();
+        if (!cleanFp) return;
+        const bonus = (isDirect ? 22 : 18) + Math.min(8, Math.max(0, reportCount - 1) * 2);
+        const prev = byFp.get(cleanFp);
+        if (!prev || bonus > prev.bonus) {
+          byFp.set(cleanFp, { title, reportCount, bonus });
+        }
+      };
+
+      register(topic.edition_fp, true);
+      register(topic.article_fp, true);
+      if (Array.isArray(topic.source_fps)) {
+        for (const sfp of topic.source_fps) register(sfp, true);
+      }
+      const matched = findGeneratedEdition(topic);
+      if (matched?.fp) register(matched.fp, false);
+    }
+    return byFp;
+  }
+
   function getTimelineNodes() {
+    const topicMap = buildTopicLinkMap();
     return (state.articles || [])
       .filter((item) => item && getContentType(item) === "edition" && isCategoryEnabled(getCategory(item)))
-      .map((item) => ({
-        id: String(item.fp || ""),
-        title: item.title || "未命名多源彙整",
-        category: getCategory(item),
-        timestamp: item.published_at || "",
-        scoreBase: 8 + normalizeSources(item).length,
-      }))
+      .map((item) => {
+        const fp = String(item.fp || "").trim();
+        const prevFp = String(item?.previous_edition?.fp || "").trim();
+        const topicHit = topicMap.get(fp) || (prevFp ? topicMap.get(prevFp) : null) || null;
+
+        const outletCount = getOutletCount(item);
+        const linkCount = normalizeSources(item).length;
+        const updateCount = Array.isArray(item?.updates) ? item.updates.length : 0;
+        const isNewStage = Boolean(prevFp);
+        const intrinsicScore = computeIntrinsicImportanceScore(item);
+        const topicBonus = topicHit ? topicHit.bonus : 0;
+        const weight = Math.round((intrinsicScore + topicBonus) * 10) / 10;
+
+        let tier = "sm";
+        if (weight >= 58) tier = "xl";
+        else if (weight >= 36) tier = "lg";
+        else if (weight >= 18) tier = "md";
+
+        return {
+          id: fp,
+          title: item.title || "未命名多源彙整",
+          category: getCategory(item),
+          timestamp: item.published_at || "",
+          weight,
+          tier,
+          inTopic: Boolean(topicHit),
+          topicTitle: topicHit?.title || "",
+          outletCount,
+          linkCount,
+          updateCount,
+          isNewStage,
+          scoreBase: weight,
+        };
+      })
       .sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
   }
 
@@ -621,7 +719,7 @@
     const candidatePaths = new Set();
     if (latest.edition_file) candidatePaths.add(normalizeRelPath(latest.edition_file));
     candidatePaths.add(`./editions/${targetDate}/latest.json`);
-    for (const entry of recent.slice(0, 7)) {
+    for (const entry of recent.slice(0, 36)) {
       if (entry?.edition_file) candidatePaths.add(normalizeRelPath(entry.edition_file));
       else if (entry?.date) candidatePaths.add(`./editions/${entry.date}/latest.json`);
     }

@@ -9,7 +9,7 @@
 
 邊界條件：
 - 今日已處理且未指定強制執行時，僅保存更新後權重池並回傳 `skipped`。
-- 議題模型呼叫或解析失敗時保留權重池並回傳 `error`，不覆寫既有議題庫。
+- 提示詞載入、議題模型呼叫或解析失敗時保留權重池並回傳 `error`，不覆寫既有議題庫。
 """
 from __future__ import annotations
 
@@ -38,18 +38,6 @@ from tools.tool_web import fetch_dual_news_evidence
 
 DEFAULT_PHENOMENON_MODEL = DEFAULT_MODEL
 DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
-
-_DEFAULT_ISSUE_SYSTEM_INSTRUCTION = """{current_time} 公共事務與時事議題編輯。依循 BBC 編輯準則、公視製播準則與 Constructive Journalism，重公共利益、準確性與平衡，嚴禁幻覺、腦補或硬湊。
-
-任務：
-比對當批次報導、外部預查線索與既有議題，判斷是否有具長期結構、制度脈絡或實質大眾利益價值的公共議題正在形成或延續，並整合相關報導脈絡。單日最多聚焦 1 個核心議題。
-- 符合既有議題：須具實質新進展、新數據或新表態方設 confirmed=true，填寫 matched_existing_id，更新 issue_title、60-120 字 summary 與精簡 perspectives，並在 related_indices 列出相關報導整數 idx；僅重複已收錄舊聞則跳過。
-- 形成新公共議題：僅限涉及大眾利益、制度治理或跨群體影響之議題，設 confirmed=true，matched_existing_id 留空字串，填寫 10-22 字中性 issue_title、60-120 字客觀 summary 與精簡 perspectives（有對立寫各方立場，共識議題寫推動阻力／限制如成本預算、用地限制、境外壓力或既得利益阻礙，不硬湊反方），列出 related_indices 整數 idx。
-- 缺乏公共價值、純零星雜訊或政黨派系／議會人事互動：confirmed=false，issue_title=""，summary=""，perspectives=[]，related_indices=[]。
-- 禁止輸出 category 或 tag，分類與標籤由系統沿用上游或既有議題。
-
-僅輸出 raw JSON（no markdown fence）：
-{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[],"related_indices":[]}"""
 
 _CATEGORY_WEIGHT_MULTIPLIER: dict[str, float] = {
     "政治": 0.5,
@@ -676,6 +664,21 @@ def run_topic_tracker(
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
         }
 
+    try:
+        raw_prompt, prompt_source = load_prompt_text(prompt_file)
+    except Exception as exc:
+        _save_pool(pool_path, pool, now_iso, base_dt)
+        print(f"[錯誤] 載入議題提示詞失敗，停止本輪議題追蹤：{exc}")
+        return {
+            "status": "error",
+            "error": str(exc),
+            "recorded": False,
+            "issue_id": "",
+            "topics_file": store_path.as_posix(),
+            "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+        }
+    system_instruction = raw_prompt.replace("{current_time}", base_dt.strftime("%Y-%m-%d %H:%M"))
+
     keywords = _collect_search_keywords_from_top(top_candidates, max_keywords=4)
     ev_bundle = fetch_dual_news_evidence(
         keywords=keywords,
@@ -721,14 +724,6 @@ def run_topic_tracker(
         })
 
     api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
-    try:
-        raw_prompt, prompt_source = load_prompt_text(prompt_file)
-        system_instruction = raw_prompt.replace("{current_time}", base_dt.strftime("%Y-%m-%d %H:%M"))
-    except Exception:
-        system_instruction = _DEFAULT_ISSUE_SYSTEM_INSTRUCTION.replace(
-            "{current_time}", base_dt.strftime("%Y-%m-%d %H:%M")
-        )
-        prompt_source = "built_in_default"
 
     compact_existing = [
         {

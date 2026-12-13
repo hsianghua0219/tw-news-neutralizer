@@ -193,6 +193,49 @@ def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     return {"label": label or fallback_label, "points": points}
 
 
+def compute_article_importance_score(doc: dict[str, Any]) -> float:
+    """
+    計算文章的後端基礎重要性權重（0–80 分，不含前端即時議題加權）。
+
+    輸入：
+    - doc: 規範文章或前端卡片字典。
+
+    輸出：
+    - 綜合媒體來源廣度、聚類報導熱度、跨輪追蹤延續性與多方視角深度的分數。
+    """
+    valid_sources = [s for s in (doc.get("sources") or []) if isinstance(s, dict)]
+    source_names = [str(x).strip() for x in (doc.get("source_names") or []) if str(x).strip()]
+    if not source_names:
+        seen_names: set[str] = set()
+        for src in valid_sources:
+            name = str(src.get("source") or "").strip()
+            if name and name not in seen_names:
+                seen_names.add(name)
+                source_names.append(name)
+
+    outlet_count = len(source_names)
+    outlet_score = min(28, max(0, outlet_count - 1) * 6 + (4 if outlet_count >= 1 else 0))
+
+    supp_count = len([s for s in (doc.get("supplemental_refs") or []) if isinstance(s, dict)])
+    link_count = len(valid_sources)
+    corroboration_score = min(20, supp_count * 4 + max(0, link_count - 1) * 2)
+
+    updates_count = len([u for u in (doc.get("updates") or []) if isinstance(u, dict)])
+    has_prev_stage = isinstance(doc.get("previous_edition"), dict) and bool(doc["previous_edition"].get("fp"))
+    needs_followup = bool(doc.get("needs_followup", False))
+    continuity_score = min(20, updates_count * 6 + (8 if has_prev_stage else 0) + (2 if needs_followup else 0))
+
+    persp = doc.get("perspectives") if isinstance(doc.get("perspectives"), dict) else {}
+    side_a_pts = [p for p in ((persp.get("side_a") or {}).get("points") or []) if str(p or "").strip()]
+    side_b_pts = [p for p in ((persp.get("side_b") or {}).get("points") or []) if str(p or "").strip()]
+    dual_perspectives = bool(side_a_pts and side_b_pts)
+    total_points = len(side_a_pts) + len(side_b_pts)
+    body_chars = len(str(doc.get("background") or "").strip())
+    depth_score = (6 if dual_perspectives else 0) + (3 if total_points >= 4 else 0) + (3 if body_chars >= 420 else 0)
+
+    return round(float(outlet_score + corroboration_score + continuity_score + depth_score), 1)
+
+
 def _build_digest_canonical(
     ev: dict[str, Any],
     fp: str,
@@ -235,6 +278,7 @@ def _build_digest_canonical(
     }
     if image_url:
         canonical["image"] = image_url
+    canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
 
@@ -296,6 +340,7 @@ def _build_edition_canonical(
         canonical["image"] = image_url
     if isinstance(item.get("previous_edition"), dict) and item["previous_edition"].get("fp"):
         canonical["previous_edition"] = item["previous_edition"]
+    canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
 
@@ -315,6 +360,7 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "source_names": canonical.get("source_names", []),
         "related_links": canonical.get("related_links", []),
         "article_file": canonical["article_file"],
+        "importance_score": canonical.get("importance_score", compute_article_importance_score(canonical)),
     }
     if canonical.get("image"):
         card["image"] = canonical["image"]
@@ -555,6 +601,7 @@ def _apply_edition_append_update(
             updated["image"] = resolved_img
     updated["updated_at"] = base_dt.isoformat(timespec="seconds")
     updated["slot"] = run_label
+    updated["importance_score"] = compute_article_importance_score(updated)
     return updated
 
 

@@ -2,13 +2,13 @@
   const { state, escapeHtml, isSafeHttpUrl, getCategory, getTags, getDigestLink } = window.TonerApp || {};
 
   const CATEGORY_QUERY_MAP = {
-    政策: "taiwan government parliament legislature building",
-    民生: "taipei city market street daily life economy",
-    社會: "city street community architecture urban twilight",
-    政治: "civic hall parliament architecture diplomacy",
-    科技: "semiconductor microchip server technology",
-    國際: "world map harbor diplomacy international airport",
-    焦點: "newspaper journalism desk editorial",
+    政策: ["Legislative Yuan Taipei", "Taipei government building"],
+    民生: ["Taipei street market", "Taipei MRT station"],
+    社會: ["Taipei cityscape", "Taiwan street architecture"],
+    政治: ["Presidential Office Building Taipei", "Taiwan parliament"],
+    科技: ["semiconductor wafer", "silicon microchip"],
+    國際: ["United Nations assembly", "international harbor"],
+    焦點: ["Taipei 101 skyline", "newspaper press"],
   };
 
   const CATEGORY_GRADIENTS = {
@@ -21,8 +21,14 @@
     預設: ["#23211d", "#464037", "#6b6254"],
   };
 
+  const NON_PHOTO_TOKEN_RE =
+    /(?:^|[\/_.-])(commons-logo|wikipedia-logo|wikimedia-logo|mediawiki|favicon|icon|icons|logo|logos|flag_of|coat_of_arms|emblem|seal_of|house_number|diagram|chart|map_of)(?:[\/_.-]|$)/i;
+
   const COMMONS_LIST_CACHE = new Map();
+  const WIKI_TAG_CACHE = new Map();
+  const INFLIGHT_QUERY_MAP = new Map();
   const COVER_RESULT_CACHE = new Map();
+  const FAILED_URL_SET = new Set();
 
   function hashText(str) {
     let h = 2166136261;
@@ -36,6 +42,29 @@
 
   function getCategoryGradient(cat) {
     return CATEGORY_GRADIENTS[cat] || CATEGORY_GRADIENTS["預設"];
+  }
+
+  function isUsablePhotoUrl(url, mime = "", width = 0, height = 0) {
+    const clean = String(url || "").trim();
+    if (!clean || (isSafeHttpUrl && !isSafeHttpUrl(clean))) return false;
+    const lowerUrl = clean.toLowerCase();
+    if (lowerUrl.includes(".svg") || NON_PHOTO_TOKEN_RE.test(lowerUrl)) return false;
+    const lowerMime = String(mime || "").toLowerCase();
+    if (
+      lowerMime &&
+      !lowerMime.includes("jpeg") &&
+      !lowerMime.includes("jpg") &&
+      !lowerMime.includes("png") &&
+      !lowerMime.includes("webp")
+    ) {
+      return false;
+    }
+    const w = Number(width || 0);
+    const h = Number(height || 0);
+    if (w > 0 && w < 320) return false;
+    if (h > 0 && h < 180) return false;
+    if (w > 0 && h > 0 && h > w * 1.35) return false;
+    return true;
   }
 
   // 1. 從文章物件或來源中抓出新聞直接關聯的外部圖片網址（僅導外，不存檔）
@@ -73,60 +102,119 @@
     return "";
   }
 
-  // 2. 向 Wikimedia Commons 搜尋開源示意圖（前端免金鑰、帶 origin=* 支援 CORS）
+  // 2a. 優先以新聞標籤向中文維基百科取得條目代表圖（免金鑰、直接導外 Wikimedia URL）
+  async function searchWikipediaTagCandidates(tagText) {
+    const q = String(tagText || "")
+      .replace(/^#/, "")
+      .trim();
+    if (q.length < 2) return [];
+    if (WIKI_TAG_CACHE.has(q)) return WIKI_TAG_CACHE.get(q);
+
+    const inflightKey = `wiki:${q}`;
+    if (INFLIGHT_QUERY_MAP.has(inflightKey)) {
+      return INFLIGHT_QUERY_MAP.get(inflightKey);
+    }
+
+    const promise = (async () => {
+      try {
+        const params = new URLSearchParams({
+          action: "query",
+          format: "json",
+          origin: "*",
+          generator: "search",
+          gsrsearch: q,
+          gsrlimit: "6",
+          prop: "pageimages",
+          piprop: "thumbnail",
+          pithumbsize: "960",
+        });
+        const res = await fetch(`https://zh.wikipedia.org/w/api.php?${params.toString()}`);
+        if (!res.ok) {
+          WIKI_TAG_CACHE.set(q, []);
+          return [];
+        }
+        const data = await res.json();
+        const pages = Object.values(data?.query?.pages || {}).sort(
+          (a, b) => Number(a?.index || 99) - Number(b?.index || 99)
+        );
+        const urls = [];
+        for (const p of pages) {
+          const thumb = p?.thumbnail;
+          const url = String(thumb?.source || "").trim();
+          if (isUsablePhotoUrl(url, "", thumb?.width, thumb?.height) && !urls.includes(url)) {
+            urls.push(url);
+          }
+        }
+        WIKI_TAG_CACHE.set(q, urls);
+        return urls;
+      } catch {
+        WIKI_TAG_CACHE.set(q, []);
+        return [];
+      } finally {
+        INFLIGHT_QUERY_MAP.delete(inflightKey);
+      }
+    })();
+
+    INFLIGHT_QUERY_MAP.set(inflightKey, promise);
+    return promise;
+  }
+
+  // 2b. 向 Wikimedia Commons 搜尋分類開源示意圖（前端免金鑰、帶 origin=* 支援 CORS）
   async function searchWikimediaCandidates(queryText) {
     const q = String(queryText || "").trim();
     if (!q) return [];
     if (COMMONS_LIST_CACHE.has(q)) return COMMONS_LIST_CACHE.get(q);
 
-    try {
-      const params = new URLSearchParams({
-        action: "query",
-        format: "json",
-        origin: "*",
-        generator: "search",
-        gsrnamespace: "6",
-        gsrsearch: `${q} filetype:bitmap`,
-        gsrlimit: "10",
-        prop: "imageinfo",
-        iiprop: "url|mime|size",
-        iiurlwidth: "960",
-      });
+    const inflightKey = `commons:${q}`;
+    if (INFLIGHT_QUERY_MAP.has(inflightKey)) {
+      return INFLIGHT_QUERY_MAP.get(inflightKey);
+    }
 
-      const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`, {
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) {
+    const promise = (async () => {
+      try {
+        const params = new URLSearchParams({
+          action: "query",
+          format: "json",
+          origin: "*",
+          generator: "search",
+          gsrnamespace: "6",
+          gsrsearch: `${q} filetype:bitmap`,
+          gsrlimit: "10",
+          prop: "imageinfo",
+          iiprop: "url|mime|size",
+          iiurlwidth: "960",
+        });
+
+        const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
+        if (!res.ok) {
+          COMMONS_LIST_CACHE.set(q, []);
+          return [];
+        }
+
+        const data = await res.json();
+        const pages = Object.values(data?.query?.pages || {});
+        const urls = [];
+        for (const p of pages) {
+          const info = Array.isArray(p?.imageinfo) ? p.imageinfo[0] : null;
+          const url = String(info?.thumburl || info?.url || "").trim();
+          const width = info?.thumbwidth || info?.width;
+          const height = info?.thumbheight || info?.height;
+          if (isUsablePhotoUrl(url, info?.mime, width, height) && !urls.includes(url)) {
+            urls.push(url);
+          }
+        }
+        COMMONS_LIST_CACHE.set(q, urls);
+        return urls;
+      } catch {
         COMMONS_LIST_CACHE.set(q, []);
         return [];
+      } finally {
+        INFLIGHT_QUERY_MAP.delete(inflightKey);
       }
+    })();
 
-      const data = await res.json();
-      const pages = Object.values(data?.query?.pages || {});
-      const urls = [];
-      for (const p of pages) {
-        const info = Array.isArray(p?.imageinfo) ? p.imageinfo[0] : null;
-        const mime = String(info?.mime || "").toLowerCase();
-        const width = Number(info?.thumbwidth || info?.width || 0);
-        const height = Number(info?.thumbheight || info?.height || 0);
-        const url = String(info?.thumburl || info?.url || "").trim();
-        if (
-          url &&
-          isSafeHttpUrl &&
-          isSafeHttpUrl(url) &&
-          (mime.includes("jpeg") || mime.includes("jpg") || mime.includes("png") || mime.includes("webp")) &&
-          (width === 0 || width >= 400) &&
-          (height === 0 || height >= 220)
-        ) {
-          urls.push(url);
-        }
-      }
-      COMMONS_LIST_CACHE.set(q, urls);
-      return urls;
-    } catch {
-      COMMONS_LIST_CACHE.set(q, []);
-      return [];
-    }
+    INFLIGHT_QUERY_MAP.set(inflightKey, promise);
+    return promise;
   }
 
   async function searchWikimediaIllustration(queryText, seedKey = "") {
@@ -136,24 +224,71 @@
     return list[idx] || list[0] || "";
   }
 
+  async function gatherOpenSourcePhotoCandidates(item, cat, tags, seed) {
+    const ordered = [];
+    const seen = new Set();
+    const pushUnique = (list) => {
+      for (const u of list || []) {
+        if (u && !seen.has(u) && !FAILED_URL_SET.has(u)) {
+          seen.add(u);
+          ordered.push(u);
+        }
+      }
+    };
+
+    const primaryTag = String(item?.tag || tags[0] || "").trim();
+    if (primaryTag && primaryTag !== cat) {
+      const tagUrls = await searchWikipediaTagCandidates(primaryTag);
+      pushUnique(tagUrls);
+    }
+
+    const queries = CATEGORY_QUERY_MAP[cat] || CATEGORY_QUERY_MAP["焦點"];
+    const queryList = Array.isArray(queries) ? queries : [queries];
+    for (const q of queryList) {
+      const commonsUrls = await searchWikimediaCandidates(q);
+      if (commonsUrls.length) {
+        const offset = hashText(seed) % commonsUrls.length;
+        const rotated = [...commonsUrls.slice(offset), ...commonsUrls.slice(0, offset)];
+        pushUnique(rotated);
+        break;
+      }
+    }
+
+    if (!ordered.length && cat !== "焦點") {
+      const fallbackQueries = CATEGORY_QUERY_MAP["焦點"] || ["Taipei 101 skyline"];
+      const fallbackUrls = await searchWikimediaCandidates(fallbackQueries[0]);
+      pushUnique(fallbackUrls);
+    }
+
+    return ordered;
+  }
+
   function loadCorsImage(url) {
     return new Promise((resolve) => {
-      if (!url || (isSafeHttpUrl && !isSafeHttpUrl(url))) return resolve(null);
+      if (!url || FAILED_URL_SET.has(url) || (isSafeHttpUrl && !isSafeHttpUrl(url))) {
+        return resolve(null);
+      }
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.referrerPolicy = "no-referrer";
       const timer = setTimeout(() => {
         img.src = "";
+        FAILED_URL_SET.add(url);
         resolve(null);
-      }, 4500);
+      }, 7000);
 
       img.onload = () => {
         clearTimeout(timer);
-        if (img.naturalWidth >= 200 && img.naturalHeight >= 120) resolve(img);
-        else resolve(null);
+        if (img.naturalWidth >= 200 && img.naturalHeight >= 120) {
+          resolve(img);
+        } else {
+          FAILED_URL_SET.add(url);
+          resolve(null);
+        }
       };
       img.onerror = () => {
         clearTimeout(timer);
+        FAILED_URL_SET.add(url);
         resolve(null);
       };
       img.src = url;
@@ -215,27 +350,28 @@
     ctx.stroke();
   }
 
-  // 3. 在前端 Canvas 合成「開源示意圖 + 字」封面；外連失敗時自動繪製漸層底色字卡
+  // 3. 在前端 Canvas 合成「開源示意圖 + 字」封面；外連或 CORS 受限時保留圖片網址或自動繪製漸層底色字卡
   async function generateCoverResult(item, fp = "") {
     const cat = getCategory ? getCategory(item) : "焦點";
     const tags = getTags ? getTags(item) : [];
     const title = String(item?.title || "新聞摘要").trim();
     const seed = fp || title;
-    const cacheKey = `${seed}|${cat}|${state?.theme || "light"}`;
+    const cacheKey = `${seed}|${cat}|${title.slice(0, 32)}`;
 
     if (COVER_RESULT_CACHE.has(cacheKey)) {
       return COVER_RESULT_CACHE.get(cacheKey);
     }
 
-    const query = CATEGORY_QUERY_MAP[cat] || CATEGORY_QUERY_MAP["焦點"];
-    const candidates = await searchWikimediaCandidates(query);
+    const candidates = await gatherOpenSourcePhotoCandidates(item, cat, tags, seed);
     let bgImg = null;
-    if (candidates.length) {
-      const startIdx = hashText(seed) % candidates.length;
-      for (let offset = 0; offset < Math.min(2, candidates.length); offset += 1) {
-        const pickUrl = candidates[(startIdx + offset) % candidates.length];
-        bgImg = await loadCorsImage(pickUrl);
-        if (bgImg) break;
+    let selectedPhotoUrl = "";
+    for (let i = 0; i < Math.min(4, candidates.length); i += 1) {
+      const pickUrl = candidates[i];
+      if (!selectedPhotoUrl) selectedPhotoUrl = pickUrl;
+      bgImg = await loadCorsImage(pickUrl);
+      if (bgImg) {
+        selectedPhotoUrl = pickUrl;
+        break;
       }
     }
 
@@ -245,9 +381,16 @@
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return { dataUrl: "", hasPhoto: false, isGradientFallback: true };
+    if (!ctx) {
+      return {
+        dataUrl: "",
+        photoUrl: selectedPhotoUrl,
+        hasPhoto: Boolean(selectedPhotoUrl),
+        isGradientFallback: !selectedPhotoUrl,
+      };
+    }
 
-    const hasPhoto = Boolean(bgImg);
+    const hasCorsBitmap = Boolean(bgImg);
     if (bgImg) {
       const scale = Math.max(width / bgImg.naturalWidth, height / bgImg.naturalHeight);
       const dw = bgImg.naturalWidth * scale;
@@ -257,8 +400,8 @@
       ctx.drawImage(bgImg, dx, dy, dw, dh);
 
       const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, "rgba(18, 20, 23, 0.30)");
-      grad.addColorStop(0.55, "rgba(18, 20, 23, 0.68)");
+      grad.addColorStop(0, "rgba(18, 20, 23, 0.28)");
+      grad.addColorStop(0.55, "rgba(18, 20, 23, 0.66)");
       grad.addColorStop(1, "rgba(18, 20, 23, 0.92)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
@@ -266,19 +409,18 @@
       drawGradientBackdrop(ctx, width, height, cat, seed);
     }
 
-    const badgeLabel = hasPhoto
-      ? `示意・${cat.slice(0, 4)}`
-      : `字卡・${cat.slice(0, 4)}`;
-    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-    ctx.fillRect(42, 34, 122, 32);
-    ctx.fillStyle = "#18181b";
+    const badgeLabel = hasCorsBitmap ? `示意・${cat.slice(0, 4)}` : `字卡・${cat.slice(0, 4)}`;
     ctx.font = "700 16px sans-serif";
+    const badgeWidth = Math.max(112, Math.ceil(ctx.measureText(badgeLabel).width) + 24);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.fillRect(42, 34, badgeWidth, 32);
+    ctx.fillStyle = "#18181b";
     ctx.fillText(badgeLabel, 54, 56);
 
     const subText = tags[0] ? `#${tags[0]}` : "T.O.N.E.R. 閱讀摘要";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.84)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
     ctx.font = "500 16px sans-serif";
-    ctx.fillText(subText, 180, 56);
+    ctx.fillText(subText, 42 + badgeWidth + 16, 56);
 
     ctx.fillStyle = "#f8f5ef";
     ctx.font = "700 38px serif";
@@ -290,18 +432,21 @@
     }
 
     let dataUrl = "";
-    try {
-      dataUrl = canvas.toDataURL("image/png");
-    } catch {
-      dataUrl = "";
+    if (hasCorsBitmap) {
+      try {
+        dataUrl = canvas.toDataURL("image/png");
+      } catch {
+        dataUrl = "";
+      }
     }
 
     const result = {
       dataUrl,
-      hasPhoto,
-      isGradientFallback: !hasPhoto,
+      photoUrl: dataUrl ? selectedPhotoUrl : candidates[0] || "",
+      hasPhoto: Boolean(dataUrl || candidates[0]),
+      isGradientFallback: !dataUrl && !candidates[0],
     };
-    if (dataUrl) {
+    if (result.hasPhoto) {
       COVER_RESULT_CACHE.set(cacheKey, result);
     }
     return result;
@@ -323,6 +468,7 @@
 
     return `
       <div class="story-gradient-cover" data-gradient-cover-fp="${escapeHtml(fp)}" style="--cover-c1:${c1};--cover-c2:${c2};--cover-c3:${c3};">
+        <img class="story-cover-bg-img" data-cover-bg-fp="${escapeHtml(fp)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" hidden />
         <div class="story-gradient-cover-head">
           <span class="story-gradient-badge">${escapeHtml(subLabel)}</span>
           <span class="story-gradient-tag">${escapeHtml(tagText)}</span>
@@ -371,6 +517,8 @@
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {
     extractRssMediaUrl,
+    searchWikipediaTagCandidates,
+    searchWikimediaCandidates,
     searchWikimediaIllustration,
     generateCoverResult,
     generateCoverDataUrl,

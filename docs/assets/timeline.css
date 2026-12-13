@@ -64,17 +64,19 @@
 .chronicle-item {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
-  padding: 3px 6px;
+  gap: 5px 8px;
+  padding: 4px 8px;
   border-radius: 3px;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
 }
 
 .chronicle-item::before {
   content: "";
   position: absolute;
   left: -18px;
-  top: 0.7em;
+  top: 0.78em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -90,12 +92,51 @@
   background: var(--ink);
 }
 
+.chronicle-item--spotlight {
+  background: var(--notice-bg);
+  border-left: 3px solid var(--notice-bd);
+  padding: 6px 10px;
+  margin: 3px 0;
+}
+
+.chronicle-item--spotlight::before {
+  width: 9px;
+  height: 9px;
+  left: -20px;
+  background: var(--notice-bd);
+  box-shadow: 0 0 0 3px var(--notice-bg);
+}
+
+.chronicle-item--spotlight:hover {
+  background: var(--notice-bg);
+  filter: brightness(0.98);
+}
+
+.chronicle-item--tier-sm::before {
+  width: 4px;
+  height: 4px;
+  left: -17.5px;
+  opacity: 0.48;
+}
+
 .chronicle-time,
-.chronicle-cat {
+.chronicle-cat,
+.chronicle-cue {
   flex-shrink: 0;
   font-size: 0.73rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.chronicle-cue {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+}
+
+.chronicle-cue--topic {
+  font-weight: 700;
+  color: var(--notice-fg);
 }
 
 .chronicle-link {
@@ -107,8 +148,43 @@
   color: var(--ink);
   cursor: pointer;
   line-height: 1.42;
+  transition: color 0.16s ease, opacity 0.16s ease;
 }
 
 .chronicle-link:hover { text-decoration: underline; text-underline-offset: 2px; }
-.chronicle-item--tier-lg .chronicle-link { font-size: 1.06rem; font-weight: 700; }
-.chronicle-item--tier-md .chronicle-link { font-size: 0.92rem; font-weight: 600; }
+
+.chronicle-item--tier-xl .chronicle-link {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.chronicle-item--tier-lg .chronicle-link {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chronicle-item--tier-md .chronicle-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.chronicle-item--tier-sm {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.chronicle-item--tier-sm .chronicle-link {
+  font-size: 0.81rem;
+  font-weight: 400;
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+.chronicle-item--tier-sm:hover .chronicle-link,
+.chronicle-item--tier-sm .chronicle-link:focus-visible {
+  color: var(--ink);
+  opacity: 1;
+}
