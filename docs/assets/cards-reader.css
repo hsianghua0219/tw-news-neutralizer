@@ -882,11 +882,36 @@ a.related-report-item:hover .related-report-title {
 .story-gradient-cover[hidden],
 .rss-external-fallback-card[hidden],
 .story-auto-cover[hidden],
+.story-cover-bg-img[hidden],
 .rss-external-media-img[hidden] {
   display: none;
 }
 
+.story-cover-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.story-gradient-cover.has-bg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 20, 23, 0.28) 0%,
+    rgba(18, 20, 23, 0.66) 55%,
+    rgba(18, 20, 23, 0.92) 100%
+  );
+}
+
 .story-gradient-cover-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -915,6 +940,8 @@ a.related-report-item:hover .related-report-title {
 
 .story-gradient-cover-title,
 .rss-external-fallback-title {
+  position: relative;
+  z-index: 2;
   font-family: var(--heading-font);
   font-size: 1.08rem;
   font-weight: 700;

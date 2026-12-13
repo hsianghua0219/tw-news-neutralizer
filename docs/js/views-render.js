@@ -528,14 +528,40 @@
     }
 
     const total = nodes.length;
-    const keepThreshold = state.timelineZoom === "year" ? 9 : state.timelineZoom === "month" ? 7 : state.timelineZoom === "week" ? 5 : 0;
-    const visible = nodes.filter((n, idx) => idx === 0 || idx === total - 1 || n.scoreBase >= keepThreshold);
+    const keepThreshold =
+      state.timelineZoom === "year" ? 55 :
+      state.timelineZoom === "month" ? 36 :
+      state.timelineZoom === "week" ? 18 : 0;
+
+    let visible = keepThreshold > 0
+      ? nodes.filter((n) => n.weight >= keepThreshold)
+      : nodes;
+
+    let fallbackUsed = false;
+    if (!visible.length) {
+      const peakWeight = Math.max(...nodes.map((n) => n.weight));
+      const topIds = new Set(
+        [...nodes]
+          .sort((a, b) => b.weight - a.weight)
+          .slice(0, Math.min(3, total))
+          .filter((n) => n.weight >= peakWeight * 0.85)
+          .map((n) => n.id)
+      );
+      visible = nodes.filter((n) => topIds.has(n.id));
+      fallbackUsed = true;
+    }
 
     if (els.zoomHint) {
       const omitted = total - visible.length;
-      els.zoomHint.textContent = omitted > 0
-        ? `顯示 ${visible.length} / ${total} 個節點（此級距省略 ${omitted} 個節點）`
-        : `完整顯示 ${visible.length} 個多源彙整節點`;
+      if (keepThreshold === 0) {
+        els.zoomHint.textContent = `完整顯示 ${visible.length} 個節點（依議題與多源權重區分層級）`;
+      } else if (fallbackUsed) {
+        els.zoomHint.textContent = `顯示最具代表性 ${visible.length} / ${total} 個節點（尚無高於門檻之長線節點）`;
+      } else {
+        els.zoomHint.textContent = omitted > 0
+          ? `顯示 ${visible.length} / ${total} 個重點節點（隱藏 ${omitted} 個較輕量節點）`
+          : `完整顯示 ${visible.length} 個重點節點`;
+      }
     }
 
     const oldest = nodes[total - 1];
@@ -554,13 +580,30 @@
         const stampHtml = stamp.key !== prevStampKey
           ? ((prevStampKey = stamp.key), `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
           : "";
-        const tierClass = node.scoreBase >= 9 ? "chronicle-item--tier-lg chronicle-item--prominent" : "chronicle-item--tier-md";
+
+        const tierClass = [
+          `chronicle-item--tier-${node.tier}`,
+          node.tier === "xl" ? "chronicle-item--prominent chronicle-item--spotlight" : "",
+          node.tier === "lg" ? "chronicle-item--prominent" : "",
+        ].filter(Boolean).join(" ");
+
+        const cues = [];
+        if (node.inTopic) cues.push(`<span class="chronicle-cue chronicle-cue--topic">議題</span>`);
+        if (node.isNewStage) cues.push(`<span class="chronicle-cue">新階段</span>`);
+        else if (node.updateCount > 0) cues.push(`<span class="chronicle-cue">續報</span>`);
+        if (node.outletCount >= 3) cues.push(`<span class="chronicle-cue">${node.outletCount}源</span>`);
+
+        const titleTooltip = node.inTopic && node.topicTitle
+          ? `收錄議題：${node.topicTitle}（權重 ${node.weight}）`
+          : `${node.outletCount || 1} 個媒體來源（權重 ${node.weight}）`;
+
         return `
           ${stampHtml}
           <div class="chronicle-item ${tierClass}">
             <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
             <span class="chronicle-cat">${escapeHtml(node.category)}</span>
-            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}">${escapeHtml(node.title)}</button>
+            ${cues.join("")}
+            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
           </div>
         `;
       })
@@ -806,6 +849,18 @@
         { once: true }
       );
     }
+
+    for (const bgImg of container.querySelectorAll("img[data-cover-bg-fp]")) {
+      bgImg.addEventListener(
+        "error",
+        () => {
+          bgImg.hidden = true;
+          const grad = bgImg.closest(".story-gradient-cover");
+          grad?.classList.remove("has-bg-photo");
+        },
+        { once: true }
+      );
+    }
   }
 
   function renderExpandedActiveCard(item, fp) {
@@ -923,15 +978,26 @@
 
       if (targetItem && typeof window.TonerApp.generateCoverResult === "function") {
         window.TonerApp.generateCoverResult(targetItem, activeFp).then((res) => {
-          if (!res || !res.hasPhoto || !res.dataUrl || state.activeItemFp !== activeFp) return;
+          if (!res || !res.hasPhoto || state.activeItemFp !== activeFp) return;
           const slot = els.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(activeFp)}"]`);
           const coverImg = slot?.querySelector(`img[data-cover-fp="${CSS.escape(activeFp)}"]`);
           const gradCard = slot?.querySelector(".story-gradient-cover");
-          if (coverImg) {
+          if (res.dataUrl && coverImg) {
             coverImg.src = res.dataUrl;
             coverImg.alt = targetItem.title || "新聞封面";
             coverImg.hidden = false;
             if (gradCard) gradCard.hidden = true;
+            return;
+          }
+          const bgImg = gradCard?.querySelector(`img[data-cover-bg-fp="${CSS.escape(activeFp)}"]`);
+          if (res.photoUrl && gradCard && bgImg) {
+            bgImg.onload = () => {
+              if (bgImg.naturalWidth >= 200 && bgImg.naturalHeight >= 120) {
+                bgImg.hidden = false;
+                gradCard.classList.add("has-bg-photo");
+              }
+            };
+            bgImg.src = res.photoUrl;
           }
         });
       }
