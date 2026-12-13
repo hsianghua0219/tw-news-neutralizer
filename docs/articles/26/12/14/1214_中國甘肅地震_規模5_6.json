@@ -1,0 +1,106 @@
+{
+  "fp": "1214_中國甘肅地震_規模5_6",
+  "content_type": "digest",
+  "slot": "run_0636",
+  "generated_at": "2026-12-14T06:36:56+08:00",
+  "title": "中國甘肅省發生規模5.6地震 德國地科中心測得",
+  "category": "國際",
+  "tag": "地震災情",
+  "published_at": "2026-12-14T05:48:54+08:00",
+  "background": "德國地球科學研究中心指出，中國甘肅省發生規模5.6地震。相關災情與後續影響仍待當地進一步釐清與官方通報。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "德國地球科學研究中心：中國甘肅發生規模5.6地震",
+      "url": "https://www.cna.com.tw/news/acn/202612140007.aspx",
+      "published_at": "2026-12-14T05:48:54+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "快訊／甘肅清晨規模5.8極淺地震！震源深度僅10公里",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e118f0648378d5351bd15667a5a&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261214%2f3288193.htm&c=4995402301708288037&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 07:54:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.-vS1b386JZREs_4uqB2RRQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "德國地球科學研究中心：中國甘肅發生規模5.6地震",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e118f0648378d5351bd15667a5a&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111627.html&c=17672296713178194303&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 07:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "快訊／甘肅清晨規模5.8極淺地震！震源深度僅10公里 - ETtoday新聞雲",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9zQ19MM1BhTVhZMmJ0UEFKeEJzc1lWRHNFS2xMNmc0VXVFUWlLb2dlLXdTQmZCVmhqSXF3TEJOZ25qZTdtV3ZIMVl4eXk1WEg3UjZudFV3UmJPSzUtUnfSAUtBVV95cUxOb29SaUFNZnV0dnR2cWtCZjAxQlJha1pBOGlYMzhJRTVVcS1RelZHZFk4VGZxUkZYZUlVWEZMUWZWZXRkckJ2Y1p4UVU?oc=5",
+      "published_at": "Sun, 13 Dec 2026 21:55:00 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "ETtoday新聞雲",
+    "華視新聞網"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "快訊／甘肅清晨規模5.8極淺地震！震源深度僅10公里",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e118f0648378d5351bd15667a5a&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261214%2f3288193.htm&c=4995402301708288037&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 07:54:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.-vS1b386JZREs_4uqB2RRQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "德國地球科學研究中心：中國甘肅發生規模5.6地震",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e118f0648378d5351bd15667a5a&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111627.html&c=17672296713178194303&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 07:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "快訊／甘肅清晨規模5.8極淺地震！震源深度僅10公里 - ETtoday新聞雲",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9zQ19MM1BhTVhZMmJ0UEFKeEJzc1lWRHNFS2xMNmc0VXVFUWlLb2dlLXdTQmZCVmhqSXF3TEJOZ25qZTdtV3ZIMVl4eXk1WEg3UjZudFV3UmJPSzUtUnfSAUtBVV95cUxOb29SaUFNZnV0dnR2cWtCZjAxQlJha1pBOGlYMzhJRTVVcS1RelZHZFk4VGZxUkZYZUlVWEZMUWZWZXRkckJ2Y1p4UVU?oc=5",
+      "published_at": "Sun, 13 Dec 2026 21:55:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_中國甘肅地震_規模5_6.json",
+  "primary_source": {
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/acn/202612140007.aspx",
+    "source": "中央通訊社",
+    "title": "德國地球科學研究中心：中國甘肅發生規模5.6地震",
+    "url": "https://www.cna.com.tw/news/acn/202612140007.aspx",
+    "published_at": "2026-12-14T05:48:54+08:00",
+    "summary": "（中央社北京14日綜合外電報導）德國地球科學研究中心（GFZ）表示，中國甘肅省今天發生規模5.6地震。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.-vS1b386JZREs_4uqB2RRQ&pid=News",
+  "importance_score": 22.0
+}

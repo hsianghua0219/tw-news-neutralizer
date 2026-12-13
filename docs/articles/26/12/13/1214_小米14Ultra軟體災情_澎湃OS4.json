@@ -1,0 +1,56 @@
+{
+  "fp": "1214_小米14Ultra軟體災情_澎湃OS4",
+  "content_type": "digest",
+  "slot": "run_0636",
+  "generated_at": "2026-12-14T06:36:56+08:00",
+  "title": "小米14 Ultra更新澎湃OS 4後 傳LINE撥出即死當",
+  "category": "科技",
+  "tag": "手機災情",
+  "published_at": "2026-12-13T19:25:44+08:00",
+  "background": "有用戶反映小米14 Ultra升級至澎湃OS 4系統後，使用通訊軟體LINE撥打電話會發生死當情形。關閉呼吸燈等暫時性設定並無法解決，引發用戶關注。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "Mobile01",
+      "title": "小米 14 Ultra 更新澎湃 OS 4 後，LINE 一撥出就死當（12/13 更新：關呼吸燈無效）",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHVkhnVUlLYU5tdTBxUy1aUl9PelVkLVNPWlpoNG4xS1VpRGpmSkFReDYzelliNkdld0hsWWtjbnhOSUV3X0FUZTF6WkljRE1XUDhvNVM5MS1MNzBmZ0xXVU9HWi02aGM?oc=5",
+      "published_at": "2026-12-13T19:25:44+08:00"
+    }
+  ],
+  "source_names": [
+    "Mobile01"
+  ],
+  "related_links": [],
+  "article_file": "./articles/26/12/13/1214_小米14Ultra軟體災情_澎湃OS4.json",
+  "primary_source": {
+    "batch_code": "N11",
+    "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHVkhnVUlLYU5tdTBxUy1aUl9PelVkLVNPWlpoNG4xS1VpRGpmSkFReDYzelliNkdld0hsWWtjbnhOSUV3X0FUZTF6WkljRE1XUDhvNVM5MS1MNzBmZ0xXVU9HWi02aGM?oc=5",
+    "source": "Mobile01",
+    "title": "小米 14 Ultra 更新澎湃 OS 4 後，LINE 一撥出就死當（12/13 更新：關呼吸燈無效）",
+    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHVkhnVUlLYU5tdTBxUy1aUl9PelVkLVNPWlpoNG4xS1VpRGpmSkFReDYzelliNkdld0hsWWtjbnhOSUV3X0FUZTF6WkljRE1XUDhvNVM5MS1MNzBmZ0xXVU9HWi02aGM?oc=5",
+    "published_at": "2026-12-13T19:25:44+08:00",
+    "summary": "[分享] 小米 14 Ultra 更新澎湃 OS 4 後，LINE 一撥出就死當（12/13 更新：關呼吸燈無效） Mobile01",
+    "role": "整合採納",
+    "google_hot_rank": 22,
+    "google_hot_score": 5.85,
+    "google_fallback": true
+  },
+  "supplemental_refs": [],
+  "google_hot_rank": 22,
+  "google_hot_score": 5.85,
+  "google_fallback": true,
+  "importance_score": 8.1
+}

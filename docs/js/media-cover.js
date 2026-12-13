@@ -67,39 +67,92 @@
     return true;
   }
 
-  // 1. 從文章物件或來源中抓出新聞直接關聯的外部圖片網址（僅導外，不存檔）
-  function extractRssMediaUrl(item) {
-    if (!item || typeof item !== "object") return "";
-    const candidates = [
-      item.image,
-      item.image_url,
-      item.thumbnail,
-      item.cover_image,
-      item.enclosure?.url,
-      item.media_content?.url,
-      Array.isArray(item.media_thumbnails) ? item.media_thumbnails[0]?.url : "",
-      item.primary_source?.image,
-      item.primary_source?.image_url,
-      item.primary?.image,
-      item.primary?.image_url,
-    ];
+  // 1. 精準比對新聞圖片與所屬媒體來源（嚴格對應來源出處與外連文章網址，防止來源誤植）
+  function extractRssMediaInfo(item) {
+    if (!item || typeof item !== "object") return null;
 
-    for (const arrKey of ["sources", "related_links", "supplemental_refs"]) {
-      const list = item[arrKey];
-      if (Array.isArray(list)) {
-        for (const entry of list) {
-          if (entry && typeof entry === "object") {
-            candidates.push(entry.image, entry.image_url, entry.thumbnail);
+    const directImage = String(
+      item.image ||
+      item.image_url ||
+      item.thumbnail ||
+      item.cover_image ||
+      item.enclosure?.url ||
+      item.media_content?.url ||
+      (Array.isArray(item.media_thumbnails) ? item.media_thumbnails[0]?.url : "") ||
+      ""
+    ).trim();
+
+    const itemImgSrc = String(item.image_source || "").trim();
+    const itemImgLink = String(item.image_link || "").trim();
+
+    // 收集所有補充來源供嚴格交叉比對 (sources, related_links, supplemental_refs)
+    const subSources = [];
+    if (Array.isArray(item.sources)) subSources.push(...item.sources);
+    if (Array.isArray(item.related_links)) subSources.push(...item.related_links);
+    if (Array.isArray(item.supplemental_refs)) subSources.push(...item.supplemental_refs);
+
+    if (directImage && isSafeHttpUrl && isSafeHttpUrl(directImage)) {
+      if (itemImgSrc && isSafeHttpUrl(itemImgLink)) {
+        return {
+          imageUrl: directImage,
+          publisher: itemImgSrc,
+          articleUrl: itemImgLink,
+          isPrimarySource: itemImgLink === String(item.url || item.primary?.url || ""),
+        };
+      }
+
+      // 檢查 directImage 是否來自特定的補充媒體
+      for (const entry of subSources) {
+        if (!entry || typeof entry !== "object") continue;
+        const entryImg = String(entry.image || entry.image_url || entry.thumbnail || "").trim();
+        if (entryImg && entryImg === directImage) {
+          const entryPub = String(entry.source || entry.publisher || entry.name || "").trim();
+          const entryUrl = String(entry.url || entry.link || entry.href || "").trim();
+          if (entryPub && isSafeHttpUrl(entryUrl)) {
+            const primaryUrl = String(item.url || item.primary?.url || "").trim();
+            return {
+              imageUrl: directImage,
+              publisher: entryPub,
+              articleUrl: entryUrl,
+              isPrimarySource: entryUrl === primaryUrl,
+            };
           }
         }
       }
+
+      const linkObj = getDigestLink ? getDigestLink(item) : null;
+      const primaryPub = String(item.primary_source?.publisher || item.primary?.source || item.source || linkObj?.publisher || "原站").trim();
+      const primaryUrl = String(linkObj?.url || item.url || "").trim();
+      return {
+        imageUrl: directImage,
+        publisher: primaryPub,
+        articleUrl: isSafeHttpUrl(primaryUrl) ? primaryUrl : directImage,
+        isPrimarySource: true,
+      };
     }
 
-    for (const u of candidates) {
-      const clean = String(u || "").trim();
-      if (isSafeHttpUrl && isSafeHttpUrl(clean)) return clean;
+    // 若主鍵未帶圖，尋找子來源中附帶合法圖片的第一筆
+    for (const entry of subSources) {
+      if (!entry || typeof entry !== "object") continue;
+      const u = String(entry.image || entry.image_url || entry.thumbnail || "").trim();
+      if (isSafeHttpUrl && isSafeHttpUrl(u)) {
+        const pub = String(entry.source || entry.publisher || entry.name || "").trim() || "媒體來源";
+        const aUrl = String(entry.url || entry.link || entry.href || "").trim();
+        return {
+          imageUrl: u,
+          publisher: pub,
+          articleUrl: isSafeHttpUrl(aUrl) ? aUrl : u,
+          isPrimarySource: false,
+        };
+      }
     }
-    return "";
+
+    return null;
+  }
+
+  function extractRssMediaUrl(item) {
+    const info = extractRssMediaInfo(item);
+    return info ? info.imageUrl : "";
   }
 
   // 2a. 優先以新聞標籤向中文維基百科取得條目代表圖（免金鑰、直接導外 Wikimedia URL）
@@ -488,20 +541,20 @@
     `;
   }
 
-  // 5. 渲染「連結導外」區的新聞關聯圖（直接導外不存檔；外連圖片載入失敗時退回漸層底色字卡）
+  // 5. 渲染「連結導外」區的新聞關聯圖（直接導外不存檔；圖片整合取代外連按鈕，精準對應圖片發布媒體）
   function renderExternalRelatedMediaHtml(item) {
-    const imgUrl = extractRssMediaUrl(item);
-    const linkObj = getDigestLink ? getDigestLink(item) : null;
-    const href = linkObj?.url || imgUrl;
-    if (!imgUrl || !isSafeHttpUrl || !isSafeHttpUrl(imgUrl) || !isSafeHttpUrl(href)) return "";
+    const mediaInfo = extractRssMediaInfo(item);
+    if (!mediaInfo || !mediaInfo.imageUrl || !isSafeHttpUrl || !isSafeHttpUrl(mediaInfo.imageUrl)) return "";
 
-    const publisher = String(linkObj?.publisher || item?.source_names?.[0] || "原站").trim();
+    const imgUrl = mediaInfo.imageUrl;
+    const href = mediaInfo.articleUrl;
+    const publisher = mediaInfo.publisher || "原站";
     const title = String(item?.title || "查看新聞原圖與報導").trim();
     const cat = getCategory ? getCategory(item) : "焦點";
     const [c1, c2, c3] = getCategoryGradient(cat);
 
     return `
-      <a class="rss-external-media-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-external-media-card>
+      <a class="rss-external-media-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-external-media-card title="前往${escapeHtml(publisher)}檢視報導">
         <img class="rss-external-media-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" data-external-media-img />
         <div class="rss-external-fallback-card" style="--cover-c1:${c1};--cover-c2:${c2};--cover-c3:${c3};" hidden>
           <div class="story-gradient-cover-head">
@@ -510,12 +563,13 @@
           </div>
           <div class="rss-external-fallback-title">${escapeHtml(title)}</div>
         </div>
-        <span class="rss-external-media-caption">新聞關聯圖（${escapeHtml(publisher)}）・前往原站檢視 ↗</span>
+        <span class="rss-external-media-caption">新聞關聯圖（${escapeHtml(publisher)}）· 前往原站檢視全文 ↗</span>
       </a>
     `;
   }
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {
+    extractRssMediaInfo,
     extractRssMediaUrl,
     searchWikipediaTagCandidates,
     searchWikimediaCandidates,

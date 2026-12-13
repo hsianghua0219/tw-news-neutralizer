@@ -188,3 +188,68 @@
   color: var(--ink);
   opacity: 1;
 }
+
+/* 時間軸縮放級距工具列（年、月、週、日） */
+.timeline-zoom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+}
+
+.zoom-label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+}
+
+.zoom-buttons {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.zoom-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.zoom-btn:hover {
+  color: var(--ink);
+}
+
+.zoom-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom-hint {
+  margin-left: auto;
+  font-size: 0.76rem;
+  color: var(--muted);
+}

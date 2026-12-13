@@ -1,0 +1,396 @@
+{
+  "date": "26/12/14",
+  "slot": "run_0636",
+  "mode": "full",
+  "recorded_at": "2026-12-14T06:36:56+08:00",
+  "collection_log": {
+    "raw_count": 3,
+    "already_published_skipped": 0,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 11,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 2,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 1,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 29,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 29,
+      "matched_direct": 0,
+      "already_published": 8,
+      "fallback_added": 8,
+      "skipped_junk": 0,
+      "skipped_stale": 13
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "紐約梁傑財案掀遊行！中國人舉牌「亞細亞的孤兒」 台網傻眼：文化挪用",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-13T23:35:00+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 2,
+        "title": "台中立委補選卡關 藍營推薦名單列Cheap及超認真少年",
+        "publisher": "上報",
+        "published_at": "2026-12-13T18:15:00+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 3,
+        "title": "中和鐵皮屋深夜大火 獨居老翁受困、火勢撲滅搜救中",
+        "publisher": "UDN",
+        "published_at": "2026-12-13T22:09:34+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 4,
+        "title": "敢偷拍我女兒？日男台中大遠百更衣室被抓包 地表最強老爸「暴怒壓制」檢聲押",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-13T21:48:00+08:00",
+        "hot_score": 17.71,
+        "cluster_count": 1,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 5,
+        "title": "鋒面今晚殺到！全台降溫迎雨彈 下週再一波東北季風接力",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-13T14:22:00+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 6,
+        "title": "卸任仍持續撕裂以色列社會！《經濟學人》：納坦雅胡最深遠的政治遺產恐是加劇內部分裂",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-13T20:10:03+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 7,
+        "title": "賴清德宴請落選選將座位曝！沈伯洋坐旁邊 蕭美琴陪韓瑩",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-13T16:55:54+08:00",
+        "hot_score": 15.49,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 8,
+        "title": "張峻指花蓮縣長選務4大違失12/19前提選舉無效之訴",
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-13T15:31:00+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 9,
+        "title": "沈伯洋推什麼就大賣？ 一票人搖頭︰「三色豆」依舊不受歡迎",
+        "publisher": "自由時報",
+        "published_at": "2026-12-13T15:22:41+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 10,
+        "title": "游錫堃突宣布「我出院了」…缺席2026原因曝光阿扁現身暖回- 政治",
+        "publisher": "中時新聞網",
+        "published_at": "2026-12-13T14:25:37+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 11,
+        "title": "央視：習近平啟程出席二十國集團領導人峰會",
+        "publisher": "Yahoo 財經",
+        "published_at": "2026-12-13T13:17:33+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 12,
+        "title": "泰國男女疑車震過嗨 保險套未拔、裸身吐白沫慘死",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-13T22:18:00+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 13,
+        "title": "川普G20峰會再掀關稅大戲！印度、越南有望與美國簽署貿易協議 關稅稅率曝光",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-13T21:16:00+08:00",
+        "hot_score": 11.32,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 14,
+        "title": "俄烏暗殺戰升溫！烏軍准將基輔鬧區遭汽車炸彈斃命 主嫌潛逃波蘭轉赴白俄",
+        "publisher": "自由時報",
+        "published_at": "2026-12-14T02:25:20+08:00",
+        "hot_score": 10.66,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 15,
+        "title": "輝達落難、博通狂飆AI股大洗牌！台股跌不停分析師點名2檔高息績優股、3類ETF迎戰震盪行情- 證券",
+        "publisher": "工商時報",
+        "published_at": "2026-12-13T09:37:00+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 16,
+        "title": "台股週一開高機率大！不敗教主點3觀察重點 台積電守2000元成關鍵",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T00:46:00+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 1,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 17,
+        "title": "台股1罕見現象「超越金融海嘯」 阮慕驊：下周恐再迎大反彈 | 蔣季容",
+        "publisher": "風傳媒",
+        "published_at": "2026-12-13T14:17:00+08:00",
+        "hot_score": 8.76,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 18,
+        "title": "欣興營收創高照樣跌停！股價腰斬57% 專家揭「這關鍵」",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T03:23:00+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 19,
+        "title": "打開即看今夜星空月相 原價 US $0.99《Luna》限時免費",
+        "publisher": "流動日報",
+        "published_at": "2026-12-14T02:25:49+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 20,
+        "title": "《洛克人》39 週年特別節目 12 月 17 日早上播 將揭《雙重超載》發售日",
+        "publisher": "鉅聞天下",
+        "published_at": "2026-12-14T04:00:00+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "小米 14 Ultra 更新澎湃 OS 4 後，LINE 一撥出就死當（12/13 更新：關呼吸燈無效）",
+        "publisher": "Mobile01",
+        "published_at": "2026-12-13T19:25:44+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "張惠妹震胸舞轟動建中！被台下畫面驚呆 吐槽「有想看我嗎」",
+        "publisher": "噓！星聞",
+        "published_at": "2026-12-13T23:44:21+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 24,
+        "title": "玖壹壹壓軸！新北耶誕城12/13卡司 交通、直播線上看懶人包",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-13T10:00:00+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 25,
+        "title": "12/14搶票地獄日來了！BIGBANG 高雄加場、蔡依林大巨蛋全區開賣",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-13T14:01:02+08:00",
+        "hot_score": 4.29,
+        "cluster_count": 1,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 26,
+        "title": "《復仇者聯盟5》上映前必看！末日博士有多強？6大能力、武器一覽",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-13T13:39:51+08:00",
+        "hot_score": 3.8,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 27,
+        "title": "台日交流賽》日本隊睽違14年再度來台交流！「好勝一緒に」相約大巨蛋 18位女孩應援陣容揭曉",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-13T17:04:51+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 28,
+        "title": "NBA／休息室氣氛疑雲？騎士雙星疑爆口角衝突 米契爾親滅火：只是討論比賽",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-13T18:05:32+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 1,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 29,
+        "title": "羽球年終賽》第2局只讓陳雨菲拿7分！王祉怡奪生涯第2冠",
+        "publisher": "自由體育",
+        "published_at": "2026-12-13T15:31:00+08:00",
+        "hot_score": 2.49,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 30,
+        "title": "最後希望王楚欽也倒了！3：4惜敗給雨果 中國年終賽男單冠軍夢碎",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-13T14:59:09+08:00",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 3,
+    "edition_candidate_count": 1,
+    "skipped_digest_hits": 0,
+    "skipped_edition_no_progress": 0,
+    "invalid_match_dropped": 0,
+    "append_update_count": 0,
+    "usage": {
+      "prompt_tokens": 8900,
+      "candidates_tokens": 558,
+      "total_tokens": 9458
+    }
+  },
+  "stage2_log": {
+    "total_events": 1,
+    "edition_ok_count": 1,
+    "append_ok_count": 0,
+    "skipped_no_progress_count": 0,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/14/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 2361,
+      "candidates_tokens": 518,
+      "total_tokens": 2879
+    },
+    "articles": [
+      {
+        "fp": "1214_G20峰會貿易協議_川普關稅",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2361,
+          "candidates_tokens": 518,
+          "total_tokens": 2879
+        },
+        "article_file": "./articles/26/12/13/1214_G20峰會貿易協議_川普關稅.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 9458,
+    "stage2_tokens": 2879,
+    "phenomenon_tokens": 0,
+    "total_tokens": 12337
+  },
+  "errors": []
+}
