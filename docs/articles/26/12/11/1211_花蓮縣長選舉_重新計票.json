@@ -1,19 +1,21 @@
 {
   "fp": "1211_花蓮縣長選舉_重新計票",
   "content_type": "edition",
-  "slot": "run_0458",
+  "slot": "run_2011",
   "generated_at": "2026-12-12T04:58:36+08:00",
   "title": "花蓮縣長選舉完成重新計票張峻陣營將提選舉無效之訴",
   "category": "政策",
   "tag": "選舉訴訟",
   "published_at": "2026-12-11T18:32:24+08:00",
-  "background": "花蓮縣長選舉於11日完成重新計票作業。針對重新計票結果，張峻委任律師團表示，雖然票數追近百票且未翻轉選舉結果，但選務工作在過程中出現多項違法與缺失，情況相當反常。基於選務過程中所發現的各項爭議與程序問題，張峻陣營表示將於法定期間內，正式向法院提起選舉無效之訴，以釐清選務程序之適法性。",
+  "background": "花蓮縣長選舉於11日完成重新計票作業。針對重新計票結果，張峻委任律師團表示，雖然票數追近百票且未翻轉選舉結果，但選務工作在過程中出現多項違法與缺失，情況相當反常。基於選務過程中所發現的各項爭議與程序問題，張峻陣營表示將於法定期間內，正式向法院提起選舉無效之訴，以釐清選務程序之適法性。\n\n【後續進展｜12/13 20:11】無黨籍候選人張峻於13日進一步透過臉書公開具體時程，宣布將於12月19日的法定期限前提起選舉無效之訴，並針對驗票過程點名4大選務違失，同時呼籲檢調機關介入徹查。",
   "perspectives": {
     "side_a": {
       "label": "張峻陣營",
       "points": [
         "指出重新計票後票數雖未翻轉，但選務工作出現多項違法與缺失，情況反常。",
-        "將於法定期間內正式提起選舉無效之訴。"
+        "將於法定期間內正式提起選舉無效之訴。",
+        "具體宣布將於12月19日法定期限前提起選舉無效之訴。",
+        "公開指出驗票過程存有4大選務違失，並呼籲檢調介入徹查。"
       ]
     },
     "side_b": {
@@ -31,10 +33,66 @@
       "title": "花蓮縣長選舉重新計票作業完成 張峻陣營將提選舉無效訴訟",
       "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
       "published_at": "2026-12-11T18:32:24+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "張峻指花蓮縣長選務4大違失 12/19前提選舉無效之訴",
+      "url": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+      "published_at": "2026-12-13T15:31:53+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "花蓮縣長驗票357票差距會翻盤？張峻列4大選務違失，將提選舉無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190462&c=5067235576958397061&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 19:15:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網 on MSN",
+      "title": "花蓮縣長驗票結果最快明公布 張峻陣營預告12／19前提選舉無效",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E6%259C%2580%25E5%25BF%25AB%25E6%2598%258E%25E5%2585%25AC%25E5%25B8%2583-%25E5%25BC%25B5%25E5%25B3%25BB%25E9%2599%25A3%25E7%2587%259F%25E9%25A0%2590%25E5%2591%258A12-19%25E5%2589%258D%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%2far-AA2jrAuV&c=5227175096768876188&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 21:20:42 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6EHkSfV90GZveoigM3skyQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "花蓮縣長驗票完成！張峻追近逾百票 揭八大選務疑點宣布提｢選舉無效｣之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E5%25AE%258C%25E6%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE%25E7%2599%25BE%25E7%25A5%25A8-%25E6%258F%25AD%25E5%2585%25AB%25E5%25A4%25A7%25E9%2581%25B8%25E5%258B%2599%25E7%2596%2591%25E9%25BB%259E%25E5%25AE%25A3%25E5%25B8%2583%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588-%25E4%25B9%258B%25E8%25A8%25B4-135657545.html&c=9615427939830213479&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 05:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TeGvnWWBypFWeiwt0imzWA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞 on MSN",
+      "title": "花蓮驗票追逾120票! 張峻揭選務4違失 提選舉無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E8%25BF%25BD%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E6%258F%25AD%25E9%2581%25B8%25E5%258B%25994%25E9%2581%2595%25E5%25A4%25B1-%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4%2far-AA2jsdyQ&c=11153017741288250288&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 02:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.bWuC_gGoX4fFYACgZZdjNQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "驗票6天揪出4大問題 張峻稱追近逾120票：將提選舉無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%2597%25E7%25A5%25A86%25E5%25A4%25A9%25E6%258F%25AA%25E5%2587%25BA4%25E5%25A4%25A7%25E5%2595%258F%25E9%25A1%258C-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A8%25B1%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25B0%2587%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-081200828.html&c=4807829749999602635&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3skzWCxMeJONouXBdWVV8A&pid=News"
     }
   ],
   "source_names": [
-    "中央通訊社"
+    "中央通訊社",
+    "風傳媒",
+    "中時新聞網 on MSN",
+    "Yahoo奇摩新聞",
+    "東森新聞 on MSN"
   ],
   "article_file": "./articles/26/12/11/1211_花蓮縣長選舉_重新計票.json",
   "primary_source": {
@@ -47,6 +105,72 @@
     "summary": "（中央社記者張祈花蓮縣11日電）花蓮縣長選舉今天完成重新計票作業，張峻委任律師團表示，票數追近百票，雖不到翻轉結果，但選務工作違法缺失多，非常反常，將於在法定期間內，提起選舉無效之訴。",
     "role": "整合採納"
   },
-  "supplemental_refs": [],
-  "related_coverage": []
+  "supplemental_refs": [
+    {
+      "batch_code": "N3",
+      "id": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+      "source": "中央通訊社",
+      "title": "張峻指花蓮縣長選務4大違失 12/19前提選舉無效之訴",
+      "url": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+      "published_at": "2026-12-13T15:31:53+08:00",
+      "summary": "（中央社記者李先鳳花蓮縣13日電）花蓮縣長選舉驗票落幕，無黨籍候選人張峻今天在臉書貼文，批評驗票過程揭露4大選務違失，宣布將在12月19日法定期限前提起選舉無效之訴，並呼籲檢調介入徹查。",
+      "role": "整合採納"
+    }
+  ],
+  "related_coverage": [],
+  "updates": [
+    {
+      "slot": "run_2011",
+      "updated_at": "2026-12-13T20:11:37+08:00",
+      "note": "無黨籍候選人張峻於13日進一步透過臉書公開具體時程，宣布將於12月19日的法定期限前提起選舉無效之訴，並針對驗票過程點名4大選務違失，同時呼籲檢調機關介入徹查。"
+    }
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "花蓮縣長驗票357票差距會翻盤？張峻列4大選務違失，將提選舉無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190462&c=5067235576958397061&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 19:15:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網 on MSN",
+      "title": "花蓮縣長驗票結果最快明公布 張峻陣營預告12／19前提選舉無效",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E6%259C%2580%25E5%25BF%25AB%25E6%2598%258E%25E5%2585%25AC%25E5%25B8%2583-%25E5%25BC%25B5%25E5%25B3%25BB%25E9%2599%25A3%25E7%2587%259F%25E9%25A0%2590%25E5%2591%258A12-19%25E5%2589%258D%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%2far-AA2jrAuV&c=5227175096768876188&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 21:20:42 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6EHkSfV90GZveoigM3skyQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "花蓮縣長驗票完成！張峻追近逾百票 揭八大選務疑點宣布提｢選舉無效｣之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E5%25AE%258C%25E6%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE%25E7%2599%25BE%25E7%25A5%25A8-%25E6%258F%25AD%25E5%2585%25AB%25E5%25A4%25A7%25E9%2581%25B8%25E5%258B%2599%25E7%2596%2591%25E9%25BB%259E%25E5%25AE%25A3%25E5%25B8%2583%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588-%25E4%25B9%258B%25E8%25A8%25B4-135657545.html&c=9615427939830213479&mkt=zh-tw",
+      "published_at": "Fri, 11 Dec 2026 05:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TeGvnWWBypFWeiwt0imzWA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞 on MSN",
+      "title": "花蓮驗票追逾120票! 張峻揭選務4違失 提選舉無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E8%25BF%25BD%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E6%258F%25AD%25E9%2581%25B8%25E5%258B%25994%25E9%2581%2595%25E5%25A4%25B1-%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4%2far-AA2jsdyQ&c=11153017741288250288&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 02:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.bWuC_gGoX4fFYACgZZdjNQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "驗票6天揪出4大問題 張峻稱追近逾120票：將提選舉無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%2597%25E7%25A5%25A86%25E5%25A4%25A9%25E6%258F%25AA%25E5%2587%25BA4%25E5%25A4%25A7%25E5%2595%258F%25E9%25A1%258C-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A8%25B1%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25B0%2587%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-081200828.html&c=4807829749999602635&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 00:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3skzWCxMeJONouXBdWVV8A&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.6EHkSfV90GZveoigM3skyQ&pid=News",
+  "updated_at": "2026-12-13T20:11:37+08:00"
 }

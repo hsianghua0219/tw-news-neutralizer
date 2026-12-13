@@ -1,0 +1,215 @@
+{
+  "fp": "1213_台積電熊本廠_熊本機場鐵道",
+  "content_type": "edition",
+  "slot": "run_2011",
+  "generated_at": "2026-12-13T20:11:37+08:00",
+  "title": "台積電進駐熊本帶動人口增長 規劃興建機場聯絡鐵道",
+  "category": "國際",
+  "tag": "台積電熊",
+  "published_at": "2026-12-13T17:31:09+08:00",
+  "background": "台積電自2021年拍板赴日本熊本設廠以來，滿5年的發展不僅帶動當地半導體產業群聚，更對周邊交通、人口與房地產市場帶來顯著改變。根據當地房仲業者指出，熊本縣的台灣居民已從原本不到200人增加至約2100人，成長幅度超過11倍，進而推升區域房地產價格，鄰近原水站每坪已漲至35萬日圓（約新台幣7萬1697元）。隨著產業進駐與人口湧入，旅客進出熊本機場的交通需求也隨之增加。目前旅客往返機場與市區主要依賴機場巴士或自駕，為因應持續增長的人潮與改善聯外交通，熊本縣廳官員表示，目前正積極規劃興建熊本機場對外聯絡鐵道。該鐵道規劃終點站銜接至台積電設廠附近的JR肥後大津站，未來建成後，旅客前往熊本站可望節省約40分鐘車程，全案預估於2034年度開始營運。",
+  "perspectives": {
+    "side_a": {
+      "label": "熊本縣廳與地方觀點",
+      "points": [
+        "規劃興建熊本機場對外聯絡鐵道，終點站銜接JR肥後大津站以因應持續湧入的人潮。",
+        "新建鐵道預計於2034年度開始營運，屆時從機場至熊本站可望節省40分鐘車程，大幅改善現行僅能依賴巴士或自駕的交通狀況。"
+      ]
+    },
+    "side_b": {
+      "label": "地方產業與房地產觀察",
+      "points": [
+        "台積電設廠帶動半導體產業鏈群聚與周邊人口成長，熊本縣台灣居民由不到200人增至2100人，成長超過11倍。",
+        "人口與產業移入帶動區域房地產市場，鄰近原水站每坪房價已上漲至35萬日圓。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "https://www.cna.com.tw/news/aopl/202612130135.aspx",
+      "published_at": "2026-12-13T17:31:09+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "台積電進駐熊本 台灣居民增逾11倍帶動房價漲",
+      "url": "https://www.cna.com.tw/news/aopl/202612130143.aspx",
+      "published_at": "2026-12-13T18:24:29+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電進駐熊本 台灣居民增逾11倍帶動房價漲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937616&c=10379836793765861799&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.xjLX0D07enbxRbjat8c8iw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台積電進駐熊本台人增11倍 機場聯外鐵道2034年完成「省40分鐘」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E9%2580%25B2%25E9%25A7%2590%25E7%2586%258A%25E6%259C%25AC%25E5%258F%25B0%25E4%25BA%25BA%25E5%25A2%259E11%25E5%2580%258D-%25E6%25A9%259F%25E5%25A0%25B4%25E8%2581%25AF%25E5%25A4%2596%25E9%2590%25B5%25E9%2581%25932034%25E5%25B9%25B4%25E5%25AE%258C%25E6%2588%2590-%25E7%259C%258140%25E5%2588%2586%25E9%2590%2598-095859192.html&c=3894604476165323638&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fSFnd7eteCm3YhneSygD8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937578&c=6068712755871521068&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Lkig4pEeN_mymP4mcyzx7Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台積電進駐熊本台人增11倍 機場聯外鐵道2034年完成「省40分鐘」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b96155d4a3d9a95b5fce83b2a22&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E9%2580%25B2%25E9%25A7%2590%25E7%2586%258A%25E6%259C%25AC%25E5%258F%25B0%25E4%25BA%25BA%25E5%25A2%259E11%25E5%2580%258D-%25E6%25A9%259F%25E5%25A0%25B4%25E8%2581%25AF%25E5%25A4%2596%25E9%2590%25B5%25E9%2581%25932034%25E5%25B9%25B4%25E5%25AE%258C%25E6%2588%2590-%25E7%259C%258140%25E5%2588%2586%25E9%2590%2598-095859192.html&c=3894604476165323638&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fSFnd7eteCm3YhneSygD8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b96155d4a3d9a95b5fce83b2a22&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937578&c=6068712755871521068&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Lkig4pEeN_mymP4mcyzx7Q&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "Yahoo奇摩新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電進駐熊本 台灣居民增逾11倍帶動房價漲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937616&c=10379836793765861799&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.xjLX0D07enbxRbjat8c8iw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台積電進駐熊本台人增11倍 機場聯外鐵道2034年完成「省40分鐘」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E9%2580%25B2%25E9%25A7%2590%25E7%2586%258A%25E6%259C%25AC%25E5%258F%25B0%25E4%25BA%25BA%25E5%25A2%259E11%25E5%2580%258D-%25E6%25A9%259F%25E5%25A0%25B4%25E8%2581%25AF%25E5%25A4%2596%25E9%2590%25B5%25E9%2581%25932034%25E5%25B9%25B4%25E5%25AE%258C%25E6%2588%2590-%25E7%259C%258140%25E5%2588%2586%25E9%2590%2598-095859192.html&c=3894604476165323638&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fSFnd7eteCm3YhneSygD8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937578&c=6068712755871521068&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Lkig4pEeN_mymP4mcyzx7Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台積電進駐熊本台人增11倍 機場聯外鐵道2034年完成「省40分鐘」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b96155d4a3d9a95b5fce83b2a22&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E9%2580%25B2%25E9%25A7%2590%25E7%2586%258A%25E6%259C%25AC%25E5%258F%25B0%25E4%25BA%25BA%25E5%25A2%259E11%25E5%2580%258D-%25E6%25A9%259F%25E5%25A0%25B4%25E8%2581%25AF%25E5%25A4%2596%25E9%2590%25B5%25E9%2581%25932034%25E5%25B9%25B4%25E5%25AE%258C%25E6%2588%2590-%25E7%259C%258140%25E5%2588%2586%25E9%2590%2598-095859192.html&c=3894604476165323638&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fSFnd7eteCm3YhneSygD8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b96155d4a3d9a95b5fce83b2a22&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937578&c=6068712755871521068&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Lkig4pEeN_mymP4mcyzx7Q&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/13/1213_台積電熊本廠_熊本機場鐵道.json",
+  "primary_source": {
+    "batch_code": "N10",
+    "id": "https://www.cna.com.tw/news/aopl/202612130135.aspx",
+    "source": "中央通訊社",
+    "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+    "url": "https://www.cna.com.tw/news/aopl/202612130135.aspx",
+    "published_at": "2026-12-13T17:31:09+08:00",
+    "summary": "（中央社記者余曉涵熊本13日電）旅客進出日本熊本機場，目前以搭乘巴士或自駕為主，熊本縣廳官員表示，規劃興建熊本機場對外聯絡鐵道，終點站為台積電設廠附近的JR肥後大津站，至熊本站可望節省40分鐘，預估2034年度開始營運。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N5",
+      "id": "https://www.cna.com.tw/news/aopl/202612130143.aspx",
+      "source": "中央通訊社",
+      "title": "台積電進駐熊本 台灣居民增逾11倍帶動房價漲",
+      "url": "https://www.cna.com.tw/news/aopl/202612130143.aspx",
+      "published_at": "2026-12-13T18:24:29+08:00",
+      "summary": "（中央社記者余曉涵熊本13日電）台積電2021年赴日本熊本設廠，經營當地業務的房仲業者說，熊本縣台灣居民從原本不到200人增加至2100人，成長超過11倍，亦帶動房價上漲，鄰近的原水站每坪已漲至35萬日圓（約新台幣7萬1697元）。",
+      "role": "相關新聞"
+    }
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電進駐熊本 台灣居民增逾11倍帶動房價漲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937616&c=10379836793765861799&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.xjLX0D07enbxRbjat8c8iw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台積電進駐熊本台人增11倍 機場聯外鐵道2034年完成「省40分鐘」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E9%2580%25B2%25E9%25A7%2590%25E7%2586%258A%25E6%259C%25AC%25E5%258F%25B0%25E4%25BA%25BA%25E5%25A2%259E11%25E5%2580%258D-%25E6%25A9%259F%25E5%25A0%25B4%25E8%2581%25AF%25E5%25A4%2596%25E9%2590%25B5%25E9%2581%25932034%25E5%25B9%25B4%25E5%25AE%258C%25E6%2588%2590-%25E7%259C%258140%25E5%2588%2586%25E9%2590%2598-095859192.html&c=3894604476165323638&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fSFnd7eteCm3YhneSygD8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b95571749928a647019af488ab5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937578&c=6068712755871521068&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Lkig4pEeN_mymP4mcyzx7Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台積電進駐熊本台人增11倍 機場聯外鐵道2034年完成「省40分鐘」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b96155d4a3d9a95b5fce83b2a22&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E9%2580%25B2%25E9%25A7%2590%25E7%2586%258A%25E6%259C%25AC%25E5%258F%25B0%25E4%25BA%25BA%25E5%25A2%259E11%25E5%2580%258D-%25E6%25A9%259F%25E5%25A0%25B4%25E8%2581%25AF%25E5%25A4%2596%25E9%2590%25B5%25E9%2581%25932034%25E5%25B9%25B4%25E5%25AE%258C%25E6%2588%2590-%25E7%259C%258140%25E5%2588%2586%25E9%2590%2598-095859192.html&c=3894604476165323638&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fSFnd7eteCm3YhneSygD8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台積電帶來人潮 熊本機場對外鐵道估2034年度營運",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b96155d4a3d9a95b5fce83b2a22&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9937578&c=6068712755871521068&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 20:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Lkig4pEeN_mymP4mcyzx7Q&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.xjLX0D07enbxRbjat8c8iw&pid=News"
+}

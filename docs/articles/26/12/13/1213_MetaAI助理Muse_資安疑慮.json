@@ -1,0 +1,106 @@
+{
+  "fp": "1213_MetaAI助理Muse_資安疑慮",
+  "content_type": "digest",
+  "slot": "run_2011",
+  "generated_at": "2026-12-13T20:11:37+08:00",
+  "title": "Meta AI助理Muse傳連動帳號遭盜用 專家籲謹慎授權",
+  "category": "科技",
+  "tag": "AI資安",
+  "published_at": "2026-12-13T19:53:12+08:00",
+  "background": "Meta日前推出的AI助理Muse可處理email與網購訂票等日常事務，近期傳出連動社群帳號後遭盜用。專家提醒使用者應謹慎開放權限，避免AI越權操作或造成資安風險。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "請AI助理代勞訂票、回信 憂Muse連動多帳號資安外洩",
+      "url": "https://news.pts.org.tw/article/839846",
+      "published_at": "2026-12-13T19:53:12+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "請AI助理代勞訂票、回信 憂Muse連動多帳號有資安疑慮",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b92fabb4ffeaa69f6425b6ef706&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839846&c=12099539304210834243&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 21:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.kE-Lv7AlR2s3sNu1vtNHmQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "AI助理Muse登台！熱門餐廳秒預約 功能、資安疑慮7QA一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b92fabb4ffeaa69f6425b6ef706&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261211001510-260405&c=10017076294060319025&mkt=zh-tw",
+      "published_at": "Thu, 10 Dec 2026 17:31:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.rv6zh02inRR6obJnHwTuiQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞",
+      "title": "Meta AI助理Muse登台 專家提醒資安這樣做 - 東森新聞",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1UbldhdzdMTkFyaVROU1FpOEM4RUxLaVBPcHBuUDV3QWJtXzBLUjBEU3BWejVGOURUYlZpbzg2eWxUbFF5ckRBSjBhWl9kMk1TZlZFZg?oc=5",
+      "published_at": "Fri, 11 Dec 2026 04:22:00 GMT"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "公視新聞網 PNN",
+    "中時新聞網",
+    "東森新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "請AI助理代勞訂票、回信 憂Muse連動多帳號有資安疑慮",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b92fabb4ffeaa69f6425b6ef706&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839846&c=12099539304210834243&mkt=zh-tw",
+      "published_at": "Sat, 12 Dec 2026 21:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.kE-Lv7AlR2s3sNu1vtNHmQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "AI助理Muse登台！熱門餐廳秒預約 功能、資安疑慮7QA一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8b92fabb4ffeaa69f6425b6ef706&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261211001510-260405&c=10017076294060319025&mkt=zh-tw",
+      "published_at": "Thu, 10 Dec 2026 17:31:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.rv6zh02inRR6obJnHwTuiQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "東森新聞",
+      "title": "Meta AI助理Muse登台 專家提醒資安這樣做 - 東森新聞",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1UbldhdzdMTkFyaVROU1FpOEM4RUxLaVBPcHBuUDV3QWJtXzBLUjBEU3BWejVGOURUYlZpbzg2eWxUbFF5ckRBSjBhWl9kMk1TZlZFZg?oc=5",
+      "published_at": "Fri, 11 Dec 2026 04:22:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/13/1213_MetaAI助理Muse_資安疑慮.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://news.pts.org.tw/article/839846",
+    "source": "公視新聞網",
+    "title": "請AI助理代勞訂票、回信 憂Muse連動多帳號資安外洩",
+    "url": "https://news.pts.org.tw/article/839846",
+    "published_at": "2026-12-13T19:53:12+08:00",
+    "summary": "Meta日前推出的AI助理Muse，從整理email、回覆訊息到網購訂票，都能一手包辦。不過近期傳出疑似連動社群帳號後遭盜用，引發資安疑慮。專家提醒，使用者應謹慎開放權限，涉及交易或發送訊息前，務必要求本人確認，避免AI越權操作，甚至造成個資外洩。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.kE-Lv7AlR2s3sNu1vtNHmQ&pid=News"
+}
