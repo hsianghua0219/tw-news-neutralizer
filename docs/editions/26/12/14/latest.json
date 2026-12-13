@@ -1,11 +1,374 @@
 {
   "date": "26/12/14",
-  "slot": "run_0151",
-  "generated_at": "2026-12-14T01:51:29+08:00",
-  "count": 9,
-  "digest_count": 3,
+  "slot": "run_0455",
+  "generated_at": "2026-12-14T04:55:34+08:00",
+  "count": 13,
+  "digest_count": 7,
   "edition_count": 6,
   "articles": [
+    {
+      "fp": "1214_台中大遠百更衣室偷拍_日男遭壓制",
+      "content_type": "digest",
+      "title": "台中大遠百更衣室涉偷拍 日籍男子遭家屬合力壓制送辦",
+      "category": "社會",
+      "tag": "妨害秘密",
+      "published_at": "2026-12-13T21:48:00+08:00",
+      "background": "一名日籍男子在台中大遠百更衣室涉嫌偷拍未成年少女，當場遭機警家屬制伏並報警，檢方訊後依法聲請羈押。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Yahoo新聞",
+          "title": "敢偷拍我女兒？日男台中大遠百更衣室被抓包 地表最強老爸「暴怒壓制」檢聲押",
+          "url": "https://news.google.com/rss/articles/CBMi4wNBVV95cUxOdFM0SUJNRVpQWnpVVXJjcENYQVdNSVpONFZiVUZsbGNIQkVzeG5uM3gzQ2xsLTBtdGFnZXdfVFpjQm5Ib0lQaDI3ZzAyalgtSjdJX25OUUFVMWpPNktiTTJhUGVreHFnYWgtblJ0c2lHV2FTSklLcDRnN3Vzck9nQjl1YWtGbmNsUVBnZ2o5ekI0RFJMWWVGYmY3dVc0QzNHaDVfY3pSM1R5Y0xKQU9hajFuMFo2RlBUbnYyc2EySlExNGRzWEN3aVFsRXJIdldoTHMwOE9pMFl3Nm5rWUMtdF9MT1czMkN1QlhCMW5VcjR3ekFmeHdTck5hN2xhV0hHaXFsY29xRXQyc0FXOTNuc1RMV29jMFgybVF4clpSVVg2V0RWUTRWZjFmcWJVSDJNR3M0OE9iRlFweHMtZjV6dzhCX0FvUlF3RDlxVUx5LTJ5WDBScmc5TmNIX0I1Q2NUYlo3LXZxVXFkbjMtV3VUV05rVFpNck1XT1FTMTZJU2hCWGlkYUZuN29WR0tscmpOWnJCZzNsWEdzcUs3M09JMkVKb2plZlRUSWozTnFtNjdCLXJUS0pyT3I0RmJEbHNsSlJ5T1BVV2Y3bXNWRHJlaUtabG01TjlkbnpaWWtDTzhvNlk?oc=5",
+          "published_at": "2026-12-13T21:48:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "敢偷拍我女兒？日男台中大遠百更衣室被抓包 地表最強老爸暴怒壓制「撞倒衣架」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0656de5b4464b5312eeecb067888&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%25A2%25E5%2581%25B7%25E6%258B%258D%25E6%2588%2591%25E5%25A5%25B3%25E5%2585%2592-%25E6%2597%25A5%25E7%2594%25B7%25E5%258F%25B0%25E4%25B8%25AD%25E5%25A4%25A7%25E9%2581%25A0%25E7%2599%25BE%25E6%259B%25B4%25E8%25A1%25A3%25E5%25AE%25A4%25E8%25A2%25AB%25E6%258A%2593%25E5%258C%2585-%25E5%259C%25B0%25E8%25A1%25A8%25E6%259C%2580%25E5%25BC%25B7%25E8%2580%2581%25E7%2588%25B8%25E6%259A%25B4%25E6%2580%2592%25E5%25A3%2593%25E5%2588%25B6-%25E6%2592%259E%25E5%2580%2592%25E8%25A1%25A3%25E6%259E%25B6-134800148.html&c=14735822067048624061&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:48:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.y81jwRdcF7unH6k0lREDDQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡報",
+          "title": "敢偷拍我女兒？日男台中大遠百更衣室被抓包 地表最強老爸「暴怒壓制」檢聲押 - 鏡報",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5peXpSUmhoNDlTM0FTNlktM3o0M3o5WWptN2w2bXJFdGFjNl9oNFp0WERwUUlPa2pkVEpPVkRwM1RrUnFVM3hkZmNxQXcxVEdGaWww?oc=5",
+          "published_at": "Sun, 13 Dec 2026 13:48:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "日籍男在台中百貨更衣室偷拍 被壓制激動喊：NO！NO！NO - ETtoday新聞雲",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE14MXctbVVLQWMyMzBxRHRYMDdBcFc1cVpMYS1MUGdyZ1llSHhSMmRmU3c3eEVSMWV4YlBhSjRVdjNnM08tN0Vxb3NJVWdMdFd4WkdYRDlTYmlNNWtmUUHSAUtBVV95cUxOR1lmQVdfU3drNzl6bHFrOGJocHRSLUNwMnF6VGh2ZnVNRk9jRUVwTUVac1RpUEFmdFZVNXpEeUxHZmtpNWp5c2VYVmM?oc=5",
+          "published_at": "Sun, 13 Dec 2026 17:46:00 GMT"
+        }
+      ],
+      "source_names": [
+        "Yahoo新聞",
+        "Yahoo奇摩新聞",
+        "鏡報",
+        "ETtoday新聞雲"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "敢偷拍我女兒？日男台中大遠百更衣室被抓包 地表最強老爸暴怒壓制「撞倒衣架」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0656de5b4464b5312eeecb067888&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%25A2%25E5%2581%25B7%25E6%258B%258D%25E6%2588%2591%25E5%25A5%25B3%25E5%2585%2592-%25E6%2597%25A5%25E7%2594%25B7%25E5%258F%25B0%25E4%25B8%25AD%25E5%25A4%25A7%25E9%2581%25A0%25E7%2599%25BE%25E6%259B%25B4%25E8%25A1%25A3%25E5%25AE%25A4%25E8%25A2%25AB%25E6%258A%2593%25E5%258C%2585-%25E5%259C%25B0%25E8%25A1%25A8%25E6%259C%2580%25E5%25BC%25B7%25E8%2580%2581%25E7%2588%25B8%25E6%259A%25B4%25E6%2580%2592%25E5%25A3%2593%25E5%2588%25B6-%25E6%2592%259E%25E5%2580%2592%25E8%25A1%25A3%25E6%259E%25B6-134800148.html&c=14735822067048624061&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:48:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.y81jwRdcF7unH6k0lREDDQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡報",
+          "title": "敢偷拍我女兒？日男台中大遠百更衣室被抓包 地表最強老爸「暴怒壓制」檢聲押 - 鏡報",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5peXpSUmhoNDlTM0FTNlktM3o0M3o5WWptN2w2bXJFdGFjNl9oNFp0WERwUUlPa2pkVEpPVkRwM1RrUnFVM3hkZmNxQXcxVEdGaWww?oc=5",
+          "published_at": "Sun, 13 Dec 2026 13:48:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "日籍男在台中百貨更衣室偷拍 被壓制激動喊：NO！NO！NO - ETtoday新聞雲",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE14MXctbVVLQWMyMzBxRHRYMDdBcFc1cVpMYS1MUGdyZ1llSHhSMmRmU3c3eEVSMWV4YlBhSjRVdjNnM08tN0Vxb3NJVWdMdFd4WkdYRDlTYmlNNWtmUUHSAUtBVV95cUxOR1lmQVdfU3drNzl6bHFrOGJocHRSLUNwMnF6VGh2ZnVNRk9jRUVwTUVac1RpUEFmdFZVNXpEeUxHZmtpNWp5c2VYVmM?oc=5",
+          "published_at": "Sun, 13 Dec 2026 17:46:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1214_台中大遠百更衣室偷拍_日男遭壓制.json",
+      "importance_score": 40.9,
+      "image": "http://www.bing.com/th?id=ONUT.y81jwRdcF7unH6k0lREDDQ&pid=News",
+      "google_hot_rank": 3,
+      "google_hot_score": 18.46
+    },
+    {
+      "fp": "1214_民眾黨台中立委補選_江和樹",
+      "content_type": "digest",
+      "title": "民眾黨佈局台中立委補選 江和樹表態願披戰袍出征",
+      "category": "政治",
+      "tag": "立委補選",
+      "published_at": "2026-12-13T21:36:00+08:00",
+      "background": "針對台中立委補選缺額，民眾黨展開地方徵詢，黨內人士表態願意參選，並尋求在野整合機制以應戰。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "三立新聞",
+          "title": "江和樹表態出戰台中立委補選！小商人預告出手：有機會來亂一下",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4tekRfUjVrcTd0Z1I5QmQzVktIWGs3VWxwYV9sOXZQTkVUTFhMTlZJVnZtTTR4eWt0c09hVWJabDk2czU2QUdVZtIBTEFVX3lxTE5tZDVvdmJlUnQzNHVWSDJ2SWJLNjU5SG1mRlJ4cUJkT3hNM0ducWFWRENEUEpfNEYxVFJCRG84NE8wOGNIdGk1SXBvaGg?oc=5",
+          "published_at": "2026-12-13T21:36:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "江和樹擬戰台中立委補選！小商人翻舊帳嗆「來亂一下」：看到機會了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0655262b4b27b5d742774b610a6d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%259F%25E5%2592%258C%25E6%25A8%25B9%25E6%2593%25AC%25E6%2588%25B0%25E5%258F%25B0%25E4%25B8%25AD%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E5%25B0%258F%25E5%2595%2586%25E4%25BA%25BA%25E7%25BF%25BB%25E8%2588%258A%25E5%25B8%25B3%25E5%2597%2586-%25E4%25BE%2586%25E4%25BA%2582-%25E4%25B8%258B-%25E7%259C%258B%25E5%2588%25B0%25E6%25A9%259F%25E6%259C%2583%25E4%25BA%2586-140840567.html&c=7973632854851139029&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 06:08:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.hRIMw2XQz3ItVxpcYXfvIg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "江和樹表態願戰立委補選！他喊支持藍白整合：台中民眾黨團也要守住",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0655262b4b27b5d742774b610a6d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%259F%25E5%2592%258C%25E6%25A8%25B9%25E8%25A1%25A8%25E6%2585%258B%25E9%25A1%2598%25E6%2588%25B0%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E4%25BB%2596%25E5%2596%258A%25E6%2594%25AF%25E6%258C%2581%25E8%2597%258D%25E7%2599%25BD%25E6%2595%25B4%25E5%2590%2588-%25E5%258F%25B0%25E4%25B8%25AD%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598%25E4%25B9%259F%25E8%25A6%2581%25E5%25AE%2588%25E4%25BD%258F-142816667.html&c=680627263821668811&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 06:28:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.N-r3KHKl2TJazjSFA0nv2Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "獨／周榆修南下台中徵詢 江和樹願戰立委補選：盼藍白整合比民調 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9WbVZ6dm1qVXh1TGpUZ2pockdNbW44ZUd0NDJ6MENiWnBmUlI0YVJzNlRMVVB6RE1sR0xVNl8xVHhWVGlBZHVhZDVmdUVKaFdRUnNz0gFYQVVfeXFMTWQ1N3ZHR3BIMnA3SEJUWDRMV2RJS1JSUnFsbkxaeTJqZDMySUJBbFZleGkxb3pLaFdTSzJqM1dmNVFQUUNVSjg2d0lBb3BKbUJEcWxpbkFoeg?oc=5",
+          "published_at": "Sun, 13 Dec 2026 09:04:19 GMT"
+        }
+      ],
+      "source_names": [
+        "三立新聞",
+        "Yahoo奇摩新聞",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "江和樹擬戰台中立委補選！小商人翻舊帳嗆「來亂一下」：看到機會了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0655262b4b27b5d742774b610a6d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%259F%25E5%2592%258C%25E6%25A8%25B9%25E6%2593%25AC%25E6%2588%25B0%25E5%258F%25B0%25E4%25B8%25AD%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E5%25B0%258F%25E5%2595%2586%25E4%25BA%25BA%25E7%25BF%25BB%25E8%2588%258A%25E5%25B8%25B3%25E5%2597%2586-%25E4%25BE%2586%25E4%25BA%2582-%25E4%25B8%258B-%25E7%259C%258B%25E5%2588%25B0%25E6%25A9%259F%25E6%259C%2583%25E4%25BA%2586-140840567.html&c=7973632854851139029&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 06:08:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.hRIMw2XQz3ItVxpcYXfvIg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "江和樹表態願戰立委補選！他喊支持藍白整合：台中民眾黨團也要守住",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0655262b4b27b5d742774b610a6d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%259F%25E5%2592%258C%25E6%25A8%25B9%25E8%25A1%25A8%25E6%2585%258B%25E9%25A1%2598%25E6%2588%25B0%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E4%25BB%2596%25E5%2596%258A%25E6%2594%25AF%25E6%258C%2581%25E8%2597%258D%25E7%2599%25BD%25E6%2595%25B4%25E5%2590%2588-%25E5%258F%25B0%25E4%25B8%25AD%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598%25E4%25B9%259F%25E8%25A6%2581%25E5%25AE%2588%25E4%25BD%258F-142816667.html&c=680627263821668811&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 06:28:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.N-r3KHKl2TJazjSFA0nv2Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "獨／周榆修南下台中徵詢 江和樹願戰立委補選：盼藍白整合比民調 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9WbVZ6dm1qVXh1TGpUZ2pockdNbW44ZUd0NDJ6MENiWnBmUlI0YVJzNlRMVVB6RE1sR0xVNl8xVHhWVGlBZHVhZDVmdUVKaFdRUnNz0gFYQVVfeXFMTWQ1N3ZHR3BIMnA3SEJUWDRMV2RJS1JSUnFsbkxaeTJqZDMySUJBbFZleGkxb3pLaFdTSzJqM1dmNVFQUUNVSjg2d0lBb3BKbUJEcWxpbkFoeg?oc=5",
+          "published_at": "Sun, 13 Dec 2026 09:04:19 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1214_民眾黨台中立委補選_江和樹.json",
+      "importance_score": 35.5,
+      "image": "http://www.bing.com/th?id=ONUT.hRIMw2XQz3ItVxpcYXfvIg&pid=News",
+      "google_hot_rank": 2,
+      "google_hot_score": 19.23
+    },
+    {
+      "fp": "1214_台股反彈契機_費半強彈",
+      "content_type": "digest",
+      "title": "美股費半強彈激勵法人 專家點名台股下週反彈關鍵觀察點",
+      "category": "社會",
+      "tag": "台股盤勢",
+      "published_at": "2026-12-14T00:46:00+08:00",
+      "background": "受美股費半指數強勢反彈激勵，台股夜盤大漲，法人與市場分析師點出台積電表現及外資動向為後續回穩關鍵。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Yahoo新聞",
+          "title": "台股週一開高機率大！不敗教主點3觀察重點 台積電守2000元成關鍵",
+          "url": "https://news.google.com/rss/articles/CBMiigNBVV95cUxNd2YwMjREdndQcUNwWndQd3NTaC1FNnJDallkWDltTkpHTDVrUmJMX3lJQkFQV2wxbENPMjJ6cFV4Qnd0MU1JYlZ3X01xaWJwSkFRaFNaaXpBZ2RNWEdXMDNucGZUZDVqYjZTRUJBMmhVdWlIQXZSZTZaMnlHRU1vcmFONElRV1ZhS1o5cWg4S3RSUFUydFFwamhvNTI4TXU1YnBmcGhwb1NxVUU3dnRCa3o0S3JHZ0JiRXpWaEpmVTRUMFIwTzBOT0JzUWp3SmZ3NWx0Z1BhOGNTUGY5S2Ewdy14VkM1WllGTFViZklGV3JkS2NBNHhteXVNTTlwZWk1ZmFGSnREeFN1QnpocnhWXzNfemlWdmlRY0NpWERqRF9BZXNFS2RRdzNUeFV3RU4wcDB3ZHBLUmZhUlF5dll5MEpvOGd3em1JVXlFS1dxUDJTMGpxT1FneDFLdnJVMVkyQXBla0pxMHNxS1EyUTVuSWRvNDIybU9JaDU3VWdQSGVKYkZNTmpsSm93?oc=5",
+          "published_at": "2026-12-14T00:46:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "費半強彈4.24%！台股週一能反彈？達人揭「3關鍵變數」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0656b664453d8f34f505d357943d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B2%25BB%25E5%258D%258A%25E5%25BC%25B7%25E5%25BD%25884-24-%25E5%258F%25B0%25E8%2582%25A1%25E9%2580%25B1-%25E8%2583%25BD%25E5%258F%258D%25E5%25BD%2588-%25E9%2581%2594%25E4%25BA%25BA%25E6%258F%25AD-194600790.html&c=5242734775517270687&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.S23-NyA2_PD9_73ZrHZwbg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "費半強彈台股週一能反彈？達人揭3大變數",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0656b664453d8f34f505d357943d&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1955273&c=1550627826880089565&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.fy4r0Uaf_q3logubWxkN5A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "費半強彈4.24%！台股週一能反彈？達人揭「3關鍵變數」 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNHozbmJkZjlkS1NfWGVCbHloMmRSX3pveTBrWkp1NHRtR0ZORlFkSDdodVBtRHcyMEdSNXh0ZUdENF95MFpUNGFfQ2pGWXpiWHg0alc5bTM5ZFlXekNLb2JMazR0djBfaWxZZ3A0UElxeGtmSkF1ZHBidTVWMmNNNTJ5VUt6VGx4RTk5TTBNSF9pQmVyZHhDOXo3Ml9ZZTExc1UzZmg3U21lakRYdHpVX05yTXNqZzZuRmFHYkhRREVQMHpiM0s4N1I0Ui1KWmN3eGdJbWF5WnpNaXNrQllMeHdrTDlfUTNYbVlZdGY1bVNFdDhUSXZlVw?oc=5",
+          "published_at": "Sun, 13 Dec 2026 19:46:00 GMT"
+        }
+      ],
+      "source_names": [
+        "Yahoo新聞",
+        "Yahoo奇摩新聞",
+        "鏡週刊"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "費半強彈4.24%！台股週一能反彈？達人揭「3關鍵變數」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0656b664453d8f34f505d357943d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B2%25BB%25E5%258D%258A%25E5%25BC%25B7%25E5%25BD%25884-24-%25E5%258F%25B0%25E8%2582%25A1%25E9%2580%25B1-%25E8%2583%25BD%25E5%258F%258D%25E5%25BD%2588-%25E9%2581%2594%25E4%25BA%25BA%25E6%258F%25AD-194600790.html&c=5242734775517270687&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.S23-NyA2_PD9_73ZrHZwbg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "費半強彈台股週一能反彈？達人揭3大變數",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0656b664453d8f34f505d357943d&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1955273&c=1550627826880089565&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.fy4r0Uaf_q3logubWxkN5A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "費半強彈4.24%！台股週一能反彈？達人揭「3關鍵變數」 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNHozbmJkZjlkS1NfWGVCbHloMmRSX3pveTBrWkp1NHRtR0ZORlFkSDdodVBtRHcyMEdSNXh0ZUdENF95MFpUNGFfQ2pGWXpiWHg0alc5bTM5ZFlXekNLb2JMazR0djBfaWxZZ3A0UElxeGtmSkF1ZHBidTVWMmNNNTJ5VUt6VGx4RTk5TTBNSF9pQmVyZHhDOXo3Ml9ZZTExc1UzZmg3U21lakRYdHpVX05yTXNqZzZuRmFHYkhRREVQMHpiM0s4N1I0Ui1KWmN3eGdJbWF5WnpNaXNrQllMeHdrTDlfUTNYbVlZdGY1bVNFdDhUSXZlVw?oc=5",
+          "published_at": "Sun, 13 Dec 2026 19:46:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_台股反彈契機_費半強彈.json",
+      "importance_score": 29.0,
+      "image": "http://www.bing.com/th?id=ONUT.S23-NyA2_PD9_73ZrHZwbg&pid=News",
+      "google_hot_rank": 15,
+      "google_hot_score": 10.02
+    },
+    {
+      "fp": "1214_張惠妹建中校慶演出_震胸舞",
+      "content_type": "digest",
+      "title": "天后張惠妹驚喜現身建中校慶 攜手學生嗨跳震胸舞掀高潮",
+      "category": "民生",
+      "tag": "藝文活動",
+      "published_at": "2026-12-13T23:56:00+08:00",
+      "background": "歌手張惠妹近一年未在台灣公開演出，14日無預警現身建國中學校慶活動，與學生同台互動熱舞，引發全場轟動。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Yahoo新聞",
+          "title": "張惠妹近1年沒在台演出！出道30年登建中校慶 揪6學生嗨跳「震胸舞」",
+          "url": "https://news.google.com/rss/articles/CBMilANBVV95cUxNMHpMMHo1enlZRHZQay1fXzNuTll3Rms3VVhjN1RzZVdLTDVnRzQ4TjVrZmhRdnV4RmZnNEphcGkyTEM3d2dWelhaMUdodFJranJVS0Zkbi1aNDB2bE82NlUza2lpSl9vQ044ZFphSWtodWtDZzZjZFctRE9EcmszX1drY18zWktScGFKSkRla08xTG5yS2V0dEhIZlZReVE3R2pMSGVZUS1GOVBfckpCZlpuakQtWEFTQ0t3cnhJMTRIX0tpMUtQODN6US00am5Icmk5Z0w5bkU5YUlueFpxS0lUeF80VWFiVm1MMTVZMUU2OUthQzZ3ZTVkWklZOEZwdkJnWmdyaXlMaGZVRmNpX29aaURlSmYwcGRCajJLTjdqQkJ3QWh6ZXp5cjVwLWtBOHlpTVduTmNmTUJLWWdhUkJlQnVxMTlJVklZbFAtY3NXOHV0eDBCemlwc1lJZ0JwZnI5UzFwTzVMdjBBLTdaelp4azdPN1lqTlRObVYyMzlKU2dBajhCZU1xRVVNTFZ3QzdHWQ?oc=5",
+          "published_at": "2026-12-13T23:56:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "張惠妹近1年沒在台演出！出道30年登建中校慶 揪6學生嗨跳「震胸舞」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f065798ef4091a11b2cde0afe75d2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BC%25B5%25E6%2583%25A0%25E5%25A6%25B9%25E8%25BF%25911%25E5%25B9%25B4%25E6%25B2%2592%25E5%259C%25A8%25E5%258F%25B0%25E6%25BC%2594%25E5%2587%25BA-%25E5%2587%25BA%25E9%2581%259330%25E5%25B9%25B4%25E7%2599%25BB%25E5%25BB%25BA%25E4%25B8%25AD%25E6%25A0%25A1%25E6%2585%25B6-%25E6%258F%25AA6%25E5%25AD%25B8%25E7%2594%259F%25E5%2597%25A8%25E8%25B7%25B3-%25E9%259C%2587%25E8%2583%25B8%25E8%2588%259E-155600635.html&c=14196370655745089732&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.MfmltuCQqAGd9-5rxc8PtA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "NOWnews今日新聞",
+          "title": "張惠妹終於上班了！消失近1年現身建中開唱 台上嗨跳「震胸舞」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f065798ef4091a11b2cde0afe75d2&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6900543&c=12127439961105015412&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:08:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bOV6zCK9MPt8iZG0Ghi6-A&pid=News"
+        }
+      ],
+      "source_names": [
+        "Yahoo新聞",
+        "Yahoo奇摩新聞",
+        "NOWnews今日新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "張惠妹近1年沒在台演出！出道30年登建中校慶 揪6學生嗨跳「震胸舞」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f065798ef4091a11b2cde0afe75d2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BC%25B5%25E6%2583%25A0%25E5%25A6%25B9%25E8%25BF%25911%25E5%25B9%25B4%25E6%25B2%2592%25E5%259C%25A8%25E5%258F%25B0%25E6%25BC%2594%25E5%2587%25BA-%25E5%2587%25BA%25E9%2581%259330%25E5%25B9%25B4%25E7%2599%25BB%25E5%25BB%25BA%25E4%25B8%25AD%25E6%25A0%25A1%25E6%2585%25B6-%25E6%258F%25AA6%25E5%25AD%25B8%25E7%2594%259F%25E5%2597%25A8%25E8%25B7%25B3-%25E9%259C%2587%25E8%2583%25B8%25E8%2588%259E-155600635.html&c=14196370655745089732&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 07:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.MfmltuCQqAGd9-5rxc8PtA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "NOWnews今日新聞",
+          "title": "張惠妹終於上班了！消失近1年現身建中開唱 台上嗨跳「震胸舞」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f065798ef4091a11b2cde0afe75d2&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6900543&c=12127439961105015412&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:08:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bOV6zCK9MPt8iZG0Ghi6-A&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1214_張惠妹建中校慶演出_震胸舞.json",
+      "importance_score": 23.7,
+      "image": "http://www.bing.com/th?id=ONUT.MfmltuCQqAGd9-5rxc8PtA&pid=News",
+      "google_hot_rank": 23,
+      "google_hot_score": 5.31
+    },
     {
       "fp": "1213_台鐵南迴線跳電_EMU3000卡隧道",
       "content_type": "digest",
@@ -840,14 +1203,15 @@
       "category": "國際",
       "tag": "川習會",
       "published_at": "2026-12-13T12:13:00+08:00",
-      "background": "中國國家主席習近平於13日上午搭乘專機自北京啟程，前往美國邁阿密出席第21次20國集團（G20）領袖峰會。隨行官員包括中共中央政治局常委兼中央辦公廳主任蔡奇、外交部長王毅及國務院副總理何立峰等人。此次峰會期間，預料將與美國總統川普舉行今年第四次會晤，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。分析人士指出，這場「川習會」將是檢驗美中關係的年度期末考。儘管雙方在貿易領域近期較趨緩和，但科技領域的交鋒依然加劇，部分中國學者更預期未來幾年可能面臨新一輪科技戰。除了貿易與科技議題外，兩國領袖預料也將針對人工智慧（AI）相關風險等議題交換意見。此外，美國總統川普先前表示，美中預計於2027年1月10日期滿的貿易休戰期有望獲得延長，而美國農業部亦證實中國持續採購相關農產品。\n\n【後續進展｜12/14 00:57】在G20峰會開幕前夕，美國與周邊國際貿易布局持續推進。白宮官員證實，美國總統川普預計在峰會期間與越南簽署雙邊貿易協議，使越南有望擺脫最高35%關稅陰霾；同時，美印貿易協商也接近尾聲，而加拿大與印度則已於12日先一步完成自由貿易協定談判。",
+      "background": "中國國家主席習近平於13日上午搭乘專機自北京啟程，前往美國邁阿密出席第21次20國集團（G20）領袖峰會。隨行官員包括中共中央政治局常委兼中央辦公廳主任蔡奇、外交部長王毅及國務院副總理何立峰等人。此次峰會期間，預料將與美國總統川普舉行今年第四次會晤，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。分析人士指出，這場「川習會」將是檢驗美中關係的年度期末考。儘管雙方在貿易領域近期較趨緩和，但科技領域的交鋒依然加劇，部分中國學者更預期未來幾年可能面臨新一輪科技戰。除了貿易與科技議題外，兩國領袖預料也將針對人工智慧（AI）相關風險等議題交換意見。此外，美國總統川普先前表示，美中預計於2027年1月10日期滿的貿易休戰期有望獲得延長，而美國農業部亦證實中國持續採購相關農產品。\n\n【後續進展｜12/14 00:57】在G20峰會開幕前夕，美國與周邊國際貿易布局持續推進。白宮官員證實，美國總統川普預計在峰會期間與越南簽署雙邊貿易協議，使越南有望擺脫最高35%關稅陰霾；同時，美印貿易協商也接近尾聲，而加拿大與印度則已於12日先一步完成自由貿易協定談判。\n\n【後續進展｜12/14 04:55】中國國家主席習近平已抵達美國佛羅里達州準備出席G20領袖峰會。不過外媒報導指出，美中雙方在人工智慧（AI）領域的對話陷入停滯，幾乎未取得實質進展，為即將登場的川習會與整體貿易局勢增添變數。",
       "perspectives": {
         "side_a": {
           "label": "美方立場",
           "points": [
             "總統川普表示雙方貿易休戰期可能延長，並強調北京當局已承諾增加對美國大豆等商品的採購。",
             "美方官員在G20峰會前夕淡化在晚宴中取得重大突破的可能，但持續就貿易緊張情勢與AI風險等議題與中方對話。",
-            "美方在G20峰會期間積極拓展多邊與雙邊經貿布局，除規劃與越南正式簽署貿易協議外，美印貿易協商亦迎來重大進展。"
+            "美方在G20峰會期間積極拓展多邊與雙邊經貿布局，除規劃與越南正式簽署貿易協議外，美印貿易協商亦迎來重大進展。",
+            "美方在川習會前夕與中方的AI對話陷入停滯，相關議題未取得實質進展。"
           ]
         },
         "side_b": {
@@ -855,7 +1219,8 @@
           "points": [
             "習近平率領高規格黨政要員赴美出席G20峰會，尋求維持雙邊關係名義上的休戰與穩定。",
             "中國學者認為，雖然美中貿易領域趨於緩和，但科技領域交鋒加劇，未來不排除透過科技交鋒達成新的平衡。",
-            "越南透過與美方簽署貿易協議，可望解除成衣與製鞋等出口產業面臨的最高35%關稅危機。"
+            "越南透過與美方簽署貿易協議，可望解除成衣與製鞋等出口產業面臨的最高35%關稅危機。",
+            "習近平已抵達美國邁阿密準備出席G20峰會與川普會晤，但在人工智慧對話方面面臨停滯挑戰。"
           ]
         }
       },
@@ -994,6 +1359,67 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8b5716488296583cb7f84c5a52&url=https%3a%2f%2fwww.moneydj.com%2fkmdj%2fnews%2fnewsviewer.aspx%3fa%3d5e4bb8a2-f4b1-42e0-8cb6-2f569dc13a17&c=16322205235926450357&mkt=zh-tw",
           "published_at": "Wed, 09 Dec 2026 04:03:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.3K_WRIu4vaAZTtdaaoIOvw&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "中國官媒：習近平抵達邁阿密 準備出席G20峰會",
+          "url": "https://www.cna.com.tw/news/aopl/202612140002.aspx",
+          "published_at": "2026-12-14T00:58:39+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "金融時報：川習G20會晤前夕 美中AI對話陷入停滯",
+          "url": "https://www.cna.com.tw/news/aopl/202612140003.aspx",
+          "published_at": "2026-12-14T03:00:43+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0658c69741fb96a274c5bfee74d2&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "G20峰會後 川習四會聚焦三大議題 估不會宣布重大訊息",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0658c69741fb96a274c5bfee74d2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9937959&c=18194247345981773334&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Q5VobYIFKHhnnlvkA55eGw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網 on MSN",
+          "title": "習近平飛抵邁阿密!準備出席G20領袖峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0658c69741fb96a274c5bfee74d2&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E9%25A3%259B%25E6%258A%25B5%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E6%25BA%2596%25E5%2582%2599%25E5%2587%25BA%25E5%25B8%25ADg20%25E9%25A0%2598%25E8%25A2%2596%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jtltG&c=13299301665526255269&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 08:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oZIh4EKMnp5mIDoDHc7VOw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0659cdbd4035a13221f1c76bf21e&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報電子報",
+          "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0659cdbd4035a13221f1c76bf21e&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 12:10:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SPS2FDRTMJ30mEqqtoWQRw&pid=News"
         }
       ],
       "source_names": [
@@ -1007,7 +1433,10 @@
         "公視新聞網",
         "公視新聞網 PNN",
         "聯合新聞網",
-        "MoneyDJ理財網"
+        "MoneyDJ理財網",
+        "三立新聞網 on MSN",
+        "Yahoo奇摩新聞",
+        "自由時報電子報"
       ],
       "related_links": [
         {
@@ -1102,18 +1531,71 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8b5716488296583cb7f84c5a52&url=https%3a%2f%2fwww.moneydj.com%2fkmdj%2fnews%2fnewsviewer.aspx%3fa%3d5e4bb8a2-f4b1-42e0-8cb6-2f569dc13a17&c=16322205235926450357&mkt=zh-tw",
           "published_at": "Wed, 09 Dec 2026 04:03:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.3K_WRIu4vaAZTtdaaoIOvw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0658c69741fb96a274c5bfee74d2&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "G20峰會後 川習四會聚焦三大議題 估不會宣布重大訊息",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0658c69741fb96a274c5bfee74d2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9937959&c=18194247345981773334&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Q5VobYIFKHhnnlvkA55eGw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網 on MSN",
+          "title": "習近平飛抵邁阿密!準備出席G20領袖峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0658c69741fb96a274c5bfee74d2&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E9%25A3%259B%25E6%258A%25B5%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E6%25BA%2596%25E5%2582%2599%25E5%2587%25BA%25E5%25B8%25ADg20%25E9%25A0%2598%25E8%25A2%2596%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jtltG&c=13299301665526255269&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 08:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oZIh4EKMnp5mIDoDHc7VOw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0659cdbd4035a13221f1c76bf21e&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報電子報",
+          "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f0659cdbd4035a13221f1c76bf21e&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 12:10:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SPS2FDRTMJ30mEqqtoWQRw&pid=News"
         }
       ],
       "article_file": "./articles/26/12/13/1213_G20峰會川習會_延長貿易休戰.json",
+      "importance_score": 80.9,
       "image": "http://www.bing.com/th?id=ONUT.iT1Q8_Eyz3G2m_c6ZLtncQ&pid=News",
+      "google_hot_rank": 11,
+      "google_hot_score": 12.67,
       "updates": [
         {
           "slot": "run_0057",
           "updated_at": "2026-12-14T00:57:14+08:00",
           "note": "在G20峰會開幕前夕，美國與周邊國際貿易布局持續推進。白宮官員證實，美國總統川普預計在峰會期間與越南簽署雙邊貿易協議，使越南有望擺脫最高35%關稅陰霾；同時，美印貿易協商也接近尾聲，而加拿大與印度則已於12日先一步完成自由貿易協定談判。"
+        },
+        {
+          "slot": "run_0455",
+          "updated_at": "2026-12-14T04:55:34+08:00",
+          "note": "中國國家主席習近平已抵達美國佛羅里達州準備出席G20領袖峰會。不過外媒報導指出，美中雙方在人工智慧（AI）領域的對話陷入停滯，幾乎未取得實質進展，為即將登場的川習會與整體貿易局勢增添變數。"
         }
       ],
-      "updated_at": "2026-12-14T00:57:14+08:00"
+      "updated_at": "2026-12-14T04:55:34+08:00"
     },
     {
       "fp": "1211_雙城論壇上海台辦_蔣萬安",
