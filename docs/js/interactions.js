@@ -271,6 +271,13 @@
       });
     }
 
+    document.addEventListener("click", (e) => {
+      const controlsWrap = els.controlsWrap || document.querySelector(".news-controls-wrap");
+      if (controlsWrap && controlsWrap.open && !controlsWrap.contains(e.target)) {
+        controlsWrap.open = false;
+      }
+    });
+
     for (const btn of els.viewButtons) {
       btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
     }
