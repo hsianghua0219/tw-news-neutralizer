@@ -2,12 +2,12 @@ name: Balanced News Pipeline
 
 on:
   schedule:
-    # GitHub Actions cron 為 UTC；每 2 小時執行一次
+    # GitHub Actions cron 為 UTC；每 2 小時執行一次（固定讀取主線排程設定，實際檢出並推送至 pages_publisher）
     - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       clean_test_env:
-        description: "乾淨測試環境（執行前僅刪除舊 .json，其他一律不動）"
+        description: "乾淨測試環境（執行前僅刪除 pages_publisher 分支上的舊 .json，其他一律不動）"
         required: false
         default: false
         type: boolean
@@ -46,7 +46,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: balanced-news-pipeline
+  group: pages-publisher-branch
   cancel-in-progress: false
 
 jobs:
@@ -54,8 +54,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout repository
+      - name: Checkout pages_publisher branch
         uses: actions/checkout@v4
+        with:
+          ref: pages_publisher
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -100,7 +103,7 @@ jobs:
               python scripts/pipeline/main.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
               ;;
             neutralize)
-              python scripts/pipeline/main.py --neutralize --slot "$RUN_LABEL" --max_editions "$MAX_EDITIONS"
+              python scripts/pipeline/main.py --neutralize --slot "$RUN_LABEL" --max-editions "$MAX_EDITIONS"
               ;;
             dry-run)
               python scripts/pipeline/main.py --dry-run --slot "$RUN_LABEL" --hours "$HOURS"
@@ -120,17 +123,17 @@ jobs:
             docs/system_status.json
           if-no-files-found: ignore
 
-      - name: Commit and push pipeline outputs
+      - name: Commit and push pipeline outputs to pages_publisher
         env:
           TZ: Asia/Taipei
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git check-ignore -v docs/articles docs/editions docs/topics.json docs/system_status.json || true
+          git check-ignore -v docs/articles docs/editions docs/topics.json docs/system_status.json output || true
           for p in docs/articles docs/editions docs/topics.json docs/system_status.json output; do
-            if [ -e "$p" ]; then
-              git add -f "$p"
+            if [ -e "$p" ] || [ -n "$(git ls-files -- "$p")" ]; then
+              git add -A -f -- "$p"
             fi
           done
           git status --short
@@ -142,5 +145,5 @@ jobs:
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
           git commit -m "chore(pipeline): update digest, edition & topics (${STAMP})"
-          git pull --rebase --autostash origin HEAD
-          git push
+          git pull --rebase --autostash origin pages_publisher
+          git push origin HEAD:pages_publisher
