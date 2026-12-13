@@ -3,7 +3,7 @@ from __future__ import annotations
 import html
 import re
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote, urljoin, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -34,6 +34,67 @@ def clean_html_text(raw: Any) -> str:
 def _is_valid_http_url(url: str) -> bool:
     u = (url or "").strip()
     return u.startswith(("http://", "https://"))
+
+
+_OG_IMAGE_PATTERNS = (
+    re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
+    re.compile(r'<meta[^>]+content\s*=\s*["\']([^"\']+)["\'][^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\']', re.IGNORECASE),
+    re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']twitter:image(?::src)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
+    re.compile(r'<meta[^>]+content\s*=\s*["\']([^"\']+)["\'][^>]+(?:property|name)\s*=\s*["\']twitter:image(?::src)?["\']', re.IGNORECASE),
+)
+_IMAGE_NOISE_RE = re.compile(r"(?:1x1|pixel|spacer|beacon|favicon|doubleclick|googlesyndication)", re.IGNORECASE)
+
+
+def _normalize_image_url(raw_url: str, base_url: str = "") -> str:
+    u = html.unescape(str(raw_url or "")).strip()
+    if not u or u.startswith("data:"):
+        return ""
+    if u.startswith("//"):
+        u = f"https:{u}"
+    elif base_url and not u.startswith(("http://", "https://")):
+        u = urljoin(base_url, u)
+    if not _is_valid_http_url(u) or _IMAGE_NOISE_RE.search(u):
+        return ""
+    return u
+
+
+def _unwrap_news_redirect_url(raw_url: str) -> str:
+    u = str(raw_url or "").strip()
+    if not _is_valid_http_url(u):
+        return ""
+    try:
+        parsed = urlparse(u)
+        if "bing.com" in parsed.netloc.lower():
+            inner = (parse_qs(parsed.query).get("url") or [""])[0]
+            if _is_valid_http_url(inner):
+                return inner
+    except Exception:
+        pass
+    return u
+
+
+def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
+    target = _unwrap_news_redirect_url(url)
+    if not _is_valid_http_url(target):
+        return ""
+    if "news.google.com" in target.lower():
+        return ""
+    req = Request(target, headers=_HEADERS)
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "xml" not in ctype:
+                return ""
+            chunk = resp.read(65536).decode("utf-8", errors="ignore")
+        for pat in _OG_IMAGE_PATTERNS:
+            m = pat.search(chunk)
+            if m and m.group(1):
+                norm = _normalize_image_url(m.group(1), base_url=target)
+                if norm:
+                    return norm
+    except Exception:
+        return ""
+    return ""
 
 
 def _fetch_xml_root(url: str, timeout_sec: float = 6.0) -> ET.Element | None:
@@ -70,11 +131,16 @@ def search_bing_news_rss(
         snippet = compact_text_for_ai(clean_html_text(item.findtext("description")), max_chars=200)
 
         source = ""
+        image_url = ""
         for child in item:
             tag_local = child.tag.split("}")[-1].lower()
             if tag_local in {"source", "provider"} and (child.text or "").strip():
                 source = " ".join(clean_html_text(child.text).split()).strip()
-                break
+            elif tag_local in {"image", "thumbnail", "content"} and not image_url:
+                cand = (child.attrib.get("url") or child.attrib.get("href") or child.text or "").strip()
+                norm_img = _normalize_image_url(cand, base_url=link)
+                if norm_img:
+                    image_url = norm_img
 
         if not title or not _is_valid_http_url(link) or link in seen_urls:
             continue
@@ -88,6 +154,7 @@ def search_bing_news_rss(
             "title": title,
             "source": source or "Bing新聞",
             "url": link,
+            "image": image_url,
             "published_at": pub_date,
             "snippet": snippet,
         })
@@ -197,7 +264,7 @@ def fetch_dual_news_evidence(
 
     related_links: list[dict[str, str]] = []
     for row in (bing_items + google_items)[:max_links]:
-        related_links.append({
+        rl_item = {
             "role": "相關新聞",
             "tag": "相關新聞",
             "origin": "search",
@@ -206,7 +273,10 @@ def fetch_dual_news_evidence(
             "title": row["title"],
             "url": row["url"],
             "published_at": row["published_at"],
-        })
+        }
+        if row.get("image"):
+            rl_item["image"] = row["image"]
+        related_links.append(rl_item)
 
     bing_notes: list[str] = []
     fulltext_used = 0

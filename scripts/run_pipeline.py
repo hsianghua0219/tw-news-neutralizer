@@ -162,19 +162,23 @@ def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]
             src = " ".join(str(ref.get("source") or "").split()).strip()
             title = compact_text_for_ai(str(ref.get("title") or item.get("title") or ""), max_chars=90)
             url = str(ref.get("url") or ref.get("link") or "").strip()
+            img = str(ref.get("image") or ref.get("image_url") or "").strip()
             if src and src not in sources:
                 sources.append(src)
             dedup_key = url or f"{src}:{title}"
             if (url or title) and dedup_key not in seen_links:
                 seen_links.add(dedup_key)
                 role = "整合採納" if (is_primary or ref.get("role") == "整合採納") else "相關新聞"
-                source_links.append({
+                link_obj = {
                     "source": src,
                     "title": title,
                     "url": url,
                     "role": role,
                     "tag": role,
-                })
+                }
+                if img.startswith(("http://", "https://")):
+                    link_obj["image"] = img
+                source_links.append(link_obj)
 
         if primary:
             _add_ref(primary, is_primary=True)
@@ -188,21 +192,32 @@ def _postprocess_py_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]
         ev_url = str(item.get("url") or "").strip()
         if ev_url:
             _add_ref(
-                {"source": item.get("source") or "", "title": item.get("title") or "", "url": ev_url},
+                {"source": item.get("source") or "", "title": item.get("title") or "", "url": ev_url, "image": item.get("image") or ""},
                 is_primary=not bool(primary),
             )
+
+        if not str(item.get("image") or "").strip():
+            first_img = next((sl.get("image") for sl in source_links if sl.get("image")), "")
+            if first_img:
+                item["image"] = first_img
 
         item["sources"] = sources
         item["source_links"] = source_links
 
         dup_count = len([d for d in dups if isinstance(d, dict)])
-        promoted = bool(item.get("promote_to_edition"))
+        event_action = str(item.get("event_action") or "new").strip().lower()
+        promoted = bool(item.get("to_edition", item.get("promote_to_edition")))
         has_public_value = bool(item.get("has_public_value", True))
 
-        if "to_digest" not in item:
-            item["to_digest"] = True
-        if "to_edition" not in item:
-            item["to_edition"] = promoted
+        if event_action == "append_update":
+            item["to_digest"] = False
+            item["to_edition"] = True
+            item["promote_to_edition"] = True
+        else:
+            if "to_digest" not in item:
+                item["to_digest"] = True
+            if "to_edition" not in item:
+                item["to_edition"] = promoted
         if "is_topic_candidate" not in item:
             item["is_topic_candidate"] = has_public_value and (promoted or dup_count >= 1 or len(sources) >= 2)
 
@@ -338,6 +353,7 @@ def main() -> None:
     print(
         f"=== 完成｜更新檔案：{updated_file}｜"
         f"摘要：{persisted.get('digest_saved_count', 0)} 篇｜正刊：{persisted.get('edition_saved_count', 0)} 篇｜"
+        f"更新舊文：{persisted.get('edition_updated_count', 0)} 篇｜"
         f"議題狀態：{(topic_report or {}).get('status', 'skipped')}｜"
         f"日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens + tp_tokens} ==="
     )

@@ -179,10 +179,31 @@ def _is_junk_item(item: dict[str, Any]) -> bool:
     return False
 
 
+_INVALID_PLACEHOLDER_FPS = {
+    "exact",
+    "fp",
+    "none",
+    "null",
+    "unknown",
+    "matched_fp",
+    "existing_fp",
+}
+
+
+def is_placeholder_fp(fp: str) -> bool:
+    s = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(fp or "").strip()).lower()
+    if not s or s in _INVALID_PLACEHOLDER_FPS:
+        return True
+    return len(s) < 4
+
+
 def _collect_urls_and_fps_from_record(
     record: dict[str, Any],
     published_urls: set[str],
     published_fps: list[str],
+    fp_meta: dict[str, dict[str, Any]] | None = None,
+    file_path: Path | None = None,
+    articles_root: Path | None = None,
 ) -> None:
     if not isinstance(record, dict):
         return
@@ -195,8 +216,46 @@ def _collect_urls_and_fps_from_record(
         or art.get("fingerprint")
         or ""
     ).strip()
-    if fp and fp not in published_fps:
-        published_fps.append(fp)
+    if fp and not is_placeholder_fp(fp):
+        if fp not in published_fps:
+            published_fps.append(fp)
+
+        if fp_meta is not None:
+            ctype = (
+                "edition"
+                if str(record.get("content_type") or art.get("content_type") or "").strip().lower() == "edition"
+                else "digest"
+            )
+            rel_path = str(record.get("article_file") or "").strip()
+            if not rel_path and file_path is not None and articles_root is not None:
+                try:
+                    rel_path = f"./{file_path.relative_to(articles_root.parent).as_posix()}"
+                except Exception:
+                    rel_path = ""
+            meta = {
+                "fp": fp,
+                "content_type": ctype,
+                "title": str(record.get("title") or art.get("title") or "").strip(),
+                "category": str(record.get("category") or art.get("category") or "").strip(),
+                "tag": str(record.get("tag") or art.get("tag") or "").strip(),
+                "published_at": str(record.get("published_at") or art.get("published_at") or "").strip(),
+                "generated_at": str(record.get("generated_at") or "").strip(),
+                "background": compact_text_for_ai(
+                    str(record.get("background") or art.get("background") or record.get("digest") or ""),
+                    max_chars=260,
+                ),
+                "article_file": rel_path,
+                "file_path": str(file_path) if file_path is not None else "",
+            }
+            prev = fp_meta.get(fp)
+            if prev is None:
+                fp_meta[fp] = meta
+            elif prev.get("content_type") != "edition" and ctype == "edition":
+                fp_meta[fp] = meta
+            elif prev.get("content_type") == ctype and (meta["generated_at"] or meta["published_at"]) > (
+                prev.get("generated_at") or prev.get("published_at") or ""
+            ):
+                fp_meta[fp] = meta
 
     primary = record.get("primary") or record.get("primary_source") or {}
     refs = [
@@ -225,9 +284,10 @@ def load_published_history(
     articles_dir: str = "docs/articles",
     recent_files_limit: int = 400,
 ) -> dict[str, Any]:
-    """掃描 docs/articles/YY/MM/DD/ 底下既已歸檔的文章 JSON，回傳已發正規化 URL 集合與歷史事件指紋清單。"""
+    """掃描 docs/articles/YY/MM/DD/ 底下既已歸檔的文章 JSON，回傳已發正規化 URL 集合與歷史事件指紋清單及中繼資料。"""
     published_urls: set[str] = set()
     published_fps: list[str] = []
+    fp_meta: dict[str, dict[str, Any]] = {}
 
     root = resolve_path(articles_dir)
     if root.exists():
@@ -242,9 +302,16 @@ def load_published_history(
             except Exception:
                 continue
             if isinstance(data, dict):
-                _collect_urls_and_fps_from_record(data, published_urls, published_fps)
+                _collect_urls_and_fps_from_record(
+                    data,
+                    published_urls,
+                    published_fps,
+                    fp_meta=fp_meta,
+                    file_path=jf,
+                    articles_root=root,
+                )
 
-    return {"urls": published_urls, "fps": published_fps}
+    return {"urls": published_urls, "fps": published_fps, "fp_meta": fp_meta}
 
 
 def collect_candidates(
@@ -301,6 +368,7 @@ def collect_candidates(
         "fetch_report": run_report,
         "already_published_count": already_published_count,
         "published_fps": history["fps"],
+        "published_fp_meta": history["fp_meta"],
         "filtered_out": filtered_out,
         "candidates": candidates,
         "related_links": [],

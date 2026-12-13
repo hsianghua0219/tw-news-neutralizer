@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 from typing import Any
 
@@ -15,6 +16,7 @@ from gemini_core import (
     extract_usage,
     load_prompt_text,
     resolve_api_key,
+    resolve_path,
 )
 
 MAX_SUPP_REFS = 5
@@ -88,34 +90,51 @@ def _collect_source_meta(
         if (url or title) and key not in seen_links:
             seen_links.add(key)
             is_adopted = is_primary or (ref_id in adopted_set) or (ref.get("role") == "整合採納")
-            source_links.append({
+            entry_out = {
                 "source": src,
                 "title": title,
                 "url": url,
                 "role": "整合採納" if is_adopted else "相關新聞",
-            })
+            }
+            img = str(ref.get("image") or ref.get("image_url") or "").strip()
+            if img.startswith(("http://", "https://")):
+                entry_out["image"] = img
+            source_links.append(entry_out)
 
     return sources, source_links
 
 
-def _format_event_for_writer(
+def _load_existing_edition_doc(meta: dict[str, Any] | None) -> tuple[dict[str, Any], str]:
+    if not isinstance(meta, dict):
+        return {}, ""
+    candidates: list[str] = []
+    fp_str = str(meta.get("file_path") or "").strip()
+    if fp_str:
+        candidates.append(fp_str)
+    rel_str = str(meta.get("article_file") or "").strip()
+    if rel_str:
+        clean_rel = rel_str.lstrip("./")
+        candidates.append(f"docs/{clean_rel}" if not clean_rel.startswith("docs/") else clean_rel)
+
+    for raw_path in candidates:
+        p = resolve_path(raw_path)
+        if p.is_file():
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    return data, str(p)
+            except Exception:
+                continue
+    return {}, ""
+
+
+def _format_refs_block(
     ev: dict[str, Any],
     ordered_supps: list[tuple[str, dict[str, Any]]],
     summary_max_chars: int = 240,
-) -> str:
+) -> list[str]:
     primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
-    length_hint = str(ev.get("length_hint") or "").strip()
-
-    lines = [
-        f"指紋：{ev.get('fp') or ''}",
-        f"上游分類：{ev.get('category') or '社會'}",
-        f"上游標籤：{_sanitize_tag(ev.get('tag'))}",
-        f"初擬標題：{compact_text_for_ai(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
-        f"初擬摘要：{compact_text_for_ai(str(ev.get('digest') or ''), max_chars=300)}",
-    ]
-    if length_hint:
-        lines.append(f"篇幅評估建議：{length_hint}（全篇嚴格控制在 {MAX_ARTICLE_CHARS} 字以內，勿無限延伸發散）")
-
+    lines: list[str] = []
     if primary:
         lines.append(
             f"[ID: main] 來源：{primary.get('source') or '未知'}｜{compact_text_for_ai(str(primary.get('title') or ''), max_chars=90)}｜{primary.get('url') or ''}"
@@ -142,10 +161,83 @@ def _format_event_for_writer(
     if google_angles:
         lines.append("Google 新聞交叉視角（供多方切入點比對）：")
         lines.extend(f"- {a}" for a in google_angles[:5])
+    return lines
+
+
+def _format_event_for_writer(
+    ev: dict[str, Any],
+    ordered_supps: list[tuple[str, dict[str, Any]]],
+    summary_max_chars: int = 240,
+    prev_edition_doc: dict[str, Any] | None = None,
+) -> str:
+    primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+    length_hint = str(ev.get("length_hint") or "").strip()
+
+    lines = [
+        f"指紋：{ev.get('fp') or ''}",
+        f"上游分類：{ev.get('category') or '社會'}",
+        f"上游標籤：{_sanitize_tag(ev.get('tag'))}",
+        f"初擬標題：{compact_text_for_ai(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
+        f"初擬摘要：{compact_text_for_ai(str(ev.get('digest') or ''), max_chars=300)}",
+    ]
+    if length_hint:
+        lines.append(f"篇幅評估建議：{length_hint}（全篇嚴格控制在 {MAX_ARTICLE_CHARS} 字以內，勿無限延伸發散）")
+
+    if prev_edition_doc:
+        prev_title = str(prev_edition_doc.get("title") or "").strip()
+        prev_bg = compact_text_for_ai(str(prev_edition_doc.get("background") or ""), max_chars=320)
+        prev_fp = str(ev.get("previous_fp") or prev_edition_doc.get("fp") or "").strip()
+        lines.append(
+            f"前情與舊文脈絡（new_stage｜前篇指紋：{prev_fp}｜前篇標題：{prev_title}）：\n"
+            f"{prev_bg}\n"
+            "請在本文 background 開頭簡潔交代前情並自然銜接新階段發展，寫成獨立完整之平衡正刊報導。"
+        )
+
+    lines.extend(_format_refs_block(ev, ordered_supps, summary_max_chars=summary_max_chars))
 
     lines.append(
         "請在 JSON 中回傳 used_ref_ids（字串陣列，僅填入實際融入報導且有效之來源 ID，例如 [\"main\", \"supp_1\"]；"
         "若某補充來源無關、錯誤或未採用，請勿放入 used_ref_ids，也勿在閱讀提醒中提及剔除或錯誤引用）。"
+    )
+    return "\n".join(lines)
+
+
+def _format_append_update_prompt(
+    ev: dict[str, Any],
+    existing_doc: dict[str, Any],
+    ordered_supps: list[tuple[str, dict[str, Any]]],
+    summary_max_chars: int = 240,
+) -> str:
+    existing_title = str(existing_doc.get("title") or ev.get("title") or "").strip()
+    existing_bg = compact_text_for_ai(str(existing_doc.get("background") or ""), max_chars=520)
+    existing_persp = existing_doc.get("perspectives") if isinstance(existing_doc.get("perspectives"), dict) else {}
+    existing_pts: list[str] = []
+    for sk in ("side_a", "side_b"):
+        so = existing_persp.get(sk)
+        if isinstance(so, dict):
+            lbl = str(so.get("label") or "").strip()
+            pts = [str(x).strip() for x in (so.get("points") or []) if str(x).strip()]
+            if pts:
+                existing_pts.append(f"{lbl}：{'；'.join(pts[:3])}")
+
+    lines = [
+        "【任務模式：同事件後續進展補充（append_update）】",
+        f"既有正刊指紋：{ev.get('fp') or ''}",
+        f"既有正刊標題：{existing_title}",
+        f"既有正刊內文：{existing_bg}",
+    ]
+    if existing_pts:
+        lines.append("既有觀點整理：" + " ｜ ".join(existing_pts))
+    progress_hint = compact_text_for_ai(str(ev.get("progress_summary") or ev.get("digest") or ""), max_chars=240)
+    if progress_hint:
+        lines.append(f"上游初判新進展：{progress_hint}")
+
+    lines.append("\n本次新收錄來源：")
+    lines.extend(_format_refs_block(ev, ordered_supps, summary_max_chars=summary_max_chars))
+    lines.append(
+        "\n請嚴格比對新來源與既有正刊內文：\n"
+        "1. 若僅重複既有事實、單純換標題或無新數據／新裁決／新回應，請回傳 {\"has_new_progress\": false, \"update_note\": \"\", \"side_a_new_points\": [], \"side_b_new_points\": [], \"notice\": \"\", \"used_ref_ids\": []}。\n"
+        "2. 若確有實質新進展，請回傳 has_new_progress=true，並以 1-3 句客觀補充說明（update_note，<=200字，不重複舊文背景）及 used_ref_ids。"
     )
     return "\n".join(lines)
 
@@ -239,6 +331,18 @@ def _parse_writer_article(
     return article_obj, raw_used_ids
 
 
+def _parse_json_dict_response(raw_text: str) -> dict[str, Any]:
+    cleaned_json_text = (raw_text or "").strip()
+    if cleaned_json_text.startswith("```"):
+        cleaned_json_text = "\n".join(
+            line for line in cleaned_json_text.splitlines() if not line.strip().startswith("```")
+        ).strip()
+    parsed_obj = json.loads(cleaned_json_text)
+    if not isinstance(parsed_obj, dict):
+        raise ValueError("正刊模型回傳非 JSON 物件")
+    return parsed_obj
+
+
 def run_stage2_pipeline(
     events: list[dict[str, Any]],
     max_editions_per_run: int = 3,
@@ -253,6 +357,8 @@ def run_stage2_pipeline(
             "writer_model": writer_model,
             "total_events": 0,
             "edition_ok_count": 0,
+            "append_ok_count": 0,
+            "skipped_no_progress_count": 0,
             "failed_count": 0,
             "articles": [],
             "total_usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
@@ -272,10 +378,13 @@ def run_stage2_pipeline(
     articles_out: list[dict[str, Any]] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
     ok_count = 0
+    append_ok_count = 0
+    skipped_no_progress_count = 0
     failed_count = 0
 
     for ev in candidates:
         fp = str(ev.get("fp") or "").strip()
+        event_action = str(ev.get("event_action") or "new").strip().lower()
         inherited_category = str(ev.get("category") or "社會").strip() or "社會"
         inherited_tag = _sanitize_tag(ev.get("tag"))
         fallback_primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
@@ -283,9 +392,114 @@ def run_stage2_pipeline(
         related_links = list(ev.get("related_links") or [])
 
         registry, ordered_supps = _build_ref_registry(ev)
+
+        if event_action == "append_update":
+            existing_doc, existing_file_path = _load_existing_edition_doc(ev.get("existing_article_meta"))
+            if existing_doc and existing_file_path:
+                user_prompt = _format_append_update_prompt(ev, existing_doc, ordered_supps)
+                try:
+                    response = call_with_503_retry(client, writer_model, user_prompt, config, max_retries)
+                    raw_text = (getattr(response, "text", "") or "").strip()
+                    usage = extract_usage(response)
+                    for k in total_usage:
+                        total_usage[k] += int(usage.get(k) or 0)
+
+                    parsed_obj = _parse_json_dict_response(raw_text)
+                    has_new_progress = bool(parsed_obj.get("has_new_progress", False))
+                    update_note = compact_text_for_ai(str(parsed_obj.get("update_note") or ""), max_chars=240)
+                    if not has_new_progress or not update_note:
+                        skipped_no_progress_count += 1
+                        articles_out.append({
+                            "fp": fp,
+                            "mode": "append_update",
+                            "status": "skipped_no_progress",
+                            "error": "",
+                            "category": inherited_category,
+                            "tag": inherited_tag,
+                            "title": str(existing_doc.get("title") or ev.get("title") or "").strip(),
+                            "published_at": str(existing_doc.get("published_at") or "").strip(),
+                            "article": None,
+                            "usage": usage,
+                        })
+                        continue
+
+                    out_primary, out_supps, used_ids = _filter_sources_by_ids(
+                        parsed=parsed_obj,
+                        registry=registry,
+                        ordered_supps=ordered_supps,
+                        fallback_primary=fallback_primary,
+                        fallback_supps=fallback_supps,
+                    )
+                    sources, source_links = _collect_source_meta(
+                        out_primary,
+                        out_supps,
+                        ev,
+                        adopted_ids=set(used_ids),
+                    )
+                    side_a_pts = [
+                        compact_text_for_ai(str(p), max_chars=240)
+                        for p in (parsed_obj.get("side_a_new_points") or [])
+                        if str(p).strip()
+                    ]
+                    side_b_pts = [
+                        compact_text_for_ai(str(p), max_chars=240)
+                        for p in (parsed_obj.get("side_b_new_points") or [])
+                        if str(p).strip()
+                    ]
+                    articles_out.append({
+                        "fp": fp,
+                        "mode": "append_update",
+                        "status": "ok",
+                        "error": "",
+                        "existing_file_path": existing_file_path,
+                        "category": str(existing_doc.get("category") or inherited_category),
+                        "tag": _sanitize_tag(existing_doc.get("tag") or inherited_tag),
+                        "title": str(existing_doc.get("title") or ev.get("title") or "").strip(),
+                        "published_at": str(existing_doc.get("published_at") or "").strip(),
+                        "image": str(ev.get("image") or out_primary.get("image") or "").strip(),
+                        "primary": out_primary,
+                        "supplemental_refs": out_supps,
+                        "related_links": related_links,
+                        "sources": sources,
+                        "source_links": source_links,
+                        "used_ref_ids": used_ids,
+                        "update_payload": {
+                            "update_note": update_note,
+                            "side_a_new_points": side_a_pts,
+                            "side_b_new_points": side_b_pts,
+                            "notice": compact_text_for_ai(str(parsed_obj.get("notice") or ""), max_chars=240),
+                        },
+                        "article": None,
+                        "usage": usage,
+                    })
+                    append_ok_count += 1
+                    continue
+                except Exception as exc:
+                    failed_count += 1
+                    print(f"[警告] 正刊進展補充失敗（fp={fp}）：{exc}")
+                    articles_out.append({
+                        "fp": fp,
+                        "mode": "append_update",
+                        "status": "error",
+                        "error": str(exc),
+                        "category": inherited_category,
+                        "tag": inherited_tag,
+                        "title": str(ev.get("title") or "").strip(),
+                        "published_at": "",
+                        "article": None,
+                        "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+                    })
+                    continue
+
+        prev_edition_doc: dict[str, Any] | None = None
+        prev_edition_meta = ev.get("previous_edition_meta") if isinstance(ev.get("previous_edition_meta"), dict) else None
+        if event_action == "new_stage" and prev_edition_meta:
+            loaded_prev, _ = _load_existing_edition_doc(prev_edition_meta)
+            prev_edition_doc = loaded_prev or prev_edition_meta
+
         user_prompt = (
             "請依據以下事件資料撰寫平衡正刊 JSON（分類與標籤已由上游決定，無需另行分類）：\n\n"
-            + _format_event_for_writer(ev, ordered_supps)
+            + _format_event_for_writer(ev, ordered_supps, prev_edition_doc=prev_edition_doc)
         )
 
         try:
@@ -295,14 +509,7 @@ def run_stage2_pipeline(
             for k in total_usage:
                 total_usage[k] += int(usage.get(k) or 0)
 
-            cleaned_json_text = raw_text
-            if cleaned_json_text.startswith("```"):
-                cleaned_json_text = "\n".join(
-                    line for line in cleaned_json_text.splitlines() if not line.strip().startswith("```")
-                ).strip()
-            parsed_obj = json.loads(cleaned_json_text)
-            if not isinstance(parsed_obj, dict):
-                raise ValueError("正刊模型回傳非 JSON 物件")
+            parsed_obj = _parse_json_dict_response(raw_text)
 
             article_obj, _ = _parse_writer_article(parsed_obj, ev)
             out_primary, out_supps, used_ids = _filter_sources_by_ids(
@@ -319,14 +526,27 @@ def run_stage2_pipeline(
                 adopted_ids=set(used_ids),
             )
 
-            articles_out.append({
+            resolved_image = str(ev.get("image") or out_primary.get("image") or "").strip()
+            if not resolved_image:
+                resolved_image = next(
+                    (
+                        str(x.get("image") or "").strip()
+                        for x in (out_supps + related_links)
+                        if isinstance(x, dict) and str(x.get("image") or "").strip()
+                    ),
+                    "",
+                )
+
+            out_record: dict[str, Any] = {
                 "fp": fp,
+                "mode": "new_stage" if event_action == "new_stage" else "new",
                 "status": "ok",
                 "error": "",
                 "category": inherited_category,
                 "tag": inherited_tag,
                 "title": article_obj["title"],
                 "published_at": article_obj["published_at"],
+                "image": resolved_image,
                 "primary": out_primary,
                 "supplemental_refs": out_supps,
                 "related_links": related_links,
@@ -335,7 +555,16 @@ def run_stage2_pipeline(
                 "used_ref_ids": used_ids,
                 "article": article_obj,
                 "usage": usage,
-            })
+            }
+            if event_action == "new_stage" and prev_edition_meta:
+                out_record["previous_edition"] = {
+                    "fp": str(ev.get("previous_fp") or prev_edition_meta.get("fp") or "").strip(),
+                    "title": str(prev_edition_meta.get("title") or "").strip(),
+                    "published_at": str(prev_edition_meta.get("published_at") or "").strip(),
+                    "article_file": str(prev_edition_meta.get("article_file") or "").strip(),
+                }
+
+            articles_out.append(out_record)
             ok_count += 1
         except Exception as exc:
             failed_count += 1
@@ -343,6 +572,7 @@ def run_stage2_pipeline(
             sources, source_links = _collect_source_meta(fallback_primary, fallback_supps, ev)
             articles_out.append({
                 "fp": fp,
+                "mode": "new_stage" if event_action == "new_stage" else "new",
                 "status": "error",
                 "error": str(exc),
                 "category": inherited_category,
@@ -365,6 +595,8 @@ def run_stage2_pipeline(
         "prompt_source": prompt_source,
         "total_events": len(candidates),
         "edition_ok_count": ok_count,
+        "append_ok_count": append_ok_count,
+        "skipped_no_progress_count": skipped_no_progress_count,
         "failed_count": failed_count,
         "articles": articles_out,
         "total_usage": total_usage,

@@ -378,12 +378,17 @@
 
     const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
     const noticeHtml = formatParagraphsHtml(item.notice, "notice-paragraph");
+    const externalMediaHtml =
+      typeof window.TonerApp?.renderExternalRelatedMediaHtml === "function"
+        ? window.TonerApp.renderExternalRelatedMediaHtml(item)
+        : "";
 
     return `
       <div class="story-expanded-body">
         ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
         ${perspHtml ? `<h4 class="detail-subheading">觀點整理</h4><div class="perspectives-grid">${perspHtml}</div>` : ""}
         ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
+        ${externalMediaHtml}
         <div class="sources-panel">
           <span class="sources-heading">相關報導</span>
           ${sourcesHtml}
@@ -755,15 +760,67 @@
     `;
   }
 
+  function activateExternalMediaFallback(imgEl) {
+    if (!imgEl) return;
+    const card = imgEl.closest("[data-external-media-card]");
+    imgEl.hidden = true;
+    if (card) {
+      card.classList.add("is-fallback-card");
+      const fb = card.querySelector(".rss-external-fallback-card");
+      if (fb) fb.hidden = false;
+      const cap = card.querySelector(".rss-external-media-caption");
+      if (cap && !cap.dataset.fallbackApplied) {
+        cap.dataset.fallbackApplied = "1";
+        cap.textContent = cap.textContent.replace("新聞關聯圖", "外連圖片暫時無法載入");
+      }
+    }
+  }
+
+  function bindMediaFallbackHandlers(container) {
+    if (!container) return;
+    for (const img of container.querySelectorAll("img[data-external-media-img]")) {
+      img.addEventListener("error", () => activateExternalMediaFallback(img), { once: true });
+      img.addEventListener(
+        "load",
+        () => {
+          if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
+            activateExternalMediaFallback(img);
+          }
+        },
+        { once: true }
+      );
+      if (img.complete && img.naturalWidth === 0) {
+        activateExternalMediaFallback(img);
+      }
+    }
+
+    for (const coverImg of container.querySelectorAll("img[data-cover-fp]")) {
+      coverImg.addEventListener(
+        "error",
+        () => {
+          coverImg.hidden = true;
+          const slot = coverImg.closest("[data-cover-slot-fp]");
+          const grad = slot?.querySelector(".story-gradient-cover");
+          if (grad) grad.hidden = false;
+        },
+        { once: true }
+      );
+    }
+  }
+
   function renderExpandedActiveCard(item, fp) {
     const ctype = getContentType(item);
     const tagBadgesHtml = renderArticleTagBadges(item);
+    const renderCoverSlot = window.TonerApp?.renderCoverSlotHtml;
+    const renderExternalMedia = window.TonerApp?.renderExternalRelatedMediaHtml;
 
     if (ctype === "digest") {
       const digestText = item.background || item.digest || item.summary || "";
       const link = getDigestLink(item);
       const relatedHtml = renderDigestRelatedLinks(item);
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
+      const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp) : "";
+      const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
 
       return `
         <article class="story-card list-active-card" data-fp="${escapeHtml(fp)}">
@@ -775,12 +832,14 @@
           <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
             <h3 class="story-title story-title--digest">${escapeHtml(item.title || "未命名選讀")}</h3>
           </button>
+          ${coverHtml}
           ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
-            link || relatedHtml
+            link || externalMediaHtml || relatedHtml
               ? `
             <div class="story-footer story-footer--digest">
               ${link ? renderExternalLinkHtml(link.url, link.publisher) : ""}
+              ${externalMediaHtml}
               ${relatedHtml}
             </div>
           `
@@ -794,6 +853,7 @@
     const detailSource = isFull && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
     const srcCount = normalizeSources(detailSource).length;
     const leadText = buildShortLead(item.background);
+    const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp) : "";
 
     return `
       <article class="story-card list-active-card ${isFull ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
@@ -806,6 +866,7 @@
         <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
           <h3 class="story-title story-title--edition">${escapeHtml(item.title || "未命名多源彙整")}</h3>
         </button>
+        ${coverHtml}
         ${!isFull && leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
         ${isFull ? renderExpandedBody(detailSource) : ""}
         <div class="story-footer">
@@ -848,23 +909,33 @@
           : renderTwoLineDigestRow(item, fp);
       })
       .join("");
-      // 在 views-render.js 的 renderStories() 尾端加上這段非同步封面填裝：
-if (state.activeItemFp && typeof window.TonerApp.generateCoverDataUrl === "function") {
-  const activeItem = list.find((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp);
-  if (activeItem) {
-    window.TonerApp.generateCoverDataUrl(activeItem, state.activeItemFp).then((dataUrl) => {
-      if (!dataUrl || state.activeItemFp !== String(activeItem.fp || "")) return;
-      const coverImg = els.storyList?.querySelector(
-        `img[data-cover-fp="${CSS.escape(state.activeItemFp)}"]`
-      );
-      if (coverImg) {
-        coverImg.src = dataUrl;
-        coverImg.alt = activeItem.title || "新聞封面";
-        coverImg.hidden = false;
+
+    bindMediaFallbackHandlers(els.storyList);
+
+    const activeFp = state.activeItemFp;
+    if (activeFp) {
+      const activeIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === activeFp);
+      const activeItem = activeIdx >= 0 ? list[activeIdx] : null;
+      const targetItem =
+        activeItem && state.editionDetailExpanded && state.detailCache.has(activeFp)
+          ? state.detailCache.get(activeFp)
+          : activeItem;
+
+      if (targetItem && typeof window.TonerApp.generateCoverResult === "function") {
+        window.TonerApp.generateCoverResult(targetItem, activeFp).then((res) => {
+          if (!res || !res.hasPhoto || !res.dataUrl || state.activeItemFp !== activeFp) return;
+          const slot = els.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(activeFp)}"]`);
+          const coverImg = slot?.querySelector(`img[data-cover-fp="${CSS.escape(activeFp)}"]`);
+          const gradCard = slot?.querySelector(".story-gradient-cover");
+          if (coverImg) {
+            coverImg.src = res.dataUrl;
+            coverImg.alt = targetItem.title || "新聞封面";
+            coverImg.hidden = false;
+            if (gradCard) gradCard.hidden = true;
+          }
+        });
       }
-    });
-  }
-}
+    }
   }
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {

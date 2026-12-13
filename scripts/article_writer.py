@@ -112,15 +112,44 @@ def extract_valid_sources(
             is_primary=is_primary,
             is_adopted=(norm_key in adopted_set),
         )
-        valid.append({
+        src_obj = {
             "role": role,
             "tag": role,
             "source": str(entry.get("source") or entry.get("publisher") or "來源").strip(),
             "title": str(entry.get("title") or entry.get("headline") or raw_url).strip(),
             "url": raw_url,
             "published_at": str(entry.get("published_at") or "").strip(),
-        })
+        }
+        img_url = str(entry.get("image") or entry.get("image_url") or "").strip()
+        if img_url.startswith(("http://", "https://")):
+            src_obj["image"] = img_url
+        valid.append(src_obj)
     return valid
+
+
+def _resolve_canonical_image(
+    item: dict[str, Any],
+    art: dict[str, Any] | None = None,
+    valid_sources: list[dict[str, str]] | None = None,
+) -> str:
+    art = art or {}
+    for cand in (
+        item.get("image"),
+        item.get("image_url"),
+        art.get("image"),
+        art.get("image_url"),
+        (item.get("primary") or {}).get("image") if isinstance(item.get("primary"), dict) else "",
+        (item.get("primary_source") or {}).get("image") if isinstance(item.get("primary_source"), dict) else "",
+    ):
+        u = str(cand or "").strip()
+        if u.startswith(("http://", "https://")):
+            return u
+    for src in (valid_sources or []) + list(item.get("related_links") or []) + list(item.get("supplemental_refs") or []):
+        if isinstance(src, dict):
+            u = str(src.get("image") or src.get("image_url") or "").strip()
+            if u.startswith(("http://", "https://")):
+                return u
+    return ""
 
 
 def _collect_source_names(valid_sources: list[dict[str, str]], item: dict[str, Any]) -> list[str]:
@@ -165,8 +194,9 @@ def _build_digest_canonical(
     valid_sources = extract_valid_sources(ev)
     source_names = _collect_source_names(valid_sources, ev)
     related_links = [x for x in valid_sources if x.get("role") == "相關新聞"][:4]
+    image_url = _resolve_canonical_image(ev, valid_sources=valid_sources)
 
-    return {
+    canonical = {
         "fp": fp,
         "content_type": "digest",
         "slot": run_label,
@@ -189,6 +219,9 @@ def _build_digest_canonical(
         "primary_source": primary,
         "supplemental_refs": ev.get("supplemental_refs") or [],
     }
+    if image_url:
+        canonical["image"] = image_url
+    return canonical
 
 
 def _build_edition_canonical(
@@ -219,8 +252,9 @@ def _build_edition_canonical(
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
     resolved_tag = _sanitize_tag(item.get("tag") or art.get("tag"))
     bg_text = str(art.get("background") or "").strip()[:MAX_EDITION_BODY_CHARS]
+    image_url = _resolve_canonical_image(item, art=art, valid_sources=valid_sources)
 
-    return {
+    canonical: dict[str, Any] = {
         "fp": fp,
         "content_type": "edition",
         "slot": run_label,
@@ -244,10 +278,15 @@ def _build_edition_canonical(
         "supplemental_refs": item.get("supplemental_refs") or [],
         "related_coverage": item.get("related_coverage") or related_links,
     }
+    if image_url:
+        canonical["image"] = image_url
+    if isinstance(item.get("previous_edition"), dict) and item["previous_edition"].get("fp"):
+        canonical["previous_edition"] = item["previous_edition"]
+    return canonical
 
 
 def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
-    return {
+    card: dict[str, Any] = {
         "fp": canonical["fp"],
         "content_type": canonical["content_type"],
         "title": canonical["title"],
@@ -263,6 +302,15 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "related_links": canonical.get("related_links", []),
         "article_file": canonical["article_file"],
     }
+    if canonical.get("image"):
+        card["image"] = canonical["image"]
+    if isinstance(canonical.get("previous_edition"), dict):
+        card["previous_edition"] = canonical["previous_edition"]
+    if isinstance(canonical.get("updates"), list) and canonical["updates"]:
+        card["updates"] = canonical["updates"]
+    if canonical.get("updated_at"):
+        card["updated_at"] = canonical["updated_at"]
+    return card
 
 
 def _merge_daily_feed(
@@ -434,6 +482,89 @@ def persist_stage1_digest(
     return _write_json_file(target, stage1_report)
 
 
+def _apply_edition_append_update(
+    existing_doc: dict[str, Any],
+    item: dict[str, Any],
+    run_label: str,
+    base_dt: datetime,
+) -> dict[str, Any]:
+    updated = dict(existing_doc)
+    payload = item.get("update_payload") if isinstance(item.get("update_payload"), dict) else {}
+    update_note = str(payload.get("update_note") or "").strip()
+    time_label = base_dt.strftime("%m/%d %H:%M")
+
+    old_bg = str(updated.get("background") or "").strip()
+    if update_note and update_note not in old_bg:
+        stamped_note = f"【後續進展｜{time_label}】{update_note}"
+        merged_bg = f"{old_bg}\n\n{stamped_note}" if old_bg else stamped_note
+        updated["background"] = merged_bg[:1600]
+
+        updates_log = list(updated.get("updates") or []) if isinstance(updated.get("updates"), list) else []
+        updates_log.append({
+            "slot": run_label,
+            "updated_at": base_dt.isoformat(timespec="seconds"),
+            "note": update_note,
+        })
+        updated["updates"] = updates_log[-10:]
+
+    persp = dict(updated.get("perspectives") or {}) if isinstance(updated.get("perspectives"), dict) else {}
+    side_a = _normalize_side(persp.get("side_a"), "重點整理")
+    side_b = _normalize_side(persp.get("side_b"), "")
+    for pt in payload.get("side_a_new_points") or []:
+        p_str = str(pt or "").strip()
+        if p_str and p_str not in side_a["points"]:
+            side_a["points"].append(p_str)
+    for pt in payload.get("side_b_new_points") or []:
+        p_str = str(pt or "").strip()
+        if p_str and p_str not in side_b["points"]:
+            if not side_b["label"]:
+                side_b["label"] = "最新回應"
+            side_b["points"].append(p_str)
+    updated["perspectives"] = {"side_a": side_a, "side_b": side_b}
+
+    new_notice = str(payload.get("notice") or "").strip()
+    old_notice = str(updated.get("notice") or "").strip()
+    if new_notice and new_notice not in old_notice:
+        updated["notice"] = f"{old_notice}\n\n{new_notice}".strip() if old_notice else new_notice
+
+    adopted_urls: set[str] = set()
+    for src_link in item.get("source_links") or []:
+        if isinstance(src_link, dict) and src_link.get("role") == "整合採納" and src_link.get("url"):
+            adopted_urls.add(str(src_link["url"]).strip())
+
+    old_sources = [s for s in (updated.get("sources") or []) if isinstance(s, dict)]
+    new_sources = extract_valid_sources(item, adopted_urls=adopted_urls)
+    seen_urls = {str(s.get("url") or "").strip().rstrip("/").lower() for s in old_sources if s.get("url")}
+    merged_sources = list(old_sources)
+    for ns in new_sources:
+        nk = str(ns.get("url") or "").strip().rstrip("/").lower()
+        if nk and nk not in seen_urls:
+            seen_urls.add(nk)
+            merged_sources.append(ns)
+    updated["sources"] = merged_sources
+
+    updated["source_names"] = _collect_source_names(merged_sources, updated)
+    updated["related_links"] = [x for x in merged_sources if x.get("role") == "相關新聞"]
+
+    old_supps = [s for s in (updated.get("supplemental_refs") or []) if isinstance(s, dict)]
+    supp_seen = {str(s.get("url") or "").strip().rstrip("/").lower() for s in old_supps if s.get("url")}
+    for sr in [item.get("primary"), *(item.get("supplemental_refs") or [])]:
+        if not isinstance(sr, dict):
+            continue
+        sk = str(sr.get("url") or "").strip().rstrip("/").lower()
+        if sk and sk not in supp_seen:
+            supp_seen.add(sk)
+            old_supps.append(sr)
+    updated["supplemental_refs"] = old_supps
+    if not str(updated.get("image") or "").strip():
+        resolved_img = _resolve_canonical_image(item, valid_sources=merged_sources)
+        if resolved_img:
+            updated["image"] = resolved_img
+    updated["updated_at"] = base_dt.isoformat(timespec="seconds")
+    updated["slot"] = run_label
+    return updated
+
+
 def persist_pipeline_outputs(
     stage1_report: dict[str, Any] | None,
     stage2_report: dict[str, Any] | None,
@@ -448,24 +579,31 @@ def persist_pipeline_outputs(
     docs_root = resolve_path(docs_dir)
 
     edition_by_fp: dict[str, dict[str, Any]] = {}
+    append_updates_by_fp: dict[str, dict[str, Any]] = {}
     for item in (stage2_report or {}).get("articles") or []:
-        if isinstance(item, dict) and item.get("status") == "ok" and isinstance(item.get("article"), dict):
-            fp = str(item.get("fp") or "").strip()
-            if fp:
-                edition_by_fp[fp] = item
+        if not isinstance(item, dict) or item.get("status") != "ok":
+            continue
+        fp = str(item.get("fp") or "").strip()
+        if not fp:
+            continue
+        if item.get("mode") == "append_update":
+            append_updates_by_fp[fp] = item
+        elif isinstance(item.get("article"), dict):
+            edition_by_fp[fp] = item
 
     saved_article_files: list[str] = []
     new_cards: list[dict[str, Any]] = []
     digest_saved = 0
     edition_saved = 0
+    edition_updated = 0
 
     for ev in (stage1_report or {}).get("events") or []:
         if not isinstance(ev, dict):
             continue
-        if ev.get("to_digest") is False:
+        if ev.get("event_action") == "append_update" or ev.get("to_digest") is False:
             continue
         fp = str(ev.get("fp") or "").strip()
-        if not fp or fp in edition_by_fp:
+        if not fp or fp in edition_by_fp or fp in append_updates_by_fp:
             continue
         primary = ev.get("primary") or {}
         art_dt = _resolve_dt_from_candidates(primary.get("published_at"))
@@ -499,6 +637,41 @@ def persist_pipeline_outputs(
         item["article_file"] = single_rel
         new_cards.append(_to_frontend_card(canonical))
         edition_saved += 1
+
+    for fp, item in append_updates_by_fp.items():
+        existing_path_str = str(item.get("existing_file_path") or "").strip()
+        target_file = resolve_path(existing_path_str) if existing_path_str else Path()
+        if not target_file.is_file():
+            continue
+        try:
+            existing_doc = json.loads(target_file.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(existing_doc, dict):
+            continue
+
+        updated_doc = _apply_edition_append_update(existing_doc, item, run_label, base_dt)
+        _write_json_file(target_file, updated_doc)
+        rel_path = str(updated_doc.get("article_file") or "").strip()
+        if not rel_path:
+            try:
+                rel_path = f"./{target_file.relative_to(docs_root).as_posix()}"
+            except Exception:
+                rel_path = target_file.as_posix()
+        saved_article_files.append(rel_path)
+        item["article_file"] = rel_path
+
+        updated_card = _to_frontend_card(updated_doc)
+        new_cards.append(updated_card)
+
+        orig_dt = _resolve_dt_from_candidates(updated_doc.get("published_at"))
+        orig_yymmdd = orig_dt.strftime("%y/%m/%d")
+        if orig_yymmdd != yymmdd:
+            orig_feed_file = docs_root / "editions" / orig_yymmdd / "latest.json"
+            if orig_feed_file.is_file():
+                _merge_daily_feed(orig_feed_file, orig_yymmdd, run_label, base_dt, [updated_card])
+
+        edition_updated += 1
 
     daily_feed_file = docs_root / "editions" / yymmdd / "latest.json"
     daily_feed_rel = f"./editions/{yymmdd}/latest.json"
@@ -539,6 +712,7 @@ def persist_pipeline_outputs(
         "saved_article_count": len(saved_article_files),
         "digest_saved_count": digest_saved,
         "edition_saved_count": edition_saved,
+        "edition_updated_count": edition_updated,
         "system_status_file": status_rel,
     }
 
@@ -575,6 +749,7 @@ def persist_pipeline_log(
         article_trace.append({
             "fp": fp,
             "content_type": "edition",
+            "mode": str(rec.get("mode") or "new"),
             "status": status,
             "usage": rec.get("usage") or {},
             "article_file": rec.get("article_file"),
@@ -608,11 +783,17 @@ def persist_pipeline_log(
         "stage1_log": {
             "event_count": len(s1.get("events") or []),
             "edition_candidate_count": int(s1.get("edition_candidate_count") or 0),
+            "skipped_digest_hits": int(s1.get("skipped_digest_hits") or 0),
+            "skipped_edition_no_progress": int(s1.get("skipped_edition_no_progress") or 0),
+            "invalid_match_dropped": int(s1.get("invalid_match_dropped") or 0),
+            "append_update_count": int(s1.get("append_update_count") or 0),
             "usage": s1_usage,
         },
         "stage2_log": {
             "total_events": int(s2.get("total_events") or 0),
             "edition_ok_count": int(s2.get("edition_ok_count") or 0),
+            "append_ok_count": int(s2.get("append_ok_count") or 0),
+            "skipped_no_progress_count": int(s2.get("skipped_no_progress_count") or 0),
             "failed_count": int(s2.get("failed_count") or 0),
             "edition_file": s2.get("edition_file"),
             "system_status_file": s2.get("system_status_file"),

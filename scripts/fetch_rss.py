@@ -168,6 +168,80 @@ def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
     return ""
 
 
+_IMG_SRC_RE = re.compile(r'<img\b[^>]*?\bsrc\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
+_IMAGE_EXT_RE = re.compile(r"\.(?:jpe?g|png|webp|avif|gif)(?:$|\?)", re.IGNORECASE)
+_IMAGE_NOISE_RE = re.compile(r"(?:1x1|pixel|spacer|beacon|favicon|doubleclick|googlesyndication)", re.IGNORECASE)
+
+
+def _normalize_external_image_url(raw_url: str, base_url: str = "") -> str:
+    u = html.unescape(str(raw_url or "")).strip()
+    if not u or u.startswith("data:"):
+        return ""
+    if u.startswith("//"):
+        u = f"https:{u}"
+    elif base_url and not u.startswith(("http://", "https://")):
+        u = urljoin(base_url, u)
+    if not u.startswith(("http://", "https://")):
+        return ""
+    if _IMAGE_NOISE_RE.search(u):
+        return ""
+    return u
+
+
+def _extract_entry_image_url(entry: ET.Element, base_url: str = "") -> str:
+    # 1. media:content / media:thumbnail / enclosure / atom link[rel=enclosure]
+    for elem in entry.iter():
+        tag_local = elem.tag.split("}")[-1].lower()
+        tag_ns = elem.tag.lower()
+        if tag_local in {"content", "thumbnail"} and ("mrss" in tag_ns or "media" in tag_ns):
+            url = (elem.attrib.get("url") or elem.attrib.get("href") or "").strip()
+            medium = str(elem.attrib.get("medium") or "").lower()
+            mime = str(elem.attrib.get("type") or "").lower()
+            if url and (
+                tag_local == "thumbnail"
+                or medium == "image"
+                or mime.startswith("image/")
+                or _IMAGE_EXT_RE.search(url)
+                or (not medium and not mime)
+            ):
+                norm = _normalize_external_image_url(url, base_url)
+                if norm:
+                    return norm
+        elif tag_local == "enclosure":
+            url = (elem.attrib.get("url") or elem.attrib.get("href") or "").strip()
+            mime = str(elem.attrib.get("type") or "").lower()
+            if url and (mime.startswith("image/") or _IMAGE_EXT_RE.search(url)):
+                norm = _normalize_external_image_url(url, base_url)
+                if norm:
+                    return norm
+        elif tag_local == "link" and str(elem.attrib.get("rel") or "").lower() == "enclosure":
+            url = (elem.attrib.get("href") or elem.attrib.get("url") or "").strip()
+            mime = str(elem.attrib.get("type") or "").lower()
+            if url and (mime.startswith("image/") or _IMAGE_EXT_RE.search(url)):
+                norm = _normalize_external_image_url(url, base_url)
+                if norm:
+                    return norm
+        elif tag_local == "image":
+            url = (elem.text or elem.attrib.get("href") or elem.attrib.get("url") or "").strip()
+            if not url:
+                url_child = elem.find("url")
+                if url_child is not None:
+                    url = (url_child.text or "").strip()
+            norm = _normalize_external_image_url(url, base_url)
+            if norm:
+                return norm
+
+    # 2. 內文 HTML 的 <img> 標籤（如上下游、公視等全文 RSS）
+    for tag in _BODY_TAGS:
+        elem = entry.find(tag)
+        if elem is not None and elem.text:
+            for match in _IMG_SRC_RE.finditer(elem.text):
+                norm = _normalize_external_image_url(match.group(1), base_url)
+                if norm:
+                    return norm
+    return ""
+
+
 def _build_headers(channel: str = "browser", referer: str = "") -> dict[str, str]:
     base = dict(READER_HEADERS if channel == "reader" else BROWSER_HEADERS)
     if referer:
@@ -403,6 +477,8 @@ def fetch_recent_rss(
                     if pub_dt is not None and pub_dt < cutoff:
                         continue
 
+                    image_url = _extract_entry_image_url(entry, base_url=link)
+
                     collected.append(
                         {
                             "title": title,
@@ -410,6 +486,7 @@ def fetch_recent_rss(
                             "rss_text": rss_body,
                             "source": source,
                             "url": link,
+                            "image": image_url,
                             "published_at": pub_dt.isoformat() if pub_dt else "",
                             "related_links": [],
                         }
