@@ -214,30 +214,8 @@
   }
 
   function ensureStandaloneStorageCard() {
-    const hostContainer =
-      els.metricMonthlyNote?.closest(".metrics-grid, .dashboard-grid, .summary-grid, .status-grid") ||
-      els.metricMonthlyNote?.parentElement?.parentElement;
-    if (!hostContainer) return null;
-
-    let card = document.getElementById("standalone-storage-card");
-    if (!card) {
-      card = document.createElement("section");
-      card.id = "standalone-storage-card";
-      card.className = "metric-card storage-metric-card";
-      card.setAttribute("aria-label", "儲存庫容量");
-      card.innerHTML = `
-        <div class="metric-head">
-          <span class="metric-label">儲存庫容量</span>
-          <span class="metric-note" id="storage-card-source">GitHub</span>
-        </div>
-        <div class="metric-value storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
-        <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
-          <div class="repo-storage-fill" id="storage-card-fill" style="width: 0%;"></div>
-        </div>
-        <div class="metric-note repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
-      `;
-      hostContainer.insertAdjacentElement("afterend", card);
-    }
+    const card = document.getElementById("standalone-storage-card");
+    if (!card) return null;
 
     return {
       sourceEl: document.getElementById("storage-card-source"),
@@ -249,64 +227,75 @@
   }
 
   function renderDashboard() {
+    const metricArticles = document.getElementById("metric-articles");
+    const metricModes = document.getElementById("metric-modes");
+    const metricTokens = document.getElementById("metric-tokens");
+    const metricUpdated = document.getElementById("metric-updated");
+    const metricMonthlyTokens = document.getElementById("metric-monthly-tokens");
+    const metricMonthlyNote = document.getElementById("metric-monthly-note");
+
+    const storageUi = ensureStandaloneStorageCard();
+    if (!metricArticles && !storageUi) return;
+
     const st = state.systemStatus;
     const anchor = getResetAnchorInfo(Date.now(), st?.daily_reset_hour ?? st?.quota_reset_hour ?? 0);
-    const storageUi = ensureStandaloneStorageCard();
 
-    if (!st) {
-      if (els.metricArticles) els.metricArticles.textContent = "—";
-      if (els.metricModes) els.metricModes.textContent = "—";
-      if (els.metricTokens) els.metricTokens.textContent = "0 tokens";
-      if (els.metricUpdated) els.metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
-      if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = "0 tokens";
-      if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
-    } else {
-      const latest = st.latest_edition || {};
-      const editionTotal = Number.isFinite(Number(st.edition_total_count))
-        ? Number(st.edition_total_count)
-        : (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
+    if (metricArticles) {
+      if (!st) {
+        metricArticles.textContent = "—";
+        if (metricModes) metricModes.textContent = "—";
+        if (metricTokens) metricTokens.textContent = "0 tokens";
+        if (metricUpdated) metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
+        if (metricMonthlyTokens) metricMonthlyTokens.textContent = "0 tokens";
+        if (metricMonthlyNote) metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
+      } else {
+        const latest = st.latest_edition || {};
+        const editionTotal = Number.isFinite(Number(st.edition_total_count))
+          ? Number(st.edition_total_count)
+          : (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
 
-      const cutoffMs = Date.now() - 86400000;
-      let edition24h = 0;
-      let digest24h = 0;
-      for (const item of state.articles || []) {
-        if (!item) continue;
-        const ts = new Date(item.published_at || "").getTime();
-        if (!Number.isFinite(ts) || ts >= cutoffMs) {
-          if (getContentType(item) === "edition") edition24h += 1;
-          else digest24h += 1;
+        const cutoffMs = Date.now() - 86400000;
+        let edition24h = 0;
+        let digest24h = 0;
+        for (const item of state.articles || []) {
+          if (!item) continue;
+          const ts = new Date(item.published_at || "").getTime();
+          if (!Number.isFinite(ts) || ts >= cutoffMs) {
+            if (getContentType(item) === "edition") edition24h += 1;
+            else digest24h += 1;
+          }
         }
+
+        const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
+        const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
+        const dailyTokens = cycleEntries.length
+          ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
+          : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
+            ? 0
+            : Number(st.total_usage?.total_tokens || 0);
+
+        const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
+        const monthlyTokens =
+          st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
+            ? Number(st.monthly_usage[anchor.cycleYM])
+            : monthEntries.length
+              ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
+              : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
+                ? 0
+                : Number(st.total_usage?.total_tokens || 0);
+
+        metricArticles.textContent = `${editionTotal} 篇`;
+        if (metricModes) metricModes.textContent = `${edition24h} / ${digest24h}`;
+        if (metricTokens) metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
+        if (metricUpdated) {
+          const ts = st.updated_at || latest.generated_at;
+          metricUpdated.textContent = ts
+            ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
+            : `本日用量（${anchor.resetLabel}）`;
+        }
+        if (metricMonthlyTokens) metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
+        if (metricMonthlyNote) metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
       }
-
-      const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
-      const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
-      const dailyTokens = cycleEntries.length
-        ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
-        : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
-          ? 0
-          : Number(st.total_usage?.total_tokens || 0);
-
-      const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
-      const monthlyTokens =
-        st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
-          ? Number(st.monthly_usage[anchor.cycleYM])
-          : monthEntries.length
-            ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
-            : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
-              ? 0
-              : Number(st.total_usage?.total_tokens || 0);
-
-      if (els.metricArticles) els.metricArticles.textContent = `${editionTotal} 篇`;
-      if (els.metricModes) els.metricModes.textContent = `${edition24h} / ${digest24h}`;
-      if (els.metricTokens) els.metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
-      if (els.metricUpdated) {
-        const ts = st.updated_at || latest.generated_at;
-        els.metricUpdated.textContent = ts
-          ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
-          : `本日用量（${anchor.resetLabel}）`;
-      }
-      if (els.metricMonthlyTokens) els.metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
-      if (els.metricMonthlyNote) els.metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
     }
 
     if (storageUi) {
@@ -474,6 +463,43 @@
           <p class="about-boundary"><strong>邊界：</strong>排程更新非即時直播；摘要僅供脈絡參考，詳情以原站為準；歸檔受儲存容量與保留規則限制。</p>
         </section>
 
+        <section class="panel-card about-section system-status-section" aria-labelledby="status-title">
+          <h3 id="status-title" class="panel-title">報社印務與儲存庫計量</h3>
+          <div class="dashboard" aria-live="polite">
+            <div class="metric">
+              <span>載錄篇目</span>
+              <strong id="metric-articles">—</strong>
+              <span id="metric-articles-note" class="status-note">多源彙整累積</span>
+            </div>
+            <div class="metric">
+              <span>體例分佈</span>
+              <strong id="metric-modes">—</strong>
+              <span id="metric-modes-note" class="status-note">近 24 小時（多源彙整 / 選讀）</span>
+            </div>
+            <div class="metric">
+              <span>本日耗用字元量</span>
+              <strong id="metric-tokens">—</strong>
+              <span id="metric-updated" class="status-note"></span>
+            </div>
+            <div class="metric">
+              <span>本月計量</span>
+              <strong id="metric-monthly-tokens">—</strong>
+              <span id="metric-monthly-note" class="status-note">當月累積</span>
+            </div>
+          </div>
+          <div id="standalone-storage-card" class="storage-metric-card" aria-label="儲存庫容量">
+            <div class="metric-head">
+              <span class="metric-label" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">儲存庫容量</span>
+              <span class="metric-note" id="storage-card-source" style="font-size: 0.72rem; color: var(--muted);">GitHub</span>
+            </div>
+            <div class="metric-value storage-card-figures" id="storage-card-figures" style="font-family: var(--heading-font); font-size: 0.95rem; font-weight: 700; color: var(--ink); margin: 4px 0;">已使用 — ／ 剩餘 —</div>
+            <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
+              <div class="repo-storage-fill" id="storage-card-fill" style="width: 0%;"></div>
+            </div>
+            <div class="metric-note repo-storage-meta" id="storage-card-meta" style="font-size: 0.72rem; color: var(--muted);">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
+          </div>
+        </section>
+
         <section class="panel-card about-section">
           <h3 class="panel-title">感謝與工具</h3>
           <div class="about-cards-list">${creditCardsHtml}</div>
@@ -485,6 +511,8 @@
         </section>
       </div>
     `;
+
+    renderDashboard();
   }
 
   function getDateStampInfo(isoStr, zoom) {
