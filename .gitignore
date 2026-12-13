@@ -1,0 +1,12 @@
+# 運行產物與日誌僅保存於 pages_publisher 分支，主線僅維護程式碼
+docs/articles/
+docs/editions/
+docs/system_status.json
+docs/topics.json
+output/
+phenomena.json
+
+# Python 快取
+__pycache__/
+*.py[cod]
+.pytest_cache/
