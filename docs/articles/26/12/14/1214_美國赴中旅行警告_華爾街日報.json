@@ -1,0 +1,191 @@
+{
+  "fp": "1214_美國赴中旅行警告_華爾街日報",
+  "content_type": "edition",
+  "slot": "run_1607",
+  "generated_at": "2026-12-14T16:07:11+08:00",
+  "title": "美媒：川普政府擬調高赴中旅行警告 施壓釋放遭押公民",
+  "category": "國際",
+  "tag": "美中關係",
+  "published_at": "2026-12-14T14:29:25+08:00",
+  "background": "在美中元首即將於佛羅里達州邁阿密G20峰會場邊會晤前夕，據《華爾街日報》等外媒報導，川普政府揚言提高美國國務院針對赴中人員的安全風險警告級別，以此向中國政府施壓，爭取釋放被北京當局監禁的美國公民。此次川習會面為兩人今年第四度會談，雙方除面臨被關押公民等人道與外交爭端外，在科技領域的競合亦備受關注。此前，美中原先規劃的人工智慧（AI）對話遲遲未有實質突破，美國更祭出新的先進晶片遠端存取限制，加上半導體等核心科技領域競爭持續，為雙邊互動增添變數。儘管如此，外界分析認為美中雙方仍試圖在AI安全風險治理與科技競爭之間尋求某種護欄，以防範失控與誤判。在民意與大環境方面，根據美國最新民調顯示，多數美國民眾認為美中關係的首要目標應為避免軍事衝突，且社會整體對中國政府與共產黨保持高度警惕與負面看法，反映出華府在處理對中外交時，必須在國內民意壓力、地緣政治競爭及人道議題交織的複雜脈絡中尋求平衡。",
+  "perspectives": {
+    "side_a": {
+      "label": "美國政府與外媒報導觀點",
+      "points": [
+        "透過揚言調高赴中旅行安全警告級別，直接向中國政府施壓，要求釋放被監禁的美國公民。",
+        "在G20峰會前夕透過外交與經濟、科技等多重籌碼，持續向北京交涉人道及安全議題。"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別",
+      "url": "https://www.cna.com.tw/news/acn/202612140130.aspx",
+      "published_at": "2026-12-14T14:29:25+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "川習四會／美中建設性戰略穩定關係下的持續角力",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057298&c=5680512085393286013&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 13:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday on MSN",
+      "title": "川習會前夕美中AI對話陷入停滯 晶片管制、黃仁勳醜聞添變數",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%2589%258D%25E5%25A4%2595%25E7%25BE%258E%25E4%25B8%25ADai%25E5%25B0%258D%25E8%25A9%25B1%25E9%2599%25B7%25E5%2585%25A5%25E5%2581%259C%25E6%25BB%25AF-%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8%2far-AA2jtOzv&c=17127521313394970521&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.dM_LnS_z1kTkFfkInFWYlA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "多數美國人認「面對中國首要任務」是它 挺美軍護台僅38％",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A4%259A%25E6%2595%25B8%25E7%25BE%258E%25E5%259C%258B%25E4%25BA%25BA%25E8%25AA%258D-%25E9%259D%25A2%25E5%25B0%258D%25E4%25B8%25AD%25E5%259C%258B%25E9%25A6%2596%25E8%25A6%2581%25E4%25BB%25BB%25E5%258B%2599-%25E6%2598%25AF%25E5%25AE%2583-%25E6%258C%25BA%25E7%25BE%258E%25E8%25BB%258D%25E8%25AD%25B7%25E5%258F%25B0%25E5%2583%258538-231200289.html&c=2082438940366025669&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.woXppqLD8LOe-f3uB-HR3g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由時報",
+      "title": "爭取被押公民獲釋 美媒：白宮揚言調高赴中旅行警告級別 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01dG5xY3B4ZF9VZDR2ZEJQRHhaWlMzR1IxNVZJeUwwMV96dXdCYV9Kcnppajlid0F3NXhLcHRXRHZ5ODRsbE0xTUZHWW96a2VwZmRON09kRmtzbUVmRjFWMEtnU0wwUdIBa0FVX3lxTE0xTWE2ajZjcjRRT2hQbmpCLTN5ZlcwMlQ3YkROUTVTZVRmelNBQlllRmtxM0l6ZjdUenhSb3dKTjA0MVRZbERLWnFvUS1EaHB1cHQ3YkV4T2V5OXk3M2FaeE1JSGxjeFpDRUdj?oc=5",
+      "published_at": "Mon, 14 Dec 2026 07:42:53 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45MklOdFJGeGU4VmlzTWgzLTJpNzlUekNfOUNVUEtja3l1WnpqNDQ4eGJpOTEwdGlubWVxY0UyRzRKT2lsTFpBRnpRdW9jWk11OWdlcGxuYm93elFpWm9ZeUZXZEtfZXdmdGZjbElzQWJMNWR5YU1kSHhpNW7SAV9BVV95cUxQdU4xYVFjXzQ0elJDU0F4MlFYWEhLY0N2WjNuOE9PN253WjIxTkFYYy1BZ0xrY3hqNVNleFpnVDNDcnBMNV8zVUtnZ2V6eHdIZVpYYzVveUFwQXNJMjFEcw?oc=5",
+      "published_at": "Mon, 14 Dec 2026 06:36:51 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "中央廣播電臺",
+    "ETtoday on MSN",
+    "Yahoo奇摩新聞",
+    "自由時報",
+    "經濟日報"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "川習四會／美中建設性戰略穩定關係下的持續角力",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057298&c=5680512085393286013&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 13:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday on MSN",
+      "title": "川習會前夕美中AI對話陷入停滯 晶片管制、黃仁勳醜聞添變數",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%2589%258D%25E5%25A4%2595%25E7%25BE%258E%25E4%25B8%25ADai%25E5%25B0%258D%25E8%25A9%25B1%25E9%2599%25B7%25E5%2585%25A5%25E5%2581%259C%25E6%25BB%25AF-%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8%2far-AA2jtOzv&c=17127521313394970521&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.dM_LnS_z1kTkFfkInFWYlA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "多數美國人認「面對中國首要任務」是它 挺美軍護台僅38％",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A4%259A%25E6%2595%25B8%25E7%25BE%258E%25E5%259C%258B%25E4%25BA%25BA%25E8%25AA%258D-%25E9%259D%25A2%25E5%25B0%258D%25E4%25B8%25AD%25E5%259C%258B%25E9%25A6%2596%25E8%25A6%2581%25E4%25BB%25BB%25E5%258B%2599-%25E6%2598%25AF%25E5%25AE%2583-%25E6%258C%25BA%25E7%25BE%258E%25E8%25BB%258D%25E8%25AD%25B7%25E5%258F%25B0%25E5%2583%258538-231200289.html&c=2082438940366025669&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.woXppqLD8LOe-f3uB-HR3g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由時報",
+      "title": "爭取被押公民獲釋 美媒：白宮揚言調高赴中旅行警告級別 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01dG5xY3B4ZF9VZDR2ZEJQRHhaWlMzR1IxNVZJeUwwMV96dXdCYV9Kcnppajlid0F3NXhLcHRXRHZ5ODRsbE0xTUZHWW96a2VwZmRON09kRmtzbUVmRjFWMEtnU0wwUdIBa0FVX3lxTE0xTWE2ajZjcjRRT2hQbmpCLTN5ZlcwMlQ3YkROUTVTZVRmelNBQlllRmtxM0l6ZjdUenhSb3dKTjA0MVRZbERLWnFvUS1EaHB1cHQ3YkV4T2V5OXk3M2FaeE1JSGxjeFpDRUdj?oc=5",
+      "published_at": "Mon, 14 Dec 2026 07:42:53 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45MklOdFJGeGU4VmlzTWgzLTJpNzlUekNfOUNVUEtja3l1WnpqNDQ4eGJpOTEwdGlubWVxY0UyRzRKT2lsTFpBRnpRdW9jWk11OWdlcGxuYm93elFpWm9ZeUZXZEtfZXdmdGZjbElzQWJMNWR5YU1kSHhpNW7SAV9BVV95cUxQdU4xYVFjXzQ0elJDU0F4MlFYWEhLY0N2WjNuOE9PN253WjIxTkFYYy1BZ0xrY3hqNVNleFpnVDNDcnBMNV8zVUtnZ2V6eHdIZVpYYzVveUFwQXNJMjFEcw?oc=5",
+      "published_at": "Mon, 14 Dec 2026 06:36:51 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_美國赴中旅行警告_華爾街日報.json",
+  "primary_source": {
+    "batch_code": "N19",
+    "id": "https://www.cna.com.tw/news/acn/202612140130.aspx",
+    "source": "中央通訊社",
+    "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別",
+    "url": "https://www.cna.com.tw/news/acn/202612140130.aspx",
+    "published_at": "2026-12-14T14:29:25+08:00",
+    "summary": "（中央社台北14日電）美國總統川普與中國國家主席習近平將於G20邁阿密峰會期間會晤前，華爾街日報引述知情人士透露，川普政府揚言提高國務院有關赴中人員安全的官方風險警告級別，以此向中國政府施壓，要求釋放被監禁的美國人。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "川習四會／美中建設性戰略穩定關係下的持續角力",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057298&c=5680512085393286013&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 13:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday on MSN",
+      "title": "川習會前夕美中AI對話陷入停滯 晶片管制、黃仁勳醜聞添變數",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%2589%258D%25E5%25A4%2595%25E7%25BE%258E%25E4%25B8%25ADai%25E5%25B0%258D%25E8%25A9%25B1%25E9%2599%25B7%25E5%2585%25A5%25E5%2581%259C%25E6%25BB%25AF-%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8%2far-AA2jtOzv&c=17127521313394970521&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.dM_LnS_z1kTkFfkInFWYlA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "多數美國人認「面對中國首要任務」是它 挺美軍護台僅38％",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A4%259A%25E6%2595%25B8%25E7%25BE%258E%25E5%259C%258B%25E4%25BA%25BA%25E8%25AA%258D-%25E9%259D%25A2%25E5%25B0%258D%25E4%25B8%25AD%25E5%259C%258B%25E9%25A6%2596%25E8%25A6%2581%25E4%25BB%25BB%25E5%258B%2599-%25E6%2598%25AF%25E5%25AE%2583-%25E6%258C%25BA%25E7%25BE%258E%25E8%25BB%258D%25E8%25AD%25B7%25E5%258F%25B0%25E5%2583%258538-231200289.html&c=2082438940366025669&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.woXppqLD8LOe-f3uB-HR3g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由時報",
+      "title": "爭取被押公民獲釋 美媒：白宮揚言調高赴中旅行警告級別 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01dG5xY3B4ZF9VZDR2ZEJQRHhaWlMzR1IxNVZJeUwwMV96dXdCYV9Kcnppajlid0F3NXhLcHRXRHZ5ODRsbE0xTUZHWW96a2VwZmRON09kRmtzbUVmRjFWMEtnU0wwUdIBa0FVX3lxTE0xTWE2ajZjcjRRT2hQbmpCLTN5ZlcwMlQ3YkROUTVTZVRmelNBQlllRmtxM0l6ZjdUenhSb3dKTjA0MVRZbERLWnFvUS1EaHB1cHQ3YkV4T2V5OXk3M2FaeE1JSGxjeFpDRUdj?oc=5",
+      "published_at": "Mon, 14 Dec 2026 07:42:53 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45MklOdFJGeGU4VmlzTWgzLTJpNzlUekNfOUNVUEtja3l1WnpqNDQ4eGJpOTEwdGlubWVxY0UyRzRKT2lsTFpBRnpRdW9jWk11OWdlcGxuYm93elFpWm9ZeUZXZEtfZXdmdGZjbElzQWJMNWR5YU1kSHhpNW7SAV9BVV95cUxQdU4xYVFjXzQ0elJDU0F4MlFYWEhLY0N2WjNuOE9PN253WjIxTkFYYy1BZ0xrY3hqNVNleFpnVDNDcnBMNV8zVUtnZ2V6eHdIZVpYYzVveUFwQXNJMjFEcw?oc=5",
+      "published_at": "Mon, 14 Dec 2026 06:36:51 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News",
+  "importance_score": 38.0
+}

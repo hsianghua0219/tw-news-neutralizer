@@ -1,0 +1,482 @@
+{
+  "date": "26/12/14",
+  "slot": "run_1607",
+  "mode": "full",
+  "recorded_at": "2026-12-14T16:07:11+08:00",
+  "collection_log": {
+    "raw_count": 42,
+    "already_published_skipped": 11,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 53,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 17,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 3,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 22,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 33,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 33,
+      "matched_direct": 4,
+      "already_published": 4,
+      "fallback_added": 22,
+      "skipped_junk": 0,
+      "skipped_stale": 3
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "甘肅5.8地震增至39死88傷 習近平在美指示全力搜救",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T10:49:42+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 2,
+        "title": "習近平抵達邁阿密 川普第一時間發文：很榮幸有他到場",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-14T08:58:30+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 3,
+        "title": "爆鄭麗文選後忙找網軍洗訊息 黃國昌：民眾黨付出那麼多得到什麼？",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T14:44:58+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "matched_titles": [
+          "兩岸ING - 2026-12-14 - Rti 中央廣播電臺"
+        ]
+      },
+      {
+        "rank": 4,
+        "title": "台中立委補選添變數？小商人預告出手：有機會來亂一下！江和樹回應了",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-14T09:14:00+08:00",
+        "hot_score": 17.71,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 5,
+        "title": "紐約梁傑財案掀遊行！中國人舉牌「亞細亞的孤兒」 台網傻眼：文化挪用",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-13T23:30:00+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 6,
+        "title": "今明北台濕涼 氣象署：周六恐迎冷氣團全台下雨、降溫明顯低溫14度",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T11:10:24+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 7,
+        "title": "何欣純首波小內閣：張廖萬堅、林傑副市長 28歲新聞局長最年輕",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T10:38:23+08:00",
+        "hot_score": 15.49,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "張廖萬堅將任台中副市長 助何欣純凝聚團隊戰力"
+        ]
+      },
+      {
+        "rank": 8,
+        "title": "國民黨2028誰扛大旗？沈富雄斷言「90%是這人出線」：其他3個太陽都綁死 | 張庭維",
+        "publisher": "風傳媒",
+        "published_at": "2026-12-14T09:51:00+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 9,
+        "title": "賴清德宴請落選選將座位曝！沈伯洋坐旁邊 蕭美琴陪韓瑩",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-13T16:55:54+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 10,
+        "title": "吳克群「無客群」 赴中任文聯代表遭酸：沒人在乎",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T14:45:00+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 11,
+        "title": "川普想讓長女伊凡卡出任美駐聯合國大使！第一夫人梅蘭妮亞也是人選",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T09:42:24+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "川普提議出任駐聯合國大使 伊凡卡迅速發文婉拒"
+        ]
+      },
+      {
+        "rank": 12,
+        "title": "2026日本年度漢字「嵐」：日本天團ARASHI活動休止、各地強風暴雨成災",
+        "publisher": "轉角國際udn Global",
+        "published_at": "2026-12-14T14:32:04+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "「嵐」成日本年度漢字 反映男團告別、颱風侵襲"
+        ]
+      },
+      {
+        "rank": 13,
+        "title": "以色列新總理擬赴美會川普 外長宣布與西班牙愛爾蘭修復關係",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T06:05:56+08:00",
+        "hot_score": 11.32,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 14,
+        "title": "塞爾維亞炸藥廠爆炸！釀14死、逾1700傷 當局下令：升級國防警戒",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-14T07:40:00+08:00",
+        "hot_score": 10.66,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 15,
+        "title": "信心不足？ 台股漲幅腰斬 南亞、富喬、台玻翻黑 華通殺跌停",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T10:45:33+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 16,
+        "title": "00919配息1.25元創新高！年化衝17.29% 回本速度超車0056、00878",
+        "publisher": "ETtoday財經雲",
+        "published_at": "2026-12-14T06:00:00+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 17,
+        "title": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-14T10:50:05+08:00",
+        "hot_score": 8.76,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 18,
+        "title": "本周開盤前 五件國際事不可不知",
+        "publisher": "經濟日報",
+        "published_at": "2026-12-14T07:03:39+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 19,
+        "title": "《幻獸帕魯》12月15日登陸Epic商城 跨界送《要塞英雄》造型",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T09:35:29+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 20,
+        "title": "《火湖》Switch、PS5實體版預購開跑！2027年3月11日亞洲發售，附4項限定特典！",
+        "publisher": "JUKSY 街星",
+        "published_at": "2026-12-14T14:16:02+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 21,
+        "title": "3萬元有找輕薄筆電推薦！Acer Swift Air 14 (SFA14-I31) 開箱評測",
+        "publisher": "NOVA資訊廣場",
+        "published_at": "2026-12-14T15:00:10+08:00",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "《鳴潮》4.0 版本「歸於暮鄉的舊痂」12/22 上線年度篇章《永明的燼焰》正式揭幕- 股市爆料同學會",
+        "publisher": "CMoney",
+        "published_at": "2026-12-14T13:07:58+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "婚外情踩周杰倫底線？昆凌1藉口收回豪宅「不給王子住」",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T13:07:15+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 24,
+        "title": "孫藝真砸6.1億買江南大樓！拆除重建後招租碰壁 改租整棟變身醫美中心",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T11:47:34+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 25,
+        "title": "《與神同行》河正宇交往10年今完婚！朱智勛金南佶當司儀 超豪華賓客名單曝光",
+        "publisher": "自由娛樂",
+        "published_at": "2026-12-13T19:05:50+08:00",
+        "hot_score": 4.29,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 26,
+        "title": "張惠妹嗨翻建中舞會還跳震胸舞！被點慢歌她笑：今天是party耶",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T06:30:00+08:00",
+        "hot_score": 3.8,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 27,
+        "title": "斑馬狂砍46分！馬刺OT逆轉快艇 超鬼神數據比肩大夢",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-14T12:05:11+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 28,
+        "title": "鄧愷威專訪／三度對大谷都占上風 球探報告「重點照顧他一下」",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T10:58:23+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 29,
+        "title": "雷納德今年恐不會再為暴龍出賽 開季僅打2場便高掛免戰牌至今",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-14T08:19:26+08:00",
+        "hot_score": 2.49,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 31,
+        "title": "糖友排尿不適 初期症狀不明顯 延誤治療恐敗血症",
+        "publisher": "世界新聞網",
+        "published_at": "2026-12-14T14:00:00+08:00",
+        "hot_score": 1.75,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 32,
+        "title": "日本研究：每週下廚一次 長者失智風險降逾兩成",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-14T11:49:31+08:00",
+        "hot_score": 1.43,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 33,
+        "title": "抽菸恐加速失明 研究指第1型糖尿病患視網膜病變風險激增48%",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-14T12:06:37+08:00",
+        "hot_score": 1.17,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 34,
+        "title": "燒焦雞蛋恐損腦部健康 神經科醫師示警增失智風險",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-14T11:19:49+08:00",
+        "hot_score": 1.0,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 6,
+    "edition_candidate_count": 3,
+    "skipped_digest_hits": 8,
+    "skipped_edition_no_progress": 0,
+    "invalid_match_dropped": 0,
+    "append_update_count": 1,
+    "usage": {
+      "prompt_tokens": 33560,
+      "candidates_tokens": 2453,
+      "total_tokens": 36013
+    }
+  },
+  "stage2_log": {
+    "total_events": 3,
+    "edition_ok_count": 2,
+    "append_ok_count": 0,
+    "skipped_no_progress_count": 1,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/14/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 6081,
+      "candidates_tokens": 1099,
+      "total_tokens": 7180
+    },
+    "articles": [
+      {
+        "fp": "1214_中小微企業轉型條例_公聽會",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1878,
+          "candidates_tokens": 550,
+          "total_tokens": 2428
+        },
+        "article_file": "./articles/26/12/14/1214_中小微企業轉型條例_公聽會.json",
+        "error": null
+      },
+      {
+        "fp": "1214_美國赴中旅行警告_華爾街日報",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1765,
+          "candidates_tokens": 509,
+          "total_tokens": 2274
+        },
+        "article_file": "./articles/26/12/14/1214_美國赴中旅行警告_華爾街日報.json",
+        "error": null
+      },
+      {
+        "fp": "1214_G20峰會川習會_邁阿密登場",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "skipped_no_progress",
+        "usage": {
+          "prompt_tokens": 2438,
+          "candidates_tokens": 40,
+          "total_tokens": 2478
+        },
+        "article_file": null,
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 36013,
+    "stage2_tokens": 7180,
+    "phenomenon_tokens": 0,
+    "total_tokens": 43193
+  },
+  "errors": []
+}
