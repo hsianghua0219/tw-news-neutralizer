@@ -677,6 +677,27 @@ a.related-report-item:hover .related-report-title {
   color: var(--ink-secondary);
 }
 
+.topic-reflection-block {
+  margin: 14px 0 12px;
+  padding: 10px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.topic-reflection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.topic-reflection-item {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
 /* --------------------------------------------------------------------------
    6. 「關於」頁籤樣式（整合原則、印務指標與邊界說明）
    -------------------------------------------------------------------------- */

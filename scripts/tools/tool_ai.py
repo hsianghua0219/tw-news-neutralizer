@@ -166,6 +166,49 @@ def call_with_503_retry(
             time.sleep(wait_sec)
 
 
+def call_with_fallback_chain(
+    client: genai.Client,
+    model_chain: list[str],
+    prompt: str,
+    config: types.GenerateContentConfig,
+    max_retries: int = 1,
+) -> tuple[Any, str]:
+    """
+    依序嘗試模型鏈路 (model_chain)，若發生 404/NotFound 或 503 等例外則自動降級至下一順位模型。
+
+    輸入：
+    - client: GenAI 用戶端。
+    - model_chain: 優先順序排列的模型名稱清單（如 ["gemma-2-27b-it", "gemma-2-9b-it", "gemini-3.5-flash-lite"]）。
+    - prompt: 提示詞內容。
+    - config: 生成設定。
+    - max_retries: 每個模型的 503 重試次數。
+
+    輸出：
+    - `(response, 實際成功採用的模型名稱)`。
+    """
+    cleaned_chain = [str(m).strip() for m in model_chain if str(m).strip()]
+    if not cleaned_chain:
+        cleaned_chain = [DEFAULT_MODEL]
+
+    if DEFAULT_MODEL not in cleaned_chain:
+        cleaned_chain.append(DEFAULT_MODEL)
+
+    last_exc = None
+    for idx, model_name in enumerate(cleaned_chain):
+        try:
+            res = call_with_503_retry(client, model_name, prompt, config, max_retries=max_retries)
+            if idx > 0:
+                print(f"[模型降級成功] 已從前序模型平滑降級至：{model_name}")
+            return res, model_name
+        except Exception as exc:
+            last_exc = exc
+            err_str = str(exc)
+            print(f"[模型調度警告] 嘗試模型 `{model_name}` 失敗（{err_str}），嘗試降級至下一順位...")
+            continue
+
+    raise RuntimeError(f"模型鏈路全部嘗試失敗（共 {len(cleaned_chain)} 個模型）。最後錯誤：{last_exc}")
+
+
 def compact_text(text: str, max_chars: int = 600) -> str:
     """
     壓縮送入模型或欄位的純文字：正規化換行空白、去除重複句段並限制字數上限。

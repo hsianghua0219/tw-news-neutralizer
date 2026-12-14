@@ -22,6 +22,7 @@ from tools.tool_ai import (
     TAIPEI_TZ,
     build_json_generation_config,
     call_with_503_retry,
+    call_with_fallback_chain,
     compact_text,
     create_genai_client,
     extract_usage,
@@ -994,8 +995,10 @@ def _run_scout_batch(
     )
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.1)
 
+    scout_model_chain = [model, "gemma-2-27b-it", "gemma-2-9b-it", "gemini-3.5-flash-lite"]
+
     try:
-        response = call_with_503_retry(client, model, prompt, config, max_retries)
+        response, used_model = call_with_fallback_chain(client, scout_model_chain, prompt, config, max_retries=max_retries)
     except Exception as exc:
         print(f"[錯誤] 第 {batch_index} 批呼叫失敗：{exc}")
         return {

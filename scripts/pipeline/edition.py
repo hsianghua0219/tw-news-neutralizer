@@ -18,6 +18,7 @@ from tools.tool_ai import (
     DEFAULT_MODEL,
     build_json_generation_config,
     call_with_503_retry,
+    call_with_fallback_chain,
     compact_text,
     create_genai_client,
     extract_usage,
@@ -361,7 +362,7 @@ def run_edition(
     skipped_no_progress_count = 0
     failed_count = 0
 
-    for ev in candidates:
+    for idx, ev in enumerate(candidates):
         fp = str(ev.get("fp") or "").strip()
         event_action = str(ev.get("event_action") or "new").strip().lower()
         inherited_category = str(ev.get("category") or "社會").strip() or "社會"
@@ -372,12 +373,17 @@ def run_edition(
 
         registry, ordered_supps = _build_ref_registry(ev)
 
+        # 雙模型輪替與素材分流策略：奇數或輕量素材優先使用 lite，偶數或深度素材優先使用 flash
+        is_even = (idx % 2 == 0)
+        current_writer_model = writer_model if is_even else "gemini-3.5-flash-lite"
+        writer_chain = [current_writer_model, "gemini-3.5-flash-lite"]
+
         if event_action == "append_update":
             existing_doc, existing_file_path = _load_existing_edition_doc(ev.get("existing_article_meta"))
             if existing_doc and existing_file_path:
                 user_prompt = _format_append_update_prompt(ev, existing_doc, ordered_supps)
                 try:
-                    response = call_with_503_retry(client, writer_model, user_prompt, config, max_retries)
+                    response, used_m = call_with_fallback_chain(client, writer_chain, user_prompt, config, max_retries=max_retries)
                     raw_text = (getattr(response, "text", "") or "").strip()
                     usage = extract_usage(response)
                     for k in total_usage:
@@ -486,7 +492,7 @@ def run_edition(
         )
 
         try:
-            response = call_with_503_retry(client, writer_model, user_prompt, config, max_retries)
+            response, used_m = call_with_fallback_chain(client, writer_chain, user_prompt, config, max_retries=max_retries)
             raw_text = (getattr(response, "text", "") or "").strip()
             usage = extract_usage(response)
             for k in total_usage:

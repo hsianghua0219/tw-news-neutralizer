@@ -13,20 +13,28 @@ PUBLIC_NECESSITY_GATE (MUST pass for confirmed=true; override raw weight if sens
   - 單一孤立治安、意外或司法個案（未觸及制度檢討或系統性風險者）。
   - 名人八卦、娛樂消費、商業宣傳或缺乏長期公共影響的短線爭議。
 
+EXTENDED_THINKING (嚴格基於已確認事實，嚴禁編造未提及之數據、人物或預測):
+- 目的：在事實基礎上提供建設性新聞（Constructive Journalism）的延伸觀察視角。
+- 輸出欄位 `reflection`（陣列，2-3則，每則 <= 80字）：
+  1. [制度/歷史脈絡] 點出該事件背後的結構性成因或政策延續性。
+  2. [多方權衡/衝擊] 指出不同利害關係人之間的價值權衡（如成本、公平、執行可行性）。
+  3. [後續觀察指標] 提出1個具體、可驗證的後續追蹤問題或資訊缺口（以中性問句呈現，勿下斷言）。
+
 PIPELINE:
 1. MATCH existing_issues:
    - 若符合既有議題且具「實質新進展、新數據、新裁決或新政策表態」（非重複舊聞）：
      confirmed = true, matched_existing_id = exact existing id
-     更新 issue_title (10-22字)、summary (60-120字客觀最新脈絡)、perspectives (精簡條列各方最新立場與阻力)、related_indices (相關候選整數 idx 陣列)。
+     更新 issue_title (10-22字)、summary (60-120字客觀最新脈絡)、perspectives (精簡條列各方最新立場與阻力)、reflection (2-3則延伸思考)、related_indices (相關候選整數 idx 陣列)。
 2. NEW PUBLIC ISSUE (unmatched):
    - 僅當通過 PUBLIC_NECESSITY_GATE 且具跨來源討論基礎時：
      confirmed = true, matched_existing_id = ""
      issue_title = 10-22字中性議題名稱
      summary = 60-120字客觀摘要（說明為何值得大眾關注及核心結構問題）
      perspectives = 精簡陣列（有對立寫各方實質立場；具共識者寫推動阻力如預算、法規、土地或執行限制，嚴禁硬湊反方）
+     reflection = 2-3則延伸思考（涵蓋制度脈絡、多方權衡與後續觀察指標）
      related_indices = 相關候選整數 idx 陣列
 3. NONE QUALIFIED:
-   - confirmed = false, matched_existing_id = "", issue_title = "", summary = "", perspectives = [], related_indices = []
+   - confirmed = false, matched_existing_id = "", issue_title = "", summary = "", perspectives = [], reflection = [], related_indices = []
 
 SCHEMA:
-{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[],"related_indices":[]}
+{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[],"reflection":[],"related_indices":[]}

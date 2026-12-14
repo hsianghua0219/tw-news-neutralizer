@@ -23,6 +23,7 @@ from tools.tool_ai import (
     TAIPEI_TZ,
     build_json_generation_config,
     call_with_503_retry,
+    call_with_fallback_chain,
     compact_text,
     create_genai_client,
     extract_usage,
@@ -36,7 +37,7 @@ from tools.tool_filter import clamp_compact_label
 from tools.tool_storage import load_json_dict, resolve_path, write_json_file
 from tools.tool_web import fetch_dual_news_evidence
 
-DEFAULT_PHENOMENON_MODEL = DEFAULT_MODEL
+DEFAULT_PHENOMENON_MODEL = "gemini-3.8-flash"
 DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
 
 _CATEGORY_WEIGHT_MULTIPLIER: dict[str, float] = {
@@ -404,6 +405,27 @@ def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[str]:
     return merged[:MAX_TOPIC_PERSPECTIVES]
 
 
+def _normalize_reflections(raw_refl: Any) -> list[str]:
+    if not isinstance(raw_refl, list):
+        return []
+    out: list[str] = []
+    for r in raw_refl:
+        cleaned = compact_text(str(r or ""), max_chars=90)
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out[:3]
+
+
+def _merge_topic_reflections(old_refl: Any, new_refl: Any) -> list[str]:
+    old_list = _normalize_reflections(old_refl)
+    new_list = _normalize_reflections(new_refl)
+    merged: list[str] = []
+    for item in new_list + old_list:
+        if item not in merged:
+            merged.append(item)
+    return merged[:3]
+
+
 def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]:
     parsed = parse_json_dict(raw_text, extract_brace_fallback=True)
 
@@ -412,6 +434,7 @@ def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]
     issue_title = compact_text(str(parsed.get("issue_title") or parsed.get("title") or ""), max_chars=30)
     summary = compact_text(str(parsed.get("summary") or ""), max_chars=180)
     perspectives = _normalize_perspectives(parsed.get("perspectives"))
+    reflection = _normalize_reflections(parsed.get("reflection"))
 
     raw_indices = parsed.get("related_indices") if isinstance(parsed.get("related_indices"), list) else []
     related_indices: list[int] = []
@@ -431,6 +454,7 @@ def _parse_issue_response(raw_text: str, candidate_count: int) -> dict[str, Any]
         "issue_title": issue_title,
         "summary": summary,
         "perspectives": perspectives,
+        "reflection": reflection,
         "related_indices": related_indices,
     }
 
@@ -536,6 +560,10 @@ def _upsert_issue(
             target_item.get("perspectives"),
             parsed.get("perspectives"),
         )
+        target_item["reflection"] = _merge_topic_reflections(
+            target_item.get("reflection"),
+            parsed.get("reflection"),
+        )
         target_item["updated_at"] = now_iso
 
         fps = list(target_item.get("source_fps") or [])
@@ -579,6 +607,7 @@ def _upsert_issue(
         "issue_title": parsed["issue_title"],
         "summary": _merge_topic_summary("", parsed["summary"], fallback_summary),
         "perspectives": _merge_topic_perspectives([], parsed.get("perspectives")),
+        "reflection": _normalize_reflections(parsed.get("reflection")),
         "report_count": max(1, len(matched_candidates)),
         "source_fps": new_fps[:50],
         "sources": new_sources[:20],
@@ -763,11 +792,14 @@ def run_topic_tracker(
     client = create_genai_client(api_key)
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.15)
 
+    topic_model_chain = [model, "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+
     try:
-        response = call_with_503_retry(client, model, user_prompt, config, max_retries)
+        response, used_model = call_with_fallback_chain(client, topic_model_chain, user_prompt, config, max_retries=max_retries)
         raw_text = (getattr(response, "text", "") or "").strip()
         usage = extract_usage(response)
         parsed = _parse_issue_response(raw_text, len(combined_candidates))
+        print(f"[議題追蹤] 採用模型：{used_model}")
     except Exception as exc:
         _save_pool(pool_path, pool, now_iso, base_dt)
         print(f"[警告] 議題追蹤失敗：{exc}")

@@ -705,6 +705,26 @@
     `;
   }
 
+  function renderTopicReflectionBlock(reflList) {
+    if (!Array.isArray(reflList) || !reflList.length) return "";
+    return `
+      <div class="topic-reflection-block">
+        <h4 class="detail-subheading">延伸思考與觀察</h4>
+        <div class="topic-reflection-list">
+          ${reflList
+            .map(
+              (r) => `
+            <div class="topic-reflection-item">
+              ${formatParagraphsHtml(r, "topic-para")}
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderLongTermTopics() {
     if (!els.storyList) return;
     const topics = getLongTermTopics();
@@ -754,6 +774,7 @@
       const generatedEdition = findGeneratedEdition(selectedTopic);
       const sourceEntries = buildTopicExternalSourceEntries(selectedTopic);
       const perspectives = parseTopicPerspectives(selectedTopic.perspectives);
+      const reflection = Array.isArray(selectedTopic.reflection) ? selectedTopic.reflection : [];
 
       const sourceItemsHtml = sourceEntries.length
         ? `<div class="related-report-list">${sourceEntries.map((entry) => renderRelatedReportRow(entry)).join("")}</div>`
@@ -772,6 +793,7 @@
           ${renderTopicGeneratedEditionLink(generatedEdition)}
           <div class="story-expanded-body topic-expanded-body">
             ${renderTopicPerspectivesList(perspectives)}
+            ${renderTopicReflectionBlock(reflection)}
             <div class="sources-panel">
               <span class="sources-heading">相關報導（${sourceEntries.length}）</span>
               ${sourceItemsHtml}
