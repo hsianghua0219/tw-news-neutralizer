@@ -1,0 +1,189 @@
+{
+  "fp": "1214_中山大學AI模型_癌症診斷",
+  "content_type": "edition",
+  "slot": "run_1648",
+  "generated_at": "2026-12-14T16:48:36+08:00",
+  "title": "中山大學開發SPROTify模型 精準辨識小蛋白助攻癌症診斷",
+  "category": "科技",
+  "tag": "醫療AI",
+  "published_at": "2026-12-14T16:19:52+08:00",
+  "background": "人體內有一群長度不到100個胺基酸的小型蛋白質，近年研究發現，它們可能參與細胞運作及癌症發展，部分更具有組織或癌症特異性，未來有機會成為癌症診斷標記或治療標的。然而，這類小型蛋白質過去由於不易被辨識，相關研究因而受到限制。為突破此一瓶頸，國立中山大學精準醫學研究所助理教授于松桓率領研究團隊化身「小蛋白捕手」，近期成功開發出一套名為「SPROTify」的人工智慧機器學習模型。該模型能夠精準辨識人體內的小型蛋白質，為癌症早期診斷及標靶治療研究帶來新的發展方向。相關研究成果已正式發表於國際生物技術期刊《新生物技術》（New Biotechnology）。為了加速全球在精準醫療領域的科學進展，中山大學研究團隊也決定將該AI模型的程式碼及相關資料全面開源，供全球研究者免費使用，盼藉此促進跨國合作與後續臨床應用研究。",
+  "perspectives": {
+    "side_a": {
+      "label": "中山大學研究團隊",
+      "points": [
+        "開發SPROTify機器學習模型，有效突破過去小型蛋白質不易被辨識的技術瓶頸。",
+        "小型蛋白質具組織或癌症特異性，未來有望應用於特定癌症的早期診斷與標靶治療標記。",
+        "將模型程式碼與相關資料全面開源，供全球研究人員免費使用以推動後續研究。"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+      "url": "https://news.pts.org.tw/article/839952",
+      "published_at": "2026-12-14T16:19:52+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 00:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 18:19:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
+      "published_at": "Mon, 14 Dec 2026 08:05:28 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
+      "published_at": "Mon, 14 Dec 2026 05:19:00 GMT"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "經濟日報",
+    "公視新聞網 PNN",
+    "Yahoo新聞",
+    "中央社 CNA"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 00:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 18:19:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
+      "published_at": "Mon, 14 Dec 2026 08:05:28 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
+      "published_at": "Mon, 14 Dec 2026 05:19:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_中山大學AI模型_癌症診斷.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://news.pts.org.tw/article/839952",
+    "source": "公視新聞網",
+    "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+    "url": "https://news.pts.org.tw/article/839952",
+    "published_at": "2026-12-14T16:19:52+08:00",
+    "summary": "由中山大學精準醫學研究所助理教授于松桓率領的研究團隊，近期開發出一套名為「SPROTify」的AI機器學習模型，能夠精準辨識出人體內的小型蛋白質，有望用於診斷特定癌症，或是發展為癌症標靶治療，相關研究成果除發表於國際生物技術期刊《新生物技術》（New Biotechnology）外，研究團隊也將模型程式碼及相關資料開源，供全球研究者免費使用。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 00:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 18:19:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
+      "published_at": "Mon, 14 Dec 2026 08:05:28 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
+      "published_at": "Mon, 14 Dec 2026 05:19:00 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News",
+  "importance_score": 38.0
+}

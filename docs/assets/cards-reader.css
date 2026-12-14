@@ -925,7 +925,7 @@ a.related-report-item:hover .related-report-title {
   border: 1px solid rgba(255, 255, 255, 0.12);
   background:
     radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.12), transparent 50%),
-    linear-gradient(135deg, #25282e 0%, #3a3f47 65%, #4f5560 100%);
+    linear-gradient(135deg, var(--cover-c1, #25282e) 0%, var(--cover-c2, #3a3f47) 65%, var(--surface, #1d1f23) 100%);
   color: #f7f5f0;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
@@ -956,8 +956,8 @@ a.related-report-item:hover .related-report-title {
   background: linear-gradient(
     to bottom,
     rgba(21, 22, 25, 0.3) 0%,
-    rgba(21, 22, 25, 0.68) 55%,
-    rgba(21, 22, 25, 0.92) 100%
+    rgba(21, 22, 25, 0.65) 55%,
+    var(--surface, #1d1f23) 100%
   );
 }
 
@@ -1006,11 +1006,12 @@ a.related-report-item:hover .related-report-title {
   position: relative;
   z-index: 2;
   font-family: var(--heading-font);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: clamp(1.12rem, 1.4vw + 0.45rem, 1.35rem);
+  font-weight: 800;
+  line-height: 1.38;
   letter-spacing: 0.02em;
   color: #f7f5f0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .rss-external-media-card {

@@ -2,41 +2,42 @@
   "phase": "stage1_scout_digest",
   "model": "gemini-3.5-flash-lite",
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/scout.md",
-  "hours": 2,
+  "hours": 1,
   "threshold": 0.42,
-  "raw_count": 42,
-  "already_published_count": 11,
-  "inherited_fp_count": 162,
+  "raw_count": 4,
+  "already_published_count": 0,
+  "inherited_fp_count": 167,
   "filtered_out": 0,
   "deduped_count": 0,
   "advertorial_skipped": 0,
-  "skipped_digest_hits": 8,
-  "skipped_edition_no_progress": 0,
+  "skipped_digest_hits": 2,
+  "skipped_edition_no_progress": 1,
   "invalid_match_dropped": 0,
-  "append_update_count": 1,
-  "candidate_count": 53,
-  "processed_batch_count": 3,
-  "planned_batch_count": 3,
-  "ok_batch_count": 3,
+  "append_update_count": 0,
+  "candidate_count": 28,
+  "processed_batch_count": 2,
+  "planned_batch_count": 2,
+  "ok_batch_count": 2,
   "failed_batch_count": 0,
-  "fp_count": 5,
+  "fp_count": 2,
   "fps": [
-    "1214_中小微企業轉型條例_公聽會",
-    "1214_日本年度漢字_嵐",
-    "1214_美國赴中旅行警告_華爾街日報",
-    "1214_悠遊卡敬老愛心卡_南港試辦",
-    "1214_美元強勢週期_華爾街看好"
+    "1214_中山大學AI模型_癌症診斷",
+    "1214_友達元太重訊_華亞廠出售"
   ],
   "known_fps": [
     "1214_走私中國禽流感疫苗_海巡署",
     "1214_英國廣公司財源_取消課徵",
     "1214_聖嬰現象氣候異常_世界氣象組織",
     "1214_美濃農地盜採廢棄物_高市府",
+    "1214_美國赴中旅行警告_華爾街日報",
+    "1214_美元強勢週期_華爾街看好",
     "1214_社會救助法公聽會_衛福部",
     "1214_桃園龍科三期擴建_國科會",
     "1214_桃園道路基金縮減_議員質疑",
     "1214_日本消費稅調降_參議院通過",
+    "1214_日本年度漢字_嵐",
     "1214_攝護腺癌第四期_家族病史篩檢",
+    "1214_悠遊卡敬老愛心卡_南港試辦",
     "1214_後備教召改一年一召_國防部",
     "1214_廣三SOGO黃金竊案_一審判決",
     "1214_境外勢力資訊戰_選後做票與罷免",
@@ -51,6 +52,7 @@
     "1214_以色列新外長拉皮德_國際形象",
     "1214_仁義高中解散退場_116學年度",
     "1214_五人制棒球世界盃_台灣首冠",
+    "1214_中小微企業轉型條例_公聽會",
     "1214_中國甘肅地震_規模5_6",
     "1214_KIA休旅車廣告不實_消保協會",
     "1214_G20峰會川習會_邁阿密登場",
@@ -190,733 +192,99 @@
     "1211_中共中央經濟工作會議_房市內需",
     "1211_AI職場應用調查_OECD",
     "1211_2027台灣燈會_苗栗動土",
-    "1214_中小微企業轉型條例_公聽會",
-    "1214_日本年度漢字_嵐",
-    "1214_美國赴中旅行警告_華爾街日報",
-    "1214_悠遊卡敬老愛心卡_南港試辦",
-    "1214_美元強勢週期_華爾街看好"
+    "1214_中山大學AI模型_癌症診斷",
+    "1214_友達元太重訊_華亞廠出售"
   ],
-  "edition_candidate_count": 3,
+  "edition_candidate_count": 2,
   "events": [
     {
-      "fp": "1214_中小微企業轉型條例_公聽會",
+      "fp": "1214_友達元太重訊_華亞廠出售",
       "event_action": "new",
       "content_type": "digest",
-      "category": "政策",
-      "tag": "中小微企",
-      "title": "中小微企業轉型條例公聽會 業者期盼改善資金與資源落差",
-      "digest": "立法院針對《中小微企業轉型升級發展條例》草案舉行公聽會，業者與學者建議強化資金取得管道並縮小資源資訊落差。經濟部次長何晉滄回應，未來各項補助與投融資機制將確保企業看得到也吃得到。",
+      "category": "科技",
+      "tag": "面板廠重",
+      "title": "友達全數出售華亞廠元太砸重訊 雙虎下午同步召開重訊說明",
+      "digest": "面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。",
       "has_public_value": true,
       "to_digest": true,
       "to_edition": true,
       "is_topic_candidate": true,
       "promote_to_edition": true,
-      "google_hot_rank": 0,
-      "google_hot_score": 0.0,
-      "google_hot_matched": false,
-      "google_fallback": false,
-      "candidate_weight": 7.0,
-      "search_keywords": [
-        "中小微企業轉型條例",
-        "經濟部 補助"
-      ],
-      "primary": {
-        "batch_code": "N6",
-        "id": "https://news.pts.org.tw/article/839916",
-        "source": "公視新聞網",
-        "title": "中小微企業轉型條例草案公聽會 業者：盼改善資金取得",
-        "url": "https://news.pts.org.tw/article/839916",
-        "published_at": "2026-12-14T14:49:55+08:00",
-        "summary": "行政院會日前通過《中小微企業轉型升級發展條例》草案，送交立法院審議。立法院今（14）日舉行公聽會，針對如何協助中小微企業轉型、取得資金及找到人才，各界也有不少期待，而若法案通過，政府如何落實配套措施，讓企業真正受惠，更是關鍵。",
-        "role": "整合採納"
-      },
-      "supplemental_refs": [
-        {
-          "batch_code": "N14",
-          "id": "https://www.cna.com.tw/news/aipl/202612140127.aspx",
-          "source": "中央通訊社",
-          "title": "經濟部：中小微企業補助輔導 資源要看得到也吃得到",
-          "url": "https://www.cna.com.tw/news/aipl/202612140127.aspx",
-          "published_at": "2026-12-14T14:21:19+08:00",
-          "summary": "（中央社記者黎婧台北14日電）多位學者專家今天在立法院經濟委員會公聽會建議，政府應依企業規模分級輔導，並縮小政府資源的資訊落差；經濟部政務次長何晉滄回應，未來設計補助、輔導與投融資機制，會讓中小微企業看得到也吃得到。",
-          "role": "相關新聞"
-        }
-      ],
-      "duplicates": [
-        {
-          "batch_code": "N14",
-          "id": "https://www.cna.com.tw/news/aipl/202612140127.aspx",
-          "source": "中央通訊社",
-          "title": "經濟部：中小微企業補助輔導 資源要看得到也吃得到",
-          "url": "https://www.cna.com.tw/news/aipl/202612140127.aspx",
-          "published_at": "2026-12-14T14:21:19+08:00",
-          "summary": "（中央社記者黎婧台北14日電）多位學者專家今天在立法院經濟委員會公聽會建議，政府應依企業規模分級輔導，並縮小政府資源的資訊落差；經濟部政務次長何晉滄回應，未來設計補助、輔導與投融資機制，會讓中小微企業看得到也吃得到。",
-          "role": "相關新聞"
-        }
-      ],
-      "sources": [
-        "公視新聞網",
-        "中央通訊社",
-        "公視新聞網 PNN",
-        "聯合新聞網",
-        "太報 TaiSounds",
-        "華視新聞網",
-        "Yahoo奇摩新聞"
-      ],
-      "source_links": [
-        {
-          "source": "公視新聞網",
-          "title": "中小微企業轉型條例草案公聽會 業者：盼改善資金取得",
-          "url": "https://news.pts.org.tw/article/839916",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "中央通訊社",
-          "title": "經濟部：中小微企業補助輔導 資源要看得到也吃得到",
-          "url": "https://www.cna.com.tw/news/aipl/202612140127.aspx",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        },
-        {
-          "source": "公視新聞網 PNN",
-          "title": "中小微企業轉型條例草案公聽會 業者：盼改善資金取得",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839916&c=10178159135646633758&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.z2hd6K9baQ66bglOJzkuiw&pid=News"
-        },
-        {
-          "source": "聯合新聞網",
-          "title": "中小微條例五大主軸 研發投資抵減優惠、普惠貸款措施明文化",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9938950&c=5323747110976394258&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.HQkULQjBgPLK9FxEGkHOiw&pid=News"
-        },
-        {
-          "source": "太報 TaiSounds",
-          "title": "立院召開中小微升級條例修法公聽會 各界籲重視中小企業融資困難問題",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f76%2f315102&c=3791515333022040432&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.WUvApvnCBPy4EpA8VxrJog&pid=News"
-        },
-        {
-          "source": "華視新聞網",
-          "title": "經濟部：中小微企業補助輔導 資源要看得到也吃得到",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bdcbf9438d8b8568fb21bfe89a&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612143111788.html&c=8379839719244147295&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "title": "真的只到今年底！經濟部：節能家電汰換補助3000元 12/31落日",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bdcbf9438d8b8568fb21bfe89a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259C%259F%25E7%259A%2584%25E5%258F%25AA%25E5%2588%25B0%25E4%25BB%258A%25E5%25B9%25B4%25E5%25BA%2595-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E7%25AF%2580%25E8%2583%25BD%25E5%25AE%25B6%25E9%259B%25BB%25E6%25B1%25B0%25E6%258F%259B%25E8%25A3%259C%25E5%258A%25A93000%25E5%2585%2583-12-31%25E8%2590%25BD%25E6%2597%25A5-033419265.html&c=13255385483062955671&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "公視新聞網 PNN",
-          "title": "中小微企業轉型條例草案公聽會 業者：盼改善資金取得",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839916&c=10178159135646633758&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:26:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.z2hd6K9baQ66bglOJzkuiw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "聯合新聞網",
-          "title": "中小微條例五大主軸 研發投資抵減優惠、普惠貸款措施明文化",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9938950&c=5323747110976394258&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 15:04:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.HQkULQjBgPLK9FxEGkHOiw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "太報 TaiSounds",
-          "title": "立院召開中小微升級條例修法公聽會 各界籲重視中小企業融資困難問題",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f76%2f315102&c=3791515333022040432&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 12:47:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.WUvApvnCBPy4EpA8VxrJog&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "華視新聞網",
-          "title": "經濟部：中小微企業補助輔導 資源要看得到也吃得到",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bdcbf9438d8b8568fb21bfe89a&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612143111788.html&c=8379839719244147295&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:21:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "Yahoo奇摩新聞",
-          "title": "真的只到今年底！經濟部：節能家電汰換補助3000元 12/31落日",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bdcbf9438d8b8568fb21bfe89a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259C%259F%25E7%259A%2584%25E5%258F%25AA%25E5%2588%25B0%25E4%25BB%258A%25E5%25B9%25B4%25E5%25BA%2595-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E7%25AF%2580%25E8%2583%25BD%25E5%25AE%25B6%25E9%259B%25BB%25E6%25B1%25B0%25E6%258F%259B%25E8%25A3%259C%25E5%258A%25A93000%25E5%2585%2583-12-31%25E8%2590%25BD%25E6%2597%25A5-033419265.html&c=13255385483062955671&mkt=zh-tw",
-          "published_at": "Thu, 19 Nov 2026 19:35:00 GMT"
-        }
-      ],
-      "search_comparison_notes": [
-        "[公視新聞網 PNN] 行政院會日前通過《中小微企業轉型升級發展條例》草案，送交立法院審議。立法院今（14）日舉行公聽會，針對如何協助中小微企業轉型、取得資金及找到人才，各界也有不少期待，而若法案通過，政府如何落實配套措施，讓企業真正受惠，更是關鍵。",
-        "[聯合新聞網] 立法院經濟委員會14日召開「中小企業發展條例修正草案」公聽會。經濟部表示，該條例五大政策主軸包括研發創新、將數位及淨零轉型納入重點、普惠貸款措施明文化、結合增僱及加薪租稅優惠、增訂新創企業培育專章。其中優化租稅優惠，研發投資抵減率提高為「20%、15%」。",
-        "[太報 TaiSounds] 立法院經委會今（14）日召開中小企業條例修法公聽會，出席立委及專家皆疾呼要重視中小微企業融資困難的問題，市場資金已被半導體大型企業借光。國民黨立委賴士葆則建議，政府先匡列1000億元，直接專款專用於中小微企業融資，解決中小微企業融資問題。",
-        "[華視新聞網] 經濟部中小及新創企業署長李冠志表示，研發商品化要與市場銜接，經濟部將持續加強資訊傳遞、擴大輔導觸及，讓過去未獲政府照顧的中小微企業納入輔導體系。（編輯：蘇志宗）1151214 ..."
-      ],
-      "google_cross_angles": [
-        "[公視新聞] 中小微企業轉型條例草案公聽會 業者：盼改善資金取得 - 公視新聞",
-        "[Yahoo新聞] 中小微企業轉型條例草案公聽會 業者：盼改善資金取得 - Yahoo新聞",
-        "[NOWnews今日新聞] 中小企發展條例修法公聽會 賴士葆主張政府再撥1000億支持 - NOWnews今日新聞",
-        "[中央社 CNA] 經濟部：中小微企業補助輔導資源要看得到也吃得到| 政治 - 中央社 CNA",
-        "[UDN] 經濟部缺錢...家電節能補助喊停 學者提復活解方：台積電埋單 - UDN"
-      ],
-      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
-      "image": "http://www.bing.com/th?id=ONUT.z2hd6K9baQ66bglOJzkuiw&pid=News",
-      "image_source": "公視新聞網 PNN",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bcc0474b2cb9520dc5c298e69c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839916&c=10178159135646633758&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_日本年度漢字_嵐",
-      "event_action": "new",
-      "content_type": "digest",
-      "category": "國際",
-      "tag": "日本漢字",
-      "title": "日本2026年度漢字公布「嵐」 反映男團告別與天災肆虐",
-      "digest": "日本漢字能力檢定協會於京都市清水寺公布年度代表字為「嵐」。該字除象徵傑尼斯知名偶像團體「嵐」結束26年多活動外，也反映今年多起颱風與豪雨帶來災情。",
-      "has_public_value": true,
-      "to_digest": true,
-      "to_edition": false,
-      "is_topic_candidate": false,
-      "promote_to_edition": false,
-      "google_hot_rank": 12,
-      "google_hot_score": 11.99,
-      "google_hot_matched": true,
-      "google_fallback": false,
-      "candidate_weight": 5.5,
-      "search_keywords": [
-        "日本年度漢字 嵐"
-      ],
-      "primary": {
-        "batch_code": "N4",
-        "id": "https://www.cna.com.tw/news/aopl/202612140124.aspx",
-        "source": "中央通訊社",
-        "title": "「嵐」成日本年度漢字 反映男團告別、颱風侵襲",
-        "url": "https://www.cna.com.tw/news/aopl/202612140124.aspx",
-        "published_at": "2026-12-14T14:07:12+08:00",
-        "summary": "（中央社東京14日綜合外電報導）日本漢字能力檢定協會今天在京都市清水寺發布年度漢字為「嵐」，代表日本知名偶像團體「嵐」為期26年多的團體活動劃下句點，以及颱風、豪雨使日本多地出現災情。",
-        "role": "整合採納",
-        "google_hot_rank": 12,
-        "google_hot_score": 11.99,
-        "google_hot_matched": true
-      },
-      "supplemental_refs": [],
-      "duplicates": [],
-      "sources": [
-        "中央通訊社",
-        "Yahoo奇摩新聞",
-        "轉角國際",
-        "轉角國際udn Global"
-      ],
-      "source_links": [
-        {
-          "source": "中央通訊社",
-          "title": "「嵐」成日本年度漢字 反映男團告別、颱風侵襲",
-          "url": "https://www.cna.com.tw/news/aopl/202612140124.aspx",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "title": "日本2026年度漢字出爐！「嵐」狂吸4.5萬票首度奪冠 原因曝光",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3be153944918365ce65fc24c140&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E6%259C%25AC2026%25E5%25B9%25B4%25E5%25BA%25A6%25E6%25BC%25A2%25E5%25AD%2597%25E5%2587%25BA%25E7%2588%2590-%25E5%25B5%2590-%25E7%258B%2582%25E5%2590%25B84-5%25E8%2590%25AC%25E7%25A5%25A8%25E9%25A6%2596%25E5%25BA%25A6%25E5%25A5%25AA%25E5%2586%25A0-%25E5%258E%259F%25E5%259B%25A0%25E6%259B%259D%25E5%2585%2589-053904669.html&c=18163897766596039139&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.8nAXvMHNSqQ_dmsbtHyL2Q&pid=News"
-        },
-        {
-          "source": "轉角國際",
-          "title": "2026日本年度漢字「嵐」：日本天團ARASHI活動休止、各地強風暴雨成災",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3be153944918365ce65fc24c140&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9938419&c=6092994782383714631&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.wY_0XDAkEIbxSx1p0fmTwA&pid=News"
-        },
-        {
-          "source": "轉角國際udn Global",
-          "title": "2026日本年度漢字「嵐」：日本天團ARASHI活動休止、各地強風暴雨成災 - 轉角國際udn Global",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxdGRVbUhxUXNTLTItXy1rYk9pUDFKVklCc0JZVzJ6dm82U1ZycUoxM0FqTzlWdHJyelRuQVJDbFhZVjNUOEhsNWd3MEtxaGViS2xsOWNHenFEcS1YZEN6cjBZNEU4Z9IBa0FVX3lxTE9EbEZxenJFZE04N3phVURMcDcwSG1fT3J6WkdzODFmR0JKQ0tYaHdvei1yaGFRQzBvdmY4TXlmSncyLVA3LXRWX2s3V2R3djNaZGVsUDExRktvNFBKVnRYOU9GVkpRUk9rX0hJ?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "Yahoo奇摩新聞",
-          "title": "日本2026年度漢字出爐！「嵐」狂吸4.5萬票首度奪冠 原因曝光",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3be153944918365ce65fc24c140&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E6%259C%25AC2026%25E5%25B9%25B4%25E5%25BA%25A6%25E6%25BC%25A2%25E5%25AD%2597%25E5%2587%25BA%25E7%2588%2590-%25E5%25B5%2590-%25E7%258B%2582%25E5%2590%25B84-5%25E8%2590%25AC%25E7%25A5%25A8%25E9%25A6%2596%25E5%25BA%25A6%25E5%25A5%25AA%25E5%2586%25A0-%25E5%258E%259F%25E5%259B%25A0%25E6%259B%259D%25E5%2585%2589-053904669.html&c=18163897766596039139&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.8nAXvMHNSqQ_dmsbtHyL2Q&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "轉角國際",
-          "title": "2026日本年度漢字「嵐」：日本天團ARASHI活動休止、各地強風暴雨成災",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3be153944918365ce65fc24c140&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9938419&c=6092994782383714631&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.wY_0XDAkEIbxSx1p0fmTwA&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "轉角國際udn Global",
-          "title": "2026日本年度漢字「嵐」：日本天團ARASHI活動休止、各地強風暴雨成災 - 轉角國際udn Global",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxdGRVbUhxUXNTLTItXy1rYk9pUDFKVklCc0JZVzJ6dm82U1ZycUoxM0FqTzlWdHJyelRuQVJDbFhZVjNUOEhsNWd3MEtxaGViS2xsOWNHenFEcS1YZEN6cjBZNEU4Z9IBa0FVX3lxTE9EbEZxenJFZE04N3phVURMcDcwSG1fT3J6WkdzODFmR0JKQ0tYaHdvei1yaGFRQzBvdmY4TXlmSncyLVA3LXRWX2s3V2R3djNaZGVsUDExRktvNFBKVnRYOU9GVkpRUk9rX0hJ?oc=5",
-          "published_at": "Mon, 14 Dec 2026 06:32:04 GMT"
-        }
-      ],
-      "search_comparison_notes": [],
-      "google_cross_angles": [],
-      "length_hint": "",
-      "image": "http://www.bing.com/th?id=ONUT.8nAXvMHNSqQ_dmsbtHyL2Q&pid=News",
-      "image_source": "Yahoo奇摩新聞",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3be153944918365ce65fc24c140&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E6%259C%25AC2026%25E5%25B9%25B4%25E5%25BA%25A6%25E6%25BC%25A2%25E5%25AD%2597%25E5%2587%25BA%25E7%2588%2590-%25E5%25B5%2590-%25E7%258B%2582%25E5%2590%25B84-5%25E8%2590%25AC%25E7%25A5%25A8%25E9%25A6%2596%25E5%25BA%25A6%25E5%25A5%25AA%25E5%2586%25A0-%25E5%258E%259F%25E5%259B%25A0%25E6%259B%259D%25E5%2585%2589-053904669.html&c=18163897766596039139&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_美國赴中旅行警告_華爾街日報",
-      "event_action": "new",
-      "content_type": "digest",
-      "category": "國際",
-      "tag": "美中關係",
-      "title": "美媒：川普政府擬調高赴中旅行警告 藉此施壓釋放遭押公民",
-      "digest": "在美中元首G20峰會會晤前夕，外媒報導美國政府擬調高赴中人員安全風險警告級別，藉此向中國施壓，要求釋放被監禁的美國公民。",
-      "has_public_value": true,
-      "to_digest": true,
-      "to_edition": true,
-      "is_topic_candidate": true,
-      "promote_to_edition": true,
-      "google_hot_rank": 0,
-      "google_hot_score": 0.0,
-      "google_hot_matched": false,
-      "google_fallback": false,
-      "candidate_weight": 5.5,
-      "search_keywords": [
-        "赴中旅行警告",
-        "美中關係"
-      ],
-      "primary": {
-        "batch_code": "N19",
-        "id": "https://www.cna.com.tw/news/acn/202612140130.aspx",
-        "source": "中央通訊社",
-        "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別",
-        "url": "https://www.cna.com.tw/news/acn/202612140130.aspx",
-        "published_at": "2026-12-14T14:29:25+08:00",
-        "summary": "（中央社台北14日電）美國總統川普與中國國家主席習近平將於G20邁阿密峰會期間會晤前，華爾街日報引述知情人士透露，川普政府揚言提高國務院有關赴中人員安全的官方風險警告級別，以此向中國政府施壓，要求釋放被監禁的美國人。",
-        "role": "整合採納"
-      },
-      "supplemental_refs": [],
-      "duplicates": [],
-      "sources": [
-        "中央通訊社",
-        "中央廣播電臺",
-        "ETtoday on MSN",
-        "Yahoo奇摩新聞",
-        "自由時報",
-        "經濟日報"
-      ],
-      "source_links": [
-        {
-          "source": "中央通訊社",
-          "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別",
-          "url": "https://www.cna.com.tw/news/acn/202612140130.aspx",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "中央廣播電臺",
-          "title": "川習四會／美中建設性戰略穩定關係下的持續角力",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057298&c=5680512085393286013&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News"
-        },
-        {
-          "source": "ETtoday on MSN",
-          "title": "川習會前夕美中AI對話陷入停滯 晶片管制、黃仁勳醜聞添變數",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%2589%258D%25E5%25A4%2595%25E7%25BE%258E%25E4%25B8%25ADai%25E5%25B0%258D%25E8%25A9%25B1%25E9%2599%25B7%25E5%2585%25A5%25E5%2581%259C%25E6%25BB%25AF-%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8%2far-AA2jtOzv&c=17127521313394970521&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.dM_LnS_z1kTkFfkInFWYlA&pid=News"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "title": "多數美國人認「面對中國首要任務」是它 挺美軍護台僅38％",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A4%259A%25E6%2595%25B8%25E7%25BE%258E%25E5%259C%258B%25E4%25BA%25BA%25E8%25AA%258D-%25E9%259D%25A2%25E5%25B0%258D%25E4%25B8%25AD%25E5%259C%258B%25E9%25A6%2596%25E8%25A6%2581%25E4%25BB%25BB%25E5%258B%2599-%25E6%2598%25AF%25E5%25AE%2583-%25E6%258C%25BA%25E7%25BE%258E%25E8%25BB%258D%25E8%25AD%25B7%25E5%258F%25B0%25E5%2583%258538-231200289.html&c=2082438940366025669&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.woXppqLD8LOe-f3uB-HR3g&pid=News"
-        },
-        {
-          "source": "自由時報",
-          "title": "爭取被押公民獲釋 美媒：白宮揚言調高赴中旅行警告級別 - 自由時報",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01dG5xY3B4ZF9VZDR2ZEJQRHhaWlMzR1IxNVZJeUwwMV96dXdCYV9Kcnppajlid0F3NXhLcHRXRHZ5ODRsbE0xTUZHWW96a2VwZmRON09kRmtzbUVmRjFWMEtnU0wwUdIBa0FVX3lxTE0xTWE2ajZjcjRRT2hQbmpCLTN5ZlcwMlQ3YkROUTVTZVRmelNBQlllRmtxM0l6ZjdUenhSb3dKTjA0MVRZbERLWnFvUS1EaHB1cHQ3YkV4T2V5OXk3M2FaeE1JSGxjeFpDRUdj?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        },
-        {
-          "source": "經濟日報",
-          "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別 - 經濟日報",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45MklOdFJGeGU4VmlzTWgzLTJpNzlUekNfOUNVUEtja3l1WnpqNDQ4eGJpOTEwdGlubWVxY0UyRzRKT2lsTFpBRnpRdW9jWk11OWdlcGxuYm93elFpWm9ZeUZXZEtfZXdmdGZjbElzQWJMNWR5YU1kSHhpNW7SAV9BVV95cUxQdU4xYVFjXzQ0elJDU0F4MlFYWEhLY0N2WjNuOE9PN253WjIxTkFYYy1BZ0xrY3hqNVNleFpnVDNDcnBMNV8zVUtnZ2V6eHdIZVpYYzVveUFwQXNJMjFEcw?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "中央廣播電臺",
-          "title": "川習四會／美中建設性戰略穩定關係下的持續角力",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057298&c=5680512085393286013&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 13:20:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "ETtoday on MSN",
-          "title": "川習會前夕美中AI對話陷入停滯 晶片管制、黃仁勳醜聞添變數",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E5%2589%258D%25E5%25A4%2595%25E7%25BE%258E%25E4%25B8%25ADai%25E5%25B0%258D%25E8%25A9%25B1%25E9%2599%25B7%25E5%2585%25A5%25E5%2581%259C%25E6%25BB%25AF-%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8%2far-AA2jtOzv&c=17127521313394970521&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 14:12:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.dM_LnS_z1kTkFfkInFWYlA&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "Yahoo奇摩新聞",
-          "title": "多數美國人認「面對中國首要任務」是它 挺美軍護台僅38％",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A4%259A%25E6%2595%25B8%25E7%25BE%258E%25E5%259C%258B%25E4%25BA%25BA%25E8%25AA%258D-%25E9%259D%25A2%25E5%25B0%258D%25E4%25B8%25AD%25E5%259C%258B%25E9%25A6%2596%25E8%25A6%2581%25E4%25BB%25BB%25E5%258B%2599-%25E6%2598%25AF%25E5%25AE%2583-%25E6%258C%25BA%25E7%25BE%258E%25E8%25BB%258D%25E8%25AD%25B7%25E5%258F%25B0%25E5%2583%258538-231200289.html&c=2082438940366025669&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 15:11:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.woXppqLD8LOe-f3uB-HR3g&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "自由時報",
-          "title": "爭取被押公民獲釋 美媒：白宮揚言調高赴中旅行警告級別 - 自由時報",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE01dG5xY3B4ZF9VZDR2ZEJQRHhaWlMzR1IxNVZJeUwwMV96dXdCYV9Kcnppajlid0F3NXhLcHRXRHZ5ODRsbE0xTUZHWW96a2VwZmRON09kRmtzbUVmRjFWMEtnU0wwUdIBa0FVX3lxTE0xTWE2ajZjcjRRT2hQbmpCLTN5ZlcwMlQ3YkROUTVTZVRmelNBQlllRmtxM0l6ZjdUenhSb3dKTjA0MVRZbERLWnFvUS1EaHB1cHQ3YkV4T2V5OXk3M2FaeE1JSGxjeFpDRUdj?oc=5",
-          "published_at": "Mon, 14 Dec 2026 07:42:53 GMT"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "經濟日報",
-          "title": "美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別 - 經濟日報",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE45MklOdFJGeGU4VmlzTWgzLTJpNzlUekNfOUNVUEtja3l1WnpqNDQ4eGJpOTEwdGlubWVxY0UyRzRKT2lsTFpBRnpRdW9jWk11OWdlcGxuYm93elFpWm9ZeUZXZEtfZXdmdGZjbElzQWJMNWR5YU1kSHhpNW7SAV9BVV95cUxQdU4xYVFjXzQ0elJDU0F4MlFYWEhLY0N2WjNuOE9PN253WjIxTkFYYy1BZ0xrY3hqNVNleFpnVDNDcnBMNV8zVUtnZ2V6eHdIZVpYYzVveUFwQXNJMjFEcw?oc=5",
-          "published_at": "Mon, 14 Dec 2026 06:36:51 GMT"
-        }
-      ],
-      "search_comparison_notes": [
-        "[中央廣播電臺] 川習四會／美中AI安全尋求護欄 科技競爭格局難改 美國總統川普與中國國家主席習近平即將在G20峰會場邊舉行今年第四次會談。學者分析，美中有意將AI安全風險治理與先進科技競爭分開處理，預期川習四會將著重於防範AI失控風險及降低誤判，但仍難以緩解半導體等核心科技領域的競爭。前3次川習會回顧 美國總統川普與中國國家主席習近平即將在14日登場的G20峰會場邊舉..…",
-        "[ETtoday on MSN] ▲川習會。（圖／路透） 記者張靖榕／綜合報導 美國總統川普與中國國家主席習近平即將在佛羅里達州邁阿密20國集團（G20）峰會期間再度會晤，然而雙方原先規劃的人工智慧（AI）對話遲遲未能取得進展。美國祭出新的先進晶片遠端存取限制，加上輝達執行長黃仁勳醜聞，使美中科技對話面臨更多阻礙，也為雙邊貿易關係增添變數。英國《金融時報》（Financial Times）…",
-        "[Yahoo奇摩新聞] 美國最新民調顯示，高達67%美國民眾認為美中關係首要目標應為避免軍事衝突。對於美軍協防台灣的支持度則從2021年的52%降至38%。儘管多數美國人對中國人民保持正面態度，但高達81%對中國政府持負面看法，對中國共產黨更達87%，反映出美國社會對北京政權的高度警惕。"
-      ],
-      "google_cross_angles": [
-        "[自由時報] 爭取被押公民獲釋 美媒：白宮揚言調高赴中旅行警告級別 - 自由時報",
-        "[經濟日報] 美媒：爭取被押公民獲釋 美國揚言調高赴中旅行警告級別 - 經濟日報",
-        "[華視新聞網] 鄭麗文封殺2028立委提名？凌濤怒批阻止講真話- 政治 - 華視新聞網",
-        "[Rti 中央廣播電臺] 邁阿密G20峰會 學者：美中關係轉折點 - Rti 中央廣播電臺",
-        "[纽约时报中文网] 習近平的賭註：與川普保持友好，以穩定中美關係- 紐約時報中文網 - 纽约时报中文网"
-      ],
-      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
-      "image": "http://www.bing.com/th?id=ONUT.3Ya96ttUFQQkHoczR0o1kw&pid=News",
-      "image_source": "中央廣播電臺",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3bf60ff4fc4bbe46de90fc358e5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057298&c=5680512085393286013&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_G20峰會川習會_邁阿密登場",
-      "event_action": "append_update",
-      "target_fp": "1214_G20峰會川習會_邁阿密登場",
-      "existing_article_meta": {
-        "fp": "1214_G20峰會川習會_邁阿密登場",
-        "content_type": "edition",
-        "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
-        "category": "國際",
-        "tag": "G20峰",
-        "published_at": "2026-12-14T13:03:10+08:00",
-        "generated_at": "2026-12-14T14:28:11+08:00",
-        "background": "中國國家主席習近平日前啟程前往美國邁阿密出席第21次20國集團（G20）領袖峰會，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。這場年度期末考備受全球矚目，美中雙方在此次峰會期間除了延續貿易休戰議題外，亦聚焦輝達相關爭議、雙邊貿易協議、俄烏和談與AI網攻威脅等5大核心議題。在峰會期間的雙邊與多邊會晤中，習近平會見了德國總理梅爾茨及歐盟執委會主席范德賴恩等人，針對中歐經貿摩擦進行會商，習近平盼歐方不要「去中國化」，雙方並觸及俄烏戰爭等議題。會面後不久，中國商務部即宣布將荷蘭半導體設備大廠艾司摩…",
-        "article_file": "./articles/26/12/14/1214_G20峰會川習會_邁阿密登場.json",
-        "file_path": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/docs/articles/26/12/14/1214_G20峰會川習會_邁阿密登場.json"
-      },
-      "content_type": "edition",
-      "category": "國際",
-      "tag": "G20峰",
-      "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
-      "digest": "中國國家主席習近平已抵達美國出席在邁阿密舉行的G20峰會，預計將與美國總統川普進行第四度會面，外界聚焦貿易休戰延長及科技管制等議題。",
-      "progress_summary": "中國國家主席習近平已抵達美國出席在邁阿密舉行的G20峰會，預計將與美國總統川普進行第四度會面，外界聚焦貿易休戰延長及科技管制等議題。",
-      "has_public_value": true,
-      "to_digest": false,
-      "to_edition": true,
-      "is_topic_candidate": true,
-      "promote_to_edition": true,
-      "google_hot_rank": 0,
-      "google_hot_score": 0.0,
-      "google_hot_matched": false,
-      "google_fallback": false,
-      "candidate_weight": 5.5,
-      "search_keywords": [
-        "G20峰會 川習會",
-        "邁阿密"
-      ],
-      "primary": {
-        "batch_code": "N8",
-        "id": "https://news.pts.org.tw/article/839914",
-        "source": "公視新聞網",
-        "title": "習近平抵美參加G20峰會 蒲亭線上參與、澤倫斯基未受邀",
-        "url": "https://news.pts.org.tw/article/839914",
-        "published_at": "2026-12-14T14:33:59+08:00",
-        "summary": "2026年G20峰會將在美國佛州邁阿密登場，包括中國國家主席習近平與多國領袖，都已陸續抵達美國，這將是川普與習近平今（2026）年第4度會面，外界高度關注美中貿易休戰是否延長，以及輝達共諜風波等爭議。另一方面，俄羅斯總統蒲亭據傳將透過視訊Zoom與會，烏克蘭總統澤倫斯基則未受邀，引發爭議與關注。",
-        "role": "整合採納"
-      },
-      "supplemental_refs": [],
-      "duplicates": [],
-      "sources": [
-        "公視新聞網",
-        "今周刊",
-        "Yahoo奇摩新聞",
-        "東森新聞",
-        "INSIDE",
-        "經濟日報"
-      ],
-      "source_links": [
-        {
-          "source": "公視新聞網",
-          "title": "習近平抵美參加G20峰會 蒲亭線上參與、澤倫斯基未受邀",
-          "url": "https://news.pts.org.tw/article/839914",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "今周刊",
-          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "title": "G20峰會：白宮為「川習會」降低預期",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
-        },
-        {
-          "source": "東森新聞",
-          "title": "G20峰會邁阿密登場 5大議題會前一次看",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fworld%2f585529&c=5755440431064280029&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.3eHuf7rOsxxJWVYOSCbnsw&pid=News"
-        },
-        {
-          "source": "INSIDE",
-          "title": "Tesla Cybercab 首度跨州營運，逾 200 輛無人自駕計程車進軍邁阿密",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c2d98d4072a7e856333af8df01&url=https%3a%2f%2fwww.inside.com.tw%2farticle%2f43166-tesla-cybercab-miami&c=3551568953951904130&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.df0TGkmXhBpDAob937MHrw&pid=News"
-        },
-        {
-          "source": "經濟日報",
-          "title": "一般人要飛21小時！習近平竟不到14小時抵達邁阿密 怎麼辦到的？",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c2d98d4072a7e856333af8df01&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9939267&c=1469550803592793853&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.59ZwiJXsBvGJXjGFBJvPgg&pid=News"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "今周刊",
-          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "Yahoo奇摩新聞",
-          "title": "G20峰會：白宮為「川習會」降低預期",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "東森新聞",
-          "title": "G20峰會邁阿密登場 5大議題會前一次看",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fworld%2f585529&c=5755440431064280029&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 17:48:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.3eHuf7rOsxxJWVYOSCbnsw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "INSIDE",
-          "title": "Tesla Cybercab 首度跨州營運，逾 200 輛無人自駕計程車進軍邁阿密",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c2d98d4072a7e856333af8df01&url=https%3a%2f%2fwww.inside.com.tw%2farticle%2f43166-tesla-cybercab-miami&c=3551568953951904130&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.df0TGkmXhBpDAob937MHrw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "經濟日報",
-          "title": "一般人要飛21小時！習近平竟不到14小時抵達邁阿密 怎麼辦到的？",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c2d98d4072a7e856333af8df01&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9939267&c=1469550803592793853&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.59ZwiJXsBvGJXjGFBJvPgg&pid=News"
-        }
-      ],
-      "search_comparison_notes": [
-        "[今周刊] 20國集團(G20)峰會將於12/14、12/15在美國邁阿密登場，中國國家主席習近平將在峰會期間與美國總統川普展開今年第四度會晤，也讓外界關注美中議題及兩國關係。綜合外媒報導，川普預計在14日晚間宴請與會領袖，並在15日與習近平享用較為私人的晚餐。川普先前率先表態，希望能夠延長將在明年1月10日到期的關稅休戰協議，不過受到輝達醜聞影響，也讓晶片管制成為矚…",
-        "[Yahoo奇摩新聞] 將 Yahoo 設為首選來源，在 Google 上查看更多我們的精彩報導 （德國之聲中文網）今年的第四次\"川習會\"將以晚宴形式進行。今年11月的亞太經合組織峰會期間，中國黨和國家領導人習近平在深圳熱情款待美國總統川普，並協同俄羅斯總統普丁一道舉行了\"中美俄三方會談\"。週六，白宮宣佈，邁阿密G20峰會結束後，川普總統將在下週二設晚宴招待中國國家主席習近平，但…",
-        "[東森新聞] 多個國家在G20峰會前積極尋求與美國達成協議，為輸美商品的關稅設定上限。貿易專家表示，印度和越南可能在峰會期間與川普舉行領袖簽約儀式。泰國總理阿努廷（Anutin Charnvirakul）和川普上月在馬尼拉舉行的東南亞國家協會（ASEAN）峰會上，已宣布雙方談判達成「實質結論」，但最終細節留待日後敲定。",
-        "[INSIDE] Tesla 於邁阿密啟動 Cybercab 商業營運，為其 Robotaxi 服務首次跨州部署。此專用車款未配備方向盤及踏板，初期已於佛州登記 215 輛，擴大其無人自駕車隊規模。Tesla（特斯拉）持續擴大無人自駕計程車（Robotaxi）服務版圖，於美國當地時間 12 月 10 日正式在佛羅里達州邁阿密推出 Cybercab 商業營運服務，成為繼德州奧…"
-      ],
-      "google_cross_angles": [
-        "[UDN] G20峰會恐破天荒無聯合宣言！川普得自己發聲明 原因曝光 - UDN",
-        "[Yahoo新聞] G20峰會：白宮為「川習會」降低預期 - Yahoo新聞",
-        "[PChome Online 新聞] 【G20峰會】川習四會前北京先劃紅線！謝鋒：台灣問題是中國核心利益中的核心- 生活新聞 - PChome Online 新聞",
-        "[BBC] G20峰會：特朗普如何將邁阿密變成全球政治中心 - BBC",
-        "[鉅亨網] 習近平抵達邁阿密 川普第一時間發文：很榮幸有他到場 - 鉅亨網"
-      ],
-      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
-      "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News",
-      "image_source": "今周刊",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c1df7a4542a0e56424328c9202&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_美元強勢週期_華爾街看好",
-      "event_action": "new",
-      "content_type": "digest",
-      "category": "國際",
-      "tag": "美元匯率",
-      "title": "拋售美國交易退潮 華爾街集體看好美元迎來強勢週期",
-      "digest": "隨著市場交易風向轉變，華爾街分析指出美元有望迎來持續數年的強勢週期，主要央行決策前夕美元維持強勢逼近高點。",
-      "has_public_value": true,
-      "to_digest": true,
-      "to_edition": false,
-      "is_topic_candidate": false,
-      "promote_to_edition": false,
-      "google_hot_rank": 17,
-      "google_hot_score": 8.76,
+      "google_hot_rank": 18,
+      "google_hot_score": 8.15,
       "google_hot_matched": false,
       "google_fallback": true,
-      "candidate_weight": 4.19,
+      "candidate_weight": 7.54,
       "search_keywords": [
-        "美元強勢週期 華爾街看好"
+        "友達 華亞廠",
+        "元太 重訊"
       ],
       "primary": {
-        "batch_code": "N18",
-        "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5JNDVwS2dtT3M2Nmk3WDZjRk93ODFhTUhSdV9vMEswZmN0bTFEWWJ2Rm1EMk5WQUE2bFlna2Q0Ujg5SVZDYU5BR3B0N3FlSUE?oc=5",
-        "source": "鉅亨網",
-        "title": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5JNDVwS2dtT3M2Nmk3WDZjRk93ODFhTUhSdV9vMEswZmN0bTFEWWJ2Rm1EMk5WQUE2bFlna2Q0Ujg5SVZDYU5BR3B0N3FlSUE?oc=5",
-        "published_at": "2026-12-14T10:50:05+08:00",
-        "summary": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期 鉅亨網 「拋售美國」退燒 美元強勢回歸 全球資金為何轉向？ UDN 全球主要央行決策前夕 美元維持強勢逼近21個月高點 | 民視新聞網 LINE TODAY 「拋售美國」大逆轉 華爾街集體看好美元、小摩喊出多年牛市 鉅亨網 美元指數走勢預測：漲勢可望延續至106.00上方 www.tmgm.com",
+        "batch_code": "N14",
+        "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
+        "source": "UDN",
+        "title": "有重大合作聯想？友達、元太下午4點同步開重訊",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
+        "published_at": "2026-12-14T15:18:00+08:00",
+        "summary": "有重大合作聯想？友達、元太下午4點同步開重訊 UDN 友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 Yahoo股市 友達、元太今下午同步召開重訊說明會 擎元科技後續布局受關注 自由財經 快訊／友達賣廠進補+1！ 元太砸27.37億買下林口華亞段4147坪土地 ETtoday財經雲 元太斥資27.37億向友達購地 鞏固電子紙材料研發及試產布局 DIGITIMES",
         "role": "整合採納",
-        "google_hot_rank": 17,
-        "google_hot_score": 8.76,
+        "google_hot_rank": 18,
+        "google_hot_score": 8.15,
         "google_fallback": true
       },
       "supplemental_refs": [],
       "duplicates": [],
       "sources": [
-        "鉅亨網",
-        "阿斯達克財經網",
-        "Anue鉅亨"
+        "UDN",
+        "聯合新聞網",
+        "旺得富理財網",
+        "工商時報",
+        "自由財經",
+        "Yahoo股市"
       ],
       "source_links": [
         {
-          "source": "鉅亨網",
-          "title": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5JNDVwS2dtT3M2Nmk3WDZjRk93ODFhTUhSdV9vMEswZmN0bTFEWWJ2Rm1EMk5WQUE2bFlna2Q0Ujg5SVZDYU5BR3B0N3FlSUE?oc=5",
+          "source": "UDN",
+          "title": "有重大合作聯想？友達、元太下午4點同步開重訊",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
           "role": "整合採納",
           "tag": "整合採納"
         },
         {
-          "source": "阿斯達克財經網",
-          "title": "「拋售美國」大逆轉 華爾街集體看好美元、小摩喊出多年牛市",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c14ee646bbb931cdd9736c6d71&url=https%3a%2f%2fwww.aastocks.com%2ftc%2fusq%2fnews%2fcomment.aspx%3fsource%3dANUE%26id%3dAN6692534&c=5334395082301797159&mkt=zh-tw",
+          "source": "聯合新聞網",
+          "title": "元太董事會通過購置林口廠華亞段土地 鞏固電子紙材料研發及營運基礎",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939384&c=6923671689191506315&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.BsTLD3Ew_3-CuGtRcMYYwA&pid=News"
+          "image": "http://www.bing.com/th?id=ONUT.umFA2T4t8xbSkEwFDhykGA&pid=News"
         },
         {
-          "source": "Anue鉅亨",
-          "title": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c14ee646bbb931cdd9736c6d71&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6692461&c=10754982786723402807&mkt=zh-tw",
+          "source": "旺得富理財網",
+          "title": "《光電股》友達出售華亞廠剩餘土地予元太 估賺17.53億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261214900335-420101&c=18432098002987327197&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.GButBYPN7rlCDF7XSIwVKg&pid=News"
+          "image": "http://www.bing.com/th?id=ONUT.-ilWwQa5WSCNJ-0vD_WiGw&pid=News"
         },
         {
-          "source": "鉅亨網",
-          "title": "「拋售美國」大逆轉 華爾街集體看好美元、小摩喊出多年牛市 - 鉅亨網",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBVTzZHZmJPSjJXZDVBNVBJR2R1TEotU2dIeGtlZ1k5WGFQUXFkUXBidFFyNkN1VDFkZEhoRDUzTVJsR2xsN21BaE5jTlRKNHM?oc=5",
+          "source": "工商時報",
+          "title": "友達出售部分華亞園區土地給元太 交易金額27.37億",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701618-430502&c=978351494870460447&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+        },
+        {
+          "source": "自由財經",
+          "title": "房客變地主！元太砸27.37億買下友達華亞廠剩餘土地 - 自由財經",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1PWkQxR09BTGdvcGJLTHFZbUN4TEFuRHdpdTZDNld3aC1tcjBrRGxHc3hld3k4VXdaU1FsdHo2X1llTWlGajNpQlM5ZktCWjJ2ZmFZM0hER3Njdkg1TDBv0gFkQVVfeXFMUHFaQlh1NWFBSllVVWYwelBTY2NUWDlHdklEcUx3Tm9EYjJxRkV0TU1aVjA5cWYyZWEwM2tvcTdOdzRtYjduem45X1puaU11cUhzX0JPQUFUa181WTdEZFBZbGRUNw?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo股市",
+          "title": "友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 - Yahoo股市",
+          "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxQM29LU3RacGQ5bE5DWlhjaUNmZ2RKcXdRQllUdXNkMTVtcFUzcThjY1lZX1hjVFhqME1uXzB2eC11V0U4RkdjdVpHMzJKR3UxRWRhNWFDLWtULUU4MW1RZkNtNWxWUHN5YzNXOWc2MzdKLVE1VDRqWWU5RXJvajc3M0k4NFBCOVRCeFlicTlXYkRpNF83SGZ0eG5FUGxfTDhuYjlkbWhjWFJvS1ZYaElhS3pWd0VFZWdNbUFfZ1E4c2JkSFE5MnJnclJBcFBSM2kxNFBIZE1pTTgwTFJsUGhadElQS3hTSVlGaHdWUDIzV0wzVXpSa05uTEhEdWlnenBjTnNCalN2OE9MR0l5Z24zOWxiYnk0U1lmQjR6NnMydGNyU0w4U0dYaUhobVNXR0w2cDQ1cVRXT0d3WHNnc284bS1fN1drZDFHT2oySE96OGp3bTJaSHY1eWxvcmc5QjVxbTJvTXRFa3BuUU5DZHgtbTVoSEZMWWh2WTRtUHB0NXRTd3JjeDdFNXktSWlsdw?oc=5",
           "role": "相關新聞",
           "tag": "相關新聞"
         }
@@ -927,108 +295,156 @@
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "阿斯達克財經網",
-          "title": "「拋售美國」大逆轉 華爾街集體看好美元、小摩喊出多年牛市",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c14ee646bbb931cdd9736c6d71&url=https%3a%2f%2fwww.aastocks.com%2ftc%2fusq%2fnews%2fcomment.aspx%3fsource%3dANUE%26id%3dAN6692534&c=5334395082301797159&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.BsTLD3Ew_3-CuGtRcMYYwA&pid=News"
+          "source": "聯合新聞網",
+          "title": "元太董事會通過購置林口廠華亞段土地 鞏固電子紙材料研發及營運基礎",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939384&c=6923671689191506315&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.umFA2T4t8xbSkEwFDhykGA&pid=News"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "Anue鉅亨",
-          "title": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c14ee646bbb931cdd9736c6d71&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6692461&c=10754982786723402807&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 12:50:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.GButBYPN7rlCDF7XSIwVKg&pid=News"
+          "source": "旺得富理財網",
+          "title": "《光電股》友達出售華亞廠剩餘土地予元太 估賺17.53億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261214900335-420101&c=18432098002987327197&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:33:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.-ilWwQa5WSCNJ-0vD_WiGw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "工商時報",
+          "title": "友達出售部分華亞園區土地給元太 交易金額27.37億",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701618-430502&c=978351494870460447&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "google",
-          "source": "鉅亨網",
-          "title": "「拋售美國」大逆轉 華爾街集體看好美元、小摩喊出多年牛市 - 鉅亨網",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBVTzZHZmJPSjJXZDVBNVBJR2R1TEotU2dIeGtlZ1k5WGFQUXFkUXBidFFyNkN1VDFkZEhoRDUzTVJsR2xsN21BaE5jTlRKNHM?oc=5",
-          "published_at": "Mon, 14 Dec 2026 07:30:04 GMT"
+          "source": "自由財經",
+          "title": "房客變地主！元太砸27.37億買下友達華亞廠剩餘土地 - 自由財經",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1PWkQxR09BTGdvcGJLTHFZbUN4TEFuRHdpdTZDNld3aC1tcjBrRGxHc3hld3k4VXdaU1FsdHo2X1llTWlGajNpQlM5ZktCWjJ2ZmFZM0hER3Njdkg1TDBv0gFkQVVfeXFMUHFaQlh1NWFBSllVVWYwelBTY2NUWDlHdklEcUx3Tm9EYjJxRkV0TU1aVjA5cWYyZWEwM2tvcTdOdzRtYjduem45X1puaU11cUhzX0JPQUFUa181WTdEZFBZbGRUNw?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:27:56 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "google",
+          "source": "Yahoo股市",
+          "title": "友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 - Yahoo股市",
+          "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxQM29LU3RacGQ5bE5DWlhjaUNmZ2RKcXdRQllUdXNkMTVtcFUzcThjY1lZX1hjVFhqME1uXzB2eC11V0U4RkdjdVpHMzJKR3UxRWRhNWFDLWtULUU4MW1RZkNtNWxWUHN5YzNXOWc2MzdKLVE1VDRqWWU5RXJvajc3M0k4NFBCOVRCeFlicTlXYkRpNF83SGZ0eG5FUGxfTDhuYjlkbWhjWFJvS1ZYaElhS3pWd0VFZWdNbUFfZ1E4c2JkSFE5MnJnclJBcFBSM2kxNFBIZE1pTTgwTFJsUGhadElQS3hTSVlGaHdWUDIzV0wzVXpSa05uTEhEdWlnenBjTnNCalN2OE9MR0l5Z24zOWxiYnk0U1lmQjR6NnMydGNyU0w4U0dYaUhobVNXR0w2cDQ1cVRXT0d3WHNnc284bS1fN1drZDFHT2oySE96OGp3bTJaSHY1eWxvcmc5QjVxbTJvTXRFa3BuUU5DZHgtbTVoSEZMWWh2WTRtUHB0NXRTd3JjeDdFNXktSWlsdw?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:20:30 GMT"
         }
       ],
-      "search_comparison_notes": [],
-      "google_cross_angles": [],
-      "length_hint": "",
-      "image": "http://www.bing.com/th?id=ONUT.BsTLD3Ew_3-CuGtRcMYYwA&pid=News",
-      "image_source": "阿斯達克財經網",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c14ee646bbb931cdd9736c6d71&url=https%3a%2f%2fwww.aastocks.com%2ftc%2fusq%2fnews%2fcomment.aspx%3fsource%3dANUE%26id%3dAN6692534&c=5334395082301797159&mkt=zh-tw"
+      "search_comparison_notes": [
+        "[聯合新聞網] 元太 （8069）14日宣布，董事會決議通過向友達（2409）購置現有元太 林口 廠房所在之 華亞 段土地；交易標的為坐落於桃園市龜山區華亞段139-1地號之土地，面積約4,147坪，交易總金額為27.37億元。",
+        "[旺得富理財網] 【時報記者葉時安台北報導】面板大廠友達(2409)資產活化再下一城，繼11月底拍板出售華亞廠予日月光投控(3711)旗下矽品後，周一(12月14日)董事會再通過，以27.37億元將華亞廠區剩餘約4147坪土地出售予元太(8069)，預計處分利益約17.53億元，已扣除相關交易費用及預估稅費。友達指出 ...",
+        "[工商時報] 此次交易標的為桃園市龜山區華亞段139-1地號土地，面積約4,147坪，為友達於11月27日公告處分華亞廠不動產及相關廠務附屬設施予矽品精密工業股份有限公司後之該廠區剩餘土地處分。由於該土地目前部分由元太承租使用，考量其長期營運需求及土地整體利用規劃，雙方經董事會核准後達成本次交易。"
+      ],
+      "google_cross_angles": [
+        "[自由財經] 房客變地主！元太砸27.37億買下友達華亞廠剩餘土地 - 自由財經",
+        "[Yahoo股市] 友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 - Yahoo股市",
+        "[鉅亨網] 友達出售華亞廠剩餘土地予元太 處分利益估17.53億元 - 鉅亨網",
+        "[Yahoo新聞] 友達、元太今下午同步召開重訊說明會 擎元科技後續布局受關注 - Yahoo新聞",
+        "[UDN] 有重大合作聯想？友達、元太下午4點同步開重訊 - UDN"
+      ],
+      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
+      "image": "http://www.bing.com/th?id=ONUT.umFA2T4t8xbSkEwFDhykGA&pid=News",
+      "image_source": "聯合新聞網",
+      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939384&c=6923671689191506315&mkt=zh-tw"
     },
     {
-      "fp": "1214_悠遊卡敬老愛心卡_南港試辦",
+      "fp": "1214_中山大學AI模型_癌症診斷",
       "event_action": "new",
       "content_type": "digest",
-      "category": "民生",
-      "tag": "敬老愛心",
-      "title": "北市敬老愛心卡升級二代卡 12月15日起南港率先試辦",
-      "digest": "悠遊卡公司宣布北市敬老卡與愛心卡將升級為超級悠遊卡，首波自12月15日起在南港區率先試辦，提供手機悠遊付加值等便捷功能。",
+      "category": "科技",
+      "tag": "醫療AI",
+      "title": "中山大學團隊開發SPROTify模型 有望助攻癌症診斷與治療",
+      "digest": "中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。",
       "has_public_value": true,
       "to_digest": true,
-      "to_edition": false,
-      "is_topic_candidate": false,
-      "promote_to_edition": false,
+      "to_edition": true,
+      "is_topic_candidate": true,
+      "promote_to_edition": true,
       "google_hot_rank": 0,
       "google_hot_score": 0.0,
       "google_hot_matched": false,
       "google_fallback": false,
-      "candidate_weight": 2.5,
+      "candidate_weight": 5.5,
       "search_keywords": [
-        "悠遊卡敬老愛心卡 南港試辦"
+        "中山大學 AI 癌症",
+        "SPROTify 模型"
       ],
       "primary": {
-        "batch_code": "N6",
-        "id": "https://www.cna.com.tw/news/aloc/202612140152.aspx",
-        "source": "中央通訊社",
-        "title": "北市敬老、愛心卡將升級 12/15率先試辦1200人",
-        "url": "https://www.cna.com.tw/news/aloc/202612140152.aspx",
-        "published_at": "2026-12-14T15:24:12+08:00",
-        "summary": "（中央社記者楊淑閔台北14日電）悠遊卡公司今天表示，預計明年1月4日起全市敬老卡、愛心卡換發二代卡，升級為「超級悠遊卡」，首波12月15日起在南港區率先試辦1200人，享有透過手機悠遊付幫卡片加值等功能。",
+        "batch_code": "N1",
+        "id": "https://news.pts.org.tw/article/839952",
+        "source": "公視新聞網",
+        "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+        "url": "https://news.pts.org.tw/article/839952",
+        "published_at": "2026-12-14T16:19:52+08:00",
+        "summary": "由中山大學精準醫學研究所助理教授于松桓率領的研究團隊，近期開發出一套名為「SPROTify」的AI機器學習模型，能夠精準辨識出人體內的小型蛋白質，有望用於診斷特定癌症，或是發展為癌症標靶治療，相關研究成果除發表於國際生物技術期刊《新生物技術》（New Biotechnology）外，研究團隊也將模型程式碼及相關資料開源，供全球研究者免費使用。",
         "role": "整合採納"
       },
       "supplemental_refs": [],
       "duplicates": [],
       "sources": [
-        "中央通訊社",
-        "華視新聞網",
-        "三立新聞網 on MSN",
-        "風傳媒"
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "經濟日報",
+        "公視新聞網 PNN",
+        "Yahoo新聞",
+        "中央社 CNA"
       ],
       "source_links": [
         {
-          "source": "中央通訊社",
-          "title": "北市敬老、愛心卡將升級 12/15率先試辦1200人",
-          "url": "https://www.cna.com.tw/news/aloc/202612140152.aspx",
+          "source": "公視新聞網",
+          "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+          "url": "https://news.pts.org.tw/article/839952",
           "role": "整合採納",
           "tag": "整合採納"
         },
         {
-          "source": "華視新聞網",
-          "title": "北市敬老、愛心卡將升級 12/15率先試辦1200人",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c077834b75804a22cdf1077140&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612143111820.html&c=14969041510990819628&mkt=zh-tw",
+          "source": "Yahoo奇摩新聞",
+          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
         },
         {
-          "source": "三立新聞網 on MSN",
-          "title": "台北敬老卡大升級! 不用跑超商、手機就能加值 明起首波免費換卡",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c077834b75804a22cdf1077140&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%258F%25B0%25E5%258C%2597%25E6%2595%25AC%25E8%2580%2581%25E5%258D%25A1%25E5%25A4%25A7%25E5%258D%2587%25E7%25B4%259A-%25E4%25B8%258D%25E7%2594%25A8%25E8%25B7%2591%25E8%25B6%2585%25E5%2595%2586-%25E6%2589%258B%25E6%25A9%259F%25E5%25B0%25B1%25E8%2583%25BD%25E5%258A%25A0%25E5%2580%25BC-%25E6%2598%258E%25E8%25B5%25B7%25E9%25A6%2596%25E6%25B3%25A2%25E5%2585%258D%25E8%25B2%25BB%25E6%258F%259B%25E5%258D%25A1%2far-AA2juAVb&c=17018827241309187128&mkt=zh-tw",
+          "source": "經濟日報",
+          "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.7mWj36byGnUCfhrWdaqvsA&pid=News"
+          "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
         },
         {
-          "source": "風傳媒",
-          "title": "台北敬老卡、愛心卡大升級！12/15起首波免費換卡 免跑超商「手機就能加值」 | 蔣季容 | 新聞 - 風傳媒",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE95WXJtalpibmRMRXRyYmRQQWNSaUpDb0NvcTJhQThCMDZmc1UwRm1ZdWlub01JMS1WV1FDZEdIZlJybWFUb1YwNnc2VVhBdw?oc=5",
+          "source": "公視新聞網 PNN",
+          "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "Yahoo新聞",
+          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "中央社 CNA",
+          "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
           "role": "相關新聞",
           "tag": "相關新聞"
         }
@@ -1039,46 +455,75 @@
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "華視新聞網",
-          "title": "北市敬老、愛心卡將升級 12/15率先試辦1200人",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c077834b75804a22cdf1077140&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612143111820.html&c=14969041510990819628&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          "source": "Yahoo奇摩新聞",
+          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "三立新聞網 on MSN",
-          "title": "台北敬老卡大升級! 不用跑超商、手機就能加值 明起首波免費換卡",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c077834b75804a22cdf1077140&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%258F%25B0%25E5%258C%2597%25E6%2595%25AC%25E8%2580%2581%25E5%258D%25A1%25E5%25A4%25A7%25E5%258D%2587%25E7%25B4%259A-%25E4%25B8%258D%25E7%2594%25A8%25E8%25B7%2591%25E8%25B6%2585%25E5%2595%2586-%25E6%2589%258B%25E6%25A9%259F%25E5%25B0%25B1%25E8%2583%25BD%25E5%258A%25A0%25E5%2580%25BC-%25E6%2598%258E%25E8%25B5%25B7%25E9%25A6%2596%25E6%25B3%25A2%25E5%2585%258D%25E8%25B2%25BB%25E6%258F%259B%25E5%258D%25A1%2far-AA2juAVb&c=17018827241309187128&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 23:16:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.7mWj36byGnUCfhrWdaqvsA&pid=News"
+          "source": "經濟日報",
+          "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 15:03:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "公視新聞網 PNN",
+          "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:19:00 GMT"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "google",
-          "source": "風傳媒",
-          "title": "台北敬老卡、愛心卡大升級！12/15起首波免費換卡 免跑超商「手機就能加值」 | 蔣季容 | 新聞 - 風傳媒",
-          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE95WXJtalpibmRMRXRyYmRQQWNSaUpDb0NvcTJhQThCMDZmc1UwRm1ZdWlub01JMS1WV1FDZEdIZlJybWFUb1YwNnc2VVhBdw?oc=5",
-          "published_at": "Mon, 14 Dec 2026 07:55:00 GMT"
+          "source": "Yahoo新聞",
+          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:05:28 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "google",
+          "source": "中央社 CNA",
+          "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
+          "published_at": "Mon, 14 Dec 2026 05:19:00 GMT"
         }
       ],
-      "search_comparison_notes": [],
-      "google_cross_angles": [],
-      "length_hint": "",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "image_source": "華視新聞網",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fa3c077834b75804a22cdf1077140&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612143111820.html&c=14969041510990819628&mkt=zh-tw"
+      "search_comparison_notes": [
+        "[Yahoo奇摩新聞] 小小的蛋白質，也可能藏著癌症診斷的新線索；人體內有一群長度不到一百個胺基酸的小型蛋白質，近年研究發現，它們可能參與細胞運作及癌症發展，部分更具有組織或癌症特異性，未來有機會成為癌症診斷標記或治療標的；然而，這類蛋白質過去不容易被辨識，相關研究受到限制。國立中山大學精準醫學研究所助理教授于松桓團隊化身「小蛋白捕手」，開發人工智慧機器學習模型SPROTify，…",
+        "[經濟日報] 小小的蛋白質，也可能藏著癌症診斷的新線索。中山大學精準醫學研究所助理教授于松桓團隊化身「小蛋白捕手」，開發人工智慧機器學習模型SPROTify，突破小型蛋白質辨識瓶頸，為癌症標靶治療研究帶來新方向，小小的蛋白質，也可能藏著癌症診斷的新線索。人體內有一群長度不到100個胺基酸的小型蛋白質，近年研究發現，它們可能參與細胞運作及癌症發展，部分更具有組織或癌症特異…",
+        "[公視新聞網 PNN] 由中山大學精準醫學研究所助理教授于松桓率領的研究團隊，近期開發出一套名為「SPROTify」的AI機器學習模型，能夠精準辨識出人體內的小型蛋白質，有望用於診斷特定癌症，或是發展為癌症標靶治療，相關研究成果除發表於國際生物技術期刊《新生物技術》（New Biotechnology）外，研究團隊也將模型程式碼及相關資料開源，供全球研究者免費使用。"
+      ],
+      "google_cross_angles": [
+        "[Yahoo新聞] 找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
+        "[中央社 CNA] 中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
+        "[公視新聞] 中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記 - 公視新聞",
+        "[自由健康網] AI模型精準辨識人體小蛋白 抓出癌症標靶治療新線索 - 自由健康網"
+      ],
+      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
+      "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News",
+      "image_source": "Yahoo奇摩新聞",
+      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw"
     }
   ],
   "total_usage": {
-    "prompt_tokens": 33560,
-    "candidates_tokens": 2453,
-    "total_tokens": 36013
+    "prompt_tokens": 21961,
+    "candidates_tokens": 708,
+    "total_tokens": 22669
   },
   "batches": [
     {
@@ -1088,335 +533,13 @@
       "input_count": 20,
       "entries": [
         {
-          "fp": "1214_五人制棒球世界盃_台灣首冠",
-          "matched_fp": "1214_五人制棒球世界盃_台灣首冠",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "台灣隊在波多黎各舉行的冠軍戰中，以盤數2比1逆轉擊敗衛冕軍古巴，奪下隊史首座五人制棒球世界盃冠軍。",
-          "primary_id": "N5",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "台灣隊在波多黎各舉行的冠軍戰中，以盤數2比1逆轉擊敗衛冕軍古巴，奪下隊史首座五人制棒球世界盃冠軍。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "五人制棒球 世界盃",
-            "台灣古巴冠軍"
-          ]
-        },
-        {
-          "fp": "1214_G20峰會川習會_邁阿密登場",
-          "matched_fp": "1214_G20峰會川習會_邁阿密登場",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "中國國家主席習近平已抵達美國出席在邁阿密舉行的G20峰會，預計將與美國總統川普進行第四度會面，外界聚焦貿易休戰延長及科技管制等議題。",
-          "primary_id": "N8",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "中國國家主席習近平已抵達美國出席在邁阿密舉行的G20峰會，預計將與美國總統川普進行第四度會面，外界聚焦貿易休戰延長及科技管制等議題。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "G20峰會 川習會",
-            "邁阿密"
-          ]
-        },
-        {
-          "fp": "1214_中國甘肅地震_規模5_6",
-          "matched_fp": "1214_中國甘肅地震_規模5_6",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "甘肅會寧縣發生的規模5.8強震已造成甘肅與寧夏兩地共61人罹難、逾百人受傷，搜救工作已告一段落。",
-          "primary_id": "N18",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "甘肅會寧縣發生的規模5.8強震已造成甘肅與寧夏兩地共61人罹難、逾百人受傷，搜救工作已告一段落。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "甘肅會寧 地震",
-            "災情傷亡"
-          ]
-        },
-        {
-          "fp": "1214_中小微企業轉型條例_公聽會",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "立法院針對《中小微企業轉型升級發展條例》草案舉行公聽會，業者與學者建議強化資金取得管道並縮小資源資訊落差。經濟部次長何晉滄回應，未來各項補助與投融資機制將確保企業看得到也吃得到。",
-          "primary_id": "N6",
-          "duplicate_ids": [
-            "N14"
-          ],
-          "category": "政策",
-          "tag": "中小微企",
-          "title": "中小微企業轉型條例公聽會 業者期盼改善資金與資源落差",
-          "digest": "立法院針對《中小微企業轉型升級發展條例》草案舉行公聽會，業者與學者建議強化資金取得管道並縮小資源資訊落差。經濟部次長何晉滄回應，未來各項補助與投融資機制將確保企業看得到也吃得到。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "中小微企業轉型條例",
-            "經濟部 補助"
-          ]
-        },
-        {
-          "fp": "1214_日本年度漢字_嵐",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "日本漢字能力檢定協會於京都市清水寺公布年度代表字為「嵐」。該字除象徵傑尼斯知名偶像團體「嵐」結束26年多活動外，也反映今年多起颱風與豪雨帶來災情。",
-          "primary_id": "N4",
-          "duplicate_ids": [],
-          "category": "國際",
-          "tag": "日本漢字",
-          "title": "日本2026年度漢字公布「嵐」 反映男團告別與天災肆虐",
-          "digest": "日本漢字能力檢定協會於京都市清水寺公布年度代表字為「嵐」。該字除象徵傑尼斯知名偶像團體「嵐」結束26年多活動外，也反映今年多起颱風與豪雨帶來災情。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1214_美國赴中旅行警告_華爾街日報",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "在美中元首G20峰會會晤前夕，外媒報導美國政府擬調高赴中人員安全風險警告級別，藉此向中國施壓，要求釋放被監禁的美國公民。",
-          "primary_id": "N19",
-          "duplicate_ids": [],
-          "category": "國際",
-          "tag": "美中關係",
-          "title": "美媒：川普政府擬調高赴中旅行警告 藉此施壓釋放遭押公民",
-          "digest": "在美中元首G20峰會會晤前夕，外媒報導美國政府擬調高赴中人員安全風險警告級別，藉此向中國施壓，要求釋放被監禁的美國公民。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "赴中旅行警告",
-            "美中關係"
-          ]
-        }
-      ],
-      "advertorial_skipped": 0,
-      "usage": {
-        "prompt_tokens": 11313,
-        "candidates_tokens": 1184,
-        "total_tokens": 12497
-      },
-      "raw_text": "[\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_五人制棒球世界盃_台灣首冠\",\n    \"fp\": \"1214_五人制棒球世界盃_台灣首冠\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"台灣隊在波多黎各舉行的冠軍戰中，以盤數2比1逆轉擊敗衛冕軍古巴，奪下隊史首座五人制棒球世界盃冠軍。\",\n    \"search_keywords\": [\n      \"五人制棒球 世界盃\",\n      \"台灣古巴冠軍\"\n    ]\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_G20峰會川習會_邁阿密登場\",\n    \"fp\": \"1214_G20峰會川習會_邁阿密登場\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N8\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"中國國家主席習近平已抵達美國出席在邁阿密舉行的G20峰會，預計將與美國總統川普進行第四度會面，外界聚焦貿易休戰延長及科技管制等議題。\",\n    \"search_keywords\": [\n      \"G20峰會 川習會\",\n      \"邁阿密\"\n    ]\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_中國甘肅地震_規模5_6\",\n    \"fp\": \"1214_中國甘肅地震_規模5_6\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"甘肅會寧縣發生的規模5.8強震已造成甘肅與寧夏兩地共61人罹難、逾百人受傷，搜救工作已告一段落。\",\n    \"search_keywords\": [\n      \"甘肅會寧 地震\",\n      \"災情傷亡\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_中小微企業轉型條例_公聽會\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [\n      \"N14\"\n    ],\n    \"category\": \"政策\",\n    \"tag\": \"中小微企業\",\n    \"title\": \"中小微企業轉型條例公聽會 業者期盼改善資金與資源落差\",\n    \"digest\": \"立法院針對《中小微企業轉型升級發展條例》草案舉行公聽會，業者與學者建議強化資金取得管道並縮小資源資訊落差。經濟部次長何晉滄回應，未來各項補助與投融資機制將確保企業看得到也吃得到。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"中小微企業轉型條例\",\n      \"經濟部 補助\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_日本年度漢字_嵐\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"日本漢字\",\n    \"title\": \"日本2026年度漢字公布「嵐」 反映男團告別與天災肆虐\",\n    \"digest\": \"日本漢字能力檢定協會於京都市清水寺公布年度代表字為「嵐」。該字除象徵傑尼斯知名偶像團體「嵐」結束26年多活動外，也反映今年多起颱風與豪雨帶來災情。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_美國赴中旅行警告_華爾街日報\",\n    \"primary_id\": \"N19\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"美中關係\",\n    \"title\": \"美媒：川普政府擬調高赴中旅行警告 藉此施壓釋放遭押公民\",\n    \"digest\": \"在美中元首G20峰會會晤前夕，外媒報導美國政府擬調高赴中人員安全風險警告級別，藉此向中國施壓，要求釋放被監禁的美國公民。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"赴中旅行警告\",\n      \"美中關係\"\n    ]\n  }\n]"
-    },
-    {
-      "batch_index": 2,
-      "status": "ok",
-      "error": "",
-      "input_count": 20,
-      "entries": [
-        {
-          "fp": "1214_中國甘肅地震_規模5_6",
-          "matched_fp": "1214_中國甘肅地震_規模5_6",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "甘肅強震後死傷人數攀升至39死88傷，搜救工作持續進行中。",
-          "primary_id": "N12",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "甘肅強震後死傷人數攀升至39死88傷，搜救工作持續進行中。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "甘肅地震",
-            "搜救"
-          ]
-        },
-        {
-          "fp": "1213_鋒面南下冷氣團預警_降溫",
-          "matched_fp": "1213_鋒面南下冷氣團預警_降溫",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "氣象署預報指出周六恐迎冷氣團，全台轉雨且降溫明顯。",
-          "primary_id": "N13",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "氣象署預報指出周六恐迎冷氣團，全台轉雨且降溫明顯。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "冷氣團",
-            "氣象降溫"
-          ]
-        },
-        {
-          "fp": "1213_中國文聯大會_彭麗媛連任副主席",
-          "matched_fp": "1213_中國文聯大會_彭麗媛連任副主席",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "台灣藝人赴中擔任文聯代表引發網路討論與外界關注。",
-          "primary_id": "N15",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "台灣藝人赴中擔任文聯代表引發網路討論與外界關注。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "文聯代表",
-            "吳克群"
-          ]
-        },
-        {
-          "fp": "1212_以色列新總理_外交部",
-          "matched_fp": "1212_以色列新總理_外交部",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "以色列新總理擬赴美會晤川普，同時外長宣布修復與部分歐洲國家關係。",
-          "primary_id": "N16",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "以色列新總理擬赴美會晤川普，同時外長宣布修復與部分歐洲國家關係。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "以色列總理",
-            "川普"
-          ]
-        },
-        {
-          "fp": "1214_台股反彈契機_費半強彈",
-          "matched_fp": "1214_台股反彈契機_費半強彈",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "台股反彈行情縮水，部分權值與電子股翻黑，市場關注後續未爆彈。",
-          "primary_id": "N17",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "台股反彈行情縮水，部分權值與電子股翻黑，市場關注後續未爆彈。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "台股反彈",
-            "股市行情"
-          ]
-        },
-        {
-          "fp": "1214_悠遊卡敬老愛心卡_南港試辦",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "悠遊卡公司宣布北市敬老卡與愛心卡將升級為超級悠遊卡，首波自12月15日起在南港區率先試辦，提供手機悠遊付加值等便捷功能。",
-          "primary_id": "N6",
-          "duplicate_ids": [],
-          "category": "民生",
-          "tag": "敬老愛心",
-          "title": "北市敬老愛心卡升級二代卡 12月15日起南港率先試辦",
-          "digest": "悠遊卡公司宣布北市敬老卡與愛心卡將升級為超級悠遊卡，首波自12月15日起在南港區率先試辦，提供手機悠遊付加值等便捷功能。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1214_美元強勢週期_華爾街看好",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "隨著市場交易風向轉變，華爾街分析指出美元有望迎來持續數年的強勢週期，主要央行決策前夕美元維持強勢逼近高點。",
-          "primary_id": "N18",
-          "duplicate_ids": [],
-          "category": "國際",
-          "tag": "美元匯率",
-          "title": "拋售美國交易退潮 華爾街集體看好美元迎來強勢週期",
-          "digest": "隨著市場交易風向轉變，華爾街分析指出美元有望迎來持續數年的強勢週期，主要央行決策前夕美元維持強勢逼近高點。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        }
-      ],
-      "advertorial_skipped": 0,
-      "usage": {
-        "prompt_tokens": 11563,
-        "candidates_tokens": 1163,
-        "total_tokens": 12726
-      },
-      "raw_text": "[\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_中國甘肅地震_規模5_6\",\n    \"fp\": \"1214_中國甘肅地震_規模5_6\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N12\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"甘肅強震後死傷人數攀升至39死88傷，搜救工作持續進行中。\",\n    \"search_keywords\": [\n      \"甘肅地震\",\n      \"搜救\"\n    ]\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1213_鋒面南下冷氣團預警_降溫\",\n    \"fp\": \"1213_鋒面南下冷氣團預警_降溫\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N13\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"氣象署預報指出周六恐迎冷氣團，全台轉雨且降溫明顯。\",\n    \"search_keywords\": [\n      \"冷氣團\",\n      \"氣象降溫\"\n    ]\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1213_中國文聯大會_彭麗媛連任副主席\",\n    \"fp\": \"1213_中國文聯大會_彭麗媛連任副主席\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N15\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"台灣藝人赴中擔任文聯代表引發網路討論與外界關注。\",\n    \"search_keywords\": [\n      \"文聯代表\",\n      \"吳克群\"\n    ]\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1212_以色列新總理_外交部\",\n    \"fp\": \"1212_以色列新總理_外交部\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N16\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"以色列新總理擬赴美會晤川普，同時外長宣布修復與部分歐洲國家關係。\",\n    \"search_keywords\": [\n      \"以色列總理\",\n      \"川普\"\n    ]\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_台股反彈契機_費半強彈\",\n    \"fp\": \"1214_台股反彈契機_費半強彈\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"台股反彈行情縮水，部分權值與電子股翻黑，市場關注後續未爆彈。\",\n    \"search_keywords\": [\n      \"台股反彈\",\n      \"股市行情\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_悠遊卡敬老愛心卡_南港試辦\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"敬老愛心卡\",\n    \"title\": \"北市敬老愛心卡升級二代卡 12月15日起南港率先試辦\",\n    \"digest\": \"悠遊卡公司宣布北市敬老卡與愛心卡將升級為超級悠遊卡，首波自12月15日起在南港區率先試辦，提供手機悠遊付加值等便捷功能。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_美元強勢週期_華爾街看好\",\n    \"primary_id\": \"N18\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"美元匯率\",\n    \"title\": \"拋售美國交易退潮 華爾街集體看好美元迎來強勢週期\",\n    \"digest\": \"隨著市場交易風向轉變，華爾街分析指出美元有望迎來持續數年的強勢週期，主要央行決策前夕美元維持強勢逼近高點。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
-    },
-    {
-      "batch_index": 3,
-      "status": "ok",
-      "error": "",
-      "input_count": 13,
-      "entries": [
-        {
-          "fp": "1214_張惠妹建中校慶演出_震胸舞",
-          "matched_fp": "1214_張惠妹建中校慶演出_震胸舞",
+          "fp": "1213_世衛青年夥伴關係_台灣名義參與",
+          "matched_fp": "1213_世衛青年夥伴關係_台灣名義參與",
           "match_existing": true,
           "action": "pass",
           "has_new_progress": false,
           "progress_summary": "",
-          "primary_id": "N6",
+          "primary_id": "N2",
           "duplicate_ids": [],
           "category": "社會",
           "tag": "",
@@ -1428,17 +551,117 @@
           "is_topic_candidate": false,
           "promote_to_edition": false,
           "search_keywords": []
+        },
+        {
+          "fp": "1214_00919配息公告_年化衝高",
+          "matched_fp": "1214_00919配息公告_年化衝高",
+          "match_existing": true,
+          "action": "pass",
+          "has_new_progress": false,
+          "progress_summary": "",
+          "primary_id": "N12",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "",
+          "title": "",
+          "digest": "",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1214_日本年度漢字_嵐",
+          "matched_fp": "1214_日本年度漢字_嵐",
+          "match_existing": true,
+          "action": "pass",
+          "has_new_progress": false,
+          "progress_summary": "",
+          "primary_id": "N11",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "",
+          "title": "",
+          "digest": "",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1214_中山大學AI模型_癌症診斷",
+          "matched_fp": "",
+          "match_existing": false,
+          "action": "new",
+          "has_new_progress": false,
+          "progress_summary": "中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。",
+          "primary_id": "N1",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "醫療AI",
+          "title": "中山大學團隊開發SPROTify模型 有望助攻癌症診斷與治療",
+          "digest": "中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "中山大學 AI 癌症",
+            "SPROTify 模型"
+          ]
+        },
+        {
+          "fp": "1214_友達元太重訊_華亞廠出售",
+          "matched_fp": "",
+          "match_existing": false,
+          "action": "new",
+          "has_new_progress": false,
+          "progress_summary": "面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。",
+          "primary_id": "N14",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "面板廠重",
+          "title": "友達全數出售華亞廠元太砸重訊 雙虎下午同步召開重訊說明",
+          "digest": "面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
+          "search_keywords": [
+            "友達 華亞廠",
+            "元太 重訊"
+          ]
         }
       ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 10684,
-        "candidates_tokens": 106,
-        "total_tokens": 10790
+        "prompt_tokens": 11674,
+        "candidates_tokens": 707,
+        "total_tokens": 12381
       },
-      "raw_text": "[\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_張惠妹建中校慶演出_震胸舞\",\n    \"fp\": \"1214_張惠妹建中校慶演出_震胸舞\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": []\n  }\n]"
+      "raw_text": "[\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1213_世衛青年夥伴關係_台灣名義參與\",\n    \"fp\": \"1213_世衛青年夥伴關係_台灣名義參與\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": []\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_00919配息公告_年化衝高\",\n    \"fp\": \"1214_00919配息公告_年化衝高\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N12\",\n    \"duplicate_ids\": []\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_日本年度漢字_嵐\",\n    \"fp\": \"1214_日本年度漢字_嵐\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N11\",\n    \"duplicate_ids\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_中山大學AI模型_癌症診斷\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"醫療AI\",\n    \"title\": \"中山大學團隊開發SPROTify模型 有望助攻癌症診斷與治療\",\n    \"digest\": \"中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"中山大學 AI 癌症\",\n      \"SPROTify 模型\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_友達元太重訊_華亞廠出售\",\n    \"primary_id\": \"N14\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"面板廠重訊\",\n    \"title\": \"友達全數出售華亞廠元太砸重訊 雙虎下午同步召開重訊說明\",\n    \"digest\": \"面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"友達 華亞廠\",\n      \"元太 重訊\"\n    ]\n  }\n]"
+    },
+    {
+      "batch_index": 2,
+      "status": "ok",
+      "error": "",
+      "input_count": 8,
+      "entries": [],
+      "advertorial_skipped": 0,
+      "usage": {
+        "prompt_tokens": 10287,
+        "candidates_tokens": 1,
+        "total_tokens": 10288
+      },
+      "raw_text": "[]"
     }
   ],
-  "slot": "run_1607",
-  "generated_at": "2026-12-14T16:07:11+08:00"
+  "slot": "run_1648",
+  "generated_at": "2026-12-14T16:48:36+08:00"
 }

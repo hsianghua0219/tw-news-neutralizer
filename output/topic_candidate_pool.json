@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T16:07:11+08:00",
-  "count": 60,
+  "updated_at": "2026-12-14T16:48:36+08:00",
+  "count": 62,
   "items": {
     "1214_G20峰會川習會_邁阿密登場": {
       "key": "1214_G20峰會川習會_邁阿密登場",
@@ -149,6 +149,32 @@
         "顧立雄"
       ],
       "updated_at": "2026-12-14T14:28:11+08:00"
+    },
+    "1214_友達元太重訊_華亞廠出售": {
+      "key": "1214_友達元太重訊_華亞廠出售",
+      "fp": "1214_友達元太重訊_華亞廠出售",
+      "title": "友達出售華亞廠剩餘土地 元太斥資27億元買下",
+      "summary": "面板大廠友達（2409）持續進行資產活化，繼11月底公告處分華亞廠不動產及廠務附屬設施予日月光投控旗下矽品精密後，於14日再度召開董事會，決議將該廠區剩餘約4147坪土地全數出售予元太科技（8069）。雙方隨後於下午同…",
+      "category": "科技",
+      "tag": "面板廠重",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
+      "published_at": "2026-12-14T15:18:00+08:00",
+      "weight": 10.04,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "UDN",
+        "聯合新聞網",
+        "旺得富理財網",
+        "工商時報",
+        "自由財經",
+        "Yahoo股市"
+      ],
+      "keywords": [
+        "友達 華亞廠",
+        "元太 重訊"
+      ],
+      "updated_at": "2026-12-14T16:48:36+08:00"
     },
     "1214_中小微企業轉型條例_公聽會": {
       "key": "1214_中小微企業轉型條例_公聽會",
@@ -334,6 +360,32 @@
         "美中關係"
       ],
       "updated_at": "2026-12-14T16:07:11+08:00"
+    },
+    "1214_中山大學AI模型_癌症診斷": {
+      "key": "1214_中山大學AI模型_癌症診斷",
+      "fp": "1214_中山大學AI模型_癌症診斷",
+      "title": "中山大學開發SPROTify模型 精準辨識小蛋白助攻癌症診斷",
+      "summary": "人體內有一群長度不到100個胺基酸的小型蛋白質，近年研究發現，它們可能參與細胞運作及癌症發展，部分更具有組織或癌症特異性，未來有機會成為癌症診斷標記或治療標的。然而，這類小型蛋白質過去由於不易被辨識，相關研究因而受到限…",
+      "category": "科技",
+      "tag": "醫療AI",
+      "url": "https://news.pts.org.tw/article/839952",
+      "published_at": "2026-12-14T16:19:52+08:00",
+      "weight": 8.0,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "經濟日報",
+        "公視新聞網 PNN",
+        "Yahoo新聞",
+        "中央社 CNA"
+      ],
+      "keywords": [
+        "中山大學 AI 癌症",
+        "SPROTify 模型"
+      ],
+      "updated_at": "2026-12-14T16:48:36+08:00"
     },
     "1214_台美國家韌性峰會_海纜保護": {
       "key": "1214_台美國家韌性峰會_海纜保護",
