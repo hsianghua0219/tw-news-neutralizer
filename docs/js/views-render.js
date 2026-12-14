@@ -738,7 +738,8 @@
         const id = String(topic.id || `topic-${idx}`);
         const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
         const isSelected = state.expandedTopicId === id;
-        const extraMeta = `<span class="story-gradient-tag">${reportCount} 則報導</span>`;
+        const timeStr = formatTime(topic.updated_at || topic.created_at);
+        const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-gradient-tag">${reportCount} 則</span>`;
         const gradientCoverHtml = typeof window.TonerApp?.renderGradientCoverCardHtml === "function"
           ? window.TonerApp.renderGradientCoverCardHtml(topic, id, "議題", extraMeta)
           : "";
@@ -1026,7 +1027,31 @@
 
     if (state.view === "about") return renderAboutPage();
     if (state.view === "timeline") return renderChronicleTimeline();
-    if (state.view === "topics") return renderLongTermTopics();
+    if (state.view === "topics") {
+      renderLongTermTopics();
+      bindMediaFallbackHandlers(els.storyList);
+      const topics = getLongTermTopics();
+      for (const topic of topics) {
+        const id = String(topic.id || "");
+        if (!id || typeof window.TonerApp?.generateCoverResult !== "function") continue;
+        window.TonerApp.generateCoverResult(topic, id).then((res) => {
+          if (!res || !res.hasPhoto || state.view !== "topics") return;
+          const card = els.storyList?.querySelector(`[data-toggle-topic="${CSS.escape(id)}"]`);
+          const gradCard = card?.querySelector(".story-gradient-cover");
+          const bgImg = gradCard?.querySelector(`img[data-cover-bg-fp="${CSS.escape(id)}"]`);
+          if (res.photoUrl && gradCard && bgImg) {
+            bgImg.onload = () => {
+              if (bgImg.naturalWidth >= 200 && bgImg.naturalHeight >= 120) {
+                bgImg.hidden = false;
+                gradCard.classList.add("has-bg-photo");
+              }
+            };
+            bgImg.src = res.photoUrl;
+          }
+        });
+      }
+      return;
+    }
 
     const list = getFilteredArticles();
     if (!list.length) {
