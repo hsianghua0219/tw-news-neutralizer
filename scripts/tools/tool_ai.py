@@ -154,6 +154,26 @@ def extract_usage(response: Any) -> dict[str, int]:
     }
 
 
+def _extract_error_code(exc: Exception) -> int | None:
+    """從 GenAI API 例外物件或錯誤訊息中抽取 HTTP 狀態碼（如 404、429、503）。"""
+    for attr in ("code", "status_code"):
+        val = getattr(exc, attr, None)
+        if isinstance(val, int):
+            return val
+        if isinstance(val, str) and val.strip().isdigit():
+            return int(val.strip())
+    msg = str(exc)
+    for candidate in (404, 429, 503):
+        if str(candidate) in msg:
+            return candidate
+    upper_msg = msg.upper()
+    if "RESOURCE_EXHAUSTED" in upper_msg or "TOO MANY REQUESTS" in upper_msg:
+        return 429
+    if "NOT_FOUND" in upper_msg:
+        return 404
+    return None
+
+
 def call_with_503_retry(
     client: genai.Client,
     model: str,
@@ -162,7 +182,8 @@ def call_with_503_retry(
     max_retries: int,
 ) -> Any:
     """
-    呼叫 Gemini 生成介面並在遇 503 暫時性錯誤時依 `[3, 6, 12, 20]` 秒退避重試。
+    呼叫 Gemini 生成介面並在遇 503 暫時性錯誤時依 `[3, 6, 12, 20]` 秒退避重試；
+    若遇 429 或 404 則不重試並立即向上拋出交由備援鏈接手。
 
     輸入：
     - client: GenAI 用戶端。
@@ -172,7 +193,7 @@ def call_with_503_retry(
     - max_retries: 503 最大重試次數（<=0 時不重試）。
 
     輸出：
-    - 原始模型回應物件；非 503 例外或重試耗盡時直接向上拋出。
+    - 原始模型回應物件；429/404、非 503 例外或重試耗盡時直接向上拋出。
     """
     delays = [3, 6, 12, 20]
     effective_config = _resolve_model_config(model, config)
@@ -181,7 +202,10 @@ def call_with_503_retry(
         try:
             return client.models.generate_content(model=model, contents=prompt, config=effective_config)
         except errors.APIError as exc:
-            is_503 = getattr(exc, "code", None) == 503 or "503" in str(exc)
+            err_code = _extract_error_code(exc)
+            if err_code in (404, 429):
+                raise
+            is_503 = err_code == 503
             if not is_503 or attempt >= retries:
                 raise
             wait_sec = delays[min(attempt, len(delays) - 1)]
@@ -198,7 +222,7 @@ def call_with_fallback_chain(
     primary_max_retries: int | None = None,
 ) -> tuple[Any, str]:
     """
-    依序嘗試模型鏈路 (model_chain)，若失敗則自動降級至下一順位與總備援模型。
+    依序嘗試模型鏈路 (model_chain)，若失敗（含 429/404 直接轉備援）則自動降級至下一順位與總備援模型。
 
     總備援預設順位：優先 `gemini-3.5-flash-lite`，次之 `gemini-3.1-flash-lite`。
 
@@ -238,8 +262,12 @@ def call_with_fallback_chain(
             return res, model_name
         except Exception as exc:
             last_exc = exc
+            err_code = _extract_error_code(exc)
             err_str = str(exc)
-            print(f"[模型調度警告] 嘗試模型 `{model_name}` 失敗（{err_str}），嘗試降級至下一順位...")
+            if err_code in (404, 429):
+                print(f"[模型快速備援] 模型 `{model_name}` 回傳 {err_code}，直接轉入下一順位／備援（{err_str}）")
+            else:
+                print(f"[模型調度警告] 嘗試模型 `{model_name}` 失敗（{err_str}），嘗試降級至下一順位...")
             continue
 
     raise RuntimeError(f"模型鏈路全部嘗試失敗（共 {len(cleaned_chain)} 個模型）。最後錯誤：{last_exc}")

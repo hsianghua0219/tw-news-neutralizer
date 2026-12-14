@@ -15,6 +15,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 import json
 import re
+import time
 from typing import Any
 
 from tools.tool_ai import (
@@ -53,6 +54,7 @@ SCOUT_ROTATION_MODELS: tuple[str, ...] = (
     "gemma-4-31b-it",
 )
 DEFAULT_SCOUT_MODEL = SCOUT_ROTATION_MODELS[0]
+GEMMA_ROTATION_INTERVAL_SEC = 30.0
 DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
 
@@ -1037,6 +1039,7 @@ def _run_scout_batch(
         "batch_index": batch_index,
         "status": status,
         "error": error_msg,
+        "model": used_model,
         "input_count": len(lines),
         "entries": entries,
         "advertorial_skipped": ad_skipped,
@@ -1075,6 +1078,7 @@ def run_triage(
     max_retries: int = 3,
     enable_external_search: bool = True,
     enable_fulltext: bool = False,
+    rotation_interval_sec: float = GEMMA_ROTATION_INTERVAL_SEC,
 ) -> dict[str, Any]:
     """
     執行第一階段初篩分流、既有指紋比對、三路決策與外部線索擴充。
@@ -1119,7 +1123,14 @@ def run_triage(
     skipped_edition_no_progress = 0
     invalid_match_dropped = 0
 
+    is_gemma_rotation = use_rotation or custom_scout.lower().startswith("gemma-")
+
     for idx, batch in enumerate(batches, start=1):
+        if idx > 1 and is_gemma_rotation and rotation_interval_sec > 0:
+            print(
+                f"[Gemma 輪替冷卻] 間隔 {rotation_interval_sec:g} 秒後執行第 {idx}/{len(batches)} 批，避開每分鐘總量限制..."
+            )
+            time.sleep(rotation_interval_sec)
         id_map = {f"N{i}": item for i, item in enumerate(batch, start=1)}
         batch_mmdd = _resolve_batch_mmdd(batch)
         prompt_fps = list(dict.fromkeys(new_fps + known_fps))
