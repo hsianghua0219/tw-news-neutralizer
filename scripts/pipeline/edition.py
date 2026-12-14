@@ -32,7 +32,7 @@ from tools.tool_storage import load_json_dict, resolve_path
 WRITER_ROTATION_MODELS: tuple[str, ...] = (
     "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
-    "gemini-3-flash",
+    "gemini-3-flash-preview",
 )
 DEFAULT_WRITER_MODEL = WRITER_ROTATION_MODELS[0]
 DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
