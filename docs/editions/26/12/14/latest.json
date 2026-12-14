@@ -1,11 +1,281 @@
 {
   "date": "26/12/14",
-  "slot": "run_1751",
-  "generated_at": "2026-12-14T17:51:45+08:00",
-  "count": 69,
-  "digest_count": 50,
+  "slot": "run_1756",
+  "generated_at": "2026-12-14T17:56:40+08:00",
+  "count": 72,
+  "digest_count": 53,
   "edition_count": 19,
   "articles": [
+    {
+      "fp": "1214_台中西區死亡車禍_混凝土攪拌車",
+      "content_type": "digest",
+      "title": "台中西區死亡車禍 機車騎士遭混凝土攪拌車捲入身亡",
+      "category": "社會",
+      "tag": "交通事故",
+      "published_at": "2026-12-14T16:07:37+08:00",
+      "background": "台中市西區發生嚴重交通事故，一輛機車與混凝土攪拌車在路口發生碰撞，騎士遭到捲入車底，經警消救出已明顯死亡，詳細肇事原因尚待警方調查釐清。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "UDN",
+          "title": "台中西區死亡車禍 機車捲入水泥預拌車底騎士當場身亡",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB5Sm42ZTlKMlhBdVRvMl8zenQwNzNNZHFfWlZ2SUxnMVBSdDM1WGJxZWVhSWNXTU8xMnVMMnpJYXZmc09QRFZyU1p2dUEwNnc10gFWQVVfeXFMTjNuUTZ3Ny1FU2NtNEpKM3BianJMTldpRGNCTU1CcG1RRVBrOTJmN1lDNTZYN2hMN2RJSFVjb0pldVZfWGczNzZzWGdMeGdoZnpYSzFmYVE?oc=5",
+          "published_at": "2026-12-14T16:07:37+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E8%25A5%25BF%25E5%258D%2580%25E6%25AD%25BB%25E4%25BA%25A1%25E8%25BB%258A%25E7%25A6%258D-%25E6%25B7%25B7%25E5%2587%259D%25E5%259C%259F%25E6%2594%25AA%25E6%258B%258C%25E8%25BB%258A%25E8%25B7%25AF%25E5%258F%25A3%25E7%25A2%25B0%25E6%2592%259E-%25E9%25A8%258E%25E5%25A3%25AB%25E9%2581%25AD%25E6%258D%25B2%25E5%2585%25A5%25E8%25BB%258A%25E5%25BA%2595%25E6%2585%2598%25E6%25AD%25BB-081600814.html&c=14513310302749076684&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:16:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.agovCDk7Fk4lliavEYmeGA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "CTWANT",
+          "title": "台中恐怖死亡車禍！機車騎士慘死水泥車底 性別身分待查",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511346%2f&c=15738810341826396369&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Xw94-jmfhwEiG-bXqsBsDQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxNVjFfXzhEYVBnUmpHTjBqUzY2ZXU3UF9WcGduNkJLdmtBSGhXenRsSnRhY09lN3VhN0lGQWh1b29hUzI0OGVfYmtnTlRxMWNFV1hWNjQzeTVIX0VSTzFrbFRkWHBIODlveGM0THlCVjhsU3RnejU5NDVNbXZhV3JEUFV3SjlBOGVpY2VLUFJCRnNOeThScFROT2oyOG9DeURXai1SUHg0WFNSVG5FcVZ4WGZNZHlUYmdvQ2ZaenNNbkdaQm9WamhYRE9wc1ZnZi1GU3BBVG9tNWxuclNUOHpPS2tLaTNFRXhyZmhMSlRkSC1MV3lXSHUwendzLTNfcjB5eHJWMXNzSU01R3hRYlplM2tNdFo1RVp6OXFoZ3V4LUkwbWsyellWZC1ja0gxYU5wQ29DcHlaX3Z5bFBzWmlDNGRuMU85dkRYRjJYdjJQN0xITWJ5YXlVT2RSYVdkMzJVTnVOQzBNU3ZBRDVGQjVlN1AzMTdaOEI2ZG9rR1FSbjItbXFvU0VrSjcyZG45M2UyMnU1WEZrbUZiZ3BFMXB4U3FhU1NWQV9JSVV1X3JYZ3Jxam8?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:16:00 GMT"
+        }
+      ],
+      "source_names": [
+        "UDN",
+        "Yahoo奇摩新聞",
+        "CTWANT",
+        "Yahoo新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E8%25A5%25BF%25E5%258D%2580%25E6%25AD%25BB%25E4%25BA%25A1%25E8%25BB%258A%25E7%25A6%258D-%25E6%25B7%25B7%25E5%2587%259D%25E5%259C%259F%25E6%2594%25AA%25E6%258B%258C%25E8%25BB%258A%25E8%25B7%25AF%25E5%258F%25A3%25E7%25A2%25B0%25E6%2592%259E-%25E9%25A8%258E%25E5%25A3%25AB%25E9%2581%25AD%25E6%258D%25B2%25E5%2585%25A5%25E8%25BB%258A%25E5%25BA%2595%25E6%2585%2598%25E6%25AD%25BB-081600814.html&c=14513310302749076684&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:16:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.agovCDk7Fk4lliavEYmeGA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "CTWANT",
+          "title": "台中恐怖死亡車禍！機車騎士慘死水泥車底 性別身分待查",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511346%2f&c=15738810341826396369&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Xw94-jmfhwEiG-bXqsBsDQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxNVjFfXzhEYVBnUmpHTjBqUzY2ZXU3UF9WcGduNkJLdmtBSGhXenRsSnRhY09lN3VhN0lGQWh1b29hUzI0OGVfYmtnTlRxMWNFV1hWNjQzeTVIX0VSTzFrbFRkWHBIODlveGM0THlCVjhsU3RnejU5NDVNbXZhV3JEUFV3SjlBOGVpY2VLUFJCRnNOeThScFROT2oyOG9DeURXai1SUHg0WFNSVG5FcVZ4WGZNZHlUYmdvQ2ZaenNNbkdaQm9WamhYRE9wc1ZnZi1GU3BBVG9tNWxuclNUOHpPS2tLaTNFRXhyZmhMSlRkSC1MV3lXSHUwendzLTNfcjB5eHJWMXNzSU01R3hRYlplM2tNdFo1RVp6OXFoZ3V4LUkwbWsyellWZC1ja0gxYU5wQ29DcHlaX3Z5bFBzWmlDNGRuMU85dkRYRjJYdjJQN0xITWJ5YXlVT2RSYVdkMzJVTnVOQzBNU3ZBRDVGQjVlN1AzMTdaOEI2ZG9rR1FSbjItbXFvU0VrSjcyZG45M2UyMnU1WEZrbUZiZ3BFMXB4U3FhU1NWQV9JSVV1X3JYZ3Jxam8?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:16:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_台中西區死亡車禍_混凝土攪拌車.json",
+      "importance_score": 40.4,
+      "image": "http://www.bing.com/th?id=ONUT.agovCDk7Fk4lliavEYmeGA&pid=News",
+      "google_hot_rank": 4,
+      "google_hot_score": 17.71
+    },
+    {
+      "fp": "1214_蔡依林大巨蛋演唱會_售票",
+      "content_type": "digest",
+      "title": "蔡依林大巨蛋演唱會門票開搶 24萬張票全數秒殺售罄",
+      "category": "民生",
+      "tag": "演唱會售",
+      "published_at": "2026-12-14T08:30:45+08:00",
+      "background": "歌手蔡依林台北大巨蛋演唱會門票正式開賣，6場共計24萬張門票在短時間內全數售罄。主辦單位提醒民眾注意清票時間，切勿購買來路不明的黃牛票。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Marie Claire 美麗佳人",
+          "title": "蔡依林演唱會門票12/14開搶！遠大售票搶票流程、6場票價與實名制一次看",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5PREc1U2FOd2xXTkdHNUpXQVdMQmF5UzRKSEwxRFlfNzM0U3NBRnhUMnZSM3FHN015Q1A0YjJDY0xGeGRQVl9UVWMyOE5vOENjSF9yVWR3NjdrVlRMRnNYRWdtRmxGT2s?oc=5",
+          "published_at": "2026-12-14T08:30:45+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "蔡依林6場大巨蛋「24萬張票全搶光」！別灰心還有機會 清票時間出爐",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2594%25A1%25E4%25BE%259D%25E6%259E%25976%25E5%25A0%25B4%25E5%25A4%25A7%25E5%25B7%25A8%25E8%259B%258B-24%25E8%2590%25AC%25E5%25BC%25B5%25E7%25A5%25A8%25E5%2585%25A8%25E6%2590%25B6%25E5%2585%2589-%25E5%2588%25A5%25E7%2581%25B0%25E5%25BF%2583%25E9%2582%2584%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583-%25E6%25B8%2585%25E7%25A5%25A8%25E6%2599%2582%25E9%2596%2593%25E5%2587%25BA%25E7%2588%2590-091200558.html&c=11138690441312540790&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:12:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oxanXG-d5c1VSabXM8umjg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "噓！星聞",
+          "title": "蔡依林大巨蛋6場24萬張門票1小時被掃光！沒搶到這一天還有機會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2fstars.udn.com%2fstar%2fstory%2f10092%2f9939533&c=1753640701784772325&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.cfz5VJApEHchrz16F2xy1A&pid=News"
+        }
+      ],
+      "source_names": [
+        "Marie Claire 美麗佳人",
+        "Yahoo奇摩新聞",
+        "噓！星聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "蔡依林6場大巨蛋「24萬張票全搶光」！別灰心還有機會 清票時間出爐",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2594%25A1%25E4%25BE%259D%25E6%259E%25976%25E5%25A0%25B4%25E5%25A4%25A7%25E5%25B7%25A8%25E8%259B%258B-24%25E8%2590%25AC%25E5%25BC%25B5%25E7%25A5%25A8%25E5%2585%25A8%25E6%2590%25B6%25E5%2585%2589-%25E5%2588%25A5%25E7%2581%25B0%25E5%25BF%2583%25E9%2582%2584%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583-%25E6%25B8%2585%25E7%25A5%25A8%25E6%2599%2582%25E9%2596%2593%25E5%2587%25BA%25E7%2588%2590-091200558.html&c=11138690441312540790&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:12:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oxanXG-d5c1VSabXM8umjg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "噓！星聞",
+          "title": "蔡依林大巨蛋6場24萬張門票1小時被掃光！沒搶到這一天還有機會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2fstars.udn.com%2fstar%2fstory%2f10092%2f9939533&c=1753640701784772325&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.cfz5VJApEHchrz16F2xy1A&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_蔡依林大巨蛋演唱會_售票.json",
+      "importance_score": 23.4,
+      "image": "http://www.bing.com/th?id=ONUT.oxanXG-d5c1VSabXM8umjg&pid=News",
+      "google_hot_rank": 24,
+      "google_hot_score": 4.79
+    },
+    {
+      "fp": "1214_馬刺隊溫班亞瑪_快艇",
+      "content_type": "digest",
+      "title": "溫班亞瑪狂砍46分率馬刺延長賽逆轉快艇 創下鬼神數據",
+      "category": "國際",
+      "tag": "NBA賽",
+      "published_at": "2026-12-14T12:05:11+08:00",
+      "background": "美國職籃NBA賽事中，聖安東尼奧馬刺球星溫班亞瑪全場狂轟46分，率領球隊在一度落後的情況下於延長賽逆轉擊敗洛杉磯快艇，展現全能身手。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Yahoo運動",
+          "title": "斑馬狂砍46分！馬刺OT逆轉快艇 超鬼神數據比肩大夢",
+          "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPQkdWSk5GUzViSW44TG5Cd0dLY0pzUkxub3ZaSWlLd3JCc0NsQlRiRE52YURsR3FMTzBZenZkbWszTDNZRHVOOU5KS3ByTENucFVPWS1hZFk4cDhpSXhBc0JjN3VlRFNydm0zRlJSZWVteFl1UFN0MkdYZHkzTG9NZFFVU2JqdHdkYkIycWFkZ1htaG1QcnB6ajEtWFI1bUl5ZnFPTTFyalVKNjVqZGJpcS1Sc0txNV93X1lnWmhpOFUydEJFNnVCd1d1SlJTY29vb1hyM1RRazNrNldvbG1ySnZ1WnlsWVBOR0ZEbkRJYXZZZ3JqSEpIMlZKeFNFa29vOExsdzMwbnprMy1yblpyNUlkY3lTWjNaazU0WE1yVE5TWHY5WkcxMjd3SmkteVgtNEllTHhZek50dGQyVl9CZFpQM01EM085bGx2TFVXbTNmRHBD?oc=5",
+          "published_at": "2026-12-14T12:05:11+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "NBA／板凳奇兵狂飆三分助馬刺逆轉 溫班亞瑪激動：找回打球樂趣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7002%2f9939528&c=6852190695056776704&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.ZELsBlBNmjia65sKc7tsbg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "世界新聞網",
+          "title": "NBA／一度落後24分 溫班亞瑪「狂轟46分」率馬刺寫本季最大逆襲",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fwww.worldjournal.com%2fwj%2fstory%2f121225%2f9938828&c=15708597256927982799&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 20:15:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.go2vdHjJji7hqbr4DE2hkg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo運動",
+          "title": "NBA／馬刺落後24分延長賽逆轉快艇 溫班亞馬狂砍46分15籃板寫紀錄 - Yahoo運動",
+          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxQT0VnNXl4SnpMTjJ6Y1B0aEJLOFhJQkdXX2JIemI4YkRfbnZIeFFadTluZDJGVVdsRFBiWFkyTGtRVWFlT3RQaEUtc2NQb1R6eEMwSFFxNFYtYzc5dnhqUmUwbmRwNDFocXpUOXU5dHV6OTJOdDlFOG5DV2hGdFUxa2pfZF9RbHNrSHREdUVNdXB6NnVrZ2tuUmN5LXBCZWJ3Rlg0R1NSdDlnTTRlRFpHTVB5elotN0dJeG1Id2Jsc2h3QjVVTnhQNDliMndXVkJsMmg5bld4R09JODJGM2FZMlR4ZUszbWhVdENnczFtMFhySVJrRVl3ZTItSUVFZjR1Z1p3c0RwbTlldUZObG1xTFRqOW0wUWRRck5VSkJ0WGtERDJKemRjVDdmaFNVeTV3OWN0cmh6MS1VUExGTDJsMzZQU1BwcGZpTnJBclFxdkhZbTZLRXJNdlJ2RXRjbXVURG1aR2hxby1RNENFOVRvRW9HdkR2cHgzaHVURzRwczgxN25nYVAxU0d2QQ?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:07:30 GMT"
+        }
+      ],
+      "source_names": [
+        "Yahoo運動",
+        "聯合新聞網",
+        "世界新聞網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "NBA／板凳奇兵狂飆三分助馬刺逆轉 溫班亞瑪激動：找回打球樂趣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7002%2f9939528&c=6852190695056776704&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.ZELsBlBNmjia65sKc7tsbg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "世界新聞網",
+          "title": "NBA／一度落後24分 溫班亞瑪「狂轟46分」率馬刺寫本季最大逆襲",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fwww.worldjournal.com%2fwj%2fstory%2f121225%2f9938828&c=15708597256927982799&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 20:15:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.go2vdHjJji7hqbr4DE2hkg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo運動",
+          "title": "NBA／馬刺落後24分延長賽逆轉快艇 溫班亞馬狂砍46分15籃板寫紀錄 - Yahoo運動",
+          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxQT0VnNXl4SnpMTjJ6Y1B0aEJLOFhJQkdXX2JIemI4YkRfbnZIeFFadTluZDJGVVdsRFBiWFkyTGtRVWFlT3RQaEUtc2NQb1R6eEMwSFFxNFYtYzc5dnhqUmUwbmRwNDFocXpUOXU5dHV6OTJOdDlFOG5DV2hGdFUxa2pfZF9RbHNrSHREdUVNdXB6NnVrZ2tuUmN5LXBCZWJ3Rlg0R1NSdDlnTTRlRFpHTVB5elotN0dJeG1Id2Jsc2h3QjVVTnhQNDliMndXVkJsMmg5bld4R09JODJGM2FZMlR4ZUszbWhVdENnczFtMFhySVJrRVl3ZTItSUVFZjR1Z1p3c0RwbTlldUZObG1xTFRqOW0wUWRRck5VSkJ0WGtERDJKemRjVDdmaFNVeTV3OWN0cmh6MS1VUExGTDJsMzZQU1BwcGZpTnJBclFxdkhZbTZLRXJNdlJ2RXRjbXVURG1aR2hxby1RNENFOVRvRW9HdkR2cHgzaHVURzRwczgxN25nYVAxU0d2QQ?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:07:30 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_馬刺隊溫班亞瑪_快艇.json",
+      "importance_score": 24.0,
+      "image": "http://www.bing.com/th?id=ONUT.ZELsBlBNmjia65sKc7tsbg&pid=News",
+      "google_hot_rank": 28,
+      "google_hot_score": 2.9
+    },
     {
       "fp": "1214_甘肅會寧地震_死傷搜救",
       "content_type": "digest",
