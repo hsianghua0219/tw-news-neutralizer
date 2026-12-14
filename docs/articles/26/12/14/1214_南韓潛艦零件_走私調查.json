@@ -1,0 +1,200 @@
+{
+  "fp": "1214_南韓潛艦零件_走私調查",
+  "content_type": "edition",
+  "slot": "run_0445",
+  "generated_at": "2026-12-15T04:45:27+08:00",
+  "title": "南韓警方調查潛艦零件涉非法輸出台灣 國防部暫無回應海鯤號進度",
+  "category": "政治",
+  "tag": "國防軍事",
+  "published_at": "2026-12-14T21:22:06+08:00",
+  "background": "南韓媒體報導，南韓慶尚南道警察廳安保搜查科證實，已依涉嫌違反《對外貿易法》，對一名曾因洩漏潛艦設計圖遭判刑的前南韓海軍中校、現任軍工企業代表「A某」等2人立案調查。警方近期針對其位於慶南巨濟與釜山等辦公室展開扣押搜查，釐清是否將南韓製造長達8公尺的潛艦魚雷發射管非法運往台灣，並質疑相關零件可能用於台灣國造潛艦原型艦「海鯤號」。針對韓媒報導內容，我國國防部與海軍截至發稿前均未進行正式回覆。與此同時，海鯤號交艦延宕與海測進度亦成為國內立法院質詢焦點。國防部長顧立雄於立法院坦言，目前原型艦海測完成時間與具體交艦時程仍無法預估，國防部強調測試將以安全與品質達標為首要考量。國造潛艦計畫涉及跨國法規規範、技術組裝與國防預算審查。隨著南韓警方展開司法調查，國內朝野立委亦針對交艦進度、違約金及後續艦預算提出討論，後續發展備受關注。",
+  "perspectives": {
+    "side_a": {
+      "label": "南韓司法調查單位與媒體報導",
+      "points": [
+        "慶尚南道警察廳對涉案軍工代表立案，並對巨濟與釜山相關辦公室展開扣押搜查。",
+        "警方調查涉案人員是否違反《對外貿易法》，將8公尺長之韓製魚雷發射管非法輸出至台灣。"
+      ]
+    },
+    "side_b": {
+      "label": "台灣國務體系與國會回應",
+      "points": [
+        "國防部與海軍針對韓媒報導涉及走私之指控暫未進行公開回覆。",
+        "國防部長顧立雄說明，海鯤號海測與交艦時程以安全與品質達標為前提，目前尚無確切時間表。",
+        "立法院朝野立委關注海鯤號海測進度與合約執行狀況，要求確保測試品質並釐清時程管理。"
+      ]
+    }
+  },
+  "notice": "本案涉及跨國司法調查與國防安全資訊，相關涉案情節與事實仍待司法機關查證釐清。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "UDN",
+      "title": "南韓媒體獨家報導稱「潛艦魚雷發射管被走私到台灣」 我軍方尚未回覆| 軍事 | 要聞",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDYnlQWHJyR1E3cDV0aEVndzFzTGY4WG40eF8yY0ctNGw3aFBNSjI0R2lKYWJEU0xROXJIR1Z6YVNZSjJPaURYcDN5RFNkcGQ0ckE?oc=5",
+      "published_at": "2026-12-14T21:22:06+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "海鯤號何時交艦？郭璽：IPMS不改 遙遙無期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214003635-260407&c=17943767579116495163&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 01:24:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.oHI6sH7dMvaaNWW-LQZtAQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "title": "海鯤號交艦延宕滿1年 綠委緩頰台灣首次造潛艦：應著重安全品質",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6897667&c=16440083806917967739&mkt=zh-tw",
+      "published_at": "Wed, 02 Dec 2026 09:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ADyru-Bg9t-9lfWah0Be6Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "韓媒：韓製魚雷發射管走私台灣 疑與海鯤號有關",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9940016&c=4183671136093632612&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 02:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "韓軍火商 涉走私潛艦零件到台灣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.chinatimes.com%2fnewspapers%2f20261215000773-260301&c=7067661300220514460&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 06:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2QBB51mpZU3WWMvEqpOBlA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "三立新聞網",
+      "title": "台日友好！看好台灣潛艦商機 日方擬提「技術、零件合作」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.setn.com%2fnews%2f170997&c=6091274852541421072&mkt=zh-tw",
+      "published_at": "Sun, 07 Aug 2016 00:39:00 GMT"
+    }
+  ],
+  "source_names": [
+    "UDN",
+    "中時新聞網",
+    "NOWnews今日新聞",
+    "聯合新聞網",
+    "三立新聞網"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "海鯤號何時交艦？郭璽：IPMS不改 遙遙無期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214003635-260407&c=17943767579116495163&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 01:24:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.oHI6sH7dMvaaNWW-LQZtAQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "title": "海鯤號交艦延宕滿1年 綠委緩頰台灣首次造潛艦：應著重安全品質",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6897667&c=16440083806917967739&mkt=zh-tw",
+      "published_at": "Wed, 02 Dec 2026 09:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ADyru-Bg9t-9lfWah0Be6Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "韓媒：韓製魚雷發射管走私台灣 疑與海鯤號有關",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9940016&c=4183671136093632612&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 02:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "韓軍火商 涉走私潛艦零件到台灣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.chinatimes.com%2fnewspapers%2f20261215000773-260301&c=7067661300220514460&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 06:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2QBB51mpZU3WWMvEqpOBlA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "三立新聞網",
+      "title": "台日友好！看好台灣潛艦商機 日方擬提「技術、零件合作」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.setn.com%2fnews%2f170997&c=6091274852541421072&mkt=zh-tw",
+      "published_at": "Sun, 07 Aug 2016 00:39:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_南韓潛艦零件_走私調查.json",
+  "primary_source": {
+    "batch_code": "N6",
+    "id": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDYnlQWHJyR1E3cDV0aEVndzFzTGY4WG40eF8yY0ctNGw3aFBNSjI0R2lKYWJEU0xROXJIR1Z6YVNZSjJPaURYcDN5RFNkcGQ0ckE?oc=5",
+    "source": "UDN",
+    "title": "南韓媒體獨家報導稱「潛艦魚雷發射管被走私到台灣」 我軍方尚未回覆| 軍事 | 要聞",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDYnlQWHJyR1E3cDV0aEVndzFzTGY4WG40eF8yY0ctNGw3aFBNSjI0R2lKYWJEU0xROXJIR1Z6YVNZSjJPaURYcDN5RFNkcGQ0ckE?oc=5",
+    "published_at": "2026-12-14T21:22:06+08:00",
+    "summary": "南韓媒體獨家報導稱「潛艦魚雷發射管被走私到台灣」 我軍方尚未回覆| 軍事 | 要聞 UDN 不只設計圖！南韓8米魚雷發射管走私台灣 疑供海鯤號使用 自由時報 韓軍火商涉走私潛艦零件到台灣- 國際 旺得富理財網 南韓前中校爆走私魚雷發射管來台 曾對台洩露韓潛艦設計圖被判刑 ETtoday新聞雲 韓媒：韓製魚雷發射管走私台灣 疑與海鯤號有關 udn",
+    "role": "整合採納",
+    "google_hot_rank": 1,
+    "google_hot_score": 20.0,
+    "google_fallback": true
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "海鯤號何時交艦？郭璽：IPMS不改 遙遙無期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214003635-260407&c=17943767579116495163&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 01:24:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.oHI6sH7dMvaaNWW-LQZtAQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "title": "海鯤號交艦延宕滿1年 綠委緩頰台灣首次造潛艦：應著重安全品質",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6897667&c=16440083806917967739&mkt=zh-tw",
+      "published_at": "Wed, 02 Dec 2026 09:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ADyru-Bg9t-9lfWah0Be6Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "韓媒：韓製魚雷發射管走私台灣 疑與海鯤號有關",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205585c69847e7b0aca9b20e05191d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9940016&c=4183671136093632612&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 02:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "韓軍火商 涉走私潛艦零件到台灣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.chinatimes.com%2fnewspapers%2f20261215000773-260301&c=7067661300220514460&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 06:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2QBB51mpZU3WWMvEqpOBlA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "三立新聞網",
+      "title": "台日友好！看好台灣潛艦商機 日方擬提「技術、零件合作」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.setn.com%2fnews%2f170997&c=6091274852541421072&mkt=zh-tw",
+      "published_at": "Sun, 07 Aug 2016 00:39:00 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.oHI6sH7dMvaaNWW-LQZtAQ&pid=News",
+  "google_hot_rank": 1,
+  "google_hot_score": 20.0,
+  "google_fallback": true,
+  "importance_score": 61.0
+}

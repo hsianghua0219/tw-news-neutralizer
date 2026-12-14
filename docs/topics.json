@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T00:57:14+08:00",
+  "updated_at": "2026-12-15T04:45:27+08:00",
   "count": 3,
   "topics": [
     {
@@ -7,34 +7,42 @@
       "category": "國際",
       "tag": "川習會",
       "issue_title": "G20峰會與川習會登場 牽動美中互動及全球經貿格局",
-      "summary": "G20領袖峰會於美國邁阿密登場，美國總統川普與中國國家主席習近平將舉行「川習四會」，美方雖為會談成果降低預期並劃定晶片管制等紅線，但雙方互動仍牽動全球地緣政治與經貿走向。同時，峰會期間亦促成多邊經貿布局，包括加拿大與印度完成自由貿易協定，越南等國也正與美方協商雙邊貿易協議，重塑全球供應鏈與關稅架構。",
+      "summary": "G20領袖峰會於美國邁阿密登場，美國總統川普與中國國家主席習近平將舉行「川習四會」，美方雖為會談成果降低預期並劃定晶片管制等紅線，但雙方互動仍牽動全球地緣政治與經貿走向。同時，峰會期間亦促成多邊經貿布局，包括加拿大與印度完成自由貿易協定，越南等國也正與美方協商雙邊貿易協；G20邁阿密峰會正式開幕，美中元首展開會晤，聚焦貿易摩擦、AI治理及關鍵科技管制。儘管白宮為會談成果降低預期，並強調晶片管制絕不退讓，雙方仍試圖維繫溝通管道以維持貿易休戰，牽動全球經貿版圖與科技供應鏈布局。",
       "perspectives": [
         "{'actor': '美國政府', 'standpoint': '透過G20峰會與盟友推進雙邊貿易協議，並在與中方會晤時堅守關鍵科技與國家安全紅線，力求維持戰略主導權並穩定區域局勢。",
         "{'actor': '中國政府', 'standpoint': '藉由出席G20峰會與美方領導人會晤，尋求緩解經貿摩擦、延長貿易休戰期，並爭取國家發展與外部經濟穩定空間。",
-        "{'actor': '國際經貿與區域國家', 'standpoint': '關注美中兩大強權互動對全球經濟與供應鏈的溢出效應，並積極透過多邊或雙邊協定（如印加、美越貿易談判）降低關稅風險、確保出口動能。"
+        "{'actor': '國際經貿與區域國家', 'standpoint': '關注美中兩大強權互動對全球經濟與供應鏈的溢出效應，並積極透過多邊或雙邊協定（如印加、美越貿易談判）降低關稅風險、確保出口動能。",
+        "美方立場：強調堅持高階晶片與關鍵科技出口管制底線，同時尋求維持貿易休戰並推進與印太夥伴的雙邊協定。",
+        "中方立場：反對單邊科技封鎖與供應鏈脫鉤，主張在相互尊重基礎上維持對等經貿互動與高層溝通機制。",
+        "多邊阻力：各國在地緣衝突與貿易保護主義下歧見加深，導致峰會難以形成聯合共識，轉向碎片化雙邊協議。"
       ],
-      "report_count": 10,
+      "report_count": 12,
       "source_fps": [
-        "1213_G20峰會川習會_延長貿易休戰"
+        "1213_G20峰會川習會_延長貿易休戰",
+        "1214_G20峰會川習會_邁阿密登場",
+        "1214_G20峰會貿易協議_川普關稅"
       ],
       "sources": [
-        "中央廣播電臺 Rti",
-        "中央通訊社",
-        "華視新聞網",
-        "ETtoday新聞雲 on MSN",
-        "知新聞",
-        "Newtalk新聞 on MSN",
-        "中央廣播電臺",
-        "聯合新聞網",
-        "大紀元新聞網",
-        "鉅亨網",
-        "PChome Online 新聞",
-        "公視新聞網",
-        "公視新聞網 PNN",
-        "MoneyDJ理財網",
-        "Bing新聞",
         "新唐人電視台",
-        "自由時報電子報"
+        "自由時報電子報",
+        "Yahoo奇摩新聞",
+        "關鍵評論網",
+        "EBC 東森新聞 on MSN",
+        "UDN",
+        "經濟日報",
+        "今周刊",
+        "東森新聞",
+        "INSIDE",
+        "news.nextapple",
+        "民視新聞網 on MSN",
+        "民視新聞網",
+        "BBC",
+        "三立新聞網 on MSN",
+        "上報",
+        "tw.aboluowang",
+        "LINE TODAY",
+        "中時新聞網",
+        "鏡週刊"
       ],
       "recent_titles": [
         "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
@@ -46,7 +54,9 @@
         "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
         "川習會前劃紅線 芯片管制不談 議員催對台軍售",
         "G20峰會：白宮為「川習會」降低預期",
-        "川習4會牽動4600億對台軍售？學者評估分階段交付時機點"
+        "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
+        "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
+        "G20峰會將登場 美國傳與越南印度洽簽貿易協議"
       ],
       "external_links": [
         {
@@ -104,6 +114,70 @@
           "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
           "source": "",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
+          "source": "",
+          "url": "https://www.cna.com.tw/news/aopl/202612140096.aspx"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將登場 美國傳與越南印度洽簽貿易協議",
+          "source": "",
+          "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNTmRXOFlvN0FwTDMwTVNTRXpkdnNrNzRSdk9ZNTJlQlJiZ3ktbGxvd24xTVBWNldWdWJkVVJxVk42Q0ZlNm83MVhRQmpGQzFsQXZ6ZDN5aEJickkwWTZIQ3BGMi1FcE5MYzJCM3g0TzNyZjJfZU1VLXlud2hKb0NZdUtLc1NFbUZxelh5MllGX3h3cDBfa0NxZHB0cjhrSEpRbVYwR2R0UzV2VlQwNTBPSVdHTnZnbUVOUnhkZy1pRlk2Z3FxR0dzam9rTi1zZERJZ1NFT1hlSnVZRjk1bURJeE5MVl9ENEg4c1ZQbFRkT2hYQTdSb1VDREVqY2lfREJMTnJMZDJhek1SYm9ydjVtLUpfNFItWjJ2RElTekh6VG4zcDQ3OUZXM01QYUw5Q3VwMi1BbV9GcXJsTEw3dG4zd1lUYm9RSkxXY1ZGY0tQS0NPdDRackF0bFFLQjFHamZtTWNYeVh4ek42ZU44X19KQzlrbnlSTjJLRnBpOXAwQUlWZHNlWlJ5QTl5U04zSGZrdF9DMVFKUlh6RnFsbFFXSExYMkY4ZjRuR1dNeUZicDVud0pPZzlEQmpJNHRRNy1pOUFwOUJZdmF3Q1VLS0hYNnVDbEVCVFU?oc=5"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "source": "Yahoo奇摩新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "source": "今周刊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "source": "大紀元新聞網",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2fwww.epochtimes.com%2fb5%2f26%2f12%2f12%2fn14905873.htm&c=9606234523680689991&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會：特朗普如何將邁阿密變成全球政治中心",
+          "source": "Yahoo奇摩新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2589%25B9%25E6%259C%2597%25E6%2599%25AE%25E5%25A6%2582%25E4%25BD%2595%25E5%25B0%2587%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586%25E8%25AE%258A%25E6%2588%2590%25E5%2585%25A8%25E7%2590%2583%25E6%2594%25BF%25E6%25B2%25BB%25E4%25B8%25AD%25E5%25BF%2583-043507964.html&c=3731274827473698390&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "一般旅客要飛21小時！習近平不到14小時抵邁阿密 外媒揭原因",
+          "source": "TVBS新聞網",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4065106&c=14259166046306529771&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "不到14小時神速降落！揭秘習近平專機直飛邁阿密 省下逾7小時航程",
+          "source": "工商時報",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214702022-430801&c=12279427671316171220&mkt=zh-tw"
         }
       ],
       "related_links": [
@@ -162,10 +236,79 @@
           "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
           "source": "",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
+          "source": "",
+          "url": "https://www.cna.com.tw/news/aopl/202612140096.aspx"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將登場 美國傳與越南印度洽簽貿易協議",
+          "source": "",
+          "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNTmRXOFlvN0FwTDMwTVNTRXpkdnNrNzRSdk9ZNTJlQlJiZ3ktbGxvd24xTVBWNldWdWJkVVJxVk42Q0ZlNm83MVhRQmpGQzFsQXZ6ZDN5aEJickkwWTZIQ3BGMi1FcE5MYzJCM3g0TzNyZjJfZU1VLXlud2hKb0NZdUtLc1NFbUZxelh5MllGX3h3cDBfa0NxZHB0cjhrSEpRbVYwR2R0UzV2VlQwNTBPSVdHTnZnbUVOUnhkZy1pRlk2Z3FxR0dzam9rTi1zZERJZ1NFT1hlSnVZRjk1bURJeE5MVl9ENEg4c1ZQbFRkT2hYQTdSb1VDREVqY2lfREJMTnJMZDJhek1SYm9ydjVtLUpfNFItWjJ2RElTekh6VG4zcDQ3OUZXM01QYUw5Q3VwMi1BbV9GcXJsTEw3dG4zd1lUYm9RSkxXY1ZGY0tQS0NPdDRackF0bFFLQjFHamZtTWNYeVh4ek42ZU44X19KQzlrbnlSTjJLRnBpOXAwQUlWZHNlWlJ5QTl5U04zSGZrdF9DMVFKUlh6RnFsbFFXSExYMkY4ZjRuR1dNeUZicDVud0pPZzlEQmpJNHRRNy1pOUFwOUJZdmF3Q1VLS0hYNnVDbEVCVFU?oc=5"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "source": "Yahoo奇摩新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "source": "今周刊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "source": "大紀元新聞網",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2fwww.epochtimes.com%2fb5%2f26%2f12%2f12%2fn14905873.htm&c=9606234523680689991&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "G20峰會：特朗普如何將邁阿密變成全球政治中心",
+          "source": "Yahoo奇摩新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2589%25B9%25E6%259C%2597%25E6%2599%25AE%25E5%25A6%2582%25E4%25BD%2595%25E5%25B0%2587%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586%25E8%25AE%258A%25E6%2588%2590%25E5%2585%25A8%25E7%2590%2583%25E6%2594%25BF%25E6%25B2%25BB%25E4%25B8%25AD%25E5%25BF%2583-043507964.html&c=3731274827473698390&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "一般旅客要飛21小時！習近平不到14小時抵邁阿密 外媒揭原因",
+          "source": "TVBS新聞網",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4065106&c=14259166046306529771&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "title": "不到14小時神速降落！揭秘習近平專機直飛邁阿密 省下逾7小時航程",
+          "source": "工商時報",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214702022-430801&c=12279427671316171220&mkt=zh-tw"
         }
       ],
       "created_at": "2026-12-14T00:57:14+08:00",
-      "updated_at": "2026-12-14T00:57:14+08:00"
+      "updated_at": "2026-12-15T04:45:27+08:00",
+      "reflection": [
+        "[制度脈絡] 美中博弈從傳統關稅戰延伸至關鍵算力與AI治理，反映全球多邊自由貿易體系正面臨嚴峻的地緣碎片化考驗。",
+        "[多方權衡] 各國在國家安全防線與全球供應鏈效益間拉鋸，強化出口管制雖能防範技術外溢，卻也顯著推升跨國科技產業的合規與營運成本。",
+        "[後續觀察指標] 雙方會後是否能就延長貿易休戰達成實質協議，以及美中能否在AI安全與監管層面建立起具體且可驗證的對話機制？"
+      ]
     },
     {
       "id": "iss_20261213_032955_2",

@@ -1,0 +1,545 @@
+{
+  "date": "26/12/15",
+  "slot": "run_0445",
+  "mode": "full",
+  "recorded_at": "2026-12-15T04:45:27+08:00",
+  "collection_log": {
+    "raw_count": 28,
+    "already_published_skipped": 0,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 3,
+    "candidate_count": 47,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 9,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 15,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 6,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 13,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 32,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 32,
+      "matched_direct": 3,
+      "already_published": 4,
+      "fallback_added": 22,
+      "skipped_junk": 0,
+      "skipped_stale": 3
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "南韓媒體獨家報導稱「潛艦魚雷發射管被走私到台灣」 我軍方尚未回覆| 軍事 | 要聞",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T21:22:06+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 2,
+        "title": "習近平抵美出席G20：特朗普未親自接機，白宮為何降低「習特會」期待？",
+        "publisher": "BBC",
+        "published_at": "2026-12-14T15:24:47+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 3,
+        "title": "反歧視遊行舉「亞細亞孤兒」！台網友怒批文化挪用 舉牌者道歉了",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T16:14:48+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "中國移民梁傑財紐約遇害 17歲青少年被控謀殺不認罪"
+        ]
+      },
+      {
+        "rank": 4,
+        "title": "花蓮地院公布重新計票結果 游淑貞勝張峻238票",
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-14T17:46:00+08:00",
+        "hot_score": 17.71,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 5,
+        "title": "台中立委補選添變數？小商人預告出手：有機會來亂一下！江和樹回應了",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-14T09:14:00+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 6,
+        "title": "挑戰首波冷氣團！週末低溫下探11度 濕冷連6天",
+        "publisher": "東森新聞",
+        "published_at": "2026-12-14T22:34:00+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 7,
+        "title": "證實找網軍洗訊息？鄭麗文：黨中央會有SOP教戰手冊",
+        "publisher": "自由時報",
+        "published_at": "2026-12-14T22:48:31+08:00",
+        "hot_score": 15.49,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 8,
+        "title": "拿青春買房子！台中淪六都中最慘 全台房貸族平均背債27年創新高",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T16:51:00+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 9,
+        "title": "淡江大橋推手、28歲最年輕局長 何欣純小內閣名單一次看！",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-14T10:12:55+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 10,
+        "title": "預售屋解約潮大爆發！新青安推上車、禁轉售鎖死 興富發靠違約金賺8億",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T17:20:00+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 11,
+        "title": "又有亞裔遇害！舊金山2寶媽取餐途中 遭非執勤聯邦人員槍殺",
+        "publisher": "壹蘋新聞網",
+        "published_at": "2026-12-14T21:13:00+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 12,
+        "title": "首見習近平就攤牌！英相柏能G20喊話：網攻、AI恐失控「不能再等了」",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-15T00:09:00+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 13,
+        "title": "中國甘肅地震 死傷人數上升！習近平發聲了",
+        "publisher": "東森新聞",
+        "published_at": "2026-12-14T16:43:00+08:00",
+        "hot_score": 11.32,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "甘肅地震局：會寧地震規模5.8 破壞力大有3原因"
+        ]
+      },
+      {
+        "rank": 15,
+        "title": "投信買超不再是票房保證！百億操盤手揭主動式ETF隱憂 點名南亞、金像電、欣興",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T19:10:00+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 16,
+        "title": "黃仁勳拋輝達算力「只租不賣」 大亞董座：對明年提心吊膽",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T16:02:51+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 17,
+        "title": "產能塞爆到後年！「這2檔」大啖輝達、博通商機 目標價衝900元",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-15T02:35:00+08:00",
+        "hot_score": 8.76,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 18,
+        "title": "〈美股早盤〉上周賣壓過後主要指數開局平淡 甲骨文財報成反彈首道考驗",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-14T22:38:03+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 19,
+        "title": "《金剛戰士：傳奇之戰》《金剛戰士：網絡之戰》開發工作室nWay 宣布關閉- 股市爆料同學會",
+        "publisher": "CMoney",
+        "published_at": "2026-12-14T19:52:21+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 20,
+        "title": "《碧血狂殺2》Steam 同時在線人數衝上105,033 人創新高紀錄，GTA 4 與 GTA 4 亦同步迎來高峰",
+        "publisher": "games.gg",
+        "published_at": "2026-12-15T03:00:11+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 21,
+        "title": "《柏德之門3》開發商Larian新作《Divinity》首度實機展示：90分鐘現場直玩、不剪輯",
+        "publisher": "Martin Cid Magazine",
+        "published_at": "2026-12-15T04:00:00+08:00",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "《黑屋》首度公開！遊戲業職場 RPG 化身基層開發者對抗朝令夕改主管，2027年登陸 Steam！",
+        "publisher": "JUKSY 街星",
+        "published_at": "2026-12-15T03:30:33+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "直擊／楊弦遺孀揭搶救過程！發現時已倒臥僵硬 仍有餘溫：捨不得丟下我",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T22:38:00+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "matched_titles": [
+          "楊弦紀念音樂會 遺孀深情追憶 - Rti 中央廣播電臺"
+        ]
+      },
+      {
+        "rank": 24,
+        "title": "耶誕演唱會「1歌手」現場超穩！網讚實力派：聽了很爽",
+        "publisher": "ETtoday新聞雲",
+        "published_at": "2026-12-14T16:10:00+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 26,
+        "title": "蔡依林演唱會開搶爆災情主辦公布重新釋票時間- 娛樂",
+        "publisher": "華視新聞網",
+        "published_at": "2026-12-14T17:01:00+08:00",
+        "hot_score": 3.8,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 27,
+        "title": "​桌球》林昀儒年終賽後下滑至世界第6 中國男單前10僅剩王楚欽",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-14T16:06:26+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 28,
+        "title": "NBA》名人堂球星看好他率湖人奪冠！聯盟得分王東契奇卻傳出壞消息",
+        "publisher": "自由體育",
+        "published_at": "2026-12-14T09:49:00+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 29,
+        "title": "NBA／落後24分還能贏！溫班亞瑪狂轟46分率馬刺寫本季最大逆襲",
+        "publisher": "udn",
+        "published_at": "2026-12-14T10:54:33+08:00",
+        "hot_score": 2.49,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 30,
+        "title": "五人制棒球》台灣好棒！冠軍戰盤數2:1終結古巴霸業 勇奪首冠",
+        "publisher": "自由體育",
+        "published_at": "2026-12-14T11:39:00+08:00",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 31,
+        "title": "早餐搭配一食物、每周至少5次 阿茲海默症風險減少27%",
+        "publisher": "世界新聞網",
+        "published_at": "2026-12-14T20:20:40+08:00",
+        "hot_score": 1.75,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 32,
+        "title": "每天只吃水煮蛋增肌恐做白工！營養師揭少搭「這2物」越吃越虛- 營養好食",
+        "publisher": "TVBS 健康2.0",
+        "published_at": "2026-12-14T16:36:00+08:00",
+        "hot_score": 1.43,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 33,
+        "title": "營養調查：四成兒少平日睡不飽、逾九成蔬果未達標！2招外食微調救營養",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-14T15:49:38+08:00",
+        "hot_score": 1.17,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 34,
+        "title": "糖友排尿不適 初期症狀不明顯 延誤治療恐敗血症",
+        "publisher": "世界新聞網",
+        "published_at": "2026-12-14T14:00:00+08:00",
+        "hot_score": 1.0,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 14,
+    "edition_candidate_count": 9,
+    "skipped_digest_hits": 8,
+    "skipped_edition_no_progress": 0,
+    "invalid_match_dropped": 0,
+    "append_update_count": 4,
+    "usage": {
+      "prompt_tokens": 37482,
+      "candidates_tokens": 3865,
+      "total_tokens": 41347
+    }
+  },
+  "stage2_log": {
+    "total_events": 9,
+    "edition_ok_count": 5,
+    "append_ok_count": 3,
+    "skipped_no_progress_count": 1,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/15/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 20957,
+      "candidates_tokens": 3715,
+      "total_tokens": 29907
+    },
+    "articles": [
+      {
+        "fp": "1214_G20峰會川習會_邁阿密登場",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2702,
+          "candidates_tokens": 110,
+          "total_tokens": 2812
+        },
+        "article_file": "./articles/26/12/14/1214_G20峰會川習會_邁阿密登場.json",
+        "error": null
+      },
+      {
+        "fp": "1214_南韓潛艦零件_走私調查",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1948,
+          "candidates_tokens": 573,
+          "total_tokens": 4790
+        },
+        "article_file": "./articles/26/12/14/1214_南韓潛艦零件_走私調查.json",
+        "error": null
+      },
+      {
+        "fp": "1214_輝達算力_租賃模式",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 3290,
+          "candidates_tokens": 585,
+          "total_tokens": 3875
+        },
+        "article_file": "./articles/26/12/14/1214_輝達算力_租賃模式.json",
+        "error": null
+      },
+      {
+        "fp": "1214_房貸負擔_平均27年",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2176,
+          "candidates_tokens": 639,
+          "total_tokens": 2815
+        },
+        "article_file": "./articles/26/12/14/1214_房貸負擔_平均27年.json",
+        "error": null
+      },
+      {
+        "fp": "1211_花蓮縣長選舉_重新計票",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2285,
+          "candidates_tokens": 221,
+          "total_tokens": 3831
+        },
+        "article_file": "./articles/26/12/11/1211_花蓮縣長選舉_重新計票.json",
+        "error": null
+      },
+      {
+        "fp": "1214_G20峰會貿易協議_川普關稅",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2642,
+          "candidates_tokens": 241,
+          "total_tokens": 2883
+        },
+        "article_file": "./articles/26/12/13/1214_G20峰會貿易協議_川普關稅.json",
+        "error": null
+      },
+      {
+        "fp": "1215_國民營養調查_國健署",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2018,
+          "candidates_tokens": 657,
+          "total_tokens": 2675
+        },
+        "article_file": "./articles/26/12/14/1215_國民營養調查_國健署.json",
+        "error": null
+      },
+      {
+        "fp": "1215_替代役男搶劫_內政部",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1923,
+          "candidates_tokens": 649,
+          "total_tokens": 4213
+        },
+        "article_file": "./articles/26/12/14/1215_替代役男搶劫_內政部.json",
+        "error": null
+      },
+      {
+        "fp": "1214_後備教召改一年一召_國防部",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "skipped_no_progress",
+        "usage": {
+          "prompt_tokens": 1973,
+          "candidates_tokens": 40,
+          "total_tokens": 2013
+        },
+        "article_file": null,
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "ok",
+    "keyword_used": "",
+    "recorded": true,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 7138,
+      "candidates_tokens": 409,
+      "total_tokens": 8465
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 41347,
+    "stage2_tokens": 29907,
+    "phenomenon_tokens": 8465,
+    "total_tokens": 79719
+  },
+  "errors": []
+}
