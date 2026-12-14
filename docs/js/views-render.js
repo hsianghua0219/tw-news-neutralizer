@@ -736,11 +736,12 @@
     const cardsHtml = topics
       .map((topic, idx) => {
         const id = String(topic.id || `topic-${idx}`);
-        const title = topic.issue_title || topic.title || "未命名議題";
         const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
         const isSelected = state.expandedTopicId === id;
-        const cat = getCategory(topic);
-        const tag = String(topic.tag || "").trim();
+        const extraMeta = `<span class="story-gradient-tag">${reportCount} 則報導</span>`;
+        const gradientCoverHtml = typeof window.TonerApp?.renderGradientCoverCardHtml === "function"
+          ? window.TonerApp.renderGradientCoverCardHtml(topic, id, "議題", extraMeta)
+          : "";
 
         return `
           <button
@@ -749,15 +750,7 @@
             data-toggle-topic="${escapeHtml(id)}"
             aria-expanded="${isSelected ? "true" : "false"}"
           >
-            <div class="poker-top">
-              <span class="poker-cat">${escapeHtml(cat)}</span>
-              ${tag ? `<span class="poker-tag">${escapeHtml(tag)}</span>` : ""}
-            </div>
-            <div class="poker-title">${escapeHtml(title)}</div>
-            <div class="poker-foot">
-              <span>${reportCount} 則</span>
-              <span>${isSelected ? "收合" : "展開"}</span>
-            </div>
+            ${gradientCoverHtml}
           </button>
         `;
       })
@@ -943,7 +936,6 @@
 
   function renderExpandedActiveCard(item, fp) {
     const ctype = getContentType(item);
-    const tagBadgesHtml = renderArticleTagBadges(item);
     const renderCoverSlot = window.TonerApp?.renderCoverSlotHtml;
     const renderExternalMedia = window.TonerApp?.renderExternalRelatedMediaHtml;
 
@@ -955,7 +947,10 @@
         : null;
       const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
-      const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp) : "";
+      
+      const timeStr = formatTime(item.published_at);
+      const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time>`;
+      const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp, "選讀", extraMeta) : "";
 
       // 圖片整合取代外連按鈕；若圖片非原始主要來源，將原本的來源往後列入相關報導
       const prependList = [];
@@ -972,14 +967,6 @@
 
       return `
         <article class="story-card list-active-card" data-fp="${escapeHtml(fp)}">
-          <div class="story-meta">
-            ${tagBadgesHtml}
-            <span class="badge">選讀</span>
-            <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-          </div>
-          <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-            <h3 class="story-title story-title--digest">${escapeHtml(item.title || "未命名選讀")}</h3>
-          </button>
           ${coverHtml}
           ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
@@ -993,6 +980,11 @@
           `
               : ""
           }
+          <div class="story-footer" style="border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px; justify-content: flex-end;">
+            <button type="button" class="action-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
+              <span>收合</span>
+            </button>
+          </div>
         </article>
       `;
     }
@@ -1001,25 +993,21 @@
     const detailSource = isFull && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
     const srcCount = normalizeSources(detailSource).length;
     const leadText = buildShortLead(item.background);
-    const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp) : "";
+    const timeStr = formatTime(item.published_at);
+    const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
+    const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta) : "";
 
     return `
       <article class="story-card list-active-card ${isFull ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
-        <div class="story-meta">
-          ${tagBadgesHtml}
-          <span class="badge badge--strong">多源彙整</span>
-          <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-          <span class="story-source-count">${srcCount} 則來源</span>
-        </div>
-        <button type="button" class="title-collapse-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-          <h3 class="story-title story-title--edition">${escapeHtml(item.title || "未命名多源彙整")}</h3>
-        </button>
         ${coverHtml}
         ${!isFull && leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
         ${isFull ? renderExpandedBody(detailSource) : ""}
         <div class="story-footer">
           <button type="button" class="action-btn" data-edition-expand="${escapeHtml(fp)}" aria-expanded="${isFull ? "true" : "false"}">
             <span>${isFull ? "收合" : "展開"}</span>
+          </button>
+          <button type="button" class="action-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
+            <span>關閉</span>
           </button>
         </div>
       </article>

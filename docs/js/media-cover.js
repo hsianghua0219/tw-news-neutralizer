@@ -511,10 +511,10 @@
   }
 
   // 4. 漸層底色字卡 HTML（可立即展示，並作為開源圖或外連圖片失效時的備援視覺）
-  function renderGradientCoverCardHtml(item, fp = "", badgePrefix = "字卡") {
+  function renderGradientCoverCardHtml(item, fp = "", badgePrefix = "字卡", extraMetaHtml = "") {
     const cat = getCategory ? getCategory(item) : "焦點";
     const tags = getTags ? getTags(item) : [];
-    const title = String(item?.title || "新聞摘要").trim();
+    const title = String(item?.title || item?.issue_title || "新聞摘要").trim();
     const [c1, c2, c3] = getCategoryGradient(cat);
     const tagText = tags[0] ? `#${tags[0]}` : "T.O.N.E.R.";
     const subLabel = `${badgePrefix}・${cat}`;
@@ -523,19 +523,24 @@
       <div class="story-gradient-cover" data-gradient-cover-fp="${escapeHtml(fp)}" style="--cover-c1:${c1};--cover-c2:${c2};--cover-c3:${c3};">
         <img class="story-cover-bg-img" data-cover-bg-fp="${escapeHtml(fp)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" hidden />
         <div class="story-gradient-cover-head">
-          <span class="story-gradient-badge">${escapeHtml(subLabel)}</span>
-          <span class="story-gradient-tag">${escapeHtml(tagText)}</span>
+          <div class="story-gradient-head-left">
+            <span class="story-gradient-badge">${escapeHtml(subLabel)}</span>
+            <span class="story-gradient-tag">${escapeHtml(tagText)}</span>
+          </div>
+          <div class="story-gradient-head-right">
+            ${extraMetaHtml}
+          </div>
         </div>
         <div class="story-gradient-cover-title">${escapeHtml(title)}</div>
       </div>
     `;
   }
 
-  function renderCoverSlotHtml(item, fp = "") {
-    const title = escapeHtml(item?.title || "新聞封面字卡");
+  function renderCoverSlotHtml(item, fp = "", badgePrefix = "示意", extraMetaHtml = "") {
+    const title = escapeHtml(item?.title || item?.issue_title || "新聞封面字卡");
     return `
       <div class="story-cover-slot" data-cover-slot-fp="${escapeHtml(fp)}">
-        ${renderGradientCoverCardHtml(item, fp, "示意")}
+        ${renderGradientCoverCardHtml(item, fp, badgePrefix, extraMetaHtml)}
         <img class="story-auto-cover" data-cover-fp="${escapeHtml(fp)}" alt="${title}" loading="lazy" referrerpolicy="no-referrer" hidden />
       </div>
     `;
