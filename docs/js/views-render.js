@@ -1033,15 +1033,17 @@
       renderLongTermTopics();
       bindMediaFallbackHandlers(els.storyList);
       const topics = getLongTermTopics();
+      const resolveCandidates =
+        window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
       topics.forEach((topic, idx) => {
         const id = String(topic.id || `topic-${idx}`);
-        if (typeof window.TonerApp?.resolveCoverPhotoUrl !== "function") return;
-        window.TonerApp.resolveCoverPhotoUrl(topic, id).then((photoUrl) => {
-          if (!photoUrl || state.view !== "topics") return;
+        if (typeof resolveCandidates !== "function") return;
+        resolveCandidates(topic, id).then((candidates) => {
+          if (!candidates || (Array.isArray(candidates) && !candidates.length) || state.view !== "topics") return;
           const card = els.storyList?.querySelector(`[data-toggle-topic="${CSS.escape(id)}"]`);
           const gradCard = card?.querySelector(".story-gradient-cover");
           if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
-            window.TonerApp.applyPhotoToCover(gradCard, photoUrl);
+            window.TonerApp.applyPhotoToCover(gradCard, candidates);
           }
         });
       });
@@ -1077,13 +1079,15 @@
           ? state.detailCache.get(activeFp)
           : activeItem;
 
-      if (targetItem && typeof window.TonerApp?.resolveCoverPhotoUrl === "function") {
-        window.TonerApp.resolveCoverPhotoUrl(targetItem, activeFp).then((photoUrl) => {
-          if (!photoUrl || state.activeItemFp !== activeFp) return;
+      const resolveCandidates =
+        window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
+      if (targetItem && typeof resolveCandidates === "function") {
+        resolveCandidates(targetItem, activeFp).then((candidates) => {
+          if (!candidates || (Array.isArray(candidates) && !candidates.length) || state.activeItemFp !== activeFp) return;
           const slot = els.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(activeFp)}"]`);
           const gradCard = slot?.querySelector(".story-gradient-cover");
           if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
-            window.TonerApp.applyPhotoToCover(gradCard, photoUrl);
+            window.TonerApp.applyPhotoToCover(gradCard, candidates);
           }
         });
       }

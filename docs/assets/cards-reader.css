@@ -106,11 +106,11 @@
 .story-card.list-active-card .story-gradient-cover {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   border: none;
-  min-height: 180px;
-  padding: 18px 20px 28px 20px;
+  min-height: 196px;
+  padding: 18px 20px 38px 20px;
   background:
     radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.14), transparent 50%),
-    linear-gradient(180deg, var(--cover-c1, #25282e) 0%, var(--cover-c2, #3a3f47) 50%, var(--surface) 100%);
+    linear-gradient(180deg, var(--cover-c1, #25282e) 0%, var(--cover-c2, #3a3f47) 70%, var(--surface) 100%);
 }
 
 .story-card.list-active-card .story-gradient-cover.has-bg-photo::after {
@@ -120,8 +120,9 @@
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(18, 20, 24, 0.32) 0%,
-    rgba(18, 20, 24, 0.68) 50%,
+    rgba(18, 20, 24, 0.26) 0%,
+    rgba(18, 20, 24, 0.62) 56%,
+    rgba(18, 20, 24, 0.74) 74%,
     var(--surface) 100%
   );
 }
@@ -638,6 +639,7 @@ a.related-report-item:hover .related-report-title {
 }
 
 .poker-topic-card .story-gradient-cover {
+  flex: 1 1 auto;
   min-height: 130px;
   padding: 12px 14px;
   border: none;

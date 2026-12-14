@@ -6,31 +6,31 @@
   "threshold": 0.42,
   "raw_count": 0,
   "already_published_count": 0,
-  "inherited_fp_count": 190,
+  "inherited_fp_count": 193,
   "filtered_out": 0,
   "deduped_count": 0,
   "advertorial_skipped": 0,
-  "skipped_digest_hits": 1,
+  "skipped_digest_hits": 0,
   "skipped_edition_no_progress": 0,
   "invalid_match_dropped": 0,
   "append_update_count": 0,
   "candidate_count": 26,
-  "processed_batch_count": 2,
-  "planned_batch_count": 2,
-  "ok_batch_count": 2,
+  "processed_batch_count": 1,
+  "planned_batch_count": 1,
+  "ok_batch_count": 1,
   "failed_batch_count": 0,
-  "fp_count": 3,
+  "fp_count": 1,
   "fps": [
-    "1214_台中西區死亡車禍_混凝土攪拌車",
-    "1214_蔡依林大巨蛋演唱會_售票",
-    "1214_馬刺隊溫班亞瑪_快艇"
+    "1214_高雄貨車司機車禍_死傷搜救"
   ],
   "known_fps": [
+    "1214_馬刺隊溫班亞瑪_快艇",
     "1214_韋氏辭典年度代表字_能動性",
     "1214_雲林食農教育推動中心_縣農會",
     "1214_長榮鋼財報爭議_內線交易",
     "1214_走私中國禽流感疫苗_海巡署",
     "1214_觀光署大陸市場推廣預算_立法院",
+    "1214_蔡依林大巨蛋演唱會_售票",
     "1214_華信高雄花蓮航線停飛_民航局",
     "1214_英國廣公司財源_取消課徵",
     "1214_能源韌性兵推模擬_環團呼籲",
@@ -64,6 +64,7 @@
     "1214_台股反彈契機_費半強彈",
     "1214_台美國家韌性峰會_海纜保護",
     "1214_台東跨年訂房與民宿稽查_觀光處",
+    "1214_台中西區死亡車禍_混凝土攪拌車",
     "1214_友達元太重訊_華亞廠出售",
     "1214_印度西孟加拉邦煤礦爆炸_搜救",
     "1214_南韓總統支持率_彈劾大法院長",
@@ -216,84 +217,74 @@
     "1211_中共中央經濟工作會議_房市內需",
     "1211_AI職場應用調查_OECD",
     "1211_2027台灣燈會_苗栗動土",
-    "1214_台中西區死亡車禍_混凝土攪拌車",
-    "1214_蔡依林大巨蛋演唱會_售票",
-    "1214_馬刺隊溫班亞瑪_快艇"
+    "1214_高雄貨車司機車禍_死傷搜救"
   ],
   "edition_candidate_count": 0,
   "events": [
     {
-      "fp": "1214_台中西區死亡車禍_混凝土攪拌車",
+      "fp": "1214_高雄貨車司機車禍_死傷搜救",
       "event_action": "new",
       "content_type": "digest",
       "category": "社會",
-      "tag": "交通事故",
-      "title": "台中西區死亡車禍 機車騎士遭混凝土攪拌車捲入身亡",
-      "digest": "台中市西區發生嚴重交通事故，一輛機車與混凝土攪拌車在路口發生碰撞，騎士遭到捲入車底，經警消救出已明顯死亡，詳細肇事原因尚待警方調查釐清。",
+      "tag": "道路安全",
+      "title": "高雄貨車司機路邊卸貨遭休旅車猛撞 臟器外露當場身亡",
+      "digest": "高雄一名貨車司機將車輛停放路邊進行卸貨作業時，遭到後方休旅車猛烈撞擊，導致司機當場臟器外露身亡。家屬聞訊悲痛欲絕，詳細肇事原因與責任歸屬仍待警方進一步調查釐清。",
       "has_public_value": true,
       "to_digest": true,
       "to_edition": false,
       "is_topic_candidate": false,
       "promote_to_edition": false,
-      "google_hot_rank": 4,
-      "google_hot_score": 17.71,
+      "google_hot_rank": 2,
+      "google_hot_score": 19.23,
       "google_hot_matched": false,
       "google_fallback": true,
-      "candidate_weight": 6.93,
+      "candidate_weight": 6.81,
       "search_keywords": [
-        "台中西區死亡車禍 混凝土攪拌車"
+        "高雄貨車司機車禍 死傷搜救"
       ],
       "primary": {
         "batch_code": "N1",
-        "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB5Sm42ZTlKMlhBdVRvMl8zenQwNzNNZHFfWlZ2SUxnMVBSdDM1WGJxZWVhSWNXTU8xMnVMMnpJYXZmc09QRFZyU1p2dUEwNnc10gFWQVVfeXFMTjNuUTZ3Ny1FU2NtNEpKM3BianJMTldpRGNCTU1CcG1RRVBrOTJmN1lDNTZYN2hMN2RJSFVjb0pldVZfWGczNzZzWGdMeGdoZnpYSzFmYVE?oc=5",
+        "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE85SWF4ZTF5dnhNbC12b3FZdGhPUGItYmdBM1VXbTNNcTczSFVKNHJGYTROd2wzbk5KRGtKRDBrZ25LQmg3SldadjRKYUM3VEVv0gFWQVVfeXFMT1haeWJUemZybzBDcWl2TTkyVFJKcVBKcnZEakt1cndvU1N3eC1rNlp4VEJvdEk5cTk4dnpYV0xLeXNqZ05ZamNoM3hIaXpxZlZSVHUwdWc?oc=5",
         "source": "UDN",
-        "title": "台中西區死亡車禍 機車捲入水泥預拌車底騎士當場身亡",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB5Sm42ZTlKMlhBdVRvMl8zenQwNzNNZHFfWlZ2SUxnMVBSdDM1WGJxZWVhSWNXTU8xMnVMMnpJYXZmc09QRFZyU1p2dUEwNnc10gFWQVVfeXFMTjNuUTZ3Ny1FU2NtNEpKM3BianJMTldpRGNCTU1CcG1RRVBrOTJmN1lDNTZYN2hMN2RJSFVjb0pldVZfWGczNzZzWGdMeGdoZnpYSzFmYVE?oc=5",
-        "published_at": "2026-12-14T16:07:37+08:00",
-        "summary": "台中西區死亡車禍 機車捲入水泥預拌車底騎士當場身亡 UDN 快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死 | 三立新聞網 LINE TODAY 驚悚！台中機車騎士卡水泥預拌車底 救出已明顯死亡 自由時報 台中恐怖死亡車禍！機車騎士慘死水泥車底 性別身分待查 Yahoo新聞 新／台中死亡車禍！騎士遭水泥車輾壓慘死 鏡週刊Mirror Media",
+        "title": "高雄貨車司機停路邊卸貨 遭休旅車猛撞臟器外露當場死亡",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE85SWF4ZTF5dnhNbC12b3FZdGhPUGItYmdBM1VXbTNNcTczSFVKNHJGYTROd2wzbk5KRGtKRDBrZ25LQmg3SldadjRKYUM3VEVv0gFWQVVfeXFMT1haeWJUemZybzBDcWl2TTkyVFJKcVBKcnZEakt1cndvU1N3eC1rNlp4VEJvdEk5cTk4dnpYV0xLeXNqZ05ZamNoM3hIaXpxZlZSVHUwdWc?oc=5",
+        "published_at": "2026-12-14T11:51:05+08:00",
+        "summary": "高雄貨車司機停路邊卸貨 遭休旅車猛撞臟器外露當場死亡 UDN 下車卸貨竟成最後身影！高雄男遭休旅車撞擊 臟器外露明顯死亡 Yahoo新聞 等不到入厝…愛家爸卸貨遭夾殺亡！家屬崩潰要打肇事者：跪屍 三立新聞 高雄卸貨司機遭夾殺肚破腸流 他揭肇事原因 東森新聞 拚買預售屋明年交屋！貨車司機遭撞臟器外露亡 妻悲赴殯儀館認屍 ETtoday新聞雲",
         "role": "整合採納",
-        "google_hot_rank": 4,
-        "google_hot_score": 17.71,
+        "google_hot_rank": 2,
+        "google_hot_score": 19.23,
         "google_fallback": true
       },
       "supplemental_refs": [],
       "duplicates": [],
       "sources": [
         "UDN",
-        "Yahoo奇摩新聞",
-        "CTWANT",
-        "Yahoo新聞"
+        "台視新聞網",
+        "FTNN 新聞網"
       ],
       "source_links": [
         {
           "source": "UDN",
-          "title": "台中西區死亡車禍 機車捲入水泥預拌車底騎士當場身亡",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB5Sm42ZTlKMlhBdVRvMl8zenQwNzNNZHFfWlZ2SUxnMVBSdDM1WGJxZWVhSWNXTU8xMnVMMnpJYXZmc09QRFZyU1p2dUEwNnc10gFWQVVfeXFMTjNuUTZ3Ny1FU2NtNEpKM3BianJMTldpRGNCTU1CcG1RRVBrOTJmN1lDNTZYN2hMN2RJSFVjb0pldVZfWGczNzZzWGdMeGdoZnpYSzFmYVE?oc=5",
+          "title": "高雄貨車司機停路邊卸貨 遭休旅車猛撞臟器外露當場死亡",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE85SWF4ZTF5dnhNbC12b3FZdGhPUGItYmdBM1VXbTNNcTczSFVKNHJGYTROd2wzbk5KRGtKRDBrZ25LQmg3SldadjRKYUM3VEVv0gFWQVVfeXFMT1haeWJUemZybzBDcWl2TTkyVFJKcVBKcnZEakt1cndvU1N3eC1rNlp4VEJvdEk5cTk4dnpYV0xLeXNqZ05ZamNoM3hIaXpxZlZSVHUwdWc?oc=5",
           "role": "整合採納",
           "tag": "整合採納"
         },
         {
-          "source": "Yahoo奇摩新聞",
-          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E8%25A5%25BF%25E5%258D%2580%25E6%25AD%25BB%25E4%25BA%25A1%25E8%25BB%258A%25E7%25A6%258D-%25E6%25B7%25B7%25E5%2587%259D%25E5%259C%259F%25E6%2594%25AA%25E6%258B%258C%25E8%25BB%258A%25E8%25B7%25AF%25E5%258F%25A3%25E7%25A2%25B0%25E6%2592%259E-%25E9%25A8%258E%25E5%25A3%25AB%25E9%2581%25AD%25E6%258D%25B2%25E5%2585%25A5%25E8%25BB%258A%25E5%25BA%2595%25E6%2585%2598%25E6%25AD%25BB-081600814.html&c=14513310302749076684&mkt=zh-tw",
+          "source": "台視新聞網",
+          "title": "高雄貨車司機路邊卸貨 遭自小客車衝撞奪命",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fc38f2a0d4222b0ab54fdfa1a6862&url=https%3a%2f%2fnews.ttv.com.tw%2fnews%2f11512140015900N&c=8852411812820363312&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.agovCDk7Fk4lliavEYmeGA&pid=News"
+          "image": "http://www.bing.com/th?id=ONUT.71Z1IW6QaGuRzUsqrW9hng&pid=News"
         },
         {
-          "source": "CTWANT",
-          "title": "台中恐怖死亡車禍！機車騎士慘死水泥車底 性別身分待查",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511346%2f&c=15738810341826396369&mkt=zh-tw",
+          "source": "FTNN 新聞網",
+          "title": "停白線卸貨剛下車！高雄司機遭兩車夾擊腹部重創亡 肇事駕駛稱吃感冒藥恍神",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fc38f2a0d4222b0ab54fdfa1a6862&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f605079&c=14287401620681514505&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.Xw94-jmfhwEiG-bXqsBsDQ&pid=News"
-        },
-        {
-          "source": "Yahoo新聞",
-          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死 - Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxNVjFfXzhEYVBnUmpHTjBqUzY2ZXU3UF9WcGduNkJLdmtBSGhXenRsSnRhY09lN3VhN0lGQWh1b29hUzI0OGVfYmtnTlRxMWNFV1hWNjQzeTVIX0VSTzFrbFRkWHBIODlveGM0THlCVjhsU3RnejU5NDVNbXZhV3JEUFV3SjlBOGVpY2VLUFJCRnNOeThScFROT2oyOG9DeURXai1SUHg0WFNSVG5FcVZ4WGZNZHlUYmdvQ2ZaenNNbkdaQm9WamhYRE9wc1ZnZi1GU3BBVG9tNWxuclNUOHpPS2tLaTNFRXhyZmhMSlRkSC1MV3lXSHUwendzLTNfcjB5eHJWMXNzSU01R3hRYlplM2tNdFo1RVp6OXFoZ3V4LUkwbWsyellWZC1ja0gxYU5wQ29DcHlaX3Z5bFBzWmlDNGRuMU85dkRYRjJYdjJQN0xITWJ5YXlVT2RSYVdkMzJVTnVOQzBNU3ZBRDVGQjVlN1AzMTdaOEI2ZG9rR1FSbjItbXFvU0VrSjcyZG45M2UyMnU1WEZrbUZiZ3BFMXB4U3FhU1NWQV9JSVV1X3JYZ3Jxam8?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
+          "image": "http://www.bing.com/th?id=ONUT.Fgpoo-PR4p8B966uYXLkuw&pid=News"
         }
       ],
       "related_links": [
@@ -302,351 +293,67 @@
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "Yahoo奇摩新聞",
-          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E8%25A5%25BF%25E5%258D%2580%25E6%25AD%25BB%25E4%25BA%25A1%25E8%25BB%258A%25E7%25A6%258D-%25E6%25B7%25B7%25E5%2587%259D%25E5%259C%259F%25E6%2594%25AA%25E6%258B%258C%25E8%25BB%258A%25E8%25B7%25AF%25E5%258F%25A3%25E7%25A2%25B0%25E6%2592%259E-%25E9%25A8%258E%25E5%25A3%25AB%25E9%2581%25AD%25E6%258D%25B2%25E5%2585%25A5%25E8%25BB%258A%25E5%25BA%2595%25E6%2585%2598%25E6%25AD%25BB-081600814.html&c=14513310302749076684&mkt=zh-tw",
-          "published_at": "Mon, 14 Dec 2026 00:16:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.agovCDk7Fk4lliavEYmeGA&pid=News"
+          "source": "台視新聞網",
+          "title": "高雄貨車司機路邊卸貨 遭自小客車衝撞奪命",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fc38f2a0d4222b0ab54fdfa1a6862&url=https%3a%2f%2fnews.ttv.com.tw%2fnews%2f11512140015900N&c=8852411812820363312&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:18:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.71Z1IW6QaGuRzUsqrW9hng&pid=News"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "CTWANT",
-          "title": "台中恐怖死亡車禍！機車騎士慘死水泥車底 性別身分待查",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511346%2f&c=15738810341826396369&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 19:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.Xw94-jmfhwEiG-bXqsBsDQ&pid=News"
+          "source": "FTNN 新聞網",
+          "title": "停白線卸貨剛下車！高雄司機遭兩車夾擊腹部重創亡 肇事駕駛稱吃感冒藥恍神",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fc38f2a0d4222b0ab54fdfa1a6862&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f605079&c=14287401620681514505&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:17:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Fgpoo-PR4p8B966uYXLkuw&pid=News"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "google",
-          "source": "Yahoo新聞",
-          "title": "快訊／台中西區死亡車禍！混凝土攪拌車路口碰撞…騎士遭捲入車底慘死 - Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMiswNBVV95cUxNVjFfXzhEYVBnUmpHTjBqUzY2ZXU3UF9WcGduNkJLdmtBSGhXenRsSnRhY09lN3VhN0lGQWh1b29hUzI0OGVfYmtnTlRxMWNFV1hWNjQzeTVIX0VSTzFrbFRkWHBIODlveGM0THlCVjhsU3RnejU5NDVNbXZhV3JEUFV3SjlBOGVpY2VLUFJCRnNOeThScFROT2oyOG9DeURXai1SUHg0WFNSVG5FcVZ4WGZNZHlUYmdvQ2ZaenNNbkdaQm9WamhYRE9wc1ZnZi1GU3BBVG9tNWxuclNUOHpPS2tLaTNFRXhyZmhMSlRkSC1MV3lXSHUwendzLTNfcjB5eHJWMXNzSU01R3hRYlplM2tNdFo1RVp6OXFoZ3V4LUkwbWsyellWZC1ja0gxYU5wQ29DcHlaX3Z5bFBzWmlDNGRuMU85dkRYRjJYdjJQN0xITWJ5YXlVT2RSYVdkMzJVTnVOQzBNU3ZBRDVGQjVlN1AzMTdaOEI2ZG9rR1FSbjItbXFvU0VrSjcyZG45M2UyMnU1WEZrbUZiZ3BFMXB4U3FhU1NWQV9JSVV1X3JYZ3Jxam8?oc=5",
-          "published_at": "Mon, 14 Dec 2026 08:16:00 GMT"
+          "source": "UDN",
+          "title": "高雄貨車司機停路邊卸貨 遭休旅車猛撞臟器外露當場死亡 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE85SWF4ZTF5dnhNbC12b3FZdGhPUGItYmdBM1VXbTNNcTczSFVKNHJGYTROd2wzbk5KRGtKRDBrZ25LQmg3SldadjRKYUM3VEVv0gFWQVVfeXFMT1haeWJUemZybzBDcWl2TTkyVFJKcVBKcnZEakt1cndvU1N3eC1rNlp4VEJvdEk5cTk4dnpYV0xLeXNqZ05ZamNoM3hIaXpxZlZSVHUwdWc?oc=5",
+          "published_at": "Mon, 14 Dec 2026 03:51:05 GMT"
         }
       ],
       "search_comparison_notes": [],
       "google_cross_angles": [],
       "length_hint": "",
-      "image": "http://www.bing.com/th?id=ONUT.agovCDk7Fk4lliavEYmeGA&pid=News",
-      "image_source": "Yahoo奇摩新聞",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd662d894473b57f63cad5e23acb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E5%258F%25B0%25E4%25B8%25AD%25E8%25A5%25BF%25E5%258D%2580%25E6%25AD%25BB%25E4%25BA%25A1%25E8%25BB%258A%25E7%25A6%258D-%25E6%25B7%25B7%25E5%2587%259D%25E5%259C%259F%25E6%2594%25AA%25E6%258B%258C%25E8%25BB%258A%25E8%25B7%25AF%25E5%258F%25A3%25E7%25A2%25B0%25E6%2592%259E-%25E9%25A8%258E%25E5%25A3%25AB%25E9%2581%25AD%25E6%258D%25B2%25E5%2585%25A5%25E8%25BB%258A%25E5%25BA%2595%25E6%2585%2598%25E6%25AD%25BB-081600814.html&c=14513310302749076684&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_蔡依林大巨蛋演唱會_售票",
-      "event_action": "new",
-      "content_type": "digest",
-      "category": "民生",
-      "tag": "演唱會售",
-      "title": "蔡依林大巨蛋演唱會門票開搶 24萬張票全數秒殺售罄",
-      "digest": "歌手蔡依林台北大巨蛋演唱會門票正式開賣，6場共計24萬張門票在短時間內全數售罄。主辦單位提醒民眾注意清票時間，切勿購買來路不明的黃牛票。",
-      "has_public_value": true,
-      "to_digest": true,
-      "to_edition": false,
-      "is_topic_candidate": false,
-      "promote_to_edition": false,
-      "google_hot_rank": 24,
-      "google_hot_score": 4.79,
-      "google_hot_matched": false,
-      "google_fallback": true,
-      "candidate_weight": 3.2,
-      "search_keywords": [
-        "蔡依林大巨蛋演唱會 售票"
-      ],
-      "primary": {
-        "batch_code": "N17",
-        "id": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5PREc1U2FOd2xXTkdHNUpXQVdMQmF5UzRKSEwxRFlfNzM0U3NBRnhUMnZSM3FHN015Q1A0YjJDY0xGeGRQVl9UVWMyOE5vOENjSF9yVWR3NjdrVlRMRnNYRWdtRmxGT2s?oc=5",
-        "source": "Marie Claire 美麗佳人",
-        "title": "蔡依林演唱會門票12/14開搶！遠大售票搶票流程、6場票價與實名制一次看",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5PREc1U2FOd2xXTkdHNUpXQVdMQmF5UzRKSEwxRFlfNzM0U3NBRnhUMnZSM3FHN015Q1A0YjJDY0xGeGRQVl9UVWMyOE5vOENjSF9yVWR3NjdrVlRMRnNYRWdtRmxGT2s?oc=5",
-        "published_at": "2026-12-14T08:30:45+08:00",
-        "summary": "蔡依林演唱會門票12/14開搶！遠大售票搶票流程、6場票價與實名制一次看 Marie Claire 美麗佳人 蔡依林6場大巨蛋「24萬張票全搶光」！別灰心還有機會 清票時間出爐 Yahoo新聞 12/14搶票地獄日來了！BIGBANG 高雄加場、蔡依林大巨蛋全區開賣 NOWnews今日新聞 凱基銀行第2波推出蔡依林PLEASURE貴賓專屬限定 中央社 CNA 2027 蔡依林演唱會今天開搶！12/14 中午 12 點全面開賣，遠大售票連結與搶票攻略 蘋果仁",
-        "role": "整合採納",
-        "google_hot_rank": 24,
-        "google_hot_score": 4.79,
-        "google_fallback": true
-      },
-      "supplemental_refs": [],
-      "duplicates": [],
-      "sources": [
-        "Marie Claire 美麗佳人",
-        "Yahoo奇摩新聞",
-        "噓！星聞"
-      ],
-      "source_links": [
-        {
-          "source": "Marie Claire 美麗佳人",
-          "title": "蔡依林演唱會門票12/14開搶！遠大售票搶票流程、6場票價與實名制一次看",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5PREc1U2FOd2xXTkdHNUpXQVdMQmF5UzRKSEwxRFlfNzM0U3NBRnhUMnZSM3FHN015Q1A0YjJDY0xGeGRQVl9UVWMyOE5vOENjSF9yVWR3NjdrVlRMRnNYRWdtRmxGT2s?oc=5",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "title": "蔡依林6場大巨蛋「24萬張票全搶光」！別灰心還有機會 清票時間出爐",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2594%25A1%25E4%25BE%259D%25E6%259E%25976%25E5%25A0%25B4%25E5%25A4%25A7%25E5%25B7%25A8%25E8%259B%258B-24%25E8%2590%25AC%25E5%25BC%25B5%25E7%25A5%25A8%25E5%2585%25A8%25E6%2590%25B6%25E5%2585%2589-%25E5%2588%25A5%25E7%2581%25B0%25E5%25BF%2583%25E9%2582%2584%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583-%25E6%25B8%2585%25E7%25A5%25A8%25E6%2599%2582%25E9%2596%2593%25E5%2587%25BA%25E7%2588%2590-091200558.html&c=11138690441312540790&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.oxanXG-d5c1VSabXM8umjg&pid=News"
-        },
-        {
-          "source": "噓！星聞",
-          "title": "蔡依林大巨蛋6場24萬張門票1小時被掃光！沒搶到這一天還有機會",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2fstars.udn.com%2fstar%2fstory%2f10092%2f9939533&c=1753640701784772325&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.cfz5VJApEHchrz16F2xy1A&pid=News"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "Yahoo奇摩新聞",
-          "title": "蔡依林6場大巨蛋「24萬張票全搶光」！別灰心還有機會 清票時間出爐",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2594%25A1%25E4%25BE%259D%25E6%259E%25976%25E5%25A0%25B4%25E5%25A4%25A7%25E5%25B7%25A8%25E8%259B%258B-24%25E8%2590%25AC%25E5%25BC%25B5%25E7%25A5%25A8%25E5%2585%25A8%25E6%2590%25B6%25E5%2585%2589-%25E5%2588%25A5%25E7%2581%25B0%25E5%25BF%2583%25E9%2582%2584%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583-%25E6%25B8%2585%25E7%25A5%25A8%25E6%2599%2582%25E9%2596%2593%25E5%2587%25BA%25E7%2588%2590-091200558.html&c=11138690441312540790&mkt=zh-tw",
-          "published_at": "Mon, 14 Dec 2026 01:12:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.oxanXG-d5c1VSabXM8umjg&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "噓！星聞",
-          "title": "蔡依林大巨蛋6場24萬張門票1小時被掃光！沒搶到這一天還有機會",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2fstars.udn.com%2fstar%2fstory%2f10092%2f9939533&c=1753640701784772325&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 19:25:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.cfz5VJApEHchrz16F2xy1A&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "Marie Claire 美麗佳人",
-          "title": "蔡依林演唱會門票12/14開搶！遠大售票搶票流程、6場票價與實名制一次看 - Marie Claire 美麗佳人",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5PREc1U2FOd2xXTkdHNUpXQVdMQmF5UzRKSEwxRFlfNzM0U3NBRnhUMnZSM3FHN015Q1A0YjJDY0xGeGRQVl9UVWMyOE5vOENjSF9yVWR3NjdrVlRMRnNYRWdtRmxGT2s?oc=5",
-          "published_at": "Mon, 14 Dec 2026 00:30:45 GMT"
-        }
-      ],
-      "search_comparison_notes": [],
-      "google_cross_angles": [],
-      "length_hint": "",
-      "image": "http://www.bing.com/th?id=ONUT.oxanXG-d5c1VSabXM8umjg&pid=News",
-      "image_source": "Yahoo奇摩新聞",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd6722f54dae9cc2b709eb6fa175&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2594%25A1%25E4%25BE%259D%25E6%259E%25976%25E5%25A0%25B4%25E5%25A4%25A7%25E5%25B7%25A8%25E8%259B%258B-24%25E8%2590%25AC%25E5%25BC%25B5%25E7%25A5%25A8%25E5%2585%25A8%25E6%2590%25B6%25E5%2585%2589-%25E5%2588%25A5%25E7%2581%25B0%25E5%25BF%2583%25E9%2582%2584%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583-%25E6%25B8%2585%25E7%25A5%25A8%25E6%2599%2582%25E9%2596%2593%25E5%2587%25BA%25E7%2588%2590-091200558.html&c=11138690441312540790&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_馬刺隊溫班亞瑪_快艇",
-      "event_action": "new",
-      "content_type": "digest",
-      "category": "國際",
-      "tag": "NBA賽",
-      "title": "溫班亞瑪狂砍46分率馬刺延長賽逆轉快艇 創下鬼神數據",
-      "digest": "美國職籃NBA賽事中，聖安東尼奧馬刺球星溫班亞瑪全場狂轟46分，率領球隊在一度落後的情況下於延長賽逆轉擊敗洛杉磯快艇，展現全能身手。",
-      "has_public_value": true,
-      "to_digest": true,
-      "to_edition": false,
-      "is_topic_candidate": false,
-      "promote_to_edition": false,
-      "google_hot_rank": 28,
-      "google_hot_score": 2.9,
-      "google_hot_matched": false,
-      "google_fallback": true,
-      "candidate_weight": 2.73,
-      "search_keywords": [
-        "馬刺隊溫班亞瑪 快艇"
-      ],
-      "primary": {
-        "batch_code": "N20",
-        "id": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPQkdWSk5GUzViSW44TG5Cd0dLY0pzUkxub3ZaSWlLd3JCc0NsQlRiRE52YURsR3FMTzBZenZkbWszTDNZRHVOOU5KS3ByTENucFVPWS1hZFk4cDhpSXhBc0JjN3VlRFNydm0zRlJSZWVteFl1UFN0MkdYZHkzTG9NZFFVU2JqdHdkYkIycWFkZ1htaG1QcnB6ajEtWFI1bUl5ZnFPTTFyalVKNjVqZGJpcS1Sc0txNV93X1lnWmhpOFUydEJFNnVCd1d1SlJTY29vb1hyM1RRazNrNldvbG1ySnZ1WnlsWVBOR0ZEbkRJYXZZZ3JqSEpIMlZKeFNFa29vOExsdzMwbnprMy1yblpyNUlkY3lTWjNaazU0WE1yVE5TWHY5WkcxMjd3SmkteVgtNEllTHhZek50dGQyVl9CZFpQM01EM085bGx2TFVXbTNmRHBD?oc=5",
-        "source": "Yahoo運動",
-        "title": "斑馬狂砍46分！馬刺OT逆轉快艇 超鬼神數據比肩大夢",
-        "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPQkdWSk5GUzViSW44TG5Cd0dLY0pzUkxub3ZaSWlLd3JCc0NsQlRiRE52YURsR3FMTzBZenZkbWszTDNZRHVOOU5KS3ByTENucFVPWS1hZFk4cDhpSXhBc0JjN3VlRFNydm0zRlJSZWVteFl1UFN0MkdYZHkzTG9NZFFVU2JqdHdkYkIycWFkZ1htaG1QcnB6ajEtWFI1bUl5ZnFPTTFyalVKNjVqZGJpcS1Sc0txNV93X1lnWmhpOFUydEJFNnVCd1d1SlJTY29vb1hyM1RRazNrNldvbG1ySnZ1WnlsWVBOR0ZEbkRJYXZZZ3JqSEpIMlZKeFNFa29vOExsdzMwbnprMy1yblpyNUlkY3lTWjNaazU0WE1yVE5TWHY5WkcxMjd3SmkteVgtNEllTHhZek50dGQyVl9CZFpQM01EM085bGx2TFVXbTNmRHBD?oc=5",
-        "published_at": "2026-12-14T12:05:11+08:00",
-        "summary": "斑馬狂砍46分！馬刺OT逆轉快艇 超鬼神數據比肩大夢 Yahoo運動 NBA》24分超級大逆轉！Wembanyama狂轟46分、板凳殺出奇兵助陣馬刺111比106戲劇性擊退快艇 Yahoo運動 NBA／板凳奇兵狂飆三分助馬刺逆轉溫班亞瑪激動：找回打球樂趣| NBA | 運動 UDN 溫班亞瑪超狂數據飆46分 比肩歐拉朱萬還寫4大神紀錄 ETtoday運動雲 「斑馬」轟46分！ 馬刺逆轉24分落後.延長賽掀翻快艇- 運動 華視新聞網",
-        "role": "整合採納",
-        "google_hot_rank": 28,
-        "google_hot_score": 2.9,
-        "google_fallback": true
-      },
-      "supplemental_refs": [],
-      "duplicates": [],
-      "sources": [
-        "Yahoo運動",
-        "聯合新聞網",
-        "世界新聞網"
-      ],
-      "source_links": [
-        {
-          "source": "Yahoo運動",
-          "title": "斑馬狂砍46分！馬刺OT逆轉快艇 超鬼神數據比肩大夢",
-          "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPQkdWSk5GUzViSW44TG5Cd0dLY0pzUkxub3ZaSWlLd3JCc0NsQlRiRE52YURsR3FMTzBZenZkbWszTDNZRHVOOU5KS3ByTENucFVPWS1hZFk4cDhpSXhBc0JjN3VlRFNydm0zRlJSZWVteFl1UFN0MkdYZHkzTG9NZFFVU2JqdHdkYkIycWFkZ1htaG1QcnB6ajEtWFI1bUl5ZnFPTTFyalVKNjVqZGJpcS1Sc0txNV93X1lnWmhpOFUydEJFNnVCd1d1SlJTY29vb1hyM1RRazNrNldvbG1ySnZ1WnlsWVBOR0ZEbkRJYXZZZ3JqSEpIMlZKeFNFa29vOExsdzMwbnprMy1yblpyNUlkY3lTWjNaazU0WE1yVE5TWHY5WkcxMjd3SmkteVgtNEllTHhZek50dGQyVl9CZFpQM01EM085bGx2TFVXbTNmRHBD?oc=5",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "聯合新聞網",
-          "title": "NBA／板凳奇兵狂飆三分助馬刺逆轉 溫班亞瑪激動：找回打球樂趣",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7002%2f9939528&c=6852190695056776704&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.ZELsBlBNmjia65sKc7tsbg&pid=News"
-        },
-        {
-          "source": "世界新聞網",
-          "title": "NBA／一度落後24分 溫班亞瑪「狂轟46分」率馬刺寫本季最大逆襲",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fwww.worldjournal.com%2fwj%2fstory%2f121225%2f9938828&c=15708597256927982799&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.go2vdHjJji7hqbr4DE2hkg&pid=News"
-        },
-        {
-          "source": "Yahoo運動",
-          "title": "NBA／馬刺落後24分延長賽逆轉快艇 溫班亞馬狂砍46分15籃板寫紀錄 - Yahoo運動",
-          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxQT0VnNXl4SnpMTjJ6Y1B0aEJLOFhJQkdXX2JIemI4YkRfbnZIeFFadTluZDJGVVdsRFBiWFkyTGtRVWFlT3RQaEUtc2NQb1R6eEMwSFFxNFYtYzc5dnhqUmUwbmRwNDFocXpUOXU5dHV6OTJOdDlFOG5DV2hGdFUxa2pfZF9RbHNrSHREdUVNdXB6NnVrZ2tuUmN5LXBCZWJ3Rlg0R1NSdDlnTTRlRFpHTVB5elotN0dJeG1Id2Jsc2h3QjVVTnhQNDliMndXVkJsMmg5bld4R09JODJGM2FZMlR4ZUszbWhVdENnczFtMFhySVJrRVl3ZTItSUVFZjR1Z1p3c0RwbTlldUZObG1xTFRqOW0wUWRRck5VSkJ0WGtERDJKemRjVDdmaFNVeTV3OWN0cmh6MS1VUExGTDJsMzZQU1BwcGZpTnJBclFxdkhZbTZLRXJNdlJ2RXRjbXVURG1aR2hxby1RNENFOVRvRW9HdkR2cHgzaHVURzRwczgxN25nYVAxU0d2QQ?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "聯合新聞網",
-          "title": "NBA／板凳奇兵狂飆三分助馬刺逆轉 溫班亞瑪激動：找回打球樂趣",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7002%2f9939528&c=6852190695056776704&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 19:29:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.ZELsBlBNmjia65sKc7tsbg&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "世界新聞網",
-          "title": "NBA／一度落後24分 溫班亞瑪「狂轟46分」率馬刺寫本季最大逆襲",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fwww.worldjournal.com%2fwj%2fstory%2f121225%2f9938828&c=15708597256927982799&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 20:15:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.go2vdHjJji7hqbr4DE2hkg&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "Yahoo運動",
-          "title": "NBA／馬刺落後24分延長賽逆轉快艇 溫班亞馬狂砍46分15籃板寫紀錄 - Yahoo運動",
-          "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxQT0VnNXl4SnpMTjJ6Y1B0aEJLOFhJQkdXX2JIemI4YkRfbnZIeFFadTluZDJGVVdsRFBiWFkyTGtRVWFlT3RQaEUtc2NQb1R6eEMwSFFxNFYtYzc5dnhqUmUwbmRwNDFocXpUOXU5dHV6OTJOdDlFOG5DV2hGdFUxa2pfZF9RbHNrSHREdUVNdXB6NnVrZ2tuUmN5LXBCZWJ3Rlg0R1NSdDlnTTRlRFpHTVB5elotN0dJeG1Id2Jsc2h3QjVVTnhQNDliMndXVkJsMmg5bld4R09JODJGM2FZMlR4ZUszbWhVdENnczFtMFhySVJrRVl3ZTItSUVFZjR1Z1p3c0RwbTlldUZObG1xTFRqOW0wUWRRck5VSkJ0WGtERDJKemRjVDdmaFNVeTV3OWN0cmh6MS1VUExGTDJsMzZQU1BwcGZpTnJBclFxdkhZbTZLRXJNdlJ2RXRjbXVURG1aR2hxby1RNENFOVRvRW9HdkR2cHgzaHVURzRwczgxN25nYVAxU0d2QQ?oc=5",
-          "published_at": "Mon, 14 Dec 2026 07:07:30 GMT"
-        }
-      ],
-      "search_comparison_notes": [],
-      "google_cross_angles": [],
-      "length_hint": "",
-      "image": "http://www.bing.com/th?id=ONUT.ZELsBlBNmjia65sKc7tsbg&pid=News",
-      "image_source": "聯合新聞網",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbd688e3844bb9d4ee34582f94c16&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7002%2f9939528&c=6852190695056776704&mkt=zh-tw"
+      "image": "http://www.bing.com/th?id=ONUT.71Z1IW6QaGuRzUsqrW9hng&pid=News",
+      "image_source": "台視新聞網",
+      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fc38f2a0d4222b0ab54fdfa1a6862&url=https%3a%2f%2fnews.ttv.com.tw%2fnews%2f11512140015900N&c=8852411812820363312&mkt=zh-tw"
     }
   ],
   "total_usage": {
-    "prompt_tokens": 24026,
-    "candidates_tokens": 763,
-    "total_tokens": 24789
+    "prompt_tokens": 10894,
+    "candidates_tokens": 210,
+    "total_tokens": 11104
   },
   "batches": [
     {
       "batch_index": 1,
       "status": "ok",
       "error": "",
-      "input_count": 20,
+      "input_count": 1,
       "entries": [
         {
-          "fp": "1214_台中西區死亡車禍_混凝土攪拌車",
+          "fp": "1214_高雄貨車司機車禍_死傷搜救",
           "matched_fp": "",
           "match_existing": false,
           "action": "new",
           "has_new_progress": false,
-          "progress_summary": "台中市西區發生嚴重交通事故，一輛機車與混凝土攪拌車在路口發生碰撞，騎士遭到捲入車底，經警消救出已明顯死亡，詳細肇事原因尚待警方調查釐清。",
+          "progress_summary": "高雄一名貨車司機將車輛停放路邊進行卸貨作業時，遭到後方休旅車猛烈撞擊，導致司機當場臟器外露身亡。家屬聞訊悲痛欲絕，詳細肇事原因與責任歸屬仍待警方進一步調查釐清。",
           "primary_id": "N1",
           "duplicate_ids": [],
           "category": "社會",
-          "tag": "交通事故",
-          "title": "台中西區死亡車禍 機車騎士遭混凝土攪拌車捲入身亡",
-          "digest": "台中市西區發生嚴重交通事故，一輛機車與混凝土攪拌車在路口發生碰撞，騎士遭到捲入車底，經警消救出已明顯死亡，詳細肇事原因尚待警方調查釐清。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1213_鋒面南下冷氣團預警_降溫",
-          "matched_fp": "1213_鋒面南下冷氣團預警_降溫",
-          "match_existing": true,
-          "action": "append_update",
-          "has_new_progress": true,
-          "progress_summary": "氣象署指出東北季風增強及冷氣團南下，全台各地降溫明顯，北部與東半部轉為溼涼有雨的天氣型態。",
-          "primary_id": "N2",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "氣象署指出東北季風增強及冷氣團南下，全台各地降溫明顯，北部與東半部轉為溼涼有雨的天氣型態。",
-          "has_public_value": true,
-          "to_digest": false,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "冷氣團降溫",
-            "氣象署預報"
-          ]
-        },
-        {
-          "fp": "1214_蔡依林大巨蛋演唱會_售票",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "歌手蔡依林台北大巨蛋演唱會門票正式開賣，6場共計24萬張門票在短時間內全數售罄。主辦單位提醒民眾注意清票時間，切勿購買來路不明的黃牛票。",
-          "primary_id": "N17",
-          "duplicate_ids": [],
-          "category": "民生",
-          "tag": "演唱會售",
-          "title": "蔡依林大巨蛋演唱會門票開搶 24萬張票全數秒殺售罄",
-          "digest": "歌手蔡依林台北大巨蛋演唱會門票正式開賣，6場共計24萬張門票在短時間內全數售罄。主辦單位提醒民眾注意清票時間，切勿購買來路不明的黃牛票。",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1214_馬刺隊溫班亞瑪_快艇",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "美國職籃NBA賽事中，聖安東尼奧馬刺球星溫班亞瑪全場狂轟46分，率領球隊在一度落後的情況下於延長賽逆轉擊敗洛杉磯快艇，展現全能身手。",
-          "primary_id": "N20",
-          "duplicate_ids": [],
-          "category": "國際",
-          "tag": "NBA賽",
-          "title": "溫班亞瑪狂砍46分率馬刺延長賽逆轉快艇 創下鬼神數據",
-          "digest": "美國職籃NBA賽事中，聖安東尼奧馬刺球星溫班亞瑪全場狂轟46分，率領球隊在一度落後的情況下於延長賽逆轉擊敗洛杉磯快艇，展現全能身手。",
+          "tag": "道路安全",
+          "title": "高雄貨車司機路邊卸貨遭休旅車猛撞 臟器外露當場身亡",
+          "digest": "高雄一名貨車司機將車輛停放路邊進行卸貨作業時，遭到後方休旅車猛烈撞擊，導致司機當場臟器外露身亡。家屬聞訊悲痛欲絕，詳細肇事原因與責任歸屬仍待警方進一步調查釐清。",
           "has_public_value": true,
           "to_digest": true,
           "to_edition": false,
@@ -657,27 +364,13 @@
       ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 12836,
-        "candidates_tokens": 762,
-        "total_tokens": 13598
+        "prompt_tokens": 10894,
+        "candidates_tokens": 210,
+        "total_tokens": 11104
       },
-      "raw_text": "[\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_台中西區死亡車禍_混凝土攪拌車\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"交通事故\",\n    \"title\": \"台中西區死亡車禍 機車騎士遭混凝土攪拌車捲入身亡\",\n    \"digest\": \"台中市西區發生嚴重交通事故，一輛機車與混凝土攪拌車在路口發生碰撞，騎士遭到捲入車底，經警消救出已明顯死亡，詳細肇事原因尚待警方調查釐清。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1213_鋒面南下冷氣團預警_降溫\",\n    \"fp\": \"1213_鋒面南下冷氣團預警_降溫\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"氣象署指出東北季風增強及冷氣團南下，全台各地降溫明顯，北部與東半部轉為溼涼有雨的天氣型態。\",\n    \"search_keywords\": [\n      \"冷氣團降溫\",\n      \"氣象署預報\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_蔡依林大巨蛋演唱會_售票\",\n    \"primary_id\": \"N17\",\n    \"duplicate_ids\": [],\n    \"category\": \"民生\",\n    \"tag\": \"演唱會售票\",\n    \"title\": \"蔡依林大巨蛋演唱會門票開搶 24萬張票全數秒殺售罄\",\n    \"digest\": \"歌手蔡依林台北大巨蛋演唱會門票正式開賣，6場共計24萬張門票在短時間內全數售罄。主辦單位提醒民眾注意清票時間，切勿購買來路不明的黃牛票。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_馬刺隊溫班亞瑪_快艇\",\n    \"primary_id\": \"N20\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"NBA賽事\",\n    \"title\": \"溫班亞瑪狂砍46分率馬刺延長賽逆轉快艇 創下鬼神數據\",\n    \"digest\": \"美國職籃NBA賽事中，聖安東尼奧馬刺球星溫班亞瑪全場狂轟46分，率領球隊在一度落後的情況下於延長賽逆轉擊敗洛杉磯快艇，展現全能身手。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
-    },
-    {
-      "batch_index": 2,
-      "status": "ok",
-      "error": "",
-      "input_count": 6,
-      "entries": [],
-      "advertorial_skipped": 0,
-      "usage": {
-        "prompt_tokens": 11190,
-        "candidates_tokens": 1,
-        "total_tokens": 11191
-      },
-      "raw_text": "[]"
+      "raw_text": "[\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_高雄貨車司機車禍_死傷搜救\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"社會\",\n    \"tag\": \"道路安全\",\n    \"title\": \"高雄貨車司機路邊卸貨遭休旅車猛撞 臟器外露當場身亡\",\n    \"digest\": \"高雄一名貨車司機將車輛停放路邊進行卸貨作業時，遭到後方休旅車猛烈撞擊，導致司機當場臟器外露身亡。家屬聞訊悲痛欲絕，詳細肇事原因與責任歸屬仍待警方進一步調查釐清。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
     }
   ],
-  "slot": "run_1756",
-  "generated_at": "2026-12-14T17:56:40+08:00"
+  "slot": "run_1823",
+  "generated_at": "2026-12-14T18:23:04+08:00"
 }
