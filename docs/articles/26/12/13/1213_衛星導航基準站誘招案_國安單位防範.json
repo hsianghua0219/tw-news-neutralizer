@@ -1,20 +1,22 @@
 {
   "fp": "1213_衛星導航基準站誘招案_國安單位防範",
   "content_type": "edition",
-  "slot": "run_0057",
+  "slot": "run_1428",
   "generated_at": "2026-12-14T00:57:14+08:00",
   "title": "境外業者利誘台民架設導航基準站 國安單位示警",
   "category": "社會",
   "tag": "資安防護",
   "published_at": "2026-12-13T20:12:47+08:00",
-  "background": "境外業者近期以金錢報酬及免費高精度定位為誘因，招募台灣民眾在屋頂架設全球導航衛星系統（GNSS）基準站。台灣安全官員證實，相關設備與中國大陸軍工體系及「北斗衛星」系統高度關聯，恐遭利用以提升中共飛彈與無人機的攻擊精準度，對國家安全構成潛在威脅。根據安全與統計資訊，這套境外GNSS定位系統目前在全台已布建達47處基準站。相關單位指出，民眾若因誤信網路廣告而私自安裝未經許可的無線電或通訊相關設備，不僅可能淪為軍事定位的幫兇，亦已違反我國相關電信法規，將面臨主管機關的查處與重罰。",
+  "background": "境外業者近期以金錢報酬及免費高精度定位為誘因，招募台灣民眾在屋頂架設全球導航衛星系統（GNSS）基準站。台灣安全官員證實，相關設備與中國大陸軍工體系及「北斗衛星」系統高度關聯，恐遭利用以提升中共飛彈與無人機的攻擊精準度，對國家安全構成潛在威脅。根據安全與統計資訊，這套境外GNSS定位系統目前在全台已布建達47處基準站。相關單位指出，民眾若因誤信網路廣告而私自安裝未經許可的無線電或通訊相關設備，不僅可能淪為軍事定位的幫兇，亦已違反我國相關電信法規，將面臨主管機關的查處與重罰。\n\n【後續進展｜12/14 14:28】國防部長顧立雄針對境外業者利誘民眾架設衛星導航基準站案回應表示，國防部已與相關國安單位密切掌握訊息，將站在作戰安全角度持續研析與因應，並呼籲民眾切勿裝設不合法裝備。",
   "perspectives": {
     "side_a": {
       "label": "國安與主管機關",
       "points": [
         "指出境外業者以報酬與免費高精度定位利誘民眾架設基準站，實質連結中國軍工體系與北斗衛星。",
         "警告相關設備與數據回傳行為，恐遭敵方應用於提升飛彈與無人機對台攻擊之精準度。",
-        "強調民眾私自安裝違法通訊設備將違反《電信法》並面臨重罰，呼籲民眾提高警覺切勿受騙。"
+        "強調民眾私自安裝違法通訊設備將違反《電信法》並面臨重罰，呼籲民眾提高警覺切勿受騙。",
+        "國防部長顧立雄證實國防部與國安單位已密切掌握境外業者誘架導航基準站之訊息。",
+        "強調國防部將從作戰安全角度進行研析與因應，並呼籲民眾切勿裝設不合法裝備。"
       ]
     },
     "side_b": {
@@ -77,13 +79,67 @@
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece861eed4f5eada8cfd3f0db42b9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E6%258F%25AD%25E4%25B8%25AD%25E5%2585%25B1%25E5%259C%25A8%25E5%258F%25B0%25E6%258B%259B%25E5%258B%259F%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E8%25A8%25AD-%25E5%258C%2597%25E6%2596%2597%25E5%25AE%259A%25E4%25BD%258D%25E7%25B3%25BB%25E7%25B5%25B1-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25E6%259B%259D%25E5%259C%258B%25E5%25AE%2589%25E9%25A2%25A8%25E9%259A%25AA-%25E6%259F%25A5%25E7%258D%25B2%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-134757590.html&c=284320979952807591&mkt=zh-tw",
       "published_at": "Sun, 13 Dec 2026 05:48:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.0eB1PjrFPPY4Ml0oVu_hwQ&pid=News"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "顧立雄：密切掌握非法導航基準站 籲民眾勿裝設不合法裝備",
+      "url": "https://www.cna.com.tw/news/aipl/202612140044.aspx",
+      "published_at": "2026-12-14T11:03:19+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "境外業者利誘民眾架導航基準站 恐助對岸精準打擊 顧立雄：國安單位密切掌握",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca6b15947bc81f0dfabc5f44e43&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E5%2588%25A9%25E8%25AA%2598%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E6%2581%2590%25E5%258A%25A9%25E5%25B0%258D%25E5%25B2%25B8%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E5%259C%258B%25E5%25AE%2589%25E5%2596%25AE%25E4%25BD%258D%25E5%25AF%2586%25E5%2588%2587%25E6%258E%258C%25E6%258F%25A1-053524550.html&c=12842434127903295965&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HCxAj5nTE8WWVg-97dsDjg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "衛星導航基站影響國安？顧立雄：民眾勿裝設不合法裝備",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca6b15947bc81f0dfabc5f44e43&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9939067&c=6135018165691271481&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.w2ZE1f6pAUYa0Et4GTUnuA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "民進黨團示警：境外業者誘架導航基準站恐害國安 籲民眾拒利誘",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca6b15947bc81f0dfabc5f44e43&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9938834&c=17485042289126035516&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.y1eB1FOumkOzrmZR1pBAyQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "境外業者利誘民眾架導航基準站 恐助對岸精準打擊 顧立雄：國安單位密切掌握",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca77985447cbf703bcb8ebe2c4b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E5%2588%25A9%25E8%25AA%2598%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E6%2581%2590%25E5%258A%25A9%25E5%25B0%258D%25E5%25B2%25B8%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E5%259C%258B%25E5%25AE%2589%25E5%2596%25AE%25E4%25BD%258D%25E5%25AF%2586%25E5%2588%2587%25E6%258E%258C%25E6%258F%25A1-053524550.html&c=12842434127903295965&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HCxAj5nTE8WWVg-97dsDjg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "衛星導航基站影響國安？顧立雄：民眾勿裝設不合法裝備",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca77985447cbf703bcb8ebe2c4b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9939067&c=6135018165691271481&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.w2ZE1f6pAUYa0Et4GTUnuA&pid=News"
     }
   ],
   "source_names": [
     "中央通訊社",
     "Yahoo奇摩新聞",
     "華視新聞網",
-    "中天新聞網"
+    "中天新聞網",
+    "聯合新聞網"
   ],
   "related_links": [
     {
@@ -130,6 +186,51 @@
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece861eed4f5eada8cfd3f0db42b9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E6%258F%25AD%25E4%25B8%25AD%25E5%2585%25B1%25E5%259C%25A8%25E5%258F%25B0%25E6%258B%259B%25E5%258B%259F%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E8%25A8%25AD-%25E5%258C%2597%25E6%2596%2597%25E5%25AE%259A%25E4%25BD%258D%25E7%25B3%25BB%25E7%25B5%25B1-%25E5%25AE%2589%25E5%2585%25A8%25E5%2596%25AE%25E4%25BD%258D%25E6%259B%259D%25E5%259C%258B%25E5%25AE%2589%25E9%25A2%25A8%25E9%259A%25AA-%25E6%259F%25A5%25E7%258D%25B2%25E5%25B0%2587%25E9%2587%258D%25E7%25BD%25B0-134757590.html&c=284320979952807591&mkt=zh-tw",
       "published_at": "Sun, 13 Dec 2026 05:48:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.0eB1PjrFPPY4Ml0oVu_hwQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "境外業者利誘民眾架導航基準站 恐助對岸精準打擊 顧立雄：國安單位密切掌握",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca6b15947bc81f0dfabc5f44e43&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E5%2588%25A9%25E8%25AA%2598%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E6%2581%2590%25E5%258A%25A9%25E5%25B0%258D%25E5%25B2%25B8%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E5%259C%258B%25E5%25AE%2589%25E5%2596%25AE%25E4%25BD%258D%25E5%25AF%2586%25E5%2588%2587%25E6%258E%258C%25E6%258F%25A1-053524550.html&c=12842434127903295965&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HCxAj5nTE8WWVg-97dsDjg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "衛星導航基站影響國安？顧立雄：民眾勿裝設不合法裝備",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca6b15947bc81f0dfabc5f44e43&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9939067&c=6135018165691271481&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.w2ZE1f6pAUYa0Et4GTUnuA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "民進黨團示警：境外業者誘架導航基準站恐害國安 籲民眾拒利誘",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca6b15947bc81f0dfabc5f44e43&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9938834&c=17485042289126035516&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.y1eB1FOumkOzrmZR1pBAyQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "境外業者利誘民眾架導航基準站 恐助對岸精準打擊 顧立雄：國安單位密切掌握",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca77985447cbf703bcb8ebe2c4b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25A2%2583%25E5%25A4%2596%25E6%25A5%25AD%25E8%2580%2585%25E5%2588%25A9%25E8%25AA%2598%25E6%25B0%2591%25E7%259C%25BE%25E6%259E%25B6%25E5%25B0%258E%25E8%2588%25AA%25E5%259F%25BA%25E6%25BA%2596%25E7%25AB%2599-%25E6%2581%2590%25E5%258A%25A9%25E5%25B0%258D%25E5%25B2%25B8%25E7%25B2%25BE%25E6%25BA%2596%25E6%2589%2593%25E6%2593%258A-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E5%259C%258B%25E5%25AE%2589%25E5%2596%25AE%25E4%25BD%258D%25E5%25AF%2586%25E5%2588%2587%25E6%258E%258C%25E6%258F%25A1-053524550.html&c=12842434127903295965&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HCxAj5nTE8WWVg-97dsDjg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "衛星導航基站影響國安？顧立雄：民眾勿裝設不合法裝備",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca77985447cbf703bcb8ebe2c4b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9939067&c=6135018165691271481&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.w2ZE1f6pAUYa0Et4GTUnuA&pid=News"
     }
   ],
   "article_file": "./articles/26/12/13/1213_衛星導航基準站誘招案_國安單位防範.json",
@@ -143,7 +244,18 @@
     "summary": "（中央社記者游凱翔台北13日電）境外業者近期以報酬及免費高精度定位為誘因，招募台灣民眾在屋頂架設全球導航衛星系統（GNSS）基準站；台灣安全官員今天證實，該設備與中國軍工體系及北斗衛星系統有關，恐被用於提升中共飛彈、無人機的攻擊精準度。",
     "role": "整合採納"
   },
-  "supplemental_refs": [],
+  "supplemental_refs": [
+    {
+      "batch_code": "N21",
+      "id": "https://www.cna.com.tw/news/aipl/202612140044.aspx",
+      "source": "中央通訊社",
+      "title": "顧立雄：密切掌握非法導航基準站 籲民眾勿裝設不合法裝備",
+      "url": "https://www.cna.com.tw/news/aipl/202612140044.aspx",
+      "published_at": "2026-12-14T11:03:19+08:00",
+      "summary": "（中央社記者游凱翔台北14日電）境外業者引誘民眾架設導航基準站，恐助中共精準打擊。國防部長顧立雄今天表示，已與相關國安單位密切掌握訊息，國防部會站在作戰安全角度研析、因應，也呼籲民眾不要裝設不合法的裝備。",
+      "role": "整合採納"
+    }
+  ],
   "related_coverage": [
     {
       "role": "相關新聞",
@@ -191,5 +303,14 @@
       "image": "http://www.bing.com/th?id=ONUT.0eB1PjrFPPY4Ml0oVu_hwQ&pid=News"
     }
   ],
-  "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News"
+  "image": "http://www.bing.com/th?id=ONUT.O-nfHPo3FGiGqNebIqWpHQ&pid=News",
+  "updates": [
+    {
+      "slot": "run_1428",
+      "updated_at": "2026-12-14T14:28:11+08:00",
+      "note": "國防部長顧立雄針對境外業者利誘民眾架設衛星導航基準站案回應表示，國防部已與相關國安單位密切掌握訊息，將站在作戰安全角度持續研析與因應，並呼籲民眾切勿裝設不合法裝備。"
+    }
+  ],
+  "updated_at": "2026-12-14T14:28:11+08:00",
+  "importance_score": 57.0
 }

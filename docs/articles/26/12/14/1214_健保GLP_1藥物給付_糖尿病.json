@@ -1,0 +1,193 @@
+{
+  "fp": "1214_健保GLP_1藥物給付_糖尿病",
+  "content_type": "edition",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "健保署放寬糖尿病GLP-1藥物給付 預計2027年正式上路",
+  "category": "民生",
+  "tag": "健保給付",
+  "published_at": "2026-12-14T14:03:07+08:00",
+  "background": "台灣約每10位成人就有1人罹患糖尿病，俗稱「瘦瘦針」的GLP-1受體促效劑問世以來造福不少患者，但過去僅有極低比例使用健保申報該類藥物。為提升糖友用藥可近性與治療品質，健保署近日宣布並規劃放寬糖尿病用藥GLP-1受體促效劑的給付標準，預計於2027年正式實施，期盼藉此擴大適用病人群體。醫界與相關團體指出，年輕糖友的控糖情形常面臨挑戰，部分族群的糖化血色素偏高。隨著健保放寬給付條件，預期能讓更多病友在健康遭受不可逆傷害前獲得適切治療。這不僅有助於改善患者的血糖數字，更能進一步降低中風、腎衰竭需洗腎以及心臟病等嚴重併發症的風險，減輕家庭與醫療系統的長遠負擔。",
+  "perspectives": {
+    "side_a": {
+      "label": "健保署與醫療專家",
+      "points": [
+        "放寬糖尿病用藥GLP-1受體促效劑給付標準，預計2027年正式上路。",
+        "擴大適用病人群體，提升糖友用藥可近性與整體治療品質。",
+        "助於患者在健康受不可逆傷害前及早治療，降低中風、洗腎與心臟病等併發症風險。"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "相關藥物給付實際實施細節與適用條件，請以衛生福利部中央健康保險署最新公告為準。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央廣播電臺 Rti",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路 - Rti 中央廣播電臺",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9OOWMxelA3TFZQTndOLTEyWFlrQ3lfbENtLW0zb2VuVUNTenVydEp5aExxaTBDM2otZ0hDc0RkVWZuNmxhZF9qWTJiUkRLbFRMSXNpenNwNlM?oc=5",
+      "published_at": "2026-12-14T14:03:07+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057344&c=7446318369099290911&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "「瘦瘦針」健保放寬！胰妥讚明元旦起下修門檻 2600糖友受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214002709-260405&c=9484948166674511511&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.45GvdXv0TCiFNmRMWn4CYQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "健保放寬糖尿病GLP-1藥物給付 116年上路逾千人受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2581%25A5%25E4%25BF%259D%25E6%2594%25BE%25E5%25AF%25AC%25E7%25B3%2596%25E5%25B0%25BF%25E7%2597%2585glp-1%25E8%2597%25A5%25E7%2589%25A9%25E7%25B5%25A6%25E4%25BB%2598-116%25E5%25B9%25B4%25E4%25B8%258A%25E8%25B7%25AF%25E9%2580%25BE%25E5%258D%2583%25E4%25BA%25BA%25E5%258F%2597%25E6%2583%25A0-055203556.html&c=10663637325938000219&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9bbb3b4038928a04ca684e75d1&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057344&c=7446318369099290911&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「瘦瘦針」控糖健保給付放寬！明年元旦上路、胰妥讚支付價降302元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9bbb3b4038928a04ca684e75d1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2598%25A6%25E7%2598%25A6%25E9%2587%259D-%25E6%258E%25A7%25E7%25B3%2596%25E5%2581%25A5%25E4%25BF%259D%25E7%25B5%25A6%25E4%25BB%2598%25E6%2594%25BE%25E5%25AF%25AC-%25E6%2598%258E%25E5%25B9%25B4%25E5%2585%2583%25E6%2597%25A6%25E4%25B8%258A%25E8%25B7%25AF-%25E8%2583%25B0%25E5%25A6%25A5%25E8%25AE%259A%25E6%2594%25AF%25E4%25BB%2598%25E5%2583%25B9%25E9%2599%258D302%25E5%2585%2583-050600632.html&c=13367037746668131475&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._Qx4lkBFci8ft6558zg2Hw&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央廣播電臺 Rti",
+    "中央廣播電臺",
+    "中時新聞網",
+    "Yahoo奇摩新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057344&c=7446318369099290911&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "「瘦瘦針」健保放寬！胰妥讚明元旦起下修門檻 2600糖友受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214002709-260405&c=9484948166674511511&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.45GvdXv0TCiFNmRMWn4CYQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "健保放寬糖尿病GLP-1藥物給付 116年上路逾千人受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2581%25A5%25E4%25BF%259D%25E6%2594%25BE%25E5%25AF%25AC%25E7%25B3%2596%25E5%25B0%25BF%25E7%2597%2585glp-1%25E8%2597%25A5%25E7%2589%25A9%25E7%25B5%25A6%25E4%25BB%2598-116%25E5%25B9%25B4%25E4%25B8%258A%25E8%25B7%25AF%25E9%2580%25BE%25E5%258D%2583%25E4%25BA%25BA%25E5%258F%2597%25E6%2583%25A0-055203556.html&c=10663637325938000219&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9bbb3b4038928a04ca684e75d1&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057344&c=7446318369099290911&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「瘦瘦針」控糖健保給付放寬！明年元旦上路、胰妥讚支付價降302元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9bbb3b4038928a04ca684e75d1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2598%25A6%25E7%2598%25A6%25E9%2587%259D-%25E6%258E%25A7%25E7%25B3%2596%25E5%2581%25A5%25E4%25BF%259D%25E7%25B5%25A6%25E4%25BB%2598%25E6%2594%25BE%25E5%25AF%25AC-%25E6%2598%258E%25E5%25B9%25B4%25E5%2585%2583%25E6%2597%25A6%25E4%25B8%258A%25E8%25B7%25AF-%25E8%2583%25B0%25E5%25A6%25A5%25E8%25AE%259A%25E6%2594%25AF%25E4%25BB%2598%25E5%2583%25B9%25E9%2599%258D302%25E5%2585%2583-050600632.html&c=13367037746668131475&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._Qx4lkBFci8ft6558zg2Hw&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_健保GLP_1藥物給付_糖尿病.json",
+  "primary_source": {
+    "batch_code": "N12",
+    "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9OOWMxelA3TFZQTndOLTEyWFlrQ3lfbENtLW0zb2VuVUNTenVydEp5aExxaTBDM2otZ0hDc0RkVWZuNmxhZF9qWTJiUkRLbFRMSXNpenNwNlM?oc=5",
+    "source": "中央廣播電臺 Rti",
+    "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路 - Rti 中央廣播電臺",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9OOWMxelA3TFZQTndOLTEyWFlrQ3lfbENtLW0zb2VuVUNTenVydEp5aExxaTBDM2otZ0hDc0RkVWZuNmxhZF9qWTJiUkRLbFRMSXNpenNwNlM?oc=5",
+    "published_at": "2026-12-14T14:03:07+08:00",
+    "summary": "健保放寬糖尿病GLP-1藥物給付 2027年上路 Rti 中央廣播電臺",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057344&c=7446318369099290911&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "「瘦瘦針」健保放寬！胰妥讚明元旦起下修門檻 2600糖友受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214002709-260405&c=9484948166674511511&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.45GvdXv0TCiFNmRMWn4CYQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "健保放寬糖尿病GLP-1藥物給付 116年上路逾千人受惠",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9b78104dbf842b10d917d20642&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2581%25A5%25E4%25BF%259D%25E6%2594%25BE%25E5%25AF%25AC%25E7%25B3%2596%25E5%25B0%25BF%25E7%2597%2585glp-1%25E8%2597%25A5%25E7%2589%25A9%25E7%25B5%25A6%25E4%25BB%2598-116%25E5%25B9%25B4%25E4%25B8%258A%25E8%25B7%25AF%25E9%2580%25BE%25E5%258D%2583%25E4%25BA%25BA%25E5%258F%2597%25E6%2583%25A0-055203556.html&c=10663637325938000219&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "健保放寬糖尿病GLP-1藥物給付 2027年上路",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9bbb3b4038928a04ca684e75d1&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057344&c=7446318369099290911&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「瘦瘦針」控糖健保給付放寬！明年元旦上路、胰妥讚支付價降302元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9bbb3b4038928a04ca684e75d1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2598%25A6%25E7%2598%25A6%25E9%2587%259D-%25E6%258E%25A7%25E7%25B3%2596%25E5%2581%25A5%25E4%25BF%259D%25E7%25B5%25A6%25E4%25BB%2598%25E6%2594%25BE%25E5%25AF%25AC-%25E6%2598%258E%25E5%25B9%25B4%25E5%2585%2583%25E6%2597%25A6%25E4%25B8%258A%25E8%25B7%25AF-%25E8%2583%25B0%25E5%25A6%25A5%25E8%25AE%259A%25E6%2594%25AF%25E4%25BB%2598%25E5%2583%25B9%25E9%2599%258D302%25E5%2585%2583-050600632.html&c=13367037746668131475&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._Qx4lkBFci8ft6558zg2Hw&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+  "importance_score": 32.0
+}

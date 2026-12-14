@@ -1,0 +1,221 @@
+{
+  "fp": "1214_後備教召改一年一召_國防部",
+  "content_type": "edition",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "後備教召明年起改一年一召 國防部允諾研議補償機制",
+  "category": "政策",
+  "tag": "後備教召",
+  "published_at": "2026-12-14T13:10:11+08:00",
+  "background": "國防部宣布自明（2027）年起，後備軍人教育召集將調整為「1年1次、每次14天、連召4年」。相關查詢系統於本（12）月9日開放後隨即引發熱議與部分民怨，外界憂心新制將對後備軍人的工作收入、生活安排、生計與家庭照顧造成衝擊，亦有民眾反映召訓地點與居住地距離過遠等問題。對此，國防部長顧立雄表示，後備戰力是整體聯合作戰的關鍵，近日已收到許多社會各界的回饋意見。針對外界關注的制度周延性與衝擊，國防部將蒐整相關意見並全面檢討，承諾進一步研議教召制度的補償機制，期盼在強化後備防衛戰力的同時，也能將對民眾生活的影響降至最低。",
+  "perspectives": {
+    "side_a": {
+      "label": "國防部與執政黨團",
+      "points": [
+        "強調後備戰力為聯合作戰的關鍵戰力，教召新制旨在提升整體防衛量能。",
+        "針對新制引發的民怨與回饋，國防部長顧立雄承諾將全面檢討，並進一步研議教召補償機制，降低對民眾工作與生活的衝擊。",
+        "民進黨立法院黨團呼籲，教召天數與制度調整涉及專業軍事評估，國防部應妥善規劃並完善配套補償措施。"
+      ]
+    },
+    "side_b": {
+      "label": "在野黨與社會各界",
+      "points": [
+        "國民黨立委質疑新制引發民怨，批評部分訓練內容流於形式，且後勤宿營與醫療量能恐有不足。",
+        "點出休假緩衝、生計與家庭照顧等缺口，並質疑若7天即可完成之訓練，拉長至14天的必要性與合理性。",
+        "擔憂跨區召訓（如居住北部卻至離島受訓）等衍生問題，呼籲正視對民眾生活與職場的實質干擾。"
+      ]
+    }
+  },
+  "notice": "教召新制查詢與異動請依國防部全民防衛動員署最新公告為準。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "教召明年起改1年1次、每次14天 國防部長顧立雄允研議補償機制",
+      "url": "https://news.pts.org.tw/article/839918",
+      "published_at": "2026-12-14T13:10:11+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "教召1年1次14天 顧立雄：研議補償機制",
+      "url": "https://www.cna.com.tw/news/aipl/202612140043.aspx",
+      "published_at": "2026-12-14T11:03:17+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "mknews",
+      "title": "教召新制改為1年1次引發反彈,國防部回應與補償機制最新進展 顧立雄允檢討",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fmknews.com.tw%2f2026%2f12%2f1033101%2f&c=8462735546443934613&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 on MSN",
+      "title": "1年1次14天教召 顧立雄：研議補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f1%25E5%25B9%25B41%25E6%25AC%25A114%25E5%25A4%25A9%25E6%2595%2599%25E5%258F%25AC-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E7%25A0%2594%25E8%25AD%25B0%25E8%25A3%259C%25E5%2584%259F%25E6%25A9%259F%25E5%2588%25B6%2far-AA2jupTY&c=1830962355672757099&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 20:44:39 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.WzbETKEvmudsJANQ-yih2g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "教召明年起改1年1次、每次14天 國防部長顧立雄允研議補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839918&c=902848652317324035&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1Y4coB5zmNAB6eRiXeO_2Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "教召14天惹議 民進黨團籲國防部完善補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c93f8554b5888dc0c37526b8bda&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC14%25E5%25A4%25A9%25E6%2583%25B9%25E8%25AD%25B0-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598%25E7%25B1%25B2%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E5%25AE%258C%25E5%2596%2584%25E8%25A3%259C%25E5%2584%259F%25E6%25A9%259F%25E5%2588%25B6-044106643.html&c=6892414696054486820&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PIUHciII7rc3fN43UtIIhQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "mknews",
+      "title": "教召新制改為1年1次引發反彈,國防部回應與補償機制最新進展 顧立雄允檢討",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c93f8554b5888dc0c37526b8bda&url=https%3a%2f%2fmknews.com.tw%2f2026%2f12%2f1033101%2f&c=8462735546443934613&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "中央通訊社",
+    "mknews",
+    "中央社 on MSN",
+    "公視新聞網 PNN",
+    "Yahoo奇摩新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "mknews",
+      "title": "教召新制改為1年1次引發反彈,國防部回應與補償機制最新進展 顧立雄允檢討",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fmknews.com.tw%2f2026%2f12%2f1033101%2f&c=8462735546443934613&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 on MSN",
+      "title": "1年1次14天教召 顧立雄：研議補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f1%25E5%25B9%25B41%25E6%25AC%25A114%25E5%25A4%25A9%25E6%2595%2599%25E5%258F%25AC-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E7%25A0%2594%25E8%25AD%25B0%25E8%25A3%259C%25E5%2584%259F%25E6%25A9%259F%25E5%2588%25B6%2far-AA2jupTY&c=1830962355672757099&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 20:44:39 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.WzbETKEvmudsJANQ-yih2g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "教召明年起改1年1次、每次14天 國防部長顧立雄允研議補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839918&c=902848652317324035&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1Y4coB5zmNAB6eRiXeO_2Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "教召14天惹議 民進黨團籲國防部完善補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c93f8554b5888dc0c37526b8bda&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC14%25E5%25A4%25A9%25E6%2583%25B9%25E8%25AD%25B0-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598%25E7%25B1%25B2%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E5%25AE%258C%25E5%2596%2584%25E8%25A3%259C%25E5%2584%259F%25E6%25A9%259F%25E5%2588%25B6-044106643.html&c=6892414696054486820&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PIUHciII7rc3fN43UtIIhQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "mknews",
+      "title": "教召新制改為1年1次引發反彈,國防部回應與補償機制最新進展 顧立雄允檢討",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c93f8554b5888dc0c37526b8bda&url=https%3a%2f%2fmknews.com.tw%2f2026%2f12%2f1033101%2f&c=8462735546443934613&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_後備教召改一年一召_國防部.json",
+  "primary_source": {
+    "batch_code": "N12",
+    "id": "https://news.pts.org.tw/article/839918",
+    "source": "公視新聞網",
+    "title": "教召明年起改1年1次、每次14天 國防部長顧立雄允研議補償機制",
+    "url": "https://news.pts.org.tw/article/839918",
+    "published_at": "2026-12-14T13:10:11+08:00",
+    "summary": "國防部宣布，後備軍人教召明（2027）年起改為1年1召、一次14天、連召4年，卻也引發部分民怨，擔心影響工作和生活。國防部長顧立雄承諾會檢討精進，研議補償制度，把影響降到最低，也強調後備戰力是聯合作戰的關鍵戰力。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N22",
+      "id": "https://www.cna.com.tw/news/aipl/202612140043.aspx",
+      "source": "中央通訊社",
+      "title": "教召1年1次14天 顧立雄：研議補償機制",
+      "url": "https://www.cna.com.tw/news/aipl/202612140043.aspx",
+      "published_at": "2026-12-14T11:03:17+08:00",
+      "summary": "（中央社記者游凱翔台北14日電）國軍教育召集自明年起調整為「1年1次、每次14天」。國防部長顧立雄今天表示，近日收到很多回饋意見，涉及到如何周延制度讓影響降到最低，會對此蒐整相關意見並全面檢討，進一步研議教召制度的補償機制。",
+      "role": "相關新聞"
+    }
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "mknews",
+      "title": "教召新制改為1年1次引發反彈,國防部回應與補償機制最新進展 顧立雄允檢討",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fmknews.com.tw%2f2026%2f12%2f1033101%2f&c=8462735546443934613&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 on MSN",
+      "title": "1年1次14天教召 顧立雄：研議補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f1%25E5%25B9%25B41%25E6%25AC%25A114%25E5%25A4%25A9%25E6%2595%2599%25E5%258F%25AC-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-%25E7%25A0%2594%25E8%25AD%25B0%25E8%25A3%259C%25E5%2584%259F%25E6%25A9%259F%25E5%2588%25B6%2far-AA2jupTY&c=1830962355672757099&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 20:44:39 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.WzbETKEvmudsJANQ-yih2g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "教召明年起改1年1次、每次14天 國防部長顧立雄允研議補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c929f64434daf4c19fb8a727c83&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839918&c=902848652317324035&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1Y4coB5zmNAB6eRiXeO_2Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "教召14天惹議 民進黨團籲國防部完善補償機制",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c93f8554b5888dc0c37526b8bda&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC14%25E5%25A4%25A9%25E6%2583%25B9%25E8%25AD%25B0-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598%25E7%25B1%25B2%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E5%25AE%258C%25E5%2596%2584%25E8%25A3%259C%25E5%2584%259F%25E6%25A9%259F%25E5%2588%25B6-044106643.html&c=6892414696054486820&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PIUHciII7rc3fN43UtIIhQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "mknews",
+      "title": "教召新制改為1年1次引發反彈,國防部回應與補償機制最新進展 顧立雄允檢討",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c93f8554b5888dc0c37526b8bda&url=https%3a%2f%2fmknews.com.tw%2f2026%2f12%2f1033101%2f&c=8462735546443934613&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.DuN9taDkW86sVDbUwlplCA&pid=News",
+  "importance_score": 53.0
+}

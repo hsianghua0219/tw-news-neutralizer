@@ -1,0 +1,284 @@
+{
+  "fp": "1214_G20峰會川習會_邁阿密登場",
+  "content_type": "edition",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
+  "category": "國際",
+  "tag": "G20峰",
+  "published_at": "2026-12-14T13:03:10+08:00",
+  "background": "中國國家主席習近平日前啟程前往美國邁阿密出席第21次20國集團（G20）領袖峰會，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。這場年度期末考備受全球矚目，美中雙方在此次峰會期間除了延續貿易休戰議題外，亦聚焦輝達相關爭議、雙邊貿易協議、俄烏和談與AI網攻威脅等5大核心議題。在峰會期間的雙邊與多邊會晤中，習近平會見了德國總理梅爾茨及歐盟執委會主席范德賴恩等人，針對中歐經貿摩擦進行會商，習近平盼歐方不要「去中國化」，雙方並觸及俄烏戰爭等議題。會面後不久，中國商務部即宣布將荷蘭半導體設備大廠艾司摩爾（ASML）的重要德國高階材料供應商Sindlhauser從出口管制名單中移除。另一方面，美方在科技與國家安全防線上並未放鬆。美國貿易代表葛里爾強調，絕不為了穩定雙邊關係而犧牲國家安全，誓言堅守人工智慧（AI）核心技術防線，凸顯美中在追求經貿穩定的同時，高科技領域的戰略競逐與博弈依然持續升溫。",
+  "perspectives": {
+    "side_a": {
+      "label": "中國與歐盟代表立場",
+      "points": [
+        "習近平在會見德國總理梅爾茨與歐盟執委會主席范德賴恩時表示，雙方應妥善處理經貿分歧，並盼歐方切勿採取「去中國化」政策。",
+        "中國商務部在會後宣佈，將荷蘭半導體大廠艾司摩爾（ASML）的德國高階材料供應商Sindlhauser自出口管制名單中移除。",
+        "中歐雙方在會談中亦就俄烏戰爭等國際局勢交換意見。"
+      ]
+    },
+    "side_b": {
+      "label": "美國代表立場",
+      "points": [
+        "美國總統川普主辦G20峰會，並於佛州度假村與海湖莊園接待各國元首，聚焦貿易休戰、供應鏈管制及AI網攻威脅等議題。",
+        "美國貿易代表葛里爾強調，絕不為了維持雙邊關係而犧牲國家安全，美方將堅決守住AI核心技術防線。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "G20峰會邁阿密登場 美中貿易休戰等5大議題會前一次看",
+      "url": "https://www.cna.com.tw/news/aopl/202612140096.aspx",
+      "published_at": "2026-12-14T13:03:10+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "習近平會德總理後 中國商務部將ASML德國供應商解除管制",
+      "url": "https://www.cna.com.tw/news/acn/202612140071.aspx",
+      "published_at": "2026-12-14T11:55:16+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "習近平會見歐洲代表：願妥處經貿分歧 盼勿去中國化",
+      "url": "https://www.cna.com.tw/news/acn/202612140047.aspx",
+      "published_at": "2026-12-14T11:15:25+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "鉅亨網",
+      "title": "習近平抵達邁阿密 川普第一時間發文：很榮幸有他到場",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5TdnJub3dfSVZwYy1SdzZJZ0szZXRyY1Q0TUhhWjNMRnZLLUV0Sm9OS2RqM0ZzQTd3V0FidnNrUjk2bnFGdFhNcWRQQ1hWekk?oc=5",
+      "published_at": "2026-12-14T08:58:30+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "自由時報",
+      "title": "不甩北京反制威脅！美貿易代表葛里爾：絕不為穩定關係犧牲國安 誓守AI核心技術",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nbE5WS0NkU0k4WE5zTzVObTJDcUpxUk9PZjNhWXpmdXU3d3FZOEs0S3puRzJ6RkNkRVdRR3Z0cHZUdHZGTzFjVmY5Z1NFdEZUbjVjeXJoZFF1cVZBQlplWnk2cTk1Z9IBa0FVX3lxTE85XzIxSnpqbkNZZFp5RWxWOEJDM0pRS3Axc3l0cnRLc2pUcnVWaVdmS2NWX0dTTld0VEhJTmJBRVNid3JZUlRsZmliN1RMS2poeEtqOXlncWRaNG45VWR2VGFGT295Q1psbjc0?oc=5",
+      "published_at": "2026-12-14T02:23:11+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "G20峰會：白宮為「川習會」降低預期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "關鍵評論網",
+      "title": "邁阿密G20峰會登場：輝達、對台軍售與川習四會，美中關係會休兵還是決裂？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2fwww.thenewslens.com%2farticle%2f271716&c=12700583817890752217&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.h5L3UNfXsu3_vWF9MSgxyw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "今年第4次川習會! G20峰會前爆黃仁勳醜聞 美畫紅線：晶片不談判! 不發聯合聲明..4600億對台軍售受矚【頭條600秒】",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-g20%25E5%25B3%25B0%25E6%259C%2583%25E5%2589%258D%25E7%2588%2586%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E-%25E7%25BE%258E%25E7%2595%25AB%25E7%25B4%2585%25E7%25B7%259A-%25E6%2599%25B6%25E7%2589%2587%25E4%25B8%258D%25E8%25AB%2587%25E5%2588%25A4-%25E4%25B8%258D%25E7%2599%25BC%25E8%2581%25AF%25E5%2590%2588%25E8%2581%25B2%25E6%2598%258E4600%25E5%2584%2584%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%258F%2597%25E7%259F%259A-%25E9%25A0%25AD%25E6%25A2%259D600%25E7%25A7%2592%2fvi-AA2jug8r&c=562867626958556630&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 20:35:14 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.I31xbECMluflLaLMBI8Hxw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "title": "G20峰會恐破天荒無聯合宣言！川普得自己發聲明 原因曝光 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9JYkJSbGRxZ3BKVXVVWjJHWi1lOHA1bjRfTjVhU19OTTM4YndVeHdIbFF5S0dUVXBBNzNoRVZ2Ul9RNlRpNHBCamlIX2JSeXlz0gFWQVVfeXFMTkZIajA1RTdjYUNwSXFYM2dZQTN5WjJCaXRsckcwNVlDYTQ3LW4yNGdZWEhWd3FOYkFKMWZXeWg5UUdwOEFuLVJhZDBoaHBKbnZkbVZsU0E?oc=5",
+      "published_at": "Mon, 14 Dec 2026 01:12:49 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+      "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "鉅亨網",
+    "自由時報",
+    "Yahoo奇摩新聞",
+    "關鍵評論網",
+    "EBC 東森新聞 on MSN",
+    "UDN",
+    "經濟日報"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "G20峰會：白宮為「川習會」降低預期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "關鍵評論網",
+      "title": "邁阿密G20峰會登場：輝達、對台軍售與川習四會，美中關係會休兵還是決裂？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2fwww.thenewslens.com%2farticle%2f271716&c=12700583817890752217&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.h5L3UNfXsu3_vWF9MSgxyw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "今年第4次川習會! G20峰會前爆黃仁勳醜聞 美畫紅線：晶片不談判! 不發聯合聲明..4600億對台軍售受矚【頭條600秒】",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-g20%25E5%25B3%25B0%25E6%259C%2583%25E5%2589%258D%25E7%2588%2586%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E-%25E7%25BE%258E%25E7%2595%25AB%25E7%25B4%2585%25E7%25B7%259A-%25E6%2599%25B6%25E7%2589%2587%25E4%25B8%258D%25E8%25AB%2587%25E5%2588%25A4-%25E4%25B8%258D%25E7%2599%25BC%25E8%2581%25AF%25E5%2590%2588%25E8%2581%25B2%25E6%2598%258E4600%25E5%2584%2584%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%258F%2597%25E7%259F%259A-%25E9%25A0%25AD%25E6%25A2%259D600%25E7%25A7%2592%2fvi-AA2jug8r&c=562867626958556630&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 20:35:14 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.I31xbECMluflLaLMBI8Hxw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "title": "G20峰會恐破天荒無聯合宣言！川普得自己發聲明 原因曝光 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9JYkJSbGRxZ3BKVXVVWjJHWi1lOHA1bjRfTjVhU19OTTM4YndVeHdIbFF5S0dUVXBBNzNoRVZ2Ul9RNlRpNHBCamlIX2JSeXlz0gFWQVVfeXFMTkZIajA1RTdjYUNwSXFYM2dZQTN5WjJCaXRsckcwNVlDYTQ3LW4yNGdZWEhWd3FOYkFKMWZXeWg5UUdwOEFuLVJhZDBoaHBKbnZkbVZsU0E?oc=5",
+      "published_at": "Mon, 14 Dec 2026 01:12:49 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+      "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_G20峰會川習會_邁阿密登場.json",
+  "primary_source": {
+    "batch_code": "N2",
+    "id": "https://www.cna.com.tw/news/aopl/202612140096.aspx",
+    "source": "中央通訊社",
+    "title": "G20峰會邁阿密登場 美中貿易休戰等5大議題會前一次看",
+    "url": "https://www.cna.com.tw/news/aopl/202612140096.aspx",
+    "published_at": "2026-12-14T13:03:10+08:00",
+    "summary": "（中央社邁阿密13日綜合外電報導）20國集團（G20）峰會明天起一連2天在美國總統川普的佛州度假村登場，美中貿易休戰、輝達醜聞、雙邊貿易協議、俄烏和談與AI網攻威脅等5大議題備受關注。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N8",
+      "id": "https://www.cna.com.tw/news/acn/202612140071.aspx",
+      "source": "中央通訊社",
+      "title": "習近平會德總理後 中國商務部將ASML德國供應商解除管制",
+      "url": "https://www.cna.com.tw/news/acn/202612140071.aspx",
+      "published_at": "2026-12-14T11:55:16+08:00",
+      "summary": "（中央社台北14日電）中國國家主席習近平台灣時間今天上午在美國邁阿密會見德國總理梅爾茨，習近平並提到中歐貿易摩擦問題。兩人會面後不久，中國商務部即宣布將德國高階材料供應商Sindlhauser從出口管制名單中移除。Sindlhauser是荷蘭半導體設備大廠艾司摩爾（ASML）的重要供應商。",
+      "role": "相關新聞"
+    },
+    {
+      "batch_code": "N11",
+      "id": "https://www.cna.com.tw/news/acn/202612140047.aspx",
+      "source": "中央通訊社",
+      "title": "習近平會見歐洲代表：願妥處經貿分歧 盼勿去中國化",
+      "url": "https://www.cna.com.tw/news/acn/202612140047.aspx",
+      "published_at": "2026-12-14T11:15:25+08:00",
+      "summary": "（中央社記者張淑伶北京14日電）今年中歐經貿摩擦加劇，中國國家主席習近平13日晚間在邁阿密與歐盟執委會主席范德賴恩等人會面，根據中國官媒報導，雙方都表示願意妥處經貿分歧，習近平盼歐方不要「去中國化」；雙方並談到了俄烏戰爭。",
+      "role": "相關新聞"
+    },
+    {
+      "batch_code": "N16",
+      "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5TdnJub3dfSVZwYy1SdzZJZ0szZXRyY1Q0TUhhWjNMRnZLLUV0Sm9OS2RqM0ZzQTd3V0FidnNrUjk2bnFGdFhNcWRQQ1hWekk?oc=5",
+      "source": "鉅亨網",
+      "title": "習近平抵達邁阿密 川普第一時間發文：很榮幸有他到場",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5TdnJub3dfSVZwYy1SdzZJZ0szZXRyY1Q0TUhhWjNMRnZLLUV0Sm9OS2RqM0ZzQTd3V0FidnNrUjk2bnFGdFhNcWRQQ1hWekk?oc=5",
+      "published_at": "2026-12-14T08:58:30+08:00",
+      "summary": "習近平抵達邁阿密 川普第一時間發文：很榮幸有他到場 鉅亨網 前往 Google 新聞瀏覽更多頭條新聞和觀點",
+      "role": "相關新聞",
+      "google_hot_rank": 2,
+      "google_hot_score": 19.23,
+      "google_fallback": true
+    },
+    {
+      "batch_code": "N23",
+      "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nbE5WS0NkU0k4WE5zTzVObTJDcUpxUk9PZjNhWXpmdXU3d3FZOEs0S3puRzJ6RkNkRVdRR3Z0cHZUdHZGTzFjVmY5Z1NFdEZUbjVjeXJoZFF1cVZBQlplWnk2cTk1Z9IBa0FVX3lxTE85XzIxSnpqbkNZZFp5RWxWOEJDM0pRS3Axc3l0cnRLc2pUcnVWaVdmS2NWX0dTTld0VEhJTmJBRVNid3JZUlRsZmliN1RMS2poeEtqOXlncWRaNG45VWR2VGFGT295Q1psbjc0?oc=5",
+      "source": "自由時報",
+      "title": "不甩北京反制威脅！美貿易代表葛里爾：絕不為穩定關係犧牲國安 誓守AI核心技術",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nbE5WS0NkU0k4WE5zTzVObTJDcUpxUk9PZjNhWXpmdXU3d3FZOEs0S3puRzJ6RkNkRVdRR3Z0cHZUdHZGTzFjVmY5Z1NFdEZUbjVjeXJoZFF1cVZBQlplWnk2cTk1Z9IBa0FVX3lxTE85XzIxSnpqbkNZZFp5RWxWOEJDM0pRS3Axc3l0cnRLc2pUcnVWaVdmS2NWX0dTTld0VEhJTmJBRVNid3JZUlRsZmliN1RMS2poeEtqOXlncWRaNG45VWR2VGFGT295Q1psbjc0?oc=5",
+      "published_at": "2026-12-14T02:23:11+08:00",
+      "summary": "不甩北京反制威脅！美貿易代表葛里爾：絕不為穩定關係犧牲國安 誓守AI核心技術 自由時報 前往 Google 新聞瀏覽更多頭條新聞和觀點",
+      "role": "相關新聞",
+      "google_hot_rank": 11,
+      "google_hot_score": 12.67,
+      "google_fallback": true
+    }
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "G20峰會：白宮為「川習會」降低預期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "關鍵評論網",
+      "title": "邁阿密G20峰會登場：輝達、對台軍售與川習四會，美中關係會休兵還是決裂？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2fwww.thenewslens.com%2farticle%2f271716&c=12700583817890752217&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.h5L3UNfXsu3_vWF9MSgxyw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "今年第4次川習會! G20峰會前爆黃仁勳醜聞 美畫紅線：晶片不談判! 不發聯合聲明..4600億對台軍售受矚【頭條600秒】",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca075934845a67f2b7f57c4b032&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-g20%25E5%25B3%25B0%25E6%259C%2583%25E5%2589%258D%25E7%2588%2586%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%2586%259C%25E8%2581%259E-%25E7%25BE%258E%25E7%2595%25AB%25E7%25B4%2585%25E7%25B7%259A-%25E6%2599%25B6%25E7%2589%2587%25E4%25B8%258D%25E8%25AB%2587%25E5%2588%25A4-%25E4%25B8%258D%25E7%2599%25BC%25E8%2581%25AF%25E5%2590%2588%25E8%2581%25B2%25E6%2598%258E4600%25E5%2584%2584%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%258F%2597%25E7%259F%259A-%25E9%25A0%25AD%25E6%25A2%259D600%25E7%25A7%2592%2fvi-AA2jug8r&c=562867626958556630&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 20:35:14 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.I31xbECMluflLaLMBI8Hxw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "title": "G20峰會恐破天荒無聯合宣言！川普得自己發聲明 原因曝光 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9JYkJSbGRxZ3BKVXVVWjJHWi1lOHA1bjRfTjVhU19OTTM4YndVeHdIbFF5S0dUVXBBNzNoRVZ2Ul9RNlRpNHBCamlIX2JSeXlz0gFWQVVfeXFMTkZIajA1RTdjYUNwSXFYM2dZQTN5WjJCaXRsckcwNVlDYTQ3LW4yNGdZWEhWd3FOYkFKMWZXeWg5UUdwOEFuLVJhZDBoaHBKbnZkbVZsU0E?oc=5",
+      "published_at": "Mon, 14 Dec 2026 01:12:49 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+      "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News",
+  "previous_edition": {
+    "fp": "1213_G20峰會川習會_延長貿易休戰",
+    "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+    "published_at": "2026-12-13T12:13:00+08:00",
+    "article_file": "./articles/26/12/13/1213_G20峰會川習會_延長貿易休戰.json"
+  },
+  "google_hot_rank": 2,
+  "google_hot_score": 19.23,
+  "importance_score": 78.5
+}

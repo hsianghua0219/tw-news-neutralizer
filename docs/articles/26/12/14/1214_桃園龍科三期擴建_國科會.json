@@ -1,0 +1,195 @@
+{
+  "fp": "1214_桃園龍科三期擴建_國科會",
+  "content_type": "edition",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞",
+  "category": "政策",
+  "tag": "龍科擴建",
+  "published_at": "2026-12-14T12:57:38+08:00",
+  "background": "行政院於本月2日正式核定「龍潭科學園區三期擴建計畫」，基地面積約104.65公頃，旨在因應全球地緣政治變化與半導體供應鏈建設需求，未來規劃導入下世代半導體先進製程產業。國科會預估，龍科三期開發完成後，年產值可達新台幣5500億元，並能創造約4500個就業機會，預計2028年底起陸續取得用地。隨著重大半導體產業聚落成形，外界高度關注龐大用電需求是否會對台灣電網造成負荷。對此，國科會主委吳誠文強調，園區未來供電無虞；經濟部也正積極推動9項短期電網新建工程，並規劃興建龍科超高壓變電所，以確保水電等基礎設施能穩定支援產業發展。針對外界關注的指標大廠動向，吳誠文證實，台積電已明確表達有意進駐龍科三期，不過實際設廠時程與將導入何種先進製程，台積電內部仍在討論中，且整體計畫仍須視後續環評進度而定。",
+  "perspectives": {
+    "side_a": {
+      "label": "國科會與經濟部",
+      "points": [
+        "行政院已正式核定龍科三期擴建計畫，面積約104.65公頃，預計2028年底起陸續取得用地。",
+        "開發完成後預估年產值可達5500億元，並創造4500個就業機會，引進下世代先進製程。",
+        "強調園區供電無虞，經濟部已全面推動9項短期電網工程，並規劃新建龍科超高壓變電所。"
+      ]
+    },
+    "side_b": {
+      "label": "台積電",
+      "points": [
+        "已明確表達有意願進駐龍科三期擴建計畫。",
+        "具體進駐時程與將採用何種先進製程，內部仍在討論中，並將視後續環評進度而定。"
+      ]
+    }
+  },
+  "notice": "本案後續開發與實質進駐時程，仍須視環境影響評估（環評）審查進度而定。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞",
+      "url": "https://news.pts.org.tw/article/839919",
+      "published_at": "2026-12-14T12:57:38+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839919&c=2129913888487978029&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.4zUnMYQA1qELUGOLAoSVzw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "龍科三期年產值估5500億！吳誠文：台積電明確表達進駐意願",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214002276-260405&c=5007405200124476896&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.XnY85Trw3pknVL7UCZBt9g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "龍科三期拚2028年底取得用地 吳誠文：供電無虞、估年產值5500億元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9938420&c=13577393938944117855&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 12:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1UE17r_2eCO6lZxlqNxz0w&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tcWVmZUU5eE1DWnkxQzlxemhibHd2WG1DMkdvbUo0b3NfbU10cEZtemh4RHYxM2hzc2pBYmxqYjBGSGI0N3VoUUZrR09PdVk?oc=5",
+      "published_at": "Mon, 14 Dec 2026 04:57:38 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由財經",
+      "title": "台積電進駐龍科三期？國科會曝最新進度：電力無虞 - 自由財經",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50S0Y1Rkp0MTFxanUzZV9XN0dYdmRBMFFyS2F5WUNETV9mRi1KMFotWDZKSWN2ekhtWHRrWWQxekJFX0NJajJHR25KeUNNMll5QUE3bFlrZ3QtMnNRdDU00gFkQVVfeXFMTzZKN3VJZVFjeGtJME00aWNHU0FxNzdERW1ZeXhZX01GcnRMbXFFRFV3TjRleVFtZWwxS2xCeWkwNnVTN04xZWV3Z1dKbFFUVkRMbXVCT0xHdWpWS3RHSlNaY01yMA?oc=5",
+      "published_at": "Mon, 14 Dec 2026 04:32:08 GMT"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "公視新聞網 PNN",
+    "中時新聞網",
+    "聯合新聞網",
+    "公視新聞",
+    "自由財經"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839919&c=2129913888487978029&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.4zUnMYQA1qELUGOLAoSVzw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "龍科三期年產值估5500億！吳誠文：台積電明確表達進駐意願",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214002276-260405&c=5007405200124476896&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.XnY85Trw3pknVL7UCZBt9g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "龍科三期拚2028年底取得用地 吳誠文：供電無虞、估年產值5500億元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9938420&c=13577393938944117855&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 12:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1UE17r_2eCO6lZxlqNxz0w&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tcWVmZUU5eE1DWnkxQzlxemhibHd2WG1DMkdvbUo0b3NfbU10cEZtemh4RHYxM2hzc2pBYmxqYjBGSGI0N3VoUUZrR09PdVk?oc=5",
+      "published_at": "Mon, 14 Dec 2026 04:57:38 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由財經",
+      "title": "台積電進駐龍科三期？國科會曝最新進度：電力無虞 - 自由財經",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50S0Y1Rkp0MTFxanUzZV9XN0dYdmRBMFFyS2F5WUNETV9mRi1KMFotWDZKSWN2ekhtWHRrWWQxekJFX0NJajJHR25KeUNNMll5QUE3bFlrZ3QtMnNRdDU00gFkQVVfeXFMTzZKN3VJZVFjeGtJME00aWNHU0FxNzdERW1ZeXhZX01GcnRMbXFFRFV3TjRleVFtZWwxS2xCeWkwNnVTN04xZWV3Z1dKbFFUVkRMbXVCT0xHdWpWS3RHSlNaY01yMA?oc=5",
+      "published_at": "Mon, 14 Dec 2026 04:32:08 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_桃園龍科三期擴建_國科會.json",
+  "primary_source": {
+    "batch_code": "N11",
+    "id": "https://news.pts.org.tw/article/839919",
+    "source": "公視新聞網",
+    "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞",
+    "url": "https://news.pts.org.tw/article/839919",
+    "published_at": "2026-12-14T12:57:38+08:00",
+    "summary": "桃園龍潭科學園區三期擴建計畫日前獲行政院核准，國科會主委吳誠文強調，園區供電無虞，經濟部也正推動9項電網新建工程，並規畫興建龍科超高壓變電所，他也透露台積電有意進駐。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839919&c=2129913888487978029&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.4zUnMYQA1qELUGOLAoSVzw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "龍科三期年產值估5500億！吳誠文：台積電明確表達進駐意願",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261214002276-260405&c=5007405200124476896&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.XnY85Trw3pknVL7UCZBt9g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "龍科三期拚2028年底取得用地 吳誠文：供電無虞、估年產值5500億元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c91239e43528840c6bc806a4076&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9938420&c=13577393938944117855&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 12:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1UE17r_2eCO6lZxlqNxz0w&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "桃園龍科三期擴建獲政院核准 國科會：依規劃供電無虞 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5tcWVmZUU5eE1DWnkxQzlxemhibHd2WG1DMkdvbUo0b3NfbU10cEZtemh4RHYxM2hzc2pBYmxqYjBGSGI0N3VoUUZrR09PdVk?oc=5",
+      "published_at": "Mon, 14 Dec 2026 04:57:38 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由財經",
+      "title": "台積電進駐龍科三期？國科會曝最新進度：電力無虞 - 自由財經",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50S0Y1Rkp0MTFxanUzZV9XN0dYdmRBMFFyS2F5WUNETV9mRi1KMFotWDZKSWN2ekhtWHRrWWQxekJFX0NJajJHR25KeUNNMll5QUE3bFlrZ3QtMnNRdDU00gFkQVVfeXFMTzZKN3VJZVFjeGtJME00aWNHU0FxNzdERW1ZeXhZX01GcnRMbXFFRFV3TjRleVFtZWwxS2xCeWkwNnVTN04xZWV3Z1dKbFFUVkRMbXVCT0xHdWpWS3RHSlNaY01yMA?oc=5",
+      "published_at": "Mon, 14 Dec 2026 04:32:08 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.4zUnMYQA1qELUGOLAoSVzw&pid=News",
+  "importance_score": 47.0
+}

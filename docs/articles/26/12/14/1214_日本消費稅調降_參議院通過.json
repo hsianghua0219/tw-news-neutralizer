@@ -1,0 +1,199 @@
+{
+  "fp": "1214_日本消費稅調降_參議院通過",
+  "content_type": "edition",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "日本參議院通過減稅法案 食品消費稅將首度迎來調降",
+  "category": "國際",
+  "tag": "日本減稅",
+  "published_at": "2026-12-14T13:13:25+08:00",
+  "background": "日本參議院全體會議於14日正式表決通過下調食品消費稅及設立現金補貼制度的相關法案。根據日媒報導與官方規劃，這項法案的重點在於自2027年4月起，將食品與飲料的消費稅率從現行的8%大幅調降至1%，實施期限為期兩年，並預計在期限過後調回8%。這是日本自1989年導入消費稅制度以來，首度實施稅率調降，被視為首相高市早苗為因應通膨壓力、減輕家庭生活成本負擔，以及支撐脆弱經濟消費動能所推出的標誌性核心經濟政策。除了調降食品消費稅，法案同步設立了與收入掛鉤的現金補貼制度「勞工負擔減輕補助金」，預計在2027年度與2028年度針對中低收入戶發放，以構成雙軌並行的民生支援措施。然而，這項減稅與補助政策在推行之際，產業界也浮現不同的聲音與實務考量。部分超市與餐飲等零售相關業者指出，稅率的短期大幅調降與後續的回復機制，將對企業的會計系統、庫存管理以及價格標示帶來行政作業負擔與成本挑戰。",
+  "perspectives": {
+    "side_a": {
+      "label": "日本政府與政策支持方",
+      "points": [
+        "認為調降食品消費稅至1%並設立現金補貼，能有效減輕長期通膨下的民生家庭負擔。",
+        "作為1989年導入消費稅以來首度降稅，有助於支撐脆弱的經濟消費動能。",
+        "透過2年期實施與針對中低收入戶的補助，兼顧紓困與財政秩序。"
+      ]
+    },
+    "side_b": {
+      "label": "產業界與相關企業",
+      "points": [
+        "餐飲與超市等零售業者反映，頻繁調整稅率及僅限期兩年的作法，將增加系統修改與行政作業成本。",
+        "擔憂短期間內稅率從8%降至1%再調回8%，可能對終端售價與營運規劃造成混亂與壓力。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "https://www.cna.com.tw/news/aopl/202612140102.aspx",
+      "published_at": "2026-12-14T13:13:25+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111757.html&c=11190829937462374700&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "新唐人電視台",
+      "title": "日本通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f14%2fa104158957.html&c=1903840948147868891&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:49:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PpWFd1-AojiEIj9L1Wq14g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "富聯網",
+      "title": "國際財經：日參院通過食品消費稅減稅案，明年4月起稅率由8%降至1%、為期兩年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111757.html&c=11190829937462374700&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "富聯網",
+      "title": "國際財經：日參院通過食品消費稅減稅案，明年4月起稅率由8%降至1%、為期兩年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "華視新聞網",
+    "新唐人電視台",
+    "富聯網"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111757.html&c=11190829937462374700&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "新唐人電視台",
+      "title": "日本通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f14%2fa104158957.html&c=1903840948147868891&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:49:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PpWFd1-AojiEIj9L1Wq14g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "富聯網",
+      "title": "國際財經：日參院通過食品消費稅減稅案，明年4月起稅率由8%降至1%、為期兩年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111757.html&c=11190829937462374700&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "富聯網",
+      "title": "國際財經：日參院通過食品消費稅減稅案，明年4月起稅率由8%降至1%、為期兩年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_日本消費稅調降_參議院通過.json",
+  "primary_source": {
+    "batch_code": "N25",
+    "id": "https://www.cna.com.tw/news/aopl/202612140102.aspx",
+    "source": "中央通訊社",
+    "title": "日本參議院通過減稅法案 消費稅將首度調降",
+    "url": "https://www.cna.com.tw/news/aopl/202612140102.aspx",
+    "published_at": "2026-12-14T13:13:25+08:00",
+    "summary": "（中央社東京14日綜合外電報導）日本參議院全體會議今天通過下調食品消費稅以及設立與收入掛鉤的現金補貼制度法案。這將是日本1989年導入消費稅以來，首度調降稅率。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111757.html&c=11190829937462374700&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "新唐人電視台",
+      "title": "日本通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f14%2fa104158957.html&c=1903840948147868891&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:49:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PpWFd1-AojiEIj9L1Wq14g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "富聯網",
+      "title": "國際財經：日參院通過食品消費稅減稅案，明年4月起稅率由8%降至1%、為期兩年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f863b4a5cb81607f7b65fa045&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "日本參議院通過減稅法案 消費稅將首度調降",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111757.html&c=11190829937462374700&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "富聯網",
+      "title": "國際財經：日參院通過食品消費稅減稅案，明年4月起稅率由8%降至1%、為期兩年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "importance_score": 41.0
+}

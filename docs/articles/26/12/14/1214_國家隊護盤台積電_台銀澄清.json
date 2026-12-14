@@ -1,0 +1,206 @@
+{
+  "fp": "1214_國家隊護盤台積電_台銀澄清",
+  "content_type": "edition",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "網傳臺銀護盤台積電慘賠百億 臺灣銀行緊急發聲駁斥",
+  "category": "社會",
+  "tag": "台股護盤",
+  "published_at": "2026-12-14T12:10:00+08:00",
+  "background": "近期台股市場波動劇烈，網路與部分媒體流傳指出，公股行庫臺灣銀行為護盤權值股台積電與聯發科等股票，蒙受鉅額虧損，單單台積電一檔便虧損高達104億元，相關言論在網路上引發熱議與關注。針對外界傳聞，臺灣銀行於14日發出正式聲明駁斥，強調相關內容與事實不符，恐誤解社會大眾並影響投資人權益。臺銀說明，外界所引用的數據，其實是部分言論引用了券商分點交易數據，這些數據是彙總各類客戶透過臺銀關係企業「臺銀證券」經紀通路接受委託買賣的交易統計，並非公股行庫拿自有資金進場的投資部位，因此並不存在外傳的國家隊護盤慘賠百億情事，呼籲外界切勿以訛傳訛。",
+  "perspectives": {
+    "side_a": {
+      "label": "臺灣銀行",
+      "points": [
+        "網路流傳台銀護盤台積電慘賠104億元之內容與事實不符，恐誤導社會大眾並影響投資人權益。",
+        "澄清相關數據實為客戶透過臺銀證券經紀通路委託買賣之分點交易統計，並非臺銀自有資金投資部位。",
+        "強調並無所謂國家隊資金進場護盤虧損之情事，呼籲外界切勿再以訛傳訛。"
+      ]
+    },
+    "side_b": {
+      "label": "網路與部分媒體言論",
+      "points": [
+        "引用券商分點交易數據，指稱公股行庫出手護盤台積電、聯發科等權值股。",
+        "傳出單一標的護盤套牢並蒙受高達百億元之鉅額虧損，一度引起市場高度關注與熱議。"
+      ]
+    }
+  },
+  "notice": "投資人面對網路流傳之未經證實交易數據與傳聞時應審慎查核，避免受不實訊息誤導而影響投資決策。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "工商時報",
+      "title": "護盤台積電慘賠百億？臺銀發聲了- 金融",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ndnF5ZTlTX1ZwME0tc1REWUdaS080S0w2dU9aVEM1VElVRzVsOEhwUnVFOGlKSlI3OGNiZ0NGMFVMU3B2bnNPcGpDaUpMV2NHbFh6Wml2NS1udWtPR0ZF?oc=5",
+      "published_at": "2026-12-14T12:10:00+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "外傳台銀護盤台積電慘賠104億 台銀發出聲明駁斥為不實報導",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9938775&c=3378267359793652629&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.YL25fFTyQHkOs1LNnIsoJQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "網傳護盤台積電慘賠104億 台銀發聲：與事實不符",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E5%2582%25B3%25E8%25AD%25B7%25E7%259B%25A4%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E6%2585%2598%25E8%25B3%25A0104%25E5%2584%2584-%25E5%258F%25B0%25E9%258A%2580%25E7%2599%25BC%25E8%2581%25B2-%25E8%2588%2587%25E4%25BA%258B%25E5%25AF%25A6%25E4%25B8%258D%25E7%25AC%25A6-043100631.html&c=14700941836418536242&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VQQnvWi-SjMXCzQ8hizUAg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "FTNN 新聞網",
+      "title": "為護盤台積電慘賠104億元？台銀發聲駁斥：為客戶分點下單",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f605008&c=656730693668114601&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:41:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.msY674t7cFx1nUBtn0IBXg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "護盤台積電慘賠百億？臺銀發聲了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca5018c478da85e1c011cae5751&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701072-430304&c=16162224938467459248&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "公股銀砸銀彈護盤台積電慘賠？臺銀回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca5018c478da85e1c011cae5751&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9938728&c=7910718634101136081&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 13:51:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.IIzbpAVzjIFVwXUSmo5-tA&pid=News"
+    }
+  ],
+  "source_names": [
+    "工商時報",
+    "聯合新聞網",
+    "Yahoo奇摩新聞",
+    "FTNN 新聞網",
+    "經濟日報"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "外傳台銀護盤台積電慘賠104億 台銀發出聲明駁斥為不實報導",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9938775&c=3378267359793652629&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.YL25fFTyQHkOs1LNnIsoJQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "網傳護盤台積電慘賠104億 台銀發聲：與事實不符",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E5%2582%25B3%25E8%25AD%25B7%25E7%259B%25A4%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E6%2585%2598%25E8%25B3%25A0104%25E5%2584%2584-%25E5%258F%25B0%25E9%258A%2580%25E7%2599%25BC%25E8%2581%25B2-%25E8%2588%2587%25E4%25BA%258B%25E5%25AF%25A6%25E4%25B8%258D%25E7%25AC%25A6-043100631.html&c=14700941836418536242&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VQQnvWi-SjMXCzQ8hizUAg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "FTNN 新聞網",
+      "title": "為護盤台積電慘賠104億元？台銀發聲駁斥：為客戶分點下單",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f605008&c=656730693668114601&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:41:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.msY674t7cFx1nUBtn0IBXg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "護盤台積電慘賠百億？臺銀發聲了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca5018c478da85e1c011cae5751&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701072-430304&c=16162224938467459248&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "公股銀砸銀彈護盤台積電慘賠？臺銀回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca5018c478da85e1c011cae5751&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9938728&c=7910718634101136081&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 13:51:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.IIzbpAVzjIFVwXUSmo5-tA&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_國家隊護盤台積電_台銀澄清.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ndnF5ZTlTX1ZwME0tc1REWUdaS080S0w2dU9aVEM1VElVRzVsOEhwUnVFOGlKSlI3OGNiZ0NGMFVMU3B2bnNPcGpDaUpMV2NHbFh6Wml2NS1udWtPR0ZF?oc=5",
+    "source": "工商時報",
+    "title": "護盤台積電慘賠百億？臺銀發聲了- 金融",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ndnF5ZTlTX1ZwME0tc1REWUdaS080S0w2dU9aVEM1VElVRzVsOEhwUnVFOGlKSlI3OGNiZ0NGMFVMU3B2bnNPcGpDaUpMV2NHbFh6Wml2NS1udWtPR0ZF?oc=5",
+    "published_at": "2026-12-14T12:10:00+08:00",
+    "summary": "護盤台積電慘賠百億？臺銀發聲了- 金融 工商時報 為護盤台積電慘賠104億元？台銀發聲駁斥：為客戶分點下單 Yahoo股市 護盤台積電慘賠104億？台銀緊急發聲澄清 自由財經 公股銀砸銀彈護盤台積電慘賠？ 臺銀回應了 UDN 國家隊護盤慘套百億？ 達人一算嗨了：現在買比政府還便宜 東森電視",
+    "role": "整合採納",
+    "google_hot_rank": 17,
+    "google_hot_score": 8.76,
+    "google_fallback": true
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "外傳台銀護盤台積電慘賠104億 台銀發出聲明駁斥為不實報導",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9938775&c=3378267359793652629&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 14:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.YL25fFTyQHkOs1LNnIsoJQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "網傳護盤台積電慘賠104億 台銀發聲：與事實不符",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E5%2582%25B3%25E8%25AD%25B7%25E7%259B%25A4%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E6%2585%2598%25E8%25B3%25A0104%25E5%2584%2584-%25E5%258F%25B0%25E9%258A%2580%25E7%2599%25BC%25E8%2581%25B2-%25E8%2588%2587%25E4%25BA%258B%25E5%25AF%25A6%25E4%25B8%258D%25E7%25AC%25A6-043100631.html&c=14700941836418536242&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VQQnvWi-SjMXCzQ8hizUAg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "FTNN 新聞網",
+      "title": "為護盤台積電慘賠104億元？台銀發聲駁斥：為客戶分點下單",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca32bbc466ba43b5729dc93ba2f&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f605008&c=656730693668114601&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 15:41:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.msY674t7cFx1nUBtn0IBXg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "護盤台積電慘賠百億？臺銀發聲了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca5018c478da85e1c011cae5751&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701072-430304&c=16162224938467459248&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "公股銀砸銀彈護盤台積電慘賠？臺銀回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca5018c478da85e1c011cae5751&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5613%2f9938728&c=7910718634101136081&mkt=zh-tw",
+      "published_at": "Sun, 13 Dec 2026 13:51:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.IIzbpAVzjIFVwXUSmo5-tA&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.YL25fFTyQHkOs1LNnIsoJQ&pid=News",
+  "google_hot_rank": 17,
+  "google_hot_score": 8.76,
+  "google_fallback": true,
+  "importance_score": 53.1
+}

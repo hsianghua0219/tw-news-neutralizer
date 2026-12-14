@@ -1,0 +1,71 @@
+{
+  "fp": "1214_英國廣公司財源_取消課徵",
+  "content_type": "digest",
+  "slot": "run_1428",
+  "generated_at": "2026-12-14T14:28:11+08:00",
+  "title": "英國拒對串流用戶課徵Netflix稅 尋求BBC未來永續財源",
+  "category": "國際",
+  "tag": "BBC財",
+  "published_at": "2026-12-14T11:49:10+08:00",
+  "background": "英國首相柏南明確表示，政府不會對串流影音服務用戶加徵所謂的Netflix稅來資助BBC。面對嚴峻財政壓力，英國政府正持續研議BBC未來的多元財源模式。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "BBC財源改革 英相柏南：不對串流用戶課徵Netflix稅",
+      "url": "https://www.cna.com.tw/news/aopl/202612140068.aspx",
+      "published_at": "2026-12-14T11:49:10+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "BBC財源改革 英相柏南：不對串流用戶課徵Netflix稅",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca1216d4a33a58912dea93a0d38&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057327&c=9839595796771019547&mkt=zh-tw",
+      "published_at": "Sun, 06 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.EW5dl_BKLHvKiBEaYONZAw&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "中央廣播電臺"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "BBC財源改革 英相柏南：不對串流用戶課徵Netflix稅",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8ca1216d4a33a58912dea93a0d38&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057327&c=9839595796771019547&mkt=zh-tw",
+      "published_at": "Sun, 06 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.EW5dl_BKLHvKiBEaYONZAw&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/14/1214_英國廣公司財源_取消課徵.json",
+  "primary_source": {
+    "batch_code": "N6",
+    "id": "https://www.cna.com.tw/news/aopl/202612140068.aspx",
+    "source": "中央通訊社",
+    "title": "BBC財源改革 英相柏南：不對串流用戶課徵Netflix稅",
+    "url": "https://www.cna.com.tw/news/aopl/202612140068.aspx",
+    "published_at": "2026-12-14T11:49:10+08:00",
+    "summary": "（中央社邁阿密13日綜合外電報導）英國首相柏南今天表示，不會對串流影音服務用戶課徵所謂的「Netflix稅」來資助英國廣播公司（BBC）；英國政府正面臨嚴峻成本壓力，必須為BBC決定未來的財源模式。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.EW5dl_BKLHvKiBEaYONZAw&pid=News",
+  "importance_score": 12.0
+}
