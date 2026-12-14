@@ -335,27 +335,20 @@
     return ordered;
   }
 
-  // 直接取得高品質開源圖 URL（免去 Canvas 繪製造成的樣式遺失與 CORS 阻塞）
+  // 直接取得高品質開源圖 URL（專屬維基百科／維基共享資源開源示意圖方案，不取用新聞來源圖）
   async function resolveCoverPhotoUrl(item, fp = "") {
     if (!item) return "";
     const cat = getCategory ? getCategory(item) : "焦點";
     const tags = getTags ? getTags(item) : [];
     const title = String(item?.issue_title || item?.title || "新聞摘要").trim();
     const seed = fp || title;
-    const cacheKey = `photo:${seed}|${cat}|${title.slice(0, 32)}`;
+    const cacheKey = `open-source-photo:${seed}|${cat}|${title.slice(0, 32)}`;
 
     if (COVER_RESULT_CACHE.has(cacheKey)) {
       return COVER_RESULT_CACHE.get(cacheKey);
     }
 
-    // 1. 若新聞自帶可用合法圖片（如媒體原始 RSS 提供），優先採用
-    const directInfo = extractRssMediaInfo(item);
-    if (directInfo && directInfo.imageUrl && isSafeHttpUrl(directInfo.imageUrl)) {
-      COVER_RESULT_CACHE.set(cacheKey, directInfo.imageUrl);
-      return directInfo.imageUrl;
-    }
-
-    // 2. 檢索維基百科與維基共享資源開源示意照片
+    // 專注檢索維基百科與維基共享資源開源示意照片
     const candidates = await gatherOpenSourcePhotoCandidates(item, cat, tags, seed);
     for (const url of candidates) {
       if (url && !FAILED_URL_SET.has(url)) {
