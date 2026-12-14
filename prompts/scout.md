@@ -48,10 +48,11 @@ SCHEMA FOR fill_article_fields():
 - title: 15-28字中性標題
 - digest: 2-3句客觀事實摘要（<=160字）
 - promote_to_edition (bool):
-    IF force_edition: true
-    ELIF foreign_unrelated_to_taiwan: false
-    ELIF (taiwan_local OR substantial_impact_on_taiwan) AND (major_policy OR cross_party_dispute OR systemic_public_impact OR multi_source_context_needed): true
-    ELSE: false
+   IF force_edition: true
+   ELIF 涉及他國事宜，且新聞核心與臺灣無直接關聯，
+亦無可具體證明的實質臺灣影響: false
+   ELIF (臺灣本地新聞||對臺灣社會、政策或產業具實質影響)&&(涉及重大公共政策||跨黨派或多方爭議||系統性或公眾利益衝擊||脈絡複雜需多源長文整理): true
+   ELSE: false
 - search_keywords: IF promote_to_edition THEN 1-3繁中詞組(結合核心標的與錨點，禁單一寬泛詞) ELSE []
 
 EXAMPLES (pattern only; NEVER copy example text; no match -> []):
