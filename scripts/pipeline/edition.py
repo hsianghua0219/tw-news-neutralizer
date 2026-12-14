@@ -30,7 +30,7 @@ from tools.tool_filter import clamp_compact_label
 from tools.tool_storage import load_json_dict, resolve_path
 
 WRITER_ROTATION_MODELS: tuple[str, ...] = (
-    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
     "gemini-3.6-flash",
     "gemini-3-flash",
 )
@@ -382,7 +382,7 @@ def run_edition(
 
         registry, ordered_supps = _build_ref_registry(ev)
 
-        # 三模型輪替（3.8 Flash -> 3.6 Flash -> 3 Flash）；遇 503 僅重試 1 次即轉入總備援，後續請求繼續推進輪替
+        # 三模型輪替（3.5 Flash Lite -> 3.6 Flash -> 3 Flash）；保留 503 退避重試，404/429 或其他報錯直接轉入備援
         current_writer_model = (
             WRITER_ROTATION_MODELS[idx % len(WRITER_ROTATION_MODELS)]
             if use_rotation
@@ -401,7 +401,6 @@ def run_edition(
                         user_prompt,
                         config,
                         max_retries=max_retries,
-                        primary_max_retries=1,
                     )
                     raw_text = (getattr(response, "text", "") or "").strip()
                     usage = extract_usage(response)
@@ -517,7 +516,6 @@ def run_edition(
                 user_prompt,
                 config,
                 max_retries=max_retries,
-                primary_max_retries=1,
             )
             raw_text = (getattr(response, "text", "") or "").strip()
             usage = extract_usage(response)

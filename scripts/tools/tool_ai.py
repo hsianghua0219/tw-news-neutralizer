@@ -17,6 +17,7 @@ import json
 import os
 from pathlib import Path
 import re
+import threading
 import time
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -29,6 +30,9 @@ from tools.tool_storage import resolve_path
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 GLOBAL_FALLBACK_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+GEMMA_SEMANTIC_MODELS: tuple[str, ...] = ("gemma-4-31b-it", "gemma-4-26b-a4b-it")
+_gemma_rotation_lock = threading.Lock()
+_gemma_rotation_cursor = 0
 
 
 def now_taipei() -> datetime:
@@ -103,14 +107,28 @@ def create_genai_client(api_key: str) -> genai.Client:
 
 
 def build_json_generation_config(
-    system_instruction: str,
+    system_instruction: str = "",
     temperature: float | None = 0.1,
 ) -> types.GenerateContentConfig:
     """組裝固定回傳 `application/json` 的模型生成設定物件。"""
     kwargs: dict[str, Any] = {
-        "system_instruction": system_instruction,
         "response_mime_type": "application/json",
     }
+    if system_instruction:
+        kwargs["system_instruction"] = system_instruction
+    if temperature is not None:
+        kwargs["temperature"] = temperature
+    return types.GenerateContentConfig(**kwargs)
+
+
+def build_text_generation_config(
+    system_instruction: str = "",
+    temperature: float | None = 0.1,
+) -> types.GenerateContentConfig:
+    """組裝純文字回傳的模型生成設定物件。"""
+    kwargs: dict[str, Any] = {}
+    if system_instruction:
+        kwargs["system_instruction"] = system_instruction
     if temperature is not None:
         kwargs["temperature"] = temperature
     return types.GenerateContentConfig(**kwargs)
@@ -271,6 +289,83 @@ def call_with_fallback_chain(
             continue
 
     raise RuntimeError(f"模型鏈路全部嘗試失敗（共 {len(cleaned_chain)} 個模型）。最後錯誤：{last_exc}")
+
+
+def _next_gemma_semantic_chain(rotation_index: int | None = None) -> list[str]:
+    """取得本次短語句語意判斷的 Gemma 4 輪替順序（31B / 26B 交替，降級換另一顆）。"""
+    global _gemma_rotation_cursor
+    if rotation_index is None:
+        with _gemma_rotation_lock:
+            idx = _gemma_rotation_cursor % len(GEMMA_SEMANTIC_MODELS)
+            _gemma_rotation_cursor += 1
+    else:
+        idx = int(rotation_index) % len(GEMMA_SEMANTIC_MODELS)
+    return [
+        GEMMA_SEMANTIC_MODELS[(idx + offset) % len(GEMMA_SEMANTIC_MODELS)]
+        for offset in range(len(GEMMA_SEMANTIC_MODELS))
+    ]
+
+
+def call_gemma_semantic_judge(
+    prompt: str,
+    system_instruction: str = "",
+    expect_json: bool = False,
+    temperature: float | None = 0.1,
+    client: genai.Client | None = None,
+    api_key: str | None = None,
+    max_retries: int = 3,
+    rotation_index: int | None = None,
+) -> dict[str, Any]:
+    """
+    預留給短語句語意判斷的 Gemma 4 共用接口（支援純文字與 JSON 回傳）。
+
+    調度規則：
+    - 於 `gemma-4-31b-it` 與 `gemma-4-26b-a4b-it` 之間自動輪替（無 30 秒等待間隔）。
+    - 同一模型報錯不重試不等待，直接降級切換另一顆 Gemma 4；兩者皆失敗才走總備援。
+
+    輸入：
+    - prompt: 待判斷短語句與任務提示詞。
+    - system_instruction: 選填系統指令。
+    - expect_json: True 回傳 JSON 並解析至 `data`；False 回傳純文字。
+    - temperature: 取樣溫度（預設 0.1）。
+    - client, api_key: 選填 GenAI 用戶端或 API Key（預設讀取 `GEMINI_KEY_SCOUT` / `GEMINI_API_KEY`）。
+    - max_retries: 總備援層的 503 重試次數（Gemma 4 本身固定為 0 次重試）。
+    - rotation_index: 選填輪替序號（未指定時自動遞增輪替）。
+
+    輸出：
+    - 含 `text`、`data`、`model`、`usage` 的結果字典。
+    """
+    active_client = client or create_genai_client(api_key or resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY"))
+    config = (
+        build_json_generation_config(system_instruction=system_instruction, temperature=temperature)
+        if expect_json
+        else build_text_generation_config(system_instruction=system_instruction, temperature=temperature)
+    )
+    gemma_chain = _next_gemma_semantic_chain(rotation_index=rotation_index)
+    response, used_model = call_with_fallback_chain(
+        active_client,
+        gemma_chain,
+        prompt,
+        config,
+        max_retries=max_retries,
+        primary_max_retries=0,
+    )
+    raw_text = (getattr(response, "text", "") or "").strip()
+    parsed_data: Any = None
+    if expect_json:
+        cleaned = strip_markdown_fences(raw_text)
+        if not cleaned:
+            raise ValueError("模型回傳空白內容")
+        try:
+            parsed_data = json.loads(cleaned)
+        except json.JSONDecodeError:
+            parsed_data = parse_json_dict(raw_text, extract_brace_fallback=True)
+    return {
+        "text": raw_text,
+        "data": parsed_data,
+        "model": used_model,
+        "usage": extract_usage(response),
+    }
 
 
 def compact_text(text: str, max_chars: int = 600) -> str:

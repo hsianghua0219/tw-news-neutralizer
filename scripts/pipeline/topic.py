@@ -37,7 +37,12 @@ from tools.tool_filter import clamp_compact_label
 from tools.tool_storage import load_json_dict, resolve_path, write_json_file
 from tools.tool_web import fetch_dual_news_evidence
 
-DEFAULT_PHENOMENON_MODEL = "gemini-4-hydrogen"
+TOPIC_FALLBACK_MODELS: tuple[str, ...] = (
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+)
+DEFAULT_PHENOMENON_MODEL = TOPIC_FALLBACK_MODELS[0]
 DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
 
 _CATEGORY_WEIGHT_MULTIPLIER: dict[str, float] = {
@@ -793,10 +798,21 @@ def run_topic_tracker(
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.15)
 
     primary_topic_model = str(model or "").strip() or DEFAULT_PHENOMENON_MODEL
-    topic_model_chain = [primary_topic_model]
+    if primary_topic_model in TOPIC_FALLBACK_MODELS:
+        start_idx = TOPIC_FALLBACK_MODELS.index(primary_topic_model)
+        topic_model_chain = list(TOPIC_FALLBACK_MODELS[start_idx:])
+    else:
+        topic_model_chain = [primary_topic_model, *TOPIC_FALLBACK_MODELS]
 
     try:
-        response, used_model = call_with_fallback_chain(client, topic_model_chain, user_prompt, config, max_retries=max_retries)
+        response, used_model = call_with_fallback_chain(
+            client,
+            topic_model_chain,
+            user_prompt,
+            config,
+            max_retries=max_retries,
+            primary_max_retries=0,
+        )
         raw_text = (getattr(response, "text", "") or "").strip()
         usage = extract_usage(response)
         parsed = _parse_issue_response(raw_text, len(combined_candidates))

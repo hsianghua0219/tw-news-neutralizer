@@ -15,13 +15,14 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 import json
 import re
-import time
 from typing import Any
 
 from tools.tool_ai import (
     DEFAULT_MODEL,
+    GEMMA_SEMANTIC_MODELS,
     TAIPEI_TZ,
     build_json_generation_config,
+    call_gemma_semantic_judge,
     call_with_503_retry,
     call_with_fallback_chain,
     compact_text,
@@ -49,12 +50,7 @@ from tools.tool_rss import fetch_recent_rss, print_run_report
 from tools.tool_storage import resolve_path, scan_recent_json_dicts
 from tools.tool_web import extract_og_image_url, fetch_dual_news_evidence
 
-SCOUT_ROTATION_MODELS: tuple[str, ...] = (
-    "gemma-4-26b-a4b-it",
-    "gemma-4-31b-it",
-)
-DEFAULT_SCOUT_MODEL = SCOUT_ROTATION_MODELS[0]
-GEMMA_ROTATION_INTERVAL_SEC = 30.0
+DEFAULT_SCOUT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
 
@@ -1001,15 +997,8 @@ def _run_scout_batch(
     )
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.1)
 
-    custom_model = str(model or "").strip()
-    if not custom_model or custom_model in SCOUT_ROTATION_MODELS:
-        start_idx = (max(1, batch_index) - 1) % len(SCOUT_ROTATION_MODELS)
-        scout_model_chain = [
-            SCOUT_ROTATION_MODELS[(start_idx + offset) % len(SCOUT_ROTATION_MODELS)]
-            for offset in range(len(SCOUT_ROTATION_MODELS))
-        ]
-    else:
-        scout_model_chain = [custom_model, *SCOUT_ROTATION_MODELS]
+    primary_scout_model = str(model or "").strip() or DEFAULT_SCOUT_MODEL
+    scout_model_chain = [primary_scout_model]
 
     try:
         response, used_model = call_with_fallback_chain(client, scout_model_chain, prompt, config, max_retries=max_retries)
@@ -1078,7 +1067,6 @@ def run_triage(
     max_retries: int = 3,
     enable_external_search: bool = True,
     enable_fulltext: bool = False,
-    rotation_interval_sec: float = GEMMA_ROTATION_INTERVAL_SEC,
 ) -> dict[str, Any]:
     """
     執行第一階段初篩分流、既有指紋比對、三路決策與外部線索擴充。
@@ -1096,9 +1084,7 @@ def run_triage(
     candidates = collected["candidates"]
     system_instruction, prompt_source = load_prompt_text(prompt_file)
     batches = _build_batches(candidates, batch_size=batch_size, max_integrate=max_integrate)
-    custom_scout = str(model or "").strip()
-    use_rotation = not custom_scout or custom_scout in SCOUT_ROTATION_MODELS
-    scout_label = " / ".join(SCOUT_ROTATION_MODELS) if use_rotation else custom_scout
+    scout_label = str(model or "").strip() or DEFAULT_SCOUT_MODEL
     print(f"[Scout 摘要] 模型：{scout_label} | 提示詞：{prompt_source} | 候選：{len(candidates)} | 批次：{len(batches)}")
 
     client = create_genai_client(scout_key)
@@ -1123,14 +1109,7 @@ def run_triage(
     skipped_edition_no_progress = 0
     invalid_match_dropped = 0
 
-    is_gemma_rotation = use_rotation or custom_scout.lower().startswith("gemma-")
-
     for idx, batch in enumerate(batches, start=1):
-        if idx > 1 and is_gemma_rotation and rotation_interval_sec > 0:
-            print(
-                f"[Gemma 輪替冷卻] 間隔 {rotation_interval_sec:g} 秒後執行第 {idx}/{len(batches)} 批，避開每分鐘總量限制..."
-            )
-            time.sleep(rotation_interval_sec)
         id_map = {f"N{i}": item for i, item in enumerate(batch, start=1)}
         batch_mmdd = _resolve_batch_mmdd(batch)
         prompt_fps = list(dict.fromkeys(new_fps + known_fps))
