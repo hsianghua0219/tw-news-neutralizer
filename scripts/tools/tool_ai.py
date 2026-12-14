@@ -28,6 +28,7 @@ from tools.tool_storage import resolve_path
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
+GLOBAL_FALLBACK_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
 
 
 def now_taipei() -> datetime:
@@ -103,14 +104,34 @@ def create_genai_client(api_key: str) -> genai.Client:
 
 def build_json_generation_config(
     system_instruction: str,
-    temperature: float = 0.1,
+    temperature: float | None = 0.1,
 ) -> types.GenerateContentConfig:
     """組裝固定回傳 `application/json` 的模型生成設定物件。"""
-    return types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        temperature=temperature,
-        response_mime_type="application/json",
-    )
+    kwargs: dict[str, Any] = {
+        "system_instruction": system_instruction,
+        "response_mime_type": "application/json",
+    }
+    if temperature is not None:
+        kwargs["temperature"] = temperature
+    return types.GenerateContentConfig(**kwargs)
+
+
+def _resolve_model_config(
+    model_name: str,
+    config: types.GenerateContentConfig,
+) -> types.GenerateContentConfig:
+    """依模型相容性調整生成設定（Gemini 4 系列不支援 temperature 等取樣參數）。"""
+    normalized = str(model_name or "").strip().lower()
+    if normalized.startswith("gemini-4-") and hasattr(config, "model_copy"):
+        return config.model_copy(
+            update={
+                "temperature": None,
+                "top_p": None,
+                "top_k": None,
+                "candidate_count": None,
+            }
+        )
+    return config
 
 
 def extract_usage(response: Any) -> dict[str, int]:
@@ -154,15 +175,17 @@ def call_with_503_retry(
     - 原始模型回應物件；非 503 例外或重試耗盡時直接向上拋出。
     """
     delays = [3, 6, 12, 20]
-    for attempt in range(max(0, max_retries) + 1):
+    effective_config = _resolve_model_config(model, config)
+    retries = max(0, max_retries)
+    for attempt in range(retries + 1):
         try:
-            return client.models.generate_content(model=model, contents=prompt, config=config)
+            return client.models.generate_content(model=model, contents=prompt, config=effective_config)
         except errors.APIError as exc:
             is_503 = getattr(exc, "code", None) == 503 or "503" in str(exc)
-            if not is_503 or attempt >= max_retries:
+            if not is_503 or attempt >= retries:
                 raise
             wait_sec = delays[min(attempt, len(delays) - 1)]
-            print(f"[503 退避重試] 第 {attempt + 1}/{max_retries} 次，等待 {wait_sec} 秒...")
+            print(f"[503 退避重試] {model} 第 {attempt + 1}/{retries} 次，等待 {wait_sec} 秒...")
             time.sleep(wait_sec)
 
 
@@ -172,31 +195,44 @@ def call_with_fallback_chain(
     prompt: str,
     config: types.GenerateContentConfig,
     max_retries: int = 1,
+    primary_max_retries: int | None = None,
 ) -> tuple[Any, str]:
     """
-    依序嘗試模型鏈路 (model_chain)，若發生 404/NotFound 或 503 等例外則自動降級至下一順位模型。
+    依序嘗試模型鏈路 (model_chain)，若失敗則自動降級至下一順位與總備援模型。
+
+    總備援預設順位：優先 `gemini-3.5-flash-lite`，次之 `gemini-3.1-flash-lite`。
 
     輸入：
     - client: GenAI 用戶端。
-    - model_chain: 優先順序排列的模型名稱清單（如 ["gemma-2-27b-it", "gemma-2-9b-it", "gemini-3.5-flash-lite"]）。
+    - model_chain: 優先順序排列的模型名稱清單。
     - prompt: 提示詞內容。
     - config: 生成設定。
-    - max_retries: 每個模型的 503 重試次數。
+    - max_retries: 總備援模型的 503 重試次數（當未指定 `primary_max_retries` 時亦套用於主模型）。
+    - primary_max_retries: 主模型／輪替模型的 503 重試次數上限；設定後可讓主模型快速失敗並切入總備援。
 
     輸出：
     - `(response, 實際成功採用的模型名稱)`。
     """
-    cleaned_chain = [str(m).strip() for m in model_chain if str(m).strip()]
-    if not cleaned_chain:
-        cleaned_chain = [DEFAULT_MODEL]
+    cleaned_chain: list[str] = []
+    for m in model_chain:
+        name = str(m).strip()
+        if name and name not in cleaned_chain:
+            cleaned_chain.append(name)
 
-    if DEFAULT_MODEL not in cleaned_chain:
-        cleaned_chain.append(DEFAULT_MODEL)
+    for fb_model in GLOBAL_FALLBACK_MODELS:
+        if fb_model not in cleaned_chain:
+            cleaned_chain.append(fb_model)
 
     last_exc = None
     for idx, model_name in enumerate(cleaned_chain):
+        is_global_fallback = model_name in GLOBAL_FALLBACK_MODELS
+        model_retries = (
+            max_retries
+            if (primary_max_retries is None or is_global_fallback)
+            else primary_max_retries
+        )
         try:
-            res = call_with_503_retry(client, model_name, prompt, config, max_retries=max_retries)
+            res = call_with_503_retry(client, model_name, prompt, config, max_retries=model_retries)
             if idx > 0:
                 print(f"[模型降級成功] 已從前序模型平滑降級至：{model_name}")
             return res, model_name

@@ -29,7 +29,12 @@ from tools.tool_ai import (
 from tools.tool_filter import clamp_compact_label
 from tools.tool_storage import load_json_dict, resolve_path
 
-DEFAULT_WRITER_MODEL = DEFAULT_MODEL
+WRITER_ROTATION_MODELS: tuple[str, ...] = (
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3-flash",
+)
+DEFAULT_WRITER_MODEL = WRITER_ROTATION_MODELS[0]
 DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
 MAX_SUPP_REFS = 5
 MAX_ARTICLE_CHARS = 750
@@ -334,11 +339,15 @@ def run_edition(
     輸出：
     - 第二階段報告字典，含成功/跳過/失敗計數、Token 用量及 `articles` 產物陣列。
     """
+    custom_writer = str(writer_model or "").strip()
+    use_rotation = not custom_writer or custom_writer in WRITER_ROTATION_MODELS
+    writer_label = " / ".join(WRITER_ROTATION_MODELS) if use_rotation else custom_writer
+
     candidates = _select_edition_candidates(events, max_editions=max_editions_per_run)
     if not candidates:
         return {
             "phase": "stage2_neutralize_edition",
-            "writer_model": writer_model,
+            "writer_model": writer_label,
             "total_events": 0,
             "edition_ok_count": 0,
             "append_ok_count": 0,
@@ -350,7 +359,7 @@ def run_edition(
 
     writer_key = resolve_api_key("GEMINI_KEY_WRITER", "GEMINI_API_KEY")
     system_instruction, prompt_source = load_prompt_text(edition_prompt_file)
-    print(f"[Editor 正刊] 模型：{writer_model} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
+    print(f"[Editor 正刊] 模型：{writer_label} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
 
     client = create_genai_client(writer_key)
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.2)
@@ -373,17 +382,27 @@ def run_edition(
 
         registry, ordered_supps = _build_ref_registry(ev)
 
-        # 雙模型輪替與素材分流策略：奇數或輕量素材優先使用 lite，偶數或深度素材優先使用 flash
-        is_even = (idx % 2 == 0)
-        current_writer_model = writer_model if is_even else "gemini-3.5-flash-lite"
-        writer_chain = [current_writer_model, "gemini-3.5-flash-lite"]
+        # 三模型輪替（3.8 Flash -> 3.6 Flash -> 3 Flash）；遇 503 僅重試 1 次即轉入總備援，後續請求繼續推進輪替
+        current_writer_model = (
+            WRITER_ROTATION_MODELS[idx % len(WRITER_ROTATION_MODELS)]
+            if use_rotation
+            else custom_writer
+        )
+        writer_chain = [current_writer_model]
 
         if event_action == "append_update":
             existing_doc, existing_file_path = _load_existing_edition_doc(ev.get("existing_article_meta"))
             if existing_doc and existing_file_path:
                 user_prompt = _format_append_update_prompt(ev, existing_doc, ordered_supps)
                 try:
-                    response, used_m = call_with_fallback_chain(client, writer_chain, user_prompt, config, max_retries=max_retries)
+                    response, used_m = call_with_fallback_chain(
+                        client,
+                        writer_chain,
+                        user_prompt,
+                        config,
+                        max_retries=max_retries,
+                        primary_max_retries=1,
+                    )
                     raw_text = (getattr(response, "text", "") or "").strip()
                     usage = extract_usage(response)
                     for k in total_usage:
@@ -492,7 +511,14 @@ def run_edition(
         )
 
         try:
-            response, used_m = call_with_fallback_chain(client, writer_chain, user_prompt, config, max_retries=max_retries)
+            response, used_m = call_with_fallback_chain(
+                client,
+                writer_chain,
+                user_prompt,
+                config,
+                max_retries=max_retries,
+                primary_max_retries=1,
+            )
             raw_text = (getattr(response, "text", "") or "").strip()
             usage = extract_usage(response)
             for k in total_usage:
@@ -587,7 +613,7 @@ def run_edition(
 
     return {
         "phase": "stage2_neutralize_edition",
-        "writer_model": writer_model,
+        "writer_model": writer_label,
         "prompt_source": prompt_source,
         "total_events": len(candidates),
         "edition_ok_count": ok_count,

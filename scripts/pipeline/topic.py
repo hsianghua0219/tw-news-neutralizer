@@ -37,7 +37,7 @@ from tools.tool_filter import clamp_compact_label
 from tools.tool_storage import load_json_dict, resolve_path, write_json_file
 from tools.tool_web import fetch_dual_news_evidence
 
-DEFAULT_PHENOMENON_MODEL = "gemini-3.8-flash"
+DEFAULT_PHENOMENON_MODEL = "gemini-4-hydrogen"
 DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
 
 _CATEGORY_WEIGHT_MULTIPLIER: dict[str, float] = {
@@ -792,7 +792,8 @@ def run_topic_tracker(
     client = create_genai_client(api_key)
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.15)
 
-    topic_model_chain = [model, "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+    primary_topic_model = str(model or "").strip() or DEFAULT_PHENOMENON_MODEL
+    topic_model_chain = [primary_topic_model]
 
     try:
         response, used_model = call_with_fallback_chain(client, topic_model_chain, user_prompt, config, max_retries=max_retries)
