@@ -1,11 +1,282 @@
 {
   "date": "26/12/13",
-  "slot": "run_1428",
-  "generated_at": "2026-12-14T14:28:11+08:00",
-  "count": 44,
+  "slot": "run_1751",
+  "generated_at": "2026-12-14T17:51:45+08:00",
+  "count": 45,
   "digest_count": 33,
-  "edition_count": 11,
+  "edition_count": 12,
   "articles": [
+    {
+      "fp": "1214_G20峰會貿易協議_川普關稅",
+      "content_type": "edition",
+      "title": "G20峰會將登場 美國傳與越南印度洽簽貿易協議",
+      "category": "國際",
+      "tag": "G20峰",
+      "published_at": "2026-12-13T21:16:00+08:00",
+      "background": "美國於14日起在邁阿密主辦為期兩天的第21屆20國集團（G20）領袖峰會，白宮官員證實，總統川普預計在峰會期間與越南國家主席蘇林正式簽署雙邊貿易協議。越南有望藉此取消多項美國農工產品關稅，並擺脫美方最高達35%的關稅陰霾，解除成衣與製鞋等重要出口產業危機。除了美越貿易協議即將落幕，美印貿易協商也進入尾聲，雙方可望在G20峰會期間宣布重大進展。此外，中國國家主席習近平也抵達美國出席峰會，並預計與川普舉行雙邊實體會晤，聚焦延長即將到期的美中貿易休戰協議及相關地緣政治議題。不過，美方官員透露，川習會主要在於盤點現有協議與維持公平經貿基調，預期不會有重大正式宣布。\n\n【後續進展｜12/14 17:51】美國邁阿密G20峰會期間，中國國家主席習近平已抵達並將與美國總統川普進行今年第4度會面，聚焦美中貿易休戰延長與輝達共諜風波等科技爭議；此外，俄羅斯總統蒲亭預計採視訊與會，烏克蘭總統澤倫斯基則未受邀。",
+      "perspectives": {
+        "side_a": {
+          "label": "美國與相關貿易國立場",
+          "points": [
+            "白宮證實川普將於G20峰會期間與越南國家主席蘇林簽署貿易協議，越南可望解除最高35%關稅威脅與出口產業危機。",
+            "美印貿易協商接近尾聲，預期在峰會期間將宣布重大進展。",
+            "美方官員表示，川習會將聚焦盤點現有貿易休戰協議，預期不會有重大突破性宣布。",
+            "美方與會領袖聚焦美中貿易休戰協議是否延長，並面對輝達共諜風波等科技管制爭議。"
+          ]
+        },
+        "side_b": {
+          "label": "中國與會立場",
+          "points": [
+            "中國國家主席習近平赴美出席G20峰會，並與川普進行實體會晤。",
+            "外界與中方關注焦點在於延續美中貿易休戰協議，並在關稅與科技角力尋求穩定。",
+            "中國國家主席習近平已抵達美國出席G20峰會，與川普展開今年第4度會面，觸及貿易休戰與相關科技議題。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Yahoo股市",
+          "title": "川普G20峰會再掀關稅大戲！印度、越南有望與美國簽署貿易協議 關稅稅率曝光",
+          "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNTmRXOFlvN0FwTDMwTVNTRXpkdnNrNzRSdk9ZNTJlQlJiZ3ktbGxvd24xTVBWNldWdWJkVVJxVk42Q0ZlNm83MVhRQmpGQzFsQXZ6ZDN5aEJickkwWTZIQ3BGMi1FcE5MYzJCM3g0TzNyZjJfZU1VLXlud2hKb0NZdUtLc1NFbUZxelh5MllGX3h3cDBfa0NxZHB0cjhrSEpRbVYwR2R0UzV2VlQwNTBPSVdHTnZnbUVOUnhkZy1pRlk2Z3FxR0dzam9rTi1zZERJZ1NFT1hlSnVZRjk1bURJeE5MVl9ENEg4c1ZQbFRkT2hYQTdSb1VDREVqY2lfREJMTnJMZDJhek1SYm9ydjVtLUpfNFItWjJ2RElTekh6VG4zcDQ3OUZXM01QYUw5Q3VwMi1BbV9GcXJsTEw3dG4zd1lUYm9RSkxXY1ZGY0tQS0NPdDRackF0bFFLQjFHamZtTWNYeVh4ek42ZU44X19KQzlrbnlSTjJLRnBpOXAwQUlWZHNlWlJ5QTl5U04zSGZrdF9DMVFKUlh6RnFsbFFXSExYMkY4ZjRuR1dNeUZicDVud0pPZzlEQmpJNHRRNy1pOUFwOUJZdmF3Q1VLS0hYNnVDbEVCVFU?oc=5",
+          "published_at": "2026-12-13T21:16:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1133ab4d9f83b5e69066e087c5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網 on MSN",
+          "title": "習近平飛抵邁阿密!準備出席G20領袖峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1133ab4d9f83b5e69066e087c5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E9%25A3%259B%25E6%258A%25B5%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E6%25BA%2596%25E5%2582%2599%25E5%2587%25BA%25E5%25B8%25ADg20%25E9%25A0%2598%25E8%25A2%2596%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jtltG&c=13299301665526255269&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 08:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oZIh4EKMnp5mIDoDHc7VOw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "G20峰會後 川習四會聚焦三大議題 估不會宣布重大訊息",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1133ab4d9f83b5e69066e087c5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9937959&c=18194247345981773334&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Q5VobYIFKHhnnlvkA55eGw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "上報",
+          "title": "美中簽署第一階段協議 中國放軟增購2000億美元貿易戰暫時停火",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1208614905bea7c117e50d3803&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f79635&c=2079713384753744725&mkt=zh-tw",
+          "published_at": "Wed, 15 Jan 2020 23:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.GGFHJzv-HkSZX-M0FrRxeQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "加拿大印度敲定貿易協議 逾95%貿易將調降或取消關稅",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1208614905bea7c117e50d3803&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%258A%25A0%25E6%258B%25BF%25E5%25A4%25A7%25E5%258D%25B0%25E5%25BA%25A6%25E6%2595%25B2%25E5%25AE%259A%25E8%25B2%25BF%25E6%2598%2593%25E5%258D%2594%25E8%25AD%25B0-%25E9%2580%25BE95-%25E8%25B2%25BF%25E6%2598%2593%25E5%25B0%2587%25E8%25AA%25BF%25E9%2599%258D%25E6%2588%2596%25E5%258F%2596%25E6%25B6%2588%25E9%2597%259C%25E7%25A8%2585%2far-AA2jqwR7&c=8495572933584056115&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 18:45:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.urLGCHZN3uMwSbhI2TB_KA&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "習近平抵美參加G20峰會 蒲亭線上參與、澤倫斯基未受邀",
+          "url": "https://news.pts.org.tw/article/839914",
+          "published_at": "2026-12-14T14:33:59+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央廣播電臺 Rti",
+          "title": "G20峰會邁阿密登場 五大議題會前一次看 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1rZXZZaHk5bGN1ZkJKcDE5bHk1dlJUVDdPR0ZaWkpyVW9yTnZXYzVuVTBiWXdBR2VjaVd0cGEySWtGZnJDNWktdnBoSmdHbXVxcUV3RWRzYnc?oc=5",
+          "published_at": "2026-12-14T13:57:42+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "新加坡總理赴美G20 會芬蘭總統重申維護貿易開放",
+          "url": "https://www.cna.com.tw/news/aopl/202612140147.aspx",
+          "published_at": "2026-12-14T15:16:01+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "tw.aboluowang",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1213%2f2469899.html&c=14347628126472652672&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:22:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oHGgSMVmsGrPHMv9g-qpFw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+          "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "LINE TODAY",
+          "title": "G20峰會：白宮為「川習會」降低預期 | 德國之聲 - LINE TODAY",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA5NlhsZWh5ZlIxZGljSmZkcFZrQ09fazNBTXpwM3F4OWppSHkyemIxa0t2SWN6N1REX2x2SFJWY2stQTdTdVdQVVJ4TGhYTS1ERHpoMjBrbXRtLTRlbldHU0xuMXBhQ2V4Y1FtY3djT18?oc=5",
+          "published_at": "Sun, 13 Dec 2026 10:11:52 GMT"
+        }
+      ],
+      "source_names": [
+        "Yahoo股市",
+        "公視新聞網 PNN",
+        "三立新聞網 on MSN",
+        "聯合新聞網",
+        "上報",
+        "ETtoday新聞雲 on MSN",
+        "公視新聞網",
+        "中央廣播電臺 Rti",
+        "中央通訊社",
+        "今周刊",
+        "tw.aboluowang",
+        "Yahoo奇摩新聞",
+        "經濟日報",
+        "LINE TODAY"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1133ab4d9f83b5e69066e087c5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 11:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞網 on MSN",
+          "title": "習近平飛抵邁阿密!準備出席G20領袖峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1133ab4d9f83b5e69066e087c5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E9%25A3%259B%25E6%258A%25B5%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E6%25BA%2596%25E5%2582%2599%25E5%2587%25BA%25E5%25B8%25ADg20%25E9%25A0%2598%25E8%25A2%2596%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jtltG&c=13299301665526255269&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 08:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oZIh4EKMnp5mIDoDHc7VOw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "G20峰會後 川習四會聚焦三大議題 估不會宣布重大訊息",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1133ab4d9f83b5e69066e087c5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9937959&c=18194247345981773334&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Q5VobYIFKHhnnlvkA55eGw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "上報",
+          "title": "美中簽署第一階段協議 中國放軟增購2000億美元貿易戰暫時停火",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1208614905bea7c117e50d3803&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f79635&c=2079713384753744725&mkt=zh-tw",
+          "published_at": "Wed, 15 Jan 2020 23:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.GGFHJzv-HkSZX-M0FrRxeQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "加拿大印度敲定貿易協議 逾95%貿易將調降或取消關稅",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1208614905bea7c117e50d3803&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%258A%25A0%25E6%258B%25BF%25E5%25A4%25A7%25E5%258D%25B0%25E5%25BA%25A6%25E6%2595%25B2%25E5%25AE%259A%25E8%25B2%25BF%25E6%2598%2593%25E5%258D%2594%25E8%25AD%25B0-%25E9%2580%25BE95-%25E8%25B2%25BF%25E6%2598%2593%25E5%25B0%2587%25E8%25AA%25BF%25E9%2599%258D%25E6%2588%2596%25E5%258F%2596%25E6%25B6%2588%25E9%2597%259C%25E7%25A8%2585%2far-AA2jqwR7&c=8495572933584056115&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 18:45:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.urLGCHZN3uMwSbhI2TB_KA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "tw.aboluowang",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1213%2f2469899.html&c=14347628126472652672&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:22:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oHGgSMVmsGrPHMv9g-qpFw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+          "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "LINE TODAY",
+          "title": "G20峰會：白宮為「川習會」降低預期 | 德國之聲 - LINE TODAY",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA5NlhsZWh5ZlIxZGljSmZkcFZrQ09fazNBTXpwM3F4OWppSHkyemIxa0t2SWN6N1REX2x2SFJWY2stQTdTdVdQVVJ4TGhYTS1ERHpoMjBrbXRtLTRlbldHU0xuMXBhQ2V4Y1FtY3djT18?oc=5",
+          "published_at": "Sun, 13 Dec 2026 10:11:52 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/13/1214_G20峰會貿易協議_川普關稅.json",
+      "importance_score": 70.9,
+      "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News",
+      "google_hot_rank": 13,
+      "google_hot_score": 11.32,
+      "updates": [
+        {
+          "slot": "run_1751",
+          "updated_at": "2026-12-14T17:51:45+08:00",
+          "note": "美國邁阿密G20峰會期間，中國國家主席習近平已抵達並將與美國總統川普進行今年第4度會面，聚焦美中貿易休戰延長與輝達共諜風波等科技爭議；此外，俄羅斯總統蒲亭預計採視訊與會，烏克蘭總統澤倫斯基則未受邀。"
+        }
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
+    },
     {
       "fp": "1213_衛星導航基準站誘招案_國安單位防範",
       "content_type": "edition",

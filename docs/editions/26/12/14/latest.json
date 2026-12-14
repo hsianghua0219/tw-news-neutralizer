@@ -1,11 +1,1726 @@
 {
   "date": "26/12/14",
-  "slot": "run_1745",
-  "generated_at": "2026-12-14T17:45:25+08:00",
-  "count": 51,
-  "digest_count": 32,
+  "slot": "run_1751",
+  "generated_at": "2026-12-14T17:51:45+08:00",
+  "count": 69,
+  "digest_count": 50,
   "edition_count": 19,
   "articles": [
+    {
+      "fp": "1214_甘肅會寧地震_死傷搜救",
+      "content_type": "digest",
+      "title": "甘肅會寧發生5.8級地震死傷上升 習近平指示全力搜救",
+      "category": "國際",
+      "tag": "甘肅地震",
+      "published_at": "2026-12-14T10:49:42+08:00",
+      "background": "中國甘肅省會寧縣發生5.8級地震，造成死傷人數持續上升。在當地冰天雪地天候下，中國官方指示全力展開搜救與安置工作。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "UDN",
+          "title": "甘肅5.8地震增至39死88傷 習近平在美指示全力搜救",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9oY2dQVEdIenJkUFVuc2FtanJRZHpjeVVfc0FjVjlWZjYtUHI2YkpGdGFaMzZsaTREa0RYeDQyNFlNNlpIT3BIcWlxTGE4NnFq0gFWQVVfeXFMTzFZdUgzMEM1dFJ5X0pza1BkWlRsNGtHcnlrNHhrQ3p6a1N5akJ1SVEwWFpEWG9WUThMTzBoNkkzYlVNdHkwYldMNEFUaUNHUTNtWUN6dFE?oc=5",
+          "published_at": "2026-12-14T10:49:42+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "巴士的報",
+          "title": "甘肅會寧5.8級地震致多人死傷 習近平指示全力救災",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8e147b45868ba56a28e8243ef0&url=https%3a%2f%2fwww.bastillepost.com%2fhongkong%2farticle%2f17390553-%25e7%2594%2598%25e8%2582%2585%25e6%259c%2583%25e5%25af%25a75-8%25e7%25b4%259a%25e5%259c%25b0%25e9%259c%2587%25e8%2587%25b4%25e5%25a4%259a%25e4%25ba%25ba%25e6%25ad%25bb%25e5%2582%25b7-%25e7%25bf%2592%25e8%25bf%2591%25e5%25b9%25b3%25e6%258c%2587%25e7%25a4%25ba%25e5%2585%25a8%25e5%258a%259b%25e6%2595%2591%25e7%2581%25bd&c=3198913203220435260&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 14:09:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.AOopDD6t-pXkiUMiPt0NaQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "新唐人電視台",
+          "title": "甘肅地震近兩百死傷 伴巨大轟隆聲 有人遭活埋（多視頻）",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8e147b45868ba56a28e8243ef0&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f14%2fa104158972.html&c=15539500736122630023&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.mJXlxluMuujuesYF3E6Ysw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "品傳媒",
+          "title": "甘肅會寧5.8級地震死亡增至39人 另88傷、41人受困待援 - 品傳媒",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VbzhsbjctdXl4cmpHZlJITWlfRmJSLUtPa3JRbjN2Ylo0RXRIOS1ObTNSY3BHLUxIMmVQWlQ5WW1iVVVESHY4SXpnUHRzYmM?oc=5",
+          "published_at": "Mon, 14 Dec 2026 04:53:45 GMT"
+        }
+      ],
+      "source_names": [
+        "UDN",
+        "巴士的報",
+        "新唐人電視台",
+        "品傳媒"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "巴士的報",
+          "title": "甘肅會寧5.8級地震致多人死傷 習近平指示全力救災",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8e147b45868ba56a28e8243ef0&url=https%3a%2f%2fwww.bastillepost.com%2fhongkong%2farticle%2f17390553-%25e7%2594%2598%25e8%2582%2585%25e6%259c%2583%25e5%25af%25a75-8%25e7%25b4%259a%25e5%259c%25b0%25e9%259c%2587%25e8%2587%25b4%25e5%25a4%259a%25e4%25ba%25ba%25e6%25ad%25bb%25e5%2582%25b7-%25e7%25bf%2592%25e8%25bf%2591%25e5%25b9%25b3%25e6%258c%2587%25e7%25a4%25ba%25e5%2585%25a8%25e5%258a%259b%25e6%2595%2591%25e7%2581%25bd&c=3198913203220435260&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 14:09:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.AOopDD6t-pXkiUMiPt0NaQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "新唐人電視台",
+          "title": "甘肅地震近兩百死傷 伴巨大轟隆聲 有人遭活埋（多視頻）",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8e147b45868ba56a28e8243ef0&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f14%2fa104158972.html&c=15539500736122630023&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.mJXlxluMuujuesYF3E6Ysw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "品傳媒",
+          "title": "甘肅會寧5.8級地震死亡增至39人 另88傷、41人受困待援 - 品傳媒",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VbzhsbjctdXl4cmpHZlJITWlfRmJSLUtPa3JRbjN2Ylo0RXRIOS1ObTNSY3BHLUxIMmVQWlQ5WW1iVVVESHY4SXpnUHRzYmM?oc=5",
+          "published_at": "Mon, 14 Dec 2026 04:53:45 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_甘肅會寧地震_死傷搜救.json",
+      "importance_score": 41.5,
+      "image": "http://www.bing.com/th?id=ONUT.AOopDD6t-pXkiUMiPt0NaQ&pid=News",
+      "google_hot_rank": 2,
+      "google_hot_score": 19.23
+    },
+    {
+      "fp": "1214_長榮鋼財報爭議_內線交易",
+      "content_type": "digest",
+      "title": "遭控財報公布前買進逾兩萬張長榮鋼 律師告發張國華夫婦涉內線交易",
+      "category": "社會",
+      "tag": "內線交易",
+      "published_at": "2026-12-14T15:06:43+08:00",
+      "background": "長榮鋼鐵爆發內線交易質疑，有律師告發指控張國華夫婦涉嫌在財報公告前大量買進超過兩萬張股票，獲利近兩億元，相關案件引發各界關注。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "自由財經",
+          "title": "遭控在長榮鋼財報前狂買逾2萬張、不法獲利近2億 律師告發張國華夫婦涉內線交易",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZTUlxYVVXZ2tnNEtDb1RZMHdzTG9UMG91R242cGtwWUxENHpTYXN2dWlSalZhNE9ZTEplck9PVHROaGhuVFM1YXBHR3k2MkF5MEhmcm9adVJvUTRFN04w0gFkQVVfeXFMTlVDR0FraDNhOGgtR3ZSdVRlX0l0cXhIOFRjQWFBdW05cXBJVU1OTWRfdTZuSlkteWNiTVUzcy1YUjdKalk3V3JoU01tLXVBaFhISG5ja2Y4N0tPNUZxdC1VbmpuWA?oc=5",
+          "published_at": "2026-12-14T15:06:43+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "長榮鋼利多財報公布前買2萬張 張國華夫婦涉內線交易撈1.9億挨告",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8fff06418387c6ee92aea1570b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2595%25B7%25E6%25A6%25AE%25E9%258B%25BC%25E5%2588%25A9%25E5%25A4%259A%25E8%25B2%25A1%25E5%25A0%25B1%25E5%2585%25AC%25E5%25B8%2583%25E5%2589%258D%25E8%25B2%25B72%25E8%2590%25AC%25E5%25BC%25B5-%25E5%25BC%25B5%25E5%259C%258B%25E8%258F%25AF%25E5%25A4%25AB%25E5%25A9%25A6%25E6%25B6%2589%25E5%2585%25A7%25E7%25B7%259A%25E4%25BA%25A4%25E6%2598%2593%25E6%2592%25881-9%25E5%2584%2584%25E6%258C%25A8%25E5%2591%258A-082730967.html&c=6197683819330840158&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:27:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oKshO0JYhY2i1F9W7e-Uug&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "遭控在長榮鋼財報前狂買逾2萬張、不法獲利近2億 律師告發張國華夫婦涉內線交易",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8fff06418387c6ee92aea1570b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%25AD%25E6%258E%25A7%25E5%259C%25A8%25E9%2595%25B7%25E6%25A6%25AE%25E9%258B%25BC%25E8%25B2%25A1%25E5%25A0%25B1%25E5%2589%258D%25E7%258B%2582%25E8%25B2%25B7%25E9%2580%25BE2%25E8%2590%25AC%25E5%25BC%25B5-%25E4%25B8%258D%25E6%25B3%2595%25E7%258D%25B2%25E5%2588%25A9%25E8%25BF%25912%25E5%2584%2584-%25E5%25BE%258B%25E5%25B8%25AB%25E5%2591%258A%25E7%2599%25BC%25E5%25BC%25B5%25E5%259C%258B%25E8%258F%25AF%25E5%25A4%25AB%25E5%25A9%25A6%25E6%25B6%2589%25E5%2585%25A7%25E7%25B7%259A%25E4%25BA%25A4%25E6%2598%2593-070643432.html&c=6337130762569330529&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.eAVb5KHl_00CJmNPs0SN6w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online 新聞",
+          "title": "長榮鋼利多財報公布前買2萬張張國華夫婦涉內線交易撈1.9億挨告- 社會新聞 - PChome Online 新聞",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbklFUTZtMnM0RHFhVWFhMlNna1J5UWl5ejJpUVFYRWlUUDF2XzNUU0ZfelJhNk1fdzhqLVdjZGRWVUkxUFpiUDlVYXZ5aUdrZTEtR0REQXhNV2ExOFlPdWtpUXhKVFRick5TVzRseHFZTGZIWXhUZjVXZlZmWERoQllIemE5Rk9iTVE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:28:23 GMT"
+        }
+      ],
+      "source_names": [
+        "自由財經",
+        "Yahoo奇摩新聞",
+        "PChome Online 新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "長榮鋼利多財報公布前買2萬張 張國華夫婦涉內線交易撈1.9億挨告",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8fff06418387c6ee92aea1570b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2595%25B7%25E6%25A6%25AE%25E9%258B%25BC%25E5%2588%25A9%25E5%25A4%259A%25E8%25B2%25A1%25E5%25A0%25B1%25E5%2585%25AC%25E5%25B8%2583%25E5%2589%258D%25E8%25B2%25B72%25E8%2590%25AC%25E5%25BC%25B5-%25E5%25BC%25B5%25E5%259C%258B%25E8%258F%25AF%25E5%25A4%25AB%25E5%25A9%25A6%25E6%25B6%2589%25E5%2585%25A7%25E7%25B7%259A%25E4%25BA%25A4%25E6%2598%2593%25E6%2592%25881-9%25E5%2584%2584%25E6%258C%25A8%25E5%2591%258A-082730967.html&c=6197683819330840158&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:27:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oKshO0JYhY2i1F9W7e-Uug&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "遭控在長榮鋼財報前狂買逾2萬張、不法獲利近2億 律師告發張國華夫婦涉內線交易",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8fff06418387c6ee92aea1570b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%25AD%25E6%258E%25A7%25E5%259C%25A8%25E9%2595%25B7%25E6%25A6%25AE%25E9%258B%25BC%25E8%25B2%25A1%25E5%25A0%25B1%25E5%2589%258D%25E7%258B%2582%25E8%25B2%25B7%25E9%2580%25BE2%25E8%2590%25AC%25E5%25BC%25B5-%25E4%25B8%258D%25E6%25B3%2595%25E7%258D%25B2%25E5%2588%25A9%25E8%25BF%25912%25E5%2584%2584-%25E5%25BE%258B%25E5%25B8%25AB%25E5%2591%258A%25E7%2599%25BC%25E5%25BC%25B5%25E5%259C%258B%25E8%258F%25AF%25E5%25A4%25AB%25E5%25A9%25A6%25E6%25B6%2589%25E5%2585%25A7%25E7%25B7%259A%25E4%25BA%25A4%25E6%2598%2593-070643432.html&c=6337130762569330529&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.eAVb5KHl_00CJmNPs0SN6w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online 新聞",
+          "title": "長榮鋼利多財報公布前買2萬張張國華夫婦涉內線交易撈1.9億挨告- 社會新聞 - PChome Online 新聞",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbklFUTZtMnM0RHFhVWFhMlNna1J5UWl5ejJpUVFYRWlUUDF2XzNUU0ZfelJhNk1fdzhqLVdjZGRWVUkxUFpiUDlVYXZ5aUdrZTEtR0REQXhNV2ExOFlPdWtpUXhKVFRick5TVzRseHFZTGZIWXhUZjVXZlZmWERoQllIemE5Rk9iTVE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:28:23 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_長榮鋼財報爭議_內線交易.json",
+      "importance_score": 33.4,
+      "image": "http://www.bing.com/th?id=ONUT.oKshO0JYhY2i1F9W7e-Uug&pid=News",
+      "google_hot_rank": 6,
+      "google_hot_score": 16.22
+    },
+    {
+      "fp": "1214_彰化手搖飲糖度抽驗_衛生局",
+      "content_type": "digest",
+      "title": "彰化衛生局抽驗手搖飲 近九成含糖量與標示不符",
+      "category": "民生",
+      "tag": "食安抽驗",
+      "published_at": "2026-12-14T15:39:14+08:00",
+      "background": "彰化縣衛生局公布手搖飲含糖量抽驗結果，首波抽驗32家業者中高達29家標示不符。其中多數「半糖」飲品實際含糖量達全糖的六成至九成半，涉及廣告不實，將依食安法處辦。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": true,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "彰化抽驗手搖飲糖度近9成標示不符 「半糖」驗出最高9分糖含量",
+          "url": "https://news.pts.org.tw/article/839922",
+          "published_at": "2026-12-14T15:39:14+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "手搖飲半糖只是喝心安？這縣市抽驗「近9成含糖量不符」 最甜竟達9分糖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8529cc4d4cb7a53ca8c72fe729&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%258B%25E6%2590%2596%25E9%25A3%25B2%25E5%258D%258A%25E7%25B3%2596%25E5%258F%25AA%25E6%2598%25AF%25E5%2596%259D%25E5%25BF%2583%25E5%25AE%2589-%25E9%2580%2599%25E7%25B8%25A3%25E5%25B8%2582%25E6%258A%25BD%25E9%25A9%2597-%25E8%25BF%25919%25E6%2588%2590%25E5%2590%25AB%25E7%25B3%2596%25E9%2587%258F%25E4%25B8%258D%25E7%25AC%25A6-%25E6%259C%2580%25E7%2594%259C%25E7%25AB%259F%25E9%2581%25949%25E5%2588%2586%25E7%25B3%2596-071847517.html&c=8488608636672315594&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.HQSHTs63Pv57QVKJc682bg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "手搖飲半糖根本騙自己？減醣3招快收下",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8529cc4d4cb7a53ca8c72fe729&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%258B%25E6%2590%2596%25E9%25A3%25B2%25E5%258D%258A%25E7%25B3%2596%25E6%25A0%25B9%25E6%259C%25AC%25E9%25A8%2599%25E8%2587%25AA%25E5%25B7%25B1-%25E6%25B8%259B%25E9%2586%25A33%25E6%258B%259B%25E5%25BF%25AB%25E6%2594%25B6%25E4%25B8%258B-073918736.html&c=11458859872214864480&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3sgXMgA8sVV5Bs8JS5nnTw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "「偽減糖」大現形！彰化稽查手搖飲 半糖變9分糖、無糖也破功",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8529cc4d4cb7a53ca8c72fe729&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261214%2f3288450.htm&c=1039277749397853848&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 15:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gZvS2JdlPcj5uR0NrJpaCg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "彰化抽驗手搖飲糖度近9成標示不符 「半糖」驗出最高9分糖含量 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA2bW1xZVNLeUg4cVhaSXduNWxkRVJKeEVkZ3ViS1hsV1paZmk0Vk1sWGVHa3kyY25BSURwal84XzFGNFJRQUdHNEZfYmFLSnc?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:37:26 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "減糖喝心酸？彰化稽查手搖飲近9成半糖遭「甜度灌水」、無糖也破功 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1zeFNPdWdXc0hTVVE3MllvUkJqYVB0MFdOVjFoWUxmNmF4YVQ1VDUxVTJXWm9QcjI2S0xuVE9ramlrRHd6VDNRTkRlU1NoQVdo0gFWQVVfeXFMTzJOVDB6eTJqcUlvSFhyOWxvV0pTOFB1cnByNEd3R3Zlak1JLXJnOVBSOGY5WWpHRVNZdEczTllFRk9DV2Fod2hPamxKNTJPWW00TEdDZnc?oc=5",
+          "published_at": "Mon, 14 Dec 2026 04:50:22 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "ETtoday新聞雲",
+        "公視新聞",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "手搖飲半糖只是喝心安？這縣市抽驗「近9成含糖量不符」 最甜竟達9分糖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8529cc4d4cb7a53ca8c72fe729&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%258B%25E6%2590%2596%25E9%25A3%25B2%25E5%258D%258A%25E7%25B3%2596%25E5%258F%25AA%25E6%2598%25AF%25E5%2596%259D%25E5%25BF%2583%25E5%25AE%2589-%25E9%2580%2599%25E7%25B8%25A3%25E5%25B8%2582%25E6%258A%25BD%25E9%25A9%2597-%25E8%25BF%25919%25E6%2588%2590%25E5%2590%25AB%25E7%25B3%2596%25E9%2587%258F%25E4%25B8%258D%25E7%25AC%25A6-%25E6%259C%2580%25E7%2594%259C%25E7%25AB%259F%25E9%2581%25949%25E5%2588%2586%25E7%25B3%2596-071847517.html&c=8488608636672315594&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.HQSHTs63Pv57QVKJc682bg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "手搖飲半糖根本騙自己？減醣3招快收下",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8529cc4d4cb7a53ca8c72fe729&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%258B%25E6%2590%2596%25E9%25A3%25B2%25E5%258D%258A%25E7%25B3%2596%25E6%25A0%25B9%25E6%259C%25AC%25E9%25A8%2599%25E8%2587%25AA%25E5%25B7%25B1-%25E6%25B8%259B%25E9%2586%25A33%25E6%258B%259B%25E5%25BF%25AB%25E6%2594%25B6%25E4%25B8%258B-073918736.html&c=11458859872214864480&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3sgXMgA8sVV5Bs8JS5nnTw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "「偽減糖」大現形！彰化稽查手搖飲 半糖變9分糖、無糖也破功",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8529cc4d4cb7a53ca8c72fe729&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261214%2f3288450.htm&c=1039277749397853848&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 15:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gZvS2JdlPcj5uR0NrJpaCg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "彰化抽驗手搖飲糖度近9成標示不符 「半糖」驗出最高9分糖含量 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA2bW1xZVNLeUg4cVhaSXduNWxkRVJKeEVkZ3ViS1hsV1paZmk0Vk1sWGVHa3kyY25BSURwal84XzFGNFJRQUdHNEZfYmFLSnc?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:37:26 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_彰化手搖飲糖度抽驗_衛生局.json",
+      "importance_score": 40.0,
+      "image": "http://www.bing.com/th?id=ONUT.HQSHTs63Pv57QVKJc682bg&pid=News"
+    },
+    {
+      "fp": "1214_華信高雄花蓮航線停飛_民航局",
+      "content_type": "digest",
+      "title": "華信高花航線明年2月停飛 立榮台北花蓮航線同步減班",
+      "category": "民生",
+      "tag": "國內航線",
+      "published_at": "2026-12-14T15:37:23+08:00",
+      "background": "華信航空宣佈明年2月起停飛「高雄－花蓮」航線，民航局證實因載客率長期低迷同意停飛；同集團立榮航空的「台北－花蓮」航線也將採取減班方式因應。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "華信停飛高花航線 民航局：13%架次載客僅個位數",
+          "url": "https://www.cna.com.tw/news/ahel/202612140157.aspx",
+          "published_at": "2026-12-14T15:37:23+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央通訊社",
+          "title": "立榮台北花蓮將減班 華信高雄花蓮明年停飛",
+          "url": "https://www.cna.com.tw/news/ahel/202612140160.aspx",
+          "published_at": "2026-12-14T15:38:29+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網 on MSN",
+          "title": "華信航空宣布「花蓮—高雄航線將停飛」民航局已審議通過：載客率過低",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8d9cdd4450b9df2c60752a5851&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%258F%25AF%25E4%25BF%25A1%25E8%2588%25AA%25E7%25A9%25BA%25E5%25AE%25A3%25E5%25B8%2583-%25E8%258A%25B1%25E8%2593%25AE-%25E9%25AB%2598%25E9%259B%2584%25E8%2588%25AA%25E7%25B7%259A%25E5%25B0%2587%25E5%2581%259C%25E9%25A3%259B-%25E6%25B0%2591%25E8%2588%25AA%25E5%25B1%2580%25E5%25B7%25B2%25E5%25AF%25A9%25E8%25AD%25B0%25E9%2580%259A%25E9%2581%258E-%25E8%25BC%2589%25E5%25AE%25A2%25E7%258E%2587%25E9%2581%258E%25E4%25BD%258E%2far-AA2juyas&c=12140743093658116127&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:00:17 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.ulzNie3oJWMip0ApPX5sfw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "華信高雄－花蓮航線「載客率慘剩3成」確定停飛 立榮台北－花蓮也減班",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8d9cdd4450b9df2c60752a5851&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258F%25AF%25E4%25BF%25A1%25E9%25AB%2598%25E9%259B%2584-%25E8%258A%25B1%25E8%2593%25AE%25E8%2588%25AA%25E7%25B7%259A-%25E8%25BC%2589%25E5%25AE%25A2%25E7%258E%2587%25E6%2585%2598%25E5%2589%25A93%25E6%2588%2590-%25E7%25A2%25BA%25E5%25AE%259A%25E5%2581%259C%25E9%25A3%259B-%25E7%25AB%258B%25E6%25A6%25AE%25E5%258F%25B0%25E5%258C%2597-041500977.html&c=7074139059792272820&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 20:15:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.8NOLds6HPBmzWAYkBlKHvQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "華信高雄-花蓮航線明年2月11日停飛 立榮台北-花蓮減班 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xTldUWm95aGtUSlpEWUpmUGdUbnF1TVVGdXFhY2M4Sld2OEQzaENWVmZGTkgtY2V1UkJ0Y09UMlpRcGljTlctdFZaSjFtckU00gFWQVVfeXFMTkZJczU0SFo5MXh0ZkdGWUhHU1JiWTdkZ2NvVzBlbGlaY3hBV1JHTUExMm1fZEpsNW9DVHBjcjFrdV9Cc3FLS1JtNV90bHdtcm9fMkptWmc?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:03:19 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "民視新聞網 on MSN",
+        "Yahoo奇摩新聞",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央通訊社",
+          "title": "立榮台北花蓮將減班 華信高雄花蓮明年停飛",
+          "url": "https://www.cna.com.tw/news/ahel/202612140160.aspx",
+          "published_at": "2026-12-14T15:38:29+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網 on MSN",
+          "title": "華信航空宣布「花蓮—高雄航線將停飛」民航局已審議通過：載客率過低",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8d9cdd4450b9df2c60752a5851&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%258F%25AF%25E4%25BF%25A1%25E8%2588%25AA%25E7%25A9%25BA%25E5%25AE%25A3%25E5%25B8%2583-%25E8%258A%25B1%25E8%2593%25AE-%25E9%25AB%2598%25E9%259B%2584%25E8%2588%25AA%25E7%25B7%259A%25E5%25B0%2587%25E5%2581%259C%25E9%25A3%259B-%25E6%25B0%2591%25E8%2588%25AA%25E5%25B1%2580%25E5%25B7%25B2%25E5%25AF%25A9%25E8%25AD%25B0%25E9%2580%259A%25E9%2581%258E-%25E8%25BC%2589%25E5%25AE%25A2%25E7%258E%2587%25E9%2581%258E%25E4%25BD%258E%2far-AA2juyas&c=12140743093658116127&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:00:17 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.ulzNie3oJWMip0ApPX5sfw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "華信高雄－花蓮航線「載客率慘剩3成」確定停飛 立榮台北－花蓮也減班",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8d9cdd4450b9df2c60752a5851&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258F%25AF%25E4%25BF%25A1%25E9%25AB%2598%25E9%259B%2584-%25E8%258A%25B1%25E8%2593%25AE%25E8%2588%25AA%25E7%25B7%259A-%25E8%25BC%2589%25E5%25AE%25A2%25E7%258E%2587%25E6%2585%2598%25E5%2589%25A93%25E6%2588%2590-%25E7%25A2%25BA%25E5%25AE%259A%25E5%2581%259C%25E9%25A3%259B-%25E7%25AB%258B%25E6%25A6%25AE%25E5%258F%25B0%25E5%258C%2597-041500977.html&c=7074139059792272820&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 20:15:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.8NOLds6HPBmzWAYkBlKHvQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "華信高雄-花蓮航線明年2月11日停飛 立榮台北-花蓮減班 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8xTldUWm95aGtUSlpEWUpmUGdUbnF1TVVGdXFhY2M4Sld2OEQzaENWVmZGTkgtY2V1UkJ0Y09UMlpRcGljTlctdFZaSjFtckU00gFWQVVfeXFMTkZJczU0SFo5MXh0ZkdGWUhHU1JiWTdkZ2NvVzBlbGlaY3hBV1JHTUExMm1fZEpsNW9DVHBjcjFrdV9Cc3FLS1JtNV90bHdtcm9fMkptWmc?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:03:19 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_華信高雄花蓮航線停飛_民航局.json",
+      "importance_score": 34.0,
+      "image": "http://www.bing.com/th?id=ONUT.ulzNie3oJWMip0ApPX5sfw&pid=News"
+    },
+    {
+      "fp": "1214_AI應用調查_Anthropic",
+      "content_type": "digest",
+      "title": "Anthropic全球49萬人調查：民眾期盼AI改善教育與工作",
+      "category": "科技",
+      "tag": "AI應用",
+      "published_at": "2026-12-14T16:09:01+08:00",
+      "background": "AI業者Anthropic公布全球近50萬人訪談調查，顯示受訪者普遍希望藉由AI改善教育、工作與政府運作。其中不同地區需求分歧，非洲與南亞重視教育，北美及東亞則聚焦於提升工作效率。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "希望AI幫忙改善教育或工作？ Anthropic揭全球49萬人調查結果",
+          "url": "https://news.pts.org.tw/article/839923",
+          "published_at": "2026-12-14T16:09:01+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "連怎麼回訊息都要問AI？Anthropic：逾6成用戶自覺過度依賴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc858d064bb693bff2a8c98c334c&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2580%25A3%25E6%2580%258E%25E9%25BA%25BC%25E5%259B%259E%25E8%25A8%258A%25E6%2581%25AF%25E9%2583%25BD%25E8%25A6%2581%25E5%2595%258Fai-anthropic-%25E9%2580%25BE6%25E6%2588%2590%25E7%2594%25A8%25E6%2588%25B6%25E8%2587%25AA%25E8%25A6%25BA%25E9%2581%258E%25E5%25BA%25A6%25E4%25BE%259D%25E8%25B3%25B4%2far-AA2jubSG&c=15263378960951732218&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:04:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.rk2dlne2BJyZEFvApYR7yA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "希望AI幫忙改善教育或工作？Anthropic揭全球49萬人調查結果",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc858d064bb693bff2a8c98c334c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B8%258C%25E6%259C%259Bai%25E5%25B9%25AB%25E5%25BF%2599%25E6%2594%25B9%25E5%2596%2584%25E6%2595%2599%25E8%2582%25B2%25E6%2588%2596%25E5%25B7%25A5%25E4%25BD%259C-anthropic%25E6%258F%25AD%25E5%2585%25A8%25E7%2590%258349%25E8%2590%25AC%25E4%25BA%25BA%25E8%25AA%25BF%25E6%259F%25A5%25E7%25B5%2590%25E6%259E%259C-073924300.html&c=17966157743449903052&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6r9w4o3WtFQG8bWKfxFMVA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "希望AI幫忙改善教育或工作？Anthropic揭全球49萬人調查結果 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPTGszbXRydF9iSW1SMVNWYVQtZWRsRTU3V3NINXA0ZnVXZWNWb2RLQ0JOR0pUWmktVUlLWVB4Rkg5RzNnMkMzTkM2T1ZVUHUwcWl6cEJQM256czdld2hVM3FlMUdONzVvZXo4a29Ia1BnclFQTGhEVmJ6VFAxRzRlN0tkX05ZNjdJZ3YxRXVtM3NWNEp4c29TTVhON0JPczk3Mk54Rk52eWVTQUpwTDFJb3hxSWF1WURPZUE2SlgxeldocVNPM29ja0hSVGNBU1A4NVdtYUtMNmwxakNWU2dhR0w0S1pGNFlpUnhaT2piRVBiNEMtTVlPU0ctdGZtYjZMcGhla2ozN0FwN241a25ib21Ha3JXMDZ0azU3UElaTjZHRFo1VTRBb3pjOXB1MDVfdnFRMVlBSF93cU16c0lqNk1fVWdvZWdsVm1sVXZYMFVmZXpaSVE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:56:10 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "ETtoday新聞雲 on MSN",
+        "Yahoo奇摩新聞",
+        "Yahoo新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "連怎麼回訊息都要問AI？Anthropic：逾6成用戶自覺過度依賴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc858d064bb693bff2a8c98c334c&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2580%25A3%25E6%2580%258E%25E9%25BA%25BC%25E5%259B%259E%25E8%25A8%258A%25E6%2581%25AF%25E9%2583%25BD%25E8%25A6%2581%25E5%2595%258Fai-anthropic-%25E9%2580%25BE6%25E6%2588%2590%25E7%2594%25A8%25E6%2588%25B6%25E8%2587%25AA%25E8%25A6%25BA%25E9%2581%258E%25E5%25BA%25A6%25E4%25BE%259D%25E8%25B3%25B4%2far-AA2jubSG&c=15263378960951732218&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:04:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.rk2dlne2BJyZEFvApYR7yA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "希望AI幫忙改善教育或工作？Anthropic揭全球49萬人調查結果",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc858d064bb693bff2a8c98c334c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B8%258C%25E6%259C%259Bai%25E5%25B9%25AB%25E5%25BF%2599%25E6%2594%25B9%25E5%2596%2584%25E6%2595%2599%25E8%2582%25B2%25E6%2588%2596%25E5%25B7%25A5%25E4%25BD%259C-anthropic%25E6%258F%25AD%25E5%2585%25A8%25E7%2590%258349%25E8%2590%25AC%25E4%25BA%25BA%25E8%25AA%25BF%25E6%259F%25A5%25E7%25B5%2590%25E6%259E%259C-073924300.html&c=17966157743449903052&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6r9w4o3WtFQG8bWKfxFMVA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "希望AI幫忙改善教育或工作？Anthropic揭全球49萬人調查結果 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPTGszbXRydF9iSW1SMVNWYVQtZWRsRTU3V3NINXA0ZnVXZWNWb2RLQ0JOR0pUWmktVUlLWVB4Rkg5RzNnMkMzTkM2T1ZVUHUwcWl6cEJQM256czdld2hVM3FlMUdONzVvZXo4a29Ia1BnclFQTGhEVmJ6VFAxRzRlN0tkX05ZNjdJZ3YxRXVtM3NWNEp4c29TTVhON0JPczk3Mk54Rk52eWVTQUpwTDFJb3hxSWF1WURPZUE2SlgxeldocVNPM29ja0hSVGNBU1A4NVdtYUtMNmwxakNWU2dhR0w0S1pGNFlpUnhaT2piRVBiNEMtTVlPU0ctdGZtYjZMcGhla2ozN0FwN241a25ib21Ha3JXMDZ0azU3UElaTjZHRFo1VTRBb3pjOXB1MDVfdnFRMVlBSF93cU16c0lqNk1fVWdvZWdsVm1sVXZYMFVmZXpaSVE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:56:10 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_AI應用調查_Anthropic.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.rk2dlne2BJyZEFvApYR7yA&pid=News"
+    },
+    {
+      "fp": "1214_美光桃園工會絕食_勞資調解",
+      "content_type": "digest",
+      "title": "美光桃園工會結束絕食抗爭 呼籲核發證書並備戰調解",
+      "category": "社會",
+      "tag": "勞資爭議",
+      "published_at": "2026-12-14T14:49:22+08:00",
+      "background": "美光桃園工會結束超過168小時的絕食抗爭，北上喊話中央核發關係企業工會成立證書，並質疑資方與台中工會簽署的協議。工會表示將全力準備18日的勞資爭議調解會。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "美光桃園工會結束絕食抗爭 勞資爭議調解會12/18進行",
+          "url": "https://news.pts.org.tw/article/839915",
+          "published_at": "2026-12-14T14:49:22+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "美光桃園工會結束絕食行動 12月18日勞資調解會議",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc864076458fb93706886e9c51e3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7241%2f9938846&c=5924690064159292284&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 14:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.CrwsiO3gQZZlt7hmI6IRGQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "美光桃園工會結束絕食抗爭 勞資爭議調解會12/18進行",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc864076458fb93706886e9c51e3&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839915&c=15646960868087363089&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:30:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aFdsIf-aCNIHPz3TKuopPA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "美光桃園工會結束絕食行動12/18勞資調解會議| 產經 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB6Z19aM3J0dXgyNkN1cGtUdzdndnJySVhIbExmNXMtcGRCNmFfS2VzclhOWXZ2c0lHQzRBYTFpTm1IRFd6OXBEYklZNFRSazE1MC1sMllnU1hSSko4eEE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:44:00 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "聯合新聞網",
+        "公視新聞網 PNN",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "美光桃園工會結束絕食行動 12月18日勞資調解會議",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc864076458fb93706886e9c51e3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7241%2f9938846&c=5924690064159292284&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 14:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.CrwsiO3gQZZlt7hmI6IRGQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "美光桃園工會結束絕食抗爭 勞資爭議調解會12/18進行",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc864076458fb93706886e9c51e3&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839915&c=15646960868087363089&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:30:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aFdsIf-aCNIHPz3TKuopPA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "美光桃園工會結束絕食行動12/18勞資調解會議| 產經 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB6Z19aM3J0dXgyNkN1cGtUdzdndnJySVhIbExmNXMtcGRCNmFfS2VzclhOWXZ2c0lHQzRBYTFpTm1IRFd6OXBEYklZNFRSazE1MC1sMllnU1hSSko4eEE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:44:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_美光桃園工會絕食_勞資調解.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.CrwsiO3gQZZlt7hmI6IRGQ&pid=News"
+    },
+    {
+      "fp": "1214_新莊違停拒檢逃逸_毒品查獲",
+      "content_type": "digest",
+      "title": "新莊違停拒檢衝撞後逃逸 嫌犯三峽落網搜出喪屍菸彈",
+      "category": "社會",
+      "tag": "治安事件",
+      "published_at": "2026-12-14T14:48:21+08:00",
+      "background": "新北新莊警方日前取締違停車輛時，駕駛拒檢並加速逃逸、擦撞停等紅燈車輛。警方循線至三峽將林姓嫌犯拘提到案，並在其身上搜出俗稱喪屍菸彈的毒品，快篩呈陽性送辦。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "新莊違停車拒檢逃逸 駕駛三峽遭逮、毒品快篩呈陽性",
+          "url": "https://news.pts.org.tw/article/839905",
+          "published_at": "2026-12-14T14:48:21+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新莊違停車拒檢逃逸 駕駛三峽遭逮、毒品快篩呈陽性",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc875a88461bbe15d2326f447552&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E8%258E%258A%25E9%2581%2595%25E5%2581%259C%25E8%25BB%258A%25E6%258B%2592%25E6%25AA%25A2%25E9%2580%2583%25E9%2580%25B8-%25E9%25A7%2595%25E9%25A7%259B%25E4%25B8%2589%25E5%25B3%25BD%25E9%2581%25AD%25E9%2580%25AE-%25E6%25AF%2592%25E5%2593%2581%25E5%25BF%25AB%25E7%25AF%25A9%25E5%2591%2588%25E9%2599%25BD%25E6%2580%25A7-043506046.html&c=6076842127290353019&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.F3SDKoyRItxm37MQKKF9MQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "mirrordaily",
+          "title": "該來的跑不掉！毒蟲拒檢又肇逃果然有鬼 隔天落網身上仍然搜到毒",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc875a88461bbe15d2326f447552&url=https%3a%2f%2fwww.mirrordaily.news%2fstory%2f103791&c=4868882645029720552&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 12:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.OjhOm19kyLKgtBBy7ZqrpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "新莊違停車拒檢逃逸 駕駛三峽遭逮、毒品快篩呈陽性 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9fWktVU1pkV1QxUk1VMVFVQmZpdUFWV1RscmRUTWxaRG50ckdULXBnd2lraC1RYzktUUJEdUg5UGl5Q2lxbzdFeThrUHdaMFU?oc=5",
+          "published_at": "Mon, 14 Dec 2026 04:35:06 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "mirrordaily",
+        "公視新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "新莊違停車拒檢逃逸 駕駛三峽遭逮、毒品快篩呈陽性",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc875a88461bbe15d2326f447552&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E8%258E%258A%25E9%2581%2595%25E5%2581%259C%25E8%25BB%258A%25E6%258B%2592%25E6%25AA%25A2%25E9%2580%2583%25E9%2580%25B8-%25E9%25A7%2595%25E9%25A7%259B%25E4%25B8%2589%25E5%25B3%25BD%25E9%2581%25AD%25E9%2580%25AE-%25E6%25AF%2592%25E5%2593%2581%25E5%25BF%25AB%25E7%25AF%25A9%25E5%2591%2588%25E9%2599%25BD%25E6%2580%25A7-043506046.html&c=6076842127290353019&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.F3SDKoyRItxm37MQKKF9MQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "mirrordaily",
+          "title": "該來的跑不掉！毒蟲拒檢又肇逃果然有鬼 隔天落網身上仍然搜到毒",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc875a88461bbe15d2326f447552&url=https%3a%2f%2fwww.mirrordaily.news%2fstory%2f103791&c=4868882645029720552&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 12:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.OjhOm19kyLKgtBBy7ZqrpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "新莊違停車拒檢逃逸 駕駛三峽遭逮、毒品快篩呈陽性 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9fWktVU1pkV1QxUk1VMVFVQmZpdUFWV1RscmRUTWxaRG50ckdULXBnd2lraC1RYzktUUJEdUg5UGl5Q2lxbzdFeThrUHdaMFU?oc=5",
+          "published_at": "Mon, 14 Dec 2026 04:35:06 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_新莊違停拒檢逃逸_毒品查獲.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.F3SDKoyRItxm37MQKKF9MQ&pid=News"
+    },
+    {
+      "fp": "1214_雲林食農教育推動中心_縣農會",
+      "content_type": "digest",
+      "title": "雲林農會百坪展售中心轉型 打造縣內首座食農推動中心",
+      "category": "民生",
+      "tag": "食農教育",
+      "published_at": "2026-12-14T14:46:58+08:00",
+      "background": "雲林縣農會獲縣府補助1500萬元，將百坪的農產展售舊空間轉型為縣內首座「食農教育推動中心」。結合食材教育、烹調實作與創意教學等功能，活化閒置空間並推廣在地農業。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "雲林農會百坪空間活化 成縣內首座食農教育推動中心",
+          "url": "https://news.pts.org.tw/article/839902",
+          "published_at": "2026-12-14T14:46:58+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "雲林農會百坪空間活化 成縣內首座食農教育推動中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc881b314e9c86be2958dd0b18d6&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839902&c=6364947464356826994&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:10:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.D95_ux4rsfvtNk08S36j_w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報電子報",
+          "title": "雲林食農教育推動中心 揭牌啟用",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc881b314e9c86be2958dd0b18d6&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2flife%2fpaper%2f1781977&c=16928989774107211624&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:30:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.zuAy_2NU_jQ0WFODZkmtFQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "雲林農會百坪空間活化 成縣內首座食農教育推動中心 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBqMmJGTDNSdzZFdlpId3pKLWVFUjBSUE9oeUhOY3lCdXhiT0FpX3NyYlRoQkZRaVRLUThkaWhJUy1xQTBfel9oRDRXOUNORE0?oc=5",
+          "published_at": "Mon, 14 Dec 2026 06:10:12 GMT"
+        }
+      ],
+      "source_names": [
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "自由時報電子報",
+        "公視新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "雲林農會百坪空間活化 成縣內首座食農教育推動中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc881b314e9c86be2958dd0b18d6&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839902&c=6364947464356826994&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:10:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.D95_ux4rsfvtNk08S36j_w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報電子報",
+          "title": "雲林食農教育推動中心 揭牌啟用",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc881b314e9c86be2958dd0b18d6&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2flife%2fpaper%2f1781977&c=16928989774107211624&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 21:30:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.zuAy_2NU_jQ0WFODZkmtFQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "雲林農會百坪空間活化 成縣內首座食農教育推動中心 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBqMmJGTDNSdzZFdlpId3pKLWVFUjBSUE9oeUhOY3lCdXhiT0FpX3NyYlRoQkZRaVRLUThkaWhJUy1xQTBfel9oRDRXOUNORE0?oc=5",
+          "published_at": "Mon, 14 Dec 2026 06:10:12 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_雲林食農教育推動中心_縣農會.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.D95_ux4rsfvtNk08S36j_w&pid=News"
+    },
+    {
+      "fp": "1214_溫世政登記參選_南投黨部主委",
+      "content_type": "digest",
+      "title": "參選南投縣長失利後 溫世政登記角逐民進黨縣黨部主委",
+      "category": "政治",
+      "tag": "黨職選舉",
+      "published_at": "2026-12-14T16:41:12+08:00",
+      "background": "代表民進黨參選南投縣長落敗的温世政，今正式登記參選民進黨南投縣黨部主委。他提出黨內團結、組織深耕與青年參與等6大政見，期盼整合地方基層力量。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "温世政提6大政見 登記參選民進黨南投黨部主委",
+          "url": "https://www.cna.com.tw/news/aipl/202612140180.aspx",
+          "published_at": "2026-12-14T16:41:12+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "温世政提6大政見 登記參選民進黨南投黨部主委",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc889eda491dacf17622e1e17054&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612143111859.html&c=14550596700284118567&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:41:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._S_f3gbCBypSxULP0mN6kg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "南投民進黨主委補選開跑 温世政登記參選盼整合",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc889eda491dacf17622e1e17054&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9939186&c=3639657212994359313&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:47:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報",
+          "title": "2028再戰南投立委？温世政赴賴清德餐敘：留地方深耕、尊重黨決議 - 自由時報",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zUk85LUtxeVpFcjZveVNmZ3UwOVJtR1FUMDdtZUpqSlVXYlBHY2Q3NGtKRjRPRnZNOGxxRFdyTzgyb01rSXZFQU9DLThKRHhBMURYeVYtMlhjRU5sWnZaTUpBOUF1VThQMlHSAW9BVV95cUxQdUdmc3RweVJwWEZ0SVRQbXJoTGJ6UDVkREN5VURmcEs0OTNpdTVpNnpLc0JISFRIdjNVZS1PZTVOVHhBbXJUWW1vdWM0T29VallJQ01NZ3dGUnlKTmdEeFNOSnk3VlB4ZS1IZjRVc2s?oc=5",
+          "published_at": "Sun, 13 Dec 2026 09:49:54 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "聯合新聞網",
+        "自由時報"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "温世政提6大政見 登記參選民進黨南投黨部主委",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc889eda491dacf17622e1e17054&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612143111859.html&c=14550596700284118567&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:41:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._S_f3gbCBypSxULP0mN6kg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "南投民進黨主委補選開跑 温世政登記參選盼整合",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc889eda491dacf17622e1e17054&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9939186&c=3639657212994359313&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:47:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報",
+          "title": "2028再戰南投立委？温世政赴賴清德餐敘：留地方深耕、尊重黨決議 - 自由時報",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5zUk85LUtxeVpFcjZveVNmZ3UwOVJtR1FUMDdtZUpqSlVXYlBHY2Q3NGtKRjRPRnZNOGxxRFdyTzgyb01rSXZFQU9DLThKRHhBMURYeVYtMlhjRU5sWnZaTUpBOUF1VThQMlHSAW9BVV95cUxQdUdmc3RweVJwWEZ0SVRQbXJoTGJ6UDVkREN5VURmcEs0OTNpdTVpNnpLc0JISFRIdjNVZS1PZTVOVHhBbXJUWW1vdWM0T29VallJQ01NZ3dGUnlKTmdEeFNOSnk3VlB4ZS1IZjRVc2s?oc=5",
+          "published_at": "Sun, 13 Dec 2026 09:49:54 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_溫世政登記參選_南投黨部主委.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT._S_f3gbCBypSxULP0mN6kg&pid=News"
+    },
+    {
+      "fp": "1214_國民黨黨內檢討_2028立委提名",
+      "content_type": "digest",
+      "title": "藍營傳2028立委提名檢討 黨內人士呼籲多檢討少指責",
+      "category": "政治",
+      "tag": "黨內檢討",
+      "published_at": "2026-12-14T16:05:50+08:00",
+      "background": "國民黨內傳出選後檢討會議中有人點名特定民代恐不獲2028立委提名。黨內人士回應表示，選後應反躬自省，多自我檢討、少相互指責。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "傳凌濤黃健豪2028恐不被提名 國民黨：多檢討少指責",
+          "url": "https://www.cna.com.tw/news/aipl/202612140170.aspx",
+          "published_at": "2026-12-14T16:05:50+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "凌濤、黃健豪「2028恐不被提名」？國民黨：多檢討、少指責",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89085447cdb6d95779fd23878c&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lmkWY&c=5131505064369136131&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.CJvtnDxQHhNcSVb-lUqYHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "國民黨2028總統提名時程未定 賴士葆籲與8席立委補選雙軌並進：不能再拖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89085447cdb6d95779fd23878c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A82028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E6%2599%2582%25E7%25A8%258B%25E6%259C%25AA%25E5%25AE%259A-%25E8%25B3%25B4%25E5%25A3%25AB%25E8%2591%2586%25E7%25B1%25B2%25E8%2588%25878%25E5%25B8%25AD%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E9%259B%2599%25E8%25BB%258C%25E4%25B8%25A6%25E9%2580%25B2-%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596-055631315.html&c=14182325799245683384&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 21:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.LXhDkCJFi2YJvslmloBmSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報",
+          "title": "傳凌濤、黃健豪2028恐不被提名 國民黨：多檢討少指責 - 自由時報",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5obVQ2eGpKcURqZElTX3NoVU1kZUZIaUIwYnA3anFESzh2Z05NY0tKM296dndZNFhmZzgxS1FQMDFqRE9BNEtZNEFoS2F5ZHl4UjdRNmF2cVBtRVVmSVMxZV8wWXB2SUhsN2fSAW9BVV95cUxOQXZERTNkMnA0V3B0SXF5TGlBWlR2WHZZT2RRc0JuaXNjZURGNUVIOXMwdWo1YnlveXBlV01CX1VxSGs2QmEycE1iRXFJb1gzVkJYVWFhREFpVzRnSVBUTF8xOUtzcGRCcFIwRUc4OUE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:41:44 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中天新聞網",
+        "Yahoo奇摩新聞",
+        "自由時報"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中天新聞網",
+          "title": "凌濤、黃健豪「2028恐不被提名」？國民黨：多檢討、少指責",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89085447cdb6d95779fd23878c&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fD0xd2lmkWY&c=5131505064369136131&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.CJvtnDxQHhNcSVb-lUqYHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "國民黨2028總統提名時程未定 賴士葆籲與8席立委補選雙軌並進：不能再拖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89085447cdb6d95779fd23878c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A82028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E6%2599%2582%25E7%25A8%258B%25E6%259C%25AA%25E5%25AE%259A-%25E8%25B3%25B4%25E5%25A3%25AB%25E8%2591%2586%25E7%25B1%25B2%25E8%2588%25878%25E5%25B8%25AD%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E9%259B%2599%25E8%25BB%258C%25E4%25B8%25A6%25E9%2580%25B2-%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596-055631315.html&c=14182325799245683384&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 21:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.LXhDkCJFi2YJvslmloBmSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報",
+          "title": "傳凌濤、黃健豪2028恐不被提名 國民黨：多檢討少指責 - 自由時報",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5obVQ2eGpKcURqZElTX3NoVU1kZUZIaUIwYnA3anFESzh2Z05NY0tKM296dndZNFhmZzgxS1FQMDFqRE9BNEtZNEFoS2F5ZHl4UjdRNmF2cVBtRVVmSVMxZV8wWXB2SUhsN2fSAW9BVV95cUxOQXZERTNkMnA0V3B0SXF5TGlBWlR2WHZZT2RRc0JuaXNjZURGNUVIOXMwdWo1YnlveXBlV01CX1VxSGs2QmEycE1iRXFJb1gzVkJYVWFhREFpVzRnSVBUTF8xOUtzcGRCcFIwRUc4OUE?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:41:44 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_國民黨黨內檢討_2028立委提名.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.CJvtnDxQHhNcSVb-lUqYHQ&pid=News"
+    },
+    {
+      "fp": "1214_觀光署大陸市場推廣預算_立法院",
+      "content_type": "digest",
+      "title": "立委質疑未開放兩岸觀光仍編預算 觀光署：需保持微溫",
+      "category": "政策",
+      "tag": "觀光預算",
+      "published_at": "2026-12-14T14:47:36+08:00",
+      "background": "立法院審查交通部觀光署預算，有立委針對兩岸觀光尚未全面開放卻仍編列大陸市場推廣經費提出刪減提案。觀光署長回應表示，政府仍需保持微溫狀態。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "兩岸觀光沒開放仍編預算推廣 觀光署：需保持微溫",
+          "url": "https://www.cna.com.tw/news/aipl/202612140135.aspx",
+          "published_at": "2026-12-14T14:47:36+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "兩岸觀光沒開放仍編預算推廣 觀光署：需保持微溫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89bd944d71bcb7b8436d64cab8&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9939207&c=7885545156609874791&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.VMcqqWZfZHuMG-ln4RUdoQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "yesmedia",
+          "title": "兩岸觀光未開放仍編三千萬推廣 觀光署：需維持市場微溫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89bd944d71bcb7b8436d64cab8&url=https%3a%2f%2fwww.yesmedia.com.tw%2f%25e5%2585%25a9%25e5%25b2%25b8%25e8%25a7%2580%25e5%2585%2589%25e6%259c%25aa%25e9%2596%258b%25e6%2594%25be%25e4%25bb%258d%25e7%25b7%25a8%25e4%25b8%2589%25e5%258d%2583%25e8%2590%25ac%25e6%258e%25a8%25e5%25bb%25a3-%25e8%25a7%2580%25e5%2585%2589%25e7%25bd%25b2%25ef%25bc%259a%25e9%259c%2580%25e7%25b6%25ad%25e6%258c%2581%25e5%25b8%2582%2f&c=8732888252268259889&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.JXRGmIuK5QgKxmaioXrnXw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "兩岸觀光沒開放仍編預算推廣觀光署：需保持微溫| 政治 | 要聞 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41WVFrN2lBbXVVVkJwYUhwVWhaSDVoaklmYUtfd3FteF9jOE4zVlBGZUo1eHVIaXdHc3I2SGZmYnBMdVhWZzg1S2dieHlvRHVp?oc=5",
+          "published_at": "Mon, 14 Dec 2026 06:59:05 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "聯合新聞網",
+        "yesmedia",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "兩岸觀光沒開放仍編預算推廣 觀光署：需保持微溫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89bd944d71bcb7b8436d64cab8&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9939207&c=7885545156609874791&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 16:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.VMcqqWZfZHuMG-ln4RUdoQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "yesmedia",
+          "title": "兩岸觀光未開放仍編三千萬推廣 觀光署：需維持市場微溫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc89bd944d71bcb7b8436d64cab8&url=https%3a%2f%2fwww.yesmedia.com.tw%2f%25e5%2585%25a9%25e5%25b2%25b8%25e8%25a7%2580%25e5%2585%2589%25e6%259c%25aa%25e9%2596%258b%25e6%2594%25be%25e4%25bb%258d%25e7%25b7%25a8%25e4%25b8%2589%25e5%258d%2583%25e8%2590%25ac%25e6%258e%25a8%25e5%25bb%25a3-%25e8%25a7%2580%25e5%2585%2589%25e7%25bd%25b2%25ef%25bc%259a%25e9%259c%2580%25e7%25b6%25ad%25e6%258c%2581%25e5%25b8%2582%2f&c=8732888252268259889&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.JXRGmIuK5QgKxmaioXrnXw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "兩岸觀光沒開放仍編預算推廣觀光署：需保持微溫| 政治 | 要聞 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41WVFrN2lBbXVVVkJwYUhwVWhaSDVoaklmYUtfd3FteF9jOE4zVlBGZUo1eHVIaXdHc3I2SGZmYnBMdVhWZzg1S2dieHlvRHVp?oc=5",
+          "published_at": "Mon, 14 Dec 2026 06:59:05 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_觀光署大陸市場推廣預算_立法院.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.VMcqqWZfZHuMG-ln4RUdoQ&pid=News"
+    },
+    {
+      "fp": "1214_印度西孟加拉邦煤礦爆炸_搜救",
+      "content_type": "digest",
+      "title": "印度東部煤礦驚傳爆炸釀2死 約50名礦工受困搜救困難",
+      "category": "國際",
+      "tag": "礦坑爆炸",
+      "published_at": "2026-12-14T16:01:46+08:00",
+      "background": "印度西孟加拉邦一座煤礦發生爆炸，造成至少2人死亡、約50人受困。由於礦井內甲烷濃度極高且通風系統毀損，大幅增加救援行動難度。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "印度東部煤礦驚爆已知2死 約50人受困搜救困難",
+          "url": "https://www.cna.com.tw/news/aopl/202612140168.aspx",
+          "published_at": "2026-12-14T16:01:46+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "印度煤礦爆炸已2死「至少48人受困」!毒氣瀰漫搜救困難",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a7cb447adac97a2aeceda448f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258D%25B0%25E5%25BA%25A6%25E7%2585%25A4%25E7%25A4%25A6%25E7%2588%2586%25E7%2582%25B8%25E5%25B7%25B22%25E6%25AD%25BB-%25E8%2587%25B3%25E5%25B0%259148%25E4%25BA%25BA%25E5%258F%2597%25E5%259B%25B0-%25E6%25AF%2592%25E6%25B0%25A3%25E7%2580%25B0%25E6%25BC%25AB%25E6%2590%259C%25E6%2595%2591%25E5%259B%25B0%25E9%259B%25A3%2far-AA2jvApV&c=10302034909153840116&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.RNGtOaCxpJEk9x7hji1jSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "印度東部煤礦驚爆已知2死 約50人受困搜救困難",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a7cb447adac97a2aeceda448f&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111841.html&c=9784688388197925346&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "印度東部煤礦驚爆已知2死約50人受困搜救困難| 國際 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11MWZoQVN3Vk5kM2J3aUhIRDFXNjc5aW1NamhsVGo1b1M1ZXA1VkN4REltbmNvUmhJaWl0dTB4RVhyZHo3N21tQW9jakZZckgxRDJZYmVFajdIWFllMFNz?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:01:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "ETtoday新聞雲 on MSN",
+        "華視新聞網",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "印度煤礦爆炸已2死「至少48人受困」!毒氣瀰漫搜救困難",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a7cb447adac97a2aeceda448f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258D%25B0%25E5%25BA%25A6%25E7%2585%25A4%25E7%25A4%25A6%25E7%2588%2586%25E7%2582%25B8%25E5%25B7%25B22%25E6%25AD%25BB-%25E8%2587%25B3%25E5%25B0%259148%25E4%25BA%25BA%25E5%258F%2597%25E5%259B%25B0-%25E6%25AF%2592%25E6%25B0%25A3%25E7%2580%25B0%25E6%25BC%25AB%25E6%2590%259C%25E6%2595%2591%25E5%259B%25B0%25E9%259B%25A3%2far-AA2jvApV&c=10302034909153840116&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.RNGtOaCxpJEk9x7hji1jSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "印度東部煤礦驚爆已知2死 約50人受困搜救困難",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a7cb447adac97a2aeceda448f&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612143111841.html&c=9784688388197925346&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "印度東部煤礦驚爆已知2死約50人受困搜救困難| 國際 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11MWZoQVN3Vk5kM2J3aUhIRDFXNjc5aW1NamhsVGo1b1M1ZXA1VkN4REltbmNvUmhJaWl0dTB4RVhyZHo3N21tQW9jakZZckgxRDJZYmVFajdIWFllMFNz?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:01:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_印度西孟加拉邦煤礦爆炸_搜救.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.RNGtOaCxpJEk9x7hji1jSw&pid=News"
+    },
+    {
+      "fp": "1214_南韓內政部長人事_韓俊鎬",
+      "content_type": "digest",
+      "title": "南韓新任內政部長韓俊鎬上任 民調顯示過半民眾認為不適任",
+      "category": "國際",
+      "tag": "南韓內政",
+      "published_at": "2026-12-14T15:52:35+08:00",
+      "background": "南韓總統李在明任命韓俊鎬擔任內政部長，引發爭議。其過去爭議言論與個人履歷遭質疑，最新民調顯示有高達54%民眾認為其不適任。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "南韓總統任命韓俊鎬掌內政 民調指54%民眾認為不適任",
+          "url": "https://www.cna.com.tw/news/aopl/202612140163.aspx",
+          "published_at": "2026-12-14T15:52:35+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "南韓總統任命韓俊鎬掌內政 民調指54%民眾認為不適任",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a6b05442b985b62764362d695&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258D%2597%25E9%259F%2593%25E7%25B8%25BD%25E7%25B5%25B1%25E4%25BB%25BB%25E5%2591%25BD%25E9%259F%2593%25E4%25BF%258A%25E9%258E%25AC%25E6%258E%258C%25E5%2585%25A7%25E6%2594%25BF-%25E6%25B0%2591%25E8%25AA%25BF%25E6%258C%258754-%25E6%25B0%2591%25E7%259C%25BE%25E8%25AA%258D%25E7%2582%25BA%25E4%25B8%258D%25E9%2581%25A9%25E4%25BB%25BB%2far-AA2jvfoP&c=3783013482309022660&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:52:35 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NaWfed6IOEtRG0Oq2thYCQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "法新社 on MSN",
+          "title": "韓俊鎬獲總統任命為內政部長 韓國54%民眾認為不適任",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a6b05442b985b62764362d695&url=https%3a%2f%2fwww.msn.com%2fzh-hk%2fnews%2fworld%2f%25E9%259F%2593%25E4%25BF%258A%25E9%258E%25AC%25E7%258D%25B2%25E7%25B8%25BD%25E7%25B5%25B1%25E4%25BB%25BB%25E5%2591%25BD%25E7%2582%25BA%25E5%2585%25A7%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7-%25E9%259F%2593%25E5%259C%258B54-%25E6%25B0%2591%25E7%259C%25BE%25E8%25AA%258D%25E7%2582%25BA%25E4%25B8%258D%25E9%2581%25A9%25E4%25BB%25BB%2far-AA2jv3to&c=16229519376949283787&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:05:01 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.OMRivWQYj36fZTtD7jujAA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "南韓總統任命韓俊鎬掌內政 民調指54%民眾認為不適任 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0ybXhkZGRrWHJJdEdKb3hXVVczdXcxZkpUemRMdm44Ti1GdFNJUUxKRnZzdVNMQ2prV3hRZ2ZnaWhseXlWMmRidWxRLWItdnJ6WDRjZkVsclBnUktlamVZ0gFfQVVfeXFMTTJteGRkZGtYckl0R0pveFdVVzN1dzFmSlR6ZEx2bjhOLUZ0U0lRTEpGdnN1U0xDamtXeFFnZmdpaGx5eVYyZGJ1bFEtYi12cnpYNGNmRWxyUGdSS2VqZVk?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:00:27 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "法新社 on MSN",
+        "經濟日報"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "南韓總統任命韓俊鎬掌內政 民調指54%民眾認為不適任",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a6b05442b985b62764362d695&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258D%2597%25E9%259F%2593%25E7%25B8%25BD%25E7%25B5%25B1%25E4%25BB%25BB%25E5%2591%25BD%25E9%259F%2593%25E4%25BF%258A%25E9%258E%25AC%25E6%258E%258C%25E5%2585%25A7%25E6%2594%25BF-%25E6%25B0%2591%25E8%25AA%25BF%25E6%258C%258754-%25E6%25B0%2591%25E7%259C%25BE%25E8%25AA%258D%25E7%2582%25BA%25E4%25B8%258D%25E9%2581%25A9%25E4%25BB%25BB%2far-AA2jvfoP&c=3783013482309022660&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:52:35 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NaWfed6IOEtRG0Oq2thYCQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "法新社 on MSN",
+          "title": "韓俊鎬獲總統任命為內政部長 韓國54%民眾認為不適任",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8a6b05442b985b62764362d695&url=https%3a%2f%2fwww.msn.com%2fzh-hk%2fnews%2fworld%2f%25E9%259F%2593%25E4%25BF%258A%25E9%258E%25AC%25E7%258D%25B2%25E7%25B8%25BD%25E7%25B5%25B1%25E4%25BB%25BB%25E5%2591%25BD%25E7%2582%25BA%25E5%2585%25A7%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7-%25E9%259F%2593%25E5%259C%258B54-%25E6%25B0%2591%25E7%259C%25BE%25E8%25AA%258D%25E7%2582%25BA%25E4%25B8%258D%25E9%2581%25A9%25E4%25BB%25BB%2far-AA2jv3to&c=16229519376949283787&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:05:01 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.OMRivWQYj36fZTtD7jujAA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "南韓總統任命韓俊鎬掌內政 民調指54%民眾認為不適任 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0ybXhkZGRrWHJJdEdKb3hXVVczdXcxZkpUemRMdm44Ti1GdFNJUUxKRnZzdVNMQ2prV3hRZ2ZnaWhseXlWMmRidWxRLWItdnJ6WDRjZkVsclBnUktlamVZ0gFfQVVfeXFMTTJteGRkZGtYckl0R0pveFdVVzN1dzFmSlR6ZEx2bjhOLUZ0U0lRTEpGdnN1U0xDamtXeFFnZmdpaGx5eVYyZGJ1bFEtYi12cnpYNGNmRWxyUGdSS2VqZVk?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:00:27 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_南韓內政部長人事_韓俊鎬.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.NaWfed6IOEtRG0Oq2thYCQ&pid=News"
+    },
+    {
+      "fp": "1214_韋氏辭典年度代表字_能動性",
+      "content_type": "digest",
+      "title": "呼應AI末日焦慮 韋氏辭典選出「能動性」為2026年度代表字",
+      "category": "國際",
+      "tag": "年度代表",
+      "published_at": "2026-12-14T15:20:06+08:00",
+      "background": "面對人工智慧末日預言層出不窮引發社會焦慮，美國辭典出版商韋氏公司評選「能動性」為2026年度代表字，藉此呼應大眾對科技與未來的恐懼。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "AI末日預言引焦慮 韋氏辭典選「能動性」當2026年代表字",
+          "url": "https://www.cna.com.tw/news/aopl/202612140149.aspx",
+          "published_at": "2026-12-14T15:20:06+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "韋氏辭典2026年度代表字出爐！不是AI也不是馬斯克 「這1字」反映人類集體焦慮",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8b3f124b86acab9d06294686bf&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259F%258B%25E6%25B0%258F%25E8%25BE%25AD%25E5%2585%25B82026%25E5%25B9%25B4%25E5%25BA%25A6%25E4%25BB%25A3%25E8%25A1%25A8%25E5%25AD%2597%25E5%2587%25BA%25E7%2588%2590-%25E4%25B8%258D%25E6%2598%25AFai%25E4%25B9%259F%25E4%25B8%258D%25E6%2598%25AF%25E9%25A6%25AC%25E6%2596%25AF%25E5%2585%258B-%25E9%2580%25991%25E5%25AD%2597-%25E5%258F%258D%25E6%2598%25A0%25E4%25BA%25BA%25E9%25A1%259E%25E9%259B%2586%25E9%25AB%2594%25E7%2584%25A6%25E6%2585%25AE-083900073.html&c=5558527273631857412&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.T-WBK6T72ZmIpBdMfEeFrg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "AI末日預言引焦慮 韋氏辭典2026年度代表字出爐",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8b3f124b86acab9d06294686bf&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6813%2f9939275&c=18433335919133421217&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oaGkQuN_OEuOiYy4Pq979w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "AI末日預言引焦慮 韋氏辭典2026年度代表字出爐 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9DeWhrRW1BZUpDTDk0S2o3UmRkdDA5ZXJTTG5VYTEtNFRQMjhuX1BXbDBUbTZKQ0x5VDQ4MzdaQjdNQzlzLXQ3dHZ1OWQ5ZTRh?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:42:51 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "韋氏辭典2026年度代表字出爐！不是AI也不是馬斯克 「這1字」反映人類集體焦慮",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8b3f124b86acab9d06294686bf&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259F%258B%25E6%25B0%258F%25E8%25BE%25AD%25E5%2585%25B82026%25E5%25B9%25B4%25E5%25BA%25A6%25E4%25BB%25A3%25E8%25A1%25A8%25E5%25AD%2597%25E5%2587%25BA%25E7%2588%2590-%25E4%25B8%258D%25E6%2598%25AFai%25E4%25B9%259F%25E4%25B8%258D%25E6%2598%25AF%25E9%25A6%25AC%25E6%2596%25AF%25E5%2585%258B-%25E9%2580%25991%25E5%25AD%2597-%25E5%258F%258D%25E6%2598%25A0%25E4%25BA%25BA%25E9%25A1%259E%25E9%259B%2586%25E9%25AB%2594%25E7%2584%25A6%25E6%2585%25AE-083900073.html&c=5558527273631857412&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.T-WBK6T72ZmIpBdMfEeFrg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "AI末日預言引焦慮 韋氏辭典2026年度代表字出爐",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8b3f124b86acab9d06294686bf&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6813%2f9939275&c=18433335919133421217&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oaGkQuN_OEuOiYy4Pq979w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "AI末日預言引焦慮 韋氏辭典2026年度代表字出爐 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9DeWhrRW1BZUpDTDk0S2o3UmRkdDA5ZXJTTG5VYTEtNFRQMjhuX1BXbDBUbTZKQ0x5VDQ4MzdaQjdNQzlzLXQ3dHZ1OWQ5ZTRh?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:42:51 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_韋氏辭典年度代表字_能動性.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.T-WBK6T72ZmIpBdMfEeFrg&pid=News"
+    },
+    {
+      "fp": "1214_短影音影響專注力_閱讀習慣",
+      "content_type": "digest",
+      "title": "專家憂短影音碎化注意力 呼籲孩童每日達1小時深度閱讀",
+      "category": "民生",
+      "tag": "閱讀習慣",
+      "published_at": "2026-12-14T16:35:06+08:00",
+      "background": "針對短影音導致孩童注意力碎片化問題，專家呼籲在AI普及時代，應透過深度閱讀建立大腦資料庫，建議家長多帶孩子造訪圖書館，落實每日1小時閱讀目標。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "短影音恐影響孩子專注力 專家籲每日閱讀1小時",
+          "url": "https://www.cna.com.tw/news/ahel/202612140177.aspx",
+          "published_at": "2026-12-14T16:35:06+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "短影音恐影響孩子專注力 專家籲每日閱讀1小時",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8bf7d24bfbb2bc0b09c5ece055&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E7%259F%25AD%25E5%25BD%25B1%25E9%259F%25B3%25E6%2581%2590%25E5%25BD%25B1%25E9%259F%25BF%25E5%25AD%25A9%25E5%25AD%2590%25E5%25B0%2588%25E6%25B3%25A8%25E5%258A%259B-%25E5%25B0%2588%25E5%25AE%25B6%25E7%25B1%25B2%25E6%25AF%258F%25E6%2597%25A5%25E9%2596%25B1%25E8%25AE%25801%25E5%25B0%258F%25E6%2599%2582%2far-AA2jvEOp&c=10865263787305788065&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:35:06 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.lUBSTqKFv6OkUfGcv0CGvA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞",
+          "title": "越刷越焦慮？短影音時代 如何找回專注力與內心平靜",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8bf7d24bfbb2bc0b09c5ece055&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fhealth%2f584122&c=6610213596223115445&mkt=zh-tw",
+          "published_at": "Sun, 06 Dec 2026 02:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.izUCi3N2p43x21UYzW2Gdw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "短影音恐影響孩子專注力 專家籲每日閱讀1小時 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1pSUNadG52dGltTEVJRWluM0VxalR4Q2liREVZS1pKbThyd1MwaUp0czZHcjZ2ZjhTUzczVDA2aTE5bXdmMVNvc254NElHYzFFNjUtSVhCcS13elR6VVBN?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:35:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "東森新聞",
+        "中央社 CNA"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "短影音恐影響孩子專注力 專家籲每日閱讀1小時",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8bf7d24bfbb2bc0b09c5ece055&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E7%259F%25AD%25E5%25BD%25B1%25E9%259F%25B3%25E6%2581%2590%25E5%25BD%25B1%25E9%259F%25BF%25E5%25AD%25A9%25E5%25AD%2590%25E5%25B0%2588%25E6%25B3%25A8%25E5%258A%259B-%25E5%25B0%2588%25E5%25AE%25B6%25E7%25B1%25B2%25E6%25AF%258F%25E6%2597%25A5%25E9%2596%25B1%25E8%25AE%25801%25E5%25B0%258F%25E6%2599%2582%2far-AA2jvEOp&c=10865263787305788065&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:35:06 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.lUBSTqKFv6OkUfGcv0CGvA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞",
+          "title": "越刷越焦慮？短影音時代 如何找回專注力與內心平靜",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8bf7d24bfbb2bc0b09c5ece055&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fhealth%2f584122&c=6610213596223115445&mkt=zh-tw",
+          "published_at": "Sun, 06 Dec 2026 02:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.izUCi3N2p43x21UYzW2Gdw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 CNA",
+          "title": "短影音恐影響孩子專注力 專家籲每日閱讀1小時 - 中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1pSUNadG52dGltTEVJRWluM0VxalR4Q2liREVZS1pKbThyd1MwaUp0czZHcjZ2ZjhTUzczVDA2aTE5bXdmMVNvc254NElHYzFFNjUtSVhCcS13elR6VVBN?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:35:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_短影音影響專注力_閱讀習慣.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.lUBSTqKFv6OkUfGcv0CGvA&pid=News"
+    },
+    {
+      "fp": "1214_肺癌標靶治療抗藥性_醫療建議",
+      "content_type": "digest",
+      "title": "肺癌標靶治療出現抗藥性 醫師：不等於無藥可用需積極應對",
+      "category": "民生",
+      "tag": "肺癌治療",
+      "published_at": "2026-12-14T16:19:55+08:00",
+      "background": "針對肺癌晚期治療長期抗戰，醫療院所指出，即使標靶治療出現抗藥性也不代表無藥可用，患者應與醫療團隊保持積極溝通，尋求合適的後續治療計畫。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "肺癌標靶治療出現抗藥性 醫師：不等於無藥可用",
+          "url": "https://www.cna.com.tw/news/ahel/202612140172.aspx",
+          "published_at": "2026-12-14T16:19:55+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由健康網",
+          "title": "肺癌標靶治療出現抗藥性 醫：不等於無藥可用",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8c0c0c415e8fc197fa87d0a65c&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5672480&c=9308947092773872922&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.4K-9VKCwCdjchbJLVrqDcQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "肺癌一定要開刀嗎？醫揭4大治療選擇：消融、標靶、免疫治療都能用，精準治療延長存活期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8c0c0c415e8fc197fa87d0a65c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2582%25BA%25E7%2599%258C-%25E5%25AE%259A%25E8%25A6%2581%25E9%2596%258B%25E5%2588%2580%25E5%2597%258E-%25E9%2586%25AB%25E6%258F%25AD4%25E5%25A4%25A7%25E6%25B2%25BB%25E7%2599%2582%25E9%2581%25B8%25E6%2593%2587-%25E6%25B6%2588%25E8%259E%258D-%25E6%25A8%2599%25E9%259D%25B6-014436995.html&c=7088444080901887018&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:44:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "康健雜誌",
+          "title": "肺癌第四期能活多久？醫師說明平均壽命與存活率！基因檢測與標靶治療全解析 - 康健雜誌",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5FRjBJVTVXZENUUEhfUDhEU2Rmd2dvZ09jMW8zTk5XWW1vNXZwYk5tU2kzZ1lIWE9WQUNJX1NjSkRqWkR2LXpQV2pJQkhUcERwNUh5MHAtSUU?oc=5",
+          "published_at": "Wed, 09 Dec 2026 00:41:06 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "自由健康網",
+        "Yahoo奇摩新聞",
+        "康健雜誌"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由健康網",
+          "title": "肺癌標靶治療出現抗藥性 醫：不等於無藥可用",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8c0c0c415e8fc197fa87d0a65c&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5672480&c=9308947092773872922&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.4K-9VKCwCdjchbJLVrqDcQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "肺癌一定要開刀嗎？醫揭4大治療選擇：消融、標靶、免疫治療都能用，精準治療延長存活期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8c0c0c415e8fc197fa87d0a65c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2582%25BA%25E7%2599%258C-%25E5%25AE%259A%25E8%25A6%2581%25E9%2596%258B%25E5%2588%2580%25E5%2597%258E-%25E9%2586%25AB%25E6%258F%25AD4%25E5%25A4%25A7%25E6%25B2%25BB%25E7%2599%2582%25E9%2581%25B8%25E6%2593%2587-%25E6%25B6%2588%25E8%259E%258D-%25E6%25A8%2599%25E9%259D%25B6-014436995.html&c=7088444080901887018&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:44:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "康健雜誌",
+          "title": "肺癌第四期能活多久？醫師說明平均壽命與存活率！基因檢測與標靶治療全解析 - 康健雜誌",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5FRjBJVTVXZENUUEhfUDhEU2Rmd2dvZ09jMW8zTk5XWW1vNXZwYk5tU2kzZ1lIWE9WQUNJX1NjSkRqWkR2LXpQV2pJQkhUcERwNUh5MHAtSUU?oc=5",
+          "published_at": "Wed, 09 Dec 2026 00:41:06 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_肺癌標靶治療抗藥性_醫療建議.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.4K-9VKCwCdjchbJLVrqDcQ&pid=News"
+    },
+    {
+      "fp": "1214_文化大學測候站_火流星影像",
+      "content_type": "digest",
+      "title": "文化大學華岡測候站再傳捷報 觀測攝影機拍下罕見火流星",
+      "category": "科技",
+      "tag": "天文觀測",
+      "published_at": "2026-12-14T14:56:46+08:00",
+      "background": "曾拍攝到全球最長持續時間彩虹紀錄的中國文化大學華岡測候站，近期再次捕捉到罕見景象，透過觀測攝影機成功拍攝到兩段火流星影像。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "曾記錄全球最長彩虹 文化大學測候站拍下罕見火流星",
+          "url": "https://www.cna.com.tw/news/ahel/202612140140.aspx",
+          "published_at": "2026-12-14T14:56:46+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報電子報",
+          "title": "曾記錄全球最長彩虹 文化大學測候站拍下罕見火流星",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8ec61a42b9919b875f8c9e48b5&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2flife%2fbreakingnews%2f5672373&c=12593479598082294111&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:07:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Up59hyuQBAVlKkbCH140Vw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由電子報影音頻道",
+          "title": "火流星劃過台北夜空！文大華岡測候站捕捉2次珍貴影像",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8ec61a42b9919b875f8c9e48b5&url=https%3a%2f%2fvideo.ltn.com.tw%2farticle%2ft4isvt80UXA%2fPLI7xntdRxhw25xi0xfr9JyGul5rEME7cJ&c=6641492907701603612&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.zHa8E-6KAA0FJcupI-GCtQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報",
+          "title": "火流星劃過台北夜空！文大華岡測候站捕捉2次珍貴影像 - 自由時報",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0yRnE5NERvMkwyU0Q5WXB0SERtbno1Y3JjSUpaVl9sZWFtMDBzQXhHMGtMdHI5c2tPZkdBMmIwTG1xYUhuZnhiZXpkVldwcGZOVzNlWUxieXFRcU9RcEJJaDN4QkPSAWpBVV95cUxQUUZGTlNTenphcFBsdWZPMWpFYXN0eGJJRkIzV2RhU01EbWdxelBpOVFGWWFxdFZuTDhNNERCODk2NWFjSnNXa3REV1B4N2VHYTVxTjVpd2FTRmNUWWNKQi1pRXJ0Q3JIXzRn?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:21:57 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "自由時報電子報",
+        "自由電子報影音頻道",
+        "自由時報"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報電子報",
+          "title": "曾記錄全球最長彩虹 文化大學測候站拍下罕見火流星",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8ec61a42b9919b875f8c9e48b5&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2flife%2fbreakingnews%2f5672373&c=12593479598082294111&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:07:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Up59hyuQBAVlKkbCH140Vw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由電子報影音頻道",
+          "title": "火流星劃過台北夜空！文大華岡測候站捕捉2次珍貴影像",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8ec61a42b9919b875f8c9e48b5&url=https%3a%2f%2fvideo.ltn.com.tw%2farticle%2ft4isvt80UXA%2fPLI7xntdRxhw25xi0xfr9JyGul5rEME7cJ&c=6641492907701603612&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.zHa8E-6KAA0FJcupI-GCtQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "自由時報",
+          "title": "火流星劃過台北夜空！文大華岡測候站捕捉2次珍貴影像 - 自由時報",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0yRnE5NERvMkwyU0Q5WXB0SERtbno1Y3JjSUpaVl9sZWFtMDBzQXhHMGtMdHI5c2tPZkdBMmIwTG1xYUhuZnhiZXpkVldwcGZOVzNlWUxieXFRcU9RcEJJaDN4QkPSAWpBVV95cUxQUUZGTlNTenphcFBsdWZPMWpFYXN0eGJJRkIzV2RhU01EbWdxelBpOVFGWWFxdFZuTDhNNERCODk2NWFjSnNXa3REV1B4N2VHYTVxTjVpd2FTRmNUWWNKQi1pRXJ0Q3JIXzRn?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:21:57 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_文化大學測候站_火流星影像.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.Up59hyuQBAVlKkbCH140Vw&pid=News"
+    },
+    {
+      "fp": "1214_能源韌性兵推模擬_環團呼籲",
+      "content_type": "digest",
+      "title": "環團發布能源韌性兵推 呼籲提高淨零預算並建置風險地圖",
+      "category": "政策",
+      "tag": "能源韌性",
+      "published_at": "2026-12-14T15:58:42+08:00",
+      "background": "環保團體進行能源韌性及兵推模擬，指出落實淨零路徑可望支撐封鎖約250天；呼籲政府將淨零預算提高至2800億元，並建置地方能源韌性風險地圖。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "環團發布能源韌性兵推模擬 籲建置地方風險地圖",
+          "url": "https://www.cna.com.tw/news/ahel/202612140166.aspx",
+          "published_at": "2026-12-14T15:58:42+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "環團發布能源韌性兵推模擬 籲建置地方風險地圖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8df7644e508edff22c037c01fa&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612143111839.html&c=1934279030540825880&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:58:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "台灣被封鎖能撐多久？環團兵推：核電重啟「少撐10天」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8df7644e508edff22c037c01fa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%2581%25A3%25E8%25A2%25AB%25E5%25B0%2581%25E9%258E%2596%25E8%2583%25BD%25E6%2592%2590%25E5%25A4%259A%25E4%25B9%2585-%25E7%2592%25B0%25E5%259C%2598%25E5%2585%25B5%25E6%258E%25A8-%25E6%25A0%25B8%25E9%259B%25BB%25E9%2587%258D%25E5%2595%259F-%25E5%25B0%2591%25E6%2592%259010%25E5%25A4%25A9-091546826.html&c=15251758956362017557&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:15:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "環團發布能源韌性兵推模擬 籲建置地方風險地圖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8df7644e508edff22c037c01fa&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612143111839.html&c=1934279030540825880&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:58:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "台灣被封鎖能撐多久？環團兵推：核電重啟「少撐10天」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8df7644e508edff22c037c01fa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%2581%25A3%25E8%25A2%25AB%25E5%25B0%2581%25E9%258E%2596%25E8%2583%25BD%25E6%2592%2590%25E5%25A4%259A%25E4%25B9%2585-%25E7%2592%25B0%25E5%259C%2598%25E5%2585%25B5%25E6%258E%25A8-%25E6%25A0%25B8%25E9%259B%25BB%25E9%2587%258D%25E5%2595%259F-%25E5%25B0%2591%25E6%2592%259010%25E5%25A4%25A9-091546826.html&c=15251758956362017557&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:15:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/14/1214_能源韌性兵推模擬_環團呼籲.json",
+      "importance_score": 20.0,
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
     {
       "fp": "1214_伊朗攻擊科威特_無人機通訊",
       "content_type": "digest",
@@ -2687,7 +4402,7 @@
       "category": "國際",
       "tag": "G20峰",
       "published_at": "2026-12-14T13:03:10+08:00",
-      "background": "中國國家主席習近平日前啟程前往美國邁阿密出席第21次20國集團（G20）領袖峰會，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。這場年度期末考備受全球矚目，美中雙方在此次峰會期間除了延續貿易休戰議題外，亦聚焦輝達相關爭議、雙邊貿易協議、俄烏和談與AI網攻威脅等5大核心議題。在峰會期間的雙邊與多邊會晤中，習近平會見了德國總理梅爾茨及歐盟執委會主席范德賴恩等人，針對中歐經貿摩擦進行會商，習近平盼歐方不要「去中國化」，雙方並觸及俄烏戰爭等議題。會面後不久，中國商務部即宣布將荷蘭半導體設備大廠艾司摩爾（ASML）的重要德國高階材料供應商Sindlhauser從出口管制名單中移除。另一方面，美方在科技與國家安全防線上並未放鬆。美國貿易代表葛里爾強調，絕不為了穩定雙邊關係而犧牲國家安全，誓言堅守人工智慧（AI）核心技術防線，凸顯美中在追求經貿穩定的同時，高科技領域的戰略競逐與博弈依然持續升溫。",
+      "background": "中國國家主席習近平日前啟程前往美國邁阿密出席第21次20國集團（G20）領袖峰會，雙方力求在局勢可能更趨動盪之前，延長貿易休戰狀態以維持雙邊關係穩定。這場年度期末考備受全球矚目，美中雙方在此次峰會期間除了延續貿易休戰議題外，亦聚焦輝達相關爭議、雙邊貿易協議、俄烏和談與AI網攻威脅等5大核心議題。在峰會期間的雙邊與多邊會晤中，習近平會見了德國總理梅爾茨及歐盟執委會主席范德賴恩等人，針對中歐經貿摩擦進行會商，習近平盼歐方不要「去中國化」，雙方並觸及俄烏戰爭等議題。會面後不久，中國商務部即宣布將荷蘭半導體設備大廠艾司摩爾（ASML）的重要德國高階材料供應商Sindlhauser從出口管制名單中移除。另一方面，美方在科技與國家安全防線上並未放鬆。美國貿易代表葛里爾強調，絕不為了穩定雙邊關係而犧牲國家安全，誓言堅守人工智慧（AI）核心技術防線，凸顯美中在追求經貿穩定的同時，高科技領域的戰略競逐與博弈依然持續升溫。\n\n【後續進展｜12/14 17:51】隨著G20峰會第四次川習會登場，外界高度關注美中領導人會晤對台灣議題的實質影響。學者分析指出，會後美國對台軍售案可能採取分批進行方式推進，實際批准項目與交付進度仍有待後續觀察。",
       "perspectives": {
         "side_a": {
           "label": "中國與歐盟代表立場",
@@ -2701,7 +4416,8 @@
           "label": "美國代表立場",
           "points": [
             "美國總統川普主辦G20峰會，並於佛州度假村與海湖莊園接待各國元首，聚焦貿易休戰、供應鏈管制及AI網攻威脅等議題。",
-            "美國貿易代表葛里爾強調，絕不為了維持雙邊關係而犧牲國家安全，美方將堅決守住AI核心技術防線。"
+            "美國貿易代表葛里爾強調，絕不為了維持雙邊關係而犧牲國家安全，美方將堅決守住AI核心技術防線。",
+            "學者分析指出，第四次川習會結束後，美國對台軍售案可能將採取分批方式進行，相關批准項目與裝備交付進度備受關注。"
           ]
         }
       },
@@ -2790,6 +4506,57 @@
           "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
           "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "川習四會 分析指美國對台軍售可望分批進行",
+          "url": "https://www.cna.com.tw/news/acn/202612140159.aspx",
+          "published_at": "2026-12-14T15:38:27+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "news.nextapple",
+          "title": "川習四會 分析：美國對台軍售可望分批進行",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc91549f4156be7498deb21c590c&url=https%3a%2f%2fnews.nextapple.com%2finternational%2f20261214%2fE1D7BDEB0D43513C416DE4D39ADD1AD0&c=17283775440570800609&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:54:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.S8c8f2ESnFoooTIXgMC1lg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網 on MSN",
+          "title": "川習四會恐牽動對台軍售? 綠黨團揭震撼1事：不用過度恐慌",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc91549f4156be7498deb21c590c&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E5%259B%259B%25E6%259C%2583%25E6%2581%2590%25E7%2589%25BD%25E5%258B%2595%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-%25E7%25B6%25A0%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25AD%25E9%259C%2587%25E6%2592%25BC1%25E4%25BA%258B-%25E4%25B8%258D%25E7%2594%25A8%25E9%2581%258E%25E5%25BA%25A6%25E6%2581%2590%25E6%2585%258C%2far-AA2juTaj&c=11963229272795099248&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:47:44 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.n8ats7MgkxNuxEJTEdKUfA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "學者預期川習四會後 賴清德總統可望過境美國本土出訪",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc91549f4156be7498deb21c590c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9939490&c=10235935920808954240&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SWrUC7mt2FKuMS3VIiNwCQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "川習四會 分析指美國對台軍售可望分批進行 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tbFRab2RVT1pKaDdobHpIQUVHNDd1azhYYUJ1M1Q5OE1YSkptYUNkUGdfNWtxYlJhOW1lYlFqR0F6RTNxM3NVSU9DWDBZMFNOYUR4VmxyWW4xZ9IBX0FVX3lxTE1CRnVfV0kwVGhDaHc0SnZmSEZsWEZ2LU9RTDJaeS1kSTlXYXBkQ3hmUlA3ZkdXSl94RVBCRUpFYmNKd2duY1dCcW5XZ2tTQ2htN29TeU9hSFFNeFVoNmtB?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:46:29 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網",
+          "title": "快新聞／川習四會恐牽動對台軍售？綠黨團揭震撼1事：不用過度恐慌 - 民視新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ZZGxCRXRyb2ZWcEE2ZUNCUjIyLU8xS1p5cjVSQ1Bnc1VWa0dub0dIbU5ILVNNSHlTaHZrTXQ3NmprbW9fZ2RKWnlHR3owMFNRN3ducXRlWmVGU2o5TVViQQ?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:47:44 GMT"
         }
       ],
       "source_names": [
@@ -2800,7 +4567,11 @@
         "關鍵評論網",
         "EBC 東森新聞 on MSN",
         "UDN",
-        "經濟日報"
+        "經濟日報",
+        "news.nextapple",
+        "民視新聞網 on MSN",
+        "聯合新聞網",
+        "民視新聞網"
       ],
       "related_links": [
         {
@@ -2845,10 +4616,53 @@
           "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
           "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
           "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "news.nextapple",
+          "title": "川習四會 分析：美國對台軍售可望分批進行",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc91549f4156be7498deb21c590c&url=https%3a%2f%2fnews.nextapple.com%2finternational%2f20261214%2fE1D7BDEB0D43513C416DE4D39ADD1AD0&c=17283775440570800609&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:54:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.S8c8f2ESnFoooTIXgMC1lg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網 on MSN",
+          "title": "川習四會恐牽動對台軍售? 綠黨團揭震撼1事：不用過度恐慌",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc91549f4156be7498deb21c590c&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E7%25BF%2592%25E5%259B%259B%25E6%259C%2583%25E6%2581%2590%25E7%2589%25BD%25E5%258B%2595%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-%25E7%25B6%25A0%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25AD%25E9%259C%2587%25E6%2592%25BC1%25E4%25BA%258B-%25E4%25B8%258D%25E7%2594%25A8%25E9%2581%258E%25E5%25BA%25A6%25E6%2581%2590%25E6%2585%258C%2far-AA2juTaj&c=11963229272795099248&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:47:44 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.n8ats7MgkxNuxEJTEdKUfA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "學者預期川習四會後 賴清德總統可望過境美國本土出訪",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc91549f4156be7498deb21c590c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9939490&c=10235935920808954240&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 19:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SWrUC7mt2FKuMS3VIiNwCQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "川習四會 分析指美國對台軍售可望分批進行 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4tbFRab2RVT1pKaDdobHpIQUVHNDd1azhYYUJ1M1Q5OE1YSkptYUNkUGdfNWtxYlJhOW1lYlFqR0F6RTNxM3NVSU9DWDBZMFNOYUR4VmxyWW4xZ9IBX0FVX3lxTE1CRnVfV0kwVGhDaHc0SnZmSEZsWEZ2LU9RTDJaeS1kSTlXYXBkQ3hmUlA3ZkdXSl94RVBCRUpFYmNKd2duY1dCcW5XZ2tTQ2htN29TeU9hSFFNeFVoNmtB?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:46:29 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網",
+          "title": "快新聞／川習四會恐牽動對台軍售？綠黨團揭震撼1事：不用過度恐慌 - 民視新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ZZGxCRXRyb2ZWcEE2ZUNCUjIyLU8xS1p5cjVSQ1Bnc1VWa0dub0dIbU5ILVNNSHlTaHZrTXQ3NmprbW9fZ2RKWnlHR3owMFNRN3ducXRlWmVGU2o5TVViQQ?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:47:44 GMT"
         }
       ],
       "article_file": "./articles/26/12/14/1214_G20峰會川習會_邁阿密登場.json",
-      "importance_score": 78.5,
+      "importance_score": 87.5,
       "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News",
       "google_hot_rank": 2,
       "google_hot_score": 19.23,
@@ -2857,7 +4671,15 @@
         "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
         "published_at": "2026-12-13T12:13:00+08:00",
         "article_file": "./articles/26/12/13/1213_G20峰會川習會_延長貿易休戰.json"
-      }
+      },
+      "updates": [
+        {
+          "slot": "run_1751",
+          "updated_at": "2026-12-14T17:51:45+08:00",
+          "note": "隨著G20峰會第四次川習會登場，外界高度關注美中領導人會晤對台灣議題的實質影響。學者分析指出，會後美國對台軍售案可能採取分批進行方式推進，實際批准項目與交付進度仍有待後續觀察。"
+        }
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
     },
     {
       "fp": "1214_國家隊護盤台積電_台銀澄清",
@@ -3702,14 +5524,16 @@
       "category": "國際",
       "tag": "日本減稅",
       "published_at": "2026-12-14T13:13:25+08:00",
-      "background": "日本參議院全體會議於14日正式表決通過下調食品消費稅及設立現金補貼制度的相關法案。根據日媒報導與官方規劃，這項法案的重點在於自2027年4月起，將食品與飲料的消費稅率從現行的8%大幅調降至1%，實施期限為期兩年，並預計在期限過後調回8%。這是日本自1989年導入消費稅制度以來，首度實施稅率調降，被視為首相高市早苗為因應通膨壓力、減輕家庭生活成本負擔，以及支撐脆弱經濟消費動能所推出的標誌性核心經濟政策。除了調降食品消費稅，法案同步設立了與收入掛鉤的現金補貼制度「勞工負擔減輕補助金」，預計在2027年度與2028年度針對中低收入戶發放，以構成雙軌並行的民生支援措施。然而，這項減稅與補助政策在推行之際，產業界也浮現不同的聲音與實務考量。部分超市與餐飲等零售相關業者指出，稅率的短期大幅調降與後續的回復機制，將對企業的會計系統、庫存管理以及價格標示帶來行政作業負擔與成本挑戰。",
+      "background": "日本參議院全體會議於14日正式表決通過下調食品消費稅及設立現金補貼制度的相關法案。根據日媒報導與官方規劃，這項法案的重點在於自2027年4月起，將食品與飲料的消費稅率從現行的8%大幅調降至1%，實施期限為期兩年，並預計在期限過後調回8%。這是日本自1989年導入消費稅制度以來，首度實施稅率調降，被視為首相高市早苗為因應通膨壓力、減輕家庭生活成本負擔，以及支撐脆弱經濟消費動能所推出的標誌性核心經濟政策。除了調降食品消費稅，法案同步設立了與收入掛鉤的現金補貼制度「勞工負擔減輕補助金」，預計在2027年度與2028年度針對中低收入戶發放，以構成雙軌並行的民生支援措施。然而，這項減稅與補助政策在推行之際，產業界也浮現不同的聲音與實務考量。部分超市與餐飲等零售相關業者指出，稅率的短期大幅調降與後續的回復機制，將對企業的會計系統、庫存管理以及價格標示帶來行政作業負擔與成本挑戰。\n\n【後續進展｜12/14 17:51】針對明年4月起實施的食品消費稅調整可能對小農與餐飲業造成的影響，日本政府規劃每年提供總額3000億日圓（約新台幣600億元）的補助措施。其中包含補助餐飲業者店鋪裝修費用的半數（每家上限10萬日圓），以及支援地方餐廳合作開發新菜單或舉辦活動等經費補助。",
       "perspectives": {
         "side_a": {
           "label": "日本政府與政策支持方",
           "points": [
             "認為調降食品消費稅至1%並設立現金補貼，能有效減輕長期通膨下的民生家庭負擔。",
             "作為1989年導入消費稅以來首度降稅，有助於支撐脆弱的經濟消費動能。",
-            "透過2年期實施與針對中低收入戶的補助，兼顧紓困與財政秩序。"
+            "透過2年期實施與針對中低收入戶的補助，兼顧紓困與財政秩序。",
+            "規劃總額3000億日圓的年度補助金，針對受消費稅調整影響的小規模農家與餐飲業者提供實質財務支援。",
+            "推出店鋪裝修補助（每家上限10萬日圓）及新菜單與活動開發補助（最高3萬日圓），降低業者營運轉型壓力。"
           ]
         },
         "side_b": {
@@ -3775,13 +5599,69 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
           "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "日本餐廳消費稅維持10% 官方祭600億元補助",
+          "url": "https://www.cna.com.tw/news/aopl/202612140158.aspx",
+          "published_at": "2026-12-14T15:37:25+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "日本餐廳消費稅維持10% 官方祭600億元補助",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc90d7ae43ccae83ca9f45dc8ea1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9939317&c=13479957329492353321&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3kWG-szisrE1hd2GMWHXKg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "日本參院拍板! 首降食品消費稅「8％砍到剩1％」明年4月上路",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc90d7ae43ccae83ca9f45dc8ea1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2597%25A5%25E6%259C%25AC%25E5%258F%2583%25E9%2599%25A2%25E6%258B%258D%25E6%259D%25BF-%25E9%25A6%2596%25E9%2599%258D%25E9%25A3%259F%25E5%2593%2581%25E6%25B6%2588%25E8%25B2%25BB%25E7%25A8%2585-8-%25E7%25A0%258D%25E5%2588%25B0%25E5%2589%25A91-%25E6%2598%258E%25E5%25B9%25B44%25E6%259C%2588%25E4%25B8%258A%25E8%25B7%25AF%2far-AA2juDqh&c=1749255208589975305&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Yakn7SRaovGmVvwnj38PeA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "星島頭條",
+          "title": "日本參議院通過法案下調食品消費稅至1% 明年4月起生效",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc90d7ae43ccae83ca9f45dc8ea1&url=https%3a%2f%2fwww.stheadline.com%2fmacroeconomics%2f3647890%2f%25E6%2597%25A5%25E6%259C%25AC%25E5%258F%2583%25E8%25AD%25B0%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E6%25B3%2595%25E6%25A1%2588%25E4%25B8%258B%25E8%25AA%25BF%25E9%25A3%259F%25E5%2593%2581%25E6%25B6%2588%25E8%25B2%25BB%25E7%25A8%2585%25E8%2587%25B31-%25E6%2598%258E%25E5%25B9%25B44%25E6%259C%2588%25E8%25B5%25B7%25E7%2594%259F%25E6%2595%2588&c=7211407724207099513&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.zUy9fyUvKD-PFD0smBxzQg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "日本餐廳消費稅維持10% 官方祭600億元補助 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MWTQtNEJoOE1vTzVCdktWeTZ0UzNlci1ENXlrZTdxU3QtNlp5QmJleUc0RkRMa2NxbFJYVlNUR3QyWVNKQVIyUmpxMFg2LWRQMnlDYWpvRzZXZ9IBX0FVX3lxTE1acHJWZURDc2tCQm1NT3dCZ2VYSDloWUNGM2w3Mm1yaW1PN3loOXNWcm5Ja0tQdHRONFl6M3pNVmtfTkp6SXZ1YmNsWnpZNUVFY0pSRUx6MnBXNjEyNnpv?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:46:14 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聚財網",
+          "title": "日本餐廳消費稅維持 10%，官方祭 600 億元補助 - 聚財網",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB4Y2tsQkVnY3NiUUJPdjhWNHluTUpOYkdReVhhUnpTTGRIN1A5RVpLd2hWSlFIZVREYi00ZG1ZUFlqRHBwUVhKR0VraUk?oc=5",
+          "published_at": "Mon, 14 Dec 2026 09:33:54 GMT"
         }
       ],
       "source_names": [
         "中央通訊社",
         "華視新聞網",
         "新唐人電視台",
-        "富聯網"
+        "富聯網",
+        "聯合新聞網",
+        "ETtoday新聞雲 on MSN",
+        "星島頭條",
+        "經濟日報",
+        "聚財網"
       ],
       "related_links": [
         {
@@ -3828,11 +5708,62 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f8c9f431241918e1c581a813f104c&url=https%3a%2f%2fww2.money-link.com.tw%2fRealtimeNews%2fNewsContent.aspx%3fsn%3d2458196002&c=10128722511214549228&mkt=zh-tw",
           "published_at": "Sun, 13 Dec 2026 16:11:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.KAsOhn-0OKNVWkdEnvakWQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "日本餐廳消費稅維持10% 官方祭600億元補助",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc90d7ae43ccae83ca9f45dc8ea1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9939317&c=13479957329492353321&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 18:29:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3kWG-szisrE1hd2GMWHXKg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "日本參院拍板! 首降食品消費稅「8％砍到剩1％」明年4月上路",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc90d7ae43ccae83ca9f45dc8ea1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2597%25A5%25E6%259C%25AC%25E5%258F%2583%25E9%2599%25A2%25E6%258B%258D%25E6%259D%25BF-%25E9%25A6%2596%25E9%2599%258D%25E9%25A3%259F%25E5%2593%2581%25E6%25B6%2588%25E8%25B2%25BB%25E7%25A8%2585-8-%25E7%25A0%258D%25E5%2588%25B0%25E5%2589%25A91-%25E6%2598%258E%25E5%25B9%25B44%25E6%259C%2588%25E4%25B8%258A%25E8%25B7%25AF%2far-AA2juDqh&c=1749255208589975305&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 23:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Yakn7SRaovGmVvwnj38PeA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "星島頭條",
+          "title": "日本參議院通過法案下調食品消費稅至1% 明年4月起生效",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc90d7ae43ccae83ca9f45dc8ea1&url=https%3a%2f%2fwww.stheadline.com%2fmacroeconomics%2f3647890%2f%25E6%2597%25A5%25E6%259C%25AC%25E5%258F%2583%25E8%25AD%25B0%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E6%25B3%2595%25E6%25A1%2588%25E4%25B8%258B%25E8%25AA%25BF%25E9%25A3%259F%25E5%2593%2581%25E6%25B6%2588%25E8%25B2%25BB%25E7%25A8%2585%25E8%2587%25B31-%25E6%2598%258E%25E5%25B9%25B44%25E6%259C%2588%25E8%25B5%25B7%25E7%2594%259F%25E6%2595%2588&c=7211407724207099513&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:53:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.zUy9fyUvKD-PFD0smBxzQg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "日本餐廳消費稅維持10% 官方祭600億元補助 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MWTQtNEJoOE1vTzVCdktWeTZ0UzNlci1ENXlrZTdxU3QtNlp5QmJleUc0RkRMa2NxbFJYVlNUR3QyWVNKQVIyUmpxMFg2LWRQMnlDYWpvRzZXZ9IBX0FVX3lxTE1acHJWZURDc2tCQm1NT3dCZ2VYSDloWUNGM2w3Mm1yaW1PN3loOXNWcm5Ja0tQdHRONFl6M3pNVmtfTkp6SXZ1YmNsWnpZNUVFY0pSRUx6MnBXNjEyNnpv?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:46:14 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聚財網",
+          "title": "日本餐廳消費稅維持 10%，官方祭 600 億元補助 - 聚財網",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB4Y2tsQkVnY3NiUUJPdjhWNHluTUpOYkdReVhhUnpTTGRIN1A5RVpLd2hWSlFIZVREYi00ZG1ZUFlqRHBwUVhKR0VraUk?oc=5",
+          "published_at": "Mon, 14 Dec 2026 09:33:54 GMT"
         }
       ],
       "article_file": "./articles/26/12/14/1214_日本消費稅調降_參議院通過.json",
-      "importance_score": 41.0,
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+      "importance_score": 66.0,
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "updates": [
+        {
+          "slot": "run_1751",
+          "updated_at": "2026-12-14T17:51:45+08:00",
+          "note": "針對明年4月起實施的食品消費稅調整可能對小農與餐飲業造成的影響，日本政府規劃每年提供總額3000億日圓（約新台幣600億元）的補助措施。其中包含補助餐飲業者店鋪裝修費用的半數（每家上限10萬日圓），以及支援地方餐廳合作開發新菜單或舉辦活動等經費補助。"
+        }
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
     },
     {
       "fp": "1214_小米14Ultra軟體災情_澎湃OS4",
@@ -3973,21 +5904,23 @@
       "category": "國際",
       "tag": "G20峰",
       "published_at": "2026-12-13T21:16:00+08:00",
-      "background": "美國於14日起在邁阿密主辦為期兩天的第21屆20國集團（G20）領袖峰會，白宮官員證實，總統川普預計在峰會期間與越南國家主席蘇林正式簽署雙邊貿易協議。越南有望藉此取消多項美國農工產品關稅，並擺脫美方最高達35%的關稅陰霾，解除成衣與製鞋等重要出口產業危機。除了美越貿易協議即將落幕，美印貿易協商也進入尾聲，雙方可望在G20峰會期間宣布重大進展。此外，中國國家主席習近平也抵達美國出席峰會，並預計與川普舉行雙邊實體會晤，聚焦延長即將到期的美中貿易休戰協議及相關地緣政治議題。不過，美方官員透露，川習會主要在於盤點現有協議與維持公平經貿基調，預期不會有重大正式宣布。",
+      "background": "美國於14日起在邁阿密主辦為期兩天的第21屆20國集團（G20）領袖峰會，白宮官員證實，總統川普預計在峰會期間與越南國家主席蘇林正式簽署雙邊貿易協議。越南有望藉此取消多項美國農工產品關稅，並擺脫美方最高達35%的關稅陰霾，解除成衣與製鞋等重要出口產業危機。除了美越貿易協議即將落幕，美印貿易協商也進入尾聲，雙方可望在G20峰會期間宣布重大進展。此外，中國國家主席習近平也抵達美國出席峰會，並預計與川普舉行雙邊實體會晤，聚焦延長即將到期的美中貿易休戰協議及相關地緣政治議題。不過，美方官員透露，川習會主要在於盤點現有協議與維持公平經貿基調，預期不會有重大正式宣布。\n\n【後續進展｜12/14 17:51】美國邁阿密G20峰會期間，中國國家主席習近平已抵達並將與美國總統川普進行今年第4度會面，聚焦美中貿易休戰延長與輝達共諜風波等科技爭議；此外，俄羅斯總統蒲亭預計採視訊與會，烏克蘭總統澤倫斯基則未受邀。",
       "perspectives": {
         "side_a": {
           "label": "美國與相關貿易國立場",
           "points": [
             "白宮證實川普將於G20峰會期間與越南國家主席蘇林簽署貿易協議，越南可望解除最高35%關稅威脅與出口產業危機。",
             "美印貿易協商接近尾聲，預期在峰會期間將宣布重大進展。",
-            "美方官員表示，川習會將聚焦盤點現有貿易休戰協議，預期不會有重大突破性宣布。"
+            "美方官員表示，川習會將聚焦盤點現有貿易休戰協議，預期不會有重大突破性宣布。",
+            "美方與會領袖聚焦美中貿易休戰協議是否延長，並面對輝達共諜風波等科技管制爭議。"
           ]
         },
         "side_b": {
           "label": "中國與會立場",
           "points": [
             "中國國家主席習近平赴美出席G20峰會，並與川普進行實體會晤。",
-            "外界與中方關注焦點在於延續美中貿易休戰協議，並在關稅與科技角力尋求穩定。"
+            "外界與中方關注焦點在於延續美中貿易休戰協議，並在關稅與科技角力尋求穩定。",
+            "中國國家主席習近平已抵達美國出席G20峰會，與川普展開今年第4度會面，觸及貿易休戰與相關科技議題。"
           ]
         }
       },
@@ -4046,6 +5979,73 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1208614905bea7c117e50d3803&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%258A%25A0%25E6%258B%25BF%25E5%25A4%25A7%25E5%258D%25B0%25E5%25BA%25A6%25E6%2595%25B2%25E5%25AE%259A%25E8%25B2%25BF%25E6%2598%2593%25E5%258D%2594%25E8%25AD%25B0-%25E9%2580%25BE95-%25E8%25B2%25BF%25E6%2598%2593%25E5%25B0%2587%25E8%25AA%25BF%25E9%2599%258D%25E6%2588%2596%25E5%258F%2596%25E6%25B6%2588%25E9%2597%259C%25E7%25A8%2585%2far-AA2jqwR7&c=8495572933584056115&mkt=zh-tw",
           "published_at": "Sat, 12 Dec 2026 18:45:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.urLGCHZN3uMwSbhI2TB_KA&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "習近平抵美參加G20峰會 蒲亭線上參與、澤倫斯基未受邀",
+          "url": "https://news.pts.org.tw/article/839914",
+          "published_at": "2026-12-14T14:33:59+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央廣播電臺 Rti",
+          "title": "G20峰會邁阿密登場 五大議題會前一次看 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1rZXZZaHk5bGN1ZkJKcDE5bHk1dlJUVDdPR0ZaWkpyVW9yTnZXYzVuVTBiWXdBR2VjaVd0cGEySWtGZnJDNWktdnBoSmdHbXVxcUV3RWRzYnc?oc=5",
+          "published_at": "2026-12-14T13:57:42+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "新加坡總理赴美G20 會芬蘭總統重申維護貿易開放",
+          "url": "https://www.cna.com.tw/news/aopl/202612140147.aspx",
+          "published_at": "2026-12-14T15:16:01+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "tw.aboluowang",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1213%2f2469899.html&c=14347628126472652672&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:22:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oHGgSMVmsGrPHMv9g-qpFw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+          "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "LINE TODAY",
+          "title": "G20峰會：白宮為「川習會」降低預期 | 德國之聲 - LINE TODAY",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA5NlhsZWh5ZlIxZGljSmZkcFZrQ09fazNBTXpwM3F4OWppSHkyemIxa0t2SWN6N1REX2x2SFJWY2stQTdTdVdQVVJ4TGhYTS1ERHpoMjBrbXRtLTRlbldHU0xuMXBhQ2V4Y1FtY3djT18?oc=5",
+          "published_at": "Sun, 13 Dec 2026 10:11:52 GMT"
         }
       ],
       "source_names": [
@@ -4054,7 +6054,15 @@
         "三立新聞網 on MSN",
         "聯合新聞網",
         "上報",
-        "ETtoday新聞雲 on MSN"
+        "ETtoday新聞雲 on MSN",
+        "公視新聞網",
+        "中央廣播電臺 Rti",
+        "中央通訊社",
+        "今周刊",
+        "tw.aboluowang",
+        "Yahoo奇摩新聞",
+        "經濟日報",
+        "LINE TODAY"
       ],
       "related_links": [
         {
@@ -4101,13 +6109,64 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1f1e1208614905bea7c117e50d3803&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%258A%25A0%25E6%258B%25BF%25E5%25A4%25A7%25E5%258D%25B0%25E5%25BA%25A6%25E6%2595%25B2%25E5%25AE%259A%25E8%25B2%25BF%25E6%2598%2593%25E5%258D%2594%25E8%25AD%25B0-%25E9%2580%25BE95-%25E8%25B2%25BF%25E6%2598%2593%25E5%25B0%2587%25E8%25AA%25BF%25E9%2599%258D%25E6%2588%2596%25E5%258F%2596%25E6%25B6%2588%25E9%2597%259C%25E7%25A8%2585%2far-AA2jqwR7&c=8495572933584056115&mkt=zh-tw",
           "published_at": "Sat, 12 Dec 2026 18:45:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.urLGCHZN3uMwSbhI2TB_KA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.vx32_HxqQuA7-8ACOSL3gg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "tw.aboluowang",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1213%2f2469899.html&c=14347628126472652672&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 05:22:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oHGgSMVmsGrPHMv9g-qpFw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbc8f1b474d8093d6ff21099e2e38&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 01:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jzGqfoqlytdng2024Z5bpQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "G20 峰會後 川習四會聚焦三大議題 估不會宣布重大訊息 - 經濟日報",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3cEhVR0VtV2hWQVloQnJXbUVwVzcwRDd4clR3YkFkWC1DTy05VFpsOXMwOXJzZlBBTUtmTmZLZnRUU1J1clJFOWo1OGRNaC1KOFV2Sjh3cWRlZ9IBX0FVX3lxTE1vUVI2LW12c3BoTVBRdWpwZ1Q5S212VFZCdHFsd0hWSDhWWi1jSUJnZVFKY1BmMVR3ZDRKRUJ3SlJHQTVTdnhudkpLLUUzZ3l3OU8xQ3NtVzdkWHhvWlNn?oc=5",
+          "published_at": "Sun, 13 Dec 2026 18:30:28 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "LINE TODAY",
+          "title": "G20峰會：白宮為「川習會」降低預期 | 德國之聲 - LINE TODAY",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA5NlhsZWh5ZlIxZGljSmZkcFZrQ09fazNBTXpwM3F4OWppSHkyemIxa0t2SWN6N1REX2x2SFJWY2stQTdTdVdQVVJ4TGhYTS1ERHpoMjBrbXRtLTRlbldHU0xuMXBhQ2V4Y1FtY3djT18?oc=5",
+          "published_at": "Sun, 13 Dec 2026 10:11:52 GMT"
         }
       ],
       "article_file": "./articles/26/12/13/1214_G20峰會貿易協議_川普關稅.json",
-      "importance_score": 54.9,
+      "importance_score": 70.9,
       "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News",
       "google_hot_rank": 13,
-      "google_hot_score": 11.32
+      "google_hot_score": 11.32,
+      "updates": [
+        {
+          "slot": "run_1751",
+          "updated_at": "2026-12-14T17:51:45+08:00",
+          "note": "美國邁阿密G20峰會期間，中國國家主席習近平已抵達並將與美國總統川普進行今年第4度會面，聚焦美中貿易休戰延長與輝達共諜風波等科技爭議；此外，俄羅斯總統蒲亭預計採視訊與會，烏克蘭總統澤倫斯基則未受邀。"
+        }
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
     },
     {
       "fp": "1214_台中大遠百更衣室偷拍_日男遭壓制",

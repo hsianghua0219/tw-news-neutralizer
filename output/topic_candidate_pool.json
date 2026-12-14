@@ -1,22 +1,20 @@
 {
-  "updated_at": "2026-12-14T17:45:25+08:00",
-  "count": 62,
+  "updated_at": "2026-12-14T17:51:45+08:00",
+  "count": 64,
   "items": {
     "1214_G20峰會川習會_邁阿密登場": {
       "key": "1214_G20峰會川習會_邁阿密登場",
       "fp": "1214_G20峰會川習會_邁阿密登場",
       "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
-      "summary": "中國國家主席習近平已抵達美國出席在邁阿密舉行的G20峰會，預計將與美國總統川普進行第四度會面，外界聚焦貿易休戰延長及科技管制等議題。",
+      "summary": "（中央社記者呂佳蓉台北14日電）美國總統川普與中國國家主席習近平將於本週舉行今年第4次「川習會」。學者分析，川習四會結束後，美國會以分批的方式進行對台軍售，而美中領導人會晤的確影響對台軍售時程，後須仍需觀察美方批准項目…",
       "category": "國際",
       "tag": "G20峰",
       "url": "https://www.cna.com.tw/news/aopl/202612140096.aspx",
       "published_at": "2026-12-14T13:03:10+08:00",
-      "weight": 25.81,
-      "hits": 4,
+      "weight": 33.56,
+      "hits": 6,
       "used_in_issue": false,
       "sources": [
-        "中央通訊社",
-        "鉅亨網",
         "自由時報",
         "Yahoo奇摩新聞",
         "關鍵評論網",
@@ -26,13 +24,84 @@
         "公視新聞網",
         "今周刊",
         "東森新聞",
-        "INSIDE"
+        "INSIDE",
+        "news.nextapple",
+        "民視新聞網 on MSN",
+        "聯合新聞網",
+        "民視新聞網",
+        "中央通訊社"
       ],
       "keywords": [
         "G20峰會 川習會",
-        "邁阿密"
+        "邁阿密",
+        "川習四會 對台軍售"
       ],
-      "updated_at": "2026-12-14T16:07:11+08:00"
+      "updated_at": "2026-12-14T17:51:45+08:00"
+    },
+    "1214_G20峰會貿易協議_川普關稅": {
+      "key": "1214_G20峰會貿易協議_川普關稅",
+      "fp": "1214_G20峰會貿易協議_川普關稅",
+      "title": "G20峰會將登場 美國傳與越南印度洽簽貿易協議",
+      "summary": "2026年G20峰會將在美國佛州邁阿密登場，包括中國國家主席習近平與多國領袖，都已陸續抵達美國，這將是川普與習近平今（2026）年第4度會面，外界高度關注美中貿易休戰是否延長，以及輝達共諜風波等爭議。另一方面，俄羅斯總…",
+      "category": "國際",
+      "tag": "G20峰",
+      "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNTmRXOFlvN0FwTDMwTVNTRXpkdnNrNzRSdk9ZNTJlQlJiZ3ktbGxvd24xTVBWNldWdWJkVVJxVk42Q0ZlNm83MVhRQmpGQzFsQXZ6ZDN5aEJickkwWTZIQ3BGMi1FcE5MYzJCM3g0TzNyZjJfZU1VLXlud2hKb0NZdUtLc1NFbUZxelh5MllGX3h3cDBfa0NxZHB0cjhrSEpRbVYwR2R0UzV2VlQwNTBPSVdHTnZnbUVOUnhkZy1pRlk2Z3FxR0dzam9rTi1zZERJZ1NFT1hlSnVZRjk1bURJeE5MVl9ENEg4c1ZQbFRkT2hYQTdSb1VDREVqY2lfREJMTnJMZDJhek1SYm9ydjVtLUpfNFItWjJ2RElTekh6VG4zcDQ3OUZXM01QYUw5Q3VwMi1BbV9GcXJsTEw3dG4zd1lUYm9RSkxXY1ZGY0tQS0NPdDRackF0bFFLQjFHamZtTWNYeVh4ek42ZU44X19KQzlrbnlSTjJLRnBpOXAwQUlWZHNlWlJ5QTl5U04zSGZrdF9DMVFKUlh6RnFsbFFXSExYMkY4ZjRuR1dNeUZicDVud0pPZzlEQmpJNHRRNy1pOUFwOUJZdmF3Q1VLS0hYNnVDbEVCVFU?oc=5",
+      "published_at": "2026-12-13T21:16:00+08:00",
+      "weight": 22.33,
+      "hits": 4,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo股市",
+        "公視新聞網 PNN",
+        "三立新聞網 on MSN",
+        "聯合新聞網",
+        "上報",
+        "ETtoday新聞雲 on MSN",
+        "公視新聞網",
+        "中央廣播電臺 Rti",
+        "中央通訊社",
+        "今周刊",
+        "tw.aboluowang",
+        "Yahoo奇摩新聞",
+        "經濟日報",
+        "LINE TODAY"
+      ],
+      "keywords": [
+        "G20峰會",
+        "貿易協議",
+        "G20峰會 川習會"
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
+    },
+    "1214_日本消費稅調降_參議院通過": {
+      "key": "1214_日本消費稅調降_參議院通過",
+      "fp": "1214_日本消費稅調降_參議院通過",
+      "title": "日本參議院通過減稅法案 食品消費稅將首度迎來調降",
+      "summary": "（中央社東京14日綜合外電報導）日本預計在明年4月起調降食品消費稅率到1%，可能影響小規模農家以及餐廳等餐飲業者，日本政府為此將準備一年總額3000億日圓（約新台幣600億元），以補助小農與餐飲業者。",
+      "category": "國際",
+      "tag": "日本減稅",
+      "url": "https://www.cna.com.tw/news/aopl/202612140102.aspx",
+      "published_at": "2026-12-14T13:13:25+08:00",
+      "weight": 14.25,
+      "hits": 4,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "華視新聞網",
+        "新唐人電視台",
+        "富聯網",
+        "聯合新聞網",
+        "ETtoday新聞雲 on MSN",
+        "星島頭條",
+        "經濟日報",
+        "聚財網"
+      ],
+      "keywords": [
+        "日本消費稅調降",
+        "參議院減稅法案",
+        "日本消費稅 補助"
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
     },
     "1213_央廣四語文化美食音樂祭_新住民移工": {
       "key": "1213_央廣四語文化美食音樂祭_新住民移工",
@@ -96,32 +165,6 @@
         "北市 營養午餐快篩補助"
       ],
       "updated_at": "2026-12-13T20:11:37+08:00"
-    },
-    "1214_G20峰會貿易協議_川普關稅": {
-      "key": "1214_G20峰會貿易協議_川普關稅",
-      "fp": "1214_G20峰會貿易協議_川普關稅",
-      "title": "G20峰會將登場 美國傳與越南印度洽簽貿易協議",
-      "summary": "美國於14日起在邁阿密主辦為期兩天的第21屆20國集團（G20）領袖峰會，白宮官員證實，總統川普預計在峰會期間與越南國家主席蘇林正式簽署雙邊貿易協議。越南有望藉此取消多項美國農工產品關稅，並擺脫美方最高達35%的關稅陰…",
-      "category": "國際",
-      "tag": "G20峰",
-      "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNTmRXOFlvN0FwTDMwTVNTRXpkdnNrNzRSdk9ZNTJlQlJiZ3ktbGxvd24xTVBWNldWdWJkVVJxVk42Q0ZlNm83MVhRQmpGQzFsQXZ6ZDN5aEJickkwWTZIQ3BGMi1FcE5MYzJCM3g0TzNyZjJfZU1VLXlud2hKb0NZdUtLc1NFbUZxelh5MllGX3h3cDBfa0NxZHB0cjhrSEpRbVYwR2R0UzV2VlQwNTBPSVdHTnZnbUVOUnhkZy1pRlk2Z3FxR0dzam9rTi1zZERJZ1NFT1hlSnVZRjk1bURJeE5MVl9ENEg4c1ZQbFRkT2hYQTdSb1VDREVqY2lfREJMTnJMZDJhek1SYm9ydjVtLUpfNFItWjJ2RElTekh6VG4zcDQ3OUZXM01QYUw5Q3VwMi1BbV9GcXJsTEw3dG4zd1lUYm9RSkxXY1ZGY0tQS0NPdDRackF0bFFLQjFHamZtTWNYeVh4ek42ZU44X19KQzlrbnlSTjJLRnBpOXAwQUlWZHNlWlJ5QTl5U04zSGZrdF9DMVFKUlh6RnFsbFFXSExYMkY4ZjRuR1dNeUZicDVud0pPZzlEQmpJNHRRNy1pOUFwOUJZdmF3Q1VLS0hYNnVDbEVCVFU?oc=5",
-      "published_at": "2026-12-13T21:16:00+08:00",
-      "weight": 10.83,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "Yahoo股市",
-        "公視新聞網 PNN",
-        "三立新聞網 on MSN",
-        "聯合新聞網",
-        "上報",
-        "ETtoday新聞雲 on MSN"
-      ],
-      "keywords": [
-        "G20峰會",
-        "貿易協議"
-      ],
-      "updated_at": "2026-12-14T06:36:56+08:00"
     },
     "1213_衛星導航基準站誘招案_國安單位防範": {
       "key": "1213_衛星導航基準站誘招案_國安單位防範",
@@ -461,29 +504,29 @@
       ],
       "updated_at": "2026-12-14T14:28:11+08:00"
     },
-    "1214_日本消費稅調降_參議院通過": {
-      "key": "1214_日本消費稅調降_參議院通過",
-      "fp": "1214_日本消費稅調降_參議院通過",
-      "title": "日本參議院通過減稅法案 食品消費稅將首度迎來調降",
-      "summary": "日本參議院全體會議於14日正式表決通過下調食品消費稅及設立現金補貼制度的相關法案。根據日媒報導與官方規劃，這項法案的重點在於自2027年4月起，將食品與飲料的消費稅率從現行的8%大幅調降至1%，實施期限為期兩年，並預計…",
-      "category": "國際",
-      "tag": "日本減稅",
-      "url": "https://www.cna.com.tw/news/aopl/202612140102.aspx",
-      "published_at": "2026-12-14T13:13:25+08:00",
-      "weight": 6.5,
-      "hits": 2,
+    "1214_彰化手搖飲糖度抽驗_衛生局": {
+      "key": "1214_彰化手搖飲糖度抽驗_衛生局",
+      "fp": "1214_彰化手搖飲糖度抽驗_衛生局",
+      "title": "彰化衛生局抽驗手搖飲 近九成含糖量與標示不符",
+      "summary": "彰化縣衛生局公布手搖飲含糖量抽驗結果，首波抽驗32家業者中高達29家標示不符。其中多數「半糖」飲品實際含糖量達全糖的六成至九成半，涉及廣告不實，將依食安法處辦。",
+      "category": "民生",
+      "tag": "食安抽驗",
+      "url": "https://news.pts.org.tw/article/839922",
+      "published_at": "2026-12-14T15:39:14+08:00",
+      "weight": 6.25,
+      "hits": 1,
       "used_in_issue": false,
       "sources": [
-        "中央通訊社",
-        "華視新聞網",
-        "新唐人電視台",
-        "富聯網"
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "ETtoday新聞雲",
+        "公視新聞",
+        "UDN"
       ],
       "keywords": [
-        "日本消費稅調降",
-        "參議院減稅法案"
+        "手搖飲含糖量 衛生局"
       ],
-      "updated_at": "2026-12-14T14:28:11+08:00"
+      "updated_at": "2026-12-14T17:51:45+08:00"
     },
     "1213_台積電熊本廠_熊本機場鐵道": {
       "key": "1213_台積電熊本廠_熊本機場鐵道",
@@ -828,6 +871,29 @@
         "走私中國禽流感疫苗 海巡署"
       ],
       "updated_at": "2026-12-14T14:28:11+08:00"
+    },
+    "1214_華信高雄花蓮航線停飛_民航局": {
+      "key": "1214_華信高雄花蓮航線停飛_民航局",
+      "fp": "1214_華信高雄花蓮航線停飛_民航局",
+      "title": "華信高花航線明年2月停飛 立榮台北花蓮航線同步減班",
+      "summary": "華信航空宣佈明年2月起停飛「高雄－花蓮」航線，民航局證實因載客率長期低迷同意停飛；同集團立榮航空的「台北－花蓮」航線也將採取減班方式因應。",
+      "category": "民生",
+      "tag": "國內航線",
+      "url": "https://www.cna.com.tw/news/ahel/202612140157.aspx",
+      "published_at": "2026-12-14T15:37:23+08:00",
+      "weight": 4.5,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "民視新聞網 on MSN",
+        "Yahoo奇摩新聞",
+        "UDN"
+      ],
+      "keywords": [
+        "華信高雄花蓮航線停飛 民航局"
+      ],
+      "updated_at": "2026-12-14T17:51:45+08:00"
     },
     "1211_美製車進口監管_交通部": {
       "key": "1211_美製車進口監管_交通部",
