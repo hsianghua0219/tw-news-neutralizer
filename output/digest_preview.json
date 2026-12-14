@@ -4,25 +4,26 @@
   "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/scout.md",
   "hours": 1,
   "threshold": 0.42,
-  "raw_count": 4,
-  "already_published_count": 0,
-  "inherited_fp_count": 167,
+  "raw_count": 8,
+  "already_published_count": 1,
+  "inherited_fp_count": 169,
   "filtered_out": 0,
   "deduped_count": 0,
   "advertorial_skipped": 0,
   "skipped_digest_hits": 2,
-  "skipped_edition_no_progress": 1,
+  "skipped_edition_no_progress": 0,
   "invalid_match_dropped": 0,
   "append_update_count": 0,
-  "candidate_count": 28,
+  "candidate_count": 31,
   "processed_batch_count": 2,
   "planned_batch_count": 2,
   "ok_batch_count": 2,
   "failed_batch_count": 0,
-  "fp_count": 2,
+  "fp_count": 3,
   "fps": [
-    "1214_中山大學AI模型_癌症診斷",
-    "1214_友達元太重訊_華亞廠出售"
+    "1214_伊朗攻擊科威特_無人機通訊",
+    "1214_標準必要專利服務平台_經濟部",
+    "1214_歐盟解除制裁延後_委內瑞拉"
   ],
   "known_fps": [
     "1214_走私中國禽流感疫苗_海巡署",
@@ -46,12 +47,14 @@
     "1214_台股反彈契機_費半強彈",
     "1214_台美國家韌性峰會_海纜保護",
     "1214_台東跨年訂房與民宿稽查_觀光處",
+    "1214_友達元太重訊_華亞廠出售",
     "1214_南韓總統支持率_彈劾大法院長",
     "1214_北車酒醉路人拉扯_社維法",
     "1214_健保GLP_1藥物給付_糖尿病",
     "1214_以色列新外長拉皮德_國際形象",
     "1214_仁義高中解散退場_116學年度",
     "1214_五人制棒球世界盃_台灣首冠",
+    "1214_中山大學AI模型_癌症診斷",
     "1214_中小微企業轉型條例_公聽會",
     "1214_中國甘肅地震_規模5_6",
     "1214_KIA休旅車廣告不實_消保協會",
@@ -192,259 +195,298 @@
     "1211_中共中央經濟工作會議_房市內需",
     "1211_AI職場應用調查_OECD",
     "1211_2027台灣燈會_苗栗動土",
-    "1214_中山大學AI模型_癌症診斷",
-    "1214_友達元太重訊_華亞廠出售"
+    "1214_伊朗攻擊科威特_無人機通訊",
+    "1214_標準必要專利服務平台_經濟部",
+    "1214_歐盟解除制裁延後_委內瑞拉"
   ],
-  "edition_candidate_count": 2,
+  "edition_candidate_count": 0,
   "events": [
     {
-      "fp": "1214_友達元太重訊_華亞廠出售",
+      "fp": "1214_伊朗攻擊科威特_無人機通訊",
       "event_action": "new",
       "content_type": "digest",
-      "category": "科技",
-      "tag": "面板廠重",
-      "title": "友達全數出售華亞廠元太砸重訊 雙虎下午同步召開重訊說明",
-      "digest": "面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。",
+      "category": "國際",
+      "tag": "中東局勢",
+      "title": "伊朗伊斯蘭革命衛隊鎖定科威特美軍基地無人機通訊中心",
+      "digest": "伊朗官媒報導，伊斯蘭革命衛隊鎖定科威特阿里賽勒姆空軍基地內一座用於引導美軍無人機的通訊中心。這是數週來首度傳出伊朗攻擊科威特，引發區域緊張。",
       "has_public_value": true,
       "to_digest": true,
-      "to_edition": true,
-      "is_topic_candidate": true,
-      "promote_to_edition": true,
-      "google_hot_rank": 18,
-      "google_hot_score": 8.15,
-      "google_hot_matched": false,
-      "google_fallback": true,
-      "candidate_weight": 7.54,
-      "search_keywords": [
-        "友達 華亞廠",
-        "元太 重訊"
-      ],
-      "primary": {
-        "batch_code": "N14",
-        "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
-        "source": "UDN",
-        "title": "有重大合作聯想？友達、元太下午4點同步開重訊",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
-        "published_at": "2026-12-14T15:18:00+08:00",
-        "summary": "有重大合作聯想？友達、元太下午4點同步開重訊 UDN 友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 Yahoo股市 友達、元太今下午同步召開重訊說明會 擎元科技後續布局受關注 自由財經 快訊／友達賣廠進補+1！ 元太砸27.37億買下林口華亞段4147坪土地 ETtoday財經雲 元太斥資27.37億向友達購地 鞏固電子紙材料研發及試產布局 DIGITIMES",
-        "role": "整合採納",
-        "google_hot_rank": 18,
-        "google_hot_score": 8.15,
-        "google_fallback": true
-      },
-      "supplemental_refs": [],
-      "duplicates": [],
-      "sources": [
-        "UDN",
-        "聯合新聞網",
-        "旺得富理財網",
-        "工商時報",
-        "自由財經",
-        "Yahoo股市"
-      ],
-      "source_links": [
-        {
-          "source": "UDN",
-          "title": "有重大合作聯想？友達、元太下午4點同步開重訊",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1qZ2xvc3ZGNDUxMUZfY0pvUEZOSUNVMi12OGRoNW1SbGJDajZENzY2dUxnTzR6c3M5aUVINU4zZ2xkeXg3V1gwZHZJWWZhczZo0gFWQVVfeXFMT3NySENtQ25zVmkyOTVWNllXSkx2X0FNQmwtSDdOOVdSaGhkcHlaSTRFRmFYQnY2bXRzbEFOLThLNXdXQnNVMkNKNWQ2Njc2bXphSEcyeHc?oc=5",
-          "role": "整合採納",
-          "tag": "整合採納"
-        },
-        {
-          "source": "聯合新聞網",
-          "title": "元太董事會通過購置林口廠華亞段土地 鞏固電子紙材料研發及營運基礎",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939384&c=6923671689191506315&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.umFA2T4t8xbSkEwFDhykGA&pid=News"
-        },
-        {
-          "source": "旺得富理財網",
-          "title": "《光電股》友達出售華亞廠剩餘土地予元太 估賺17.53億元",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261214900335-420101&c=18432098002987327197&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.-ilWwQa5WSCNJ-0vD_WiGw&pid=News"
-        },
-        {
-          "source": "工商時報",
-          "title": "友達出售部分華亞園區土地給元太 交易金額27.37億",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701618-430502&c=978351494870460447&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
-        },
-        {
-          "source": "自由財經",
-          "title": "房客變地主！元太砸27.37億買下友達華亞廠剩餘土地 - 自由財經",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1PWkQxR09BTGdvcGJLTHFZbUN4TEFuRHdpdTZDNld3aC1tcjBrRGxHc3hld3k4VXdaU1FsdHo2X1llTWlGajNpQlM5ZktCWjJ2ZmFZM0hER3Njdkg1TDBv0gFkQVVfeXFMUHFaQlh1NWFBSllVVWYwelBTY2NUWDlHdklEcUx3Tm9EYjJxRkV0TU1aVjA5cWYyZWEwM2tvcTdOdzRtYjduem45X1puaU11cUhzX0JPQUFUa181WTdEZFBZbGRUNw?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        },
-        {
-          "source": "Yahoo股市",
-          "title": "友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 - Yahoo股市",
-          "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxQM29LU3RacGQ5bE5DWlhjaUNmZ2RKcXdRQllUdXNkMTVtcFUzcThjY1lZX1hjVFhqME1uXzB2eC11V0U4RkdjdVpHMzJKR3UxRWRhNWFDLWtULUU4MW1RZkNtNWxWUHN5YzNXOWc2MzdKLVE1VDRqWWU5RXJvajc3M0k4NFBCOVRCeFlicTlXYkRpNF83SGZ0eG5FUGxfTDhuYjlkbWhjWFJvS1ZYaElhS3pWd0VFZWdNbUFfZ1E4c2JkSFE5MnJnclJBcFBSM2kxNFBIZE1pTTgwTFJsUGhadElQS3hTSVlGaHdWUDIzV0wzVXpSa05uTEhEdWlnenBjTnNCalN2OE9MR0l5Z24zOWxiYnk0U1lmQjR6NnMydGNyU0w4U0dYaUhobVNXR0w2cDQ1cVRXT0d3WHNnc284bS1fN1drZDFHT2oySE96OGp3bTJaSHY1eWxvcmc5QjVxbTJvTXRFa3BuUU5DZHgtbTVoSEZMWWh2WTRtUHB0NXRTd3JjeDdFNXktSWlsdw?oc=5",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        }
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "聯合新聞網",
-          "title": "元太董事會通過購置林口廠華亞段土地 鞏固電子紙材料研發及營運基礎",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939384&c=6923671689191506315&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 18:13:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.umFA2T4t8xbSkEwFDhykGA&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "旺得富理財網",
-          "title": "《光電股》友達出售華亞廠剩餘土地予元太 估賺17.53億元",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261214900335-420101&c=18432098002987327197&mkt=zh-tw",
-          "published_at": "Mon, 14 Dec 2026 00:33:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.-ilWwQa5WSCNJ-0vD_WiGw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "工商時報",
-          "title": "友達出售部分華亞園區土地給元太 交易金額27.37億",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214701618-430502&c=978351494870460447&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 18:29:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "自由財經",
-          "title": "房客變地主！元太砸27.37億買下友達華亞廠剩餘土地 - 自由財經",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1PWkQxR09BTGdvcGJLTHFZbUN4TEFuRHdpdTZDNld3aC1tcjBrRGxHc3hld3k4VXdaU1FsdHo2X1llTWlGajNpQlM5ZktCWjJ2ZmFZM0hER3Njdkg1TDBv0gFkQVVfeXFMUHFaQlh1NWFBSllVVWYwelBTY2NUWDlHdklEcUx3Tm9EYjJxRkV0TU1aVjA5cWYyZWEwM2tvcTdOdzRtYjduem45X1puaU11cUhzX0JPQUFUa181WTdEZFBZbGRUNw?oc=5",
-          "published_at": "Mon, 14 Dec 2026 08:27:56 GMT"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "Yahoo股市",
-          "title": "友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 - Yahoo股市",
-          "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxQM29LU3RacGQ5bE5DWlhjaUNmZ2RKcXdRQllUdXNkMTVtcFUzcThjY1lZX1hjVFhqME1uXzB2eC11V0U4RkdjdVpHMzJKR3UxRWRhNWFDLWtULUU4MW1RZkNtNWxWUHN5YzNXOWc2MzdKLVE1VDRqWWU5RXJvajc3M0k4NFBCOVRCeFlicTlXYkRpNF83SGZ0eG5FUGxfTDhuYjlkbWhjWFJvS1ZYaElhS3pWd0VFZWdNbUFfZ1E4c2JkSFE5MnJnclJBcFBSM2kxNFBIZE1pTTgwTFJsUGhadElQS3hTSVlGaHdWUDIzV0wzVXpSa05uTEhEdWlnenBjTnNCalN2OE9MR0l5Z24zOWxiYnk0U1lmQjR6NnMydGNyU0w4U0dYaUhobVNXR0w2cDQ1cVRXT0d3WHNnc284bS1fN1drZDFHT2oySE96OGp3bTJaSHY1eWxvcmc5QjVxbTJvTXRFa3BuUU5DZHgtbTVoSEZMWWh2WTRtUHB0NXRTd3JjeDdFNXktSWlsdw?oc=5",
-          "published_at": "Mon, 14 Dec 2026 08:20:30 GMT"
-        }
-      ],
-      "search_comparison_notes": [
-        "[聯合新聞網] 元太 （8069）14日宣布，董事會決議通過向友達（2409）購置現有元太 林口 廠房所在之 華亞 段土地；交易標的為坐落於桃園市龜山區華亞段139-1地號之土地，面積約4,147坪，交易總金額為27.37億元。",
-        "[旺得富理財網] 【時報記者葉時安台北報導】面板大廠友達(2409)資產活化再下一城，繼11月底拍板出售華亞廠予日月光投控(3711)旗下矽品後，周一(12月14日)董事會再通過，以27.37億元將華亞廠區剩餘約4147坪土地出售予元太(8069)，預計處分利益約17.53億元，已扣除相關交易費用及預估稅費。友達指出 ...",
-        "[工商時報] 此次交易標的為桃園市龜山區華亞段139-1地號土地，面積約4,147坪，為友達於11月27日公告處分華亞廠不動產及相關廠務附屬設施予矽品精密工業股份有限公司後之該廠區剩餘土地處分。由於該土地目前部分由元太承租使用，考量其長期營運需求及土地整體利用規劃，雙方經董事會核准後達成本次交易。"
-      ],
-      "google_cross_angles": [
-        "[自由財經] 房客變地主！元太砸27.37億買下友達華亞廠剩餘土地 - 自由財經",
-        "[Yahoo股市] 友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利 - Yahoo股市",
-        "[鉅亨網] 友達出售華亞廠剩餘土地予元太 處分利益估17.53億元 - 鉅亨網",
-        "[Yahoo新聞] 友達、元太今下午同步召開重訊說明會 擎元科技後續布局受關注 - Yahoo新聞",
-        "[UDN] 有重大合作聯想？友達、元太下午4點同步開重訊 - UDN"
-      ],
-      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
-      "image": "http://www.bing.com/th?id=ONUT.umFA2T4t8xbSkEwFDhykGA&pid=News",
-      "image_source": "聯合新聞網",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6db9c142259fb5205fa4d2d371&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939384&c=6923671689191506315&mkt=zh-tw"
-    },
-    {
-      "fp": "1214_中山大學AI模型_癌症診斷",
-      "event_action": "new",
-      "content_type": "digest",
-      "category": "科技",
-      "tag": "醫療AI",
-      "title": "中山大學團隊開發SPROTify模型 有望助攻癌症診斷與治療",
-      "digest": "中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。",
-      "has_public_value": true,
-      "to_digest": true,
-      "to_edition": true,
-      "is_topic_candidate": true,
-      "promote_to_edition": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
       "google_hot_rank": 0,
       "google_hot_score": 0.0,
       "google_hot_matched": false,
       "google_fallback": false,
-      "candidate_weight": 5.5,
+      "candidate_weight": 2.5,
       "search_keywords": [
-        "中山大學 AI 癌症",
-        "SPROTify 模型"
+        "伊朗攻擊科威特 無人機通訊"
       ],
       "primary": {
-        "batch_code": "N1",
-        "id": "https://news.pts.org.tw/article/839952",
-        "source": "公視新聞網",
-        "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
-        "url": "https://news.pts.org.tw/article/839952",
-        "published_at": "2026-12-14T16:19:52+08:00",
-        "summary": "由中山大學精準醫學研究所助理教授于松桓率領的研究團隊，近期開發出一套名為「SPROTify」的AI機器學習模型，能夠精準辨識出人體內的小型蛋白質，有望用於診斷特定癌症，或是發展為癌症標靶治療，相關研究成果除發表於國際生物技術期刊《新生物技術》（New Biotechnology）外，研究團隊也將模型程式碼及相關資料開源，供全球研究者免費使用。",
+        "batch_code": "N3",
+        "id": "https://www.rti.org.tw/news?uid=3&pid=1057408",
+        "source": "中央廣播電臺 Rti",
+        "title": "[國際] 伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心",
+        "url": "https://www.rti.org.tw/news?uid=3&pid=1057408",
+        "published_at": "2026-12-14T17:06:53+08:00",
+        "summary": "伊朗官媒伊朗通訊社(IRNA)今天(14日)報導，伊斯蘭革命衛隊鎖定科威特阿里賽勒姆空軍基地(Ali Al Salem Air Base)內一座用於引導美軍無人機的通訊中心。這是數週來首度傳出伊朗攻擊科威特。 路透社報導，科威特軍方14日稍早表示，其防空部隊正因應「敵方」無人機威脅，但未提供進一步細節。 伊朗伊斯蘭革命衛隊(IRGC)表示，美軍13日深夜對伊朗漢加姆島(Hengam Island)一座電信塔發動空襲，但未能成功，並稱這項行動侵犯伊朗領空。 科威特境內11月底發",
         "role": "整合採納"
       },
       "supplemental_refs": [],
       "duplicates": [],
       "sources": [
-        "公視新聞網",
-        "Yahoo奇摩新聞",
-        "經濟日報",
-        "公視新聞網 PNN",
-        "Yahoo新聞",
-        "中央社 CNA"
+        "中央廣播電臺 Rti",
+        "中央廣播電臺",
+        "中央社",
+        "UDN"
       ],
       "source_links": [
         {
-          "source": "公視新聞網",
-          "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
-          "url": "https://news.pts.org.tw/article/839952",
+          "source": "中央廣播電臺 Rti",
+          "title": "[國際] 伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057408",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "中央廣播電臺",
+          "title": "伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac228444aa9b8dcf3ade6ed6d4d&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057408&c=13234823757196765438&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+        },
+        {
+          "source": "中央社",
+          "title": "伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac228444aa9b8dcf3ade6ed6d4d&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612140155.aspx&c=10146964793411033478&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "UDN",
+          "title": "伊朗攻擊科威特鎖定當地美軍基地無人機通訊中心| 中東戰火連綿| 全球 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBwVVhsajRfUWw5Wjk2dkVqT0l6WEpfY0NiZU9KTkhVQTdYaDJkWjVPWHVyaTVxYzBDM1pQT3UzdFJfb1Z6SDlvYmZvZWFaUVl5NUlV?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "中央廣播電臺",
+          "title": "伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac228444aa9b8dcf3ade6ed6d4d&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057408&c=13234823757196765438&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "中央社",
+          "title": "伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心伊朗攻擊科威特 鎖定當地美軍基地無人機通訊中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac228444aa9b8dcf3ade6ed6d4d&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612140155.aspx&c=10146964793411033478&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:32:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "google",
+          "source": "UDN",
+          "title": "伊朗攻擊科威特鎖定當地美軍基地無人機通訊中心| 中東戰火連綿| 全球 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBwVVhsajRfUWw5Wjk2dkVqT0l6WEpfY0NiZU9KTkhVQTdYaDJkWjVPWHVyaTVxYzBDM1pQT3UzdFJfb1Z6SDlvYmZvZWFaUVl5NUlV?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:39:09 GMT"
+        }
+      ],
+      "search_comparison_notes": [],
+      "google_cross_angles": [],
+      "length_hint": "",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+      "image_source": "中央廣播電臺",
+      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac228444aa9b8dcf3ade6ed6d4d&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057408&c=13234823757196765438&mkt=zh-tw"
+    },
+    {
+      "fp": "1214_標準必要專利服務平台_經濟部",
+      "event_action": "new",
+      "content_type": "digest",
+      "category": "科技",
+      "tag": "專利平台",
+      "title": "經濟部智慧局建置標準必要專利服務平台 助中小企業避險",
+      "digest": "為協助中小企業因應5G與物聯網時代的專利挑戰，經濟部智慧財產局建置「標準必要專利服務平台」，整合基礎觀念、政策趨勢與訴訟案例，協助產業掌握相關資源。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "google_hot_rank": 0,
+      "google_hot_score": 0.0,
+      "google_hot_matched": false,
+      "google_fallback": false,
+      "candidate_weight": 2.5,
+      "search_keywords": [
+        "標準必要專利服務平台 經濟部"
+      ],
+      "primary": {
+        "batch_code": "N4",
+        "id": "https://www.rti.org.tw/news?uid=3&pid=1057407",
+        "source": "中央廣播電臺 Rti",
+        "title": "[財經] 智慧局搭建平台 助中小企業不踩標準必要專利地雷",
+        "url": "https://www.rti.org.tw/news?uid=3&pid=1057407",
+        "published_at": "2026-12-14T16:58:14+08:00",
+        "summary": "隨著5G、物聯網、車聯網等技術發展，產業發展已難以避免使用到標準必要專利(SEP)技術，為協助中小企業掌握相關趨勢，經濟部智慧財產局建置「標準必要專利服務平台」，整合SEP基礎觀念到各國政策趨勢、訴訟案例及官方資源等，讓產業人士一目瞭然，2年來已有3.1萬人次瀏覽。智慧局表示，明年平台將建構SEP全景分析功能，串連技術、專利、訴訟、產業面向，提供更全面的解析。 經濟部智慧財產局14日指出，標準必要專利(Standard Essential Patent, SEP)為在施作特定",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央廣播電臺 Rti",
+        "NOWNEWS on MSN",
+        "中央社 on MSN",
+        "經濟部"
+      ],
+      "source_links": [
+        {
+          "source": "中央廣播電臺 Rti",
+          "title": "[財經] 智慧局搭建平台 助中小企業不踩標準必要專利地雷",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057407",
+          "role": "整合採納",
+          "tag": "整合採納"
+        },
+        {
+          "source": "NOWNEWS on MSN",
+          "title": "不怕國外挑戰 SEP平台助台廠設專利防火牆",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac30b1b48938ff64748973e251e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E4%25B8%258D%25E6%2580%2595%25E5%259C%258B%25E5%25A4%2596%25E6%258C%2591%25E6%2588%25B0-sep%25E5%25B9%25B3%25E5%258F%25B0%25E5%258A%25A9%25E5%258F%25B0%25E5%25BB%25A0%25E8%25A8%25AD%25E5%25B0%2588%25E5%2588%25A9%25E9%2598%25B2%25E7%2581%25AB%25E7%2589%2586%2far-AA2jvpvl&c=905667952197035390&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT._difPDLSaX7SJA_82eovOQ&pid=News"
+        },
+        {
+          "source": "中央社 on MSN",
+          "title": "智慧局SEP服務平台 助中小企業掌握國際專利授權資訊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac30b1b48938ff64748973e251e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E6%2599%25BA%25E6%2585%25A7%25E5%25B1%2580sep%25E6%259C%258D%25E5%258B%2599%25E5%25B9%25B3%25E5%258F%25B0-%25E5%258A%25A9%25E4%25B8%25AD%25E5%25B0%258F%25E4%25BC%2581%25E6%25A5%25AD%25E6%258E%258C%25E6%258F%25A1%25E5%259C%258B%25E9%259A%259B%25E5%25B0%2588%25E5%2588%25A9%25E6%258E%2588%25E6%25AC%258A%25E8%25B3%2587%25E8%25A8%258A%2far-AA2jvgfT&c=7045975430922439314&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.Q6AVKPe4TojxuD5SW8vVtw&pid=News"
+        },
+        {
+          "source": "經濟部",
+          "title": "助攻臺灣產業迎戰全球SEP挑戰！智慧局「標準必要專利服務平台」填補資訊落差 強化國際競爭力 - 經濟部",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOG9KRVNHMlpnYUlJUFRLVXNNcUJmWEVXS0RfLWNVYkctc0QtV0lxZ3UyOTFXUERtQWc5MVRTeURMT1NWMU9NTTR2OXhKNFFNZUprTF9zb2U0Nm9NNktfaVJydE9SeGF4WHZYS0FySERIRFlHYUZzaWlDeFNOR2VzR2x3azZlUWYxUDZwWA?oc=5",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "NOWNEWS on MSN",
+          "title": "不怕國外挑戰 SEP平台助台廠設專利防火牆",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac30b1b48938ff64748973e251e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E4%25B8%258D%25E6%2580%2595%25E5%259C%258B%25E5%25A4%2596%25E6%258C%2591%25E6%2588%25B0-sep%25E5%25B9%25B3%25E5%258F%25B0%25E5%258A%25A9%25E5%258F%25B0%25E5%25BB%25A0%25E8%25A8%25AD%25E5%25B0%2588%25E5%2588%25A9%25E9%2598%25B2%25E7%2581%25AB%25E7%2589%2586%2far-AA2jvpvl&c=905667952197035390&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:30:42 GMT",
+          "image": "http://www.bing.com/th?id=ONUT._difPDLSaX7SJA_82eovOQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "bing",
+          "source": "中央社 on MSN",
+          "title": "智慧局SEP服務平台 助中小企業掌握國際專利授權資訊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac30b1b48938ff64748973e251e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E6%2599%25BA%25E6%2585%25A7%25E5%25B1%2580sep%25E6%259C%258D%25E5%258B%2599%25E5%25B9%25B3%25E5%258F%25B0-%25E5%258A%25A9%25E4%25B8%25AD%25E5%25B0%258F%25E4%25BC%2581%25E6%25A5%25AD%25E6%258E%258C%25E6%258F%25A1%25E5%259C%258B%25E9%259A%259B%25E5%25B0%2588%25E5%2588%25A9%25E6%258E%2588%25E6%25AC%258A%25E8%25B3%2587%25E8%25A8%258A%2far-AA2jvgfT&c=7045975430922439314&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:18:34 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Q6AVKPe4TojxuD5SW8vVtw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "origin": "search",
+          "engine": "google",
+          "source": "經濟部",
+          "title": "助攻臺灣產業迎戰全球SEP挑戰！智慧局「標準必要專利服務平台」填補資訊落差 強化國際競爭力 - 經濟部",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQOG9KRVNHMlpnYUlJUFRLVXNNcUJmWEVXS0RfLWNVYkctc0QtV0lxZ3UyOTFXUERtQWc5MVRTeURMT1NWMU9NTTR2OXhKNFFNZUprTF9zb2U0Nm9NNktfaVJydE9SeGF4WHZYS0FySERIRFlHYUZzaWlDeFNOR2VzR2x3azZlUWYxUDZwWA?oc=5",
+          "published_at": "Mon, 14 Dec 2026 07:00:00 GMT"
+        }
+      ],
+      "search_comparison_notes": [],
+      "google_cross_angles": [],
+      "length_hint": "",
+      "image": "http://www.bing.com/th?id=ONUT._difPDLSaX7SJA_82eovOQ&pid=News",
+      "image_source": "NOWNEWS on MSN",
+      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac30b1b48938ff64748973e251e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E4%25B8%258D%25E6%2580%2595%25E5%259C%258B%25E5%25A4%2596%25E6%258C%2591%25E6%2588%25B0-sep%25E5%25B9%25B3%25E5%258F%25B0%25E5%258A%25A9%25E5%258F%25B0%25E5%25BB%25A0%25E8%25A8%25AD%25E5%25B0%2588%25E5%2588%25A9%25E9%2598%25B2%25E7%2581%25AB%25E7%2589%2586%2far-AA2jvpvl&c=905667952197035390&mkt=zh-tw"
+    },
+    {
+      "fp": "1214_歐盟解除制裁延後_委內瑞拉",
+      "event_action": "new",
+      "content_type": "digest",
+      "category": "國際",
+      "tag": "委內瑞拉",
+      "title": "歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁",
+      "digest": "歐盟外交與安全政策高級代表卡拉斯表示，歐盟原先計畫將委內瑞拉臨時總統羅德里格斯移出制裁名單，但應西班牙要求，該決定將暫時延後。",
+      "has_public_value": true,
+      "to_digest": true,
+      "to_edition": false,
+      "is_topic_candidate": false,
+      "promote_to_edition": false,
+      "google_hot_rank": 0,
+      "google_hot_score": 0.0,
+      "google_hot_matched": false,
+      "google_fallback": false,
+      "candidate_weight": 2.0,
+      "search_keywords": [
+        "歐盟解除制裁延後 委內瑞拉"
+      ],
+      "primary": {
+        "batch_code": "N6",
+        "id": "https://www.rti.org.tw/news?uid=3&pid=1057406",
+        "source": "中央廣播電臺 Rti",
+        "title": "[國際] 歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁",
+        "url": "https://www.rti.org.tw/news?uid=3&pid=1057406",
+        "published_at": "2026-12-14T16:47:36+08:00",
+        "summary": "歐盟外交與安全政策高級代表卡拉斯（Kaja Kallas）今天（14日）表示，歐盟原先計畫將委內瑞拉臨時總統羅德里格斯（Delcy Rodriguez）移出制裁名單，但應西班牙要求，該決定將延後。 美國已於今年4月解除對羅德里格斯的制裁，歐盟各國外交部長近來也一直推動解除對她的制裁；這項制裁是歐盟於2018年實施，理由是羅德里格斯的相關行為「破壞委內瑞拉的民主與法治」。 不過，西班牙在上月大選後，中右翼的人民黨（Popular Party）正與極右翼民聲黨（Vox）洽談籌組聯",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "duplicates": [],
+      "sources": [
+        "中央廣播電臺 Rti",
+        "Yahoo奇摩新聞",
+        "Rti 中央廣播電臺"
+      ],
+      "source_links": [
+        {
+          "source": "中央廣播電臺 Rti",
+          "title": "[國際] 歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057406",
           "role": "整合採納",
           "tag": "整合採納"
         },
         {
           "source": "Yahoo奇摩新聞",
-          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
-        },
-        {
-          "source": "經濟日報",
-          "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
-        },
-        {
-          "source": "公視新聞網 PNN",
-          "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
+          "title": "歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac4f75c4ec1acaf19bc277ed845&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E7%259B%259F%25E6%2587%2589%25E8%25A5%25BF%25E7%258F%25AD%25E7%2589%2599%25E8%25A6%2581%25E6%25B1%2582-%25E5%25BB%25B6%25E5%25BE%258C%25E8%25A7%25A3%25E9%2599%25A4%25E5%25A7%2594%25E5%2585%25A7%25E7%2591%259E%25E6%258B%2589%25E8%2587%25A8%25E6%2599%2582%25E7%25B8%25BD%25E7%25B5%25B1%25E5%2588%25B6%25E8%25A3%2581-084736434.html&c=4142830984423478706&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞"
         },
         {
-          "source": "Yahoo新聞",
-          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
+          "source": "Yahoo奇摩新聞",
+          "title": "歐盟解除制裁2名俄富豪 澤倫斯基斥可怕錯誤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac4f75c4ec1acaf19bc277ed845&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E7%259B%259F%25E8%25A7%25A3%25E9%2599%25A4%25E5%2588%25B6%25E8%25A3%25812%25E5%2590%258D%25E4%25BF%2584%25E5%25AF%258C%25E8%25B1%25AA-%25E6%25BE%25A4%25E5%2580%25AB%25E6%2596%25AF%25E5%259F%25BA%25E6%2596%25A5%25E5%258F%25AF%25E6%2580%2595%25E9%258C%25AF%25E8%25AA%25A4-120449531.html&c=10321242548453367349&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞"
         },
         {
-          "source": "中央社 CNA",
-          "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
+          "source": "Rti 中央廣播電臺",
+          "title": "歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE82ZDVmTUtCWk5nQXZ3MnAxY1JFVWhUbE5hWVl2R3BibFBBU0FnRkt2SG83ODZ2QktWZlE1dmlzamJYNXVwclhDdDZUcG1fN2VMdFZjcUZ0RFM?oc=5",
           "role": "相關新聞",
           "tag": "相關新聞"
         }
@@ -456,74 +498,41 @@
           "origin": "search",
           "engine": "bing",
           "source": "Yahoo奇摩新聞",
-          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw",
-          "published_at": "Mon, 14 Dec 2026 00:05:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News"
+          "title": "歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac4f75c4ec1acaf19bc277ed845&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E7%259B%259F%25E6%2587%2589%25E8%25A5%25BF%25E7%258F%25AD%25E7%2589%2599%25E8%25A6%2581%25E6%25B1%2582-%25E5%25BB%25B6%25E5%25BE%258C%25E8%25A7%25A3%25E9%2599%25A4%25E5%25A7%2594%25E5%2585%25A7%25E7%2591%259E%25E6%258B%2589%25E8%2587%25A8%25E6%2599%2582%25E7%25B8%25BD%25E7%25B5%25B1%25E5%2588%25B6%25E8%25A3%2581-084736434.html&c=4142830984423478706&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 00:46:00 GMT"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "bing",
-          "source": "經濟日報",
-          "title": "找出癌症診斷新線索！中山大學 AI 模型精準辨識小蛋白",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9938947&c=73770326677472719&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 15:03:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.Mt-BVgUCFUD5BnK71QPt9A&pid=News"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "bing",
-          "source": "公視新聞網 PNN",
-          "title": "中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839952&c=51474877048315978&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 18:19:00 GMT"
+          "source": "Yahoo奇摩新聞",
+          "title": "歐盟解除制裁2名俄富豪 澤倫斯基斥可怕錯誤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fbac4f75c4ec1acaf19bc277ed845&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E7%259B%259F%25E8%25A7%25A3%25E9%2599%25A4%25E5%2588%25B6%25E8%25A3%25812%25E5%2590%258D%25E4%25BF%2584%25E5%25AF%258C%25E8%25B1%25AA-%25E6%25BE%25A4%25E5%2580%25AB%25E6%2596%25AF%25E5%259F%25BA%25E6%2596%25A5%25E5%258F%25AF%25E6%2580%2595%25E9%258C%25AF%25E8%25AA%25A4-120449531.html&c=10321242548453367349&mkt=zh-tw",
+          "published_at": "Thu, 08 Oct 2026 05:03:00 GMT"
         },
         {
           "role": "相關新聞",
           "tag": "相關新聞",
           "origin": "search",
           "engine": "google",
-          "source": "Yahoo新聞",
-          "title": "找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
-          "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQRnBPb2FDb2MyMXJ4RDUyQXJrVC02N3ktV1N3X3U4M3lQWUN5cUVGQUlpYkZCdzhtZUFmS29WZW83dG9NdVBjSDhaWjlveXhFd1VpUmJTazExOE5pQ2FDZHFRM0N6Y25fOFFQdXhPLVJXb3ZraTBuWllfVUVBb2RVS2NtV3lsZ3F5R1Q1TVg0TENNNXlfMXpLQkFrX2JGbS1sM3RkNzN0amhpNm5tRTFleVo3NjFmWUpFNkRvNUVCYXQwNFpMOHprT21EUmdKcm5aVmZBMVJnak83cloxMVRFbWZESFBEZDMtRTBZWkZ0Rk1ucGNLZGJpUzBjZHlReDlnVTZHZXhDVWIwa3RaUFp5YjVudDJDZElwNy1VcWQyQmR4S1I3dlJZWHVIc1Yzdy1pNlNyYjRwWndWRHVVZzRPeEFMZi1zRjB2NE9sRkM2ZEU5bF9vZnpDeHcwcmk5QW1QQVBMcF9jdnRlVGxZd19qaEF5TXJESTg?oc=5",
-          "published_at": "Mon, 14 Dec 2026 08:05:28 GMT"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "origin": "search",
-          "engine": "google",
-          "source": "中央社 CNA",
-          "title": "中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55b1NnRlE1SWxuRnRlcDNtVWIwbVN5T2taNHN2TVBmRkxNZExBaTJrNnZCeFFMYnBXaldWWEd2aER1NXVCVnlQMFRCNm1aek1mTVpxR0phXzFZU0dhS093?oc=5",
-          "published_at": "Mon, 14 Dec 2026 05:19:00 GMT"
+          "source": "Rti 中央廣播電臺",
+          "title": "歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE82ZDVmTUtCWk5nQXZ3MnAxY1JFVWhUbE5hWVl2R3BibFBBU0FnRkt2SG83ODZ2QktWZlE1dmlzamJYNXVwclhDdDZUcG1fN2VMdFZjcUZ0RFM?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:47:36 GMT"
         }
       ],
-      "search_comparison_notes": [
-        "[Yahoo奇摩新聞] 小小的蛋白質，也可能藏著癌症診斷的新線索；人體內有一群長度不到一百個胺基酸的小型蛋白質，近年研究發現，它們可能參與細胞運作及癌症發展，部分更具有組織或癌症特異性，未來有機會成為癌症診斷標記或治療標的；然而，這類蛋白質過去不容易被辨識，相關研究受到限制。國立中山大學精準醫學研究所助理教授于松桓團隊化身「小蛋白捕手」，開發人工智慧機器學習模型SPROTify，…",
-        "[經濟日報] 小小的蛋白質，也可能藏著癌症診斷的新線索。中山大學精準醫學研究所助理教授于松桓團隊化身「小蛋白捕手」，開發人工智慧機器學習模型SPROTify，突破小型蛋白質辨識瓶頸，為癌症標靶治療研究帶來新方向，小小的蛋白質，也可能藏著癌症診斷的新線索。人體內有一群長度不到100個胺基酸的小型蛋白質，近年研究發現，它們可能參與細胞運作及癌症發展，部分更具有組織或癌症特異…",
-        "[公視新聞網 PNN] 由中山大學精準醫學研究所助理教授于松桓率領的研究團隊，近期開發出一套名為「SPROTify」的AI機器學習模型，能夠精準辨識出人體內的小型蛋白質，有望用於診斷特定癌症，或是發展為癌症標靶治療，相關研究成果除發表於國際生物技術期刊《新生物技術》（New Biotechnology）外，研究團隊也將模型程式碼及相關資料開源，供全球研究者免費使用。"
-      ],
-      "google_cross_angles": [
-        "[Yahoo新聞] 找出癌症診斷新線索 國立中山大學AI模型精準辨識小蛋白 - Yahoo新聞",
-        "[中央社 CNA] 中山大學AI模型精準辨識小蛋白成癌症治療新方向| 地方 - 中央社 CNA",
-        "[公視新聞] 中山大學開發辨識人體小蛋白AI模型 有望成癌症診斷標記 - 公視新聞",
-        "[自由健康網] AI模型精準辨識人體小蛋白 抓出癌症標靶治療新線索 - 自由健康網"
-      ],
-      "length_hint": "素材較充足（多方線索齊備），可寫成較完整新聞長文約 550-750 字（上限 750 字，勿無根據擴寫）",
-      "image": "http://www.bing.com/th?id=ONUT.3HJgxTUlcRKUpg549vCrPg&pid=News",
-      "image_source": "Yahoo奇摩新聞",
-      "image_link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1fad6c75bb48c5a5c32f522df1d3a1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2589%25BE%25E5%2587%25BA%25E7%2599%258C%25E7%2597%2587%25E8%25A8%25BA%25E6%2596%25B7%25E6%2596%25B0%25E7%25B7%259A%25E7%25B4%25A2-%25E5%259C%258B%25E7%25AB%258B%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25B8ai%25E6%25A8%25A1%25E5%259E%258B%25E7%25B2%25BE%25E6%25BA%2596%25E8%25BE%25A8%25E8%25AD%2598%25E5%25B0%258F%25E8%259B%258B%25E7%2599%25BD-080528590.html&c=940568364570892065&mkt=zh-tw"
+      "search_comparison_notes": [],
+      "google_cross_angles": [],
+      "length_hint": "",
+      "image": "https://d1qd3zoyy91a2c.cloudfront.net/image/rti/images/listimg/2026/12/large/9da743cd-6397-4c7f-a2a5-798a0cebbe2d.jpg"
     }
   ],
   "total_usage": {
-    "prompt_tokens": 21961,
-    "candidates_tokens": 708,
-    "total_tokens": 22669
+    "prompt_tokens": 22519,
+    "candidates_tokens": 940,
+    "total_tokens": 23459
   },
   "batches": [
     {
@@ -533,135 +542,134 @@
       "input_count": 20,
       "entries": [
         {
-          "fp": "1213_世衛青年夥伴關係_台灣名義參與",
-          "matched_fp": "1213_世衛青年夥伴關係_台灣名義參與",
+          "fp": "1214_中國甘肅地震_規模5_8",
+          "matched_fp": "1214_中國甘肅地震_規模5_6",
           "match_existing": true,
-          "action": "pass",
-          "has_new_progress": false,
-          "progress_summary": "",
-          "primary_id": "N2",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1214_00919配息公告_年化衝高",
-          "matched_fp": "1214_00919配息公告_年化衝高",
-          "match_existing": true,
-          "action": "pass",
-          "has_new_progress": false,
-          "progress_summary": "",
-          "primary_id": "N12",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1214_日本年度漢字_嵐",
-          "matched_fp": "1214_日本年度漢字_嵐",
-          "match_existing": true,
-          "action": "pass",
-          "has_new_progress": false,
-          "progress_summary": "",
-          "primary_id": "N11",
-          "duplicate_ids": [],
-          "category": "社會",
-          "tag": "",
-          "title": "",
-          "digest": "",
-          "has_public_value": true,
-          "to_digest": true,
-          "to_edition": false,
-          "is_topic_candidate": false,
-          "promote_to_edition": false,
-          "search_keywords": []
-        },
-        {
-          "fp": "1214_中山大學AI模型_癌症診斷",
-          "matched_fp": "",
-          "match_existing": false,
-          "action": "new",
-          "has_new_progress": false,
-          "progress_summary": "中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。",
+          "action": "new_stage",
+          "has_new_progress": true,
+          "progress_summary": "中國甘肅地區發生規模5.8地震，造成當地農村多處建築物倒塌與重大人員傷亡。中國領導人習近平在美期間指示全力搜救，由於當地氣溫極低且降雪，救援行動持續進行。",
           "primary_id": "N1",
-          "duplicate_ids": [],
-          "category": "科技",
-          "tag": "醫療AI",
-          "title": "中山大學團隊開發SPROTify模型 有望助攻癌症診斷與治療",
-          "digest": "中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。",
+          "duplicate_ids": [
+            "N9"
+          ],
+          "category": "國際",
+          "tag": "甘肅地震",
+          "title": "中國甘肅規模5_8強震釀多人死傷 習近平指示全力搜救",
+          "digest": "中國甘肅地區發生規模5.8地震，造成當地農村多處建築物倒塌與重大人員傷亡。中國領導人習近平在美期間指示全力搜救，由於當地氣溫極低且降雪，救援行動持續進行。",
           "has_public_value": true,
           "to_digest": true,
           "to_edition": true,
           "is_topic_candidate": true,
           "promote_to_edition": true,
+          "search_keywords": []
+        },
+        {
+          "fp": "1212_以色列新總理_外交部",
+          "matched_fp": "1212_以色列新總理_外交部",
+          "match_existing": true,
+          "action": "append_update",
+          "has_new_progress": true,
+          "progress_summary": "以色列新總理艾森科特重申競選承諾，誓言將在一年半內消滅哈瑪斯或使其解除武裝。",
+          "primary_id": "N5",
+          "duplicate_ids": [],
+          "category": "社會",
+          "tag": "",
+          "title": "",
+          "digest": "以色列新總理艾森科特重申競選承諾，誓言將在一年半內消滅哈瑪斯或使其解除武裝。",
+          "has_public_value": true,
+          "to_digest": false,
+          "to_edition": true,
+          "is_topic_candidate": true,
+          "promote_to_edition": true,
           "search_keywords": [
-            "中山大學 AI 癌症",
-            "SPROTify 模型"
+            "以色列新總理",
+            "哈瑪斯"
           ]
         },
         {
-          "fp": "1214_友達元太重訊_華亞廠出售",
+          "fp": "1214_伊朗攻擊科威特_無人機通訊",
           "matched_fp": "",
           "match_existing": false,
           "action": "new",
           "has_new_progress": false,
-          "progress_summary": "面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。",
-          "primary_id": "N14",
+          "progress_summary": "伊朗官媒報導，伊斯蘭革命衛隊鎖定科威特阿里賽勒姆空軍基地內一座用於引導美軍無人機的通訊中心。這是數週來首度傳出伊朗攻擊科威特，引發區域緊張。",
+          "primary_id": "N3",
           "duplicate_ids": [],
-          "category": "科技",
-          "tag": "面板廠重",
-          "title": "友達全數出售華亞廠元太砸重訊 雙虎下午同步召開重訊說明",
-          "digest": "面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。",
+          "category": "國際",
+          "tag": "中東局勢",
+          "title": "伊朗伊斯蘭革命衛隊鎖定科威特美軍基地無人機通訊中心",
+          "digest": "伊朗官媒報導，伊斯蘭革命衛隊鎖定科威特阿里賽勒姆空軍基地內一座用於引導美軍無人機的通訊中心。這是數週來首度傳出伊朗攻擊科威特，引發區域緊張。",
           "has_public_value": true,
           "to_digest": true,
-          "to_edition": true,
-          "is_topic_candidate": true,
-          "promote_to_edition": true,
-          "search_keywords": [
-            "友達 華亞廠",
-            "元太 重訊"
-          ]
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1214_標準必要專利服務平台_經濟部",
+          "matched_fp": "",
+          "match_existing": false,
+          "action": "new",
+          "has_new_progress": false,
+          "progress_summary": "為協助中小企業因應5G與物聯網時代的專利挑戰，經濟部智慧財產局建置「標準必要專利服務平台」，整合基礎觀念、政策趨勢與訴訟案例，協助產業掌握相關資源。",
+          "primary_id": "N4",
+          "duplicate_ids": [],
+          "category": "科技",
+          "tag": "專利平台",
+          "title": "經濟部智慧局建置標準必要專利服務平台 助中小企業避險",
+          "digest": "為協助中小企業因應5G與物聯網時代的專利挑戰，經濟部智慧財產局建置「標準必要專利服務平台」，整合基礎觀念、政策趨勢與訴訟案例，協助產業掌握相關資源。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
+        },
+        {
+          "fp": "1214_歐盟解除制裁延後_委內瑞拉",
+          "matched_fp": "",
+          "match_existing": false,
+          "action": "new",
+          "has_new_progress": false,
+          "progress_summary": "歐盟外交與安全政策高級代表卡拉斯表示，歐盟原先計畫將委內瑞拉臨時總統羅德里格斯移出制裁名單，但應西班牙要求，該決定將暫時延後。",
+          "primary_id": "N6",
+          "duplicate_ids": [],
+          "category": "國際",
+          "tag": "委內瑞拉",
+          "title": "歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁",
+          "digest": "歐盟外交與安全政策高級代表卡拉斯表示，歐盟原先計畫將委內瑞拉臨時總統羅德里格斯移出制裁名單，但應西班牙要求，該決定將暫時延後。",
+          "has_public_value": true,
+          "to_digest": true,
+          "to_edition": false,
+          "is_topic_candidate": false,
+          "promote_to_edition": false,
+          "search_keywords": []
         }
       ],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 11674,
-        "candidates_tokens": 707,
-        "total_tokens": 12381
+        "prompt_tokens": 11723,
+        "candidates_tokens": 939,
+        "total_tokens": 12662
       },
-      "raw_text": "[\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1213_世衛青年夥伴關係_台灣名義參與\",\n    \"fp\": \"1213_世衛青年夥伴關係_台灣名義參與\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N2\",\n    \"duplicate_ids\": []\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_00919配息公告_年化衝高\",\n    \"fp\": \"1214_00919配息公告_年化衝高\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N12\",\n    \"duplicate_ids\": []\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_日本年度漢字_嵐\",\n    \"fp\": \"1214_日本年度漢字_嵐\",\n    \"action\": \"pass\",\n    \"has_new_progress\": false,\n    \"primary_id\": \"N11\",\n    \"duplicate_ids\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_中山大學AI模型_癌症診斷\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"醫療AI\",\n    \"title\": \"中山大學團隊開發SPROTify模型 有望助攻癌症診斷與治療\",\n    \"digest\": \"中山大學精準醫學研究所團隊開發名為「SPROTify」的AI機器學習模型，能精準辨識人體內的小型蛋白質，未來有望應用於特定癌症的早期診斷及標靶治療標記。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"中山大學 AI 癌症\",\n      \"SPROTify 模型\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_友達元太重訊_華亞廠出售\",\n    \"primary_id\": \"N14\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"面板廠重訊\",\n    \"title\": \"友達全數出售華亞廠元太砸重訊 雙虎下午同步召開重訊說明\",\n    \"digest\": \"面板大廠友達傳出將全數出售華亞廠，並由元太斥資買地，兩家公司預計於下午同步召開重大訊息說明會，相關資產處分與後續布局備受市場關注。\",\n    \"promote_to_edition\": true,\n    \"search_keywords\": [\n      \"友達 華亞廠\",\n      \"元太 重訊\"\n    ]\n  }\n]"
+      "raw_text": "[\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1214_中國甘肅地震_規模5_6\",\n    \"action\": \"new_stage\",\n    \"has_new_progress\": true,\n    \"fp\": \"1214_中國甘肅地震_規模5_8\",\n    \"primary_id\": \"N1\",\n    \"duplicate_ids\": [\n      \"N9\"\n    ],\n    \"category\": \"國際\",\n    \"tag\": \"甘肅地震\",\n    \"title\": \"中國甘肅規模5_8強震釀多人死傷 習近平指示全力搜救\",\n    \"digest\": \"中國甘肅地區發生規模5.8地震，造成當地農村多處建築物倒塌與重大人員傷亡。中國領導人習近平在美期間指示全力搜救，由於當地氣溫極低且降雪，救援行動持續進行。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": true,\n    \"matched_fp\": \"1212_以色列新總理_外交部\",\n    \"action\": \"append_update\",\n    \"has_new_progress\": true,\n    \"primary_id\": \"N5\",\n    \"duplicate_ids\": [],\n    \"progress_summary\": \"以色列新總理艾森科特重申競選承諾，誓言將在一年半內消滅哈瑪斯或使其解除武裝。\",\n    \"search_keywords\": [\n      \"以色列新總理\",\n      \"哈瑪斯\"\n    ]\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_伊朗攻擊科威特_無人機通訊\",\n    \"primary_id\": \"N3\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"中東局勢\",\n    \"title\": \"伊朗伊斯蘭革命衛隊鎖定科威特美軍基地無人機通訊中心\",\n    \"digest\": \"伊朗官媒報導，伊斯蘭革命衛隊鎖定科威特阿里賽勒姆空軍基地內一座用於引導美軍無人機的通訊中心。這是數週來首度傳出伊朗攻擊科威特，引發區域緊張。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_標準必要專利服務平台_經濟部\",\n    \"primary_id\": \"N4\",\n    \"duplicate_ids\": [],\n    \"category\": \"科技\",\n    \"tag\": \"專利平台\",\n    \"title\": \"經濟部智慧局建置標準必要專利服務平台 助中小企業避險\",\n    \"digest\": \"為協助中小企業因應5G與物聯網時代的專利挑戰，經濟部智慧財產局建置「標準必要專利服務平台」，整合基礎觀念、政策趨勢與訴訟案例，協助產業掌握相關資源。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  },\n  {\n    \"match_existing\": false,\n    \"action\": \"new\",\n    \"fp\": \"1214_歐盟解除制裁延後_委內瑞拉\",\n    \"primary_id\": \"N6\",\n    \"duplicate_ids\": [],\n    \"category\": \"國際\",\n    \"tag\": \"委內瑞拉\",\n    \"title\": \"歐盟應西班牙要求 延後解除委內瑞拉臨時總統制裁\",\n    \"digest\": \"歐盟外交與安全政策高級代表卡拉斯表示，歐盟原先計畫將委內瑞拉臨時總統羅德里格斯移出制裁名單，但應西班牙要求，該決定將暫時延後。\",\n    \"promote_to_edition\": false,\n    \"search_keywords\": []\n  }\n]"
     },
     {
       "batch_index": 2,
       "status": "ok",
       "error": "",
-      "input_count": 8,
+      "input_count": 11,
       "entries": [],
       "advertorial_skipped": 0,
       "usage": {
-        "prompt_tokens": 10287,
+        "prompt_tokens": 10796,
         "candidates_tokens": 1,
-        "total_tokens": 10288
+        "total_tokens": 10797
       },
       "raw_text": "[]"
     }
   ],
-  "slot": "run_1648",
-  "generated_at": "2026-12-14T16:48:36+08:00"
+  "slot": "run_1745",
+  "generated_at": "2026-12-14T17:45:25+08:00"
 }

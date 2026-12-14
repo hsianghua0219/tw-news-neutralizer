@@ -929,6 +929,8 @@
           bgImg.hidden = true;
           const grad = bgImg.closest(".story-gradient-cover");
           grad?.classList.remove("has-bg-photo");
+          const badge = grad?.querySelector(".story-gradient-badge");
+          if (badge) badge.hidden = true;
         },
         { once: true }
       );
@@ -1031,25 +1033,18 @@
       renderLongTermTopics();
       bindMediaFallbackHandlers(els.storyList);
       const topics = getLongTermTopics();
-      for (const topic of topics) {
-        const id = String(topic.id || "");
-        if (!id || typeof window.TonerApp?.generateCoverResult !== "function") continue;
-        window.TonerApp.generateCoverResult(topic, id).then((res) => {
-          if (!res || !res.hasPhoto || state.view !== "topics") return;
+      topics.forEach((topic, idx) => {
+        const id = String(topic.id || `topic-${idx}`);
+        if (typeof window.TonerApp?.resolveCoverPhotoUrl !== "function") return;
+        window.TonerApp.resolveCoverPhotoUrl(topic, id).then((photoUrl) => {
+          if (!photoUrl || state.view !== "topics") return;
           const card = els.storyList?.querySelector(`[data-toggle-topic="${CSS.escape(id)}"]`);
           const gradCard = card?.querySelector(".story-gradient-cover");
-          const bgImg = gradCard?.querySelector(`img[data-cover-bg-fp="${CSS.escape(id)}"]`);
-          if (res.photoUrl && gradCard && bgImg) {
-            bgImg.onload = () => {
-              if (bgImg.naturalWidth >= 200 && bgImg.naturalHeight >= 120) {
-                bgImg.hidden = false;
-                gradCard.classList.add("has-bg-photo");
-              }
-            };
-            bgImg.src = res.photoUrl;
+          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
+            window.TonerApp.applyPhotoToCover(gradCard, photoUrl);
           }
         });
-      }
+      });
       return;
     }
 
@@ -1082,28 +1077,13 @@
           ? state.detailCache.get(activeFp)
           : activeItem;
 
-      if (targetItem && typeof window.TonerApp.generateCoverResult === "function") {
-        window.TonerApp.generateCoverResult(targetItem, activeFp).then((res) => {
-          if (!res || !res.hasPhoto || state.activeItemFp !== activeFp) return;
+      if (targetItem && typeof window.TonerApp?.resolveCoverPhotoUrl === "function") {
+        window.TonerApp.resolveCoverPhotoUrl(targetItem, activeFp).then((photoUrl) => {
+          if (!photoUrl || state.activeItemFp !== activeFp) return;
           const slot = els.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(activeFp)}"]`);
-          const coverImg = slot?.querySelector(`img[data-cover-fp="${CSS.escape(activeFp)}"]`);
           const gradCard = slot?.querySelector(".story-gradient-cover");
-          if (res.dataUrl && coverImg) {
-            coverImg.src = res.dataUrl;
-            coverImg.alt = targetItem.title || "新聞封面";
-            coverImg.hidden = false;
-            if (gradCard) gradCard.hidden = true;
-            return;
-          }
-          const bgImg = gradCard?.querySelector(`img[data-cover-bg-fp="${CSS.escape(activeFp)}"]`);
-          if (res.photoUrl && gradCard && bgImg) {
-            bgImg.onload = () => {
-              if (bgImg.naturalWidth >= 200 && bgImg.naturalHeight >= 120) {
-                bgImg.hidden = false;
-                gradCard.classList.add("has-bg-photo");
-              }
-            };
-            bgImg.src = res.photoUrl;
+          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
+            window.TonerApp.applyPhotoToCover(gradCard, photoUrl);
           }
         });
       }

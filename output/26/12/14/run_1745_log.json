@@ -1,0 +1,400 @@
+{
+  "date": "26/12/14",
+  "slot": "run_1745",
+  "mode": "full",
+  "recorded_at": "2026-12-14T17:45:25+08:00",
+  "collection_log": {
+    "raw_count": 8,
+    "already_published_skipped": 1,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 31,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 2,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 5,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 1,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 31,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 31,
+      "matched_direct": 0,
+      "already_published": 6,
+      "fallback_added": 24,
+      "skipped_junk": 0,
+      "skipped_stale": 1
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "台股小漲213點行情大縮水！達人再揭本週「3大未爆彈」 看外資提款1299億很挫",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T15:52:30+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 2,
+        "title": "學者揭柯文哲藍白合3大算計：吃盧秀燕豆腐",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T17:20:48+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 3,
+        "title": "甘肅5.8地震增至39死88傷 習近平在美指示全力搜救",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T10:49:42+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 5,
+        "title": "剝奪感大！每推住宿補助房價調漲 觀光署改規則：未來直接補給旅客",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T14:12:47+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 6,
+        "title": "台中西區死亡車禍 機車捲入水泥預拌車底騎士當場身亡",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T16:07:37+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 8,
+        "title": "台中立委補選卡關 藍營推薦名單列Cheap及超認真少年",
+        "publisher": "上報",
+        "published_at": "2026-12-13T18:15:00+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 9,
+        "title": "黨中央撂狠話不提名凌濤、黃健豪？徐巧芯：如果黨主席沒有雅量",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-14T14:39:58+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 10,
+        "title": "吳克群「無客群」 赴中任文聯代表遭酸：沒人在乎",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T14:45:00+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 11,
+        "title": "反歧視遊行舉「亞細亞孤兒」！台網友怒批文化挪用 舉牌者道歉了",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T16:14:48+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 12,
+        "title": "2026日本年度漢字「嵐」：日本天團ARASHI活動休止、各地強風暴雨成災",
+        "publisher": "轉角國際udn Global",
+        "published_at": "2026-12-14T13:24:44+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 13,
+        "title": "川普想讓長女伊凡卡出任美駐聯合國大使！第一夫人梅蘭妮亞也是人選",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T09:42:24+08:00",
+        "hot_score": 11.32,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 14,
+        "title": "習近平抵達邁阿密 川普第一時間發文：很榮幸有他到場",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-14T08:58:30+08:00",
+        "hot_score": 10.66,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 15,
+        "title": "「拋售美國」交易退潮！華爾街集體看漲：美元有望迎來持續數年的強勢週期",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-14T10:50:05+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 16,
+        "title": "圍剿黃仁勳只是第1步？微軟、Anthropic掀AI監管戰 開源模型恐遭「實名封鎖」",
+        "publisher": "自由財經",
+        "published_at": "2026-12-14T09:46:56+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 17,
+        "title": "友達華亞廠全數出售！元太砸27億元買地 估挹注逾17億元獲利",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T16:20:30+08:00",
+        "hot_score": 8.76,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 18,
+        "title": "本周開盤前 五件國際事不可不知",
+        "publisher": "經濟日報",
+        "published_at": "2026-12-14T07:03:39+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 19,
+        "title": "《幻獸帕魯》12月15日登陸Epic商城 跨界送《要塞英雄》造型",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-14T09:35:29+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 20,
+        "title": "《火湖》Switch、PS5實體版預購開跑！2027年3月11日亞洲發售，附4項限定特典！",
+        "publisher": "JUKSY 街星",
+        "published_at": "2026-12-14T14:16:02+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 21,
+        "title": "極度好評太空沙盒生存《ASTRONEER》史低百元有找 十周年更新重溫舊版",
+        "publisher": "4Gamers",
+        "published_at": "2026-12-14T16:44:40+08:00",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "3萬元有找輕薄筆電推薦！Acer Swift Air 14 (SFA14-I31) 開箱評測",
+        "publisher": "NOVA資訊廣場",
+        "published_at": "2026-12-14T15:00:10+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "房東不續租／獨家！婚外情踩到周董底線 昆凌藉口賣房迫王子搬家",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-14T06:28:59+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 24,
+        "title": "蔡依林演唱會門票12/14開搶！遠大售票搶票流程、6場票價與實名制一次看",
+        "publisher": "Marie Claire 美麗佳人",
+        "published_at": "2026-12-14T08:30:45+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 25,
+        "title": "河正宇娶車貞媛「半個演藝圈都來了」！金南佶、朱智勛聯手主持 網驚呆：年末頒獎禮都請不到這麼多大咖",
+        "publisher": "KSD 韓星網",
+        "published_at": "2026-12-14T10:42:00+08:00",
+        "hot_score": 4.29,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 27,
+        "title": "斑馬狂砍46分！馬刺OT逆轉快艇 超鬼神數據比肩大夢",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-14T12:05:11+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 28,
+        "title": "五人制棒球》台灣好棒！冠軍戰盤數2:1終結古巴霸業 勇奪首冠",
+        "publisher": "自由體育",
+        "published_at": "2026-12-14T11:39:00+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 29,
+        "title": "鄧愷威專訪／三度對大谷都占上風 球探報告「重點照顧他一下」",
+        "publisher": "UDN",
+        "published_at": "2026-12-14T10:58:23+08:00",
+        "hot_score": 2.49,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 30,
+        "title": "雷納德今年恐不會再為暴龍出賽 開季僅打2場便高掛免戰牌至今",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-14T08:19:26+08:00",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 31,
+        "title": "每天只吃水煮蛋增肌恐做白工！營養師揭少搭「這2物」越吃越虛- 營養好食",
+        "publisher": "TVBS 健康2.0",
+        "published_at": "2026-12-14T16:36:00+08:00",
+        "hot_score": 1.75,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 32,
+        "title": "糖友排尿不適 初期症狀不明顯 延誤治療恐敗血症",
+        "publisher": "世界新聞網",
+        "published_at": "2026-12-14T14:00:00+08:00",
+        "hot_score": 1.43,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 33,
+        "title": "日本研究：每週下廚一次 長者失智風險降逾兩成",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-14T11:49:31+08:00",
+        "hot_score": 1.17,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 34,
+        "title": "抽菸恐加速失明 研究指第1型糖尿病患視網膜病變風險激增48%",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-14T12:06:37+08:00",
+        "hot_score": 1.0,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      }
+    ]
+  },
+  "stage1_log": {
+    "event_count": 3,
+    "edition_candidate_count": 0,
+    "skipped_digest_hits": 2,
+    "skipped_edition_no_progress": 0,
+    "invalid_match_dropped": 0,
+    "append_update_count": 0,
+    "usage": {
+      "prompt_tokens": 22519,
+      "candidates_tokens": 940,
+      "total_tokens": 23459
+    }
+  },
+  "stage2_log": {
+    "total_events": 0,
+    "edition_ok_count": 0,
+    "append_ok_count": 0,
+    "skipped_no_progress_count": 0,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/14/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    },
+    "articles": []
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 23459,
+    "stage2_tokens": 0,
+    "phenomenon_tokens": 0,
+    "total_tokens": 23459
+  },
+  "errors": []
+}

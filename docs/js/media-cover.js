@@ -277,7 +277,7 @@
     return list[idx] || list[0] || "";
   }
 
-  async function gatherOpenSourcePhotoCandidates(item, cat, tags, seed) {
+  async function gatherOpenSourcePhotoCandidates(item, cat, tags = [], seed = "") {
     const ordered = [];
     const seen = new Set();
     const pushUnique = (list) => {
@@ -289,232 +289,132 @@
       }
     };
 
+    // 1. 標籤精準檢索中文維基百科
     const primaryTag = String(item?.tag || tags[0] || "").trim();
     if (primaryTag && primaryTag !== cat) {
       const tagUrls = await searchWikipediaTagCandidates(primaryTag);
       pushUnique(tagUrls);
     }
 
+    // 2. 次要標籤檢索
+    if (tags[1] && tags[1] !== cat && tags[1] !== primaryTag) {
+      const tag2Urls = await searchWikipediaTagCandidates(tags[1]);
+      pushUnique(tag2Urls);
+    }
+
+    // 3. 議題核心標題或新聞標題詞組檢索（針對議題卡特別有效）
+    const rawTitle = String(item?.issue_title || item?.title || "").trim();
+    if (!ordered.length && rawTitle) {
+      const cleanTitle = rawTitle.replace(/[\(（\[【].*?[\)）\]】]/g, "").trim();
+      const firstSegment = cleanTitle.split(/[:：、，, \s\-\/]/)[0] || "";
+      if (firstSegment.length >= 2 && firstSegment.length <= 14 && firstSegment !== primaryTag) {
+        const titleUrls = await searchWikipediaTagCandidates(firstSegment);
+        pushUnique(titleUrls);
+      }
+    }
+
+    // 4. 分類 Wikimedia Commons 開源照片搜尋
     const queries = CATEGORY_QUERY_MAP[cat] || CATEGORY_QUERY_MAP["焦點"];
     const queryList = Array.isArray(queries) ? queries : [queries];
     for (const q of queryList) {
       const commonsUrls = await searchWikimediaCandidates(q);
       if (commonsUrls.length) {
-        const offset = hashText(seed) % commonsUrls.length;
+        const offset = hashText(seed || rawTitle || cat) % commonsUrls.length;
         const rotated = [...commonsUrls.slice(offset), ...commonsUrls.slice(0, offset)];
         pushUnique(rotated);
         break;
       }
     }
 
-    if (!ordered.length && cat !== "焦點") {
-      const fallbackQueries = CATEGORY_QUERY_MAP["焦點"] || ["Taipei 101 skyline"];
-      const fallbackUrls = await searchWikimediaCandidates(fallbackQueries[0]);
+    // 5. 焦點城市開源背景保底
+    if (!ordered.length) {
+      const fallbackUrls = await searchWikimediaCandidates("Taipei 101 skyline");
       pushUnique(fallbackUrls);
     }
 
     return ordered;
   }
 
-  function loadCorsImage(url) {
-    return new Promise((resolve) => {
-      if (!url || FAILED_URL_SET.has(url) || (isSafeHttpUrl && !isSafeHttpUrl(url))) {
-        return resolve(null);
-      }
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.referrerPolicy = "no-referrer";
-      const timer = setTimeout(() => {
-        img.src = "";
-        FAILED_URL_SET.add(url);
-        resolve(null);
-      }, 7000);
-
-      img.onload = () => {
-        clearTimeout(timer);
-        if (img.naturalWidth >= 200 && img.naturalHeight >= 120) {
-          resolve(img);
-        } else {
-          FAILED_URL_SET.add(url);
-          resolve(null);
-        }
-      };
-      img.onerror = () => {
-        clearTimeout(timer);
-        FAILED_URL_SET.add(url);
-        resolve(null);
-      };
-      img.src = url;
-    });
-  }
-
-  function wrapCanvasText(ctx, text, maxWidth, maxLines = 3) {
-    const chars = [...String(text || "").trim()];
-    if (!chars.length) return [];
-    const lines = [];
-    let current = "";
-
-    for (let i = 0; i < chars.length; i += 1) {
-      const ch = chars[i];
-      const test = current + ch;
-      if (ctx.measureText(test).width > maxWidth && current) {
-        lines.push(current);
-        current = ch;
-        if (lines.length >= maxLines) {
-          lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
-          return lines;
-        }
-      } else {
-        current = test;
-      }
-    }
-    if (current) {
-      if (lines.length >= maxLines) {
-        lines[maxLines - 1] = `${lines[maxLines - 1].slice(0, -1)}…`;
-      } else {
-        lines.push(current);
-      }
-    }
-    return lines;
-  }
-
-  function drawGradientBackdrop(ctx, width, height, cat, seedText) {
-    const [c1, c2, c3] = getCategoryGradient(cat);
-    const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, c1);
-    grad.addColorStop(0.62, c2);
-    grad.addColorStop(1, c3);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    const glowX = width * (0.72 + (hashText(seedText) % 16) / 100);
-    const glowY = height * 0.18;
-    const radial = ctx.createRadialGradient(glowX, glowY, 20, glowX, glowY, width * 0.55);
-    radial.addColorStop(0, "rgba(255, 255, 255, 0.16)");
-    radial.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = radial;
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(40, 88);
-    ctx.lineTo(width - 40, 88);
-    ctx.stroke();
-  }
-
-  // 3. 在前端 Canvas 合成「開源示意圖 + 字」封面；外連或 CORS 受限時保留圖片網址或自動繪製漸層底色字卡
-  async function generateCoverResult(item, fp = "") {
+  // 直接取得高品質開源圖 URL（免去 Canvas 繪製造成的樣式遺失與 CORS 阻塞）
+  async function resolveCoverPhotoUrl(item, fp = "") {
+    if (!item) return "";
     const cat = getCategory ? getCategory(item) : "焦點";
     const tags = getTags ? getTags(item) : [];
-    const title = String(item?.title || "新聞摘要").trim();
+    const title = String(item?.issue_title || item?.title || "新聞摘要").trim();
     const seed = fp || title;
-    const cacheKey = `${seed}|${cat}|${title.slice(0, 32)}`;
+    const cacheKey = `photo:${seed}|${cat}|${title.slice(0, 32)}`;
 
     if (COVER_RESULT_CACHE.has(cacheKey)) {
       return COVER_RESULT_CACHE.get(cacheKey);
     }
 
+    // 1. 若新聞自帶可用合法圖片（如媒體原始 RSS 提供），優先採用
+    const directInfo = extractRssMediaInfo(item);
+    if (directInfo && directInfo.imageUrl && isSafeHttpUrl(directInfo.imageUrl)) {
+      COVER_RESULT_CACHE.set(cacheKey, directInfo.imageUrl);
+      return directInfo.imageUrl;
+    }
+
+    // 2. 檢索維基百科與維基共享資源開源示意照片
     const candidates = await gatherOpenSourcePhotoCandidates(item, cat, tags, seed);
-    let bgImg = null;
-    let selectedPhotoUrl = "";
-    for (let i = 0; i < Math.min(4, candidates.length); i += 1) {
-      const pickUrl = candidates[i];
-      if (!selectedPhotoUrl) selectedPhotoUrl = pickUrl;
-      bgImg = await loadCorsImage(pickUrl);
-      if (bgImg) {
-        selectedPhotoUrl = pickUrl;
-        break;
+    for (const url of candidates) {
+      if (url && !FAILED_URL_SET.has(url)) {
+        COVER_RESULT_CACHE.set(cacheKey, url);
+        return url;
       }
     }
 
-    const width = 960;
-    const height = 460;
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      return {
-        dataUrl: "",
-        photoUrl: selectedPhotoUrl,
-        hasPhoto: Boolean(selectedPhotoUrl),
-        isGradientFallback: !selectedPhotoUrl,
-      };
-    }
+    return "";
+  }
 
-    const hasCorsBitmap = Boolean(bgImg);
-    if (bgImg) {
-      const scale = Math.max(width / bgImg.naturalWidth, height / bgImg.naturalHeight);
-      const dw = bgImg.naturalWidth * scale;
-      const dh = bgImg.naturalHeight * scale;
-      const dx = (width - dw) / 2;
-      const dy = (height - dh) / 2;
-      ctx.drawImage(bgImg, dx, dy, dw, dh);
+  // 將載入成功的圖片套用為字卡背景，圖片成功載入後才顯示「示意圖」標籤
+  function applyPhotoToCover(gradCard, photoUrl) {
+    if (!gradCard || !photoUrl) return;
+    const bgImg = gradCard.querySelector("img[data-cover-bg-fp]");
+    if (!bgImg) return;
 
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, "rgba(18, 20, 23, 0.28)");
-      grad.addColorStop(0.55, "rgba(18, 20, 23, 0.66)");
-      grad.addColorStop(1, "rgba(18, 20, 23, 0.92)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
-    } else {
-      drawGradientBackdrop(ctx, width, height, cat, seed);
-    }
+    const badge = gradCard.querySelector(".story-gradient-badge");
 
-    const badgeLabel = hasCorsBitmap ? `示意・${cat.slice(0, 4)}` : `字卡・${cat.slice(0, 4)}`;
-    ctx.font = "700 16px sans-serif";
-    const badgeWidth = Math.max(112, Math.ceil(ctx.measureText(badgeLabel).width) + 24);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-    ctx.fillRect(42, 34, badgeWidth, 32);
-    ctx.fillStyle = "#18181b";
-    ctx.fillText(badgeLabel, 54, 56);
-
-    const subText = tags[0] ? `#${tags[0]}` : "T.O.N.E.R. 閱讀摘要";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
-    ctx.font = "500 16px sans-serif";
-    ctx.fillText(subText, 42 + badgeWidth + 16, 56);
-
-    ctx.fillStyle = "#f8f5ef";
-    ctx.font = "700 38px serif";
-    const lines = wrapCanvasText(ctx, title, width - 88, 3);
-    let textY = height - 62 - (lines.length - 1) * 52;
-    for (const line of lines) {
-      ctx.fillText(line, 44, textY);
-      textY += 52;
-    }
-
-    let dataUrl = "";
-    if (hasCorsBitmap) {
-      try {
-        dataUrl = canvas.toDataURL("image/png");
-      } catch {
-        dataUrl = "";
-      }
-    }
-
-    const result = {
-      dataUrl,
-      photoUrl: dataUrl ? selectedPhotoUrl : candidates[0] || "",
-      hasPhoto: Boolean(dataUrl || candidates[0]),
-      isGradientFallback: !dataUrl && !candidates[0],
+    const onImageSuccess = () => {
+      bgImg.hidden = false;
+      gradCard.classList.add("has-bg-photo");
+      if (badge) badge.hidden = false;
     };
-    if (result.hasPhoto) {
-      COVER_RESULT_CACHE.set(cacheKey, result);
+
+    bgImg.onload = onImageSuccess;
+    bgImg.onerror = () => {
+      FAILED_URL_SET.add(photoUrl);
+      bgImg.hidden = true;
+      gradCard.classList.remove("has-bg-photo");
+      if (badge) badge.hidden = true;
+    };
+
+    bgImg.src = photoUrl;
+    if (bgImg.complete && bgImg.naturalWidth > 1) {
+      onImageSuccess();
     }
-    return result;
+  }
+
+  // 相容舊介面呼叫
+  async function generateCoverResult(item, fp = "") {
+    const photoUrl = await resolveCoverPhotoUrl(item, fp);
+    return {
+      dataUrl: "",
+      photoUrl,
+      hasPhoto: Boolean(photoUrl),
+      isGradientFallback: !photoUrl,
+    };
   }
 
   async function generateCoverDataUrl(item, fp = "") {
-    const res = await generateCoverResult(item, fp);
-    return res?.dataUrl || "";
+    return "";
   }
 
-  // 4. 漸層底色字卡 HTML（可立即展示，並作為開源圖或外連圖片失效時的備援視覺）
+  // 4. 漸層底色字卡 HTML（漸變狀態下預設隱藏「示意圖」，圖片成功載入後才渲染出「示意圖」）
   function renderGradientCoverCardHtml(item, fp = "", badgePrefix = "字卡", extraMetaHtml = "") {
     const cat = getCategory ? getCategory(item) : "焦點";
     const tags = getTags ? getTags(item) : [];
-    const title = String(item?.title || item?.issue_title || "新聞摘要").trim();
+    const title = String(item?.issue_title || item?.title || "新聞摘要").trim();
     const [c1, c2, c3] = getCategoryGradient(cat);
     const primaryTag = tags[0] || cat;
 
@@ -523,7 +423,7 @@
         <img class="story-cover-bg-img" data-cover-bg-fp="${escapeHtml(fp)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" hidden />
         <div class="story-gradient-cover-head">
           <div class="story-gradient-head-left">
-            <span class="story-gradient-badge">示意圖</span>
+            <span class="story-gradient-badge" hidden>示意圖</span>
             <span class="story-gradient-tag">${escapeHtml(badgePrefix)} · ${escapeHtml(primaryTag)}</span>
           </div>
           <div class="story-gradient-head-right">
@@ -536,11 +436,9 @@
   }
 
   function renderCoverSlotHtml(item, fp = "", badgePrefix = "示意", extraMetaHtml = "") {
-    const title = escapeHtml(item?.title || item?.issue_title || "新聞封面字卡");
     return `
       <div class="story-cover-slot" data-cover-slot-fp="${escapeHtml(fp)}">
         ${renderGradientCoverCardHtml(item, fp, badgePrefix, extraMetaHtml)}
-        <img class="story-auto-cover" data-cover-fp="${escapeHtml(fp)}" alt="${title}" loading="lazy" referrerpolicy="no-referrer" hidden />
       </div>
     `;
   }
@@ -578,6 +476,8 @@
     searchWikipediaTagCandidates,
     searchWikimediaCandidates,
     searchWikimediaIllustration,
+    resolveCoverPhotoUrl,
+    applyPhotoToCover,
     generateCoverResult,
     generateCoverDataUrl,
     renderGradientCoverCardHtml,
