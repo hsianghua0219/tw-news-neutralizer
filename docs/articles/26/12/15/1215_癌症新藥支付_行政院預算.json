@@ -1,0 +1,198 @@
+{
+  "fp": "1215_癌症新藥支付_行政院預算",
+  "content_type": "edition",
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "title": "行政院回應癌症新藥基金法制化 卓榮泰稱採暫時支付並逐年增公務預算",
+  "category": "政策",
+  "tag": "癌症新藥",
+  "published_at": "2026-12-15T17:00:21+08:00",
+  "background": "立法院近期就「癌症新藥多元基金」法制化議題展開質詢。跨黨派立委提案推動癌症新藥基金獨立入法，以提供癌症患者穩定的新藥給付保障；然而衛生福利部目前僅實施「暫時性支付專款作業原則」，引發民意代表關注政策延續性與法制化進度。行政院長卓榮泰於立法院答詢時說明，癌症新藥基金的設置核心在於必須具備明確且長期穩定的財源。由於目前屬於癌症新藥施行的首年階段，政府先採用暫時性支付機制支應相關費用，未來將透過編列公務預算的方式逐年增加經費，以減輕癌症病患與家屬的經濟負擔。針對立委質疑若立法院三讀通過癌症新藥基金法案、行政院是否可能拒絕副署，卓榮泰強調，法案若未涉及違憲或破壞國家財政，且符合《預算法》第91條規範——即立法院法律案大幅增加歲出時應事前徵詢行政院並指明資金來源，行政院即會依法辦理。政府將在兼顧財政紀律與病患權益的前提下，持續評估整體資源配置與支付機制。",
+  "perspectives": {
+    "side_a": {
+      "label": "行政院立場",
+      "points": [
+        "癌症新藥基金設置須有長期明確穩定財源，目前採暫時性支付機制支應，未來將逐年編列公務預算增加經費以減輕病患負擔。",
+        "法案若未違憲、未破壞國家財政並符合《預算法》第91條事前徵詢與指明財源之規定，行政院將依法辦理。"
+      ]
+    },
+    "side_b": {
+      "label": "立法院立委訴求",
+      "points": [
+        "朝野立委對癌症新藥基金法制化具備共識，質疑衛福部僅以「暫時性支付專款作業原則」處理，關切獨立基金入法之進度與行政院態度。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "卓榮泰：癌症新藥採暫時性支付 將編公務預算逐年增",
+      "url": "https://www.cna.com.tw/news/aipl/202612150220.aspx",
+      "published_at": "2026-12-15T17:00:21+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "癌症新藥多元基金不入法？卓榮泰：重點是長期穩定的財源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941325&c=561857640260315780&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網 on MSN",
+      "title": "藍委憂「癌症新藥基金」入法12度不副署 卓榮泰嗆：先問有無違憲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E6%2586%2582-%25E7%2599%258C%25E7%2597%2587%25E6%2596%25B0%25E8%2597%25A5%25E5%259F%25BA%25E9%2587%2591-%25E5%2585%25A5%25E6%25B3%259512%25E5%25BA%25A6%25E4%25B8%258D%25E5%2589%25AF%25E7%25BD%25B2-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%2597%2586-%25E5%2585%2588%25E5%2595%258F%25E6%259C%2589%25E7%2584%25A1%25E9%2581%2595%25E6%2586%25B2%2far-AA2jzx0s&c=7231730316700061610&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:09:56 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gIjTnzlq2b4V1DVC9bx7lA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "太報 TaiSounds",
+      "title": "癌症新藥基金能否入法？藍委質疑恐成「不副署第12案」卓揆回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f315362&c=8309027719870478213&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ab9PtDOJlF3YuvAlRR0Dng&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "藍委陳雪生突喊「人生最後日子」 卓榮泰嚇：您言重了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E9%2599%25B3%25E9%259B%25AA%25E7%2594%259F%25E7%25AA%2581%25E5%2596%258A-%25E4%25BA%25BA%25E7%2594%259F%25E6%259C%2580%25E5%25BE%258C%25E6%2597%25A5%25E5%25AD%2590-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%259A%2587-%25E6%2582%25A8%25E8%25A8%2580%25E9%2587%258D%25E4%25BA%2586%2far-AA2jBp9Y&c=16969041536226194179&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1XBo7f_AOqfEd1lUm61Hig&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "移工吸毒、失聯惹議！卓榮泰：請勞動部盡快研議 加強嚴禁逃逸",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941570&c=1664891128860033872&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:51:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jTMnwg5jkBGOWR9YVWlYoA&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "中時新聞網 on MSN",
+    "太報 TaiSounds",
+    "EBC 東森新聞 on MSN"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "癌症新藥多元基金不入法？卓榮泰：重點是長期穩定的財源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941325&c=561857640260315780&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網 on MSN",
+      "title": "藍委憂「癌症新藥基金」入法12度不副署 卓榮泰嗆：先問有無違憲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E6%2586%2582-%25E7%2599%258C%25E7%2597%2587%25E6%2596%25B0%25E8%2597%25A5%25E5%259F%25BA%25E9%2587%2591-%25E5%2585%25A5%25E6%25B3%259512%25E5%25BA%25A6%25E4%25B8%258D%25E5%2589%25AF%25E7%25BD%25B2-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%2597%2586-%25E5%2585%2588%25E5%2595%258F%25E6%259C%2589%25E7%2584%25A1%25E9%2581%2595%25E6%2586%25B2%2far-AA2jzx0s&c=7231730316700061610&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:09:56 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gIjTnzlq2b4V1DVC9bx7lA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "太報 TaiSounds",
+      "title": "癌症新藥基金能否入法？藍委質疑恐成「不副署第12案」卓揆回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f315362&c=8309027719870478213&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ab9PtDOJlF3YuvAlRR0Dng&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "藍委陳雪生突喊「人生最後日子」 卓榮泰嚇：您言重了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E9%2599%25B3%25E9%259B%25AA%25E7%2594%259F%25E7%25AA%2581%25E5%2596%258A-%25E4%25BA%25BA%25E7%2594%259F%25E6%259C%2580%25E5%25BE%258C%25E6%2597%25A5%25E5%25AD%2590-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%259A%2587-%25E6%2582%25A8%25E8%25A8%2580%25E9%2587%258D%25E4%25BA%2586%2far-AA2jBp9Y&c=16969041536226194179&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1XBo7f_AOqfEd1lUm61Hig&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "移工吸毒、失聯惹議！卓榮泰：請勞動部盡快研議 加強嚴禁逃逸",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941570&c=1664891128860033872&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:51:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jTMnwg5jkBGOWR9YVWlYoA&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_癌症新藥支付_行政院預算.json",
+  "primary_source": {
+    "batch_code": "N5",
+    "id": "https://www.cna.com.tw/news/aipl/202612150220.aspx",
+    "source": "中央通訊社",
+    "title": "卓榮泰：癌症新藥採暫時性支付 將編公務預算逐年增",
+    "url": "https://www.cna.com.tw/news/aipl/202612150220.aspx",
+    "published_at": "2026-12-15T17:00:21+08:00",
+    "summary": "（中央社記者許維庭台北15日電）國民黨立委陳菁徽今天表示，朝野立委都支持將癌症新藥基金法制化，但衛福部卻採暫時性支付專款作業原則。行政院長卓榮泰表示，基金設置需有長期穩定財源，目前採用暫時性支付機制支應癌症新藥費用，也將編列公務預算逐年增加經費。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "癌症新藥多元基金不入法？卓榮泰：重點是長期穩定的財源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941325&c=561857640260315780&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網 on MSN",
+      "title": "藍委憂「癌症新藥基金」入法12度不副署 卓榮泰嗆：先問有無違憲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E6%2586%2582-%25E7%2599%258C%25E7%2597%2587%25E6%2596%25B0%25E8%2597%25A5%25E5%259F%25BA%25E9%2587%2591-%25E5%2585%25A5%25E6%25B3%259512%25E5%25BA%25A6%25E4%25B8%258D%25E5%2589%25AF%25E7%25BD%25B2-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%2597%2586-%25E5%2585%2588%25E5%2595%258F%25E6%259C%2589%25E7%2584%25A1%25E9%2581%2595%25E6%2586%25B2%2far-AA2jzx0s&c=7231730316700061610&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:09:56 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gIjTnzlq2b4V1DVC9bx7lA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "太報 TaiSounds",
+      "title": "癌症新藥基金能否入法？藍委質疑恐成「不副署第12案」卓揆回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f315362&c=8309027719870478213&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ab9PtDOJlF3YuvAlRR0Dng&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "藍委陳雪生突喊「人生最後日子」 卓榮泰嚇：您言重了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E9%2599%25B3%25E9%259B%25AA%25E7%2594%259F%25E7%25AA%2581%25E5%2596%258A-%25E4%25BA%25BA%25E7%2594%259F%25E6%259C%2580%25E5%25BE%258C%25E6%2597%25A5%25E5%25AD%2590-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%259A%2587-%25E6%2582%25A8%25E8%25A8%2580%25E9%2587%258D%25E4%25BA%2586%2far-AA2jBp9Y&c=16969041536226194179&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1XBo7f_AOqfEd1lUm61Hig&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "移工吸毒、失聯惹議！卓榮泰：請勞動部盡快研議 加強嚴禁逃逸",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941570&c=1664891128860033872&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:51:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jTMnwg5jkBGOWR9YVWlYoA&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News",
+  "importance_score": 44.0
+}

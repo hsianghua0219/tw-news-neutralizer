@@ -1,0 +1,107 @@
+{
+  "fp": "1215_DeepSeek_輝達晶片",
+  "content_type": "digest",
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "title": "DeepSeek稱透過輝達晶片更新最先進模型",
+  "category": "科技",
+  "tag": "AI晶片",
+  "published_at": "2026-12-15T14:57:25+08:00",
+  "background": "中國AI公司DeepSeek宣布透過輝達與華為晶片聯合訓練，完成模型進階更新，但未披露具體使用的輝達晶片型號。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "DeepSeek稱透過輝達晶片更新最先進模型",
+      "url": "https://www.cna.com.tw/news/acn/202612150166.aspx",
+      "published_at": "2026-12-15T14:57:25+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "DeepSeek發布新版AI模型 證實採輝達、華為晶片聯合訓練",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9941498&c=3019239127076840121&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DMV23XOJs57msexHgeW4cA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鏡週刊",
+      "title": "黃仁勳會不會又要「踹共」？中國AI模型業者DeepSeek自爆靠輝達＋華為升級",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104162&c=15186151400398558619&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:35:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.381zkkuOse6-QTQ6RR2yYw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo股市",
+      "title": "輝達、華為晶片並用！DeepSeek新模型升級 輝達型號未揭露 - Yahoo股市",
+      "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxPYjVDMnZIQ0EwN29UY0RlMUllem0yMTV0U1RSUXhvMm5CSEpiVmRmUElKWTZfcWl2WDZiWVo0OU5qeFZZbElUZVpsSWIwWmkxVE9iMXNFZWZUT3RjMk5pdVlGUjV0aERzaDJ5dmlFNVJtWDVXN19NZEVMYWVhWnV4Y1ZqS2xzRVFkaU5PWGxVMU5GX1lEbkVhekRtY1BTVHhMUnZla2kzTUFsMEJLd21aaXFUR2RGY2xzLXJ0Mm0yY2Fpc1FxaXd2emZvYldDcHVmQVVYV21FTXFYU1RheUEtRmFSWlh4c0I5VzR3N1JaX2FyUEozdTVxeTdUTHI0aWNhQzV6VXFRZmdCY0xZS2tVRmU2Mmc0LVlTRkdVdkFtaW0tM3YtZC0wOGx3YTRObmhnb3ZoeEZ3T2ltOWUtQ19KbGhJOE9Ya2I1Q3hDYm9EVEVLTGdxZWtWSE1B?oc=5",
+      "published_at": "Mon, 14 Dec 2026 16:10:43 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "鏡週刊",
+    "Yahoo股市"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "DeepSeek發布新版AI模型 證實採輝達、華為晶片聯合訓練",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9941498&c=3019239127076840121&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DMV23XOJs57msexHgeW4cA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鏡週刊",
+      "title": "黃仁勳會不會又要「踹共」？中國AI模型業者DeepSeek自爆靠輝達＋華為升級",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104162&c=15186151400398558619&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:35:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.381zkkuOse6-QTQ6RR2yYw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo股市",
+      "title": "輝達、華為晶片並用！DeepSeek新模型升級 輝達型號未揭露 - Yahoo股市",
+      "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxPYjVDMnZIQ0EwN29UY0RlMUllem0yMTV0U1RSUXhvMm5CSEpiVmRmUElKWTZfcWl2WDZiWVo0OU5qeFZZbElUZVpsSWIwWmkxVE9iMXNFZWZUT3RjMk5pdVlGUjV0aERzaDJ5dmlFNVJtWDVXN19NZEVMYWVhWnV4Y1ZqS2xzRVFkaU5PWGxVMU5GX1lEbkVhekRtY1BTVHhMUnZla2kzTUFsMEJLd21aaXFUR2RGY2xzLXJ0Mm0yY2Fpc1FxaXd2emZvYldDcHVmQVVYV21FTXFYU1RheUEtRmFSWlh4c0I5VzR3N1JaX2FyUEozdTVxeTdUTHI0aWNhQzV6VXFRZmdCY0xZS2tVRmU2Mmc0LVlTRkdVdkFtaW0tM3YtZC0wOGx3YTRObmhnb3ZoeEZ3T2ltOWUtQ19KbGhJOE9Ya2I1Q3hDYm9EVEVLTGdxZWtWSE1B?oc=5",
+      "published_at": "Mon, 14 Dec 2026 16:10:43 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_DeepSeek_輝達晶片.json",
+  "primary_source": {
+    "batch_code": "N19",
+    "id": "https://www.cna.com.tw/news/acn/202612150166.aspx",
+    "source": "中央通訊社",
+    "title": "DeepSeek稱透過輝達晶片更新最先進模型",
+    "url": "https://www.cna.com.tw/news/acn/202612150166.aspx",
+    "published_at": "2026-12-15T14:57:25+08:00",
+    "summary": "（中央社台北15日電）中國人工智慧（AI）公司深度求索（DeepSeek）14日透過官網宣布，該公司透過輝達（Nvidia）和華為晶片聯合訓練，為深度求索的最先進模型進行進階更新。不過，深度求索並沒有披露公司使用了哪些輝達晶片，也未說明其獲取這些晶片的方式。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.DMV23XOJs57msexHgeW4cA&pid=News",
+  "importance_score": 28.0
+}

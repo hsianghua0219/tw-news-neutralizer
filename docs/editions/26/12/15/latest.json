@@ -1,11 +1,1528 @@
 {
   "date": "26/12/15",
-  "slot": "run_1225",
-  "generated_at": "2026-12-15T12:25:11+08:00",
-  "count": 25,
-  "digest_count": 14,
-  "edition_count": 11,
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "count": 37,
+  "digest_count": 19,
+  "edition_count": 18,
   "articles": [
+    {
+      "fp": "1215_甘肅地震_救災進展",
+      "content_type": "digest",
+      "title": "甘肅會寧地震死傷擴大 劉國中赴災區指導救災",
+      "category": "國際",
+      "tag": "地震救災",
+      "published_at": "2026-12-15T15:44:02+08:00",
+      "background": "中國甘肅省會寧縣發生規模5.8地震，造成至少62人死亡、147人受傷。國務院副總理劉國中已抵達災區指導搜救，並要求防範次生災害。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "甘肅會寧地震 劉國中赴災區指導救災",
+          "url": "https://www.cna.com.tw/news/acn/202612150183.aspx",
+          "published_at": "2026-12-15T15:44:02+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "轉角國際",
+          "title": "中國甘肅規模5.8地震：已知至少62人死亡，地震頻繁地區的寒冬救災與安置考驗",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9941175&c=14533141362726062736&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.TKd9Q-Q6QwXj_kg0gzpdnw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "CTWANT",
+          "title": "甘肅規模5.8地震增至62死！數千棟房屋受損 逾7500人面臨寒冬安置難題",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511425%2f&c=15067761502946336&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 02:07:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SVvNwCNS4gD5ca8bX25w5Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "中國甘肅發生規模5.8地震 已知釀61人死亡、逾百人受傷 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MeUlZMWFHaVZneG9vaXdNMXprSXcwajNULURnTWgxYVdCVk83WUMyYk04a2NRbm5qOTVGRGd6NEthTnhWbHdHN3oyT25CY1k?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:37:06 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "轉角國際",
+        "CTWANT",
+        "公視新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "轉角國際",
+          "title": "中國甘肅規模5.8地震：已知至少62人死亡，地震頻繁地區的寒冬救災與安置考驗",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9941175&c=14533141362726062736&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.TKd9Q-Q6QwXj_kg0gzpdnw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "CTWANT",
+          "title": "甘肅規模5.8地震增至62死！數千棟房屋受損 逾7500人面臨寒冬安置難題",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511425%2f&c=15067761502946336&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 02:07:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SVvNwCNS4gD5ca8bX25w5Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞",
+          "title": "中國甘肅發生規模5.8地震 已知釀61人死亡、逾百人受傷 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MeUlZMWFHaVZneG9vaXdNMXprSXcwajNULURnTWgxYVdCVk83WUMyYk04a2NRbm5qOTVGRGd6NEthTnhWbHdHN3oyT25CY1k?oc=5",
+          "published_at": "Mon, 14 Dec 2026 08:37:06 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_甘肅地震_救災進展.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.TKd9Q-Q6QwXj_kg0gzpdnw&pid=News"
+    },
+    {
+      "fp": "1215_DeepSeek_輝達晶片",
+      "content_type": "digest",
+      "title": "DeepSeek稱透過輝達晶片更新最先進模型",
+      "category": "科技",
+      "tag": "AI晶片",
+      "published_at": "2026-12-15T14:57:25+08:00",
+      "background": "中國AI公司DeepSeek宣布透過輝達與華為晶片聯合訓練，完成模型進階更新，但未披露具體使用的輝達晶片型號。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "DeepSeek稱透過輝達晶片更新最先進模型",
+          "url": "https://www.cna.com.tw/news/acn/202612150166.aspx",
+          "published_at": "2026-12-15T14:57:25+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "DeepSeek發布新版AI模型 證實採輝達、華為晶片聯合訓練",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9941498&c=3019239127076840121&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:18:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.DMV23XOJs57msexHgeW4cA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "黃仁勳會不會又要「踹共」？中國AI模型業者DeepSeek自爆靠輝達＋華為升級",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104162&c=15186151400398558619&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:35:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.381zkkuOse6-QTQ6RR2yYw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo股市",
+          "title": "輝達、華為晶片並用！DeepSeek新模型升級 輝達型號未揭露 - Yahoo股市",
+          "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxPYjVDMnZIQ0EwN29UY0RlMUllem0yMTV0U1RSUXhvMm5CSEpiVmRmUElKWTZfcWl2WDZiWVo0OU5qeFZZbElUZVpsSWIwWmkxVE9iMXNFZWZUT3RjMk5pdVlGUjV0aERzaDJ5dmlFNVJtWDVXN19NZEVMYWVhWnV4Y1ZqS2xzRVFkaU5PWGxVMU5GX1lEbkVhekRtY1BTVHhMUnZla2kzTUFsMEJLd21aaXFUR2RGY2xzLXJ0Mm0yY2Fpc1FxaXd2emZvYldDcHVmQVVYV21FTXFYU1RheUEtRmFSWlh4c0I5VzR3N1JaX2FyUEozdTVxeTdUTHI0aWNhQzV6VXFRZmdCY0xZS2tVRmU2Mmc0LVlTRkdVdkFtaW0tM3YtZC0wOGx3YTRObmhnb3ZoeEZ3T2ltOWUtQ19KbGhJOE9Ya2I1Q3hDYm9EVEVLTGdxZWtWSE1B?oc=5",
+          "published_at": "Mon, 14 Dec 2026 16:10:43 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "聯合新聞網",
+        "鏡週刊",
+        "Yahoo股市"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "DeepSeek發布新版AI模型 證實採輝達、華為晶片聯合訓練",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7333%2f9941498&c=3019239127076840121&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:18:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.DMV23XOJs57msexHgeW4cA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "黃仁勳會不會又要「踹共」？中國AI模型業者DeepSeek自爆靠輝達＋華為升級",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd1f8444679283afc4496a2562&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104162&c=15186151400398558619&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:35:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.381zkkuOse6-QTQ6RR2yYw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo股市",
+          "title": "輝達、華為晶片並用！DeepSeek新模型升級 輝達型號未揭露 - Yahoo股市",
+          "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxPYjVDMnZIQ0EwN29UY0RlMUllem0yMTV0U1RSUXhvMm5CSEpiVmRmUElKWTZfcWl2WDZiWVo0OU5qeFZZbElUZVpsSWIwWmkxVE9iMXNFZWZUT3RjMk5pdVlGUjV0aERzaDJ5dmlFNVJtWDVXN19NZEVMYWVhWnV4Y1ZqS2xzRVFkaU5PWGxVMU5GX1lEbkVhekRtY1BTVHhMUnZla2kzTUFsMEJLd21aaXFUR2RGY2xzLXJ0Mm0yY2Fpc1FxaXd2emZvYldDcHVmQVVYV21FTXFYU1RheUEtRmFSWlh4c0I5VzR3N1JaX2FyUEozdTVxeTdUTHI0aWNhQzV6VXFRZmdCY0xZS2tVRmU2Mmc0LVlTRkdVdkFtaW0tM3YtZC0wOGx3YTRObmhnb3ZoeEZ3T2ltOWUtQ19KbGhJOE9Ya2I1Q3hDYm9EVEVLTGdxZWtWSE1B?oc=5",
+          "published_at": "Mon, 14 Dec 2026 16:10:43 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_DeepSeek_輝達晶片.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.DMV23XOJs57msexHgeW4cA&pid=News"
+    },
+    {
+      "fp": "1215_中國消費數據_零售總額",
+      "content_type": "digest",
+      "title": "中國內需疲軟 11月社會消費品零售總額年增0.5%",
+      "category": "國際",
+      "tag": "中國經濟",
+      "published_at": "2026-12-15T14:53:21+08:00",
+      "background": "中國國家統計局數據顯示，11月社會消費品零售總額年增僅0.5%，官方解讀主因是汽車等耐久財消費週期影響，顯示內需動能疲軟。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "中國內需疲軟 11月社會消費品零售總額年增0.5%",
+          "url": "https://www.cna.com.tw/news/acn/202612150164.aspx",
+          "published_at": "2026-12-15T14:53:21+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "中國內需疲軟 11月社會消費品零售總額年增0.5%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd525445cd95c485fd10ab0cf1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5603%2f9941464&c=17422043313515895780&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:01:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "中國11月經濟數據全面遜色 固定資產投資跌近9%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd525445cd95c485fd10ab0cf1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B11%25E6%259C%2588%25E7%25B6%2593%25E6%25BF%259F%25E6%2595%25B8%25E6%2593%259A%25E5%2585%25A8%25E9%259D%25A2%25E9%2581%259C%25E8%2589%25B2-%25E5%259B%25BA%25E5%25AE%259A%25E8%25B3%2587%25E7%2594%25A2%25E6%258A%2595%25E8%25B3%2587%25E8%25B7%258C%25E8%25BF%25919-042224472.html&c=7950722613541209884&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:22:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oXu2H1Ofn6G0gpqP4WRnAw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "纽约时报中文网",
+          "title": "中國消費支出進一步放緩，月度零售額疫情後首次下降- 紐約時報中文網 - 纽约时报中文网",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5GbnFtc1Z1amh1ZmlscTEwakFFdkJNOUNmX0NJWjFSb0wtYTdEYkRTdzhab2lyRlZGUjM1NEhpSjV4eXhTdUx0NHFOYWQyTU4wMEhYS09qbEtsTHJIMlowWEhXQ1phV0VjcUEyNHlXM3AzcTBWYjNB?oc=5",
+          "published_at": "Wed, 17 Jun 2026 07:00:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "經濟日報",
+        "Yahoo奇摩新聞",
+        "纽约时报中文网"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "中國內需疲軟 11月社會消費品零售總額年增0.5%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd525445cd95c485fd10ab0cf1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5603%2f9941464&c=17422043313515895780&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:01:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "中國11月經濟數據全面遜色 固定資產投資跌近9%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cd525445cd95c485fd10ab0cf1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B11%25E6%259C%2588%25E7%25B6%2593%25E6%25BF%259F%25E6%2595%25B8%25E6%2593%259A%25E5%2585%25A8%25E9%259D%25A2%25E9%2581%259C%25E8%2589%25B2-%25E5%259B%25BA%25E5%25AE%259A%25E8%25B3%2587%25E7%2594%25A2%25E6%258A%2595%25E8%25B3%2587%25E8%25B7%258C%25E8%25BF%25919-042224472.html&c=7950722613541209884&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:22:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.oXu2H1Ofn6G0gpqP4WRnAw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "纽约时报中文网",
+          "title": "中國消費支出進一步放緩，月度零售額疫情後首次下降- 紐約時報中文網 - 纽约时报中文网",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5GbnFtc1Z1amh1ZmlscTEwakFFdkJNOUNmX0NJWjFSb0wtYTdEYkRTdzhab2lyRlZGUjM1NEhpSjV4eXhTdUx0NHFOYWQyTU4wMEhYS09qbEtsTHJIMlowWEhXQ1phV0VjcUEyNHlXM3AzcTBWYjNB?oc=5",
+          "published_at": "Wed, 17 Jun 2026 07:00:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_中國消費數據_零售總額.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.oXu2H1Ofn6G0gpqP4WRnAw&pid=News"
+    },
+    {
+      "fp": "1215_屈公病境外移入_疾管署",
+      "content_type": "digest",
+      "title": "菲律賓返台外籍女確診屈公病 疾管署提醒注意防蚊",
+      "category": "民生",
+      "tag": "防疫",
+      "published_at": "2026-12-15T16:48:14+08:00",
+      "background": "疾管署公布新增1例境外移入屈公病個案，為30多歲外籍女性，自菲律賓返台後出現發燒、紅疹及肌肉痛等症狀，經採檢確診。提醒民眾前往流行地區應落實防蚊措施。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "菲律賓返台發燒、紅疹、肌肉痛 外籍女確診屈公病",
+          "url": "https://www.cna.com.tw/news/ahel/202612150217.aspx",
+          "published_at": "2026-12-15T16:48:14+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞 on MSN",
+          "title": "屈公病境外移入再增1例! 女返台後確診 全球已逾28萬例",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d047dc472ba56bcbe4c1a22bd0&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B1%2588%25E5%2585%25AC%25E7%2597%2585%25E5%25A2%2583%25E5%25A4%2596%25E7%25A7%25BB%25E5%2585%25A5%25E5%2586%258D%25E5%25A2%259E1%25E4%25BE%258B-%25E5%25A5%25B3%25E8%25BF%2594%25E5%258F%25B0%25E5%25BE%258C%25E7%25A2%25BA%25E8%25A8%25BA-%25E5%2585%25A8%25E7%2590%2583%25E5%25B7%25B2%25E9%2580%25BE28%25E8%2590%25AC%25E4%25BE%258B%2far-AA2jAwDl&c=10521219165292974072&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 00:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.7alBIscQznkUfE9eiaZgxw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "疾管署：新增1例境外移入屈公病 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d047dc472ba56bcbe4c1a22bd0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2-%25E6%2596%25B0%25E5%25A2%259E1%25E4%25BE%258B%25E5%25A2%2583%25E5%25A4%2596%25E7%25A7%25BB%25E5%2585%25A5%25E5%25B1%2588%25E5%2585%25AC%25E7%2597%2585-%25E5%259C%2596-085027990.html&c=9661180239894338142&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:16:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.htSytYHNJrCnVLqkwph7Ag&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞",
+          "title": "超痛苦症狀...病例進台灣了 全球已28萬例 - 東森新聞",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE50RmNmY2VNaXlocU5lWjEzN3RvSkNGQ1BaSU1yTWg5Ylk1SnRmVGwtY2VQRzRfcDhyeFM3aVJEamIwamFyc09TMjR6X0JKNUxCTEhvbg?oc=5",
+          "published_at": "Tue, 15 Dec 2026 08:46:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "東森新聞 on MSN",
+        "Yahoo奇摩新聞",
+        "東森新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞 on MSN",
+          "title": "屈公病境外移入再增1例! 女返台後確診 全球已逾28萬例",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d047dc472ba56bcbe4c1a22bd0&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B1%2588%25E5%2585%25AC%25E7%2597%2585%25E5%25A2%2583%25E5%25A4%2596%25E7%25A7%25BB%25E5%2585%25A5%25E5%2586%258D%25E5%25A2%259E1%25E4%25BE%258B-%25E5%25A5%25B3%25E8%25BF%2594%25E5%258F%25B0%25E5%25BE%258C%25E7%25A2%25BA%25E8%25A8%25BA-%25E5%2585%25A8%25E7%2590%2583%25E5%25B7%25B2%25E9%2580%25BE28%25E8%2590%25AC%25E4%25BE%258B%2far-AA2jAwDl&c=10521219165292974072&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 00:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.7alBIscQznkUfE9eiaZgxw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "疾管署：新增1例境外移入屈公病 (圖)",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d047dc472ba56bcbe4c1a22bd0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2-%25E6%2596%25B0%25E5%25A2%259E1%25E4%25BE%258B%25E5%25A2%2583%25E5%25A4%2596%25E7%25A7%25BB%25E5%2585%25A5%25E5%25B1%2588%25E5%2585%25AC%25E7%2597%2585-%25E5%259C%2596-085027990.html&c=9661180239894338142&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:16:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.htSytYHNJrCnVLqkwph7Ag&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞",
+          "title": "超痛苦症狀...病例進台灣了 全球已28萬例 - 東森新聞",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE50RmNmY2VNaXlocU5lWjEzN3RvSkNGQ1BaSU1yTWg5Ylk1SnRmVGwtY2VQRzRfcDhyeFM3aVJEamIwamFyc09TMjR6X0JKNUxCTEhvbg?oc=5",
+          "published_at": "Tue, 15 Dec 2026 08:46:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_屈公病境外移入_疾管署.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.7alBIscQznkUfE9eiaZgxw&pid=News"
+    },
+    {
+      "fp": "1215_更年期泌尿健康_醫療衛教",
+      "content_type": "digest",
+      "title": "女性更年期泌尿道反覆感染 醫：荷爾蒙波動所致",
+      "category": "民生",
+      "tag": "健康",
+      "published_at": "2026-12-15T16:36:02+08:00",
+      "background": "醫師指出，女性更年期荷爾蒙波動可能引發「更年期生殖泌尿道症候群」，導致乾澀、性交疼痛及反覆尿道炎。建議出現相關症狀應及早就醫，透過專業評估改善生活品質。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "尿道炎每季復發 醫：恐為更年期生殖泌尿道症候群",
+          "url": "https://www.cna.com.tw/news/ahel/202612150211.aspx",
+          "published_at": "2026-12-15T16:36:02+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "女性私密健康逐漸受到重視 醫師於醫學年會衛教分享臨床評估觀念",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d19d4647378172d582a379c5bc&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5724%2f9940517&c=5184267596058405012&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0f6nQAs_aBNsN33B2IuODA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "yam",
+          "title": "從賀爾蒙治療到骨骼保健 高雄長庚衛教講座陪伴女性安心迎接更年期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d19d4647378172d582a379c5bc&url=https%3a%2f%2fn.yam.com%2fArticle%2f20261018833634&c=1382881788117450185&mkt=zh-tw",
+          "published_at": "Sun, 18 Oct 2026 15:56:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "經濟日報",
+        "yam"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "女性私密健康逐漸受到重視 醫師於醫學年會衛教分享臨床評估觀念",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d19d4647378172d582a379c5bc&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5724%2f9940517&c=5184267596058405012&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0f6nQAs_aBNsN33B2IuODA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "yam",
+          "title": "從賀爾蒙治療到骨骼保健 高雄長庚衛教講座陪伴女性安心迎接更年期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d19d4647378172d582a379c5bc&url=https%3a%2f%2fn.yam.com%2fArticle%2f20261018833634&c=1382881788117450185&mkt=zh-tw",
+          "published_at": "Sun, 18 Oct 2026 15:56:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_更年期泌尿健康_醫療衛教.json",
+      "importance_score": 20.0,
+      "image": "http://www.bing.com/th?id=ONUT.0f6nQAs_aBNsN33B2IuODA&pid=News"
+    },
+    {
+      "fp": "1215_台南議長選舉_民進黨黨紀",
+      "content_type": "edition",
+      "title": "台南市議會綠營正副議長人選出爐 黨中央祭嚴明黨紀",
+      "category": "政治",
+      "tag": "議長選舉",
+      "published_at": "2026-12-15T17:34:14+08:00",
+      "background": "台南市議會第5屆正副議長選舉引發黨內關注，民進黨團於15日下午舉行假投票，最終決議由議員邱莉莉與余柷青出線，代表民進黨角逐正副議長寶座。此次選舉在黨內不同派系間產生角力，會議過程備受外界矚目。在假投票舉行前夕，黨內協調一度傳出歧見，部分黨內成員質疑程序正義並表達不同意見。為確保團結，民進黨中央黨部副秘書長何博文特地南下督軍，並在會後嚴正表示，黨員必須嚴格遵守黨團決議，若在正式投票中出現跑票或違反決議情事，將一律祭出開除黨籍處分，展現黨中央維持紀律與團結的決心。隨著各政黨在議會席次分布底定，民進黨若能整合泛綠陣營將具備過半實力。然而，黨內初選產生的提名結果仍伴隨不同立場的聲浪，各界正密切關注後續正式投票的整合進展與黨紀執行狀況。",
+      "perspectives": {
+        "side_a": {
+          "label": "民進黨中央與黨團多數",
+          "points": [
+            "經假投票程序產生邱莉莉、余柷青為正副議長正式參選人。",
+            "強調黨內同志必須團結一致，遵循黨團最終決議。",
+            "副秘書長何博文重申黨紀，跑票者一律開除黨籍以嚴明紀律。"
+          ]
+        },
+        "side_b": {
+          "label": "黨內持異見成員",
+          "points": [
+            "部分議員認為本次假投票程序有欠周延，主張程序不正義。",
+            "對提名結果與協調過程表達保留，呼籲應尋求更廣泛的黨內共識。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "民進黨台南正副議長人選出爐 何博文：違反決議開除黨籍",
+          "url": "https://www.cna.com.tw/news/aipl/202612150244.aspx",
+          "published_at": "2026-12-15T17:34:14+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "news.nextapple",
+          "title": "台南議長選舉喬不攏！陳亭妃離場後爆爭執 13議員拒絕假投票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c6400f47369dd81a795ad57c5b&url=https%3a%2f%2fnews.nextapple.com%2fpolitics%2f20261215%2f768EABEFE7B6A59FA06B2810E0D4320B&c=14900923005268044093&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.yycmceSSeVi7mP1U4wOMOg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網 on MSN",
+          "title": "民進黨台南議長選戰喬不攏 妃系13議員拒絕投票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c6400f47369dd81a795ad57c5b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%258F%25B0%25E5%258D%2597%25E8%25AD%25B0%25E9%2595%25B7%25E9%2581%25B8%25E6%2588%25B0%25E5%2596%25AC%25E4%25B8%258D%25E6%2594%258F-%25E5%25A6%2583%25E7%25B3%25BB13%25E8%25AD%25B0%25E5%2593%25A1%25E6%258B%2592%25E7%25B5%2595%25E6%258A%2595%25E7%25A5%25A8%2far-AA2jA8hK&c=15876325827332655944&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 02:38:11 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.2TZoH-vhRC2G0iTTSz30OA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "NOWnews今日新聞 on MSN",
+          "title": "綠台南議長添變數 副議長率12人拒假投票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c6400f47369dd81a795ad57c5b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E7%25B6%25A0%25E5%258F%25B0%25E5%258D%2597%25E8%25AD%25B0%25E9%2595%25B7%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8-%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E7%258E%258712%25E4%25BA%25BA%25E6%258B%2592%25E5%2581%2587%25E6%258A%2595%25E7%25A5%25A8%2far-AA2jATIg&c=2030389343814233184&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:52:16 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.z_3Ot0Fhha3MevexxryK4A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "民進黨正副議長 邱莉莉、余柷青出線",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c7090c4583943db1c10646ac94&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7-%25E9%2582%25B1%25E8%258E%2589%25E8%258E%2589-%25E4%25BD%2599%25E6%259F%25B7%25E9%259D%2592%25E5%2587%25BA%25E7%25B7%259A-115532601.html&c=1681776271044612465&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.-tyYAxvbfpC952RiwYJLsA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中國評論新聞",
+          "title": "南市議長假投票內鬨！何博文：違反黨紀開除",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c7090c4583943db1c10646ac94&url=https%3a%2f%2fhk.crntt.com%2fdoc%2f192_21953_160299122_1_1215175314.html&c=50612438908837007&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.VEMPOWC6xIza5RWn80hqlg&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "news.nextapple",
+        "民視新聞網 on MSN",
+        "NOWnews今日新聞 on MSN",
+        "Yahoo奇摩新聞",
+        "中國評論新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "news.nextapple",
+          "title": "台南議長選舉喬不攏！陳亭妃離場後爆爭執 13議員拒絕假投票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c6400f47369dd81a795ad57c5b&url=https%3a%2f%2fnews.nextapple.com%2fpolitics%2f20261215%2f768EABEFE7B6A59FA06B2810E0D4320B&c=14900923005268044093&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.yycmceSSeVi7mP1U4wOMOg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "民視新聞網 on MSN",
+          "title": "民進黨台南議長選戰喬不攏 妃系13議員拒絕投票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c6400f47369dd81a795ad57c5b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%258F%25B0%25E5%258D%2597%25E8%25AD%25B0%25E9%2595%25B7%25E9%2581%25B8%25E6%2588%25B0%25E5%2596%25AC%25E4%25B8%258D%25E6%2594%258F-%25E5%25A6%2583%25E7%25B3%25BB13%25E8%25AD%25B0%25E5%2593%25A1%25E6%258B%2592%25E7%25B5%2595%25E6%258A%2595%25E7%25A5%25A8%2far-AA2jA8hK&c=15876325827332655944&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 02:38:11 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.2TZoH-vhRC2G0iTTSz30OA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "NOWnews今日新聞 on MSN",
+          "title": "綠台南議長添變數 副議長率12人拒假投票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c6400f47369dd81a795ad57c5b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E7%25B6%25A0%25E5%258F%25B0%25E5%258D%2597%25E8%25AD%25B0%25E9%2595%25B7%25E6%25B7%25BB%25E8%25AE%258A%25E6%2595%25B8-%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E7%258E%258712%25E4%25BA%25BA%25E6%258B%2592%25E5%2581%2587%25E6%258A%2595%25E7%25A5%25A8%2far-AA2jATIg&c=2030389343814233184&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:52:16 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.z_3Ot0Fhha3MevexxryK4A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "民進黨正副議長 邱莉莉、余柷青出線",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c7090c4583943db1c10646ac94&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7-%25E9%2582%25B1%25E8%258E%2589%25E8%258E%2589-%25E4%25BD%2599%25E6%259F%25B7%25E9%259D%2592%25E5%2587%25BA%25E7%25B7%259A-115532601.html&c=1681776271044612465&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.-tyYAxvbfpC952RiwYJLsA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中國評論新聞",
+          "title": "南市議長假投票內鬨！何博文：違反黨紀開除",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c7090c4583943db1c10646ac94&url=https%3a%2f%2fhk.crntt.com%2fdoc%2f192_21953_160299122_1_1215175314.html&c=50612438908837007&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.VEMPOWC6xIza5RWn80hqlg&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_台南議長選舉_民進黨黨紀.json",
+      "importance_score": 47.0,
+      "image": "http://www.bing.com/th?id=ONUT.yycmceSSeVi7mP1U4wOMOg&pid=News"
+    },
+    {
+      "fp": "1215_協和電廠空污_台電回應",
+      "content_type": "edition",
+      "title": "環團指協和電廠燃氣營運增健康成本 台電與經濟部出面駁斥",
+      "category": "民生",
+      "tag": "能源空污",
+      "published_at": "2026-12-15T16:11:46+08:00",
+      "background": "因應國內電力需求成長與區域供電平衡需求，台灣電力公司規劃推動協和電廠更新改建案，預計將原有的燃油機組替換為兩部新天然氣發電機組。然而，環保團體與研究機構針對此改建案發布健康影響評估報告，引發社會對燃氣電廠空污與公共衛生衝擊的討論。環保團體委託研究機構進行的評估指出，協和電廠改建後的燃氣機組若持續運轉30年，預估產生的空污累積可能造成680人過早死亡，並帶來高達新台幣1190億元至1200億元的健康相關經濟成本。環團據此主張政府應重新審視發電設施對民眾健康與社會成本的長遠影響。對此，台電公司與經濟部隨即發表聲明澄清。台電指出，該報告忽略了電廠由高污染的「燃油」改為「燃氣」後能大幅降低空污排放的實質效益，且相關數據缺乏本土化科學論證與實測支持，僅憑推估模型得出數據，恐有誤導公眾並引發恐慌之虞。經濟部則補充，近十年來台電透過能源轉型與設備改善，空污總排放量已減少達七成。經濟部強調，協和電廠更新改建符合「增氣減煤」政策方向，對強化北部電網韌性與維持區域供電平衡具有關鍵重要性。在確保穩定供電以維持產業競爭力與國家安全的基礎上，政府將持續監控空污並兼顧環境品質。",
+      "perspectives": {
+        "side_a": {
+          "label": "環保團體與研究機構立場",
+          "points": [
+            "評估報告指協和電廠新燃氣機組營運30年期間，預估空污可能造成680人過早死亡。",
+            "推估電廠運轉所產生的健康相關經濟成本將高達新台幣1190億至1200億元。"
+          ]
+        },
+        "side_b": {
+          "label": "經濟部與台電公司回應",
+          "points": [
+            "主張電廠由燃油轉為燃氣具顯著減排效果，台電近10年空污排放已減少7成。",
+            "批評環團報告缺乏本土化科學論證，僅以極端推估忽視實質減排效益，恐誤導公眾。",
+            "強調協和電廠改建符合「增氣減煤」政策，為維護北部供電穩定與產業發展所必需。"
+          ]
+        }
+      },
+      "notice": "本報導涉及空污健康風險與經濟成本推估，相關數據仍待長時間本土科學調查與監測比對。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+          "url": "https://www.cna.com.tw/news/afe/202612150204.aspx",
+          "published_at": "2026-12-15T16:11:46+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "環團稱協和電廠將致680人早逝 經濟部：空污已減7成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702097-430503&c=17626425310644122231&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "環團稱協和電廠空污損健康 經濟部：增氣減煤 可兼顧穩定供電與減碳減空污",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2592%25B0%25E5%259C%2598%25E7%25A8%25B1%25E5%258D%2594%25E5%2592%258C%25E9%259B%25BB%25E5%25BB%25A0%25E7%25A9%25BA%25E6%25B1%25A1%25E6%2590%258D%25E5%2581%25A5%25E5%25BA%25B7-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E5%25A2%259E%25E6%25B0%25A3%25E6%25B8%259B%25E7%2585%25A4-%25E5%258F%25AF%25E5%2585%25BC%25E9%25A1%25A7%25E7%25A9%25A9%25E5%25AE%259A%25E4%25BE%259B%25E9%259B%25BB%25E8%2588%2587%25E6%25B8%259B%25E7%25A2%25B3%25E6%25B8%259B%25E7%25A9%25BA%25E6%25B1%25A1-111831169.html&c=12405536614411837393&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 03:18:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gkwS3hwyoS-ZfA3UB_HkEw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "基隆協和電廠擬建置2燃氣機組 環團：營運30年間將衝擊健康",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840080&c=145050800096937399&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.mrIUPe2jO1uCHKVqbMz-BA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "年終不只點亮萬家燈火 台電捐10萬元助台中17個弱勢家庭",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B9%25B4%25E7%25B5%2582%25E4%25B8%258D%25E5%258F%25AA%25E9%25BB%259E%25E4%25BA%25AE%25E8%2590%25AC%25E5%25AE%25B6%25E7%2587%2588%25E7%2581%25AB-%25E5%258F%25B0%25E9%259B%25BB%25E6%258D%259010%25E8%2590%25AC%25E5%2585%2583%25E5%258A%25A9%25E5%258F%25B0%25E4%25B8%25AD17%25E5%2580%258B%25E5%25BC%25B1%25E5%258B%25A2%25E5%25AE%25B6%25E5%25BA%25AD%2far-AA2jApl0&c=16916514391784132504&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:32:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.yUCo5PFjRRVi2YrOdMTiVQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9941646&c=12664340767526669347&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:21:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "工商時報",
+        "Yahoo奇摩新聞",
+        "公視新聞網 PNN",
+        "ETtoday新聞雲 on MSN",
+        "經濟日報"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "環團稱協和電廠將致680人早逝 經濟部：空污已減7成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702097-430503&c=17626425310644122231&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "環團稱協和電廠空污損健康 經濟部：增氣減煤 可兼顧穩定供電與減碳減空污",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2592%25B0%25E5%259C%2598%25E7%25A8%25B1%25E5%258D%2594%25E5%2592%258C%25E9%259B%25BB%25E5%25BB%25A0%25E7%25A9%25BA%25E6%25B1%25A1%25E6%2590%258D%25E5%2581%25A5%25E5%25BA%25B7-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E5%25A2%259E%25E6%25B0%25A3%25E6%25B8%259B%25E7%2585%25A4-%25E5%258F%25AF%25E5%2585%25BC%25E9%25A1%25A7%25E7%25A9%25A9%25E5%25AE%259A%25E4%25BE%259B%25E9%259B%25BB%25E8%2588%2587%25E6%25B8%259B%25E7%25A2%25B3%25E6%25B8%259B%25E7%25A9%25BA%25E6%25B1%25A1-111831169.html&c=12405536614411837393&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 03:18:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gkwS3hwyoS-ZfA3UB_HkEw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "基隆協和電廠擬建置2燃氣機組 環團：營運30年間將衝擊健康",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840080&c=145050800096937399&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.mrIUPe2jO1uCHKVqbMz-BA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "年終不只點亮萬家燈火 台電捐10萬元助台中17個弱勢家庭",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B9%25B4%25E7%25B5%2582%25E4%25B8%258D%25E5%258F%25AA%25E9%25BB%259E%25E4%25BA%25AE%25E8%2590%25AC%25E5%25AE%25B6%25E7%2587%2588%25E7%2581%25AB-%25E5%258F%25B0%25E9%259B%25BB%25E6%258D%259010%25E8%2590%25AC%25E5%2585%2583%25E5%258A%25A9%25E5%258F%25B0%25E4%25B8%25AD17%25E5%2580%258B%25E5%25BC%25B1%25E5%258B%25A2%25E5%25AE%25B6%25E5%25BA%25AD%2far-AA2jApl0&c=16916514391784132504&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:32:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.yUCo5PFjRRVi2YrOdMTiVQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9941646&c=12664340767526669347&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:21:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_協和電廠空污_台電回應.json",
+      "importance_score": 50.0,
+      "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News"
+    },
+    {
+      "fp": "1215_原住民健康韌性_國家行動計畫",
+      "content_type": "edition",
+      "title": "立委籲縮小原民平均壽命差距 衛福部允納行動計畫目標",
+      "category": "政策",
+      "tag": "原民健康",
+      "published_at": "2026-12-15T17:23:47+08:00",
+      "background": "政府預計自明年起推動為期4年的「原住民族健康韌性國家行動」計畫。針對立委在立法院提出呼籲，期盼正視並改善全體國民與原住民之間的平均壽命差距，衛福部長石崇良於質詢時正式允諾，將把縮小全體國民與原住民平均壽命差距納入該行動計畫的核心目標之中。在跨部會執行與制度規劃方面，行政院長卓榮泰表示，未來原住民族委員會將與衛生福利部共同參與相關計畫的擬定與執行工作。透過跨部會協作機制，整合醫療資源與文化健康站等原民長照服務，持續提升原住民族群的健康韌性與整體醫療照護品質。",
+      "perspectives": {
+        "side_a": {
+          "label": "行政部門",
+          "points": [
+            "允諾將縮小全體國民與原住民平均壽命差距，正式列入明年起跑的4年期「原住民族健康韌性國家行動」計畫目標。",
+            "由原民會與衛福部共同參與相關健康政策與計畫的擬定及執行，全面守護原民健康。"
+          ]
+        },
+        "side_b": {
+          "label": "立法部門",
+          "points": [
+            "呼籲政府正視原住民與全體國民之間的平均壽命差距問題，並透過具體政策與行動計畫加以改善。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "立委籲縮小國民與原住民平均壽命差距 石崇良允納目標",
+          "url": "https://www.cna.com.tw/news/aipl/202612150231.aspx",
+          "published_at": "2026-12-15T17:23:47+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "挺原民健康 卓揆：帶狀疱疹疫苗公費接種計畫評估中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c8b24b4a8d9006cbd06e1b0b0e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%258C%25BA%25E5%258E%259F%25E6%25B0%2591%25E5%2581%25A5%25E5%25BA%25B7-%25E5%258D%2593%25E6%258F%2586-%25E5%25B8%25B6%25E7%258B%2580%25E7%2596%25B1%25E7%2596%25B9%25E7%2596%25AB%25E8%258B%2597%25E5%2585%25AC%25E8%25B2%25BB%25E6%258E%25A5%25E7%25A8%25AE%25E8%25A8%2588%25E7%2595%25AB%25E8%25A9%2595%25E4%25BC%25B0%25E4%25B8%25AD-061612258.html&c=8594080297958893741&mkt=zh-tw",
+          "published_at": "Wed, 10 Jun 2026 23:16:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "三班護病比分階段上路 邱慧洳轟：石崇良應該給護理人員一個道歉",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c82f5c4804aa5aae0075e7b21f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9941933&c=1322356817100417327&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:31:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.udWFzht9CJGpEkFWqMoX4Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "三班護病比藍委批跳票 石崇良：達標率已8、9成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c82f5c4804aa5aae0075e7b21f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9941662&c=3261819625529457366&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:27:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.I1yo6Kob7oPPGpuhvwqWVw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "事後避孕藥擬採雙軌制 石崇良：116年首季公布試辦計畫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c82f5c4804aa5aae0075e7b21f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BA%258B%25E5%25BE%258C%25E9%2581%25BF%25E5%25AD%2595%25E8%2597%25A5%25E6%2593%25AC%25E6%258E%25A1%25E9%259B%2599%25E8%25BB%258C%25E5%2588%25B6-%25E7%259F%25B3%25E5%25B4%2587%25E8%2589%25AF-116%25E5%25B9%25B4%25E9%25A6%2596%25E5%25AD%25A3%25E5%2585%25AC%25E5%25B8%2583%25E8%25A9%25A6%25E8%25BE%25A6%25E8%25A8%2588%25E7%2595%25AB%2far-AA2jzBep&c=3016302221602361536&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:18:18 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.MulOvIuk8hssmI9mhHty3g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "立委籲縮小國民與原住民平均壽命差距 石崇良允納目標 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1XbG90VzJvX0N5bE5VSERVay1Qbmw1Z2hBeHo2cmhsUmZOc3p5VjR3X2txcTVRa2pkd3lGYUJhUUNXdElodk95ZW01XzF5Wjdn?oc=5",
+          "published_at": "Tue, 15 Dec 2026 09:51:36 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "中央社 on MSN",
+        "UDN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "挺原民健康 卓揆：帶狀疱疹疫苗公費接種計畫評估中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c8b24b4a8d9006cbd06e1b0b0e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%258C%25BA%25E5%258E%259F%25E6%25B0%2591%25E5%2581%25A5%25E5%25BA%25B7-%25E5%258D%2593%25E6%258F%2586-%25E5%25B8%25B6%25E7%258B%2580%25E7%2596%25B1%25E7%2596%25B9%25E7%2596%25AB%25E8%258B%2597%25E5%2585%25AC%25E8%25B2%25BB%25E6%258E%25A5%25E7%25A8%25AE%25E8%25A8%2588%25E7%2595%25AB%25E8%25A9%2595%25E4%25BC%25B0%25E4%25B8%25AD-061612258.html&c=8594080297958893741&mkt=zh-tw",
+          "published_at": "Wed, 10 Jun 2026 23:16:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "三班護病比分階段上路 邱慧洳轟：石崇良應該給護理人員一個道歉",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c82f5c4804aa5aae0075e7b21f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9941933&c=1322356817100417327&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:31:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.udWFzht9CJGpEkFWqMoX4Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "三班護病比藍委批跳票 石崇良：達標率已8、9成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c82f5c4804aa5aae0075e7b21f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9941662&c=3261819625529457366&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:27:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.I1yo6Kob7oPPGpuhvwqWVw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "事後避孕藥擬採雙軌制 石崇良：116年首季公布試辦計畫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c82f5c4804aa5aae0075e7b21f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BA%258B%25E5%25BE%258C%25E9%2581%25BF%25E5%25AD%2595%25E8%2597%25A5%25E6%2593%25AC%25E6%258E%25A1%25E9%259B%2599%25E8%25BB%258C%25E5%2588%25B6-%25E7%259F%25B3%25E5%25B4%2587%25E8%2589%25AF-116%25E5%25B9%25B4%25E9%25A6%2596%25E5%25AD%25A3%25E5%2585%25AC%25E5%25B8%2583%25E8%25A9%25A6%25E8%25BE%25A6%25E8%25A8%2588%25E7%2595%25AB%2far-AA2jzBep&c=3016302221602361536&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:18:18 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.MulOvIuk8hssmI9mhHty3g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "UDN",
+          "title": "立委籲縮小國民與原住民平均壽命差距 石崇良允納目標 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1XbG90VzJvX0N5bE5VSERVay1Qbmw1Z2hBeHo2cmhsUmZOc3p5VjR3X2txcTVRa2pkd3lGYUJhUUNXdElodk95ZW01XzF5Wjdn?oc=5",
+          "published_at": "Tue, 15 Dec 2026 09:51:36 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_原住民健康韌性_國家行動計畫.json",
+      "importance_score": 44.0,
+      "image": "http://www.bing.com/th?id=ONUT.udWFzht9CJGpEkFWqMoX4Q&pid=News"
+    },
+    {
+      "fp": "1215_癌症新藥支付_行政院預算",
+      "content_type": "edition",
+      "title": "行政院回應癌症新藥基金法制化 卓榮泰稱採暫時支付並逐年增公務預算",
+      "category": "政策",
+      "tag": "癌症新藥",
+      "published_at": "2026-12-15T17:00:21+08:00",
+      "background": "立法院近期就「癌症新藥多元基金」法制化議題展開質詢。跨黨派立委提案推動癌症新藥基金獨立入法，以提供癌症患者穩定的新藥給付保障；然而衛生福利部目前僅實施「暫時性支付專款作業原則」，引發民意代表關注政策延續性與法制化進度。行政院長卓榮泰於立法院答詢時說明，癌症新藥基金的設置核心在於必須具備明確且長期穩定的財源。由於目前屬於癌症新藥施行的首年階段，政府先採用暫時性支付機制支應相關費用，未來將透過編列公務預算的方式逐年增加經費，以減輕癌症病患與家屬的經濟負擔。針對立委質疑若立法院三讀通過癌症新藥基金法案、行政院是否可能拒絕副署，卓榮泰強調，法案若未涉及違憲或破壞國家財政，且符合《預算法》第91條規範——即立法院法律案大幅增加歲出時應事前徵詢行政院並指明資金來源，行政院即會依法辦理。政府將在兼顧財政紀律與病患權益的前提下，持續評估整體資源配置與支付機制。",
+      "perspectives": {
+        "side_a": {
+          "label": "行政院立場",
+          "points": [
+            "癌症新藥基金設置須有長期明確穩定財源，目前採暫時性支付機制支應，未來將逐年編列公務預算增加經費以減輕病患負擔。",
+            "法案若未違憲、未破壞國家財政並符合《預算法》第91條事前徵詢與指明財源之規定，行政院將依法辦理。"
+          ]
+        },
+        "side_b": {
+          "label": "立法院立委訴求",
+          "points": [
+            "朝野立委對癌症新藥基金法制化具備共識，質疑衛福部僅以「暫時性支付專款作業原則」處理，關切獨立基金入法之進度與行政院態度。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "卓榮泰：癌症新藥採暫時性支付 將編公務預算逐年增",
+          "url": "https://www.cna.com.tw/news/aipl/202612150220.aspx",
+          "published_at": "2026-12-15T17:00:21+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "癌症新藥多元基金不入法？卓榮泰：重點是長期穩定的財源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941325&c=561857640260315780&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:11:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中時新聞網 on MSN",
+          "title": "藍委憂「癌症新藥基金」入法12度不副署 卓榮泰嗆：先問有無違憲",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E6%2586%2582-%25E7%2599%258C%25E7%2597%2587%25E6%2596%25B0%25E8%2597%25A5%25E5%259F%25BA%25E9%2587%2591-%25E5%2585%25A5%25E6%25B3%259512%25E5%25BA%25A6%25E4%25B8%258D%25E5%2589%25AF%25E7%25BD%25B2-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%2597%2586-%25E5%2585%2588%25E5%2595%258F%25E6%259C%2589%25E7%2584%25A1%25E9%2581%2595%25E6%2586%25B2%2far-AA2jzx0s&c=7231730316700061610&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:09:56 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gIjTnzlq2b4V1DVC9bx7lA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "太報 TaiSounds",
+          "title": "癌症新藥基金能否入法？藍委質疑恐成「不副署第12案」卓揆回應了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f315362&c=8309027719870478213&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:57:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.ab9PtDOJlF3YuvAlRR0Dng&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "EBC 東森新聞 on MSN",
+          "title": "藍委陳雪生突喊「人生最後日子」 卓榮泰嚇：您言重了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E9%2599%25B3%25E9%259B%25AA%25E7%2594%259F%25E7%25AA%2581%25E5%2596%258A-%25E4%25BA%25BA%25E7%2594%259F%25E6%259C%2580%25E5%25BE%258C%25E6%2597%25A5%25E5%25AD%2590-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%259A%2587-%25E6%2582%25A8%25E8%25A8%2580%25E9%2587%258D%25E4%25BA%2586%2far-AA2jBp9Y&c=16969041536226194179&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.1XBo7f_AOqfEd1lUm61Hig&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "移工吸毒、失聯惹議！卓榮泰：請勞動部盡快研議 加強嚴禁逃逸",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941570&c=1664891128860033872&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jTMnwg5jkBGOWR9YVWlYoA&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "聯合新聞網",
+        "中時新聞網 on MSN",
+        "太報 TaiSounds",
+        "EBC 東森新聞 on MSN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "癌症新藥多元基金不入法？卓榮泰：重點是長期穩定的財源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941325&c=561857640260315780&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:11:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中時新聞網 on MSN",
+          "title": "藍委憂「癌症新藥基金」入法12度不副署 卓榮泰嗆：先問有無違憲",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E6%2586%2582-%25E7%2599%258C%25E7%2597%2587%25E6%2596%25B0%25E8%2597%25A5%25E5%259F%25BA%25E9%2587%2591-%25E5%2585%25A5%25E6%25B3%259512%25E5%25BA%25A6%25E4%25B8%258D%25E5%2589%25AF%25E7%25BD%25B2-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%2597%2586-%25E5%2585%2588%25E5%2595%258F%25E6%259C%2589%25E7%2584%25A1%25E9%2581%2595%25E6%2586%25B2%2far-AA2jzx0s&c=7231730316700061610&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:09:56 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gIjTnzlq2b4V1DVC9bx7lA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "太報 TaiSounds",
+          "title": "癌症新藥基金能否入法？藍委質疑恐成「不副署第12案」卓揆回應了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148c9d7cb454a8b57198f4c03e835&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f315362&c=8309027719870478213&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:57:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.ab9PtDOJlF3YuvAlRR0Dng&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "EBC 東森新聞 on MSN",
+          "title": "藍委陳雪生突喊「人生最後日子」 卓榮泰嚇：您言重了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2597%258D%25E5%25A7%2594%25E9%2599%25B3%25E9%259B%25AA%25E7%2594%259F%25E7%25AA%2581%25E5%2596%258A-%25E4%25BA%25BA%25E7%2594%259F%25E6%259C%2580%25E5%25BE%258C%25E6%2597%25A5%25E5%25AD%2590-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0%25E5%259A%2587-%25E6%2582%25A8%25E8%25A8%2580%25E9%2587%258D%25E4%25BA%2586%2far-AA2jBp9Y&c=16969041536226194179&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 03:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.1XBo7f_AOqfEd1lUm61Hig&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "移工吸毒、失聯惹議！卓榮泰：請勞動部盡快研議 加強嚴禁逃逸",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cad8c54ff2815acc48383402db&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9941570&c=1664891128860033872&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:51:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jTMnwg5jkBGOWR9YVWlYoA&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_癌症新藥支付_行政院預算.json",
+      "importance_score": 44.0,
+      "image": "http://www.bing.com/th?id=ONUT.M9vVJU6t3KgYe1P8xvstrQ&pid=News"
+    },
+    {
+      "fp": "1215_AI勞動權益_資遣指引",
+      "content_type": "edition",
+      "title": "勞動部發布AI勞動指引：業務未變不得直接資遣勞工",
+      "category": "政策",
+      "tag": "勞動權益",
+      "published_at": "2026-12-15T17:34:12+08:00",
+      "background": "隨著人工智慧（AI）技術廣泛應用於企業營運與人事管理，勞工面臨失業風險與個資隱私疑慮。為此，勞動部於12月15日正式發布「雇主運用人工智慧之勞動權益保障指引」，旨在確保企業在導入AI技術時，能符合《勞動基準法》及《個人資料保護法》等相關規範。該指引針對AI導入的各階段提出具體原則，特別針對勞工最關切的解僱問題做出明確規範。勞動部強調，若企業導入AI工具僅是為了提升效率，而業務內容並未發生實質改變，雇主不得單純以「導入AI」為由直接資遣勞工。此舉旨在重申《勞動基準法》第11條的適用原則，確保企業在追求技術轉型時，仍需保障勞工的工作權。此外，該指引亦涵蓋了AI在職場應用中的其他風險管理，例如企業若利用AI進行履歷篩選或面試微表情分析，必須注意相關法律邊界，避免觸法。此次指引的發布，也是數發部推動「人工智慧風險分類框架」的重要一環，勞動部作為優先部會之一，透過跨部會協作，為職場AI應用建立信任基礎，並協助企業在創新與勞動權益保障之間取得平衡。",
+      "perspectives": {
+        "side_a": {
+          "label": "勞動部",
+          "points": [
+            "導入AI若業務內容未實質改變，雇主不得僅以此為由資遣勞工。",
+            "企業導入AI過程須符合《勞基法》與《個資法》規範。",
+            "AI應用於面試篩選或人事管理時，應注意法律合規性，避免侵害勞工權益。"
+          ]
+        },
+        "side_b": {
+          "label": "數發部",
+          "points": [
+            "支持勞動部依據「人工智慧風險分類框架」訂定指引，落實AI治理。",
+            "認為此指引有助於為職場AI應用建立信任基礎，促進產業轉型。"
+          ]
+        }
+      },
+      "notice": "企業若有導入AI之需求，建議參考勞動部發布之完整指引內容，並確保人事調整程序符合《勞動基準法》相關規定。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+          "url": "https://www.cna.com.tw/news/ahel/202612150243.aspx",
+          "published_at": "2026-12-15T17:34:12+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "數發部推動AI風險分類框架勞動部搶頭香 發布勞動權益保障指引",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702113-430104&c=17891421176580940966&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 23:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586%2far-AA2jB4t7&c=1425913584155115631&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:03:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aA29lVNv2pX_zY6BFj9ZYQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586-121719290.html&c=764838948062576298&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:17:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.k_B2PKgZrC3_WdAs8hpgCQ&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "工商時報",
+        "風傳媒 on MSN",
+        "ETtoday新聞雲",
+        "Yahoo奇摩新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "數發部推動AI風險分類框架勞動部搶頭香 發布勞動權益保障指引",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702113-430104&c=17891421176580940966&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 23:25:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586%2far-AA2jB4t7&c=1425913584155115631&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:03:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aA29lVNv2pX_zY6BFj9ZYQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲",
+          "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586-121719290.html&c=764838948062576298&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:17:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.k_B2PKgZrC3_WdAs8hpgCQ&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_AI勞動權益_資遣指引.json",
+      "importance_score": 50.0,
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "fp": "1215_加強型流感疫苗_擴大接種",
+      "content_type": "edition",
+      "title": "明年1月5日起擴大加強型流感疫苗接種 65歲以上免費",
+      "category": "民生",
+      "tag": "疫苗接種",
+      "published_at": "2026-12-15T15:57:23+08:00",
+      "background": "疾管署宣布，為加強高風險族群保護力，將於民國116年1月5日起擴大公費加強型流感疫苗接種對象，開放尚未接種本季流感疫苗的65歲以上長者（民國51年12月31日含以前出生）免費接種。疾管署表示，今年共採購17萬劑加強型流感疫苗，先前主要提供長照機構住民接種。因部分住民選擇標準型疫苗，目前剩餘10萬劑，將於明年1月5日起持續提供機構住民外，同步開放尚未接種的65歲以上長者施打，全台限量10萬劑，打完為止。根據評估，該加強型疫苗預防重症保護力較標準型高出25%至30%，且目前尚無通報嚴重不良事件。在國內疫情方面，近期流感疫情呈緩降趨勢，上週門急診類流感就診計8萬8122人次，較前一週下降4.8%。然而重症與死亡風險仍不容忽視，上週新增61例流感併發重症病例及16例死亡；本季累計已有990例重症、246人病逝，其中65歲以上長者占比達65.3%。疾管署呼籲符合資格的長者把握機會，儘速前往接種以降低重症與死亡風險。",
+      "perspectives": {
+        "side_a": {
+          "label": "衛生福利部疾病管制署",
+          "points": [
+            "自明年1月5日起，開放尚未接種本季流感疫苗的65歲以上長者免費接種加強型流感疫苗。",
+            "加強型流感疫苗預防重症保護力較標準型高出25%至30%，且目前尚無通報嚴重不良事件。",
+            "全台限量10萬劑，打完為止，呼籲符合資格者儘速前往接種，降低重症與死亡威脅。"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "提醒65歲以上長者若尚未接種本季流感疫苗，可於116年1月5日起評估接種限量之加強型流感疫苗；如有相關慢性病史或身體不適，建議接種前先諮詢主治醫師。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "加強型流感疫苗明年1/5起擴大對象 65歲以上免費打",
+          "url": "https://www.cna.com.tw/news/ahel/202612150193.aspx",
+          "published_at": "2026-12-15T15:57:23+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "加強型流感疫苗擴大接種！明年1/5起65歲以上免費打",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A5%25E7%25A8%25AE-%25E6%2598%258E%25E5%25B9%25B41-5%25E8%25B5%25B765%25E6%25AD%25B2%25E4%25BB%25A5%25E4%25B8%258A%25E5%2585%258D%25E8%25B2%25BB%25E6%2589%2593-085816682.html&c=16449087171384968130&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 00:58:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wICcBR8my2YqHIUHGtWU9Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "EBC 東森新聞 on MSN",
+          "title": "已246死！流感單週再增61重症、16死 公費疫苗將擴大資格",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%25B2246%25E6%25AD%25BB-%25E6%25B5%2581%25E6%2584%259F%25E5%2596%25AE%25E9%2580%25B1%25E5%2586%258D%25E5%25A2%259E61%25E9%2587%258D%25E7%2597%2587-16%25E6%25AD%25BB-%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E8%25B3%2587%25E6%25A0%25BC%2far-AA2jzvEM&c=963658374739100523&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 23:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.nELZi1Ks3UQNrkph7V4-kw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "流感再增61例重症！本季累計246死 疾管署宣布放寬公費疫苗接種資格",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%2581%25E6%2584%259F%25E5%2586%258D%25E5%25A2%259E61%25E4%25BE%258B%25E9%2587%258D%25E7%2597%2587-%25E6%259C%25AC%25E5%25AD%25A3%25E7%25B4%25AF%25E8%25A8%2588246%25E6%25AD%25BB-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E5%25AE%25A3%25E5%25B8%2583%25E6%2594%25BE%25E5%25AF%25AC%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E6%258E%25A5%25E7%25A8%25AE%25E8%25B3%2587%25E6%25A0%25BC-094315501.html&c=1214275731640949404&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.IlzHFt0v-tRozZMgU3eMLQ&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "EBC 東森新聞 on MSN"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "加強型流感疫苗擴大接種！明年1/5起65歲以上免費打",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A5%25E7%25A8%25AE-%25E6%2598%258E%25E5%25B9%25B41-5%25E8%25B5%25B765%25E6%25AD%25B2%25E4%25BB%25A5%25E4%25B8%258A%25E5%2585%258D%25E8%25B2%25BB%25E6%2589%2593-085816682.html&c=16449087171384968130&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 00:58:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wICcBR8my2YqHIUHGtWU9Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "EBC 東森新聞 on MSN",
+          "title": "已246死！流感單週再增61重症、16死 公費疫苗將擴大資格",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%25B2246%25E6%25AD%25BB-%25E6%25B5%2581%25E6%2584%259F%25E5%2596%25AE%25E9%2580%25B1%25E5%2586%258D%25E5%25A2%259E61%25E9%2587%258D%25E7%2597%2587-16%25E6%25AD%25BB-%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E8%25B3%2587%25E6%25A0%25BC%2far-AA2jzvEM&c=963658374739100523&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 23:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.nELZi1Ks3UQNrkph7V4-kw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "流感再增61例重症！本季累計246死 疾管署宣布放寬公費疫苗接種資格",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%2581%25E6%2584%259F%25E5%2586%258D%25E5%25A2%259E61%25E4%25BE%258B%25E9%2587%258D%25E7%2597%2587-%25E6%259C%25AC%25E5%25AD%25A3%25E7%25B4%25AF%25E8%25A8%2588246%25E6%25AD%25BB-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E5%25AE%25A3%25E5%25B8%2583%25E6%2594%25BE%25E5%25AF%25AC%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E6%258E%25A5%25E7%25A8%25AE%25E8%25B3%2587%25E6%25A0%25BC-094315501.html&c=1214275731640949404&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.IlzHFt0v-tRozZMgU3eMLQ&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/15/1215_加強型流感疫苗_擴大接種.json",
+      "importance_score": 26.0,
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "fp": "1212_國軍教召制度_國防部",
+      "content_type": "edition",
+      "title": "國防部說明後備教召調整 依階級專長選員非隨機抽籤",
+      "category": "政策",
+      "tag": "後備教召",
+      "published_at": "2026-12-12T13:26:58+08:00",
+      "background": "針對後備軍人教育召集制度調整，自明年起改為1年1召、每次14天、連訓4年，引發外界討論與後備役男關注。國防部對此發布說明強調，教召選員機制並非隨機抽籤，而是依據各部隊任務需求，按後備軍人階級、軍職專長、退伍年限以及召訓紀錄等條件綜合辦理。國防部指出，調整教召制度的主要目的，在於延續訓練成果、強化常備與後備部隊的戰力銜接，並透過縮短訓練間隔來累積防衛能量。然而，相關政策變革與查詢系統上線後，也伴隨民眾對於選員公平性及頻繁受召的討論與反彈。\n\n【後續進展｜12/15 22:00】針對外界關注的選員機制與高科技產業員工免召傳言，國防部進一步說明，選員係由作戰單位提出專長需求後，透過電腦按條件媒合，具公平公開及隨機性；至於台積電等科技業員工傳聞，軍方則澄清是針對戰時軍需工業員工，優先予以緩召、儘後或逐次召集。",
+      "perspectives": {
+        "side_a": {
+          "label": "國防部",
+          "points": [
+            "教召選員依據部隊任務需求、階級、專長、退伍年限與召訓紀錄辦理，並非隨機抽籤。",
+            "新制調整旨在延續訓練成果並強化常備與後備戰力銜接，且有助後續生涯規劃與工作安排。",
+            "國防部說明，教召選員由作戰單位提出動員與專長需求後，透過電腦按條件媒合，公平公開且具隨機性。",
+            "針對外界傳言科技業員工可免召，國防部澄清係針對戰時軍需工業員工，優先安排緩召、儘後或逐次召集。"
+          ]
+        },
+        "side_b": {
+          "label": "社會各界與後備役男",
+          "points": [
+            "部分後備役男反映教召頻率增加，甚至出現連續年度受召情況，引發擾民及選員公平性之議論。",
+            "外界與民意代表指出教召新制相關亂象與系統負荷問題，呼關切選員機制的透明度。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "誰會被選上教召？國防部：非隨機抽籤、按階級專長等條件",
+          "url": "https://www.cna.com.tw/news/aipl/202612120085.aspx",
+          "published_at": "2026-12-12T13:26:58+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "教召新制每年1召連訓4年 國防部：依敵情威脅、戰力需要",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%25AF%258F%25E5%25B9%25B41%25E5%258F%25AC%25E9%2580%25A3%25E8%25A8%25934%25E5%25B9%25B4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8-%25E4%25BE%259D%25E6%2595%25B5%25E6%2583%2585%25E5%25A8%2581%25E8%2584%2585-%25E6%2588%25B0%25E5%258A%259B%25E9%259C%2580%25E8%25A6%2581-071412039.html&c=5830799528516303942&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 23:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒",
+          "title": "教召不是隨機抽籤！國防部新制擴大規模，選員條件、免召資格曝，一鍵查詢自己有沒有中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190296&c=676424760073959803&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:39:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "教召一年一召新制挨批太擾民 怨選員不公、倒楣皆基層",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9935392&c=7510363720064180461&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "國防部認了！教召並非隨機抽籤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E8%25AA%258D%25E4%25BA%2586-%25E6%2595%2599%25E5%258F%25AC%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F%25E6%258A%25BD%25E7%25B1%25A4-044315048.html&c=6460710950909636329&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "教召新制會「重複中籤」? 國防部4點聲明澄清：選員並非隨機，不存在重複動員問題",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 22:07:00 GMT"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "台積電等科技業員工免教召？ 國防部：軍需工業人員優先緩召",
+          "url": "https://news.pts.org.tw/article/840177",
+          "published_at": "2026-12-15T20:54:25+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "2027教召新制！14天教召連4年固定編組、操課內容曝光…台積電員工能免召？跨縣市離島交通補助一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612150026%2f&c=5449773060226670377&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 19:40:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.v3rNvc2eLR6Z7y-B3_7phA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "2027起教召改每年1召、每次14天 各項實施細節一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840096&c=1373530062199838276&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:38:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.hUUjFRVNMVG6IrD28ygb3Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "國防部321億訂單加持 台股5強必收",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956202&c=8466161776455140327&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.4Xma0Bx4_Kj_rB7D9q7jQA&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "風傳媒",
+        "聯合新聞網",
+        "風傳媒 on MSN",
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "今周刊",
+        "鏡週刊"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "教召新制每年1召連訓4年 國防部：依敵情威脅、戰力需要",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%25AF%258F%25E5%25B9%25B41%25E5%258F%25AC%25E9%2580%25A3%25E8%25A8%25934%25E5%25B9%25B4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8-%25E4%25BE%259D%25E6%2595%25B5%25E6%2583%2585%25E5%25A8%2581%25E8%2584%2585-%25E6%2588%25B0%25E5%258A%259B%25E9%259C%2580%25E8%25A6%2581-071412039.html&c=5830799528516303942&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 23:14:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒",
+          "title": "教召不是隨機抽籤！國防部新制擴大規模，選員條件、免召資格曝，一鍵查詢自己有沒有中",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190296&c=676424760073959803&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 16:39:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "教召一年一召新制挨批太擾民 怨選員不公、倒楣皆基層",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d067155c045119930fedecf3478b1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9935392&c=7510363720064180461&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "國防部認了！教召並非隨機抽籤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E8%25AA%258D%25E4%25BA%2586-%25E6%2595%2599%25E5%258F%25AC%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F%25E6%258A%25BD%25E7%25B1%25A4-044315048.html&c=6460710950909636329&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 15:59:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒 on MSN",
+          "title": "教召新制會「重複中籤」? 國防部4點聲明澄清：選員並非隨機，不存在重複動員問題",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 22:07:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "2027教召新制！14天教召連4年固定編組、操課內容曝光…台積電員工能免召？跨縣市離島交通補助一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612150026%2f&c=5449773060226670377&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 19:40:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.v3rNvc2eLR6Z7y-B3_7phA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "2027起教召改每年1召、每次14天 各項實施細節一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840096&c=1373530062199838276&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 17:38:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.hUUjFRVNMVG6IrD28ygb3Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "國防部321億訂單加持 台股5強必收",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956202&c=8466161776455140327&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 20:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.4Xma0Bx4_Kj_rB7D9q7jQA&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/12/1212_國軍教召制度_國防部.json",
+      "importance_score": 63.0,
+      "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News",
+      "updates": [
+        {
+          "slot": "run_2200",
+          "updated_at": "2026-12-15T22:00:56+08:00",
+          "note": "針對外界關注的選員機制與高科技產業員工免召傳言，國防部進一步說明，選員係由作戰單位提出專長需求後，透過電腦按條件媒合，具公平公開及隨機性；至於台積電等科技業員工傳聞，軍方則澄清是針對戰時軍需工業員工，優先予以緩召、儘後或逐次召集。"
+        }
+      ],
+      "updated_at": "2026-12-15T22:00:56+08:00"
+    },
     {
       "fp": "1215_高雄騎士遭砍_殺人未遂",
       "content_type": "digest",
@@ -1078,14 +2595,15 @@
       "category": "政策",
       "tag": "教育政策",
       "published_at": "2026-12-15T08:46:19+08:00",
-      "background": "校園濫訴問題近年引發社會高度關注，民國109年上路至今的「校事會議」制度爭議不斷，不僅頻傳「小案大辦」，也導致基層教師身心俱疲。對此，教育部正積極檢討現行運作，研議讓校事會議退場，並將相關案件回歸教評會機制處理。教育部次長張廖萬堅說明，校事會議退場已邁入最後協調階段，預計將邀請相關團體共同討論。若各界達成共識，最快有望於本周宣布退場並推動相關修法；若未達共識，最遲也會於民國116年1月中旬完成。至於新制具體內涵，規劃仍會保留案件分流、設置調查小組以及不可匿名投訴等核心要素，但確切條文與配套措施仍待與各界商討後拍板。然而，新舊制度交替之際，各方團體關注的焦點在於調查重大案件時，各類人員的組成和比例是否仍應維持「全外聘」或納入校內人員。此外，教團也強調，無論制度如何調整，根本問題在於濫訴防制機制是否確實，否則教師仍將面臨動輒得咎的調查壓力。",
+      "background": "校園濫訴問題近年引發社會高度關注，民國109年上路至今的「校事會議」制度爭議不斷，不僅頻傳「小案大辦」，也導致基層教師身心俱疲。對此，教育部正積極檢討現行運作，研議讓校事會議退場，並將相關案件回歸教評會機制處理。教育部次長張廖萬堅說明，校事會議退場已邁入最後協調階段，預計將邀請相關團體共同討論。若各界達成共識，最快有望於本周宣布退場並推動相關修法；若未達共識，最遲也會於民國116年1月中旬完成。至於新制具體內涵，規劃仍會保留案件分流、設置調查小組以及不可匿名投訴等核心要素，但確切條文與配套措施仍待與各界商討後拍板。然而，新舊制度交替之際，各方團體關注的焦點在於調查重大案件時，各類人員的組成和比例是否仍應維持「全外聘」或納入校內人員。此外，教團也強調，無論制度如何調整，根本問題在於濫訴防制機制是否確實，否則教師仍將面臨動輒得咎的調查壓力。\n\n【後續進展｜12/15 22:00】教育部預計於12月17日召開諮詢會議，針對校事會議退場後的調查機制進行最後研議。全教總強調改革不應僅是更換制度外殼，必須停止將校園調查司法化與刑事偵查化的思維；家長團體則主張應持續廣納外部人員參與調查，以確保公正性。",
       "perspectives": {
         "side_a": {
           "label": "教育行政機關與改革主張",
           "points": [
             "正視校事會議上路至今衍生的濫訴與小案大辦等爭議，積極研議退場機制。",
             "規劃將相關案件回歸教評會處理，並保留案件分流、調查小組及禁止匿名投訴等要素。",
-            "將持續與各界團體協商，凝聚共識後推動相關修法與新制落實。"
+            "將持續與各界團體協商，凝聚共識後推動相關修法與新制落實。",
+            "全教總呼籲廢除校事會議，並要求停止以司法化、刑事偵查化的模式主導教師調查與培訓。"
           ]
         },
         "side_b": {
@@ -1093,7 +2611,8 @@
           "points": [
             "肯定校事會議退場、回歸教評會處理的方向，認為教評會本身即具備相應權責，無須另設平台。",
             "關注調查重大案件時的外聘與校內人員組成比例，憂心影響調查公正性與專業度。",
-            "強調核心訴求在於解決濫訴問題，若未根本改善調查模式，教師仍會承受龐大身心壓力。"
+            "強調核心訴求在於解決濫訴問題，若未根本改善調查模式，教師仍會承受龐大身心壓力。",
+            "家長團體主張在調查小組中應廣納外部調查人員，以維持調查的客觀性。"
           ]
         }
       },
@@ -1151,6 +2670,59 @@
           "title": "英國教育大臣訪中 出席9年來首場英中教育峰會",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c1916d384c649ef2ab226944a0ab&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E8%258B%25B1%25E5%259C%258B%25E6%2595%2599%25E8%2582%25B2%25E5%25A4%25A7%25E8%2587%25A3%25E8%25A8%25AA%25E4%25B8%25AD-%25E5%2587%25BA%25E5%25B8%25AD9%25E5%25B9%25B4%25E4%25BE%2586%25E9%25A6%2596%25E5%25A0%25B4%25E8%258B%25B1%25E4%25B8%25AD%25E6%2595%2599%25E8%2582%25B2%25E5%25B3%25B0%25E6%259C%2583%2far-AA2i4C0C&c=8212275823942691168&mkt=zh-tw",
           "published_at": "Tue, 24 Nov 2026 01:06:00 GMT"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "校事會議改革進入最後研議階段 擬留檢舉等必要調查機制",
+          "url": "https://news.pts.org.tw/article/840186",
+          "published_at": "2026-12-15T20:26:11+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "「校事會議」擬退場，濫訴危機能解？一句聯絡簿評語換來40多項投訴，她自費請律師、2年調查難走出陰影",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d72c36492f81fb6828a3e9f314&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612150032%2f&c=13964786673989322241&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FE59vCHqHdtcJLmtTgprkA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "校事會議改革進入最後研議階段 擬留檢舉等必要調查機制",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d72c36492f81fb6828a3e9f314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840186&c=17840509912047069491&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:17:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bGikqgcd8nB4__JmN9bZ3g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "教育部擬讓「校事會議」退場 全教總喊話：停止司法化調查",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d72c36492f81fb6828a3e9f314&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f5B3EB7F86E6DBCC8601B271CE93CB1BB&c=16672434725941267403&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:40:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "年度10大教育議題 關注少子化、霸凌與AI",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d706b54e08b87c7eaecadda358&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6885%2f9941288&c=18356535042848269452&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:21:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.BLsZKLuRhV2NojmCifaNAg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "教育環境「10年來最嚴峻」教團盤點歷年失序改革",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d706b54e08b87c7eaecadda358&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E8%2582%25B2%25E7%2592%25B0%25E5%25A2%2583-10%25E5%25B9%25B4%25E4%25BE%2586%25E6%259C%2580%25E5%259A%25B4%25E5%25B3%25BB-%25E6%2595%2599%25E5%259C%2598%25E7%259B%25A4%25E9%25BB%259E%25E6%25AD%25B7%25E5%25B9%25B4%25E5%25A4%25B1%25E5%25BA%258F%25E6%2594%25B9%25E9%259D%25A9-025350443.html&c=5710453942925790835&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.JBhuBho64ffQEYVNPLdCkw&pid=News"
         }
       ],
       "source_names": [
@@ -1158,7 +2730,13 @@
         "中時新聞網 on MSN",
         "工商時報",
         "フォーカス台湾 - 中央社日本語版",
-        "中央社 on MSN"
+        "中央社 on MSN",
+        "公視新聞網",
+        "今周刊",
+        "公視新聞網 PNN",
+        "知新聞",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
       ],
       "related_links": [
         {
@@ -1204,11 +2782,64 @@
           "title": "英國教育大臣訪中 出席9年來首場英中教育峰會",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c1916d384c649ef2ab226944a0ab&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E8%258B%25B1%25E5%259C%258B%25E6%2595%2599%25E8%2582%25B2%25E5%25A4%25A7%25E8%2587%25A3%25E8%25A8%25AA%25E4%25B8%25AD-%25E5%2587%25BA%25E5%25B8%25AD9%25E5%25B9%25B4%25E4%25BE%2586%25E9%25A6%2596%25E5%25A0%25B4%25E8%258B%25B1%25E4%25B8%25AD%25E6%2595%2599%25E8%2582%25B2%25E5%25B3%25B0%25E6%259C%2583%2far-AA2i4C0C&c=8212275823942691168&mkt=zh-tw",
           "published_at": "Tue, 24 Nov 2026 01:06:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "title": "「校事會議」擬退場，濫訴危機能解？一句聯絡簿評語換來40多項投訴，她自費請律師、2年調查難走出陰影",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d72c36492f81fb6828a3e9f314&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612150032%2f&c=13964786673989322241&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 18:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FE59vCHqHdtcJLmtTgprkA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "校事會議改革進入最後研議階段 擬留檢舉等必要調查機制",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d72c36492f81fb6828a3e9f314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840186&c=17840509912047069491&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:17:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bGikqgcd8nB4__JmN9bZ3g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "教育部擬讓「校事會議」退場 全教總喊話：停止司法化調查",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d72c36492f81fb6828a3e9f314&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f5B3EB7F86E6DBCC8601B271CE93CB1BB&c=16672434725941267403&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 04:40:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "年度10大教育議題 關注少子化、霸凌與AI",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d706b54e08b87c7eaecadda358&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6885%2f9941288&c=18356535042848269452&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:21:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.BLsZKLuRhV2NojmCifaNAg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "教育環境「10年來最嚴峻」教團盤點歷年失序改革",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d706b54e08b87c7eaecadda358&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E8%2582%25B2%25E7%2592%25B0%25E5%25A2%2583-10%25E5%25B9%25B4%25E4%25BE%2586%25E6%259C%2580%25E5%259A%25B4%25E5%25B3%25BB-%25E6%2595%2599%25E5%259C%2598%25E7%259B%25A4%25E9%25BB%259E%25E6%25AD%25B7%25E5%25B9%25B4%25E5%25A4%25B1%25E5%25BA%258F%25E6%2594%25B9%25E9%259D%25A9-025350443.html&c=5710453942925790835&mkt=zh-tw",
+          "published_at": "Wed, 09 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.JBhuBho64ffQEYVNPLdCkw&pid=News"
         }
       ],
       "article_file": "./articles/26/12/15/1215_校事會議_檢討機制.json",
-      "importance_score": 47.0,
-      "image": "http://www.bing.com/th?id=ONUT.VW4DjyenF-1XRvspsrKDZQ&pid=News"
+      "importance_score": 66.0,
+      "image": "http://www.bing.com/th?id=ONUT.VW4DjyenF-1XRvspsrKDZQ&pid=News",
+      "updates": [
+        {
+          "slot": "run_2200",
+          "updated_at": "2026-12-15T22:00:56+08:00",
+          "note": "教育部預計於12月17日召開諮詢會議，針對校事會議退場後的調查機制進行最後研議。全教總強調改革不應僅是更換制度外殼，必須停止將校園調查司法化與刑事偵查化的思維；家長團體則主張應持續廣納外部人員參與調查，以確保公正性。"
+        }
+      ],
+      "updated_at": "2026-12-15T22:00:56+08:00"
     },
     {
       "fp": "1214_首波冷氣團_低溫預警",
@@ -1667,13 +3298,14 @@
       "category": "政治",
       "tag": "國防軍事",
       "published_at": "2026-12-14T21:22:06+08:00",
-      "background": "南韓媒體報導，南韓慶尚南道警察廳安保搜查科證實，已依涉嫌違反《對外貿易法》，對一名曾因洩漏潛艦設計圖遭判刑的前南韓海軍中校、現任軍工企業代表「A某」等2人立案調查。警方近期針對其位於慶南巨濟與釜山等辦公室展開扣押搜查，釐清是否將南韓製造長達8公尺的潛艦魚雷發射管非法運往台灣，並質疑相關零件可能用於台灣國造潛艦原型艦「海鯤號」。針對韓媒報導內容，我國國防部與海軍截至發稿前均未進行正式回覆。與此同時，海鯤號交艦延宕與海測進度亦成為國內立法院質詢焦點。國防部長顧立雄於立法院坦言，目前原型艦海測完成時間與具體交艦時程仍無法預估，國防部強調測試將以安全與品質達標為首要考量。國造潛艦計畫涉及跨國法規規範、技術組裝與國防預算審查。隨著南韓警方展開司法調查，國內朝野立委亦針對交艦進度、違約金及後續艦預算提出討論，後續發展備受關注。\n\n【後續進展｜12/15 12:25】針對南韓媒體報導潛艦魚雷發射管涉嫌非法出口至台灣並疑供海鯤號使用一事，我國海軍參謀長朱惠民中將表示，潛艦國造為委託台船依約建造，相關裝備商源屬台船機敏資訊，不予評論；行政院長卓榮泰受訪時也表示沒有進一步評論。",
+      "background": "南韓媒體報導，南韓慶尚南道警察廳安保搜查科證實，已依涉嫌違反《對外貿易法》，對一名曾因洩漏潛艦設計圖遭判刑的前南韓海軍中校、現任軍工企業代表「A某」等2人立案調查。警方近期針對其位於慶南巨濟與釜山等辦公室展開扣押搜查，釐清是否將南韓製造長達8公尺的潛艦魚雷發射管非法運往台灣，並質疑相關零件可能用於台灣國造潛艦原型艦「海鯤號」。針對韓媒報導內容，我國國防部與海軍截至發稿前均未進行正式回覆。與此同時，海鯤號交艦延宕與海測進度亦成為國內立法院質詢焦點。國防部長顧立雄於立法院坦言，目前原型艦海測完成時間與具體交艦時程仍無法預估，國防部強調測試將以安全與品質達標為首要考量。國造潛艦計畫涉及跨國法規規範、技術組裝與國防預算審查。隨著南韓警方展開司法調查，國內朝野立委亦針對交艦進度、違約金及後續艦預算提出討論，後續發展備受關注。\n\n【後續進展｜12/15 12:25】針對南韓媒體報導潛艦魚雷發射管涉嫌非法出口至台灣並疑供海鯤號使用一事，我國海軍參謀長朱惠民中將表示，潛艦國造為委託台船依約建造，相關裝備商源屬台船機敏資訊，不予評論；行政院長卓榮泰受訪時也表示沒有進一步評論。\n\n【後續進展｜12/15 22:00】針對潛艦魚雷發射管疑涉非法出口風波，台船對外維持不予評論態度；不過，台船董事長陳政宏接受外媒《經濟學人》專訪指出，海鯤號建造須秘密拼湊多國技術與專業人員，外媒報導並預估該艦擬於2027年1月交付。",
       "perspectives": {
         "side_a": {
           "label": "南韓司法調查單位與媒體報導",
           "points": [
             "慶尚南道警察廳對涉案軍工代表立案，並對巨濟與釜山相關辦公室展開扣押搜查。",
-            "警方調查涉案人員是否違反《對外貿易法》，將8公尺長之韓製魚雷發射管非法輸出至台灣。"
+            "警方調查涉案人員是否違反《對外貿易法》，將8公尺長之韓製魚雷發射管非法輸出至台灣。",
+            "台船董事長陳政宏接受外媒專訪表示，海鯤號建造過程須秘密拼湊不同國家的技術與潛艦技術人員。"
           ]
         },
         "side_b": {
@@ -1683,7 +3315,8 @@
             "國防部長顧立雄說明，海鯤號海測與交艦時程以安全與品質達標為前提，目前尚無確切時間表。",
             "立法院朝野立委關注海鯤號海測進度與合約執行狀況，要求確保測試品質並釐清時程管理。",
             "海軍參謀長朱惠民表示，潛艦裝備商源屬台船機敏資訊，對外媒報導不予評論。",
-            "行政院長卓榮泰對此案表示沒有進一步評論。"
+            "行政院長卓榮泰對此案表示沒有進一步評論。",
+            "針對相關走私指控與外媒報導之交艦時程，台船公司對此維持不予評論。"
           ]
         }
       },
@@ -1790,6 +3423,59 @@
           "title": "海鯤號何時交艦？郭璽：IPMS不改遙遙無期- 政治 - 中時新聞網",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pVkhtSTdhdUNVWVRRZ0VPVDFCWjlzMWpWOXJ3Rk1pUDFjeFFmWENzdk9xb2VqalFSVmkzQTVFd1BOVm0xd1ZQVmxwRzlJb1pDLXMzbXVuSXZvN29pU3lIN3IzYjJkeXRwZUlEc3V3?oc=5",
           "published_at": "Mon, 14 Dec 2026 09:24:41 GMT"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "韓媒指警調查潛艦魚雷發射管 涉非法出口至台灣",
+          "url": "https://news.pts.org.tw/article/840190",
+          "published_at": "2026-12-15T20:28:24+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "國造海鯤潛艦「敏感核心裝備仰賴進口」 外媒專訪台船董座指「中國必阻止」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d59ebc4c218c607bb6b1ae3466&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2580%25A0%25E6%25B5%25B7%25E9%25AF%25A4%25E6%25BD%259B%25E8%2589%25A6-%25E6%2595%258F%25E6%2584%259F%25E6%25A0%25B8%25E5%25BF%2583%25E8%25A3%259D%25E5%2582%2599%25E4%25BB%25B0%25E8%25B3%25B4%25E9%2580%25B2%25E5%258F%25A3-%25E5%25A4%2596%25E5%25AA%2592%25E5%25B0%2588%25E8%25A8%25AA%25E5%258F%25B0%25E8%2588%25B9%25E8%2591%25A3%25E5%25BA%25A7%25E6%258C%2587-%25E4%25B8%25AD%25E5%259C%258B%25E5%25BF%2585%25E9%2598%25BB%25E6%25AD%25A2-094320065.html&c=18158140074234106904&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.7ZdlxP8psE5jmgBA-jvPHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "經濟學人：台灣從零打造潛艦 海鯤號擬明年1月交付",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d59ebc4c218c607bb6b1ae3466&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9941958&c=18130275709591390875&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.kRLWDygIUc0D7wwsUNbnqA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "韓媒指警調查潛艦魚雷發射管 涉非法出口至台灣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d59ebc4c218c607bb6b1ae3466&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840190&c=2048026309142741677&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.muIk72-t4-3WxX4H7_tn5g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "經濟學人：台灣從零打造潛艦 海鯤號擬明年1月交付",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d6014c42dbb915ccb2c6f8cf7e&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9941958&c=18130275709591390875&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.kRLWDygIUc0D7wwsUNbnqA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "《經濟學人》讚海鯤號明年1月交艦奇蹟！憂立院凍預算、川普延魚雷",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d6014c42dbb915ccb2c6f8cf7e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%2593%25E6%25BF%259F%25E5%25AD%25B8%25E4%25BA%25BA-%25E8%25AE%259A%25E6%25B5%25B7%25E9%25AF%25A4%25E8%2599%259F%25E6%2598%258E%25E5%25B9%25B41%25E6%259C%2588%25E4%25BA%25A4%25E8%2589%25A6%25E5%25A5%2587%25E8%25B9%259F-%25E6%2586%2582%25E7%25AB%258B%25E9%2599%25A2%25E5%2587%258D%25E9%25A0%2590%25E7%25AE%2597-%25E5%25B7%259D%25E6%2599%25AE%25E5%25BB%25B6%25E9%25AD%259A%25E9%259B%25B7-094358045.html&c=7199491195164373756&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.byhQbdwrdtOGf5Jv4YmsHg&pid=News"
         }
       ],
       "source_names": [
@@ -1800,7 +3486,9 @@
         "三立新聞網",
         "自由時報",
         "Yahoo奇摩新聞",
-        "風傳媒"
+        "風傳媒",
+        "公視新聞網",
+        "公視新聞網 PNN"
       ],
       "related_links": [
         {
@@ -1887,10 +3575,55 @@
           "title": "海鯤號何時交艦？郭璽：IPMS不改遙遙無期- 政治 - 中時新聞網",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pVkhtSTdhdUNVWVRRZ0VPVDFCWjlzMWpWOXJ3Rk1pUDFjeFFmWENzdk9xb2VqalFSVmkzQTVFd1BOVm0xd1ZQVmxwRzlJb1pDLXMzbXVuSXZvN29pU3lIN3IzYjJkeXRwZUlEc3V3?oc=5",
           "published_at": "Mon, 14 Dec 2026 09:24:41 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "國造海鯤潛艦「敏感核心裝備仰賴進口」 外媒專訪台船董座指「中國必阻止」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d59ebc4c218c607bb6b1ae3466&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2580%25A0%25E6%25B5%25B7%25E9%25AF%25A4%25E6%25BD%259B%25E8%2589%25A6-%25E6%2595%258F%25E6%2584%259F%25E6%25A0%25B8%25E5%25BF%2583%25E8%25A3%259D%25E5%2582%2599%25E4%25BB%25B0%25E8%25B3%25B4%25E9%2580%25B2%25E5%258F%25A3-%25E5%25A4%2596%25E5%25AA%2592%25E5%25B0%2588%25E8%25A8%25AA%25E5%258F%25B0%25E8%2588%25B9%25E8%2591%25A3%25E5%25BA%25A7%25E6%258C%2587-%25E4%25B8%25AD%25E5%259C%258B%25E5%25BF%2585%25E9%2598%25BB%25E6%25AD%25A2-094320065.html&c=18158140074234106904&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.7ZdlxP8psE5jmgBA-jvPHQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "經濟學人：台灣從零打造潛艦 海鯤號擬明年1月交付",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d59ebc4c218c607bb6b1ae3466&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9941958&c=18130275709591390875&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.kRLWDygIUc0D7wwsUNbnqA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "韓媒指警調查潛艦魚雷發射管 涉非法出口至台灣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d59ebc4c218c607bb6b1ae3466&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840190&c=2048026309142741677&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.muIk72-t4-3WxX4H7_tn5g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "經濟學人：台灣從零打造潛艦 海鯤號擬明年1月交付",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d6014c42dbb915ccb2c6f8cf7e&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9941958&c=18130275709591390875&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.kRLWDygIUc0D7wwsUNbnqA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "《經濟學人》讚海鯤號明年1月交艦奇蹟！憂立院凍預算、川普延魚雷",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d6014c42dbb915ccb2c6f8cf7e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%2593%25E6%25BF%259F%25E5%25AD%25B8%25E4%25BA%25BA-%25E8%25AE%259A%25E6%25B5%25B7%25E9%25AF%25A4%25E8%2599%259F%25E6%2598%258E%25E5%25B9%25B41%25E6%259C%2588%25E4%25BA%25A4%25E8%2589%25A6%25E5%25A5%2587%25E8%25B9%259F-%25E6%2586%2582%25E7%25AB%258B%25E9%2599%25A2%25E5%2587%258D%25E9%25A0%2590%25E7%25AE%2597-%25E5%25B7%259D%25E6%2599%25AE%25E5%25BB%25B6%25E9%25AD%259A%25E9%259B%25B7-094358045.html&c=7199491195164373756&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.byhQbdwrdtOGf5Jv4YmsHg&pid=News"
         }
       ],
       "article_file": "./articles/26/12/14/1214_南韓潛艦零件_走私調查.json",
-      "importance_score": 80.0,
+      "importance_score": 86.0,
       "image": "http://www.bing.com/th?id=ONUT.oHI6sH7dMvaaNWW-LQZtAQ&pid=News",
       "google_hot_rank": 1,
       "google_hot_score": 20.0,
@@ -1899,9 +3632,14 @@
           "slot": "run_1225",
           "updated_at": "2026-12-15T12:25:11+08:00",
           "note": "針對南韓媒體報導潛艦魚雷發射管涉嫌非法出口至台灣並疑供海鯤號使用一事，我國海軍參謀長朱惠民中將表示，潛艦國造為委託台船依約建造，相關裝備商源屬台船機敏資訊，不予評論；行政院長卓榮泰受訪時也表示沒有進一步評論。"
+        },
+        {
+          "slot": "run_2200",
+          "updated_at": "2026-12-15T22:00:56+08:00",
+          "note": "針對潛艦魚雷發射管疑涉非法出口風波，台船對外維持不予評論態度；不過，台船董事長陳政宏接受外媒《經濟學人》專訪指出，海鯤號建造須秘密拼湊多國技術與專業人員，外媒報導並預估該艦擬於2027年1月交付。"
         }
       ],
-      "updated_at": "2026-12-15T12:25:11+08:00"
+      "updated_at": "2026-12-15T22:00:56+08:00"
     },
     {
       "fp": "1214_輝達算力_租賃模式",
@@ -3098,7 +4836,7 @@
       "category": "國際",
       "tag": "G20峰",
       "published_at": "2026-12-13T21:16:00+08:00",
-      "background": "美國於14日起在邁阿密主辦為期兩天的第21屆20國集團（G20）領袖峰會，白宮官員證實，總統川普預計在峰會期間與越南國家主席蘇林正式簽署雙邊貿易協議。越南有望藉此取消多項美國農工產品關稅，並擺脫美方最高達35%的關稅陰霾，解除成衣與製鞋等重要出口產業危機。除了美越貿易協議即將落幕，美印貿易協商也進入尾聲，雙方可望在G20峰會期間宣布重大進展。此外，中國國家主席習近平也抵達美國出席峰會，並預計與川普舉行雙邊實體會晤，聚焦延長即將到期的美中貿易休戰協議及相關地緣政治議題。不過，美方官員透露，川習會主要在於盤點現有協議與維持公平經貿基調，預期不會有重大正式宣布。\n\n【後續進展｜12/14 17:51】美國邁阿密G20峰會期間，中國國家主席習近平已抵達並將與美國總統川普進行今年第4度會面，聚焦美中貿易休戰延長與輝達共諜風波等科技爭議；此外，俄羅斯總統蒲亭預計採視訊與會，烏克蘭總統澤倫斯基則未受邀。\n\n【後續進展｜12/15 04:45】美國邁阿密G20峰會於14日正式開幕，美國總統川普在致詞時表示，各國領袖將聚焦討論貿易、戰爭與和平，並證實將與中國國家主席習近平就人工智慧（AI）議題進行討論。此外，面對美國關稅壓力，加拿大總理卡尼出席峰會期間宣布與印度完成全面貿易協定談判，尋求降低對大國依賴；俄羅斯外交部長則缺席領袖大合照。",
+      "background": "美國於14日起在邁阿密主辦為期兩天的第21屆20國集團（G20）領袖峰會，白宮官員證實，總統川普預計在峰會期間與越南國家主席蘇林正式簽署雙邊貿易協議。越南有望藉此取消多項美國農工產品關稅，並擺脫美方最高達35%的關稅陰霾，解除成衣與製鞋等重要出口產業危機。除了美越貿易協議即將落幕，美印貿易協商也進入尾聲，雙方可望在G20峰會期間宣布重大進展。此外，中國國家主席習近平也抵達美國出席峰會，並預計與川普舉行雙邊實體會晤，聚焦延長即將到期的美中貿易休戰協議及相關地緣政治議題。不過，美方官員透露，川習會主要在於盤點現有協議與維持公平經貿基調，預期不會有重大正式宣布。\n\n【後續進展｜12/14 17:51】美國邁阿密G20峰會期間，中國國家主席習近平已抵達並將與美國總統川普進行今年第4度會面，聚焦美中貿易休戰延長與輝達共諜風波等科技爭議；此外，俄羅斯總統蒲亭預計採視訊與會，烏克蘭總統澤倫斯基則未受邀。\n\n【後續進展｜12/15 04:45】美國邁阿密G20峰會於14日正式開幕，美國總統川普在致詞時表示，各國領袖將聚焦討論貿易、戰爭與和平，並證實將與中國國家主席習近平就人工智慧（AI）議題進行討論。此外，面對美國關稅壓力，加拿大總理卡尼出席峰會期間宣布與印度完成全面貿易協定談判，尋求降低對大國依賴；俄羅斯外交部長則缺席領袖大合照。\n\n【後續進展｜12/15 22:00】美國主辦的G20峰會打破慣例採取全程直播，川普在自家高爾夫球度假村與海湖莊園登場的峰會首日，已分別與印度、越南正式簽署金額龐大的貿易協議，並針對貿易保護主義與AI風險等議題展開交鋒。",
       "perspectives": {
         "side_a": {
           "label": "美國與相關貿易國立場",
@@ -3108,7 +4846,8 @@
             "美方官員表示，川習會將聚焦盤點現有貿易休戰協議，預期不會有重大突破性宣布。",
             "美方與會領袖聚焦美中貿易休戰協議是否延長，並面對輝達共諜風波等科技管制爭議。",
             "美國總統川普於G20開幕致詞表示，峰會將聚焦討論貿易、戰爭與和平，並證實將與中國國家主席習近平談論人工智慧（AI）議題。",
-            "加拿大總理卡尼出席G20峰會期間，宣布與印度完成全面貿易協定談判，藉此強化經濟自主並降低對大國依賴。"
+            "加拿大總理卡尼出席G20峰會期間，宣布與印度完成全面貿易協定談判，藉此強化經濟自主並降低對大國依賴。",
+            "川普在峰會首日打破慣例全程直播，分別與印度、越南正式簽署金額龐大的貿易協議，並在會中聚焦貿易保護主義與AI風險。"
           ]
         },
         "side_b": {
@@ -3311,6 +5050,59 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055911b7b44d99817d91db53f2ae8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC4%25E6%25AC%25A1-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E7%25BE%258E%25E5%25B0%258D%25E5%258F%25B0%25E7%25AB%258B%25E5%25A0%25B4%25E7%2582%25BA%25E4%25BD%2595-%25E5%25AD%25B8%25E8%2580%2585%25E9%2580%2599%25E9%25BA%25BC%25E7%259C%258B-033839196.html&c=14878937975631019816&mkt=zh-tw",
           "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.wam_upiT2kDMNfjPg7tczw&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "G20聚焦關稅、AI風險 「川習四會」本週三登場",
+          "url": "https://news.pts.org.tw/article/840193",
+          "published_at": "2026-12-15T20:29:40+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "G20峰會第2天登場！川習今晚會談成最大焦點 輝達影響籠罩晚宴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4ae734b84922390dc27750d1b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9942122&c=11935598926101664354&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.D8xroC6xZHBB689i42OtRw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "蒲亭G20峰會否認入侵烏克蘭 歐洲多位領袖要求立即停火",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4ae734b84922390dc27750d1b&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840087&c=15488398726757979122&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:04:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.uPOk4QFILgvro66VuLavkA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "川普G20峰會開幕致詞 四大重點一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4ae734b84922390dc27750d1b&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702084-430701&c=8508573757262302018&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "華府內喬不攏？前4次川習會白宮均未提「台灣」 前任拜登則…",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4acf947ad952a409f0b08af17&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258F%25AF%25E5%25BA%259C%25E5%2585%25A7%25E5%2596%25AC%25E4%25B8%258D%25E6%2594%258F-%25E5%2589%258D4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E7%2599%25BD%25E5%25AE%25AE%25E5%259D%2587%25E6%259C%25AA%25E6%258F%2590-%25E5%258F%25B0%25E7%2581%25A3-%25E5%2589%258D%25E4%25BB%25BB%25E6%258B%259C%25E7%2599%25BB%25E5%2589%2587-014231004.html&c=2931463956699290440&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NeE4mjXXJXNfbrZ5sBB11Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20聚焦關稅、AI風險 「川習四會」本週三登場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4acf947ad952a409f0b08af17&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840193&c=12129967146864902275&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aeOY_G5li0B8g08xyq-gEA&pid=News"
         }
       ],
       "source_names": [
@@ -3329,7 +5121,8 @@
         "經濟日報",
         "LINE TODAY",
         "中時新聞網",
-        "鏡週刊"
+        "鏡週刊",
+        "工商時報"
       ],
       "related_links": [
         {
@@ -3464,10 +5257,55 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055911b7b44d99817d91db53f2ae8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC4%25E6%25AC%25A1-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E7%25BE%258E%25E5%25B0%258D%25E5%258F%25B0%25E7%25AB%258B%25E5%25A0%25B4%25E7%2582%25BA%25E4%25BD%2595-%25E5%25AD%25B8%25E8%2580%2585%25E9%2580%2599%25E9%25BA%25BC%25E7%259C%258B-033839196.html&c=14878937975631019816&mkt=zh-tw",
           "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.wam_upiT2kDMNfjPg7tczw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "G20峰會第2天登場！川習今晚會談成最大焦點 輝達影響籠罩晚宴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4ae734b84922390dc27750d1b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9942122&c=11935598926101664354&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.D8xroC6xZHBB689i42OtRw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "蒲亭G20峰會否認入侵烏克蘭 歐洲多位領袖要求立即停火",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4ae734b84922390dc27750d1b&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840087&c=15488398726757979122&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 16:04:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.uPOk4QFILgvro66VuLavkA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "川普G20峰會開幕致詞 四大重點一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4ae734b84922390dc27750d1b&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702084-430701&c=8508573757262302018&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 22:44:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "華府內喬不攏？前4次川習會白宮均未提「台灣」 前任拜登則…",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4acf947ad952a409f0b08af17&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258F%25AF%25E5%25BA%259C%25E5%2585%25A7%25E5%2596%25AC%25E4%25B8%258D%25E6%2594%258F-%25E5%2589%258D4%25E6%25AC%25A1%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583%25E7%2599%25BD%25E5%25AE%25AE%25E5%259D%2587%25E6%259C%25AA%25E6%258F%2590-%25E5%258F%25B0%25E7%2581%25A3-%25E5%2589%258D%25E4%25BB%25BB%25E6%258B%259C%25E7%2599%25BB%25E5%2589%2587-014231004.html&c=2931463956699290440&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 17:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NeE4mjXXJXNfbrZ5sBB11Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "公視新聞網 PNN",
+          "title": "G20聚焦關稅、AI風險 「川習四會」本週三登場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d4acf947ad952a409f0b08af17&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840193&c=12129967146864902275&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.aeOY_G5li0B8g08xyq-gEA&pid=News"
         }
       ],
       "article_file": "./articles/26/12/13/1214_G20峰會貿易協議_川普關稅.json",
-      "importance_score": 79.9,
+      "importance_score": 85.9,
       "image": "http://www.bing.com/th?id=ONUT._Mjx2n6Q0WkpEcP10dZbxQ&pid=News",
       "google_hot_rank": 13,
       "google_hot_score": 11.32,
@@ -3481,9 +5319,14 @@
           "slot": "run_0445",
           "updated_at": "2026-12-15T04:45:27+08:00",
           "note": "美國邁阿密G20峰會於14日正式開幕，美國總統川普在致詞時表示，各國領袖將聚焦討論貿易、戰爭與和平，並證實將與中國國家主席習近平就人工智慧（AI）議題進行討論。此外，面對美國關稅壓力，加拿大總理卡尼出席峰會期間宣布與印度完成全面貿易協定談判，尋求降低對大國依賴；俄羅斯外交部長則缺席領袖大合照。"
+        },
+        {
+          "slot": "run_2200",
+          "updated_at": "2026-12-15T22:00:56+08:00",
+          "note": "美國主辦的G20峰會打破慣例採取全程直播，川普在自家高爾夫球度假村與海湖莊園登場的峰會首日，已分別與印度、越南正式簽署金額龐大的貿易協議，並針對貿易保護主義與AI風險等議題展開交鋒。"
         }
       ],
-      "updated_at": "2026-12-15T04:45:27+08:00"
+      "updated_at": "2026-12-15T22:00:56+08:00"
     }
   ]
 }

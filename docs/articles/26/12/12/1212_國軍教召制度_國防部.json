@@ -1,19 +1,21 @@
 {
   "fp": "1212_國軍教召制度_國防部",
   "content_type": "edition",
-  "slot": "run_1631",
+  "slot": "run_2200",
   "generated_at": "2026-12-12T16:31:21+08:00",
   "title": "國防部說明後備教召調整 依階級專長選員非隨機抽籤",
   "category": "政策",
   "tag": "後備教召",
   "published_at": "2026-12-12T13:26:58+08:00",
-  "background": "針對後備軍人教育召集制度調整，自明年起改為1年1召、每次14天、連訓4年，引發外界討論與後備役男關注。國防部對此發布說明強調，教召選員機制並非隨機抽籤，而是依據各部隊任務需求，按後備軍人階級、軍職專長、退伍年限以及召訓紀錄等條件綜合辦理。國防部指出，調整教召制度的主要目的，在於延續訓練成果、強化常備與後備部隊的戰力銜接，並透過縮短訓練間隔來累積防衛能量。然而，相關政策變革與查詢系統上線後，也伴隨民眾對於選員公平性及頻繁受召的討論與反彈。",
+  "background": "針對後備軍人教育召集制度調整，自明年起改為1年1召、每次14天、連訓4年，引發外界討論與後備役男關注。國防部對此發布說明強調，教召選員機制並非隨機抽籤，而是依據各部隊任務需求，按後備軍人階級、軍職專長、退伍年限以及召訓紀錄等條件綜合辦理。國防部指出，調整教召制度的主要目的，在於延續訓練成果、強化常備與後備部隊的戰力銜接，並透過縮短訓練間隔來累積防衛能量。然而，相關政策變革與查詢系統上線後，也伴隨民眾對於選員公平性及頻繁受召的討論與反彈。\n\n【後續進展｜12/15 22:00】針對外界關注的選員機制與高科技產業員工免召傳言，國防部進一步說明，選員係由作戰單位提出專長需求後，透過電腦按條件媒合，具公平公開及隨機性；至於台積電等科技業員工傳聞，軍方則澄清是針對戰時軍需工業員工，優先予以緩召、儘後或逐次召集。",
   "perspectives": {
     "side_a": {
       "label": "國防部",
       "points": [
         "教召選員依據部隊任務需求、階級、專長、退伍年限與召訓紀錄辦理，並非隨機抽籤。",
-        "新制調整旨在延續訓練成果並強化常備與後備戰力銜接，且有助後續生涯規劃與工作安排。"
+        "新制調整旨在延續訓練成果並強化常備與後備戰力銜接，且有助後續生涯規劃與工作安排。",
+        "國防部說明，教召選員由作戰單位提出動員與專長需求後，透過電腦按條件媒合，公平公開且具隨機性。",
+        "針對外界傳言科技業員工可免召，國防部澄清係針對戰時軍需工業員工，優先安排緩召、儘後或逐次召集。"
       ]
     },
     "side_b": {
@@ -74,6 +76,59 @@
       "title": "教召新制會「重複中籤」? 國防部4點聲明澄清：選員並非隨機，不存在重複動員問題",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
       "published_at": "Fri, 11 Dec 2026 22:07:00 GMT"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "台積電等科技業員工免教召？ 國防部：軍需工業人員優先緩召",
+      "url": "https://news.pts.org.tw/article/840177",
+      "published_at": "2026-12-15T20:54:25+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "2027教召新制！14天教召連4年固定編組、操課內容曝光…台積電員工能免召？跨縣市離島交通補助一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612150026%2f&c=5449773060226670377&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 19:40:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.v3rNvc2eLR6Z7y-B3_7phA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "2027起教召改每年1召、每次14天 各項實施細節一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840096&c=1373530062199838276&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:38:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.hUUjFRVNMVG6IrD28ygb3Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鏡週刊",
+      "title": "國防部321億訂單加持 台股5強必收",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956202&c=8466161776455140327&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.4Xma0Bx4_Kj_rB7D9q7jQA&pid=News"
     }
   ],
   "source_names": [
@@ -81,7 +136,11 @@
     "Yahoo奇摩新聞",
     "風傳媒",
     "聯合新聞網",
-    "風傳媒 on MSN"
+    "風傳媒 on MSN",
+    "公視新聞網",
+    "公視新聞網 PNN",
+    "今周刊",
+    "鏡週刊"
   ],
   "related_links": [
     {
@@ -123,6 +182,51 @@
       "title": "教召新制會「重複中籤」? 國防部4點聲明澄清：選員並非隨機，不存在重複動員問題",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
       "published_at": "Fri, 11 Dec 2026 22:07:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "2027教召新制！14天教召連4年固定編組、操課內容曝光…台積電員工能免召？跨縣市離島交通補助一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612150026%2f&c=5449773060226670377&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 19:40:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.v3rNvc2eLR6Z7y-B3_7phA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "2027起教召改每年1召、每次14天 各項實施細節一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d871f1492bbbf4434fca827df5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840096&c=1373530062199838276&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 17:38:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.hUUjFRVNMVG6IrD28ygb3Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "台積電等科技業員工免教召？國防部：軍需工業人員優先緩召",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840177&c=13025631633901138134&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鏡週刊",
+      "title": "國防部321億訂單加持 台股5強必收",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d9bc394c278725e8cbfee689b4&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956202&c=8466161776455140327&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.4Xma0Bx4_Kj_rB7D9q7jQA&pid=News"
     }
   ],
   "article_file": "./articles/26/12/12/1212_國軍教召制度_國防部.json",
@@ -136,7 +240,18 @@
     "summary": "（中央社記者吳書緯台北12日電）針對明年起後備軍人教召調整為1年1次、連訓4年、每次14天，國防部今天表示，教召選員機制依各部隊任務需求，按後備軍人階級、軍職專長、退伍年限及召訓紀錄等條件辦理，並非隨機抽籤。",
     "role": "整合採納"
   },
-  "supplemental_refs": [],
+  "supplemental_refs": [
+    {
+      "batch_code": "N18",
+      "id": "https://news.pts.org.tw/article/840177",
+      "source": "公視新聞網",
+      "title": "台積電等科技業員工免教召？ 國防部：軍需工業人員優先緩召",
+      "url": "https://news.pts.org.tw/article/840177",
+      "published_at": "2026-12-15T20:54:25+08:00",
+      "summary": "國防部明（2027）年推動教召新制，維持14天，但將連訓4年，引發民怨，更有人質疑教召制度公平性。國防部今（15）日說明，在作戰單位提出動員及專長需求後，由電腦按條件媒合選員，公平公開且具隨機性。至於外傳台積電等高科技產業員工可免召，國防部回應，針對戰時軍需工業員工，軍方會優先排在緩召、儘後或逐次召集。",
+      "role": "整合採納"
+    }
+  ],
   "related_coverage": [
     {
       "role": "相關新聞",
@@ -178,5 +293,15 @@
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d0672b48d48cdb921bf873f4059b1&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6%25E6%259C%2583-%25E9%2587%258D%25E8%25A4%2587%25E4%25B8%25AD%25E7%25B1%25A4-%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A84%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E6%25BE%2584%25E6%25B8%2585-%25E9%2581%25B8%25E5%2593%25A1%25E4%25B8%25A6%25E9%259D%259E%25E9%259A%25A8%25E6%25A9%259F-%25E4%25B8%258D%25E5%25AD%2598%25E5%259C%25A8%25E9%2587%258D%25E8%25A4%2587%25E5%258B%2595%25E5%2593%25A1%25E5%2595%258F%25E9%25A1%258C%2far-AA2jo8t4&c=17596851704726206735&mkt=zh-tw",
       "published_at": "Fri, 11 Dec 2026 22:07:00 GMT"
     }
-  ]
+  ],
+  "updates": [
+    {
+      "slot": "run_2200",
+      "updated_at": "2026-12-15T22:00:56+08:00",
+      "note": "針對外界關注的選員機制與高科技產業員工免召傳言，國防部進一步說明，選員係由作戰單位提出專長需求後，透過電腦按條件媒合，具公平公開及隨機性；至於台積電等科技業員工傳聞，軍方則澄清是針對戰時軍需工業員工，優先予以緩召、儘後或逐次召集。"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.wxFDLRIOuTjGFASi7PbyBA&pid=News",
+  "updated_at": "2026-12-15T22:00:56+08:00",
+  "importance_score": 63.0
 }

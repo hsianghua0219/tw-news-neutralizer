@@ -1,0 +1,198 @@
+{
+  "fp": "1215_協和電廠空污_台電回應",
+  "content_type": "edition",
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "title": "環團指協和電廠燃氣營運增健康成本 台電與經濟部出面駁斥",
+  "category": "民生",
+  "tag": "能源空污",
+  "published_at": "2026-12-15T16:11:46+08:00",
+  "background": "因應國內電力需求成長與區域供電平衡需求，台灣電力公司規劃推動協和電廠更新改建案，預計將原有的燃油機組替換為兩部新天然氣發電機組。然而，環保團體與研究機構針對此改建案發布健康影響評估報告，引發社會對燃氣電廠空污與公共衛生衝擊的討論。環保團體委託研究機構進行的評估指出，協和電廠改建後的燃氣機組若持續運轉30年，預估產生的空污累積可能造成680人過早死亡，並帶來高達新台幣1190億元至1200億元的健康相關經濟成本。環團據此主張政府應重新審視發電設施對民眾健康與社會成本的長遠影響。對此，台電公司與經濟部隨即發表聲明澄清。台電指出，該報告忽略了電廠由高污染的「燃油」改為「燃氣」後能大幅降低空污排放的實質效益，且相關數據缺乏本土化科學論證與實測支持，僅憑推估模型得出數據，恐有誤導公眾並引發恐慌之虞。經濟部則補充，近十年來台電透過能源轉型與設備改善，空污總排放量已減少達七成。經濟部強調，協和電廠更新改建符合「增氣減煤」政策方向，對強化北部電網韌性與維持區域供電平衡具有關鍵重要性。在確保穩定供電以維持產業競爭力與國家安全的基礎上，政府將持續監控空污並兼顧環境品質。",
+  "perspectives": {
+    "side_a": {
+      "label": "環保團體與研究機構立場",
+      "points": [
+        "評估報告指協和電廠新燃氣機組營運30年期間，預估空污可能造成680人過早死亡。",
+        "推估電廠運轉所產生的健康相關經濟成本將高達新台幣1190億至1200億元。"
+      ]
+    },
+    "side_b": {
+      "label": "經濟部與台電公司回應",
+      "points": [
+        "主張電廠由燃油轉為燃氣具顯著減排效果，台電近10年空污排放已減少7成。",
+        "批評環團報告缺乏本土化科學論證，僅以極端推估忽視實質減排效益，恐誤導公眾。",
+        "強調協和電廠改建符合「增氣減煤」政策，為維護北部供電穩定與產業發展所必需。"
+      ]
+    }
+  },
+  "notice": "本報導涉及空污健康風險與經濟成本推估，相關數據仍待長時間本土科學調查與監測比對。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+      "url": "https://www.cna.com.tw/news/afe/202612150204.aspx",
+      "published_at": "2026-12-15T16:11:46+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "環團稱協和電廠將致680人早逝 經濟部：空污已減7成",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702097-430503&c=17626425310644122231&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "環團稱協和電廠空污損健康 經濟部：增氣減煤 可兼顧穩定供電與減碳減空污",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2592%25B0%25E5%259C%2598%25E7%25A8%25B1%25E5%258D%2594%25E5%2592%258C%25E9%259B%25BB%25E5%25BB%25A0%25E7%25A9%25BA%25E6%25B1%25A1%25E6%2590%258D%25E5%2581%25A5%25E5%25BA%25B7-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E5%25A2%259E%25E6%25B0%25A3%25E6%25B8%259B%25E7%2585%25A4-%25E5%258F%25AF%25E5%2585%25BC%25E9%25A1%25A7%25E7%25A9%25A9%25E5%25AE%259A%25E4%25BE%259B%25E9%259B%25BB%25E8%2588%2587%25E6%25B8%259B%25E7%25A2%25B3%25E6%25B8%259B%25E7%25A9%25BA%25E6%25B1%25A1-111831169.html&c=12405536614411837393&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gkwS3hwyoS-ZfA3UB_HkEw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "基隆協和電廠擬建置2燃氣機組 環團：營運30年間將衝擊健康",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840080&c=145050800096937399&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.mrIUPe2jO1uCHKVqbMz-BA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "年終不只點亮萬家燈火 台電捐10萬元助台中17個弱勢家庭",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B9%25B4%25E7%25B5%2582%25E4%25B8%258D%25E5%258F%25AA%25E9%25BB%259E%25E4%25BA%25AE%25E8%2590%25AC%25E5%25AE%25B6%25E7%2587%2588%25E7%2581%25AB-%25E5%258F%25B0%25E9%259B%25BB%25E6%258D%259010%25E8%2590%25AC%25E5%2585%2583%25E5%258A%25A9%25E5%258F%25B0%25E4%25B8%25AD17%25E5%2580%258B%25E5%25BC%25B1%25E5%258B%25A2%25E5%25AE%25B6%25E5%25BA%25AD%2far-AA2jApl0&c=16916514391784132504&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 01:32:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.yUCo5PFjRRVi2YrOdMTiVQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9941646&c=12664340767526669347&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 18:21:00 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "工商時報",
+    "Yahoo奇摩新聞",
+    "公視新聞網 PNN",
+    "ETtoday新聞雲 on MSN",
+    "經濟日報"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "環團稱協和電廠將致680人早逝 經濟部：空污已減7成",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702097-430503&c=17626425310644122231&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "環團稱協和電廠空污損健康 經濟部：增氣減煤 可兼顧穩定供電與減碳減空污",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2592%25B0%25E5%259C%2598%25E7%25A8%25B1%25E5%258D%2594%25E5%2592%258C%25E9%259B%25BB%25E5%25BB%25A0%25E7%25A9%25BA%25E6%25B1%25A1%25E6%2590%258D%25E5%2581%25A5%25E5%25BA%25B7-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E5%25A2%259E%25E6%25B0%25A3%25E6%25B8%259B%25E7%2585%25A4-%25E5%258F%25AF%25E5%2585%25BC%25E9%25A1%25A7%25E7%25A9%25A9%25E5%25AE%259A%25E4%25BE%259B%25E9%259B%25BB%25E8%2588%2587%25E6%25B8%259B%25E7%25A2%25B3%25E6%25B8%259B%25E7%25A9%25BA%25E6%25B1%25A1-111831169.html&c=12405536614411837393&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gkwS3hwyoS-ZfA3UB_HkEw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "基隆協和電廠擬建置2燃氣機組 環團：營運30年間將衝擊健康",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840080&c=145050800096937399&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.mrIUPe2jO1uCHKVqbMz-BA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "年終不只點亮萬家燈火 台電捐10萬元助台中17個弱勢家庭",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B9%25B4%25E7%25B5%2582%25E4%25B8%258D%25E5%258F%25AA%25E9%25BB%259E%25E4%25BA%25AE%25E8%2590%25AC%25E5%25AE%25B6%25E7%2587%2588%25E7%2581%25AB-%25E5%258F%25B0%25E9%259B%25BB%25E6%258D%259010%25E8%2590%25AC%25E5%2585%2583%25E5%258A%25A9%25E5%258F%25B0%25E4%25B8%25AD17%25E5%2580%258B%25E5%25BC%25B1%25E5%258B%25A2%25E5%25AE%25B6%25E5%25BA%25AD%2far-AA2jApl0&c=16916514391784132504&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 01:32:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.yUCo5PFjRRVi2YrOdMTiVQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9941646&c=12664340767526669347&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 18:21:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_協和電廠空污_台電回應.json",
+  "primary_source": {
+    "batch_code": "N7",
+    "id": "https://www.cna.com.tw/news/afe/202612150204.aspx",
+    "source": "中央通訊社",
+    "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+    "url": "https://www.cna.com.tw/news/afe/202612150204.aspx",
+    "published_at": "2026-12-15T16:11:46+08:00",
+    "summary": "（中央社記者張璦、梁家柔台北15日電）環團與研究機構發布報告指稱，台灣新增一座燃氣電廠，若機組運轉年限30年，空污預估將造成680人過早死亡等，造成約新台幣1200億元的經濟成本。對此台電嚴正聲明，環團刻意忽略燃油改燃氣的空污減排效果，並以缺乏本土化科學論證計算「推估」驚人數據，恐有誤導及製造恐慌嫌疑，台電深表遺憾。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "環團稱協和電廠將致680人早逝 經濟部：空污已減7成",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702097-430503&c=17626425310644122231&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 21:47:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "環團稱協和電廠空污損健康 經濟部：增氣減煤 可兼顧穩定供電與減碳減空污",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2592%25B0%25E5%259C%2598%25E7%25A8%25B1%25E5%258D%2594%25E5%2592%258C%25E9%259B%25BB%25E5%25BB%25A0%25E7%25A9%25BA%25E6%25B1%25A1%25E6%2590%258D%25E5%2581%25A5%25E5%25BA%25B7-%25E7%25B6%2593%25E6%25BF%259F%25E9%2583%25A8-%25E5%25A2%259E%25E6%25B0%25A3%25E6%25B8%259B%25E7%2585%25A4-%25E5%258F%25AF%25E5%2585%25BC%25E9%25A1%25A7%25E7%25A9%25A9%25E5%25AE%259A%25E4%25BE%259B%25E9%259B%25BB%25E8%2588%2587%25E6%25B8%259B%25E7%25A2%25B3%25E6%25B8%259B%25E7%25A9%25BA%25E6%25B1%25A1-111831169.html&c=12405536614411837393&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gkwS3hwyoS-ZfA3UB_HkEw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "基隆協和電廠擬建置2燃氣機組 環團：營運30年間將衝擊健康",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cbb1804af6b918e6334b686314&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840080&c=145050800096937399&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.mrIUPe2jO1uCHKVqbMz-BA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "年終不只點亮萬家燈火 台電捐10萬元助台中17個弱勢家庭",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B9%25B4%25E7%25B5%2582%25E4%25B8%258D%25E5%258F%25AA%25E9%25BB%259E%25E4%25BA%25AE%25E8%2590%25AC%25E5%25AE%25B6%25E7%2587%2588%25E7%2581%25AB-%25E5%258F%25B0%25E9%259B%25BB%25E6%258D%259010%25E8%2590%25AC%25E5%2585%2583%25E5%258A%25A9%25E5%258F%25B0%25E4%25B8%25AD17%25E5%2580%258B%25E5%25BC%25B1%25E5%258B%25A2%25E5%25AE%25B6%25E5%25BA%25AD%2far-AA2jApl0&c=16916514391784132504&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 01:32:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.yUCo5PFjRRVi2YrOdMTiVQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "環團稱協和電廠空污損健康 台電駁斥欠缺科學論證製造恐慌",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cb6110429590cc9bb0479e0dca&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9941646&c=12664340767526669347&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 18:21:00 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.0Ak14rDV3XFf_JG5Alu2vA&pid=News",
+  "importance_score": 50.0
+}

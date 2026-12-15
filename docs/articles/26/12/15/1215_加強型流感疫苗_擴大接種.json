@@ -1,0 +1,195 @@
+{
+  "fp": "1215_加強型流感疫苗_擴大接種",
+  "content_type": "edition",
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "title": "明年1月5日起擴大加強型流感疫苗接種 65歲以上免費",
+  "category": "民生",
+  "tag": "疫苗接種",
+  "published_at": "2026-12-15T15:57:23+08:00",
+  "background": "疾管署宣布，為加強高風險族群保護力，將於民國116年1月5日起擴大公費加強型流感疫苗接種對象，開放尚未接種本季流感疫苗的65歲以上長者（民國51年12月31日含以前出生）免費接種。疾管署表示，今年共採購17萬劑加強型流感疫苗，先前主要提供長照機構住民接種。因部分住民選擇標準型疫苗，目前剩餘10萬劑，將於明年1月5日起持續提供機構住民外，同步開放尚未接種的65歲以上長者施打，全台限量10萬劑，打完為止。根據評估，該加強型疫苗預防重症保護力較標準型高出25%至30%，且目前尚無通報嚴重不良事件。在國內疫情方面，近期流感疫情呈緩降趨勢，上週門急診類流感就診計8萬8122人次，較前一週下降4.8%。然而重症與死亡風險仍不容忽視，上週新增61例流感併發重症病例及16例死亡；本季累計已有990例重症、246人病逝，其中65歲以上長者占比達65.3%。疾管署呼籲符合資格的長者把握機會，儘速前往接種以降低重症與死亡風險。",
+  "perspectives": {
+    "side_a": {
+      "label": "衛生福利部疾病管制署",
+      "points": [
+        "自明年1月5日起，開放尚未接種本季流感疫苗的65歲以上長者免費接種加強型流感疫苗。",
+        "加強型流感疫苗預防重症保護力較標準型高出25%至30%，且目前尚無通報嚴重不良事件。",
+        "全台限量10萬劑，打完為止，呼籲符合資格者儘速前往接種，降低重症與死亡威脅。"
+      ]
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "提醒65歲以上長者若尚未接種本季流感疫苗，可於116年1月5日起評估接種限量之加強型流感疫苗；如有相關慢性病史或身體不適，建議接種前先諮詢主治醫師。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "加強型流感疫苗明年1/5起擴大對象 65歲以上免費打",
+      "url": "https://www.cna.com.tw/news/ahel/202612150193.aspx",
+      "published_at": "2026-12-15T15:57:23+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "加強型流感疫苗擴大接種！明年1/5起65歲以上免費打",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A5%25E7%25A8%25AE-%25E6%2598%258E%25E5%25B9%25B41-5%25E8%25B5%25B765%25E6%25AD%25B2%25E4%25BB%25A5%25E4%25B8%258A%25E5%2585%258D%25E8%25B2%25BB%25E6%2589%2593-085816682.html&c=16449087171384968130&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 00:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wICcBR8my2YqHIUHGtWU9Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "已246死！流感單週再增61重症、16死 公費疫苗將擴大資格",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%25B2246%25E6%25AD%25BB-%25E6%25B5%2581%25E6%2584%259F%25E5%2596%25AE%25E9%2580%25B1%25E5%2586%258D%25E5%25A2%259E61%25E9%2587%258D%25E7%2597%2587-16%25E6%25AD%25BB-%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E8%25B3%2587%25E6%25A0%25BC%2far-AA2jzvEM&c=963658374739100523&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 23:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.nELZi1Ks3UQNrkph7V4-kw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "流感再增61例重症！本季累計246死 疾管署宣布放寬公費疫苗接種資格",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%2581%25E6%2584%259F%25E5%2586%258D%25E5%25A2%259E61%25E4%25BE%258B%25E9%2587%258D%25E7%2597%2587-%25E6%259C%25AC%25E5%25AD%25A3%25E7%25B4%25AF%25E8%25A8%2588246%25E6%25AD%25BB-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E5%25AE%25A3%25E5%25B8%2583%25E6%2594%25BE%25E5%25AF%25AC%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E6%258E%25A5%25E7%25A8%25AE%25E8%25B3%2587%25E6%25A0%25BC-094315501.html&c=1214275731640949404&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.IlzHFt0v-tRozZMgU3eMLQ&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "EBC 東森新聞 on MSN"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "加強型流感疫苗擴大接種！明年1/5起65歲以上免費打",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A5%25E7%25A8%25AE-%25E6%2598%258E%25E5%25B9%25B41-5%25E8%25B5%25B765%25E6%25AD%25B2%25E4%25BB%25A5%25E4%25B8%258A%25E5%2585%258D%25E8%25B2%25BB%25E6%2589%2593-085816682.html&c=16449087171384968130&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 00:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wICcBR8my2YqHIUHGtWU9Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "已246死！流感單週再增61重症、16死 公費疫苗將擴大資格",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%25B2246%25E6%25AD%25BB-%25E6%25B5%2581%25E6%2584%259F%25E5%2596%25AE%25E9%2580%25B1%25E5%2586%258D%25E5%25A2%259E61%25E9%2587%258D%25E7%2597%2587-16%25E6%25AD%25BB-%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E8%25B3%2587%25E6%25A0%25BC%2far-AA2jzvEM&c=963658374739100523&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 23:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.nELZi1Ks3UQNrkph7V4-kw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "流感再增61例重症！本季累計246死 疾管署宣布放寬公費疫苗接種資格",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%2581%25E6%2584%259F%25E5%2586%258D%25E5%25A2%259E61%25E4%25BE%258B%25E9%2587%258D%25E7%2597%2587-%25E6%259C%25AC%25E5%25AD%25A3%25E7%25B4%25AF%25E8%25A8%2588246%25E6%25AD%25BB-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E5%25AE%25A3%25E5%25B8%2583%25E6%2594%25BE%25E5%25AF%25AC%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E6%258E%25A5%25E7%25A8%25AE%25E8%25B3%2587%25E6%25A0%25BC-094315501.html&c=1214275731640949404&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.IlzHFt0v-tRozZMgU3eMLQ&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_加強型流感疫苗_擴大接種.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "id": "https://www.cna.com.tw/news/ahel/202612150193.aspx",
+    "source": "中央通訊社",
+    "title": "加強型流感疫苗明年1/5起擴大對象 65歲以上免費打",
+    "url": "https://www.cna.com.tw/news/ahel/202612150193.aspx",
+    "published_at": "2026-12-15T15:57:23+08:00",
+    "summary": "（中央社記者沈佩瑤台北15日電）還沒接種本季流感疫苗的65歲以上長者，疾管署今天宣布，116年1月5日起可免費打加強型疫苗，預防重症保護力較標準型高約25%至30%，尚無通報嚴重不良事件，10萬劑打完為止。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "加強型流感疫苗擴大接種！明年1/5起65歲以上免費打",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A5%25E7%25A8%25AE-%25E6%2598%258E%25E5%25B9%25B41-5%25E8%25B5%25B765%25E6%25AD%25B2%25E4%25BB%25A5%25E4%25B8%258A%25E5%2585%258D%25E8%25B2%25BB%25E6%2589%2593-085816682.html&c=16449087171384968130&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 00:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.wICcBR8my2YqHIUHGtWU9Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "已246死！流感單週再增61重症、16死 公費疫苗將擴大資格",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d1764e4a2c8ebed1a049bbcae4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%25B2246%25E6%25AD%25BB-%25E6%25B5%2581%25E6%2584%259F%25E5%2596%25AE%25E9%2580%25B1%25E5%2586%258D%25E5%25A2%259E61%25E9%2587%258D%25E7%2597%2587-16%25E6%25AD%25BB-%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E8%25B3%2587%25E6%25A0%25BC%2far-AA2jzvEM&c=963658374739100523&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 23:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.nELZi1Ks3UQNrkph7V4-kw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "「加強型流感疫苗」還剩10萬劑！疾管署明年將擴大採購：數量會比今年多",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%25A0%25E5%25BC%25B7%25E5%259E%258B%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597-%25E9%2582%2584%25E5%2589%25A910%25E8%2590%25AC%25E5%258A%2591-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E6%2598%258E%25E5%25B9%25B4%25E5%25B0%2587%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A1%25E8%25B3%25BC-%25E6%2595%25B8%25E9%2587%258F%25E6%259C%2583%25E6%25AF%2594%25E4%25BB%258A%25E5%25B9%25B4%25E5%25A4%259A-120607782.html&c=14081775236436381294&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "流感再增61例重症！本季累計246死 疾管署宣布放寬公費疫苗接種資格",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148d25c3b4f80a1ecc09f3be3c0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%2581%25E6%2584%259F%25E5%2586%258D%25E5%25A2%259E61%25E4%25BE%258B%25E9%2587%258D%25E7%2597%2587-%25E6%259C%25AC%25E5%25AD%25A3%25E7%25B4%25AF%25E8%25A8%2588246%25E6%25AD%25BB-%25E7%2596%25BE%25E7%25AE%25A1%25E7%25BD%25B2%25E5%25AE%25A3%25E5%25B8%2583%25E6%2594%25BE%25E5%25AF%25AC%25E5%2585%25AC%25E8%25B2%25BB%25E7%2596%25AB%25E8%258B%2597%25E6%258E%25A5%25E7%25A8%25AE%25E8%25B3%2587%25E6%25A0%25BC-094315501.html&c=1214275731640949404&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 01:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.IlzHFt0v-tRozZMgU3eMLQ&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.6CCTuwWzV7q0bNgRS9KnXQ&pid=News",
+  "importance_score": 26.0
+}

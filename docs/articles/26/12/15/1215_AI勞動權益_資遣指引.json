@@ -1,0 +1,200 @@
+{
+  "fp": "1215_AI勞動權益_資遣指引",
+  "content_type": "edition",
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "title": "勞動部發布AI勞動指引：業務未變不得直接資遣勞工",
+  "category": "政策",
+  "tag": "勞動權益",
+  "published_at": "2026-12-15T17:34:12+08:00",
+  "background": "隨著人工智慧（AI）技術廣泛應用於企業營運與人事管理，勞工面臨失業風險與個資隱私疑慮。為此，勞動部於12月15日正式發布「雇主運用人工智慧之勞動權益保障指引」，旨在確保企業在導入AI技術時，能符合《勞動基準法》及《個人資料保護法》等相關規範。該指引針對AI導入的各階段提出具體原則，特別針對勞工最關切的解僱問題做出明確規範。勞動部強調，若企業導入AI工具僅是為了提升效率，而業務內容並未發生實質改變，雇主不得單純以「導入AI」為由直接資遣勞工。此舉旨在重申《勞動基準法》第11條的適用原則，確保企業在追求技術轉型時，仍需保障勞工的工作權。此外，該指引亦涵蓋了AI在職場應用中的其他風險管理，例如企業若利用AI進行履歷篩選或面試微表情分析，必須注意相關法律邊界，避免觸法。此次指引的發布，也是數發部推動「人工智慧風險分類框架」的重要一環，勞動部作為優先部會之一，透過跨部會協作，為職場AI應用建立信任基礎，並協助企業在創新與勞動權益保障之間取得平衡。",
+  "perspectives": {
+    "side_a": {
+      "label": "勞動部",
+      "points": [
+        "導入AI若業務內容未實質改變，雇主不得僅以此為由資遣勞工。",
+        "企業導入AI過程須符合《勞基法》與《個資法》規範。",
+        "AI應用於面試篩選或人事管理時，應注意法律合規性，避免侵害勞工權益。"
+      ]
+    },
+    "side_b": {
+      "label": "數發部",
+      "points": [
+        "支持勞動部依據「人工智慧風險分類框架」訂定指引，落實AI治理。",
+        "認為此指引有助於為職場AI應用建立信任基礎，促進產業轉型。"
+      ]
+    }
+  },
+  "notice": "企業若有導入AI之需求，建議參考勞動部發布之完整指引內容，並確保人事調整程序符合《勞動基準法》相關規定。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+      "url": "https://www.cna.com.tw/news/ahel/202612150243.aspx",
+      "published_at": "2026-12-15T17:34:12+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "數發部推動AI風險分類框架勞動部搶頭香 發布勞動權益保障指引",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702113-430104&c=17891421176580940966&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 23:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒 on MSN",
+      "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586%2far-AA2jB4t7&c=1425913584155115631&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.aA29lVNv2pX_zY6BFj9ZYQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586-121719290.html&c=764838948062576298&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.k_B2PKgZrC3_WdAs8hpgCQ&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "工商時報",
+    "風傳媒 on MSN",
+    "ETtoday新聞雲",
+    "Yahoo奇摩新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "數發部推動AI風險分類框架勞動部搶頭香 發布勞動權益保障指引",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702113-430104&c=17891421176580940966&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 23:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒 on MSN",
+      "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586%2far-AA2jB4t7&c=1425913584155115631&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.aA29lVNv2pX_zY6BFj9ZYQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586-121719290.html&c=764838948062576298&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.k_B2PKgZrC3_WdAs8hpgCQ&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_AI勞動權益_資遣指引.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/ahel/202612150243.aspx",
+    "source": "中央通訊社",
+    "title": "勞動部發布指引 企業用AI若業務未變不得直接資遣",
+    "url": "https://www.cna.com.tw/news/ahel/202612150243.aspx",
+    "published_at": "2026-12-15T17:34:12+08:00",
+    "summary": "（中央社記者吳欣紜台北15日電）勞動部今天發布「雇主運用人工智慧之勞動權益保障指引」，明定雇主導入人工智慧（AI）工具提升效率，如果業務內容沒變，即使有人力調整需求，雇主也不得直接資遣勞工。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "數發部推動AI風險分類框架勞動部搶頭香 發布勞動權益保障指引",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215702113-430104&c=17891421176580940966&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 23:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒 on MSN",
+      "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586%2far-AA2jB4t7&c=1425913584155115631&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.aA29lVNv2pX_zY6BFj9ZYQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cec413494fb5af5715512e0686&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲",
+      "title": "勞動部發布AI勞動指引 AI導入職場「1條件未變」不得解僱勞工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261215%2f3289321.htm&c=12448138118789766293&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 22:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SdzVNCVHKrpU92JClMX0Dw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "勞動部訂定AI勞動權益保障指引 引進AI前建議勞資協商",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cf849141c49b2f68de420b9bcb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E8%25A8%2582%25E5%25AE%259Aai%25E5%258B%259E%25E5%258B%2595%25E6%25AC%258A%25E7%259B%258A%25E4%25BF%259D%25E9%259A%259C%25E6%258C%2587%25E5%25BC%2595-%25E5%25BC%2595%25E9%2580%25B2ai%25E5%2589%258D%25E5%25BB%25BA%25E8%25AD%25B0%25E5%258B%259E%25E8%25B3%2587%25E5%258D%2594%25E5%2595%2586-121719290.html&c=764838948062576298&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 04:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.k_B2PKgZrC3_WdAs8hpgCQ&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+  "importance_score": 50.0
+}

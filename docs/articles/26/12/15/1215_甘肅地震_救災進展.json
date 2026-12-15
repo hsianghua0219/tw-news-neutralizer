@@ -1,0 +1,107 @@
+{
+  "fp": "1215_甘肅地震_救災進展",
+  "content_type": "digest",
+  "slot": "run_2200",
+  "generated_at": "2026-12-15T22:00:56+08:00",
+  "title": "甘肅會寧地震死傷擴大 劉國中赴災區指導救災",
+  "category": "國際",
+  "tag": "地震救災",
+  "published_at": "2026-12-15T15:44:02+08:00",
+  "background": "中國甘肅省會寧縣發生規模5.8地震，造成至少62人死亡、147人受傷。國務院副總理劉國中已抵達災區指導搜救，並要求防範次生災害。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "甘肅會寧地震 劉國中赴災區指導救災",
+      "url": "https://www.cna.com.tw/news/acn/202612150183.aspx",
+      "published_at": "2026-12-15T15:44:02+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "轉角國際",
+      "title": "中國甘肅規模5.8地震：已知至少62人死亡，地震頻繁地區的寒冬救災與安置考驗",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9941175&c=14533141362726062736&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TKd9Q-Q6QwXj_kg0gzpdnw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "甘肅規模5.8地震增至62死！數千棟房屋受損 逾7500人面臨寒冬安置難題",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511425%2f&c=15067761502946336&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 02:07:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SVvNwCNS4gD5ca8bX25w5Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "中國甘肅發生規模5.8地震 已知釀61人死亡、逾百人受傷 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MeUlZMWFHaVZneG9vaXdNMXprSXcwajNULURnTWgxYVdCVk83WUMyYk04a2NRbm5qOTVGRGd6NEthTnhWbHdHN3oyT25CY1k?oc=5",
+      "published_at": "Mon, 14 Dec 2026 08:37:06 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "轉角國際",
+    "CTWANT",
+    "公視新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "轉角國際",
+      "title": "中國甘肅規模5.8地震：已知至少62人死亡，地震頻繁地區的寒冬救災與安置考驗",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9941175&c=14533141362726062736&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TKd9Q-Q6QwXj_kg0gzpdnw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "甘肅規模5.8地震增至62死！數千棟房屋受損 逾7500人面臨寒冬安置難題",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2148cc80c840628ba1caccda7e430a&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511425%2f&c=15067761502946336&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 02:07:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.SVvNwCNS4gD5ca8bX25w5Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "title": "中國甘肅發生規模5.8地震 已知釀61人死亡、逾百人受傷 - 公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MeUlZMWFHaVZneG9vaXdNMXprSXcwajNULURnTWgxYVdCVk83WUMyYk04a2NRbm5qOTVGRGd6NEthTnhWbHdHN3oyT25CY1k?oc=5",
+      "published_at": "Mon, 14 Dec 2026 08:37:06 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_甘肅地震_救災進展.json",
+  "primary_source": {
+    "batch_code": "N17",
+    "id": "https://www.cna.com.tw/news/acn/202612150183.aspx",
+    "source": "中央通訊社",
+    "title": "甘肅會寧地震 劉國中赴災區指導救災",
+    "url": "https://www.cna.com.tw/news/acn/202612150183.aspx",
+    "published_at": "2026-12-15T15:44:02+08:00",
+    "summary": "（中央社記者呂佳蓉台北15日電）中國甘肅省白銀市會寧縣14日清晨發生規模5.8地震，至少已造成62人死亡，147人受傷。中國國務院副總理劉國中在當天前往甘肅、寧夏指導抗震救災工作，表示要做好人員搜救和傷患救治，並且要避免發生次生災害。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.TKd9Q-Q6QwXj_kg0gzpdnw&pid=News",
+  "importance_score": 28.0
+}
