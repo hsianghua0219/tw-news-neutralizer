@@ -105,7 +105,6 @@ def create_genai_client(api_key: str, api_version: str | None = None) -> genai.C
     """建立並回傳 Google GenAI 用戶端實例。"""
     kwargs: dict[str, Any] = {"api_key": api_key}
     if api_version:
-        kwargs["api_version"] = api_version
         kwargs["http_options"] = {"api_version": api_version}
     return genai.Client(**kwargs)
 
@@ -248,9 +247,17 @@ def call_with_503_retry(
     delays = [3, 6, 12, 20]
     effective_config = _resolve_model_config(model, config)
     retries = max(0, max_retries)
+    call_kwargs: dict[str, Any] = {
+        "model": model,
+        "contents": prompt,
+        "config": effective_config,
+    }
+    if model == "gemini-3-flash-preview":
+        call_kwargs["http_options"] = {"api_version": "v1beta"}
+
     for attempt in range(retries + 1):
         try:
-            return client.models.generate_content(model=model, contents=prompt, config=effective_config)
+            return client.models.generate_content(**call_kwargs)
         except errors.APIError as exc:
             err_code = _extract_error_code(exc)
             if err_code in (404, 429):
