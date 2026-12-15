@@ -361,7 +361,7 @@ def run_edition(
     system_instruction, prompt_source = load_prompt_text(edition_prompt_file)
     print(f"[Editor 正刊] 模型：{writer_label} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
 
-    client = create_genai_client(writer_key)
+    client = create_genai_client(writer_key, api_version="v1beta")
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.2)
 
     articles_out: list[dict[str, Any]] = []

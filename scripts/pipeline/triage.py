@@ -1382,12 +1382,20 @@ def run_triage(
                 lookup_fp = matched_fp_raw or raw_fp
                 matched_fp = match_existing_fp(lookup_fp, known_fps)
 
-                if (match_existing or action in {"pass", "append_update", "new_stage"} or not primary_code) and not matched_fp:
-                    invalid_match_dropped += 1
-                    print(
-                        f"[警告] 第 {idx} 批比對既有指紋失敗（matched_fp={matched_fp_raw!r}, fp={raw_fp!r}, action={action!r}），已略過避免誤建假事件"
-                    )
-                    continue
+                if match_existing or action in {"pass", "append_update", "new_stage"}:
+                    if not matched_fp:
+                        invalid_match_dropped += 1
+                        print(
+                            f"[警告] 第 {idx} 批比對既有指紋失敗（matched_fp={matched_fp_raw!r}, fp={raw_fp!r}, action={action!r}），已略過避免誤建假事件"
+                        )
+                        continue
+                elif action == "new":
+                    if not primary_code:
+                        invalid_match_dropped += 1
+                        print(
+                            f"[警告] 第 {idx} 批新事件缺少 primary_id（fp={raw_fp!r}, action={action!r}），已略過"
+                        )
+                        continue
 
                 if matched_fp and matched_fp in event_records:
                     matched_history_or_existing += 1

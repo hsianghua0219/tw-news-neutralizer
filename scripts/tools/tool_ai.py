@@ -101,9 +101,13 @@ def load_prompt_text(path_str: str | None) -> tuple[str, str]:
     return content, str(p)
 
 
-def create_genai_client(api_key: str) -> genai.Client:
+def create_genai_client(api_key: str, api_version: str | None = None) -> genai.Client:
     """建立並回傳 Google GenAI 用戶端實例。"""
-    return genai.Client(api_key=api_key)
+    kwargs: dict[str, Any] = {"api_key": api_key}
+    if api_version:
+        kwargs["api_version"] = api_version
+        kwargs["http_options"] = {"api_version": api_version}
+    return genai.Client(**kwargs)
 
 
 def _build_thinking_config(thinking_level: str | None) -> Any | None:
