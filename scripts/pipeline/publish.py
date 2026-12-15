@@ -888,6 +888,7 @@ def publish_run_log(
             "google_hot_ranking": col.get("google_hot_ranking") or [],
         },
         "stage1_log": {
+            "pre_triage": s1.get("pre_triage") or {},
             "event_count": len(s1.get("events") or []),
             "edition_candidate_count": int(s1.get("edition_candidate_count") or 0),
             "skipped_digest_hits": int(s1.get("skipped_digest_hits") or 0),

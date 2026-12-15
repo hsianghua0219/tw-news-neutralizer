@@ -52,6 +52,9 @@ from tools.tool_web import extract_og_image_url, fetch_dual_news_evidence
 
 DEFAULT_SCOUT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_SCOUT_PROMPT_FILE = "prompts/scout.md"
+DEFAULT_PRE_TRIAGE_PROMPT_FILE = "prompts/pre_triage.md"
+PRE_TRIAGE_BATCH_SIZE = 15
+PRE_TRIAGE_TITLE_MAX_CHARS = 48
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
 
 
@@ -952,26 +955,223 @@ def _enrich_event_search(
         record["length_hint"] = _estimate_length_hint(record)
 
 
+def _format_pre_triage_title(item: dict[str, Any]) -> str:
+    raw_title = str(item.get("title") or "").strip()
+    stripped = strip_media_title_suffix(raw_title) or raw_title
+    cleaned = compact_text(stripped, max_chars=PRE_TRIAGE_TITLE_MAX_CHARS)
+    if cleaned:
+        return cleaned
+    return compact_text(str(item.get("summary") or item.get("rss_text") or ""), max_chars=PRE_TRIAGE_TITLE_MAX_CHARS)
+
+
+def _normalize_pre_triage_id(raw_id: Any) -> str:
+    s = str(raw_id or "").strip().lstrip("0")
+    return s or ("0" if str(raw_id or "").strip() else "")
+
+
+def _parse_pre_triage_decisions(raw_data: Any) -> dict[str, int]:
+    decisions: dict[str, int] = {}
+    rows: Any = raw_data
+    if isinstance(raw_data, dict):
+        if any(k in raw_data for k in ("items", "results", "decisions", "data")) and isinstance(
+            raw_data.get("items") or raw_data.get("results") or raw_data.get("decisions") or raw_data.get("data"),
+            list,
+        ):
+            rows = raw_data.get("items") or raw_data.get("results") or raw_data.get("decisions") or raw_data.get("data")
+        elif "id" in raw_data and "scout" in raw_data:
+            rows = [raw_data]
+        else:
+            for k, v in raw_data.items():
+                nid = _normalize_pre_triage_id(k)
+                if not nid:
+                    continue
+                if isinstance(v, bool):
+                    decisions[nid] = 1 if v else 0
+                elif isinstance(v, (int, float)):
+                    decisions[nid] = 0 if int(v) == 0 else 1
+                elif str(v).strip().lower() in {"0", "false", "drop", "no", "skip"}:
+                    decisions[nid] = 0
+                else:
+                    decisions[nid] = 1
+            return decisions
+
+    if not isinstance(rows, list):
+        return decisions
+
+    for elem in rows:
+        if not isinstance(elem, dict):
+            continue
+        nid = _normalize_pre_triage_id(elem.get("id"))
+        if not nid:
+            continue
+        raw_scout = elem.get("scout")
+        if raw_scout is None:
+            raw_scout = elem.get("keep")
+        if isinstance(raw_scout, bool):
+            decisions[nid] = 1 if raw_scout else 0
+        elif isinstance(raw_scout, (int, float)):
+            decisions[nid] = 0 if int(raw_scout) == 0 else 1
+        elif isinstance(raw_scout, str):
+            low = raw_scout.strip().lower()
+            decisions[nid] = 0 if low in {"0", "false", "drop", "no", "skip"} else 1
+        else:
+            decisions[nid] = 1
+    return decisions
+
+
+def run_pre_triage_filter(
+    candidates: list[dict[str, Any]],
+    client: Any = None,
+    prompt_file: str = DEFAULT_PRE_TRIAGE_PROMPT_FILE,
+    batch_size: int = PRE_TRIAGE_BATCH_SIZE,
+    max_retries: int = 3,
+    enabled: bool = True,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """
+    使用 Gemma 4（31B／26B 自動輪替、關閉發散思考）在 Scout 切批前執行標題級 KEEP/DROP 預篩。
+
+    輸入：
+    - candidates: 經規則過濾後的候選新聞串列。
+    - client: 選填 GenAI 用戶端。
+    - prompt_file: 預篩極簡提示詞路徑。
+    - batch_size: 單批標題數上限（預設 15，控制單次輸入 Token 以避開 Gemma 每分鐘限額）。
+    - max_retries: 總備援層 503 重試次數。
+    - enabled: False 時直接跳過並原樣保留所有候選。
+
+    輸出：
+    - `(保留供 Scout 處理的候選串列, 預篩統計與 Token 用量報告)`。
+    """
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    if not enabled or not candidates:
+        return list(candidates), {
+            "status": "skipped",
+            "input_count": len(candidates),
+            "kept_count": len(candidates),
+            "dropped_count": 0,
+            "batch_count": 0,
+            "models_used": [],
+            "usage": empty_usage,
+        }
+
+    try:
+        system_instruction, prompt_source = load_prompt_text(prompt_file)
+    except Exception as exc:
+        print(f"[警告] 載入預篩提示詞失敗，改由 Scout 直接保底：{exc}")
+        return list(candidates), {
+            "status": "error_fail_open",
+            "error": str(exc),
+            "input_count": len(candidates),
+            "kept_count": len(candidates),
+            "dropped_count": 0,
+            "batch_count": 0,
+            "models_used": [],
+            "usage": empty_usage,
+        }
+
+    safe_size = max(1, int(batch_size or PRE_TRIAGE_BATCH_SIZE))
+    micro_batches = [candidates[i : i + safe_size] for i in range(0, len(candidates), safe_size)]
+    kept: list[dict[str, Any]] = []
+    dropped_count = 0
+    total_usage = dict(empty_usage)
+    models_used: list[str] = []
+
+    for b_idx, mbatch in enumerate(micro_batches, start=1):
+        numbered: list[tuple[str, dict[str, Any], str]] = []
+        for pos, item in enumerate(mbatch, start=1):
+            code = f"{pos:02d}"
+            numbered.append((code, item, _format_pre_triage_title(item)))
+
+        user_prompt = "\n".join(f"{code}: {title}" for code, _, title in numbered)
+        try:
+            result = call_gemma_semantic_judge(
+                prompt=user_prompt,
+                system_instruction=system_instruction,
+                expect_json=True,
+                temperature=0.0,
+                thinking_level="MINIMAL",
+                client=client,
+                max_retries=max_retries,
+            )
+            used_m = str(result.get("model") or "").strip()
+            if used_m and used_m not in models_used:
+                models_used.append(used_m)
+            u = result.get("usage") or {}
+            for k in total_usage:
+                total_usage[k] += int(u.get(k) or 0)
+            decisions = _parse_pre_triage_decisions(result.get("data"))
+        except Exception as exc:
+            print(f"[警告] Gemma 預篩第 {b_idx}/{len(micro_batches)} 批失敗，該批全數保底送入 Scout：{exc}")
+            kept.extend(mbatch)
+            continue
+
+        for code, item, _ in numbered:
+            nid = _normalize_pre_triage_id(code)
+            keep_flag = decisions.get(nid, 1)
+            if keep_flag == 0:
+                dropped_count += 1
+            else:
+                kept.append(item)
+
+    print(
+        f"[Gemma 預篩] 候選：{len(candidates)} -> 保留：{len(kept)}｜"
+        f"過濾：{dropped_count}（{len(micro_batches)} 批，模型：{' / '.join(models_used) or 'none'}，"
+        f"Tokens：{total_usage['total_tokens']}）"
+    )
+    return kept, {
+        "status": "ok",
+        "prompt_source": prompt_source,
+        "input_count": len(candidates),
+        "kept_count": len(kept),
+        "dropped_count": dropped_count,
+        "batch_count": len(micro_batches),
+        "models_used": models_used,
+        "usage": total_usage,
+    }
+
+
 def _format_existing_fps_for_prompt(
     existing_fps: list[str],
     existing_fp_meta: dict[str, dict[str, Any]] | None = None,
-    limit: int = 220,
-) -> list[dict[str, str]]:
+    limit: int = 120,
+    batch_items: list[dict[str, Any]] | None = None,
+    priority_fps: set[str] | None = None,
+) -> list[str]:
     meta_map = existing_fp_meta or {}
-    out: list[dict[str, str]] = []
+    batch_titles = [
+        str(it.get("title") or "").strip()
+        for it in (batch_items or [])
+        if isinstance(it, dict) and str(it.get("title") or "").strip()
+    ]
+    prio_set = priority_fps or set()
+
     seen: set[str] = set()
-    for fp in existing_fps:
+    entries: list[tuple[int, float, int, str]] = []
+    for idx, fp in enumerate(existing_fps):
         clean_fp = str(fp or "").strip()
         if not clean_fp or is_placeholder_fp(clean_fp) or clean_fp in seen:
             continue
         seen.add(clean_fp)
         meta = meta_map.get(clean_fp) or {}
-        ctype = "edition" if str(meta.get("content_type") or "").strip().lower() == "edition" else "digest"
-        title = compact_text(str(meta.get("title") or ""), max_chars=36)
-        out.append({"fp": clean_fp, "type": ctype, "title": title})
-        if len(out) >= limit:
-            break
-    return out
+        is_edition = str(meta.get("content_type") or "").strip().lower() == "edition"
+        type_code = "e" if is_edition else "d"
+        title = compact_text(str(meta.get("title") or ""), max_chars=32)
+        line = f"{clean_fp}|{type_code}|{title}"
+
+        if clean_fp in prio_set:
+            tier, rel = 3, 1.0
+        elif is_edition:
+            tier, rel = 2, 1.0
+        else:
+            rel = (
+                max((compute_title_match_score(title, bt) for bt in batch_titles), default=0.0)
+                if (batch_titles and title)
+                else 0.0
+            )
+            tier = 1 if rel >= 0.15 else 0
+        entries.append((tier, rel, -idx, line))
+
+    entries.sort(key=lambda row: (row[0], row[1], row[2]), reverse=True)
+    return [row[3] for row in entries[: max(1, limit)]]
 
 
 def _run_scout_batch(
@@ -984,14 +1184,21 @@ def _run_scout_batch(
     existing_fp_meta: dict[str, dict[str, Any]] | None = None,
     summary_max_chars: int = 120,
     max_retries: int = 3,
+    priority_fps: set[str] | None = None,
 ) -> dict[str, Any]:
     lines = [_format_compact_line(f"N{idx}", item, summary_max_chars) for idx, item in enumerate(batch_items, start=1)]
     batch_mmdd = _resolve_batch_mmdd(batch_items)
-    existing_prompt_items = _format_existing_fps_for_prompt(existing_fps, existing_fp_meta)
+    existing_prompt_lines = _format_existing_fps_for_prompt(
+        existing_fps,
+        existing_fp_meta,
+        batch_items=batch_items,
+        priority_fps=priority_fps,
+    )
+    existing_block = "\n".join(existing_prompt_lines) if existing_prompt_lines else "(無)"
     prompt = (
         f"日期提示: {batch_mmdd}\n"
-        "existing_fps（每個命中的既有事件請各自輸出獨立物件，逐字複製對應 fp 到 matched_fp，嚴禁合併不同事件或輸出佔位字）:\n"
-        f"{json.dumps(existing_prompt_items, ensure_ascii=False, separators=(',', ':'))}\n"
+        "existing_fps（逐行 fp|e/d|title，命中時逐字複製 fp 至 matched_fp，禁合併不同事件或佔位字）:\n"
+        f"{existing_block}\n"
         "候選清單:\n"
         + "\n".join(lines)
     )
@@ -1067,27 +1274,41 @@ def run_triage(
     max_retries: int = 3,
     enable_external_search: bool = True,
     enable_fulltext: bool = False,
+    enable_pre_triage: bool = True,
+    pre_triage_prompt_file: str = DEFAULT_PRE_TRIAGE_PROMPT_FILE,
 ) -> dict[str, Any]:
     """
-    執行第一階段初篩分流、既有指紋比對、三路決策與外部線索擴充。
+    執行第一階段 Gemma 標題預篩、初篩分流、既有指紋比對、三路決策與外部線索擴充。
 
     輸入：
     - collected: `collect_candidates` 輸出之候選與歷史指紋包裝字典。
     - hours, threshold, batch_size, max_integrate, summary_max_chars: 批次與摘要長度參數。
     - model, prompt_file, max_retries: Gemini 模型設定與 503 重試上限。
     - enable_external_search, enable_fulltext: 是否啟用雙引擎檢索與正文摘錄。
+    - enable_pre_triage, pre_triage_prompt_file: 是否啟用切批前 Gemma 4 標題級預篩與其提示詞路徑。
 
     輸出：
-    - 第一階段完整報告字典（含分流統計、Token 用量、批次細節與供下游使用的 `events`）。
+    - 第一階段完整報告字典（含預篩統計、分流統計、Token 用量、批次細節與供下游使用的 `events`）。
     """
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     candidates = collected["candidates"]
     system_instruction, prompt_source = load_prompt_text(prompt_file)
-    batches = _build_batches(candidates, batch_size=batch_size, max_integrate=max_integrate)
-    scout_label = str(model or "").strip() or DEFAULT_SCOUT_MODEL
-    print(f"[Scout 摘要] 模型：{scout_label} | 提示詞：{prompt_source} | 候選：{len(candidates)} | 批次：{len(batches)}")
-
     client = create_genai_client(scout_key)
+
+    filtered_candidates, pre_triage_report = run_pre_triage_filter(
+        candidates=candidates,
+        client=client,
+        prompt_file=pre_triage_prompt_file,
+        max_retries=max_retries,
+        enabled=enable_pre_triage,
+    )
+    batches = _build_batches(filtered_candidates, batch_size=batch_size, max_integrate=max_integrate)
+    scout_label = str(model or "").strip() or DEFAULT_SCOUT_MODEL
+    print(
+        f"[Scout 摘要] 模型：{scout_label} | 提示詞：{prompt_source} | "
+        f"預篩後候選：{len(filtered_candidates)}/{len(candidates)} | 批次：{len(batches)}"
+    )
+
     batch_results: list[dict[str, Any]] = []
     event_records: dict[str, dict[str, Any]] = {}
 
@@ -1102,7 +1323,12 @@ def run_triage(
     known_fp_meta: dict[str, dict[str, Any]] = dict(inherited_fp_meta)
     new_fps: list[str] = []
     update_keys: list[str] = []
-    total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    pre_usage = pre_triage_report.get("usage") or {}
+    total_usage = {
+        "prompt_tokens": int(pre_usage.get("prompt_tokens") or 0),
+        "candidates_tokens": int(pre_usage.get("candidates_tokens") or 0),
+        "total_tokens": int(pre_usage.get("total_tokens") or 0),
+    }
     total_ad_skipped = 0
 
     skipped_digest_hits = 0
@@ -1123,6 +1349,7 @@ def run_triage(
             existing_fp_meta=known_fp_meta,
             summary_max_chars=summary_max_chars,
             max_retries=max_retries,
+            priority_fps=set(new_fps),
         )
         batch_results.append(res)
         total_ad_skipped += int(res.get("advertorial_skipped") or 0)
@@ -1472,6 +1699,8 @@ def run_triage(
         "invalid_match_dropped": invalid_match_dropped,
         "append_update_count": len(update_keys),
         "candidate_count": len(candidates),
+        "pre_triage_kept_count": len(filtered_candidates),
+        "pre_triage": pre_triage_report,
         "processed_batch_count": len(batch_results),
         "planned_batch_count": len(batches),
         "ok_batch_count": ok_batches,

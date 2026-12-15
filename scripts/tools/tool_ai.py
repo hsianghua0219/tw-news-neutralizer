@@ -106,9 +106,22 @@ def create_genai_client(api_key: str) -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
+def _build_thinking_config(thinking_level: str | None) -> Any | None:
+    """依指定思考層級建構 ThinkingConfig（如 `MINIMAL`）；不支援時回傳 None。"""
+    level = str(thinking_level or "").strip().upper()
+    if not level or not hasattr(types, "ThinkingConfig"):
+        return None
+    try:
+        return types.ThinkingConfig(thinking_level=level)
+    except Exception:
+        return None
+
+
 def build_json_generation_config(
     system_instruction: str = "",
     temperature: float | None = 0.1,
+    thinking_level: str | None = None,
+    max_output_tokens: int | None = None,
 ) -> types.GenerateContentConfig:
     """組裝固定回傳 `application/json` 的模型生成設定物件。"""
     kwargs: dict[str, Any] = {
@@ -118,12 +131,19 @@ def build_json_generation_config(
         kwargs["system_instruction"] = system_instruction
     if temperature is not None:
         kwargs["temperature"] = temperature
+    thinking_cfg = _build_thinking_config(thinking_level)
+    if thinking_cfg is not None:
+        kwargs["thinking_config"] = thinking_cfg
+    if max_output_tokens is not None and max_output_tokens > 0:
+        kwargs["max_output_tokens"] = int(max_output_tokens)
     return types.GenerateContentConfig(**kwargs)
 
 
 def build_text_generation_config(
     system_instruction: str = "",
     temperature: float | None = 0.1,
+    thinking_level: str | None = None,
+    max_output_tokens: int | None = None,
 ) -> types.GenerateContentConfig:
     """組裝純文字回傳的模型生成設定物件。"""
     kwargs: dict[str, Any] = {}
@@ -131,6 +151,11 @@ def build_text_generation_config(
         kwargs["system_instruction"] = system_instruction
     if temperature is not None:
         kwargs["temperature"] = temperature
+    thinking_cfg = _build_thinking_config(thinking_level)
+    if thinking_cfg is not None:
+        kwargs["thinking_config"] = thinking_cfg
+    if max_output_tokens is not None and max_output_tokens > 0:
+        kwargs["max_output_tokens"] = int(max_output_tokens)
     return types.GenerateContentConfig(**kwargs)
 
 
@@ -141,14 +166,17 @@ def _resolve_model_config(
     """依模型相容性調整生成設定（Gemini 4 系列不支援 temperature 等取樣參數）。"""
     normalized = str(model_name or "").strip().lower()
     if normalized.startswith("gemini-4-") and hasattr(config, "model_copy"):
-        return config.model_copy(
-            update={
-                "temperature": None,
-                "top_p": None,
-                "top_k": None,
-                "candidate_count": None,
-            }
-        )
+        updates: dict[str, Any] = {
+            "temperature": None,
+            "top_p": None,
+            "top_k": None,
+            "candidate_count": None,
+        }
+        t_cfg = getattr(config, "thinking_config", None)
+        t_lvl = str(getattr(t_cfg, "thinking_level", "") or "").strip().upper()
+        if "MINIMAL" in t_lvl:
+            updates["thinking_config"] = None
+        return config.model_copy(update=updates)
     return config
 
 
@@ -311,6 +339,8 @@ def call_gemma_semantic_judge(
     system_instruction: str = "",
     expect_json: bool = False,
     temperature: float | None = 0.1,
+    thinking_level: str | None = "MINIMAL",
+    max_output_tokens: int | None = None,
     client: genai.Client | None = None,
     api_key: str | None = None,
     max_retries: int = 3,
@@ -321,6 +351,7 @@ def call_gemma_semantic_judge(
 
     調度規則：
     - 於 `gemma-4-31b-it` 與 `gemma-4-26b-a4b-it` 之間自動輪替（無 30 秒等待間隔）。
+    - 預設套用 `thinking_level="MINIMAL"` 嚴格壓抑發散思考 Token。
     - 同一模型報錯不重試不等待，直接降級切換另一顆 Gemma 4；兩者皆失敗才走總備援。
 
     輸入：
@@ -328,6 +359,8 @@ def call_gemma_semantic_judge(
     - system_instruction: 選填系統指令。
     - expect_json: True 回傳 JSON 並解析至 `data`；False 回傳純文字。
     - temperature: 取樣溫度（預設 0.1）。
+    - thinking_level: 思考層級（預設 `"MINIMAL"` 禁止發散思考）。
+    - max_output_tokens: 選填最大輸出 Token 上限。
     - client, api_key: 選填 GenAI 用戶端或 API Key（預設讀取 `GEMINI_KEY_SCOUT` / `GEMINI_API_KEY`）。
     - max_retries: 總備援層的 503 重試次數（Gemma 4 本身固定為 0 次重試）。
     - rotation_index: 選填輪替序號（未指定時自動遞增輪替）。
@@ -337,9 +370,19 @@ def call_gemma_semantic_judge(
     """
     active_client = client or create_genai_client(api_key or resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY"))
     config = (
-        build_json_generation_config(system_instruction=system_instruction, temperature=temperature)
+        build_json_generation_config(
+            system_instruction=system_instruction,
+            temperature=temperature,
+            thinking_level=thinking_level,
+            max_output_tokens=max_output_tokens,
+        )
         if expect_json
-        else build_text_generation_config(system_instruction=system_instruction, temperature=temperature)
+        else build_text_generation_config(
+            system_instruction=system_instruction,
+            temperature=temperature,
+            thinking_level=thinking_level,
+            max_output_tokens=max_output_tokens,
+        )
     )
     gemma_chain = _next_gemma_semantic_chain(rotation_index=rotation_index)
     response, used_model = call_with_fallback_chain(
