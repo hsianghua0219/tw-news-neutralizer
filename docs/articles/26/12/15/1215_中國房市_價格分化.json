@@ -1,0 +1,86 @@
+{
+  "fp": "1215_中國房市_價格分化",
+  "content_type": "digest",
+  "slot": "run_1225",
+  "generated_at": "2026-12-15T12:25:11+08:00",
+  "title": "中國11月新房價格走勢分化 一線城市漲跌互見",
+  "category": "國際",
+  "tag": "中國房市",
+  "published_at": "2026-12-15T11:13:50+08:00",
+  "background": "中國國家統計局數據顯示，11月一線城市新房價格走勢分化，北京年增率為負，其餘一線城市上漲；二三線城市則普遍面臨價格承壓。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "中國11月新房價格走勢分化 一線城市漲、二三線跌",
+      "url": "https://www.cna.com.tw/news/acn/202612150066.aspx",
+      "published_at": "2026-12-15T11:13:50+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "中國11月新房價格走勢分化 一線城市漲、二三線跌 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tbHpNUU92N296S1NTcWhSNEJkTUtOMEpsb3dKaWJCYjFoY3JoOGplb3hrVG1hTHBYcjRKaXUwTVh3b2ZETlVUNGE1cTIwTTFjVkFWNkNTQnFOd0lwTGpZ0gFfQVVfeXFMTm1sek1RT3Y3b3pLU1NxaFI0QmRNS04wSmxvd0ppYkJiMWhjcmg4amVveGtUbWFMcFhyNEppdTBNWHdvZkROVVQ0YTVxMjBNMWNWQVY2Q1NCcU53SXBMalk?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:22:05 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鉅亨網",
+      "title": "中國10月新建住宅價格持續下跌 年減2.4%為近一年最小跌幅 - 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xaDhBS1hYUjJiQWRJWkppVUFZczI5cFlxUDhfRkRyY0VQbW1rMkhITDVzQWtQVmt0TktCMnFleVFoeEpyN1hRZGFJelRvbGs?oc=5",
+      "published_at": "Mon, 16 Nov 2026 08:00:00 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "經濟日報",
+    "鉅亨網"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "中國11月新房價格走勢分化 一線城市漲、二三線跌 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tbHpNUU92N296S1NTcWhSNEJkTUtOMEpsb3dKaWJCYjFoY3JoOGplb3hrVG1hTHBYcjRKaXUwTVh3b2ZETlVUNGE1cTIwTTFjVkFWNkNTQnFOd0lwTGpZ0gFfQVVfeXFMTm1sek1RT3Y3b3pLU1NxaFI0QmRNS04wSmxvd0ppYkJiMWhjcmg4amVveGtUbWFMcFhyNEppdTBNWHdvZkROVVQ0YTVxMjBNMWNWQVY2Q1NCcU53SXBMalk?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:22:05 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鉅亨網",
+      "title": "中國10月新建住宅價格持續下跌 年減2.4%為近一年最小跌幅 - 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xaDhBS1hYUjJiQWRJWkppVUFZczI5cFlxUDhfRkRyY0VQbW1rMkhITDVzQWtQVmt0TktCMnFleVFoeEpyN1hRZGFJelRvbGs?oc=5",
+      "published_at": "Mon, 16 Nov 2026 08:00:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_中國房市_價格分化.json",
+  "primary_source": {
+    "batch_code": "N5",
+    "id": "https://www.cna.com.tw/news/acn/202612150066.aspx",
+    "source": "中央通訊社",
+    "title": "中國11月新房價格走勢分化 一線城市漲、二三線跌",
+    "url": "https://www.cna.com.tw/news/acn/202612150066.aspx",
+    "published_at": "2026-12-15T11:13:50+08:00",
+    "summary": "（中央社記者李雅雯上海15日電）中國國家統計局最新統計資料顯示，11月北京新房價格年增率為負，但其他一線城市均為上漲；二、三線城市新房價格僅少數城市呈現上漲，其他城市持續承壓。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20261215/1200x900_wmky_0_C20261215000017.jpg",
+  "importance_score": 20.0
+}

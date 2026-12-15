@@ -1,13 +1,13 @@
 {
   "fp": "1214_南韓潛艦零件_走私調查",
   "content_type": "edition",
-  "slot": "run_0445",
+  "slot": "run_1225",
   "generated_at": "2026-12-15T04:45:27+08:00",
   "title": "南韓警方調查潛艦零件涉非法輸出台灣 國防部暫無回應海鯤號進度",
   "category": "政治",
   "tag": "國防軍事",
   "published_at": "2026-12-14T21:22:06+08:00",
-  "background": "南韓媒體報導，南韓慶尚南道警察廳安保搜查科證實，已依涉嫌違反《對外貿易法》，對一名曾因洩漏潛艦設計圖遭判刑的前南韓海軍中校、現任軍工企業代表「A某」等2人立案調查。警方近期針對其位於慶南巨濟與釜山等辦公室展開扣押搜查，釐清是否將南韓製造長達8公尺的潛艦魚雷發射管非法運往台灣，並質疑相關零件可能用於台灣國造潛艦原型艦「海鯤號」。針對韓媒報導內容，我國國防部與海軍截至發稿前均未進行正式回覆。與此同時，海鯤號交艦延宕與海測進度亦成為國內立法院質詢焦點。國防部長顧立雄於立法院坦言，目前原型艦海測完成時間與具體交艦時程仍無法預估，國防部強調測試將以安全與品質達標為首要考量。國造潛艦計畫涉及跨國法規規範、技術組裝與國防預算審查。隨著南韓警方展開司法調查，國內朝野立委亦針對交艦進度、違約金及後續艦預算提出討論，後續發展備受關注。",
+  "background": "南韓媒體報導，南韓慶尚南道警察廳安保搜查科證實，已依涉嫌違反《對外貿易法》，對一名曾因洩漏潛艦設計圖遭判刑的前南韓海軍中校、現任軍工企業代表「A某」等2人立案調查。警方近期針對其位於慶南巨濟與釜山等辦公室展開扣押搜查，釐清是否將南韓製造長達8公尺的潛艦魚雷發射管非法運往台灣，並質疑相關零件可能用於台灣國造潛艦原型艦「海鯤號」。針對韓媒報導內容，我國國防部與海軍截至發稿前均未進行正式回覆。與此同時，海鯤號交艦延宕與海測進度亦成為國內立法院質詢焦點。國防部長顧立雄於立法院坦言，目前原型艦海測完成時間與具體交艦時程仍無法預估，國防部強調測試將以安全與品質達標為首要考量。國造潛艦計畫涉及跨國法規規範、技術組裝與國防預算審查。隨著南韓警方展開司法調查，國內朝野立委亦針對交艦進度、違約金及後續艦預算提出討論，後續發展備受關注。\n\n【後續進展｜12/15 12:25】針對南韓媒體報導潛艦魚雷發射管涉嫌非法出口至台灣並疑供海鯤號使用一事，我國海軍參謀長朱惠民中將表示，潛艦國造為委託台船依約建造，相關裝備商源屬台船機敏資訊，不予評論；行政院長卓榮泰受訪時也表示沒有進一步評論。",
   "perspectives": {
     "side_a": {
       "label": "南韓司法調查單位與媒體報導",
@@ -21,7 +21,9 @@
       "points": [
         "國防部與海軍針對韓媒報導涉及走私之指控暫未進行公開回覆。",
         "國防部長顧立雄說明，海鯤號海測與交艦時程以安全與品質達標為前提，目前尚無確切時間表。",
-        "立法院朝野立委關注海鯤號海測進度與合約執行狀況，要求確保測試品質並釐清時程管理。"
+        "立法院朝野立委關注海鯤號海測進度與合約執行狀況，要求確保測試品質並釐清時程管理。",
+        "海軍參謀長朱惠民表示，潛艦裝備商源屬台船機敏資訊，對外媒報導不予評論。",
+        "行政院長卓榮泰對此案表示沒有進一步評論。"
       ]
     }
   },
@@ -78,6 +80,56 @@
       "title": "台日友好！看好台灣潛艦商機 日方擬提「技術、零件合作」",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.setn.com%2fnews%2f170997&c=6091274852541421072&mkt=zh-tw",
       "published_at": "Sun, 07 Aug 2016 00:39:00 GMT"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "自由時報",
+      "title": "南韓警方追查！傳魚雷發射管走私台灣 疑已供海鯤號使用",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SdWNrcnJnWEwzSXpHZ3ZscFpPdWExUkdaZU9mNENuVk5DQmZZeFplaExNa0YtRGk3eFNBVVIyNEhkaDlIUXhrUll1cjZ2MjhuRGRVU3FCSFJHVmhJV0p3VXNuZ21kM1RWZmfSAW9BVV95cUxQZmk5c0RFN2JNQTNIaHlBYlZ2Ui1fYlFjWGVjTG93cjNOS01GaVd5U0k3S29GTWVOOHZfWWs3R20wd0RMOUwxUVVUVDF3Y2JxSGRPVzRZS241SEx5cUFhRmZqZWdXRVl1QXJueVJwYkE?oc=5",
+      "published_at": "2026-12-15T05:59:00+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "韓警查魚雷管案 海軍：海鯤號裝備商源屬機敏資訊不評論",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c199641e4e7b869d737209ce7c0b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259F%2593%25E8%25AD%25A6%25E6%259F%25A5%25E9%25AD%259A%25E9%259B%25B7%25E7%25AE%25A1%25E6%25A1%2588-%25E6%25B5%25B7%25E8%25BB%258D-%25E6%25B5%25B7%25E9%25AF%25A4%25E8%2599%259F%25E8%25A3%259D%25E5%2582%2599%25E5%2595%2586%25E6%25BA%2590%25E5%25B1%25AC%25E6%25A9%259F%25E6%2595%258F%25E8%25B3%2587%25E8%25A8%258A%25E4%25B8%258D%25E8%25A9%2595%25E8%25AB%2596-034052313.html&c=11600965382168617203&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fv2A6luxBH-0kwVoPbDYvg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "與海鯤號有關？韓媒驚爆「魚雷發射管」走私台灣 卓榮泰：沒評論",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c199641e4e7b869d737209ce7c0b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2588%2587%25E6%25B5%25B7%25E9%25AF%25A4%25E8%2599%259F%25E6%259C%2589%25E9%2597%259C-%25E9%259F%2593%25E5%25AA%2592%25E9%25A9%259A%25E7%2588%2586-%25E9%25AD%259A%25E9%259B%25B7%25E7%2599%25BC%25E5%25B0%2584%25E7%25AE%25A1-%25E8%25B5%25B0%25E7%25A7%2581%25E5%258F%25B0%25E7%2581%25A3-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-031739286.html&c=16426227849428030664&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.l5cWBCkctIscguAzo148Dg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "與海鯤號有關？韓媒爆潛艦魚雷管非法出口台灣 海軍回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c199641e4e7b869d737209ce7c0b&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11191038&c=12212321435922714214&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 14:05:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由時報",
+      "title": "韓警查魚雷管案 海軍：海鯤號裝備商源屬機敏資訊不評論 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNkpzOTRQVkQ4MkxTVGV6SEVONHRLbm9pSnBNX0ZfMUZzb013X09qSkJIaDlyYTJjeVFmSUtXenNpZW95Z3hMdWdENDN3QmRma3Zvdm5Tcm9wd2RZTjNmb0NfT0N2Zi1acEHSAW9BVV95cUxPVmplTXBKRXlEVkt4Y2kyODdpVzg4TVpYSUdmQ292S1hTWkpxM1JGaENsNDhNOTU3NzN6Nmt4cDA3SFpETlRkZUZKWkpvSzNySllxRC1wMERoX3RhUzNZUlhKb0Y0ZVBZQlBHbThkN0U?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:40:52 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "海鯤號何時交艦？郭璽：IPMS不改遙遙無期- 政治 - 中時新聞網",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pVkhtSTdhdUNVWVRRZ0VPVDFCWjlzMWpWOXJ3Rk1pUDFjeFFmWENzdk9xb2VqalFSVmkzQTVFd1BOVm0xd1ZQVmxwRzlJb1pDLXMzbXVuSXZvN29pU3lIN3IzYjJkeXRwZUlEc3V3?oc=5",
+      "published_at": "Mon, 14 Dec 2026 09:24:41 GMT"
     }
   ],
   "source_names": [
@@ -85,7 +137,10 @@
     "中時新聞網",
     "NOWnews今日新聞",
     "聯合新聞網",
-    "三立新聞網"
+    "三立新聞網",
+    "自由時報",
+    "Yahoo奇摩新聞",
+    "風傳媒"
   ],
   "related_links": [
     {
@@ -130,6 +185,48 @@
       "title": "台日友好！看好台灣潛艦商機 日方擬提「技術、零件合作」",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2055866f654142a0d2d03473954e52&url=https%3a%2f%2fwww.setn.com%2fnews%2f170997&c=6091274852541421072&mkt=zh-tw",
       "published_at": "Sun, 07 Aug 2016 00:39:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "韓警查魚雷管案 海軍：海鯤號裝備商源屬機敏資訊不評論",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c199641e4e7b869d737209ce7c0b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259F%2593%25E8%25AD%25A6%25E6%259F%25A5%25E9%25AD%259A%25E9%259B%25B7%25E7%25AE%25A1%25E6%25A1%2588-%25E6%25B5%25B7%25E8%25BB%258D-%25E6%25B5%25B7%25E9%25AF%25A4%25E8%2599%259F%25E8%25A3%259D%25E5%2582%2599%25E5%2595%2586%25E6%25BA%2590%25E5%25B1%25AC%25E6%25A9%259F%25E6%2595%258F%25E8%25B3%2587%25E8%25A8%258A%25E4%25B8%258D%25E8%25A9%2595%25E8%25AB%2596-034052313.html&c=11600965382168617203&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fv2A6luxBH-0kwVoPbDYvg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "與海鯤號有關？韓媒驚爆「魚雷發射管」走私台灣 卓榮泰：沒評論",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c199641e4e7b869d737209ce7c0b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2588%2587%25E6%25B5%25B7%25E9%25AF%25A4%25E8%2599%259F%25E6%259C%2589%25E9%2597%259C-%25E9%259F%2593%25E5%25AA%2592%25E9%25A9%259A%25E7%2588%2586-%25E9%25AD%259A%25E9%259B%25B7%25E7%2599%25BC%25E5%25B0%2584%25E7%25AE%25A1-%25E8%25B5%25B0%25E7%25A7%2581%25E5%258F%25B0%25E7%2581%25A3-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-031739286.html&c=16426227849428030664&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:05:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.l5cWBCkctIscguAzo148Dg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "與海鯤號有關？韓媒爆潛艦魚雷管非法出口台灣 海軍回應了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c199641e4e7b869d737209ce7c0b&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11191038&c=12212321435922714214&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 14:05:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "自由時報",
+      "title": "韓警查魚雷管案 海軍：海鯤號裝備商源屬機敏資訊不評論 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNkpzOTRQVkQ4MkxTVGV6SEVONHRLbm9pSnBNX0ZfMUZzb013X09qSkJIaDlyYTJjeVFmSUtXenNpZW95Z3hMdWdENDN3QmRma3Zvdm5Tcm9wd2RZTjNmb0NfT0N2Zi1acEHSAW9BVV95cUxPVmplTXBKRXlEVkt4Y2kyODdpVzg4TVpYSUdmQ292S1hTWkpxM1JGaENsNDhNOTU3NzN6Nmt4cDA3SFpETlRkZUZKWkpvSzNySllxRC1wMERoX3RhUzNZUlhKb0Y0ZVBZQlBHbThkN0U?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:40:52 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "海鯤號何時交艦？郭璽：IPMS不改遙遙無期- 政治 - 中時新聞網",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pVkhtSTdhdUNVWVRRZ0VPVDFCWjlzMWpWOXJ3Rk1pUDFjeFFmWENzdk9xb2VqalFSVmkzQTVFd1BOVm0xd1ZQVmxwRzlJb1pDLXMzbXVuSXZvN29pU3lIN3IzYjJkeXRwZUlEc3V3?oc=5",
+      "published_at": "Mon, 14 Dec 2026 09:24:41 GMT"
     }
   ],
   "article_file": "./articles/26/12/14/1214_南韓潛艦零件_走私調查.json",
@@ -146,7 +243,21 @@
     "google_hot_score": 20.0,
     "google_fallback": true
   },
-  "supplemental_refs": [],
+  "supplemental_refs": [
+    {
+      "batch_code": "N18",
+      "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SdWNrcnJnWEwzSXpHZ3ZscFpPdWExUkdaZU9mNENuVk5DQmZZeFplaExNa0YtRGk3eFNBVVIyNEhkaDlIUXhrUll1cjZ2MjhuRGRVU3FCSFJHVmhJV0p3VXNuZ21kM1RWZmfSAW9BVV95cUxQZmk5c0RFN2JNQTNIaHlBYlZ2Ui1fYlFjWGVjTG93cjNOS01GaVd5U0k3S29GTWVOOHZfWWs3R20wd0RMOUwxUVVUVDF3Y2JxSGRPVzRZS241SEx5cUFhRmZqZWdXRVl1QXJueVJwYkE?oc=5",
+      "source": "自由時報",
+      "title": "南韓警方追查！傳魚雷發射管走私台灣 疑已供海鯤號使用",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SdWNrcnJnWEwzSXpHZ3ZscFpPdWExUkdaZU9mNENuVk5DQmZZeFplaExNa0YtRGk3eFNBVVIyNEhkaDlIUXhrUll1cjZ2MjhuRGRVU3FCSFJHVmhJV0p3VXNuZ21kM1RWZmfSAW9BVV95cUxQZmk5c0RFN2JNQTNIaHlBYlZ2Ui1fYlFjWGVjTG93cjNOS01GaVd5U0k3S29GTWVOOHZfWWs3R20wd0RMOUwxUVVUVDF3Y2JxSGRPVzRZS241SEx5cUFhRmZqZWdXRVl1QXJueVJwYkE?oc=5",
+      "published_at": "2026-12-15T05:59:00+08:00",
+      "summary": "南韓警方追查！傳魚雷發射管走私台灣 疑已供海鯤號使用 自由時報 韓警查魚雷管案 海軍：海鯤號裝備商源屬機敏資訊不評論 自由時報 韓媒：韓製魚雷發射管走私台灣 疑與海鯤號有關 UDN 與海鯤號有關？韓媒爆潛艦魚雷管非法出口台灣 海軍回應了 | 張曜麟 | 新聞 風傳媒 與海鯤號有關？韓媒驚爆「魚雷發射管」走私台灣 卓榮泰：沒評論 Yahoo新聞",
+      "role": "整合採納",
+      "google_hot_rank": 10,
+      "google_hot_score": 13.36,
+      "google_fallback": true
+    }
+  ],
   "related_coverage": [
     {
       "role": "相關新聞",
@@ -196,5 +307,13 @@
   "google_hot_rank": 1,
   "google_hot_score": 20.0,
   "google_fallback": true,
-  "importance_score": 61.0
+  "importance_score": 80.0,
+  "updates": [
+    {
+      "slot": "run_1225",
+      "updated_at": "2026-12-15T12:25:11+08:00",
+      "note": "針對南韓媒體報導潛艦魚雷發射管涉嫌非法出口至台灣並疑供海鯤號使用一事，我國海軍參謀長朱惠民中將表示，潛艦國造為委託台船依約建造，相關裝備商源屬台船機敏資訊，不予評論；行政院長卓榮泰受訪時也表示沒有進一步評論。"
+    }
+  ],
+  "updated_at": "2026-12-15T12:25:11+08:00"
 }

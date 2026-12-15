@@ -1,0 +1,200 @@
+{
+  "fp": "1215_台股重挫_台積電跌破2000",
+  "content_type": "edition",
+  "slot": "run_1225",
+  "generated_at": "2026-12-15T12:25:11+08:00",
+  "title": "美股科技股走弱影響 台股重挫失守3.6萬點與台積電跌破2000元",
+  "category": "科技",
+  "tag": "台股震盪",
+  "published_at": "2026-12-15T09:04:25+08:00",
+  "background": "台股於15日遭遇強烈賣壓，加權指數開盤後一路震盪走低，盤中一度重挫逾千點，最低觸及35,980.87點，失守36,000點整數大關。作為權值股指標的台積電（2330）亦受拖累，盤中一度下跌50元，跌破2,000元關卡並重返1字頭，引發市場高度關注與集中賣壓湧現。本次股市震盪主因受美股科技股全面走弱影響，其中費城半導體指數單日收跌3.07%。此外，市場近期面臨多重利空因素交織，包含對AI產業融資與資安風險的疑慮、美國聯邦準備理事會（Fed）態度偏向鷹派，以及台指期結算在即與地緣政治議題等多重指標，進一步加劇投資人的觀望情緒與市場恐慌。在個股與板塊表現方面，AI相關概念股普遍承受較大賣壓，包含欣興、聯茂等產業鏈個股均出現明顯跌幅。法人機構指出，短線市場波動劇烈，若恐慌情緒持續蔓延，需警惕市場出現踩踏式殺盤。然而，亦有市場資深人士與分析觀點認為，隨著眾多個股估值大幅拉回，當前市場股價相較歷史高點已呈現極具吸引力的長期投資空間。",
+  "perspectives": {
+    "side_a": {
+      "label": "機構法人與審慎風險派",
+      "points": [
+        "指出市場當前面臨AI融資疑慮、資安風險及聯準會偏鷹立場等三大利空夾擊。",
+        "警告短線若恐慌情緒升溫恐引發連鎖踩踏式殺盤，止跌關鍵在於外資是否重新回補權值股。"
+      ]
+    },
+    "side_b": {
+      "label": "市場價值與逢低布局派",
+      "points": [
+        "認為台股與台積電大幅修正後的估值已具備極高的長期吸引力，價格優勢媲美歷史低點。",
+        "分析指出已有眾多個股股價落入安全估值區間，市場震盪反而提供中長期資金分批布建的契機。"
+      ]
+    }
+  },
+  "notice": "金融市場波動劇烈，投資人應審慎評估風險並注意資金控管。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "自由財經",
+      "title": "台股開盤》台積電跌破2000元大關 指數跌近800點",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pMXplT19KM1FXdmJHT0NSM2RIUkh2MkdPYW00dTQ3NE42c2JMa0RuSk8tZ0x2c2tvalRyTXJDaHZzeTI3V3I5b3FtcFpPdHJLalc3UmdGcHhrMzdZcjVn0gFkQVVfeXFMTUdZd0VJWGlRM0RIOHd3bVFfRF9NT05DVE9UTFBLRDljU2YybUdqZXFJb2hjLWx6QURMX2FyWGxQOEVHTUw0NXVLbDBxWlFPdGNsem9rbHdVamh6djFnQ09ZWkJNVA?oc=5",
+      "published_at": "2026-12-15T09:04:25+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台股盤中重挫千點後跌勢收斂 台積電一度跌破2000元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E7%259B%25A4%25E4%25B8%25AD%25E9%2587%258D%25E6%258C%25AB%25E5%258D%2583%25E9%25BB%259E%25E5%25BE%258C%25E8%25B7%258C%25E5%258B%25A2%25E6%2594%25B6%25E6%2596%2582-%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E4%25B8%2580%25E5%25BA%25A6%25E8%25B7%258C%25E7%25A0%25B42000%25E5%2585%2583-032014202.html&c=8811135375134813034&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lbGBfeKnUkX92RnqJf9LGw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "台股摔破3萬6「現在進場算便宜？」達人點名3產業：可翻財報了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%2586%25B1%25E9%2596%2580%25E8%2582%25A1%25E7%25A5%25A8%2f%25E5%258F%25B0%25E8%2582%25A1%25E6%2591%2594%25E7%25A0%25B43%25E8%2590%25AC6-%25E7%258F%25BE%25E5%259C%25A8%25E9%2580%25B2%25E5%25A0%25B4%25E7%25AE%2597%25E4%25BE%25BF%25E5%25AE%259C-%25E9%2581%2594%25E4%25BA%25BA%25E9%25BB%259E%25E5%2590%258D3%25E7%2594%25A2%25E6%25A5%25AD-%25E5%258F%25AF%25E7%25BF%25BB%25E8%25B2%25A1%25E5%25A0%25B1%25E4%25BA%2586%2far-AA2jzqVr&c=4158139184839383899&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.g9pIrb0pq5mAfZlJrdC4lA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "台積電跌回1字頭！三大利空壓境 台股接下來該怎麼操作？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9940745&c=9621389662853212454&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2fcgIppl5ysq0uq9YVXtrA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "title": "台股盤中重挫千點後跌勢收斂 台積電一度跌破2000元 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxNdGVKaHREZk5EUmZEMmE0QUt5UVg2aklqQkVvaF8zWk9KV3c5eGFpbnlueGhXd3VCSlc4VS03TUZEZURPTXVKdk1qa1NMRzFxS3NEemxNb3lqU0RTUDkxT0xmWjk1TU55QUl2dkIxX2pJWkU4Ny1EMy04aGNYQnh1U2ozdi1xZFZXNUFKZzV2d1pLbzJfZFRvZTFSeHc1U2s5UjZGc3FHRzdOSVk2Q2FlTXlrMkVfS1RCcjEzVzhkTnJPUUo0cnBYQk5uN245S2E4YTMwLV9QMkpmVkF3OGFyWW9KOFJFVEFCTjBNdUVGSmMxVkJjWnVySnBiMnhNbWNMd3ltY3haTjlFejlrb0F4Vzg2T2xPNHVCLThta0ZBdm51bFpncFpMR2twVEhUTDl3QVNvQTZCRDNPX1kwcFItZUg4MG5YUEJSUHR3LVVIRUwwbFhhZVE?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:19:42 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鉅亨網",
+      "title": "台股變盤警報響起！PQC資金大轉向，下一檔鑽石股即將浮現？- 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tc3BZWmdWYi1MTlZ4eTNuNHUxUVFkU18tNVZrWERlZGxNb08xSVBKbEQxZ3FGOWlZMWNud1ViMHh0SzVjcHZSb2JTQQ?oc=5",
+      "published_at": "Mon, 14 Dec 2026 10:15:40 GMT"
+    }
+  ],
+  "source_names": [
+    "自由財經",
+    "Yahoo奇摩新聞",
+    "ETtoday新聞雲 on MSN",
+    "經濟日報",
+    "Yahoo新聞",
+    "鉅亨網"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台股盤中重挫千點後跌勢收斂 台積電一度跌破2000元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E7%259B%25A4%25E4%25B8%25AD%25E9%2587%258D%25E6%258C%25AB%25E5%258D%2583%25E9%25BB%259E%25E5%25BE%258C%25E8%25B7%258C%25E5%258B%25A2%25E6%2594%25B6%25E6%2596%2582-%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E4%25B8%2580%25E5%25BA%25A6%25E8%25B7%258C%25E7%25A0%25B42000%25E5%2585%2583-032014202.html&c=8811135375134813034&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lbGBfeKnUkX92RnqJf9LGw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "台股摔破3萬6「現在進場算便宜？」達人點名3產業：可翻財報了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%2586%25B1%25E9%2596%2580%25E8%2582%25A1%25E7%25A5%25A8%2f%25E5%258F%25B0%25E8%2582%25A1%25E6%2591%2594%25E7%25A0%25B43%25E8%2590%25AC6-%25E7%258F%25BE%25E5%259C%25A8%25E9%2580%25B2%25E5%25A0%25B4%25E7%25AE%2597%25E4%25BE%25BF%25E5%25AE%259C-%25E9%2581%2594%25E4%25BA%25BA%25E9%25BB%259E%25E5%2590%258D3%25E7%2594%25A2%25E6%25A5%25AD-%25E5%258F%25AF%25E7%25BF%25BB%25E8%25B2%25A1%25E5%25A0%25B1%25E4%25BA%2586%2far-AA2jzqVr&c=4158139184839383899&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.g9pIrb0pq5mAfZlJrdC4lA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "台積電跌回1字頭！三大利空壓境 台股接下來該怎麼操作？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9940745&c=9621389662853212454&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2fcgIppl5ysq0uq9YVXtrA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "title": "台股盤中重挫千點後跌勢收斂 台積電一度跌破2000元 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxNdGVKaHREZk5EUmZEMmE0QUt5UVg2aklqQkVvaF8zWk9KV3c5eGFpbnlueGhXd3VCSlc4VS03TUZEZURPTXVKdk1qa1NMRzFxS3NEemxNb3lqU0RTUDkxT0xmWjk1TU55QUl2dkIxX2pJWkU4Ny1EMy04aGNYQnh1U2ozdi1xZFZXNUFKZzV2d1pLbzJfZFRvZTFSeHc1U2s5UjZGc3FHRzdOSVk2Q2FlTXlrMkVfS1RCcjEzVzhkTnJPUUo0cnBYQk5uN245S2E4YTMwLV9QMkpmVkF3OGFyWW9KOFJFVEFCTjBNdUVGSmMxVkJjWnVySnBiMnhNbWNMd3ltY3haTjlFejlrb0F4Vzg2T2xPNHVCLThta0ZBdm51bFpncFpMR2twVEhUTDl3QVNvQTZCRDNPX1kwcFItZUg4MG5YUEJSUHR3LVVIRUwwbFhhZVE?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:19:42 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鉅亨網",
+      "title": "台股變盤警報響起！PQC資金大轉向，下一檔鑽石股即將浮現？- 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tc3BZWmdWYi1MTlZ4eTNuNHUxUVFkU18tNVZrWERlZGxNb08xSVBKbEQxZ3FGOWlZMWNud1ViMHh0SzVjcHZSb2JTQQ?oc=5",
+      "published_at": "Mon, 14 Dec 2026 10:15:40 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_台股重挫_台積電跌破2000.json",
+  "primary_source": {
+    "batch_code": "N20",
+    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pMXplT19KM1FXdmJHT0NSM2RIUkh2MkdPYW00dTQ3NE42c2JMa0RuSk8tZ0x2c2tvalRyTXJDaHZzeTI3V3I5b3FtcFpPdHJLalc3UmdGcHhrMzdZcjVn0gFkQVVfeXFMTUdZd0VJWGlRM0RIOHd3bVFfRF9NT05DVE9UTFBLRDljU2YybUdqZXFJb2hjLWx6QURMX2FyWGxQOEVHTUw0NXVLbDBxWlFPdGNsem9rbHdVamh6djFnQ09ZWkJNVA?oc=5",
+    "source": "自由財經",
+    "title": "台股開盤》台積電跌破2000元大關 指數跌近800點",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pMXplT19KM1FXdmJHT0NSM2RIUkh2MkdPYW00dTQ3NE42c2JMa0RuSk8tZ0x2c2tvalRyTXJDaHZzeTI3V3I5b3FtcFpPdHJLalc3UmdGcHhrMzdZcjVn0gFkQVVfeXFMTUdZd0VJWGlRM0RIOHd3bVFfRF9NT05DVE9UTFBLRDljU2YybUdqZXFJb2hjLWx6QURMX2FyWGxQOEVHTUw0NXVLbDBxWlFPdGNsem9rbHdVamh6djFnQ09ZWkJNVA?oc=5",
+    "published_at": "2026-12-15T09:04:25+08:00",
+    "summary": "台股開盤》台積電跌破2000元大關 指數跌近800點 自由財經 台股重挫、前波低點岌岌可危？法人憂發生「一情況」恐爆踐踏式殺盤 UDN AI股持續倒地！「這檔」外資降評打擊、翻黑挫逾2% 「股后」、欣興、聯茂領跌超5% Yahoo股市 台股開盤／台積電跌50元！台股跌逾400點 AI股賣壓又來了 三立新聞 股災求生／台積電跌破2000元！多頭總司令張錫喊超級甜甜價 台股便宜程度媲美金融海嘯 Yahoo新聞",
+    "role": "整合採納",
+    "google_hot_rank": 15,
+    "google_hot_score": 10.02,
+    "google_fallback": true
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "台股盤中重挫千點後跌勢收斂 台積電一度跌破2000元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E8%2582%25A1%25E7%259B%25A4%25E4%25B8%25AD%25E9%2587%258D%25E6%258C%25AB%25E5%258D%2583%25E9%25BB%259E%25E5%25BE%258C%25E8%25B7%258C%25E5%258B%25A2%25E6%2594%25B6%25E6%2596%2582-%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E4%25B8%2580%25E5%25BA%25A6%25E8%25B7%258C%25E7%25A0%25B42000%25E5%2585%2583-032014202.html&c=8811135375134813034&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lbGBfeKnUkX92RnqJf9LGw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "台股摔破3萬6「現在進場算便宜？」達人點名3產業：可翻財報了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%2586%25B1%25E9%2596%2580%25E8%2582%25A1%25E7%25A5%25A8%2f%25E5%258F%25B0%25E8%2582%25A1%25E6%2591%2594%25E7%25A0%25B43%25E8%2590%25AC6-%25E7%258F%25BE%25E5%259C%25A8%25E9%2580%25B2%25E5%25A0%25B4%25E7%25AE%2597%25E4%25BE%25BF%25E5%25AE%259C-%25E9%2581%2594%25E4%25BA%25BA%25E9%25BB%259E%25E5%2590%258D3%25E7%2594%25A2%25E6%25A5%25AD-%25E5%258F%25AF%25E7%25BF%25BB%25E8%25B2%25A1%25E5%25A0%25B1%25E4%25BA%2586%2far-AA2jzqVr&c=4158139184839383899&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 20:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.g9pIrb0pq5mAfZlJrdC4lA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "title": "台積電跌回1字頭！三大利空壓境 台股接下來該怎麼操作？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c194dfbc4e3dabf0aa30a509ddf5&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9940745&c=9621389662853212454&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2fcgIppl5ysq0uq9YVXtrA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "title": "台股盤中重挫千點後跌勢收斂 台積電一度跌破2000元 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxNdGVKaHREZk5EUmZEMmE0QUt5UVg2aklqQkVvaF8zWk9KV3c5eGFpbnlueGhXd3VCSlc4VS03TUZEZURPTXVKdk1qa1NMRzFxS3NEemxNb3lqU0RTUDkxT0xmWjk1TU55QUl2dkIxX2pJWkU4Ny1EMy04aGNYQnh1U2ozdi1xZFZXNUFKZzV2d1pLbzJfZFRvZTFSeHc1U2s5UjZGc3FHRzdOSVk2Q2FlTXlrMkVfS1RCcjEzVzhkTnJPUUo0cnBYQk5uN245S2E4YTMwLV9QMkpmVkF3OGFyWW9KOFJFVEFCTjBNdUVGSmMxVkJjWnVySnBiMnhNbWNMd3ltY3haTjlFejlrb0F4Vzg2T2xPNHVCLThta0ZBdm51bFpncFpMR2twVEhUTDl3QVNvQTZCRDNPX1kwcFItZUg4MG5YUEJSUHR3LVVIRUwwbFhhZVE?oc=5",
+      "published_at": "Tue, 15 Dec 2026 03:19:42 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鉅亨網",
+      "title": "台股變盤警報響起！PQC資金大轉向，下一檔鑽石股即將浮現？- 鉅亨網",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9tc3BZWmdWYi1MTlZ4eTNuNHUxUVFkU18tNVZrWERlZGxNb08xSVBKbEQxZ3FGOWlZMWNud1ViMHh0SzVjcHZSb2JTQQ?oc=5",
+      "published_at": "Mon, 14 Dec 2026 10:15:40 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.lbGBfeKnUkX92RnqJf9LGw&pid=News",
+  "google_hot_rank": 15,
+  "google_hot_score": 10.02,
+  "google_fallback": true,
+  "importance_score": 54.0
+}

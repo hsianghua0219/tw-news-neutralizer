@@ -1,0 +1,244 @@
+{
+  "fp": "1215_G20峰會_邁阿密",
+  "content_type": "edition",
+  "slot": "run_1225",
+  "generated_at": "2026-12-15T12:25:11+08:00",
+  "title": "G20邁阿密峰會登場 聚焦貿易關稅與多邊交鋒",
+  "category": "國際",
+  "tag": "G20峰",
+  "published_at": "2026-12-15T09:10:32+08:00",
+  "background": "20國集團（G20）領袖峰會在美國佛羅里達州多羅（Doral）的邁阿密高爾夫度假村舉行，由美國擔任輪值主席國並由美國總統川普主持。峰會首日採公開直播，多國領袖在關稅與烏克蘭等議題上與美國立場交鋒。川普在開幕致詞中盛讚自家關稅政策，將美國經濟實力歸功於關稅與相關措施，並點名台積電赴美投資，讚許董事長暨總裁魏哲家為了不起的人物。在美中互動方面，美國國務卿盧比歐與中國外長王毅在會場座位相鄰，但因互動冷淡、近距離零互動而受到各界熱議。此外，日本首相高市早苗在會中致詞時強調不容許以武力單方面改變現狀，並在與中國國家主席習近平握手時表達對甘肅地震的慰問，但相關發言與中日之間的貿易政策摩擦也引發關注。習近平在峰會期間則與法國總統馬克宏進行場邊會晤，指出中歐關係處在關鍵節點，考驗雙方戰略眼光。",
+  "perspectives": {
+    "side_a": {
+      "label": "美國主辦方與產經立場",
+      "points": [
+        "總統川普在開幕致詞中強調關稅政策有助於帶動投資與經濟成長。",
+        "峰會中聚焦討論貿易、戰爭及和平等多項重要議題。",
+        "川普點名台積電赴美投資，並肯定企業領袖的貢獻。"
+      ]
+    },
+    "side_b": {
+      "label": "各國領袖與會立場",
+      "points": [
+        "多國領袖在峰會期間針對關稅與烏克蘭等議題與美國立場唱反調。",
+        "日本首相高市早苗致詞時表態不容許以武力單方面改變現狀，並觸及貿易政策議題。",
+        "中國國家主席習近平與法國總統馬克宏會晤時強調中歐關係面臨關鍵抉擇。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "川普主場迎各方交鋒 G20峰會首日5大重點整理",
+      "url": "https://www.cna.com.tw/news/aopl/202612150031.aspx",
+      "published_at": "2026-12-15T09:10:32+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "G20峰會 盧比歐、王毅近距離零互動引熱議",
+      "url": "https://www.cna.com.tw/news/acn/202612150060.aspx",
+      "published_at": "2026-12-15T10:57:37+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央社 CNA",
+      "title": "高市早苗G20峰會致詞不容許以武力單方面改變現狀",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5LQ3BQSzVzeXV6VGpIb19uZmxCRC14SDNuNnRhSWxQQ1hRN0VrVW9ZWEFBMzk2TnEzc0Z2clVpUlVwWm5QNmM0Vnp1RDI3X2JjcmoxOXhLRHUxdjc4eDVv?oc=5",
+      "published_at": "2026-12-15T04:24:00+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "title": "川普G20峰會演說捍衛關稅政策，點名台積電、盛讚魏哲家是「了不起的人物」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135350&c=7710267206095325025&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KZ9rP69Gd-vFPMFj1x0dWQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "G20峰會》中法領袖會晤 習近平：中歐應就雙邊經貿作出正確選擇",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215701068-430801&c=16683333773319831668&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "G20峰會》川普致詞宣揚關稅政績 點名台積電讚魏哲家「了不起的人物」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215701076-430701&c=8770409624796680748&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "川普自家球場辦G20峰會 金像迎賓瓶裝水也不忘掛名",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b27fd4d7a820cf6caf86947f9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6813%2f9940837&c=14290039037130925400&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 13:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jWbYpdBnwlSxscOvavWu8A&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "川普G20再點名台積電！讚魏哲家「了不起的人物」、誇關稅政策，習近平當面反嗆保護主義…4重點一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b27fd4d7a820cf6caf86947f9&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612150006%2f&c=17368668001339484461&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:52:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HV-IAUL8LUrRn27XTRpQMg&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "中央社 CNA",
+    "遠見雜誌",
+    "工商時報",
+    "聯合新聞網",
+    "今周刊"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "title": "川普G20峰會演說捍衛關稅政策，點名台積電、盛讚魏哲家是「了不起的人物」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135350&c=7710267206095325025&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KZ9rP69Gd-vFPMFj1x0dWQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "G20峰會》中法領袖會晤 習近平：中歐應就雙邊經貿作出正確選擇",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215701068-430801&c=16683333773319831668&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "G20峰會》川普致詞宣揚關稅政績 點名台積電讚魏哲家「了不起的人物」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215701076-430701&c=8770409624796680748&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "川普自家球場辦G20峰會 金像迎賓瓶裝水也不忘掛名",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b27fd4d7a820cf6caf86947f9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6813%2f9940837&c=14290039037130925400&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 13:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jWbYpdBnwlSxscOvavWu8A&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "川普G20再點名台積電！讚魏哲家「了不起的人物」、誇關稅政策，習近平當面反嗆保護主義…4重點一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b27fd4d7a820cf6caf86947f9&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612150006%2f&c=17368668001339484461&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:52:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HV-IAUL8LUrRn27XTRpQMg&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/15/1215_G20峰會_邁阿密.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/aopl/202612150031.aspx",
+    "source": "中央通訊社",
+    "title": "川普主場迎各方交鋒 G20峰會首日5大重點整理",
+    "url": "https://www.cna.com.tw/news/aopl/202612150031.aspx",
+    "published_at": "2026-12-15T09:10:32+08:00",
+    "summary": "（中央社邁阿密14日綜合外電報導）「華爾街日報」報導，美國總統川普今天在自家邁阿密高爾夫度假村舉辦20國集團（G20）峰會，首日採公開直播，多國領袖在關稅與烏克蘭議題上公開與川普唱反調。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N6",
+      "id": "https://www.cna.com.tw/news/acn/202612150060.aspx",
+      "source": "中央通訊社",
+      "title": "G20峰會 盧比歐、王毅近距離零互動引熱議",
+      "url": "https://www.cna.com.tw/news/acn/202612150060.aspx",
+      "published_at": "2026-12-15T10:57:37+08:00",
+      "summary": "（中央社台北15日電）二十國集團（G20）邁阿密峰會14日舉行期間，美國國務卿盧比歐與中國外長王毅之間的「近距離零互動」場面受到熱議。畫面顯示，座位相鄰的兩人在自家領袖抵達前先進場站在座椅後方，但卻刻意拉開距離，不但毫無交談，兩人更各自看向前方，眼神幾乎沒有交流。",
+      "role": "相關新聞"
+    },
+    {
+      "batch_code": "N19",
+      "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5LQ3BQSzVzeXV6VGpIb19uZmxCRC14SDNuNnRhSWxQQ1hRN0VrVW9ZWEFBMzk2TnEzc0Z2clVpUlVwWm5QNmM0Vnp1RDI3X2JjcmoxOXhLRHUxdjc4eDVv?oc=5",
+      "source": "中央社 CNA",
+      "title": "高市早苗G20峰會致詞不容許以武力單方面改變現狀",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5LQ3BQSzVzeXV6VGpIb19uZmxCRC14SDNuNnRhSWxQQ1hRN0VrVW9ZWEFBMzk2TnEzc0Z2clVpUlVwWm5QNmM0Vnp1RDI3X2JjcmoxOXhLRHUxdjc4eDVv?oc=5",
+      "published_at": "2026-12-15T04:24:00+08:00",
+      "summary": "高市早苗G20峰會致詞不容許以武力單方面改變現狀| 國際 中央社 CNA 高市早苗G20再與習近平握手 並當面慰問甘肅地震 UDN G20峰會》中日外交摩擦一年！高市早苗與習近平握手發言卻暗批中國貿易政策- 國際 工商時報 握手了照罵！ 高市早苗G20峰會疑開噴中國 習近平反應曝光... Yahoo新聞 讚高市早苗是強悍鐵娘子 沈榮欽：G20發言幾乎全衝著習近平 自由時報",
+      "role": "相關新聞",
+      "google_hot_rank": 12,
+      "google_hot_score": 11.99,
+      "google_fallback": true
+    }
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "title": "川普G20峰會演說捍衛關稅政策，點名台積電、盛讚魏哲家是「了不起的人物」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135350&c=7710267206095325025&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KZ9rP69Gd-vFPMFj1x0dWQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "G20峰會》中法領袖會晤 習近平：中歐應就雙邊經貿作出正確選擇",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215701068-430801&c=16683333773319831668&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "G20峰會》川普致詞宣揚關稅政績 點名台積電讚魏哲家「了不起的人物」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b45424b25bd379915d9b6fc1c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261215701076-430701&c=8770409624796680748&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "川普自家球場辦G20峰會 金像迎賓瓶裝水也不忘掛名",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b27fd4d7a820cf6caf86947f9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6813%2f9940837&c=14290039037130925400&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 13:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jWbYpdBnwlSxscOvavWu8A&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "川普G20再點名台積電！讚魏哲家「了不起的人物」、誇關稅政策，習近平當面反嗆保護主義…4重點一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b20c18b27fd4d7a820cf6caf86947f9&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612150006%2f&c=17368668001339484461&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 12:52:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HV-IAUL8LUrRn27XTRpQMg&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.KZ9rP69Gd-vFPMFj1x0dWQ&pid=News",
+  "google_hot_rank": 12,
+  "google_hot_score": 11.99,
+  "importance_score": 65.4
+}
