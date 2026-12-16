@@ -1,0 +1,480 @@
+{
+  "date": "26/12/16",
+  "slot": "run_1205",
+  "mode": "full",
+  "recorded_at": "2026-12-16T12:05:32+08:00",
+  "collection_log": {
+    "raw_count": 15,
+    "already_published_skipped": 2,
+    "deduped_skipped": 1,
+    "filtered_out_skipped": 0,
+    "candidate_count": 29,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 2,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 1,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 12,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 33,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 33,
+      "matched_direct": 1,
+      "already_published": 8,
+      "fallback_added": 17,
+      "skipped_junk": 0,
+      "skipped_stale": 7
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "破天荒接下雙城論壇主持棒…陶晶瑩曝原因：資深台北市民身分參與",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T09:18:21+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 2,
+        "title": "首波大陸冷氣團要來了！吳德榮：下周日晚周一周二晨苗栗以北8度以下",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T07:23:49+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 3,
+        "title": "國民黨台北市議員汪志冰涉詐領助理費遭聲押禁見",
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-16T07:55:00+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "公視新聞網"
+        ],
+        "matched_titles": [
+          "涉詐助理費近2千萬 北市資深議員汪志冰遭聲押"
+        ]
+      },
+      {
+        "rank": 4,
+        "title": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T06:27:00+08:00",
+        "hot_score": 17.71,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 5,
+        "title": "雲林東勢車禍撞擊模擬圖曝！蔡義德父女重傷 2車失控軌跡全看清",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-16T00:37:00+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 6,
+        "title": "川普習近平密談近3小時落幕！2026年相處時間創美中領袖歷史紀錄",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T10:30:57+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 7,
+        "title": "沈伯洋直播衝破350萬抖內！聊天室卡爆 一票網跑到「隔壁台大聊」",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-16T00:00:00+08:00",
+        "hot_score": 15.49,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 8,
+        "title": "傳被藍營點名戰台中立委 「超認真少年」發聲了！",
+        "publisher": "自由時報",
+        "published_at": "2026-12-16T07:02:42+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 9,
+        "title": "賴系vs.妃系火車對撞 綠營台南議長選舉埋分裂危機",
+        "publisher": "上報Up Media",
+        "published_at": "2026-12-15T22:50:00+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 10,
+        "title": "被吳宗憲點名下場慘！黃安自曝「在修口業」：講別人一定是好話- 娛樂",
+        "publisher": "中時新聞網",
+        "published_at": "2026-12-15T16:34:33+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 11,
+        "title": "華人廚師遭圍毆奪命開庭！17歲嫌辯「只是嬉鬧」 家屬庭外竟比中指",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T09:16:57+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 12,
+        "title": "轟美犯「歷史性錯誤」！澤倫斯基：若俄同意停戰 願下台永不參選",
+        "publisher": "自由時報",
+        "published_at": "2026-12-16T07:40:58+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 13,
+        "title": "泰國拍板徵收入境費 3類人士可免繳",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-15T17:00:00+08:00",
+        "hot_score": 11.32,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 14,
+        "title": "G20峰會高市早苗「主動握手習近平」！下秒狠戳中國痛處 他驚嘆1事",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-16T07:13:00+08:00",
+        "hot_score": 10.66,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 15,
+        "title": "國安基金來了？台股重挫1254點後上演驚奇V轉 投顧董座解讀",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-16T11:00:00+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 16,
+        "title": "台積電德州新廠拍板！砸7458億鎖定2奈米 魏哲家揭布局關鍵",
+        "publisher": "自由財經",
+        "published_at": "2026-12-16T09:32:39+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 18,
+        "title": "台股早盤重挫逾800點跌破前低 台積電下探1,970元寫波段新低",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T09:14:56+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 19,
+        "title": "《鬼滅之刃 血風劍戟手遊》定檔2027年春季上市！鬼殺隊對鬼非對稱對戰新宣傳影片公開！",
+        "publisher": "JUKSY 街星",
+        "published_at": "2026-12-16T02:32:12+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 20,
+        "title": "《吸血鬼倖存者》DLC「Final Update」聯動《泰拉瑞亞》 2027 年 2 月推出 新增 30 名角色",
+        "publisher": "Ludens Media",
+        "published_at": "2026-12-16T09:02:00+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 21,
+        "title": "《瑪奇Mobile》12/16冬季慶典4大活動懶人包（白嫖聖誕時裝和800德卡）",
+        "publisher": "Mobile01",
+        "published_at": "2026-12-16T10:25:01+08:00",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "《跑Online》預告M.C.J第3彈 新增粉絲稱號、養成次數將重置",
+        "publisher": "蕃新聞",
+        "published_at": "2026-12-16T10:10:34+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "小S突向周子瑜認輸「老天爺啊」！關鍵主因曝光 網一看：什麼夢幻聯動",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T06:57:00+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 24,
+        "title": "26歲短劇女神突然過世！趙早兒坐擁10億播放量 死前3天還在發文",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-15T14:11:04+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 25,
+        "title": "嫩尪陪酒鬧婚變／蕭淑慎嫩尪梁軒安認下海當公關 陪酒貴婦一週爽賺10幾萬",
+        "publisher": "鏡週刊Mirror Media",
+        "published_at": "2026-12-16T06:28:59+08:00",
+        "hot_score": 4.29,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 26,
+        "title": "離婚21年債務羅生門！李惠英淚訴「替前夫還債40億」求道歉，李尚敏火速反擊、女方冷回一句話",
+        "publisher": "KSD 韓星網",
+        "published_at": "2026-12-15T16:52:00+08:00",
+        "hot_score": 3.8,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 27,
+        "title": "NBA／里拉德右小腿疑再現血栓 NBA介入審查！本尊發聲：會親自說明",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-16T07:46:20+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 28,
+        "title": "MLB》道奇簽下原本要加盟洋基的18歲火球男！搶織田翔希仍存在變數",
+        "publisher": "自由體育",
+        "published_at": "2026-12-16T08:24:00+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 29,
+        "title": "NBA》終止大谷翔平3連霸 Brunson獲選年度運動員",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-16T09:04:16+08:00",
+        "hot_score": 2.49,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 30,
+        "title": "NBA／金塊陣容大地震倒數？除約基奇外皆可交易 穆雷動向成焦點",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-16T07:51:00+08:00",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 31,
+        "title": "英格蘭年輕女性子宮頸癌死亡率歸零 HPV疫苗防護成效顯著",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-16T08:38:50+08:00",
+        "hot_score": 1.75,
+        "cluster_count": 1,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 32,
+        "title": "Atila BioSystems憑藉ScreenFire® HPV RS檢測推進全球子宮頸癌篩查，相關成果發表於《刺胳針》針對逾4.9萬名女性的研究論文",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-16T02:11:00+08:00",
+        "hot_score": 1.43,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 33,
+        "title": "中期肝癌也能爭取手術機會！免疫合併標靶成治療選項之一 臨床策略一次看",
+        "publisher": "中華新聞雲／中華日報",
+        "published_at": "2026-12-15T15:40:22+08:00",
+        "hot_score": 1.17,
+        "cluster_count": 1,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 34,
+        "title": "薑黃素、花青素也上榜！11萬人研究：「天然色素」恐威脅心血管- 營養好食",
+        "publisher": "TVBS 健康2.0",
+        "published_at": "2026-12-15T18:40:09+08:00",
+        "hot_score": 1.0,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      }
+    ]
+  },
+  "stage1_log": {
+    "pre_triage": {
+      "status": "ok",
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "input_count": 29,
+      "kept_count": 19,
+      "dropped_count": 10,
+      "batch_count": 2,
+      "models_used": [
+        "gemma-4-26b-a4b-it"
+      ],
+      "usage": {
+        "prompt_tokens": 1201,
+        "candidates_tokens": 294,
+        "total_tokens": 1495
+      }
+    },
+    "event_count": 4,
+    "edition_candidate_count": 3,
+    "skipped_digest_hits": 2,
+    "skipped_edition_no_progress": 1,
+    "invalid_match_dropped": 0,
+    "append_update_count": 2,
+    "usage": {
+      "prompt_tokens": 9192,
+      "candidates_tokens": 1651,
+      "total_tokens": 10843
+    }
+  },
+  "stage2_log": {
+    "total_events": 3,
+    "edition_ok_count": 1,
+    "append_ok_count": 2,
+    "skipped_no_progress_count": 0,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/16/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 7155,
+      "candidates_tokens": 1113,
+      "total_tokens": 10463
+    },
+    "articles": [
+      {
+        "fp": "1216_汪志冰_詐領助理費",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2280,
+          "candidates_tokens": 138,
+          "total_tokens": 2418
+        },
+        "article_file": "./articles/26/12/16/1216_汪志冰_詐領助理費.json",
+        "error": null
+      },
+      {
+        "fp": "1216_台股重挫_市值蒸發",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 3056,
+          "candidates_tokens": 157,
+          "total_tokens": 4516
+        },
+        "article_file": "./articles/26/12/16/1216_台股重挫_市值蒸發.json",
+        "error": null
+      },
+      {
+        "fp": "1216_交通罰鍰_道安預算",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1819,
+          "candidates_tokens": 818,
+          "total_tokens": 3529
+        },
+        "article_file": "./articles/26/12/16/1216_交通罰鍰_道安預算.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 10843,
+    "stage2_tokens": 10463,
+    "phenomenon_tokens": 0,
+    "total_tokens": 21306
+  },
+  "errors": []
+}

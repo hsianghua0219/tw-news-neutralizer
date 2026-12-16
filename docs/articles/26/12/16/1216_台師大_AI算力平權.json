@@ -1,0 +1,107 @@
+{
+  "fp": "1216_台師大_AI算力平權",
+  "content_type": "digest",
+  "slot": "run_1205",
+  "generated_at": "2026-12-16T12:05:32+08:00",
+  "title": "台師大推動AI數位平權 地端算力供教職員免費使用",
+  "category": "科技",
+  "tag": "AI算力",
+  "published_at": "2026-12-16T11:46:38+08:00",
+  "background": "為縮短AI算力貧富差距，台灣師範大學啟用22台NVIDIA GB10 AI主機，建立自有地端算力設備，優先開放校內教職員免費使用，未來將逐步擴及學生。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "台師大推動AI數位平權 地端算力供教職員免費用",
+      "url": "https://www.cna.com.tw/news/ahel/202612160098.aspx",
+      "published_at": "2026-12-16T11:46:38+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台師大添購22台輝達GB10 自建「地端算力」守護研究成果",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9943103&c=6672779986728021744&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 13:04:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.0Mn-6ZLiR_0fp7bWW24a8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "TechNice科技島",
+      "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fwww.technice.com.tw%2fcampus%2f333625%2f&c=7005582225902083700&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.A2PVFyCZfM-npfA53EQYSw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "PChome Online 新聞",
+      "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園- 科技新聞 - PChome Online 新聞",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxON0pZT1RvV1RQZ1dqY1JZcFN6LW5FcG1BV1QxUzVzTUROY0tyYzZ6NlU0dGlER2U1WHZNQ29PWFZMZnNGdGRDWUtGUDB5dlhVU0dpUjBONHk1QmtfMFhXR3hLcEROR2t3bmowNFVfOG1JYVNmLURtbkpYazBmTGpfRHN4YzFPRWJ2ZGxVUg?oc=5",
+      "published_at": "Wed, 16 Dec 2026 01:47:38 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "TechNice科技島",
+    "PChome Online 新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "台師大添購22台輝達GB10 自建「地端算力」守護研究成果",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9943103&c=6672779986728021744&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 13:04:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.0Mn-6ZLiR_0fp7bWW24a8g&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "TechNice科技島",
+      "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fwww.technice.com.tw%2fcampus%2f333625%2f&c=7005582225902083700&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.A2PVFyCZfM-npfA53EQYSw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "PChome Online 新聞",
+      "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園- 科技新聞 - PChome Online 新聞",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxON0pZT1RvV1RQZ1dqY1JZcFN6LW5FcG1BV1QxUzVzTUROY0tyYzZ6NlU0dGlER2U1WHZNQ29PWFZMZnNGdGRDWUtGUDB5dlhVU0dpUjBONHk1QmtfMFhXR3hLcEROR2t3bmowNFVfOG1JYVNmLURtbkpYazBmTGpfRHN4YzFPRWJ2ZGxVUg?oc=5",
+      "published_at": "Wed, 16 Dec 2026 01:47:38 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_台師大_AI算力平權.json",
+  "primary_source": {
+    "batch_code": "N5",
+    "id": "https://www.cna.com.tw/news/ahel/202612160098.aspx",
+    "source": "中央通訊社",
+    "title": "台師大推動AI數位平權 地端算力供教職員免費用",
+    "url": "https://www.cna.com.tw/news/ahel/202612160098.aspx",
+    "published_at": "2026-12-16T11:46:38+08:00",
+    "summary": "（中央社記者陳至中台北16日電）AI科技發展迅速，但算力收費恐拉開貧富差距。台灣師範大學推動AI數位平權，建立自有地端算力設備，校內22台NVIDIA GB10 AI主機已全數啟用，先讓教職員免費使用，將逐步開放給學生。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.0Mn-6ZLiR_0fp7bWW24a8g&pid=News",
+  "importance_score": 28.0
+}

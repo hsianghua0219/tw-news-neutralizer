@@ -1,11 +1,246 @@
 {
   "date": "26/12/16",
-  "slot": "run_1128",
-  "generated_at": "2026-12-16T11:28:48+08:00",
-  "count": 22,
-  "digest_count": 19,
-  "edition_count": 3,
+  "slot": "run_1205",
+  "generated_at": "2026-12-16T12:05:32+08:00",
+  "count": 24,
+  "digest_count": 20,
+  "edition_count": 4,
   "articles": [
+    {
+      "fp": "1216_台師大_AI算力平權",
+      "content_type": "digest",
+      "title": "台師大推動AI數位平權 地端算力供教職員免費使用",
+      "category": "科技",
+      "tag": "AI算力",
+      "published_at": "2026-12-16T11:46:38+08:00",
+      "background": "為縮短AI算力貧富差距，台灣師範大學啟用22台NVIDIA GB10 AI主機，建立自有地端算力設備，優先開放校內教職員免費使用，未來將逐步擴及學生。",
+      "perspectives": {
+        "side_a": {
+          "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "台師大推動AI數位平權 地端算力供教職員免費用",
+          "url": "https://www.cna.com.tw/news/ahel/202612160098.aspx",
+          "published_at": "2026-12-16T11:46:38+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "台師大添購22台輝達GB10 自建「地端算力」守護研究成果",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9943103&c=6672779986728021744&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 13:04:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0Mn-6ZLiR_0fp7bWW24a8g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "TechNice科技島",
+          "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fwww.technice.com.tw%2fcampus%2f333625%2f&c=7005582225902083700&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.A2PVFyCZfM-npfA53EQYSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online 新聞",
+          "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園- 科技新聞 - PChome Online 新聞",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxON0pZT1RvV1RQZ1dqY1JZcFN6LW5FcG1BV1QxUzVzTUROY0tyYzZ6NlU0dGlER2U1WHZNQ29PWFZMZnNGdGRDWUtGUDB5dlhVU0dpUjBONHk1QmtfMFhXR3hLcEROR2t3bmowNFVfOG1JYVNmLURtbkpYazBmTGpfRHN4YzFPRWJ2ZGxVUg?oc=5",
+          "published_at": "Wed, 16 Dec 2026 01:47:38 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "聯合新聞網",
+        "TechNice科技島",
+        "PChome Online 新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "台師大添購22台輝達GB10 自建「地端算力」守護研究成果",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9943103&c=6672779986728021744&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 13:04:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.0Mn-6ZLiR_0fp7bWW24a8g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "TechNice科技島",
+          "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e51523b4050b0b5bf99cfeac2a5&url=https%3a%2f%2fwww.technice.com.tw%2fcampus%2f333625%2f&c=7005582225902083700&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.A2PVFyCZfM-npfA53EQYSw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "PChome Online 新聞",
+          "title": "臺師大22台輝達GB10打造自有算力！教職員免費使用、機敏資料不出校園- 科技新聞 - PChome Online 新聞",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxON0pZT1RvV1RQZ1dqY1JZcFN6LW5FcG1BV1QxUzVzTUROY0tyYzZ6NlU0dGlER2U1WHZNQ29PWFZMZnNGdGRDWUtGUDB5dlhVU0dpUjBONHk1QmtfMFhXR3hLcEROR2t3bmowNFVfOG1JYVNmLURtbkpYazBmTGpfRHN4YzFPRWJ2ZGxVUg?oc=5",
+          "published_at": "Wed, 16 Dec 2026 01:47:38 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/16/1216_台師大_AI算力平權.json",
+      "importance_score": 28.0,
+      "image": "http://www.bing.com/th?id=ONUT.0Mn-6ZLiR_0fp7bWW24a8g&pid=News"
+    },
+    {
+      "fp": "1216_交通罰鍰_道安預算",
+      "content_type": "edition",
+      "title": "交通部修法落實罰鍰專款專用 116年起每年挹注200億道安資源",
+      "category": "政策",
+      "tag": "交通安全",
+      "published_at": "2026-12-16T10:55:35+08:00",
+      "background": "為強化道路交通安全經費保障，交通部近日完成「道路交通違規罰鍰收入分配及運用辦法」修法，明定直轄市與縣（市）政府獲配之交通違規罰鍰收入，用於交通安全改善之比例將由現行的12%大幅提升至100%。此項新制預計於2027年（民國116年）1月1日正式施行，並適用於2028年度（117年度）的預算編列。根據統計，台灣每年交通違規罰鍰金額隨違規件數逐年攀升，去年罰鍰總額高達新台幣265億元。然而，高額罰鍰並未直接轉化為事故率的下降，去年交通事故死傷人數仍高達53.6萬人次。過去地方政府獲配罰鍰後，僅需提撥12%用於道安，其餘資金用途常遭外界質疑缺乏透明度，甚至被立法委員批評淪為地方政府的「小金庫」，未能實質回饋於交通環境改善。交通部表示，此次修法核心在於落實「專款專用」原則。未來每年預計可挹注約200億元資金，專門用於道路交通安全改善、交通執法及相關宣導工作。地方政府必須依規定編列次一年度預算，確保每一筆罰鍰收入皆投入於提升用路安全之軟硬體建設。此項制度變革不僅是預算分配比例的調整，更具備制度性監督意義。透過將罰鍰收入與道安資源掛鉤，政府期許能緩解長期以來「重罰鍰、輕改善」的社會疑慮，並藉由穩定且充裕的經費，針對高風險路段改善、科技執法設備更新及交通安全教育進行長期投資，以達成降低交通事故死傷人數的公共利益目標。",
+      "perspectives": {
+        "side_a": {
+          "label": "交通部與政策執行方",
+          "points": [
+            "將罰鍰提撥比例由12%提升至100%，落實專款專用原則，確保道安經費充足。",
+            "預計每年挹注200億元，專注於交通安全改善、執法設備更新及安全宣導。",
+            "透過制度化預算編列，要求地方政府將罰鍰收入實質回饋於用路環境優化。"
+          ]
+        },
+        "side_b": {
+          "label": "立法機關與社會監督視角",
+          "points": [
+            "過去罰鍰收入用途不明，曾遭立委質疑淪為地方政府小金庫，要求加強預算審查。",
+            "強調罰鍰僅是手段而非目的，應關注高額罰鍰挹注後，交通事故死傷人數是否實質下降。",
+            "呼籲建立透明的經費執行追蹤機制，避免專款專用流於形式，確保資金精準投入高風險路段。"
+          ]
+        }
+      },
+      "notice": "本項新制預計於116年元旦施行，適用117年度預算編列，實際道安改善成效需視各地方政府後續預算執行與工程品質而定。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+          "url": "https://www.cna.com.tw/news/ahel/202612160068.aspx",
+          "published_at": "2026-12-16T10:55:35+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "華視新聞網",
+        "聯合新聞網",
+        "ETtoday新聞雲 on MSN",
+        "知新聞"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/16/1216_交通罰鍰_道安預算.json",
+      "importance_score": 50.0,
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
     {
       "fp": "1216_台積電_德州投資",
       "content_type": "digest",
@@ -2062,7 +2297,7 @@
       "category": "科技",
       "tag": "台股震盪",
       "published_at": "2026-12-16T09:47:03+08:00",
-      "background": "受美股科技股走弱、輝達股價重挫以及美國通膨數據高於預期等因素影響，台北股市接連遭遇賣壓。大盤盤中一度狂瀉逾1,250點，失守35,000點大關並跌破前低，單日股市總市值蒸發約新台幣4兆元。權值股台積電股價亦受波及，盤中跌破2,000元關卡。國際市場方面，美國11月核心PPI指數大幅超出預期，加劇市場對聯準會利率政策與AI產業發展不確定性的疑慮，拖累美股道瓊指數與那斯達克指數吐光今年漲幅，輝達股價更跌破120美元。在國際股市拉回與外資淨空單維持高位的壓力下，台股避險情緒升溫，亦使00919等高股息ETF遭遇下跌與貼息壓力。面對股市劇烈震盪，經濟主管機關受訪時強調，台灣總體經濟基本面良好，經濟成長率維持穩健，股市最終仍將回歸基本面表現，呼籲市場保持信心。法人機構則示警，外資期貨空單居高不下且逢衍生性商品結算，投資人應密切注意關鍵支撐關卡與各項宏觀變數風險。",
+      "background": "受美股科技股走弱、輝達股價重挫以及美國通膨數據高於預期等因素影響，台北股市接連遭遇賣壓。大盤盤中一度狂瀉逾1,250點，失守35,000點大關並跌破前低，單日股市總市值蒸發約新台幣4兆元。權值股台積電股價亦受波及，盤中跌破2,000元關卡。國際市場方面，美國11月核心PPI指數大幅超出預期，加劇市場對聯準會利率政策與AI產業發展不確定性的疑慮，拖累美股道瓊指數與那斯達克指數吐光今年漲幅，輝達股價更跌破120美元。在國際股市拉回與外資淨空單維持高位的壓力下，台股避險情緒升溫，亦使00919等高股息ETF遭遇下跌與貼息壓力。面對股市劇烈震盪，經濟主管機關受訪時強調，台灣總體經濟基本面良好，經濟成長率維持穩健，股市最終仍將回歸基本面表現，呼籲市場保持信心。法人機構則示警，外資期貨空單居高不下且逢衍生性商品結算，投資人應密切注意關鍵支撐關卡與各項宏觀變數風險。\n\n【後續進展｜12/16 12:05】台股於結算日盤中下探34,847點、重挫1,254點後上演爆量V型反轉，短線急拉逾2,000點翻紅並重回36,000點關卡。市場傳出國安基金與護盤資金點火，由聯發科及創意、世芯等ASIC族群與電子權值股表態領軍，帶動記憶體與資安類股全面反彈。",
       "perspectives": {
         "side_a": {
           "label": "政府與經濟主管機關",
@@ -2150,6 +2385,67 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205e07a214edea40ee70b4ed9856a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f123006%2f9943122&c=5295566885808653864&mkt=zh-tw",
           "published_at": "Tue, 15 Dec 2026 13:13:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.l8861_CrRYj4--eXiDhc8w&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Yahoo股市",
+          "title": "國安基金來了？台股重挫1254點後上演驚奇V轉 投顧董座解讀",
+          "url": "https://news.google.com/rss/articles/CBMigwNBVV95cUxORXZjQkNOcUxlS3B5aXlMZlBJalFpc2JiQnV1RnRSbTFDbDhTMmN1QjBrcHh1WXZHRVpFZndIRFFjMWotampKZV9MUjBqR01hRnVUUXU0VjgzWjFxM1RpZDJLUm0tRXRKWTE2akh0NXNWRVdvS0F2OTJPekNyR2ROSGsta0NLTzVKb0dpelFLTk1RaTBObDAzanF3RTBfVVRTMmJlR2ZuOEUtdjVhcWtTS3ZJZlFCUUtpcmk2UnpTNnJET1dJZW9NYmI4d0l3TU1yNmhTQzRRTzNNN0htd0piRzN0TWFlR2ZyWGZoN0hNSTB1WW1acmZhWjJ5ZUprSFVjWHhpN2JnYnB2c2hwUUo4anMzODBSbmFkMWhoYmZkZm9ramNJSHRjTjJNX0pZQTlZdTVZTmR2YTduVmx1SV9PMFVPVGpWblZWOXpSLXV2VGRKZGhlQXZSZHFJal9LUlNUQ2V3SU41d1RCcG90Q3gtMng3dnBVbmNjbmVvcHNNWjc2RVE?oc=5",
+          "published_at": "2026-12-16T11:00:00+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "UDN",
+          "title": "台股早盤重挫逾800點跌破前低 台積電下探1,970元寫波段新低",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5QYnBUNHJzLWRoTnlGMUlTdlpSNjFvZU1ITHZRbmY1YVRjS1hrTWEtc1FianhYUXlOZ19zallNQzl4Ymp3S1dsWG5qTGFGV3Jy0gFWQVVfeXFMTkt4M3c4V042dkNrYllGTXR4RS1FWTlqc3VPLXVBVVlSdUdFblJ0M01RMFpjVUhSR0FHSmsybWlqS2JSNlVBQjF0RmhHZXoxaHpaSzFoZUE?oc=5",
+          "published_at": "2026-12-16T09:14:56+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "台股盤中強拉逾2,000點 中小型權值股奮力點火 創意從跌停到漲停",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e54c4fd4d86b5ae025408d05e32&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701020-430201&c=9476054607521314972&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.4-JDWKBF28WGA0C_y7h_8Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "台股今開盤跌逾千點 龔明鑫信心喊話：基本面非常好",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e54c4fd4d86b5ae025408d05e32&url=https%3a%2f%2fwww.mirrormedia.mg%2fstory%2f20261216edi014&c=16523446553099521112&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.MwZ3oskkFIFePF-yWfZibQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "台股從重挫逾千點到翻紅誰在撐？多檔千金股翻紅外、他是大功臣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e54c4fd4d86b5ae025408d05e32&url=https%3a%2f%2fmoney.udn.com%2fmoney%2findex&c=1800646225438138671&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 19:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.dHvePGqHwQL_18Guy2GbNg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "台積電估值殺過頭了？高盛揭10.8倍本益比秘密 股價有上漲75％空間",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e556a264eecbf17c260d7978d62&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701015-430201&c=11017849464068216207&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.9xLycSU2UDCbdatVjmSiYw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "00891持有台積電加聯發科比重達57.92%！高盛上調台積電目標價至3500元 專家教分批布局",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e556a264eecbf17c260d7978d62&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f123006%2f9943122&c=5295566885808653864&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 13:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.l8861_CrRYj4--eXiDhc8w&pid=News"
         }
       ],
       "source_names": [
@@ -2158,7 +2454,10 @@
         "工商時報",
         "聯合新聞網",
         "中天新聞網",
-        "今周刊"
+        "今周刊",
+        "UDN",
+        "鏡週刊",
+        "經濟日報"
       ],
       "related_links": [
         {
@@ -2205,13 +2504,66 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205e07a214edea40ee70b4ed9856a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f123006%2f9943122&c=5295566885808653864&mkt=zh-tw",
           "published_at": "Tue, 15 Dec 2026 13:13:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.l8861_CrRYj4--eXiDhc8w&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "台股盤中強拉逾2,000點 中小型權值股奮力點火 創意從跌停到漲停",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e54c4fd4d86b5ae025408d05e32&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701020-430201&c=9476054607521314972&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.4-JDWKBF28WGA0C_y7h_8Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "台股今開盤跌逾千點 龔明鑫信心喊話：基本面非常好",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e54c4fd4d86b5ae025408d05e32&url=https%3a%2f%2fwww.mirrormedia.mg%2fstory%2f20261216edi014&c=16523446553099521112&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.MwZ3oskkFIFePF-yWfZibQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "經濟日報",
+          "title": "台股從重挫逾千點到翻紅誰在撐？多檔千金股翻紅外、他是大功臣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e54c4fd4d86b5ae025408d05e32&url=https%3a%2f%2fmoney.udn.com%2fmoney%2findex&c=1800646225438138671&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 19:24:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.dHvePGqHwQL_18Guy2GbNg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "台積電估值殺過頭了？高盛揭10.8倍本益比秘密 股價有上漲75％空間",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e556a264eecbf17c260d7978d62&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701015-430201&c=11017849464068216207&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.9xLycSU2UDCbdatVjmSiYw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "00891持有台積電加聯發科比重達57.92%！高盛上調台積電目標價至3500元 專家教分批布局",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e556a264eecbf17c260d7978d62&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f123006%2f9943122&c=5295566885808653864&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 13:13:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.l8861_CrRYj4--eXiDhc8w&pid=News"
         }
       ],
       "article_file": "./articles/26/12/16/1216_台股重挫_市值蒸發.json",
-      "importance_score": 64.0,
+      "importance_score": 73.0,
       "image": "http://www.bing.com/th?id=ONUT.QrO4admZSjeoppAi3UYn4Q&pid=News",
       "google_hot_rank": 15,
-      "google_hot_score": 10.02
+      "google_hot_score": 10.02,
+      "updates": [
+        {
+          "slot": "run_1205",
+          "updated_at": "2026-12-16T12:05:32+08:00",
+          "note": "台股於結算日盤中下探34,847點、重挫1,254點後上演爆量V型反轉，短線急拉逾2,000點翻紅並重回36,000點關卡。市場傳出國安基金與護盤資金點火，由聯發科及創意、世芯等ASIC族群與電子權值股表態領軍，帶動記憶體與資安類股全面反彈。"
+        }
+      ],
+      "updated_at": "2026-12-16T12:05:32+08:00"
     },
     {
       "fp": "1216_汪志冰_詐領助理費",
@@ -2220,13 +2572,14 @@
       "category": "社會",
       "tag": "助理費案",
       "published_at": "2026-12-16T07:55:51+08:00",
-      "background": "國民黨7連霸台北市議員汪志冰涉嫌詐領公費助理費，檢調獲報指其涉嫌利用胞兄及特助充當人頭，長達17年詐領公費助理薪資，初估金額近新台幣2000萬元。士林地檢署於15日指揮法務部調查局北部地區機動工作站，兵分10路前往汪志冰的議會辦公室、服務處及住處等地進行搜索，並約談汪志冰、家屬、特助及多名前助理共12人到案說明。經士林地檢署漏夜複訊後，檢察官認為汪志冰涉犯貪污治罪條例嫌疑重大，且有串證、滅證之虞，於16日清晨向法院聲請羈押禁見。針對此案，台北市長蔣萬安受訪時表示，期盼司法秉持公正、客觀的標準與原則，盡快釐清事實真相。另一方面，針對網路流傳同選區議員參選人或同僚為遞補名額而檢舉的謠言，相關人士已嚴正駁斥。外界亦藉此關注民意代表公費助理補助費用的法規界線與相關司法實務案件。",
+      "background": "國民黨7連霸台北市議員汪志冰涉嫌詐領公費助理費，檢調獲報指其涉嫌利用胞兄及特助充當人頭，長達17年詐領公費助理薪資，初估金額近新台幣2000萬元。士林地檢署於15日指揮法務部調查局北部地區機動工作站，兵分10路前往汪志冰的議會辦公室、服務處及住處等地進行搜索，並約談汪志冰、家屬、特助及多名前助理共12人到案說明。經士林地檢署漏夜複訊後，檢察官認為汪志冰涉犯貪污治罪條例嫌疑重大，且有串證、滅證之虞，於16日清晨向法院聲請羈押禁見。針對此案，台北市長蔣萬安受訪時表示，期盼司法秉持公正、客觀的標準與原則，盡快釐清事實真相。另一方面，針對網路流傳同選區議員參選人或同僚為遞補名額而檢舉的謠言，相關人士已嚴正駁斥。外界亦藉此關注民意代表公費助理補助費用的法規界線與相關司法實務案件。\n\n【後續進展｜12/16 12:05】士林地檢署漏夜複訊後，除將汪志冰與謝姓特助聲押禁見外，其餘涉案的汪女2名胞兄及其他共犯則分別以3萬至20萬元不等金額交保。",
       "perspectives": {
         "side_a": {
           "label": "檢調與司法機關",
           "points": [
             "接獲檢舉指其涉嫌利用親屬與特助當人頭長年詐領助理費，金額初估近2000萬元。",
-            "經漏夜複訊後，認定涉案情節重大且有串滅證之虞，依法向法院聲請羈押禁見。"
+            "經漏夜複訊後，認定涉案情節重大且有串滅證之虞，依法向法院聲請羈押禁見。",
+            "檢方複訊後除對汪志冰與謝姓特助聲押禁見，其餘共犯與家屬則獲3萬至20萬元不等金額交保。"
           ]
         },
         "side_b": {
@@ -2292,12 +2645,68 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
           "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "公視新聞網",
+          "title": "涉詐助理費近2千萬 北市資深議員汪志冰遭聲押",
+          "url": "https://news.pts.org.tw/article/840232",
+          "published_at": "2026-12-16T10:59:16+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "汪志冰犯罪手法出爐！找親友當人頭涉詐助理費 17年獲利1100萬",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E7%258A%25AF%25E7%25BD%25AA%25E6%2589%258B%25E6%25B3%2595%25E5%2587%25BA%25E7%2588%2590-%25E6%2589%25BE%25E8%25A6%25AA%25E5%258F%258B%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-17%25E5%25B9%25B4%25E7%258D%25B2%25E5%2588%25A91100%25E8%2590%25AC-033741253.html&c=4404096531933782863&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.J4k8C7doILqZjIyjINwJhQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "勝選17天、離就職只剩10天！國民黨七連霸議員汪志冰涉用人頭詐領近2,000萬助理費，清晨當庭逮捕、聲押禁見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259D%25E9%2581%25B817%25E5%25A4%25A9-%25E9%259B%25A2%25E5%25B0%25B1%25E8%2581%25B7%25E5%258F%25AA%25E5%2589%25A910%25E5%25A4%25A9-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%2583%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E7%2594%25A8%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%2590%25E9%25A0%2598%25E8%25BF%25912-000%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B8%2585%25E6%2599%25A8%25E7%2595%25B6%25E5%25BA%25AD%25E9%2580%25AE%25E6%258D%2595-235623391.html&c=1400723070863093492&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 15:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.U16p0Ig4S9txCHi5FKGVfg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "汪志冰涉貪遭聲押 蔣萬安：希望司法公正",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956488&c=3002026192455972934&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.KgwBLkX-RSsY3qIEwB1zWw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "北市議員汪志冰涉詐領助理費1100萬元 士檢聲押禁見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB1100%25E8%2590%25AC%25E5%2585%2583-%25E5%25A3%25AB%25E6%25AA%25A2%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B%2far-AA2jE3qf&c=13645574606309320639&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 19:08:46 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.C-KLeJ5JWzU5Rl_hIUqJxg&pid=News"
         }
       ],
       "source_names": [
         "中央通訊社",
         "Yahoo奇摩新聞",
-        "聯合新聞網"
+        "聯合新聞網",
+        "公視新聞網",
+        "鏡週刊",
+        "中央社 on MSN"
       ],
       "related_links": [
         {
@@ -2344,13 +2753,66 @@
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
           "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "汪志冰犯罪手法出爐！找親友當人頭涉詐助理費 17年獲利1100萬",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E7%258A%25AF%25E7%25BD%25AA%25E6%2589%258B%25E6%25B3%2595%25E5%2587%25BA%25E7%2588%2590-%25E6%2589%25BE%25E8%25A6%25AA%25E5%258F%258B%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-17%25E5%25B9%25B4%25E7%258D%25B2%25E5%2588%25A91100%25E8%2590%25AC-033741253.html&c=4404096531933782863&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.J4k8C7doILqZjIyjINwJhQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "勝選17天、離就職只剩10天！國民黨七連霸議員汪志冰涉用人頭詐領近2,000萬助理費，清晨當庭逮捕、聲押禁見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259D%25E9%2581%25B817%25E5%25A4%25A9-%25E9%259B%25A2%25E5%25B0%25B1%25E8%2581%25B7%25E5%258F%25AA%25E5%2589%25A910%25E5%25A4%25A9-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%2583%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E7%2594%25A8%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%2590%25E9%25A0%2598%25E8%25BF%25912-000%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B8%2585%25E6%2599%25A8%25E7%2595%25B6%25E5%25BA%25AD%25E9%2580%25AE%25E6%258D%2595-235623391.html&c=1400723070863093492&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 15:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.U16p0Ig4S9txCHi5FKGVfg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "汪志冰涉貪遭聲押 蔣萬安：希望司法公正",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956488&c=3002026192455972934&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.KgwBLkX-RSsY3qIEwB1zWw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "北市議員汪志冰涉詐領助理費1100萬元 士檢聲押禁見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB1100%25E8%2590%25AC%25E5%2585%2583-%25E5%25A3%25AB%25E6%25AA%25A2%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B%2far-AA2jE3qf&c=13645574606309320639&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 19:08:46 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.C-KLeJ5JWzU5Rl_hIUqJxg&pid=News"
         }
       ],
       "article_file": "./articles/26/12/16/1216_汪志冰_詐領助理費.json",
-      "importance_score": 48.5,
+      "importance_score": 79.5,
       "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
       "google_hot_rank": 2,
-      "google_hot_score": 19.23
+      "google_hot_score": 19.23,
+      "updates": [
+        {
+          "slot": "run_1205",
+          "updated_at": "2026-12-16T12:05:32+08:00",
+          "note": "士林地檢署漏夜複訊後，除將汪志冰與謝姓特助聲押禁見外，其餘涉案的汪女2名胞兄及其他共犯則分別以3萬至20萬元不等金額交保。"
+        }
+      ],
+      "updated_at": "2026-12-16T12:05:32+08:00"
     }
   ]
 }

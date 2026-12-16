@@ -1,7 +1,64 @@
 {
-  "updated_at": "2026-12-16T11:28:48+08:00",
-  "count": 86,
+  "updated_at": "2026-12-16T12:05:32+08:00",
+  "count": 87,
   "items": {
+    "1216_台股重挫_市值蒸發": {
+      "key": "1216_台股重挫_市值蒸發",
+      "fp": "1216_台股重挫_市值蒸發",
+      "title": "美股重挫與AI族群拉回 台股盤中跌逾千點市值蒸發約4兆元",
+      "summary": "國安基金來了？台股重挫1254點後上演驚奇V轉 投顧董座解讀 Yahoo股市 國安基金來了？台股「驚奇V轉」翻紅站回3萬6 投顧董座解讀 Yahoo股市 快訊／熱錢回來了！台股翻紅勁揚608點 「ASIC三雄」聯手反攻…",
+      "category": "科技",
+      "tag": "台股震盪",
+      "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNX2hKdzN6YWVjdG83WVhPZkE3V0hYbU9TWFJ2MVhMTXFCbVZVS09kSmJQbW05UGRBR0xTSFZyd3RObEtHbVVnVEhKY0hTQlIzTGl1TVRQZlU4dFMycS1pS1VLemZMNVFtWlM2dGM5UDRPSUo1R3dJWnliUGZYUWdGQ0kxWVdYZXlKMVFza2thUHlqamZJS1RVbGRBWjY2MnJWUHZrZmw2Vzd3Z0hVaHRSNlZqWmNUVDJvbDl3cGpKU2Z3UWpZZ19QblFlRElwb2hmUEYyMF9vQkJRNWVpYS14RV9QTXNJT1VEWi1mYjlwaVlBVV9vcVB1eDBJX3gtbTRNWU05STVQS2tCM0ZpT1FsRVNVWXJLcVhsUTFjZUFGV2hoOXJNOUY4XzhZZkhPZ2RQa1JOTWUtU3J2MXFiVEtPVE44RUp5WU92Sk5zOGd6bUx2MGRJTkt0eGM0QzRsWUE1ajVqNHhLY1NvXzg?oc=5",
+      "published_at": "2026-12-16T09:47:03+08:00",
+      "weight": 23.25,
+      "hits": 4,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo股市",
+        "鉅亨網",
+        "工商時報",
+        "聯合新聞網",
+        "中天新聞網",
+        "今周刊",
+        "UDN",
+        "鏡週刊",
+        "經濟日報"
+      ],
+      "keywords": [
+        "台股",
+        "台積電",
+        "市值蒸發",
+        "股市波動"
+      ],
+      "updated_at": "2026-12-16T12:05:32+08:00"
+    },
+    "1216_汪志冰_詐領助理費": {
+      "key": "1216_汪志冰_詐領助理費",
+      "fp": "1216_汪志冰_詐領助理費",
+      "title": "國民黨北市議員汪志冰涉詐領助理費 檢方聲押禁見",
+      "summary": "剛在此次選戰連任成功的國民黨台北市資深議員汪志冰，因涉嫌詐領助理費近2000萬元，昨（15）日遭檢調搜索約談。檢方在經過漏夜偵訊後，認定汪志冰與謝姓特助涉貪情節重大，且有串證滅證之虞，今（16）日凌晨向法院聲押兩人，汪…",
+      "category": "社會",
+      "tag": "助理費案",
+      "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
+      "published_at": "2026-12-16T07:55:51+08:00",
+      "weight": 21.43,
+      "hits": 4,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "公視新聞網",
+        "鏡週刊",
+        "中央社 on MSN"
+      ],
+      "keywords": [
+        "汪志冰",
+        "詐領助理費"
+      ],
+      "updated_at": "2026-12-16T12:05:32+08:00"
+    },
     "1211_花蓮縣長選舉_重新計票": {
       "key": "1211_花蓮縣長選舉_重新計票",
       "fp": "1211_花蓮縣長選舉_重新計票",
@@ -238,33 +295,6 @@
       ],
       "updated_at": "2026-12-15T04:45:27+08:00"
     },
-    "1216_台股重挫_市值蒸發": {
-      "key": "1216_台股重挫_市值蒸發",
-      "fp": "1216_台股重挫_市值蒸發",
-      "title": "美股重挫與AI族群拉回 台股盤中跌逾千點市值蒸發約4兆元",
-      "summary": "受美股科技股走弱、輝達股價重挫以及美國通膨數據高於預期等因素影響，台北股市接連遭遇賣壓。大盤盤中一度狂瀉逾1,250點，失守35,000點大關並跌破前低，單日股市總市值蒸發約新台幣4兆元。權值股台積電股價亦受波及，盤中…",
-      "category": "科技",
-      "tag": "台股震盪",
-      "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNX2hKdzN6YWVjdG83WVhPZkE3V0hYbU9TWFJ2MVhMTXFCbVZVS09kSmJQbW05UGRBR0xTSFZyd3RObEtHbVVnVEhKY0hTQlIzTGl1TVRQZlU4dFMycS1pS1VLemZMNVFtWlM2dGM5UDRPSUo1R3dJWnliUGZYUWdGQ0kxWVdYZXlKMVFza2thUHlqamZJS1RVbGRBWjY2MnJWUHZrZmw2Vzd3Z0hVaHRSNlZqWmNUVDJvbDl3cGpKU2Z3UWpZZ19QblFlRElwb2hmUEYyMF9vQkJRNWVpYS14RV9QTXNJT1VEWi1mYjlwaVlBVV9vcVB1eDBJX3gtbTRNWU05STVQS2tCM0ZpT1FsRVNVWXJLcVhsUTFjZUFGV2hoOXJNOUY4XzhZZkhPZ2RQa1JOTWUtU3J2MXFiVEtPVE44RUp5WU92Sk5zOGd6bUx2MGRJTkt0eGM0QzRsWUE1ajVqNHhLY1NvXzg?oc=5",
-      "published_at": "2026-12-16T09:47:03+08:00",
-      "weight": 12.5,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "Yahoo股市",
-        "鉅亨網",
-        "工商時報",
-        "聯合新聞網",
-        "中天新聞網",
-        "今周刊"
-      ],
-      "keywords": [
-        "台股",
-        "台積電",
-        "市值蒸發"
-      ],
-      "updated_at": "2026-12-16T11:28:48+08:00"
-    },
     "1212_國軍教召制度_國防部": {
       "key": "1212_國軍教召制度_國防部",
       "fp": "1212_國軍教召制度_國防部",
@@ -383,29 +413,6 @@
         "房市"
       ],
       "updated_at": "2026-12-15T04:45:27+08:00"
-    },
-    "1216_汪志冰_詐領助理費": {
-      "key": "1216_汪志冰_詐領助理費",
-      "fp": "1216_汪志冰_詐領助理費",
-      "title": "國民黨北市議員汪志冰涉詐領助理費 檢方聲押禁見",
-      "summary": "國民黨7連霸台北市議員汪志冰涉嫌詐領公費助理費，檢調獲報指其涉嫌利用胞兄及特助充當人頭，長達17年詐領公費助理薪資，初估金額近新台幣2000萬元。士林地檢署於15日指揮法務部調查局北部地區機動工作站，兵分10路前往汪志…",
-      "category": "社會",
-      "tag": "助理費案",
-      "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
-      "published_at": "2026-12-16T07:55:51+08:00",
-      "weight": 10.56,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "Yahoo奇摩新聞",
-        "聯合新聞網"
-      ],
-      "keywords": [
-        "汪志冰",
-        "詐領助理費"
-      ],
-      "updated_at": "2026-12-16T11:28:48+08:00"
     },
     "1215_台股重挫_台積電跌破2000": {
       "key": "1215_台股重挫_台積電跌破2000",
@@ -896,6 +903,31 @@
         "清華大學"
       ],
       "updated_at": "2026-12-16T11:28:48+08:00"
+    },
+    "1216_交通罰鍰_道安預算": {
+      "key": "1216_交通罰鍰_道安預算",
+      "fp": "1216_交通罰鍰_道安預算",
+      "title": "交通部修法落實罰鍰專款專用 116年起每年挹注200億道安資源",
+      "summary": "為強化道路交通安全經費保障，交通部近日完成「道路交通違規罰鍰收入分配及運用辦法」修法，明定直轄市與縣（市）政府獲配之交通違規罰鍰收入，用於交通安全改善之比例將由現行的12%大幅提升至100%。此項新制預計於2027年（…",
+      "category": "政策",
+      "tag": "交通安全",
+      "url": "https://www.cna.com.tw/news/ahel/202612160068.aspx",
+      "published_at": "2026-12-16T10:55:35+08:00",
+      "weight": 7.25,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "華視新聞網",
+        "聯合新聞網",
+        "ETtoday新聞雲 on MSN",
+        "知新聞"
+      ],
+      "keywords": [
+        "交通罰鍰",
+        "道安預算"
+      ],
+      "updated_at": "2026-12-16T12:05:32+08:00"
     },
     "1216_國安局_營區滲透": {
       "key": "1216_國安局_營區滲透",
