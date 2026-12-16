@@ -1,11 +1,155 @@
 {
   "date": "26/12/17",
   "slot": "daily_sync",
-  "generated_at": "2026-12-17T04:07:29+08:00",
-  "count": 5,
+  "generated_at": "2026-12-17T05:40:05+08:00",
+  "count": 6,
   "digest_count": 4,
-  "edition_count": 1,
+  "edition_count": 2,
   "articles": [
+    {
+      "fp": "1216_台積電目標價_高盛調升",
+      "content_type": "edition",
+      "title": "高盛調升台積電目標價至3500元 看好AI需求與美國德州先進製程佈局",
+      "category": "科技",
+      "tag": "台積電",
+      "published_at": "2026-12-17T03:20:15+08:00",
+      "background": "外資高盛證券（Goldman Sachs）近日發布研究報告，大幅調高台積電（TSMC）目標價至 3,500 元，在樂觀情境下甚至上看 5,000 元。報告指出，受惠於人工智慧（AI）及先進製程的強勁需求，台積電目前的估值本益比僅約 10.8 倍，顯示市場可能低估其成長潛力，預期股價仍有顯著上漲空間。此消息帶動台指期夜盤表現強勁，一度攻克 37,000 點大關。在產能佈局方面，台積電正式拍板美國德州新廠投資案，預計投入 226 億美元（約新台幣 7,485 億元），鎖定 2 奈米或更先進製程，並規劃於 2031 年正式啟用。台積電董事長魏哲家表示，此項投資展現了客戶對公司產品的信任，以及市場對高階晶片的龐大需求。業界分析，德州廠的設立象徵台積電邁入「美國製造 2.0」時代，旨在鞏固北美市場地位，並透過在地化建構「AI 一條龍」生態系。此外，台積電於亞利桑那州鳳凰城的第 5 座晶圓廠日前也已舉行動土典禮。透過德州與亞利桑那州的「雙製造中心」配置，台積電不僅能就近服務北美客戶，亦能有效分散單一地區的製造風險，強化供應鏈韌性。德州新廠第一階段預計將為當地創造 2,099 個工作機會，並吸引相關供應鏈夥伴進駐。儘管市場前景看好，台積電在海外擴張過程中仍面臨法律訴訟與地緣政治等挑戰。然而，法人機構如里昂證券（CLSA）亦同步看好其後市，將目標價調升至 3,700 元，顯示國際資本市場對台積電在半導體產業鏈中的核心地位持肯定態度。",
+      "perspectives": {
+        "side_a": {
+          "label": "投資機構與市場分析",
+          "points": [
+            "看好 AI 與先進製程強勁需求，認為台積電目前本益比僅 10.8 倍，估值明顯偏低",
+            "高盛調升目標價至 3,500 元，樂觀情境上看 5,000 元，預期有 70% 以上漲幅空間",
+            "里昂證券同步看好，將目標價調升至 3,700 元，反映國際資金對其核心地位的認可"
+          ]
+        },
+        "side_b": {
+          "label": "企業發展與戰略佈局",
+          "points": [
+            "斥資 226 億美元於德州建廠，鎖定 2 奈米先進技術，預計 2031 年啟用並創造逾兩千個職缺",
+            "透過德州與亞利桑那州「雙製造中心」配置，分散單一地區製造風險並強化供應鏈韌性",
+            "魏哲家強調擴大規模是為了支持客戶實現下一代突破性技術，並鞏固北美先進製程地位"
+          ]
+        }
+      },
+      "notice": "投資預測具市場波動風險，目標價僅供參考；海外設廠之法律訴訟與營運挑戰仍需審慎評估。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "published_at": "2026-12-17T03:20:15+08:00",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
+          "title": "高盛調高台積電ADR目標價 台指期夜盤攻克37K",
+          "tag": "整合採納",
+          "source": "UDN",
+          "role": "整合採納"
+        },
+        {
+          "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
+          "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒"
+        },
+        {
+          "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "published_at": "Wed, 16 Dec 2026 03:28:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944779&c=17345973412018864896&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News"
+        },
+        {
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612160017%2f&c=8570856371699667443&mkt=zh-tw",
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News",
+          "source": "今周刊",
+          "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.GZ3XZX8FrHOMe1FMEp_vhw&pid=News",
+          "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
+          "role": "相關新聞",
+          "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "source": "旺得富理財網"
+        },
+        {
+          "title": "後年EPS上看近20元！「這大廠」搭上CPO商機 法人喊買目標價560元",
+          "role": "相關新聞",
+          "source": "SETN三立新聞網 on MSN",
+          "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 10:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News"
+        }
+      ],
+      "source_names": [
+        "UDN",
+        "聯合新聞網",
+        "今周刊",
+        "旺得富理財網",
+        "SETN三立新聞網 on MSN"
+      ],
+      "related_links": [
+        {
+          "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒",
+          "role": "相關新聞",
+          "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
+          "source": "聯合新聞網",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News",
+          "published_at": "Wed, 16 Dec 2026 03:28:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944779&c=17345973412018864896&mkt=zh-tw",
+          "source": "聯合新聞網",
+          "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
+          "tag": "相關新聞",
+          "role": "相關新聞"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612160017%2f&c=8570856371699667443&mkt=zh-tw",
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
+          "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵"
+        },
+        {
+          "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "source": "旺得富理財網",
+          "image": "http://www.bing.com/th?id=ONUT.GZ3XZX8FrHOMe1FMEp_vhw&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "title": "後年EPS上看近20元！「這大廠」搭上CPO商機 法人喊買目標價560元",
+          "source": "SETN三立新聞網 on MSN",
+          "published_at": "Wed, 16 Dec 2026 10:01:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        }
+      ],
+      "article_file": "./articles/26/12/17/1216_台積電目標價_高盛調升.json",
+      "importance_score": 56.1,
+      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
+      "google_hot_rank": 17,
+      "google_hot_score": 8.76,
+      "updated_at": "2026-12-17T05:34:05+08:00"
+    },
     {
       "fp": "1217_輝達晶片_遭竊追回",
       "content_type": "digest",
@@ -15,78 +159,78 @@
       "published_at": "2026-12-17T02:52:05+08:00",
       "background": "美國洛杉磯警方在追捕一輛遭竊曳引車後，成功尋獲車上價值約2億美元（約新台幣66億元）的輝達（Nvidia）運算晶片，相關調查工作持續進行中。",
       "perspectives": {
-        "side_a": {
-          "points": [],
-          "label": "重點整理"
-        },
         "side_b": {
-          "points": [],
-          "label": ""
+          "label": "",
+          "points": []
+        },
+        "side_a": {
+          "label": "重點整理",
+          "points": []
         }
       },
       "notice": "",
       "needs_followup": true,
       "sources": [
         {
-          "tag": "整合採納",
-          "role": "整合採納",
           "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
-          "published_at": "2026-12-17T02:52:05+08:00",
+          "source": "中央通訊社",
+          "tag": "整合採納",
           "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
+          "published_at": "2026-12-17T02:52:05+08:00",
+          "role": "整合採納"
+        },
+        {
+          "role": "相關新聞",
+          "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
+          "tag": "相關新聞",
+          "published_at": "2026-12-17T01:55:58+08:00",
+          "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
           "source": "中央通訊社"
         },
         {
-          "published_at": "2026-12-17T01:55:58+08:00",
-          "source": "中央通訊社",
-          "role": "相關新聞",
-          "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
-          "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
-          "tag": "相關新聞"
-        },
-        {
           "title": "2億美元輝達晶片遭竊！加州警跨區攔截追回 恐牽動國安引發FBI關注",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Tue, 15 Dec 2026 19:38:00 GMT",
           "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News"
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw",
+          "source": "Yahoo奇摩新聞",
+          "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News",
+          "published_at": "Tue, 15 Dec 2026 19:38:00 GMT"
         },
         {
-          "tag": "相關新聞",
+          "role": "相關新聞",
           "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
+          "tag": "相關新聞",
           "published_at": "Wed, 16 Dec 2026 03:10:00 GMT",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw",
           "source": "經濟日報",
-          "role": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.nqnUmAkUx4zuqgJqQ6fnFg&pid=News"
         },
         {
-          "source": "聯合新聞網",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+          "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.R0WUqHjqh-sfqGdDrTzNnA&pid=News",
           "tag": "相關新聞",
           "title": "美警方追捕遭竊曳引車 尋獲價值66億元輝達晶片",
-          "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.R0WUqHjqh-sfqGdDrTzNnA&pid=News",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.64x1Eg9cFPhXY2a2WEI_FA&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9944982&c=9803198761851176950&mkt=zh-tw",
-          "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
-          "published_at": "Wed, 16 Dec 2026 04:03:00 GMT",
           "source": "聯合新聞網"
         },
         {
-          "title": "「輝達醜聞」究責！國會拷問盧特尼克 4大問題難迴避",
-          "published_at": "Wed, 16 Dec 2026 07:03:00 GMT",
-          "source": "中時新聞網",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004978-260408&c=10275857222108130888&mkt=zh-tw",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9944982&c=9803198761851176950&mkt=zh-tw",
+          "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.sIcOyhgfvjDAkAutkhBhuA&pid=News"
+          "source": "聯合新聞網",
+          "image": "http://www.bing.com/th?id=ONUT.64x1Eg9cFPhXY2a2WEI_FA&pid=News",
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 04:03:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004978-260408&c=10275857222108130888&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.sIcOyhgfvjDAkAutkhBhuA&pid=News",
+          "published_at": "Wed, 16 Dec 2026 07:03:00 GMT",
+          "title": "「輝達醜聞」究責！國會拷問盧特尼克 4大問題難迴避",
+          "source": "中時新聞網"
         }
       ],
       "source_names": [
@@ -98,39 +242,39 @@
       ],
       "related_links": [
         {
-          "role": "相關新聞",
           "source": "中央通訊社",
-          "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
-          "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
+          "tag": "相關新聞",
           "published_at": "2026-12-17T01:55:58+08:00",
-          "tag": "相關新聞"
+          "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
+          "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
+          "role": "相關新聞"
         },
         {
           "title": "2億美元輝達晶片遭竊！加州警跨區攔截追回 恐牽動國安引發FBI關注",
+          "source": "Yahoo奇摩新聞",
           "role": "相關新聞",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw",
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
           "published_at": "Tue, 15 Dec 2026 19:38:00 GMT",
+          "tag": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News"
         },
         {
           "source": "經濟日報",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw",
-          "published_at": "Wed, 16 Dec 2026 03:10:00 GMT",
-          "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
           "tag": "相關新聞",
+          "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw",
           "image": "http://www.bing.com/th?id=ONUT.nqnUmAkUx4zuqgJqQ6fnFg&pid=News",
-          "role": "相關新聞"
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 03:10:00 GMT"
         },
         {
-          "source": "聯合新聞網",
           "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
           "title": "美警方追捕遭竊曳引車 尋獲價值66億元輝達晶片",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
           "image": "http://www.bing.com/th?id=ONUT.R0WUqHjqh-sfqGdDrTzNnA&pid=News",
           "role": "相關新聞",
-          "tag": "相關新聞"
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw"
         }
       ],
       "article_file": "./articles/26/12/17/1217_輝達晶片_遭竊追回.json",
@@ -147,12 +291,12 @@
       "published_at": "2026-12-17T01:00:53+08:00",
       "background": "美國4州對OpenAI及阿里巴巴等AI巨頭提起訴訟，要求法院阻止其發布對兒童與公共安全構成不可接受風險的AI系統，強調科技開發需符合安全規範。",
       "perspectives": {
-        "side_b": {
-          "label": "",
-          "points": []
-        },
         "side_a": {
           "label": "重點整理",
+          "points": []
+        },
+        "side_b": {
+          "label": "",
           "points": []
         }
       },
@@ -160,57 +304,57 @@
       "needs_followup": true,
       "sources": [
         {
-          "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
           "source": "中央通訊社",
-          "published_at": "2026-12-17T01:00:53+08:00",
           "tag": "整合採納",
+          "title": "美4州聯手告美中AI巨頭 OpenAI、阿里巴巴列被告",
+          "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
           "role": "整合採納",
-          "title": "美4州聯手告美中AI巨頭 OpenAI、阿里巴巴列被告"
+          "published_at": "2026-12-17T01:00:53+08:00"
         },
         {
-          "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
-          "tag": "相關新聞",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944251&c=4338087255473530171&mkt=zh-tw",
           "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
+          "tag": "相關新聞",
           "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
-          "source": "聯合新聞網",
-          "published_at": "Wed, 16 Dec 2026 09:54:00 GMT"
+          "published_at": "Wed, 16 Dec 2026 09:54:00 GMT",
+          "source": "聯合新聞網"
         },
         {
-          "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News",
-          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
           "source": "遠見雜誌",
           "role": "相關新聞",
           "tag": "相關新聞",
-          "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩"
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News"
         },
         {
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
           "title": "【G20】川普反對全球AI監管架構 不排除與中國聯手制定防護措施",
           "source": "上報",
-          "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
           "role": "相關新聞",
           "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News",
           "published_at": "Wed, 16 Dec 2026 01:00:00 GMT"
         },
         {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.TDup8u88D3Up_yg1qYLj3w&pid=News",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
+          "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
+          "tag": "相關新聞",
+          "role": "相關新聞",
           "source": "Yahoo奇摩新聞",
           "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台"
         },
         {
-          "role": "相關新聞",
-          "tag": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.x2zuG1BLa2LdwhuISJKTFA&pid=News",
-          "published_at": "Wed, 16 Dec 2026 00:20:33 GMT",
+          "tag": "相關新聞",
+          "source": "TVBS新聞網 on MSN",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BF%2584%25E7%25BE%2585%25E6%2596%25AF%25E7%2596%2591%25E5%2588%25A9%25E7%2594%25A8ai%25E6%258B%259B%25E5%258B%259F%25E5%25A4%2596%25E7%25B1%258D%25E5%25A3%25AB%25E5%2585%25B5-anthropic-openai%25E5%258F%258Ameta%25E6%258F%25AD%25E8%25B7%25A8%25E5%259C%258B%25E9%25A8%2599%25E5%25B1%2580%2far-AA2jF8WR&c=13534456796528671945&mkt=zh-tw",
-          "title": "俄羅斯疑利用AI招募外籍士兵 Anthropic、OpenAI及Meta揭跨國騙局",
-          "source": "TVBS新聞網 on MSN"
+          "published_at": "Wed, 16 Dec 2026 00:20:33 GMT",
+          "role": "相關新聞",
+          "title": "俄羅斯疑利用AI招募外籍士兵 Anthropic、OpenAI及Meta揭跨國騙局"
         }
       ],
       "source_names": [
@@ -223,40 +367,40 @@
       ],
       "related_links": [
         {
-          "source": "聯合新聞網",
-          "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
-          "role": "相關新聞",
           "published_at": "Wed, 16 Dec 2026 09:54:00 GMT",
+          "role": "相關新聞",
+          "source": "聯合新聞網",
+          "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944251&c=4338087255473530171&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News"
+          "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
+          "tag": "相關新聞"
         },
         {
-          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-          "source": "遠見雜誌",
-          "tag": "相關新聞",
           "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
           "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News"
+          "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
+          "source": "遠見雜誌",
+          "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News",
+          "published_at": "Tue, 15 Dec 2026 16:00:00 GMT"
         },
         {
           "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News",
-          "source": "上報",
           "tag": "相關新聞",
           "published_at": "Wed, 16 Dec 2026 01:00:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
           "role": "相關新聞",
           "title": "【G20】川普反對全球AI監管架構 不排除與中國聯手制定防護措施",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw"
+          "source": "上報"
         },
         {
           "image": "http://www.bing.com/th?id=ONUT.TDup8u88D3Up_yg1qYLj3w&pid=News",
           "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
-          "source": "Yahoo奇摩新聞",
           "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
           "role": "相關新聞",
-          "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台"
+          "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台",
+          "source": "Yahoo奇摩新聞"
         }
       ],
       "article_file": "./articles/26/12/17/1217_AI系統_兒少安全訴訟.json",
@@ -273,12 +417,12 @@
       "published_at": "2026-12-17T01:28:55+08:00",
       "background": "義大利政府宣布禁止13歲以下兒少使用社群媒體，成為全球最新採取此類保護措施的國家，旨在防範社群媒體對未成年人造成的潛在危害。",
       "perspectives": {
+        "side_a": {
+          "points": [],
+          "label": "重點整理"
+        },
         "side_b": {
           "label": "",
-          "points": []
-        },
-        "side_a": {
-          "label": "重點整理",
           "points": []
         }
       },
@@ -286,37 +430,37 @@
       "needs_followup": false,
       "sources": [
         {
+          "source": "中央通訊社",
+          "tag": "整合採納",
           "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
           "url": "https://www.cna.com.tw/news/aopl/202612170004.aspx",
-          "role": "整合採納",
-          "tag": "整合採納",
           "published_at": "2026-12-17T01:28:55+08:00",
-          "source": "中央通訊社"
+          "role": "整合採納"
         },
         {
           "source": "聯合新聞網",
-          "tag": "相關新聞",
           "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw",
+          "tag": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
+          "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
           "role": "相關新聞",
-          "published_at": "Wed, 16 Dec 2026 04:01:00 GMT"
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw"
         },
         {
-          "source": "Yahoo奇摩新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞",
           "title": "澳洲社群禁令滿週年...停用500萬帳號「兒少仍照滑IG、TikTok」！難道真的禁不了？",
-          "role": "相關新聞",
-          "tag": "相關新聞",
           "published_at": "Wed, 16 Dec 2026 02:30:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw"
+          "source": "Yahoo奇摩新聞"
         },
         {
-          "role": "相關新聞",
-          "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN",
-          "tag": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 18:01:28 GMT",
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VVmFucTlNZ3hEMEFoZndSNjk3NlQxUHlXMjJxQ2xoWlphZDNuTGVoS0NvY29jWXA1WFhsR2FLRTZ3NGxoYXc3NS1DZzNZN09o?oc=5",
           "source": "UDN",
-          "published_at": "Wed, 16 Dec 2026 18:01:28 GMT"
+          "tag": "相關新聞",
+          "role": "相關新聞",
+          "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN"
         }
       ],
       "source_names": [
@@ -327,29 +471,29 @@
       ],
       "related_links": [
         {
-          "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
-          "role": "相關新聞",
-          "source": "聯合新聞網",
           "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
+          "source": "聯合新聞網",
+          "role": "相關新聞",
           "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
           "tag": "相關新聞"
         },
         {
-          "source": "Yahoo奇摩新聞",
           "title": "澳洲社群禁令滿週年...停用500萬帳號「兒少仍照滑IG、TikTok」！難道真的禁不了？",
-          "role": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw",
           "published_at": "Wed, 16 Dec 2026 02:30:00 GMT",
           "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw"
+          "role": "相關新聞"
         },
         {
-          "source": "UDN",
-          "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN",
-          "tag": "相關新聞",
-          "role": "相關新聞",
           "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VVmFucTlNZ3hEMEFoZndSNjk3NlQxUHlXMjJxQ2xoWlphZDNuTGVoS0NvY29jWXA1WFhsR2FLRTZ3NGxoYXc3NS1DZzNZN09o?oc=5",
-          "published_at": "Wed, 16 Dec 2026 18:01:28 GMT"
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 18:01:28 GMT",
+          "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN",
+          "source": "UDN"
         }
       ],
       "article_file": "./articles/26/12/17/1217_兒少社群_使用禁令.json",
@@ -385,56 +529,56 @@
       "needs_followup": false,
       "sources": [
         {
-          "title": "民眾黨團欲查任教兼職資料 沈伯洋：真的就是雙標",
-          "source": "中央通訊社",
           "url": "https://www.cna.com.tw/news/aipl/202612170002.aspx",
           "role": "整合採納",
+          "published_at": "2026-12-17T00:56:51+08:00",
           "tag": "整合採納",
-          "published_at": "2026-12-17T00:56:51+08:00"
+          "source": "中央通訊社",
+          "title": "民眾黨團欲查任教兼職資料 沈伯洋：真的就是雙標"
         },
         {
           "image": "http://www.bing.com/th?id=ONUT.T9_2wp1iM4n-xK_PmQKkBg&pid=News",
-          "source": "Yahoo奇摩新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%258B%2582%25E6%2594%25B6570%25E8%2590%25AC%25E8%25A9%25B2%25E9%2581%25B8%25E5%258D%2580%25E5%259F%259F%25E7%25AB%258B%25E5%25A7%2594-%25E9%2583%25AD%25E6%25AD%25A3%25E4%25BA%25AE%25E9%25BB%259E%25E5%2590%258D%25E6%2588%25B02%25E8%2589%25B1%25E5%259B%25B0%25E9%2581%25B8%25E5%258D%2580-%25E9%2587%2591%25E4%25B8%25BB%25E7%259A%2584%25E9%258C%25A2%25E9%2583%25BD%25E6%258D%2590%25E4%25BA%2586-140000677.html&c=491675884364736363&mkt=zh-tw",
-          "tag": "相關新聞",
           "published_at": "Wed, 16 Dec 2026 06:00:00 GMT",
-          "role": "相關新聞",
-          "title": "沈伯洋直播狂收570萬該選區域立委？郭正亮點名戰2艱困選區：金主的錢都捐了"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%25A0%25B4350%25E8%2590%25AC%25E5%25B0%2587%25E5%2585%25A8%25E6%258D%2590%25E5%2585%25AC%25E7%259B%258A-%25E5%25AA%2592%25E9%25AB%2594%25E4%25BA%25BA%25E6%2580%25A5%25E5%258B%25B8-%25E5%2585%2588%25E7%2595%2599%25E7%25A8%2585%25E9%2587%2591-%25E6%2581%2590%25E8%25B3%25A3%25E6%2588%25BF%25E7%25B9%25B3%25E7%25A8%2585-122100982.html&c=5749254740862565063&mkt=zh-tw",
-          "role": "相關新聞",
           "tag": "相關新聞",
-          "title": "沈伯洋直播破350萬將全捐公益！媒體人急勸「先留稅金」：恐賣房繳稅",
-          "published_at": "Wed, 16 Dec 2026 04:21:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%258B%2582%25E6%2594%25B6570%25E8%2590%25AC%25E8%25A9%25B2%25E9%2581%25B8%25E5%258D%2580%25E5%259F%259F%25E7%25AB%258B%25E5%25A7%2594-%25E9%2583%25AD%25E6%25AD%25A3%25E4%25BA%25AE%25E9%25BB%259E%25E5%2590%258D%25E6%2588%25B02%25E8%2589%25B1%25E5%259B%25B0%25E9%2581%25B8%25E5%258D%2580-%25E9%2587%2591%25E4%25B8%25BB%25E7%259A%2584%25E9%258C%25A2%25E9%2583%25BD%25E6%258D%2590%25E4%25BA%2586-140000677.html&c=491675884364736363&mkt=zh-tw",
+          "role": "相關新聞",
+          "title": "沈伯洋直播狂收570萬該選區域立委？郭正亮點名戰2艱困選區：金主的錢都捐了",
           "source": "Yahoo奇摩新聞"
         },
         {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104214&c=16371985586096346849&mkt=zh-tw",
-          "source": "鏡週刊",
+          "title": "沈伯洋直播破350萬將全捐公益！媒體人急勸「先留稅金」：恐賣房繳稅",
+          "published_at": "Wed, 16 Dec 2026 04:21:00 GMT",
+          "source": "Yahoo奇摩新聞",
           "tag": "相關新聞",
-          "published_at": "Tue, 15 Dec 2026 17:50:00 GMT",
-          "title": "沈伯洋直播吸金逾350萬破紀錄！前5分鐘沒講話先收70萬 親曝這筆錢未來走向",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%25A0%25B4350%25E8%2590%25AC%25E5%25B0%2587%25E5%2585%25A8%25E6%258D%2590%25E5%2585%25AC%25E7%259B%258A-%25E5%25AA%2592%25E9%25AB%2594%25E4%25BA%25BA%25E6%2580%25A5%25E5%258B%25B8-%25E5%2585%2588%25E7%2595%2599%25E7%25A8%2585%25E9%2587%2591-%25E6%2581%2590%25E8%25B3%25A3%25E6%2588%25BF%25E7%25B9%25B3%25E7%25A8%2585-122100982.html&c=5749254740862565063&mkt=zh-tw"
+        },
+        {
           "image": "http://www.bing.com/th?id=ONUT.cmYfx-6c9i3lHQDK2cZB-w&pid=News",
-          "role": "相關新聞"
+          "published_at": "Tue, 15 Dec 2026 17:50:00 GMT",
+          "tag": "相關新聞",
+          "role": "相關新聞",
+          "source": "鏡週刊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104214&c=16371985586096346849&mkt=zh-tw",
+          "title": "沈伯洋直播吸金逾350萬破紀錄！前5分鐘沒講話先收70萬 親曝這筆錢未來走向"
         },
         {
-          "title": "民眾黨團：沈伯洋校外任理事長 籲台北大學提供兼職等資料",
-          "source": "聯合新聞網",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.gtc3kxBUkZspMc0TraVj4g&pid=News",
-          "role": "相關新聞",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee96eba44dc3adc70823474c7894&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9944617&c=11898811410804132884&mkt=zh-tw",
-          "published_at": "Tue, 15 Dec 2026 23:26:00 GMT"
+          "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.gtc3kxBUkZspMc0TraVj4g&pid=News",
+          "tag": "相關新聞",
+          "title": "民眾黨團：沈伯洋校外任理事長 籲台北大學提供兼職等資料",
+          "published_at": "Tue, 15 Dec 2026 23:26:00 GMT",
+          "source": "聯合新聞網"
         },
         {
-          "role": "相關新聞",
-          "tag": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.cDdP4t_GXIK2WIhQ-hLA1w&pid=News",
-          "published_at": "Wed, 16 Dec 2026 04:21:57 GMT",
+          "tag": "相關新聞",
+          "source": "Newtalk新聞 on MSN",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee96eba44dc3adc70823474c7894&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598-%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E5%2585%25BC%25E8%2581%25B7%25E6%25B0%2591%25E4%25B8%25BB%25E5%25AF%25A6%25E9%25A9%2597%25E5%25AE%25A4%25E6%2594%25B6%25E8%25A3%259C%25E5%258A%25A9-%25E4%25BE%259D%25E8%25A6%258F%25E5%25AE%259A%25E9%259C%2580%25E6%25A0%25A1%25E6%2596%25B9%25E6%25A0%25B8%25E5%2587%2586%2far-AA2jGqcO&c=9529495899883359722&mkt=zh-tw",
-          "title": "民眾黨團：沈伯洋兼職民主實驗室收補助、依規定需校方核准",
-          "source": "Newtalk新聞 on MSN"
+          "published_at": "Wed, 16 Dec 2026 04:21:57 GMT",
+          "role": "相關新聞",
+          "title": "民眾黨團：沈伯洋兼職民主實驗室收補助、依規定需校方核准"
         }
       ],
       "source_names": [
@@ -446,47 +590,47 @@
       ],
       "related_links": [
         {
-          "tag": "相關新聞",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%258B%2582%25E6%2594%25B6570%25E8%2590%25AC%25E8%25A9%25B2%25E9%2581%25B8%25E5%258D%2580%25E5%259F%259F%25E7%25AB%258B%25E5%25A7%2594-%25E9%2583%25AD%25E6%25AD%25A3%25E4%25BA%25AE%25E9%25BB%259E%25E5%2590%258D%25E6%2588%25B02%25E8%2589%25B1%25E5%259B%25B0%25E9%2581%25B8%25E5%258D%2580-%25E9%2587%2591%25E4%25B8%25BB%25E7%259A%2584%25E9%258C%25A2%25E9%2583%25BD%25E6%258D%2590%25E4%25BA%2586-140000677.html&c=491675884364736363&mkt=zh-tw",
           "image": "http://www.bing.com/th?id=ONUT.T9_2wp1iM4n-xK_PmQKkBg&pid=News",
-          "title": "沈伯洋直播狂收570萬該選區域立委？郭正亮點名戰2艱困選區：金主的錢都捐了",
+          "source": "Yahoo奇摩新聞",
           "published_at": "Wed, 16 Dec 2026 06:00:00 GMT",
-          "source": "Yahoo奇摩新聞"
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%258B%2582%25E6%2594%25B6570%25E8%2590%25AC%25E8%25A9%25B2%25E9%2581%25B8%25E5%258D%2580%25E5%259F%259F%25E7%25AB%258B%25E5%25A7%2594-%25E9%2583%25AD%25E6%25AD%25A3%25E4%25BA%25AE%25E9%25BB%259E%25E5%2590%258D%25E6%2588%25B02%25E8%2589%25B1%25E5%259B%25B0%25E9%2581%25B8%25E5%258D%2580-%25E9%2587%2591%25E4%25B8%25BB%25E7%259A%2584%25E9%258C%25A2%25E9%2583%25BD%25E6%258D%2590%25E4%25BA%2586-140000677.html&c=491675884364736363&mkt=zh-tw",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "title": "沈伯洋直播狂收570萬該選區域立委？郭正亮點名戰2艱困選區：金主的錢都捐了"
         },
         {
           "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%25A0%25B4350%25E8%2590%25AC%25E5%25B0%2587%25E5%2585%25A8%25E6%258D%2590%25E5%2585%25AC%25E7%259B%258A-%25E5%25AA%2592%25E9%25AB%2594%25E4%25BA%25BA%25E6%2580%25A5%25E5%258B%25B8-%25E5%2585%2588%25E7%2595%2599%25E7%25A8%2585%25E9%2587%2591-%25E6%2581%2590%25E8%25B3%25A3%25E6%2588%25BF%25E7%25B9%25B3%25E7%25A8%2585-122100982.html&c=5749254740862565063&mkt=zh-tw",
           "title": "沈伯洋直播破350萬將全捐公益！媒體人急勸「先留稅金」：恐賣房繳稅",
           "role": "相關新聞",
-          "published_at": "Wed, 16 Dec 2026 04:21:00 GMT"
+          "published_at": "Wed, 16 Dec 2026 04:21:00 GMT",
+          "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E7%259B%25B4%25E6%2592%25AD%25E7%25A0%25B4350%25E8%2590%25AC%25E5%25B0%2587%25E5%2585%25A8%25E6%258D%2590%25E5%2585%25AC%25E7%259B%258A-%25E5%25AA%2592%25E9%25AB%2594%25E4%25BA%25BA%25E6%2580%25A5%25E5%258B%25B8-%25E5%2585%2588%25E7%2595%2599%25E7%25A8%2585%25E9%2587%2591-%25E6%2581%2590%25E8%25B3%25A3%25E6%2588%25BF%25E7%25B9%25B3%25E7%25A8%2585-122100982.html&c=5749254740862565063&mkt=zh-tw"
         },
         {
+          "published_at": "Tue, 15 Dec 2026 17:50:00 GMT",
+          "source": "鏡週刊",
+          "title": "沈伯洋直播吸金逾350萬破紀錄！前5分鐘沒講話先收70萬 親曝這筆錢未來走向",
           "tag": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.cmYfx-6c9i3lHQDK2cZB-w&pid=News",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee958d904d89a1403ce4d9180546&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104214&c=16371985586096346849&mkt=zh-tw",
-          "published_at": "Tue, 15 Dec 2026 17:50:00 GMT",
-          "role": "相關新聞",
-          "source": "鏡週刊",
-          "title": "沈伯洋直播吸金逾350萬破紀錄！前5分鐘沒講話先收70萬 親曝這筆錢未來走向"
+          "role": "相關新聞"
         },
         {
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.gtc3kxBUkZspMc0TraVj4g&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee96eba44dc3adc70823474c7894&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9944617&c=11898811410804132884&mkt=zh-tw",
-          "role": "相關新聞",
+          "published_at": "Tue, 15 Dec 2026 23:26:00 GMT",
           "title": "民眾黨團：沈伯洋校外任理事長 籲台北大學提供兼職等資料",
           "source": "聯合新聞網",
-          "published_at": "Tue, 15 Dec 2026 23:26:00 GMT"
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee96eba44dc3adc70823474c7894&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9944617&c=11898811410804132884&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.gtc3kxBUkZspMc0TraVj4g&pid=News",
+          "tag": "相關新聞",
+          "role": "相關新聞"
         },
         {
-          "source": "Newtalk新聞 on MSN",
           "title": "民眾黨團：沈伯洋兼職民主實驗室收補助、依規定需校方核准",
+          "role": "相關新聞",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee96eba44dc3adc70823474c7894&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598-%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E5%2585%25BC%25E8%2581%25B7%25E6%25B0%2591%25E4%25B8%25BB%25E5%25AF%25A6%25E9%25A9%2597%25E5%25AE%25A4%25E6%2594%25B6%25E8%25A3%259C%25E5%258A%25A9-%25E4%25BE%259D%25E8%25A6%258F%25E5%25AE%259A%25E9%259C%2580%25E6%25A0%25A1%25E6%2596%25B9%25E6%25A0%25B8%25E5%2587%2586%2far-AA2jGqcO&c=9529495899883359722&mkt=zh-tw",
+          "source": "Newtalk新聞 on MSN",
           "published_at": "Wed, 16 Dec 2026 04:21:57 GMT",
           "image": "http://www.bing.com/th?id=ONUT.cDdP4t_GXIK2WIhQ-hLA1w&pid=News",
-          "role": "相關新聞",
           "tag": "相關新聞"
         }
       ],
@@ -506,70 +650,70 @@
       "published_at": "2026-12-17T02:12:03+08:00",
       "background": "美國聯準會銀行監管官員警告，當前推動AI熱潮的不透明融資模式，可能引發市場劇烈拋售與信貸緊縮，各國監管機構正密切關注其對金融穩定的潛在威脅。",
       "perspectives": {
-        "side_a": {
-          "points": [],
-          "label": "重點整理"
-        },
         "side_b": {
           "points": [],
           "label": ""
+        },
+        "side_a": {
+          "label": "重點整理",
+          "points": []
         }
       },
       "notice": "",
       "needs_followup": true,
       "sources": [
         {
-          "published_at": "2026-12-17T02:12:03+08:00",
-          "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
-          "role": "整合採納",
-          "tag": "整合採納",
           "source": "中央通訊社",
-          "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
-          "source": "中央社 on MSN",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw",
-          "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
-          "tag": "相關新聞",
           "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
-          "role": "相關新聞"
+          "tag": "整合採納",
+          "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
+          "role": "整合採納",
+          "published_at": "2026-12-17T02:12:03+08:00"
         },
         {
           "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9938193&c=5081416995751053023&mkt=zh-tw",
-          "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
           "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
+          "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
+          "source": "中央社 on MSN"
+        },
+        {
           "source": "經濟日報",
+          "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9938193&c=5081416995751053023&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
+          "tag": "相關新聞",
           "published_at": "Sun, 13 Dec 2026 23:58:00 GMT"
         },
         {
-          "role": "相關新聞",
           "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News",
+          "role": "相關新聞",
+          "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701645-430702&c=3551082693033085188&mkt=zh-tw",
           "published_at": "Wed, 16 Dec 2026 08:34:00 GMT",
-          "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點",
-          "source": "工商時報"
+          "source": "工商時報",
+          "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News"
         },
         {
-          "role": "相關新聞",
-          "tag": "相關新聞",
           "published_at": "Tue, 15 Dec 2026 04:30:00 GMT",
+          "role": "相關新聞",
           "image": "http://www.bing.com/th?id=ONUT.GrAkYI8Q7VrLlFKW9RZqKw&pid=News",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fleho.com.tw%2farchives%2f453411&c=7684186984817372655&mkt=zh-tw",
-          "source": "leho",
-          "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法"
+          "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法",
+          "tag": "相關新聞",
+          "source": "leho"
         },
         {
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-          "tag": "相關新聞",
-          "published_at": "Fri, 11 Dec 2026 10:12:00 GMT",
-          "title": "大陸金融工作會議閉幕 何立峰部署2027：嚴防爆雷、穩市場、強監管",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261211701629-430803&c=15466987200287813036&mkt=zh-tw",
-          "source": "工商時報"
+          "title": "大陸金融工作會議閉幕 何立峰部署2027：嚴防爆雷、穩市場、強監管",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+          "source": "工商時報",
+          "role": "相關新聞",
+          "published_at": "Fri, 11 Dec 2026 10:12:00 GMT"
         }
       ],
       "source_names": [
@@ -583,38 +727,38 @@
         {
           "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
           "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
+          "tag": "相關新聞",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw",
-          "source": "中央社 on MSN",
-          "tag": "相關新聞",
-          "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
-          "role": "相關新聞"
-        },
-        {
           "role": "相關新聞",
+          "source": "中央社 on MSN",
+          "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮"
+        },
+        {
+          "source": "經濟日報",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9938193&c=5081416995751053023&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
-          "tag": "相關新聞",
           "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
+          "tag": "相關新聞",
           "published_at": "Sun, 13 Dec 2026 23:58:00 GMT",
-          "source": "經濟日報"
+          "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
+          "role": "相關新聞"
         },
         {
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701645-430702&c=3551082693033085188&mkt=zh-tw",
-          "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點",
-          "published_at": "Wed, 16 Dec 2026 08:34:00 GMT",
           "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News",
+          "published_at": "Wed, 16 Dec 2026 08:34:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701645-430702&c=3551082693033085188&mkt=zh-tw",
           "source": "工商時報",
-          "role": "相關新聞"
+          "tag": "相關新聞",
+          "role": "相關新聞",
+          "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點"
         },
         {
-          "image": "http://www.bing.com/th?id=ONUT.GrAkYI8Q7VrLlFKW9RZqKw&pid=News",
-          "source": "leho",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fleho.com.tw%2farchives%2f453411&c=7684186984817372655&mkt=zh-tw",
-          "published_at": "Tue, 15 Dec 2026 04:30:00 GMT",
-          "tag": "相關新聞",
           "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法",
-          "role": "相關新聞"
+          "tag": "相關新聞",
+          "source": "leho",
+          "image": "http://www.bing.com/th?id=ONUT.GrAkYI8Q7VrLlFKW9RZqKw&pid=News",
+          "role": "相關新聞",
+          "published_at": "Tue, 15 Dec 2026 04:30:00 GMT"
         }
       ],
       "article_file": "./articles/26/12/17/1217_AI融資_金融風險.json",

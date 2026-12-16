@@ -1,201 +1,323 @@
 {
-  "fp": "1216_交通罰鍰_道安預算",
-  "content_type": "edition",
-  "slot": "run_1205",
-  "generated_at": "2026-12-16T12:05:32+08:00",
-  "title": "交通部修法落實罰鍰專款專用 116年起每年挹注200億道安資源",
-  "category": "政策",
-  "tag": "交通安全",
-  "published_at": "2026-12-16T10:55:35+08:00",
-  "background": "為強化道路交通安全經費保障，交通部近日完成「道路交通違規罰鍰收入分配及運用辦法」修法，明定直轄市與縣（市）政府獲配之交通違規罰鍰收入，用於交通安全改善之比例將由現行的12%大幅提升至100%。此項新制預計於2027年（民國116年）1月1日正式施行，並適用於2028年度（117年度）的預算編列。根據統計，台灣每年交通違規罰鍰金額隨違規件數逐年攀升，去年罰鍰總額高達新台幣265億元。然而，高額罰鍰並未直接轉化為事故率的下降，去年交通事故死傷人數仍高達53.6萬人次。過去地方政府獲配罰鍰後，僅需提撥12%用於道安，其餘資金用途常遭外界質疑缺乏透明度，甚至被立法委員批評淪為地方政府的「小金庫」，未能實質回饋於交通環境改善。交通部表示，此次修法核心在於落實「專款專用」原則。未來每年預計可挹注約200億元資金，專門用於道路交通安全改善、交通執法及相關宣導工作。地方政府必須依規定編列次一年度預算，確保每一筆罰鍰收入皆投入於提升用路安全之軟硬體建設。此項制度變革不僅是預算分配比例的調整，更具備制度性監督意義。透過將罰鍰收入與道安資源掛鉤，政府期許能緩解長期以來「重罰鍰、輕改善」的社會疑慮，並藉由穩定且充裕的經費，針對高風險路段改善、科技執法設備更新及交通安全教育進行長期投資，以達成降低交通事故死傷人數的公共利益目標。",
-  "perspectives": {
-    "side_a": {
-      "label": "交通部與政策執行方",
-      "points": [
-        "將罰鍰提撥比例由12%提升至100%，落實專款專用原則，確保道安經費充足。",
-        "預計每年挹注200億元，專注於交通安全改善、執法設備更新及安全宣導。",
-        "透過制度化預算編列，要求地方政府將罰鍰收入實質回饋於用路環境優化。"
-      ]
-    },
-    "side_b": {
-      "label": "立法機關與社會監督視角",
-      "points": [
-        "過去罰鍰收入用途不明，曾遭立委質疑淪為地方政府小金庫，要求加強預算審查。",
-        "強調罰鍰僅是手段而非目的，應關注高額罰鍰挹注後，交通事故死傷人數是否實質下降。",
-        "呼籲建立透明的經費執行追蹤機制，避免專款專用流於形式，確保資金精準投入高風險路段。"
-      ]
-    }
-  },
-  "notice": "本項新制預計於116年元旦施行，適用117年度預算編列，實際道安改善成效需視各地方政府後續預算執行與工程品質而定。",
   "needs_followup": false,
-  "sources": [
-    {
-      "role": "整合採納",
-      "tag": "整合採納",
-      "source": "中央通訊社",
-      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "https://www.cna.com.tw/news/ahel/202612160068.aspx",
-      "published_at": "2026-12-16T10:55:35+08:00"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "ETtoday新聞雲 on MSN",
-      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "知新聞",
-      "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News"
-    }
-  ],
+  "fp": "1216_交通罰鍰_道安預算",
+  "background": "為強化道路交通安全經費保障，交通部近日完成「道路交通違規罰鍰收入分配及運用辦法」修法，明定直轄市與縣（市）政府獲配之交通違規罰鍰收入，用於交通安全改善之比例將由現行的12%大幅提升至100%。此項新制預計於2027年（民國116年）1月1日正式施行，並適用於2028年度（117年度）的預算編列。根據統計，台灣每年交通違規罰鍰金額隨違規件數逐年攀升，去年罰鍰總額高達新台幣265億元。然而，高額罰鍰並未直接轉化為事故率的下降，去年交通事故死傷人數仍高達53.6萬人次。過去地方政府獲配罰鍰後，僅需提撥12%用於道安，其餘資金用途常遭外界質疑缺乏透明度，甚至被立法委員批評淪為地方政府的「小金庫」，未能實質回饋於交通環境改善。交通部表示，此次修法核心在於落實「專款專用」原則。未來每年預計可挹注約200億元資金，專門用於道路交通安全改善、交通執法及相關宣導工作。地方政府必須依規定編列次一年度預算，確保每一筆罰鍰收入皆投入於提升用路安全之軟硬體建設。此項制度變革不僅是預算分配比例的調整，更具備制度性監督意義。透過將罰鍰收入與道安資源掛鉤，政府期許能緩解長期以來「重罰鍰、輕改善」的社會疑慮，並藉由穩定且充裕的經費，針對高風險路段改善、科技執法設備更新及交通安全教育進行長期投資，以達成降低交通事故死傷人數的公共利益目標。\n\n【後續進展｜12/17 04:48】交通部會同內政部、財政部於12月15日正式公告修正辦法，除確立罰鍰全數專款專用，並新增「道路交通環境改善」及「事故處理分析」等支用項目。為強化社會監督，新制明定未來須建立每半年公開一次執行報告的機制，確保預算執行透明。",
+  "content_type": "edition",
+  "generated_at": "2026-12-16T12:05:32+08:00",
+  "published_at": "2026-12-16T10:55:35+08:00",
   "source_names": [
     "中央通訊社",
     "華視新聞網",
     "聯合新聞網",
     "ETtoday新聞雲 on MSN",
-    "知新聞"
+    "知新聞",
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "公視新聞網 PNN"
+  ],
+  "related_coverage": [
+    {
+      "source": "華視新聞網",
+      "tag": "相關新聞",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
+      "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
+      "tag": "相關新聞",
+      "source": "聯合新聞網"
+    },
+    {
+      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
+      "source": "知新聞",
+      "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
+      "published_at": "Tue, 15 Dec 2026 11:59:00 GMT"
+    }
+  ],
+  "title": "交通部修法落實罰鍰專款專用 116年起每年挹注200億道安資源",
+  "primary_source": {
+    "summary": "（中央社記者黃巧雯台北16日電）交通部修法將直轄市與縣（市）政府獲配道路交通違規罰鍰收入12%用於交通安全增至100%，估每年可挹注200億元，擬明年元旦施行，適用117年度預算編列，未來應依規編列次一年度預算。",
+    "published_at": "2026-12-16T10:55:35+08:00",
+    "source": "中央通訊社",
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/ahel/202612160068.aspx",
+    "batch_code": "N6",
+    "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+    "id": "https://www.cna.com.tw/news/ahel/202612160068.aspx"
+  },
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "sources": [
+    {
+      "published_at": "2026-12-16T10:55:35+08:00",
+      "role": "整合採納",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+      "url": "https://www.cna.com.tw/news/ahel/202612160068.aspx"
+    },
+    {
+      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "tag": "相關新聞",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+      "source": "華視新聞網"
+    },
+    {
+      "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News"
+    },
+    {
+      "source": "ETtoday新聞雲 on MSN",
+      "tag": "相關新聞",
+      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "source": "華視新聞網",
+      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw"
+    },
+    {
+      "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
+      "tag": "相關新聞",
+      "source": "知新聞",
+      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News"
+    },
+    {
+      "title": "交通罰鍰收入將全數專用 每年估可挹注約200億",
+      "role": "整合採納",
+      "published_at": "2026-12-16T21:31:12+08:00",
+      "url": "https://news.pts.org.tw/article/840347",
+      "source": "公視新聞網",
+      "tag": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.-8baFNGMQOd3mPAIkOKfnw&pid=News",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d7e6d4943bab9d10c09281faa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BD%25B0%25E5%2596%25AE%25E9%258C%25A2%25E4%25B8%258D%25E5%2586%258D%25E9%2580%25B2%25E5%259C%25B0%25E6%2596%25B9%25E5%25B0%258F%25E9%2587%2591%25E5%25BA%25AB-%25E4%25BA%25A4%25E9%2580%259A%25E9%2583%25A8%25E6%258B%258D%25E6%259D%25BF%25E6%2598%258E%25E5%25B9%25B4%25E7%25BD%25B0%25E9%258D%25B0100-%25E7%2594%25A8%25E5%259C%25A8-%25E9%2580%2599%25E8%25A3%25A1-131000226.html&c=18437638265428776043&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "罰單錢不再進地方小金庫 交通部拍板明年罰鍰100%用在「這裡」！",
+      "published_at": "Wed, 16 Dec 2026 05:10:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d7e6d4943bab9d10c09281faa&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
+      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News",
+      "source": "ETtoday新聞雲 on MSN",
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 18:10:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.6XIYUzA-_F6uX8KWRTtRMw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d7e6d4943bab9d10c09281faa&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840347&c=8579943224405447195&mkt=zh-tw",
+      "source": "公視新聞網 PNN",
+      "published_at": "Tue, 15 Dec 2026 22:51:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "交通罰鍰收入將全數專用 每年估可挹注約200億"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News",
+      "tag": "相關新聞",
+      "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d660a4ba2a084e93c417cbc3c&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
+      "source": "知新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d660a4ba2a084e93c417cbc3c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "published_at": "Wed, 16 Dec 2026 02:55:00 GMT"
+    }
+  ],
+  "notice": "本項新制預計於116年元旦施行，適用117年度預算編列，實際道安改善成效需視各地方政府後續預算執行與工程品質而定。",
+  "updates": [
+    {
+      "updated_at": "2026-12-17T04:48:00+08:00",
+      "note": "交通部會同內政部、財政部於12月15日正式公告修正辦法，除確立罰鍰全數專款專用，並新增「道路交通環境改善」及「事故處理分析」等支用項目。為強化社會監督，新制明定未來須建立每半年公開一次執行報告的機制，確保預算執行透明。",
+      "slot": "run_0447"
+    }
   ],
   "related_links": [
     {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
       "role": "相關新聞",
       "tag": "相關新聞",
-      "source": "華視新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
       "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+      "source": "華視新聞網"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
       "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
+      "role": "相關新聞",
       "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News"
     },
     {
       "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "ETtoday新聞雲 on MSN",
-      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News",
       "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
+      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+      "source": "ETtoday新聞雲 on MSN"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
       "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+      "source": "華視新聞網",
+      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
     },
     {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News",
+      "source": "知新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
+      "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 05:10:00 GMT",
+      "title": "罰單錢不再進地方小金庫 交通部拍板明年罰鍰100%用在「這裡」！",
       "role": "相關新聞",
       "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d7e6d4943bab9d10c09281faa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BD%25B0%25E5%2596%25AE%25E9%258C%25A2%25E4%25B8%258D%25E5%2586%258D%25E9%2580%25B2%25E5%259C%25B0%25E6%2596%25B9%25E5%25B0%258F%25E9%2587%2591%25E5%25BA%25AB-%25E4%25BA%25A4%25E9%2580%259A%25E9%2583%25A8%25E6%258B%258D%25E6%259D%25BF%25E6%2598%258E%25E5%25B9%25B4%25E7%25BD%25B0%25E9%258D%25B0100-%25E7%2594%25A8%25E5%259C%25A8-%25E9%2580%2599%25E8%25A3%25A1-131000226.html&c=18437638265428776043&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.-8baFNGMQOd3mPAIkOKfnw&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d7e6d4943bab9d10c09281faa&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
+      "title": "明年起交通罰鍰100%挹注道安 估每年200億元"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d7e6d4943bab9d10c09281faa&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840347&c=8579943224405447195&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.6XIYUzA-_F6uX8KWRTtRMw&pid=News",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "title": "交通罰鍰收入將全數專用 每年估可挹注約200億",
+      "published_at": "Tue, 15 Dec 2026 22:51:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News",
+      "role": "相關新聞",
       "source": "知新聞",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d660a4ba2a084e93c417cbc3c&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
       "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News"
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 02:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94d660a4ba2a084e93c417cbc3c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
+      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
+      "source": "華視新聞網",
+      "tag": "相關新聞"
     }
   ],
+  "tag": "交通安全",
+  "updated_at": "2026-12-17T04:48:00+08:00",
+  "category": "政策",
+  "slot": "run_0447",
   "article_file": "./articles/26/12/16/1216_交通罰鍰_道安預算.json",
-  "primary_source": {
-    "batch_code": "N6",
-    "id": "https://www.cna.com.tw/news/ahel/202612160068.aspx",
-    "source": "中央通訊社",
-    "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-    "url": "https://www.cna.com.tw/news/ahel/202612160068.aspx",
-    "published_at": "2026-12-16T10:55:35+08:00",
-    "summary": "（中央社記者黃巧雯台北16日電）交通部修法將直轄市與縣（市）政府獲配道路交通違規罰鍰收入12%用於交通安全增至100%，估每年可挹注200億元，擬明年元旦施行，適用117年度預算編列，未來應依規編列次一年度預算。",
-    "role": "整合採納"
-  },
-  "supplemental_refs": [],
-  "related_coverage": [
+  "supplemental_refs": [
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "title": "交通罰鍰成地方小金庫 交通部修法100%挹注道安明年上路每年估200億元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9943024&c=8685331155938655792&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 12:50:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.5cVE4tIoibSTpkWbZqHOmA&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "ETtoday新聞雲 on MSN",
-      "title": "明年起交通罰鍰100%挹注道安 估每年200億元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5131d74565a5e948d0598970fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2598%258E%25E5%25B9%25B4%25E8%25B5%25B7%25E4%25BA%25A4%25E9%2580%259A%25E7%25BD%25B0%25E9%258D%25B0100-%25E6%258C%25B9%25E6%25B3%25A8%25E9%2581%2593%25E5%25AE%2589-%25E4%25BC%25B0%25E6%25AF%258F%25E5%25B9%25B4200%25E5%2584%2584%25E5%2585%2583%2far-AA2jDGTq&c=9980832852368447931&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 18:10:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Ex943EstCPou1_Bu02stjQ&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "title": "交通罰鍰專款專用116年施行 年挹注200億道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612163112404.html&c=3973919544021424195&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 12:54:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "知新聞",
-      "title": "違規罰鍰100%專款專用！2027施行、次年編列 估年挹注約200億元道安資源",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e52589b45098b45e9faafabe8df&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f9566E420F312E5402638EA844F6EE120&c=5464693141947259581&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 11:59:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.WjqFQrYqPaxZtLW1quaaDw&pid=News"
+      "title": "交通罰鍰收入將全數專用 每年估可挹注約200億",
+      "url": "https://news.pts.org.tw/article/840347",
+      "role": "整合採納",
+      "batch_code": "N6",
+      "source": "公視新聞網",
+      "summary": "交通部公告修法，明定道路交通罰鍰收入提撥給改善交通安全和執法的比例，從現行12%一口氣提升到100%，預估每年可挹注約200億元，希望能改善道路交通安全。修法預定從明（2027）年1月1日開始施行，未來地方政府獲配的違規罰鍰收入，全數提撥為改善交通安全專款。",
+      "id": "https://news.pts.org.tw/article/840347",
+      "published_at": "2026-12-16T21:31:12+08:00"
     }
   ],
-  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-  "importance_score": 50.0
+  "perspectives": {
+    "side_a": {
+      "points": [
+        "將罰鍰提撥比例由12%提升至100%，落實專款專用原則，確保道安經費充足。",
+        "預計每年挹注200億元，專注於交通安全改善、執法設備更新及安全宣導。",
+        "透過制度化預算編列，要求地方政府將罰鍰收入實質回饋於用路環境優化。",
+        "新增道路交通環境改善與事故處理分析為法定支用項目",
+        "建立每半年公開一次執行報告的監督機制，提升經費運用透明度"
+      ],
+      "label": "交通部與政策執行方"
+    },
+    "side_b": {
+      "points": [
+        "過去罰鍰收入用途不明，曾遭立委質疑淪為地方政府小金庫，要求加強預算審查。",
+        "強調罰鍰僅是手段而非目的，應關注高額罰鍰挹注後，交通事故死傷人數是否實質下降。",
+        "呼籲建立透明的經費執行追蹤機制，避免專款專用流於形式，確保資金精準投入高風險路段。"
+      ],
+      "label": "立法機關與社會監督視角"
+    }
+  },
+  "importance_score": 66.0
 }

@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-17T04:48:00+08:00",
+  "fp": "1216_美光蘋果_晶片協議",
+  "content_type": "edition",
+  "source_names": [
+    "中央通訊社",
+    "Harper's Bazaar",
+    "Vogue Taiwan",
+    "聯合新聞網",
+    "NOWnews今日新聞",
+    "中時新聞網"
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "published_at": "Sun, 10 May 2020 23:54:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f947e1054c7e8feef08cc3c494fb&url=https%3a%2f%2fwww.harpersbazaar.com%2ftw%2fcelebrity%2fcelebritynews%2fg32429333%2fkimura-takuya-instagram%2f&c=2561168608985746428&mkt=zh-tw",
+      "title": "木村拓哉IG開通首日吸百萬粉絲！女兒心美、光希秒速追蹤，還模仿父母曬恩愛",
+      "tag": "相關新聞",
+      "source": "Harper's Bazaar"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "日本藝能界的「模範家庭」！木村拓哉跟心美、光希的溫馨家庭照",
+      "published_at": "Mon, 14 Nov 2022 23:45:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f947e1054c7e8feef08cc3c494fb&url=https%3a%2f%2fwww.vogue.com.tw%2fentertainment%2farticle%2fkimura-takuya-with-koki-and-cocomi&c=2122881918050709931&mkt=zh-tw",
+      "source": "Vogue Taiwan"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.fAlohabqywdJO_LGcl-fLg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 03:42:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "Mac Mini美國製造 鴻海相挺！蘋果首批德州組裝產品開始出貨",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944869&c=15541200020904468482&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 04:55:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901234&c=11366861844551087293&mkt=zh-tw",
+      "title": "蘋果iCloud+超划算！6人共享月付5元看Apple TV聽音樂 7限制先看",
+      "image": "http://www.bing.com/th?id=ONUT.go_0Qu8UrAyVW3o1G6DZBw&pid=News",
+      "source": "NOWnews今日新聞",
+      "role": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 00:38:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lYKFBW6QVpQbN607Uubl1A&pid=News",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004927-260410&c=398447856335118390&mkt=zh-tw",
+      "title": "蘋果砸85億美元綁美光記憶體產能 聯手打造5G數據機"
+    }
+  ],
+  "notice": "",
+  "published_at": "2026-12-16T23:59:43+08:00",
+  "slot": "run_0447",
+  "updated_at": "2026-12-17T04:48:00+08:00",
+  "primary_source": {
+    "summary": "（中央社紐約16日綜合外電報導）美國半導體大廠美光（Micron）和科技巨擘蘋果（Apple）今天宣布，雙方已經擴大合作關係，承諾投入價值85億美元（約新台幣2800億元）資金在美國製造記憶體晶片。",
+    "url": "https://www.cna.com.tw/news/aopl/202612160375.aspx",
+    "batch_code": "N8",
+    "role": "整合採納",
+    "published_at": "2026-12-16T23:59:43+08:00",
+    "id": "https://www.cna.com.tw/news/aopl/202612160375.aspx",
+    "title": "美光、蘋果擴大合作 簽2800億元美製記憶體晶片協議",
+    "source": "中央通訊社"
+  },
+  "importance_score": 38.0,
+  "image": "http://www.bing.com/th?id=ONUT.fAlohabqywdJO_LGcl-fLg&pid=News",
+  "related_links": [
+    {
+      "source": "Harper's Bazaar",
+      "published_at": "Sun, 10 May 2020 23:54:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f947e1054c7e8feef08cc3c494fb&url=https%3a%2f%2fwww.harpersbazaar.com%2ftw%2fcelebrity%2fcelebritynews%2fg32429333%2fkimura-takuya-instagram%2f&c=2561168608985746428&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "木村拓哉IG開通首日吸百萬粉絲！女兒心美、光希秒速追蹤，還模仿父母曬恩愛"
+    },
+    {
+      "published_at": "Mon, 14 Nov 2022 23:45:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f947e1054c7e8feef08cc3c494fb&url=https%3a%2f%2fwww.vogue.com.tw%2fentertainment%2farticle%2fkimura-takuya-with-koki-and-cocomi&c=2122881918050709931&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "日本藝能界的「模範家庭」！木村拓哉跟心美、光希的溫馨家庭照",
+      "source": "Vogue Taiwan"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.fAlohabqywdJO_LGcl-fLg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944869&c=15541200020904468482&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 03:42:00 GMT",
+      "role": "相關新聞",
+      "title": "Mac Mini美國製造 鴻海相挺！蘋果首批德州組裝產品開始出貨"
+    },
+    {
+      "title": "蘋果iCloud+超划算！6人共享月付5元看Apple TV聽音樂 7限制先看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901234&c=11366861844551087293&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.go_0Qu8UrAyVW3o1G6DZBw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 04:55:00 GMT"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 00:38:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lYKFBW6QVpQbN607Uubl1A&pid=News",
+      "title": "蘋果砸85億美元綁美光記憶體產能 聯手打造5G數據機",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004927-260410&c=398447856335118390&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "中時新聞網"
+    }
+  ],
+  "title": "美光與蘋果擴大合作 承諾投入2800億元推動美國製造記憶體晶片",
+  "background": "美國半導體大廠美光（Micron）與科技巨擘蘋果公司（Apple）宣布擴大雙方合作夥伴關係，承諾共同投入85億美元（約新台幣2800億元）資金，用於在美國本土製造記憶體晶片。此項重大合作案旨在強化關鍵零組件的供應鏈韌性，並促進美國在地晶片製造生態系的發展。隨著全球科技供應鏈重組與對在地化生產說法的關注，科技業者正逐步調整供應鏈佈局與產能調配。美光與蘋果的擴大合作，除有助於保障先進記憶體晶片的穩定供應外，亦配合推動半導體本土製造的產業趨勢。透過大規模資金與技術資源投註，該計畫預期將提升美國本土半導體製造產能，並進一步鞏固兩家企業在國際市場的技術與供應優勢。",
+  "category": "科技",
+  "sources": [
+    {
+      "title": "美光、蘋果擴大合作 簽2800億元美製記憶體晶片協議",
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "published_at": "2026-12-16T23:59:43+08:00",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612160375.aspx"
+    },
+    {
+      "source": "Harper's Bazaar",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f947e1054c7e8feef08cc3c494fb&url=https%3a%2f%2fwww.harpersbazaar.com%2ftw%2fcelebrity%2fcelebritynews%2fg32429333%2fkimura-takuya-instagram%2f&c=2561168608985746428&mkt=zh-tw",
+      "title": "木村拓哉IG開通首日吸百萬粉絲！女兒心美、光希秒速追蹤，還模仿父母曬恩愛",
+      "tag": "相關新聞",
+      "published_at": "Sun, 10 May 2020 23:54:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "日本藝能界的「模範家庭」！木村拓哉跟心美、光希的溫馨家庭照",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f947e1054c7e8feef08cc3c494fb&url=https%3a%2f%2fwww.vogue.com.tw%2fentertainment%2farticle%2fkimura-takuya-with-koki-and-cocomi&c=2122881918050709931&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "Vogue Taiwan",
+      "published_at": "Mon, 14 Nov 2022 23:45:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944869&c=15541200020904468482&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.fAlohabqywdJO_LGcl-fLg&pid=News",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 03:42:00 GMT",
+      "title": "Mac Mini美國製造 鴻海相挺！蘋果首批德州組裝產品開始出貨"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 04:55:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.go_0Qu8UrAyVW3o1G6DZBw&pid=News",
+      "source": "NOWnews今日新聞",
+      "tag": "相關新聞",
+      "title": "蘋果iCloud+超划算！6人共享月付5元看Apple TV聽音樂 7限制先看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901234&c=11366861844551087293&mkt=zh-tw"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 00:38:00 GMT",
+      "title": "蘋果砸85億美元綁美光記憶體產能 聯手打造5G數據機",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f948c8f545bab27e29daf9752e22&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004927-260410&c=398447856335118390&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.lYKFBW6QVpQbN607Uubl1A&pid=News"
+    }
+  ],
+  "supplemental_refs": [],
+  "tag": "半導體",
+  "article_file": "./articles/26/12/16/1216_美光蘋果_晶片協議.json",
+  "needs_followup": false,
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [
+        "美光與蘋果擴大合作關係，承諾投入85億美元於美國本土製造記憶體晶片。",
+        "雙方合作旨在提升晶片供應鏈韌性，並推動美國半導體在地化生產與產業發展。"
+      ],
+      "label": "合作企業聲明"
+    }
+  }
+}
