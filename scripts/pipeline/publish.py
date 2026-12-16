@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 import hashlib
+import json
 from pathlib import Path
 import re
 from typing import Any
@@ -23,6 +24,12 @@ from typing import Any
 from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
 from tools.tool_ai import now_taipei, parse_iso_taipei
 from tools.tool_filter import clamp_compact_label
+from tools.tool_firestore import (
+    FIRESTORE_DOC_SAFE_LIMIT,
+    chunk_text_for_firestore,
+    get_firestore_client,
+    is_firestore_configured,
+)
 from tools.tool_storage import (
     REPO_ROOT,
     clean_json_targets,
@@ -365,20 +372,20 @@ def _build_edition_canonical(
 
 def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
     card: dict[str, Any] = {
-        "fp": canonical["fp"],
-        "content_type": canonical["content_type"],
-        "title": canonical["title"],
-        "category": canonical["category"],
+        "fp": str(canonical.get("fp") or ""),
+        "content_type": str(canonical.get("content_type") or "digest"),
+        "title": str(canonical.get("title") or ""),
+        "category": str(canonical.get("category") or "社會"),
         "tag": canonical.get("tag", ""),
-        "published_at": canonical["published_at"],
-        "background": canonical["background"],
-        "perspectives": canonical["perspectives"],
+        "published_at": str(canonical.get("published_at") or ""),
+        "background": str(canonical.get("background") or ""),
+        "perspectives": canonical.get("perspectives") or {"side_a": {"label": "", "points": []}, "side_b": {"label": "", "points": []}},
         "notice": canonical.get("notice", ""),
         "needs_followup": bool(canonical.get("needs_followup", False)),
-        "sources": canonical["sources"],
+        "sources": canonical.get("sources") or [],
         "source_names": canonical.get("source_names", []),
         "related_links": canonical.get("related_links", []),
-        "article_file": canonical["article_file"],
+        "article_file": str(canonical.get("article_file") or ""),
         "importance_score": canonical.get("importance_score", compute_article_importance_score(canonical)),
     }
     if canonical.get("image"):
@@ -437,6 +444,81 @@ def _merge_daily_feed(
     return len(merged_list)
 
 
+def _trim_dict_for_firestore(payload: dict[str, Any], max_bytes: int = FIRESTORE_DOC_SAFE_LIMIT) -> dict[str, Any]:
+    raw_bytes = len(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if raw_bytes <= max_bytes:
+        return payload
+    trimmed = dict(payload)
+    if isinstance(trimmed.get("supplemental_refs"), list):
+        trimmed["supplemental_refs"] = [
+            {k: v for k, v in ref.items() if k != "summary"} if isinstance(ref, dict) else ref
+            for ref in trimmed["supplemental_refs"][:5]
+        ]
+    if isinstance(trimmed.get("collection_log"), dict):
+        col = dict(trimmed["collection_log"])
+        if isinstance(col.get("google_hot_ranking"), list) and len(col["google_hot_ranking"]) > 20:
+            col["google_hot_ranking"] = col["google_hot_ranking"][:20]
+        trimmed["collection_log"] = col
+    raw_bytes = len(json.dumps(trimmed, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    if raw_bytes <= max_bytes:
+        return trimmed
+    if isinstance(trimmed.get("collection_log"), dict):
+        col = dict(trimmed["collection_log"])
+        col["google_hot_ranking"] = []
+        trimmed["collection_log"] = col
+    return trimmed
+
+
+def article_to_firestore_doc(canonical: dict[str, Any], synced_to_github: str = "0") -> dict[str, Any]:
+    """將文章規範字典轉為 Firestore `articles` 文件，嚴格依 `published_at` 計算 `YY/MM/DD` 日期。"""
+    art_dt = _resolve_dt_from_candidates(canonical.get("published_at"), canonical.get("generated_at"))
+    art_yymmdd = art_dt.strftime("%y/%m/%d")
+    fp = str(canonical.get("fp") or "").strip()
+    doc = dict(canonical)
+    doc["fp"] = fp
+    doc["date"] = art_yymmdd
+    doc["content_type"] = str(canonical.get("content_type") or "digest").strip()
+    doc["published_at"] = str(canonical.get("published_at") or "").strip()
+    doc["updated_at"] = str(canonical.get("updated_at") or canonical.get("generated_at") or "").strip()
+    doc["title"] = str(canonical.get("title") or "").strip()
+    doc["category"] = str(canonical.get("category") or "社會").strip()
+    doc["tag"] = str(canonical.get("tag") or "").strip()
+    doc["synced_to_github"] = str(synced_to_github)
+    return _trim_dict_for_firestore(doc)
+
+
+def load_articles_map_from_firestore() -> dict[str, dict[str, Any]]:
+    """從 Firestore `articles` 集合讀取全部文章並回傳 `{fp: canonical_doc}` 字典。"""
+    if not is_firestore_configured(require_write=False):
+        return {}
+    client = get_firestore_client(require_write=False)
+    docs = client.list_collection_docs("articles")
+    out: dict[str, dict[str, Any]] = {}
+    for raw_doc in docs:
+        if not isinstance(raw_doc, dict):
+            continue
+        doc = {k: v for k, v in raw_doc.items() if k != "_doc_id"}
+        fp = str(doc.get("fp") or "").strip()
+        if not fp:
+            continue
+        doc.setdefault("fp", fp)
+        out[fp] = doc
+    return out
+
+
+def _load_existing_system_status(docs_root: Path) -> dict[str, Any]:
+    status_path = docs_root / "system_status.json"
+    if is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            doc = client.get_document("system_status", "main")
+            if isinstance(doc, dict) and doc:
+                return {k: v for k, v in doc.items() if k != "_doc_id"}
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 讀取 system_status 失敗，改讀本地種子：{exc}")
+    return load_json_dict(status_path)
+
+
 def _update_system_status(
     docs_root: Path,
     edition_rel_path: str,
@@ -448,9 +530,10 @@ def _update_system_status(
     total_usage: dict[str, int],
     run_dt: datetime,
     daily_reset_hour: int = 0,
+    use_firestore: bool = False,
 ) -> str:
     status_path = docs_root / "system_status.json"
-    existing = load_json_dict(status_path)
+    existing = _load_existing_system_status(docs_root)
 
     now_iso = run_dt.isoformat(timespec="seconds")
     run_tokens = int((total_usage or {}).get("total_tokens") or 0)
@@ -527,7 +610,7 @@ def _update_system_status(
 
     monthly_usage[cycle_ym] = int(monthly_usage.get(cycle_ym) or 0) + run_tokens
 
-    status_payload = {
+    status_payload: dict[str, Any] = {
         "updated_at": now_iso,
         "daily_reset_hour": reset_hour,
         "writer_model": writer_model,
@@ -540,6 +623,14 @@ def _update_system_status(
         "monthly_usage": monthly_usage,
         "recent_editions": history_runs,
     }
+    if existing.get("last_github_sync_at"):
+        status_payload["last_github_sync_at"] = existing["last_github_sync_at"]
+
+    if use_firestore:
+        client = get_firestore_client(require_write=True)
+        client.upsert_documents("system_status", [("main", status_payload)])
+        return "firestore://system_status/main"
+
     write_json_file(status_path, status_payload)
     return f"./{status_path.relative_to(docs_root.parent).as_posix()}"
 
@@ -640,16 +731,56 @@ def publish_triage_preview(
     digest_output: str = "output/digest_preview.json",
 ) -> str:
     """
-    寫入第一階段摘要與路由結果暫存檔，供獨立正刊階段讀取。
-
-    輸入：
-    - stage1_report: 第一階段完整報告字典。
-    - digest_output: 暫存檔路徑字串。
-
-    輸出：
-    - 實際寫入的 POSIX 路徑字串。
+    寫入第一階段摘要與路由結果暫存（優先寫入 Firestore `stage_cache`，未設定時寫本地暫存檔）。
     """
+    if is_firestore_configured(require_write=True):
+        client = get_firestore_client(require_write=True)
+        now_iso = str(stage1_report.get("generated_at") or now_taipei().isoformat(timespec="seconds"))
+        serialized = json.dumps(stage1_report, ensure_ascii=False, separators=(",", ":"))
+        chunks = chunk_text_for_firestore(serialized, chunk_size=450000)
+        docs_to_save: list[tuple[str, dict[str, Any]]] = [
+            (
+                f"digest_preview_{idx:03d}",
+                {
+                    "chunk_key": f"digest_preview_{idx:03d}",
+                    "value": chunk,
+                    "updated_at": now_iso,
+                },
+            )
+            for idx, chunk in enumerate(chunks)
+        ]
+        client.replace_collection("stage_cache", docs_to_save)
+        return "firestore://stage_cache/digest_preview"
     return write_json_file(resolve_path(digest_output), stage1_report)
+
+
+def load_triage_preview(digest_output: str = "output/digest_preview.json") -> dict[str, Any]:
+    """
+    讀取第一階段摘要與路由暫存（優先讀取 Firestore `stage_cache`，若無則回退本地檔案）。
+    """
+    if is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            docs = client.list_collection_docs("stage_cache")
+            preview_docs = sorted(
+                (d for d in docs if str(d.get("chunk_key") or d.get("_doc_id") or "").startswith("digest_preview_")),
+                key=lambda d: str(d.get("chunk_key") or d.get("_doc_id") or ""),
+            )
+            if preview_docs:
+                joined = "".join(str(d.get("value") or "") for d in preview_docs)
+                parsed = json.loads(joined)
+                if isinstance(parsed, dict):
+                    return parsed
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 讀取第一階段暫存失敗，嘗試本地檔案：{exc}")
+
+    digest_path = resolve_path(digest_output)
+    if not digest_path.is_file():
+        raise FileNotFoundError(f"找不到第一階段輸出暫存（Firestore stage_cache 與本地 {digest_path} 皆無資料），請先執行 --digest 或改用 --full")
+    data = json.loads(digest_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"第一階段暫存格式無效：{digest_path}")
+    return data
 
 
 def publish_outputs(
@@ -661,20 +792,14 @@ def publish_outputs(
     daily_reset_hour: int = 0,
 ) -> dict[str, Any]:
     """
-    發布導讀與正刊文章檔、執行舊文進展追加並更新當日 `latest.json` 與 `system_status.json`。
-
-    輸入：
-    - stage1_report: 第一階段報表（僅執行正刊模式時可為 None）。
-    - stage2_report: 第二階段報表（僅執行摘要模式時可為 None）。
-    - docs_dir, slot, run_dt, daily_reset_hour: 前端根目錄、執行標籤與時間基準。
-
-    輸出：
-    - 發布結果摘要字典，含已存檔清單、篇數統計與狀態檔路徑。
+    發布導讀與正刊文章、執行舊文進展追加並更新系統狀態。
+    若已設定 Cloud Firestore 臨時資料庫，全程僅寫入 Firestore（不寫入 GitHub 資料檔）。
     """
     base_dt = run_dt or now_taipei()
     yymmdd = base_dt.strftime("%y/%m/%d")
     run_label = sanitize_slot_name(slot)
     docs_root = resolve_path(docs_dir)
+    use_firestore = is_firestore_configured(require_write=True)
 
     edition_by_fp: dict[str, dict[str, Any]] = {}
     append_updates_by_fp: dict[str, dict[str, Any]] = {}
@@ -689,8 +814,13 @@ def publish_outputs(
         elif isinstance(item.get("article"), dict):
             edition_by_fp[fp] = item
 
+    firestore_articles_cache: dict[str, dict[str, Any]] | None = None
+    if use_firestore and append_updates_by_fp:
+        firestore_articles_cache = load_articles_map_from_firestore()
+
     saved_article_files: list[str] = []
     new_cards: list[dict[str, Any]] = []
+    firestore_docs_to_upsert: list[tuple[str, dict[str, Any]]] = []
     digest_saved = 0
     edition_saved = 0
     edition_updated = 0
@@ -711,7 +841,10 @@ def publish_outputs(
         single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
 
         canonical = _build_digest_canonical(ev, fp, run_label, base_dt, art_dt, single_rel)
-        write_json_file(single_file, canonical)
+        if use_firestore:
+            firestore_docs_to_upsert.append((fp, article_to_firestore_doc(canonical, synced_to_github="0")))
+        else:
+            write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         new_cards.append(_to_frontend_card(canonical))
         digest_saved += 1
@@ -730,45 +863,70 @@ def publish_outputs(
         single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
 
         canonical = _build_edition_canonical(item, fp, run_label, base_dt, art_dt, single_rel)
-        write_json_file(single_file, canonical)
+        if use_firestore:
+            firestore_docs_to_upsert.append((fp, article_to_firestore_doc(canonical, synced_to_github="0")))
+        else:
+            write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         item["article_file"] = single_rel
         new_cards.append(_to_frontend_card(canonical))
         edition_saved += 1
 
     for fp, item in append_updates_by_fp.items():
+        existing_doc = item.get("existing_canonical_doc") if isinstance(item.get("existing_canonical_doc"), dict) else {}
         existing_path_str = str(item.get("existing_file_path") or "").strip()
-        target_file = resolve_path(existing_path_str) if existing_path_str else Path()
-        existing_doc = load_json_dict(target_file)
+        target_file = (
+            resolve_path(existing_path_str)
+            if existing_path_str and not existing_path_str.startswith(("firestore://", "sheets://"))
+            else Path()
+        )
+        if not existing_doc and use_firestore and firestore_articles_cache is not None:
+            existing_doc = firestore_articles_cache.get(fp) or {}
+        if not existing_doc and target_file != Path():
+            existing_doc = load_json_dict(target_file)
         if not existing_doc:
             continue
 
         updated_doc = _apply_edition_append_update(existing_doc, item, run_label, base_dt)
-        write_json_file(target_file, updated_doc)
         rel_path = str(updated_doc.get("article_file") or "").strip()
         if not rel_path:
-            try:
-                rel_path = f"./{target_file.relative_to(docs_root).as_posix()}"
-            except Exception:
-                rel_path = target_file.as_posix()
+            orig_dt = _resolve_dt_from_candidates(updated_doc.get("published_at"))
+            orig_yymmdd = orig_dt.strftime("%y/%m/%d")
+            rel_path = f"./articles/{orig_yymmdd}/{sanitize_fp_filename(fp)}"
+            updated_doc["article_file"] = rel_path
+
+        if use_firestore:
+            firestore_docs_to_upsert.append((fp, article_to_firestore_doc(updated_doc, synced_to_github="0")))
+        else:
+            if target_file == Path():
+                target_file = docs_root / rel_path.lstrip("./")
+            write_json_file(target_file, updated_doc)
+
         saved_article_files.append(rel_path)
         item["article_file"] = rel_path
 
         updated_card = _to_frontend_card(updated_doc)
         new_cards.append(updated_card)
 
-        orig_dt = _resolve_dt_from_candidates(updated_doc.get("published_at"))
-        orig_yymmdd = orig_dt.strftime("%y/%m/%d")
-        if orig_yymmdd != yymmdd:
-            orig_feed_file = docs_root / "editions" / orig_yymmdd / "latest.json"
-            if orig_feed_file.is_file():
-                _merge_daily_feed(orig_feed_file, orig_yymmdd, run_label, base_dt, [updated_card])
+        if not use_firestore:
+            orig_dt = _resolve_dt_from_candidates(updated_doc.get("published_at"))
+            orig_yymmdd = orig_dt.strftime("%y/%m/%d")
+            if orig_yymmdd != yymmdd:
+                orig_feed_file = docs_root / "editions" / orig_yymmdd / "latest.json"
+                if orig_feed_file.is_file():
+                    _merge_daily_feed(orig_feed_file, orig_yymmdd, run_label, base_dt, [updated_card])
 
         edition_updated += 1
 
-    daily_feed_file = docs_root / "editions" / yymmdd / "latest.json"
     daily_feed_rel = f"./editions/{yymmdd}/latest.json"
-    _merge_daily_feed(daily_feed_file, yymmdd, run_label, base_dt, new_cards)
+    if use_firestore:
+        client = get_firestore_client(require_write=True)
+        client.ensure_connection_probe()
+        if firestore_docs_to_upsert:
+            client.upsert_documents("articles", firestore_docs_to_upsert)
+    else:
+        daily_feed_file = docs_root / "editions" / yymmdd / "latest.json"
+        _merge_daily_feed(daily_feed_file, yymmdd, run_label, base_dt, new_cards)
 
     s1_usage = (stage1_report or {}).get("total_usage") or {}
     s2_usage = (stage2_report or {}).get("total_usage") or {}
@@ -794,12 +952,14 @@ def publish_outputs(
         total_usage=combined_usage,
         run_dt=base_dt,
         daily_reset_hour=daily_reset_hour,
+        use_firestore=use_firestore,
     )
 
     return {
         "slot": run_label,
         "date": yymmdd,
-        "edition_file": f"./{docs_root.name}/editions/{yymmdd}/latest.json",
+        "storage_backend": "firestore" if use_firestore else "local_json",
+        "edition_file": "firestore://articles" if use_firestore else f"./{docs_root.name}/editions/{yymmdd}/latest.json",
         "site_edition_file": daily_feed_rel,
         "saved_article_files": saved_article_files,
         "saved_article_count": len(saved_article_files),
@@ -923,6 +1083,27 @@ def publish_run_log(
         },
         "errors": errors,
     }
+
+    if is_firestore_configured(require_write=True):
+        log_id = f"{yymmdd.replace('/', '')}_{run_label}"
+        client = get_firestore_client(require_write=True)
+        trimmed_log = _trim_dict_for_firestore(log_payload)
+        client.upsert_documents(
+            "run_logs",
+            [(
+                log_id,
+                {
+                    "log_id": log_id,
+                    "date": yymmdd,
+                    "slot": run_label,
+                    "mode": mode_label,
+                    "recorded_at": log_payload["recorded_at"],
+                    "synced_to_github": "0",
+                    "log_data": trimmed_log,
+                },
+            )],
+        )
+        return f"firestore://run_logs/{log_id}"
 
     log_file = resolve_path(log_dir) / yymmdd / f"{run_label}_log.json"
     return write_json_file(log_file, log_payload)

@@ -3,7 +3,7 @@
     VIEW_ORDER,
     state,
     els,
-    fetchJsonOrNull,
+    loadSystemStatus,
     fetchGitHubRepoInfo,
     ensureArticleDetail,
     loadFeedsAndTopics,
@@ -576,7 +576,7 @@
     bindEvents();
     syncNavUI();
 
-    state.systemStatus = await fetchJsonOrNull("./system_status.json");
+    await loadSystemStatus();
     renderDashboard();
 
     await Promise.all([

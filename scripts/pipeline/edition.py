@@ -27,6 +27,7 @@ from tools.tool_ai import (
     resolve_api_key,
 )
 from tools.tool_filter import clamp_compact_label
+from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import load_json_dict, resolve_path
 
 WRITER_ROTATION_MODELS: tuple[str, ...] = (
@@ -114,6 +115,23 @@ def _collect_source_meta(
 def _load_existing_edition_doc(meta: dict[str, Any] | None) -> tuple[dict[str, Any], str]:
     if not isinstance(meta, dict):
         return {}, ""
+    inline_doc = meta.get("canonical_doc")
+    if isinstance(inline_doc, dict) and inline_doc:
+        fp = str(inline_doc.get("fp") or meta.get("fp") or "").strip()
+        rel_or_file = str(inline_doc.get("article_file") or meta.get("article_file") or meta.get("file_path") or f"firestore://articles/{fp}").strip()
+        return dict(inline_doc), rel_or_file
+
+    target_fp = str(meta.get("fp") or "").strip()
+    if target_fp and is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            doc = client.get_document("articles", target_fp)
+            if isinstance(doc, dict) and doc:
+                clean_doc = {k: v for k, v in doc.items() if k != "_doc_id"}
+                return clean_doc, str(clean_doc.get("article_file") or f"firestore://articles/{target_fp}")
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 讀取既有正刊失敗（fp={target_fp}）：{exc}")
+
     candidates: list[str] = []
     fp_str = str(meta.get("file_path") or "").strip()
     if fp_str:
@@ -455,6 +473,7 @@ def run_edition(
                         "status": "ok",
                         "error": "",
                         "existing_file_path": existing_file_path,
+                        "existing_canonical_doc": existing_doc,
                         "category": str(existing_doc.get("category") or inherited_category),
                         "tag": clamp_compact_label(existing_doc.get("tag") or inherited_tag, max_chars=4),
                         "title": str(existing_doc.get("title") or ev.get("title") or "").strip(),

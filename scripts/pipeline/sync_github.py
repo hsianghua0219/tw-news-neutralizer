@@ -1,0 +1,501 @@
+"""
+Cloud Firestore 臨時資料庫每日一次寫回 GitHub 歸檔同步模組（兩階段提交）。
+
+職責：
+- 檢查 `sync_meta` 中的 `last_github_sync_at` / `last_github_sync_date` 與 `pipeline_write_state` 寫入鎖，
+  確保每日僅同步一次且嚴禁在寫新文／寫入進行中時觸發。
+- `--prepare`: 自 Firestore 讀出資料並嚴格依每筆記錄自身日期（`published_at` / `date`）輸出至
+  `docs/articles/YY/MM/DD/<fp>.json`、`docs/editions/YY/MM/DD/latest.json`、`docs/topics.json`、
+  `docs/system_status.json`、`output/topic_candidate_pool.json` 與 `output/YY/MM/DD/<slot>_log.json`。
+- `--finalize`: GitHub 推送成功後更新 `last_github_sync_at` 與 `last_github_sync_date`，標記已同步並清理逾期待留天數的舊暫存文件。
+- `--abort`: 同步或推送失敗時僅解除 `sync_state` 鎖定，保留原 `last_github_sync_at` 供下次重試。
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from pipeline.publish import (
+    _merge_daily_feed,
+    _to_frontend_card,
+    sanitize_fp_filename,
+    sanitize_slot_name,
+)
+from tools.tool_ai import TAIPEI_TZ, now_taipei, parse_iso_taipei
+from tools.tool_firestore import get_firestore_client, is_firestore_configured
+from tools.tool_storage import resolve_path, write_json_file
+
+DEFAULT_MANIFEST_PATH = "output/.sync_manifest.json"
+WRITE_LOCK_STALE_MINUTES = 120
+SYNC_LOCK_STALE_MINUTES = 45
+_ARTICLE_INTERNAL_KEYS = {"_doc_id", "synced_to_github", "date"}
+
+
+def _parse_yymmdd_date(raw: Any) -> datetime | None:
+    text = str(raw or "").strip()
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{2})", text)
+    if not m:
+        return None
+    yy, mm, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        return datetime(2000 + yy, mm, dd, tzinfo=TAIPEI_TZ)
+    except ValueError:
+        return None
+
+
+def resolve_strict_article_yymmdd(doc: dict[str, Any], row: dict[str, Any] | None = None) -> str:
+    """嚴格依文章自身 `published_at`（次之文件欄位 `date`／`generated_at`）決定歸檔日期 `YY/MM/DD`。"""
+    row = row or {}
+    for iso_cand in (
+        doc.get("published_at"),
+        row.get("published_at"),
+        (doc.get("primary_source") or {}).get("published_at") if isinstance(doc.get("primary_source"), dict) else "",
+    ):
+        dt = parse_iso_taipei(iso_cand)
+        if dt is not None:
+            return dt.strftime("%y/%m/%d")
+
+    for ymd_cand in (row.get("date"), doc.get("date")):
+        dt = _parse_yymmdd_date(ymd_cand)
+        if dt is not None:
+            return dt.strftime("%y/%m/%d")
+
+    for iso_cand in (doc.get("generated_at"), row.get("updated_at"), doc.get("updated_at")):
+        dt = parse_iso_taipei(iso_cand)
+        if dt is not None:
+            return dt.strftime("%y/%m/%d")
+
+    raise ValueError(f"無法判斷文章歸檔日期（fp={doc.get('fp') or row.get('fp') or 'unknown'}）")
+
+
+def resolve_strict_log_yymmdd(log_payload: dict[str, Any], row: dict[str, Any] | None = None) -> str:
+    """嚴格依日誌自身 `date` / `recorded_at` 決定歸檔日期 `YY/MM/DD`。"""
+    row = row or {}
+    for ymd_cand in (log_payload.get("date"), row.get("date")):
+        dt = _parse_yymmdd_date(ymd_cand)
+        if dt is not None:
+            return dt.strftime("%y/%m/%d")
+    for iso_cand in (log_payload.get("recorded_at"), row.get("recorded_at")):
+        dt = parse_iso_taipei(iso_cand)
+        if dt is not None:
+            return dt.strftime("%y/%m/%d")
+    raise ValueError(f"無法判斷日誌歸檔日期（log_id={row.get('log_id') or 'unknown'}）")
+
+
+def _is_lock_active(state_val: str, started_at_raw: str, stale_minutes: int, now_dt: datetime) -> bool:
+    if not state_val:
+        return False
+    started_dt = parse_iso_taipei(started_at_raw)
+    if started_dt is None:
+        return True
+    elapsed = (now_dt - started_dt).total_seconds() / 60.0
+    return elapsed < stale_minutes
+
+
+def check_should_sync(
+    meta: dict[str, str],
+    now_dt: datetime | None = None,
+    *,
+    force: bool = False,
+    sync_hour: int = 0,
+) -> tuple[bool, str]:
+    """
+    依 `sync_meta` 的寫入鎖狀態與 `last_github_sync_at` / `last_github_sync_date` 判斷是否應觸發每日 GitHub 同步。
+    """
+    base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+
+    write_state = str(meta.get("pipeline_write_state") or "").strip().lower()
+    if write_state == "writing" and _is_lock_active(
+        write_state,
+        str(meta.get("pipeline_write_started_at") or ""),
+        WRITE_LOCK_STALE_MINUTES,
+        base_dt,
+    ):
+        return False, "pipeline_writing_in_progress"
+
+    sync_state = str(meta.get("sync_state") or "").strip().lower()
+    if sync_state == "syncing" and _is_lock_active(
+        sync_state,
+        str(meta.get("sync_started_at") or ""),
+        SYNC_LOCK_STALE_MINUTES,
+        base_dt,
+    ):
+        return False, "sync_already_in_progress"
+
+    if force:
+        return True, "forced"
+
+    safe_hour = min(23, max(0, int(sync_hour or 0)))
+    if base_dt.hour < safe_hour:
+        return False, f"before_sync_hour_{safe_hour:02d}"
+
+    today_str = base_dt.strftime("%Y-%m-%d")
+    last_date = str(meta.get("last_github_sync_date") or "").strip()
+    if last_date and last_date >= today_str:
+        return False, "already_synced_today"
+
+    last_at_dt = parse_iso_taipei(meta.get("last_github_sync_at"))
+    if last_at_dt is not None and last_at_dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d") >= today_str:
+        return False, "already_synced_today"
+
+    return True, "due_daily_sync"
+
+
+def prepare_github_archive(
+    *,
+    docs_dir: str = "docs",
+    log_dir: str = "output",
+    pool_file: str = "output/topic_candidate_pool.json",
+    manifest_file: str = DEFAULT_MANIFEST_PATH,
+    now_dt: datetime | None = None,
+    force: bool = False,
+    sync_hour: int = 0,
+) -> dict[str, Any]:
+    """
+    第一階段：檢查鎖與最後同步時間，若符合條件則將 Firestore 資料依嚴格日期輸出至本地歸檔目錄。
+    """
+    if not is_firestore_configured(require_write=True):
+        return {"should_sync": False, "reason": "firestore_not_configured"}
+
+    base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    now_iso = base_dt.isoformat(timespec="seconds")
+    today_str = base_dt.strftime("%Y-%m-%d")
+
+    client = get_firestore_client(require_write=True)
+    meta = client.get_sync_meta()
+    should_sync, reason = check_should_sync(meta, now_dt=base_dt, force=force, sync_hour=sync_hour)
+    if not should_sync:
+        print(f"[每日同步略過] 原因：{reason}（最後同步：{meta.get('last_github_sync_at') or '尚未'}）")
+        return {
+            "should_sync": False,
+            "reason": reason,
+            "last_github_sync_at": meta.get("last_github_sync_at") or "",
+        }
+
+    client.set_sync_meta({"sync_state": "syncing", "sync_started_at": now_iso}, updated_at=now_iso)
+    recheck_meta = client.get_sync_meta()
+    if str(recheck_meta.get("pipeline_write_state") or "").strip().lower() == "writing" and _is_lock_active(
+        "writing",
+        str(recheck_meta.get("pipeline_write_started_at") or ""),
+        WRITE_LOCK_STALE_MINUTES,
+        base_dt,
+    ):
+        client.set_sync_meta({"sync_state": "idle"}, updated_at=now_iso)
+        return {"should_sync": False, "reason": "pipeline_writing_race_detected"}
+
+    article_docs = client.list_collection_docs("articles")
+    topic_docs = client.list_collection_docs("topics")
+    status_doc = client.get_document("system_status", "main") or {}
+    pool_docs = client.list_collection_docs("topic_pool")
+    log_docs = client.list_collection_docs("run_logs")
+
+    docs_root = resolve_path(docs_dir)
+    log_root = resolve_path(log_dir)
+
+    # 1. 嚴格依文章自身 published_at / date 寫回 docs/articles/{YY/MM/DD}/{fp}.json 與 docs/editions/{YY/MM/DD}/latest.json
+    cards_by_date: dict[str, list[dict[str, Any]]] = {}
+    exported_fps: list[str] = []
+    articles_exported = 0
+    for raw_doc in article_docs:
+        if not isinstance(raw_doc, dict):
+            continue
+        fp = str(raw_doc.get("fp") or "").strip()
+        if not fp:
+            continue
+        doc = {k: v for k, v in raw_doc.items() if k not in _ARTICLE_INTERNAL_KEYS}
+        doc["fp"] = fp
+        if not doc.get("content_type"):
+            doc["content_type"] = "digest"
+        if not doc.get("category"):
+            doc["category"] = "社會"
+
+        art_yymmdd = resolve_strict_article_yymmdd(doc, raw_doc)
+        fp_filename = sanitize_fp_filename(fp)
+        single_rel = f"./articles/{art_yymmdd}/{fp_filename}"
+        doc["article_file"] = single_rel
+        single_path = docs_root / "articles" / art_yymmdd / fp_filename
+        write_json_file(single_path, doc)
+
+        cards_by_date.setdefault(art_yymmdd, []).append(_to_frontend_card(doc))
+        exported_fps.append(fp)
+        articles_exported += 1
+
+    editions_rebuilt = 0
+    for art_yymmdd, cards in sorted(cards_by_date.items()):
+        feed_file = docs_root / "editions" / art_yymmdd / "latest.json"
+        _merge_daily_feed(feed_file, art_yymmdd, "daily_sync", base_dt, cards)
+        editions_rebuilt += 1
+
+    # 2. 寫回 docs/topics.json
+    topics_list: list[dict[str, Any]] = []
+    for raw_topic in topic_docs:
+        if not isinstance(raw_topic, dict):
+            continue
+        clean_topic = {k: v for k, v in raw_topic.items() if k != "_doc_id"}
+        if clean_topic.get("id") or clean_topic.get("issue_title"):
+            topics_list.append(clean_topic)
+    topics_list.sort(key=lambda x: str(x.get("updated_at") or x.get("created_at") or ""), reverse=True)
+    topics_updated_at = str(meta.get("topics_updated_at") or now_iso).strip()
+    if topics_list or (docs_root / "topics.json").exists():
+        write_json_file(
+            docs_root / "topics.json",
+            {"updated_at": topics_updated_at, "count": len(topics_list), "topics": topics_list},
+        )
+
+    # 3. 寫回 docs/system_status.json（含本次同步時間）
+    status_payload = {k: v for k, v in status_doc.items() if k != "_doc_id"}
+    if status_payload:
+        status_payload["last_github_sync_at"] = now_iso
+        write_json_file(docs_root / "system_status.json", status_payload)
+
+    # 4. 寫回 output/topic_candidate_pool.json
+    pool_items: dict[str, dict[str, Any]] = {}
+    for raw_pool in pool_docs:
+        if not isinstance(raw_pool, dict):
+            continue
+        k = str(raw_pool.get("key") or "").strip()
+        item_obj = raw_pool.get("item") if isinstance(raw_pool.get("item"), dict) else None
+        if k and item_obj is not None:
+            pool_items[k] = item_obj
+    if pool_items:
+        write_json_file(
+            resolve_path(pool_file),
+            {"updated_at": now_iso, "count": len(pool_items), "items": pool_items},
+        )
+
+    # 5. 嚴格依每筆 log 自身日期寫回 output/YY/MM/DD/<slot>_log.json
+    exported_log_ids: list[str] = []
+    logs_exported = 0
+    for raw_log in log_docs:
+        if not isinstance(raw_log, dict):
+            continue
+        log_payload = raw_log.get("log_data") if isinstance(raw_log.get("log_data"), dict) else {}
+        if not log_payload:
+            log_payload = {
+                "date": str(raw_log.get("date") or "").strip(),
+                "slot": str(raw_log.get("slot") or "").strip(),
+                "mode": str(raw_log.get("mode") or "").strip(),
+                "recorded_at": str(raw_log.get("recorded_at") or "").strip(),
+            }
+        log_yymmdd = resolve_strict_log_yymmdd(log_payload, raw_log)
+        slot_name = sanitize_slot_name(str(log_payload.get("slot") or raw_log.get("slot") or raw_log.get("log_id") or ""))
+        log_path = log_root / log_yymmdd / f"{slot_name}_log.json"
+        write_json_file(log_path, log_payload)
+        log_id = str(raw_log.get("log_id") or raw_log.get("_doc_id") or "").strip()
+        if log_id:
+            exported_log_ids.append(log_id)
+        logs_exported += 1
+
+    manifest = {
+        "sync_at": now_iso,
+        "sync_date": today_str,
+        "reason": reason,
+        "articles_exported": articles_exported,
+        "editions_rebuilt": editions_rebuilt,
+        "topics_exported": len(topics_list),
+        "logs_exported": logs_exported,
+        "exported_fps": exported_fps,
+        "exported_log_ids": exported_log_ids,
+    }
+    write_json_file(resolve_path(manifest_file), manifest)
+    print(
+        f"[每日同步準備完成] 文章 {articles_exported} 篇（依日期重建 {editions_rebuilt} 份 daily feed）、"
+        f"議題 {len(topics_list)} 筆、日誌 {logs_exported} 筆"
+    )
+    return {"should_sync": True, **manifest}
+
+
+def finalize_github_archive(
+    *,
+    manifest_file: str = DEFAULT_MANIFEST_PATH,
+    retain_article_days: int = 7,
+    retain_log_days: int = 2,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    第二階段：GitHub 推送完成後，標記已同步、依留存天數清理已歸檔舊暫存文件並寫入 `last_github_sync_at`。
+    """
+    if not is_firestore_configured(require_write=True):
+        return {"finalized": False, "reason": "firestore_not_configured"}
+
+    manifest_path = resolve_path(manifest_file)
+    if not manifest_path.is_file():
+        return {"finalized": False, "reason": "manifest_not_found"}
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    sync_at = str(manifest.get("sync_at") or base_dt.isoformat(timespec="seconds"))
+    sync_date = str(manifest.get("sync_date") or base_dt.strftime("%Y-%m-%d"))
+    exported_fps = {str(x).strip() for x in (manifest.get("exported_fps") or []) if str(x).strip()}
+    exported_log_ids = {str(x).strip() for x in (manifest.get("exported_log_ids") or []) if str(x).strip()}
+
+    client = get_firestore_client(require_write=True)
+    article_docs = client.list_collection_docs("articles")
+    log_docs = client.list_collection_docs("run_logs")
+    status_doc = client.get_document("system_status", "main") or {}
+
+    article_cutoff = base_dt - timedelta(days=max(1, int(retain_article_days)))
+    articles_to_update: list[tuple[str, dict[str, Any]]] = []
+    articles_to_delete: list[str] = []
+    pruned_articles = 0
+    for raw_doc in article_docs:
+        if not isinstance(raw_doc, dict):
+            continue
+        fp = str(raw_doc.get("fp") or "").strip()
+        if not fp:
+            continue
+        is_synced = "1" if (fp in exported_fps or str(raw_doc.get("synced_to_github") or "").strip() == "1") else "0"
+        doc_dt = _parse_yymmdd_date(raw_doc.get("date")) or parse_iso_taipei(raw_doc.get("published_at"))
+        if is_synced == "1" and doc_dt is not None and doc_dt.date() < article_cutoff.date():
+            articles_to_delete.append(fp)
+            pruned_articles += 1
+            continue
+        if str(raw_doc.get("synced_to_github") or "") != is_synced:
+            updated = {k: v for k, v in raw_doc.items() if k != "_doc_id"}
+            updated["synced_to_github"] = is_synced
+            articles_to_update.append((fp, updated))
+
+    if articles_to_update:
+        client.upsert_documents("articles", articles_to_update)
+    if articles_to_delete:
+        client.delete_documents("articles", articles_to_delete)
+
+    log_cutoff = base_dt - timedelta(days=max(1, int(retain_log_days)))
+    logs_to_update: list[tuple[str, dict[str, Any]]] = []
+    logs_to_delete: list[str] = []
+    pruned_logs = 0
+    for raw_log in log_docs:
+        if not isinstance(raw_log, dict):
+            continue
+        log_id = str(raw_log.get("log_id") or raw_log.get("_doc_id") or "").strip()
+        if not log_id:
+            continue
+        is_synced = "1" if (log_id in exported_log_ids or str(raw_log.get("synced_to_github") or "").strip() == "1") else "0"
+        log_dt = _parse_yymmdd_date(raw_log.get("date")) or parse_iso_taipei(raw_log.get("recorded_at"))
+        if is_synced == "1" and log_dt is not None and log_dt.date() < log_cutoff.date():
+            logs_to_delete.append(log_id)
+            pruned_logs += 1
+            continue
+        if str(raw_log.get("synced_to_github") or "") != is_synced:
+            updated = {k: v for k, v in raw_log.items() if k != "_doc_id"}
+            updated["synced_to_github"] = is_synced
+            logs_to_update.append((log_id, updated))
+
+    if logs_to_update:
+        client.upsert_documents("run_logs", logs_to_update)
+    if logs_to_delete:
+        client.delete_documents("run_logs", logs_to_delete)
+
+    clean_status = {k: v for k, v in status_doc.items() if k != "_doc_id"}
+    if clean_status:
+        clean_status["last_github_sync_at"] = sync_at
+        client.upsert_documents("system_status", [("main", clean_status)])
+
+    client.set_sync_meta(
+        {
+            "last_github_sync_at": sync_at,
+            "last_github_sync_date": sync_date,
+            "sync_state": "idle",
+            "last_github_sync_summary": json.dumps(
+                {
+                    "articles_exported": manifest.get("articles_exported", 0),
+                    "logs_exported": manifest.get("logs_exported", 0),
+                    "pruned_articles": pruned_articles,
+                    "pruned_logs": pruned_logs,
+                },
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ),
+        },
+        updated_at=base_dt.isoformat(timespec="seconds"),
+    )
+    print(
+        f"[每日同步完成] last_github_sync_at={sync_at}｜"
+        f"清理逾期待留文章 {pruned_articles} 筆、日誌 {pruned_logs} 筆"
+    )
+    return {
+        "finalized": True,
+        "last_github_sync_at": sync_at,
+        "last_github_sync_date": sync_date,
+        "pruned_articles": pruned_articles,
+        "pruned_logs": pruned_logs,
+    }
+
+
+def abort_github_sync(now_dt: datetime | None = None) -> dict[str, Any]:
+    """GitHub 推送失敗時釋放 `sync_state` 鎖定，保留原同步時間讓下次排程重試。"""
+    if not is_firestore_configured(require_write=True):
+        return {"aborted": False}
+    now_iso = (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds")
+    client = get_firestore_client(require_write=True)
+    client.set_sync_meta({"sync_state": "idle"}, updated_at=now_iso)
+    print(f"[每日同步中止] 已重設 sync_state=idle（{now_iso}），下次排程可重試。")
+    return {"aborted": True, "reset_at": now_iso}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Cloud Firestore -> GitHub 每日一次歸檔同步工具")
+    parser.add_argument("--check", action="store_true", help="僅檢查目前是否應觸發同步")
+    parser.add_argument("--prepare", action="store_true", help="執行同步第一階段：輸出 Firestore 資料至本地歸檔")
+    parser.add_argument("--finalize", action="store_true", help="執行同步第二階段：標記已同步與寫入最後同步時間")
+    parser.add_argument("--abort", action="store_true", help="釋放 sync_state 鎖定（不更新同步時間）")
+    parser.add_argument("--force", action="store_true", help="忽略每日一次限制強制同步（仍受寫入鎖保護）")
+    parser.add_argument("--sync-hour", type=int, default=0, help="每日允許同步之最小台北小時（0-23，預設 0）")
+    parser.add_argument("--docs-dir", type=str, default="docs", help="前端根目錄")
+    parser.add_argument("--log-dir", type=str, default="output", help="日誌輸出根目錄")
+    parser.add_argument("--pool-file", type=str, default="output/topic_candidate_pool.json", help="候選權重池檔案路徑")
+    parser.add_argument("--manifest", type=str, default=DEFAULT_MANIFEST_PATH, help="兩階段同步 manifest 暫存檔")
+    parser.add_argument("--retain-article-days", type=int, default=7, help="已同步文章於 Firestore 保留天數")
+    parser.add_argument("--retain-log-days", type=int, default=2, help="已同步日誌於 Firestore 保留天數")
+    parser.add_argument("--github-output", type=str, default="", help="寫入 should_sync=true/false 的 GITHUB_OUTPUT 路徑")
+    args = parser.parse_args()
+
+    result: dict[str, Any] = {}
+    if args.check:
+        if is_firestore_configured(require_write=False):
+            meta = get_firestore_client(require_write=False).get_sync_meta()
+            ok, reason = check_should_sync(meta, force=args.force, sync_hour=args.sync_hour)
+            result = {"should_sync": ok, "reason": reason, "last_github_sync_at": meta.get("last_github_sync_at", "")}
+        else:
+            result = {"should_sync": False, "reason": "firestore_not_configured"}
+    elif args.prepare:
+        result = prepare_github_archive(
+            docs_dir=args.docs_dir,
+            log_dir=args.log_dir,
+            pool_file=args.pool_file,
+            manifest_file=args.manifest,
+            force=args.force,
+            sync_hour=args.sync_hour,
+        )
+    elif args.finalize:
+        result = finalize_github_archive(
+            manifest_file=args.manifest,
+            retain_article_days=args.retain_article_days,
+            retain_log_days=args.retain_log_days,
+        )
+    elif args.abort:
+        result = abort_github_sync()
+    else:
+        parser.print_help()
+        return
+
+    if args.github_output and "should_sync" in result:
+        val = "true" if result.get("should_sync") else "false"
+        with open(args.github_output, "a", encoding="utf-8") as fh:
+            fh.write(f"should_sync={val}\n")
+            fh.write(f"sync_reason={result.get('reason', '')}\n")
+
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

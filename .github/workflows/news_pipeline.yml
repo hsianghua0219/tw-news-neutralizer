@@ -2,12 +2,17 @@ name: Balanced News Pipeline
 
 on:
   schedule:
-    # GitHub Actions cron 為 UTC；每 2 小時執行一次（全程使用主線程式，產物、日誌與前端更新推送至 pages_publisher）
+    # GitHub Actions cron 為 UTC；每 2 小時執行一次（常態僅寫入 Cloud Firestore 臨時資料庫，每日一次依日期寫回 pages_publisher 歸檔）
     - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       clean_test_env:
         description: "乾淨測試環境（執行前僅刪除 pages_publisher 分支上的舊 .json，其他一律不動）"
+        required: false
+        default: false
+        type: boolean
+      force_github_sync:
+        description: "強制本次執行後立即寫回 GitHub 歸檔並同步前端設定（忽略每日一次限制）"
         required: false
         default: false
         type: boolean
@@ -60,7 +65,7 @@ jobs:
           ref: main
           path: main-repo
 
-      - name: Checkout pages_publisher (existing data & logs)
+      - name: Checkout pages_publisher (archived data & logs)
         uses: actions/checkout@v4
         with:
           ref: pages_publisher
@@ -81,10 +86,10 @@ jobs:
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
           else
-            pip install google-genai requests
+            pip install google-genai requests google-auth
           fi
 
-      - name: Load existing runtime data from pages_publisher into main workspace
+      - name: Seed read-only historical archive from pages_publisher into workspace
         run: |
           python3 - <<'PY'
           import shutil
@@ -93,13 +98,13 @@ jobs:
           main_root = Path("main-repo").resolve()
           pages_root = Path("pages-repo").resolve()
 
-          for rel_dir in ("docs/articles", "docs/editions", "output"):
+          for rel_dir in ("docs/articles", "docs/editions"):
               src = pages_root / rel_dir
               dst = main_root / rel_dir
               if src.is_dir():
                   shutil.copytree(src, dst, dirs_exist_ok=True, copy_function=shutil.copy2)
 
-          for rel_file in ("docs/topics.json", "docs/system_status.json", "phenomena.json"):
+          for rel_file in ("docs/topics.json", "docs/system_status.json"):
               src = pages_root / rel_file
               dst = main_root / rel_file
               if src.is_file():
@@ -112,13 +117,18 @@ jobs:
         working-directory: main-repo
         run: python scripts/pipeline/main.py --reset
 
-      - name: Run news pipeline
+      - name: Run news pipeline (write to Cloud Firestore temp DB)
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
           GEMINI_KEY_WRITER: ${{ secrets.GEMINI_KEY_WRITER }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         run: |
           mkdir -p docs/articles docs/editions output
 
@@ -144,20 +154,113 @@ jobs:
               ;;
           esac
 
-      - name: Upload pipeline outputs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: news-pipeline-output-${{ github.run_id }}
-          path: |
-            main-repo/output/
-            main-repo/docs/articles/
-            main-repo/docs/editions/
-            main-repo/docs/topics.json
-            main-repo/docs/system_status.json
-          if-no-files-found: ignore
+      - name: Check & prepare daily GitHub archive sync
+        id: prep_sync
+        working-directory: main-repo
+        env:
+          TZ: Asia/Taipei
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force_github_sync }}" = "true" ]; then
+            EXTRA_ARGS="--force"
+          fi
+          python scripts/pipeline/sync_github.py --prepare $EXTRA_ARGS --github-output "$GITHUB_OUTPUT"
 
-      - name: Sync outputs, logs & changed frontend HTML/CSS/JS to pages_publisher
+      - name: Generate frontend firebase-config.json (public Web config only)
+        if: steps.prep_sync.outputs.should_sync == 'true'
+        working-directory: main-repo
+        env:
+          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from typing import Any
+
+          PUBLIC_KEYS = (
+              "projectId",
+              "appId",
+              "apiKey",
+              "authDomain",
+              "firestoreDatabaseId",
+              "storageBucket",
+              "messagingSenderId",
+              "measurementId",
+              "firestoreCacheBaseUrl",
+              "firestoreCacheBucketSec",
+          )
+
+          base_cfg: dict[str, Any] = {}
+          for rel in ("firebase-applet-config.json", "docs/firebase-config.json"):
+              p = Path(rel)
+              if p.is_file():
+                  try:
+                      loaded = json.loads(p.read_text(encoding="utf-8"))
+                      if isinstance(loaded, dict):
+                          for k in PUBLIC_KEYS:
+                              val = loaded.get(k)
+                              if k == "firestoreCacheBucketSec" and isinstance(val, (int, float)):
+                                  base_cfg[k] = int(val)
+                              elif isinstance(val, str) and val.strip():
+                                  base_cfg[k] = val.strip()
+                  except Exception:
+                      pass
+
+          raw_web_json = str(os.environ.get("FIREBASE_WEB_CONFIG_JSON") or "").strip()
+          if raw_web_json:
+              try:
+                  parsed = json.loads(raw_web_json)
+                  if isinstance(parsed, dict) and not parsed.get("private_key"):
+                      for k in PUBLIC_KEYS:
+                          val = parsed.get(k)
+                          if k == "firestoreCacheBucketSec" and isinstance(val, (int, float)):
+                              base_cfg[k] = int(val)
+                          elif isinstance(val, str) and val.strip():
+                              base_cfg[k] = val.strip()
+              except Exception:
+                  pass
+
+          env_project = str(os.environ.get("FIREBASE_PROJECT_ID") or "").strip()
+          env_db = str(os.environ.get("FIREBASE_DATABASE_ID") or "").strip()
+          env_key = str(os.environ.get("FIREBASE_WEB_API_KEY") or "").strip()
+          env_cache_base = str(os.environ.get("FIREBASE_CACHE_BASE_URL") or "").strip()
+
+          if env_project:
+              base_cfg["projectId"] = env_project
+          if env_db:
+              base_cfg["firestoreDatabaseId"] = env_db
+          if env_key and not env_key.startswith("{") and "PRIVATE KEY" not in env_key:
+              base_cfg["apiKey"] = env_key
+          if env_cache_base:
+              base_cfg["firestoreCacheBaseUrl"] = env_cache_base
+          base_cfg.setdefault("firestoreCacheBaseUrl", "")
+          base_cfg.setdefault("firestoreCacheBucketSec", 120)
+
+          cfg_path = Path("docs/firebase-config.json")
+          cfg_path.write_text(
+              json.dumps(base_cfg, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(
+              f"已寫入前端公開 Firebase 設定：{cfg_path}"
+              f"（projectId={base_cfg.get('projectId') or '未設定'}, "
+              f"firestoreDatabaseId={base_cfg.get('firestoreDatabaseId') or '未設定'}, "
+              f"cacheBase={base_cfg.get('firestoreCacheBaseUrl') or '預設直連SDK'}）"
+          )
+          PY
+
+      - name: Merge daily archive & frontend updates into pages_publisher
+        if: steps.prep_sync.outputs.should_sync == 'true'
         run: |
           python3 - <<'PY'
           import os
@@ -167,7 +270,7 @@ jobs:
           main_root = Path("main-repo").resolve()
           pages_root = Path("pages-repo").resolve()
 
-          # 1. 確保 pages_publisher 分支只保留前端 (docs/) 與執行日誌產物 (output/)
+          # 1. 確保 pages_publisher 分支只保留前端 (docs/) 與執行日誌歸檔 (output/)
           keep_top_level = {".git", "docs", "output"}
           for entry in list(pages_root.iterdir()):
               if entry.name in keep_top_level:
@@ -177,14 +280,23 @@ jobs:
               else:
                   entry.unlink()
 
-          # 2. 同步管線產出的新聞 JSON 與執行 log（含 --reset 刪除同步）
-          for rel_dir in ("docs/articles", "docs/editions", "output"):
+          # 2. 嚴格依日期路徑合併同步文章、每日匯總與日誌（保留歷史舊日期目錄不誤刪）
+          for rel_dir in ("docs/articles", "docs/editions"):
               src_dir = main_root / rel_dir
               dst_dir = pages_root / rel_dir
-              if dst_dir.exists():
-                  shutil.rmtree(dst_dir)
               if src_dir.is_dir():
-                  shutil.copytree(src_dir, dst_dir, copy_function=shutil.copy2)
+                  shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True, copy_function=shutil.copy2)
+
+          src_output = main_root / "output"
+          dst_output = pages_root / "output"
+          if src_output.is_dir():
+              shutil.copytree(
+                  src_output,
+                  dst_output,
+                  dirs_exist_ok=True,
+                  ignore=shutil.ignore_patterns(".sync_manifest.json", "digest_preview.json"),
+                  copy_function=shutil.copy2,
+              )
 
           for rel_file in ("docs/topics.json", "docs/system_status.json"):
               src_file = main_root / rel_file
@@ -192,10 +304,8 @@ jobs:
               if src_file.is_file():
                   dst_file.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copy2(src_file, dst_file)
-              elif dst_file.exists():
-                  dst_file.unlink()
 
-          # 3. 比對主線與分支的前端檔案（HTML/CSS/JS 及靜態資源），有修改則覆蓋分支
+          # 3. 同步前端 HTML/CSS/JS 及公開設定檔
           main_docs = main_root / "docs"
           pages_docs = pages_root / "docs"
           pages_docs.mkdir(parents=True, exist_ok=True)
@@ -248,10 +358,11 @@ jobs:
           if updated_frontend or removed_frontend:
               print(f"前端檔案已同步覆蓋：新增/更新 {updated_frontend}｜移除 {removed_frontend}")
           else:
-              print("主線前端 HTML/CSS/JS 與分支一致，無需覆蓋。")
+              print("主線前端檔案與分支一致，無需覆蓋。")
           PY
 
-      - name: Commit and push outputs, logs & frontend updates to pages_publisher
+      - name: Commit and push daily archive to pages_publisher
+        if: steps.prep_sync.outputs.should_sync == 'true'
         working-directory: pages-repo
         env:
           TZ: Asia/Taipei
@@ -263,11 +374,35 @@ jobs:
           git status --short
 
           if git diff --cached --quiet; then
-            echo "沒有新的產物、日誌或前端變更，略過 commit 與 push。"
+            echo "沒有新的每日歸檔或前端變更，略過 commit 與 push。"
             exit 0
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(pipeline): update news, logs & frontend (${STAMP})"
+          git commit -m "chore(daily-sync): archive firestore snapshot & frontend (${STAMP})"
           git pull --rebase --autostash origin pages_publisher
           git push origin HEAD:pages_publisher
+
+      - name: Finalize daily sync metadata in Cloud Firestore
+        if: steps.prep_sync.outputs.should_sync == 'true' && success()
+        working-directory: main-repo
+        env:
+          TZ: Asia/Taipei
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+        run: python scripts/pipeline/sync_github.py --finalize
+
+      - name: Release sync lock if GitHub push failed
+        if: steps.prep_sync.outputs.should_sync == 'true' && failure()
+        working-directory: main-repo
+        env:
+          TZ: Asia/Taipei
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+        run: python scripts/pipeline/sync_github.py --abort

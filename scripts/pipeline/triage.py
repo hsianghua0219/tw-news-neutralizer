@@ -48,6 +48,7 @@ from tools.tool_filter import (
     strip_media_title_suffix,
 )
 from tools.tool_rss import fetch_recent_rss, print_run_report
+from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import resolve_path, scan_recent_json_dicts
 from tools.tool_web import extract_og_image_url, fetch_dual_news_evidence
 
@@ -66,6 +67,8 @@ def _extract_record_history(
     fp_meta: dict[str, dict[str, Any]],
     file_path: Any,
     articles_root: Any,
+    from_firestore: bool = False,
+    override: bool = False,
 ) -> None:
     art = record.get("article") if isinstance(record.get("article"), dict) else {}
     fp = str(
@@ -90,7 +93,7 @@ def _extract_record_history(
                 rel_path = f"./{file_path.relative_to(articles_root.parent).as_posix()}"
             except Exception:
                 rel_path = ""
-        meta = {
+        meta: dict[str, Any] = {
             "fp": fp,
             "content_type": ctype,
             "title": str(record.get("title") or art.get("title") or "").strip(),
@@ -98,20 +101,26 @@ def _extract_record_history(
             "tag": str(record.get("tag") or art.get("tag") or "").strip(),
             "published_at": str(record.get("published_at") or art.get("published_at") or "").strip(),
             "generated_at": str(record.get("generated_at") or "").strip(),
+            "updated_at": str(record.get("updated_at") or "").strip(),
             "background": compact_text(
                 str(record.get("background") or art.get("background") or record.get("digest") or ""),
                 max_chars=260,
             ),
             "article_file": rel_path,
             "file_path": str(file_path) if file_path is not None else "",
+            "from_firestore": from_firestore,
         }
+        if from_firestore:
+            meta["canonical_doc"] = record
         prev = fp_meta.get(fp)
         if prev is None:
             fp_meta[fp] = meta
+        elif override and not (prev.get("content_type") == "edition" and ctype != "edition"):
+            fp_meta[fp] = meta
         elif prev.get("content_type") != "edition" and ctype == "edition":
             fp_meta[fp] = meta
-        elif prev.get("content_type") == ctype and (meta["generated_at"] or meta["published_at"]) > (
-            prev.get("generated_at") or prev.get("published_at") or ""
+        elif prev.get("content_type") == ctype and (meta["updated_at"] or meta["generated_at"] or meta["published_at"]) > (
+            prev.get("updated_at") or prev.get("generated_at") or prev.get("published_at") or ""
         ):
             fp_meta[fp] = meta
 
@@ -137,13 +146,7 @@ def load_published_history(
 ) -> dict[str, Any]:
     """
     載入既有文章歸檔中的已發正規化網址與指紋中繼資料。
-
-    輸入：
-    - articles_dir: 文章 JSON 歸檔目錄。
-    - recent_files_limit: 依修改時間掃描的最近檔案上限。
-
-    輸出：
-    - 字典含 `urls` (已發網址集合)、`fps` (有效指紋清單)、`fp_meta` (指紋對應中繼資料)。
+    同時讀取本地歷史歸檔（GitHub `pages_publisher` 種子）與 Cloud Firestore 臨時資料庫（Firestore 優先覆寫）。
     """
     published_urls: set[str] = set()
     published_fps: list[str] = []
@@ -158,9 +161,37 @@ def load_published_history(
             fp_meta=fp_meta,
             file_path=jf,
             articles_root=root,
+            from_firestore=False,
+            override=False,
         )
 
-    return {"urls": published_urls, "fps": published_fps, "fp_meta": fp_meta}
+    firestore_count = 0
+    if is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            docs = client.list_collection_docs("articles")
+            for raw_doc in docs:
+                if not isinstance(raw_doc, dict):
+                    continue
+                doc = {k: v for k, v in raw_doc.items() if k != "_doc_id"}
+                fp = str(doc.get("fp") or "").strip()
+                if not fp:
+                    continue
+                firestore_count += 1
+                _extract_record_history(
+                    doc,
+                    published_urls=published_urls,
+                    published_fps=published_fps,
+                    fp_meta=fp_meta,
+                    file_path=None,
+                    articles_root=root,
+                    from_firestore=True,
+                    override=True,
+                )
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 載入既有文章失敗（改用本地歸檔）：{exc}")
+
+    return {"urls": published_urls, "fps": published_fps, "fp_meta": fp_meta, "firestore_count": firestore_count}
 
 
 def _score_google_hot_rank(rank: int, total: int) -> float:
@@ -459,9 +490,10 @@ def collect_candidates(
         f"歷史已報略過：{google_hot_stats['already_published']} 筆、"
         f"無源頭補入報導：{google_hot_stats['fallback_added']} 筆"
     )
+    fs_note = f"、Firestore 文章：{history.get('firestore_count', 0)} 筆" if is_firestore_configured(require_write=False) else ""
     print(
         f"[源頭歷史過濾] 已排除歷史已發連結：{already_published_count} 筆"
-        f"（既有指紋：{len(history['fps'])} 組，來源目錄：{articles_dir}）"
+        f"（既有指紋：{len(history['fps'])} 組，來源目錄：{articles_dir}{fs_note}）"
     )
 
     return {

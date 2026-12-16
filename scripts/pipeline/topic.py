@@ -34,6 +34,7 @@ from tools.tool_ai import (
     resolve_api_key,
 )
 from tools.tool_filter import clamp_compact_label
+from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import load_json_dict, resolve_path, write_json_file
 from tools.tool_web import fetch_dual_news_evidence
 
@@ -54,6 +55,28 @@ MAX_TOPIC_PERSPECTIVES = 8
 
 
 def _load_topics_store(store_path: Path) -> tuple[list[dict[str, Any]], str]:
+    if is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            topic_docs = client.list_collection_docs("topics")
+            sync_meta = client.get_sync_meta()
+            topics_updated_at = str(sync_meta.get("topics_updated_at") or "").strip()
+            parsed_items: list[dict[str, Any]] = []
+            for doc in topic_docs:
+                if not isinstance(doc, dict):
+                    continue
+                clean_doc = {k: v for k, v in doc.items() if k != "_doc_id"}
+                if clean_doc.get("id") or clean_doc.get("issue_title"):
+                    parsed_items.append(clean_doc)
+            parsed_items.sort(
+                key=lambda x: str(x.get("updated_at") or x.get("created_at") or ""),
+                reverse=True,
+            )
+            if parsed_items or topics_updated_at:
+                return parsed_items, topics_updated_at
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 載入議題庫失敗，改讀本地檔案：{exc}")
+
     data = load_json_dict(store_path)
     updated_at = str(data.get("updated_at") or "").strip()
     items = data.get("topics")
@@ -63,6 +86,28 @@ def _load_topics_store(store_path: Path) -> tuple[list[dict[str, Any]], str]:
 
 
 def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at: str) -> str:
+    if is_firestore_configured(require_write=True):
+        client = get_firestore_client(require_write=True)
+        docs_to_save: list[tuple[str, dict[str, Any]]] = []
+        for idx, it in enumerate(items):
+            if not isinstance(it, dict):
+                continue
+            topic_id = str(it.get("id") or f"topic_{idx}").strip()
+            payload = dict(it)
+            payload["id"] = topic_id
+            payload["category"] = str(it.get("category") or "社會").strip()
+            payload["tag"] = str(it.get("tag") or "").strip()
+            payload["issue_title"] = str(it.get("issue_title") or "").strip()
+            payload["updated_at"] = str(it.get("updated_at") or updated_at).strip()
+            payload["created_at"] = str(it.get("created_at") or updated_at).strip()
+            payload["report_count"] = int(it.get("report_count") or 1)
+            payload["external_links"] = list(it.get("external_links") or [])[:20]
+            payload["related_links"] = list(it.get("related_links") or [])[:20]
+            docs_to_save.append((topic_id, payload))
+        client.replace_collection("topics", docs_to_save)
+        client.set_sync_meta({"topics_updated_at": updated_at}, updated_at=updated_at)
+        return "firestore://topics"
+
     return write_json_file(
         store_path,
         {
@@ -93,6 +138,23 @@ def _has_processed_today(existing_items: list[dict[str, Any]], store_updated_at:
 
 
 def _load_pool(pool_path: Path) -> dict[str, dict[str, Any]]:
+    if is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            docs = client.list_collection_docs("topic_pool")
+            out: dict[str, dict[str, Any]] = {}
+            for doc in docs:
+                if not isinstance(doc, dict):
+                    continue
+                k = str(doc.get("key") or "").strip()
+                item_obj = doc.get("item") if isinstance(doc.get("item"), dict) else None
+                if k and item_obj is not None:
+                    out[k] = item_obj
+            if out:
+                return out
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 載入議題權重池失敗，改讀本地檔案：{exc}")
+
     data = load_json_dict(pool_path)
     raw_items = data.get("items")
     if not isinstance(raw_items, dict):
@@ -117,6 +179,23 @@ def _save_pool(pool_path: Path, pool: dict[str, dict[str, Any]], updated_at: str
             reverse=True,
         )[:150]
     )
+
+    if is_firestore_configured(require_write=True):
+        client = get_firestore_client(require_write=True)
+        docs_to_save: list[tuple[str, dict[str, Any]]] = []
+        for k, item_dict in sorted_items.items():
+            docs_to_save.append((
+                k,
+                {
+                    "key": k,
+                    "weight": float(item_dict.get("weight") or 0.0),
+                    "updated_at": str(item_dict.get("updated_at") or updated_at),
+                    "item": item_dict,
+                },
+            ))
+        client.replace_collection("topic_pool", docs_to_save)
+        return "firestore://topic_pool"
+
     return write_json_file(
         pool_path,
         {

@@ -33,7 +33,8 @@
     "RSS / Bing 檢索",
     "篩選去重",
     "AI 整理",
-    "靜態 JSON 歸檔（GitHub Actions / Pages）",
+    "Cloud Firestore 臨時資料庫",
+    "每日一次 GitHub 歸檔同步",
     "前端閱讀器",
   ];
 
@@ -48,7 +49,8 @@
   const RESOURCE_CREDITS = [
     { name: "Bing API / 檢索工具", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
     { name: "Google Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
-    { name: "GitHub Actions / Pages", role: "自動化排程與靜態發布", url: "https://docs.github.com/pages", anchorTarget: "" },
+    { name: "Firebase Cloud Firestore", role: "即時臨時資料庫與狀態暫存", url: "https://firebase.google.com/docs/firestore", anchorTarget: "" },
+    { name: "GitHub Actions / Pages", role: "每日定期歸檔同步與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
     { name: "Google Fonts（Noto 字型家族）", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
     { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
   ];
@@ -327,11 +329,13 @@
         storageUi.trackEl.setAttribute("aria-valuenow", "0");
       }
 
-      const updatedTs = gh?.pushedAt || gh?.updatedAt || st?.updated_at || st?.latest_edition?.generated_at;
+      const updatedTs = st?.updated_at || st?.latest_edition?.generated_at || gh?.pushedAt || gh?.updatedAt;
       const updatedStr = updatedTs ? formatTime(updatedTs) : "—";
+      const syncTs = state.syncMeta?.last_github_sync_at || st?.last_github_sync_at || gh?.pushedAt || "";
+      const syncStr = syncTs ? formatTime(syncTs) : "待每日同步";
       const retentionStr = String(stStorage.retention_policy || st?.retention_policy || "滾動歸檔").trim();
       const quotaStatusStr = String(st?.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
-      storageUi.metaEl.textContent = `最近更新：${updatedStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
+      storageUi.metaEl.textContent = `最近更新：${updatedStr} · GitHub 日同步：${syncStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
     }
   }
 

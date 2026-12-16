@@ -1,0 +1,463 @@
+{
+  "entities": {
+    "SyncMeta": {
+      "title": "SyncMeta",
+      "description": "Pipeline write lock, daily GitHub archive sync timestamps, and topic refresh metadata.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Control metadata key (e.g., last_github_sync_at, last_github_sync_date, pipeline_write_state, sync_state, topics_updated_at)."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 4096,
+          "description": "Serialized control value or ISO-8601 timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Last update ISO-8601 timestamp in Asia/Taipei."
+        }
+      },
+      "required": ["key", "value", "updated_at"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Normalized news digest or balanced multi-source edition article stored temporarily in Firestore prior to daily GitHub archival.",
+      "type": "object",
+      "properties": {
+        "fp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Canonical event fingerprint."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{2}/\\d{2}/\\d{2}$",
+          "maxLength": 8,
+          "description": "Strict Taipei publication calendar date YY/MM/DD derived from published_at."
+        },
+        "content_type": {
+          "type": "string",
+          "enum": ["digest", "edition"],
+          "description": "Article publication tier."
+        },
+        "slot": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Pipeline execution run slot label."
+        },
+        "generated_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Generation ISO-8601 timestamp."
+        },
+        "published_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Primary source publication ISO-8601 timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Last append/update ISO-8601 timestamp."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Neutralized article title."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["政治", "政策", "民生", "社會", "國際", "科技"],
+          "description": "Top-level news category."
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Compact 2-4 char topic label."
+        },
+        "background": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Neutral narrative body or digest summary."
+        },
+        "perspectives": {
+          "type": "object",
+          "description": "Structured dual perspectives (side_a, side_b)."
+        },
+        "notice": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Reader interpretation guidance note."
+        },
+        "needs_followup": {
+          "type": "boolean",
+          "description": "Whether ongoing developments should be tracked."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Deduplicated source link entries."
+        },
+        "source_names": {
+          "type": "array",
+          "description": "Distinct outlet names."
+        },
+        "related_links": {
+          "type": "array",
+          "description": "Supplemental reference links."
+        },
+        "related_coverage": {
+          "type": "array",
+          "description": "Cross-outlet coverage references."
+        },
+        "article_file": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Target relative archive path ./articles/YY/MM/DD/<fp>.json."
+        },
+        "primary_source": {
+          "type": "object",
+          "description": "Primary reference metadata."
+        },
+        "supplemental_refs": {
+          "type": "array",
+          "description": "Supplemental clustered RSS references."
+        },
+        "previous_edition": {
+          "type": "object",
+          "description": "Link to prior stage edition if new_stage."
+        },
+        "updates": {
+          "type": "array",
+          "description": "Timeline append updates attached to existing editions."
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Resolved external news image URL."
+        },
+        "google_hot_rank": {
+          "type": "number",
+          "description": "Google News Taiwan top rank if matched."
+        },
+        "google_hot_score": {
+          "type": "number",
+          "description": "Computed Google hotness score."
+        },
+        "google_hot_matched": {
+          "type": "boolean",
+          "description": "Matched against direct feed."
+        },
+        "google_fallback": {
+          "type": "boolean",
+          "description": "Added via Google hotness fallback."
+        },
+        "importance_score": {
+          "type": "number",
+          "description": "Computed article importance weight."
+        },
+        "synced_to_github": {
+          "type": "string",
+          "enum": ["0", "1"],
+          "description": "Daily GitHub archive sync status flag."
+        }
+      },
+      "required": ["fp", "date", "content_type", "published_at", "updated_at", "title", "category", "synced_to_github"]
+    },
+    "Topic": {
+      "title": "Topic",
+      "description": "Long-term public topic tracked across multiple pipeline runs.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Topic identifier."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Topic category."
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Compact label."
+        },
+        "issue_title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Topic dossier title."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Cumulative neutral summary."
+        },
+        "perspectives": {
+          "type": "array",
+          "description": "Multi-stakeholder viewpoints."
+        },
+        "reflection": {
+          "type": "array",
+          "description": "Public reflection prompts."
+        },
+        "report_count": {
+          "type": "number",
+          "description": "Cumulative report count."
+        },
+        "source_fps": {
+          "type": "array",
+          "description": "Linked article fingerprints."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Contributing media outlet names."
+        },
+        "recent_titles": {
+          "type": "array",
+          "description": "Recent headlines linked to the topic."
+        },
+        "external_links": {
+          "type": "array",
+          "description": "External reference links."
+        },
+        "related_links": {
+          "type": "array",
+          "description": "Mirrored related links."
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Creation timestamp."
+        },
+        "updated_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Last update timestamp."
+        },
+        "edition_fp": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional linked primary edition fingerprint."
+        },
+        "article_fp": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional linked article fingerprint."
+        }
+      },
+      "required": ["id", "category", "issue_title", "updated_at", "created_at", "report_count"]
+    },
+    "SystemStatus": {
+      "title": "SystemStatus",
+      "description": "Dashboard status, token usage counters, recent editions, and sync timestamps.",
+      "type": "object",
+      "properties": {
+        "updated_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Last run ISO-8601 timestamp."
+        },
+        "daily_reset_hour": {
+          "type": "number",
+          "description": "Daily quota reset hour (Asia/Taipei)."
+        },
+        "writer_model": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Active writer model string."
+        },
+        "latest_edition": {
+          "type": "object",
+          "description": "Latest run summary card."
+        },
+        "latest_article_count": {
+          "type": "number",
+          "description": "Articles saved in latest run."
+        },
+        "edition_total_count": {
+          "type": "number",
+          "description": "Cumulative published edition count."
+        },
+        "digest_count": {
+          "type": "number",
+          "description": "Digest count in latest run."
+        },
+        "edition_count": {
+          "type": "number",
+          "description": "Edition count in latest run."
+        },
+        "total_usage": {
+          "type": "object",
+          "description": "Latest run token totals."
+        },
+        "monthly_usage": {
+          "type": "object",
+          "description": "Per-month token totals."
+        },
+        "recent_editions": {
+          "type": "array",
+          "description": "Recent 36 pipeline runs."
+        },
+        "last_github_sync_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Last successful daily GitHub sync timestamp."
+        }
+      },
+      "required": ["updated_at", "edition_total_count"]
+    },
+    "TopicPoolItem": {
+      "title": "TopicPoolItem",
+      "description": "Internal pipeline candidate weight item (server-only).",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Candidate key."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Accumulated candidate weight."
+        },
+        "updated_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Last touch timestamp."
+        },
+        "item": {
+          "type": "object",
+          "description": "Candidate payload."
+        }
+      },
+      "required": ["key", "weight", "updated_at", "item"]
+    },
+    "RunLog": {
+      "title": "RunLog",
+      "description": "Internal pipeline diagnostic log (server-only until archived daily to GitHub).",
+      "type": "object",
+      "properties": {
+        "log_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Log document ID YYMMDD_slot."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{2}/\\d{2}/\\d{2}$",
+          "maxLength": 8,
+          "description": "Run date YY/MM/DD."
+        },
+        "slot": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Run slot."
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Pipeline mode."
+        },
+        "recorded_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Recorded ISO-8601 timestamp."
+        },
+        "synced_to_github": {
+          "type": "string",
+          "enum": ["0", "1"],
+          "description": "Archive sync status."
+        },
+        "log_data": {
+          "type": "object",
+          "description": "Full diagnostic log payload."
+        }
+      },
+      "required": ["log_id", "date", "slot", "mode", "recorded_at", "synced_to_github"]
+    },
+    "StageCache": {
+      "title": "StageCache",
+      "description": "Internal stage1->stage2 JSON chunk cache (server-only).",
+      "type": "object",
+      "properties": {
+        "chunk_key": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Chunk key."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 600000,
+          "description": "Serialized JSON payload slice."
+        },
+        "updated_at": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Update timestamp."
+        }
+      },
+      "required": ["chunk_key", "value", "updated_at"]
+    },
+    "ConnectionProbe": {
+      "title": "ConnectionProbe",
+      "description": "Read-only connection check sentinel document.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Probe status."
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/sync_meta/{metaKey}": {
+      "schema": { "$ref": "#/entities/SyncMeta" },
+      "description": "Pipeline lock and daily GitHub archive sync timestamps (public read, server-only write)."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Recent digest and edition articles (public read, server-only write)."
+    },
+    "/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/Topic" },
+      "description": "Long-term tracked public issues (public read, server-only write)."
+    },
+    "/system_status/{statusKey}": {
+      "schema": { "$ref": "#/entities/SystemStatus" },
+      "description": "Single main status document for metrics dashboard (public single-doc get, server-only write)."
+    },
+    "/topic_pool/{itemId}": {
+      "schema": { "$ref": "#/entities/TopicPoolItem" },
+      "description": "Internal weighted candidate pool (strictly server-only; client access denied)."
+    },
+    "/run_logs/{logId}": {
+      "schema": { "$ref": "#/entities/RunLog" },
+      "description": "Internal run diagnostics (strictly server-only; client access denied)."
+    },
+    "/stage_cache/{cacheKey}": {
+      "schema": { "$ref": "#/entities/StageCache" },
+      "description": "Internal stage1-to-stage2 cache (strictly server-only; client access denied)."
+    },
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionProbe" },
+      "description": "Startup getDocFromServer connectivity check path (test/connection only)."
+    }
+  }
+}

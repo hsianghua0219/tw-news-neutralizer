@@ -25,6 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from pipeline.edition import DEFAULT_EDITION_PROMPT_FILE, DEFAULT_WRITER_MODEL, run_edition
 from pipeline.publish import (
     clean_test_json,
+    load_triage_preview,
     publish_outputs,
     publish_run_log,
     publish_triage_preview,
@@ -40,7 +41,7 @@ from pipeline.triage import (
     run_triage,
 )
 from tools.tool_ai import now_taipei, parse_iso_taipei
-from tools.tool_storage import resolve_path
+from tools.tool_firestore import get_firestore_client, is_firestore_configured
 
 
 def parse_args() -> argparse.Namespace:
@@ -135,10 +136,7 @@ def main() -> None:
         stage1_report["events"] = events_for_downstream
         publish_triage_preview(stage1_report=stage1_report, digest_output=args.digest_output)
     elif run_stage2:
-        digest_path = resolve_path(args.digest_output)
-        if not digest_path.is_file():
-            raise FileNotFoundError(f"找不到第一階段輸出檔：{digest_path}，請先執行 --digest 或改用 --full")
-        digest_data = json.loads(digest_path.read_text(encoding="utf-8"))
+        digest_data = load_triage_preview(args.digest_output)
         if isinstance(digest_data, dict):
             stage1_report = digest_data
             events_for_downstream = apply_post_routing(digest_data.get("events") or [])
@@ -158,43 +156,71 @@ def main() -> None:
             max_editions_per_run=args.max_editions,
         )
 
-    persisted = publish_outputs(
-        stage1_report=stage1_report if run_stage1 else None,
-        stage2_report=stage2_report,
-        docs_dir=args.docs_dir,
-        slot=run_label,
-        run_dt=run_dt,
-    )
-    if stage2_report is not None:
-        stage2_report.update(persisted)
-
-    articles_for_topic = (stage2_report or {}).get("articles") or []
-    topic_events = [ev for ev in events_for_downstream if bool(ev.get("is_topic_candidate", True))]
-    topic_report: dict[str, Any] | None = None
-    if args.full and not args.skip_topic:
-        topic_report = run_topic_tracker(
-            events=topic_events,
-            articles=articles_for_topic,
-            topics_file=topics_file,
-            pool_file=pool_file,
-            model=args.model or DEFAULT_PHENOMENON_MODEL,
-            prompt_file=args.topic_prompt_file,
-            run_dt=run_dt,
-            max_retries=args.max_retries,
-            once_per_day=not args.force_topic,
-            enable_fulltext=args.enable_fulltext,
+    use_firestore = is_firestore_configured(require_write=True)
+    if use_firestore:
+        fs_client = get_firestore_client(require_write=True)
+        fs_client.set_sync_meta(
+            {
+                "pipeline_write_state": "writing",
+                "pipeline_write_started_at": now_taipei().isoformat(timespec="seconds"),
+                "pipeline_write_slot": run_label,
+            }
         )
 
-    log_file = publish_run_log(
-        run_dt=run_dt,
-        slot=run_label,
-        mode_label="full" if args.full else ("digest" if run_stage1 else "neutralize"),
-        collected=collected,
-        stage1_report=stage1_report,
-        stage2_report=stage2_report,
-        phenomenon_report=topic_report,
-        log_dir=args.log_dir,
-    )
+    persisted: dict[str, Any] = {}
+    topic_report: dict[str, Any] | None = None
+    log_file = ""
+    try:
+        persisted = publish_outputs(
+            stage1_report=stage1_report if run_stage1 else None,
+            stage2_report=stage2_report,
+            docs_dir=args.docs_dir,
+            slot=run_label,
+            run_dt=run_dt,
+        )
+        if stage2_report is not None:
+            stage2_report.update(persisted)
+
+        articles_for_topic = (stage2_report or {}).get("articles") or []
+        topic_events = [ev for ev in events_for_downstream if bool(ev.get("is_topic_candidate", True))]
+        if args.full and not args.skip_topic:
+            topic_report = run_topic_tracker(
+                events=topic_events,
+                articles=articles_for_topic,
+                topics_file=topics_file,
+                pool_file=pool_file,
+                model=args.model or DEFAULT_PHENOMENON_MODEL,
+                prompt_file=args.topic_prompt_file,
+                run_dt=run_dt,
+                max_retries=args.max_retries,
+                once_per_day=not args.force_topic,
+                enable_fulltext=args.enable_fulltext,
+            )
+
+        log_file = publish_run_log(
+            run_dt=run_dt,
+            slot=run_label,
+            mode_label="full" if args.full else ("digest" if run_stage1 else "neutralize"),
+            collected=collected,
+            stage1_report=stage1_report,
+            stage2_report=stage2_report,
+            phenomenon_report=topic_report,
+            log_dir=args.log_dir,
+        )
+    finally:
+        if use_firestore:
+            try:
+                finished_iso = now_taipei().isoformat(timespec="seconds")
+                get_firestore_client(require_write=True).set_sync_meta(
+                    {
+                        "pipeline_write_state": "idle",
+                        "pipeline_write_slot": run_label,
+                        "last_pipeline_run_at": finished_iso,
+                    },
+                    updated_at=finished_iso,
+                )
+            except Exception as lock_exc:
+                print(f"[警告] 釋放 pipeline_write_state 寫入鎖失敗：{lock_exc}")
 
     s1_tokens = int((((stage1_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
     s2_tokens = int((((stage2_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
