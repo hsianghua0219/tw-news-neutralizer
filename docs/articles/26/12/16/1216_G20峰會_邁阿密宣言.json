@@ -1,0 +1,223 @@
+{
+  "fp": "1216_G20峰會_邁阿密宣言",
+  "content_type": "edition",
+  "slot": "run_1128",
+  "generated_at": "2026-12-16T11:28:48+08:00",
+  "title": "G20邁阿密峰會落幕 巴西拒簽多羅宣言引關注",
+  "category": "國際",
+  "tag": "G20峰",
+  "published_at": "2026-12-16T08:52:07+08:00",
+  "background": "20國集團（G20）領袖峰會在美國佛羅里達州邁阿密舉行。峰會期間，美國與阿根廷於14日簽署科技繁榮協議諒解備忘錄，規劃擴大人工智慧（AI）、民用核能、油氣、關鍵礦產、太空與5G、6G電信技術合作，並將科研安全、投資審查與可信賴科技供應鏈納入架構。在峰會尾聲，由於巴西反對宣言內容，各方未能就傳統峰會閉幕聲明達成共識。白宮隨後轉而發布「多羅宣言」（Doral Declaration），獲得除巴西之外所有與會方背書，打破G20須獲全體成員支持才發布共同文件的慣例。",
+  "perspectives": {
+    "side_a": {
+      "label": "主辦方與美阿陣營立場",
+      "points": [
+        "美國與阿根廷簽署科技繁榮協議，深化AI、能源供應鏈與關鍵礦產合作。",
+        "白宮發布多羅宣言，力挺鬆綁監管並擴大取得關鍵礦產，獲多數成員國支持破例通過。"
+      ]
+    },
+    "side_b": {
+      "label": "巴西與多邊多方立場",
+      "points": [
+        "巴西反對多羅宣言相關內容，罕見拒絕背書，凸顯多邊主義面臨的挑戰。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "G20美國阿根廷簽科技備忘錄 深化AI與能源可信賴供應鏈",
+      "url": "https://www.cna.com.tw/news/aopl/202612160027.aspx",
+      "published_at": "2026-12-16T08:52:07+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "UDN",
+      "title": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjMzVmc3ZYdlh2TGotMExzQmY4Mk1JeHVBV0g1amo5VTFFd3VBc1lWWGpOMmhUc2hmWEVrLUNTMjJ3VnlWUUo0NG9jNGx0NDJk0gFWQVVfeXFMTkVKdE0xT0NPUUNzNDJ4TURSSlRiMk9kZkhjR21DY2duaDdqWEh1aUkzZV9XU18yUDRhREZ0WUxxYWw5UkVpalBJYmxkUC1HZTRVV1F4Nnc?oc=5",
+      "published_at": "2026-12-16T06:27:00+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "G20峰會次日4大看點 俄羅斯打破孤立、美中互動熱絡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9943051&c=13264305020499408476&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.9qrIGu_bo7u4lU8LcurBYg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社",
+      "title": "G20峰會第2天4大看點 俄羅斯打破孤立、美中互動熱絡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612160064.aspx&c=6434887695273600996&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vHL2Npz5ZLYOxuADPc0aBw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "G20峰會高市早苗「主動握手習近平」！下秒狠戳中國痛處 他驚嘆1事",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E9%25AB%2598%25E5%25B8%2582%25E6%2597%25A9%25E8%258B%2597-%25E4%25B8%25BB%25E5%258B%2595%25E6%258F%25A1%25E6%2589%258B%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3-%25E4%25B8%258B%25E7%25A7%2592%25E7%258B%25A0%25E6%2588%25B3%25E4%25B8%25AD%25E5%259C%258B%25E7%2597%259B%25E8%2599%2595-%25E4%25BB%2596%25E9%25A9%259A%25E5%2598%25861%25E4%25BA%258B-221800186.html&c=15811325493820459556&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 15:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.c49duAa8w7ZVJmc6gHkbuA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205de7a34442c9f0b205f3ca58d3d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%25B0%2587%25E7%2599%25BC%25E8%25A1%25A8%25E8%25AB%2587%25E8%25A9%25B1-g20%25E5%25A4%259A%25E7%25BE%2585%25E5%25AE%25A3%25E8%25A8%2580%25E5%2587%25BA%25E7%2588%2590-%25E5%25B7%25B4%25E8%25A5%25BF%25E6%258B%2592%25E7%25B5%2595%25E8%2583%258C%25E6%259B%25B8%25E4%25BB%258D%25E7%25A0%25B4%25E4%25BE%258B%25E9%2580%259A%25E9%2581%258E-224549152.html&c=5163772494862245914&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 14:45:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NBtgIB7nunmAWu1AzUC7Hw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Anue鉅亨",
+      "title": "川普盛讚G20《多羅宣言》！力挺鬆綁監管、擴大取得關鍵礦產",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205de7a34442c9f0b205f3ca58d3d&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6694790&c=2997580532500126102&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 14:31:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.AuiBE12Q2qfO_fABHZQlzw&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "UDN",
+    "聯合新聞網",
+    "中央社",
+    "Yahoo奇摩新聞",
+    "Anue鉅亨"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "G20峰會次日4大看點 俄羅斯打破孤立、美中互動熱絡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9943051&c=13264305020499408476&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.9qrIGu_bo7u4lU8LcurBYg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社",
+      "title": "G20峰會第2天4大看點 俄羅斯打破孤立、美中互動熱絡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612160064.aspx&c=6434887695273600996&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vHL2Npz5ZLYOxuADPc0aBw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "G20峰會高市早苗「主動握手習近平」！下秒狠戳中國痛處 他驚嘆1事",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E9%25AB%2598%25E5%25B8%2582%25E6%2597%25A9%25E8%258B%2597-%25E4%25B8%25BB%25E5%258B%2595%25E6%258F%25A1%25E6%2589%258B%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3-%25E4%25B8%258B%25E7%25A7%2592%25E7%258B%25A0%25E6%2588%25B3%25E4%25B8%25AD%25E5%259C%258B%25E7%2597%259B%25E8%2599%2595-%25E4%25BB%2596%25E9%25A9%259A%25E5%2598%25861%25E4%25BA%258B-221800186.html&c=15811325493820459556&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 15:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.c49duAa8w7ZVJmc6gHkbuA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205de7a34442c9f0b205f3ca58d3d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%25B0%2587%25E7%2599%25BC%25E8%25A1%25A8%25E8%25AB%2587%25E8%25A9%25B1-g20%25E5%25A4%259A%25E7%25BE%2585%25E5%25AE%25A3%25E8%25A8%2580%25E5%2587%25BA%25E7%2588%2590-%25E5%25B7%25B4%25E8%25A5%25BF%25E6%258B%2592%25E7%25B5%2595%25E8%2583%258C%25E6%259B%25B8%25E4%25BB%258D%25E7%25A0%25B4%25E4%25BE%258B%25E9%2580%259A%25E9%2581%258E-224549152.html&c=5163772494862245914&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 14:45:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NBtgIB7nunmAWu1AzUC7Hw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Anue鉅亨",
+      "title": "川普盛讚G20《多羅宣言》！力挺鬆綁監管、擴大取得關鍵礦產",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205de7a34442c9f0b205f3ca58d3d&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6694790&c=2997580532500126102&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 14:31:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.AuiBE12Q2qfO_fABHZQlzw&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_G20峰會_邁阿密宣言.json",
+  "primary_source": {
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/aopl/202612160027.aspx",
+    "source": "中央通訊社",
+    "title": "G20美國阿根廷簽科技備忘錄 深化AI與能源可信賴供應鏈",
+    "url": "https://www.cna.com.tw/news/aopl/202612160027.aspx",
+    "published_at": "2026-12-16T08:52:07+08:00",
+    "summary": "（中央社記者黃韻如布宜諾斯艾利斯15日專電）阿根廷與美國14日在20國集團（G20）峰會期間簽署科技繁榮協議諒解備忘錄，規劃擴大人工智慧（AI）、民用核能、油氣、關鍵礦產、太空與5G、6G電信技術合作，並將科研安全、投資審查與可信賴科技供應鏈納入架構。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N14",
+      "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjMzVmc3ZYdlh2TGotMExzQmY4Mk1JeHVBV0g1amo5VTFFd3VBc1lWWGpOMmhUc2hmWEVrLUNTMjJ3VnlWUUo0NG9jNGx0NDJk0gFWQVVfeXFMTkVKdE0xT0NPUUNzNDJ4TURSSlRiMk9kZkhjR21DY2duaDdqWEh1aUkzZV9XU18yUDRhREZ0WUxxYWw5UkVpalBJYmxkUC1HZTRVV1F4Nnc?oc=5",
+      "source": "UDN",
+      "title": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjMzVmc3ZYdlh2TGotMExzQmY4Mk1JeHVBV0g1amo5VTFFd3VBc1lWWGpOMmhUc2hmWEVrLUNTMjJ3VnlWUUo0NG9jNGx0NDJk0gFWQVVfeXFMTkVKdE0xT0NPUUNzNDJ4TURSSlRiMk9kZkhjR21DY2duaDdqWEh1aUkzZV9XU18yUDRhREZ0WUxxYWw5UkVpalBJYmxkUC1HZTRVV1F4Nnc?oc=5",
+      "published_at": "2026-12-16T06:27:00+08:00",
+      "summary": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過 UDN 天下晨間新聞：川普的G20宣言，中國賞臉簽了，巴西悍然拒簽 天下雜誌 彭博分析：G20一幕揭全球外交新現實川普占主場卻非焦點| 國際焦點| 全球 UDN 美國總統川普閉幕式發表談話 三立新聞 川普G20主場淪為配角 多國轉向北京、美洲夥伴另起爐灶 DIGITIMES",
+      "role": "相關新聞",
+      "google_hot_rank": 3,
+      "google_hot_score": 18.46,
+      "google_fallback": true
+    }
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "G20峰會次日4大看點 俄羅斯打破孤立、美中互動熱絡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9943051&c=13264305020499408476&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.9qrIGu_bo7u4lU8LcurBYg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社",
+      "title": "G20峰會第2天4大看點 俄羅斯打破孤立、美中互動熱絡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612160064.aspx&c=6434887695273600996&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 12:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vHL2Npz5ZLYOxuADPc0aBw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "G20峰會高市早苗「主動握手習近平」！下秒狠戳中國痛處 他驚嘆1事",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205ddb52242b7b25a14a3d56956ee&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E9%25AB%2598%25E5%25B8%2582%25E6%2597%25A9%25E8%258B%2597-%25E4%25B8%25BB%25E5%258B%2595%25E6%258F%25A1%25E6%2589%258B%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3-%25E4%25B8%258B%25E7%25A7%2592%25E7%258B%25A0%25E6%2588%25B3%25E4%25B8%25AD%25E5%259C%258B%25E7%2597%259B%25E8%2599%2595-%25E4%25BB%2596%25E9%25A9%259A%25E5%2598%25861%25E4%25BA%258B-221800186.html&c=15811325493820459556&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 15:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.c49duAa8w7ZVJmc6gHkbuA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "川普將發表談話…G20多羅宣言出爐 巴西拒絕背書仍破例通過",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205de7a34442c9f0b205f3ca58d3d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%25B0%2587%25E7%2599%25BC%25E8%25A1%25A8%25E8%25AB%2587%25E8%25A9%25B1-g20%25E5%25A4%259A%25E7%25BE%2585%25E5%25AE%25A3%25E8%25A8%2580%25E5%2587%25BA%25E7%2588%2590-%25E5%25B7%25B4%25E8%25A5%25BF%25E6%258B%2592%25E7%25B5%2595%25E8%2583%258C%25E6%259B%25B8%25E4%25BB%258D%25E7%25A0%25B4%25E4%25BE%258B%25E9%2580%259A%25E9%2581%258E-224549152.html&c=5163772494862245914&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 14:45:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NBtgIB7nunmAWu1AzUC7Hw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Anue鉅亨",
+      "title": "川普盛讚G20《多羅宣言》！力挺鬆綁監管、擴大取得關鍵礦產",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205de7a34442c9f0b205f3ca58d3d&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6694790&c=2997580532500126102&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 14:31:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.AuiBE12Q2qfO_fABHZQlzw&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.9qrIGu_bo7u4lU8LcurBYg&pid=News",
+  "google_hot_rank": 3,
+  "google_hot_score": 18.46,
+  "importance_score": 62.9
+}

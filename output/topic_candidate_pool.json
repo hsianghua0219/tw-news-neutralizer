@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T22:00:56+08:00",
-  "count": 79,
+  "updated_at": "2026-12-16T11:28:48+08:00",
+  "count": 86,
   "items": {
     "1211_花蓮縣長選舉_重新計票": {
       "key": "1211_花蓮縣長選舉_重新計票",
@@ -32,39 +32,6 @@
         "驗票"
       ],
       "updated_at": "2026-12-15T04:45:27+08:00"
-    },
-    "1215_校事會議_檢討機制": {
-      "key": "1215_校事會議_檢討機制",
-      "fp": "1215_校事會議_檢討機制",
-      "title": "教育部檢討校事會議機制 研議回歸教評會處理",
-      "summary": "校事會議改革方案本週已進入最後研議階段，將保留檢舉案件受理認定、案件分流及必要調查機制，也將研擬重大案件調查小組成員的外聘機制。對此全教總呼籲廢除校事會議，不能只換制度外殼，更要停止司法化、刑事偵查化的調查模式，而家長…",
-      "category": "政策",
-      "tag": "教育政策",
-      "url": "https://www.cna.com.tw/news/ahel/202612150025.aspx",
-      "published_at": "2026-12-15T08:46:19+08:00",
-      "weight": 15.25,
-      "hits": 4,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "中時新聞網 on MSN",
-        "工商時報",
-        "フォーカス台湾 - 中央社日本語版",
-        "中央社 on MSN",
-        "公視新聞網",
-        "今周刊",
-        "公視新聞網 PNN",
-        "知新聞",
-        "聯合新聞網",
-        "Yahoo奇摩新聞"
-      ],
-      "keywords": [
-        "校事會議",
-        "教育部",
-        "校園濫訴",
-        "教育改革"
-      ],
-      "updated_at": "2026-12-15T22:00:56+08:00"
     },
     "1214_日本消費稅調降_參議院通過": {
       "key": "1214_日本消費稅調降_參議院通過",
@@ -157,6 +124,33 @@
       ],
       "updated_at": "2026-12-15T22:00:56+08:00"
     },
+    "1216_G20峰會_邁阿密宣言": {
+      "key": "1216_G20峰會_邁阿密宣言",
+      "fp": "1216_G20峰會_邁阿密宣言",
+      "title": "G20邁阿密峰會落幕 巴西拒簽多羅宣言引關注",
+      "summary": "20國集團（G20）領袖峰會在美國佛羅里達州邁阿密舉行。峰會期間，美國與阿根廷於14日簽署科技繁榮協議諒解備忘錄，規劃擴大人工智慧（AI）、民用核能、油氣、關鍵礦產、太空與5G、6G電信技術合作，並將科研安全、投資審查…",
+      "category": "國際",
+      "tag": "G20峰",
+      "url": "https://www.cna.com.tw/news/aopl/202612160027.aspx",
+      "published_at": "2026-12-16T08:52:07+08:00",
+      "weight": 13.62,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "UDN",
+        "聯合新聞網",
+        "中央社",
+        "Yahoo奇摩新聞",
+        "Anue鉅亨"
+      ],
+      "keywords": [
+        "G20峰會",
+        "多羅宣言",
+        "邁阿密"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
+    },
     "1215_G20峰會_邁阿密": {
       "key": "1215_G20峰會_邁阿密",
       "fp": "1215_G20峰會_邁阿密",
@@ -184,6 +178,39 @@
       ],
       "updated_at": "2026-12-15T12:25:11+08:00"
     },
+    "1213_中國百度外泄晶片名單_輝達管制": {
+      "key": "1213_中國百度外泄晶片名單_輝達管制",
+      "fp": "1213_中國百度外泄晶片名單_輝達管制",
+      "title": "中國百度系統意外流出晶片名單 傳暗藏4萬顆輝達管制晶片引發關注",
+      "summary": "川普在G20峰會記者會中提到輝達執行長黃仁勳面臨的指控，並公開表示該爭議已對美國經濟造成傷害，顯示美中科技管制與企業領袖議題已成為峰會焦點。",
+      "category": "科技",
+      "tag": "半導體禁",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05VjlKRzhsMnJyUnd1ZzJ6b2JRQ3pwNGt3RlRRYnA3RFdiUDFoaXdYaVRySGE3VGJYOEVVQ2xxZGtUeG9jbjVKcXJWS2Z4bmRUZmZ3VmhZdnE2MkYzRkJZ0gFkQVVfeXFMUHoxV2VoOHk5U3ZtRzlKZmkzNmE0NWlGaEhzcjNGQ3FkeWs0aFR3MldDeVdvU1YzMk5UNU9uOFZURGlhTGtHUW1jZDVTb2dSbWZ3aUx3QXFKVDJ0NmtUa0pnRnkyZQ?oc=5",
+      "published_at": "2026-12-13T14:55:12+08:00",
+      "weight": 13.0,
+      "hits": 3,
+      "used_in_issue": false,
+      "sources": [
+        "Google新聞台灣焦點",
+        "放言Fount Media",
+        "FTNN 新聞網",
+        "自由財經",
+        "Yahoo奇摩新聞",
+        "中央廣播電臺 Rti",
+        "中央通訊社",
+        "聯合新聞網",
+        "工商時報",
+        "遠見雜誌"
+      ],
+      "keywords": [
+        "輝達 管制晶片 中國",
+        "百度 晶片外洩",
+        "輝達",
+        "黃仁勳",
+        "川普"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
+    },
     "1214_輝達算力_租賃模式": {
       "key": "1214_輝達算力_租賃模式",
       "fp": "1214_輝達算力_租賃模式",
@@ -210,6 +237,33 @@
         "AI供應鏈"
       ],
       "updated_at": "2026-12-15T04:45:27+08:00"
+    },
+    "1216_台股重挫_市值蒸發": {
+      "key": "1216_台股重挫_市值蒸發",
+      "fp": "1216_台股重挫_市值蒸發",
+      "title": "美股重挫與AI族群拉回 台股盤中跌逾千點市值蒸發約4兆元",
+      "summary": "受美股科技股走弱、輝達股價重挫以及美國通膨數據高於預期等因素影響，台北股市接連遭遇賣壓。大盤盤中一度狂瀉逾1,250點，失守35,000點大關並跌破前低，單日股市總市值蒸發約新台幣4兆元。權值股台積電股價亦受波及，盤中…",
+      "category": "科技",
+      "tag": "台股震盪",
+      "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNX2hKdzN6YWVjdG83WVhPZkE3V0hYbU9TWFJ2MVhMTXFCbVZVS09kSmJQbW05UGRBR0xTSFZyd3RObEtHbVVnVEhKY0hTQlIzTGl1TVRQZlU4dFMycS1pS1VLemZMNVFtWlM2dGM5UDRPSUo1R3dJWnliUGZYUWdGQ0kxWVdYZXlKMVFza2thUHlqamZJS1RVbGRBWjY2MnJWUHZrZmw2Vzd3Z0hVaHRSNlZqWmNUVDJvbDl3cGpKU2Z3UWpZZ19QblFlRElwb2hmUEYyMF9vQkJRNWVpYS14RV9QTXNJT1VEWi1mYjlwaVlBVV9vcVB1eDBJX3gtbTRNWU05STVQS2tCM0ZpT1FsRVNVWXJLcVhsUTFjZUFGV2hoOXJNOUY4XzhZZkhPZ2RQa1JOTWUtU3J2MXFiVEtPVE44RUp5WU92Sk5zOGd6bUx2MGRJTkt0eGM0QzRsWUE1ajVqNHhLY1NvXzg?oc=5",
+      "published_at": "2026-12-16T09:47:03+08:00",
+      "weight": 12.5,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo股市",
+        "鉅亨網",
+        "工商時報",
+        "聯合新聞網",
+        "中天新聞網",
+        "今周刊"
+      ],
+      "keywords": [
+        "台股",
+        "台積電",
+        "市值蒸發"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
     },
     "1212_國軍教召制度_國防部": {
       "key": "1212_國軍教召制度_國防部",
@@ -329,6 +383,29 @@
         "房市"
       ],
       "updated_at": "2026-12-15T04:45:27+08:00"
+    },
+    "1216_汪志冰_詐領助理費": {
+      "key": "1216_汪志冰_詐領助理費",
+      "fp": "1216_汪志冰_詐領助理費",
+      "title": "國民黨北市議員汪志冰涉詐領助理費 檢方聲押禁見",
+      "summary": "國民黨7連霸台北市議員汪志冰涉嫌詐領公費助理費，檢調獲報指其涉嫌利用胞兄及特助充當人頭，長達17年詐領公費助理薪資，初估金額近新台幣2000萬元。士林地檢署於15日指揮法務部調查局北部地區機動工作站，兵分10路前往汪志…",
+      "category": "社會",
+      "tag": "助理費案",
+      "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
+      "published_at": "2026-12-16T07:55:51+08:00",
+      "weight": 10.56,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "聯合新聞網"
+      ],
+      "keywords": [
+        "汪志冰",
+        "詐領助理費"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
     },
     "1215_台股重挫_台積電跌破2000": {
       "key": "1215_台股重挫_台積電跌破2000",
@@ -512,6 +589,32 @@
         "高雄騎士遭砍 殺人未遂"
       ],
       "updated_at": "2026-12-15T12:25:11+08:00"
+    },
+    "1216_台積電_德州投資": {
+      "key": "1216_台積電_德州投資",
+      "fp": "1216_台積電_德州投資",
+      "title": "台積電擴大德州投資至226億美元 魏哲家：市場需求強勁",
+      "summary": "台積電董事長魏哲家表示，因應全球市場強勁需求，台積電持續擴大在美國德州的投資規模，總金額已達226億美元，展現對先進製程產能布局的決心。",
+      "category": "科技",
+      "tag": "台積電",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5KZmd5bldRZUZwMkFpM28ybnVfYl9lNEtaLXF0RHZGNllseEkwcHZWRjlTNEJhRWlTM1NUMHExdUlBNHhWUVlfc29EckZISkN1ZjhvNU5yQUs?oc=5",
+      "published_at": "2026-12-16T09:47:53+08:00",
+      "weight": 8.6,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央廣播電臺 Rti",
+        "今周刊",
+        "聯合新聞網",
+        "鏡週刊",
+        "工商時報"
+      ],
+      "keywords": [
+        "台積電",
+        "魏哲家",
+        "德州投資"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
     },
     "1214_桃園龍科三期擴建_國科會": {
       "key": "1214_桃園龍科三期擴建_國科會",
@@ -767,6 +870,59 @@
         "資遣"
       ],
       "updated_at": "2026-12-15T22:00:56+08:00"
+    },
+    "1216_高為元_清大校長": {
+      "key": "1216_高為元_清大校長",
+      "fp": "1216_高為元_清大校長",
+      "title": "清大校長高為元續任後赴美覓職 調查顯示逾6成師生認損校譽",
+      "summary": "清華大學校長高為元在續任後不久即赴美參加他校遴選，引發「騎驢找馬」爭議。最新校內調查顯示，超過6成3教職員生認為此舉已對校譽造成負面影響。",
+      "category": "社會",
+      "tag": "校園爭議",
+      "url": "https://news.pts.org.tw/article/840229",
+      "published_at": "2026-12-16T08:32:33+08:00",
+      "weight": 7.25,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "公視新聞網",
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "風傳媒 on MSN",
+        "中央社 on MSN"
+      ],
+      "keywords": [
+        "高為元 清大校長",
+        "高為元",
+        "清華大學"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
+    },
+    "1216_國安局_營區滲透": {
+      "key": "1216_國安局_營區滲透",
+      "fp": "1216_國安局_營區滲透",
+      "title": "國安局盤點營區周邊問題場所 強化防範中共滲透",
+      "summary": "針對中共透過地下錢莊吸收軍人等滲透手段，國安局長蔡明彥表示，已盤點全國約630處營區周邊問題場所，並動員警政與憲兵單位定期巡查，加強部隊宣導。",
+      "category": "政策",
+      "tag": "國安防範",
+      "url": "https://www.cna.com.tw/news/aipl/202612160062.aspx",
+      "published_at": "2026-12-16T10:36:22+08:00",
+      "weight": 7.0,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "華視新聞 CH52 on MSN",
+        "NOWnews今日新聞 on MSN",
+        "鏡週刊",
+        "聯合新聞網"
+      ],
+      "keywords": [
+        "國安局",
+        "蔡明彥",
+        "中共滲透"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
     },
     "1214_健保GLP_1藥物給付_糖尿病": {
       "key": "1214_健保GLP_1藥物給付_糖尿病",
@@ -1039,31 +1195,6 @@
       "keywords": [
         "世衛組織 台灣 Taiwan",
         "年輕病友協會 政策指南"
-      ],
-      "updated_at": "2026-12-13T20:11:37+08:00"
-    },
-    "1213_中國百度外泄晶片名單_輝達管制": {
-      "key": "1213_中國百度外泄晶片名單_輝達管制",
-      "fp": "1213_中國百度外泄晶片名單_輝達管制",
-      "title": "中國百度系統意外流出晶片名單 傳暗藏4萬顆輝達管制晶片引發關注",
-      "summary": "美國為防堵先進人工智慧技術外流，對中國祭出嚴格的高階AI晶片出口管制。然而，外媒與市場近期傳出中國搜尋引擎巨頭百度在內部除錯時，意外在文件中外洩遭美國出口管制的輝達（NVIDIA）晶片存放與流向資訊，儘管相關影片隨後被…",
-      "category": "科技",
-      "tag": "半導體禁",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05VjlKRzhsMnJyUnd1ZzJ6b2JRQ3pwNGt3RlRRYnA3RFdiUDFoaXdYaVRySGE3VGJYOEVVQ2xxZGtUeG9jbjVKcXJWS2Z4bmRUZmZ3VmhZdnE2MkYzRkJZ0gFkQVVfeXFMUHoxV2VoOHk5U3ZtRzlKZmkzNmE0NWlGaEhzcjNGQ3FkeWs0aFR3MldDeVdvU1YzMk5UNU9uOFZURGlhTGtHUW1jZDVTb2dSbWZ3aUx3QXFKVDJ0NmtUa0pnRnkyZQ?oc=5",
-      "published_at": "2026-12-13T14:55:12+08:00",
-      "weight": 5.25,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "Google新聞台灣焦點",
-        "放言Fount Media",
-        "FTNN 新聞網",
-        "自由財經",
-        "Yahoo奇摩新聞"
-      ],
-      "keywords": [
-        "輝達 管制晶片 中國",
-        "百度 晶片外洩"
       ],
       "updated_at": "2026-12-13T20:11:37+08:00"
     },
@@ -1661,6 +1792,32 @@
       ],
       "updated_at": "2026-12-13T20:11:37+08:00"
     },
+    "1216_藝人赴中_統戰爭議": {
+      "key": "1216_藝人赴中_統戰爭議",
+      "fp": "1216_藝人赴中_統戰爭議",
+      "title": "藝人赴中參加文聯大會 文化部：若觸法將依法處理",
+      "summary": "針對吳克群、明道等台灣藝人參加中國文聯及作協全國代表大會，文化部長李遠表示此舉具統戰性質，若觸及「兩岸人民關係條例」紅線，政府將依法進行後續處理。",
+      "category": "政治",
+      "tag": "兩岸交流",
+      "url": "https://www.cna.com.tw/news/acul/202612160048.aspx",
+      "published_at": "2026-12-16T09:50:52+08:00",
+      "weight": 3.12,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "鏡週刊",
+        "華視新聞網",
+        "ETtoday運動雲 on MSN",
+        "噓！星聞"
+      ],
+      "keywords": [
+        "藝人赴中",
+        "兩岸人民關係條例",
+        "李遠"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
+    },
     "1212_台日經濟貿易夥伴協定_林佳龍": {
       "key": "1212_台日經濟貿易夥伴協定_林佳龍",
       "fp": "1212_台日經濟貿易夥伴協定_林佳龍",
@@ -1862,6 +2019,45 @@
       ],
       "updated_at": "2026-12-12T04:58:36+08:00"
     },
+    "1213_G20峰會川習會_延長貿易休戰": {
+      "key": "1213_G20峰會川習會_延長貿易休戰",
+      "fp": "1213_G20峰會川習會_延長貿易休戰",
+      "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+      "summary": "G20峰會落幕，國安局長蔡明彥分析，川習會雖在戰略競爭下維持有限穩定，但未解決根本爭議。峰會期間雙方互動熱絡，國際持續關注美中貿易戰休兵是否能進一步延期。",
+      "category": "國際",
+      "tag": "川習會",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1057195",
+      "published_at": "2026-12-13T12:13:00+08:00",
+      "weight": 0.5,
+      "hits": 9,
+      "used_in_issue": true,
+      "sources": [
+        "Newtalk新聞 on MSN",
+        "中央廣播電臺",
+        "聯合新聞網",
+        "大紀元新聞網",
+        "鉅亨網",
+        "PChome Online 新聞",
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "MoneyDJ理財網",
+        "三立新聞網 on MSN",
+        "Yahoo奇摩新聞",
+        "自由時報電子報",
+        "中央通訊社",
+        "中央社",
+        "SETN三立新聞網 on MSN"
+      ],
+      "keywords": [
+        "G20峰會",
+        "川習會",
+        "美中貿易休戰",
+        "G20峰會 川習會",
+        "自由貿易協定",
+        "G20"
+      ],
+      "updated_at": "2026-12-16T11:28:48+08:00"
+    },
     "1212_三班護病比_衛福部": {
       "key": "1212_三班護病比_衛福部",
       "fp": "1212_三班護病比_衛福部",
@@ -1891,44 +2087,6 @@
         "三班護病比 衛福部"
       ],
       "updated_at": "2026-12-13T20:11:37+08:00"
-    },
-    "1213_G20峰會川習會_延長貿易休戰": {
-      "key": "1213_G20峰會川習會_延長貿易休戰",
-      "fp": "1213_G20峰會川習會_延長貿易休戰",
-      "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
-      "summary": "（中央社邁阿密13日綜合外電報導）中國中央電視台報導，中國國家主席習近平今天已抵達美國佛羅里達州，準備出席明後天將在邁阿密舉行的20國集團（G20）領袖峰會，並與美國總統川普（Donald Trump）會晤。",
-      "category": "國際",
-      "tag": "川習會",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1057195",
-      "published_at": "2026-12-13T12:13:00+08:00",
-      "weight": 0.4,
-      "hits": 8,
-      "used_in_issue": true,
-      "sources": [
-        "ETtoday新聞雲 on MSN",
-        "知新聞",
-        "Newtalk新聞 on MSN",
-        "中央廣播電臺",
-        "聯合新聞網",
-        "大紀元新聞網",
-        "鉅亨網",
-        "PChome Online 新聞",
-        "公視新聞網",
-        "公視新聞網 PNN",
-        "MoneyDJ理財網",
-        "三立新聞網 on MSN",
-        "Yahoo奇摩新聞",
-        "自由時報電子報",
-        "中央通訊社"
-      ],
-      "keywords": [
-        "G20峰會",
-        "川習會",
-        "美中貿易休戰",
-        "G20峰會 川習會",
-        "自由貿易協定"
-      ],
-      "updated_at": "2026-12-14T04:55:34+08:00"
     },
     "1214_G20峰會貿易協議_川普關稅": {
       "key": "1214_G20峰會貿易協議_川普關稅",
@@ -1964,6 +2122,39 @@
         "貿易協議",
         "G20峰會 川習會",
         "川習會"
+      ],
+      "updated_at": "2026-12-15T22:00:56+08:00"
+    },
+    "1215_校事會議_檢討機制": {
+      "key": "1215_校事會議_檢討機制",
+      "fp": "1215_校事會議_檢討機制",
+      "title": "教育部檢討校事會議機制 研議回歸教評會處理",
+      "summary": "校事會議改革方案本週已進入最後研議階段，將保留檢舉案件受理認定、案件分流及必要調查機制，也將研擬重大案件調查小組成員的外聘機制。對此全教總呼籲廢除校事會議，不能只換制度外殼，更要停止司法化、刑事偵查化的調查模式，而家長…",
+      "category": "政策",
+      "tag": "教育政策",
+      "url": "https://www.cna.com.tw/news/ahel/202612150025.aspx",
+      "published_at": "2026-12-15T08:46:19+08:00",
+      "weight": 0.2,
+      "hits": 4,
+      "used_in_issue": true,
+      "sources": [
+        "中央通訊社",
+        "中時新聞網 on MSN",
+        "工商時報",
+        "フォーカス台湾 - 中央社日本語版",
+        "中央社 on MSN",
+        "公視新聞網",
+        "今周刊",
+        "公視新聞網 PNN",
+        "知新聞",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "keywords": [
+        "校事會議",
+        "教育部",
+        "校園濫訴",
+        "教育改革"
       ],
       "updated_at": "2026-12-15T22:00:56+08:00"
     },
