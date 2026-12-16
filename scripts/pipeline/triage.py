@@ -43,6 +43,7 @@ from tools.tool_filter import (
     match_title_in_pool,
     normalize_url,
     sanitize_fp,
+    slot_similarity,
     split_fp_slots,
     strip_media_title_suffix,
 )
@@ -625,6 +626,18 @@ def _make_distinct_stage_fp(
         idx += 1
 
 
+def _normalize_batch_code(raw: Any) -> str:
+    s = str(raw or "").strip().upper().strip("[]()").strip()
+    if not s:
+        return ""
+    if re.fullmatch(r"\d+", s):
+        return f"N{int(s)}"
+    m = re.fullmatch(r"N0*(\d+)", s)
+    if m:
+        return f"N{int(m.group(1))}"
+    return s
+
+
 def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
     parsed = parse_json_list(raw_text)
     entries: list[dict[str, Any]] = []
@@ -668,14 +681,26 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
             if not fp and matched_fp:
                 fp = matched_fp
 
-            primary_id = str(elem.get("primary_id") or "").strip().upper()
+            raw_primary = (
+                elem.get("primary_id")
+                or elem.get("id")
+                or elem.get("item_id")
+                or elem.get("news_id")
+                or elem.get("candidate_id")
+                or elem.get("main_id")
+            )
+            primary_id = _normalize_batch_code(raw_primary)
             raw_dups = elem.get("duplicate_ids")
+            if raw_dups is None:
+                raw_dups = elem.get("ids") or elem.get("candidate_ids")
             dup_list = raw_dups if isinstance(raw_dups, list) else []
             dup_ids = [
-                str(d).strip().upper()
-                for d in dup_list
-                if str(d).strip().upper() and str(d).strip().upper() != primary_id
+                norm_d
+                for norm_d in (_normalize_batch_code(d) for d in dup_list)
+                if norm_d and norm_d != primary_id
             ]
+            if not primary_id and dup_ids:
+                primary_id = dup_ids.pop(0)
 
             match_existing = _parse_bool_flag(elem.get("match_existing"), default=bool(matched_fp))
             action = _normalize_scout_action(
@@ -1262,6 +1287,43 @@ def _resolve_batch_items_for_entry(
     return p_code, p_item, remaining_dups
 
 
+def _recover_batch_item_by_entry(
+    entry: dict[str, Any],
+    id_map: dict[str, dict[str, Any]],
+    claimed_codes: set[str] | None = None,
+) -> tuple[str, dict[str, Any] | None]:
+    """當模型漏填 primary_id 時，依標題、指紋槽位與摘要對當批候選清單做高相似度回溯配對。"""
+    title = str(entry.get("title") or "").strip()
+    digest = str(entry.get("digest") or entry.get("progress_summary") or "").strip()
+    _, fp_target, fp_anchor = split_fp_slots(str(entry.get("fp") or ""))
+    fp_phrase = f"{fp_target} {fp_anchor}".strip()
+    queries = [q for q in (title, fp_phrase, digest[:60]) if q]
+    if not queries or not id_map:
+        return "", None
+
+    claimed = claimed_codes or set()
+    best_code = ""
+    best_item: dict[str, Any] | None = None
+    best_key: tuple[float, int] = (0.0, 0)
+
+    for code, item in id_map.items():
+        item_title = str(item.get("title") or "").strip()
+        if not item_title:
+            continue
+        score = max(compute_title_match_score(q, item_title) for q in queries)
+        if fp_phrase:
+            score = max(score, round(slot_similarity(fp_phrase, item_title) * 0.9, 4))
+        if score < 0.25:
+            continue
+        rank_key = (round(score, 4), 1 if code not in claimed else 0)
+        if rank_key > best_key:
+            best_key = rank_key
+            best_code = code
+            best_item = item
+
+    return best_code, best_item
+
+
 def run_triage(
     collected: dict[str, Any],
     hours: int,
@@ -1359,6 +1421,7 @@ def run_triage(
         appended_updates = 0
         new_stage_events = 0
 
+        batch_claimed_codes: set[str] = set()
         if res.get("status") == "ok":
             for k in total_usage:
                 total_usage[k] += res["usage"].get(k, 0)
@@ -1387,13 +1450,6 @@ def run_triage(
                         invalid_match_dropped += 1
                         print(
                             f"[警告] 第 {idx} 批比對既有指紋失敗（matched_fp={matched_fp_raw!r}, fp={raw_fp!r}, action={action!r}），已略過避免誤建假事件"
-                        )
-                        continue
-                elif action == "new":
-                    if not primary_code:
-                        invalid_match_dropped += 1
-                        print(
-                            f"[警告] 第 {idx} 批新事件缺少 primary_id（fp={raw_fp!r}, action={action!r}），已略過"
                         )
                         continue
 
@@ -1462,7 +1518,10 @@ def run_triage(
 
                     p_code, p_item, rem_dups = _resolve_batch_items_for_entry(primary_code, dup_codes, id_map)
                     if not p_item:
+                        p_code, p_item = _recover_batch_item_by_entry(entry, id_map, claimed_codes=batch_claimed_codes)
+                    if not p_item:
                         continue
+                    batch_claimed_codes.add(p_code)
 
                     if action == "append_update" and prev_meta.get("file_path"):
                         update_key = f"{matched_fp}__update"
@@ -1602,7 +1661,17 @@ def run_triage(
                     continue
                 p_code, primary_item, rem_dups = _resolve_batch_items_for_entry(primary_code, dup_codes, id_map)
                 if not primary_item:
+                    p_code, primary_item = _recover_batch_item_by_entry(entry, id_map, claimed_codes=batch_claimed_codes)
+                if not primary_item:
+                    invalid_match_dropped += 1
+                    print(
+                        f"[警告] 第 {idx} 批新事件缺少有效 primary_id 且無法對應候選（fp={raw_fp!r}, action={action!r}），已略過"
+                    )
                     continue
+                batch_claimed_codes.add(p_code)
+                for code in rem_dups:
+                    if code in id_map:
+                        batch_claimed_codes.add(code)
 
                 known_fps.append(raw_fp)
                 new_fps.append(raw_fp)

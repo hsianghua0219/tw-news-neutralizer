@@ -101,12 +101,37 @@ def load_prompt_text(path_str: str | None) -> tuple[str, str]:
     return content, str(p)
 
 
+_v1beta_clients_lock = threading.Lock()
+_v1beta_clients: dict[str, genai.Client] = {}
+
+
 def create_genai_client(api_key: str, api_version: str | None = None) -> genai.Client:
     """建立並回傳 Google GenAI 用戶端實例。"""
     kwargs: dict[str, Any] = {"api_key": api_key}
     if api_version:
-        kwargs["http_options"] = {"api_version": api_version}
+        kwargs["http_options"] = (
+            types.HttpOptions(api_version=api_version)
+            if hasattr(types, "HttpOptions")
+            else {"api_version": api_version}
+        )
     return genai.Client(**kwargs)
+
+
+def _get_v1beta_client(base_client: genai.Client) -> genai.Client:
+    """為需要 v1beta 端點的模型（如 gemini-3-flash-preview）取得或快取對應的 v1beta Client。"""
+    api_client = getattr(base_client, "_api_client", None)
+    http_opts = getattr(api_client, "_http_options", None)
+    if getattr(http_opts, "api_version", None) == "v1beta":
+        return base_client
+    api_key = str(getattr(api_client, "api_key", "") or "").strip()
+    if not api_key:
+        api_key = resolve_api_key("GEMINI_KEY_WRITER", "GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
+    with _v1beta_clients_lock:
+        cached = _v1beta_clients.get(api_key)
+        if cached is None:
+            cached = create_genai_client(api_key, api_version="v1beta")
+            _v1beta_clients[api_key] = cached
+        return cached
 
 
 def _build_thinking_config(thinking_level: str | None) -> Any | None:
@@ -247,17 +272,15 @@ def call_with_503_retry(
     delays = [3, 6, 12, 20]
     effective_config = _resolve_model_config(model, config)
     retries = max(0, max_retries)
-    call_kwargs: dict[str, Any] = {
-        "model": model,
-        "contents": prompt,
-        "config": effective_config,
-    }
-    if model == "gemini-3-flash-preview":
-        call_kwargs["http_options"] = {"api_version": "v1beta"}
+    active_client = _get_v1beta_client(client) if model == "gemini-3-flash-preview" else client
 
     for attempt in range(retries + 1):
         try:
-            return client.models.generate_content(**call_kwargs)
+            return active_client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=effective_config,
+            )
         except errors.APIError as exc:
             err_code = _extract_error_code(exc)
             if err_code in (404, 429):
