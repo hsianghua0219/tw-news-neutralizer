@@ -1,11 +1,295 @@
 {
   "date": "26/12/16",
-  "slot": "run_2305",
-  "generated_at": "2026-12-16T23:05:07+08:00",
-  "count": 62,
+  "slot": "daily_sync",
+  "generated_at": "2026-12-17T04:07:29+08:00",
+  "count": 64,
   "digest_count": 55,
-  "edition_count": 7,
+  "edition_count": 9,
   "articles": [
+    {
+      "fp": "1217_總預算案_審查進度",
+      "content_type": "edition",
+      "title": "明年度總預算卡關委員會 賴清德籲加速審查 藍委建請普發現金預算先動支",
+      "category": "政策",
+      "tag": "總預算",
+      "published_at": "2026-12-16T21:41:00+08:00",
+      "background": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，引發朝野對審議進度與施政影響的討論。總預算案中涵蓋國防預算、AI產業建設、挹注地方政府創歷史新高的補助款，以及編列約2,357億元用於全民普發現金1萬元的相關政策預算，審查進展直接關係到多項新興施政與法案的推動時程。兼任民進黨主席的總統賴清德於民進黨中常會表示，國會監督應本於理性與負責立場，不應導致國家重要施政停滯不前。他呼籲立法院朝野黨團秉持專業加速審查進度，盼能在農曆春節前完成總預算案審議，讓各項福國利民措施與普發現金等政策順利執行，確保社會大眾享受施政紅利。與此同時，立法院財政委員會亦就普發現金時程展開質詢。國民黨立委林德福提出，考量民眾期待與春節將至，行政院可循《預算法》第54條規定，提請立法院同意將2,357億元的普發現金預算單獨先行動支、免予凍結，以利提早啟動發放作業。對此，財政部長莊翠雲與主計總處官員說明，各項政務推動具整體性，政府仍期盼總預算案能夠整體獲得審議通過，讓民眾能在春節前順利領取。",
+      "perspectives": {
+        "side_a": {
+          "points": [
+            "總統賴清德呼籲立院朝野黨團秉持理性與負責態度加快總預算案審查，強調國會監督不應導致施政工作停滯。",
+            "財政部與主計總處表示，預算與施政具整體性，期盼總預算案獲得整體通過，維持政務推順並讓民眾於春節前領取普發現金。"
+          ],
+          "label": "執政黨與行政部門"
+        },
+        "side_b": {
+          "points": [
+            "國民黨立委林德福建議行政院依《預算法》第54條規定，提請立法院同意將2,357億元普發現金預算先行動支、免予凍結，以利提早發放。"
+          ],
+          "label": "在野黨立法委員"
+        }
+      },
+      "notice": "總預算案審議與普發現金發放時程仍需依立法院最終三讀通過結果及行政院公告之具體執行辦法為準。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "title": "農曆年前恐難普發1萬？賴清德說話了",
+          "published_at": "2026-12-16T21:41:00+08:00",
+          "source": "東森新聞",
+          "tag": "整合採納",
+          "role": "整合採納",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5"
+        },
+        {
+          "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+          "tag": "相關新聞",
+          "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+          "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+          "source": "EBC 東森新聞 on MSN"
+        },
+        {
+          "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
+          "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
+          "source": "風傳媒 on MSN",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News",
+          "tag": "相關新聞",
+          "role": "相關新聞"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
+          "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
+          "source": "聯合新聞網",
+          "tag": "相關新聞",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
+          "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯"
+        },
+        {
+          "role": "相關新聞",
+          "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+          "tag": "相關新聞",
+          "source": "EBC 東森新聞 on MSN",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+          "published_at": "Wed, 16 Dec 2026 05:41:00 GMT"
+        },
+        {
+          "source": "今周刊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
+          "tag": "相關新聞",
+          "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
+          "published_at": "Wed, 16 Dec 2026 08:36:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
+          "role": "相關新聞"
+        }
+      ],
+      "source_names": [
+        "東森新聞",
+        "EBC 東森新聞 on MSN",
+        "風傳媒 on MSN",
+        "聯合新聞網",
+        "今周刊"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "source": "EBC 東森新聞 on MSN",
+          "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+          "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+          "tag": "相關新聞"
+        },
+        {
+          "source": "風傳媒 on MSN",
+          "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
+          "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News",
+          "tag": "相關新聞",
+          "role": "相關新聞"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
+          "tag": "相關新聞",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
+          "source": "聯合新聞網",
+          "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+          "source": "EBC 東森新聞 on MSN",
+          "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算"
+        },
+        {
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
+          "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
+          "tag": "相關新聞",
+          "source": "今周刊",
+          "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 08:36:00 GMT"
+        }
+      ],
+      "article_file": "./articles/26/12/16/1217_總預算案_審查進度.json",
+      "importance_score": 56.8,
+      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+      "google_hot_rank": 9,
+      "google_hot_score": 14.06,
+      "updated_at": "2026-12-17T04:02:55+08:00"
+    },
+    {
+      "fp": "1217_國安基金_規模擴充",
+      "content_type": "edition",
+      "title": "國安基金擬擴充規模至1兆元 財政部評估市場變動與護盤必要性",
+      "category": "政策",
+      "tag": "國安基金",
+      "published_at": "2026-12-16T16:59:43+08:00",
+      "background": "立法院近期針對國安基金（國家金融安定基金）擴大規模議題召開公聽會。國安基金建議將現行5,000億元的法定規模上限提升至1兆元，以因應台灣股市市值與交易量大幅成長後的市場環境。財政部長莊翠雲表示，將審慎評估市場需求、必要性及法規修正方向。根據國安基金統計，截至今年11月底，台灣上市櫃公司總市值已達143.22兆元，相較於國安基金成立初期成長約15.57倍；股市日均成交量亦增加逾兆元。國安基金指出，台股屬於「淺碟市場」，極易受國際政經局勢、美股波動及地緣政治等不確定因素衝擊，現有銀彈規模在面對極端市場波動時，恐難發揮足夠的穩定作用。然而，近期國安基金的護盤成效引發市場討論。在第十度進場護盤期間，台股曾出現單日重挫逾千點後又上演「驚奇V轉」的劇烈震盪，盤中高低差一度超過2,000點。部分金融圈人士指出，儘管國安基金進場具備心理支撐作用，但此次護盤滿月後的表現卻是15年來首度出現不漲反跌的情況，顯示在市場規模擴張後，傳統的護盤節奏與銀彈量能面臨挑戰。財政部強調，國安基金的職責在於維持市場秩序與穩定信心，而非長期主導股價走勢。對於是否將規模翻倍至1兆元，政府將綜合考量台股基本面、國際金融情勢及社會各界意見。工商界代表則認為，隨著市場規模擴大，護盤基金規模應適度調升，以強化應對系統性風險的能力。",
+      "perspectives": {
+        "side_b": {
+          "label": "金融分析師與市場觀察者",
+          "points": [
+            "質疑護盤時機與必要性，近期護盤績效不佳顯示銀彈多寡並非穩定市場的唯一關鍵",
+            "擔心過度干預市場機制，可能導致護盤節奏混亂或延緩市場自我修正",
+            "提醒應區分「波段修正」與「系統性風險」，避免國安基金淪為常態性護盤工具"
+          ]
+        },
+        "side_a": {
+          "points": [
+            "台股市值已成長逾15倍，現有5,000億規模已不足以應對當前市場體量",
+            "台股淺碟特性易受國際政經波動影響，需更充裕的銀彈維持市場信心",
+            "擴大規模有助於在極端恐慌時發揮更強的穩定效果，應對系統性風險"
+          ],
+          "label": "國安基金與工商界代表"
+        }
+      },
+      "notice": "國安基金進場屬非常態性穩定措施，投資人應注意市場基本面與國際政經風險，不宜將護盤視為獲利保證。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "tag": "整合採納",
+          "title": "國安基金擴大規模 財政部認為這個數字就好",
+          "published_at": "2026-12-16T16:59:43+08:00",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41ei1RbEIwc1FCWWl2c0tLTy1ncFZqTWxKSnkzTzVOTDFiWTB4OG00dmJDbUtqaFB2S2tZY3JXc0F5T05iOUtMZm1KOFRYbWtW0gFWQVVfeXFMT0Z5c245emt3bzBpNHdyVl8zUXF6dnB1am9DM0E4ZkV6MDFQdnpFdkE2OVpxaDRHSWppTUJKLUQwWFVNTTAtbHpIc0FxdXRBWDg5OUdpd2c?oc=5",
+          "source": "UDN",
+          "role": "整合採納"
+        },
+        {
+          "source": "工商時報",
+          "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+          "title": "擴大國安基金 財部挺兆元版本",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700125-439901&c=8433379306292647837&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "tag": "相關新聞"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.QUs8c2HHZlIIr99rTnfCKA&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135397&c=258188457978941194&mkt=zh-tw",
+          "title": "國安基金進場護盤踢鐵板，台股跌幅已逾9%！這次為何績效差？",
+          "published_at": "Wed, 16 Dec 2026 01:48:00 GMT",
+          "source": "遠見雜誌"
+        },
+        {
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "title": "國安基金進場 台股破底翻",
+          "source": "工商時報",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700064-439901&c=8071496371921828850&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.EoCQMbPgCv2m9qUgAbrS8Q&pid=News",
+          "tag": "相關新聞",
+          "role": "相關新聞"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.DnAUP92hbunxVN2NkAI3ow&pid=News",
+          "source": "聯合新聞網",
+          "tag": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9943922&c=8350431068104569351&mkt=zh-tw",
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 00:23:00 GMT",
+          "title": "台股上演逾2000點V型反轉！跌深反彈還是落底訊號？市場熱議3大原因"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.bE0sBxe4wTEsZAgrs-PqjA&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700082-439901&c=6240320156109455347&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "tag": "相關新聞",
+          "source": "工商時報",
+          "title": "股王、股后帶頭衝 台股作帳行情再點火",
+          "role": "相關新聞"
+        }
+      ],
+      "source_names": [
+        "UDN",
+        "工商時報",
+        "遠見雜誌",
+        "聯合新聞網"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700125-439901&c=8433379306292647837&mkt=zh-tw",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "title": "擴大國安基金 財部挺兆元版本",
+          "source": "工商時報"
+        },
+        {
+          "title": "國安基金進場護盤踢鐵板，台股跌幅已逾9%！這次為何績效差？",
+          "role": "相關新聞",
+          "source": "遠見雜誌",
+          "tag": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 01:48:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135397&c=258188457978941194&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.QUs8c2HHZlIIr99rTnfCKA&pid=News"
+        },
+        {
+          "source": "工商時報",
+          "tag": "相關新聞",
+          "title": "國安基金進場 台股破底翻",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700064-439901&c=8071496371921828850&mkt=zh-tw",
+          "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.EoCQMbPgCv2m9qUgAbrS8Q&pid=News",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT"
+        },
+        {
+          "title": "台股上演逾2000點V型反轉！跌深反彈還是落底訊號？市場熱議3大原因",
+          "role": "相關新聞",
+          "published_at": "Wed, 16 Dec 2026 00:23:00 GMT",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9943922&c=8350431068104569351&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.DnAUP92hbunxVN2NkAI3ow&pid=News"
+        },
+        {
+          "source": "工商時報",
+          "role": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.bE0sBxe4wTEsZAgrs-PqjA&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700082-439901&c=6240320156109455347&mkt=zh-tw",
+          "title": "股王、股后帶頭衝 台股作帳行情再點火",
+          "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+          "tag": "相關新聞"
+        }
+      ],
+      "article_file": "./articles/26/12/16/1217_國安基金_規模擴充.json",
+      "importance_score": 50.1,
+      "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+      "google_hot_rank": 17,
+      "google_hot_score": 8.76,
+      "updated_at": "2026-12-17T04:02:55+08:00"
+    },
     {
       "fp": "1216_英國AI安全_金融防護",
       "content_type": "digest",

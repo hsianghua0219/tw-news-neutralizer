@@ -61,6 +61,10 @@
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
     textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
     systemStatus: null,
+    syncMeta: null,
+    firebaseConfig: null,
+    firestoreDataPromise: null,
+    firestoreResult: null,
     githubRepo: "",
     githubMeta: null,
     editionDateYYMMDD: "",
@@ -220,16 +224,92 @@
     };
   }
 
-  async function fetchJsonOrNull(url) {
-    const target = normalizeRelPath(url);
-    if (!target) return null;
-    try {
+  function toStaticVersionToken(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    const digits = s.replace(/\D+/g, "");
+    if (digits.length >= 8) return digits.slice(0, 14);
+    return s.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24);
+  }
+
+  function getLastSyncYYMMDD() {
+    const raw = String(state.syncMeta?.last_github_sync_at || state.systemStatus?.last_github_sync_at || "").trim();
+    if (!raw) return "";
+    const d = new Date(raw);
+    if (Number.isNaN(d.getTime())) return "";
+    const fmt = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei",
+      year: "2-digit",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+    return `${parts.year}/${parts.month}/${parts.day}`;
+  }
+
+  function getSyncVersionToken() {
+    return toStaticVersionToken(
+      state.syncMeta?.last_github_sync_at || state.systemStatus?.last_github_sync_at || ""
+    );
+  }
+
+  async function fetchJsonOrNull(url, options = {}) {
+    const baseTarget = normalizeRelPath(url);
+    if (!baseTarget) return null;
+    const version = String(options?.version || "").trim();
+    const cacheMode = options?.cache || "default";
+    let target = baseTarget;
+    if (version) {
       const sep = target.includes("?") ? "&" : "?";
-      const res = await fetch(`${target}${sep}t=${Date.now()}`, { cache: "no-store" });
+      target = `${target}${sep}v=${encodeURIComponent(version)}`;
+    }
+    try {
+      const res = await fetch(target, { cache: cacheMode });
       return res.ok ? await res.json() : null;
     } catch {
       return null;
     }
+  }
+
+  async function loadFirebaseConfig() {
+    if (state.firebaseConfig) return state.firebaseConfig;
+    try {
+      const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
+      state.firebaseConfig = await fbMod.loadFirebaseConfig();
+      return state.firebaseConfig;
+    } catch {
+      return null;
+    }
+  }
+
+  async function fetchFirestoreData(forceRefresh = false) {
+    if (!forceRefresh && state.firestoreResult) return state.firestoreResult;
+    if (!forceRefresh && state.firestoreDataPromise) return state.firestoreDataPromise;
+
+    state.firestoreDataPromise = (async () => {
+      try {
+        const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
+        state.firebaseConfig = await fbMod.loadFirebaseConfig();
+        const result = await fbMod.fetchFirestoreData({ forceRefresh });
+        if (!result) return null;
+
+        for (const doc of result.articles || []) {
+          if (doc && doc.fp) {
+            doc._fromFirestore = true;
+            state.detailCache.set(String(doc.fp), doc);
+          }
+        }
+
+        state.syncMeta = result.syncMeta || {};
+        state.firestoreResult = result;
+        return result;
+      } catch (err) {
+        console.warn("[TonerApp] Cloud Firestore 讀取失敗，改讀 GitHub 歸檔：", err);
+        return null;
+      }
+    })();
+
+    return state.firestoreDataPromise;
   }
 
   function resolveGitHubRepoSlug() {
@@ -679,9 +759,16 @@
     if (state.detailCache.has(fp)) return state.detailCache.get(fp);
     const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
     if (!baseItem) return null;
+    if (baseItem._fromFirestore) {
+      state.detailCache.set(fp, baseItem);
+      return baseItem;
+    }
 
-    let fullObj = baseItem.article_file ? await fetchJsonOrNull(baseItem.article_file) : null;
-    if (!fullObj && baseItem.published_at) {
+    const syncVer = getSyncVersionToken();
+    const todayYYMMDD = getTaipeiTodayYYMMDD();
+    const lastSyncYYMMDD = getLastSyncYYMMDD();
+    let artYYMMDD = "";
+    if (baseItem.published_at) {
       const d = new Date(baseItem.published_at);
       if (!Number.isNaN(d.getTime())) {
         const fmt = new Intl.DateTimeFormat("en-CA", {
@@ -691,8 +778,15 @@
           day: "2-digit",
         });
         const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-        fullObj = await fetchJsonOrNull(`./articles/${parts.year}/${parts.month}/${parts.day}/${fp}.json`);
+        artYYMMDD = `${parts.year}/${parts.month}/${parts.day}`;
       }
+    }
+    const isMutable = !artYYMMDD || artYYMMDD === todayYYMMDD || (lastSyncYYMMDD && artYYMMDD === lastSyncYYMMDD);
+    const fetchOpts = isMutable && syncVer ? { version: syncVer, cache: "default" } : { cache: "default" };
+
+    let fullObj = baseItem.article_file ? await fetchJsonOrNull(baseItem.article_file, fetchOpts) : null;
+    if (!fullObj && artYYMMDD) {
+      fullObj = await fetchJsonOrNull(`./articles/${artYYMMDD}/${fp}.json`, fetchOpts);
     }
     if (fullObj && typeof fullObj === "object") {
       const merged = { ...baseItem, ...fullObj };
@@ -714,23 +808,73 @@
     if (typeof onAfterRender === "function") onAfterRender();
   }
 
+  async function loadSystemStatus() {
+    const fsData = await fetchFirestoreData();
+    if (fsData?.systemStatus) {
+      state.systemStatus = fsData.systemStatus;
+      return state.systemStatus;
+    }
+    const syncVer = toStaticVersionToken(fsData?.syncMeta?.last_github_sync_at || "");
+    const localStatus = await fetchJsonOrNull(
+      "./system_status.json",
+      syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
+    );
+    if (localStatus && fsData?.syncMeta?.last_github_sync_at && !localStatus.last_github_sync_at) {
+      localStatus.last_github_sync_at = fsData.syncMeta.last_github_sync_at;
+    }
+    state.systemStatus = localStatus;
+    return localStatus;
+  }
+
   async function loadFeedsAndTopics(onAfterRender) {
+    const fsData = await fetchFirestoreData();
     const latest = state.systemStatus?.latest_edition || {};
-    const targetDate = latest.date || getTaipeiTodayYYMMDD();
+    const todayYYMMDD = getTaipeiTodayYYMMDD();
+    const lastSyncYYMMDD = getLastSyncYYMMDD();
+    const syncVer = getSyncVersionToken();
+    const targetDate = latest.date || todayYYMMDD;
     state.editionDateYYMMDD = targetDate;
 
-    const recent = Array.isArray(state.systemStatus?.recent_editions) ? state.systemStatus.recent_editions : [];
-    const candidatePaths = new Set();
-    if (latest.edition_file) candidatePaths.add(normalizeRelPath(latest.edition_file));
-    candidatePaths.add(`./editions/${targetDate}/latest.json`);
-    for (const entry of recent.slice(0, 36)) {
-      if (entry?.edition_file) candidatePaths.add(normalizeRelPath(entry.edition_file));
-      else if (entry?.date) candidatePaths.add(`./editions/${entry.date}/latest.json`);
+    const merged = [];
+    const seen = new Set();
+
+    // 1. 歸檔前資料走 Firestore（只含 synced_to_github == "0" 的未歸檔新文與續報更新）
+    for (const art of fsData?.articles || []) {
+      if (!art || typeof art !== "object") continue;
+      const key = String(art.fp || `${art.title}|${art.published_at}`);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(art);
     }
 
-    const feedResults = await Promise.all([...candidatePaths].map((p) => fetchJsonOrNull(p)));
-    const seen = new Set();
-    const merged = [];
+    // 2. 已歸檔資料全數走 GitHub 靜態 JSON（配合 Cloudflare 自動靜態快取）
+    const recent = Array.isArray(state.systemStatus?.recent_editions) ? state.systemStatus.recent_editions : [];
+    const candidateDatesByPath = new Map();
+    const addCandidatePath = (pathStr, dateStr = "") => {
+      const norm = normalizeRelPath(pathStr);
+      if (!norm) return;
+      if (!candidateDatesByPath.has(norm)) {
+        candidateDatesByPath.set(norm, String(dateStr || "").trim());
+      }
+    };
+
+    if (latest.edition_file) addCandidatePath(latest.edition_file, latest.date || targetDate);
+    addCandidatePath(`./editions/${targetDate}/latest.json`, targetDate);
+    for (const entry of recent.slice(0, 36)) {
+      if (entry?.edition_file) addCandidatePath(entry.edition_file, entry.date || "");
+      else if (entry?.date) addCandidatePath(`./editions/${entry.date}/latest.json`, entry.date);
+    }
+
+    const feedResults = await Promise.all(
+      [...candidateDatesByPath.entries()].map(([p, dStr]) => {
+        const isMutable = !dStr || dStr === todayYYMMDD || (lastSyncYYMMDD && dStr === lastSyncYYMMDD);
+        const opts = isMutable
+          ? (syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" })
+          : { cache: "default" };
+        return fetchJsonOrNull(p, opts);
+      })
+    );
+
     for (const ed of feedResults) {
       if (!ed || !Array.isArray(ed.articles)) continue;
       for (const art of ed.articles) {
@@ -745,8 +889,16 @@
     merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
     state.articles = merged;
 
-    const topicsData = await fetchJsonOrNull("./topics.json");
-    state.topics = Array.isArray(topicsData?.topics) ? topicsData.topics : [];
+    // 3. 議題：僅在議題更新時間晚於最後 GitHub 同步時間時才採用 Firestore，否則一律走 GitHub
+    if (fsData?.routing?.fetchedTopicsFromFirestore && Array.isArray(fsData.topics) && fsData.topics.length) {
+      state.topics = fsData.topics;
+    } else {
+      const topicsData = await fetchJsonOrNull(
+        "./topics.json",
+        syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
+      );
+      state.topics = Array.isArray(topicsData?.topics) ? topicsData.topics : [];
+    }
 
     if (typeof onAfterRender === "function") onAfterRender();
   }
@@ -771,6 +923,9 @@
     getTaipeiTodayYYMMDD,
     getResetAnchorInfo,
     fetchJsonOrNull,
+    loadSystemStatus,
+    loadFirebaseConfig,
+    fetchFirestoreData,
     fetchGitHubRepoInfo,
     normalizeSources,
     parseTopicPerspectives,

@@ -1,0 +1,207 @@
+{
+  "google_hot_score": 8.76,
+  "supplemental_refs": [],
+  "updated_at": "2026-12-17T04:02:55+08:00",
+  "article_file": "./articles/26/12/16/1217_國安基金_規模擴充.json",
+  "perspectives": {
+    "side_b": {
+      "label": "金融分析師與市場觀察者",
+      "points": [
+        "質疑護盤時機與必要性，近期護盤績效不佳顯示銀彈多寡並非穩定市場的唯一關鍵",
+        "擔心過度干預市場機制，可能導致護盤節奏混亂或延緩市場自我修正",
+        "提醒應區分「波段修正」與「系統性風險」，避免國安基金淪為常態性護盤工具"
+      ]
+    },
+    "side_a": {
+      "points": [
+        "台股市值已成長逾15倍，現有5,000億規模已不足以應對當前市場體量",
+        "台股淺碟特性易受國際政經波動影響，需更充裕的銀彈維持市場信心",
+        "擴大規模有助於在極端恐慌時發揮更強的穩定效果，應對系統性風險"
+      ],
+      "label": "國安基金與工商界代表"
+    }
+  },
+  "fp": "1217_國安基金_規模擴充",
+  "tag": "國安基金",
+  "slot": "run_0402",
+  "importance_score": 50.1,
+  "google_fallback": true,
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700125-439901&c=8433379306292647837&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "title": "擴大國安基金 財部挺兆元版本",
+      "source": "工商時報"
+    },
+    {
+      "title": "國安基金進場護盤踢鐵板，台股跌幅已逾9%！這次為何績效差？",
+      "role": "相關新聞",
+      "source": "遠見雜誌",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 01:48:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135397&c=258188457978941194&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.QUs8c2HHZlIIr99rTnfCKA&pid=News"
+    },
+    {
+      "source": "工商時報",
+      "tag": "相關新聞",
+      "title": "國安基金進場 台股破底翻",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700064-439901&c=8071496371921828850&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.EoCQMbPgCv2m9qUgAbrS8Q&pid=News",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT"
+    },
+    {
+      "title": "台股上演逾2000點V型反轉！跌深反彈還是落底訊號？市場熱議3大原因",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 00:23:00 GMT",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9943922&c=8350431068104569351&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.DnAUP92hbunxVN2NkAI3ow&pid=News"
+    },
+    {
+      "source": "工商時報",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.bE0sBxe4wTEsZAgrs-PqjA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700082-439901&c=6240320156109455347&mkt=zh-tw",
+      "title": "股王、股后帶頭衝 台股作帳行情再點火",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "tag": "相關新聞"
+    }
+  ],
+  "background": "立法院近期針對國安基金（國家金融安定基金）擴大規模議題召開公聽會。國安基金建議將現行5,000億元的法定規模上限提升至1兆元，以因應台灣股市市值與交易量大幅成長後的市場環境。財政部長莊翠雲表示，將審慎評估市場需求、必要性及法規修正方向。根據國安基金統計，截至今年11月底，台灣上市櫃公司總市值已達143.22兆元，相較於國安基金成立初期成長約15.57倍；股市日均成交量亦增加逾兆元。國安基金指出，台股屬於「淺碟市場」，極易受國際政經局勢、美股波動及地緣政治等不確定因素衝擊，現有銀彈規模在面對極端市場波動時，恐難發揮足夠的穩定作用。然而，近期國安基金的護盤成效引發市場討論。在第十度進場護盤期間，台股曾出現單日重挫逾千點後又上演「驚奇V轉」的劇烈震盪，盤中高低差一度超過2,000點。部分金融圈人士指出，儘管國安基金進場具備心理支撐作用，但此次護盤滿月後的表現卻是15年來首度出現不漲反跌的情況，顯示在市場規模擴張後，傳統的護盤節奏與銀彈量能面臨挑戰。財政部強調，國安基金的職責在於維持市場秩序與穩定信心，而非長期主導股價走勢。對於是否將規模翻倍至1兆元，政府將綜合考量台股基本面、國際金融情勢及社會各界意見。工商界代表則認為，隨著市場規模擴大，護盤基金規模應適度調升，以強化應對系統性風險的能力。",
+  "primary_source": {
+    "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41ei1RbEIwc1FCWWl2c0tLTy1ncFZqTWxKSnkzTzVOTDFiWTB4OG00dmJDbUtqaFB2S2tZY3JXc0F5T05iOUtMZm1KOFRYbWtW0gFWQVVfeXFMT0Z5c245emt3bzBpNHdyVl8zUXF6dnB1am9DM0E4ZkV6MDFQdnpFdkE2OVpxaDRHSWppTUJKLUQwWFVNTTAtbHpIc0FxdXRBWDg5OUdpd2c?oc=5",
+    "published_at": "2026-12-16T16:59:43+08:00",
+    "title": "國安基金擴大規模 財政部認為這個數字就好",
+    "google_hot_score": 8.76,
+    "batch_code": "N11",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41ei1RbEIwc1FCWWl2c0tLTy1ncFZqTWxKSnkzTzVOTDFiWTB4OG00dmJDbUtqaFB2S2tZY3JXc0F5T05iOUtMZm1KOFRYbWtW0gFWQVVfeXFMT0Z5c245emt3bzBpNHdyVl8zUXF6dnB1am9DM0E4ZkV6MDFQdnpFdkE2OVpxaDRHSWppTUJKLUQwWFVNTTAtbHpIc0FxdXRBWDg5OUdpd2c?oc=5",
+    "role": "整合採納",
+    "summary": "國安基金擴大規模 財政部認為這個數字就好 UDN 台股現在是「牛市」還是「熊市」？ 財長莊翠雲這樣看 Yahoo股市 「提高規模確有必要」 立院明舉辦公聽會 國安基金建議擴充銀彈至1兆 自由時報 國安基金來了？台股「驚奇V轉」翻紅36K 政府喊話基本面穩健 三立新聞 國安基金踢到鐵板？早盤重挫逾千點 台股盤中V轉翻紅站回36K MoneyDJ",
+    "google_hot_rank": 17,
+    "google_fallback": true,
+    "source": "UDN"
+  },
+  "notice": "國安基金進場屬非常態性穩定措施，投資人應注意市場基本面與國際政經風險，不宜將護盤視為獲利保證。",
+  "google_hot_rank": 17,
+  "category": "政策",
+  "generated_at": "2026-12-17T04:02:55+08:00",
+  "content_type": "edition",
+  "needs_followup": false,
+  "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+  "source_names": [
+    "UDN",
+    "工商時報",
+    "遠見雜誌",
+    "聯合新聞網"
+  ],
+  "title": "國安基金擬擴充規模至1兆元 財政部評估市場變動與護盤必要性",
+  "published_at": "2026-12-16T16:59:43+08:00",
+  "sources": [
+    {
+      "tag": "整合採納",
+      "title": "國安基金擴大規模 財政部認為這個數字就好",
+      "published_at": "2026-12-16T16:59:43+08:00",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41ei1RbEIwc1FCWWl2c0tLTy1ncFZqTWxKSnkzTzVOTDFiWTB4OG00dmJDbUtqaFB2S2tZY3JXc0F5T05iOUtMZm1KOFRYbWtW0gFWQVVfeXFMT0Z5c245emt3bzBpNHdyVl8zUXF6dnB1am9DM0E4ZkV6MDFQdnpFdkE2OVpxaDRHSWppTUJKLUQwWFVNTTAtbHpIc0FxdXRBWDg5OUdpd2c?oc=5",
+      "source": "UDN",
+      "role": "整合採納"
+    },
+    {
+      "source": "工商時報",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+      "title": "擴大國安基金 財部挺兆元版本",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700125-439901&c=8433379306292647837&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.QUs8c2HHZlIIr99rTnfCKA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135397&c=258188457978941194&mkt=zh-tw",
+      "title": "國安基金進場護盤踢鐵板，台股跌幅已逾9%！這次為何績效差？",
+      "published_at": "Wed, 16 Dec 2026 01:48:00 GMT",
+      "source": "遠見雜誌"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "title": "國安基金進場 台股破底翻",
+      "source": "工商時報",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700064-439901&c=8071496371921828850&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.EoCQMbPgCv2m9qUgAbrS8Q&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.DnAUP92hbunxVN2NkAI3ow&pid=News",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9943922&c=8350431068104569351&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 00:23:00 GMT",
+      "title": "台股上演逾2000點V型反轉！跌深反彈還是落底訊號？市場熱議3大原因"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.bE0sBxe4wTEsZAgrs-PqjA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700082-439901&c=6240320156109455347&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "股王、股后帶頭衝 台股作帳行情再點火",
+      "role": "相關新聞"
+    }
+  ],
+  "related_coverage": [
+    {
+      "source": "工商時報",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "title": "擴大國安基金 財部挺兆元版本",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.O1sr15K2VwCy0SEdq9lQ8Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700125-439901&c=8433379306292647837&mkt=zh-tw",
+      "role": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 01:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.QUs8c2HHZlIIr99rTnfCKA&pid=News",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "role": "相關新聞",
+      "title": "國安基金進場護盤踢鐵板，台股跌幅已逾9%！這次為何績效差？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135397&c=258188457978941194&mkt=zh-tw"
+    },
+    {
+      "source": "工商時報",
+      "title": "國安基金進場 台股破底翻",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.EoCQMbPgCv2m9qUgAbrS8Q&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea282024fda8c504f27506d8392&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700064-439901&c=8071496371921828850&mkt=zh-tw"
+    },
+    {
+      "title": "台股上演逾2000點V型反轉！跌深反彈還是落底訊號？市場熱議3大原因",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9943922&c=8350431068104569351&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 00:23:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.DnAUP92hbunxVN2NkAI3ow&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea3ce5e4fafa164485f1209aab1&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700082-439901&c=6240320156109455347&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.bE0sBxe4wTEsZAgrs-PqjA&pid=News",
+      "source": "工商時報",
+      "title": "股王、股后帶頭衝 台股作帳行情再點火"
+    }
+  ]
+}
