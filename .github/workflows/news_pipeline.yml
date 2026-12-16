@@ -1,6 +1,11 @@
 name: Balanced News Pipeline
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
   schedule:
     # GitHub Actions cron 為 UTC；每 2 小時執行一次（常態僅寫入 Cloud Firestore 臨時資料庫，每日一次依日期寫回 pages_publisher 歸檔）
     - cron: "0 */2 * * *"
@@ -73,6 +78,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
+        if: github.event_name != 'push'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -80,6 +86,7 @@ jobs:
           cache-dependency-path: main-repo/requirements.txt
 
       - name: Install dependencies
+        if: github.event_name != 'push'
         working-directory: main-repo
         run: |
           python -m pip install --upgrade pip
@@ -90,6 +97,7 @@ jobs:
           fi
 
       - name: Seed read-only historical archive from pages_publisher into workspace
+        if: github.event_name != 'push'
         run: |
           python3 - <<'PY'
           import shutil
@@ -118,6 +126,7 @@ jobs:
         run: python scripts/pipeline/main.py --reset
 
       - name: Run news pipeline (write to Cloud Firestore temp DB)
+        if: github.event_name != 'push'
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
@@ -156,6 +165,7 @@ jobs:
 
       - name: Check & prepare daily GitHub archive sync
         id: prep_sync
+        if: github.event_name != 'push'
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
@@ -172,7 +182,6 @@ jobs:
           python scripts/pipeline/sync_github.py --prepare $EXTRA_ARGS --github-output "$GITHUB_OUTPUT"
 
       - name: Generate frontend firebase-config.json (public Web config only)
-        if: steps.prep_sync.outputs.should_sync == 'true'
         working-directory: main-repo
         env:
           FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
@@ -259,8 +268,9 @@ jobs:
           )
           PY
 
-      - name: Merge daily archive & frontend updates into pages_publisher
-        if: steps.prep_sync.outputs.should_sync == 'true'
+      - name: Merge frontend updates & (if due) daily archive into pages_publisher
+        env:
+          SHOULD_SYNC: ${{ steps.prep_sync.outputs.should_sync || 'false' }}
         run: |
           python3 - <<'PY'
           import os
@@ -269,6 +279,7 @@ jobs:
 
           main_root = Path("main-repo").resolve()
           pages_root = Path("pages-repo").resolve()
+          should_sync = os.environ.get("SHOULD_SYNC") == "true"
 
           # 1. 確保 pages_publisher 分支只保留前端 (docs/) 與執行日誌歸檔 (output/)
           keep_top_level = {".git", "docs", "output"}
@@ -280,32 +291,33 @@ jobs:
               else:
                   entry.unlink()
 
-          # 2. 嚴格依日期路徑合併同步文章、每日匯總與日誌（保留歷史舊日期目錄不誤刪）
-          for rel_dir in ("docs/articles", "docs/editions"):
-              src_dir = main_root / rel_dir
-              dst_dir = pages_root / rel_dir
-              if src_dir.is_dir():
-                  shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True, copy_function=shutil.copy2)
+          # 2. 僅在每日歸檔觸發時，依日期路徑合併同步文章、每日匯總與日誌（保留歷史舊日期目錄不誤刪）
+          if should_sync:
+              for rel_dir in ("docs/articles", "docs/editions"):
+                  src_dir = main_root / rel_dir
+                  dst_dir = pages_root / rel_dir
+                  if src_dir.is_dir():
+                      shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True, copy_function=shutil.copy2)
 
-          src_output = main_root / "output"
-          dst_output = pages_root / "output"
-          if src_output.is_dir():
-              shutil.copytree(
-                  src_output,
-                  dst_output,
-                  dirs_exist_ok=True,
-                  ignore=shutil.ignore_patterns(".sync_manifest.json", "digest_preview.json"),
-                  copy_function=shutil.copy2,
-              )
+              src_output = main_root / "output"
+              dst_output = pages_root / "output"
+              if src_output.is_dir():
+                  shutil.copytree(
+                      src_output,
+                      dst_output,
+                      dirs_exist_ok=True,
+                      ignore=shutil.ignore_patterns(".sync_manifest.json", "digest_preview.json"),
+                      copy_function=shutil.copy2,
+                  )
 
-          for rel_file in ("docs/topics.json", "docs/system_status.json"):
-              src_file = main_root / rel_file
-              dst_file = pages_root / rel_file
-              if src_file.is_file():
-                  dst_file.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(src_file, dst_file)
+              for rel_file in ("docs/topics.json", "docs/system_status.json"):
+                  src_file = main_root / rel_file
+                  dst_file = pages_root / rel_file
+                  if src_file.is_file():
+                      dst_file.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(src_file, dst_file)
 
-          # 3. 同步前端 HTML/CSS/JS 及公開設定檔
+          # 3. 不綁定每日節流，隨時即時同步主線前端 HTML/CSS/JS 及公開設定檔至 pages_publisher
           main_docs = main_root / "docs"
           pages_docs = pages_root / "docs"
           pages_docs.mkdir(parents=True, exist_ok=True)
@@ -361,11 +373,11 @@ jobs:
               print("主線前端檔案與分支一致，無需覆蓋。")
           PY
 
-      - name: Commit and push daily archive to pages_publisher
-        if: steps.prep_sync.outputs.should_sync == 'true'
+      - name: Commit and push updates to pages_publisher
         working-directory: pages-repo
         env:
           TZ: Asia/Taipei
+          SHOULD_SYNC: ${{ steps.prep_sync.outputs.should_sync || 'false' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -379,7 +391,12 @@ jobs:
           fi
 
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(daily-sync): archive firestore snapshot & frontend (${STAMP})"
+          if [ "$SHOULD_SYNC" = "true" ]; then
+            COMMIT_MSG="chore(daily-sync): archive firestore snapshot & frontend (${STAMP})"
+          else
+            COMMIT_MSG="chore(frontend-sync): sync frontend updates from main (${STAMP})"
+          fi
+          git commit -m "$COMMIT_MSG"
           git pull --rebase --autostash origin pages_publisher
           git push origin HEAD:pages_publisher
 
