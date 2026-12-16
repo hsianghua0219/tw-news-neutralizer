@@ -1,0 +1,107 @@
+{
+  "fp": "1216_德陽艦傾斜_文化資產",
+  "content_type": "digest",
+  "slot": "run_2305",
+  "generated_at": "2026-12-16T23:05:07+08:00",
+  "title": "台南德陽艦船體傾斜進水 市府緊急搶救修補",
+  "category": "社會",
+  "tag": "文化資產",
+  "published_at": "2026-12-16T20:49:55+08:00",
+  "background": "台南定情碼頭德陽艦傳出船體傾斜進水，市府緊急暫停參觀並調派人員搶救。初步評估可能因民眾違規採集船殼牡蠣導致船體受損，目前正進行封堵修補。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "台南安平德陽艦船體傾斜進水 市府緊急搶救修補",
+      "url": "https://news.pts.org.tw/article/840346",
+      "published_at": "2026-12-16T20:49:55+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "安平德陽艦一夜傾斜60度！疑小筏採蚵「敲破船身」 緊急休園搶修",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5df41a4cca901a913b43cea7e7&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511711%2f&c=10359736404326755268&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 22:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.z6ESziMp1zKiMfbJcuy_cA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "民視新聞網 on MSN",
+      "title": "德陽艦突嚴重傾斜！船體破洞海水灌入 竟是「敲牡蠣」釀禍",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5df41a4cca901a913b43cea7e7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BE%25B7%25E9%2599%25BD%25E8%2589%25A6%25E7%25AA%2581%25E5%259A%25B4%25E9%2587%258D%25E5%2582%25BE%25E6%2596%259C-%25E8%2588%25B9%25E9%25AB%2594%25E7%25A0%25B4%25E6%25B4%259E%25E6%25B5%25B7%25E6%25B0%25B4%25E7%2581%258C%25E5%2585%25A5-%25E7%25AB%259F%25E6%2598%25AF-%25E6%2595%25B2%25E7%2589%25A1%25E8%25A0%25A3-%25E9%2587%2580%25E7%25A6%258D%2far-AA2jG4Gu&c=2852332076382563610&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:25:30 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.MqMgqWlLab6WXELXJXRzkg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "安平德陽艦為何半夜突進水大傾斜？「超瞎主因」令人傻眼， 疑為蕭貪民眾釀禍 - 風傳媒",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBtQnNzTzRhcUlsVGFsSVVqWEllaEI2MWQ1ekRJdFoySFJlY1hQMEF2eVVucVFkUnhiYzJ0dVhpRVBqMjd3UTl6WnpmaG0weUZl?oc=5",
+      "published_at": "Wed, 16 Dec 2026 09:59:00 GMT"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "CTWANT",
+    "民視新聞網 on MSN",
+    "風傳媒"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "title": "安平德陽艦一夜傾斜60度！疑小筏採蚵「敲破船身」 緊急休園搶修",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5df41a4cca901a913b43cea7e7&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511711%2f&c=10359736404326755268&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 22:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.z6ESziMp1zKiMfbJcuy_cA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "民視新聞網 on MSN",
+      "title": "德陽艦突嚴重傾斜！船體破洞海水灌入 竟是「敲牡蠣」釀禍",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5df41a4cca901a913b43cea7e7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BE%25B7%25E9%2599%25BD%25E8%2589%25A6%25E7%25AA%2581%25E5%259A%25B4%25E9%2587%258D%25E5%2582%25BE%25E6%2596%259C-%25E8%2588%25B9%25E9%25AB%2594%25E7%25A0%25B4%25E6%25B4%259E%25E6%25B5%25B7%25E6%25B0%25B4%25E7%2581%258C%25E5%2585%25A5-%25E7%25AB%259F%25E6%2598%25AF-%25E6%2595%25B2%25E7%2589%25A1%25E8%25A0%25A3-%25E9%2587%2580%25E7%25A6%258D%2far-AA2jG4Gu&c=2852332076382563610&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:25:30 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.MqMgqWlLab6WXELXJXRzkg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "安平德陽艦為何半夜突進水大傾斜？「超瞎主因」令人傻眼， 疑為蕭貪民眾釀禍 - 風傳媒",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBtQnNzTzRhcUlsVGFsSVVqWEllaEI2MWQ1ekRJdFoySFJlY1hQMEF2eVVucVFkUnhiYzJ0dVhpRVBqMjd3UTl6WnpmaG0weUZl?oc=5",
+      "published_at": "Wed, 16 Dec 2026 09:59:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_德陽艦傾斜_文化資產.json",
+  "primary_source": {
+    "batch_code": "N2",
+    "id": "https://news.pts.org.tw/article/840346",
+    "source": "公視新聞網",
+    "title": "台南安平德陽艦船體傾斜進水 市府緊急搶救修補",
+    "url": "https://news.pts.org.tw/article/840346",
+    "published_at": "2026-12-16T20:49:55+08:00",
+    "summary": "台南安平定情碼頭的知名地標、退役海軍陽字號軍艦德陽艦，上午傳出船體傾斜，除了緊急暫停登艦參觀，市府也調派抽水馬達搶救，並安排潛水人員下水封堵與修補作業。文化局初步評估，可能有民眾駕駛船筏靠近船身，違規敲擊船身想要採集船殼上的牡蠣，導致老舊鋼板破損滲水，後續將追究不法責任。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.z6ESziMp1zKiMfbJcuy_cA&pid=News",
+  "importance_score": 28.0
+}

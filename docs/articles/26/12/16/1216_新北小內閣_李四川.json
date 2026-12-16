@@ -1,0 +1,202 @@
+{
+  "fp": "1216_新北小內閣_李四川",
+  "content_type": "edition",
+  "slot": "run_2305",
+  "generated_at": "2026-12-16T23:05:07+08:00",
+  "title": "李四川新北小內閣預計週六公布 確定黃國昌不入閣白營另薦人選",
+  "category": "政治",
+  "tag": "新北人事",
+  "published_at": "2026-12-16T20:27:23+08:00",
+  "background": "新北市準市長李四川將於12月25日正式宣誓就職。隨著現任市長侯友宜8年任期屆滿，新北市政府依規定將於25日前發布現任小內閣免職令。外界高度關注的新任市府團隊人事布局已進入最後拍板階段，確定將於12月19日（本週六）透過書面新聞稿方式公布名單，發布當天不另行召開記者會，新小內閣成員將於就職典禮當天正式亮相。在政黨合作與團隊組成方面，相關人士證實，民眾黨主席黃國昌確定不會加入新北市府團隊；不過白營已透過管道向新市府團隊推薦人選，爭取參與新北市政運作。此外，雙北市之間的人才亦可望進行交流。在施政延續性與人事規劃上，新團隊強調將穩健接棒並持續推動市政。據了解，侯友宜市府團隊中的副市長劉和然等多名現任政務官員可望獲得留任，以維持施政穩定與政策延續。市府團隊預計在完成人事名單公布後，隨即展開就職與交接準備。",
+  "perspectives": {
+    "side_a": {
+      "label": "新北市府團隊人事規劃",
+      "points": [
+        "預計12月19日以書面新聞稿發布小內閣名單，不另設記者會，成員於25日就職典禮正式亮相。",
+        "強調市政接棒與政策延續，包含現任副市長劉和然等多名官員可望留任，並規劃雙北人才交流。"
+      ]
+    },
+    "side_b": {
+      "label": "民眾黨參與新北合作立場",
+      "points": [
+        "民眾黨主席黃國昌確定不會進入新北市政府小內閣。",
+        "白營已透過管道向新市府團隊推薦適當人選，爭取納入新北市政團隊合作。"
+      ]
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "自由時報",
+      "title": "李四川小內閣週六公布 黃國昌確定不會入閣",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Dd0lTTjBGUlhJSDQyNG5fNGpLR0hKQkxPY3c2bFFvR2lDRG5FVnVERXRFRkFJa296VTlxWmdwSmwtM0piTWd4MWk3eEF2SUVERGJaV1VtMTZFRy05UW9HTy1MVzdqaGRpRVHSAW9BVV95cUxNajFxNFJpOGFqR3BZcUN3Yzg2LXlEMXpJTi01dURZeGFfbDJpRFdVZjFkZ0ZxSzRyMGxhM2RlVzgtMzhsX0RVQzJZMmNEMVBJc2NZZl95SHhkMkx5TWs1ckdCMHpRSElEcHdKb2ZWWWs?oc=5",
+      "published_at": "2026-12-16T20:27:23+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259D%258E%25E5%259B%259B%25E5%25B7%259D%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A319%25E6%2597%25A5%25E6%258F%25AD%25E6%259B%2589-%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BB%2596-%25E7%2599%25BD%25E7%2587%259F%25E6%258E%25A8%25E4%25BA%25BA%25E9%2581%25B8%25E7%25B5%2584%25E9%2596%25A3-130641168.html&c=14710199634407709345&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 05:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "李四川小內閣確定19日公布 侯團隊多人可望留任",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612163112751.html&c=15720605705341652021&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 00:09:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "傳黃國昌確定不入閣！李四川小內閣周六公布名單 雙北人才可望交流",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944541&c=6114391740639128391&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 22:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TYo4xVpBBe9IKfizfkO1Qw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6d0e9848299faaa1a17f8fcbca&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259D%258E%25E5%259B%259B%25E5%25B7%259D%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A319%25E6%2597%25A5%25E6%258F%25AD%25E6%259B%2589-%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BB%2596-%25E7%2599%25BD%25E7%2587%259F%25E6%258E%25A8%25E4%25BA%25BA%25E9%2581%25B8%25E7%25B5%2584%25E9%2596%25A3-130641168.html&c=14710199634407709345&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 05:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "新北小內閣19日揭曉！黃國昌、張溫德接副市長？李四川團隊不回應",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6d0e9848299faaa1a17f8fcbca&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11191713&c=11474103785462512839&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 00:58:00 GMT"
+    }
+  ],
+  "source_names": [
+    "自由時報",
+    "Yahoo奇摩新聞",
+    "華視新聞網",
+    "聯合新聞網",
+    "風傳媒"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259D%258E%25E5%259B%259B%25E5%25B7%259D%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A319%25E6%2597%25A5%25E6%258F%25AD%25E6%259B%2589-%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BB%2596-%25E7%2599%25BD%25E7%2587%259F%25E6%258E%25A8%25E4%25BA%25BA%25E9%2581%25B8%25E7%25B5%2584%25E9%2596%25A3-130641168.html&c=14710199634407709345&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 05:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "李四川小內閣確定19日公布 侯團隊多人可望留任",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612163112751.html&c=15720605705341652021&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 00:09:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "傳黃國昌確定不入閣！李四川小內閣周六公布名單 雙北人才可望交流",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944541&c=6114391740639128391&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 22:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TYo4xVpBBe9IKfizfkO1Qw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6d0e9848299faaa1a17f8fcbca&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259D%258E%25E5%259B%259B%25E5%25B7%259D%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A319%25E6%2597%25A5%25E6%258F%25AD%25E6%259B%2589-%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BB%2596-%25E7%2599%25BD%25E7%2587%259F%25E6%258E%25A8%25E4%25BA%25BA%25E9%2581%25B8%25E7%25B5%2584%25E9%2596%25A3-130641168.html&c=14710199634407709345&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 05:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "新北小內閣19日揭曉！黃國昌、張溫德接副市長？李四川團隊不回應",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6d0e9848299faaa1a17f8fcbca&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11191713&c=11474103785462512839&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 00:58:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_新北小內閣_李四川.json",
+  "primary_source": {
+    "batch_code": "N2",
+    "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Dd0lTTjBGUlhJSDQyNG5fNGpLR0hKQkxPY3c2bFFvR2lDRG5FVnVERXRFRkFJa296VTlxWmdwSmwtM0piTWd4MWk3eEF2SUVERGJaV1VtMTZFRy05UW9HTy1MVzdqaGRpRVHSAW9BVV95cUxNajFxNFJpOGFqR3BZcUN3Yzg2LXlEMXpJTi01dURZeGFfbDJpRFdVZjFkZ0ZxSzRyMGxhM2RlVzgtMzhsX0RVQzJZMmNEMVBJc2NZZl95SHhkMkx5TWs1ckdCMHpRSElEcHdKb2ZWWWs?oc=5",
+    "source": "自由時報",
+    "title": "李四川小內閣週六公布 黃國昌確定不會入閣",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Dd0lTTjBGUlhJSDQyNG5fNGpLR0hKQkxPY3c2bFFvR2lDRG5FVnVERXRFRkFJa296VTlxWmdwSmwtM0piTWd4MWk3eEF2SUVERGJaV1VtMTZFRy05UW9HTy1MVzdqaGRpRVHSAW9BVV95cUxNajFxNFJpOGFqR3BZcUN3Yzg2LXlEMXpJTi01dURZeGFfbDJpRFdVZjFkZ0ZxSzRyMGxhM2RlVzgtMzhsX0RVQzJZMmNEMVBJc2NZZl95SHhkMkx5TWs1ckdCMHpRSElEcHdKb2ZWWWs?oc=5",
+    "published_at": "2026-12-16T20:27:23+08:00",
+    "summary": "獨家》李四川小內閣週六公布 黃國昌確定不會入閣 自由時報 李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣 Yahoo新聞 侯友宜8年任期屆滿 新北小內閣25日前發布免職令 自由時報 李四川林口感恩餐會展現高人氣 鄉親錄「你有沒有想偶」當鬧鐘 中華新聞雲／中華日報 傳黃國昌確定不入閣！李四川小內閣周六公布名單雙北人才可望交流| 九合一選後焦點| 要聞 UDN",
+    "role": "整合採納",
+    "google_hot_rank": 8,
+    "google_hot_score": 14.77,
+    "google_fallback": true
+  },
+  "supplemental_refs": [],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259D%258E%25E5%259B%259B%25E5%25B7%259D%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A319%25E6%2597%25A5%25E6%258F%25AD%25E6%259B%2589-%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BB%2596-%25E7%2599%25BD%25E7%2587%259F%25E6%258E%25A8%25E4%25BA%25BA%25E9%2581%25B8%25E7%25B5%2584%25E9%2596%25A3-130641168.html&c=14710199634407709345&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 05:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "李四川小內閣確定19日公布 侯團隊多人可望留任",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flocal%2f202612%2f202612163112751.html&c=15720605705341652021&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 00:09:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "傳黃國昌確定不入閣！李四川小內閣周六公布名單 雙北人才可望交流",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6cbcee471ea3034241b74e53b5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944541&c=6114391740639128391&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 22:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TYo4xVpBBe9IKfizfkO1Qw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6d0e9848299faaa1a17f8fcbca&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259D%258E%25E5%259B%259B%25E5%25B7%259D%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A319%25E6%2597%25A5%25E6%258F%25AD%25E6%259B%2589-%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BB%2596-%25E7%2599%25BD%25E7%2587%259F%25E6%258E%25A8%25E4%25BA%25BA%25E9%2581%25B8%25E7%25B5%2584%25E9%2596%25A3-130641168.html&c=14710199634407709345&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 05:06:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "新北小內閣19日揭曉！黃國昌、張溫德接副市長？李四川團隊不回應",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6d0e9848299faaa1a17f8fcbca&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11191713&c=11474103785462512839&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 00:58:00 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.vfZ-30Nt6PvrcEmKb6Ixtw&pid=News",
+  "google_hot_rank": 8,
+  "google_hot_score": 14.77,
+  "google_fallback": true,
+  "importance_score": 57.3
+}

@@ -1,0 +1,111 @@
+{
+  "fp": "1216_英國AI安全_金融防護",
+  "content_type": "digest",
+  "slot": "run_2305",
+  "generated_at": "2026-12-16T23:05:07+08:00",
+  "title": "英國首相示警AI網攻風險 籲加強金融體系防護",
+  "category": "國際",
+  "tag": "AI安全",
+  "published_at": "2026-12-16T19:24:55+08:00",
+  "background": "英國首相柏南示警AI技術可能引發金融體系遭網路攻擊，呼籲各國建立安全共識並轉化為國內法，以應對迫在眉睫的資安威脅。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "英相柏南示警AI網攻恐癱瘓金融 籲及早防範",
+      "url": "https://www.cna.com.tw/news/aopl/202612160329.aspx",
+      "published_at": "2026-12-16T19:24:55+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "英相柏南示警AI網攻恐癱瘓金融 籲及早防範：不該把頭埋在沙裡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5c00054dff9f7b377e37e0d26c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944456&c=10475939049041188913&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 21:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.yXH6cK0EGg6SDfv4hvVmgA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "香港經濟日報即時新聞頻道",
+      "title": "【AI網絡攻擊】英國首相貝安德警告數周內恐爆嚴重事故 銀行系統或癱瘓致客戶無法提款",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5c00054dff9f7b377e37e0d26c&url=https%3a%2f%2finews.hket.com%2farticle%2f4242325%2fuk-pm-andy-burnham-ai-cyberattack-banks-cash-withdrawal&c=14683584744835911600&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:27:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "蕃新聞",
+      "title": "英連鎖超市遭駭爆資安危機 專家列個資防護指南 - 蕃新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ZeUI4QktqSjczYVhmdzRQSFZFRXM2RHN3bldoaTRwM1VMdl9RZVMtSnVBakI4SzN1R09Vd3I4eldBaDhlWHgyMU9JYWdOa1A3V3c?oc=5",
+      "published_at": "Wed, 16 Dec 2026 05:02:29 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "香港經濟日報即時新聞頻道",
+    "蕃新聞"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "英相柏南示警AI網攻恐癱瘓金融 籲及早防範：不該把頭埋在沙裡",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5c00054dff9f7b377e37e0d26c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944456&c=10475939049041188913&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 21:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.yXH6cK0EGg6SDfv4hvVmgA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "香港經濟日報即時新聞頻道",
+      "title": "【AI網絡攻擊】英國首相貝安德警告數周內恐爆嚴重事故 銀行系統或癱瘓致客戶無法提款",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa5c00054dff9f7b377e37e0d26c&url=https%3a%2f%2finews.hket.com%2farticle%2f4242325%2fuk-pm-andy-burnham-ai-cyberattack-banks-cash-withdrawal&c=14683584744835911600&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 02:27:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "蕃新聞",
+      "title": "英連鎖超市遭駭爆資安危機 專家列個資防護指南 - 蕃新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ZeUI4QktqSjczYVhmdzRQSFZFRXM2RHN3bldoaTRwM1VMdl9RZVMtSnVBakI4SzN1R09Vd3I4eldBaDhlWHgyMU9JYWdOa1A3V3c?oc=5",
+      "published_at": "Wed, 16 Dec 2026 05:02:29 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_英國AI安全_金融防護.json",
+  "primary_source": {
+    "batch_code": "N5",
+    "id": "https://www.cna.com.tw/news/aopl/202612160329.aspx",
+    "source": "中央通訊社",
+    "title": "英相柏南示警AI網攻恐癱瘓金融 籲及早防範",
+    "url": "https://www.cna.com.tw/news/aopl/202612160329.aspx",
+    "published_at": "2026-12-16T19:24:55+08:00",
+    "summary": "（中央社記者陳韻聿倫敦16日專電）英國推動在全球建立人工智慧（AI）安全共識，以利各國將共識轉化為國內法。首相柏南近日示警，未來幾個月、甚至幾週內，可能發生相當危險的AI事件。他進一步說明，可能發生的事件包括金融體系遭網路攻擊，導致民眾無法提領存款。",
+    "role": "整合採納",
+    "google_hot_rank": 4,
+    "google_hot_score": 17.71,
+    "google_hot_matched": true
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.yXH6cK0EGg6SDfv4hvVmgA&pid=News",
+  "google_hot_rank": 4,
+  "google_hot_score": 17.71,
+  "google_hot_matched": true,
+  "importance_score": 40.4
+}

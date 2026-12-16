@@ -1,0 +1,515 @@
+{
+  "date": "26/12/16",
+  "slot": "run_2305",
+  "mode": "full",
+  "recorded_at": "2026-12-16T23:05:07+08:00",
+  "collection_log": {
+    "raw_count": 50,
+    "already_published_skipped": 0,
+    "deduped_skipped": 4,
+    "filtered_out_skipped": 1,
+    "candidate_count": 61,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 22,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 1,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 27,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 30,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 30,
+      "matched_direct": 10,
+      "already_published": 1,
+      "fallback_added": 16,
+      "skipped_junk": 0,
+      "skipped_stale": 3
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "民眾黨索資北大查沈伯洋！吳皇昇反擊外界 律師打臉狠酸：法盲",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T22:13:00+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "民眾黨團：沈伯洋校外任理事長 籲台北大學提供兼職等資料"
+        ]
+      },
+      {
+        "rank": 2,
+        "title": "「台北以妳為榮！」陶晶瑩主持雙城被出征 蔣萬安發文讚交流生動又圓滿",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T17:47:08+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 3,
+        "title": "國民黨團發決議聲明！明年3月須提名總統候選人跟黨中央共提不分區名單| 九合一選後焦點| 要聞",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T19:15:29+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "藍黨團決議明年3月中旬前提總統參選人 最大誠意推藍白合"
+        ]
+      },
+      {
+        "rank": 4,
+        "title": "G20峰會落幕：俄烏戰爭、黃仁勳、高市早苗對華表態與AI監管等六大看點",
+        "publisher": "BBC",
+        "published_at": "2026-12-16T14:23:25+08:00",
+        "hot_score": 17.71,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社",
+          "公視新聞網"
+        ],
+        "matched_titles": [
+          "英相柏南示警AI網攻恐癱瘓金融 籲及早防範",
+          "G20峰會落幕 川習四會晚宴會談2.5小時"
+        ]
+      },
+      {
+        "rank": 5,
+        "title": "明再變天週末全台有雨 「這時間最凍」低溫8°C",
+        "publisher": "上報Up Media",
+        "published_at": "2026-12-16T12:25:00+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "matched_titles": [
+          "(新聞)晚間新聞 - 2026-12-16 - Rti 中央廣播電臺"
+        ]
+      },
+      {
+        "rank": 6,
+        "title": "川習晚宴達成「合作」共識 中方稱川普願賣更多晶片給中國",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-16T13:49:00+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "公視新聞網"
+        ],
+        "matched_titles": [
+          "G20峰會落幕 川習四會晚宴會談2.5小時"
+        ]
+      },
+      {
+        "rank": 7,
+        "title": "G20川習會溫度差？川普熱情接待喊「我喜歡他」 專家分析習近平反應冷淡原因| 國際焦點| 全球",
+        "publisher": "UDN",
+        "published_at": "2026-12-16T22:05:15+08:00",
+        "hot_score": 15.49,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "公視新聞網",
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "中方公布川習四會談及台灣與晶片 白宮尚未發布會談聲明",
+          "川習4會 陸委會：台海現狀不因中共錯假敘事改變"
+        ]
+      },
+      {
+        "rank": 8,
+        "title": "李四川小內閣週六公布 黃國昌確定不會入閣",
+        "publisher": "自由時報",
+        "published_at": "2026-12-16T20:27:23+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 9,
+        "title": "民眾黨挖角管中閔戰2028？黃國昌證實「1件事」：歡迎入黨",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-16T19:11:00+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "黃國昌證實與盧秀燕見面 歡迎管中閔加入民眾黨"
+        ]
+      },
+      {
+        "rank": 10,
+        "title": "防堵導航基準站化整為零來台 海關緊急成立專案小組",
+        "publisher": "自由財經",
+        "published_at": "2026-12-16T19:10:52+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 11,
+        "title": "澤倫斯基表態「願為和平下台」 川普順勢逼宮：他不是好總統",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T11:41:16+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央廣播電臺 Rti",
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "(新聞)晚間新聞 - 2026-12-16 - Rti 中央廣播電臺",
+          "美特使抵白俄羅斯 監督俄烏開戰來最大規模換俘"
+        ]
+      },
+      {
+        "rank": 12,
+        "title": "華裔廚師遭毆死竟稱「也沒打多久」美饒舌歌手：我不信任何孩子生來邪惡",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T17:27:00+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 15,
+        "title": "台股破底暴力V轉「W底還是M頭」？ 達人曝多空尷尬真相",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-16T16:26:00+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 16,
+        "title": "總金額310億！安泰銀出嫁給中信金了- 金融",
+        "publisher": "工商時報",
+        "published_at": "2026-12-16T19:41:00+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 17,
+        "title": "美國AI晶片股夜盤回神！Anthropic新模型傳言助陣 輝達翻紅、超微漲逾2%",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-16T15:00:05+08:00",
+        "hot_score": 8.76,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 18,
+        "title": "川普與習近平談黃仁勳爭議 挺輝達CEO「再創5兆美元價值」",
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-16T11:37:00+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 19,
+        "title": "「2026 年 Steam 回顧」今登場！個人 Steam 年度遊戲成績單結算出爐 冬季特賣本週五接力開跑",
+        "publisher": "GNN 新聞網",
+        "published_at": "2026-12-16T13:17:47+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "matched_titles": [
+          "(新聞)晚間新聞 - 2026-12-16 - Rti 中央廣播電臺"
+        ]
+      },
+      {
+        "rank": 20,
+        "title": "全面掃蕩 AI、山寨遊戲？任天堂 eShop 外流新規範引發社群熱議",
+        "publisher": "上報Up Media",
+        "published_at": "2026-12-16T20:00:00+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 21,
+        "title": "電視動畫《最強魔法師的隱遁計畫》宣布 2027 年 4 月開播首波宣傳影片同步曝光- 股市爆料同學會",
+        "publisher": "CMoney",
+        "published_at": "2026-12-16T18:03:16+08:00",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "《薩爾達》時之笛吹出《愛情恰恰》！台玩家神改「海拉魯大歌廳」爆紅",
+        "publisher": "TVBS新聞",
+        "published_at": "2026-12-16T18:33:00+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "《復仇者聯盟：末日崛起》片長多久？國外首波評價，5大電影亮點一次看",
+        "publisher": "Marie Claire 美麗佳人",
+        "published_at": "2026-12-16T09:00:42+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 24,
+        "title": "戰完摩鐵假分手2／成人展小模曖昧李博翔2年不避嫌 前男友「路見不平」勸王欣晨斷捨離",
+        "publisher": "鏡週刊Mirror Media",
+        "published_at": "2026-12-16T06:28:57+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 25,
+        "title": "五月天瑪莎愛妻宣布離開台灣！接棒石頭移民英國 內幕曝光",
+        "publisher": "噓！星聞",
+        "published_at": "2026-12-16T14:13:39+08:00",
+        "hot_score": 4.29,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 26,
+        "title": "煞到言承旭！19歲劉恩君「母胎單身」 陳建寧出手逼脫單",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T17:02:33+08:00",
+        "hot_score": 3.8,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 27,
+        "title": "游泳》榮膺本屆國光獎金王！王冠閎獎金運用交給父母 笑說自己先準備好明天口頭報告",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-16T17:36:48+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 5,
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "公視新聞網"
+        ],
+        "matched_titles": [
+          "國光體育獎章今頒獎 共801面獎章、總獎金3.6億"
+        ]
+      },
+      {
+        "rank": 28,
+        "title": "明年台日交流賽 中職打者扛重任",
+        "publisher": "自由體育",
+        "published_at": "2026-12-16T05:30:00+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 30,
+        "title": "NBA》James持球比重太高成76人隱憂？Felton：「應該退一步讓隊友發光」",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-16T13:58:16+08:00",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 31,
+        "title": "家族性高膽固醇也能調整飲食？掌握植物性飲食 2 關鍵",
+        "publisher": "PChome Online 新聞",
+        "published_at": "2026-12-16T19:46:42+08:00",
+        "hot_score": 1.75,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 33,
+        "title": "加拿大研究追蹤15萬人 中風首年失智風險翻倍且威脅長達5年",
+        "publisher": "LIFE 生活網",
+        "published_at": "2026-12-16T14:01:57+08:00",
+        "hot_score": 1.17,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 34,
+        "title": "讓相差16歲變幸福｜開箱DARCHE蝙蝠帳車頂帳｜艷陽夕陽日出一次滿足｜罷工的生日蠟燭#洗水山露營區",
+        "publisher": "Mobile01",
+        "published_at": "2026-12-16T13:29:30+08:00",
+        "hot_score": 1.0,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      }
+    ]
+  },
+  "stage1_log": {
+    "pre_triage": {
+      "status": "ok",
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "input_count": 61,
+      "kept_count": 50,
+      "dropped_count": 11,
+      "batch_count": 5,
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemma-4-31b-it",
+        "gemma-4-26b-a4b-it"
+      ],
+      "usage": {
+        "prompt_tokens": 2443,
+        "candidates_tokens": 712,
+        "total_tokens": 3155
+      }
+    },
+    "event_count": 39,
+    "edition_candidate_count": 10,
+    "skipped_digest_hits": 0,
+    "skipped_edition_no_progress": 2,
+    "invalid_match_dropped": 0,
+    "append_update_count": 1,
+    "usage": {
+      "prompt_tokens": 25061,
+      "candidates_tokens": 8393,
+      "total_tokens": 33454
+    }
+  },
+  "stage2_log": {
+    "total_events": 3,
+    "edition_ok_count": 3,
+    "append_ok_count": 0,
+    "skipped_no_progress_count": 0,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/16/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 6151,
+      "candidates_tokens": 1906,
+      "total_tokens": 11272
+    },
+    "articles": [
+      {
+        "fp": "1216_民眾黨選戰布局_黃國昌",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2211,
+          "candidates_tokens": 653,
+          "total_tokens": 2864
+        },
+        "article_file": "./articles/26/12/16/1216_民眾黨選戰布局_黃國昌.json",
+        "error": null
+      },
+      {
+        "fp": "1216_新北小內閣_李四川",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 2068,
+          "candidates_tokens": 480,
+          "total_tokens": 4317
+        },
+        "article_file": "./articles/26/12/16/1216_新北小內閣_李四川.json",
+        "error": null
+      },
+      {
+        "fp": "1216_澳洲超市遭駭_資安風險",
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1872,
+          "candidates_tokens": 773,
+          "total_tokens": 4091
+        },
+        "article_file": "./articles/26/12/16/1216_澳洲超市遭駭_資安風險.json",
+        "error": null
+      }
+    ]
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 33454,
+    "stage2_tokens": 11272,
+    "phenomenon_tokens": 0,
+    "total_tokens": 44726
+  },
+  "errors": []
+}

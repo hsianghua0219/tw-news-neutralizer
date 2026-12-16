@@ -1,0 +1,107 @@
+{
+  "fp": "1216_捷運萬大線_自動駕駛",
+  "content_type": "digest",
+  "slot": "run_2305",
+  "generated_at": "2026-12-16T23:05:07+08:00",
+  "title": "捷運萬大線電聯車運抵 展開自動駕駛測試",
+  "category": "民生",
+  "tag": "交通建設",
+  "published_at": "2026-12-16T19:09:42+08:00",
+  "background": "台北捷運萬大線第一期19列電聯車全數運抵，目前已於連城錦和站至莒光站間進行列車自動駕駛模式驗證，測試各項行駛功能。",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "捷運萬大線第一期19列電聯車運抵 展開自動駕駛測試",
+      "url": "https://www.cna.com.tw/news/aloc/202612160323.aspx",
+      "published_at": "2026-12-16T19:09:42+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Newtalk新聞",
+      "title": "捷運萬大線啟動「全自動駕駛」測試！19列車全數到位 拚明年底完工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6bb68841fb9a80a2a0e5d10194&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-16%2f1077208&c=7584854917910371949&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:29:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.r9l3L_fNg0I2ea5fGfU_MQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "離通車更近一步！北捷萬大線主線啟動「全自動駕駛」動態測試",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6bb68841fb9a80a2a0e5d10194&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7323%2f9943451&c=2718298576672801147&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:36:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KX_nzcYo0pshkRhd857GYA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "捷運萬大線第一期19列電聯車運抵展開自動駕駛測試| 地方 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9SS2ZMQ3R2RnRqRnNVLWN3VlVKamRHYWJhOGVHYVdfZmtnLVBvUU5wZm56dXRCMU9OZG5PV1ExWFItZWZONkswQWZOd3NaQVhMckhQTWUwMzRrS0pSM1E4?oc=5",
+      "published_at": "Wed, 16 Dec 2026 11:09:00 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "Newtalk新聞",
+    "聯合新聞網",
+    "中央社 CNA"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Newtalk新聞",
+      "title": "捷運萬大線啟動「全自動駕駛」測試！19列車全數到位 拚明年底完工",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6bb68841fb9a80a2a0e5d10194&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-16%2f1077208&c=7584854917910371949&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:29:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.r9l3L_fNg0I2ea5fGfU_MQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "離通車更近一步！北捷萬大線主線啟動「全自動駕駛」動態測試",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa6bb68841fb9a80a2a0e5d10194&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7323%2f9943451&c=2718298576672801147&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:36:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KX_nzcYo0pshkRhd857GYA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "捷運萬大線第一期19列電聯車運抵展開自動駕駛測試| 地方 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9SS2ZMQ3R2RnRqRnNVLWN3VlVKamRHYWJhOGVHYVdfZmtnLVBvUU5wZm56dXRCMU9OZG5PV1ExWFItZWZONkswQWZOd3NaQVhMckhQTWUwMzRrS0pSM1E4?oc=5",
+      "published_at": "Wed, 16 Dec 2026 11:09:00 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_捷運萬大線_自動駕駛.json",
+  "primary_source": {
+    "batch_code": "N20",
+    "id": "https://www.cna.com.tw/news/aloc/202612160323.aspx",
+    "source": "中央通訊社",
+    "title": "捷運萬大線第一期19列電聯車運抵 展開自動駕駛測試",
+    "url": "https://www.cna.com.tw/news/aloc/202612160323.aspx",
+    "published_at": "2026-12-16T19:09:42+08:00",
+    "summary": "（中央社記者葉蓁芸台北16日電）台北市捷運局今天表示，北捷萬大線第一期19列電聯車全數運抵後，10日起在LG07連城錦和站至LG08A莒光站間進行「列車自動駕駛模式」行駛驗證，測試發車、停妥月台、開關月台門等功能。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.r9l3L_fNg0I2ea5fGfU_MQ&pid=News",
+  "importance_score": 28.0
+}

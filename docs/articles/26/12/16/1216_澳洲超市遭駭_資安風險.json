@@ -1,0 +1,222 @@
+{
+  "fp": "1216_澳洲超市遭駭_資安風險",
+  "content_type": "edition",
+  "slot": "run_2305",
+  "generated_at": "2026-12-16T23:05:07+08:00",
+  "title": "澳洲超市龍頭遭駭致1400萬筆個資外洩 網購停擺物流癱瘓損失逾38億",
+  "category": "科技",
+  "tag": "資安事件",
+  "published_at": "2026-12-16T21:12:00+08:00",
+  "background": "澳洲最大連鎖超市集團伍爾沃斯（Woolworths）於本（12）月接連遭遇大規模網路攻擊，導致高達1,400萬筆顧客個資外洩，並引發嚴重的物流與供應鏈危機。這起事件不僅造成該集團約1.8億澳元（約新台幣38億元）的銷售損失，更迫使公司宣布暫停線上購物服務至2027年新年過後，成為澳洲史上最大規模的資安事件之一。根據調查，駭客入侵了包含顧客紀錄的資料庫，導致數以百萬計的個人資料暴露於風險中。為應對危機並防止損害擴大，伍爾沃斯自12月4日起關閉線上服務，並表示系統將分階段恢復。然而，由於攻擊正值年終購物旺季，線上銷售管道的癱瘓直接衝擊了耶誕節與新年的業績，對零售業與消費者均造成重大影響。除了數位服務受阻，實體門市也受到波及。駭客攻擊導致物流系統調度失靈，全澳多地門市出現生鮮食品與民生雜貨缺貨、貨架空蕩的窘境。此情況不僅影響消費者採買，也讓供應端的農民面臨產品無法如期上架的慘重損失。資安專家指出，由於系統受損嚴重，企業可能需要進行全面的架構重建，而非單純的修補。這起事件再次凸顯了企業在數位轉型過程中，高度依賴自動化與雲端系統所隱藏的資安風險。伍爾沃斯集團表示，目前的優先任務是保護客戶數據並恢復供應鏈穩定，但具體的總體損失與商譽傷害，仍需待服務全面恢復後才能進一步評估。",
+  "perspectives": {
+    "side_a": {
+      "label": "伍爾沃斯集團",
+      "points": [
+        "證實遭遇網路犯罪攻擊，為保護顧客個資安全，主動暫停線上購物服務至2027年。",
+        "估計目前已損失約1.8億澳元銷售額，將持續評估對供應鏈與商譽的長期影響。",
+        "致力於修復系統漏洞，並採取分階段恢復策略以確保數位環境安全。"
+      ]
+    },
+    "side_b": {
+      "label": "社會大眾與產業專家",
+      "points": [
+        "擔憂1,400萬筆外洩個資流向暗網，呼籲企業強化資安防護與補償機制。",
+        "供應鏈中斷導致農民與供應商產品滯銷，對民生經濟造成實質衝擊。",
+        "資安專家示警，此類攻擊顯示企業核心系統脆弱，建議應進行架構級的資安重建。"
+      ]
+    }
+  },
+  "notice": "提醒受影響消費者留意不明來電或郵件，防範二次詐騙；若有財務損失疑慮，應儘速聯繫銀行或相關資安通報單位。",
+  "needs_followup": false,
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "title": "澳洲超市龍頭三度遭駭 物流大亂損失38億台幣",
+      "url": "https://news.pts.org.tw/article/840374",
+      "published_at": "2026-12-16T21:12:00+08:00"
+    },
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "https://www.cna.com.tw/news/aopl/202612160354.aspx",
+      "published_at": "2026-12-16T21:14:52+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "1400萬筆顧客個資恐外洩…澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944637&c=12865111258709654469&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 23:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HeYbsGayNOVs5dki4AkxeA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612163112742.html&c=4787820275103777998&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "title": "澳洲零售巨頭遭駭！Woolworths線上購物癱瘓至明年 多地超市缺貨",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901369&c=12128897853584442180&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 20:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ZjYUqRzHmpuhzsakTA8OIw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "新西兰中文先驱网",
+      "title": "突发！澳洲大乱套，超市已被搬空！华人感叹：以为世界末日到了…",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa58ddc1489391dbcad7c8367edc&url=https%3a%2f%2fwww.chineseherald.co.nz%2fnews%2finternational%2fhack-aus%2f&c=11203386955948959696&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1dg0TBy6NgN1jYpPNHXKdw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "8TV新闻",
+      "title": "网络攻击澳洲超市系统 生鲜断供损失逾亿澳元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa58ddc1489391dbcad7c8367edc&url=https%3a%2f%2fwww.8tvnews.my%2finternationalnews%2fwangluogongjiaozhouchaoshixitong-shengxianduangongsunshiyuyiaoyuan%2f&c=13536160098313245071&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 13:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.AnLAjin1tdbgzOuBqrKpOg&pid=News"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "中央通訊社",
+    "聯合新聞網",
+    "華視新聞網",
+    "NOWnews今日新聞",
+    "新西兰中文先驱网",
+    "8TV新闻"
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "1400萬筆顧客個資恐外洩…澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944637&c=12865111258709654469&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 23:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HeYbsGayNOVs5dki4AkxeA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612163112742.html&c=4787820275103777998&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "title": "澳洲零售巨頭遭駭！Woolworths線上購物癱瘓至明年 多地超市缺貨",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901369&c=12128897853584442180&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 20:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ZjYUqRzHmpuhzsakTA8OIw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "新西兰中文先驱网",
+      "title": "突发！澳洲大乱套，超市已被搬空！华人感叹：以为世界末日到了…",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa58ddc1489391dbcad7c8367edc&url=https%3a%2f%2fwww.chineseherald.co.nz%2fnews%2finternational%2fhack-aus%2f&c=11203386955948959696&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1dg0TBy6NgN1jYpPNHXKdw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "8TV新闻",
+      "title": "网络攻击澳洲超市系统 生鲜断供损失逾亿澳元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa58ddc1489391dbcad7c8367edc&url=https%3a%2f%2fwww.8tvnews.my%2finternationalnews%2fwangluogongjiaozhouchaoshixitong-shengxianduangongsunshiyuyiaoyuan%2f&c=13536160098313245071&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 13:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.AnLAjin1tdbgzOuBqrKpOg&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/16/1216_澳洲超市遭駭_資安風險.json",
+  "primary_source": {
+    "batch_code": "N11",
+    "id": "https://news.pts.org.tw/article/840374",
+    "source": "公視新聞網",
+    "title": "澳洲超市龍頭三度遭駭 物流大亂損失38億台幣",
+    "url": "https://news.pts.org.tw/article/840374",
+    "published_at": "2026-12-16T21:12:00+08:00",
+    "summary": "高科技增進了企業運作的效能，但也帶來前所未見的風險。澳洲最大的連鎖超市集團本（12）月接連遭到駭客攻擊，先是有上千萬筆客戶資料外洩，這週更造成物流大亂，導致生鮮食品貨架上空蕩蕩的，除了已經造成幾十億台幣的損失，商譽受到的傷害更是難以估計。",
+    "role": "整合採納"
+  },
+  "supplemental_refs": [
+    {
+      "batch_code": "N9",
+      "id": "https://www.cna.com.tw/news/aopl/202612160354.aspx",
+      "source": "中央通訊社",
+      "title": "澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "https://www.cna.com.tw/news/aopl/202612160354.aspx",
+      "published_at": "2026-12-16T21:14:52+08:00",
+      "summary": "（中央社雪梨16日綜合外電報導）澳洲超市巨頭伍爾沃斯今天表示，一起大規模網路攻擊使數以百萬計顧客的個人資料暴露於風險中，公司因此將暫停線上服務至明年。",
+      "role": "相關新聞"
+    }
+  ],
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "1400萬筆顧客個資恐外洩…澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944637&c=12865111258709654469&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 23:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HeYbsGayNOVs5dki4AkxeA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "澳洲超市巨頭伍爾沃斯遭駭 網購服務暫停至2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612163112742.html&c=4787820275103777998&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "NOWnews今日新聞",
+      "title": "澳洲零售巨頭遭駭！Woolworths線上購物癱瘓至明年 多地超市缺貨",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa57c82b4056a00e1f7d451ba4af&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901369&c=12128897853584442180&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 20:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ZjYUqRzHmpuhzsakTA8OIw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "新西兰中文先驱网",
+      "title": "突发！澳洲大乱套，超市已被搬空！华人感叹：以为世界末日到了…",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa58ddc1489391dbcad7c8367edc&url=https%3a%2f%2fwww.chineseherald.co.nz%2fnews%2finternational%2fhack-aus%2f&c=11203386955948959696&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 03:48:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1dg0TBy6NgN1jYpPNHXKdw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "8TV新闻",
+      "title": "网络攻击澳洲超市系统 生鲜断供损失逾亿澳元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22aa58ddc1489391dbcad7c8367edc&url=https%3a%2f%2fwww.8tvnews.my%2finternationalnews%2fwangluogongjiaozhouchaoshixitong-shengxianduangongsunshiyuyiaoyuan%2f&c=13536160098313245071&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 13:55:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.AnLAjin1tdbgzOuBqrKpOg&pid=News"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.HeYbsGayNOVs5dki4AkxeA&pid=News",
+  "importance_score": 56.0
+}
