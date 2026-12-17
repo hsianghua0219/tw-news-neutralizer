@@ -105,6 +105,7 @@
     introEmergencyLoaded: false,
     introEmergencyError: null,
     introEmergencyExpanded: false,
+    introEmergencyTickerIdx: 0,
     introEmergencyCategory: "all",
     introEmergencyKeyword: "",
     introEmergencyShowExpired: false,
@@ -950,7 +951,8 @@
     merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
     state.articles = merged;
 
-    // 3. 議題：僅在議題更新時間晚於最後 GitHub 同步時間時才採用 Firestore，否則一律走 GitHub
+    // 3. 議題：僅在議題更新時間晚於最後 GitHub 同步時間時才採用 Firestore，否則先讀 GitHub topics.json；
+    //    若靜態 topics.json 尚未同步（如預覽環境 404），再補充讀取 Firestore topics
     if (fsData?.routing?.fetchedTopicsFromFirestore && Array.isArray(fsData.topics) && fsData.topics.length) {
       state.topics = fsData.topics;
     } else {
@@ -958,7 +960,20 @@
         "./topics.json",
         syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
       );
-      state.topics = Array.isArray(topicsData?.topics) ? topicsData.topics : [];
+      if (topicsData && Array.isArray(topicsData.topics)) {
+        state.topics = topicsData.topics;
+      } else {
+        try {
+          const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
+          if (typeof fbMod?.fetchTopicsFallback === "function") {
+            state.topics = await fbMod.fetchTopicsFallback();
+          } else {
+            state.topics = [];
+          }
+        } catch {
+          state.topics = [];
+        }
+      }
     }
 
     if (typeof onAfterRender === "function") onAfterRender();
@@ -1252,6 +1267,7 @@
     }
 
     state.introEmergencyLoaded = true;
+    state.introEmergencyTickerIdx = 0;
     if (res.ok) {
       const nowMs = Date.now();
       const allAlerts = parseNcdrCsvAlerts(res.text, nowMs);

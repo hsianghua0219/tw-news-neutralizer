@@ -1118,6 +1118,14 @@
     }
   }
 
+  function clearEmergencyBlockInteractiveAttrs(block) {
+    if (!block) return;
+    block.removeAttribute("role");
+    block.removeAttribute("tabindex");
+    block.removeAttribute("aria-expanded");
+    block.removeAttribute("aria-label");
+  }
+
   function renderIntroEmergencyBlock() {
     const block = els.introEmergencyBlock;
     const listEl = els.introEmergencyList;
@@ -1131,6 +1139,8 @@
     block.hidden = false;
 
     if (!state.introEmergencyLoaded) {
+      block.classList.remove("is-collapsed", "is-clickable");
+      clearEmergencyBlockInteractiveAttrs(block);
       if (metaEl) metaEl.textContent = "資料讀取中…";
       if (toggleBtn) toggleBtn.hidden = true;
       if (controlsEl) controlsEl.hidden = true;
@@ -1140,6 +1150,8 @@
 
     const errInfo = state.introEmergencyError;
     if (errInfo) {
+      block.classList.remove("is-collapsed", "is-clickable");
+      clearEmergencyBlockInteractiveAttrs(block);
       const errTime = errInfo.timestamp ? formatTime(errInfo.timestamp) : "";
       if (metaEl) {
         metaEl.textContent = errTime ? `來源讀取異常 · ${errTime}` : "來源讀取異常";
@@ -1162,6 +1174,61 @@
     const allAlerts = Array.isArray(state.introEmergencyAllAlerts) ? state.introEmergencyAllAlerts : [];
     const activeAlerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
     const expiredCount = allAlerts.filter((item) => item.isExpired).length;
+
+    // 預設收合態：隱藏篩選條件與所有次要時間／單位資訊，僅以車站時刻表方式向上輪播單筆類型＋摘要
+    if (!state.introEmergencyExpanded) {
+      const canExpand = allAlerts.length > 0;
+      block.classList.add("is-collapsed");
+      block.classList.toggle("is-clickable", canExpand);
+      if (canExpand) {
+        block.setAttribute("role", "button");
+        block.setAttribute("tabindex", "0");
+        block.setAttribute("aria-expanded", "false");
+        block.setAttribute("aria-label", "急難快報，點擊展開完整示警清單");
+      } else {
+        clearEmergencyBlockInteractiveAttrs(block);
+      }
+
+      if (toggleBtn) {
+        toggleBtn.hidden = true;
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+      if (controlsEl) controlsEl.hidden = true;
+
+      if (!activeAlerts.length) {
+        if (metaEl) {
+          metaEl.textContent = expiredCount > 0 ? `目前無有效示警 · 含 ${expiredCount} 則逾期（點擊查看）` : "目前無有效示警";
+        }
+        listEl.innerHTML = `<div class="intro-emergency-empty">目前無有效示警</div>`;
+        return;
+      }
+
+      const total = activeAlerts.length;
+      const rawIdx = Number(state.introEmergencyTickerIdx) || 0;
+      const tickerIdx = ((rawIdx % total) + total) % total;
+      state.introEmergencyTickerIdx = tickerIdx;
+      const current = activeAlerts[tickerIdx];
+      const summaryText = current.summary || current.title || "";
+
+      if (metaEl) {
+        metaEl.textContent =
+          total > 1 ? `生效中 ${total} 則 · ${tickerIdx + 1}/${total} · 點擊展開` : "生效中 1 則 · 點擊展開";
+      }
+
+      listEl.innerHTML = `
+        <div class="intro-emergency-ticker">
+          <div class="intro-emergency-ticker-row ${total > 1 ? "is-flipping" : ""}" data-ticker-index="${tickerIdx}">
+            <span class="intro-emergency-cat intro-emergency-ticker-cat">${escapeHtml(current.category)}</span>
+            <p class="intro-emergency-ticker-summary">${escapeHtml(summaryText)}</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 展開態：完整顯示篩選條件、時間資訊與全部有效示警明細
+    block.classList.remove("is-collapsed", "is-clickable");
+    clearEmergencyBlockInteractiveAttrs(block);
 
     const categorySource = state.introEmergencyShowExpired ? allAlerts : activeAlerts;
     const categories = [];
@@ -1216,13 +1283,10 @@
       }
     }
 
-    const canExpand = filteredAlerts.length > 2;
     if (toggleBtn) {
-      toggleBtn.hidden = !canExpand;
-      toggleBtn.setAttribute("aria-expanded", state.introEmergencyExpanded ? "true" : "false");
-      toggleBtn.textContent = state.introEmergencyExpanded
-        ? "收合快報"
-        : `展開全部（${filteredAlerts.length} 則）`;
+      toggleBtn.hidden = false;
+      toggleBtn.setAttribute("aria-expanded", "true");
+      toggleBtn.textContent = "收合快報";
     }
 
     if (!filteredAlerts.length) {
@@ -1238,8 +1302,7 @@
       return;
     }
 
-    const visible = state.introEmergencyExpanded ? filteredAlerts : filteredAlerts.slice(0, 2);
-    listEl.innerHTML = visible
+    listEl.innerHTML = filteredAlerts
       .map((item) => {
         const updatedText = item.updatedAt ? `更新 ${formatTime(item.updatedAt)}` : "";
         const metaParts = [item.author || item.source, updatedText].filter(Boolean);

@@ -49,6 +49,44 @@
   let measuredFullHeaderHeight = 82;
   let measuredCompactHeaderHeight = 62;
   let measuredNavHeight = 46;
+  let emergencyTickerTimerId = null;
+
+  const EMERGENCY_TICKER_INTERVAL_MS = 4500;
+
+  function syncEmergencyTickerTimer() {
+    const canRotate =
+      state.introEmergencyLoaded &&
+      !state.introEmergencyError &&
+      !state.introEmergencyExpanded &&
+      Array.isArray(state.introEmergencyAlerts) &&
+      state.introEmergencyAlerts.length > 1 &&
+      (typeof document === "undefined" || !document.hidden);
+
+    if (!canRotate) {
+      if (emergencyTickerTimerId !== null) {
+        clearInterval(emergencyTickerTimerId);
+        emergencyTickerTimerId = null;
+      }
+      return;
+    }
+
+    if (emergencyTickerTimerId !== null) return;
+    emergencyTickerTimerId = setInterval(() => {
+      if (
+        state.introEmergencyExpanded ||
+        state.introEmergencyError ||
+        !Array.isArray(state.introEmergencyAlerts) ||
+        state.introEmergencyAlerts.length <= 1
+      ) {
+        syncEmergencyTickerTimer();
+        return;
+      }
+      state.introEmergencyTickerIdx =
+        ((Number(state.introEmergencyTickerIdx) || 0) + 1) % state.introEmergencyAlerts.length;
+      renderIntroEmergencyBlock();
+      requestAnimationFrame(syncNavDockState);
+    }, EMERGENCY_TICKER_INTERVAL_MS);
+  }
 
   function stopAutoScrollForUser() {
     if (activeScrollRafId !== null) {
@@ -391,10 +429,49 @@
       });
     }
 
+    if (els.introEmergencyBlock) {
+      els.introEmergencyBlock.addEventListener("click", (e) => {
+        if (!state.introEmergencyLoaded || state.introEmergencyError) return;
+        if (!Array.isArray(state.introEmergencyAllAlerts) || !state.introEmergencyAllAlerts.length) return;
+
+        if (!state.introEmergencyExpanded) {
+          state.introEmergencyExpanded = true;
+          renderIntroEmergencyBlock();
+          syncEmergencyTickerTimer();
+          requestAnimationFrame(syncNavDockState);
+          return;
+        }
+
+        if (e.target.closest("a, button, input, .intro-emergency-controls, .intro-emergency-item")) {
+          return;
+        }
+        if (e.target.closest(".intro-block-head")) {
+          state.introEmergencyExpanded = false;
+          renderIntroEmergencyBlock();
+          syncEmergencyTickerTimer();
+          requestAnimationFrame(syncNavDockState);
+        }
+      });
+
+      els.introEmergencyBlock.addEventListener("keydown", (e) => {
+        if (state.introEmergencyExpanded) return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (!state.introEmergencyLoaded || state.introEmergencyError) return;
+        if (!Array.isArray(state.introEmergencyAllAlerts) || !state.introEmergencyAllAlerts.length) return;
+        e.preventDefault();
+        state.introEmergencyExpanded = true;
+        renderIntroEmergencyBlock();
+        syncEmergencyTickerTimer();
+        requestAnimationFrame(syncNavDockState);
+      });
+    }
+
     if (els.introEmergencyToggle) {
-      els.introEmergencyToggle.addEventListener("click", () => {
+      els.introEmergencyToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
         state.introEmergencyExpanded = !state.introEmergencyExpanded;
         renderIntroEmergencyBlock();
+        syncEmergencyTickerTimer();
         requestAnimationFrame(syncNavDockState);
       });
     }
@@ -424,6 +501,8 @@
         requestAnimationFrame(syncNavDockState);
       });
     }
+
+    document.addEventListener("visibilitychange", syncEmergencyTickerTimer);
 
     if (els.introSummaryToggle) {
       els.introSummaryToggle.addEventListener("click", () => {
@@ -781,6 +860,7 @@
 
     const ncdrPromise = loadNcdrActiveAlerts(() => {
       renderIntroEmergencyBlock();
+      syncEmergencyTickerTimer();
       requestAnimationFrame(syncNavDockState);
     });
     const weatherPromise = loadOpenMeteoTaiwan7Day(() => {

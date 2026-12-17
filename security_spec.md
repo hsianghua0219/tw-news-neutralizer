@@ -12,7 +12,7 @@
 2. Internal collections (`topic_pool`, `run_logs`, `stage_cache`) are completely inaccessible from any client SDK (`allow read, write: if false`).
 3. `system_status` only permits single-document `get` (`statusKey == 'main'`); listing `/system_status` is forbidden.
 4. `test` only permits `get` on `/test/connection` for startup SDK connectivity verification; listing `/test` or accessing arbitrary IDs is forbidden.
-5. `articles`, `topics`, and `sync_meta` reject oversized/malformed path IDs (`!isValidId(id)`) on `get` and require valid schema fields on `resource.data` for `list`.
+5. `articles`, `topics`, and `sync_meta` reject oversized/malformed path IDs (`!isValidId(id)`) on `get`, and enforce bounded query limits (`request.query.limit != null && request.query.limit <= cap`) on `list` while prohibiting all client writes.
 6. Any unlisted collection path falls through to the leading catch-all `match /{document=**} { allow read, write: if false; }`.
 
 ## 2. The "Dirty Dozen" Payloads & Adversarial Vectors

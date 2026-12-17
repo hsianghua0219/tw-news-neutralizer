@@ -486,6 +486,23 @@ async function fetchViaFirestoreSdk(cfg, { forceRefresh = false } = {}) {
   };
 }
 
+export async function fetchTopicsFallback() {
+  const cfg = await loadFirebaseConfig();
+  if (!cfg.projectId || !cfg.apiKey) return [];
+  const db = await getFirestoreDb(cfg);
+  if (!db) return [];
+  try {
+    const topicsSnap = await getDocs(
+      query(collection(db, "topics"), orderBy("updated_at", "desc"), limit(100))
+    );
+    const rawDocs = [];
+    topicsSnap.forEach((docSnap) => rawDocs.push(docSnap.data()));
+    return normalizeTopicsList(rawDocs);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, "topics");
+  }
+}
+
 export async function fetchFirestoreData({ forceRefresh = false } = {}) {
   const cfg = await loadFirebaseConfig();
   if (!cfg.projectId || (!cfg.apiKey && !cfg.firestoreCacheBaseUrl)) return null;
@@ -512,6 +529,7 @@ if (typeof window !== "undefined") {
     shouldFetchUnarchivedFromFirestore,
     shouldFetchTopicsFromFirestore,
     testConnection,
+    fetchTopicsFallback,
     fetchFirestoreData,
   };
   loadFirebaseConfig()

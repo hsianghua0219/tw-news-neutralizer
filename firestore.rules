@@ -18,9 +18,7 @@ service cloud.firestore {
       allow get: if isValidId(articleId)
         && resource.data.fp is string
         && resource.data.title is string;
-      allow list: if resource.data.fp is string
-        && resource.data.content_type in ['digest', 'edition']
-        && resource.data.title is string;
+      allow list: if request.query.limit != null && request.query.limit <= 300;
       allow create, update, delete: if false;
     }
 
@@ -28,8 +26,7 @@ service cloud.firestore {
       allow get: if isValidId(topicId)
         && resource.data.id is string
         && resource.data.issue_title is string;
-      allow list: if resource.data.id is string
-        && resource.data.issue_title is string;
+      allow list: if request.query.limit != null && request.query.limit <= 200;
       allow create, update, delete: if false;
     }
 
@@ -43,8 +40,7 @@ service cloud.firestore {
     match /sync_meta/{metaKey} {
       allow get: if isValidId(metaKey)
         && resource.data.key is string;
-      allow list: if resource.data.key is string
-        && resource.data.value is string;
+      allow list: if request.query.limit != null && request.query.limit <= 100;
       allow create, update, delete: if false;
     }
 

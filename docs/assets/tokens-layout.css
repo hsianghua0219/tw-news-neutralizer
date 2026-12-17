@@ -336,10 +336,30 @@ body {
   display: none;
 }
 
-/* 1. 急難快報區塊（NCDR 即時生效警情） */
+/* 1. 急難快報區塊（NCDR 即時生效警情：預設單筆時刻表向上輪播，點擊後展開明細） */
 .intro-emergency-block {
   background: var(--notice-bg);
   border-color: var(--notice-bd);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.intro-emergency-block.is-clickable {
+  cursor: pointer;
+}
+
+.intro-emergency-block.is-clickable:hover {
+  border-color: var(--notice-fg);
+  box-shadow: var(--shadow-md);
+}
+
+.intro-emergency-block.is-clickable:focus-visible {
+  outline: 2px solid var(--notice-fg);
+  outline-offset: 2px;
+}
+
+.intro-emergency-block.is-collapsed .intro-block-head {
+  padding-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .intro-emergency-block .intro-block-head {
@@ -355,6 +375,59 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.intro-emergency-ticker {
+  position: relative;
+  overflow: hidden;
+  perspective: 640px;
+}
+
+@keyframes emergencyFlipUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(105%) rotateX(-26deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-2%) rotateX(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+.intro-emergency-ticker-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 0;
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+
+.intro-emergency-ticker-row.is-flipping {
+  animation: emergencyFlipUpIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-emergency-ticker-cat {
+  flex-shrink: 0;
+}
+
+.intro-emergency-ticker-summary {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.54;
+  color: var(--ink);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-emergency-ticker-row.is-flipping {
+    animation: none !important;
+  }
 }
 
 .intro-emergency-item {
