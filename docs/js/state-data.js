@@ -100,6 +100,7 @@
     introEmergencyExpanded: false,
     introWeather: null,
     introSummary: null,
+    introSummaryLoaded: false,
     introSummaryExpanded: false,
     introFocusOverride: [],
     navScrollPhase: "bottom",
@@ -942,34 +943,6 @@
   const WEATHER_CACHE_KEY = "toner_open_meteo_tw_7d_v1";
   const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
 
-  const DEFAULT_AI_SUMMARY_FALLBACK = {
-    updated_at: "",
-    window_label: "過去 24 小時公共新聞提要",
-    lead_summary:
-      "過去 24 小時公共討論聚焦於財政預算協調、民生與交通氣象應變，以及產業供應鏈動向；詳細背景與多方陳述可展開下方完整彙整或進入主報閱讀。",
-    highlights: [
-      {
-        category: "政策",
-        text: "年度預算與能源配套方案進入細項對焦，主管機關陸續公布補充評估說明。",
-      },
-      {
-        category: "民生",
-        text: "受季風天候變化影響，北部與東部交通及農產供應狀況列為近兩日觀察重點。",
-      },
-    ],
-    full_sections: [
-      {
-        category: "政策",
-        headline: "年度預算與公共補助機制審議",
-        summary: "各方就補貼對象、財源結構與執行進度提出對照版本，後續仍待委員會實質審查。",
-      },
-      {
-        category: "民生",
-        headline: "冬季天候變化與跨區疏運整備",
-        summary: "交通與防災單位同步更新邊坡監測及海空運班次提醒，建議民眾出門前留意最新通報。",
-      },
-    ],
-  };
 
   function stripHtmlClean(raw) {
     return String(raw ?? "")
@@ -1244,27 +1217,50 @@
   }
 
   async function loadIntroDashboardData(onAfterUpdate) {
+    let fsData = state.firestoreResult;
+    if (!fsData && typeof fetchFirestoreData === "function") {
+      try {
+        fsData = await fetchFirestoreData();
+      } catch {}
+    }
+
     const syncVer = getSyncVersionToken();
     const jsonData = await fetchJsonOrNull(
       "./intro_dashboard.json",
       syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
     );
-    const embedded = state.systemStatus?.intro_dashboard || null;
-    const sourceObj = embedded && typeof embedded === "object" ? embedded : jsonData;
+    const sourceObj = fsData?.systemStatus || state.systemStatus || jsonData || {};
 
-    const rawSummary = sourceObj?.ai_summary_24h || sourceObj?.summary_24h || null;
-    state.introSummary =
-      rawSummary && typeof rawSummary === "object"
-        ? {
-            updated_at: String(rawSummary.updated_at || "").trim(),
-            window_label: String(rawSummary.window_label || "過去 24 小時公共新聞提要").trim(),
-            lead_summary: String(rawSummary.lead_summary || DEFAULT_AI_SUMMARY_FALLBACK.lead_summary).trim(),
-            highlights: Array.isArray(rawSummary.highlights) ? rawSummary.highlights : DEFAULT_AI_SUMMARY_FALLBACK.highlights,
-            full_sections: Array.isArray(rawSummary.full_sections) ? rawSummary.full_sections : DEFAULT_AI_SUMMARY_FALLBACK.full_sections,
-          }
-        : DEFAULT_AI_SUMMARY_FALLBACK;
+    const rawSummary =
+      sourceObj?.ai_summary_24h ||
+      sourceObj?.intro_dashboard?.ai_summary_24h ||
+      jsonData?.ai_summary_24h ||
+      null;
 
-    state.introFocusOverride = Array.isArray(sourceObj?.focus_override) ? sourceObj.focus_override : [];
+    const hasContent =
+      rawSummary &&
+      typeof rawSummary === "object" &&
+      (Boolean(String(rawSummary.lead_summary || "").trim()) ||
+        (Array.isArray(rawSummary.highlights) && rawSummary.highlights.length > 0));
+
+    if (hasContent) {
+      state.introSummary = {
+        updated_at: String(rawSummary.updated_at || "").trim(),
+        window_label: String(rawSummary.window_label || "過去 24 小時公共新聞提要").trim(),
+        lead_summary: String(rawSummary.lead_summary || "").trim(),
+        highlights: Array.isArray(rawSummary.highlights) ? rawSummary.highlights : [],
+        full_sections: Array.isArray(rawSummary.full_sections) ? rawSummary.full_sections : [],
+      };
+    } else {
+      state.introSummary = null;
+    }
+    state.introSummaryLoaded = true;
+
+    state.introFocusOverride = Array.isArray(sourceObj?.focus_override)
+      ? sourceObj.focus_override
+      : Array.isArray(jsonData?.focus_override)
+        ? jsonData.focus_override
+        : [];
 
     if (!state.introWeather && sourceObj?.weather_7d?.days?.length) {
       state.introWeather = sourceObj.weather_7d;
