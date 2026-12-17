@@ -1464,23 +1464,91 @@
     return sourceObj;
   }
 
+  function extractFocusEventStem(fp) {
+    let s = String(fp || "").trim().replace(/^\d{4,8}[_-]+/, "");
+    let prev = "";
+    while (s && s !== prev) {
+      prev = s;
+      s = s.replace(/[_-]+(?:進展|新階段|更新|追蹤|後續|整理|快訊|深入|完整|v\d+|\d+)$/i, "");
+    }
+    return s.replace(/[_-\s]+/g, "").toLowerCase();
+  }
+
+  function buildFocusTitleBigrams(title) {
+    const cleaned = String(title || "")
+      .replace(/(?:進展|新階段|最新|快訊|更新|追蹤|後續|回應|multiview|多源彙整)/gi, "")
+      .replace(/[\s\p{P}\p{S}]/gu, "")
+      .toLowerCase();
+    const set = new Set();
+    if (!cleaned) return set;
+    if (cleaned.length === 1) {
+      set.add(cleaned);
+      return set;
+    }
+    for (let i = 0; i < cleaned.length - 1; i += 1) {
+      set.add(cleaned.slice(i, i + 2));
+    }
+    return set;
+  }
+
+  function areFocusBigramsSimilar(setA, setB) {
+    if (!setA?.size || !setB?.size) return false;
+    let inter = 0;
+    for (const bg of setA) {
+      if (setB.has(bg)) inter += 1;
+    }
+    if (!inter) return false;
+    const union = setA.size + setB.size - inter;
+    const jaccard = union > 0 ? inter / union : 0;
+    const overlap = inter / Math.min(setA.size, setB.size);
+    return jaccard >= 0.35 || overlap >= 0.5;
+  }
+
+  function buildFocusAncestryFps(item, byFpMap) {
+    const set = new Set();
+    let cur = item;
+    let depth = 0;
+    while (cur && depth < 6) {
+      const fp = String(cur.fp || "").trim();
+      if (fp) set.add(fp);
+      const prevFp = String(cur?.previous_edition?.fp || "").trim();
+      if (!prevFp || set.has(prevFp)) break;
+      set.add(prevFp);
+      cur = byFpMap.get(prevFp) || null;
+      depth += 1;
+    }
+    return set;
+  }
+
   function getIntroFocusItems(limitCount = 4) {
-    if (Array.isArray(state.introFocusOverride) && state.introFocusOverride.length) {
-      return state.introFocusOverride.slice(0, limitCount).map((f, idx) => ({
-        fp: String(f.fp || "").trim(),
-        title: String(f.title || "焦點報導").trim(),
-        category: String(f.category || "焦點").trim(),
-        publishedAt: String(f.published_at || "").trim(),
-        outletCount: Number(f.outlet_count || 0),
-        topicTitle: String(f.topic_title || "").trim(),
-        weight: Number(f.weight || 100 - idx),
-      }));
+    const rawList = (state.articles || []).filter((item) => item && getContentType(item) === "edition");
+    const byFpMap = new Map();
+    for (const item of rawList) {
+      const fp = String(item.fp || "").trim();
+      if (fp && !byFpMap.has(fp)) byFpMap.set(fp, item);
     }
 
     const topicMap = buildTopicLinkMap();
-    const editions = (state.articles || [])
-      .filter((item) => item && getContentType(item) === "edition")
-      .map((item, idx) => {
+    let candidates = [];
+
+    if (Array.isArray(state.introFocusOverride) && state.introFocusOverride.length) {
+      candidates = state.introFocusOverride.map((f, idx) => {
+        const fp = String(f.fp || "").trim();
+        const linked = fp ? byFpMap.get(fp) || null : null;
+        const cat = String(f.category || (linked ? getCategory(linked) : "") || "焦點").trim();
+        return {
+          fp,
+          title: String(f.title || linked?.title || "焦點報導").trim(),
+          category: cat,
+          publishedAt: String(f.published_at || linked?.published_at || "").trim(),
+          outletCount: Number(f.outlet_count ?? (linked ? getOutletCount(linked) : 0)),
+          topicTitle: String(f.topic_title || "").trim(),
+          weight: Number(f.weight || 100 - idx),
+          sourceItem: linked || f,
+        };
+      });
+    } else {
+      candidates = rawList.map((item, idx) => {
         const fp = String(item.fp || `edition-${idx}`).trim();
         const prevFp = String(item?.previous_edition?.fp || "").trim();
         const topicHit = topicMap.get(fp) || (prevFp ? topicMap.get(prevFp) : null) || null;
@@ -1494,15 +1562,74 @@
           outletCount: getOutletCount(item),
           topicTitle: topicHit?.title || "",
           weight,
+          sourceItem: item,
         };
       });
 
-    editions.sort((a, b) => {
-      if (b.weight !== a.weight) return b.weight - a.weight;
-      return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
-    });
+      candidates.sort((a, b) => {
+        if (b.weight !== a.weight) return b.weight - a.weight;
+        return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
+      });
+    }
 
-    return editions.slice(0, limitCount);
+    const picked = [];
+    const seenAncestryFps = new Set();
+    const seenStems = new Set();
+    const seenTopics = new Set();
+    const seenUrls = new Set();
+    const pickedBigrams = [];
+
+    for (const cand of candidates) {
+      if (cand.category === "國際") continue;
+
+      const srcItem = cand.sourceItem || cand;
+      const ancestryFps = buildFocusAncestryFps(srcItem, byFpMap);
+      if (cand.fp) ancestryFps.add(cand.fp);
+      let hasAncestryDup = false;
+      for (const afp of ancestryFps) {
+        if (seenAncestryFps.has(afp)) {
+          hasAncestryDup = true;
+          break;
+        }
+      }
+      if (hasAncestryDup) continue;
+
+      const stem = extractFocusEventStem(cand.fp);
+      if (stem && seenStems.has(stem)) continue;
+
+      const normTopic = String(cand.topicTitle || "").trim().toLowerCase();
+      if (normTopic && seenTopics.has(normTopic)) continue;
+
+      const urlSet = new Set(
+        normalizeSources(srcItem)
+          .map((s) => String(s?.url || "").trim().replace(/\/+$/, "").toLowerCase())
+          .filter(Boolean)
+      );
+      let hasUrlDup = false;
+      for (const u of urlSet) {
+        if (seenUrls.has(u)) {
+          hasUrlDup = true;
+          break;
+        }
+      }
+      if (hasUrlDup) continue;
+
+      const bigrams = buildFocusTitleBigrams(cand.title);
+      if (pickedBigrams.some((prevBg) => areFocusBigramsSimilar(prevBg, bigrams))) {
+        continue;
+      }
+
+      picked.push(cand);
+      for (const afp of ancestryFps) seenAncestryFps.add(afp);
+      if (stem) seenStems.add(stem);
+      if (normTopic) seenTopics.add(normTopic);
+      for (const u of urlSet) seenUrls.add(u);
+      pickedBigrams.push(bigrams);
+
+      if (picked.length >= limitCount) break;
+    }
+
+    return picked;
   }
 
   window.TonerApp = {

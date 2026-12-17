@@ -1478,24 +1478,63 @@
       return;
     }
 
+    const renderCover = window.TonerApp?.renderGradientCoverCardHtml;
+    const resolveCandidates =
+      window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
+
     listEl.innerHTML = items
       .map((item) => {
-        const metaParts = [];
-        if (item.outletCount > 0) metaParts.push(`${item.outletCount} 則來源`);
-        if (item.publishedAt) metaParts.push(formatTime(item.publishedAt));
-        if (item.topicTitle) metaParts.push(`議題：${item.topicTitle}`);
+        const coverTarget = item.sourceItem || item;
+        const timeStr = item.publishedAt ? formatTime(item.publishedAt) : "";
+        const extraMetaParts = [];
+        if (timeStr) extraMetaParts.push(`<time class="story-time">${escapeHtml(timeStr)}</time>`);
+        if (item.outletCount > 0) extraMetaParts.push(`<span class="story-gradient-tag">${item.outletCount} 則</span>`);
+        const extraMeta = extraMetaParts.join("");
+
+        const coverHtml =
+          typeof renderCover === "function"
+            ? renderCover(coverTarget, item.fp, item.category || "焦點", extraMeta)
+            : `
+              <div class="story-gradient-cover" data-gradient-cover-fp="${escapeHtml(item.fp)}">
+                <div class="story-gradient-cover-head">
+                  <div class="story-gradient-head-left">
+                    <span class="story-gradient-tag">${escapeHtml(item.category || "焦點")}</span>
+                  </div>
+                  <div class="story-gradient-head-right">${extraMeta}</div>
+                </div>
+                <div class="story-gradient-cover-title">${escapeHtml(item.title)}</div>
+              </div>
+            `;
 
         return `
           <button type="button" class="intro-focus-card" data-intro-focus-fp="${escapeHtml(item.fp)}">
-            <div class="intro-focus-meta">
-              <span class="intro-focus-cat">${escapeHtml(item.category)}</span>
-              ${metaParts.length ? `<span>· ${escapeHtml(metaParts.join(" · "))}</span>` : ""}
-            </div>
-            <span class="intro-focus-title">${escapeHtml(item.title)}</span>
+            ${coverHtml}
           </button>
         `;
       })
       .join("");
+
+    bindMediaFallbackHandlers(listEl);
+
+    if (typeof resolveCandidates === "function") {
+      items.forEach((item) => {
+        const fp = String(item.fp || "").trim();
+        if (!fp) return;
+        const coverTarget = item.sourceItem || item;
+        const safeSelectorFp =
+          typeof CSS !== "undefined" && typeof CSS.escape === "function"
+            ? CSS.escape(fp)
+            : fp.replace(/["\\]/g, "\\$&");
+        resolveCandidates(coverTarget, fp).then((candidates) => {
+          if (!candidates || (Array.isArray(candidates) && !candidates.length)) return;
+          const card = listEl.querySelector(`[data-intro-focus-fp="${safeSelectorFp}"]`);
+          const gradCard = card?.querySelector(".story-gradient-cover");
+          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
+            window.TonerApp.applyPhotoToCover(gradCard, candidates);
+          }
+        });
+      });
+    }
   }
 
   function renderIntroDashboard() {
