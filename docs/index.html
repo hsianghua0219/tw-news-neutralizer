@@ -30,20 +30,61 @@
           <span class="kicker">T.O.N.E.R.・據事直書・兼聽則明</span>
           <span class="brand-title-row">
             <h1>臺灣觀聞摘錄</h1>
-            <svg class="brand-cat-icon" viewBox="0 0 57 39" aria-hidden="true">
-              <!-- 貓咪頭部與身體 -->
-              <path d="M8.5 14.2L7 6l7.8 3.6A13.5 13.5 0 0 1 18.5 9c1.5 0 3 .25 4.3.72L30.6 6l-1.5 8.2c.85 1.7 1.25 3.5 1.25 5.4 0 6.5-5.2 10.9-11.85 10.9S6.6 26.1 6.6 19.6c0-1.9.4-3.7 1.9-5.4Z"/>
-              <path d="M14.4 29.8c-.9 2.5-1.2 5-.9 7.4h10.4c.3-2.4 0-4.9-.9-7.4"/>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="brand-cat-logo" aria-hidden="true">
+              <!-- 可選：如果想直接當 App 圖示或 Favicon，取消下方註解加上圓角底色 -->
+              <!-- <rect width="100" height="100" rx="22" fill="#FFFDF9"/> -->
             
-              <!-- 麥克風群組：移至左側並逆時針旋轉 45 度 (-45deg) -->
-              <g transform="translate(-33, 2) rotate(-45 40.8 16)">
-                <circle cx="40.8" cy="10.2" r="4.2"/>
-                <path d="M37.6 9.2h6.4M37.4 11.4h6.8"/>
-                <path d="M38.6 14.1h4.4l-.8 12.2h-2.8Z"/>
+              <g fill="none" stroke="#2D3142" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                
+                <!-- 1. [底層] 尾巴後段：從身體伸出，往右繞進麥克風握把「後面」 -->
+                <path d="M55 77 C65 77 77 71 75 61 C74 56 68 54 64 56" />
+            
+                <!-- Q版小貓身體與小腳 -->
+                <path d="M27 72 C24 81 30 85 37 83 C40 82 44 82 47 83 C54 85 60 81 57 72" fill="#FFFFFF" />
+                <!-- 左右小手 -->
+                <path d="M31 73 C31 77 35 77 36 74" />
+                <path d="M48 74 C49 77 53 77 53 73" />
+            
+                <!-- Q版小貓頭部與耳朵 -->
+                <path d="M21 44 L23 23 L37 33 C40 32 44 32 47 33 L61 23 L63 44 C66 56 59 69 42 69 C25 69 18 56 21 44 Z" fill="#FFFFFF" />
+            
+                <!-- 耳朵內側粉紅填充 -->
+                <path d="M25.5 38 L26.5 29 L33 34 Z" fill="#FFCAD4" stroke="none" />
+                <path d="M58.5 38 L57.5 29 L51 34 Z" fill="#FFCAD4" stroke="none" />
+            
+                <!-- 圓圓大眼（微光亮點） -->
+                <circle cx="33" cy="50" r="3.6" fill="#2D3142" stroke="none" />
+                <circle cx="31.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
+                <circle cx="51" cy="50" r="3.6" fill="#2D3142" stroke="none" />
+                <circle cx="49.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
+            
+                <!-- 害羞腮紅 -->
+                <ellipse cx="26.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
+                <ellipse cx="57.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
+            
+                <!-- 可愛貓咪嘴巴 (w) 與小鼻子 -->
+                <path d="M37 56 Q39.5 60 42 56 Q44.5 60 47 56" stroke-width="2.8" />
+                <circle cx="42" cy="54.2" r="1.4" fill="#2D3142" stroke="none" />
+            
+                <!-- 2. [中層] 右側麥克風：微傾順時針 22 度 -->
+                <g transform="translate(76, 48) rotate(22)">
+                  <!-- 麥克風握把 -->
+                  <path d="M-4.5 2 L4.5 2 L3.2 22 C3.2 24 -3.2 24 -3.2 22 Z" fill="#FFD166" />
+                  <!-- 握把開關小圓點 -->
+                  <circle cx="0" cy="11" r="1.4" fill="#2D3142" stroke="none" />
+                  <!-- 麥克風圓頭 -->
+                  <circle cx="0" cy="-6" r="10.5" fill="#F4F5F7" />
+                  <!-- 麥克風金屬網格線 -->
+                  <path d="M-10.2 -6 L10.2 -6" stroke-width="3" />
+                  <path d="M-8.5 -10.5 L8.5 -10.5" stroke-width="2.4" />
+                  <path d="M-8.5 -1.5 L8.5 -1.5" stroke-width="2.4" />
+                </g>
+            
+                <!-- 3. [頂層] 尾巴前段：從麥克風握把左側「正面」橫跨過去，再可愛地向上勾起 -->
+                <!-- 先畫一層稍粗的底色描邊(可選，目前省略以維持極簡線條感)，直接畫主線條 -->
+                <path d="M64 56 C61 61 67 65 76 62 C82 60 85 55 83 51" />
+            
               </g>
-            
-              <!-- 麥克風線 / 貓尾巴 -->
-              <path d="M24.2 34.6c5.4.3 10.4-1.2 13.2-4.2 2.2-2.3 1.8-5.8-.7-7.2-2.2-1.2-4.8.2-5 2.5-.2 2.1 1.8 3.6 4.4 3.2 2.8-.4 5.2-2.4 6.5-4.7"/>
             </svg>
           </span>
         </a>
