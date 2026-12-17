@@ -54,13 +54,20 @@
 
   <section id="intro-dashboard" class="intro-dashboard" aria-label="進站首頁看板">
     <div class="intro-dashboard-inner">
-      <section id="intro-emergency-block" class="intro-block intro-emergency-block" aria-labelledby="intro-emergency-heading" hidden>
+      <section id="intro-emergency-block" class="intro-block intro-emergency-block" aria-labelledby="intro-emergency-heading">
         <div class="intro-block-head">
           <div class="intro-block-title-wrap">
             <h2 id="intro-emergency-heading" class="intro-block-title">急難快報</h2>
             <span id="intro-emergency-meta" class="intro-block-meta"></span>
           </div>
           <button id="intro-emergency-toggle" type="button" class="intro-toggle-btn" aria-expanded="false" hidden>展開全部</button>
+        </div>
+        <div id="intro-emergency-controls" class="intro-emergency-controls" hidden>
+          <div id="intro-emergency-cats" class="intro-emergency-cats" role="group" aria-label="示警類別篩選"></div>
+          <div class="intro-emergency-search-row">
+            <input id="intro-emergency-search" type="search" class="intro-emergency-search" placeholder="篩選關鍵字（標題、單位、內容）" aria-label="篩選示警關鍵字">
+            <button id="intro-emergency-expired-toggle" type="button" class="intro-toggle-btn intro-emergency-expired-btn" aria-pressed="false" hidden>顯示已過期</button>
+          </div>
         </div>
         <div id="intro-emergency-list" class="intro-emergency-list"></div>
       </section>
