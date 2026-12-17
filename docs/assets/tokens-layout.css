@@ -454,6 +454,117 @@ body {
   overflow-x: auto;
 }
 
+.intro-emergency-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--notice-bd);
+}
+
+.intro-emergency-controls[hidden] {
+  display: none;
+}
+
+.intro-emergency-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.intro-emergency-cat-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  min-height: 26px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.intro-emergency-cat-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.intro-emergency-cat-btn[aria-pressed="true"] {
+  border-color: var(--notice-bd);
+  background: var(--surface-subtle);
+  color: var(--notice-fg);
+  font-weight: 700;
+}
+
+.intro-emergency-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-emergency-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  min-height: 30px;
+  border-radius: var(--radius-sm);
+}
+
+.intro-emergency-search::placeholder {
+  color: var(--ink-muted);
+}
+
+.intro-emergency-search:focus {
+  outline: none;
+  border-color: var(--notice-bd);
+}
+
+.intro-emergency-expired-btn[aria-pressed="true"] {
+  border-color: var(--notice-bd);
+  background: var(--surface);
+  color: var(--notice-fg);
+}
+
+.intro-emergency-window {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-emergency-item.is-expired {
+  opacity: 0.78;
+}
+
+.intro-emergency-expired-tag {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+}
+
+.intro-emergency-empty {
+  padding: 12px;
+  border: 1px dashed var(--notice-bd);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
 /* 2. 簡易七日天氣區塊（Open-Meteo 全臺綜合） */
 .intro-weather-note {
   margin: 0 0 10px;

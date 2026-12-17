@@ -35,6 +35,10 @@
     introEmergencyBlock: document.getElementById("intro-emergency-block"),
     introEmergencyMeta: document.getElementById("intro-emergency-meta"),
     introEmergencyToggle: document.getElementById("intro-emergency-toggle"),
+    introEmergencyControls: document.getElementById("intro-emergency-controls"),
+    introEmergencyCats: document.getElementById("intro-emergency-cats"),
+    introEmergencySearch: document.getElementById("intro-emergency-search"),
+    introEmergencyExpiredToggle: document.getElementById("intro-emergency-expired-toggle"),
     introEmergencyList: document.getElementById("intro-emergency-list"),
     introWeatherMeta: document.getElementById("intro-weather-meta"),
     introWeatherNote: document.getElementById("intro-weather-note"),
@@ -95,11 +99,15 @@
     editionDetailExpanded: false,
     expandedTopicId: "",
     detailCache: new Map(),
+    introEmergencyAllAlerts: [],
     introEmergencyAlerts: [],
     introEmergencyUpdatedAt: "",
     introEmergencyLoaded: false,
     introEmergencyError: null,
     introEmergencyExpanded: false,
+    introEmergencyCategory: "all",
+    introEmergencyKeyword: "",
+    introEmergencyShowExpired: false,
     introWeather: null,
     introSummary: null,
     introSummaryLoaded: false,
@@ -958,17 +966,20 @@
 
   /* ------------------------------------------------------------------------
      進站首頁看板資料管線：
-     1. NCDR 即時防災資訊 (JSONAtomFeeds.ashx) 生效警情篩選
+     1. NCDR 示警資料（Google 試算表 CSV）解析與生效篩選
      2. Open-Meteo 全臺七日綜合氣象預報
-     3. 24 小時新聞摘要懶人包 JSON 介面與結構化 Mock Fallback
+     3. 24 小時新聞摘要懶人包 JSON 介面
      4. 高權重多源彙整重點關注自動擷取
      ------------------------------------------------------------------------ */
-  const NCDR_DEFAULT_FEED_URL = "https://alerts.ncdr.nat.gov.tw/webapi/JSONAtomFeeds.ashx";
+  const CSV_BASE =
+    "https[:]//docs[.]google[.]com/spreadsheets/d/e/2PACX-1vRjwuiV2t9gIuSLUbHCIhKU43rb_CUpC5hS2B-U7oZkfSZAieOl5zRNzyP3KCkYU3ldSHO5d8z3rLjJ/pub";
+  const CSV_QUERY = "?gid=1286526689&single=true&output=csv";
+  const ALERTS_CSV_URL = (CSV_BASE + CSV_QUERY).replaceAll("[:]", ":").replaceAll("[.]", ".");
+
   const OPEN_METEO_TW_URL =
     "https://api.open-meteo.com/v1/forecast?latitude=25.0330,24.1477,22.6273,23.9872&longitude=121.5654,120.6736,120.3014,121.6015&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7";
   const WEATHER_CACHE_KEY = "toner_open_meteo_tw_7d_v1";
   const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
-
 
   function stripHtmlClean(raw) {
     return String(raw ?? "")
@@ -993,7 +1004,7 @@
     }
 
     const twMatch = s.match(
-      /^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\s+(?:(上午|下午|AM|PM)\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?$/i
+      /^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\s+(?:(上午|下午|AM|PM)\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?$/i
     );
     if (twMatch) {
       const yyyy = Number(twMatch[1]);
@@ -1018,74 +1029,156 @@
     return Number.isFinite(fallbackMs) ? fallbackMs : NaN;
   }
 
-  function extractNcdrLinkUrl(linkField) {
-    const pickHref = (obj) => {
-      if (!obj || typeof obj !== "object") return "";
-      const raw = String(obj["@href"] || obj.href || obj.url || "").trim();
-      return isSafeHttpUrl(raw) ? raw : "";
-    };
-    if (Array.isArray(linkField)) {
-      const alt = linkField.find((l) => String(l?.["@rel"] || l?.rel || "").toLowerCase() === "alternate");
-      return pickHref(alt) || pickHref(linkField[0]);
+  function parseCsvRows(csvText) {
+    const cleaned = String(csvText ?? "").replace(/^\uFEFF/, "");
+    if (!cleaned.trim()) return [];
+
+    const rows = [];
+    let currentRow = [];
+    let currentField = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < cleaned.length; i += 1) {
+      const ch = cleaned[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (cleaned[i + 1] === '"') {
+            currentField += '"';
+            i += 1;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          currentField += ch;
+        }
+        continue;
+      }
+
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        currentRow.push(currentField);
+        currentField = "";
+      } else if (ch === "\r") {
+        if (cleaned[i + 1] === "\n") i += 1;
+        currentRow.push(currentField);
+        rows.push(currentRow);
+        currentRow = [];
+        currentField = "";
+      } else if (ch === "\n") {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+        currentRow = [];
+        currentField = "";
+      } else {
+        currentField += ch;
+      }
     }
-    return pickHref(linkField);
+
+    if (currentField.length > 0 || currentRow.length > 0) {
+      currentRow.push(currentField);
+      rows.push(currentRow);
+    }
+
+    return rows.filter((row) => row.some((cell) => String(cell ?? "").trim() !== ""));
   }
 
-  function filterActiveNcdrEntries(payload, nowMs = Date.now()) {
-    if (!payload || typeof payload !== "object") return [];
-    const rawList = Array.isArray(payload.entry)
-      ? payload.entry
-      : payload.entry && typeof payload.entry === "object"
-        ? [payload.entry]
-        : [];
+  function parseNcdrCsvAlerts(csvText, nowMs = Date.now()) {
+    const rows = parseCsvRows(csvText);
+    if (!rows.length) return [];
 
-    const active = [];
-    for (const entry of rawList) {
-      if (!entry || typeof entry !== "object") continue;
+    const defaultHeaders = [
+      "id",
+      "title",
+      "updated",
+      "author",
+      "category",
+      "effective",
+      "expires",
+      "summary",
+      "cap_url",
+    ];
+    const headerRow = rows[0].map((col) => String(col ?? "").trim().toLowerCase());
+    const hasHeader =
+      headerRow.includes("id") ||
+      headerRow.includes("title") ||
+      headerRow.includes("expires") ||
+      headerRow.includes("cap_url");
+    const keys = hasHeader ? headerRow : defaultHeaders;
+    const dataRows = hasHeader ? rows.slice(1) : rows;
 
-      const status = String(entry.status || "").trim().toLowerCase();
-      if (status && status !== "actual") continue;
+    const alerts = [];
+    for (const cols of dataRows) {
+      const record = {};
+      for (let idx = 0; idx < keys.length; idx += 1) {
+        const key = keys[idx] || defaultHeaders[idx] || `col_${idx}`;
+        record[key] = String(cols[idx] ?? "").trim();
+      }
 
-      const msgType = String(entry.msgType || "").trim().toLowerCase();
-      if (msgType === "cancel") continue;
+      const id = stripHtmlClean(record.id);
+      const title = stripHtmlClean(record.title);
+      const updated = String(record.updated || "").trim();
+      const author = stripHtmlClean(record.author);
+      const category = stripHtmlClean(record.category);
+      const effective = String(record.effective || "").trim();
+      const expires = String(record.expires || "").trim();
+      const summary = stripHtmlClean(record.summary);
+      const rawCapUrl = String(record.cap_url || "").trim();
+      const capUrl = isSafeHttpUrl(rawCapUrl) ? rawCapUrl : "";
 
-      const effectiveMs = parseNcdrTimestampMs(entry.effective);
-      if (Number.isFinite(effectiveMs) && effectiveMs > nowMs) continue;
+      if (!id && !title && !summary) continue;
 
-      const expiresMs = parseNcdrTimestampMs(entry.expires);
-      if (Number.isFinite(expiresMs) && expiresMs <= nowMs) continue;
+      const updatedMs = parseNcdrTimestampMs(updated);
+      const effectiveMs = parseNcdrTimestampMs(effective);
+      const expiresMs = parseNcdrTimestampMs(expires);
+      const isExpired = Number.isFinite(expiresMs) && expiresMs <= nowMs;
+      const isNotYetEffective = Number.isFinite(effectiveMs) && effectiveMs > nowMs;
 
-      const updatedMs = parseNcdrTimestampMs(entry.updated);
-      const summaryRaw =
-        typeof entry.summary === "object" && entry.summary !== null
-          ? entry.summary["#text"] ?? entry.summary.text ?? ""
-          : entry.summary ?? "";
-      const catTerm =
-        typeof entry.category === "object" && entry.category !== null
-          ? entry.category["@term"] ?? entry.category.term ?? ""
-          : entry.category ?? "";
-      const authorName =
-        typeof entry.author === "object" && entry.author !== null
-          ? entry.author.name ?? ""
-          : entry.author ?? "";
-
-      active.push({
-        id: String(entry.id || "").trim(),
-        title: stripHtmlClean(entry.title) || stripHtmlClean(catTerm) || "防災警特報",
-        category: stripHtmlClean(catTerm) || stripHtmlClean(entry.title) || "警特報",
-        source: stripHtmlClean(authorName) || "防災機關",
-        summary: stripHtmlClean(summaryRaw),
-        url: extractNcdrLinkUrl(entry.link),
-        updatedAt: String(entry.updated || "").trim(),
+      alerts.push({
+        id,
+        title: title || category || "防災示警",
+        category: category || title || "示警",
+        author: author || "防災機關",
+        source: author || "防災機關",
+        updated,
+        updatedAt: updated,
         updatedMs: Number.isFinite(updatedMs) ? updatedMs : effectiveMs || 0,
-        effectiveStr: String(entry.effective || "").trim(),
-        expiresStr: String(entry.expires || "").trim(),
-        msgType: String(entry.msgType || "").trim(),
+        effective,
+        effectiveStr: effective,
+        effectiveMs,
+        expires,
+        expiresStr: expires,
+        expiresMs,
+        summary,
+        cap_url: capUrl,
+        url: capUrl,
+        isExpired,
+        isNotYetEffective,
+        isActive: !isExpired && !isNotYetEffective,
       });
     }
 
-    active.sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0));
-    return active;
+    alerts.sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0));
+    return alerts;
+  }
+
+  function getFilteredEmergencyAlerts() {
+    const base = Array.isArray(state.introEmergencyAllAlerts) ? state.introEmergencyAllAlerts : [];
+    const pool = state.introEmergencyShowExpired
+      ? base
+      : base.filter((item) => item && !item.isExpired);
+
+    const cat = String(state.introEmergencyCategory || "all").trim();
+    const kw = String(state.introEmergencyKeyword || "").trim().toLowerCase();
+
+    return pool.filter((item) => {
+      if (cat && cat !== "all" && item.category !== cat) return false;
+      if (kw) {
+        const hay = `${item.category} ${item.title} ${item.author} ${item.summary} ${item.id}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
   }
 
   async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
@@ -1106,27 +1199,35 @@
     }
   }
 
-  async function fetchJsonWithDiagnostics(url, timeoutMs = 6000) {
+  async function fetchTextWithDiagnostics(url, timeoutMs = 8000) {
     const controller = typeof AbortController === "function" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
     try {
       const res = await fetch(url, {
         cache: "no-cache",
-        headers: { Accept: "application/json" },
+        headers: { Accept: "text/csv,text/plain;q=0.9,*/*;q=0.8" },
         signal: controller ? controller.signal : undefined,
       });
       if (!res.ok) {
         return {
           ok: false,
-          data: null,
+          text: "",
           error: `HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}`,
         };
       }
-      const data = await res.json();
-      if (!data || typeof data !== "object") {
-        return { ok: false, data: null, error: "來源回傳非預期 JSON 物件格式" };
+      const text = await res.text();
+      if (!text || !text.trim()) {
+        return { ok: false, text: "", error: "CSV 回應內容為空白" };
       }
-      return { ok: true, data, error: "" };
+      const trimmedHead = text.trimStart().slice(0, 32).toLowerCase();
+      if (trimmedHead.startsWith("<!doctype") || trimmedHead.startsWith("<html")) {
+        return {
+          ok: false,
+          text: "",
+          error: "來源回傳 HTML 頁面而非 CSV（請確認 Google 試算表「發布到網路」CSV 權限設定）",
+        };
+      }
+      return { ok: true, text, error: "" };
     } catch (err) {
       const isAbort = err && typeof err === "object" && err.name === "AbortError";
       const reason = isAbort
@@ -1134,52 +1235,42 @@
         : err instanceof Error
           ? `${err.name}: ${err.message}`
           : String(err || "未知連線錯誤");
-      return { ok: false, data: null, error: reason };
+      return { ok: false, text: "", error: reason };
     } finally {
       if (timer) clearTimeout(timer);
     }
   }
 
   async function loadNcdrActiveAlerts(onAfterUpdate) {
-    const feedUrl = String(state.systemStatus?.ncdr_feed_url || NCDR_DEFAULT_FEED_URL).trim();
-    let payload = null;
-    let fetchErrMsg = "";
+    const csvUrl = String(state.systemStatus?.ncdr_csv_url || ALERTS_CSV_URL).trim();
+    let res = { ok: false, text: "", error: "" };
 
-    if (isSafeHttpUrl(feedUrl)) {
-      const primaryRes = await fetchJsonWithDiagnostics(feedUrl, 6000);
-      if (primaryRes.ok) {
-        payload = primaryRes.data;
-      } else {
-        fetchErrMsg = primaryRes.error || "無法讀取 NCDR 來源 RSS";
-      }
+    if (isSafeHttpUrl(csvUrl)) {
+      res = await fetchTextWithDiagnostics(csvUrl, 8000);
     } else {
-      fetchErrMsg = `不合法的急難來源網址：${feedUrl || "(空白)"}`;
-    }
-
-    if (!payload) {
-      const fallbackData = await fetchJsonOrNull("./ncdr_alerts.json", { cache: "no-cache" });
-      if (fallbackData && typeof fallbackData === "object") {
-        payload = fallbackData;
-        fetchErrMsg = "";
-      }
+      res = { ok: false, text: "", error: `不合法的 CSV 來源網址：${csvUrl || "(空白)"}` };
     }
 
     state.introEmergencyLoaded = true;
-    if (payload && typeof payload === "object") {
-      state.introEmergencyUpdatedAt = String(payload.updated || "").trim();
-      state.introEmergencyAlerts = filterActiveNcdrEntries(payload, Date.now());
+    if (res.ok) {
+      const nowMs = Date.now();
+      const allAlerts = parseNcdrCsvAlerts(res.text, nowMs);
+      state.introEmergencyAllAlerts = allAlerts;
+      state.introEmergencyAlerts = allAlerts.filter((item) => !item.isExpired);
+      state.introEmergencyUpdatedAt = allAlerts.find((item) => item.updated)?.updated || "";
       state.introEmergencyError = null;
     } else {
       const nowIso = new Date().toISOString();
-      state.introEmergencyUpdatedAt = "";
+      state.introEmergencyAllAlerts = [];
       state.introEmergencyAlerts = [];
+      state.introEmergencyUpdatedAt = "";
       state.introEmergencyError = {
-        url: feedUrl,
-        message: "急難快報來源 RSS 讀取失敗（請檢視網路連線、跨網域 CORS 限制或來源狀態）。",
-        detail: fetchErrMsg || "Fetch returned empty or invalid JSON",
+        url: csvUrl,
+        message: "急難快報來源 CSV 讀取失敗（請檢視網路連線、跨網域 CORS 限制或試算表發布狀態）。",
+        detail: res.error || "Fetch returned empty CSV",
         timestamp: nowIso,
       };
-      console.error("[TonerApp][NCDR RSS] 急難快報來源抓取失敗：", state.introEmergencyError);
+      console.error("[TonerApp][NCDR CSV] 急難快報來源抓取失敗：", state.introEmergencyError);
     }
 
     if (typeof onAfterUpdate === "function") onAfterUpdate();
@@ -1433,8 +1524,11 @@
     ensureArticleDetail,
     toggleArticleDetail,
     loadFeedsAndTopics,
+    ALERTS_CSV_URL,
     parseNcdrTimestampMs,
-    filterActiveNcdrEntries,
+    parseCsvRows,
+    parseNcdrCsvAlerts,
+    getFilteredEmergencyAlerts,
     loadNcdrActiveAlerts,
     loadOpenMeteoTaiwan7Day,
     loadIntroDashboardData,

@@ -25,6 +25,7 @@
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
+    getFilteredEmergencyAlerts,
     getIntroFocusItems,
   } = window.TonerApp;
 
@@ -1122,21 +1123,34 @@
     const listEl = els.introEmergencyList;
     const metaEl = els.introEmergencyMeta;
     const toggleBtn = els.introEmergencyToggle;
+    const controlsEl = els.introEmergencyControls;
+    const catsEl = els.introEmergencyCats;
+    const expiredBtn = els.introEmergencyExpiredToggle;
     if (!block || !listEl) return;
+
+    block.hidden = false;
+
+    if (!state.introEmergencyLoaded) {
+      if (metaEl) metaEl.textContent = "資料讀取中…";
+      if (toggleBtn) toggleBtn.hidden = true;
+      if (controlsEl) controlsEl.hidden = true;
+      listEl.innerHTML = `<div class="intro-emergency-empty">正在讀取 NCDR 示警資料…</div>`;
+      return;
+    }
 
     const errInfo = state.introEmergencyError;
     if (errInfo) {
-      block.hidden = false;
       const errTime = errInfo.timestamp ? formatTime(errInfo.timestamp) : "";
       if (metaEl) {
         metaEl.textContent = errTime ? `來源讀取異常 · ${errTime}` : "來源讀取異常";
       }
       if (toggleBtn) toggleBtn.hidden = true;
+      if (controlsEl) controlsEl.hidden = true;
 
       listEl.innerHTML = `
         <div class="intro-emergency-error-log" role="alert">
           <div class="intro-emergency-error-title">無法取得急難快報來源資料</div>
-          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || "NCDR RSS 讀取失敗。")}</p>
+          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || "NCDR CSV 讀取失敗。")}</p>
           <pre class="intro-emergency-error-detail">${escapeHtml(
             `[ERROR LOG] ${errInfo.timestamp || ""}\nURL: ${errInfo.url || ""}\nDetail: ${errInfo.detail || "Unknown error"}`
           )}</pre>
@@ -1145,48 +1159,115 @@
       return;
     }
 
-    const alerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
-    if (!alerts.length) {
-      block.hidden = true;
-      listEl.innerHTML = "";
-      if (metaEl) metaEl.textContent = "";
-      if (toggleBtn) toggleBtn.hidden = true;
-      return;
+    const allAlerts = Array.isArray(state.introEmergencyAllAlerts) ? state.introEmergencyAllAlerts : [];
+    const activeAlerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
+    const expiredCount = allAlerts.filter((item) => item.isExpired).length;
+
+    const categorySource = state.introEmergencyShowExpired ? allAlerts : activeAlerts;
+    const categories = [];
+    for (const item of categorySource) {
+      const c = String(item?.category || "").trim();
+      if (c && !categories.includes(c)) categories.push(c);
+    }
+    if (state.introEmergencyCategory !== "all" && !categories.includes(state.introEmergencyCategory)) {
+      state.introEmergencyCategory = "all";
     }
 
-    block.hidden = false;
+    const filteredAlerts =
+      typeof getFilteredEmergencyAlerts === "function" ? getFilteredEmergencyAlerts() : activeAlerts;
+
     const updatedStr = state.introEmergencyUpdatedAt ? formatTime(state.introEmergencyUpdatedAt) : "";
     if (metaEl) {
-      metaEl.textContent = updatedStr
-        ? `NCDR 生效中 ${alerts.length} 則 · 更新 ${updatedStr}`
-        : `NCDR 生效中 ${alerts.length} 則`;
+      const baseMeta = activeAlerts.length
+        ? `NCDR 生效中 ${activeAlerts.length} 則`
+        : "目前無有效示警";
+      metaEl.textContent = updatedStr ? `${baseMeta} · 更新 ${updatedStr}` : baseMeta;
     }
 
-    const canExpand = alerts.length > 2;
+    if (controlsEl) {
+      const showControls = allAlerts.length > 0;
+      controlsEl.hidden = !showControls;
+      if (showControls) {
+        if (catsEl) {
+          const chips = [
+            { value: "all", label: `全部（${categorySource.length}）` },
+            ...categories.map((catName) => ({
+              value: catName,
+              label: `${catName}（${categorySource.filter((it) => it.category === catName).length}）`,
+            })),
+          ];
+          catsEl.innerHTML = chips
+            .map(
+              (chip) =>
+                `<button type="button" class="intro-emergency-cat-btn" data-emergency-cat="${escapeHtml(chip.value)}" aria-pressed="${
+                  state.introEmergencyCategory === chip.value ? "true" : "false"
+                }">${escapeHtml(chip.label)}</button>`
+            )
+            .join("");
+        }
+
+        if (expiredBtn) {
+          expiredBtn.hidden = expiredCount === 0;
+          expiredBtn.setAttribute("aria-pressed", state.introEmergencyShowExpired ? "true" : "false");
+          expiredBtn.textContent = state.introEmergencyShowExpired
+            ? "僅看有效示警"
+            : `顯示已過期（${expiredCount}）`;
+        }
+      }
+    }
+
+    const canExpand = filteredAlerts.length > 2;
     if (toggleBtn) {
       toggleBtn.hidden = !canExpand;
       toggleBtn.setAttribute("aria-expanded", state.introEmergencyExpanded ? "true" : "false");
-      toggleBtn.textContent = state.introEmergencyExpanded ? "收合快報" : `展開全部（${alerts.length} 則）`;
+      toggleBtn.textContent = state.introEmergencyExpanded
+        ? "收合快報"
+        : `展開全部（${filteredAlerts.length} 則）`;
     }
 
-    const visible = state.introEmergencyExpanded ? alerts : alerts.slice(0, 2);
+    if (!filteredAlerts.length) {
+      const hasUserFilter =
+        state.introEmergencyCategory !== "all" || Boolean(String(state.introEmergencyKeyword || "").trim());
+      let emptyMsg = "目前無有效示警";
+      if (hasUserFilter && categorySource.length > 0) {
+        emptyMsg = "沒有符合目前類別或關鍵字條件的示警";
+      } else if (!state.introEmergencyShowExpired && expiredCount > 0) {
+        emptyMsg = `目前無有效示警（共 ${expiredCount} 筆資料皆已逾期）`;
+      }
+      listEl.innerHTML = `<div class="intro-emergency-empty">${escapeHtml(emptyMsg)}</div>`;
+      return;
+    }
+
+    const visible = state.introEmergencyExpanded ? filteredAlerts : filteredAlerts.slice(0, 2);
     listEl.innerHTML = visible
       .map((item) => {
-        const timeText = item.updatedAt ? formatTime(item.updatedAt) : item.effectiveStr || "";
-        const expiresText = item.expiresStr ? `有效至 ${item.expiresStr}` : "";
-        const metaParts = [item.source, timeText, expiresText].filter(Boolean);
+        const updatedText = item.updatedAt ? `更新 ${formatTime(item.updatedAt)}` : "";
+        const metaParts = [item.author || item.source, updatedText].filter(Boolean);
+        const effStr = item.effectiveStr || item.effective || "";
+        const expStr = item.expiresStr || item.expires || "";
+        const windowStr =
+          effStr && expStr
+            ? `${effStr} ～ ${expStr}`
+            : effStr
+              ? `${effStr} 起`
+              : expStr
+                ? `至 ${expStr}`
+                : "";
+        const capHref = item.cap_url || item.url || "";
         const linkHtml =
-          item.url && isSafeHttpUrl(item.url)
-            ? `<a class="intro-emergency-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">查看原始 CAP 通報 ↗</a>`
+          capHref && isSafeHttpUrl(capHref)
+            ? `<a class="intro-emergency-link" href="${escapeHtml(capHref)}" target="_blank" rel="noopener noreferrer">查看原始 CAP 示警 ↗</a>`
             : "";
 
         return `
-          <article class="intro-emergency-item">
+          <article class="intro-emergency-item ${item.isExpired ? "is-expired" : ""}">
             <div class="intro-emergency-meta-row">
               <span class="intro-emergency-cat">${escapeHtml(item.category)}</span>
+              ${item.isExpired ? `<span class="intro-emergency-expired-tag">已過期</span>` : ""}
               <span>${escapeHtml(metaParts.join(" · "))}</span>
             </div>
             <h3 class="intro-emergency-title">${escapeHtml(item.title)}</h3>
+            ${windowStr ? `<p class="intro-emergency-window">有效時段：${escapeHtml(windowStr)}</p>` : ""}
             ${item.summary ? `<p class="intro-emergency-summary">${escapeHtml(item.summary)}</p>` : ""}
             ${linkHtml}
           </article>

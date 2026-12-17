@@ -399,6 +399,32 @@
       });
     }
 
+    if (els.introEmergencyCats) {
+      els.introEmergencyCats.addEventListener("click", (e) => {
+        const catBtn = e.target.closest("[data-emergency-cat]");
+        if (!catBtn) return;
+        state.introEmergencyCategory = catBtn.getAttribute("data-emergency-cat") || "all";
+        renderIntroEmergencyBlock();
+        requestAnimationFrame(syncNavDockState);
+      });
+    }
+
+    if (els.introEmergencySearch) {
+      els.introEmergencySearch.addEventListener("input", (e) => {
+        state.introEmergencyKeyword = String(e.target.value || "");
+        renderIntroEmergencyBlock();
+        requestAnimationFrame(syncNavDockState);
+      });
+    }
+
+    if (els.introEmergencyExpiredToggle) {
+      els.introEmergencyExpiredToggle.addEventListener("click", () => {
+        state.introEmergencyShowExpired = !state.introEmergencyShowExpired;
+        renderIntroEmergencyBlock();
+        requestAnimationFrame(syncNavDockState);
+      });
+    }
+
     if (els.introSummaryToggle) {
       els.introSummaryToggle.addEventListener("click", () => {
         state.introSummaryExpanded = !state.introSummaryExpanded;
@@ -590,7 +616,7 @@
       const t = e.touches[0];
       const now = Date.now();
       touchStartedInHorizontalScroll = Boolean(
-        e.target.closest(".intro-weather-grid, .category-bar, .publication-nav-inner")
+        e.target.closest(".intro-emergency-controls, .intro-weather-grid, .category-bar, .publication-nav-inner")
       );
       inContinuousSwipe = lastTouchEndTime > 0 && now - lastTouchEndTime <= CONTINUOUS_SWIPE_WINDOW_MS;
       touchStartX = t.clientX;
