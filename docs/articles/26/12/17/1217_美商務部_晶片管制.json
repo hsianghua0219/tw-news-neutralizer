@@ -1,0 +1,226 @@
+{
+  "importance_score": 62.6,
+  "category": "國際",
+  "slot": "run_0250",
+  "source_names": [
+    "中央通訊社",
+    "鉅亨網",
+    "Yahoo奇摩新聞",
+    "ETtoday新聞雲 on MSN",
+    "中時新聞網"
+  ],
+  "google_hot_score": 9.38,
+  "fp": "1217_美商務部_晶片管制",
+  "google_hot_rank": 16,
+  "needs_followup": false,
+  "notice": "",
+  "updated_at": "2026-12-18T02:50:11+08:00",
+  "supplemental_refs": [
+    {
+      "google_fallback": true,
+      "batch_code": "N6",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wSEpITDBGRU9TWWUtV3B5djVUTkZibWhaeGl6Z2k4MG41bzdwWTdjNUpudnVIbk1vd0paTUlzTV9hdmRTalZVWmltc01JMG8?oc=5",
+      "google_hot_score": 9.38,
+      "title": "盧特尼克曝延後封殺Megaspeed原因：習近平訪白宮",
+      "role": "相關新聞",
+      "google_hot_rank": 16,
+      "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wSEpITDBGRU9TWWUtV3B5djVUTkZibWhaeGl6Z2k4MG41bzdwWTdjNUpudnVIbk1vd0paTUlzTV9hdmRTalZVWmltc01JMG8?oc=5",
+      "summary": "盧特尼克曝延後封殺Megaspeed原因：習近平訪白宮 鉅亨網 不滿晶片輸中管制！黃仁勳傳簡訊怨1.3兆生意飛了 盧特尼克全抖出 自由財經 美參議員沃倫指責商務部長偏袒英偉達，並質疑其家族企業存在利益衝突 鉅亨網 「貝森特說錯了！」盧特尼克否認拖延將Megaspeed列入黑名單 Yahoo股市 美商務部長將赴參議院作證 將聚焦輝達晶片管制議題 公視新聞",
+      "published_at": "2026-12-17T23:21:40+08:00",
+      "source": "鉅亨網"
+    }
+  ],
+  "content_type": "edition",
+  "primary_source": {
+    "published_at": "2026-12-17T23:19:40+08:00",
+    "batch_code": "N2",
+    "role": "整合採納",
+    "title": "盧特尼克赴參院作證 稱輝達晶片流入中國、黃樂會被起訴",
+    "source": "中央通訊社",
+    "id": "https://www.cna.com.tw/news/aopl/202612170380.aspx",
+    "url": "https://www.cna.com.tw/news/aopl/202612170380.aspx",
+    "summary": "（中央社華盛頓17日綜合外電報導）美國商務部長盧特尼克今天到聯邦參議院就輝達公司晶片出口議題作證時語氣強硬，反駁外界指控他對於國安問題態度軟弱的說法，並宣稱Megaspeed前高階主管黃樂很快會被起訴。"
+  },
+  "background": "美國商務部長盧特尼克於17日赴聯邦參議院銀行委員會作證，針對輝達（NVIDIA）先進晶片遭轉運流入中國的議題接受兩黨議員輪番質詢。面對外界質疑其國安管制態度軟弱，盧特尼克強力捍衛現行出口管制措施，並透露將對涉案人員採取法律行動，點名新加坡Megaspeed前高階主管黃樂很快會遭起訴。在聽證會中，盧特尼克也公開了業界私下反應，透露輝達執行長黃仁勳曾私下傳簡訊向其抱怨，指出嚴格的出口限制讓公司損失高達400億美元（約合新台幣1.3兆元）的龐大商機。針對議員追問晶片如何繞道流入中國，盧特尼克坦言黑市與走私行為難以完全根除，違規轉運在所難免，但也指出隨著美方持續收緊管制，中國市場的晶片售價已飆升至美國本土的6倍，顯示非法取得的成本正顯著墊高。此外，針對外界質疑商務部是否刻意拖延將涉嫌轉運晶片的Megaspeed列入實體清單，盧特尼克予以否認，強調相關決策並未卡在商務部，並說明該公司已於11月被正式列入實體清單，供應商出口須依法申請許可。此次聽證會全面聚焦於美中科技戰下的出口管制漏洞、非法轉運黑市運作及相關執法進展。",
+  "perspectives": {
+    "side_a": {
+      "label": "美國商務部立場",
+      "points": [
+        "強力捍衛現行晶片出口管制措施，反駁外界指控態度軟弱的說法。",
+        "強調將對涉案人員採取嚴厲法律行動，並透露Megaspeed前高階主管黃樂很快會被起訴。",
+        "坦言黑市與走私難以根除，違規轉運必然會發生，但強調收緊管制已大幅墊高中國市場的非法取得成本。"
+      ]
+    },
+    "side_b": {
+      "label": "國會議員與產業界質疑",
+      "points": [
+        "參議員沃倫指責商務部長偏袒輝達，並質疑其家族企業存在利益衝突。",
+        "議員對晶片繞道走私流入中國的漏洞表達強烈關切，並追問美方決策與貿易談判之間的權衡。",
+        "輝達執行長黃仁勳曾私下傳簡訊抱怨，指嚴格出口限制導致公司痛失高達400億美元龐大商機。"
+      ]
+    }
+  },
+  "image": "http://www.bing.com/th?id=ONUT.4CGzxLOu6niFEo5xwyytoA&pid=News",
+  "sources": [
+    {
+      "published_at": "2026-12-17T23:19:40+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612170380.aspx",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "盧特尼克赴參院作證 稱輝達晶片流入中國、黃樂會被起訴",
+      "source": "中央通訊社"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9wSEpITDBGRU9TWWUtV3B5djVUTkZibWhaeGl6Z2k4MG41bzdwWTdjNUpudnVIbk1vd0paTUlzTV9hdmRTalZVWmltc01JMG8?oc=5",
+      "published_at": "2026-12-17T23:21:40+08:00",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "盧特尼克曝延後封殺Megaspeed原因：習近平訪白宮",
+      "source": "鉅亨網"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E8%25AA%258D%25E4%25BA%2586%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E6%25B5%2581%25E5%2585%25A5%25E4%25B8%25AD%25E5%259C%258B-%25E7%25A8%25B1-%25E6%259C%2589%25E4%25BA%25BA-%25E7%259B%25B4%25E8%25A9%25A6%25E5%259C%2596%25E8%25B5%25B0%25E7%25A7%2581-155200064.html&c=7841165308935627604&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.4CGzxLOu6niFEo5xwyytoA&pid=News",
+      "title": "盧特尼克認了輝達晶片流入中國！稱「有人一直試圖走私」",
+      "published_at": "Thu, 17 Dec 2026 07:53:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%25BD%25E8%25AD%2589%25E6%259C%2583%25E8%25A2%25AB%25E8%25BD%259F%25E5%258D%25B1%25E5%258F%258A%25E5%259C%258B%25E5%25AE%2589-%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E6%2590%25AC%25E5%2587%25BA%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB-%25E7%25A8%25B1%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25BF%25E5%25BA%259C%25E5%259C%25A8%25E6%258D%258D%25E8%25A1%259B1%25E4%25BA%258B-161600309.html&c=14276442523095350946&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.vdK8bn6NeTQgcg5P1L2qZw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 08:16:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "title": "聽證會被轟危及國安！盧特尼克搬出台積電 稱川普政府在捍衛1事",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 08:52:00 GMT",
+      "title": "黃仁勳傳訊抱怨400億美元飛了!盧特尼克國會爆料：出口管制害的",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.2nD5YlBQB5VvIi-R6-Fghg&pid=News",
+      "source": "ETtoday新聞雲 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E5%2582%25B3%25E8%25A8%258A%25E6%258A%25B1%25E6%2580%25A8400%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E9%25A3%259B%25E4%25BA%2586%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E5%259C%258B%25E6%259C%2583%25E7%2588%2586%25E6%2596%2599-%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E5%25AE%25B3%25E7%259A%2584%2far-AA2jNpY7&c=16369769543605598419&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2dc1a14b9181978382cffbd1e2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25B4%25BB%25E4%25BD%25B0%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25BC-%25E8%25BF%2591%25E7%2599%25BE%25E7%2589%2587%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E5%2581%25B7%25E9%2581%258B-%25E7%2596%2591%25E9%258A%25B7%25E5%25BE%2580%25E4%25B8%25AD%25E6%25B8%25AF-%25E9%2580%25BE10%25E5%2590%258D%25E4%25B8%25BB%25E7%25AE%25A1%25E5%2593%25A1%25E5%25B7%25A5%25E6%25B6%2589%25E6%25A1%2588-%25E9%25B4%25BB%25E6%25B5%25B7-160539214.html&c=9258919780243418862&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 08:05:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.XO8CcERtKucPZalwvGiuYQ&pid=News",
+      "title": "鴻佰爆內鬼！近百片輝達晶片遭偷運、疑銷往中港 逾10名主管員工涉案、鴻海：已全數解僱",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2dc1a14b9181978382cffbd1e2&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217005283-260408&c=10249203548491780413&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 05:44:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lJppA3Aoe7c6TOxhiC30zw&pid=News",
+      "source": "中時新聞網",
+      "title": "國會拷問》盧特尼克：輝達晶片已流入中國 黃樂很快會遭起訴",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    }
+  ],
+  "title": "美商務部長赴參院作證 嚴查輝達晶片流入中國",
+  "article_file": "./articles/26/12/17/1217_美商務部_晶片管制.json",
+  "related_links": [
+    {
+      "title": "盧特尼克認了輝達晶片流入中國！稱「有人一直試圖走私」",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E8%25AA%258D%25E4%25BA%2586%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E6%25B5%2581%25E5%2585%25A5%25E4%25B8%25AD%25E5%259C%258B-%25E7%25A8%25B1-%25E6%259C%2589%25E4%25BA%25BA-%25E7%259B%25B4%25E8%25A9%25A6%25E5%259C%2596%25E8%25B5%25B0%25E7%25A7%2581-155200064.html&c=7841165308935627604&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.4CGzxLOu6niFEo5xwyytoA&pid=News",
+      "published_at": "Thu, 17 Dec 2026 07:53:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.vdK8bn6NeTQgcg5P1L2qZw&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 08:16:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%25BD%25E8%25AD%2589%25E6%259C%2583%25E8%25A2%25AB%25E8%25BD%259F%25E5%258D%25B1%25E5%258F%258A%25E5%259C%258B%25E5%25AE%2589-%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E6%2590%25AC%25E5%2587%25BA%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB-%25E7%25A8%25B1%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25BF%25E5%25BA%259C%25E5%259C%25A8%25E6%258D%258D%25E8%25A1%259B1%25E4%25BA%258B-161600309.html&c=14276442523095350946&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "title": "聽證會被轟危及國安！盧特尼克搬出台積電 稱川普政府在捍衛1事"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "黃仁勳傳訊抱怨400億美元飛了!盧特尼克國會爆料：出口管制害的",
+      "source": "ETtoday新聞雲 on MSN",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E5%2582%25B3%25E8%25A8%258A%25E6%258A%25B1%25E6%2580%25A8400%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E9%25A3%259B%25E4%25BA%2586%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E5%259C%258B%25E6%259C%2583%25E7%2588%2586%25E6%2596%2599-%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E5%25AE%25B3%25E7%259A%2584%2far-AA2jNpY7&c=16369769543605598419&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.2nD5YlBQB5VvIi-R6-Fghg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 08:52:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.XO8CcERtKucPZalwvGiuYQ&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 08:05:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2dc1a14b9181978382cffbd1e2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25B4%25BB%25E4%25BD%25B0%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25BC-%25E8%25BF%2591%25E7%2599%25BE%25E7%2589%2587%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E5%2581%25B7%25E9%2581%258B-%25E7%2596%2591%25E9%258A%25B7%25E5%25BE%2580%25E4%25B8%25AD%25E6%25B8%25AF-%25E9%2580%25BE10%25E5%2590%258D%25E4%25B8%25BB%25E7%25AE%25A1%25E5%2593%25A1%25E5%25B7%25A5%25E6%25B6%2589%25E6%25A1%2588-%25E9%25B4%25BB%25E6%25B5%25B7-160539214.html&c=9258919780243418862&mkt=zh-tw",
+      "title": "鴻佰爆內鬼！近百片輝達晶片遭偷運、疑銷往中港 逾10名主管員工涉案、鴻海：已全數解僱"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lJppA3Aoe7c6TOxhiC30zw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 05:44:00 GMT",
+      "source": "中時新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2dc1a14b9181978382cffbd1e2&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217005283-260408&c=10249203548491780413&mkt=zh-tw",
+      "title": "國會拷問》盧特尼克：輝達晶片已流入中國 黃樂很快會遭起訴"
+    }
+  ],
+  "generated_at": "2026-12-18T02:50:11+08:00",
+  "related_coverage": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.4CGzxLOu6niFEo5xwyytoA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E8%25AA%258D%25E4%25BA%2586%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E6%25B5%2581%25E5%2585%25A5%25E4%25B8%25AD%25E5%259C%258B-%25E7%25A8%25B1-%25E6%259C%2589%25E4%25BA%25BA-%25E7%259B%25B4%25E8%25A9%25A6%25E5%259C%2596%25E8%25B5%25B0%25E7%25A7%2581-155200064.html&c=7841165308935627604&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 07:53:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "盧特尼克認了輝達晶片流入中國！稱「有人一直試圖走私」",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "聽證會被轟危及國安！盧特尼克搬出台積電 稱川普政府在捍衛1事",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%25BD%25E8%25AD%2589%25E6%259C%2583%25E8%25A2%25AB%25E8%25BD%259F%25E5%258D%25B1%25E5%258F%258A%25E5%259C%258B%25E5%25AE%2589-%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E6%2590%25AC%25E5%2587%25BA%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB-%25E7%25A8%25B1%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25BF%25E5%25BA%259C%25E5%259C%25A8%25E6%258D%258D%25E8%25A1%259B1%25E4%25BA%258B-161600309.html&c=14276442523095350946&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 08:16:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.vdK8bn6NeTQgcg5P1L2qZw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "title": "黃仁勳傳訊抱怨400億美元飛了!盧特尼克國會爆料：出口管制害的",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.2nD5YlBQB5VvIi-R6-Fghg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2cd31d42dcbe878c53495d0a6e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E5%2582%25B3%25E8%25A8%258A%25E6%258A%25B1%25E6%2580%25A8400%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E9%25A3%259B%25E4%25BA%2586%25E7%259B%25A7%25E7%2589%25B9%25E5%25B0%25BC%25E5%2585%258B%25E5%259C%258B%25E6%259C%2583%25E7%2588%2586%25E6%2596%2599-%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E5%25AE%25B3%25E7%259A%2584%2far-AA2jNpY7&c=16369769543605598419&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 08:52:00 GMT"
+    },
+    {
+      "title": "鴻佰爆內鬼！近百片輝達晶片遭偷運、疑銷往中港 逾10名主管員工涉案、鴻海：已全數解僱",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2dc1a14b9181978382cffbd1e2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25B4%25BB%25E4%25BD%25B0%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25BC-%25E8%25BF%2591%25E7%2599%25BE%25E7%2589%2587%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E5%2581%25B7%25E9%2581%258B-%25E7%2596%2591%25E9%258A%25B7%25E5%25BE%2580%25E4%25B8%25AD%25E6%25B8%25AF-%25E9%2580%25BE10%25E5%2590%258D%25E4%25B8%25BB%25E7%25AE%25A1%25E5%2593%25A1%25E5%25B7%25A5%25E6%25B6%2589%25E6%25A1%2588-%25E9%25B4%25BB%25E6%25B5%25B7-160539214.html&c=9258919780243418862&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 08:05:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.XO8CcERtKucPZalwvGiuYQ&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "國會拷問》盧特尼克：輝達晶片已流入中國 黃樂很快會遭起訴",
+      "published_at": "Thu, 17 Dec 2026 05:44:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2dc1a14b9181978382cffbd1e2&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217005283-260408&c=10249203548491780413&mkt=zh-tw",
+      "source": "中時新聞網",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lJppA3Aoe7c6TOxhiC30zw&pid=News",
+      "role": "相關新聞"
+    }
+  ],
+  "tag": "晶片管制",
+  "published_at": "2026-12-17T23:19:40+08:00"
+}

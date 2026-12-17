@@ -1,0 +1,105 @@
+{
+  "source_names": [
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "公視新聞"
+  ],
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "slot": "run_1648",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "related_links": [
+    {
+      "published_at": "Wed, 16 Dec 2026 22:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.KIdcq57LCh1KMu8crdpMMg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ab6e264744a8c483c3fadc35e0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258B%25B1%25E5%259C%258Bbbc%25E8%25B2%25BB%25E7%2594%25A8%25E6%2593%25AC%25E6%2594%25B9%25E5%2585%25A8%25E6%25B0%2591%25E7%25B9%25B3%25E7%25B4%258D-2028%25E5%25B9%25B4%25E8%25B5%25B7%25E6%25AF%258F%25E6%2588%25B6%25E6%2594%25B66300%25E5%2585%2583%25E5%25B9%25B4%25E8%25B2%25BB-061118822.html&c=8010565508347602179&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "title": "英國BBC費用擬改全民繳納 2028年起每戶收6300元年費",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ab6e264744a8c483c3fadc35e0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B9%25B4%25E5%25BF%25AB6400%25E5%2585%2583-%25E8%258B%25B1%25E5%259C%258B%25E6%2594%25BF%25E5%25BA%259C%25E5%25B0%2587%25E5%25BC%25B7%25E5%2588%25B6%25E5%25B0%258D%25E6%25AF%258F%25E6%2588%25B6%25E5%25BE%25B5%25E6%2594%25B6bbc%25E6%2594%25B6%25E8%25A6%2596%25E8%25B2%25BB-095518436.html&c=5598525778939663627&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "一年快6400元 英國政府將強制對每戶徵收BBC收視費",
+      "published_at": "Wed, 16 Dec 2026 01:54:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 06:11:18 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VcFE5YkZ3UDB4MVRpeXBfcFdidzZjRzg3RkxpTWVlVDAxWFZ0eE5rWlVPTGhJUGtrdFg4NlZTTl9fT2c4NW5vc2hncV9vOW8?oc=5",
+      "title": "英國BBC費用擬改全民繳納 2028年起每戶收6300元年費 - 公視新聞"
+    }
+  ],
+  "content_type": "digest",
+  "tag": "媒體",
+  "published_at": "2026-12-17T14:11:23+08:00",
+  "importance_score": 22.0,
+  "title": "英國BBC執照費改全民繳納 2028年起每戶年費調降",
+  "background": "英國政府宣布改革BBC電視執照費制度，改為全民繳納，每戶每年收取150英鎊，較現行調降30英鎊，預計2028年實施。",
+  "image": "http://www.bing.com/th?id=ONUT.KIdcq57LCh1KMu8crdpMMg&pid=News",
+  "needs_followup": false,
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "primary_source": {
+    "role": "整合採納",
+    "batch_code": "N7",
+    "id": "https://news.pts.org.tw/article/840434",
+    "summary": "英國政府16日宣布實施新的公共媒體改方案，將現行BBC的電視執照費制度，從使用者付費改為「全民繳納」，預計每戶每年收取150英鎊（約新台幣6300元），較現行180英鎊年費調降30英鎊，是BBC電視執照費制度實施以來首度調降，新制預計2028年1月1日起正式生效。",
+    "url": "https://news.pts.org.tw/article/840434",
+    "published_at": "2026-12-17T14:11:23+08:00",
+    "source": "公視新聞網",
+    "title": "英國BBC費用擬改全民繳納 2028年起每戶收6300元年費"
+  },
+  "sources": [
+    {
+      "published_at": "2026-12-17T14:11:23+08:00",
+      "url": "https://news.pts.org.tw/article/840434",
+      "role": "整合採納",
+      "source": "公視新聞網",
+      "title": "英國BBC費用擬改全民繳納 2028年起每戶收6300元年費",
+      "tag": "整合採納"
+    },
+    {
+      "title": "英國BBC費用擬改全民繳納 2028年起每戶收6300元年費",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 22:11:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ab6e264744a8c483c3fadc35e0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258B%25B1%25E5%259C%258Bbbc%25E8%25B2%25BB%25E7%2594%25A8%25E6%2593%25AC%25E6%2594%25B9%25E5%2585%25A8%25E6%25B0%2591%25E7%25B9%25B3%25E7%25B4%258D-2028%25E5%25B9%25B4%25E8%25B5%25B7%25E6%25AF%258F%25E6%2588%25B6%25E6%2594%25B66300%25E5%2585%2583%25E5%25B9%25B4%25E8%25B2%25BB-061118822.html&c=8010565508347602179&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.KIdcq57LCh1KMu8crdpMMg&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ab6e264744a8c483c3fadc35e0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B9%25B4%25E5%25BF%25AB6400%25E5%2585%2583-%25E8%258B%25B1%25E5%259C%258B%25E6%2594%25BF%25E5%25BA%259C%25E5%25B0%2587%25E5%25BC%25B7%25E5%2588%25B6%25E5%25B0%258D%25E6%25AF%258F%25E6%2588%25B6%25E5%25BE%25B5%25E6%2594%25B6bbc%25E6%2594%25B6%25E8%25A6%2596%25E8%25B2%25BB-095518436.html&c=5598525778939663627&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "title": "一年快6400元 英國政府將強制對每戶徵收BBC收視費",
+      "published_at": "Wed, 16 Dec 2026 01:54:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "英國BBC費用擬改全民繳納 2028年起每戶收6300元年費 - 公視新聞",
+      "source": "公視新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 06:11:18 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VcFE5YkZ3UDB4MVRpeXBfcFdidzZjRzg3RkxpTWVlVDAxWFZ0eE5rWlVPTGhJUGtrdFg4NlZTTl9fT2c4NW5vc2hncV9vOW8?oc=5"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_BBC執照費_全民繳納.json",
+  "notice": "",
+  "fp": "1217_BBC執照費_全民繳納",
+  "category": "國際",
+  "supplemental_refs": []
+}

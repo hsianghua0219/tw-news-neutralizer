@@ -1,0 +1,138 @@
+{
+  "title": "美財長：輝達H200為銷中最先進晶片 未來將提高門檻",
+  "notice": "",
+  "background": "美國財政部長貝森特表示，目前對中出口晶片限制以輝達H200為界，未來隨技術演進將持續提高管制門檻。",
+  "supplemental_refs": [],
+  "article_file": "./articles/26/12/17/1217_貝森特_晶片管制.json",
+  "image": "http://www.bing.com/th?id=ONUT.QcMVsnUd7n2MgPrBc1p1pw&pid=News",
+  "needs_followup": true,
+  "primary_source": {
+    "batch_code": "N20",
+    "id": "https://www.cna.com.tw/news/aopl/202612170306.aspx",
+    "summary": "（中央社華盛頓17日綜合外電報導）美國財政部長貝森特表示，美國不會向中國出售比輝達（NVIDIA）H200更先進的人工智慧（AI）晶片，但隨著輝達與超微（AMD）未來推出新一代處理器，限制門檻將提高。",
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/aopl/202612170306.aspx",
+    "title": "貝森特：輝達H200是美國銷中最先進晶片 未來門檻將提高",
+    "published_at": "2026-12-17T18:49:53+08:00",
+    "source": "中央通訊社"
+  },
+  "importance_score": 40.0,
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "fp": "1217_貝森特_晶片管制",
+  "published_at": "2026-12-17T18:49:53+08:00",
+  "category": "科技",
+  "slot": "run_2024",
+  "content_type": "digest",
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "東森新聞",
+    "鏡週刊 on MSN",
+    "ETtoday財經雲 on MSN"
+  ],
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "tag": "晶片管制",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "sources": [
+    {
+      "title": "貝森特：輝達H200是美國銷中最先進晶片 未來門檻將提高",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aopl/202612170306.aspx",
+      "published_at": "2026-12-17T18:49:53+08:00",
+      "tag": "整合採納",
+      "role": "整合採納"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:12:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.QcMVsnUd7n2MgPrBc1p1pw&pid=News",
+      "role": "相關新聞",
+      "title": "黃仁勳1美元薪酬真相：輝達兩份文件揭開5大未解危機",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c54c8b4bce9841d141b633a454&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6841%2f9945953&c=8987277881900512000&mkt=zh-tw",
+      "source": "聯合新聞網"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c54c8b4bce9841d141b633a454&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fsociety%2f586075&c=9988750575731412645&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 19:41:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.WNNbTpVhQQrNqHdUqDY96Q&pid=News",
+      "title": "鴻海旗下爆內鬼！近百片輝達晶片遭竊銷中港",
+      "source": "東森新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c54c8b4bce9841d141b633a454&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2f%25E6%258A%2580%25E8%25A1%2593%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E9%25B4%25BB%25E6%25B5%25B7%25E6%2597%2597%25E4%25B8%258B%25E9%25B4%25BB%25E4%25BD%25B0%25E5%2593%25A1%25E5%25B7%25A5%25E7%259B%259C%25E8%25B3%25A3%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587-%25E5%25BF%25AB%25E5%2588%2580%25E6%2596%25AC%25E4%25B8%258D%25E6%25B3%2595%25E5%2585%25A8%25E9%2596%258B%25E9%2599%25A4%2far-AA2jMbQG&c=8073111651597940363&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Wm7PGpRfqYEVHeLUt8xLHg&pid=News",
+      "title": "鴻海旗下鴻佰員工盜賣輝達晶片 快刀斬不法全開除!",
+      "published_at": "Thu, 17 Dec 2026 03:32:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "鏡週刊 on MSN"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.7RvRs_-U058VoQlKo09Oaw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 22:18:00 GMT",
+      "source": "東森新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c5766c4344b31a5abd5159345f&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586147&c=9317319855049685171&mkt=zh-tw",
+      "title": "鴻佰內鬼偷近百片輝達晶片 鴻海震怒：全部解僱"
+    },
+    {
+      "source": "ETtoday財經雲 on MSN",
+      "role": "相關新聞",
+      "title": "美管制先進晶片關鍵技術! 台灣未獲豁免 經部：台積電具優勢",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.bgOtZo6y5YuNgbMGUCC6gw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 02:17:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c5766c4344b31a5abd5159345f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BE%258E%25E7%25AE%25A1%25E5%2588%25B6%25E5%2585%2588%25E9%2580%25B2%25E6%2599%25B6%25E7%2589%2587%25E9%2597%259C%25E9%258D%25B5%25E6%258A%2580%25E8%25A1%2593-%25E5%258F%25B0%25E7%2581%25A3%25E6%259C%25AA%25E7%258D%25B2%25E8%25B1%2581%25E5%2585%258D-%25E7%25B6%2593%25E9%2583%25A8-%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E5%2585%25B7%25E5%2584%25AA%25E5%258B%25A2%2far-AA2jM0ca&c=2055921733865000446&mkt=zh-tw"
+    }
+  ],
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.QcMVsnUd7n2MgPrBc1p1pw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c54c8b4bce9841d141b633a454&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6841%2f9945953&c=8987277881900512000&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:12:00 GMT",
+      "title": "黃仁勳1美元薪酬真相：輝達兩份文件揭開5大未解危機",
+      "tag": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.WNNbTpVhQQrNqHdUqDY96Q&pid=News",
+      "published_at": "Wed, 16 Dec 2026 19:41:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "鴻海旗下爆內鬼！近百片輝達晶片遭竊銷中港",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c54c8b4bce9841d141b633a454&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fsociety%2f586075&c=9988750575731412645&mkt=zh-tw",
+      "source": "東森新聞"
+    },
+    {
+      "title": "鴻海旗下鴻佰員工盜賣輝達晶片 快刀斬不法全開除!",
+      "source": "鏡週刊 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c54c8b4bce9841d141b633a454&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2f%25E6%258A%2580%25E8%25A1%2593%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E9%25B4%25BB%25E6%25B5%25B7%25E6%2597%2597%25E4%25B8%258B%25E9%25B4%25BB%25E4%25BD%25B0%25E5%2593%25A1%25E5%25B7%25A5%25E7%259B%259C%25E8%25B3%25A3%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587-%25E5%25BF%25AB%25E5%2588%2580%25E6%2596%25AC%25E4%25B8%258D%25E6%25B3%2595%25E5%2585%25A8%25E9%2596%258B%25E9%2599%25A4%2far-AA2jMbQG&c=8073111651597940363&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:32:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Wm7PGpRfqYEVHeLUt8xLHg&pid=News"
+    },
+    {
+      "title": "鴻佰內鬼偷近百片輝達晶片 鴻海震怒：全部解僱",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 22:18:00 GMT",
+      "source": "東森新聞",
+      "image": "http://www.bing.com/th?id=ONUT.7RvRs_-U058VoQlKo09Oaw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c5766c4344b31a5abd5159345f&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586147&c=9317319855049685171&mkt=zh-tw"
+    }
+  ]
+}

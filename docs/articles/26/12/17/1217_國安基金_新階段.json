@@ -1,0 +1,212 @@
+{
+  "content_type": "edition",
+  "supplemental_refs": [],
+  "perspectives": {
+    "side_b": {
+      "label": "朝野立委與學者關注焦點",
+      "points": [
+        "初步認同國安基金擴大規模之必要性，但要求明確規範資金籌措管道與來源分配。",
+        "關注護盤進退場機制之客觀評估標準，主張應建立嚴謹風控與公開透明的審查程序。"
+      ]
+    },
+    "side_a": {
+      "label": "國安基金與執行單位訴求",
+      "points": [
+        "建議將法定運用資金上限提高至至少1兆元，以因應股市市值突破百兆後的市場規模與極端波動風險。",
+        "主張維持向金融機構及政府四大基金借款上限3,000億元之規定，避免影響四大基金財務運作。",
+        "呼籲給予系統性風險判斷適度裁量空間，並強調護盤退場後將完全公開資訊並接受監督。"
+      ]
+    }
+  },
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "previous_edition": {
+    "fp": "1217_國安基金_規模擴充",
+    "published_at": "2026-12-16T16:59:43+08:00",
+    "title": "國安基金擬擴充規模至1兆元 財政部評估市場變動與護盤必要性",
+    "article_file": "./articles/26/12/16/1217_國安基金_規模擴充.json"
+  },
+  "google_hot_matched": true,
+  "tag": "國安基金",
+  "google_hot_rank": 16,
+  "slot": "run_1648",
+  "article_file": "./articles/26/12/17/1217_國安基金_新階段.json",
+  "primary_source": {
+    "summary": "台股今（17）日再延續漲勢，盤中最高一度達3萬8299點，漲超過1400點。近期國安基金持續進場護盤，但運用資金上限只有5000億元，而台股市值從2000年國安基金成立時的9兆元，到現在已經破百兆元，國安基金規模20多年來未調整。因此今日立院財委會舉行公聽會，召集學者和國安基金執行祕書阮清華討論，會中針對規模調高至至少1兆元已有初步共識，在資金來源、進退場機制方面則各有看法。",
+    "published_at": "2026-12-17T14:01:32+08:00",
+    "google_hot_matched": true,
+    "batch_code": "N4",
+    "id": "https://news.pts.org.tw/article/840431",
+    "source": "公視新聞網",
+    "role": "整合採納",
+    "google_hot_rank": 16,
+    "url": "https://news.pts.org.tw/article/840431",
+    "title": "立院公聽會達初步共識 國安基金擬擴大規模至1兆",
+    "google_hot_score": 9.38
+  },
+  "image": "http://www.bing.com/th?id=ONUT.NWIsNc1BI-Ebtt72CXLaLQ&pid=News",
+  "importance_score": 58.6,
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "published_at": "2026-12-17T14:01:32+08:00",
+  "notice": "國家金融安定基金之運用受法規限制，股市投資具市場風險，相關法案修正進程與資金運作應以官方公告與立法院審查結果為準。",
+  "google_hot_score": 9.38,
+  "title": "國安基金規模擬調高至1兆元 立院公聽會聚焦資金來源與進退場機制",
+  "fp": "1217_國安基金_新階段",
+  "related_coverage": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.NWIsNc1BI-Ebtt72CXLaLQ&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "國安基金5000億規模不夠用？操盤手阮清華自曝「護盤血壓飆到130」：這次點火沒人跟",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%25AE%2589%25E5%259F%25BA%25E9%2587%25915000%25E5%2584%2584%25E8%25A6%258F%25E6%25A8%25A1%25E4%25B8%258D%25E5%25A4%25A0%25E7%2594%25A8-%25E6%2593%258D%25E7%259B%25A4%25E6%2589%258B%25E9%2598%25AE%25E6%25B8%2585%25E8%258F%25AF%25E8%2587%25AA%25E6%259B%259D-%25E8%25AD%25B7%25E7%259B%25A4%25E8%25A1%2580%25E5%25A3%2593%25E9%25A3%2586%25E5%2588%25B0130-%25E9%2580%2599%25E6%25AC%25A1%25E9%25BB%259E%25E7%2581%25AB%25E6%25B2%2592%25E4%25BA%25BA%25E8%25B7%259F-054052335.html&c=5927726660792117493&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Q3lSkVPfNuP4yvAyPs3a2Q&pid=News",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%25AE%2589%25E5%259F%25BA%25E9%2587%2591%25E6%258B%25BC%25E5%25B9%25B4%25E5%25BA%2595%25E6%2593%25B4%25E5%25A2%259E%25E9%258A%2580%25E5%25BD%2588-%25E5%25BB%25BA%25E8%25AD%25B0%25E8%25B3%2587%25E9%2587%2591%25E7%25B8%25BD%25E9%25A1%258D%25E5%25A2%259E%25E8%2587%25B31%25E5%2585%2586%25E5%2585%2583-071500569.html&c=10390192923837780173&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT",
+      "title": "國安基金拼年底擴增銀彈 建議資金總額增至1兆元"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945593&c=2947035284882885227&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.MQYLaY39Nbd1gHbDRy5y4w&pid=News",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:18:00 GMT",
+      "title": "市場信心不足 國安基金執行秘書：點火卻沒人跟 是這次護盤一大問題"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "tag": "相關新聞",
+      "title": "台股2天狂拉逾3,500點還會破底？空頭大師示警別把反彈當反轉 AI股仍有4大利空",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0b924af7b70031b3660b508f&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701664-430201&c=10987239986704008752&mkt=zh-tw",
+      "source": "工商時報"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0b924af7b70031b3660b508f&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701555-430201&c=7269554516058312418&mkt=zh-tw",
+      "title": "台股兩天狂飆2,165點！投信狂敲168億搶卡位 分析師點名6大族群、直指4萬點",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "source": "工商時報",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Vd1CRrNybIhdPeHvzNCe2Q&pid=News"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "聯合新聞網",
+    "工商時報"
+  ],
+  "sources": [
+    {
+      "source": "公視新聞網",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "published_at": "2026-12-17T14:01:32+08:00",
+      "title": "立院公聽會達初步共識 國安基金擬擴大規模至1兆",
+      "url": "https://news.pts.org.tw/article/840431"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "title": "國安基金5000億規模不夠用？操盤手阮清華自曝「護盤血壓飆到130」：這次點火沒人跟",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.NWIsNc1BI-Ebtt72CXLaLQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%25AE%2589%25E5%259F%25BA%25E9%2587%25915000%25E5%2584%2584%25E8%25A6%258F%25E6%25A8%25A1%25E4%25B8%258D%25E5%25A4%25A0%25E7%2594%25A8-%25E6%2593%258D%25E7%259B%25A4%25E6%2589%258B%25E9%2598%25AE%25E6%25B8%2585%25E8%258F%25AF%25E8%2587%25AA%25E6%259B%259D-%25E8%25AD%25B7%25E7%259B%25A4%25E8%25A1%2580%25E5%25A3%2593%25E9%25A3%2586%25E5%2588%25B0130-%25E9%2580%2599%25E6%25AC%25A1%25E9%25BB%259E%25E7%2581%25AB%25E6%25B2%2592%25E4%25BA%25BA%25E8%25B7%259F-054052335.html&c=5927726660792117493&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "title": "國安基金拼年底擴增銀彈 建議資金總額增至1兆元",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Q3lSkVPfNuP4yvAyPs3a2Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%25AE%2589%25E5%259F%25BA%25E9%2587%2591%25E6%258B%25BC%25E5%25B9%25B4%25E5%25BA%2595%25E6%2593%25B4%25E5%25A2%259E%25E9%258A%2580%25E5%25BD%2588-%25E5%25BB%25BA%25E8%25AD%25B0%25E8%25B3%2587%25E9%2587%2591%25E7%25B8%25BD%25E9%25A1%258D%25E5%25A2%259E%25E8%2587%25B31%25E5%2585%2586%25E5%2585%2583-071500569.html&c=10390192923837780173&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT"
+    },
+    {
+      "title": "市場信心不足 國安基金執行秘書：點火卻沒人跟 是這次護盤一大問題",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:18:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.MQYLaY39Nbd1gHbDRy5y4w&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945593&c=2947035284882885227&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "source": "工商時報",
+      "title": "台股2天狂拉逾3,500點還會破底？空頭大師示警別把反彈當反轉 AI股仍有4大利空",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0b924af7b70031b3660b508f&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701664-430201&c=10987239986704008752&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Vd1CRrNybIhdPeHvzNCe2Q&pid=News",
+      "source": "工商時報",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "title": "台股兩天狂飆2,165點！投信狂敲168億搶卡位 分析師點名6大族群、直指4萬點",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0b924af7b70031b3660b508f&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701555-430201&c=7269554516058312418&mkt=zh-tw"
+    }
+  ],
+  "category": "社會",
+  "related_links": [
+    {
+      "title": "國安基金5000億規模不夠用？操盤手阮清華自曝「護盤血壓飆到130」：這次點火沒人跟",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%25AE%2589%25E5%259F%25BA%25E9%2587%25915000%25E5%2584%2584%25E8%25A6%258F%25E6%25A8%25A1%25E4%25B8%258D%25E5%25A4%25A0%25E7%2594%25A8-%25E6%2593%258D%25E7%259B%25A4%25E6%2589%258B%25E9%2598%25AE%25E6%25B8%2585%25E8%258F%25AF%25E8%2587%25AA%25E6%259B%259D-%25E8%25AD%25B7%25E7%259B%25A4%25E8%25A1%2580%25E5%25A3%2593%25E9%25A3%2586%25E5%2588%25B0130-%25E9%2580%2599%25E6%25AC%25A1%25E9%25BB%259E%25E7%2581%25AB%25E6%25B2%2592%25E4%25BA%25BA%25E8%25B7%259F-054052335.html&c=5927726660792117493&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.NWIsNc1BI-Ebtt72CXLaLQ&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "國安基金拼年底擴增銀彈 建議資金總額增至1兆元",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%25AE%2589%25E5%259F%25BA%25E9%2587%2591%25E6%258B%25BC%25E5%25B9%25B4%25E5%25BA%2595%25E6%2593%25B4%25E5%25A2%259E%25E9%258A%2580%25E5%25BD%2588-%25E5%25BB%25BA%25E8%25AD%25B0%25E8%25B3%2587%25E9%2587%2591%25E7%25B8%25BD%25E9%25A1%258D%25E5%25A2%259E%25E8%2587%25B31%25E5%2585%2586%25E5%2585%2583-071500569.html&c=10390192923837780173&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Q3lSkVPfNuP4yvAyPs3a2Q&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.MQYLaY39Nbd1gHbDRy5y4w&pid=News",
+      "title": "市場信心不足 國安基金執行秘書：點火卻沒人跟 是這次護盤一大問題",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:18:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2a92dcc44b0920f8238001d6ebc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945593&c=2947035284882885227&mkt=zh-tw",
+      "source": "聯合新聞網"
+    },
+    {
+      "title": "台股2天狂拉逾3,500點還會破底？空頭大師示警別把反彈當反轉 AI股仍有4大利空",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "工商時報",
+      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0b924af7b70031b3660b508f&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701664-430201&c=10987239986704008752&mkt=zh-tw"
+    },
+    {
+      "source": "工商時報",
+      "title": "台股兩天狂飆2,165點！投信狂敲168億搶卡位 分析師點名6大族群、直指4萬點",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0b924af7b70031b3660b508f&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701555-430201&c=7269554516058312418&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Vd1CRrNybIhdPeHvzNCe2Q&pid=News",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞"
+    }
+  ],
+  "background": "因應台灣股市市值自2000年國安基金成立時的9兆元大幅成長至逾百兆元，現行5,000億元法定運用資金上限遭遇市場極端波動時漸感不足，立法院財政委員會召開《國安基金設置及管理條例》公聽會，就國安基金規模擴充進行跨黨派與專家討論。與會學者與國安基金團隊針對將可運用資金總額調高至至少1兆元達成初步共識，以因應淺碟市場易受國際政經局勢與美股波動影響之特性。隨著台股指數與成交量顯著變化，公聽會會中除確認擴充規模方向外，資金來源與進退場機制亦成為焦點。國安基金執行秘書阮清華指出，在極端市場情境下，護盤點火常面臨成交量下滑、市場觀望等執行挑戰，建議給予國安基金在判斷系統性風險時適當的裁量空間。同時，針對立委提案刪除向金融機構及四大基金借款限額，國安基金建議維持現行最高3,000億元之借款額度限制，以維護四大基金財務運作效能。各方對於資金來源及後續退場機制的公開透明度亦提出不同看法。國安基金強調，護盤操作基於安定市場功能，退場後皆會將運作細節公開並接受嚴格監督。隨著規模調整進入共識階段，相關法規修正細節與風險控管配套仍待立法院進一步審查。",
+  "needs_followup": false
+}

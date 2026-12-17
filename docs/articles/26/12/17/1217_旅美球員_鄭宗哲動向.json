@@ -1,0 +1,111 @@
+{
+  "google_hot_score": 2.9,
+  "slot": "run_1242",
+  "source_names": [
+    "自由體育",
+    "tw.sports",
+    "SPN新聞網"
+  ],
+  "importance_score": 24.0,
+  "google_hot_rank": 28,
+  "tag": "MLB",
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "自由體育",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T10:06:00+08:00",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5EVUREbEtIdGlkLTlISkN4Y3R6TTVNVUtpX0lRTFFjRXhsWmdFUnRjUnVHMVZMemxPZjVfNUF1Y2piamNyUEZ0OTk5TTdLVktONjZScmktX2xfQ0xOUndqUdIBZkFVX3lxTFBpdW5FT1N0ZUM1bkFpaGhXZGF0bGZ3NkVwYjZ5WVZFYkJhcHpNVXlZRjF2WU1STGd3ZEZEdVkyWGVpNzg4ZDRiTHRtUE5ma2xmY3huaDZpR1VSTlhrQXBjd1o4M1l6dw?oc=5",
+      "title": "MLB》鄭宗哲來季動向仍未明！老虎再網羅曾擠下張育成的超級工具人"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "MLB》鄭宗哲下一步仍未定！有機會打台日交流賽？",
+      "role": "相關新聞",
+      "source": "tw.sports",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692305c7495da353061d25e7ab9b&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2fmlb-%25E9%2584%25AD%25E5%25AE%2597%25E5%2593%25B2%25E4%25B8%258B-%25E6%25AD%25A5%25E4%25BB%258D%25E6%259C%25AA%25E5%25AE%259A-%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583%25E6%2589%2593%25E5%258F%25B0%25E6%2597%25A5%25E4%25BA%25A4%25E6%25B5%2581%25E8%25B3%25BD-031722660.html&c=6917076365223857029&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 19:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fcldLK_YuEf91OWXpgC-Hw&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "tw.sports",
+      "title": "旅美球員鄭宗哲返台記者會",
+      "published_at": "Mon, 19 Oct 2026 09:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692305c7495da353061d25e7ab9b&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2f%25E6%2597%2585%25E7%25BE%258E%25E7%2590%2583%25E5%2593%25A1%25E9%2584%25AD%25E5%25AE%2597%25E5%2593%25B2%25E8%25BF%2594%25E5%258F%25B0%25E8%25A8%2598%25E8%2580%2585%25E6%259C%2583-160000240.html&c=14007453394436760066&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:50:00 GMT",
+      "source": "SPN新聞網",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9zOHhPcFpwb1Y0VDZtOEJJWGZHMUdyaTdJR0FZc2V3VjJ3d0dDa3NIVlFZMHRORnNFMjRnTFFSbl9ReHlZVXNKTV9NaUNHWGxBSFFRSkJXTFV3MDg?oc=5",
+      "title": "MLB》鄭宗哲大聯盟之路再添變數！老虎連簽2名工具人補強 封館讓未來動向陷僵局 - SPN新聞網"
+    }
+  ],
+  "primary_source": {
+    "batch_code": "N2",
+    "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5EVUREbEtIdGlkLTlISkN4Y3R6TTVNVUtpX0lRTFFjRXhsWmdFUnRjUnVHMVZMemxPZjVfNUF1Y2piamNyUEZ0OTk5TTdLVktONjZScmktX2xfQ0xOUndqUdIBZkFVX3lxTFBpdW5FT1N0ZUM1bkFpaGhXZGF0bGZ3NkVwYjZ5WVZFYkJhcHpNVXlZRjF2WU1STGd3ZEZEdVkyWGVpNzg4ZDRiTHRtUE5ma2xmY3huaDZpR1VSTlhrQXBjd1o4M1l6dw?oc=5",
+    "summary": "MLB》鄭宗哲來季動向仍未明！老虎再網羅曾擠下張育成的超級工具人 自由體育 MLB》鄭宗哲下一步仍未定！ 有機會打台日交流賽？ Yahoo運動 鄭宗哲還能重返大聯盟嗎？封館凍結轉隊程序 旅美生涯面臨3條路 | MLB | 運動 NOWnews今日新聞 老虎簽下金手套工具人摩爾鄭宗哲遭DFA後動向未明- 生活新聞 PChome Online 新聞 MLB》鄭宗哲大聯盟之路再添變數！老虎連簽2名工具人補強 封館讓未來動向陷僵局 SPN新聞網",
+    "title": "MLB》鄭宗哲來季動向仍未明！老虎再網羅曾擠下張育成的超級工具人",
+    "google_hot_score": 2.9,
+    "google_fallback": true,
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5EVUREbEtIdGlkLTlISkN4Y3R6TTVNVUtpX0lRTFFjRXhsWmdFUnRjUnVHMVZMemxPZjVfNUF1Y2piamNyUEZ0OTk5TTdLVktONjZScmktX2xfQ0xOUndqUdIBZkFVX3lxTFBpdW5FT1N0ZUM1bkFpaGhXZGF0bGZ3NkVwYjZ5WVZFYkJhcHpNVXlZRjF2WU1STGd3ZEZEdVkyWGVpNzg4ZDRiTHRtUE5ma2xmY3huaDZpR1VSTlhrQXBjd1o4M1l6dw?oc=5",
+    "published_at": "2026-12-17T10:06:00+08:00",
+    "google_hot_rank": 28,
+    "role": "整合採納",
+    "source": "自由體育"
+  },
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "notice": "",
+  "background": "旅美球員鄭宗哲來季動向仍未明朗，隨著老虎隊網羅競爭對手，加上封館凍結轉隊程序，其旅美生涯面臨關鍵抉擇。",
+  "supplemental_refs": [],
+  "fp": "1217_旅美球員_鄭宗哲動向",
+  "content_type": "digest",
+  "google_fallback": true,
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "image": "http://www.bing.com/th?id=ONUT.fcldLK_YuEf91OWXpgC-Hw&pid=News",
+  "title": "旅美球員鄭宗哲動向未明 轉隊程序受阻面臨生涯抉擇",
+  "category": "國際",
+  "article_file": "./articles/26/12/17/1217_旅美球員_鄭宗哲動向.json",
+  "related_links": [
+    {
+      "source": "tw.sports",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692305c7495da353061d25e7ab9b&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2fmlb-%25E9%2584%25AD%25E5%25AE%2597%25E5%2593%25B2%25E4%25B8%258B-%25E6%25AD%25A5%25E4%25BB%258D%25E6%259C%25AA%25E5%25AE%259A-%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583%25E6%2589%2593%25E5%258F%25B0%25E6%2597%25A5%25E4%25BA%25A4%25E6%25B5%2581%25E8%25B3%25BD-031722660.html&c=6917076365223857029&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "MLB》鄭宗哲下一步仍未定！有機會打台日交流賽？",
+      "published_at": "Wed, 16 Dec 2026 19:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.fcldLK_YuEf91OWXpgC-Hw&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Mon, 19 Oct 2026 09:00:00 GMT",
+      "tag": "相關新聞",
+      "source": "tw.sports",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692305c7495da353061d25e7ab9b&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2f%25E6%2597%2585%25E7%25BE%258E%25E7%2590%2583%25E5%2593%25A1%25E9%2584%25AD%25E5%25AE%2597%25E5%2593%25B2%25E8%25BF%2594%25E5%258F%25B0%25E8%25A8%2598%25E8%2580%2585%25E6%259C%2583-160000240.html&c=14007453394436760066&mkt=zh-tw",
+      "title": "旅美球員鄭宗哲返台記者會"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:50:00 GMT",
+      "source": "SPN新聞網",
+      "title": "MLB》鄭宗哲大聯盟之路再添變數！老虎連簽2名工具人補強 封館讓未來動向陷僵局 - SPN新聞網",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9zOHhPcFpwb1Y0VDZtOEJJWGZHMUdyaTdJR0FZc2V3VjJ3d0dDa3NIVlFZMHRORnNFMjRnTFFSbl9ReHlZVXNKTV9NaUNHWGxBSFFRSkJXTFV3MDg?oc=5"
+    }
+  ],
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "needs_followup": false,
+  "published_at": "2026-12-17T10:06:00+08:00"
+}

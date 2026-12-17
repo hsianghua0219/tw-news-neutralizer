@@ -1,0 +1,108 @@
+{
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "sources": [
+    {
+      "title": "參眾院通過公開艾普斯坦檔案 川普最後期限否決",
+      "url": "https://news.pts.org.tw/article/840539",
+      "tag": "整合採納",
+      "source": "公視新聞網",
+      "published_at": "2026-12-17T21:18:07+08:00",
+      "role": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.oUCsobJT6FVMBftThT4cvw&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 00:48:35 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb75b824ebbb538fa5298e042fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E9%25A1%25AF%25E7%2584%25B6%25E9%2581%2595%25E6%2586%25B2-%25E5%25B7%259D%25E6%2599%25AE-%25E5%2590%25A6%25E6%25B1%25BA-%25E5%25BC%25B7%25E5%2588%25B6%25E5%2585%25AC%25E9%2596%258B%25E6%259B%25B4%25E5%25A4%259A%25E8%2589%25BE%25E6%2599%25AE%25E6%2596%25AF%25E5%259D%25A6%25E6%25AA%2594%25E6%25A1%2588%25E6%25B3%2595%25E6%25A1%2588%2far-AA2jLBTy&c=3955712508328146236&mkt=zh-tw",
+      "source": "Newtalk新聞 on MSN",
+      "title": "顯然違憲! 川普「否決」強制公開更多艾普斯坦檔案法案"
+    },
+    {
+      "source": "公視新聞網 PNN",
+      "title": "參眾院通過公開艾普斯坦檔案 川普最後期限否決",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb75b824ebbb538fa5298e042fc&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840539&c=6628045631024125661&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:16:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.4h3GRRRSEf05PJMJQosIHw&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "參眾院通過公開艾普斯坦檔案 川普最後期限否決 - 公視新聞",
+      "published_at": "Thu, 17 Dec 2026 13:15:38 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE42cS1USjhJOEpKZURBTFpLdGowdms5ZVk5ck1hc3lObnNKN056UWtZeHdSNG1lOFJPT2FvZHdzdnNTR21NYWZ1RUs5VXREamc?oc=5",
+      "role": "相關新聞",
+      "source": "公視新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "slot": "run_2210",
+  "image": "http://www.bing.com/th?id=ONUT.oUCsobJT6FVMBftThT4cvw&pid=News",
+  "source_names": [
+    "公視新聞網",
+    "Newtalk新聞 on MSN",
+    "公視新聞網 PNN",
+    "公視新聞"
+  ],
+  "fp": "1217_艾普斯坦檔案_川普否決",
+  "content_type": "digest",
+  "tag": "美國政治",
+  "title": "美參眾院通過公開艾普斯坦檔案 川普動用否決權阻擋",
+  "supplemental_refs": [],
+  "updated_at": "2026-12-17T22:10:59+08:00",
+  "notice": "",
+  "importance_score": 28.0,
+  "category": "國際",
+  "related_links": [
+    {
+      "title": "顯然違憲! 川普「否決」強制公開更多艾普斯坦檔案法案",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb75b824ebbb538fa5298e042fc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E9%25A1%25AF%25E7%2584%25B6%25E9%2581%2595%25E6%2586%25B2-%25E5%25B7%259D%25E6%2599%25AE-%25E5%2590%25A6%25E6%25B1%25BA-%25E5%25BC%25B7%25E5%2588%25B6%25E5%2585%25AC%25E9%2596%258B%25E6%259B%25B4%25E5%25A4%259A%25E8%2589%25BE%25E6%2599%25AE%25E6%2596%25AF%25E5%259D%25A6%25E6%25AA%2594%25E6%25A1%2588%25E6%25B3%2595%25E6%25A1%2588%2far-AA2jLBTy&c=3955712508328146236&mkt=zh-tw",
+      "source": "Newtalk新聞 on MSN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 00:48:35 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.oUCsobJT6FVMBftThT4cvw&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb75b824ebbb538fa5298e042fc&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840539&c=6628045631024125661&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.4h3GRRRSEf05PJMJQosIHw&pid=News",
+      "source": "公視新聞網 PNN",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:16:00 GMT",
+      "title": "參眾院通過公開艾普斯坦檔案 川普最後期限否決"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 13:15:38 GMT",
+      "title": "參眾院通過公開艾普斯坦檔案 川普最後期限否決 - 公視新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE42cS1USjhJOEpKZURBTFpLdGowdms5ZVk5ck1hc3lObnNKN056UWtZeHdSNG1lOFJPT2FvZHdzdnNTR21NYWZ1RUs5VXREamc?oc=5"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_艾普斯坦檔案_川普否決.json",
+  "background": "美國國會日前通過公開性犯罪富豪艾普斯坦調查紀錄之法案，川普總統於16日深夜動用否決權，阻止該檔案對外公布。",
+  "primary_source": {
+    "batch_code": "N2",
+    "role": "整合採納",
+    "url": "https://news.pts.org.tw/article/840539",
+    "id": "https://news.pts.org.tw/article/840539",
+    "published_at": "2026-12-17T21:18:07+08:00",
+    "source": "公視新聞網",
+    "title": "參眾院通過公開艾普斯坦檔案 川普最後期限否決",
+    "summary": "美國國會在本（12）月初幾乎全票通過，公開性犯罪富豪艾普斯坦的調查紀錄，但是川普總統卻趕在法案即將生效前的16日深夜動用否決權，阻止檔案公布。"
+  },
+  "published_at": "2026-12-17T21:18:07+08:00",
+  "needs_followup": false,
+  "generated_at": "2026-12-17T22:10:59+08:00"
+}

@@ -1,0 +1,114 @@
+{
+  "primary_source": {
+    "published_at": "2026-12-17T07:37:00+08:00",
+    "google_hot_score": 3.34,
+    "google_hot_rank": 27,
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBUTV9aTlhOc1h5VDlpMTI5ZWVCVEU2bV9JTFlLckhoZ3V3ZzNtYlo2QmZUN1NKMWVuU1FjOVZuX3FnMTE1eDJxRGR2M0dkU2VFMkNnZ0pCelQ5OHJodmkxOdIBZkFVX3lxTFBGOGZfeEZjWENxWVBRWGhBZFpRZjVqU3VQQnBKYTdYaHdnbGRaSEdMWDlkd1BSSmxUcUh4SXVGZjdTMUVrZkctaHl3VTJLT2hka3BUcVBnZWxBbUtRdFRKQU01aEV1QQ?oc=5",
+    "id": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBUTV9aTlhOc1h5VDlpMTI5ZWVCVEU2bV9JTFlLckhoZ3V3ZzNtYlo2QmZUN1NKMWVuU1FjOVZuX3FnMTE1eDJxRGR2M0dkU2VFMkNnZ0pCelQ5OHJodmkxOdIBZkFVX3lxTFBGOGZfeEZjWENxWVBRWGhBZFpRZjVqU3VQQnBKYTdYaHdnbGRaSEdMWDlkd1BSSmxUcUh4SXVGZjdTMUVrZkctaHl3VTJLT2hka3BUcVBnZWxBbUtRdFRKQU01aEV1QQ?oc=5",
+    "batch_code": "N1",
+    "google_fallback": true,
+    "summary": "日職》道奇、洋基等大聯盟10隊都輸了！日本18歲火球男加盟讀賣巨人 自由體育 MLB／道奇挖角織田翔希夢碎 美媒：未來不再是「純白的畫布」 Yahoo運動 MLB／拒絕大聯盟10隊邀約 橫濱18歲火球男織田翔希震撼宣佈加盟巨人軍 Yahoo運動 日職／為了實現「世界第一」加盟巨人 織田翔希不能虛度寶貴時光 UDN 道奇最擔心的事成真！錯失日本第一高中投手 未來仍有機會？ ETtoday運動雲",
+    "source": "自由體育",
+    "role": "整合採納",
+    "title": "日職》道奇、洋基等大聯盟10隊都輸了！日本18歲火球男加盟讀賣巨人"
+  },
+  "source_names": [
+    "自由體育",
+    "東森新聞",
+    "聯合新聞網",
+    "UDN"
+  ],
+  "fp": "1217_日職巨人隊_織田翔希",
+  "slot": "run_1242",
+  "title": "拒絕大聯盟10隊邀約 日本18歲火球男織田翔希加盟巨人",
+  "category": "國際",
+  "google_hot_score": 3.34,
+  "importance_score": 30.3,
+  "image": "http://www.bing.com/th?id=ONUT.lxUNQgqxMMbFHG8U9D3CHw&pid=News",
+  "google_hot_rank": 27,
+  "tag": "日職",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "sources": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBUTV9aTlhOc1h5VDlpMTI5ZWVCVEU2bV9JTFlLckhoZ3V3ZzNtYlo2QmZUN1NKMWVuU1FjOVZuX3FnMTE1eDJxRGR2M0dkU2VFMkNnZ0pCelQ5OHJodmkxOdIBZkFVX3lxTFBGOGZfeEZjWENxWVBRWGhBZFpRZjVqU3VQQnBKYTdYaHdnbGRaSEdMWDlkd1BSSmxUcUh4SXVGZjdTMUVrZkctaHl3VTJLT2hka3BUcVBnZWxBbUtRdFRKQU01aEV1QQ?oc=5",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "日職》道奇、洋基等大聯盟10隊都輸了！日本18歲火球男加盟讀賣巨人",
+      "source": "自由體育",
+      "published_at": "2026-12-17T07:37:00+08:00"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.lxUNQgqxMMbFHG8U9D3CHw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692257504bb4a80b961522200439&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fsport%2f586010&c=14147860699164274007&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "日職／松井秀喜親自出馬招手後 織田翔希擬選讀賣巨人",
+      "source": "東森新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 14:25:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.H8e6ObC3SmVPsjgVrjzrag&pid=News",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692257504bb4a80b961522200439&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7001%2f9945187&c=12991691315613607991&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 10:49:00 GMT",
+      "tag": "相關新聞",
+      "title": "日職／不能虛度時光！織田翔希為了實現「世界第一」加盟巨人"
+    },
+    {
+      "title": "日職／不能虛度時光！織田翔希為了實現「世界第一」加盟巨人 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrOHhFS1RWVUlQM2E1T0NLczRHM1k0bnFfd3FEdjJYclM0Ull1YTVnbFBXTzRLQVVPaDlLdUY1TEpueDlGMFZLZlJLNFNscUFf0gFWQVVfeXFMUFRSQ3FZMWRYQ3g2R2NPdXdZeTBVUWFDenNhWXl6ZEZGUHYwWllINUQ2dmxLWEhqaVBiQU5QLUppMHpkd0lTUFozVUhtYVh6WFo1cFJOc3c?oc=5",
+      "published_at": "Thu, 17 Dec 2026 00:49:10 GMT",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "role": "相關新聞"
+    }
+  ],
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "background": "日本18歲火球男織田翔希拒絕包括道奇、洋基在內的大聯盟10支球隊邀約，震撼宣布加盟日職讀賣巨人隊，引發美日職棒界高度關注。",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "needs_followup": false,
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692257504bb4a80b961522200439&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fsport%2f586010&c=14147860699164274007&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.lxUNQgqxMMbFHG8U9D3CHw&pid=News",
+      "source": "東森新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 14:25:00 GMT",
+      "tag": "相關新聞",
+      "title": "日職／松井秀喜親自出馬招手後 織田翔希擬選讀賣巨人"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "日職／不能虛度時光！織田翔希為了實現「世界第一」加盟巨人",
+      "published_at": "Wed, 16 Dec 2026 10:49:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692257504bb4a80b961522200439&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7001%2f9945187&c=12991691315613607991&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.H8e6ObC3SmVPsjgVrjzrag&pid=News"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 00:49:10 GMT",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrOHhFS1RWVUlQM2E1T0NLczRHM1k0bnFfd3FEdjJYclM0Ull1YTVnbFBXTzRLQVVPaDlLdUY1TEpueDlGMFZLZlJLNFNscUFf0gFWQVVfeXFMUFRSQ3FZMWRYQ3g2R2NPdXdZeTBVUWFDenNhWXl6ZEZGUHYwWllINUQ2dmxLWEhqaVBiQU5QLUppMHpkd0lTUFozVUhtYVh6WFo1cFJOc3c?oc=5",
+      "source": "UDN",
+      "title": "日職／不能虛度時光！織田翔希為了實現「世界第一」加盟巨人 - UDN",
+      "tag": "相關新聞"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_日職巨人隊_織田翔希.json",
+  "google_fallback": true,
+  "published_at": "2026-12-17T07:37:00+08:00",
+  "notice": "",
+  "generated_at": "2026-12-17T12:42:06+08:00"
+}

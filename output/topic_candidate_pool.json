@@ -1,23 +1,72 @@
 {
-  "updated_at": "2026-12-17T05:40:05+08:00",
-  "count": 12,
+  "updated_at": "2026-12-18T02:54:03+08:00",
+  "count": 52,
   "items": {
-    "1217_輝達晶片_遭竊追回": {
-      "key": "1217_輝達晶片_遭竊追回",
-      "weight": 7.25,
-      "summary": "美國洛杉磯警方在追捕一輛遭竊曳引車後，成功尋獲車上價值約2億美元（約新台幣66億元）的輝達（Nvidia）運算晶片，相關調查工作持續進行中。",
-      "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
+    "1217_川習會_對台軍售": {
       "used_in_issue": false,
+      "url": "https://www.cna.com.tw/news/aipl/202612170094.aspx",
+      "sources": [
+        "中央通訊社",
+        "UDN",
+        "中時新聞網",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "key": "1217_川習會_對台軍售",
+      "tag": "對台軍售",
+      "title": "川習四會落幕 專家分析北京通稿操作與對台軍售",
+      "category": "政治",
+      "hits": 2,
+      "summary": "美國總統川普與中國國家主席習近平進行今年第4度雙邊會談後，台灣議題及對台軍售動向引發關注。針對美國對台約140億美元軍售案，前白宮官員韋德寧向中央社分析指出，預估明年初將是推進美對台軍售的好時機。美國國會跨黨派議員亦再…",
+      "weight": 7.62,
+      "fp": "1217_川習會_對台軍售",
+      "keywords": [
+        "川習會",
+        "對台軍售",
+        "對台政策"
+      ],
+      "updated_at": "2026-12-17T12:42:06+08:00",
+      "published_at": "2026-12-17T11:49:15+08:00"
+    },
+    "1217_廈門機場_航管協議": {
+      "url": "https://news.pts.org.tw/article/840479",
+      "key": "1217_廈門機場_航管協議",
+      "tag": "飛航安全",
+      "keywords": [
+        "翔安機場",
+        "民航局",
+        "金門"
+      ],
+      "weight": 7.25,
+      "summary": "陸委會副主委梁文傑說明，廈門翔安機場啟用後，兩岸將透過「海峽兩岸空運協議」及其補充協議中的聯繫機制，進行技術性航空安全溝通。",
+      "hits": 1,
+      "used_in_issue": false,
+      "published_at": "2026-12-17T18:20:40+08:00",
+      "sources": [
+        "公視新聞網",
+        "中央通訊社",
+        "ETtoday新聞雲",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "title": "廈門翔安機場將啟用 民航局：已達成航管協議",
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "fp": "1217_廈門機場_航管協議",
+      "category": "民生"
+    },
+    "1217_輝達晶片_遭竊追回": {
+      "hits": 1,
+      "updated_at": "2026-12-17T04:02:55+08:00",
+      "published_at": "2026-12-17T02:52:05+08:00",
       "keywords": [
         "輝達晶片 遭竊追回",
         "輝達",
         "出口管制"
       ],
-      "fp": "1217_輝達晶片_遭竊追回",
-      "updated_at": "2026-12-17T04:02:55+08:00",
-      "published_at": "2026-12-17T02:52:05+08:00",
-      "hits": 1,
-      "category": "科技",
+      "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
+      "tag": "晶片竊案",
+      "key": "1217_輝達晶片_遭竊追回",
+      "weight": 7.25,
       "sources": [
         "中央通訊社",
         "Yahoo奇摩新聞",
@@ -25,21 +74,254 @@
         "聯合新聞網",
         "中時新聞網"
       ],
-      "tag": "晶片竊案",
+      "used_in_issue": false,
+      "fp": "1217_輝達晶片_遭竊追回",
+      "category": "科技",
+      "summary": "美國洛杉磯警方在追捕一輛遭竊曳引車後，成功尋獲車上價值約2億美元（約新台幣66億元）的輝達（Nvidia）運算晶片，相關調查工作持續進行中。",
       "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片"
     },
-    "1216_交通罰鍰_道安預算": {
-      "summary": "交通部公告修法，明定道路交通罰鍰收入提撥給改善交通安全和執法的比例，從現行12%一口氣提升到100%，預估每年可挹注約200億元，希望能改善道路交通安全。修法預定從明（2027）年1月1日開始施行，未來地方政府獲配的違…",
-      "category": "政策",
-      "tag": "交通安全",
-      "updated_at": "2026-12-17T04:48:00+08:00",
-      "published_at": "2026-12-16T21:31:12+08:00",
+    "1217_總預算案_進展": {
+      "category": "社會",
+      "updated_at": "2026-12-17T20:04:56+08:00",
+      "sources": [
+        "UDN",
+        "Yahoo奇摩新聞",
+        "三立新聞網 on MSN",
+        "ETtoday新聞雲 on MSN",
+        "newsdaily"
+      ],
+      "fp": "1217_總預算案_進展",
+      "summary": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，朝野對審議進度與施政影響持續議論，兼任民進黨主席的總統賴清德呼籲朝野加速審查，盼在農曆春節前完成審議，確保福國利民措施與普發現金等政策順利執行。在此預算審議與政壇…",
+      "published_at": "2026-12-17T14:20:26+08:00",
+      "weight": 10.94,
       "hits": 2,
-      "key": "1216_交通罰鍰_道安預算",
+      "used_in_issue": false,
+      "keywords": [
+        "民眾黨",
+        "總統提名",
+        "管中閔"
+      ],
+      "title": "民眾黨啟動總統提名公開徵才 管中閔任遴選召集人",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9pazRxMzhsV01vS1NKUVl2ZUoteEJrMlc5REIzelVMZlA5S3I3MmlCVDZGV3FoZjNNb19sUDk0bV9UaTdiTXNYMzJZaHlLMG1lbXFR0gFYQVVfeXFMUDQ2WTUxSEUtWG9STm5mRENQYTd3enF1X0lnbDFaNGtYTDhJRXhGVnNsWGpHMVB3c3JpMHdGZTd5ZDJCUkpTR1RkcjIzeDJRVVB0OTBOd2lORQ?oc=5",
+      "tag": "總預算",
+      "key": "1217_總預算案_進展"
+    },
+    "1217_台灣高鐵_增購列車": {
+      "tag": "交通建設",
+      "key": "1217_台灣高鐵_增購列車",
+      "url": "https://news.pts.org.tw/article/840511",
+      "summary": "台灣高速鐵路公司於12月17日在日本東京正式與日立東芝聯盟（Hitachi Toshiba Strategy Corporation）簽署增購12組新世代列車（N700ST）契約。此次採購金額約為新台幣249億元，預計…",
+      "title": "台灣高鐵簽約增購12組新世代列車 預計2030年車隊規模達58組",
+      "category": "民生",
+      "fp": "1217_台灣高鐵_增購列車",
+      "used_in_issue": false,
+      "sources": [
+        "公視新聞網",
+        "公視新聞網 PNN",
+        "NOWnews今日新聞",
+        "Yahoo奇摩新聞",
+        "news.nextapple",
+        "風傳媒 on MSN"
+      ],
+      "weight": 8.0,
+      "hits": 2,
+      "keywords": [
+        "台灣高鐵",
+        "列車採購"
+      ],
+      "published_at": "2026-12-17T21:11:03+08:00",
+      "updated_at": "2026-12-17T22:10:59+08:00"
+    },
+    "1217_中信金_併購安泰銀": {
+      "tag": "金融",
+      "key": "1217_中信金_併購安泰銀",
+      "hits": 2,
+      "url": "https://news.pts.org.tw/article/840432",
+      "used_in_issue": false,
+      "category": "民生",
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "weight": 8.0,
+      "sources": [
+        "公視新聞網",
+        "東森財經新聞",
+        "MoneyDJ理財網",
+        "民報 Taiwan People News",
+        "聯合新聞網",
+        "商業周刊"
+      ],
+      "keywords": [
+        "中信金",
+        "安泰銀",
+        "金融併購"
+      ],
+      "fp": "1217_中信金_併購安泰銀",
+      "summary": "中信金控於16日召開臨時董事會，宣布擬以新台幣310億元取得安泰銀行全數股權。併購案若順利完成，中信金總資產規模將突破8.1兆元、存款達6.7兆元，躍居國內銀行業第一；同時實體分行通路將擴增至210家，成為國內分行數第…",
+      "published_at": "2026-12-17T14:02:13+08:00",
+      "title": "中信金擬310億併購安泰銀 資產將達8.1兆躍居國銀龍頭"
+    },
+    "1217_國安基金_進展": {
+      "used_in_issue": false,
+      "title": "國安基金擬擴規模至1兆元 操盤手坦言護盤點火面臨市場觀望挑戰",
+      "keywords": [
+        "國安基金",
+        "阮清華"
+      ],
+      "summary": "因應台灣股市市值自2000年國安基金成立時的9兆元，大幅成長至目前的百兆規模，現行5,000億元的法定運用資金上限在面對市場極端波動時已顯不足。立法院財政委員會近日召開《國安基金設置及管理條例》公聽會，針對擴充基金規模…",
+      "hits": 2,
+      "published_at": "2026-12-17T15:29:52+08:00",
+      "sources": [
+        "自由財經",
+        "遠見雜誌",
+        "Yahoo奇摩新聞"
+      ],
+      "fp": "1217_國安基金_進展",
+      "weight": 7.94,
+      "updated_at": "2026-12-17T20:04:56+08:00",
+      "key": "1217_國安基金_進展",
+      "tag": "國安基金",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBJMEktTnJ5QmlpZzVOS1J2cUgxc3VZVERkdUhuT0VPMnktLXBJMXF4azlCR3QwWUV2eWh3TWhRUTlDem1fYkpfTTZjTUEzb2ZsZnllUEJQMi13cnEzZ2lR0gFkQVVfeXFMUF8tZWZKSHVMa01XSmk0ZlV2ckJ0bF82bzNSV3pnZUJIRkk1RzRYUHZfalh2NmpGZUhDcXN0dDdHUXRPT3gybWpudjVzc0N5a3FVS3ZYbmdVcy1yVG04QWVRNjQwXw?oc=5",
+      "category": "社會"
+    },
+    "1216_汪志冰_詐領助理費": {
+      "category": "社會",
+      "sources": [
+        "鏡週刊Mirror Media",
+        "Yahoo奇摩新聞",
+        "鏡週刊",
+        "聯合新聞網",
+        "Yahoo新聞",
+        "NOWnews今日新聞"
+      ],
+      "used_in_issue": false,
+      "title": "國民黨北市議員汪志冰涉詐領助理費 檢方聲押禁見",
+      "key": "1216_汪志冰_詐領助理費",
+      "tag": "助理費案",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GNlBPREF2eE15UXo3R0N1M0RJalV6WHF1S1h1cFRJenpJWThVbE5KZV9rNThLMjJ0TDZzLW9fOURyclZsaXlFZmlkenVCNGFpbHhrVVN0SGl6bVU?oc=5",
+      "published_at": "2026-12-17T06:28:59+08:00",
+      "summary": "北市議長風雲變／獨家！汪志冰遭羈押！藍搶北市議長過半缺關鍵1票 國民黨排除藍白搭檔 鏡週刊Mirror Media 汪志冰涉詐助理費1100萬、長達17年！律師揭「羈押關鍵」：檢方連過2關 Yahoo新聞 汪志冰羈押恐…",
+      "weight": 11.87,
+      "hits": 2,
+      "updated_at": "2026-12-17T12:42:06+08:00",
+      "fp": "1216_汪志冰_詐領助理費",
+      "keywords": [
+        "汪志冰",
+        "助理費案"
+      ]
+    },
+    "1217_中捷藍線_審查進度": {
+      "category": "政策",
+      "sources": [
+        "中央通訊社",
+        "聯合新聞網",
+        "三立新聞網 on MSN",
+        "自由時報電子報",
+        "Yahoo奇摩新聞",
+        "Newtalk新聞"
+      ],
+      "title": "交通部澄清：中捷藍線中央審查僅花2年10個月",
+      "summary": "針對台中市長稱中捷藍線審查卡7年，交通部澄清審查期間僅約2年10個月，並強調追加經費將依規定辦理審議。",
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "published_at": "2026-12-17T18:04:51+08:00",
+      "hits": 1,
+      "url": "https://www.cna.com.tw/news/ahel/202612170277.aspx",
+      "tag": "交通建設",
+      "key": "1217_中捷藍線_審查進度",
+      "fp": "1217_中捷藍線_審查進度",
+      "used_in_issue": false,
+      "keywords": [
+        "中捷藍線",
+        "交通部",
+        "審查進度"
+      ],
+      "weight": 7.0
+    },
+    "1217_沙崙園區_台積電設廠": {
+      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
+      "weight": 6.25,
+      "category": "科技",
+      "fp": "1217_沙崙園區_台積電設廠",
+      "hits": 1,
+      "keywords": [
+        "沙崙園區",
+        "台積電",
+        "草鴞保育"
+      ],
+      "url": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "key": "1217_沙崙園區_台積電設廠",
+      "tag": "台積電",
+      "published_at": "2026-12-17T16:11:26+08:00",
+      "summary": "行政院成立「沙崙保育共生示範專區推動小組」協助草鴞生態保育，國科會預計明年3月送交二階環評報告，最快第3季交付土地供台積電使用。",
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "聯合新聞網",
+        "華視新聞網",
+        "中央廣播電臺",
+        "商業周刊"
+      ]
+    },
+    "1217_陳亭妃小內閣_陳致中": {
+      "summary": "台南市長當選人陳亭妃陸續公布新市府小內閣名單。其中，前總統陳水扁之子、現任凱達格蘭基金會執行長陳致中將出任研究發展考核委員會主任委員，未來擬推動成立「台南研究院」；前台灣農產品外銷平台（台農發）董事長洪忠修則將接任台南…",
+      "published_at": "2026-12-17T12:16:37+08:00",
+      "hits": 2,
+      "keywords": [
+        "陳亭妃",
+        "陳致中",
+        "台南市府"
+      ],
+      "sources": [
+        "UDN",
+        "聯合新聞網",
+        "Yahoo奇摩新聞",
+        "今周刊"
+      ],
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "category": "政治",
+      "title": "陳亭妃公布台南小內閣人事 陳致中接研考會洪忠修掌農業局",
+      "fp": "1217_陳亭妃小內閣_陳致中",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE03VTkxMVAweE0tdW0tX3B6ODdmZG1XZmdqYWpXZHlUeEIwdmxQQ2hYOXJINWVrbnd3NHJtd0RGWXY1N0VRbWpfTDhfR2FwY3lwVVdz?oc=5",
+      "used_in_issue": false,
+      "weight": 5.46,
+      "key": "1217_陳亭妃小內閣_陳致中",
+      "tag": "地方政治"
+    },
+    "1217_豪豬法案_對台軍售": {
+      "category": "政治",
+      "used_in_issue": false,
+      "published_at": "2026-12-17T08:46:58+08:00",
+      "sources": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "Newtalk新聞 on MSN",
+        "東森新聞"
+      ],
+      "updated_at": "2026-12-17T12:42:06+08:00",
+      "fp": "1217_豪豬法案_對台軍售",
+      "tag": "豪豬法案",
+      "key": "1217_豪豬法案_對台軍售",
+      "url": "https://www.cna.com.tw/news/aipl/202612170029.aspx",
+      "title": "美眾院通過豪豬法案 加速對台軍售流程",
+      "weight": 2.75,
+      "summary": "美國眾議院通過強化台灣防衛的「豪豬法案」，將送交總統川普簽署，旨在加速對台軍售流程。",
+      "hits": 1,
+      "keywords": [
+        "豪豬法案",
+        "對台軍售"
+      ]
+    },
+    "1216_交通罰鍰_道安預算": {
       "keywords": [
         "交通罰鍰",
         "道安預算"
       ],
+      "title": "交通部修法落實罰鍰專款專用 116年起每年挹注200億道安資源",
+      "key": "1216_交通罰鍰_道安預算",
+      "tag": "交通安全",
+      "fp": "1216_交通罰鍰_道安預算",
+      "url": "https://news.pts.org.tw/article/840347",
+      "updated_at": "2026-12-17T04:48:00+08:00",
+      "weight": 8.0,
       "sources": [
         "公視新聞網",
         "Yahoo奇摩新聞",
@@ -48,23 +330,16 @@
         "知新聞",
         "華視新聞網"
       ],
-      "title": "交通部修法落實罰鍰專款專用 116年起每年挹注200億道安資源",
-      "url": "https://news.pts.org.tw/article/840347",
-      "weight": 8.0,
-      "fp": "1216_交通罰鍰_道安預算",
+      "published_at": "2026-12-16T21:31:12+08:00",
+      "hits": 2,
+      "category": "政策",
+      "summary": "交通部公告修法，明定道路交通罰鍰收入提撥給改善交通安全和執法的比例，從現行12%一口氣提升到100%，預估每年可挹注約200億元，希望能改善道路交通安全。修法預定從明（2027）年1月1日開始施行，未來地方政府獲配的違…",
       "used_in_issue": false
     },
     "1217_總預算案_審查進度": {
-      "tag": "總預算",
-      "fp": "1217_總預算案_審查進度",
-      "summary": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，引發朝野對審議進度與施政影響的討論。總預算案中涵蓋國防預算、AI產業建設、挹注地方政府創歷史新高的補助款，以及編列約2,357億元用於全民普發現金1萬元的相關政策…",
-      "used_in_issue": true,
-      "category": "政策",
-      "title": "明年度總預算卡關委員會 賴清德籲加速審查 藍委建請普發現金預算先動支",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5",
       "hits": 2,
-      "published_at": "2026-12-16T21:41:00+08:00",
-      "updated_at": "2026-12-17T04:02:55+08:00",
+      "fp": "1217_總預算案_審查進度",
+      "category": "政策",
       "sources": [
         "東森新聞",
         "EBC 東森新聞 on MSN",
@@ -72,41 +347,251 @@
         "聯合新聞網",
         "今周刊"
       ],
-      "key": "1217_總預算案_審查進度",
+      "used_in_issue": true,
+      "title": "明年度總預算卡關委員會 賴清德籲加速審查 藍委建請普發現金預算先動支",
+      "updated_at": "2026-12-17T04:02:55+08:00",
       "keywords": [
         "總預算",
         "賴清德",
         "立法院"
       ],
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5",
+      "tag": "總預算",
+      "key": "1217_總預算案_審查進度",
+      "summary": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，引發朝野對審議進度與施政影響的討論。總預算案中涵蓋國防預算、AI產業建設、挹注地方政府創歷史新高的補助款，以及編列約2,357億元用於全民普發現金1萬元的相關政策…",
+      "published_at": "2026-12-16T21:41:00+08:00",
       "weight": 0.2
     },
     "1216_台積電目標價_高盛調升": {
-      "tag": "台積電",
-      "published_at": "2026-12-17T03:20:15+08:00",
-      "hits": 2,
-      "updated_at": "2026-12-17T05:34:05+08:00",
-      "title": "高盛調升台積電目標價至3500元 看好AI需求與美國德州先進製程佈局",
-      "summary": "外資高盛證券（Goldman Sachs）近日發布研究報告，大幅調高台積電（TSMC）目標價至 3,500 元，在樂觀情境下甚至上看 5,000 元。報告指出，受惠於人工智慧（AI）及先進製程的強勁需求，台積電目前的估…",
-      "keywords": [
-        "台積電",
-        "目標價"
-      ],
-      "used_in_issue": false,
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
-      "weight": 9.44,
-      "fp": "1216_台積電目標價_高盛調升",
-      "category": "科技",
+      "used_in_issue": false,
+      "tag": "台積電",
       "key": "1216_台積電目標價_高盛調升",
+      "weight": 9.44,
+      "summary": "外資高盛證券（Goldman Sachs）近日發布研究報告，大幅調高台積電（TSMC）目標價至 3,500 元，在樂觀情境下甚至上看 5,000 元。報告指出，受惠於人工智慧（AI）及先進製程的強勁需求，台積電目前的估…",
+      "fp": "1216_台積電目標價_高盛調升",
       "sources": [
         "UDN",
         "聯合新聞網",
         "今周刊",
         "旺得富理財網",
         "SETN三立新聞網 on MSN"
+      ],
+      "category": "科技",
+      "title": "高盛調升台積電目標價至3500元 看好AI需求與美國德州先進製程佈局",
+      "keywords": [
+        "台積電",
+        "目標價"
+      ],
+      "hits": 2,
+      "updated_at": "2026-12-17T05:34:05+08:00",
+      "published_at": "2026-12-17T03:20:15+08:00"
+    },
+    "1217_輝達市值_新階段": {
+      "keywords": [
+        "輝達股價",
+        "黃仁勳"
+      ],
+      "summary": "人工智慧晶片大廠輝達（NVIDIA）此前因市場熱潮冷卻及晶片出口管制合規問題，市值已跌破3兆美元。近期隨高層個人誠信與治理爭議擴大，股價面臨進一步修正壓力。輝達股價收在119.22美元，較今年10月的歷史高點回檔約50…",
+      "fp": "1217_輝達市值_新階段",
+      "sources": [
+        "中央通訊社",
+        "風傳媒",
+        "中時新聞網",
+        "中央社 on MSN",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "weight": 10.35,
+      "hits": 2,
+      "tag": "輝達",
+      "key": "1217_輝達市值_新階段",
+      "url": "https://www.cna.com.tw/news/aopl/202612170010.aspx",
+      "published_at": "2026-12-17T03:47:10+08:00",
+      "updated_at": "2026-12-17T06:54:35+08:00",
+      "title": "高層個人醜聞與聽證疑雲衝擊 輝達市值較高點減半黃仁勳身家縮水",
+      "category": "社會",
+      "used_in_issue": false
+    },
+    "1217_保全羈押_防逃機制": {
+      "title": "防逃機制檢討 法務部與司法院對保全羈押意見分歧",
+      "category": "政策",
+      "hits": 1,
+      "used_in_issue": false,
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "weight": 6.25,
+      "fp": "1217_保全羈押_防逃機制",
+      "summary": "針對重大詐欺案主嫌潛逃爭議，立法院召開檢討報告，法務部與司法院對於是否增修保全羈押制度以強化防逃機制意見分歧。",
+      "published_at": "2026-12-17T14:33:22+08:00",
+      "keywords": [
+        "防逃機制",
+        "羈押",
+        "司法改革"
+      ],
+      "key": "1217_保全羈押_防逃機制",
+      "tag": "司法",
+      "sources": [
+        "公視新聞網",
+        "關鍵評論網",
+        "聯合新聞網",
+        "Newtalk新聞 on MSN",
+        "Yahoo奇摩新聞"
+      ],
+      "url": "https://news.pts.org.tw/article/840417"
+    },
+    "1217_國安基金_新階段": {
+      "category": "社會",
+      "hits": 2,
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "key": "1217_國安基金_新階段",
+      "tag": "國安基金",
+      "url": "https://news.pts.org.tw/article/840431",
+      "sources": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "工商時報"
+      ],
+      "title": "國安基金規模擬調高至1兆元 立院公聽會聚焦資金來源與進退場機制",
+      "published_at": "2026-12-17T14:01:32+08:00",
+      "summary": "因應台灣股市市值自2000年國安基金成立時的9兆元大幅成長至逾百兆元，現行5,000億元法定運用資金上限遭遇市場極端波動時漸感不足，立法院財政委員會召開《國安基金設置及管理條例》公聽會，就國安基金規模擴充進行跨黨派與專…",
+      "used_in_issue": false,
+      "fp": "1217_國安基金_新階段",
+      "keywords": [
+        "國安基金",
+        "台股"
+      ],
+      "weight": 8.85
+    },
+    "1217_花蓮縣長選舉_新階段": {
+      "key": "1217_花蓮縣長選舉_新階段",
+      "tag": "選舉",
+      "url": "https://news.pts.org.tw/article/840422",
+      "published_at": "2026-12-17T13:58:41+08:00",
+      "keywords": [
+        "花蓮縣長",
+        "驗票",
+        "張峻"
+      ],
+      "hits": 1,
+      "title": "花蓮縣長驗票落敗 張峻提選舉及當選無效之訴",
+      "weight": 2.38,
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "sources": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "鏡週刊"
+      ],
+      "fp": "1217_花蓮縣長選舉_新階段",
+      "category": "政治",
+      "used_in_issue": false,
+      "summary": "花蓮縣長重新計票後，張峻以238票之差落敗，今正式向法院提出選舉無效及當選無效之訴，並對相關違法行為提出刑事告訴。"
+    },
+    "1217_台股反彈_市場分析": {
+      "category": "科技",
+      "updated_at": "2026-12-17T12:42:06+08:00",
+      "weight": 10.5,
+      "url": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxQU1BueTlLVlRBQ1BSRUpCMEpkS0c4VWRwNml0VzRaeDFueHItYnJ5WFR1N2JjQ1VIN1RWZFZsNk1zbUFOSy1uZlp0Q1gtcnVNbDJsVjFpRDdjN1MzbWdUdjVPcFpTcTZFa3VZZnk0YUlNdGU3cks4VlNROUVBZTUyOTVMUTRCNXlKeTNrRXprX1JSRlRTSEJkUXBCcHF1d1pEUm9PUHFnd1dkSHpEaEVDQS1Pa0xialY0WDFDM0cwampvUUVLOExpUklfakZaTWlwXzJiWFpwUFRGTzNtR19GSHhpR2pkWjNXNTBzdzBWaGJfX2NzY2xNMWdyRFNVZGlZVW5yR1BCNkM4U19wTm1qNXBGSmxfWUpCVmhEVzU0dlJ2ZFZiWVN5c0NwVGpCNG5vRVA1YTlLZUVINmE0OVA1dmpwNEQ1eUo0U1phOXdvX2d1MG5nODVOQy1tcFdVbkEzeEFXOGFXTTlxX09BUFRUUmwzRWUzZzd3VnQ5S1dmSkVzMDlyNkVGZVNWTUY3U1ZSUnVCblY1SlFVdEJUOURpcUVQY0Jfc2FDRkotRHRLejFybVl3cVZyY0NfRU9TTzEzRFJMSHlVNXRTOEhpT0pMVQ?oc=5",
+      "key": "1217_台股反彈_市場分析",
+      "tag": "台股分析",
+      "used_in_issue": false,
+      "fp": "1217_台股反彈_市場分析",
+      "title": "台股連兩日強彈 費半指數領軍科技股回神",
+      "hits": 1,
+      "sources": [
+        "Yahoo股市",
+        "鉅亨網",
+        "聯合新聞網",
+        "工商時報",
+        "Anue鉅亨",
+        "經濟日報"
+      ],
+      "published_at": "2026-12-17T10:58:35+08:00",
+      "summary": "受美股費半指數強彈激勵，台股連續兩日大幅反彈，半導體與AI族群領軍，市場關注後續反彈動能。",
+      "keywords": [
+        "台股",
+        "費半指數",
+        "半導體"
+      ]
+    },
+    "1217_校事會議_制度改革": {
+      "fp": "1217_校事會議_制度改革",
+      "sources": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "自由時報電子報",
+        "中央社 on MSN",
+        "app.xinhuanet"
+      ],
+      "published_at": "2026-12-17T14:34:54+08:00",
+      "category": "政策",
+      "summary": "教育部與教育團體達成共識，將推動「校事會議」退場，未來不適任教師調查報告將直接移送教評會與考核會審議，落實權責相符。",
+      "weight": 6.25,
+      "title": "教育部確認推動校事會議退場 調查報告回歸教評會",
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "keywords": [
+        "校事會議",
+        "教育部",
+        "教評會"
+      ],
+      "key": "1217_校事會議_制度改革",
+      "tag": "教育改革",
+      "url": "https://www.cna.com.tw/news/ahel/202612170167.aspx",
+      "hits": 1,
+      "used_in_issue": false
+    },
+    "1217_馬德案_司法互嗆": {
+      "fp": "1217_馬德案_司法互嗆",
+      "category": "政治",
+      "published_at": "2026-12-17T12:05:49+08:00",
+      "sources": [
+        "UDN",
+        "風傳媒 on MSN",
+        "ETtoday新聞雲 on MSN",
+        "自由時報電子報"
+      ],
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "summary": "立法院司法及法制委員會於17日針對重大犯罪嫌疑人強制處分與監控機制進行專案報告，期間因前媒體人「馬德」（林宸佑）涉嫌共諜案的審理程序，引發法務部長鄭銘謙與司法院秘書長高金枝的激烈口角。此案核心爭議在於國安案件是否應適用…",
+      "key": "1217_馬德案_司法互嗆",
+      "tag": "司法爭議",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAxVGVXU1pvdHdlc3hTZkNVVndkTkoyQTRuVmN6UVR1SlhfNUJ2TFVkWHFnSVVyU0VVVVcyblhsNkdFMUc0UXFzbkZiTEhKc0Rp0gFWQVVfeXFMTnBmd1dqcEtsTjFHLWVZNFIwNWtibkJwM1dWSlFkUEY5QnJxSkY2WldFeVRzS0ZFZ0hSTGpvUkdWYVBnYnBvQW1JOVlaNmRrb09tZ19ScWc?oc=5",
+      "weight": 5.18,
+      "used_in_issue": false,
+      "title": "馬德案引發國安案件審理權責爭議 法務部長與司法院秘書長於立院公開交鋒",
+      "hits": 2,
+      "keywords": [
+        "馬德案",
+        "鄭銘謙",
+        "司法獨立"
+      ]
+    },
+    "1217_台中茲卡病毒_本土首例": {
+      "title": "台灣現首例本土茲卡病毒 台中咬人狗坑步道列風險區",
+      "category": "社會",
+      "weight": 8.25,
+      "fp": "1217_台中茲卡病毒_本土首例",
+      "used_in_issue": false,
+      "url": "https://www.cna.com.tw/news/ahel/202612170184.aspx",
+      "key": "1217_台中茲卡病毒_本土首例",
+      "tag": "茲卡病毒",
+      "hits": 2,
+      "sources": [
+        "中央通訊社",
+        "聯合新聞網",
+        "遠見雜誌",
+        "今周刊",
+        "Yahoo奇摩新聞"
+      ],
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "published_at": "2026-12-17T15:16:30+08:00",
+      "summary": "衛生福利部疾病管制署今天公布國內監測23年以來，史上首例本土茲卡病毒感染症確定病例。患者為居住台中的60多歲本國籍男性，於12月11日陸續出現全身痠痛、發燒、咳嗽、喉嚨痛等症狀，經三度就醫後通報採檢確診，目前仍在住院治…",
+      "keywords": [
+        "茲卡病毒",
+        "本土病例",
+        "台中"
       ]
     },
     "1217_AI系統_兒少安全訴訟": {
-      "key": "1217_AI系統_兒少安全訴訟",
       "sources": [
         "中央通訊社",
         "聯合新聞網",
@@ -115,63 +600,167 @@
         "Yahoo奇摩新聞",
         "TVBS新聞網 on MSN"
       ],
-      "used_in_issue": false,
       "category": "科技",
-      "hits": 1,
-      "updated_at": "2026-12-17T04:02:55+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
-      "fp": "1217_AI系統_兒少安全訴訟",
+      "used_in_issue": false,
       "summary": "美國4州對OpenAI及阿里巴巴等AI巨頭提起訴訟，要求法院阻止其發布對兒童與公共安全構成不可接受風險的AI系統，強調科技開發需符合安全規範。",
+      "weight": 7.0,
+      "updated_at": "2026-12-17T04:02:55+08:00",
+      "hits": 1,
+      "title": "美4州聯手提告OpenAI與阿里巴巴 控AI系統危害安全",
+      "fp": "1217_AI系統_兒少安全訴訟",
+      "published_at": "2026-12-17T01:00:53+08:00",
       "keywords": [
         "AI監管",
         "OpenAI",
         "阿里巴巴"
       ],
-      "title": "美4州聯手提告OpenAI與阿里巴巴 控AI系統危害安全",
       "tag": "AI監管",
-      "published_at": "2026-12-17T01:00:53+08:00",
-      "weight": 7.0
+      "key": "1217_AI系統_兒少安全訴訟",
+      "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx"
     },
     "1216_冷氣團預報_低溫8度": {
-      "weight": 10.55,
-      "used_in_issue": false,
-      "hits": 2,
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DdzNWeTcyR182WEY1VjJJcU9tWXh6aVZ6US1RYTRydEZCUmlsSGRtcjFqNjBuSzRJWU1LMzd5ZU50YmRvU0Y5dzlKTjJ1cklJTWpQZU9MQm9BV0JTT1FGUHB3?oc=5",
+      "title": "入冬首波冷氣團週末南下 氣象署示警低溫恐探8度",
+      "tag": "天氣預報",
+      "key": "1216_冷氣團預報_低溫8度",
       "keywords": [
         "冷氣團",
         "低溫預報"
       ],
-      "tag": "天氣預報",
+      "used_in_issue": false,
+      "summary": "氣象署與多位氣象專家指出，入冬首波大陸冷氣團預計將於週末起陸續報到並南下，全台各地氣溫將出現顯著下滑。這波冷空氣伴隨水氣，將先帶來濕冷天氣，隨後轉為乾冷，各地感受明顯轉涼。根據最新氣象資料顯示，週六白天各地氣溫仍相對溫…",
+      "published_at": "2026-12-16T22:30:00+08:00",
       "sources": [
         "上報Up Media",
         "鏡週刊",
         "Yahoo奇摩新聞",
         "SETN三立新聞網 on MSN"
       ],
-      "published_at": "2026-12-16T22:30:00+08:00",
-      "key": "1216_冷氣團預報_低溫8度",
-      "fp": "1216_冷氣團預報_低溫8度",
+      "weight": 10.55,
       "updated_at": "2026-12-17T05:34:05+08:00",
-      "title": "入冬首波冷氣團週末南下 氣象署示警低溫恐探8度",
+      "hits": 2,
+      "fp": "1216_冷氣團預報_低溫8度",
+      "category": "民生"
+    },
+    "1217_國安基金_後續": {
+      "published_at": "2026-12-17T14:03:00+08:00",
+      "keywords": [
+        "國安基金",
+        "阮清華"
+      ],
+      "summary": "立法院日前就「國家金融安定基金設置及管理條例」修法召開公聽會，評估將國安基金法定規模上限由現行5,000億元擴充至1兆元。由於近年台灣股市市值與成交量顯著成長，台股淺碟市場特質極易受國際局勢與美股波動影響，財政部及國安…",
+      "fp": "1217_國安基金_後續",
+      "sources": [
+        "Business Insider Taiwan",
+        "EBC 東森新聞 on MSN",
+        "遠見雜誌",
+        "Yahoo奇摩新聞",
+        "東森新聞 on MSN"
+      ],
+      "weight": 9.29,
+      "used_in_issue": false,
+      "updated_at": "2026-12-17T22:10:59+08:00",
+      "key": "1217_國安基金_後續",
+      "tag": "國安基金",
+      "title": "國安基金擴大規模引討論 執行秘書駁斥政治護盤並說明操作挑戰",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1pbndGX2hZMWtnM21mQnF6V2FDMS1Da0lIYWFjTHB2Zjd2cVlkNEFYYnJaV25xUkpVMlpHTnJLMUxFcWJ3Rm5aelBRRHNDblVUcmd0dzI1Yw?oc=5",
+      "hits": 2,
+      "category": "社會"
+    },
+    "1217_貝森特_晶片管制": {
+      "used_in_issue": false,
+      "category": "科技",
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "title": "美財長：輝達H200為銷中最先進晶片 未來將提高門檻",
+      "sources": [
+        "中央通訊社",
+        "聯合新聞網",
+        "東森新聞",
+        "鏡週刊 on MSN",
+        "ETtoday財經雲 on MSN"
+      ],
+      "hits": 1,
+      "url": "https://www.cna.com.tw/news/aopl/202612170306.aspx",
+      "key": "1217_貝森特_晶片管制",
+      "tag": "晶片管制",
+      "keywords": [
+        "輝達",
+        "晶片管制",
+        "美國"
+      ],
+      "published_at": "2026-12-17T18:49:53+08:00",
+      "summary": "美國財政部長貝森特表示，目前對中出口晶片限制以輝達H200為界，未來隨技術演進將持續提高管制門檻。",
+      "weight": 6.25,
+      "fp": "1217_貝森特_晶片管制"
+    },
+    "1217_社福津貼_補發預算": {
+      "tag": "社福津貼",
+      "key": "1217_社福津貼_補發預算",
+      "url": "https://www.cna.com.tw/news/aipl/202612170039.aspx",
+      "published_at": "2026-12-17T09:40:20+08:00",
+      "sources": [
+        "中央通訊社",
+        "今周刊",
+        "Yahoo奇摩新聞",
+        "工商時報",
+        "鏡週刊"
+      ],
+      "summary": "立法院通過追加預算，老農津貼將補足至每月1萬元，國民年金及其他社福津貼差額預計於28日起陸續補發。",
+      "keywords": [
+        "老農津貼",
+        "社福津貼"
+      ],
+      "hits": 1,
       "category": "民生",
-      "summary": "氣象署與多位氣象專家指出，入冬首波大陸冷氣團預計將於週末起陸續報到並南下，全台各地氣溫將出現顯著下滑。這波冷空氣伴隨水氣，將先帶來濕冷天氣，隨後轉為乾冷，各地感受明顯轉涼。根據最新氣象資料顯示，週六白天各地氣溫仍相對溫…",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DdzNWeTcyR182WEY1VjJJcU9tWXh6aVZ6US1RYTRydEZCUmlsSGRtcjFqNjBuSzRJWU1LMzd5ZU50YmRvU0Y5dzlKTjJ1cklJTWpQZU9MQm9BV0JTT1FGUHB3?oc=5"
+      "title": "老農津貼補足至1萬 6大社福津貼28日起補發",
+      "weight": 6.25,
+      "fp": "1217_社福津貼_補發預算",
+      "used_in_issue": false,
+      "updated_at": "2026-12-17T12:42:06+08:00"
+    },
+    "1217_美商務部_晶片管制": {
+      "key": "1217_美商務部_晶片管制",
+      "tag": "晶片管制",
+      "url": "https://www.cna.com.tw/news/aopl/202612170380.aspx",
+      "category": "國際",
+      "used_in_issue": false,
+      "hits": 2,
+      "weight": 10.6,
+      "sources": [
+        "中央通訊社",
+        "鉅亨網",
+        "Yahoo奇摩新聞",
+        "ETtoday新聞雲 on MSN",
+        "中時新聞網"
+      ],
+      "keywords": [
+        "盧特尼克",
+        "輝達",
+        "晶片管制"
+      ],
+      "updated_at": "2026-12-18T02:50:11+08:00",
+      "published_at": "2026-12-17T23:19:40+08:00",
+      "fp": "1217_美商務部_晶片管制",
+      "summary": "美國商務部長盧特尼克於17日赴聯邦參議院銀行委員會作證，針對輝達（NVIDIA）先進晶片遭轉運流入中國的議題接受兩黨議員輪番質詢。面對外界質疑其國安管制態度軟弱，盧特尼克強力捍衛現行出口管制措施，並透露將對涉案人員採取…",
+      "title": "美商務部長赴參院作證 嚴查輝達晶片流入中國"
     },
     "1216_國安基金_新階段": {
-      "used_in_issue": false,
+      "fp": "1216_國安基金_新階段",
+      "title": "國安基金修法公聽會前夕 財政部支持銀彈規模擴充至1兆元因應市場變局",
+      "published_at": "2026-12-16T17:35:54+08:00",
+      "key": "1216_國安基金_新階段",
+      "tag": "國安基金",
       "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxObmRqcUNZNGtmY05ZZFdvZXJ0MC1DZUFBNVM2VER3bzh0WXFJZ0MtOGsyQTdDWFQ1TDNjamk2X2JIMFY5UTdjbDZJVjFockZOd0JvS2p0LWs2Zi0tLXB5MkUzdDEtWnVDMVZWVVZUSXprSG1SY1hGc1hJOWpYTWJneGJZdkdkZ0p1VjRuOVRTSWZRMHlUbk8xMGR6MklOaDE2c3NDZ2FYYWdvQnBvc18ycFRFcDhGU1NQVzhHNGxIa015MXVLelNRNHlIZ1FTZHNsMzFLajJPNmtPdzEtb0RUX3laNS1MMWNvUmFVd1ZkTHloTW5zWGZzQzFla2dXbDRVcVpYNzZFd09oUHI1V3RWb3g2SHJRa0xMbTBNOFRSU29HcjhEODlzQjJpQnhheHZJU1NZZC10Q2tEbUgzeHJ6a3hWLXlObFZrVGpsaTdLRThkS1E2enNkUlE2Zm5BS3lHVWtmc3lwalRucHppUFpKN2pBUWZjMV9Ob3JQYg?oc=5",
+      "category": "社會",
       "keywords": [
         "國安基金",
         "規模擴充"
       ],
-      "key": "1216_國安基金_新階段",
-      "title": "國安基金修法公聽會前夕 財政部支持銀彈規模擴充至1兆元因應市場變局",
-      "updated_at": "2026-12-17T05:34:05+08:00",
-      "summary": "立法院預計召開《國家金融安定基金設置及管理條例》修法公聽會。前情脈絡顯示，國安基金為因應台灣股市市值與成交量大幅成長，先前已建議將現行5,000億元的法定規模上限提升至1兆元。統計截至今年11月底，台灣上市櫃公司總市值…",
+      "used_in_issue": false,
       "weight": 10.04,
-      "category": "社會",
-      "tag": "國安基金",
+      "summary": "立法院預計召開《國家金融安定基金設置及管理條例》修法公聽會。前情脈絡顯示，國安基金為因應台灣股市市值與成交量大幅成長，先前已建議將現行5,000億元的法定規模上限提升至1兆元。統計截至今年11月底，台灣上市櫃公司總市值…",
       "hits": 2,
-      "fp": "1216_國安基金_新階段",
+      "updated_at": "2026-12-17T05:34:05+08:00",
       "sources": [
         "Yahoo股市",
         "Yahoo奇摩新聞",
@@ -179,27 +768,86 @@
         "工商時報",
         "自由財經",
         "Newtalk新聞"
+      ]
+    },
+    "1217_央行升息_利率調整": {
+      "summary": "中央銀行召開第四季理監事會議，決議宣布升息半碼（0.125個百分點），將重貼現率調升至2.125%，終結連續十季政策利率維持不變的紀錄。央行同步調整總體經濟預測，上修台灣今年消費者物價指數（CPI）年增率至2.07%、…",
+      "category": "民生",
+      "sources": [
+        "公視新聞網",
+        "聯合新聞網",
+        "ETtoday房產雲",
+        "Newtalk新聞",
+        "NOWnews今日新聞",
+        "工商時報"
       ],
-      "published_at": "2026-12-16T17:35:54+08:00"
+      "published_at": "2026-12-17T19:15:04+08:00",
+      "used_in_issue": false,
+      "fp": "1217_央行升息_利率調整",
+      "title": "央行睽違兩年半宣布升息半碼 終結利率連十凍並放寬房市管制",
+      "updated_at": "2026-12-17T20:04:56+08:00",
+      "hits": 2,
+      "keywords": [
+        "央行",
+        "升息",
+        "房貸"
+      ],
+      "url": "https://news.pts.org.tw/article/840480",
+      "tag": "升息",
+      "key": "1217_央行升息_利率調整",
+      "weight": 10.5
+    },
+    "1217_總預算案_新階段": {
+      "category": "社會",
+      "sources": [
+        "公視新聞網",
+        "中央通訊社",
+        "ETtoday新聞雲 on MSN",
+        "NOWnews今日新聞",
+        "Yahoo奇摩新聞"
+      ],
+      "hits": 2,
+      "published_at": "2026-12-17T13:58:18+08:00",
+      "summary": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，引發朝野對審議進度與施政影響的討論，總統賴清德先前曾呼籲朝野加速審查，盼在農曆春節前完成審議，讓各項福國利民措施與普發現金等政策順利執行。隨著九合一大選落幕，立委…",
+      "used_in_issue": false,
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "title": "藍黨團籲明年3月前提總統人選 黨中央：循民主程序",
+      "fp": "1217_總預算案_新階段",
+      "url": "https://news.pts.org.tw/article/840421",
+      "key": "1217_總預算案_新階段",
+      "tag": "總預算",
+      "keywords": [
+        "國民黨",
+        "總統提名"
+      ],
+      "weight": 13.25
+    },
+    "1217_中正紀念堂_轉型計畫": {
+      "title": "卓榮泰同意中正紀念堂轉型計畫 打造民主教育園區反思威權歷史",
+      "fp": "1217_中正紀念堂_轉型計畫",
+      "sources": [
+        "中央廣播電臺 Rti",
+        "Yahoo奇摩新聞",
+        "鏡週刊"
+      ],
+      "published_at": "2026-12-17T22:59:34+08:00",
+      "updated_at": "2026-12-18T02:50:11+08:00",
+      "category": "政策",
+      "summary": "行政院長卓榮泰於17日主持行政院推動轉型正義會報第9次會議，正式同意中正紀念堂轉型為「民主教育園區空間計畫」。卓榮泰指出，轉型不單是改變地理與物理空間，更重要的是改變國家面對歷史及傳承歷史的態度與方式。文化部後續將展開…",
+      "key": "1217_中正紀念堂_轉型計畫",
+      "tag": "轉型正義",
+      "weight": 9.62,
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058219",
+      "keywords": [
+        "中正紀念堂",
+        "轉型正義",
+        "卓榮泰"
+      ],
+      "hits": 2,
+      "used_in_issue": false
     },
     "1216_輝達市值_跌破三兆": {
-      "hits": 2,
-      "published_at": "2026-12-16T20:24:00+08:00",
-      "url": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxQRVNyalFxeHkteVNneDB2TVVKdXhzSW11U3ppU01wNWhPV1lPU180OUVwTXRLcFgteDdoZkRTSXNoSUhhVFF2eHhkWlpPWmVQOWpkT3JkNXZEY0xKM3RacGQyLXExTlJ1b19xREQxOVpITGtZUXZHRzBUNzhHWmxDdk5rWUItUHAwNE9tMVV4SnpkMEZDRmNlM1JtLUhXZVZ2My1lNmFRUnhKd0NLSjgzdU0wM1dzWWpFMzdWWWk0dU9oYVJsdUZGeS03cDVJOHl3enhJdXNSUlloS3ExWko1ckpjdVoxUmdtNTBBckZVR1BjT2F0bWZIZHBmcy1YcWhtTjVkRy0wb1ZmTkxzaE9wdGQ4SmpWTTFDNDl0MzNOeXg3b2ExZEcyY0VpU1J0cVdXbnEyMTl5VG9XcGdZZlJlQVpQbnkwcEM2RFBBRnFwTTh6eWhKX2VJMk9oMFFTYjVlQXk3WnNIcVUzUVk1NXh6Vy1yeHlhR2FGMkgwOTVpeUpmSVB2TFE2UEVkSEpzZ3NYcXI2NWVsUlVobENMUFJnci1HNkZNajNZN2FhcjRlMmdoME5GZ2hYRGNXanZCd25wUlJMZUNhQzl2OXR3Y3VZU1J3b2dKY3ZHWXRvNTVzSGlWZw?oc=5",
-      "updated_at": "2026-12-17T04:48:00+08:00",
-      "summary": "人工智慧晶片大廠輝達近期股價波動劇烈，市值已正式跌破3兆美元大關，引發全球金融市場高度關注。外媒分析指出，隨著先前股價狂飆的熱潮冷卻，加上市場對AI產業成長預期出現修正，輝達在49個交易日內市值大幅蒸發，被部分美媒形容…",
-      "key": "1216_輝達市值_跌破三兆",
-      "used_in_issue": false,
-      "keywords": [
-        "輝達",
-        "市值",
-        "AI產業"
-      ],
-      "title": "輝達市值跌破三兆美元 美媒分析市場修正壓力",
-      "tag": "輝達",
       "fp": "1216_輝達市值_跌破三兆",
-      "weight": 10.5,
-      "category": "科技",
       "sources": [
         "Yahoo股市",
         "中時新聞網",
@@ -207,22 +855,108 @@
         "商業周刊",
         "新浪网",
         "腾讯网"
-      ]
+      ],
+      "updated_at": "2026-12-17T04:48:00+08:00",
+      "keywords": [
+        "輝達",
+        "市值",
+        "AI產業"
+      ],
+      "summary": "人工智慧晶片大廠輝達近期股價波動劇烈，市值已正式跌破3兆美元大關，引發全球金融市場高度關注。外媒分析指出，隨著先前股價狂飆的熱潮冷卻，加上市場對AI產業成長預期出現修正，輝達在49個交易日內市值大幅蒸發，被部分美媒形容…",
+      "title": "輝達市值跌破三兆美元 美媒分析市場修正壓力",
+      "used_in_issue": false,
+      "tag": "輝達",
+      "key": "1216_輝達市值_跌破三兆",
+      "url": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxQRVNyalFxeHkteVNneDB2TVVKdXhzSW11U3ppU01wNWhPV1lPU180OUVwTXRLcFgteDdoZkRTSXNoSUhhVFF2eHhkWlpPWmVQOWpkT3JkNXZEY0xKM3RacGQyLXExTlJ1b19xREQxOVpITGtZUXZHRzBUNzhHWmxDdk5rWUItUHAwNE9tMVV4SnpkMEZDRmNlM1JtLUhXZVZ2My1lNmFRUnhKd0NLSjgzdU0wM1dzWWpFMzdWWWk0dU9oYVJsdUZGeS03cDVJOHl3enhJdXNSUlloS3ExWko1ckpjdVoxUmdtNTBBckZVR1BjT2F0bWZIZHBmcy1YcWhtTjVkRy0wb1ZmTkxzaE9wdGQ4SmpWTTFDNDl0MzNOeXg3b2ExZEcyY0VpU1J0cVdXbnEyMTl5VG9XcGdZZlJlQVpQbnkwcEM2RFBBRnFwTTh6eWhKX2VJMk9oMFFTYjVlQXk3WnNIcVUzUVk1NXh6Vy1yeHlhR2FGMkgwOTVpeUpmSVB2TFE2UEVkSEpzZ3NYcXI2NWVsUlVobENMUFJnci1HNkZNajNZN2FhcjRlMmdoME5GZ2hYRGNXanZCd25wUlJMZUNhQzl2OXR3Y3VZU1J3b2dKY3ZHWXRvNTVzSGlWZw?oc=5",
+      "category": "科技",
+      "hits": 2,
+      "weight": 10.5,
+      "published_at": "2026-12-16T20:24:00+08:00"
+    },
+    "1217_兵役改革_配套措施": {
+      "key": "1217_兵役改革_配套措施",
+      "tag": "兵役",
+      "hits": 1,
+      "url": "https://news.pts.org.tw/article/840418",
+      "keywords": [
+        "兵役改革",
+        "義務役",
+        "教召"
+      ],
+      "used_in_issue": false,
+      "weight": 5.5,
+      "sources": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "公視新聞網 PNN",
+        "鏡週刊"
+      ],
+      "fp": "1217_兵役改革_配套措施",
+      "category": "政策",
+      "summary": "隨1年期義務役明年入營，青年民團呼籲國防部重視學職涯銜接配套，並針對教召制度調整與社福單位加強溝通。",
+      "title": "兵役改革恢復1年期義務役 青年民團籲重視銜接",
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "published_at": "2026-12-17T14:33:54+08:00"
+    },
+    "1217_台美出口管制_晶片走私": {
+      "keywords": [
+        "出口管制",
+        "晶片走私",
+        "台美合作"
+      ],
+      "weight": 9.0,
+      "fp": "1217_台美出口管制_晶片走私",
+      "published_at": "2026-12-17T14:42:58+08:00",
+      "title": "外媒指12億美元晶片經台流入中國 政院稱與美密切溝通打擊不法",
+      "sources": [
+        "中央通訊社",
+        "中央社 on MSN",
+        "TechNews 財經新報",
+        "工商時報",
+        "Yahoo奇摩新聞",
+        "NOWnews今日新聞 on MSN"
+      ],
+      "hits": 2,
+      "summary": "根據外媒報導，美國國務院及美國在台協會（AIT）官員曾發出警訊，指出在過去18個月內，至少有價值12億美元（約新台幣396億元）的受管制晶片與硬體，透過以台灣及其周邊地區為據點的網絡流入中國。此消息引發國際對出口管制漏…",
+      "category": "政策",
+      "url": "https://www.cna.com.tw/news/aipl/202612170169.aspx",
+      "used_in_issue": false,
+      "tag": "出口管制",
+      "key": "1217_台美出口管制_晶片走私",
+      "updated_at": "2026-12-17T16:48:16+08:00"
+    },
+    "1215_校事會議_檢討機制": {
+      "fp": "1215_校事會議_檢討機制",
+      "summary": "（中央社記者陳至中台北17日電）校園濫訴喧騰一時，教育部今天宣布「校事會議」制度將於116年1月退場，但受理認定及大小案分流機制仍將保留，屬於「合理管教」的範疇，學校可直接結案。",
+      "title": "教育部檢討校事會議機制 研議回歸教評會處理",
+      "sources": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "自由時報電子報",
+        "聯合新聞網",
+        "中央通訊社",
+        "公視新聞網 PNN",
+        "中央社 on MSN",
+        "中国政府网"
+      ],
+      "published_at": "2026-12-17T13:57:46+08:00",
+      "category": "政策",
+      "weight": 0.2,
+      "keywords": [
+        "校事會議",
+        "教評會",
+        "教育部"
+      ],
+      "used_in_issue": true,
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "tag": "教育政策",
+      "key": "1215_校事會議_檢討機制",
+      "url": "https://news.pts.org.tw/article/840420",
+      "hits": 3
     },
     "1217_沈伯洋_兼職資料": {
       "updated_at": "2026-12-17T04:02:55+08:00",
-      "fp": "1217_沈伯洋_兼職資料",
       "summary": "民眾黨立法院黨團日前呼籲台北大學，應盡速提供民進黨立委沈伯洋任教時的兼職與研究計畫相關資料。民眾黨團主任陳智菡指出，沈伯洋曾任台灣民主實驗室理事長，並獲外國基金會研究補助，該期間仍在校任職，適用教師兼職等相關辦法。對此…",
-      "key": "1217_沈伯洋_兼職資料",
-      "keywords": [
-        "沈伯洋",
-        "民眾黨團",
-        "兼職資料"
-      ],
-      "used_in_issue": false,
-      "url": "https://www.cna.com.tw/news/aipl/202612170002.aspx",
-      "published_at": "2026-12-17T00:56:51+08:00",
-      "title": "民眾黨團籲查任教兼職 沈伯洋批標準不一",
       "hits": 2,
       "sources": [
         "中央通訊社",
@@ -231,41 +965,99 @@
         "聯合新聞網",
         "Newtalk新聞 on MSN"
       ],
+      "category": "政治",
+      "published_at": "2026-12-17T00:56:51+08:00",
+      "used_in_issue": false,
+      "title": "民眾黨團籲查任教兼職 沈伯洋批標準不一",
+      "keywords": [
+        "沈伯洋",
+        "民眾黨團",
+        "兼職資料"
+      ],
       "weight": 5.84,
       "tag": "立委爭議",
-      "category": "政治"
+      "key": "1217_沈伯洋_兼職資料",
+      "url": "https://www.cna.com.tw/news/aipl/202612170002.aspx",
+      "fp": "1217_沈伯洋_兼職資料"
     },
     "1217_國安基金_規模擴充": {
-      "weight": 8.69,
-      "fp": "1217_國安基金_規模擴充",
-      "sources": [
-        "UDN",
-        "工商時報",
-        "遠見雜誌",
-        "聯合新聞網"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41ei1RbEIwc1FCWWl2c0tLTy1ncFZqTWxKSnkzTzVOTDFiWTB4OG00dmJDbUtqaFB2S2tZY3JXc0F5T05iOUtMZm1KOFRYbWtW0gFWQVVfeXFMT0Z5c245emt3bzBpNHdyVl8zUXF6dnB1am9DM0E4ZkV6MDFQdnpFdkE2OVpxaDRHSWppTUJKLUQwWFVNTTAtbHpIc0FxdXRBWDg5OUdpd2c?oc=5",
       "keywords": [
         "國安基金",
         "台股",
         "財政部"
       ],
-      "key": "1217_國安基金_規模擴充",
-      "updated_at": "2026-12-17T04:02:55+08:00",
-      "published_at": "2026-12-16T16:59:43+08:00",
-      "tag": "國安基金",
-      "summary": "立法院近期針對國安基金（國家金融安定基金）擴大規模議題召開公聽會。國安基金建議將現行5,000億元的法定規模上限提升至1兆元，以因應台灣股市市值與交易量大幅成長後的市場環境。財政部長莊翠雲表示，將審慎評估市場需求、必要…",
-      "hits": 2,
-      "used_in_issue": false,
       "title": "國安基金擬擴充規模至1兆元 財政部評估市場變動與護盤必要性",
-      "category": "政策"
+      "hits": 2,
+      "updated_at": "2026-12-17T04:02:55+08:00",
+      "used_in_issue": false,
+      "tag": "國安基金",
+      "key": "1217_國安基金_規模擴充",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41ei1RbEIwc1FCWWl2c0tLTy1ncFZqTWxKSnkzTzVOTDFiWTB4OG00dmJDbUtqaFB2S2tZY3JXc0F5T05iOUtMZm1KOFRYbWtW0gFWQVVfeXFMT0Z5c245emt3bzBpNHdyVl8zUXF6dnB1am9DM0E4ZkV6MDFQdnpFdkE2OVpxaDRHSWppTUJKLUQwWFVNTTAtbHpIc0FxdXRBWDg5OUdpd2c?oc=5",
+      "fp": "1217_國安基金_規模擴充",
+      "weight": 8.69,
+      "summary": "立法院近期針對國安基金（國家金融安定基金）擴大規模議題召開公聽會。國安基金建議將現行5,000億元的法定規模上限提升至1兆元，以因應台灣股市市值與交易量大幅成長後的市場環境。財政部長莊翠雲表示，將審慎評估市場需求、必要…",
+      "published_at": "2026-12-16T16:59:43+08:00",
+      "category": "政策",
+      "sources": [
+        "UDN",
+        "工商時報",
+        "遠見雜誌",
+        "聯合新聞網"
+      ]
+    },
+    "1217_營建廢棄物_農地再利用": {
+      "weight": 7.5,
+      "summary": "內政部國土管理署近期預告《營建土石方再利用管理辦法》草案，引發環境保護團體高度關注。該草案擬將建築工程開挖出的土壤定義為「營建原土」，並於附件中列出允許再利用於農地、魚塭等場域。環團質疑此舉恐規避《農業發展條例》中禁止…",
+      "used_in_issue": false,
+      "keywords": [
+        "營建廢棄物",
+        "農地",
+        "國土署"
+      ],
+      "sources": [
+        "公視新聞網",
+        "聯合新聞網",
+        "公視新聞網 PNN",
+        "地產天下 - 自由電子報"
+      ],
+      "hits": 2,
+      "url": "https://news.pts.org.tw/article/840424",
+      "key": "1217_營建廢棄物_農地再利用",
+      "tag": "環保",
+      "category": "政策",
+      "published_at": "2026-12-17T13:59:43+08:00",
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "title": "國土署擬放寬營建原土再利用 環團憂農地淪廢土場與檢警查獲非法傾倒案",
+      "fp": "1217_營建廢棄物_農地再利用"
+    },
+    "1217_晶片走私_中國": {
+      "used_in_issue": false,
+      "weight": 10.5,
+      "category": "科技",
+      "hits": 2,
+      "keywords": [
+        "晶片管制",
+        "走私"
+      ],
+      "title": "外媒指台灣淪晶片走私中國震央 政院：密切溝通打擊",
+      "sources": [
+        "自由財經",
+        "工商時報",
+        "公視新聞網 PNN",
+        "知新聞",
+        "鏡週刊",
+        "聯合新聞網"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
+      "key": "1217_晶片走私_中國",
+      "tag": "晶片管制",
+      "fp": "1217_晶片走私_中國",
+      "published_at": "2026-12-17T16:50:43+08:00",
+      "updated_at": "2026-12-17T22:10:59+08:00",
+      "summary": "針對外媒報導指稱有大量高階晶片透過台灣等管道流入中國，涉及金額高達12億美元，引發國際高度關注。美國參議員進一步追查輝達（NVIDIA）等高階晶片是否透過轉運流向中國及其他相關國家，並將台灣等10國列入調查名單，凸顯跨…"
     },
     "1217_AI融資_金融風險": {
-      "category": "國際",
-      "title": "Fed高官示警AI融資風險 恐致市場崩跌與信貸緊縮",
-      "key": "1217_AI融資_金融風險",
-      "hits": 1,
-      "updated_at": "2026-12-17T04:02:55+08:00",
+      "fp": "1217_AI融資_金融風險",
       "sources": [
         "中央通訊社",
         "中央社 on MSN",
@@ -273,37 +1065,155 @@
         "工商時報",
         "leho"
       ],
-      "published_at": "2026-12-17T02:12:03+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
-      "weight": 6.25,
       "keywords": [
         "AI融資",
         "金融穩定",
         "聯準會"
       ],
-      "fp": "1217_AI融資_金融風險",
-      "summary": "美國聯準會銀行監管官員警告，當前推動AI熱潮的不透明融資模式，可能引發市場劇烈拋售與信貸緊縮，各國監管機構正密切關注其對金融穩定的潛在威脅。",
+      "title": "Fed高官示警AI融資風險 恐致市場崩跌與信貸緊縮",
+      "updated_at": "2026-12-17T04:02:55+08:00",
+      "hits": 1,
       "used_in_issue": false,
-      "tag": "AI風險"
+      "summary": "美國聯準會銀行監管官員警告，當前推動AI熱潮的不透明融資模式，可能引發市場劇烈拋售與信貸緊縮，各國監管機構正密切關注其對金融穩定的潛在威脅。",
+      "weight": 6.25,
+      "key": "1217_AI融資_金融風險",
+      "tag": "AI風險",
+      "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
+      "category": "國際",
+      "published_at": "2026-12-17T02:12:03+08:00"
+    },
+    "1217_國安基金_續報": {
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "weight": 7.94,
+      "fp": "1217_國安基金_續報",
+      "published_at": "2026-12-17T12:30:39+08:00",
+      "keywords": [
+        "國安基金",
+        "阮清華",
+        "護盤"
+      ],
+      "title": "國安基金擬擴規模至1兆元 操盤手坦言護盤難度增並駁斥政治考量",
+      "category": "社會",
+      "used_in_issue": false,
+      "sources": [
+        "經濟日報",
+        "遠見雜誌",
+        "Yahoo奇摩新聞"
+      ],
+      "tag": "國安基金",
+      "key": "1217_國安基金_續報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5FYWhpMXQxaG9KVVlmRU44M09BY19nYmVjbmZaUXUwWDJhSk9HVGU2WGkzOFlUdUo3V19RNm9kM21nVTduRFZDRTdDclZNR2tmZDJCTGJTamZkZ9IBX0FVX3lxTE5FRkRGTnlKemdLRmVnVVdJMTZ5bWZVRVhMZjBtMjdLdWRXMGJrd29OWHlTazc1WFMtVllra2lOb2dRRzlTT2I4TmdLNEtBVmpJdE94Vm1mQS1XeUI1ZU5j?oc=5",
+      "hits": 2,
+      "summary": "立法院近期針對《國安基金設置及管理條例》修正召開公聽會，延續先前財政部評估將基金規模由5,000億元提升至1兆元的討論。國安基金執行秘書阮清華於會中指出，隨著台灣股市市值成長至143.22兆元，相較基金成立初期已成長逾…"
+    },
+    "1217_台股V型反轉_市場分析": {
+      "keywords": [
+        "台股",
+        "V型反轉"
+      ],
+      "summary": "台股於16日經歷劇烈波動，盤中一度重挫1254.18點，最低下探34,847.88點，隨後在低接買盤強勢湧入下展開反攻，終場大漲764.46點，收在36,866.52點，漲幅達2.12%。當日盤中高低震盪幅度高達2,0…",
+      "published_at": "2026-12-16T22:23:58+08:00",
+      "sources": [
+        "UDN",
+        "FTNN 新聞網",
+        "聯合新聞網",
+        "SETN三立新聞網 on MSN"
+      ],
+      "title": "台股盤中震盪逾2000點上演V型反轉 市場辯論落底訊號或跌深反彈",
+      "updated_at": "2026-12-17T06:54:35+08:00",
+      "hits": 2,
+      "weight": 8.69,
+      "tag": "台股分析",
+      "key": "1217_台股V型反轉_市場分析",
+      "fp": "1217_台股V型反轉_市場分析",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5uOGQ3dWdzbVBraU0zckRTUDN1cDA2WUo0NzNrdzRKemo3eUVvRXJJbGR0WVU4b2N1aXNwbmxqNnFhbm51cndmU09HRmxCX0dQT3c?oc=5",
+      "used_in_issue": false,
+      "category": "科技"
+    },
+    "1217_菲律賓彈劾_薩拉": {
+      "fp": "1217_菲律賓彈劾_薩拉",
+      "summary": "菲律賓參議院以15票對4票通過副總統薩拉彈劾案，判定其擁有來源不明財富，薩拉遭解職並終身不得擔任公職。",
+      "category": "國際",
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "公視新聞網 PNN",
+        "華視新聞網",
+        "中央社 CNA"
+      ],
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "published_at": "2026-12-17T17:41:28+08:00",
+      "title": "菲副總統薩拉遭彈劾定罪 終身失去公職資格",
+      "hits": 1,
+      "keywords": [
+        "菲律賓彈劾 薩拉"
+      ],
+      "url": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
+      "key": "1217_菲律賓彈劾_薩拉",
+      "tag": "菲國政局",
+      "weight": 7.33
+    },
+    "1217_央行_升息房市": {
+      "weight": 8.25,
+      "fp": "1217_央行_升息房市",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
+      "summary": "中央銀行召開理監事會議，決議調升政策利率半碼（0.125%），終止自2024年第二季以來連續十季維持利率不變的局面。央行總裁楊金龍將此次決議定調為「預防性升息」，主要考量國內通膨壓力回升，消費者物價指數（CPI）年增率…",
+      "tag": "金融政策",
+      "key": "1217_央行_升息房市",
+      "title": "央行升息半碼終結連十凍 並大幅放寬第二戶房貸與豪宅等信用管制",
+      "hits": 2,
+      "published_at": "2026-12-17T16:57:00+08:00",
+      "sources": [
+        "工商時報",
+        "聯合新聞網",
+        "ETtoday房產雲"
+      ],
+      "category": "政策",
+      "updated_at": "2026-12-17T20:24:19+08:00",
+      "keywords": [
+        "央行",
+        "升息",
+        "房市管制"
+      ],
+      "used_in_issue": false
+    },
+    "1217_柯文哲政治獻金_抗罰訴訟": {
+      "hits": 2,
+      "fp": "1217_柯文哲政治獻金_抗罰訴訟",
+      "category": "政治",
+      "published_at": "2026-12-16T20:50:31+08:00",
+      "title": "柯文哲政治獻金案抗罰240萬 律師團聲請停止訴訟遭監院反擊",
+      "summary": "民眾黨前主席柯文哲因涉政治獻金法相關爭議，監察院日前將罰鍰金額由374萬元修正為240萬元。對此處分，柯文哲不服並提起行政訴訟。台北高等行政法院針對此案於16日第三度開庭審理。在庭訊過程中，柯文哲的律師團主張本案有重複…",
+      "keywords": [
+        "柯文哲",
+        "政治獻金"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4tSGdvb1g4X3VUdUxIZEFNZXVYbm5MWlZJOHhrMUI2ckNaQ1dhS1g3c3AzMWU3MlRQMWxwcVdHMjRYVmpIci1SSHBMLWNNd3ZkbXdiZXJLU3U5V094ekVEYzNDY3dYaUhELXfSAW9BVV95cUxQMFdKUlpCZFFxeTdSWkY2THBRVWNrNHgyaVlIRFp6MEZrYmRFLXNlU2lrODJET29WMG95Uk05bjUxbFVvbkVJNEVQQnB6RFB4RDJWTGtsOU01cVZSdUhselN2M09WdzJCeklqMUtjcVk?oc=5",
+      "key": "1217_柯文哲政治獻金_抗罰訴訟",
+      "tag": "政治獻金",
+      "sources": [
+        "自由時報",
+        "news.nextapple",
+        "Yahoo奇摩新聞",
+        "太報 TaiSounds"
+      ],
+      "updated_at": "2026-12-17T06:54:35+08:00",
+      "weight": 5.56,
+      "used_in_issue": false
     },
     "1216_美光蘋果_晶片協議": {
-      "weight": 8.0,
+      "updated_at": "2026-12-17T04:48:00+08:00",
       "keywords": [
         "美光",
         "蘋果",
         "晶片製造"
       ],
-      "published_at": "2026-12-16T23:59:43+08:00",
-      "tag": "半導體",
-      "summary": "美國半導體大廠美光（Micron）與科技巨擘蘋果公司（Apple）宣布擴大雙方合作夥伴關係，承諾共同投入85億美元（約新台幣2800億元）資金，用於在美國本土製造記憶體晶片。此項重大合作案旨在強化關鍵零組件的供應鏈韌性…",
-      "updated_at": "2026-12-17T04:48:00+08:00",
-      "fp": "1216_美光蘋果_晶片協議",
-      "category": "科技",
-      "key": "1216_美光蘋果_晶片協議",
       "title": "美光與蘋果擴大合作 承諾投入2800億元推動美國製造記憶體晶片",
-      "used_in_issue": false,
+      "fp": "1216_美光蘋果_晶片協議",
+      "tag": "半導體",
+      "key": "1216_美光蘋果_晶片協議",
       "url": "https://www.cna.com.tw/news/aopl/202612160375.aspx",
-      "hits": 2,
+      "weight": 8.0,
       "sources": [
         "中央通訊社",
         "Harper's Bazaar",
@@ -311,7 +1221,112 @@
         "聯合新聞網",
         "NOWnews今日新聞",
         "中時新聞網"
+      ],
+      "hits": 2,
+      "used_in_issue": false,
+      "category": "科技",
+      "summary": "美國半導體大廠美光（Micron）與科技巨擘蘋果公司（Apple）宣布擴大雙方合作夥伴關係，承諾共同投入85億美元（約新台幣2800億元）資金，用於在美國本土製造記憶體晶片。此項重大合作案旨在強化關鍵零組件的供應鏈韌性…",
+      "published_at": "2026-12-16T23:59:43+08:00"
+    },
+    "1217_央行升息_新階段": {
+      "weight": 9.75,
+      "updated_at": "2026-12-18T02:50:11+08:00",
+      "title": "央行升息半碼終結連十凍 同步大幅鬆綁房市管制與調高豪宅門檻",
+      "keywords": [
+        "央行",
+        "升息",
+        "房市管制"
+      ],
+      "published_at": "2026-12-17T23:19:44+08:00",
+      "fp": "1217_央行升息_新階段",
+      "summary": "中央銀行於第四季理監事會議決議升息半碼（0.125個百分點），將重貼現率調升至2.125%，正式終結自2024年第二季以來連續十季的利率凍結。此決策背景源於台灣今年經濟表現優於預期，受惠於AI及新興科技需求帶動出口成長…",
+      "category": "社會",
+      "key": "1217_央行升息_新階段",
+      "tag": "升息",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOSlFSLURPWmpxNVQzYzQycU82V1FmSHBNR0FONDJDQ3FBeDA0Um10NVN5ZXVvSHF4emNHM1phNkQ3U0R2aU5JX1dzbmY2N1NJbmZETW8tQ3A3U2ZuX0JZa1dnc0xLZTBCZUhKS0JibW5sQndhR0RwZ1FmRHd4TGgwR0dpRkpYQnlsSUdIRXBhVEx1el83N2dwQl9NZ1FxZURoeDdrOTNDNENXLXVJMGZiSzFhTWdhdGlvdzlDTGZBOEU2NURsVG02Tnl6dTkwckVSTGlNOTEza3Vlb0hhRzFDX2xSdHJnbkJzUXhZSllNNXVyd05rcjVJV3FEdmh0bVp1U0FvVEtSb19nMnBxRTB3TzV2cGJHMTFwdEpfUUpoaF9oZU9iZmNWNjMtUVVwbVdqVl9Iem94a2F5NVJfaVB5QVpMY2VlaWRjdk83YXhQRXI?oc=5",
+      "hits": 2,
+      "sources": [
+        "Yahoo股市",
+        "聯合新聞網",
+        "Yahoo奇摩新聞",
+        "經濟日報",
+        "鏡週刊"
+      ],
+      "used_in_issue": false
+    },
+    "1217_國民黨_總統提名": {
+      "hits": 2,
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "published_at": "2026-12-17T12:04:32+08:00",
+      "fp": "1217_國民黨_總統提名",
+      "used_in_issue": false,
+      "category": "政治",
+      "keywords": [
+        "國民黨",
+        "總統提名",
+        "羅智強"
+      ],
+      "weight": 5.01,
+      "summary": "國民黨內近期對於2028年總統選戰布局與提名時程出現不同聲音與討論。國民黨立法院黨團日前發布「台灣必須贏」四點共同聲明，要求黨中央於明年3月中旬前完成總統候選人提名，並主張不分區立委名單應由黨主席與總統候選人共同協商，…",
+      "title": "國民黨總統提名時程惹議 黨內呼籲凝聚共識促團結",
+      "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSWxJUjA3T1JGM3QyYWNQU2ZMZnh2N1VSSW9xRktQYm1LZGVvdk9xbmkwd0RCWEhRLU5aaXpmSUhMYm5NNXZQUlZwaFhqb1QtOGhkSmp2SlJKVVpGOUo4cVFwR2Ytc29FbmVZbkNxbVk5dnU1UEZtN2xpSExKbDVmUVE1RDkzbnhYSFRKLWQ1eHhlX1RIbzBad2xIY3lEb2JJMEFzN0RzMW9FTlJPMnRTTEhpcEhmMG9NaUd3YjRfcllhYlppNGl2ZGtxNzlGMW9NNlZDQkx3REFiTVZXdlVidUpwZUhZM0pjSV9hRHBDZ3JvZnVueWNnWGw2N1BBZmpNM08yeWd6UzhjUFhfbXd2SUplRGJlVVU3dGtDaDB6MWZxSWdITmRQWnBqRnRLcFBTbkVJeUhKeWFDci1LVjg0X09GLVdCQUxmSDJGSkpqY3FDMUhIWU9TcFhZTWdKR2ZnbTUtUXUzN3I4Z0x0OGlUOUJxaU9GOVhibHUtRnVIQTVQNzR0SllsYmc3aE9Fay10eHVYUGZxQXZsWGVvLVMwVjFhR05uUQ?oc=5",
+      "key": "1217_國民黨_總統提名",
+      "tag": "黨內選舉",
+      "sources": [
+        "Yahoo新聞",
+        "ETtoday新聞雲 on MSN",
+        "NOWnews今日新聞",
+        "Yahoo奇摩新聞"
       ]
+    },
+    "1217_雙城論壇_陶晶瑩主持": {
+      "sources": [
+        "中央通訊社",
+        "鏡週刊",
+        "聯合新聞網",
+        "ETtoday新聞雲"
+      ],
+      "updated_at": "2026-12-17T12:42:06+08:00",
+      "fp": "1217_雙城論壇_陶晶瑩主持",
+      "used_in_issue": false,
+      "category": "政治",
+      "summary": "第17屆「台北上海雙城論壇」於12月16日在台北舉行，本次論壇打破過去16年來由官員、學者或企業界人士擔任主持人的慣例，首度邀請藝人陶晶瑩擔綱主論壇主持人。此舉隨即引發網路輿論高度關注與正反兩極評價，部分網友對其參與兩…",
+      "tag": "雙城論壇",
+      "key": "1217_雙城論壇_陶晶瑩主持",
+      "url": "https://www.cna.com.tw/news/acul/202612170042.aspx",
+      "title": "陶晶瑩主持雙城論壇引發兩岸爭議 文化部長李遠：相信其專業且不傷台灣",
+      "weight": 5.66,
+      "keywords": [
+        "陶晶瑩",
+        "雙城論壇"
+      ],
+      "hits": 2,
+      "published_at": "2026-12-17T09:47:26+08:00"
+    },
+    "1217_兒少權法_修法延宕": {
+      "updated_at": "2026-12-17T16:48:16+08:00",
+      "hits": 1,
+      "weight": 6.25,
+      "used_in_issue": false,
+      "category": "政策",
+      "published_at": "2026-12-17T13:57:12+08:00",
+      "title": "兒少權法修法卡關半年 民團籲衛福部盡速送審",
+      "sources": [
+        "公視新聞網",
+        "Yahoo奇摩新聞",
+        "中時新聞網",
+        "聯合新聞網",
+        "news.nextapple"
+      ],
+      "keywords": [
+        "兒少權法",
+        "衛福部"
+      ],
+      "url": "https://news.pts.org.tw/article/840419",
+      "key": "1217_兒少權法_修法延宕",
+      "tag": "兒少",
+      "summary": "《兒少權法》修正草案延宕半年未送行政院，民團與立委呼籲衛福部盡速推動，以落實15年來最大規模的通盤修法。",
+      "fp": "1217_兒少權法_修法延宕"
     }
   }
 }

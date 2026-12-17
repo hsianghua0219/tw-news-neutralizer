@@ -1,0 +1,106 @@
+{
+  "needs_followup": false,
+  "article_file": "./articles/26/12/17/1217_嘉義凌虐案_殺人未遂.json",
+  "supplemental_refs": [],
+  "importance_score": 28.0,
+  "published_at": "2026-12-17T15:46:56+08:00",
+  "background": "嘉義一名男子遭債主拘禁並以燒燙、電鑽等方式凌虐，嘉義地檢署偵結，依殺人未遂罪嫌起訴辛姓男子等2人。",
+  "primary_source": {
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/asoc/202612170196.aspx",
+    "batch_code": "N5",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T15:46:56+08:00",
+    "id": "https://www.cna.com.tw/news/asoc/202612170196.aspx",
+    "title": "男遭債主拘禁殘暴凌虐 嘉檢依殺人未遂罪嫌起訴2人",
+    "summary": "（中央社記者黃國芳嘉義市17日電）王姓男子今年8月被林姓債主等拘禁數天，並燒燙陰莖、持電鑽鑽膝蓋等方式凌虐，最後奄奄一息遭棄置偏僻處，幸被救回，嘉檢偵結依殺人未遂罪嫌起訴辛姓男子等2人。"
+  },
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "slot": "run_1648",
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.AeZI-_zlMuR286-bZxepzA&pid=News",
+      "role": "相關新聞",
+      "title": "嘉義男欠債遭燒燙生殖器、電鑽鑽膝 傷重遭棄絲瓜棚2嫌起訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c534d544a2877ada3a61734801&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7320%2f9946489&c=3980067939739186998&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 18:27:00 GMT",
+      "source": "聯合新聞網"
+    },
+    {
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c534d544a2877ada3a61734801&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2594%25B7%25E9%2581%25AD%25E5%2582%25B5%25E4%25B8%25BB%25E6%258B%2598%25E7%25A6%2581%25E6%25AE%2598%25E6%259A%25B4%25E5%2587%258C%25E8%2599%2590-%25E5%2598%2589%25E6%25AA%25A2%25E4%25BE%259D%25E6%25AE%25BA%25E4%25BA%25BA%25E6%259C%25AA%25E9%2581%2582%25E7%25BD%25AA%25E5%25AB%258C%25E8%25B5%25B7%25E8%25A8%25B42%25E4%25BA%25BA-074656058.html&c=17861059147103843411&mkt=zh-tw",
+      "title": "男遭債主拘禁殘暴凌虐 嘉檢依殺人未遂罪嫌起訴2人",
+      "published_at": "Wed, 16 Dec 2026 23:45:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "UDN",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 08:27:06 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA2SzFjeUlXTmcyTll6cWdfcWVWWExYM0N1ZFlLdlNzZi16bDVnd0hLWlNtYXBNdUVFcG15bEZqaThwWVFVRmhURENrTlRzb19y?oc=5",
+      "title": "嘉義男欠債遭燒燙生殖器、電鑽鑽膝傷重遭棄絲瓜棚2嫌起訴| 社會萬象| 社會 - UDN"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "Yahoo奇摩新聞",
+    "UDN"
+  ],
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "tag": "暴力犯罪",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "notice": "",
+  "category": "社會",
+  "content_type": "digest",
+  "fp": "1217_嘉義凌虐案_殺人未遂",
+  "image": "http://www.bing.com/th?id=ONUT.AeZI-_zlMuR286-bZxepzA&pid=News",
+  "title": "債務糾紛殘暴凌虐被害人 嘉檢起訴2嫌",
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/asoc/202612170196.aspx",
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T15:46:56+08:00",
+      "title": "男遭債主拘禁殘暴凌虐 嘉檢依殺人未遂罪嫌起訴2人",
+      "role": "整合採納",
+      "tag": "整合採納"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.AeZI-_zlMuR286-bZxepzA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 18:27:00 GMT",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c534d544a2877ada3a61734801&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7320%2f9946489&c=3980067939739186998&mkt=zh-tw",
+      "title": "嘉義男欠債遭燒燙生殖器、電鑽鑽膝 傷重遭棄絲瓜棚2嫌起訴"
+    },
+    {
+      "title": "男遭債主拘禁殘暴凌虐 嘉檢依殺人未遂罪嫌起訴2人",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c534d544a2877ada3a61734801&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2594%25B7%25E9%2581%25AD%25E5%2582%25B5%25E4%25B8%25BB%25E6%258B%2598%25E7%25A6%2581%25E6%25AE%2598%25E6%259A%25B4%25E5%2587%258C%25E8%2599%2590-%25E5%2598%2589%25E6%25AA%25A2%25E4%25BE%259D%25E6%25AE%25BA%25E4%25BA%25BA%25E6%259C%25AA%25E9%2581%2582%25E7%25BD%25AA%25E5%25AB%258C%25E8%25B5%25B7%25E8%25A8%25B42%25E4%25BA%25BA-074656058.html&c=17861059147103843411&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 23:45:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "published_at": "Thu, 17 Dec 2026 08:27:06 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA2SzFjeUlXTmcyTll6cWdfcWVWWExYM0N1ZFlLdlNzZi16bDVnd0hLWlNtYXBNdUVFcG15bEZqaThwWVFVRmhURENrTlRzb19y?oc=5",
+      "title": "嘉義男欠債遭燒燙生殖器、電鑽鑽膝傷重遭棄絲瓜棚2嫌起訴| 社會萬象| 社會 - UDN"
+    }
+  ]
+}

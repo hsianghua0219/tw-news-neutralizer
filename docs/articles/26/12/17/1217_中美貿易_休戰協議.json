@@ -1,0 +1,108 @@
+{
+  "needs_followup": false,
+  "published_at": "2026-12-17T16:55:05+08:00",
+  "background": "中國商務部表示，中美經貿團隊將落實聯合安排，將原定明年1月10日到期的貿易休戰協議進一步延期。",
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "article_file": "./articles/26/12/17/1217_中美貿易_休戰協議.json",
+  "importance_score": 28.0,
+  "notice": "",
+  "supplemental_refs": [],
+  "fp": "1217_中美貿易_休戰協議",
+  "category": "國際",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/acn/202612170228.aspx",
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/acn/202612170228.aspx",
+    "title": "中國商務部：將落實中美貿易休戰協議進一步延期",
+    "published_at": "2026-12-17T16:55:05+08:00",
+    "source": "中央通訊社",
+    "summary": "（中央社台北17日電）川習四會於美東時間15日結束。中國商務部今天表示，中美雙方經貿團隊將落實「吉隆坡經貿磋商聯合安排」進一步延期。中美貿易休戰協議將於明年1月10日到期。",
+    "batch_code": "N8"
+  },
+  "slot": "run_2024",
+  "title": "中國商務部：中美貿易休戰協議將進一步延期",
+  "related_links": [
+    {
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 17:37:00 GMT",
+      "title": "川習四會後 陸商務部：中美將落實貿易休戰協議進一步延期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cbd1d246e9ad1a7731a63baaa7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9946378&c=11423306898160444609&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lxDLY8PD6u6w4R8FY9NFnw&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cbd1d246e9ad1a7731a63baaa7&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173113039.html&c=700309542916557936&mkt=zh-tw",
+      "title": "中國商務部：將落實中美貿易休戰協議進一步延期",
+      "source": "華視新聞網",
+      "published_at": "Wed, 16 Dec 2026 18:55:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMisANBVV95cUxNUDNBNXNIRUV1eHAybWJYM0xIZjFjUlJEY3dnelUxV2c0QldLdDhBUWdnNWUwcVl1cHpqVlJKWnJiQngxTkUtTUFHVWoxaWFvZkxPMzhPbWZBZmppek5tMUFua2dvUTJwSUJjOUJRaDJUN0w2MEg2QXI4NWF3VDYtSmQySkVyanJLaTBtdDdaQWgyLUNQYmtSN014OHM0WlpwX1pEejVjMVNBYnhMQTRQR2dKTmRWaFNoUjRqODlwOEpwcW5UcmR0bURwZzdQZ3VkaDVOOURuMEdQU0xjTFNUYUtjWEVidE94ZjBtSzZlNzBHRmlOWnR1aTluTHRCeDJZQkZidmVkbWw5ZEp6WEpIMDQyVDBsM1I5TVVDdVFqTjBQcmR5dUZGNUp4Ymw2c2RBTWVhSkY0UTlHdW03Mjc5WkZTU1VVdUh3bWxodThfM2RIZEk2S3lkMWVmVkxFQ0tpTUFTMEE2MW1NRWxVRTJWcmdlbHJRODAtM1BVUGlsSUJlSEhHLWZtZmxZZ0VHV3dfOTFQb1ZBdE9mb0lYQmVEVHpxZGR0NktYMTFXY21pVWw?oc=5",
+      "source": "RFI",
+      "published_at": "Thu, 17 Dec 2026 10:01:36 GMT",
+      "title": "中國商務部稱中美將進一步延長貿易休戰協議，但未透露具體期限 - RFI",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.lxDLY8PD6u6w4R8FY9NFnw&pid=News",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "tag": "中美貿易",
+  "sources": [
+    {
+      "published_at": "2026-12-17T16:55:05+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612170228.aspx",
+      "title": "中國商務部：將落實中美貿易休戰協議進一步延期",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "role": "整合採納"
+    },
+    {
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 17:37:00 GMT",
+      "title": "川習四會後 陸商務部：中美將落實貿易休戰協議進一步延期",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cbd1d246e9ad1a7731a63baaa7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9946378&c=11423306898160444609&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lxDLY8PD6u6w4R8FY9NFnw&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cbd1d246e9ad1a7731a63baaa7&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173113039.html&c=700309542916557936&mkt=zh-tw",
+      "source": "華視新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "title": "中國商務部：將落實中美貿易休戰協議進一步延期",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 18:55:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "RFI",
+      "role": "相關新聞",
+      "title": "中國商務部稱中美將進一步延長貿易休戰協議，但未透露具體期限 - RFI",
+      "url": "https://news.google.com/rss/articles/CBMisANBVV95cUxNUDNBNXNIRUV1eHAybWJYM0xIZjFjUlJEY3dnelUxV2c0QldLdDhBUWdnNWUwcVl1cHpqVlJKWnJiQngxTkUtTUFHVWoxaWFvZkxPMzhPbWZBZmppek5tMUFua2dvUTJwSUJjOUJRaDJUN0w2MEg2QXI4NWF3VDYtSmQySkVyanJLaTBtdDdaQWgyLUNQYmtSN014OHM0WlpwX1pEejVjMVNBYnhMQTRQR2dKTmRWaFNoUjRqODlwOEpwcW5UcmR0bURwZzdQZ3VkaDVOOURuMEdQU0xjTFNUYUtjWEVidE94ZjBtSzZlNzBHRmlOWnR1aTluTHRCeDJZQkZidmVkbWw5ZEp6WEpIMDQyVDBsM1I5TVVDdVFqTjBQcmR5dUZGNUp4Ymw2c2RBTWVhSkY0UTlHdW03Mjc5WkZTU1VVdUh3bWxodThfM2RIZEk2S3lkMWVmVkxFQ0tpTUFTMEE2MW1NRWxVRTJWcmdlbHJRODAtM1BVUGlsSUJlSEhHLWZtZmxZZ0VHV3dfOTFQb1ZBdE9mb0lYQmVEVHpxZGR0NktYMTFXY21pVWw?oc=5",
+      "published_at": "Thu, 17 Dec 2026 10:01:36 GMT"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "華視新聞網",
+    "RFI"
+  ],
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "content_type": "digest"
+}

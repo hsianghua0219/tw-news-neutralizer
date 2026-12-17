@@ -1,0 +1,108 @@
+{
+  "importance_score": 28.0,
+  "published_at": "2026-12-17T14:53:09+08:00",
+  "fp": "1217_韓國工程師_中國間諜罪",
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "sources": [
+    {
+      "published_at": "2026-12-17T14:53:09+08:00",
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612170174.aspx",
+      "tag": "整合採納",
+      "title": "韓國工程師在中國涉間諜罪 韓外交部證實已一審宣判"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.HWKZ7LW6I9t2_I3Qq5e84Q&pid=News",
+      "published_at": "Wed, 16 Dec 2026 23:47:00 GMT",
+      "role": "相關新聞",
+      "title": "韓國工程師涉間諜罪傳遭中國判8年 韓外交部證實已宣判",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c05d1f428aba7af12d52450af7&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058106&c=5692750267436545587&mkt=zh-tw",
+      "source": "中央廣播電臺"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c05d1f428aba7af12d52450af7&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173112970.html&c=7815064320492345808&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "title": "韓國工程師在中國涉間諜罪 韓外交部證實已一審宣判",
+      "published_at": "Wed, 16 Dec 2026 16:50:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "華視新聞網"
+    },
+    {
+      "role": "相關新聞",
+      "source": "經濟日報",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWTnQ0ekRBUGgyczlSVms4M2tCVlFSVzJHNy1wLVhGNFh2ZC1peU1rWkktOU0wSWVtVXhTS2VEVzFCZGNJN2dkYXU4Yk5zMmFfaFMyVVdCNzlhd9IBX0FVX3lxTE5Yak1TX3ZlTE00UkFLYUlsOGlRdnZzLXRYWWRrTzRNZjdYdDVGZzJlR0V1U1NXNXIzUXc4M09Uak9zZXotSHV1SUZQdDdueUxSa0xyRTV0aXc2Ulk0bFdB?oc=5",
+      "title": "韓國工程師在中國涉間諜罪 韓外交部證實已一審宣判 - 經濟日報",
+      "published_at": "Thu, 17 Dec 2026 07:00:48 GMT"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_韓國工程師_中國間諜罪.json",
+  "background": "一名韓國晶片工程師因涉嫌洩露長鑫存儲資訊，遭中國以間諜罪判處8年徒刑，韓國外交部證實已一審宣判，將持續要求中方公正審理。",
+  "slot": "run_1648",
+  "title": "韓國晶片工程師涉洩密遭中國判刑8年 外交部證實",
+  "notice": "",
+  "category": "國際",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c05d1f428aba7af12d52450af7&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058106&c=5692750267436545587&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.HWKZ7LW6I9t2_I3Qq5e84Q&pid=News",
+      "source": "中央廣播電臺",
+      "tag": "相關新聞",
+      "title": "韓國工程師涉間諜罪傳遭中國判8年 韓外交部證實已宣判",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:47:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c05d1f428aba7af12d52450af7&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173112970.html&c=7815064320492345808&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:50:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "title": "韓國工程師在中國涉間諜罪 韓外交部證實已一審宣判",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "華視新聞網"
+    },
+    {
+      "source": "經濟日報",
+      "published_at": "Thu, 17 Dec 2026 07:00:48 GMT",
+      "title": "韓國工程師在中國涉間諜罪 韓外交部證實已一審宣判 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWTnQ0ekRBUGgyczlSVms4M2tCVlFSVzJHNy1wLVhGNFh2ZC1peU1rWkktOU0wSWVtVXhTS2VEVzFCZGNJN2dkYXU4Yk5zMmFfaFMyVVdCNzlhd9IBX0FVX3lxTE5Yak1TX3ZlTE00UkFLYUlsOGlRdnZzLXRYWWRrTzRNZjdYdDVGZzJlR0V1U1NXNXIzUXc4M09Uak9zZXotSHV1SUZQdDdueUxSa0xyRTV0aXc2Ulk0bFdB?oc=5",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "needs_followup": false,
+  "image": "http://www.bing.com/th?id=ONUT.HWKZ7LW6I9t2_I3Qq5e84Q&pid=News",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "primary_source": {
+    "batch_code": "N14",
+    "summary": "（中央社記者楊啟芳首爾17日專電）韓國一名晶片工程師傳因涉嫌洩露長鑫存儲相關資訊，遭中國以間諜罪判處8年徒刑。韓國外交部今天證實，這名公民已遭一審宣判，外交部將視需要持續要求中方迅速、公正地進行司法程序。",
+    "title": "韓國工程師在中國涉間諜罪 韓外交部證實已一審宣判",
+    "id": "https://www.cna.com.tw/news/aopl/202612170174.aspx",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aopl/202612170174.aspx",
+    "published_at": "2026-12-17T14:53:09+08:00",
+    "role": "整合採納"
+  },
+  "source_names": [
+    "中央通訊社",
+    "中央廣播電臺",
+    "華視新聞網",
+    "經濟日報"
+  ],
+  "supplemental_refs": [],
+  "content_type": "digest",
+  "tag": "間諜罪"
+}

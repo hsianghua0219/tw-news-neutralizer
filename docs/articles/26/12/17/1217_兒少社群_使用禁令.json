@@ -1,106 +1,106 @@
 {
-  "fp": "1217_兒少社群_使用禁令",
   "sources": [
     {
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
       "url": "https://www.cna.com.tw/news/aopl/202612170004.aspx",
+      "source": "中央通訊社",
+      "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
       "published_at": "2026-12-17T01:28:55+08:00",
+      "tag": "整合採納",
       "role": "整合採納"
     },
     {
-      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw",
       "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 02:30:00 GMT",
+      "title": "澳洲社群禁令滿週年...停用500萬帳號「兒少仍照滑IG、TikTok」！難道真的禁不了？",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "source": "UDN",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN",
+      "published_at": "Wed, 16 Dec 2026 18:01:28 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VVmFucTlNZ3hEMEFoZndSNjk3NlQxUHlXMjJxQ2xoWlphZDNuTGVoS0NvY29jWXA1WFhsR2FLRTZ3NGxoYXc3NS1DZzNZN09o?oc=5"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
+  "title": "義大利宣布禁止13歲以下兒少使用社群媒體",
+  "background": "義大利政府宣布禁止13歲以下兒少使用社群媒體，成為全球最新採取此類保護措施的國家，旨在防範社群媒體對未成年人造成的潛在危害。",
+  "primary_source": {
+    "url": "https://www.cna.com.tw/news/aopl/202612170004.aspx",
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/aopl/202612170004.aspx",
+    "batch_code": "N5",
+    "published_at": "2026-12-17T01:28:55+08:00",
+    "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
+    "source": "中央通訊社",
+    "summary": "（中央社羅馬16日綜合外電報導）義大利16日宣布禁止13歲以下兒少使用社群媒體，成為全球最新一個採取類似保護措施的國家。當前各主要國家紛紛加強對兒少使用社群媒體設限，盼保護未成年人遠離社媒潛在危害。"
+  },
+  "content_type": "digest",
+  "category": "國際",
+  "needs_followup": false,
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "related_links": [
+    {
+      "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
+      "source": "聯合新聞網",
       "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
-      "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw"
+      "role": "相關新聞"
     },
     {
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw",
       "role": "相關新聞",
       "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
       "title": "澳洲社群禁令滿週年...停用500萬帳號「兒少仍照滑IG、TikTok」！難道真的禁不了？",
-      "published_at": "Wed, 16 Dec 2026 02:30:00 GMT",
-      "source": "Yahoo奇摩新聞"
+      "published_at": "Wed, 16 Dec 2026 02:30:00 GMT"
     },
     {
-      "published_at": "Wed, 16 Dec 2026 18:01:28 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VVmFucTlNZ3hEMEFoZndSNjk3NlQxUHlXMjJxQ2xoWlphZDNuTGVoS0NvY29jWXA1WFhsR2FLRTZ3NGxoYXc3NS1DZzNZN09o?oc=5",
-      "source": "UDN",
       "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 18:01:28 GMT",
+      "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN",
       "role": "相關新聞",
-      "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN"
+      "source": "UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VVmFucTlNZ3hEMEFoZndSNjk3NlQxUHlXMjJxQ2xoWlphZDNuTGVoS0NvY29jWXA1WFhsR2FLRTZ3NGxoYXc3NS1DZzNZN09o?oc=5"
     }
   ],
-  "notice": "",
-  "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
-  "title": "義大利宣布禁止13歲以下兒少使用社群媒體",
-  "tag": "兒少保護",
   "source_names": [
     "中央通訊社",
     "聯合新聞網",
     "Yahoo奇摩新聞",
     "UDN"
   ],
-  "published_at": "2026-12-17T01:28:55+08:00",
-  "generated_at": "2026-12-17T04:02:55+08:00",
-  "primary_source": {
-    "batch_code": "N5",
-    "summary": "（中央社羅馬16日綜合外電報導）義大利16日宣布禁止13歲以下兒少使用社群媒體，成為全球最新一個採取類似保護措施的國家。當前各主要國家紛紛加強對兒少使用社群媒體設限，盼保護未成年人遠離社媒潛在危害。",
-    "role": "整合採納",
-    "source": "中央通訊社",
-    "url": "https://www.cna.com.tw/news/aopl/202612170004.aspx",
-    "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
-    "id": "https://www.cna.com.tw/news/aopl/202612170004.aspx",
-    "published_at": "2026-12-17T01:28:55+08:00"
-  },
-  "content_type": "digest",
-  "related_links": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.PfBnrtKaAfzLLFpFEu7KkQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9944977&c=10602087286814433238&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 04:01:00 GMT",
-      "source": "聯合新聞網",
-      "role": "相關新聞",
-      "title": "義大利加入各國行列禁兒少使用社媒 全球狀況一覽",
-      "tag": "相關新聞"
-    },
-    {
-      "title": "澳洲社群禁令滿週年...停用500萬帳號「兒少仍照滑IG、TikTok」！難道真的禁不了？",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9c15dd42849c2424e0c88129c7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BE%25B3%25E6%25B4%25B2%25E7%25A4%25BE%25E7%25BE%25A4%25E7%25A6%2581%25E4%25BB%25A4%25E6%25BB%25BF%25E9%2580%25B1%25E5%25B9%25B4-%25E5%2581%259C%25E7%2594%25A8500%25E8%2590%25AC%25E5%25B8%25B3%25E8%2599%259F-%25E5%2585%2592%25E5%25B0%2591%25E4%25BB%258D%25E7%2585%25A7%25E6%25BB%2591ig-tiktok-%25E9%259B%25A3%25E9%2581%2593%25E7%259C%259F%25E7%259A%2584%25E7%25A6%2581%25E4%25B8%258D%25E4%25BA%2586-103035957.html&c=7816671048475214268&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 02:30:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VVmFucTlNZ3hEMEFoZndSNjk3NlQxUHlXMjJxQ2xoWlphZDNuTGVoS0NvY29jWXA1WFhsR2FLRTZ3NGxoYXc3NS1DZzNZN09o?oc=5",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 18:01:28 GMT",
-      "title": "義大利加入各國行列禁兒少使用社媒全球狀況一覽| 世界萬象| 全球 - UDN",
-      "source": "UDN"
-    }
-  ],
-  "perspectives": {
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    },
-    "side_b": {
-      "label": "",
-      "points": []
-    }
-  },
+  "tag": "兒少保護",
+  "fp": "1217_兒少社群_使用禁令",
   "importance_score": 28.0,
-  "article_file": "./articles/26/12/17/1217_兒少社群_使用禁令.json",
-  "category": "國際",
+  "generated_at": "2026-12-17T04:02:55+08:00",
   "slot": "run_0402",
-  "needs_followup": false,
-  "updated_at": "2026-12-17T04:02:55+08:00",
-  "background": "義大利政府宣布禁止13歲以下兒少使用社群媒體，成為全球最新採取此類保護措施的國家，旨在防範社群媒體對未成年人造成的潛在危害。",
-  "supplemental_refs": []
+  "published_at": "2026-12-17T01:28:55+08:00",
+  "notice": "",
+  "supplemental_refs": [],
+  "article_file": "./articles/26/12/17/1217_兒少社群_使用禁令.json",
+  "updated_at": "2026-12-17T04:02:55+08:00"
 }

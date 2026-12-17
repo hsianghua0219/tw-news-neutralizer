@@ -1,0 +1,114 @@
+{
+  "supplemental_refs": [],
+  "google_hot_score": 8.15,
+  "content_type": "digest",
+  "fp": "1217_記憶體_市場價格",
+  "importance_score": 33.7,
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "google_fallback": true,
+  "background": "傳出記憶體現貨價格鬆動，部分型號價格回落，市場關注AI需求與產能供需結構變化。",
+  "article_file": "./articles/26/12/17/1217_記憶體_市場價格.json",
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "primary_source": {
+    "source": "MoneyDJ",
+    "summary": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞 MoneyDJ 記憶體現貨價轉跌陳俊聖：部分產供仍緊PC售價短期不降反升- 產業 工商時報 2030 年全球記憶體供應仍不夠，三星示警 AI 推論時代結構性危機 TechNews 科技新報 記憶體價格狂飆322％還沒完？研調示警「這年」恐迎供過於求 2029年估重摔3成 Yahoo股市 有時間差╱記憶體開始降價 PC再等等 自由財經",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX1pnUldHLTMzVDNpbW85T3N4R3FFbERhRkpYODZ0ampQRkxNQzhhMnJiZDMtY2R1VW90bmpGMUROSDVleVZKbDBpVFItWm9MVDdiVllSeWF0dGhnYldZLTdDWHotMjJzekI3Wk5PX2ZZQWp1cTdCS0tiWHJXOG0wN1NXb0xhaTZJXzNHYnZ2cFV3dw?oc=5",
+    "role": "整合採納",
+    "google_hot_rank": 18,
+    "google_hot_score": 8.15,
+    "google_fallback": true,
+    "batch_code": "N18",
+    "published_at": "2026-12-17T15:38:00+08:00",
+    "title": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞",
+    "id": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX1pnUldHLTMzVDNpbW85T3N4R3FFbERhRkpYODZ0ampQRkxNQzhhMnJiZDMtY2R1VW90bmpGMUROSDVleVZKbDBpVFItWm9MVDdiVllSeWF0dGhnYldZLTdDWHotMjJzekI3Wk5PX2ZZQWp1cTdCS0tiWHJXOG0wN1NXb0xhaTZJXzNHYnZ2cFV3dw?oc=5"
+  },
+  "tag": "半導體",
+  "published_at": "2026-12-17T15:38:00+08:00",
+  "sources": [
+    {
+      "title": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞",
+      "role": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPX1pnUldHLTMzVDNpbW85T3N4R3FFbERhRkpYODZ0ampQRkxNQzhhMnJiZDMtY2R1VW90bmpGMUROSDVleVZKbDBpVFItWm9MVDdiVllSeWF0dGhnYldZLTdDWHotMjJzekI3Wk5PX2ZZQWp1cTdCS0tiWHJXOG0wN1NXb0xhaTZJXzNHYnZ2cFV3dw?oc=5",
+      "source": "MoneyDJ",
+      "published_at": "2026-12-17T15:38:00+08:00",
+      "tag": "整合採納"
+    },
+    {
+      "published_at": "Sun, 13 Dec 2026 00:53:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lnGerR3Q2XQrh_tlwo4P2w&pid=News",
+      "tag": "相關新聞",
+      "title": "綜合各家判斷：記憶體市場價格分化，27年會怎麼走？",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d433c948ccb86714591aa48483&url=https%3a%2f%2fhao.cnyes.com%2fpost%2f282927&c=16989743158933403732&mkt=zh-tw",
+      "source": "鉅亨號"
+    },
+    {
+      "title": "小摩預測記憶體價格2027年上半年見頂！NAND先跌23%、HBM獲利撐腰",
+      "published_at": "Sun, 13 Dec 2026 15:10:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d433c948ccb86714591aa48483&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6691676&c=4047930509822450272&mkt=zh-tw",
+      "source": "Anue鉅亨",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.oTR0lDt5sK4lNnzQB76EUQ&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE52ZnRSNk9UdFBhNkphTTduckRhUGFCMXU5bjJrNTdURFJoNjRuNHNsNllVdGYtSFJ3ckxJWnVBZml0THZzWkVLSzBXYXRkN3dOSzZsb19BM1FjcUdZb2lBU3Roc2h6czdrcXQ5b0U5RjFnOFZsMVhwdGNMVQ?oc=5",
+      "title": "記憶體漲價行情變天！NAND Flash現貨兩週崩跌4成 DRAM難獨善其身 - 財訊",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "財訊",
+      "published_at": "Thu, 17 Dec 2026 09:03:12 GMT"
+    }
+  ],
+  "related_links": [
+    {
+      "source": "鉅亨號",
+      "title": "綜合各家判斷：記憶體市場價格分化，27年會怎麼走？",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d433c948ccb86714591aa48483&url=https%3a%2f%2fhao.cnyes.com%2fpost%2f282927&c=16989743158933403732&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.lnGerR3Q2XQrh_tlwo4P2w&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Sun, 13 Dec 2026 00:53:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.oTR0lDt5sK4lNnzQB76EUQ&pid=News",
+      "role": "相關新聞",
+      "published_at": "Sun, 13 Dec 2026 15:10:00 GMT",
+      "source": "Anue鉅亨",
+      "tag": "相關新聞",
+      "title": "小摩預測記憶體價格2027年上半年見頂！NAND先跌23%、HBM獲利撐腰",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d433c948ccb86714591aa48483&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6691676&c=4047930509822450272&mkt=zh-tw"
+    },
+    {
+      "title": "記憶體漲價行情變天！NAND Flash現貨兩週崩跌4成 DRAM難獨善其身 - 財訊",
+      "source": "財訊",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE52ZnRSNk9UdFBhNkphTTduckRhUGFCMXU5bjJrNTdURFJoNjRuNHNsNllVdGYtSFJ3ckxJWnVBZml0THZzWkVLSzBXYXRkN3dOSzZsb19BM1FjcUdZb2lBU3Roc2h6czdrcXQ5b0U5RjFnOFZsMVhwdGNMVQ?oc=5",
+      "published_at": "Thu, 17 Dec 2026 09:03:12 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "source_names": [
+    "MoneyDJ",
+    "鉅亨號",
+    "Anue鉅亨",
+    "財訊"
+  ],
+  "category": "科技",
+  "google_hot_rank": 18,
+  "notice": "",
+  "image": "http://www.bing.com/th?id=ONUT.lnGerR3Q2XQrh_tlwo4P2w&pid=News",
+  "needs_followup": false,
+  "slot": "run_2024",
+  "title": "記憶體現貨價鬆動 部分型號跌回一年前水準",
+  "updated_at": "2026-12-17T20:24:19+08:00"
+}

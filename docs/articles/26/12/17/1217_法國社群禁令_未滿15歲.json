@@ -1,0 +1,106 @@
+{
+  "notice": "",
+  "background": "法國政府宣布計畫禁止未滿15歲青少年使用社群媒體，作為馬克宏任期內的指標性改革，預計最快於明年4月1日正式實施。",
+  "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+  "title": "法國擬推未滿15歲社群禁令 最快明年4月實施",
+  "slot": "run_0654",
+  "source_names": [
+    "中央通訊社",
+    "中央廣播電臺",
+    "中央社",
+    "自由時報"
+  ],
+  "supplemental_refs": [],
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2316b89b15491c94c55c030424248a&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057964&c=8208291937267429901&mkt=zh-tw",
+      "published_at": "Wed, 09 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+      "source": "中央廣播電臺",
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施法國重推未滿15歲社群禁令 擬最快明年4月實施",
+      "published_at": "Wed, 16 Dec 2026 06:39:00 GMT",
+      "source": "中央社",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2316b89b15491c94c55c030424248a&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612170011.aspx&c=3308853016713040223&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "source": "自由時報",
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施 - 自由時報",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 20:45:04 GMT",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE41ZW1GUVJ1STVXSTh3RHZBVU00VkZhbVZackJVSlNpanliNGZpblpibm96Q0dJdXJ4WGJEYmVPUmRlbVh6M2duYXpiUVJpYWxzc0FQSXNqMmNoVlpCMlJlc3BUMy1RQdIBa0FVX3lxTE5TZTBSelZFeGo4Ujd0WHQ2RzF5Vjhhc1FRbHFYeThJSlZDT29TOU9SOXREX1NldFVPUm5XVHQxVDFrNzNXM091UFBnVFlMSTY1ZWY5UGppa3hXUHFLMk85QnhKMDZFUERjUEFJ?oc=5"
+    }
+  ],
+  "content_type": "digest",
+  "published_at": "2026-12-17T04:39:13+08:00",
+  "needs_followup": false,
+  "category": "國際",
+  "generated_at": "2026-12-17T06:54:35+08:00",
+  "updated_at": "2026-12-17T06:54:35+08:00",
+  "tag": "兒少安全",
+  "article_file": "./articles/26/12/17/1217_法國社群禁令_未滿15歲.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "summary": "（中央社巴黎16日綜合外電報導）法國總統府今天表示，政府希望最快自明年4月1日起禁止未滿15歲青少年使用社群媒體，在總統馬克宏（Emmanuel Macron）任期結束前，推動這項指標性改革。",
+    "id": "https://www.cna.com.tw/news/aopl/202612170011.aspx",
+    "role": "整合採納",
+    "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施",
+    "published_at": "2026-12-17T04:39:13+08:00",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aopl/202612170011.aspx"
+  },
+  "sources": [
+    {
+      "published_at": "2026-12-17T04:39:13+08:00",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aopl/202612170011.aspx",
+      "role": "整合採納",
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施",
+      "tag": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2316b89b15491c94c55c030424248a&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057964&c=8208291937267429901&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "中央廣播電臺",
+      "tag": "相關新聞",
+      "published_at": "Wed, 09 Dec 2026 16:00:00 GMT",
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施"
+    },
+    {
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施法國重推未滿15歲社群禁令 擬最快明年4月實施",
+      "source": "中央社",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2316b89b15491c94c55c030424248a&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612170011.aspx&c=3308853016713040223&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 06:39:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE41ZW1GUVJ1STVXSTh3RHZBVU00VkZhbVZackJVSlNpanliNGZpblpibm96Q0dJdXJ4WGJEYmVPUmRlbVh6M2duYXpiUVJpYWxzc0FQSXNqMmNoVlpCMlJlc3BUMy1RQdIBa0FVX3lxTE5TZTBSelZFeGo4Ujd0WHQ2RzF5Vjhhc1FRbHFYeThJSlZDT29TOU9SOXREX1NldFVPUm5XVHQxVDFrNzNXM091UFBnVFlMSTY1ZWY5UGppa3hXUHFLMk85QnhKMDZFUERjUEFJ?oc=5",
+      "source": "自由時報",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 20:45:04 GMT",
+      "title": "法國重推未滿15歲社群禁令 擬最快明年4月實施 - 自由時報",
+      "tag": "相關新聞"
+    }
+  ],
+  "fp": "1217_法國社群禁令_未滿15歲",
+  "importance_score": 28.0
+}

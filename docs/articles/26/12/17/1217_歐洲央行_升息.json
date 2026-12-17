@@ -1,0 +1,108 @@
+{
+  "image": "http://www.bing.com/th?id=ONUT.l6aZ4zvHpOfPUym13SzrFg&pid=News",
+  "importance_score": 28.0,
+  "primary_source": {
+    "title": "歐洲央行決議升息1碼至2.75% 2026年第3次上調",
+    "batch_code": "N7",
+    "id": "https://www.cna.com.tw/news/aopl/202612170357.aspx",
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T21:20:43+08:00",
+    "summary": "（中央社法蘭克福17日綜合外電報導）歐洲中央銀行（European Central Bank）今天宣布升息1碼，存款利率來到2.75%，這是今年第3次上調利率。",
+    "url": "https://www.cna.com.tw/news/aopl/202612170357.aspx"
+  },
+  "article_file": "./articles/26/12/17/1217_歐洲央行_升息.json",
+  "notice": "",
+  "slot": "run_2210",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "published_at": "2026-12-17T21:20:43+08:00",
+      "title": "歐洲央行決議升息1碼至2.75% 2026年第3次上調",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612170357.aspx"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Thu, 17 Dec 2026 05:22:00 GMT",
+      "title": "歐洲央行今年第3度升息 存款利率升至2.75%",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9c7664cdb87875260ecb655e9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E6%25B4%25B2%25E5%25A4%25AE%25E8%25A1%258C%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC3%25E5%25BA%25A6%25E5%258D%2587%25E6%2581%25AF-%25E5%25AD%2598%25E6%25AC%25BE%25E5%2588%25A9%25E7%258E%2587%25E5%258D%2587%25E8%2587%25B32-75-132218782.html&c=1120439166537804777&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.l6aZ4zvHpOfPUym13SzrFg&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9c7664cdb87875260ecb655e9&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702489-430701&c=13865543952021660800&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.vTJcyu6xB3hegigcg2kEZw&pid=News",
+      "title": "歐央升息1碼符合預期 警告通膨風險仍在",
+      "published_at": "Wed, 16 Dec 2026 23:54:00 GMT",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:30:21 GMT",
+      "source": "經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1peVFtdm81VGhCak94ZVRQcW5ESlB6SDVxV1d3VHZ4MFhOTmFTZ0VfWUdPZmVMYjRwV1lTQWtsMXBVc1Y2aXdnazNSbk1hM3VHeDFVUHhlVkJCZ9IBX0FVX3lxTE8tcFVrejhINE5HUEhGMzZRTEhsQzhFSURpbzNTYnVRY0xqcHUxNklfSkplb21DV0dhVzh2RjJraGdMQU9aRzk0a3FhdGw4ZGc5OGprN0szXzRoNF9uOHc4?oc=5",
+      "title": "歐洲央行決議升息1碼至2.75% 2026年第3次上調 - 經濟日報"
+    }
+  ],
+  "title": "歐洲央行宣布升息1碼 存款利率調升至2.75%",
+  "published_at": "2026-12-17T21:20:43+08:00",
+  "updated_at": "2026-12-17T22:10:59+08:00",
+  "generated_at": "2026-12-17T22:10:59+08:00",
+  "needs_followup": false,
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "tag": "金融政策",
+  "background": "歐洲中央銀行17日宣布升息1碼，將存款利率調升至2.75%，此為該行今年第三度上調利率。",
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "工商時報",
+    "經濟日報"
+  ],
+  "content_type": "digest",
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "title": "歐洲央行今年第3度升息 存款利率升至2.75%",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9c7664cdb87875260ecb655e9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E6%25B4%25B2%25E5%25A4%25AE%25E8%25A1%258C%25E4%25BB%258A%25E5%25B9%25B4%25E7%25AC%25AC3%25E5%25BA%25A6%25E5%258D%2587%25E6%2581%25AF-%25E5%25AD%2598%25E6%25AC%25BE%25E5%2588%25A9%25E7%258E%2587%25E5%258D%2587%25E8%2587%25B32-75-132218782.html&c=1120439166537804777&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.l6aZ4zvHpOfPUym13SzrFg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 05:22:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "歐央升息1碼符合預期 警告通膨風險仍在",
+      "image": "http://www.bing.com/th?id=ONUT.vTJcyu6xB3hegigcg2kEZw&pid=News",
+      "source": "工商時報",
+      "published_at": "Wed, 16 Dec 2026 23:54:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9c7664cdb87875260ecb655e9&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702489-430701&c=13865543952021660800&mkt=zh-tw"
+    },
+    {
+      "title": "歐洲央行決議升息1碼至2.75% 2026年第3次上調 - 經濟日報",
+      "source": "經濟日報",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:30:21 GMT",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1peVFtdm81VGhCak94ZVRQcW5ESlB6SDVxV1d3VHZ4MFhOTmFTZ0VfWUdPZmVMYjRwV1lTQWtsMXBVc1Y2aXdnazNSbk1hM3VHeDFVUHhlVkJCZ9IBX0FVX3lxTE8tcFVrejhINE5HUEhGMzZRTEhsQzhFSURpbzNTYnVRY0xqcHUxNklfSkplb21DV0dhVzh2RjJraGdMQU9aRzk0a3FhdGw4ZGc5OGprN0szXzRoNF9uOHc4?oc=5"
+    }
+  ],
+  "category": "國際",
+  "fp": "1217_歐洲央行_升息",
+  "supplemental_refs": []
+}

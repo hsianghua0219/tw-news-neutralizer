@@ -1,0 +1,113 @@
+{
+  "google_hot_score": 1.75,
+  "category": "民生",
+  "importance_score": 23.2,
+  "needs_followup": false,
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "google_hot_rank": 31,
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.XayblHseOXiOLAxO2AsJxA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692401c8451d983fdc98429eb05a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B3%2596%25E5%25B0%25BF%25E7%2597%2585%25E4%25B8%258D%25E5%258F%25AA%25E8%25A6%2581%25E6%258E%25A7%25E8%25A1%2580%25E7%25B3%2596-%25E8%2582%25BA%25E7%2582%258E%25E9%258F%2588%25E7%2590%2583%25E8%258F%258C%25E6%2584%259F%25E6%259F%2593%25E9%25A2%25A8%25E9%259A%25AA%25E9%25AB%2598%25E5%2587%25BA4%25E5%2580%258D-%25E5%25B9%25B4%25E8%25BC%2595%25E7%25B3%2596%25E5%258F%258B%25E4%25B9%259F%25E8%25A6%2581%25E6%25B3%25A8%25E6%2584%258F-000527621.html&c=645593276114000134&mkt=zh-tw",
+      "title": "糖尿病不只要控血糖！肺炎鏈球菌感染風險高出4倍，年輕糖友也要注意"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692401c8451d983fdc98429eb05a&url=https%3a%2f%2fwww.healthnews.com.tw%2farticle%2f70706&c=16449657572057812993&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.L0GYEnyxgVUav3qVzyFTFw&pid=News",
+      "source": "健康醫療網",
+      "published_at": "Wed, 16 Dec 2026 10:59:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1sS0lYZVlBQm9xUGF3RFZkeC1Pb3pseUlwcHdaTmRsNElPMmpmYzg2b2ZjdEprVDVvcmh1eVhqemN2Smo1MV80QVpWdjRURHZ5N0puT2ZKc1dpVTcwSGwwY3lRWEY?oc=5",
+      "source": "自由健康網",
+      "title": "9名成人就有1人罹糖尿病！糖友「肺鏈感染」風險高4倍 嚴重可能致命 - 自由健康網",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 02:17:00 GMT"
+    }
+  ],
+  "source_names": [
+    "健康醫療網",
+    "Yahoo奇摩新聞",
+    "自由健康網"
+  ],
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "primary_source": {
+    "google_hot_score": 1.75,
+    "source": "健康醫療網",
+    "published_at": "2026-12-17T09:30:00+08:00",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00c2cyOTdNQ244WWp1OTJ3Q0xFZDQxUzZSX2VxZ1BoS1FtSnJMT3dBNVhvZzNnUDVvUVdNRU5nWmk2TnZ3VkJQNUk5YXU4QjkybUJ3Rmh3?oc=5",
+    "batch_code": "N4",
+    "role": "整合採納",
+    "id": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00c2cyOTdNQ244WWp1OTJ3Q0xFZDQxUzZSX2VxZ1BoS1FtSnJMT3dBNVhvZzNnUDVvUVdNRU5nWmk2TnZ3VkJQNUk5YXU4QjkybUJ3Rmh3?oc=5",
+    "google_hot_rank": 31,
+    "summary": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染 健康醫療網 前往 Google 新聞瀏覽更多頭條新聞和觀點",
+    "google_fallback": true,
+    "title": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染"
+  },
+  "slot": "run_1242",
+  "published_at": "2026-12-17T09:30:00+08:00",
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "健康醫療網",
+      "tag": "整合採納",
+      "title": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00c2cyOTdNQ244WWp1OTJ3Q0xFZDQxUzZSX2VxZ1BoS1FtSnJMT3dBNVhvZzNnUDVvUVdNRU5nWmk2TnZ3VkJQNUk5YXU4QjkybUJ3Rmh3?oc=5",
+      "published_at": "2026-12-17T09:30:00+08:00"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "title": "糖尿病不只要控血糖！肺炎鏈球菌感染風險高出4倍，年輕糖友也要注意",
+      "image": "http://www.bing.com/th?id=ONUT.XayblHseOXiOLAxO2AsJxA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692401c8451d983fdc98429eb05a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B3%2596%25E5%25B0%25BF%25E7%2597%2585%25E4%25B8%258D%25E5%258F%25AA%25E8%25A6%2581%25E6%258E%25A7%25E8%25A1%2580%25E7%25B3%2596-%25E8%2582%25BA%25E7%2582%258E%25E9%258F%2588%25E7%2590%2583%25E8%258F%258C%25E6%2584%259F%25E6%259F%2593%25E9%25A2%25A8%25E9%259A%25AA%25E9%25AB%2598%25E5%2587%25BA4%25E5%2580%258D-%25E5%25B9%25B4%25E8%25BC%2595%25E7%25B3%2596%25E5%258F%258B%25E4%25B9%259F%25E8%25A6%2581%25E6%25B3%25A8%25E6%2584%258F-000527621.html&c=645593276114000134&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23692401c8451d983fdc98429eb05a&url=https%3a%2f%2fwww.healthnews.com.tw%2farticle%2f70706&c=16449657572057812993&mkt=zh-tw",
+      "title": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染",
+      "role": "相關新聞",
+      "source": "健康醫療網",
+      "image": "http://www.bing.com/th?id=ONUT.L0GYEnyxgVUav3qVzyFTFw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 10:59:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 02:17:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1sS0lYZVlBQm9xUGF3RFZkeC1Pb3pseUlwcHdaTmRsNElPMmpmYzg2b2ZjdEprVDVvcmh1eVhqemN2Smo1MV80QVpWdjRURHZ5N0puT2ZKc1dpVTcwSGwwY3lRWEY?oc=5",
+      "source": "自由健康網",
+      "title": "9名成人就有1人罹糖尿病！糖友「肺鏈感染」風險高4倍 嚴重可能致命 - 自由健康網"
+    }
+  ],
+  "background": "醫師提醒，糖尿病患者若血糖控制不佳會影響免疫系統，增加感染肺炎鏈球菌的風險，建議應加強預防措施。",
+  "notice": "",
+  "article_file": "./articles/26/12/17/1217_糖尿病患_肺炎鏈球菌.json",
+  "supplemental_refs": [],
+  "google_fallback": true,
+  "image": "http://www.bing.com/th?id=ONUT.XayblHseOXiOLAxO2AsJxA&pid=News",
+  "tag": "健康",
+  "fp": "1217_糖尿病患_肺炎鏈球菌",
+  "content_type": "digest",
+  "title": "血糖控制不佳影響免疫力 醫籲糖友慎防肺炎鏈球菌",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  }
+}

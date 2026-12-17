@@ -1,0 +1,114 @@
+{
+  "image": "http://www.bing.com/th?id=ONUT.VfBJgDQUfwW6b0rNhK8m4g&pid=News",
+  "title": "國防大學學員嘻笑遭賴總統指正 府：期勉幹部以身作則",
+  "google_hot_rank": 2,
+  "source_names": [
+    "中央通訊社",
+    "CTWANT",
+    "Yahoo奇摩新聞",
+    "Yahoo新聞"
+  ],
+  "needs_followup": false,
+  "tag": "軍紀",
+  "slot": "run_1648",
+  "category": "社會",
+  "background": "總統賴清德赴國防大學演講時，因學員交談中斷致詞。總統府表示總統高度重視軍紀，期勉國軍幹部應以身作則，展現應有的紀律與榮譽。",
+  "supplemental_refs": [],
+  "importance_score": 41.5,
+  "google_hot_matched": true,
+  "google_hot_score": 19.23,
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/aipl/202612170185.aspx",
+      "published_at": "2026-12-17T15:17:33+08:00",
+      "source": "中央通訊社",
+      "title": "國防大學2學員嘻笑遭賴總統指正 府：期勉國軍幹部以身作則",
+      "tag": "整合採納",
+      "role": "整合採納"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.VfBJgDQUfwW6b0rNhK8m4g&pid=News",
+      "source": "CTWANT",
+      "published_at": "Wed, 16 Dec 2026 18:39:00 GMT",
+      "title": "賴清德國防大學演講遭訕笑點名校長 總統府：高度重視軍紀",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0ffa4651b17b73354dc35888&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511844%2f&c=807723463115791313&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.UvtTKVN8RnLE8Pp3VybjWA&pid=News",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:33:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0ffa4651b17b73354dc35888&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%259C%258B%25E9%2598%25B2%25E5%25A4%25A7%25E5%25AD%25B8%25E6%25BC%2594%25E8%25AA%25AA2%25E5%25AD%25B8%25E5%2593%25A1%25E5%2598%25BB%25E7%25AC%2591%25E7%2595%25B6%25E5%25A0%25B4-%25E9%259B%25BB%25E4%25BA%25BA-%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25BA%259C-%25E9%25AB%2598%25E5%25BA%25A6%25E9%2587%258D%25E8%25A6%2596%25E8%25BB%258D%25E7%25B4%2580-062500692.html&c=16281380842511675752&mkt=zh-tw",
+      "title": "賴清德國防大學遇2學員嘻笑當場「電人」 總統府：高度重視軍紀"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 07:29:54 GMT",
+      "title": "國防大學演講責問學官、校長 府方：總統高度重視軍紀 - Yahoo新聞",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOel95OTZaUDUyelVBMlJrYVRkdllyNlY0RXVQa1NNUXRGMGZfby0tM2RmeFRRWnN2NEtaNWxvZEZIRjZUYjFaNHBzV3BrSTZzODY5bTVWVWw2dUdZeHFiVU1ydlB3V25hMmlWZ1BJcGZsak1IVzZtMGFIZXlSamRpbHc4ZGh5NThScGduSmszNXR3SkxmUHBPTGZ0bWhLMVgxRjFfZnNZSzlYSnM4S0VvVVlqNmIzS3Bxc3J2bG9tTkV1MG80dVJuVlFhUTNUTThaay1iQnZBNjlzY1NEWkpscE1ZcXlfWW82cWpBRUg1Umw5d3pyd0ZSTjNXQksyS2lKQ1AzeFpTRmhZNUczYWdaQTFtbTZsTWxySXl5UVBNajF6LVFNc29sSG5PcFE0Ylc4YlFPMjlYSVZUZ2JlanpmcFU1VUlIR3gwRFQ1MC1SRVFGVHdjR1p3Nm5EZGQ3RU0?oc=5",
+      "source": "Yahoo新聞"
+    }
+  ],
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "fp": "1217_國防大學_軍紀事件",
+  "content_type": "digest",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "notice": "",
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "published_at": "2026-12-17T15:17:33+08:00",
+  "article_file": "./articles/26/12/17/1217_國防大學_軍紀事件.json",
+  "primary_source": {
+    "source": "中央通訊社",
+    "role": "整合採納",
+    "google_hot_matched": true,
+    "google_hot_rank": 2,
+    "published_at": "2026-12-17T15:17:33+08:00",
+    "batch_code": "N3",
+    "summary": "（中央社記者葉素萍台北17日電）總統賴清德今天赴國防大學勗勉國軍軍官深造教育，演講途中因學員交談一度中斷致詞。總統府發言人郭雅慧表示，總統高度重視軍紀，期勉每一位幹部都能以身作則，展現軍人應有的紀律與榮譽。",
+    "url": "https://www.cna.com.tw/news/aipl/202612170185.aspx",
+    "title": "國防大學2學員嘻笑遭賴總統指正 府：期勉國軍幹部以身作則",
+    "id": "https://www.cna.com.tw/news/aipl/202612170185.aspx",
+    "google_hot_score": 19.23
+  },
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 18:39:00 GMT",
+      "title": "賴清德國防大學演講遭訕笑點名校長 總統府：高度重視軍紀",
+      "image": "http://www.bing.com/th?id=ONUT.VfBJgDQUfwW6b0rNhK8m4g&pid=News",
+      "source": "CTWANT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0ffa4651b17b73354dc35888&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511844%2f&c=807723463115791313&mkt=zh-tw"
+    },
+    {
+      "title": "賴清德國防大學遇2學員嘻笑當場「電人」 總統府：高度重視軍紀",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2aa0ffa4651b17b73354dc35888&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%259C%258B%25E9%2598%25B2%25E5%25A4%25A7%25E5%25AD%25B8%25E6%25BC%2594%25E8%25AA%25AA2%25E5%25AD%25B8%25E5%2593%25A1%25E5%2598%25BB%25E7%25AC%2591%25E7%2595%25B6%25E5%25A0%25B4-%25E9%259B%25BB%25E4%25BA%25BA-%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25BA%259C-%25E9%25AB%2598%25E5%25BA%25A6%25E9%2587%258D%25E8%25A6%2596%25E8%25BB%258D%25E7%25B4%2580-062500692.html&c=16281380842511675752&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 23:33:00 GMT",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.UvtTKVN8RnLE8Pp3VybjWA&pid=News"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOel95OTZaUDUyelVBMlJrYVRkdllyNlY0RXVQa1NNUXRGMGZfby0tM2RmeFRRWnN2NEtaNWxvZEZIRjZUYjFaNHBzV3BrSTZzODY5bTVWVWw2dUdZeHFiVU1ydlB3V25hMmlWZ1BJcGZsak1IVzZtMGFIZXlSamRpbHc4ZGh5NThScGduSmszNXR3SkxmUHBPTGZ0bWhLMVgxRjFfZnNZSzlYSnM4S0VvVVlqNmIzS3Bxc3J2bG9tTkV1MG80dVJuVlFhUTNUTThaay1iQnZBNjlzY1NEWkpscE1ZcXlfWW82cWpBRUg1Umw5d3pyd0ZSTjNXQksyS2lKQ1AzeFpTRmhZNUczYWdaQTFtbTZsTWxySXl5UVBNajF6LVFNc29sSG5PcFE0Ylc4YlFPMjlYSVZUZ2JlanpmcFU1VUlIR3gwRFQ1MC1SRVFGVHdjR1p3Nm5EZGQ3RU0?oc=5",
+      "source": "Yahoo新聞",
+      "title": "國防大學演講責問學官、校長 府方：總統高度重視軍紀 - Yahoo新聞",
+      "published_at": "Thu, 17 Dec 2026 07:29:54 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "importance_score": 28.0,
+  "notice": "",
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "published_at": "2026-12-17T18:29:23+08:00",
+  "tag": "德國媒體",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "article_file": "./articles/26/12/17/1217_德國廣電費_新聞自由.json",
+  "slot": "run_2024",
+  "fp": "1217_德國廣電費_新聞自由",
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.jLMjNdHO9B2UWPRkXBnC6g&pid=News",
+      "published_at": "Wed, 16 Dec 2026 20:52:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c73a2d4a2dadc9094bdf26b8e2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9946845&c=3514695783953685410&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "title": "德國極右邦長推動廢除公共廣電費 引發削弱新聞自由疑慮",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "德國在台協會處長示警：中俄等國利用他國新聞自由散播假新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c73a2d4a2dadc9094bdf26b8e2&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-05-04%2f1033217&c=15308851641460476646&mkt=zh-tw",
+      "source": "Newtalk新聞",
+      "published_at": "Mon, 04 May 2026 09:15:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 12:23:51 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5aZEtmMmJNNWNOOE1kSDMzandyWHVfNy0wMUtCNG1RaFJVS0N3cld1TUY5eVRxcXJSbTk0dzZkYnR0d2doaVZ2WHdkTDR4d3BQ?oc=5",
+      "title": "德國極右邦長推動廢除公共廣電費引發削弱新聞自由疑慮| 國際焦點| 全球 - UDN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "UDN"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.jLMjNdHO9B2UWPRkXBnC6g&pid=News",
+  "background": "德國薩克森－安哈特邦議會通過提案，擬退出公共廣電邦際條約並停止徵收廣電費。反對者憂心此舉將挑戰德國戰後公共廣電制度，削弱新聞自由。",
+  "category": "國際",
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T18:29:23+08:00",
+      "title": "德國極右邦長推動廢除公共廣電費 引發削弱新聞自由疑慮",
+      "url": "https://www.cna.com.tw/news/aopl/202612170292.aspx"
+    },
+    {
+      "title": "德國極右邦長推動廢除公共廣電費 引發削弱新聞自由疑慮",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c73a2d4a2dadc9094bdf26b8e2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9946845&c=3514695783953685410&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 20:52:00 GMT",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.jLMjNdHO9B2UWPRkXBnC6g&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c73a2d4a2dadc9094bdf26b8e2&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-05-04%2f1033217&c=15308851641460476646&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Mon, 04 May 2026 09:15:00 GMT",
+      "title": "德國在台協會處長示警：中俄等國利用他國新聞自由散播假新聞",
+      "source": "Newtalk新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 12:23:51 GMT",
+      "title": "德國極右邦長推動廢除公共廣電費引發削弱新聞自由疑慮| 國際焦點| 全球 - UDN",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5aZEtmMmJNNWNOOE1kSDMzandyWHVfNy0wMUtCNG1RaFJVS0N3cld1TUY5eVRxcXJSbTk0dzZkYnR0d2doaVZ2WHdkTDR4d3BQ?oc=5",
+      "source": "UDN"
+    }
+  ],
+  "title": "德國極右派推動廢除公共廣電費 引發削弱新聞自由疑慮",
+  "primary_source": {
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/aopl/202612170292.aspx",
+    "summary": "（中央社記者林尚縈柏林17日專電）德國薩克森－安哈特邦議會8日才剛選出極右派另類選擇黨（AfD）籍邦長，昨天就通過提案，擬退出公共廣電邦際條約，停止向民眾徵收「廣電費」；反對者憂心，此舉挑戰德國戰後建立的公共廣電制度，將削弱新聞自由及媒體多元性。",
+    "batch_code": "N1",
+    "url": "https://www.cna.com.tw/news/aopl/202612170292.aspx",
+    "published_at": "2026-12-17T18:29:23+08:00",
+    "source": "中央通訊社",
+    "title": "德國極右邦長推動廢除公共廣電費 引發削弱新聞自由疑慮"
+  },
+  "supplemental_refs": [],
+  "needs_followup": false,
+  "content_type": "digest",
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "Newtalk新聞",
+    "UDN"
+  ],
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  }
+}

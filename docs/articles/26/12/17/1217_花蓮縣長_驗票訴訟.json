@@ -1,0 +1,107 @@
+{
+  "content_type": "digest",
+  "tag": "選舉訴訟",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "UDN"
+  ],
+  "slot": "run_1242",
+  "category": "社會",
+  "primary_source": {
+    "role": "整合採納",
+    "summary": "（中央社記者李先鳳花蓮縣17日電）花蓮縣長選舉重新計票結果，國民黨籍游淑貞得票數微幅下修，仍以238票的差距擊敗無黨籍對手張峻。張峻今天到花蓮地院提選舉無效及當選無效之訴，再到地檢署提出妨害投票、違反選罷法等刑事告訴。",
+    "id": "https://www.cna.com.tw/news/aipl/202612170060.aspx",
+    "title": "花蓮驗票差距縮至238票 張峻提選舉、當選無效之訴",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aipl/202612170060.aspx",
+    "published_at": "2026-12-17T10:48:05+08:00",
+    "batch_code": "N12"
+  },
+  "title": "花蓮驗票差距縮至238票 張峻提選舉及當選無效之訴",
+  "notice": "",
+  "importance_score": 22.0,
+  "article_file": "./articles/26/12/17/1217_花蓮縣長_驗票訴訟.json",
+  "image": "http://www.bing.com/th?id=ONUT.NZ4ZTn9iNl-XZMYEVsElOQ&pid=News",
+  "fp": "1217_花蓮縣長_驗票訴訟",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.NZ4ZTn9iNl-XZMYEVsElOQ&pid=News",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 19:25:00 GMT",
+      "title": "不滿花蓮縣長選舉及驗票存瑕疵！張峻今提出選舉與當選無效之訴",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690e3c764d6baca62448a8989249&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%258D%25E6%25BB%25BF%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E5%258F%258A%25E9%25A9%2597%25E7%25A5%25A8%25E5%25AD%2598%25E7%2591%2595%25E7%2596%25B5-%25E5%25BC%25B5%25E5%25B3%25BB%25E4%25BB%258A%25E6%258F%2590%25E5%2587%25BA%25E9%2581%25B8%25E8%2588%2589%25E8%2588%2587%25E7%2595%25B6%25E9%2581%25B8%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-032525516.html&c=7448901636178494127&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.EYzGdchS7OS72m2P3XsVYg&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690e3c764d6baca62448a8989249&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E7%2588%2586%25E7%2591%2595%25E7%2596%25B5-%25E5%25BC%25B5%25E5%25B3%25BB%25E8%25B5%25B4%25E6%25AA%25A2%25E4%25BD%259C%25E8%25AD%2589-%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589-%25E7%2595%25B6%25E9%2581%25B8%25E7%2584%25A1%25E6%2595%2588-015600587.html&c=11270098078708015284&mkt=zh-tw",
+      "title": "花蓮驗票爆瑕疵！張峻赴檢作證 提「選舉、當選無效」",
+      "published_at": "Wed, 16 Dec 2026 17:56:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1TNmU1MjMyUFJjbjNkMlBPdmhBd3NLMTRZWWJZeTU3dThUSzFfcTJjZmZDM2pkSzZ0SFplOGxtay1CWGFPQ1BIUUxjTG8zZ29ZSnBBLTNZRmk?oc=5",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "差238票落敗！不滿選務違失 張峻提當選無效之訴「給社會交代」 - UDN",
+      "published_at": "Thu, 17 Dec 2026 02:33:24 GMT",
+      "source": "UDN"
+    }
+  ],
+  "published_at": "2026-12-17T10:48:05+08:00",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aipl/202612170060.aspx",
+      "title": "花蓮驗票差距縮至238票 張峻提選舉、當選無效之訴",
+      "role": "整合採納",
+      "published_at": "2026-12-17T10:48:05+08:00",
+      "tag": "整合採納"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "title": "不滿花蓮縣長選舉及驗票存瑕疵！張峻今提出選舉與當選無效之訴",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690e3c764d6baca62448a8989249&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%258D%25E6%25BB%25BF%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E5%258F%258A%25E9%25A9%2597%25E7%25A5%25A8%25E5%25AD%2598%25E7%2591%2595%25E7%2596%25B5-%25E5%25BC%25B5%25E5%25B3%25BB%25E4%25BB%258A%25E6%258F%2590%25E5%2587%25BA%25E9%2581%25B8%25E8%2588%2589%25E8%2588%2587%25E7%2595%25B6%25E9%2581%25B8%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-032525516.html&c=7448901636178494127&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 19:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NZ4ZTn9iNl-XZMYEVsElOQ&pid=News"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 17:56:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.EYzGdchS7OS72m2P3XsVYg&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690e3c764d6baca62448a8989249&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E7%2588%2586%25E7%2591%2595%25E7%2596%25B5-%25E5%25BC%25B5%25E5%25B3%25BB%25E8%25B5%25B4%25E6%25AA%25A2%25E4%25BD%259C%25E8%25AD%2589-%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589-%25E7%2595%25B6%25E9%2581%25B8%25E7%2584%25A1%25E6%2595%2588-015600587.html&c=11270098078708015284&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "花蓮驗票爆瑕疵！張峻赴檢作證 提「選舉、當選無效」"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 02:33:24 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1TNmU1MjMyUFJjbjNkMlBPdmhBd3NLMTRZWWJZeTU3dThUSzFfcTJjZmZDM2pkSzZ0SFplOGxtay1CWGFPQ1BIUUxjTG8zZ29ZSnBBLTNZRmk?oc=5",
+      "title": "差238票落敗！不滿選務違失 張峻提當選無效之訴「給社會交代」 - UDN",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "role": "相關新聞"
+    }
+  ],
+  "background": "花蓮縣長選舉重新計票結束，張峻以238票之差落敗，隨即向法院提起選舉及當選無效之訴，並提出刑事告訴。",
+  "supplemental_refs": [],
+  "needs_followup": false
+}

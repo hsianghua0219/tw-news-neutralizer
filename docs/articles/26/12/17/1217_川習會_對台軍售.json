@@ -1,0 +1,261 @@
+{
+  "category": "政治",
+  "sources": [
+    {
+      "title": "川習4會落幕 前白宮官員：1月為推進美對台軍售好時機",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aipl/202612170094.aspx",
+      "published_at": "2026-12-17T11:49:15+08:00",
+      "tag": "整合採納",
+      "role": "整合採納"
+    },
+    {
+      "tag": "整合採納",
+      "title": "中方稱川習四會談台灣議題 川普：幾乎沒討論台灣",
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/aipl/202612170065.aspx",
+      "published_at": "2026-12-17T11:00:16+08:00",
+      "source": "中央通訊社"
+    },
+    {
+      "url": "https://www.cna.com.tw/news/acn/202612170034.aspx",
+      "title": "川習四會談台灣議題 學者：北京藉通稿操作疑美論",
+      "role": "整合採納",
+      "published_at": "2026-12-17T09:17:09+08:00",
+      "source": "中央通訊社",
+      "tag": "整合採納"
+    },
+    {
+      "tag": "整合採納",
+      "title": "川習四會內幕！美官員：迄今未考慮讓賴清德訪美 川普只是重申現狀",
+      "published_at": "2026-12-17T08:18:02+08:00",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FeGNuSVh4ZFBMeVZ4eERqTTRDSnVqZnJENWdKSktiRjJLTlFqWV9ORXg1VmlRcExzMFdhRTN2bUROUVRTNnlJXzl4TUFxbC1E0gFWQVVfeXFMTkxiQ3hPTy1seXdQcDRHQ1lEZ0JxdFZwaDBrM2tZS2hXM09QS1UwNHZQeXJHUktrUFlHZUo2c0NOdVB4TW14NEVRY00tXzcteV9DeWU3cFE?oc=5",
+      "role": "整合採納",
+      "source": "UDN"
+    },
+    {
+      "source": "中時新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "川習會給2大利多！台股跳漲逾1200點 台積電狂飆70元",
+      "image": "http://www.bing.com/th?id=ONUT.fq97HI6CAcYrRsNi4qCO8A&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217001569-261502&c=893587655758931481&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9945109&c=17098694895090030128&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.1_UPjMeY9jmkbwtS8UU8Mg&pid=News",
+      "source": "聯合新聞網",
+      "title": "川普曝川習會內容！願放行非頂尖晶片輸中 稱習近平非常尊重黃仁勳",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 09:31:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "G20川習會溫度差？川普熱情接待喊「我喜歡他」 專家分析習近平反應冷淡原因",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 12:45:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944567&c=13875028019909082291&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.50a626LYsUK3BifXlWu1Hw&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690bf6c64d72915fa055851c9ef1&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw",
+      "title": "4620億元對台軍售拖延7個月！美議員批川普違反「六項保證」要求立即推進",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.e07ZxHeymLjuAXaIzhrHcg&pid=News",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690bf6c64d72915fa055851c9ef1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E3%2580%258A%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588%25E3%2580%258B%25E6%25AF%2594%25E7%2585%25A7%25E3%2580%258C%25E5%258C%2597%25E7%25B4%2584%25E3%2580%258D-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-031124715.html&c=246898990220963403&mkt=zh-tw",
+      "title": "美國會通過《豪豬法案》比照「北約+」 加速對台軍售"
+    }
+  ],
+  "content_type": "edition",
+  "title": "川習四會落幕 專家分析北京通稿操作與對台軍售",
+  "perspectives": {
+    "side_b": {
+      "points": [
+        "中國官方在川習四會後宣稱，美方在會中表達「不支持台灣地區領導人的想法和舉動」。"
+      ],
+      "label": "中國官方立場"
+    },
+    "side_a": {
+      "points": [
+        "川普受訪時表示，川習會中幾乎沒有討論到台灣議題。",
+        "美方官員澄清川普僅是重申現狀，迄今未考慮讓總統賴清德訪美，對台政策並未改變。",
+        "前白宮官員韋德寧評估，明年初是推進美國對台軍售案的好時機。",
+        "學者分析中國官媒透過通稿率先發布訊息，意在操作認知作戰與引導「疑美論」。"
+      ],
+      "label": "美國與學者觀點"
+    }
+  },
+  "image": "http://www.bing.com/th?id=ONUT.fq97HI6CAcYrRsNi4qCO8A&pid=News",
+  "notice": "",
+  "importance_score": 71.0,
+  "article_file": "./articles/26/12/17/1217_川習會_對台軍售.json",
+  "tag": "對台軍售",
+  "google_hot_score": 20.0,
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "needs_followup": false,
+  "published_at": "2026-12-17T11:49:15+08:00",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "supplemental_refs": [
+    {
+      "role": "相關新聞",
+      "id": "https://www.cna.com.tw/news/aipl/202612170065.aspx",
+      "published_at": "2026-12-17T11:00:16+08:00",
+      "summary": "（中央社佛州西棕櫚灘16日綜合外電報導）中國官方在川習四會後宣稱，美方「不支持台灣地區領導人的想法和舉動」；美國總統川普今天接受路透採訪時則稱：「老實說，幾乎沒討論台灣。」（Taiwan was very little discussed, actually.）",
+      "title": "中方稱川習四會談台灣議題 川普：幾乎沒討論台灣",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aipl/202612170065.aspx",
+      "batch_code": "N11"
+    },
+    {
+      "url": "https://www.cna.com.tw/news/acn/202612170034.aspx",
+      "batch_code": "N3",
+      "source": "中央通訊社",
+      "id": "https://www.cna.com.tw/news/acn/202612170034.aspx",
+      "role": "相關新聞",
+      "summary": "（中央社記者呂佳蓉台北17日電）中國官媒新華社發布的川習四會報導通稿聲稱，美國總統川普指「不支持台灣地區領導人的想法和舉動」。學者分析，北京藉由率先發布訊息，將事情導向自身有利的方向，進行某種程度的認知作戰，主要是引導「疑美論」。",
+      "title": "川習四會談台灣議題 學者：北京藉通稿操作疑美論",
+      "published_at": "2026-12-17T09:17:09+08:00"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FeGNuSVh4ZFBMeVZ4eERqTTRDSnVqZnJENWdKSktiRjJLTlFqWV9ORXg1VmlRcExzMFdhRTN2bUROUVRTNnlJXzl4TUFxbC1E0gFWQVVfeXFMTkxiQ3hPTy1seXdQcDRHQ1lEZ0JxdFZwaDBrM2tZS2hXM09QS1UwNHZQeXJHUktrUFlHZUo2c0NOdVB4TW14NEVRY00tXzcteV9DeWU3cFE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FeGNuSVh4ZFBMeVZ4eERqTTRDSnVqZnJENWdKSktiRjJLTlFqWV9ORXg1VmlRcExzMFdhRTN2bUROUVRTNnlJXzl4TUFxbC1E0gFWQVVfeXFMTkxiQ3hPTy1seXdQcDRHQ1lEZ0JxdFZwaDBrM2tZS2hXM09QS1UwNHZQeXJHUktrUFlHZUo2c0NOdVB4TW14NEVRY00tXzcteV9DeWU3cFE?oc=5",
+      "google_hot_rank": 1,
+      "published_at": "2026-12-17T08:18:02+08:00",
+      "google_hot_score": 20.0,
+      "title": "川習四會內幕！美官員：迄今未考慮讓賴清德訪美 川普只是重申現狀",
+      "role": "相關新聞",
+      "google_fallback": true,
+      "source": "UDN",
+      "summary": "川習四會內幕！美官員：迄今未考慮讓賴清德訪美 川普只是重申現狀 UDN 中方稱川普不支持台灣領導人想法與舉動川普親回：很少談到台灣| 國際焦點| 全球 UDN 川普「不支持賴清德」？他解析：恐和2028大選有關 Yahoo新聞 中國稱川普不支持台灣領導人的想法！美官員回應：對台政策未改變 | 國際要聞 | 全球 NOWnews今日新聞 反常！中共喉舌《環球時報》僅簡短報導川習晚宴 怎麼談台灣只有中媒唱獨角戲 | 謝駒蕥 | 新聞 風傳媒",
+      "batch_code": "N10"
+    }
+  ],
+  "background": "美國總統川普與中國國家主席習近平進行今年第4度雙邊會談後，台灣議題及對台軍售動向引發關注。針對美國對台約140億美元軍售案，前白宮官員韋德寧向中央社分析指出，預估明年初將是推進美對台軍售的好時機。美國國會跨黨派議員亦再度向行政部門喊話，強調遵守對台承諾至關重要，並呼籲確保對台軍售的時效性。在會談內容方面，中國官方在川習會後宣稱，美方「不支持台灣地區領導人的想法和舉動」；不過，美國總統川普接受路透社採訪時則表示，老實說，幾乎沒有討論台灣。此外，美國官員澄清，美方迄今未考慮讓總統賴清德訪美，川普只是重申現狀，美國對台政策並未改變。針對中方發布的訊息，學者分析指出，中國官媒新華社率先發布通稿聲稱川普不支持台灣領導人想法與舉動，主要是北京藉由主導發言權進行認知作戰，企圖在輿論上引導「疑美論」，將事情導向對自身有利的方向。",
+  "fp": "1217_川習會_對台軍售",
+  "source_names": [
+    "中央通訊社",
+    "UDN",
+    "中時新聞網",
+    "聯合新聞網",
+    "Yahoo奇摩新聞"
+  ],
+  "slot": "run_1242",
+  "related_links": [
+    {
+      "source": "中時新聞網",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
+      "title": "川習會給2大利多！台股跳漲逾1200點 台積電狂飆70元",
+      "image": "http://www.bing.com/th?id=ONUT.fq97HI6CAcYrRsNi4qCO8A&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217001569-261502&c=893587655758931481&mkt=zh-tw"
+    },
+    {
+      "title": "川普曝川習會內容！願放行非頂尖晶片輸中 稱習近平非常尊重黃仁勳",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9945109&c=17098694895090030128&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 09:31:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.1_UPjMeY9jmkbwtS8UU8Mg&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "G20川習會溫度差？川普熱情接待喊「我喜歡他」 專家分析習近平反應冷淡原因",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944567&c=13875028019909082291&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:45:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.50a626LYsUK3BifXlWu1Hw&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690bf6c64d72915fa055851c9ef1&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "title": "4620億元對台軍售拖延7個月！美議員批川普違反「六項保證」要求立即推進"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690bf6c64d72915fa055851c9ef1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E3%2580%258A%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588%25E3%2580%258B%25E6%25AF%2594%25E7%2585%25A7%25E3%2580%258C%25E5%258C%2597%25E7%25B4%2584%25E3%2580%258D-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-031124715.html&c=246898990220963403&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.e07ZxHeymLjuAXaIzhrHcg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "美國會通過《豪豬法案》比照「北約+」 加速對台軍售",
+      "source": "Yahoo奇摩新聞"
+    }
+  ],
+  "related_coverage": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217001569-261502&c=893587655758931481&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "title": "川習會給2大利多！台股跳漲逾1200點 台積電狂飆70元",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.fq97HI6CAcYrRsNi4qCO8A&pid=News"
+    },
+    {
+      "title": "川普曝川習會內容！願放行非頂尖晶片輸中 稱習近平非常尊重黃仁勳",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9945109&c=17098694895090030128&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 09:31:00 GMT",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.1_UPjMeY9jmkbwtS8UU8Mg&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.50a626LYsUK3BifXlWu1Hw&pid=News",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690a607f4cda9362c9e354e9ef41&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944567&c=13875028019909082291&mkt=zh-tw",
+      "title": "G20川習會溫度差？川普熱情接待喊「我喜歡他」 專家分析習近平反應冷淡原因",
+      "published_at": "Wed, 16 Dec 2026 12:45:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690bf6c64d72915fa055851c9ef1&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT",
+      "tag": "相關新聞",
+      "title": "4620億元對台軍售拖延7個月！美議員批川普違反「六項保證」要求立即推進"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.e07ZxHeymLjuAXaIzhrHcg&pid=News",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690bf6c64d72915fa055851c9ef1&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E3%2580%258A%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588%25E3%2580%258B%25E6%25AF%2594%25E7%2585%25A7%25E3%2580%258C%25E5%258C%2597%25E7%25B4%2584%25E3%2580%258D-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-031124715.html&c=246898990220963403&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "title": "美國會通過《豪豬法案》比照「北約+」 加速對台軍售"
+    }
+  ],
+  "google_hot_rank": 1,
+  "primary_source": {
+    "published_at": "2026-12-17T11:49:15+08:00",
+    "url": "https://www.cna.com.tw/news/aipl/202612170094.aspx",
+    "id": "https://www.cna.com.tw/news/aipl/202612170094.aspx",
+    "summary": "（中央社記者侯姿瑩華盛頓16日專電）美國總統川普和中國國家主席習近平進行今年第4度雙邊會後，外界關注美國對台140億美元軍售案進展。前白宮官員韋德寧今天向中央社分析，預估明年初是推進對台軍售的好時機。",
+    "role": "整合採納",
+    "title": "川習4會落幕 前白宮官員：1月為推進美對台軍售好時機",
+    "source": "中央通訊社",
+    "batch_code": "N9"
+  }
+}

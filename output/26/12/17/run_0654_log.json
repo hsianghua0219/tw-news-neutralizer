@@ -1,0 +1,462 @@
+{
+  "mode": "full",
+  "slot": "run_0654",
+  "recorded_at": "2026-12-17T06:54:35+08:00",
+  "collection_log": {
+    "google_hot_stats": {
+      "skipped_junk": 0,
+      "skipped_stale": 13,
+      "fallback_added": 5,
+      "already_published": 12,
+      "matched_direct": 1,
+      "total": 31
+    },
+    "raw_count": 5,
+    "source_stats": [
+      {
+        "priority": 10,
+        "errors": 0,
+        "scanned": 25,
+        "is_aggregator": false,
+        "source": "公視新聞網",
+        "kept": 0
+      },
+      {
+        "kept": 0,
+        "errors": 0,
+        "scanned": 25,
+        "priority": 20,
+        "is_aggregator": false,
+        "source": "環境資訊中心"
+      },
+      {
+        "is_aggregator": false,
+        "errors": 0,
+        "scanned": 40,
+        "kept": 0,
+        "priority": 25,
+        "source": "上下游 News&Market"
+      },
+      {
+        "errors": 0,
+        "priority": 30,
+        "kept": 2,
+        "source": "中央廣播電臺 Rti",
+        "is_aggregator": false,
+        "scanned": 40
+      },
+      {
+        "priority": 50,
+        "source": "中央通訊社",
+        "scanned": 56,
+        "errors": 0,
+        "kept": 3,
+        "is_aggregator": false
+      }
+    ],
+    "deduped_skipped": 0,
+    "aggregator_stats": [
+      {
+        "priority": 60,
+        "source": "Google新聞台灣焦點",
+        "kept": 31,
+        "scanned": 34,
+        "is_aggregator": true,
+        "errors": 0
+      }
+    ],
+    "filtered_out_skipped": 0,
+    "google_hot_ranking": [
+      {
+        "cluster_count": 5,
+        "rank": 1,
+        "publisher": "UDN",
+        "hot_score": 20.0,
+        "resolution": "already_published",
+        "published_at": "2026-12-17T00:00:00+08:00",
+        "title": "鄭盧定調 立委補選後再談總統選舉"
+      },
+      {
+        "title": "主持雙城論壇被出征？蔣萬安挺陶晶瑩：非常不認同網路攻擊與出征",
+        "published_at": "2026-12-16T11:13:00+08:00",
+        "resolution": "already_published",
+        "publisher": "三立新聞",
+        "cluster_count": 5,
+        "rank": 2,
+        "hot_score": 19.23
+      },
+      {
+        "hot_score": 18.46,
+        "rank": 3,
+        "title": "政治獻金案柯文哲抗罰240萬 律師團聲請「停止訴訟」被監院冷嗆",
+        "publisher": "自由時報",
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-16T20:50:31+08:00",
+        "cluster_count": 1
+      },
+      {
+        "publisher": "鉅亨網",
+        "title": "川習晚宴達成「合作」共識 中方稱川普願賣更多晶片給中國",
+        "hot_score": 17.71,
+        "cluster_count": 5,
+        "rank": 4,
+        "resolution": "skipped_stale",
+        "published_at": "2026-12-16T13:49:00+08:00"
+      },
+      {
+        "hot_score": 16.96,
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "publisher": "上報Up Media",
+        "title": "明再變天週末全台有雨 「這時間最凍」低溫8°C",
+        "rank": 5,
+        "published_at": "2026-12-16T22:30:00+08:00"
+      },
+      {
+        "hot_score": 15.49,
+        "cluster_count": 5,
+        "published_at": "2026-12-16T16:22:00+08:00",
+        "rank": 7,
+        "title": "吳克群出席中國文聯喊不怕罰 台南手搖飲開第一槍：店內不再播他的歌",
+        "resolution": "skipped_stale",
+        "publisher": "Yahoo新聞"
+      },
+      {
+        "publisher": "Yahoo新聞",
+        "title": "民眾黨發函北大查沈伯洋！陳智菡急護航喊「合理監督」反遭網灌爆",
+        "hot_score": 14.77,
+        "published_at": "2026-12-17T05:13:00+08:00",
+        "resolution": "already_published",
+        "rank": 8,
+        "cluster_count": 5
+      },
+      {
+        "hot_score": 14.06,
+        "cluster_count": 5,
+        "publisher": "東森新聞",
+        "published_at": "2026-12-16T21:41:00+08:00",
+        "resolution": "already_published",
+        "title": "農曆年前恐難普發1萬？賴清德說話了",
+        "rank": 9
+      },
+      {
+        "publisher": "自由時報",
+        "title": "涉詐領助理費 國民黨台北市議員汪志冰凌晨移送複訊後聲押",
+        "hot_score": 13.36,
+        "published_at": "2026-12-16T07:30:00+08:00",
+        "rank": 10,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "title": "2億美元輝達晶片遭竊！加州警跨區攔截追回 恐牽動國安引發FBI關注",
+        "resolution": "already_published",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-16T11:45:49+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "rank": 11
+      },
+      {
+        "publisher": "Yahoo新聞",
+        "hot_score": 11.99,
+        "rank": 12,
+        "published_at": "2026-12-16T17:27:00+08:00",
+        "cluster_count": 5,
+        "title": "華裔廚師遭毆死竟稱「也沒打多久」美饒舌歌手：我不信任何孩子生來邪惡",
+        "resolution": "skipped_stale"
+      },
+      {
+        "hot_score": 11.32,
+        "cluster_count": 5,
+        "title": "高市早苗與習近平交談90秒「台灣有事」發言後最長對話",
+        "rank": 13,
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-16T10:28:00+08:00",
+        "resolution": "skipped_stale"
+      },
+      {
+        "resolution": "already_published",
+        "rank": 14,
+        "hot_score": 10.66,
+        "publisher": "Yahoo新聞",
+        "cluster_count": 5,
+        "published_at": "2026-12-16T11:41:16+08:00",
+        "title": "澤倫斯基表態「願為和平下台」 川普順勢逼宮：他不是好總統"
+      },
+      {
+        "published_at": "2026-12-16T20:02:07+08:00",
+        "title": "中信金砸310億元收購安泰銀 每股20.6元、溢價2成現金拍板",
+        "publisher": "自由財經",
+        "cluster_count": 5,
+        "rank": 15,
+        "resolution": "already_published",
+        "hot_score": 10.02
+      },
+      {
+        "hot_score": 9.38,
+        "published_at": "2026-12-16T20:24:00+08:00",
+        "title": "黃仁勳復職不到1個月漲幅全吐！輝達市值跌破3兆美元 美媒籲培養「自己的庫克」",
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "rank": 16,
+        "cluster_count": 5,
+        "matched_titles": [
+          "桃色醜聞衝擊輝達股價 黃仁勳身家蒸發逾3兆"
+        ],
+        "publisher": "Yahoo股市"
+      },
+      {
+        "title": "台股上演逾2000點V型反轉！跌深反彈還是落底訊號？市場熱議3大原因| 台股雜談| 股市",
+        "hot_score": 8.76,
+        "cluster_count": 5,
+        "publisher": "UDN",
+        "resolution": "fallback_candidate",
+        "rank": 17,
+        "published_at": "2026-12-16T22:23:58+08:00"
+      },
+      {
+        "publisher": "Yahoo股市",
+        "cluster_count": 5,
+        "rank": 18,
+        "hot_score": 8.15,
+        "published_at": "2026-12-16T17:35:54+08:00",
+        "resolution": "already_published",
+        "title": "國安基金公聽會明日登場 財政部「理想銀彈規模」曝光"
+      },
+      {
+        "cluster_count": 5,
+        "publisher": "4Gamers",
+        "rank": 19,
+        "title": "《白銀之城》凌晨3點台灣實況主集體開台引發討論 Twitch空投別錯過",
+        "hot_score": 7.55,
+        "published_at": "2026-12-16T21:16:49+08:00",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "resolution": "skipped_stale",
+        "hot_score": 6.97,
+        "publisher": "PChome Online 新聞",
+        "cluster_count": 5,
+        "rank": 20,
+        "title": "「2026 年 Steam 回顧」今登場！個人 Steam 年度遊戲成績單結算出爐冬季特賣本週五接力開跑- 遊戲新聞",
+        "published_at": "2026-12-16T13:17:47+08:00"
+      },
+      {
+        "title": "首度登上行動平台《幻想水滸傳 STAR LEAP》開放事前登錄",
+        "hot_score": 6.4,
+        "published_at": "2026-12-16T18:41:26+08:00",
+        "publisher": "遊戲基地Gamebase",
+        "resolution": "skipped_stale",
+        "cluster_count": 5,
+        "rank": 21
+      },
+      {
+        "cluster_count": 1,
+        "published_at": "2026-12-17T04:35:06+08:00",
+        "hot_score": 5.85,
+        "rank": 22,
+        "publisher": "4Gamers",
+        "resolution": "fallback_candidate",
+        "title": "Intel Core Ultra 7 4850K和Core Ultra 5 4650KF相繼現身Geekbench 7資料庫，證實更多規格資訊"
+      },
+      {
+        "rank": 23,
+        "cluster_count": 5,
+        "resolution": "skipped_stale",
+        "publisher": "Yahoo新聞",
+        "title": "煞到言承旭！19歲劉恩君「母胎單身」 陳建寧出手逼脫單",
+        "hot_score": 5.31,
+        "published_at": "2026-12-16T17:02:33+08:00"
+      },
+      {
+        "cluster_count": 5,
+        "published_at": "2026-12-16T22:52:00+08:00",
+        "title": "史努比狗狗掏出麥當勞神祕金卡！巴菲特、比爾蓋茲都持有 全球免費吃",
+        "resolution": "fallback_candidate",
+        "publisher": "Yahoo新聞",
+        "rank": 24,
+        "hot_score": 4.79
+      },
+      {
+        "title": "【2026 Yahoo戲劇排行榜Top 10】韓劇《鐵拳教育》稱霸！陸劇《逐玉》《蘭香如故》、台劇《欠妳的那場婚禮》《乩身》強勢突圍",
+        "publisher": "Yahoo新聞",
+        "resolution": "skipped_stale",
+        "cluster_count": 5,
+        "hot_score": 4.29,
+        "published_at": "2026-12-16T10:32:26+08:00",
+        "rank": 25
+      },
+      {
+        "cluster_count": 5,
+        "title": "《沙丘 3》搶先場吸 2.5 萬影迷進場 辛蒂亞「沙蟲舞」嚇翻導演、摩莫亞自爆偷道具做紀念",
+        "hot_score": 3.8,
+        "resolution": "skipped_stale",
+        "rank": 26,
+        "publisher": "GNN 新聞網",
+        "published_at": "2026-12-16T18:32:13+08:00"
+      },
+      {
+        "cluster_count": 1,
+        "resolution": "skipped_stale",
+        "hot_score": 3.34,
+        "rank": 27,
+        "title": "日職／松井秀喜談「55號」舉例名投林西肯 織田翔希坦言被打動了！",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-16T15:09:16+08:00"
+      },
+      {
+        "rank": 28,
+        "cluster_count": 5,
+        "hot_score": 2.9,
+        "published_at": "2026-12-16T12:18:00+08:00",
+        "publisher": "自由體育",
+        "resolution": "skipped_stale",
+        "title": "NBA》溫班亞瑪砍39分改寫隊史44年來紀錄 馬刺賞騎士4連敗"
+      },
+      {
+        "publisher": "Yahoo運動",
+        "cluster_count": 5,
+        "title": "游泳》榮膺本屆國光獎金王！王冠閎獎金運用交給父母 笑說自己先準備好明天口頭報告",
+        "rank": 30,
+        "hot_score": 2.1,
+        "resolution": "already_published",
+        "published_at": "2026-12-16T17:36:48+08:00"
+      },
+      {
+        "title": "多數人攝取不足！營養師揭「膽鹼」顧腦護肝吃法 盲補恐飄魚腥味",
+        "resolution": "skipped_stale",
+        "rank": 32,
+        "published_at": "2026-12-16T13:27:45+08:00",
+        "hot_score": 1.43,
+        "publisher": "商傳媒 - SUN MEDIA",
+        "cluster_count": 1
+      },
+      {
+        "hot_score": 1.17,
+        "title": "家族性高膽固醇也能調整飲食？掌握植物性飲食 2 關鍵",
+        "publisher": "樂聯網",
+        "cluster_count": 1,
+        "rank": 33,
+        "resolution": "skipped_stale",
+        "published_at": "2026-12-16T16:27:16+08:00"
+      },
+      {
+        "rank": 34,
+        "published_at": "2026-12-16T14:01:57+08:00",
+        "resolution": "already_published",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "cluster_count": 1,
+        "hot_score": 1.0,
+        "title": "加拿大研究追蹤15萬人 中風首年失智風險翻倍且威脅長達5年"
+      }
+    ],
+    "already_published_skipped": 0,
+    "candidate_count": 10
+  },
+  "token_summary": {
+    "stage1_tokens": 7793,
+    "stage2_tokens": 11218,
+    "total_tokens": 19011,
+    "phenomenon_tokens": 0
+  },
+  "date": "26/12/17",
+  "stage2_log": {
+    "articles": [
+      {
+        "content_type": "edition",
+        "usage": {
+          "candidates_tokens": 434,
+          "prompt_tokens": 2014,
+          "total_tokens": 2448
+        },
+        "status": "ok",
+        "mode": "new",
+        "article_file": "./articles/26/12/16/1217_柯文哲政治獻金_抗罰訴訟.json",
+        "error": null,
+        "fp": "1217_柯文哲政治獻金_抗罰訴訟"
+      },
+      {
+        "mode": "new_stage",
+        "status": "ok",
+        "usage": {
+          "candidates_tokens": 561,
+          "total_tokens": 4616,
+          "prompt_tokens": 2124
+        },
+        "content_type": "edition",
+        "fp": "1217_輝達市值_新階段",
+        "error": null,
+        "article_file": "./articles/26/12/17/1217_輝達市值_新階段.json"
+      },
+      {
+        "usage": {
+          "total_tokens": 4154,
+          "candidates_tokens": 758,
+          "prompt_tokens": 2101
+        },
+        "mode": "new",
+        "article_file": "./articles/26/12/16/1217_台股V型反轉_市場分析.json",
+        "error": null,
+        "content_type": "edition",
+        "fp": "1217_台股V型反轉_市場分析",
+        "status": "ok"
+      }
+    ],
+    "system_status_file": "firestore://system_status/main",
+    "edition_file": "firestore://articles",
+    "failed_count": 0,
+    "append_ok_count": 0,
+    "edition_ok_count": 3,
+    "usage": {
+      "candidates_tokens": 1753,
+      "prompt_tokens": 6239,
+      "total_tokens": 11218
+    },
+    "total_events": 3,
+    "skipped_no_progress_count": 0
+  },
+  "stage1_log": {
+    "append_update_count": 0,
+    "usage": {
+      "candidates_tokens": 1035,
+      "total_tokens": 7793,
+      "prompt_tokens": 6758
+    },
+    "skipped_edition_no_progress": 0,
+    "edition_candidate_count": 3,
+    "skipped_digest_hits": 0,
+    "pre_triage": {
+      "usage": {
+        "candidates_tokens": 133,
+        "total_tokens": 566,
+        "prompt_tokens": 433
+      },
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "dropped_count": 3,
+      "batch_count": 1,
+      "input_count": 10,
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "kept_count": 7,
+      "status": "ok"
+    },
+    "event_count": 5,
+    "invalid_match_dropped": 0
+  },
+  "errors": [],
+  "phenomenon_log": {
+    "recorded": false,
+    "usage": {
+      "prompt_tokens": 0,
+      "total_tokens": 0,
+      "candidates_tokens": 0
+    },
+    "keyword_used": "",
+    "phenomenon_id": "",
+    "status": "skipped"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "importance_score": 28.0,
+  "article_file": "./articles/26/12/17/1217_英國BBC_付費爭議.json",
+  "needs_followup": false,
+  "generated_at": "2026-12-17T22:10:59+08:00",
+  "primary_source": {
+    "title": "英搶救公共媒體改全體付費 反對黨批形同人頭稅",
+    "url": "https://news.pts.org.tw/article/840537",
+    "summary": "面對網路上充滿的假訊息，英國首相柏南認為公共媒體具有重要的價值，而為了搶救英國公視BBC，政府決定向每個家庭徵收每年150英鎊，折合新台幣大約6300元的費用。但是反對黨認為，這對不看電視的民眾太不公平。",
+    "published_at": "2026-12-17T21:17:54+08:00",
+    "id": "https://news.pts.org.tw/article/840537",
+    "source": "公視新聞網",
+    "role": "整合採納",
+    "batch_code": "N3"
+  },
+  "notice": "",
+  "published_at": "2026-12-17T21:17:54+08:00",
+  "supplemental_refs": [],
+  "updated_at": "2026-12-17T22:10:59+08:00",
+  "slot": "run_2210",
+  "content_type": "digest",
+  "title": "英國政府擬強制家庭付費搶救BBC 反對黨批人頭稅",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "image": "http://www.bing.com/th?id=ONUT.VTwP2-qolK_OK27PVCTBew&pid=News",
+  "source_names": [
+    "公視新聞網",
+    "TVBS新聞網 on MSN",
+    "公視新聞網 PNN",
+    "BBC"
+  ],
+  "background": "為對抗假訊息，英國首相柏南計畫向每戶徵收每年150英鎊以支持BBC，遭反對黨批評此舉對不看電視的民眾不公，形同人頭稅。",
+  "sources": [
+    {
+      "url": "https://news.pts.org.tw/article/840537",
+      "role": "整合採納",
+      "title": "英搶救公共媒體改全體付費 反對黨批形同人頭稅",
+      "published_at": "2026-12-17T21:17:54+08:00",
+      "source": "公視新聞網",
+      "tag": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.VTwP2-qolK_OK27PVCTBew&pid=News",
+      "published_at": "Thu, 17 Dec 2026 04:00:03 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb79c594941b6b514b9c0e25b8f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2ffocus%25E5%2585%25A8%25E7%2590%2583%25E6%2596%25B0%25E8%2581%259E-bbc-2028%25E5%25B9%25B4%25E8%25B5%25B7%25E6%25AF%258F%25E6%2588%25B6%25E5%25BE%25B5%25E7%2589%258C%25E7%2585%25A7%25E8%25B2%25BB-%25E6%259F%258F%25E5%258D%2597%25E4%25B8%258A%25E4%25BB%25BB%25E4%25BB%25A5%25E4%25BE%2586%25E6%259C%2580%25E5%2585%25B7%25E7%2588%25AD%25E8%25AD%25B0%25E6%2580%25A7%2far-AA2jM6Yf&c=17943898986428723490&mkt=zh-tw",
+      "source": "TVBS新聞網 on MSN",
+      "title": "FOCUS全球新聞／BBC 2028年起每戶徵牌照費 柏南上任以來最具爭議性"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.ezxd6fZ17BG-F6OB0I-LJA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb79c594941b6b514b9c0e25b8f&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840537&c=13243859243300222195&mkt=zh-tw",
+      "source": "公視新聞網 PNN",
+      "published_at": "Wed, 16 Dec 2026 23:17:00 GMT",
+      "title": "英搶救公共媒體改全體付費 反對黨批形同人頭稅",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "BBC新收費每戶每年150英鎊，為何難以說服英國民眾？- BBC",
+      "published_at": "Thu, 17 Dec 2026 00:29:55 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43dWE4QWFuVnZDcFdjYTRGcmdWelBSY0tJcHhVdW90RG1WcE5INjZiamdBYUd4cjdVSG1mekNqZnRzUjNzc2NjeENnY2xZV0RfNVRPY01Wd3JUNkdPTjFOTWpLMnk2eW_SAWxBVV95cUxPNG1sN3NoMzlNYmd0RGI4UGdsN0ZWQURweFVzcGZlUVJLWkRUVFlxNElHanM0NHRuZWdsYktzLVdtZXZTVXBTRjFsSExmc0YtbnF0aWlKWGNKTFNQZjJpcGpkeGlpZ3lGQVhsdmg?oc=5",
+      "role": "相關新聞",
+      "source": "BBC"
+    }
+  ],
+  "tag": "公共媒體",
+  "fp": "1217_英國BBC_付費爭議",
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.VTwP2-qolK_OK27PVCTBew&pid=News",
+      "published_at": "Thu, 17 Dec 2026 04:00:03 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "TVBS新聞網 on MSN",
+      "title": "FOCUS全球新聞／BBC 2028年起每戶徵牌照費 柏南上任以來最具爭議性",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb79c594941b6b514b9c0e25b8f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2ffocus%25E5%2585%25A8%25E7%2590%2583%25E6%2596%25B0%25E8%2581%259E-bbc-2028%25E5%25B9%25B4%25E8%25B5%25B7%25E6%25AF%258F%25E6%2588%25B6%25E5%25BE%25B5%25E7%2589%258C%25E7%2585%25A7%25E8%25B2%25BB-%25E6%259F%258F%25E5%258D%2597%25E4%25B8%258A%25E4%25BB%25BB%25E4%25BB%25A5%25E4%25BE%2586%25E6%259C%2580%25E5%2585%25B7%25E7%2588%25AD%25E8%25AD%25B0%25E6%2580%25A7%2far-AA2jM6Yf&c=17943898986428723490&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb79c594941b6b514b9c0e25b8f&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840537&c=13243859243300222195&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.ezxd6fZ17BG-F6OB0I-LJA&pid=News",
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:17:00 GMT",
+      "title": "英搶救公共媒體改全體付費 反對黨批形同人頭稅"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 00:29:55 GMT",
+      "source": "BBC",
+      "title": "BBC新收費每戶每年150英鎊，為何難以說服英國民眾？- BBC",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE43dWE4QWFuVnZDcFdjYTRGcmdWelBSY0tJcHhVdW90RG1WcE5INjZiamdBYUd4cjdVSG1mekNqZnRzUjNzc2NjeENnY2xZV0RfNVRPY01Wd3JUNkdPTjFOTWpLMnk2eW_SAWxBVV95cUxPNG1sN3NoMzlNYmd0RGI4UGdsN0ZWQURweFVzcGZlUVJLWkRUVFlxNElHanM0NHRuZWdsYktzLVdtZXZTVXBTRjFsSExmc0YtbnF0aWlKWGNKTFNQZjJpcGpkeGlpZ3lGQVhsdmg?oc=5"
+    }
+  ],
+  "category": "國際"
+}

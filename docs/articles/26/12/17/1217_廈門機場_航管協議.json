@@ -1,0 +1,156 @@
+{
+  "title": "廈門翔安機場將啟用 民航局：已達成航管協議",
+  "notice": "",
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.Hx25e4Cojodj7WoXDE8Z2g&pid=News",
+  "published_at": "2026-12-17T18:20:40+08:00",
+  "primary_source": {
+    "id": "https://news.pts.org.tw/article/840479",
+    "url": "https://news.pts.org.tw/article/840479",
+    "role": "整合採納",
+    "title": "廈門翔安機場距金門僅10公里 民航局：已與中方達航管協議",
+    "published_at": "2026-12-17T18:20:40+08:00",
+    "source": "公視新聞網",
+    "summary": "中國廈門翔安機場預計明（2027）年1月21日啟用，因距離金門尚義機場僅約10公里，加上規劃24小時運作，對金廈兩地機場飛航安全均可能造成噪音影響。民航局17日表示，已與中方達成協議，未來翔安機場起降航班通過金門終端空域時，將採取高度隔離及固定飛行路徑等措施來因應。",
+    "batch_code": "N9"
+  },
+  "tag": "飛航安全",
+  "needs_followup": true,
+  "article_file": "./articles/26/12/17/1217_廈門機場_航管協議.json",
+  "fp": "1217_廈門機場_航管協議",
+  "slot": "run_2024",
+  "supplemental_refs": [
+    {
+      "title": "廈門翔安機場將啟用 陸委會：兩岸透過既有協議進行技術性溝通",
+      "batch_code": "N7",
+      "published_at": "2026-12-17T18:12:00+08:00",
+      "source": "中央通訊社",
+      "role": "相關新聞",
+      "id": "https://www.cna.com.tw/news/acn/202612170281.aspx",
+      "summary": "（中央社記者呂佳蓉台北17日電）中國廈門翔安機場將於1月營運。陸委會副主委兼發言人梁文傑今天表示，兩岸之間曾簽署過「海峽兩岸空運協議」，在此協議下還有一項「補充協議」，補充協議第12條有議定聯繫機制，雙方同意建立航空安全聯繫機制。透過這項聯繫機制，雙方經由授權人員進行技術性溝通。",
+      "url": "https://www.cna.com.tw/news/acn/202612170281.aspx"
+    }
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "2026-12-17T18:12:00+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612170281.aspx",
+      "source": "中央通訊社",
+      "title": "廈門翔安機場將啟用 陸委會：兩岸透過既有協議進行技術性溝通"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 18:27:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Hx25e4Cojodj7WoXDE8Z2g&pid=News",
+      "source": "ETtoday新聞雲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c09e03452d85270ff7d0958b9a&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261217%2f3290483.htm&c=1209897081899449635&mkt=zh-tw",
+      "title": "廈門翔安機場將啟用 民航局：與中方達成航管、噪音2協議",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.K8GcbfyC5jdyvihzQjpbYA&pid=News",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 21:10:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c09e03452d85270ff7d0958b9a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9946898&c=12841744810091157308&mkt=zh-tw",
+      "title": "翔安機場明年啟用 金門議員董森堡憂共用機制卡關"
+    },
+    {
+      "title": "翔安機場1月21日啟用 兩岸達成民航共識 將採高度隔離並噪音監測",
+      "published_at": "Wed, 16 Dec 2026 19:07:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c09e03452d85270ff7d0958b9a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BF%2594%25E5%25AE%2589%25E6%25A9%259F%25E5%25A0%25B41%25E6%259C%258821%25E6%2597%25A5%25E5%2595%259F%25E7%2594%25A8-%25E5%2585%25A9%25E5%25B2%25B8%25E9%2581%2594%25E6%2588%2590%25E6%25B0%2591%25E8%2588%25AA%25E5%2585%25B1%25E8%25AD%2598-%25E5%25B0%2587%25E6%258E%25A1%25E9%25AB%2598%25E5%25BA%25A6%25E9%259A%2594%25E9%259B%25A2%25E4%25B8%25A6%25E5%2599%25AA%25E9%259F%25B3%25E7%259B%25A3%25E6%25B8%25AC-103908580.html&c=17236067558572845089&mkt=zh-tw",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.zusOydgMfyDZOx3RzcKW0Q&pid=News",
+      "role": "相關新聞"
+    }
+  ],
+  "background": "陸委會副主委梁文傑說明，廈門翔安機場啟用後，兩岸將透過「海峽兩岸空運協議」及其補充協議中的聯繫機制，進行技術性航空安全溝通。",
+  "content_type": "digest",
+  "source_names": [
+    "公視新聞網",
+    "中央通訊社",
+    "ETtoday新聞雲",
+    "聯合新聞網",
+    "Yahoo奇摩新聞"
+  ],
+  "sources": [
+    {
+      "published_at": "2026-12-17T18:20:40+08:00",
+      "source": "公視新聞網",
+      "title": "廈門翔安機場距金門僅10公里 民航局：已與中方達航管協議",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "url": "https://news.pts.org.tw/article/840479"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/acn/202612170281.aspx",
+      "title": "廈門翔安機場將啟用 陸委會：兩岸透過既有協議進行技術性溝通",
+      "published_at": "2026-12-17T18:12:00+08:00"
+    },
+    {
+      "source": "ETtoday新聞雲",
+      "title": "廈門翔安機場將啟用 民航局：與中方達成航管、噪音2協議",
+      "published_at": "Wed, 16 Dec 2026 18:27:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Hx25e4Cojodj7WoXDE8Z2g&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c09e03452d85270ff7d0958b9a&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261217%2f3290483.htm&c=1209897081899449635&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.K8GcbfyC5jdyvihzQjpbYA&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 21:10:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c09e03452d85270ff7d0958b9a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9946898&c=12841744810091157308&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "title": "翔安機場明年啟用 金門議員董森堡憂共用機制卡關"
+    },
+    {
+      "title": "翔安機場1月21日啟用 兩岸達成民航共識 將採高度隔離並噪音監測",
+      "published_at": "Wed, 16 Dec 2026 19:07:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c09e03452d85270ff7d0958b9a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BF%2594%25E5%25AE%2589%25E6%25A9%259F%25E5%25A0%25B41%25E6%259C%258821%25E6%2597%25A5%25E5%2595%259F%25E7%2594%25A8-%25E5%2585%25A9%25E5%25B2%25B8%25E9%2581%2594%25E6%2588%2590%25E6%25B0%2591%25E8%2588%25AA%25E5%2585%25B1%25E8%25AD%2598-%25E5%25B0%2587%25E6%258E%25A1%25E9%25AB%2598%25E5%25BA%25A6%25E9%259A%2594%25E9%259B%25A2%25E4%25B8%25A6%25E5%2599%25AA%25E9%259F%25B3%25E7%259B%25A3%25E6%25B8%25AC-103908580.html&c=17236067558572845089&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.zusOydgMfyDZOx3RzcKW0Q&pid=News"
+    },
+    {
+      "title": "廈門翔安機場將啟用 民航局：與中方達成航管、噪音2協議",
+      "published_at": "Wed, 16 Dec 2026 18:27:00 GMT",
+      "source": "ETtoday新聞雲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c1f49048938d6c10a90086f67f&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261217%2f3290483.htm&c=1209897081899449635&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Hx25e4Cojodj7WoXDE8Z2g&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "離台灣「僅10公里」中國機場將啟用！民航局說話了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c1f49048938d6c10a90086f67f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%25A2%25E5%258F%25B0%25E7%2581%25A3-%25E5%2583%258510%25E5%2585%25AC%25E9%2587%258C-%25E4%25B8%25AD%25E5%259C%258B%25E6%25A9%259F%25E5%25A0%25B4%25E5%25B0%2587%25E5%2595%259F%25E7%2594%25A8-%25E6%25B0%2591%25E8%2588%25AA%25E5%25B1%2580%25E8%25AA%25AA%25E8%25A9%25B1%25E4%25BA%2586-093936554.html&c=4995797015866287656&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 01:39:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.TCN-s9l4iusQ0bGhEHEaLQ&pid=News"
+    }
+  ],
+  "importance_score": 46.0,
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "category": "民生"
+}

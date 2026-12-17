@@ -1,0 +1,207 @@
+{
+  "published_at": "2026-12-17T09:47:26+08:00",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "related_coverage": [
+    {
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmnews_20261217nm011&c=11502372189250351160&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News",
+      "title": "「資深台北市民」陶晶瑩主持雙城論壇 李遠相信她不會傷害台灣",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "鏡週刊"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.w09tR11rSsNVyEmCUcBafg&pid=News",
+      "tag": "相關新聞",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125094%2f9945301&c=10798394375471665713&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:10:00 GMT",
+      "source": "聯合新聞網"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:51:00 GMT",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不講傷害台灣的話",
+      "source": "ETtoday新聞雲",
+      "image": "http://www.bing.com/th?id=ONUT.bHs_KBBuG4PE06LUKnoYRg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261217%2f3290154.htm&c=6068186721911969246&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236905698a4779bbafe0d6671b163b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125094%2f9945301&c=10798394375471665713&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:10:00 GMT",
+      "role": "相關新聞",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.w09tR11rSsNVyEmCUcBafg&pid=News"
+    },
+    {
+      "source": "鏡週刊",
+      "title": "「資深台北市民」陶晶瑩主持雙城論壇 李遠相信她不會傷害台灣",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236905698a4779bbafe0d6671b163b&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmnews_20261217nm011&c=11502372189250351160&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_雙城論壇_陶晶瑩主持.json",
+  "fp": "1217_雙城論壇_陶晶瑩主持",
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/acul/202612170042.aspx",
+      "published_at": "2026-12-17T09:47:26+08:00",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "鏡週刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmnews_20261217nm011&c=11502372189250351160&mkt=zh-tw",
+      "title": "「資深台北市民」陶晶瑩主持雙城論壇 李遠相信她不會傷害台灣"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.w09tR11rSsNVyEmCUcBafg&pid=News",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125094%2f9945301&c=10798394375471665713&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 12:10:00 GMT",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "ETtoday新聞雲",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不講傷害台灣的話",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261217%2f3290154.htm&c=6068186721911969246&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.bHs_KBBuG4PE06LUKnoYRg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 11:51:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236905698a4779bbafe0d6671b163b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125094%2f9945301&c=10798394375471665713&mkt=zh-tw",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.w09tR11rSsNVyEmCUcBafg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 12:10:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "鏡週刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236905698a4779bbafe0d6671b163b&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmnews_20261217nm011&c=11502372189250351160&mkt=zh-tw",
+      "title": "「資深台北市民」陶晶瑩主持雙城論壇 李遠相信她不會傷害台灣"
+    }
+  ],
+  "needs_followup": false,
+  "perspectives": {
+    "side_b": {
+      "points": [
+        "擔憂藝人參與具政治意涵的論壇，可能在兩岸敏感議題上造成立場模糊。",
+        "部分網友對其主持身分表示不滿，認為此舉與過去慣例不符，恐影響論壇嚴肅性。",
+        "社群平台出現對比性評論，質疑公眾人物在處理兩岸交流時的格局與政治敏感度。"
+      ],
+      "label": "質疑者與部分網民"
+    },
+    "side_a": {
+      "label": "政府與支持方",
+      "points": [
+        "文化部長李遠相信陶晶瑩具備專業素養，不會發表傷害台灣或不對等的言論。",
+        "台北市長蔣萬安肯定其主持表現，反對網路出征，並強調雙城論壇具備主流民意基礎。",
+        "主張應尊重藝人的職業選擇，將專業主持與政治立場適度區隔。"
+      ]
+    }
+  },
+  "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News",
+  "content_type": "edition",
+  "title": "陶晶瑩主持雙城論壇引發兩岸爭議 文化部長李遠：相信其專業且不傷台灣",
+  "slot": "run_1242",
+  "notice": "雙城論壇為兩岸城市交流平台，相關言論與協議應以官方發布資訊為準；呼籲大眾理性討論，避免過度情緒化之網路攻擊。",
+  "google_hot_matched": true,
+  "google_hot_rank": 2,
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News",
+      "source": "鏡週刊",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmnews_20261217nm011&c=11502372189250351160&mkt=zh-tw",
+      "title": "「資深台北市民」陶晶瑩主持雙城論壇 李遠相信她不會傷害台灣"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.w09tR11rSsNVyEmCUcBafg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 12:10:00 GMT",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125094%2f9945301&c=10798394375471665713&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236904bde341558c8c06f3ff79e9f6&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261217%2f3290154.htm&c=6068186721911969246&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.bHs_KBBuG4PE06LUKnoYRg&pid=News",
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不講傷害台灣的話",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:51:00 GMT",
+      "role": "相關新聞",
+      "source": "ETtoday新聞雲"
+    },
+    {
+      "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236905698a4779bbafe0d6671b163b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125094%2f9945301&c=10798394375471665713&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 12:10:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.w09tR11rSsNVyEmCUcBafg&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.PmZFgHlyiyE3CQlkayp28w&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "title": "「資深台北市民」陶晶瑩主持雙城論壇 李遠相信她不會傷害台灣",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236905698a4779bbafe0d6671b163b&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmnews_20261217nm011&c=11502372189250351160&mkt=zh-tw",
+      "source": "鏡週刊"
+    }
+  ],
+  "category": "政治",
+  "tag": "雙城論壇",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/acul/202612170042.aspx",
+    "batch_code": "N1",
+    "google_hot_matched": true,
+    "title": "陶晶瑩主持雙城論壇 李遠：相信她不會講出傷害台灣的話",
+    "google_hot_score": 19.23,
+    "source": "中央通訊社",
+    "summary": "（中央社記者趙靜瑜台北17日電）藝人陶晶瑩受邀主持台北、上海雙城論壇，意外捲入兩岸政治爭議，網路上正反聲浪不斷。文化部長李遠今天在立院教育及文化委員會開會前受訪表示，「相信她不會講出傷害台灣的話」。",
+    "url": "https://www.cna.com.tw/news/acul/202612170042.aspx",
+    "published_at": "2026-12-17T09:47:26+08:00",
+    "google_hot_rank": 2,
+    "role": "整合採納"
+  },
+  "source_names": [
+    "中央通訊社",
+    "鏡週刊",
+    "聯合新聞網",
+    "ETtoday新聞雲"
+  ],
+  "google_hot_score": 19.23,
+  "background": "第17屆「台北上海雙城論壇」於12月16日在台北舉行，本次論壇打破過去16年來由官員、學者或企業界人士擔任主持人的慣例，首度邀請藝人陶晶瑩擔綱主論壇主持人。此舉隨即引發網路輿論高度關注與正反兩極評價，部分網友對其參與兩岸政治性活動表示質疑，甚至出現網路出征現象。文化部長李遠（筆名小野）於17日出席立法院教育及文化委員會前受訪表示，陶晶瑩長期以主持為專業，他「希望也相信」她不會在論壇中講出傷害台灣或不對等的話。李遠強調，雖然他因重感冒身體不適，但仍對藝人的專業判斷抱持信任。此番言論旨在緩解外界對於藝人參與政治敏感活動可能損及國家立場的疑慮。台北市長蔣萬安則對陶晶瑩的表現給予高度肯定，並以「台北以妳為榮」表達支持。蔣萬安指出，他不認同任何形式的網路出征，並強調雙城論壇是兩岸間重要的溝通橋樑，未來將持續辦理。他認為，維持城市間的實質交流已獲得台北主流選民的認可，不應因主持人身分而模糊焦點。此次爭議反映出台灣社會對於公眾人物參與兩岸交流活動的高度敏感性。支持者認為應尊重藝人的職業選擇與專業表現，不應將所有交流活動政治化；反對者則擔憂在兩岸關係緊張之際，藝人參與此類論壇可能被對岸作為政治宣傳，或在言論尺度上難以兼顧對等尊嚴。",
+  "supplemental_refs": [],
+  "importance_score": 57.5
+}

@@ -1,0 +1,137 @@
+{
+  "published_at": "2026-12-17T18:04:51+08:00",
+  "primary_source": {
+    "source": "中央通訊社",
+    "batch_code": "N11",
+    "summary": "（中央社記者黃巧雯台北17日電）台中市長盧秀燕稱中央審查中捷藍線花了7年，交通部今天開記者會澄清，中央審查期間僅約2年10個月，沒有「卡」的問題；至於追加近千億的經費，將依規定辦理審議作業。",
+    "role": "整合採納",
+    "title": "中捷藍線中央審查非7年 交通部：僅花2年10個月",
+    "url": "https://www.cna.com.tw/news/ahel/202612170277.aspx",
+    "published_at": "2026-12-17T18:04:51+08:00",
+    "id": "https://www.cna.com.tw/news/ahel/202612170277.aspx"
+  },
+  "fp": "1217_中捷藍線_審查進度",
+  "supplemental_refs": [],
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "article_file": "./articles/26/12/17/1217_中捷藍線_審查進度.json",
+  "background": "針對台中市長稱中捷藍線審查卡7年，交通部澄清審查期間僅約2年10個月，並強調追加經費將依規定辦理審議。",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T18:04:51+08:00",
+      "title": "中捷藍線中央審查非7年 交通部：僅花2年10個月",
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/ahel/202612170277.aspx",
+      "tag": "整合採納"
+    },
+    {
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "中捷藍線攻防…交通部駁卡7年 中市府列時間表「市民長年等待是事實」",
+      "image": "http://www.bing.com/th?id=ONUT.ykjNdfCL9LIdGOmF8JAy-g&pid=News",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 21:20:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cdcd36433abdaac5946a673ef2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9946912&c=7428398150877454742&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 01:17:00 GMT",
+      "title": "中捷藍線審查7年？交通部打臉：沒有「卡」 曝市府再提近千億追加預算",
+      "source": "三立新聞網 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.1P3QwYu4LOWIY0iprauUhA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cdcd36433abdaac5946a673ef2&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E4%25B8%25AD%25E6%258D%25B7%25E8%2597%258D%25E7%25B7%259A%25E5%25AF%25A9%25E6%259F%25A57%25E5%25B9%25B4-%25E4%25BA%25A4%25E9%2580%259A%25E9%2583%25A8%25E6%2589%2593%25E8%2587%2589-%25E6%25B2%2592%25E6%259C%2589-%25E5%258D%25A1-%25E6%259B%259D%25E5%25B8%2582%25E5%25BA%259C%25E5%2586%258D%25E6%258F%2590%25E8%25BF%2591%25E5%258D%2583%25E5%2584%2584%25E8%25BF%25BD%25E5%258A%25A0%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jLJOe&c=18402948495423078050&mkt=zh-tw"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 22:07:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cdcd36433abdaac5946a673ef2&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5676092&c=3097999182829801161&mkt=zh-tw",
+      "title": "交通部批市府自己延宕中捷藍線 台中市府：中央審查7年是事實",
+      "tag": "相關新聞",
+      "source": "自由時報電子報",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.C7oGRl5hn_X6DSrwKtdZFg&pid=News",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 20:22:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ce97cc467e9b336617196a4479&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BA%25A4%25E9%2580%259A%25E9%2583%25A8%25E6%2598%258E%25E5%25B9%25B41%25E6%259C%2588-4%25E5%25A4%25A7%25E6%2596%25B0%25E5%2588%25B6-%25E5%259C%258B%25E9%2581%2593%25E6%258B%2596%25E6%2595%2591%25E8%25B2%25BB%25E6%25BC%25B22%25E6%2588%2590-%25E5%258F%25B0%25E9%2590%25B5%25E8%25BB%258A%25E7%25A5%25A8%25E6%259C%2580%25E4%25BD%258E5%25E6%258A%2598-033100136.html&c=13313626717704186329&mkt=zh-tw",
+      "title": "交通部明年1月「5大新制」！國道、快速公路拖救漲價 台鐵最低5折"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 03:13:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.OH-MYLM3zT91fPsIFobWug&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ce97cc467e9b336617196a4479&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-17%2f1077298&c=6335296266738648672&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "Newtalk新聞",
+      "title": "懶人包》2027交通新制懶人包！國道拖吊費調漲、台鐵學生票享5至8折 5項措施一次看",
+      "tag": "相關新聞"
+    }
+  ],
+  "needs_followup": true,
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ykjNdfCL9LIdGOmF8JAy-g&pid=News",
+      "published_at": "Wed, 16 Dec 2026 21:20:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cdcd36433abdaac5946a673ef2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9946912&c=7428398150877454742&mkt=zh-tw",
+      "title": "中捷藍線攻防…交通部駁卡7年 中市府列時間表「市民長年等待是事實」",
+      "source": "聯合新聞網"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cdcd36433abdaac5946a673ef2&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E4%25B8%25AD%25E6%258D%25B7%25E8%2597%258D%25E7%25B7%259A%25E5%25AF%25A9%25E6%259F%25A57%25E5%25B9%25B4-%25E4%25BA%25A4%25E9%2580%259A%25E9%2583%25A8%25E6%2589%2593%25E8%2587%2589-%25E6%25B2%2592%25E6%259C%2589-%25E5%258D%25A1-%25E6%259B%259D%25E5%25B8%2582%25E5%25BA%259C%25E5%2586%258D%25E6%258F%2590%25E8%25BF%2591%25E5%258D%2583%25E5%2584%2584%25E8%25BF%25BD%25E5%258A%25A0%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jLJOe&c=18402948495423078050&mkt=zh-tw",
+      "title": "中捷藍線審查7年？交通部打臉：沒有「卡」 曝市府再提近千億追加預算",
+      "source": "三立新聞網 on MSN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 01:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1P3QwYu4LOWIY0iprauUhA&pid=News"
+    },
+    {
+      "title": "交通部批市府自己延宕中捷藍線 台中市府：中央審查7年是事實",
+      "source": "自由時報電子報",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cdcd36433abdaac5946a673ef2&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5676092&c=3097999182829801161&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 22:07:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 20:22:00 GMT",
+      "tag": "相關新聞",
+      "title": "交通部明年1月「5大新制」！國道、快速公路拖救漲價 台鐵最低5折",
+      "image": "http://www.bing.com/th?id=ONUT.C7oGRl5hn_X6DSrwKtdZFg&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ce97cc467e9b336617196a4479&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BA%25A4%25E9%2580%259A%25E9%2583%25A8%25E6%2598%258E%25E5%25B9%25B41%25E6%259C%2588-4%25E5%25A4%25A7%25E6%2596%25B0%25E5%2588%25B6-%25E5%259C%258B%25E9%2581%2593%25E6%258B%2596%25E6%2595%2591%25E8%25B2%25BB%25E6%25BC%25B22%25E6%2588%2590-%25E5%258F%25B0%25E9%2590%25B5%25E8%25BB%258A%25E7%25A5%25A8%25E6%259C%2580%25E4%25BD%258E5%25E6%258A%2598-033100136.html&c=13313626717704186329&mkt=zh-tw"
+    }
+  ],
+  "title": "交通部澄清：中捷藍線中央審查僅花2年10個月",
+  "importance_score": 40.0,
+  "notice": "",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.ykjNdfCL9LIdGOmF8JAy-g&pid=News",
+  "category": "政策",
+  "tag": "交通建設",
+  "slot": "run_2024",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "三立新聞網 on MSN",
+    "自由時報電子報",
+    "Yahoo奇摩新聞",
+    "Newtalk新聞"
+  ],
+  "content_type": "digest"
+}

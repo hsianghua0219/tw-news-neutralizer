@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "fp": "1217_冷氣團_氣象預警",
+  "google_fallback": true,
+  "source_names": [
+    "自由時報",
+    "NOWnews今日新聞",
+    "Yahoo奇摩新聞",
+    "三立新聞"
+  ],
+  "slot": "run_1242",
+  "image": "http://www.bing.com/th?id=ONUT.ZFB4IA7mY8P5P2xPyXSvHA&pid=News",
+  "google_hot_score": 17.71,
+  "sources": [
+    {
+      "source": "自由時報",
+      "title": "2縣市大雨特報！中南部上看29度 冷氣團週末報到",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9fUi1telFlNVYyeHhLX3pnVTQ5b2Z2R2RRS2JLQUc4MjVtRGdQR1Z2Y1pNdTNQNHdOMktrdV9pMDlBRUpIaHR4QThOa1NmQUxHVzhNaGxkLVRjSTZsa2s3eVFiMTLSAWpBVV95cUxQN3BXQ2NzV1hCUENkcTZzMXVKZWMzX0NuMC1TZ29XR3NQMGVyaVBpbVFkdXl6cHotUkZXZlpVV3RWWTR4MWUtbkJ0UC1xSkxlT29vY3MyZU1PYnYxS28zOXhrdDN6SGU2bW1n?oc=5",
+      "role": "整合採納",
+      "published_at": "2026-12-17T06:39:45+08:00",
+      "tag": "整合採納"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 13:00:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "週末冷氣團確定！氣象署：全台變天、最低溫剩10度 北部嚴防大雨",
+      "image": "http://www.bing.com/th?id=ONUT.ZFB4IA7mY8P5P2xPyXSvHA&pid=News",
+      "source": "NOWnews今日新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c378e45f1ac018e29174ecdce&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901488&c=9419806222103327812&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "冷氣團後更凍？鄭明典示警：北極渦旋增強中",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c378e45f1ac018e29174ecdce&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%25BE%258C%25E6%259B%25B4%25E5%2587%258D-%25E9%2584%25AD%25E6%2598%258E%25E5%2585%25B8%25E7%25A4%25BA%25E8%25AD%25A6-%25E5%258C%2597%25E6%25A5%25B5%25E6%25B8%25A6%25E6%2597%258B%25E5%25A2%259E%25E5%25BC%25B7%25E4%25B8%25AD-042041225.html&c=4273645060675797213&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.nB7veru4jcDQIM7unxkaVQ&pid=News",
+      "published_at": "Wed, 16 Dec 2026 20:20:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBKLWl3QjFqRURpa2p3TjRFRkNObmtlTHU5NFZJNy1oSFRsMGVKaHNNVF9NTkRkVXNVQzVuNFg1UlZzMndWSTkyZ9IBTEFVX3lxTE1sb3lvbDA0b0JRWjVPS19vVXlMLVp1S1AxZFVYMUZRd3pqS25ENFNCaWNVdDBWTTVWSTZ4dlhnYl8tdE1NMjBlNFUzTEU?oc=5",
+      "title": "冷氣團先濕後乾！週末最凍下探12度 氣象粉專曝：溫差震盪相當明顯 - 三立新聞",
+      "published_at": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "三立新聞"
+    }
+  ],
+  "needs_followup": false,
+  "importance_score": 40.4,
+  "title": "週末冷氣團報到氣溫驟降 氣象署示警防範低溫",
+  "article_file": "./articles/26/12/17/1217_冷氣團_氣象預警.json",
+  "tag": "氣象預報",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c378e45f1ac018e29174ecdce&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901488&c=9419806222103327812&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "週末冷氣團確定！氣象署：全台變天、最低溫剩10度 北部嚴防大雨",
+      "published_at": "Wed, 16 Dec 2026 13:00:00 GMT",
+      "source": "NOWnews今日新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ZFB4IA7mY8P5P2xPyXSvHA&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.nB7veru4jcDQIM7unxkaVQ&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c378e45f1ac018e29174ecdce&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%25BE%258C%25E6%259B%25B4%25E5%2587%258D-%25E9%2584%25AD%25E6%2598%258E%25E5%2585%25B8%25E7%25A4%25BA%25E8%25AD%25A6-%25E5%258C%2597%25E6%25A5%25B5%25E6%25B8%25A6%25E6%2597%258B%25E5%25A2%259E%25E5%25BC%25B7%25E4%25B8%25AD-042041225.html&c=4273645060675797213&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 20:20:00 GMT",
+      "tag": "相關新聞",
+      "title": "冷氣團後更凍？鄭明典示警：北極渦旋增強中"
+    },
+    {
+      "published_at": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "role": "相關新聞",
+      "source": "三立新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBKLWl3QjFqRURpa2p3TjRFRkNObmtlTHU5NFZJNy1oSFRsMGVKaHNNVF9NTkRkVXNVQzVuNFg1UlZzMndWSTkyZ9IBTEFVX3lxTE1sb3lvbDA0b0JRWjVPS19vVXlMLVp1S1AxZFVYMUZRd3pqS25ENFNCaWNVdDBWTTVWSTZ4dlhnYl8tdE1NMjBlNFUzTEU?oc=5",
+      "title": "冷氣團先濕後乾！週末最凍下探12度 氣象粉專曝：溫差震盪相當明顯 - 三立新聞"
+    }
+  ],
+  "published_at": "2026-12-17T06:39:45+08:00",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "background": "氣象署預報週末將有大陸冷氣團南下，北部及東北部氣溫將明顯下降，提醒民眾注意保暖與天氣變化。",
+  "content_type": "digest",
+  "google_hot_rank": 4,
+  "category": "民生",
+  "primary_source": {
+    "role": "整合採納",
+    "title": "2縣市大雨特報！中南部上看29度 冷氣團週末報到",
+    "published_at": "2026-12-17T06:39:45+08:00",
+    "google_hot_score": 17.71,
+    "source": "自由時報",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9fUi1telFlNVYyeHhLX3pnVTQ5b2Z2R2RRS2JLQUc4MjVtRGdQR1Z2Y1pNdTNQNHdOMktrdV9pMDlBRUpIaHR4QThOa1NmQUxHVzhNaGxkLVRjSTZsa2s3eVFiMTLSAWpBVV95cUxQN3BXQ2NzV1hCUENkcTZzMXVKZWMzX0NuMC1TZ29XR3NQMGVyaVBpbVFkdXl6cHotUkZXZlpVV3RWWTR4MWUtbkJ0UC1xSkxlT29vY3MyZU1PYnYxS28zOXhrdDN6SGU2bW1n?oc=5",
+    "google_fallback": true,
+    "batch_code": "N11",
+    "google_hot_rank": 4,
+    "id": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9fUi1telFlNVYyeHhLX3pnVTQ5b2Z2R2RRS2JLQUc4MjVtRGdQR1Z2Y1pNdTNQNHdOMktrdV9pMDlBRUpIaHR4QThOa1NmQUxHVzhNaGxkLVRjSTZsa2s3eVFiMTLSAWpBVV95cUxQN3BXQ2NzV1hCUENkcTZzMXVKZWMzX0NuMC1TZ29XR3NQMGVyaVBpbVFkdXl6cHotUkZXZlpVV3RWWTR4MWUtbkJ0UC1xSkxlT29vY3MyZU1PYnYxS28zOXhrdDN6SGU2bW1n?oc=5",
+    "summary": "2縣市大雨特報！中南部上看29度 冷氣團週末報到 自由時報 週末大陸冷氣團襲！鄭明典示警「北極渦旋增強中」：恐影響1天氣變化 Yahoo新聞 急凍！厚外套、厚棉被可以準備了 冷氣團報到下周一、二最冷探9度 UDN 今好轉明後水氣增多週六有空檔 氣象應用推廣基金會 週末全台有雨！賈新興曝這天「恐急凍12度」 下週又有大陸冷氣團 三立新聞"
+  },
+  "supplemental_refs": [],
+  "notice": ""
+}

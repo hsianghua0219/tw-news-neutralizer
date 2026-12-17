@@ -1,11 +1,121 @@
 {
-  "notice": "",
-  "importance_score": 40.0,
-  "tag": "AI監管",
-  "supplemental_refs": [],
-  "generated_at": "2026-12-17T04:02:55+08:00",
   "needs_followup": true,
-  "content_type": "digest",
+  "published_at": "2026-12-17T01:00:53+08:00",
+  "generated_at": "2026-12-17T04:02:55+08:00",
+  "updated_at": "2026-12-17T04:02:55+08:00",
+  "article_file": "./articles/26/12/17/1217_AI系統_兒少安全訴訟.json",
+  "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
+  "title": "美4州聯手提告OpenAI與阿里巴巴 控AI系統危害安全",
+  "primary_source": {
+    "batch_code": "N6",
+    "id": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
+    "published_at": "2026-12-17T01:00:53+08:00",
+    "title": "美4州聯手告美中AI巨頭 OpenAI、阿里巴巴列被告",
+    "summary": "（中央社舊金山16日綜合外電報導）路透社檢視過的一份訴狀顯示，美國4州已對美中兩國主要人工智慧（AI）公司提起訴訟，要求法院下令阻止它們開發及發布對兒童與公共安全構成不可接受風險的AI系統。",
+    "source": "中央通訊社"
+  },
+  "fp": "1217_AI系統_兒少安全訴訟",
+  "importance_score": 40.0,
+  "background": "美國4州對OpenAI及阿里巴巴等AI巨頭提起訴訟，要求法院阻止其發布對兒童與公共安全構成不可接受風險的AI系統，強調科技開發需符合安全規範。",
+  "category": "科技",
+  "notice": "",
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "title": "美4州聯手告美中AI巨頭 OpenAI、阿里巴巴列被告",
+      "published_at": "2026-12-17T01:00:53+08:00",
+      "role": "整合採納"
+    },
+    {
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
+      "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944251&c=4338087255473530171&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 09:54:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
+      "source": "遠見雜誌",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 01:00:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News",
+      "title": "【G20】川普反對全球AI監管架構 不排除與中國聯手制定防護措施",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
+      "source": "上報"
+    },
+    {
+      "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.TDup8u88D3Up_yg1qYLj3w&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BF%2584%25E7%25BE%2585%25E6%2596%25AF%25E7%2596%2591%25E5%2588%25A9%25E7%2594%25A8ai%25E6%258B%259B%25E5%258B%259F%25E5%25A4%2596%25E7%25B1%258D%25E5%25A3%25AB%25E5%2585%25B5-anthropic-openai%25E5%258F%258Ameta%25E6%258F%25AD%25E8%25B7%25A8%25E5%259C%258B%25E9%25A8%2599%25E5%25B1%2580%2far-AA2jF8WR&c=13534456796528671945&mkt=zh-tw",
+      "source": "TVBS新聞網 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.x2zuG1BLa2LdwhuISJKTFA&pid=News",
+      "title": "俄羅斯疑利用AI招募外籍士兵 Anthropic、OpenAI及Meta揭跨國騙局",
+      "published_at": "Wed, 16 Dec 2026 00:20:33 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944251&c=4338087255473530171&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
+      "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
+      "published_at": "Wed, 16 Dec 2026 09:54:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "【G20】川普反對全球AI監管架構 不排除與中國聯手制定防護措施",
+      "tag": "相關新聞",
+      "source": "上報",
+      "published_at": "Wed, 16 Dec 2026 01:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TDup8u88D3Up_yg1qYLj3w&pid=News",
+      "tag": "相關新聞"
+    }
+  ],
+  "slot": "run_0402",
+  "tag": "AI監管",
   "source_names": [
     "中央通訊社",
     "聯合新聞網",
@@ -14,126 +124,16 @@
     "Yahoo奇摩新聞",
     "TVBS新聞網 on MSN"
   ],
-  "published_at": "2026-12-17T01:00:53+08:00",
-  "category": "科技",
-  "sources": [
-    {
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "title": "美4州聯手告美中AI巨頭 OpenAI、阿里巴巴列被告",
-      "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
-      "role": "整合採納",
-      "published_at": "2026-12-17T01:00:53+08:00"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944251&c=4338087255473530171&mkt=zh-tw",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
-      "tag": "相關新聞",
-      "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
-      "published_at": "Wed, 16 Dec 2026 09:54:00 GMT",
-      "source": "聯合新聞網"
-    },
-    {
-      "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
-      "source": "遠見雜誌",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
-      "title": "【G20】川普反對全球AI監管架構 不排除與中國聯手制定防護措施",
-      "source": "上報",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News",
-      "published_at": "Wed, 16 Dec 2026 01:00:00 GMT"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.TDup8u88D3Up_yg1qYLj3w&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.x2zuG1BLa2LdwhuISJKTFA&pid=News",
-      "tag": "相關新聞",
-      "source": "TVBS新聞網 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BF%2584%25E7%25BE%2585%25E6%2596%25AF%25E7%2596%2591%25E5%2588%25A9%25E7%2594%25A8ai%25E6%258B%259B%25E5%258B%259F%25E5%25A4%2596%25E7%25B1%258D%25E5%25A3%25AB%25E5%2585%25B5-anthropic-openai%25E5%258F%258Ameta%25E6%258F%25AD%25E8%25B7%25A8%25E5%259C%258B%25E9%25A8%2599%25E5%25B1%2580%2far-AA2jF8WR&c=13534456796528671945&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 00:20:33 GMT",
-      "role": "相關新聞",
-      "title": "俄羅斯疑利用AI招募外籍士兵 Anthropic、OpenAI及Meta揭跨國騙局"
-    }
-  ],
-  "article_file": "./articles/26/12/17/1217_AI系統_兒少安全訴訟.json",
-  "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
-  "background": "美國4州對OpenAI及阿里巴巴等AI巨頭提起訴訟，要求法院阻止其發布對兒童與公共安全構成不可接受風險的AI系統，強調科技開發需符合安全規範。",
-  "updated_at": "2026-12-17T04:02:55+08:00",
-  "title": "美4州聯手提告OpenAI與阿里巴巴 控AI系統危害安全",
-  "slot": "run_0402",
-  "related_links": [
-    {
-      "published_at": "Wed, 16 Dec 2026 09:54:00 GMT",
-      "role": "相關新聞",
-      "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.RnTm11K35wjlDMs9wQW0_Q&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9944251&c=4338087255473530171&mkt=zh-tw",
-      "title": "G20領袖AI監管看法分歧 習推北京框架、歐洲各國籲攜手監管",
-      "tag": "相關新聞"
-    },
-    {
-      "title": "AI災難倒數計時？G20領袖示警，全球監管刻不容緩",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135384&c=6184155878327522582&mkt=zh-tw",
-      "source": "遠見雜誌",
-      "image": "http://www.bing.com/th?id=ONUT.vj5qSmtnrfUJR7ACRFq6eg&pid=News",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.REs6JMOZNYVyM5hl4R-h8A&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 01:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9dd3b84b5aa77fbad28c817eec&url=https%3a%2f%2fwww.upmedia.mg%2ftw%2finternational%2fheadlines%2f277054&c=952412895472406106&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "【G20】川普反對全球AI監管架構 不排除與中國聯手制定防護措施",
-      "source": "上報"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.TDup8u88D3Up_yg1qYLj3w&pid=News",
-      "published_at": "Tue, 15 Dec 2026 08:30:00 GMT",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9e8c15411496ba3be6ebfcea46&url=https%3a%2f%2ftw.news.yahoo.com%2fopenai%25E9%25A6%2596%25E6%25AC%25BE%25E7%25A1%25AC%25E9%25AB%2594%25E8%25A3%259D%25E7%25BD%25AE%25E6%2599%2582%25E9%2596%2593%25E6%259B%259D%25E5%2585%2589-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E6%2598%258E%25E5%25B9%25B4q2%25E5%2595%259F%25E5%258B%2595%25E4%25B8%258A%25E7%259C%258B700%25E8%2590%25AC%25E5%258F%25B0-163026239.html&c=2195106089434115040&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "OpenAI首款硬體裝置時間曝光 ! 郭明錤：明年Q2啟動上看700萬台",
-      "source": "Yahoo奇摩新聞"
-    }
-  ],
+  "supplemental_refs": [],
   "perspectives": {
     "side_a": {
-      "label": "重點整理",
-      "points": []
+      "points": [],
+      "label": "重點整理"
     },
     "side_b": {
       "label": "",
       "points": []
     }
   },
-  "fp": "1217_AI系統_兒少安全訴訟",
-  "primary_source": {
-    "summary": "（中央社舊金山16日綜合外電報導）路透社檢視過的一份訴狀顯示，美國4州已對美中兩國主要人工智慧（AI）公司提起訴訟，要求法院下令阻止它們開發及發布對兒童與公共安全構成不可接受風險的AI系統。",
-    "source": "中央通訊社",
-    "url": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
-    "id": "https://www.cna.com.tw/news/aopl/202612170003.aspx",
-    "published_at": "2026-12-17T01:00:53+08:00",
-    "title": "美4州聯手告美中AI巨頭 OpenAI、阿里巴巴列被告",
-    "batch_code": "N6",
-    "role": "整合採納"
-  }
+  "content_type": "digest"
 }

@@ -1,11 +1,55 @@
 {
+  "related_coverage": [
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+      "source": "EBC 東森新聞 on MSN",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "風傳媒 on MSN",
+      "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
+      "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+      "source": "EBC 東森新聞 on MSN",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 08:36:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
+      "source": "今周刊"
+    }
+  ],
   "tag": "總預算",
-  "slot": "run_0402",
-  "supplemental_refs": [],
-  "content_type": "edition",
-  "importance_score": 56.8,
-  "generated_at": "2026-12-17T04:02:55+08:00",
-  "published_at": "2026-12-16T21:41:00+08:00",
+  "notice": "總預算案審議與普發現金發放時程仍需依立法院最終三讀通過結果及行政院公告之具體執行辦法為準。",
+  "background": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，引發朝野對審議進度與施政影響的討論。總預算案中涵蓋國防預算、AI產業建設、挹注地方政府創歷史新高的補助款，以及編列約2,357億元用於全民普發現金1萬元的相關政策預算，審查進展直接關係到多項新興施政與法案的推動時程。兼任民進黨主席的總統賴清德於民進黨中常會表示，國會監督應本於理性與負責立場，不應導致國家重要施政停滯不前。他呼籲立法院朝野黨團秉持專業加速審查進度，盼能在農曆春節前完成總預算案審議，讓各項福國利民措施與普發現金等政策順利執行，確保社會大眾享受施政紅利。與此同時，立法院財政委員會亦就普發現金時程展開質詢。國民黨立委林德福提出，考量民眾期待與春節將至，行政院可循《預算法》第54條規定，提請立法院同意將2,357億元的普發現金預算單獨先行動支、免予凍結，以利提早啟動發放作業。對此，財政部長莊翠雲與主計總處官員說明，各項政務推動具整體性，政府仍期盼總預算案能夠整體獲得審議通過，讓民眾能在春節前順利領取。",
+  "google_fallback": true,
   "source_names": [
     "東森新聞",
     "EBC 東森新聞 on MSN",
@@ -13,182 +57,136 @@
     "聯合新聞網",
     "今周刊"
   ],
-  "google_fallback": true,
-  "google_hot_score": 14.06,
-  "background": "明年度中央政府總預算案目前仍停留在立法院委員會審查階段，引發朝野對審議進度與施政影響的討論。總預算案中涵蓋國防預算、AI產業建設、挹注地方政府創歷史新高的補助款，以及編列約2,357億元用於全民普發現金1萬元的相關政策預算，審查進展直接關係到多項新興施政與法案的推動時程。兼任民進黨主席的總統賴清德於民進黨中常會表示，國會監督應本於理性與負責立場，不應導致國家重要施政停滯不前。他呼籲立法院朝野黨團秉持專業加速審查進度，盼能在農曆春節前完成總預算案審議，讓各項福國利民措施與普發現金等政策順利執行，確保社會大眾享受施政紅利。與此同時，立法院財政委員會亦就普發現金時程展開質詢。國民黨立委林德福提出，考量民眾期待與春節將至，行政院可循《預算法》第54條規定，提請立法院同意將2,357億元的普發現金預算單獨先行動支、免予凍結，以利提早啟動發放作業。對此，財政部長莊翠雲與主計總處官員說明，各項政務推動具整體性，政府仍期盼總預算案能夠整體獲得審議通過，讓民眾能在春節前順利領取。",
-  "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
-  "title": "明年度總預算卡關委員會 賴清德籲加速審查 藍委建請普發現金預算先動支",
-  "related_links": [
-    {
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
-      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
-      "source": "EBC 東森新聞 on MSN"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
-      "role": "相關新聞",
-      "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
-      "source": "風傳媒 on MSN"
-    },
-    {
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
-      "source": "聯合新聞網",
-      "tag": "相關新聞",
-      "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
-      "published_at": "Wed, 16 Dec 2026 07:44:00 GMT"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
-      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-      "source": "EBC 東森新聞 on MSN"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
-      "source": "今周刊",
-      "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
-      "published_at": "Wed, 16 Dec 2026 08:36:00 GMT"
-    }
-  ],
-  "notice": "總預算案審議與普發現金發放時程仍需依立法院最終三讀通過結果及行政院公告之具體執行辦法為準。",
-  "related_coverage": [
-    {
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
-      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
-      "tag": "相關新聞",
-      "source": "EBC 東森新聞 on MSN"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
-      "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
-      "source": "風傳媒 on MSN",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
-      "source": "聯合新聞網",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
-      "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
-      "source": "EBC 東森新聞 on MSN",
-      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-      "role": "相關新聞",
-      "tag": "相關新聞"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
-      "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
-      "published_at": "Wed, 16 Dec 2026 08:36:00 GMT",
-      "source": "今周刊"
-    }
-  ],
   "primary_source": {
-    "google_hot_score": 14.06,
-    "source": "東森新聞",
-    "id": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5",
-    "published_at": "2026-12-16T21:41:00+08:00",
-    "role": "整合採納",
+    "google_hot_rank": 9,
     "title": "農曆年前恐難普發1萬？賴清德說話了",
-    "summary": "農曆年前恐難普發1萬？賴清德說話了 東森新聞 籲速審總預算案 賴總統：國會監督不是讓施政工作停滯不前 Yahoo股市 賴清德籲立院各黨團加快審查進度儘速通過總預算案| 政治 中央社 CNA 明年度總預算仍卡委員會 賴清德籲朝野加速審查 Rti 中央廣播電臺 普發1萬提早發？藍委促2357億先動支 財長回應了 東森新聞",
-    "batch_code": "N8",
     "google_fallback": true,
+    "batch_code": "N8",
+    "google_hot_score": 14.06,
+    "published_at": "2026-12-16T21:41:00+08:00",
+    "summary": "農曆年前恐難普發1萬？賴清德說話了 東森新聞 籲速審總預算案 賴總統：國會監督不是讓施政工作停滯不前 Yahoo股市 賴清德籲立院各黨團加快審查進度儘速通過總預算案| 政治 中央社 CNA 明年度總預算仍卡委員會 賴清德籲朝野加速審查 Rti 中央廣播電臺 普發1萬提早發？藍委促2357億先動支 財長回應了 東森新聞",
+    "id": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5",
+    "role": "整合採納",
     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5",
-    "google_hot_rank": 9
+    "source": "東森新聞"
   },
-  "category": "政策",
   "sources": [
     {
-      "tag": "整合採納",
-      "role": "整合採納",
+      "published_at": "2026-12-16T21:41:00+08:00",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5",
       "source": "東森新聞",
-      "published_at": "2026-12-16T21:41:00+08:00",
-      "title": "農曆年前恐難普發1萬？賴清德說話了"
+      "title": "農曆年前恐難普發1萬？賴清德說話了",
+      "role": "整合採納",
+      "tag": "整合採納"
     },
     {
-      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
-      "source": "EBC 東森新聞 on MSN",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
       "role": "相關新聞",
-      "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
-      "source": "風傳媒 on MSN"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
-      "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
-      "tag": "相關新聞",
-      "source": "聯合新聞網"
-    },
-    {
-      "source": "EBC 東森新聞 on MSN",
-      "tag": "相關新聞",
       "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
-      "role": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
       "published_at": "Wed, 16 Dec 2026 05:41:00 GMT"
     },
     {
-      "published_at": "Wed, 16 Dec 2026 08:36:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
-      "source": "今周刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 07:00:00 GMT",
       "tag": "相關新聞",
+      "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
+      "source": "風傳媒 on MSN"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
       "role": "相關新聞",
       "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw"
+      "source": "今周刊",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 08:36:00 GMT"
     }
   ],
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+      "source": "EBC 東森新聞 on MSN",
+      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.pTrn71QhV-GQNNW4yoYO2A&pid=News",
+      "source": "風傳媒 on MSN",
+      "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 07:00:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.BiDFKFVN8dxh9KGTSziibQ&pid=News",
+      "tag": "相關新聞",
+      "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea071a44806a913bb64d283c9b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 07:44:00 GMT",
+      "source": "聯合新聞網"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+      "source": "EBC 東森新聞 on MSN"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.bZh4WRJ1KnEJnW_Xssg99A&pid=News",
+      "published_at": "Wed, 16 Dec 2026 08:36:00 GMT",
+      "source": "今周刊",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eea036674b418b365747ecab23e6&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw",
+      "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？"
+    }
+  ],
+  "fp": "1217_總預算案_審查進度",
+  "slot": "run_0402",
   "article_file": "./articles/26/12/16/1217_總預算案_審查進度.json",
+  "updated_at": "2026-12-17T04:02:55+08:00",
+  "generated_at": "2026-12-17T04:02:55+08:00",
+  "category": "政策",
+  "published_at": "2026-12-16T21:41:00+08:00",
+  "content_type": "edition",
+  "google_hot_rank": 9,
   "perspectives": {
     "side_b": {
+      "label": "在野黨立法委員",
       "points": [
         "國民黨立委林德福建議行政院依《預算法》第54條規定，提請立法院同意將2,357億元普發現金預算先行動支、免予凍結，以利提早發放。"
-      ],
-      "label": "在野黨立法委員"
+      ]
     },
     "side_a": {
       "label": "執政黨與行政部門",
@@ -198,8 +196,10 @@
       ]
     }
   },
-  "updated_at": "2026-12-17T04:02:55+08:00",
-  "fp": "1217_總預算案_審查進度",
   "needs_followup": false,
-  "google_hot_rank": 9
+  "title": "明年度總預算卡關委員會 賴清德籲加速審查 藍委建請普發現金預算先動支",
+  "google_hot_score": 14.06,
+  "importance_score": 56.8,
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.7wRy5V8V0ef6UeRTl4T8gw&pid=News"
 }

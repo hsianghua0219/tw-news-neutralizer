@@ -1,0 +1,108 @@
+{
+  "article_file": "./articles/26/12/17/1217_印度煤礦爆炸_33死.json",
+  "notice": "",
+  "needs_followup": false,
+  "importance_score": 28.0,
+  "published_at": "2026-12-17T21:18:29+08:00",
+  "primary_source": {
+    "title": "印度煤礦爆炸釀33死 仍有20多人下落不明",
+    "source": "公視新聞網",
+    "summary": "位在印度東部一座煤礦週日（13日）發生爆炸，有多達58名工人被困在礦坑底下，他們的家屬一直在現場守候，但是等到的是一具又一具的遺體，到今（17）日至少已經確定有33人罹難。而礦坑裡面不只瀰漫有毒氣體，更隨時有崩塌風險，其他人的生還機率恐怕也相當渺茫。",
+    "id": "https://news.pts.org.tw/article/840543",
+    "published_at": "2026-12-17T21:18:29+08:00",
+    "role": "整合採納",
+    "url": "https://news.pts.org.tw/article/840543",
+    "batch_code": "N1"
+  },
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.cyCbKHRIr86r32lfp-GRDQ&pid=News",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb6d87c4389a8dd13567d1385d5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840543&c=12761286910438525977&mkt=zh-tw",
+      "source": "公視新聞網 PNN",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "印度煤礦爆炸釀33死 仍有20多人下落不明"
+    },
+    {
+      "source": "中央社 on MSN",
+      "title": "印度東部煤礦爆炸增至33死 數十名礦工仍受困",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:59:57 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.sf6gnmtgOb70nVpl5g2ipw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb6d87c4389a8dd13567d1385d5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258D%25B0%25E5%25BA%25A6%25E6%259D%25B1%25E9%2583%25A8%25E7%2585%25A4%25E7%25A4%25A6%25E7%2588%2586%25E7%2582%25B8%25E5%25A2%259E%25E8%2587%25B333%25E6%25AD%25BB-%25E6%2595%25B8%25E5%258D%2581%25E5%2590%258D%25E7%25A4%25A6%25E5%25B7%25A5%25E4%25BB%258D%25E5%258F%2597%25E5%259B%25B0%2far-AA2jMu5M&c=3715281610286699814&mkt=zh-tw"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1jZVpXcXhyZzY3U29NbGtvTHJobkI4WlE1TUpzVGFRZkVWams1SFh0QmFOVzJXYWk0R3pnUkJ2c1JrOHRvUFg1ZHBKN0VYUk1I?oc=5",
+      "published_at": "Thu, 17 Dec 2026 12:23:06 GMT",
+      "title": "印度東部煤礦爆炸增至33死數十名礦工仍受困| 國際焦點| 全球 - UDN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "UDN"
+    }
+  ],
+  "generated_at": "2026-12-17T22:10:59+08:00",
+  "updated_at": "2026-12-17T22:10:59+08:00",
+  "tag": "礦災",
+  "category": "國際",
+  "title": "印度東部煤礦爆炸釀33死 仍有20餘人受困搜救中",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "fp": "1217_印度煤礦爆炸_33死",
+  "source_names": [
+    "公視新聞網",
+    "公視新聞網 PNN",
+    "中央社 on MSN",
+    "UDN"
+  ],
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "background": "印度東部一座煤礦於13日發生爆炸，造成至少58名工人受困。截至17日，已確認33人罹難，現場因有毒氣體與崩塌風險，搜救行動持續進行中。",
+  "image": "http://www.bing.com/th?id=ONUT.cyCbKHRIr86r32lfp-GRDQ&pid=News",
+  "slot": "run_2210",
+  "sources": [
+    {
+      "source": "公視新聞網",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "印度煤礦爆炸釀33死 仍有20多人下落不明",
+      "published_at": "2026-12-17T21:18:29+08:00",
+      "url": "https://news.pts.org.tw/article/840543"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.cyCbKHRIr86r32lfp-GRDQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb6d87c4389a8dd13567d1385d5&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840543&c=12761286910438525977&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT",
+      "source": "公視新聞網 PNN",
+      "title": "印度煤礦爆炸釀33死 仍有20多人下落不明",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "印度東部煤礦爆炸增至33死 數十名礦工仍受困",
+      "published_at": "Thu, 17 Dec 2026 03:59:57 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb6d87c4389a8dd13567d1385d5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258D%25B0%25E5%25BA%25A6%25E6%259D%25B1%25E9%2583%25A8%25E7%2585%25A4%25E7%25A4%25A6%25E7%2588%2586%25E7%2582%25B8%25E5%25A2%259E%25E8%2587%25B333%25E6%25AD%25BB-%25E6%2595%25B8%25E5%258D%2581%25E5%2590%258D%25E7%25A4%25A6%25E5%25B7%25A5%25E4%25BB%258D%25E5%258F%2597%25E5%259B%25B0%2far-AA2jMu5M&c=3715281610286699814&mkt=zh-tw",
+      "source": "中央社 on MSN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.sf6gnmtgOb70nVpl5g2ipw&pid=News"
+    },
+    {
+      "title": "印度東部煤礦爆炸增至33死數十名礦工仍受困| 國際焦點| 全球 - UDN",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1jZVpXcXhyZzY3U29NbGtvTHJobkI4WlE1TUpzVGFRZkVWams1SFh0QmFOVzJXYWk0R3pnUkJ2c1JrOHRvUFg1ZHBKN0VYUk1I?oc=5",
+      "published_at": "Thu, 17 Dec 2026 12:23:06 GMT"
+    }
+  ]
+}

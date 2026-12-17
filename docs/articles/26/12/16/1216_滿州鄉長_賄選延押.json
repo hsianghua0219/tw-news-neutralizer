@@ -1,108 +1,108 @@
 {
-  "published_at": "2026-12-16T23:00:34+08:00",
-  "source_names": [
-    "中央通訊社",
-    "中央社 on MSN",
-    "中時新聞網",
-    "三立新聞"
-  ],
-  "primary_source": {
-    "title": "滿州鄉長古榮福涉賄選延押2月 連任成功無法如期宣誓就職",
-    "source": "中央通訊社",
-    "batch_code": "N12",
-    "role": "整合採納",
-    "id": "https://www.cna.com.tw/news/asoc/202612160371.aspx",
-    "published_at": "2026-12-16T23:00:34+08:00",
-    "url": "https://www.cna.com.tw/news/asoc/202612160371.aspx",
-    "summary": "（中央社記者黃郁菁屏東縣16日電）屏東縣滿州鄉連任鄉長古榮福涉免費招待旅遊及贈送水蜜桃禮盒賄選，選前遭押。羈押期將屆，屏東地方法院今天裁定，20日起延長羈押禁見2個月，確定無法如期出席宣誓就職。"
-  },
-  "content_type": "digest",
   "generated_at": "2026-12-17T04:48:00+08:00",
-  "supplemental_refs": [],
-  "tag": "賄選案",
+  "notice": "",
+  "published_at": "2026-12-16T23:00:34+08:00",
   "related_links": [
     {
       "source": "中央社 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25BB%25BF%25E5%25B7%259E%25E9%2584%2589%25E9%2595%25B7%25E5%258F%25A4%25E6%25A6%25AE%25E7%25A6%258F%25E6%25B6%2589%25E8%25B3%2584%25E9%2581%25B8%25E5%25BB%25B6%25E6%258A%25BC2%25E6%259C%2588-%25E9%2580%25A3%25E4%25BB%25BB%25E6%2588%2590%25E5%258A%259F%25E7%2584%25A1%25E6%25B3%2595%25E5%25A6%2582%25E6%259C%259F%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7%2far-AA2jGOhc&c=14945662651181097628&mkt=zh-tw",
       "title": "滿州鄉長古榮福涉賄選延押2月 連任成功無法如期宣誓就職",
-      "tag": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 07:00:34 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.g1MamZWvSoeVC0glHNNkKA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25BB%25BF%25E5%25B7%259E%25E9%2584%2589%25E9%2595%25B7%25E5%258F%25A4%25E6%25A6%25AE%25E7%25A6%258F%25E6%25B6%2589%25E8%25B3%2584%25E9%2581%25B8%25E5%25BB%25B6%25E6%258A%25BC2%25E6%259C%2588-%25E9%2580%25A3%25E4%25BB%25BB%25E6%2588%2590%25E5%258A%259F%25E7%2584%25A1%25E6%25B3%2595%25E5%25A6%2582%25E6%259C%259F%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7%2far-AA2jGOhc&c=14945662651181097628&mkt=zh-tw"
+    },
+    {
+      "title": "古榮福涉賄選遭延押2月 3個月內未宣誓就職將補選滿州鄉長",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004910-260407&c=4335830181713549246&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
+      "source": "中時新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.B_EeNdu5NSsPQrhL4KnfYw&pid=News",
+      "tag": "相關新聞",
       "role": "相關新聞"
     },
     {
-      "role": "相關新聞",
-      "source": "中時新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.B_EeNdu5NSsPQrhL4KnfYw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
-      "title": "古榮福涉賄選遭延押2月 3個月內未宣誓就職將補選滿州鄉長",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004910-260407&c=4335830181713549246&mkt=zh-tw"
-    },
-    {
       "published_at": "Wed, 16 Dec 2026 15:40:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1uYlVKRUtmSjhsSzBQWmYydkRZTUpaZHJtWEtMV3c0emNSQ0tsVmdSQzNxcnppamJLZHNBQUFNX0NIUUh4cGVZQQ?oc=5",
+      "source": "三立新聞",
       "title": "滿州鄉長古榮福涉賄選延押2月連任成功無法如期宣誓就職| 政治 - 三立新聞",
       "role": "相關新聞",
-      "source": "三立新聞",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1uYlVKRUtmSjhsSzBQWmYydkRZTUpaZHJtWEtMV3c0emNSQ0tsVmdSQzNxcnppamJLZHNBQUFNX0NIUUh4cGVZQQ?oc=5",
       "tag": "相關新聞"
     }
   ],
-  "slot": "run_0447",
-  "needs_followup": false,
-  "notice": "",
+  "importance_score": 28.0,
+  "updated_at": "2026-12-17T04:48:00+08:00",
+  "tag": "賄選案",
+  "image": "http://www.bing.com/th?id=ONUT.g1MamZWvSoeVC0glHNNkKA&pid=News",
+  "supplemental_refs": [],
+  "title": "滿州鄉長古榮福涉賄選遭延押 確定無法如期宣誓",
+  "article_file": "./articles/26/12/16/1216_滿州鄉長_賄選延押.json",
+  "fp": "1216_滿州鄉長_賄選延押",
   "sources": [
     {
       "tag": "整合採納",
       "source": "中央通訊社",
-      "published_at": "2026-12-16T23:00:34+08:00",
-      "role": "整合採納",
       "url": "https://www.cna.com.tw/news/asoc/202612160371.aspx",
-      "title": "滿州鄉長古榮福涉賄選延押2月 連任成功無法如期宣誓就職"
-    },
-    {
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25BB%25BF%25E5%25B7%259E%25E9%2584%2589%25E9%2595%25B7%25E5%258F%25A4%25E6%25A6%25AE%25E7%25A6%258F%25E6%25B6%2589%25E8%25B3%2584%25E9%2581%25B8%25E5%25BB%25B6%25E6%258A%25BC2%25E6%259C%2588-%25E9%2580%25A3%25E4%25BB%25BB%25E6%2588%2590%25E5%258A%259F%25E7%2584%25A1%25E6%25B3%2595%25E5%25A6%2582%25E6%259C%259F%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7%2far-AA2jGOhc&c=14945662651181097628&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.g1MamZWvSoeVC0glHNNkKA&pid=News",
-      "published_at": "Wed, 16 Dec 2026 07:00:34 GMT",
+      "role": "整合採納",
       "title": "滿州鄉長古榮福涉賄選延押2月 連任成功無法如期宣誓就職",
-      "source": "中央社 on MSN"
+      "published_at": "2026-12-16T23:00:34+08:00"
     },
     {
-      "role": "相關新聞",
+      "source": "中央社 on MSN",
+      "published_at": "Wed, 16 Dec 2026 07:00:34 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.g1MamZWvSoeVC0glHNNkKA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%25BB%25BF%25E5%25B7%259E%25E9%2584%2589%25E9%2595%25B7%25E5%258F%25A4%25E6%25A6%25AE%25E7%25A6%258F%25E6%25B6%2589%25E8%25B3%2584%25E9%2581%25B8%25E5%25BB%25B6%25E6%258A%25BC2%25E6%259C%2588-%25E9%2580%25A3%25E4%25BB%25BB%25E6%2588%2590%25E5%258A%259F%25E7%2584%25A1%25E6%25B3%2595%25E5%25A6%2582%25E6%259C%259F%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7%2far-AA2jGOhc&c=14945662651181097628&mkt=zh-tw",
+      "title": "滿州鄉長古榮福涉賄選延押2月 連任成功無法如期宣誓就職",
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.B_EeNdu5NSsPQrhL4KnfYw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "source": "中時新聞網",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94af0e24669abd9f32b6005b3b3&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004910-260407&c=4335830181713549246&mkt=zh-tw",
       "title": "古榮福涉賄選遭延押2月 3個月內未宣誓就職將補選滿州鄉長",
-      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
-      "source": "中時新聞網"
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.B_EeNdu5NSsPQrhL4KnfYw&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT"
     },
     {
-      "published_at": "Wed, 16 Dec 2026 15:40:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1uYlVKRUtmSjhsSzBQWmYydkRZTUpaZHJtWEtMV3c0emNSQ0tsVmdSQzNxcnppamJLZHNBQUFNX0NIUUh4cGVZQQ?oc=5",
-      "title": "滿州鄉長古榮福涉賄選延押2月連任成功無法如期宣誓就職| 政治 - 三立新聞",
-      "role": "相關新聞",
       "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "滿州鄉長古榮福涉賄選延押2月連任成功無法如期宣誓就職| 政治 - 三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1uYlVKRUtmSjhsSzBQWmYydkRZTUpaZHJtWEtMV3c0emNSQ0tsVmdSQzNxcnppamJLZHNBQUFNX0NIUUh4cGVZQQ?oc=5",
+      "published_at": "Wed, 16 Dec 2026 15:40:00 GMT",
       "source": "三立新聞"
     }
   ],
-  "importance_score": 28.0,
+  "background": "屏東縣滿州鄉連任鄉長古榮福因涉嫌免費招待旅遊及贈送禮盒賄選，遭法院裁定延長羈押禁見2個月，確定無法出席即將到來的宣誓就職典禮。",
+  "needs_followup": false,
+  "slot": "run_0447",
+  "content_type": "digest",
+  "primary_source": {
+    "source": "中央通訊社",
+    "batch_code": "N12",
+    "title": "滿州鄉長古榮福涉賄選延押2月 連任成功無法如期宣誓就職",
+    "summary": "（中央社記者黃郁菁屏東縣16日電）屏東縣滿州鄉連任鄉長古榮福涉免費招待旅遊及贈送水蜜桃禮盒賄選，選前遭押。羈押期將屆，屏東地方法院今天裁定，20日起延長羈押禁見2個月，確定無法如期出席宣誓就職。",
+    "id": "https://www.cna.com.tw/news/asoc/202612160371.aspx",
+    "role": "整合採納",
+    "published_at": "2026-12-16T23:00:34+08:00",
+    "url": "https://www.cna.com.tw/news/asoc/202612160371.aspx"
+  },
   "perspectives": {
     "side_a": {
       "label": "重點整理",
       "points": []
     },
     "side_b": {
-      "label": "",
-      "points": []
+      "points": [],
+      "label": ""
     }
   },
   "category": "社會",
-  "updated_at": "2026-12-17T04:48:00+08:00",
-  "image": "http://www.bing.com/th?id=ONUT.g1MamZWvSoeVC0glHNNkKA&pid=News",
-  "title": "滿州鄉長古榮福涉賄選遭延押 確定無法如期宣誓",
-  "background": "屏東縣滿州鄉連任鄉長古榮福因涉嫌免費招待旅遊及贈送禮盒賄選，遭法院裁定延長羈押禁見2個月，確定無法出席即將到來的宣誓就職典禮。",
-  "article_file": "./articles/26/12/16/1216_滿州鄉長_賄選延押.json",
-  "fp": "1216_滿州鄉長_賄選延押"
+  "source_names": [
+    "中央通訊社",
+    "中央社 on MSN",
+    "中時新聞網",
+    "三立新聞"
+  ]
 }

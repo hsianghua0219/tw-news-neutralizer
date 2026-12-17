@@ -1,114 +1,114 @@
 {
-  "importance_score": 41.5,
-  "google_hot_rank": 2,
-  "updated_at": "2026-12-17T04:48:00+08:00",
-  "content_type": "digest",
+  "supplemental_refs": [],
+  "slot": "run_0447",
+  "article_file": "./articles/26/12/16/1216_國民黨_總統提名.json",
   "generated_at": "2026-12-17T04:48:00+08:00",
+  "sources": [
+    {
+      "tag": "整合採納",
+      "title": "黨團決議明年3月中前提總統參選人 藍：制度不該因人而廢",
+      "role": "整合採納",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aipl/202612160370.aspx",
+      "published_at": "2026-12-16T22:46:29+08:00"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
+      "title": "藍委喊話「3月中完成總統提名」 國民黨籲回歸黨章：制度不該因人而設",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Wet_511ATqUK0Eg2MhnRmg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A%25E8%25A9%25B1-3%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E7%25B1%25B2%25E5%259B%259E%25E6%25AD%25B8%25E9%25BB%25A8%25E7%25AB%25A0-%25E5%2588%25B6%25E5%25BA%25A6%25E4%25B8%258D%25E8%25A9%25B2%25E5%259B%25A0%25E4%25BA%25BA%25E8%2580%258C%25E8%25A8%25AD-143600478.html&c=10927342294367021317&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Iy0otK0u8b5pDpYTUzvDNA&pid=News",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944424&c=6591888944828128027&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:15:00 GMT",
+      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:15:29 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83dTN4M0RlVkZ6TDUwWnlhWXVMNFMyY05BTnR2M1plbnd5RHhMeGtCWE1Md0EyUXpOWFV2TlJFWjUtT2I4b0NYcVN5X1NjRGFoYVlZ0gFYQVVfeXFMTWNDNHFSV1ZUdFJ5SE5XdzN2cFNub0M2TVhBWDRaaUI5b2M0WHpDUGo2cnJySHF6a0o4N0NtV3M3Tmw4d1hraDVjaVMyMWJmdGFtWnd6RkFkdw?oc=5",
+      "source": "UDN",
+      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單 - UDN"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.Wet_511ATqUK0Eg2MhnRmg&pid=News",
+  "title": "國民黨團決議3月中前提總統參選人 黨中央籲尊重制度",
   "published_at": "2026-12-16T22:46:29+08:00",
+  "tag": "黨內制度",
+  "content_type": "digest",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "background": "針對國民黨團擬於明年3月中前提名總統參選人，國民黨文傳會主委陳以信表示，黨內提名權限與制度應受尊重，不該因人而廢，強調黨中央與黨團應維持權責分際。",
+  "category": "政治",
+  "primary_source": {
+    "role": "整合採納",
+    "title": "黨團決議明年3月中前提總統參選人 藍：制度不該因人而廢",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aipl/202612160370.aspx",
+    "summary": "（中央社記者劉冠廷台北16日電）針對國民黨團今天發表共同聲明，文傳會主委陳以信晚間表示，國民黨是具有完整組織制度的民主政黨，總統參選人與黨中央的權責分配，以及不分區立委的提名權限，都應共同尊重並維護黨的制度，不該因人而廢。",
+    "google_hot_rank": 2,
+    "published_at": "2026-12-16T22:46:29+08:00",
+    "batch_code": "N2",
+    "google_hot_score": 19.23,
+    "id": "https://www.cna.com.tw/news/aipl/202612160370.aspx",
+    "google_hot_matched": true
+  },
+  "fp": "1216_國民黨_總統提名",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A%25E8%25A9%25B1-3%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E7%25B1%25B2%25E5%259B%259E%25E6%25AD%25B8%25E9%25BB%25A8%25E7%25AB%25A0-%25E5%2588%25B6%25E5%25BA%25A6%25E4%25B8%258D%25E8%25A9%25B2%25E5%259B%25A0%25E4%25BA%25BA%25E8%2580%258C%25E8%25A8%25AD-143600478.html&c=10927342294367021317&mkt=zh-tw",
+      "title": "藍委喊話「3月中完成總統提名」 國民黨籲回歸黨章：制度不該因人而設",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Wet_511ATqUK0Eg2MhnRmg&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944424&c=6591888944828128027&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Iy0otK0u8b5pDpYTUzvDNA&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:15:00 GMT",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單"
+    },
+    {
+      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83dTN4M0RlVkZ6TDUwWnlhWXVMNFMyY05BTnR2M1plbnd5RHhMeGtCWE1Md0EyUXpOWFV2TlJFWjUtT2I4b0NYcVN5X1NjRGFoYVlZ0gFYQVVfeXFMTWNDNHFSV1ZUdFJ5SE5XdzN2cFNub0M2TVhBWDRaaUI5b2M0WHpDUGo2cnJySHF6a0o4N0NtV3M3Tmw4d1hraDVjaVMyMWJmdGFtWnd6RkFkdw?oc=5",
+      "role": "相關新聞",
+      "source": "UDN",
+      "published_at": "Wed, 16 Dec 2026 11:15:29 GMT",
+      "tag": "相關新聞"
+    }
+  ],
+  "google_hot_matched": true,
+  "notice": "",
+  "updated_at": "2026-12-17T04:48:00+08:00",
+  "importance_score": 41.5,
+  "needs_followup": false,
+  "google_hot_rank": 2,
   "source_names": [
     "中央通訊社",
     "Yahoo奇摩新聞",
     "聯合新聞網",
     "UDN"
   ],
-  "title": "國民黨團決議3月中前提總統參選人 黨中央籲尊重制度",
-  "image": "http://www.bing.com/th?id=ONUT.Wet_511ATqUK0Eg2MhnRmg&pid=News",
-  "sources": [
-    {
-      "source": "中央通訊社",
-      "title": "黨團決議明年3月中前提總統參選人 藍：制度不該因人而廢",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "published_at": "2026-12-16T22:46:29+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612160370.aspx"
-    },
-    {
-      "title": "藍委喊話「3月中完成總統提名」 國民黨籲回歸黨章：制度不該因人而設",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A%25E8%25A9%25B1-3%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E7%25B1%25B2%25E5%259B%259E%25E6%25AD%25B8%25E9%25BB%25A8%25E7%25AB%25A0-%25E5%2588%25B6%25E5%25BA%25A6%25E4%25B8%258D%25E8%25A9%25B2%25E5%259B%25A0%25E4%25BA%25BA%25E8%2580%258C%25E8%25A8%25AD-143600478.html&c=10927342294367021317&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.Wet_511ATqUK0Eg2MhnRmg&pid=News"
-    },
-    {
-      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單",
-      "published_at": "Wed, 16 Dec 2026 11:15:00 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.Iy0otK0u8b5pDpYTUzvDNA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944424&c=6591888944828128027&mkt=zh-tw"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 11:15:29 GMT",
-      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單 - UDN",
-      "source": "UDN",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83dTN4M0RlVkZ6TDUwWnlhWXVMNFMyY05BTnR2M1plbnd5RHhMeGtCWE1Md0EyUXpOWFV2TlJFWjUtT2I4b0NYcVN5X1NjRGFoYVlZ0gFYQVVfeXFMTWNDNHFSV1ZUdFJ5SE5XdzN2cFNub0M2TVhBWDRaaUI5b2M0WHpDUGo2cnJySHF6a0o4N0NtV3M3Tmw4d1hraDVjaVMyMWJmdGFtWnd6RkFkdw?oc=5",
-      "role": "相關新聞",
-      "tag": "相關新聞"
-    }
-  ],
-  "notice": "",
-  "google_hot_score": 19.23,
-  "slot": "run_0447",
-  "primary_source": {
-    "published_at": "2026-12-16T22:46:29+08:00",
-    "summary": "（中央社記者劉冠廷台北16日電）針對國民黨團今天發表共同聲明，文傳會主委陳以信晚間表示，國民黨是具有完整組織制度的民主政黨，總統參選人與黨中央的權責分配，以及不分區立委的提名權限，都應共同尊重並維護黨的制度，不該因人而廢。",
-    "title": "黨團決議明年3月中前提總統參選人 藍：制度不該因人而廢",
-    "google_hot_rank": 2,
-    "google_hot_score": 19.23,
-    "url": "https://www.cna.com.tw/news/aipl/202612160370.aspx",
-    "id": "https://www.cna.com.tw/news/aipl/202612160370.aspx",
-    "role": "整合採納",
-    "source": "中央通訊社",
-    "batch_code": "N2",
-    "google_hot_matched": true
-  },
-  "background": "針對國民黨團擬於明年3月中前提名總統參選人，國民黨文傳會主委陳以信表示，黨內提名權限與制度應受尊重，不該因人而廢，強調黨中央與黨團應維持權責分際。",
-  "category": "政治",
-  "google_hot_matched": true,
-  "fp": "1216_國民黨_總統提名",
-  "related_links": [
-    {
-      "source": "Yahoo奇摩新聞",
-      "title": "藍委喊話「3月中完成總統提名」 國民黨籲回歸黨章：制度不該因人而設",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 06:36:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Wet_511ATqUK0Eg2MhnRmg&pid=News",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A%25E8%25A9%25B1-3%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E7%25B1%25B2%25E5%259B%259E%25E6%25AD%25B8%25E9%25BB%25A8%25E7%25AB%25A0-%25E5%2588%25B6%25E5%25BA%25A6%25E4%25B8%258D%25E8%25A9%25B2%25E5%259B%25A0%25E4%25BA%25BA%25E8%2580%258C%25E8%25A8%25AD-143600478.html&c=10927342294367021317&mkt=zh-tw"
-    },
-    {
-      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 11:15:00 GMT",
-      "source": "聯合新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22f94705e84a1cba7ceccdd28590da&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9944424&c=6591888944828128027&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.Iy0otK0u8b5pDpYTUzvDNA&pid=News"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83dTN4M0RlVkZ6TDUwWnlhWXVMNFMyY05BTnR2M1plbnd5RHhMeGtCWE1Md0EyUXpOWFV2TlJFWjUtT2I4b0NYcVN5X1NjRGFoYVlZ0gFYQVVfeXFMTWNDNHFSV1ZUdFJ5SE5XdzN2cFNub0M2TVhBWDRaaUI5b2M0WHpDUGo2cnJySHF6a0o4N0NtV3M3Tmw4d1hraDVjaVMyMWJmdGFtWnd6RkFkdw?oc=5",
-      "source": "UDN",
-      "title": "國民黨團發決議聲明！明年3月須提名總統候選人 跟黨中央共提不分區名單 - UDN",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 11:15:29 GMT",
-      "role": "相關新聞"
-    }
-  ],
-  "article_file": "./articles/26/12/16/1216_國民黨_總統提名.json",
-  "needs_followup": false,
-  "perspectives": {
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    },
-    "side_b": {
-      "points": [],
-      "label": ""
-    }
-  },
-  "supplemental_refs": [],
-  "tag": "黨內制度"
+  "google_hot_score": 19.23
 }

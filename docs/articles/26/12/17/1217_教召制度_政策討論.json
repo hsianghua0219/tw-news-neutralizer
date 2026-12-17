@@ -1,0 +1,114 @@
+{
+  "needs_followup": false,
+  "supplemental_refs": [],
+  "fp": "1217_教召制度_政策討論",
+  "google_fallback": true,
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "source_names": [
+    "自由時報",
+    "中央廣播電臺",
+    "Yahoo奇摩新聞",
+    "軍事新聞通訊社"
+  ],
+  "category": "政策",
+  "slot": "run_1242",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c015943fda91bc78c19fd6bee&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057529&c=16625400951185598296&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.r5P34PbF283V_xUYSTcx_g&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "title": "國軍教召變革 國防部：非一時興起的政策 不應淪為口水戰素材",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c015943fda91bc78c19fd6bee&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6-1%25E5%25B9%25B41%25E8%25A8%2593-1%25E6%25AC%25A114%25E5%25A4%25A9-%25E5%25BC%2595%25E7%2588%2586%25E6%25B0%2591%25E6%2580%25A8-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-020500099.html&c=14210044742700523152&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.0btF_vHR20CGj3UA3wGsfQ&pid=News",
+      "published_at": "Sun, 13 Dec 2026 18:05:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "title": "教召新制「1年1訓、1次14天」引爆民怨 顧立雄：將研議補償制度"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "國防部說明116年教召政策 打造更周延訓練配套 - 軍事新聞通訊社",
+      "published_at": "Thu, 17 Dec 2026 02:12:06 GMT",
+      "role": "相關新聞",
+      "source": "軍事新聞通訊社",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY2FoVnlsOHJhanFRSTlFaHE4ZGt1LTV4ZnlpMTUwcnpOQm5MTW5ta0hlRTdkQkR0SlFmVnRnMTk0ME1SSFlOZmpkN0pCYlVsNG9WalNNSVFpMzhVc3lsY2pCX3g0Rk1xZm5LQjVWY1QyQlJIZ29qd1pRczFZWVZwMWJBYW9mUEE?oc=5"
+    }
+  ],
+  "sources": [
+    {
+      "title": "建議教召折抵役期！鄭運鵬：政策不能鐵板一塊",
+      "source": "自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JdWJib2VHcjRiZGFOUFJVdWRHWDNma2pmTUhjM3VvamhaTjlTc1RPLXN4S2U5R2Q1eXctWG1yM2NWbUl6NHY0MWR2RWZ2T0xvTlN2ck55Zl9FNURxSTM0b3N2ZzF6RF9IcXfSAW9BVV95cUxPM1l3NlFiRVlOcGdPTGwzU21xamtSeFZQZ1hJMjQ0Q2lYV2hIcGQyNVNJWlBzaURSN1lxWThmZzR1ZXZHUS1TUUNMSUNMaHB3WVhWcGpmdXRpX3UyUGlwTWxlbldYN050TlVvbFJ6cEE?oc=5",
+      "published_at": "2026-12-17T06:32:00+08:00",
+      "role": "整合採納",
+      "tag": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.r5P34PbF283V_xUYSTcx_g&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c015943fda91bc78c19fd6bee&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057529&c=16625400951185598296&mkt=zh-tw",
+      "published_at": "Mon, 14 Dec 2026 16:00:00 GMT",
+      "source": "中央廣播電臺",
+      "title": "國軍教召變革 國防部：非一時興起的政策 不應淪為口水戰素材",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691c015943fda91bc78c19fd6bee&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2595%2599%25E5%258F%25AC%25E6%2596%25B0%25E5%2588%25B6-1%25E5%25B9%25B41%25E8%25A8%2593-1%25E6%25AC%25A114%25E5%25A4%25A9-%25E5%25BC%2595%25E7%2588%2586%25E6%25B0%2591%25E6%2580%25A8-%25E9%25A1%25A7%25E7%25AB%258B%25E9%259B%2584-020500099.html&c=14210044742700523152&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "教召新制「1年1訓、1次14天」引爆民怨 顧立雄：將研議補償制度",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.0btF_vHR20CGj3UA3wGsfQ&pid=News",
+      "published_at": "Sun, 13 Dec 2026 18:05:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 02:12:06 GMT",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY2FoVnlsOHJhanFRSTlFaHE4ZGt1LTV4ZnlpMTUwcnpOQm5MTW5ta0hlRTdkQkR0SlFmVnRnMTk0ME1SSFlOZmpkN0pCYlVsNG9WalNNSVFpMzhVc3lsY2pCX3g0Rk1xZm5LQjVWY1QyQlJIZ29qd1pRczFZWVZwMWJBYW9mUEE?oc=5",
+      "role": "相關新聞",
+      "title": "國防部說明116年教召政策 打造更周延訓練配套 - 軍事新聞通訊社",
+      "source": "軍事新聞通訊社"
+    }
+  ],
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "google_hot_rank": 6,
+  "primary_source": {
+    "google_hot_score": 16.22,
+    "source": "自由時報",
+    "google_hot_rank": 6,
+    "summary": "建議教召折抵役期！鄭運鵬：政策不能鐵板一塊 自由時報 2027起教召改每年1召、每次14天 各項實施細節一次看 公視新聞 1年期義務役明年入伍 青年團體訴求兵役5面向改革 Rti 中央廣播電臺 自由開講》教召民怨一半是誤會、一半該補 但不該退回兩年一召 自由評論網 影／青年團體指兵役改革牛步 提5面向籲政府改善服役環境 UDN",
+    "role": "整合採納",
+    "google_fallback": true,
+    "title": "建議教召折抵役期！鄭運鵬：政策不能鐵板一塊",
+    "id": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JdWJib2VHcjRiZGFOUFJVdWRHWDNma2pmTUhjM3VvamhaTjlTc1RPLXN4S2U5R2Q1eXctWG1yM2NWbUl6NHY0MWR2RWZ2T0xvTlN2ck55Zl9FNURxSTM0b3N2ZzF6RF9IcXfSAW9BVV95cUxPM1l3NlFiRVlOcGdPTGwzU21xamtSeFZQZ1hJMjQ0Q2lYV2hIcGQyNVNJWlBzaURSN1lxWThmZzR1ZXZHUS1TUUNMSUNMaHB3WVhWcGpmdXRpX3UyUGlwTWxlbldYN050TlVvbFJ6cEE?oc=5",
+    "published_at": "2026-12-17T06:32:00+08:00",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JdWJib2VHcjRiZGFOUFJVdWRHWDNma2pmTUhjM3VvamhaTjlTc1RPLXN4S2U5R2Q1eXctWG1yM2NWbUl6NHY0MWR2RWZ2T0xvTlN2ck55Zl9FNURxSTM0b3N2ZzF6RF9IcXfSAW9BVV95cUxPM1l3NlFiRVlOcGdPTGwzU21xamtSeFZQZ1hJMjQ0Q2lYV2hIcGQyNVNJWlBzaURSN1lxWThmZzR1ZXZHUS1TUUNMSUNMaHB3WVhWcGpmdXRpX3UyUGlwTWxlbldYN050TlVvbFJ6cEE?oc=5",
+    "batch_code": "N12"
+  },
+  "content_type": "digest",
+  "importance_score": 39.4,
+  "published_at": "2026-12-17T06:32:00+08:00",
+  "background": "針對2027年起教召改為一年一召，朝野針對折抵役期與實施細節展開討論，呼籲國防部研議補償與改革機制。",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "google_hot_score": 16.22,
+  "notice": "",
+  "article_file": "./articles/26/12/17/1217_教召制度_政策討論.json",
+  "title": "教召制度調整引發討論 鄭運鵬籲政策應具彈性",
+  "tag": "國防政策",
+  "image": "http://www.bing.com/th?id=ONUT.r5P34PbF283V_xUYSTcx_g&pid=News"
+}

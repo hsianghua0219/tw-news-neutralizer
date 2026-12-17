@@ -1,0 +1,138 @@
+{
+  "notice": "",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "supplemental_refs": [],
+  "slot": "run_1648",
+  "needs_followup": true,
+  "published_at": "2026-12-17T13:57:12+08:00",
+  "primary_source": {
+    "published_at": "2026-12-17T13:57:12+08:00",
+    "title": "《兒少權法》修法卡關半年 民團籲衛福部盡速送審草案",
+    "source": "公視新聞網",
+    "batch_code": "N16",
+    "id": "https://news.pts.org.tw/article/840419",
+    "url": "https://news.pts.org.tw/article/840419",
+    "role": "整合採納",
+    "summary": "衛福部4月預告《兒少權法》修正草案，將原有118條條文擴充至165條，是《兒少權法》上路15年以來最大規模的通盤修法。不過，立委和民間兒少代表指出，從5月完成分區公聽會後修法至今，已延宕超過半年，呼籲衛福部盡速將草案送交行政院審議。"
+  },
+  "article_file": "./articles/26/12/17/1217_兒少權法_修法延宕.json",
+  "importance_score": 40.0,
+  "image": "http://www.bing.com/th?id=ONUT.dKuxCclzPdbgOmsRhO_hrw&pid=News",
+  "title": "兒少權法修法卡關半年 民團籲衛福部盡速送審",
+  "fp": "1217_兒少權法_修法延宕",
+  "category": "政策",
+  "background": "《兒少權法》修正草案延宕半年未送行政院，民團與立委呼籲衛福部盡速推動，以落實15年來最大規模的通盤修法。",
+  "content_type": "digest",
+  "source_names": [
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "中時新聞網",
+    "聯合新聞網",
+    "news.nextapple"
+  ],
+  "tag": "兒少",
+  "sources": [
+    {
+      "tag": "整合採納",
+      "title": "《兒少權法》修法卡關半年 民團籲衛福部盡速送審草案",
+      "published_at": "2026-12-17T13:57:12+08:00",
+      "url": "https://news.pts.org.tw/article/840419",
+      "role": "整合採納",
+      "source": "公視新聞網"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b3fd554a159bc612194c515b4b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%258B%25BC%25E5%25B8%25AB%25E6%259F%25A5%25E6%25A0%25B8-%25E5%2585%2592%25E5%25B0%2591%25E7%25B6%25B2%25E5%25AE%2589%25E5%25BE%2585%25E4%25BF%259D%25E9%259A%259C-%25E5%2585%2592%25E5%25B0%2591%25E6%25AC%258A%25E6%25B3%2595-%25E4%25BF%25AE%25E6%25B3%2595%25E5%258D%25A1%25E9%2597%259C-%25E7%25AB%258B%25E5%25A7%2594%25E6%2580%25A5%25E5%2582%25AC-071500856.html&c=9520235441292751188&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.dKuxCclzPdbgOmsRhO_hrw&pid=News",
+      "title": "狼師查核、兒少網安待保障 《兒少權法》修法卡關 立委急催",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    },
+    {
+      "title": "衛福部修兒少權法延宕半年 綠委看不下去：速送政院審議",
+      "source": "中時新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b3fd554a159bc612194c515b4b&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217003291-260407&c=17773209326720541394&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:28:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ZNPPlOFn0Yogt9cFV2QQBw&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 12:34:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b3fd554a159bc612194c515b4b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945415&c=18442985325593661994&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.t-KAD9_8qpa8a5QKkUHtGQ&pid=News",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "title": "影／兒少權法草案延宕半年 綠委促衛福部加速提出具體時程"
+    },
+    {
+      "source": "news.nextapple",
+      "published_at": "Wed, 16 Dec 2026 18:31:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b34b734c97ad7caabb5d1c6d9b&url=https%3a%2f%2fnews.nextapple.com%2fpolitics%2f20261217%2fE8E377F1F4FF106BFA9717767A8F3182&c=17865342679896179363&mkt=zh-tw",
+      "title": "兒少代表都長大了！《兒少權法》15年未大修 她催衛福部「時間並不會等我們」",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.8Muxhf-80Z5pElG5xJlXMw&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.t-KAD9_8qpa8a5QKkUHtGQ&pid=News",
+      "published_at": "Wed, 16 Dec 2026 12:34:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b34b734c97ad7caabb5d1c6d9b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945415&c=18442985325593661994&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "title": "影／兒少權法草案延宕半年 綠委促衛福部加速提出具體時程",
+      "tag": "相關新聞"
+    }
+  ],
+  "related_links": [
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "狼師查核、兒少網安待保障 《兒少權法》修法卡關 立委急催",
+      "image": "http://www.bing.com/th?id=ONUT.dKuxCclzPdbgOmsRhO_hrw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 23:15:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b3fd554a159bc612194c515b4b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%258B%25BC%25E5%25B8%25AB%25E6%259F%25A5%25E6%25A0%25B8-%25E5%2585%2592%25E5%25B0%2591%25E7%25B6%25B2%25E5%25AE%2589%25E5%25BE%2585%25E4%25BF%259D%25E9%259A%259C-%25E5%2585%2592%25E5%25B0%2591%25E6%25AC%258A%25E6%25B3%2595-%25E4%25BF%25AE%25E6%25B3%2595%25E5%258D%25A1%25E9%2597%259C-%25E7%25AB%258B%25E5%25A7%2594%25E6%2580%25A5%25E5%2582%25AC-071500856.html&c=9520235441292751188&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "published_at": "Wed, 16 Dec 2026 16:28:00 GMT",
+      "title": "衛福部修兒少權法延宕半年 綠委看不下去：速送政院審議",
+      "image": "http://www.bing.com/th?id=ONUT.ZNPPlOFn0Yogt9cFV2QQBw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b3fd554a159bc612194c515b4b&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217003291-260407&c=17773209326720541394&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.t-KAD9_8qpa8a5QKkUHtGQ&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b3fd554a159bc612194c515b4b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945415&c=18442985325593661994&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:34:00 GMT",
+      "title": "影／兒少權法草案延宕半年 綠委促衛福部加速提出具體時程"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b34b734c97ad7caabb5d1c6d9b&url=https%3a%2f%2fnews.nextapple.com%2fpolitics%2f20261217%2fE8E377F1F4FF106BFA9717767A8F3182&c=17865342679896179363&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "兒少代表都長大了！《兒少權法》15年未大修 她催衛福部「時間並不會等我們」",
+      "source": "news.nextapple",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.8Muxhf-80Z5pElG5xJlXMw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 18:31:00 GMT"
+    }
+  ],
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  }
+}

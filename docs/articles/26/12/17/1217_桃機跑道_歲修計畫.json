@@ -1,0 +1,108 @@
+{
+  "image": "http://www.bing.com/th?id=ONUT.Z8wfkRcsFyTAFCl0054Wzw&pid=News",
+  "needs_followup": false,
+  "slot": "run_1242",
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Z8wfkRcsFyTAFCl0054Wzw&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369179ec8444bbfd25e5ccf4a7a58&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25A1%2583%25E6%25A9%259F%25E5%258D%2597%25E8%25B7%2591%25E9%2581%2593%25E6%2598%258E%25E5%25B9%25B43%25E6%259C%2588%25E5%25A4%259C%25E9%2596%2593%25E6%25AD%25B2%25E4%25BF%25AE-%25E6%2590%25AD%25E6%25A9%259F%25E4%25B8%258D%25E5%25BD%25B1%25E9%259F%25BF-025129304.html&c=7777092772726220633&mkt=zh-tw",
+      "title": "桃機南跑道明年3月夜間歲修 搭機不影響"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.SZNUGe8KiUr98NnWASjrTQ&pid=News",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369179ec8444bbfd25e5ccf4a7a58&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945537&c=15023718497626741528&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:05:00 GMT",
+      "title": "南跑道明年3月歲修 桃機：利用夜間巡場時段不影響航班起降"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 30 Apr 2026 07:00:00 GMT",
+      "source": "UDN",
+      "title": "桃機南跑道歲修作業完工 北跑道維護工程於第四季實施 - UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5QQ3l5RVJYLTQ3N28ybTF6bUVVSHRmV1U5MGlNVjFZNzNsMDF1QW84ejRoZ0M0YmdWMVlWZWRaVmRrbmlnSGVOTEdNRkEtdlI00gFWQVVfeXFMT3hpeTVob2ppV0dNaHlSeXl0N01DZEVBbVRtWnAtOWNWQzU3Ykk2dFp5ZnYzRFR0ZWgzZ3dGektMaEtoSWd0U2ZDd3NDWTdGd2JIbnh6UlE?oc=5"
+    }
+  ],
+  "title": "桃機南跑道明年3月歲修 採夜間施工不影響營運",
+  "content_type": "digest",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "聯合新聞網",
+    "UDN"
+  ],
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "primary_source": {
+    "url": "https://www.cna.com.tw/news/ahel/202612170054.aspx",
+    "batch_code": "N4",
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "id": "https://www.cna.com.tw/news/ahel/202612170054.aspx",
+    "published_at": "2026-12-17T10:29:52+08:00",
+    "summary": "（中央社記者葉臻桃園機場17日電）桃園國際機場公司今天表示，桃園機場明年3月將進行南跑道年度歲修，施工安排在既有的夜間例行維護時段，不額外增加跑道關閉時間，施工期間北跑道正常運作，旅客不受影響。",
+    "title": "桃機南跑道116年3月歲修 利用夜間例行維護時段不影響營運"
+  },
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "tag": "交通建設",
+  "notice": "",
+  "supplemental_refs": [],
+  "published_at": "2026-12-17T10:29:52+08:00",
+  "background": "桃園機場公司宣布明年3月進行南跑道年度歲修，將安排於夜間例行維護時段，確保日間航班正常運作。",
+  "category": "民生",
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/ahel/202612170054.aspx",
+      "published_at": "2026-12-17T10:29:52+08:00",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "桃機南跑道116年3月歲修 利用夜間例行維護時段不影響營運",
+      "source": "中央通訊社"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Z8wfkRcsFyTAFCl0054Wzw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369179ec8444bbfd25e5ccf4a7a58&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25A1%2583%25E6%25A9%259F%25E5%258D%2597%25E8%25B7%2591%25E9%2581%2593%25E6%2598%258E%25E5%25B9%25B43%25E6%259C%2588%25E5%25A4%259C%25E9%2596%2593%25E6%25AD%25B2%25E4%25BF%25AE-%25E6%2590%25AD%25E6%25A9%259F%25E4%25B8%258D%25E5%25BD%25B1%25E9%259F%25BF-025129304.html&c=7777092772726220633&mkt=zh-tw",
+      "title": "桃機南跑道明年3月夜間歲修 搭機不影響",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:05:00 GMT",
+      "tag": "相關新聞",
+      "title": "南跑道明年3月歲修 桃機：利用夜間巡場時段不影響航班起降",
+      "image": "http://www.bing.com/th?id=ONUT.SZNUGe8KiUr98NnWASjrTQ&pid=News",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369179ec8444bbfd25e5ccf4a7a58&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945537&c=15023718497626741528&mkt=zh-tw"
+    },
+    {
+      "published_at": "Thu, 30 Apr 2026 07:00:00 GMT",
+      "source": "UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5QQ3l5RVJYLTQ3N28ybTF6bUVVSHRmV1U5MGlNVjFZNzNsMDF1QW84ejRoZ0M0YmdWMVlWZWRaVmRrbmlnSGVOTEdNRkEtdlI00gFWQVVfeXFMT3hpeTVob2ppV0dNaHlSeXl0N01DZEVBbVRtWnAtOWNWQzU3Ykk2dFp5ZnYzRFR0ZWgzZ3dGektMaEtoSWd0U2ZDd3NDWTdGd2JIbnh6UlE?oc=5",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "桃機南跑道歲修作業完工 北跑道維護工程於第四季實施 - UDN"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_桃機跑道_歲修計畫.json",
+  "importance_score": 28.0,
+  "fp": "1217_桃機跑道_歲修計畫"
+}

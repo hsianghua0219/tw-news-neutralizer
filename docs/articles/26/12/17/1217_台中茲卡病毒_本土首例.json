@@ -1,0 +1,220 @@
+{
+  "importance_score": 53.0,
+  "published_at": "2026-12-17T15:16:30+08:00",
+  "fp": "1217_台中茲卡病毒_本土首例",
+  "tag": "茲卡病毒",
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "article_file": "./articles/26/12/17/1217_台中茲卡病毒_本土首例.json",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "related_links": [
+    {
+      "title": "首例本土茲卡個案…醫：多數醫師沒遇過 小心「有一例就可能有第二例」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9946484&c=6248998009031209768&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 18:24:00 GMT",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ytNBebxiOsApDh0PAbVEPg&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.b1tDUEm9evZ9hPYq6noSCw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 00:32:00 GMT",
+      "source": "遠見雜誌",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135422&c=2589507629939480483&mkt=zh-tw",
+      "title": "本土茲卡病毒首例台中現蹤！症狀？傳染途徑？疾管署提醒孕婦更須留意"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183029%2fpost%2f202612170030%2f&c=14094279083206044379&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.r59HFL9_5mE2OWuZSmFSzw&pid=News",
+      "source": "今周刊",
+      "title": "茲卡病毒入侵台灣，本土病例首見！他沒出國疑逛「這步道」確診…茲卡病毒是什麼？傳染途徑、症狀一次看",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:58:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 16:58:00 GMT",
+      "title": "茲卡病毒入侵台灣，本土病例首見！他沒出國疑逛「這步道」確診…茲卡病毒是什麼？傳染途徑、症狀一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2be72e0485396fed9a1bfa2c895&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183029%2fpost%2f202612170030%2f&c=14094279083206044379&mkt=zh-tw",
+      "source": "今周刊",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.r59HFL9_5mE2OWuZSmFSzw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2be72e0485396fed9a1bfa2c895&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%2585%25A7%25E9%25A6%2596%25E4%25BE%258B%25E6%259C%25AC%25E5%259C%259F%25E8%258C%25B2%25E5%258D%25A1%25E7%2597%2585%25E4%25BE%258B-%25E5%258F%25B0%25E4%25B8%25AD%25E7%2594%25B7%25E5%2585%25A8%25E8%25BA%25AB%25E7%2597%25A0%25E7%2597%259B%25E7%2599%25BC%25E7%2587%2592-061510947.html&c=151038883864402363&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.lTCBKfCPcGGr0TBWi61kyQ&pid=News",
+      "tag": "相關新聞",
+      "title": "國內首例本土茲卡病例 台中男全身痠痛發燒",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/ahel/202612170184.aspx",
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "首例本土茲卡病毒現蹤台中 咬人狗坑步道列風險區",
+      "published_at": "2026-12-17T15:16:30+08:00"
+    },
+    {
+      "url": "https://www.cna.com.tw/news/ahel/202612170209.aspx",
+      "tag": "整合採納",
+      "title": "首例本土茲卡病毒現蹤台中 市府已完成化學防治",
+      "published_at": "2026-12-17T16:09:24+08:00",
+      "role": "整合採納",
+      "source": "中央通訊社"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 18:24:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ytNBebxiOsApDh0PAbVEPg&pid=News",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9946484&c=6248998009031209768&mkt=zh-tw",
+      "title": "首例本土茲卡個案…醫：多數醫師沒遇過 小心「有一例就可能有第二例」"
+    },
+    {
+      "title": "本土茲卡病毒首例台中現蹤！症狀？傳染途徑？疾管署提醒孕婦更須留意",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135422&c=2589507629939480483&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 00:32:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.b1tDUEm9evZ9hPYq6noSCw&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.r59HFL9_5mE2OWuZSmFSzw&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:58:00 GMT",
+      "source": "今周刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183029%2fpost%2f202612170030%2f&c=14094279083206044379&mkt=zh-tw",
+      "title": "茲卡病毒入侵台灣，本土病例首見！他沒出國疑逛「這步道」確診…茲卡病毒是什麼？傳染途徑、症狀一次看"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.r59HFL9_5mE2OWuZSmFSzw&pid=News",
+      "source": "今周刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2be72e0485396fed9a1bfa2c895&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183029%2fpost%2f202612170030%2f&c=14094279083206044379&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "茲卡病毒入侵台灣，本土病例首見！他沒出國疑逛「這步道」確診…茲卡病毒是什麼？傳染途徑、症狀一次看",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:58:00 GMT"
+    },
+    {
+      "title": "國內首例本土茲卡病例 台中男全身痠痛發燒",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2be72e0485396fed9a1bfa2c895&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%2585%25A7%25E9%25A6%2596%25E4%25BE%258B%25E6%259C%25AC%25E5%259C%259F%25E8%258C%25B2%25E5%258D%25A1%25E7%2597%2585%25E4%25BE%258B-%25E5%258F%25B0%25E4%25B8%25AD%25E7%2594%25B7%25E5%2585%25A8%25E8%25BA%25AB%25E7%2597%25A0%25E7%2597%259B%25E7%2599%25BC%25E7%2587%2592-061510947.html&c=151038883864402363&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lTCBKfCPcGGr0TBWi61kyQ&pid=News",
+      "tag": "相關新聞"
+    }
+  ],
+  "title": "台灣現首例本土茲卡病毒 台中咬人狗坑步道列風險區",
+  "notice": "提醒民眾若曾於近期出入台中市太平區咬人狗坑步道，或出現發燒、全身痠痛、喉嚨痛等疑似症狀，應儘速就醫並主動告知醫師相關活動史；茲卡病毒對孕婦具一定健康風險，孕產婦及計劃懷孕者請特別注意防蚊。",
+  "image": "http://www.bing.com/th?id=ONUT.ytNBebxiOsApDh0PAbVEPg&pid=News",
+  "needs_followup": false,
+  "background": "衛生福利部疾病管制署今天公布國內監測23年以來，史上首例本土茲卡病毒感染症確定病例。患者為居住台中的60多歲本國籍男性，於12月11日陸續出現全身痠痛、發燒、咳嗽、喉嚨痛等症狀，經三度就醫後通報採檢確診，目前仍在住院治療中。針對這起國內首例本土病例，衛生單位指出，茲卡病毒主要透過病媒蚊傳播，約有8成感染者沒有明顯症狀，有症狀者的潛伏期約為3至14天。由於台灣過去僅有境外移入個案，未曾出現本土病例，臨床醫師多數未曾實際接觸，如今出現本土案例，防疫單位與醫療界呼籲各界提高警覺，防範社區擴散風險。在地方防疫應變方面，台中市府衛生局表示，該名個案發病前曾頻繁前往太平區咬人狗坑登山步道運動，該主要活動地點已被疾管署列為疫情風險區。台中市府已於今日完成該步道及周邊區域的全數化學防治作業，並呼籲民眾自即日起至明（2026）年1月17日期間，避免前往該風險區域活動，落實防蚊措施。",
+  "category": "社會",
+  "slot": "run_1648",
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 18:24:00 GMT",
+      "tag": "相關新聞",
+      "title": "首例本土茲卡個案…醫：多數醫師沒遇過 小心「有一例就可能有第二例」",
+      "image": "http://www.bing.com/th?id=ONUT.ytNBebxiOsApDh0PAbVEPg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9946484&c=6248998009031209768&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.b1tDUEm9evZ9hPYq6noSCw&pid=News",
+      "source": "遠見雜誌",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135422&c=2589507629939480483&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 00:32:00 GMT",
+      "tag": "相關新聞",
+      "title": "本土茲卡病毒首例台中現蹤！症狀？傳染途徑？疾管署提醒孕婦更須留意"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "今周刊",
+      "title": "茲卡病毒入侵台灣，本土病例首見！他沒出國疑逛「這步道」確診…茲卡病毒是什麼？傳染途徑、症狀一次看",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2bd44a44295af41ca486c6e4545&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183029%2fpost%2f202612170030%2f&c=14094279083206044379&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.r59HFL9_5mE2OWuZSmFSzw&pid=News"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 16:58:00 GMT",
+      "title": "茲卡病毒入侵台灣，本土病例首見！他沒出國疑逛「這步道」確診…茲卡病毒是什麼？傳染途徑、症狀一次看",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2be72e0485396fed9a1bfa2c895&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183029%2fpost%2f202612170030%2f&c=14094279083206044379&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "今周刊",
+      "image": "http://www.bing.com/th?id=ONUT.r59HFL9_5mE2OWuZSmFSzw&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "title": "國內首例本土茲卡病例 台中男全身痠痛發燒",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2be72e0485396fed9a1bfa2c895&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E5%2585%25A7%25E9%25A6%2596%25E4%25BE%258B%25E6%259C%25AC%25E5%259C%259F%25E8%258C%25B2%25E5%258D%25A1%25E7%2597%2585%25E4%25BE%258B-%25E5%258F%25B0%25E4%25B8%25AD%25E7%2594%25B7%25E5%2585%25A8%25E8%25BA%25AB%25E7%2597%25A0%25E7%2597%259B%25E7%2599%25BC%25E7%2587%2592-061510947.html&c=151038883864402363&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.lTCBKfCPcGGr0TBWi61kyQ&pid=News"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "遠見雜誌",
+    "今周刊",
+    "Yahoo奇摩新聞"
+  ],
+  "primary_source": {
+    "batch_code": "N20",
+    "id": "https://www.cna.com.tw/news/ahel/202612170184.aspx",
+    "published_at": "2026-12-17T15:16:30+08:00",
+    "url": "https://www.cna.com.tw/news/ahel/202612170184.aspx",
+    "role": "整合採納",
+    "title": "首例本土茲卡病毒現蹤台中 咬人狗坑步道列風險區",
+    "summary": "（中央社記者沈佩瑤台北17日電）疾管署今天公布台灣監測23年來史上首例本土茲卡病毒感染症確定病例，台中60多歲男性全身痠痛、發燒、咳嗽等，三度就醫確診、仍住院中，個案主要活動地點咬人狗坑步道也列為疫情風險區。",
+    "source": "中央通訊社"
+  },
+  "perspectives": {
+    "side_b": {
+      "label": "醫療專家觀察",
+      "points": [
+        "指出台灣過去從未出現本土茲卡病毒案例，每年境外移入數量亦少，臨床經驗相對缺乏。",
+        "強調首例本土病例出現代表病毒已進入社區，應抱持「有一例就可能有第二例」的警覺心防範疫情擴散。"
+      ]
+    },
+    "side_a": {
+      "points": [
+        "公布國內監測23年來首例本土茲卡病毒確診個案，患者為台中60多歲男性，目前住院治療中。",
+        "將個案頻繁活動之台中太平區咬人狗坑步道列為疫情風險區，並已完成化學防治。",
+        "呼籲民眾即日起至明年1月17日避免前往該步道活動，加強社區病媒蚊防治與自我防護。"
+      ],
+      "label": "衛生福利部與地方政府"
+    }
+  },
+  "supplemental_refs": [
+    {
+      "id": "https://www.cna.com.tw/news/ahel/202612170209.aspx",
+      "published_at": "2026-12-17T16:09:24+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612170209.aspx",
+      "title": "首例本土茲卡病毒現蹤台中 市府已完成化學防治",
+      "summary": "（中央社記者郝雪卿台中17日電）台中市出現首例本土茲卡病毒感染症個案，市府衛生局今天表示，個案發病前曾頻繁前往太平區咬人狗坑登山步道運動，今天已全數完成化學防治，明年1月17日避免前往活動。",
+      "batch_code": "N18",
+      "role": "相關新聞",
+      "source": "中央通訊社"
+    }
+  ],
+  "content_type": "edition"
+}

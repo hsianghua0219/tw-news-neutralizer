@@ -1,327 +1,444 @@
 {
-  "fp": "1216_汪志冰_詐領助理費",
-  "content_type": "edition",
-  "slot": "run_1205",
-  "generated_at": "2026-12-16T11:28:48+08:00",
   "title": "國民黨北市議員汪志冰涉詐領助理費 檢方聲押禁見",
-  "category": "社會",
-  "tag": "助理費案",
-  "published_at": "2026-12-16T07:55:51+08:00",
-  "background": "國民黨7連霸台北市議員汪志冰涉嫌詐領公費助理費，檢調獲報指其涉嫌利用胞兄及特助充當人頭，長達17年詐領公費助理薪資，初估金額近新台幣2000萬元。士林地檢署於15日指揮法務部調查局北部地區機動工作站，兵分10路前往汪志冰的議會辦公室、服務處及住處等地進行搜索，並約談汪志冰、家屬、特助及多名前助理共12人到案說明。經士林地檢署漏夜複訊後，檢察官認為汪志冰涉犯貪污治罪條例嫌疑重大，且有串證、滅證之虞，於16日清晨向法院聲請羈押禁見。針對此案，台北市長蔣萬安受訪時表示，期盼司法秉持公正、客觀的標準與原則，盡快釐清事實真相。另一方面，針對網路流傳同選區議員參選人或同僚為遞補名額而檢舉的謠言，相關人士已嚴正駁斥。外界亦藉此關注民意代表公費助理補助費用的法規界線與相關司法實務案件。\n\n【後續進展｜12/16 12:05】士林地檢署漏夜複訊後，除將汪志冰與謝姓特助聲押禁見外，其餘涉案的汪女2名胞兄及其他共犯則分別以3萬至20萬元不等金額交保。",
-  "perspectives": {
-    "side_a": {
-      "label": "檢調與司法機關",
-      "points": [
-        "接獲檢舉指其涉嫌利用親屬與特助當人頭長年詐領助理費，金額初估近2000萬元。",
-        "經漏夜複訊後，認定涉案情節重大且有串滅證之虞，依法向法院聲請羈押禁見。",
-        "檢方複訊後除對汪志冰與謝姓特助聲押禁見，其餘共犯與家屬則獲3萬至20萬元不等金額交保。"
-      ]
-    },
-    "side_b": {
-      "label": "各界反應與澄清",
-      "points": [
-        "台北市長蔣萬安表示，希望司法秉持公正客觀標準，盡快釐清事實。",
-        "針對網路流傳因遞補名額而檢舉的不實傳言，相關政治人物已發文駁斥並澄清並無解職遞補問題，呼籲大眾切勿以訛傳訛。"
-      ]
-    }
-  },
-  "notice": "案件尚處於司法偵辦與聲押程序階段，相關事實仍待司法機關進一步調查釐清。",
-  "needs_followup": false,
-  "sources": [
+  "supplemental_refs": [
     {
-      "role": "整合採納",
-      "tag": "整合採納",
-      "source": "中央通訊社",
-      "title": "國民黨台北市議員汪志冰涉詐領助理費 遭聲押禁見",
-      "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
-      "published_at": "2026-12-16T07:55:51+08:00"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "title": "國民黨資深議員汪志冰涉詐助理費遭聲押禁見 蔣萬安說話了",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9943130&c=6558485893434753095&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 13:11:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.07GyRFbLBKHal-_3umlxeA&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "就職前10天爆貪污案！汪志冰涉17年詐領助理費 遭聲押禁見",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B0%25B1%25E8%2581%25B7%25E5%2589%258D10%25E5%25A4%25A9%25E7%2588%2586%25E8%25B2%25AA%25E6%25B1%25A1%25E6%25A1%2588-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%258917%25E5%25B9%25B4%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B-012500719.html&c=17543986947963773987&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.HUpuHUdAKZYmvXVt117Hag&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
-    },
-    {
-      "role": "整合採納",
-      "tag": "整合採納",
+      "published_at": "2026-12-16T10:59:16+08:00",
       "source": "公視新聞網",
+      "id": "https://news.pts.org.tw/article/840232",
+      "summary": "剛在此次選戰連任成功的國民黨台北市資深議員汪志冰，因涉嫌詐領助理費近2000萬元，昨（15）日遭檢調搜索約談。檢方在經過漏夜偵訊後，認定汪志冰與謝姓特助涉貪情節重大，且有串證滅證之虞，今（16）日凌晨向法院聲押兩人，汪志冰2名胞兄與其餘涉案者則分別以3至20萬元不等金額交保。",
+      "google_hot_score": 18.46,
+      "batch_code": "N1",
+      "google_hot_matched": true,
+      "role": "整合採納",
       "title": "涉詐助理費近2千萬 北市資深議員汪志冰遭聲押",
       "url": "https://news.pts.org.tw/article/840232",
-      "published_at": "2026-12-16T10:59:16+08:00"
+      "google_hot_rank": 3
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "汪志冰犯罪手法出爐！找親友當人頭涉詐助理費 17年獲利1100萬",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E7%258A%25AF%25E7%25BD%25AA%25E6%2589%258B%25E6%25B3%2595%25E5%2587%25BA%25E7%2588%2590-%25E6%2589%25BE%25E8%25A6%25AA%25E5%258F%258B%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-17%25E5%25B9%25B4%25E7%258D%25B2%25E5%2588%25A91100%25E8%2590%25AC-033741253.html&c=4404096531933782863&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.J4k8C7doILqZjIyjINwJhQ&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "勝選17天、離就職只剩10天！國民黨七連霸議員汪志冰涉用人頭詐領近2,000萬助理費，清晨當庭逮捕、聲押禁見",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259D%25E9%2581%25B817%25E5%25A4%25A9-%25E9%259B%25A2%25E5%25B0%25B1%25E8%2581%25B7%25E5%258F%25AA%25E5%2589%25A910%25E5%25A4%25A9-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%2583%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E7%2594%25A8%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%2590%25E9%25A0%2598%25E8%25BF%25912-000%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B8%2585%25E6%2599%25A8%25E7%2595%25B6%25E5%25BA%25AD%25E9%2580%25AE%25E6%258D%2595-235623391.html&c=1400723070863093492&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 15:56:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.U16p0Ig4S9txCHi5FKGVfg&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "鏡週刊",
-      "title": "汪志冰涉貪遭聲押 蔣萬安：希望司法公正",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956488&c=3002026192455972934&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.KgwBLkX-RSsY3qIEwB1zWw&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "中央社 on MSN",
-      "title": "北市議員汪志冰涉詐領助理費1100萬元 士檢聲押禁見",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB1100%25E8%2590%25AC%25E5%2585%2583-%25E5%25A3%25AB%25E6%25AA%25A2%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B%2far-AA2jE3qf&c=13645574606309320639&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 19:08:46 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.C-KLeJ5JWzU5Rl_hIUqJxg&pid=News"
+      "source": "鏡週刊Mirror Media",
+      "google_hot_score": 15.49,
+      "published_at": "2026-12-17T06:28:59+08:00",
+      "summary": "北市議長風雲變／獨家！汪志冰遭羈押！藍搶北市議長過半缺關鍵1票 國民黨排除藍白搭檔 鏡週刊Mirror Media 汪志冰涉詐助理費1100萬、長達17年！律師揭「羈押關鍵」：檢方連過2關 Yahoo新聞 汪志冰羈押恐讓藍營少1票！北市正副議長不採「藍白配」 陳永德曝布局 Yahoo新聞 涉詐助理費千萬 汪志冰收押 找親友當人頭 汪的特助也押 | 自由電子報 LINE TODAY 汪志冰遭押！張育萌翻「陳玉珍昔日提案」驚：好像知道為什麼急修法了 三立新聞",
+      "id": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GNlBPREF2eE15UXo3R0N1M0RJalV6WHF1S1h1cFRJenpJWThVbE5KZV9rNThLMjJ0TDZzLW9fOURyclZsaXlFZmlkenVCNGFpbHhrVVN0SGl6bVU?oc=5",
+      "google_hot_rank": 7,
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GNlBPREF2eE15UXo3R0N1M0RJalV6WHF1S1h1cFRJenpJWThVbE5KZV9rNThLMjJ0TDZzLW9fOURyclZsaXlFZmlkenVCNGFpbHhrVVN0SGl6bVU?oc=5",
+      "title": "北市議長風雲變／獨家！汪志冰遭羈押！藍搶北市議長過半缺關鍵1票 國民黨排除藍白搭檔",
+      "google_fallback": true,
+      "batch_code": "N13",
+      "role": "整合採納"
     }
   ],
+  "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
+  "google_hot_rank": 2,
+  "updated_at": "2026-12-17T12:42:06+08:00",
   "source_names": [
     "中央通訊社",
     "Yahoo奇摩新聞",
     "聯合新聞網",
     "公視新聞網",
     "鏡週刊",
-    "中央社 on MSN"
+    "中央社 on MSN",
+    "鏡週刊Mirror Media",
+    "Yahoo新聞",
+    "NOWnews今日新聞"
   ],
+  "google_hot_matched": true,
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
+    "title": "國民黨台北市議員汪志冰涉詐領助理費 遭聲押禁見",
+    "published_at": "2026-12-16T07:55:51+08:00",
+    "batch_code": "N3",
+    "google_hot_score": 19.23,
+    "source": "中央通訊社",
+    "summary": "（中央社記者林長順台北16日電）檢調獲報，國民黨台北市議員汪志冰涉嫌詐領助理費。士林地檢署昨天指揮調查局北機站搜索汪志冰服務處、議會辦公室、住家等10處，並約談汪志冰等12人到案。檢察官今天清晨將汪志冰聲押禁見。",
+    "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
+    "google_hot_matched": true,
+    "google_hot_rank": 2,
+    "role": "整合採納"
+  },
+  "google_hot_score": 19.23,
   "related_links": [
     {
       "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
+      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 13:11:00 GMT",
+      "tag": "相關新聞",
+      "title": "國民黨資深議員汪志冰涉詐助理費遭聲押禁見 蔣萬安說話了",
+      "image": "http://www.bing.com/th?id=ONUT.07GyRFbLBKHal-_3umlxeA&pid=News",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9943130&c=6558485893434753095&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "就職前10天爆貪污案！汪志冰涉17年詐領助理費 遭聲押禁見",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B0%25B1%25E8%2581%25B7%25E5%2589%258D10%25E5%25A4%25A9%25E7%2588%2586%25E8%25B2%25AA%25E6%25B1%25A1%25E6%25A1%2588-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%258917%25E5%25B9%25B4%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B-012500719.html&c=17543986947963773987&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.HUpuHUdAKZYmvXVt117Hag&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
+      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E7%258A%25AF%25E7%25BD%25AA%25E6%2589%258B%25E6%25B3%2595%25E5%2587%25BA%25E7%2588%2590-%25E6%2589%25BE%25E8%25A6%25AA%25E5%258F%258B%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-17%25E5%25B9%25B4%25E7%258D%25B2%25E5%2588%25A91100%25E8%2590%25AC-033741253.html&c=4404096531933782863&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "title": "汪志冰犯罪手法出爐！找親友當人頭涉詐助理費 17年獲利1100萬",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.J4k8C7doILqZjIyjINwJhQ&pid=News"
+    },
+    {
+      "title": "勝選17天、離就職只剩10天！國民黨七連霸議員汪志冰涉用人頭詐領近2,000萬助理費，清晨當庭逮捕、聲押禁見",
+      "published_at": "Tue, 15 Dec 2026 15:56:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259D%25E9%2581%25B817%25E5%25A4%25A9-%25E9%259B%25A2%25E5%25B0%25B1%25E8%2581%25B7%25E5%258F%25AA%25E5%2589%25A910%25E5%25A4%25A9-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%2583%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E7%2594%25A8%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%2590%25E9%25A0%2598%25E8%25BF%25912-000%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B8%2585%25E6%2599%25A8%25E7%2595%25B6%25E5%25BA%25AD%25E9%2580%25AE%25E6%258D%2595-235623391.html&c=1400723070863093492&mkt=zh-tw",
       "tag": "相關新聞",
       "source": "Yahoo奇摩新聞",
-      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.U16p0Ig4S9txCHi5FKGVfg&pid=News"
+    },
+    {
       "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
+      "role": "相關新聞",
+      "title": "汪志冰涉貪遭聲押 蔣萬安：希望司法公正",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.KgwBLkX-RSsY3qIEwB1zWw&pid=News",
+      "source": "鏡週刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956488&c=3002026192455972934&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
+      "published_at": "Tue, 15 Dec 2026 15:14:00 GMT"
     },
     {
       "role": "相關新聞",
       "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.C-KLeJ5JWzU5Rl_hIUqJxg&pid=News",
+      "published_at": "Tue, 15 Dec 2026 19:08:46 GMT",
+      "source": "中央社 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB1100%25E8%2590%25AC%25E5%2585%2583-%25E5%25A3%25AB%25E6%25AA%25A2%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B%2far-AA2jE3qf&c=13645574606309320639&mkt=zh-tw",
+      "title": "北市議員汪志冰涉詐領助理費1100萬元 士檢聲押禁見"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "title": "汪志冰涉貪逾千萬遭押！律師：檢方蒐證嚴謹連過兩關 政治口水大可不必 ！",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236927bf2e4bf6a3bcdc0f97d08adc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25B2%25AA%25E9%2580%25BE%25E5%258D%2583%25E8%2590%25AC%25E9%2581%25AD%25E6%258A%25BC-%25E5%25BE%258B%25E5%25B8%25AB-%25E6%25AA%25A2%25E6%2596%25B9%25E8%2592%2590%25E8%25AD%2589%25E5%259A%25B4%25E8%25AC%25B9%25E9%2580%25A3%25E9%2581%258E%25E5%2585%25A9%25E9%2597%259C-%25E6%2594%25BF%25E6%25B2%25BB%25E5%258F%25A3%25E6%25B0%25B4%25E5%25A4%25A7%25E5%258F%25AF%25E4%25B8%258D%25E5%25BF%2585-022448504.html&c=11881203256898238714&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 11:16:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.kJFYgUTHswG0m-tXY6Ze3A&pid=News"
+    },
+    {
+      "title": "汪志冰涉貪長達17年！律師揭「羈押關鍵」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236927bf2e4bf6a3bcdc0f97d08adc&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957005&c=17158312285339665668&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
+      "source": "鏡週刊",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.C8-hWyorbL_AfG3KPQeK3Q&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.TFQOnhjoMo56-igfXr7A0w&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236927bf2e4bf6a3bcdc0f97d08adc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9944472&c=9700328953628893560&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 11:42:00 GMT",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "汪志冰涉詐委任「前立委」辯護仍遭押 二哥甫交保法院外接應落空",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxNUlFDYUhodkJXZE9JMUQzSXdEUFJ6Q0k4RTdNeU9XQ1pfMTUwbFJlQndJSE1mLURpSGY2N2JSNHlkQXQzWWF2dUFOVlF6bl8taFI5QVpNZ3B2a195UjVKV0w4NU5xR08tT2NkcWVFZ2VvVU1hMlRZNTItTkxaQ2xEQlZOUjc5NnRrTzdMVk9hVC1RM3RrTVoyLWJETE1HR0MxUDlmTkpGektWbk9oVlNfdmxpYlRBWnZ4eXRJZ0xQaFgyd1U0RVRyTk1zR043V1R1MERhVWdxZkhHUlBqclc1cWtJRXc4dW44amtNY2o3ZmhkTUNSSjJuTUdCT1ZWYUVNc3ZiTzNOdkx0RkhOZkZlajlIelFyVkJVdktyVHhCdklyUklyNGpKVzBlM0J2THNabkZNdG45bW9JUVJYOUE?oc=5",
+      "published_at": "Wed, 16 Dec 2026 09:05:37 GMT",
+      "source": "Yahoo新聞",
+      "title": "汪志冰涉詐領助理費1100萬元 法院裁定羈押禁見 - Yahoo新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 07:42:33 GMT",
+      "title": "宣誓有期限！汪志冰、謝典霖若因羈押無法就職怎麼辦？內政部解答 | 政治快訊 | 要聞 - NOWnews今日新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9aRlJtZGJ2b0VsSnBFSDdyamY0SG1UTzZtak9kbkpYOXFOdmJQSlk2b3Y2alYtbHVJcE5tbDdCZ0pNd1VqUV9PSENTS2E?oc=5",
+      "source": "NOWnews今日新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    }
+  ],
+  "category": "社會",
+  "importance_score": 85.5,
+  "tag": "助理費案",
+  "sources": [
+    {
+      "title": "國民黨台北市議員汪志冰涉詐領助理費 遭聲押禁見",
+      "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
+      "published_at": "2026-12-16T07:55:51+08:00",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "role": "整合採納"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
+    },
+    {
       "source": "聯合新聞網",
       "title": "國民黨資深議員汪志冰涉詐助理費遭聲押禁見 蔣萬安說話了",
+      "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9943130&c=6558485893434753095&mkt=zh-tw",
+      "role": "相關新聞",
       "published_at": "Tue, 15 Dec 2026 13:11:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.07GyRFbLBKHal-_3umlxeA&pid=News"
     },
     {
       "role": "相關新聞",
       "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
       "title": "就職前10天爆貪污案！汪志冰涉17年詐領助理費 遭聲押禁見",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B0%25B1%25E8%2581%25B7%25E5%2589%258D10%25E5%25A4%25A9%25E7%2588%2586%25E8%25B2%25AA%25E6%25B1%25A1%25E6%25A1%2588-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%258917%25E5%25B9%25B4%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B-012500719.html&c=17543986947963773987&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.HUpuHUdAKZYmvXVt117Hag&pid=News",
       "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.HUpuHUdAKZYmvXVt117Hag&pid=News"
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B0%25B1%25E8%2581%25B7%25E5%2589%258D10%25E5%25A4%25A9%25E7%2588%2586%25E8%25B2%25AA%25E6%25B1%25A1%25E6%25A1%2588-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%258917%25E5%25B9%25B4%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B-012500719.html&c=17543986947963773987&mkt=zh-tw"
     },
     {
+      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
       "role": "相關新聞",
       "tag": "相關新聞",
       "source": "Yahoo奇摩新聞",
-      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
+      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
       "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
     },
     {
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/840232",
+      "title": "涉詐助理費近2千萬 北市資深議員汪志冰遭聲押",
+      "role": "整合採納",
+      "published_at": "2026-12-16T10:59:16+08:00",
+      "tag": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.J4k8C7doILqZjIyjINwJhQ&pid=News",
       "role": "相關新聞",
       "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
       "source": "Yahoo奇摩新聞",
-      "title": "汪志冰犯罪手法出爐！找親友當人頭涉詐助理費 17年獲利1100萬",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E7%258A%25AF%25E7%25BD%25AA%25E6%2589%258B%25E6%25B3%2595%25E5%2587%25BA%25E7%2588%2590-%25E6%2589%25BE%25E8%25A6%25AA%25E5%258F%258B%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-17%25E5%25B9%25B4%25E7%258D%25B2%25E5%2588%25A91100%25E8%2590%25AC-033741253.html&c=4404096531933782863&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.J4k8C7doILqZjIyjINwJhQ&pid=News"
+      "title": "汪志冰犯罪手法出爐！找親友當人頭涉詐助理費 17年獲利1100萬"
     },
     {
       "role": "相關新聞",
       "tag": "相關新聞",
       "source": "Yahoo奇摩新聞",
-      "title": "勝選17天、離就職只剩10天！國民黨七連霸議員汪志冰涉用人頭詐領近2,000萬助理費，清晨當庭逮捕、聲押禁見",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259D%25E9%2581%25B817%25E5%25A4%25A9-%25E9%259B%25A2%25E5%25B0%25B1%25E8%2581%25B7%25E5%258F%25AA%25E5%2589%25A910%25E5%25A4%25A9-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%2583%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E7%2594%25A8%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%2590%25E9%25A0%2598%25E8%25BF%25912-000%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B8%2585%25E6%2599%25A8%25E7%2595%25B6%25E5%25BA%25AD%25E9%2580%25AE%25E6%258D%2595-235623391.html&c=1400723070863093492&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 15:56:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.U16p0Ig4S9txCHi5FKGVfg&pid=News"
+      "title": "勝選17天、離就職只剩10天！國民黨七連霸議員汪志冰涉用人頭詐領近2,000萬助理費，清晨當庭逮捕、聲押禁見",
+      "image": "http://www.bing.com/th?id=ONUT.U16p0Ig4S9txCHi5FKGVfg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258B%259D%25E9%2581%25B817%25E5%25A4%25A9-%25E9%259B%25A2%25E5%25B0%25B1%25E8%2581%25B7%25E5%258F%25AA%25E5%2589%25A910%25E5%25A4%25A9-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%2583%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E7%2594%25A8%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%2590%25E9%25A0%2598%25E8%25BF%25912-000%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B8%2585%25E6%2599%25A8%25E7%2595%25B6%25E5%25BA%25AD%25E9%2580%25AE%25E6%258D%2595-235623391.html&c=1400723070863093492&mkt=zh-tw"
     },
     {
       "role": "相關新聞",
-      "tag": "相關新聞",
       "source": "鏡週刊",
+      "tag": "相關新聞",
       "title": "汪志冰涉貪遭聲押 蔣萬安：希望司法公正",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956488&c=3002026192455972934&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5370ae4870b22711bb5854392f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1956488&c=3002026192455972934&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.KgwBLkX-RSsY3qIEwB1zWw&pid=News"
     },
     {
+      "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News",
       "role": "相關新聞",
       "tag": "相關新聞",
       "source": "Yahoo奇摩新聞",
-      "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
+      "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "中央社 on MSN",
-      "title": "北市議員汪志冰涉詐領助理費1100萬元 士檢聲押禁見",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB1100%25E8%2590%25AC%25E5%2585%2583-%25E5%25A3%25AB%25E6%25AA%25A2%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B%2far-AA2jE3qf&c=13645574606309320639&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 19:08:46 GMT",
+      "title": "北市議員汪志冰涉詐領助理費1100萬元 士檢聲押禁見",
+      "source": "中央社 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220e5318634d38b2cfd3a17c0d2833&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25B0%25E5%2593%25A1%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB1100%25E8%2590%25AC%25E5%2585%2583-%25E5%25A3%25AB%25E6%25AA%25A2%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B%2far-AA2jE3qf&c=13645574606309320639&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.C-KLeJ5JWzU5Rl_hIUqJxg&pid=News"
-    }
-  ],
-  "article_file": "./articles/26/12/16/1216_汪志冰_詐領助理費.json",
-  "primary_source": {
-    "batch_code": "N3",
-    "id": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
-    "source": "中央通訊社",
-    "title": "國民黨台北市議員汪志冰涉詐領助理費 遭聲押禁見",
-    "url": "https://www.cna.com.tw/news/asoc/202612160020.aspx",
-    "published_at": "2026-12-16T07:55:51+08:00",
-    "summary": "（中央社記者林長順台北16日電）檢調獲報，國民黨台北市議員汪志冰涉嫌詐領助理費。士林地檢署昨天指揮調查局北機站搜索汪志冰服務處、議會辦公室、住家等10處，並約談汪志冰等12人到案。檢察官今天清晨將汪志冰聲押禁見。",
-    "role": "整合採納",
-    "google_hot_rank": 2,
-    "google_hot_score": 19.23,
-    "google_hot_matched": true
-  },
-  "supplemental_refs": [
+    },
     {
-      "batch_code": "N1",
-      "id": "https://news.pts.org.tw/article/840232",
-      "source": "公視新聞網",
-      "title": "涉詐助理費近2千萬 北市資深議員汪志冰遭聲押",
-      "url": "https://news.pts.org.tw/article/840232",
-      "published_at": "2026-12-16T10:59:16+08:00",
-      "summary": "剛在此次選戰連任成功的國民黨台北市資深議員汪志冰，因涉嫌詐領助理費近2000萬元，昨（15）日遭檢調搜索約談。檢方在經過漏夜偵訊後，認定汪志冰與謝姓特助涉貪情節重大，且有串證滅證之虞，今（16）日凌晨向法院聲押兩人，汪志冰2名胞兄與其餘涉案者則分別以3至20萬元不等金額交保。",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GNlBPREF2eE15UXo3R0N1M0RJalV6WHF1S1h1cFRJenpJWThVbE5KZV9rNThLMjJ0TDZzLW9fOURyclZsaXlFZmlkenVCNGFpbHhrVVN0SGl6bVU?oc=5",
       "role": "整合採納",
-      "google_hot_rank": 3,
-      "google_hot_score": 18.46,
-      "google_hot_matched": true
+      "tag": "整合採納",
+      "published_at": "2026-12-17T06:28:59+08:00",
+      "source": "鏡週刊Mirror Media",
+      "title": "北市議長風雲變／獨家！汪志冰遭羈押！藍搶北市議長過半缺關鍵1票 國民黨排除藍白搭檔"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 11:16:00 GMT",
+      "title": "汪志冰涉貪逾千萬遭押！律師：檢方蒐證嚴謹連過兩關 政治口水大可不必 ！",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236927bf2e4bf6a3bcdc0f97d08adc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25B2%25AA%25E9%2580%25BE%25E5%258D%2583%25E8%2590%25AC%25E9%2581%25AD%25E6%258A%25BC-%25E5%25BE%258B%25E5%25B8%25AB-%25E6%25AA%25A2%25E6%2596%25B9%25E8%2592%2590%25E8%25AD%2589%25E5%259A%25B4%25E8%25AC%25B9%25E9%2580%25A3%25E9%2581%258E%25E5%2585%25A9%25E9%2597%259C-%25E6%2594%25BF%25E6%25B2%25BB%25E5%258F%25A3%25E6%25B0%25B4%25E5%25A4%25A7%25E5%258F%25AF%25E4%25B8%258D%25E5%25BF%2585-022448504.html&c=11881203256898238714&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.kJFYgUTHswG0m-tXY6Ze3A&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "汪志冰涉貪長達17年！律師揭「羈押關鍵」",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "鏡週刊",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236927bf2e4bf6a3bcdc0f97d08adc&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957005&c=17158312285339665668&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.C8-hWyorbL_AfG3KPQeK3Q&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236927bf2e4bf6a3bcdc0f97d08adc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9944472&c=9700328953628893560&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.TFQOnhjoMo56-igfXr7A0w&pid=News",
+      "published_at": "Wed, 16 Dec 2026 11:42:00 GMT",
+      "title": "汪志冰涉詐委任「前立委」辯護仍遭押 二哥甫交保法院外接應落空",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "聯合新聞網"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 09:05:37 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "汪志冰涉詐領助理費1100萬元 法院裁定羈押禁見 - Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxNUlFDYUhodkJXZE9JMUQzSXdEUFJ6Q0k4RTdNeU9XQ1pfMTUwbFJlQndJSE1mLURpSGY2N2JSNHlkQXQzWWF2dUFOVlF6bl8taFI5QVpNZ3B2a195UjVKV0w4NU5xR08tT2NkcWVFZ2VvVU1hMlRZNTItTkxaQ2xEQlZOUjc5NnRrTzdMVk9hVC1RM3RrTVoyLWJETE1HR0MxUDlmTkpGektWbk9oVlNfdmxpYlRBWnZ4eXRJZ0xQaFgyd1U0RVRyTk1zR043V1R1MERhVWdxZkhHUlBqclc1cWtJRXc4dW44amtNY2o3ZmhkTUNSSjJuTUdCT1ZWYUVNc3ZiTzNOdkx0RkhOZkZlajlIelFyVkJVdktyVHhCdklyUklyNGpKVzBlM0J2THNabkZNdG45bW9JUVJYOUE?oc=5",
+      "source": "Yahoo新聞"
+    },
+    {
+      "title": "宣誓有期限！汪志冰、謝典霖若因羈押無法就職怎麼辦？內政部解答 | 政治快訊 | 要聞 - NOWnews今日新聞",
+      "source": "NOWnews今日新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 07:42:33 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9aRlJtZGJ2b0VsSnBFSDdyamY0SG1UTzZtak9kbkpYOXFOdmJQSlk2b3Y2alYtbHVJcE5tbDdCZ0pNd1VqUV9PSENTS2E?oc=5"
     }
   ],
+  "perspectives": {
+    "side_b": {
+      "points": [
+        "台北市長蔣萬安表示，希望司法秉持公正客觀標準，盡快釐清事實。",
+        "針對網路流傳因遞補名額而檢舉的不實傳言，相關政治人物已發文駁斥並澄清並無解職遞補問題，呼籲大眾切勿以訛傳訛。",
+        "政界分析汪志冰遭收押將使國民黨在台北市議會減少關鍵1票，對正副議長選舉席次布局與過半優勢產生影響。"
+      ],
+      "label": "各界反應與澄清"
+    },
+    "side_a": {
+      "points": [
+        "接獲檢舉指其涉嫌利用親屬與特助當人頭長年詐領助理費，金額初估近2000萬元。",
+        "經漏夜複訊後，認定涉案情節重大且有串滅證之虞，依法向法院聲請羈押禁見。",
+        "檢方複訊後除對汪志冰與謝姓特助聲押禁見，其餘共犯與家屬則獲3萬至20萬元不等金額交保。",
+        "士林地方法院裁定汪志冰與特助謝秀鈴羈押禁見。律師黃帝穎指出檢方接連通過搜索與羈押審查，顯示蒐證嚴謹，呼籲外界切勿進行政治口水。"
+      ],
+      "label": "檢調與司法機關"
+    }
+  },
+  "content_type": "edition",
   "related_coverage": [
     {
       "role": "相關新聞",
       "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
       "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT"
     },
     {
+      "image": "http://www.bing.com/th?id=ONUT.07GyRFbLBKHal-_3umlxeA&pid=News",
       "role": "相關新聞",
       "tag": "相關新聞",
       "source": "聯合新聞網",
-      "title": "國民黨資深議員汪志冰涉詐助理費遭聲押禁見 蔣萬安說話了",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9943130&c=6558485893434753095&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 13:11:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.07GyRFbLBKHal-_3umlxeA&pid=News"
+      "title": "國民黨資深議員汪志冰涉詐助理費遭聲押禁見 蔣萬安說話了",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9943130&c=6558485893434753095&mkt=zh-tw"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "就職前10天爆貪污案！汪志冰涉17年詐領助理費 遭聲押禁見",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d1d7094deb9c37798963bcbe90&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B0%25B1%25E8%2581%25B7%25E5%2589%258D10%25E5%25A4%25A9%25E7%2588%2586%25E8%25B2%25AA%25E6%25B1%25A1%25E6%25A1%2588-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%258917%25E5%25B9%25B4%25E8%25A9%2590%25E9%25A0%2598%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC%25E7%25A6%2581%25E8%25A6%258B-012500719.html&c=17543986947963773987&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.HUpuHUdAKZYmvXVt117Hag&pid=News"
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.HUpuHUdAKZYmvXVt117Hag&pid=News",
+      "title": "就職前10天爆貪污案！汪志冰涉17年詐領助理費 遭聲押禁見",
+      "tag": "相關新聞",
+      "role": "相關新聞"
     },
     {
-      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
       "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
       "source": "Yahoo奇摩新聞",
-      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E6%25B6%2589%25E8%25A9%2590%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E8%25B3%25B4%25E8%258B%25A1%25E4%25BB%25BB%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584-%25E7%2582%25BA%25E9%2581%259E%25E8%25A3%259C%25E6%25AA%25A2%25E8%2588%2589-%25E6%2580%2592%25E7%2599%25BC%25E8%2581%25B2-%25E6%2588%2591-030800267.html&c=3245033956781184834&mkt=zh-tw",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News"
+      "role": "相關新聞",
+      "title": "汪志冰涉詐助理費！賴苡任遭影射「為遞補檢舉」怒發聲：我一定告"
     },
     {
-      "role": "相關新聞",
       "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
       "title": "涉用哥哥當人頭詐2千萬助理費 汪志冰遭聲押",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
       "published_at": "Tue, 15 Dec 2026 15:14:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2205d29308452ebab0c18aca3a557b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B6%2589%25E7%2594%25A8%25E5%2593%25A5%25E5%2593%25A5%25E7%2595%25B6%25E4%25BA%25BA%25E9%25A0%25AD%25E8%25A9%25902%25E5%258D%2583%25E8%2590%25AC%25E5%258A%25A9%25E7%2590%2586%25E8%25B2%25BB-%25E6%25B1%25AA%25E5%25BF%2597%25E5%2586%25B0%25E9%2581%25AD%25E8%2581%25B2%25E6%258A%25BC-231300766.html&c=6151053780118154841&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
       "image": "http://www.bing.com/th?id=ONUT.45me46KItbks7WU7OyD5_A&pid=News"
     }
   ],
-  "image": "http://www.bing.com/th?id=ONUT.xqZ1aapKpxJaOZTtjSs4Cg&pid=News",
-  "google_hot_rank": 2,
-  "google_hot_score": 19.23,
-  "google_hot_matched": true,
-  "importance_score": 79.5,
+  "slot": "run_1242",
+  "published_at": "2026-12-16T07:55:51+08:00",
+  "background": "國民黨7連霸台北市議員汪志冰涉嫌詐領公費助理費，檢調獲報指其涉嫌利用胞兄及特助充當人頭，長達17年詐領公費助理薪資，初估金額近新台幣2000萬元。士林地檢署於15日指揮法務部調查局北部地區機動工作站，兵分10路前往汪志冰的議會辦公室、服務處及住處等地進行搜索，並約談汪志冰、家屬、特助及多名前助理共12人到案說明。經士林地檢署漏夜複訊後，檢察官認為汪志冰涉犯貪污治罪條例嫌疑重大，且有串證、滅證之虞，於16日清晨向法院聲請羈押禁見。針對此案，台北市長蔣萬安受訪時表示，期盼司法秉持公正、客觀的標準與原則，盡快釐清事實真相。另一方面，針對網路流傳同選區議員參選人或同僚為遞補名額而檢舉的謠言，相關人士已嚴正駁斥。外界亦藉此關注民意代表公費助理補助費用的法規界線與相關司法實務案件。\n\n【後續進展｜12/16 12:05】士林地檢署漏夜複訊後，除將汪志冰與謝姓特助聲押禁見外，其餘涉案的汪女2名胞兄及其他共犯則分別以3萬至20萬元不等金額交保。\n\n【後續進展｜12/17 12:42】士林地方法院審理後，裁定台北市議員汪志冰及其特助謝秀鈴羈押禁見。律師黃帝穎表示，法院裁准羈押顯示檢方搜查與採證嚴謹；此收押結果亦預計將影響國民黨在台北市議會正副議長選舉的席次布局與過半票數。",
+  "notice": "案件尚處於司法偵辦與聲押程序階段，相關事實仍待司法機關進一步調查釐清。",
+  "generated_at": "2026-12-16T11:28:48+08:00",
+  "article_file": "./articles/26/12/16/1216_汪志冰_詐領助理費.json",
   "updates": [
     {
-      "slot": "run_1205",
       "updated_at": "2026-12-16T12:05:32+08:00",
+      "slot": "run_1205",
       "note": "士林地檢署漏夜複訊後，除將汪志冰與謝姓特助聲押禁見外，其餘涉案的汪女2名胞兄及其他共犯則分別以3萬至20萬元不等金額交保。"
+    },
+    {
+      "updated_at": "2026-12-17T12:42:06+08:00",
+      "note": "士林地方法院審理後，裁定台北市議員汪志冰及其特助謝秀鈴羈押禁見。律師黃帝穎表示，法院裁准羈押顯示檢方搜查與採證嚴謹；此收押結果亦預計將影響國民黨在台北市議會正副議長選舉的席次布局與過半票數。",
+      "slot": "run_1242"
     }
   ],
-  "updated_at": "2026-12-16T12:05:32+08:00"
+  "fp": "1216_汪志冰_詐領助理費",
+  "needs_followup": false
 }

@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "primary_source": {
+    "title": "港媒：中國近1年來65名中管幹部落馬 追平2025全年紀錄",
+    "url": "https://www.cna.com.tw/news/acn/202612170045.aspx",
+    "batch_code": "N2",
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T09:55:32+08:00",
+    "summary": "（中央社記者張謙香港17日電）港媒報導，今年以來，中國已有65名層級較高的「中管幹部」被查落馬，提前半個月追平了去年全年的紀錄。",
+    "id": "https://www.cna.com.tw/news/acn/202612170045.aspx"
+  },
+  "title": "中國今年中管幹部落馬數達65人 追平去年全年紀錄",
+  "supplemental_refs": [],
+  "importance_score": 22.0,
+  "tag": "中國反腐",
+  "image": "http://www.bing.com/th?id=ONUT.NOdFwEQFteXtlxXSEzCrIA&pid=News",
+  "published_at": "2026-12-17T09:55:32+08:00",
+  "slot": "run_1242",
+  "background": "港媒報導，中國今年已有65名中管幹部因違紀被查，提前半個月追平2025年全年紀錄，顯示反腐力道持續。",
+  "related_links": [
+    {
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NOdFwEQFteXtlxXSEzCrIA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369172de744f9b1aec6dbd818cd45&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217002425-260409&c=3681711760880010595&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "陸反腐打虎65人追平去年紀錄 今年可能飆新高",
+      "source": "中時新聞網"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369172de744f9b1aec6dbd818cd45&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173112811.html&c=16581618940020409076&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "published_at": "Wed, 16 Dec 2026 11:55:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "港媒：中國近1年來65名中管幹部落馬 追平2025全年紀錄"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9YMjRNemYyaTN4MkNZQ1dNMk5XeXBJajQ3Uk9iY3ZuTEhjZzBWbXY3aWN3dkVMSnFuQzN0b28yVHJDNDRBcVNRc0M5Znk2SENoeFdMOWVFaGpZTkVaV3pmRDBoQ2JNdjdSa1lEakh3?oc=5",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:33:16 GMT",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "title": "陸反腐打虎65人追平去年紀錄 今年可能飆新高 - 中時新聞網"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_中國幹部_反腐紀錄.json",
+  "category": "國際",
+  "needs_followup": false,
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "fp": "1217_中國幹部_反腐紀錄",
+  "content_type": "digest",
+  "sources": [
+    {
+      "tag": "整合採納",
+      "published_at": "2026-12-17T09:55:32+08:00",
+      "title": "港媒：中國近1年來65名中管幹部落馬 追平2025全年紀錄",
+      "url": "https://www.cna.com.tw/news/acn/202612170045.aspx",
+      "role": "整合採納",
+      "source": "中央通訊社"
+    },
+    {
+      "title": "陸反腐打虎65人追平去年紀錄 今年可能飆新高",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369172de744f9b1aec6dbd818cd45&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217002425-260409&c=3681711760880010595&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "中時新聞網",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NOdFwEQFteXtlxXSEzCrIA&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369172de744f9b1aec6dbd818cd45&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173112811.html&c=16581618940020409076&mkt=zh-tw",
+      "title": "港媒：中國近1年來65名中管幹部落馬 追平2025全年紀錄",
+      "source": "華視新聞網",
+      "published_at": "Wed, 16 Dec 2026 11:55:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:33:16 GMT",
+      "source": "中時新聞網",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9YMjRNemYyaTN4MkNZQ1dNMk5XeXBJajQ3Uk9iY3ZuTEhjZzBWbXY3aWN3dkVMSnFuQzN0b28yVHJDNDRBcVNRc0M5Znk2SENoeFdMOWVFaGpZTkVaV3pmRDBoQ2JNdjdSa1lEakh3?oc=5",
+      "title": "陸反腐打虎65人追平去年紀錄 今年可能飆新高 - 中時新聞網"
+    }
+  ],
+  "notice": "",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "source_names": [
+    "中央通訊社",
+    "中時新聞網",
+    "華視新聞網"
+  ]
+}

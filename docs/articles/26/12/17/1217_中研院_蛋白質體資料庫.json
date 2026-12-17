@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "supplemental_refs": [],
+  "published_at": "2026-12-17T10:24:50+08:00",
+  "sources": [
+    {
+      "published_at": "2026-12-17T10:24:50+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612170053.aspx",
+      "source": "中央通訊社",
+      "title": "中研院攜手台大打造國家級蛋白質體資料庫 助攻精準醫療",
+      "tag": "整合採納",
+      "role": "整合採納"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "台大中研院打造亞洲最大蛋白質體資料庫 分析25萬人血液助攻精準醫療",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:25:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369180eab4ad787db82571bb16b90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9945623&c=13335147530248513143&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.N-3BylC8TlKgX_-KXeJBjA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 12:46:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369180eab4ad787db82571bb16b90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9945424&c=2684859638259187775&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "title": "中研院攜手台大打造國家級蛋白質體資料庫 助攻精準醫療"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "中研院攜手台大打造國家級蛋白質體資料庫助攻精準醫療| 生活 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZdXI3dUhPd1hxamE3RXp1RDFtVXdTclM5MklGUl9xZVNtZEFLZV9zaTQzRVJpd1JMb2poX0hxNlRJLTUxaE1fN1N3VlluVkNVcUZkeno0WTdfX1JJREQw?oc=5",
+      "published_at": "Thu, 17 Dec 2026 02:24:00 GMT",
+      "source": "中央社 CNA"
+    }
+  ],
+  "primary_source": {
+    "title": "中研院攜手台大打造國家級蛋白質體資料庫 助攻精準醫療",
+    "id": "https://www.cna.com.tw/news/ahel/202612170053.aspx",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T10:24:50+08:00",
+    "url": "https://www.cna.com.tw/news/ahel/202612170053.aspx",
+    "summary": "（中央社記者吳欣紜台北17日電）中研院今天與台大正式啟動「國家蛋白質體暨多體學 AI 創新中心」計畫，目標打造全球規模最大、最具代表性亞洲人口蛋白質體資料庫，盼透過長期追蹤及AI分析，提早辨識疾病風險。",
+    "batch_code": "N5",
+    "role": "整合採納"
+  },
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "needs_followup": false,
+  "article_file": "./articles/26/12/17/1217_中研院_蛋白質體資料庫.json",
+  "importance_score": 22.0,
+  "notice": "",
+  "related_links": [
+    {
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "title": "台大中研院打造亞洲最大蛋白質體資料庫 分析25萬人血液助攻精準醫療",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.N-3BylC8TlKgX_-KXeJBjA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 13:25:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369180eab4ad787db82571bb16b90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9945623&c=13335147530248513143&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369180eab4ad787db82571bb16b90&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6928%2f9945424&c=2684859638259187775&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 12:46:00 GMT",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "中研院攜手台大打造國家級蛋白質體資料庫 助攻精準醫療"
+    },
+    {
+      "role": "相關新聞",
+      "source": "中央社 CNA",
+      "tag": "相關新聞",
+      "title": "中研院攜手台大打造國家級蛋白質體資料庫助攻精準醫療| 生活 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZdXI3dUhPd1hxamE3RXp1RDFtVXdTclM5MklGUl9xZVNtZEFLZV9zaTQzRVJpd1JMb2poX0hxNlRJLTUxaE1fN1N3VlluVkNVcUZkeno0WTdfX1JJREQw?oc=5",
+      "published_at": "Thu, 17 Dec 2026 02:24:00 GMT"
+    }
+  ],
+  "fp": "1217_中研院_蛋白質體資料庫",
+  "image": "http://www.bing.com/th?id=ONUT.N-3BylC8TlKgX_-KXeJBjA&pid=News",
+  "slot": "run_1242",
+  "title": "中研院攜手台大啟動蛋白質體AI中心 助攻精準醫療",
+  "content_type": "digest",
+  "category": "科技",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "background": "中研院與台大合作成立創新中心，目標建立全球最大亞洲人口蛋白質體資料庫，透過AI分析提升疾病風險辨識能力。",
+  "tag": "精準醫療",
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "中央社 CNA"
+  ]
+}

@@ -1,120 +1,131 @@
 {
+  "source_names": [
+    "UDN",
+    "聯合新聞網",
+    "今周刊",
+    "旺得富理財網",
+    "SETN三立新聞網 on MSN"
+  ],
+  "needs_followup": false,
+  "supplemental_refs": [],
+  "background": "外資高盛證券（Goldman Sachs）近日發布研究報告，大幅調高台積電（TSMC）目標價至 3,500 元，在樂觀情境下甚至上看 5,000 元。報告指出，受惠於人工智慧（AI）及先進製程的強勁需求，台積電目前的估值本益比僅約 10.8 倍，顯示市場可能低估其成長潛力，預期股價仍有顯著上漲空間。此消息帶動台指期夜盤表現強勁，一度攻克 37,000 點大關。在產能佈局方面，台積電正式拍板美國德州新廠投資案，預計投入 226 億美元（約新台幣 7,485 億元），鎖定 2 奈米或更先進製程，並規劃於 2031 年正式啟用。台積電董事長魏哲家表示，此項投資展現了客戶對公司產品的信任，以及市場對高階晶片的龐大需求。業界分析，德州廠的設立象徵台積電邁入「美國製造 2.0」時代，旨在鞏固北美市場地位，並透過在地化建構「AI 一條龍」生態系。此外，台積電於亞利桑那州鳳凰城的第 5 座晶圓廠日前也已舉行動土典禮。透過德州與亞利桑那州的「雙製造中心」配置，台積電不僅能就近服務北美客戶，亦能有效分散單一地區的製造風險，強化供應鏈韌性。德州新廠第一階段預計將為當地創造 2,099 個工作機會，並吸引相關供應鏈夥伴進駐。儘管市場前景看好，台積電在海外擴張過程中仍面臨法律訴訟與地緣政治等挑戰。然而，法人機構如里昂證券（CLSA）亦同步看好其後市，將目標價調升至 3,700 元，顯示國際資本市場對台積電在半導體產業鏈中的核心地位持肯定態度。",
+  "tag": "台積電",
   "google_fallback": true,
-  "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
-  "title": "高盛調升台積電目標價至3500元 看好AI需求與美國德州先進製程佈局",
-  "slot": "run_0534",
-  "fp": "1216_台積電目標價_高盛調升",
-  "article_file": "./articles/26/12/17/1216_台積電目標價_高盛調升.json",
   "related_coverage": [
     {
-      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
+      "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
       "tag": "相關新聞",
       "source": "聯合新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
-      "role": "相關新聞",
       "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
-      "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒"
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News"
     },
     {
-      "source": "聯合新聞網",
-      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
-      "role": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944779&c=17345973412018864896&mkt=zh-tw",
       "published_at": "Wed, 16 Dec 2026 03:28:00 GMT",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News",
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News"
+      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
+      "role": "相關新聞"
     },
     {
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612160017%2f&c=8570856371699667443&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
+      "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵",
       "role": "相關新聞",
       "source": "今周刊",
-      "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵"
-    },
-    {
-      "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
-      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
-      "source": "旺得富理財網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.GZ3XZX8FrHOMe1FMEp_vhw&pid=News"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 10:01:00 GMT",
-      "tag": "相關新聞",
-      "source": "SETN三立新聞網 on MSN",
-      "role": "相關新聞",
-      "title": "後年EPS上看近20元！「這大廠」搭上CPO商機 法人喊買目標價560元"
-    }
-  ],
-  "sources": [
-    {
-      "published_at": "2026-12-17T03:20:15+08:00",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
-      "title": "高盛調高台積電ADR目標價 台指期夜盤攻克37K",
-      "tag": "整合採納",
-      "source": "UDN",
-      "role": "整合採納"
-    },
-    {
-      "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
-      "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒"
-    },
-    {
-      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 03:28:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944779&c=17345973412018864896&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612160017%2f&c=8570856371699667443&mkt=zh-tw",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
-      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News",
-      "source": "今周刊",
-      "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵"
+      "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
+      "tag": "相關新聞"
     },
     {
+      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.GZ3XZX8FrHOMe1FMEp_vhw&pid=News",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
       "role": "相關新聞",
-      "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
       "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
       "source": "旺得富理財網"
     },
     {
       "title": "後年EPS上看近20元！「這大廠」搭上CPO商機 法人喊買目標價560元",
-      "role": "相關新聞",
       "source": "SETN三立新聞網 on MSN",
-      "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
       "published_at": "Wed, 16 Dec 2026 10:01:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News"
+      "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞"
     }
   ],
+  "sources": [
+    {
+      "title": "高盛調高台積電ADR目標價 台指期夜盤攻克37K",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
+      "source": "UDN",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T03:20:15+08:00",
+      "role": "整合採納"
+    },
+    {
+      "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒",
+      "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944779&c=17345973412018864896&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 03:28:00 GMT"
+    },
+    {
+      "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612160017%2f&c=8570856371699667443&mkt=zh-tw",
+      "source": "今周刊",
+      "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.GZ3XZX8FrHOMe1FMEp_vhw&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
+      "tag": "相關新聞",
+      "source": "旺得富理財網",
+      "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年"
+    },
+    {
+      "source": "SETN三立新聞網 on MSN",
+      "title": "後年EPS上看近20元！「這大廠」搭上CPO商機 法人喊買目標價560元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 10:01:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News",
+      "tag": "相關新聞"
+    }
+  ],
+  "title": "高盛調升台積電目標價至3500元 看好AI需求與美國德州先進製程佈局",
+  "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
+  "importance_score": 56.1,
+  "content_type": "edition",
+  "google_hot_score": 8.76,
   "perspectives": {
     "side_a": {
-      "label": "投資機構與市場分析",
       "points": [
         "看好 AI 與先進製程強勁需求，認為台積電目前本益比僅 10.8 倍，估值明顯偏低",
         "高盛調升目標價至 3,500 元，樂觀情境上看 5,000 元，預期有 70% 以上漲幅空間",
         "里昂證券同步看好，將目標價調升至 3,700 元，反映國際資金對其核心地位的認可"
-      ]
+      ],
+      "label": "投資機構與市場分析"
     },
     "side_b": {
       "label": "企業發展與戰略佈局",
@@ -125,84 +136,73 @@
       ]
     }
   },
+  "primary_source": {
+    "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
+    "google_fallback": true,
+    "google_hot_score": 8.76,
+    "role": "整合採納",
+    "google_hot_rank": 17,
+    "batch_code": "N2",
+    "source": "UDN",
+    "summary": "高盛調高台積電ADR目標價 台指期夜盤攻克37K UDN 目標價調高至3500元、樂觀情況上看5000元！高盛持續喊買台積電 理由曝光 Yahoo股市 台積電目標價 里昂證券喊到3,700元 聚財網 潛在漲幅逾70％！高盛喊台積電目標價3500元 維持買進 中時新聞網 台積電估值殺過頭了？高盛揭10.8倍本益比秘密 股價有上漲75％空間 工商時報",
+    "title": "高盛調高台積電ADR目標價 台指期夜盤攻克37K",
+    "published_at": "2026-12-17T03:20:15+08:00"
+  },
+  "fp": "1216_台積電目標價_高盛調升",
+  "slot": "run_0534",
   "updated_at": "2026-12-17T05:34:05+08:00",
-  "supplemental_refs": [],
-  "content_type": "edition",
-  "generated_at": "2026-12-17T05:34:05+08:00",
+  "category": "科技",
+  "article_file": "./articles/26/12/17/1216_台積電目標價_高盛調升.json",
   "related_links": [
     {
-      "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒",
-      "role": "相關新聞",
-      "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
-      "source": "聯合新聞網",
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News"
+      "published_at": "Tue, 15 Dec 2026 23:58:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.PYINJhhAN1Ql_zUQAr5K1Q&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944674&c=15743542695502266223&mkt=zh-tw",
+      "title": "台積電鳳凰城新廠動土 科技新貴、醫生族群湧現帶動房市發燒",
+      "source": "聯合新聞網"
     },
     {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
       "image": "http://www.bing.com/th?id=ONUT.ZBV1XmBxiPbm4Xqg4_0AjQ&pid=News",
-      "published_at": "Wed, 16 Dec 2026 03:28:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9944779&c=17345973412018864896&mkt=zh-tw",
       "source": "聯合新聞網",
-      "title": "台積電前進德州蓋新廠 邁向「美國製造 2.0」時代",
-      "tag": "相關新聞",
-      "role": "相關新聞"
+      "published_at": "Wed, 16 Dec 2026 03:28:00 GMT"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News",
-      "tag": "相關新聞",
-      "source": "今周刊",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f5e4694438876b87f12c18659c&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612160017%2f&c=8570856371699667443&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.aN7czxfWLj_ZWUYZ8X2KMQ&pid=News",
       "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵",
       "published_at": "Wed, 16 Dec 2026 03:02:00 GMT",
-      "title": "台積電德州新廠拍板！砸7500億鎖定2奈米先進製程，預計2031年啟用…魏哲家揭布局關鍵"
+      "source": "今周刊"
     },
     {
-      "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
-      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT",
-      "source": "旺得富理財網",
       "image": "http://www.bing.com/th?id=ONUT.GZ3XZX8FrHOMe1FMEp_vhw&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwantrich.chinatimes.com%2fnews%2f20261217900003-420101&c=12489934313308718686&mkt=zh-tw",
       "role": "相關新聞",
-      "tag": "相關新聞"
+      "title": "EPS目標價1表看》國巨、禾伸堂、金山電...被動元件3王 官股投顧：長短料再半年",
+      "source": "旺得富理財網",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 02:01:00 GMT"
     },
     {
       "title": "後年EPS上看近20元！「這大廠」搭上CPO商機 法人喊買目標價560元",
-      "source": "SETN三立新聞網 on MSN",
+      "tag": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 10:01:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
       "role": "相關新聞",
-      "tag": "相關新聞"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2303f6bd1b497c98bcb41ad7640335&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E5%25BE%258C%25E5%25B9%25B4eps%25E4%25B8%258A%25E7%259C%258B%25E8%25BF%259120%25E5%2585%2583-%25E9%2580%2599%25E5%25A4%25A7%25E5%25BB%25A0-%25E6%2590%25AD%25E4%25B8%258Acpo%25E5%2595%2586%25E6%25A9%259F-%25E6%25B3%2595%25E4%25BA%25BA%25E5%2596%258A%25E8%25B2%25B7%25E7%259B%25AE%25E6%25A8%2599%25E5%2583%25B9560%25E5%2585%2583%2far-AA2jHLAq&c=3629882145885992730&mkt=zh-tw",
+      "source": "SETN三立新聞網 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.FbCBRxwAFXvfIttlwnZ2FQ&pid=News"
     }
   ],
-  "published_at": "2026-12-17T03:20:15+08:00",
-  "needs_followup": false,
-  "source_names": [
-    "UDN",
-    "聯合新聞網",
-    "今周刊",
-    "旺得富理財網",
-    "SETN三立新聞網 on MSN"
-  ],
-  "google_hot_score": 8.76,
-  "primary_source": {
-    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
-    "title": "高盛調高台積電ADR目標價 台指期夜盤攻克37K",
-    "role": "整合採納",
-    "summary": "高盛調高台積電ADR目標價 台指期夜盤攻克37K UDN 目標價調高至3500元、樂觀情況上看5000元！高盛持續喊買台積電 理由曝光 Yahoo股市 台積電目標價 里昂證券喊到3,700元 聚財網 潛在漲幅逾70％！高盛喊台積電目標價3500元 維持買進 中時新聞網 台積電估值殺過頭了？高盛揭10.8倍本益比秘密 股價有上漲75％空間 工商時報",
-    "source": "UDN",
-    "published_at": "2026-12-17T03:20:15+08:00",
-    "google_hot_score": 8.76,
-    "batch_code": "N2",
-    "google_fallback": true,
-    "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fazRQY19zQmZWdDd3SDduVk5uX1FxRlpoZW13aWZlRUpFNVRBUWltMWc3UDNRUV9PNmk0akY0YzBGa1g1cG0zM3ZVcFh0MFlr0gFWQVVfeXFMTmw2X29ISVVqaUFFT3ZHSmhSSWxkbWNwS05MZTFHSHFPUDk1N05pMW5fclU2d051Rk9mcHpZbmZUSlJTN0pCelpLeUUzekdNY1V1bmF5OXc?oc=5",
-    "google_hot_rank": 17
-  },
-  "notice": "投資預測具市場波動風險，目標價僅供參考；海外設廠之法律訴訟與營運挑戰仍需審慎評估。",
+  "generated_at": "2026-12-17T05:34:05+08:00",
   "google_hot_rank": 17,
-  "tag": "台積電",
-  "importance_score": 56.1,
-  "background": "外資高盛證券（Goldman Sachs）近日發布研究報告，大幅調高台積電（TSMC）目標價至 3,500 元，在樂觀情境下甚至上看 5,000 元。報告指出，受惠於人工智慧（AI）及先進製程的強勁需求，台積電目前的估值本益比僅約 10.8 倍，顯示市場可能低估其成長潛力，預期股價仍有顯著上漲空間。此消息帶動台指期夜盤表現強勁，一度攻克 37,000 點大關。在產能佈局方面，台積電正式拍板美國德州新廠投資案，預計投入 226 億美元（約新台幣 7,485 億元），鎖定 2 奈米或更先進製程，並規劃於 2031 年正式啟用。台積電董事長魏哲家表示，此項投資展現了客戶對公司產品的信任，以及市場對高階晶片的龐大需求。業界分析，德州廠的設立象徵台積電邁入「美國製造 2.0」時代，旨在鞏固北美市場地位，並透過在地化建構「AI 一條龍」生態系。此外，台積電於亞利桑那州鳳凰城的第 5 座晶圓廠日前也已舉行動土典禮。透過德州與亞利桑那州的「雙製造中心」配置，台積電不僅能就近服務北美客戶，亦能有效分散單一地區的製造風險，強化供應鏈韌性。德州新廠第一階段預計將為當地創造 2,099 個工作機會，並吸引相關供應鏈夥伴進駐。儘管市場前景看好，台積電在海外擴張過程中仍面臨法律訴訟與地緣政治等挑戰。然而，法人機構如里昂證券（CLSA）亦同步看好其後市，將目標價調升至 3,700 元，顯示國際資本市場對台積電在半導體產業鏈中的核心地位持肯定態度。",
-  "category": "科技"
+  "notice": "投資預測具市場波動風險，目標價僅供參考；海外設廠之法律訴訟與營運挑戰仍需審慎評估。",
+  "published_at": "2026-12-17T03:20:15+08:00"
 }
