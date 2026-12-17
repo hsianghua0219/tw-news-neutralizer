@@ -1124,6 +1124,27 @@
     const toggleBtn = els.introEmergencyToggle;
     if (!block || !listEl) return;
 
+    const errInfo = state.introEmergencyError;
+    if (errInfo) {
+      block.hidden = false;
+      const errTime = errInfo.timestamp ? formatTime(errInfo.timestamp) : "";
+      if (metaEl) {
+        metaEl.textContent = errTime ? `來源讀取異常 · ${errTime}` : "來源讀取異常";
+      }
+      if (toggleBtn) toggleBtn.hidden = true;
+
+      listEl.innerHTML = `
+        <div class="intro-emergency-error-log" role="alert">
+          <div class="intro-emergency-error-title">無法取得急難快報來源資料</div>
+          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || "NCDR RSS 讀取失敗。")}</p>
+          <pre class="intro-emergency-error-detail">${escapeHtml(
+            `[ERROR LOG] ${errInfo.timestamp || ""}\nURL: ${errInfo.url || ""}\nDetail: ${errInfo.detail || "Unknown error"}`
+          )}</pre>
+        </div>
+      `;
+      return;
+    }
+
     const alerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
     if (!alerts.length) {
       block.hidden = true;

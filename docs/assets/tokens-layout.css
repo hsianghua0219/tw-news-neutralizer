@@ -419,6 +419,41 @@ body {
   color: var(--ink);
 }
 
+.intro-emergency-error-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.intro-emergency-error-title {
+  font-family: var(--heading-font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--notice-fg);
+}
+
+.intro-emergency-error-msg {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.intro-emergency-error-detail {
+  margin: 2px 0 0;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px dashed var(--notice-bd);
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-x: auto;
+}
+
 /* 2. 簡易七日天氣區塊（Open-Meteo 全臺綜合） */
 .intro-weather-note {
   margin: 0 0 10px;
