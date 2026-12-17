@@ -22,7 +22,9 @@
   <script defer src="./js/interactions.js"></script>
 </head>
 <body>
-  <header class="masthead">
+  <div id="masthead-spacer" class="masthead-spacer" aria-hidden="true"></div>
+  <header id="site-header" class="masthead">
+    <div class="masthead-inner">
       <div class="masthead-brand">
         <a href="./index.html" aria-label="臺灣觀聞摘錄首頁" class="brand-lockup">
           <span class="kicker">T.O.N.E.R.・據事直書・兼聽則明</span>
@@ -40,16 +42,67 @@
         </a>
       </div>
       <div class="theme-switch" role="group" aria-label="色彩主題">
-      <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-      </button>
-      <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
+        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <nav id="slot-nav" class="publication-nav" aria-label="版面分頁切換">
+  <section id="intro-dashboard" class="intro-dashboard" aria-label="進站首頁看板">
+    <div class="intro-dashboard-inner">
+      <section id="intro-emergency-block" class="intro-block intro-emergency-block" aria-labelledby="intro-emergency-heading" hidden>
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-emergency-heading" class="intro-block-title">急難快報</h2>
+            <span id="intro-emergency-meta" class="intro-block-meta"></span>
+          </div>
+          <button id="intro-emergency-toggle" type="button" class="intro-toggle-btn" aria-expanded="false" hidden>展開全部</button>
+        </div>
+        <div id="intro-emergency-list" class="intro-emergency-list"></div>
+      </section>
+
+      <section id="intro-weather-block" class="intro-block intro-weather-block" aria-labelledby="intro-weather-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-weather-heading" class="intro-block-title">全臺七日天氣概況</h2>
+            <span id="intro-weather-meta" class="intro-block-meta"></span>
+          </div>
+        </div>
+        <p id="intro-weather-note" class="intro-weather-note" hidden></p>
+        <div id="intro-weather-grid" class="intro-weather-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="intro-summary-block" class="intro-block intro-summary-block" aria-labelledby="intro-summary-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-summary-heading" class="intro-block-title">24 小時新聞摘要懶人包</h2>
+            <span id="intro-summary-meta" class="intro-block-meta"></span>
+          </div>
+          <button id="intro-summary-toggle" type="button" class="intro-toggle-btn" aria-expanded="false" hidden>展開完整彙整</button>
+        </div>
+        <div id="intro-summary-body" class="intro-summary-body"></div>
+      </section>
+
+      <section id="intro-focus-block" class="intro-block intro-focus-block" aria-labelledby="intro-focus-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-focus-heading" class="intro-block-title">重點關注</h2>
+            <span id="intro-focus-meta" class="intro-block-meta"></span>
+          </div>
+        </div>
+        <div id="intro-focus-list" class="intro-focus-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <div id="nav-dock-anchor" class="nav-dock-anchor" aria-hidden="true"></div>
+  <div id="nav-spacer" class="nav-spacer" aria-hidden="true"></div>
+
+  <nav id="slot-nav" class="publication-nav" aria-label="版面分頁切換" data-nav-phase="bottom">
     <div class="publication-nav-inner">
       <button class="pub-tab" type="button" data-view="live" aria-current="page">即時</button>
       <button class="pub-tab" type="button" data-view="editions" aria-current="false">多源彙整</button>
@@ -59,7 +112,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
     <section class="news-section" aria-label="本報內容閱覽">
       <div class="section-header-row">
         <span id="edition-date" class="edition-date" aria-live="polite"></span>
