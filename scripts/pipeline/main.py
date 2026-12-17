@@ -16,11 +16,14 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import traceback
 from typing import Any
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+for _p in (str(SCRIPTS_DIR), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from pipeline.edition import DEFAULT_EDITION_PROMPT_FILE, DEFAULT_WRITER_MODEL, run_edition
 from pipeline.publish import (
@@ -83,8 +86,10 @@ def main() -> None:
         return
 
     if args.summary and not (args.digest or args.neutralize or args.full):
-        from scripts.pipeline.summary_24h import run_summary_24h_pipeline
-        run_summary_24h_pipeline(dry_run=args.dry_run)
+        from pipeline.summary_24h import run_summary_24h_pipeline
+        summary_res = run_summary_24h_pipeline(dry_run=args.dry_run, target_dt=now_taipei())
+        if summary_res is None:
+            sys.exit(1)
         return
 
     run_dt = now_taipei()
@@ -205,10 +210,13 @@ def main() -> None:
 
         if (args.summary or args.full) and not args.dry_run:
             try:
-                from scripts.pipeline.summary_24h import run_summary_24h_pipeline
-                run_summary_24h_pipeline(dry_run=args.dry_run)
+                from pipeline.summary_24h import run_summary_24h_pipeline
+                summary_res = run_summary_24h_pipeline(dry_run=args.dry_run, target_dt=run_dt)
+                if summary_res is None:
+                    print("[警告] 24 小時新聞摘要產出未完成（回傳空結果，不影響正刊發布）")
             except Exception as sum_exc:
                 print(f"[警告] 24 小時新聞摘要產出失敗（不影響正刊發布）：{sum_exc}")
+                traceback.print_exc()
 
         log_file = publish_run_log(
             run_dt=run_dt,

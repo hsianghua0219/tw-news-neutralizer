@@ -341,23 +341,31 @@ async function fetchViaCloudflareCache(cfg, { forceRefresh = false } = {}) {
   const statusVer = toCacheVersionToken(
     syncMeta.ai_summary_updated_at || syncMeta.last_pipeline_run_at || syncMeta.last_github_sync_at || "live"
   );
-  const [statusPayload, articlesPayload, topicsPayload] = await Promise.all([
+  const fetchRestCollectionAll = async (colName, pageSize, verToken) => {
+    const allDocs = [];
+    let pageToken = "";
+    for (let page = 0; page < 5; page += 1) {
+      const qs = [
+        `pageSize=${pageSize}`,
+        keyParam,
+        verToken ? `v=${encodeURIComponent(verToken)}` : "",
+        pageToken ? `pageToken=${encodeURIComponent(pageToken)}` : "",
+      ].filter(Boolean).join("&");
+      const payload = await fetchCacheableRestJson(`${prefix}/${colName}?${qs}`, { forceRefresh });
+      allDocs.push(...normalizeCollectionDocsFromRest(payload));
+      pageToken = typeof payload?.nextPageToken === "string" ? payload.nextPageToken.trim() : "";
+      if (!pageToken) break;
+    }
+    return allDocs;
+  };
+
+  const [statusPayload, rawArticleDocs, rawTopicDocs] = await Promise.all([
     fetchCacheableRestJson(
       `${prefix}/system_status/main?${[keyParam, statusVer ? `v=${encodeURIComponent(statusVer)}` : ""].filter(Boolean).join("&")}`,
       { forceRefresh }
     ).catch(() => null),
-    needPipeline
-      ? fetchCacheableRestJson(
-          `${prefix}/articles?${["pageSize=200", keyParam, pipelineVer ? `v=${encodeURIComponent(pipelineVer)}` : ""].filter(Boolean).join("&")}`,
-          { forceRefresh }
-        )
-      : Promise.resolve(null),
-    needTopics
-      ? fetchCacheableRestJson(
-          `${prefix}/topics?${["pageSize=100", keyParam, topicsVer ? `v=${encodeURIComponent(topicsVer)}` : ""].filter(Boolean).join("&")}`,
-          { forceRefresh }
-        )
-      : Promise.resolve(null),
+    needPipeline ? fetchRestCollectionAll("articles", 200, pipelineVer) : Promise.resolve([]),
+    needTopics ? fetchRestCollectionAll("topics", 100, topicsVer) : Promise.resolve([]),
   ]);
 
   let systemStatus = null;
@@ -372,8 +380,8 @@ async function fetchViaCloudflareCache(cfg, { forceRefresh = false } = {}) {
     }
   }
 
-  const articles = needPipeline ? normalizeArticlesList(normalizeCollectionDocsFromRest(articlesPayload)) : [];
-  const topics = needTopics ? normalizeTopicsList(normalizeCollectionDocsFromRest(topicsPayload)) : [];
+  const articles = needPipeline ? normalizeArticlesList(rawArticleDocs) : [];
+  const topics = needTopics ? normalizeTopicsList(rawTopicDocs) : [];
 
   return {
     syncMeta,

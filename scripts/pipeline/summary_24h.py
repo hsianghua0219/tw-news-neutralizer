@@ -3,13 +3,13 @@
 
 架構與規格：
 1. 動態取得台北當日日期（YYYY年MM月DD日）。
-2. 發送 3 組固定 Bing 關鍵字搜尋請求，並嚴格依據 pubDate 過濾掉非當日報導。
+2. 發送 3 組固定 Bing 關鍵字搜尋請求，並嚴格依據發布時間過濾掉非當日報導。
 3. 雙 Gemma 模型交替搜尋與總結（最多兩輪）：
    - 第 1 棒（Gemma A）：評估今日新聞廣度；充足則直接輸出終稿；不足則產出階段性上下文與新關鍵字。
    - 第 2 棒（Gemma B，僅在需要補強時觸發）：依新關鍵字重搜並過濾當日新聞，結合第 1 棒上下文強制收斂終稿。
 4. 儲存與持久化：
    - 結果直接寫入 Firebase Cloud Firestore 之固定狀態文件 `system_status/main` 下的 `ai_summary_24h` 欄位（覆蓋舊內容）。
-   - 嚴格禁止寫回 GitHub，不產生或提交任何 lazy load JSON 檔案至 Git。
+   - 嚴格禁止寫回 GitHub，不產生或提交任何懶人包 JSON 檔案至 Git。
 """
 from __future__ import annotations
 
@@ -17,65 +17,31 @@ import argparse
 from datetime import datetime, timezone
 import email.utils
 import json
-import os
 from pathlib import Path
 import re
 import sys
 from typing import Any
 from zoneinfo import ZoneInfo
 
+SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-
-try:
-    from scripts.tools.tool_ai import (
-        GEMMA_SEMANTIC_MODELS,
-        build_json_generation_config,
-        call_with_fallback_chain,
-        compact_text,
-        create_genai_client,
-        now_taipei,
-        parse_json_dict,
-    )
-except ImportError:
-    GEMMA_SEMANTIC_MODELS = ("gemma-4-31b-it", "gemma-4-26b-a4b-it")
-
-    def now_taipei() -> datetime:
-        return datetime.now(TAIPEI_TZ)
-
-    def parse_json_dict(raw: str | None) -> dict[str, Any] | None:
-        text = str(raw or "").strip()
-        if not text:
-            return None
-        try:
-            return json.loads(text)
-        except Exception:
-            match = re.search(r"\{.*\}", text, re.DOTALL)
-            if match:
-                try:
-                    return json.loads(match.group(0))
-                except Exception:
-                    pass
-        return None
-
-    def create_genai_client(*args: Any, **kwargs: Any) -> Any:
-        raise RuntimeError("google-genai 未安裝，請先執行 pip install -r requirements.txt")
-
-    def call_with_fallback_chain(*args: Any, **kwargs: Any) -> Any:
-        raise RuntimeError("google-genai 未安裝，請先執行 pip install -r requirements.txt")
-
-    def build_json_generation_config(*args: Any, **kwargs: Any) -> Any:
-        return {}
-
-    def compact_text(val: Any) -> str:
-        return str(val or "").strip()
-
+for _p in (str(SCRIPTS_DIR), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
+DEFAULT_GEMMA_MODELS: tuple[str, ...] = ("gemma-4-31b-it", "gemma-4-26b-a4b-it")
 
 ROUND1_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round1.md"
 ROUND2_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round2.md"
+
+
+def _now_taipei() -> datetime:
+    try:
+        from tools.tool_ai import now_taipei
+        return now_taipei()
+    except Exception:
+        return datetime.now(TAIPEI_TZ)
 
 
 def format_taipei_date_label(dt: datetime) -> str:
@@ -85,7 +51,7 @@ def format_taipei_date_label(dt: datetime) -> str:
 
 
 def parse_rfc822_datetime(raw_str: str) -> datetime | None:
-    """解析 RFC-822 / GMT / ISO 時戳字串為具時區之 datetime 物件。"""
+    """解析 RFC-822 / GMT / ISO / 常見時戳字串為具時區之 datetime 物件。"""
     s = str(raw_str or "").strip()
     if not s:
         return None
@@ -97,12 +63,18 @@ def parse_rfc822_datetime(raw_str: str) -> datetime | None:
     except Exception:
         pass
     try:
-        dt = datetime.fromisoformat(s)
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt
     except Exception:
         pass
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            dt = datetime.strptime(s, fmt)
+            return dt.replace(tzinfo=TAIPEI_TZ)
+        except Exception:
+            continue
     return None
 
 
@@ -136,7 +108,7 @@ def filter_same_day_news(
             continue
         link = str(item.get("link") or item.get("url") or "").strip()
         clean_link = link.rstrip("/").lower()
-        if clean_link in seen_urls:
+        if clean_link and clean_link in seen_urls:
             continue
 
         raw_pub = str(item.get("pubDate") or item.get("published_at") or "").strip()
@@ -148,9 +120,12 @@ def filter_same_day_news(
         if pub_taipei.date() != target_date:
             continue
 
-        seen_urls.add(clean_link)
+        if clean_link:
+            seen_urls.add(clean_link)
         title = clean_html_text(str(item.get("title") or ""))
-        desc = clean_html_text(str(item.get("description") or item.get("summary") or ""))
+        desc = clean_html_text(
+            str(item.get("snippet") or item.get("description") or item.get("summary") or "")
+        )
         source = str(item.get("source") or item.get("publisher") or "").strip()
 
         valid_items.append({
@@ -180,13 +155,14 @@ def format_news_items_for_prompt(items: list[dict[str, Any]], max_items: int = 3
     return "\n".join(lines)
 
 
-def fetch_bing_news_queries(queries: list[str], target_dt: datetime) -> list[dict[str, Any]]:
-    """針對一組關鍵字向 Bing 發送搜尋請求並集中執行同日篩選。"""
-    try:
-        from scripts.tools.tool_web import search_bing_news_rss
-    except Exception as imp_exc:
-        print(f"[警告] tool_web 載入失敗：{imp_exc}")
-        return []
+def fetch_bing_news_queries(
+    queries: list[str],
+    target_dt: datetime,
+    *,
+    allow_google_fallback: bool = True,
+) -> list[dict[str, Any]]:
+    """針對一組關鍵字向 Bing News RSS 發送搜尋請求並集中執行嚴格同日篩選。"""
+    from tools.tool_web import search_bing_news_rss, search_google_news_rss
 
     raw_collected: list[dict[str, Any]] = []
     for q in queries:
@@ -194,13 +170,66 @@ def fetch_bing_news_queries(queries: list[str], target_dt: datetime) -> list[dic
         if not clean_q:
             continue
         try:
-            feed_items = search_bing_news_rss(clean_q, count=25)
+            feed_items = search_bing_news_rss(clean_q, per_keyword_limit=15, timeout_sec=8.0)
+            print(f"  - Bing RSS [{clean_q}] 取得 {len(feed_items)} 筆原始結果")
             raw_collected.extend(feed_items)
         except Exception as exc:
             print(f"[警告] Bing 搜尋失敗 [{clean_q}]：{exc}")
 
     filtered = filter_same_day_news(raw_collected, target_dt)
+    if not filtered and allow_google_fallback:
+        print("[提示] Bing RSS 未取得當日有效條目，啟動 Google News RSS 補檢...")
+        g_collected: list[dict[str, Any]] = []
+        for q in queries[:3]:
+            clean_q = str(q or "").strip()
+            if not clean_q:
+                continue
+            try:
+                g_items = search_google_news_rss(clean_q, per_keyword_limit=15, timeout_sec=8.0)
+                print(f"  - Google RSS [{clean_q}] 取得 {len(g_items)} 筆原始結果")
+                g_collected.extend(g_items)
+            except Exception as exc:
+                print(f"[警告] Google RSS 補檢失敗 [{clean_q}]：{exc}")
+        filtered = filter_same_day_news(g_collected, target_dt)
+
     return filtered
+
+
+def _call_summary_model(
+    client: Any,
+    model_chain: list[str],
+    prompt_text: str,
+) -> dict[str, Any] | None:
+    """呼叫 Gemma / Gemini 模型鏈並安全解析 JSON 結果。"""
+    from tools.tool_ai import (
+        build_json_generation_config,
+        call_with_fallback_chain,
+        parse_json_dict,
+    )
+
+    gen_config = build_json_generation_config(
+        temperature=0.2,
+        thinking_level="MINIMAL",
+        max_output_tokens=3072,
+    )
+    response, used_model = call_with_fallback_chain(
+        client=client,
+        model_chain=model_chain,
+        prompt=prompt_text,
+        config=gen_config,
+        max_retries=2,
+        primary_max_retries=0,
+    )
+    print(f"  -> 實際採納模型：{used_model}")
+    raw_text = (getattr(response, "text", "") or "").strip()
+    if not raw_text:
+        print("[警告] 模型回傳空白內容。")
+        return None
+    try:
+        return parse_json_dict(raw_text, extract_brace_fallback=True)
+    except Exception as exc:
+        print(f"[警告] 模型輸出 JSON 解析失敗（{exc}），前段內容：{raw_text[:200]}")
+        return None
 
 
 def run_summary_round1(
@@ -220,16 +249,8 @@ def run_summary_round1(
         .replace("{{NEWS_INPUT}}", formatted_news)
     )
 
-    gen_config = build_json_generation_config(temperature=0.2, max_output_tokens=3072)
-    response = call_with_fallback_chain(
-        client=client,
-        model=model_name,
-        prompt=prompt_text,
-        config=gen_config,
-        fallback_models=[m for m in GEMMA_SEMANTIC_MODELS if m != model_name],
-    )
-    raw_text = getattr(response, "text", "") or ""
-    return parse_json_dict(raw_text)
+    chain = [model_name] + [m for m in DEFAULT_GEMMA_MODELS if m != model_name]
+    return _call_summary_model(client, chain, prompt_text)
 
 
 def run_summary_round2(
@@ -247,20 +268,12 @@ def run_summary_round2(
     formatted_news = format_news_items_for_prompt(round2_news_items, max_items=30)
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
-        .replace("{{INTERIM_CONTEXT}}", interim_context.strip())
+        .replace("{{INTERIM_CONTEXT}}", interim_context.strip() or "（無第一輪上下文）")
         .replace("{{ROUND2_NEWS_INPUT}}", formatted_news)
     )
 
-    gen_config = build_json_generation_config(temperature=0.2, max_output_tokens=3072)
-    response = call_with_fallback_chain(
-        client=client,
-        model=model_name,
-        prompt=prompt_text,
-        config=gen_config,
-        fallback_models=[m for m in GEMMA_SEMANTIC_MODELS if m != model_name],
-    )
-    raw_text = getattr(response, "text", "") or ""
-    return parse_json_dict(raw_text)
+    chain = [model_name] + [m for m in DEFAULT_GEMMA_MODELS if m != model_name]
+    return _call_summary_model(client, chain, prompt_text)
 
 
 def validate_and_normalize_summary(
@@ -272,7 +285,6 @@ def validate_and_normalize_summary(
     if not isinstance(raw_summary, dict):
         return None
 
-    # 有時模型將 summary 放在內層欄位
     inner = raw_summary.get("summary") if isinstance(raw_summary.get("summary"), dict) else raw_summary
 
     lead = str(inner.get("lead_summary") or inner.get("lead") or "").strip()
@@ -324,21 +336,14 @@ def persist_summary_to_firestore(summary_obj: dict[str, Any]) -> bool:
     將最新摘要寫入 Firebase Cloud Firestore 之固定狀態文件 `system_status/main` 下的 `ai_summary_24h` 欄位。
     絕不寫入 GitHub。
     """
-    try:
-        from scripts.tools.tool_firestore import (
-            get_firestore_client,
-            is_firestore_configured,
-        )
-    except Exception as imp_exc:
-        print(f"[警告] tool_firestore 載入失敗：{imp_exc}")
-        return False
+    from tools.tool_firestore import get_firestore_client, is_firestore_configured
 
     if not is_firestore_configured(require_write=True):
-        print("[警告] Firestore 寫入憑證未配置，無法寫入 system_status/main。")
+        print("[警告] Firestore 寫入憑證未配置（缺少 FIREBASE_SERVICE_ACCOUNT_JSON 或專案設定），無法寫入 system_status/main。")
         return False
 
     client = get_firestore_client(require_write=True)
-    now_iso = summary_obj.get("updated_at") or now_taipei().isoformat(timespec="seconds")
+    now_iso = summary_obj.get("updated_at") or _now_taipei().isoformat(timespec="seconds")
 
     try:
         current_status = client.get_document("system_status", "main") or {}
@@ -348,6 +353,7 @@ def persist_summary_to_firestore(summary_obj: dict[str, Any]) -> bool:
 
     current_status["ai_summary_24h"] = summary_obj
     current_status["updated_at"] = now_iso
+    current_status.setdefault("edition_total_count", 0)
 
     client.upsert_documents("system_status", [("main", current_status)])
     client.set_sync_meta({"ai_summary_updated_at": now_iso}, updated_at=now_iso)
@@ -364,37 +370,42 @@ def run_summary_24h_pipeline(
     """
     執行 24 小時新聞摘要自動產出全流程。
     """
-    run_dt = target_dt or now_taipei()
+    run_dt = target_dt or _now_taipei()
     date_label = format_taipei_date_label(run_dt)
     print(f"=== 開始執行 24 小時新聞摘要管線｜目標台北日期：{date_label} ===")
 
-    # 1. 第一輪搜尋：固定 3 組關鍵字
     round1_queries = [
         f"台灣 今日新聞 熱門話題 {date_label}",
         "台灣 網路輿論風向 熱門議題",
         "PTT Threads 熱門討論",
     ]
-    print(f"[第 1 輪] 向 Bing 搜尋 3 組關鍵字並過濾非當日條目...")
+    print("[第 1 輪] 向 Bing 搜尋 3 組關鍵字並過濾非當日條目...")
     round1_items = fetch_bing_news_queries(round1_queries, run_dt)
     print(f"[第 1 輪] 過濾後取得 {len(round1_items)} 篇今日有效報導。")
 
     if not round1_items:
-        print("[警告] 未能檢索到今日報導，嘗試以寬鬆台灣焦點關鍵字補充...")
-        fallback_queries = ["台灣 重點新聞 今日焦點", "立法院 行政院 今日"]
+        print("[警告] 第一輪未檢索到當日報導，改以台灣焦點補充關鍵字重試...")
+        fallback_queries = ["台灣 重點新聞 今日焦點", "立法院 行政院 民生 今日"]
         round1_items = fetch_bing_news_queries(fallback_queries, run_dt)
-        print(f"[第 1 輪補充] 過濾後取得 {len(round1_items)} 篇有效報導。")
+        print(f"[第 1 輪補充] 過濾後取得 {len(round1_items)} 篇當日有效報導。")
 
     if not round1_items:
-        print("[錯誤] 今日無任何有效新聞，無法產出摘要。")
+        print("[錯誤] 今日無任何符合當日時間的檢索新聞，無法產出 24 小時摘要。")
         return None
 
     if client is None:
-        client = create_genai_client()
+        from tools.tool_ai import create_genai_client, resolve_api_key
+        api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY", "GEMINI_KEY_WRITER")
+        client = create_genai_client(api_key)
 
-    model_a = GEMMA_SEMANTIC_MODELS[0]  # gemma-4-31b-it
-    model_b = GEMMA_SEMANTIC_MODELS[1]  # gemma-4-26b-a4b-it
+    try:
+        from tools.tool_ai import GEMMA_SEMANTIC_MODELS
+    except Exception:
+        GEMMA_SEMANTIC_MODELS = DEFAULT_GEMMA_MODELS
 
-    # 2. 第一棒處理（Gemma A）
+    model_a = GEMMA_SEMANTIC_MODELS[0]
+    model_b = GEMMA_SEMANTIC_MODELS[1] if len(GEMMA_SEMANTIC_MODELS) > 1 else GEMMA_SEMANTIC_MODELS[0]
+
     print(f"[第 1 棒] 呼叫 Gemma Model A ({model_a}) 進行今日新聞初審...")
     r1_result = run_summary_round1(client, round1_items, date_label, model_a)
 
@@ -402,37 +413,40 @@ def run_summary_24h_pipeline(
 
     if isinstance(r1_result, dict) and r1_result.get("status") == "complete":
         print("[第 1 棒] 判斷今日資訊已充足，一次到位產出終稿！")
-        final_summary_dict = validate_and_normalize_summary(r1_result.get("summary") or r1_result, date_label, run_dt)
+        final_summary_dict = validate_and_normalize_summary(
+            r1_result.get("summary") or r1_result,
+            date_label,
+            run_dt,
+        )
     elif isinstance(r1_result, dict) and r1_result.get("status") == "need_more_info":
         interim = str(r1_result.get("interim_context") or "").strip()
-        new_queries = r1_result.get("new_queries") or []
-        if isinstance(new_queries, list):
-            new_queries = [str(q).strip() for q in new_queries if str(q).strip()][:3]
-        print(f"[第 1 棒] 需進一步補充脈絡，產出 {len(new_queries)} 組新關鍵字：{new_queries}")
+        raw_queries = r1_result.get("new_queries") or []
+        new_queries = [str(q).strip() for q in raw_queries if str(q).strip()][:3] if isinstance(raw_queries, list) else []
+        print(f"[第 1 棒] 需補充延伸脈絡，產出 {len(new_queries)} 組新關鍵字：{new_queries}")
 
-        # 3. 第二輪搜尋與第二棒處理（Gemma B，僅觸發一次，強制終止）
         if new_queries:
-            print(f"[第 2 輪] 依新關鍵字向 Bing 發起補搜...")
+            print("[第 2 輪] 依新關鍵字向 Bing 發起補搜...")
             round2_items = fetch_bing_news_queries(new_queries, run_dt)
             print(f"[第 2 輪] 補搜取得 {len(round2_items)} 篇今日有效報導。")
         else:
             round2_items = []
 
-        print(f"[第 2 棒] 呼叫 Gemma Model B ({model_b}) 結合上下文與補搜報導進行終審定稿...")
+        print(f"[第 2 棒] 呼叫 Gemma Model B ({model_b}) 結合上下文與補搜報導強制終審定稿...")
         r2_result = run_summary_round2(client, interim, round2_items, date_label, model_b)
         final_summary_dict = validate_and_normalize_summary(r2_result, date_label, run_dt)
     else:
-        # Fallback: 若輸出格式無明確 status 欄位但包含 summary 內容
         final_summary_dict = validate_and_normalize_summary(r1_result, date_label, run_dt)
 
     if not final_summary_dict:
-        print("[錯誤] 雙 Gemma 管線未能成功產出有效新聞摘要。")
+        print("[錯誤] 雙 Gemma 管線未能成功產出有效新聞摘要結構。")
         return None
 
     print(f"[完成] 成功產出 24 小時新聞摘要：{final_summary_dict.get('window_label')}")
-    print(f"導讀長度：{len(final_summary_dict.get('lead_summary', ''))} 字｜"
-          f"焦點要點：{len(final_summary_dict.get('highlights', []))} 則｜"
-          f"深度門類：{len(final_summary_dict.get('full_sections', []))} 篇")
+    print(
+        f"導讀長度：{len(final_summary_dict.get('lead_summary', ''))} 字｜"
+        f"焦點要點：{len(final_summary_dict.get('highlights', []))} 則｜"
+        f"深度門類：{len(final_summary_dict.get('full_sections', []))} 篇"
+    )
 
     if output_path:
         output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -440,7 +454,10 @@ def run_summary_24h_pipeline(
         print(f"[本地除錯] 已寫入測試檔案：{output_path}")
 
     if not dry_run:
-        persist_summary_to_firestore(final_summary_dict)
+        ok = persist_summary_to_firestore(final_summary_dict)
+        if not ok:
+            print("[錯誤] 寫入 Firestore 失敗，請檢查 Firebase 憑證設定。")
+            return None
     else:
         print("[Dry Run] 略過寫入 Firestore。")
 

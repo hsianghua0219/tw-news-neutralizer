@@ -97,6 +97,8 @@
     detailCache: new Map(),
     introEmergencyAlerts: [],
     introEmergencyUpdatedAt: "",
+    introEmergencyLoaded: false,
+    introEmergencyError: null,
     introEmergencyExpanded: false,
     introWeather: null,
     introSummary: null,
@@ -837,20 +839,44 @@
 
   async function loadSystemStatus() {
     const fsData = await fetchFirestoreData();
-    if (fsData?.systemStatus) {
-      state.systemStatus = fsData.systemStatus;
-      return state.systemStatus;
-    }
-    const syncVer = toStaticVersionToken(fsData?.syncMeta?.last_github_sync_at || "");
-    const localStatus = await fetchJsonOrNull(
-      "./system_status.json",
-      syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
+    const fsStatus = fsData?.systemStatus && typeof fsData.systemStatus === "object" ? fsData.systemStatus : null;
+    const fetchedPipelineFromFs = Boolean(fsData?.routing?.fetchedPipelineFromFirestore);
+    const fsHasArchiveMeta = Boolean(
+      fsStatus && Array.isArray(fsStatus.recent_editions) && fsStatus.recent_editions.length && fsStatus.latest_edition
     );
-    if (localStatus && fsData?.syncMeta?.last_github_sync_at && !localStatus.last_github_sync_at) {
-      localStatus.last_github_sync_at = fsData.syncMeta.last_github_sync_at;
+
+    let localStatus = null;
+    if (!fetchedPipelineFromFs || !fsHasArchiveMeta) {
+      const syncVer = toStaticVersionToken(fsData?.syncMeta?.last_github_sync_at || "");
+      localStatus = await fetchJsonOrNull(
+        "./system_status.json",
+        syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
+      );
     }
-    state.systemStatus = localStatus;
-    return localStatus;
+
+    let mergedStatus = null;
+    if (localStatus && fsStatus) {
+      mergedStatus = { ...localStatus };
+      for (const [k, v] of Object.entries(fsStatus)) {
+        if (v !== undefined && v !== null) {
+          mergedStatus[k] = v;
+        }
+      }
+      if (!Array.isArray(fsStatus.recent_editions) || !fsStatus.recent_editions.length) {
+        if (Array.isArray(localStatus.recent_editions)) mergedStatus.recent_editions = localStatus.recent_editions;
+      }
+      if (!fsStatus.latest_edition && localStatus.latest_edition) {
+        mergedStatus.latest_edition = localStatus.latest_edition;
+      }
+    } else {
+      mergedStatus = fsStatus || localStatus || null;
+    }
+
+    if (mergedStatus && fsData?.syncMeta?.last_github_sync_at && !mergedStatus.last_github_sync_at) {
+      mergedStatus.last_github_sync_at = fsData.syncMeta.last_github_sync_at;
+    }
+    state.systemStatus = mergedStatus;
+    return mergedStatus;
   }
 
   async function loadFeedsAndTopics(onAfterRender) {
@@ -1080,19 +1106,80 @@
     }
   }
 
+  async function fetchJsonWithDiagnostics(url, timeoutMs = 6000) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, {
+        cache: "no-cache",
+        headers: { Accept: "application/json" },
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!res.ok) {
+        return {
+          ok: false,
+          data: null,
+          error: `HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}`,
+        };
+      }
+      const data = await res.json();
+      if (!data || typeof data !== "object") {
+        return { ok: false, data: null, error: "來源回傳非預期 JSON 物件格式" };
+      }
+      return { ok: true, data, error: "" };
+    } catch (err) {
+      const isAbort = err && typeof err === "object" && err.name === "AbortError";
+      const reason = isAbort
+        ? `請求逾時（超過 ${timeoutMs}ms）`
+        : err instanceof Error
+          ? `${err.name}: ${err.message}`
+          : String(err || "未知連線錯誤");
+      return { ok: false, data: null, error: reason };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
   async function loadNcdrActiveAlerts(onAfterUpdate) {
     const feedUrl = String(state.systemStatus?.ncdr_feed_url || NCDR_DEFAULT_FEED_URL).trim();
-    let payload = isSafeHttpUrl(feedUrl) ? await fetchJsonWithTimeout(feedUrl, 6000) : null;
-    if (!payload) {
-      payload = await fetchJsonOrNull("./ncdr_alerts.json", { cache: "no-cache" });
+    let payload = null;
+    let fetchErrMsg = "";
+
+    if (isSafeHttpUrl(feedUrl)) {
+      const primaryRes = await fetchJsonWithDiagnostics(feedUrl, 6000);
+      if (primaryRes.ok) {
+        payload = primaryRes.data;
+      } else {
+        fetchErrMsg = primaryRes.error || "無法讀取 NCDR 來源 RSS";
+      }
+    } else {
+      fetchErrMsg = `不合法的急難來源網址：${feedUrl || "(空白)"}`;
     }
 
+    if (!payload) {
+      const fallbackData = await fetchJsonOrNull("./ncdr_alerts.json", { cache: "no-cache" });
+      if (fallbackData && typeof fallbackData === "object") {
+        payload = fallbackData;
+        fetchErrMsg = "";
+      }
+    }
+
+    state.introEmergencyLoaded = true;
     if (payload && typeof payload === "object") {
       state.introEmergencyUpdatedAt = String(payload.updated || "").trim();
       state.introEmergencyAlerts = filterActiveNcdrEntries(payload, Date.now());
+      state.introEmergencyError = null;
     } else {
+      const nowIso = new Date().toISOString();
       state.introEmergencyUpdatedAt = "";
       state.introEmergencyAlerts = [];
+      state.introEmergencyError = {
+        url: feedUrl,
+        message: "急難快報來源 RSS 讀取失敗（請檢視網路連線、跨網域 CORS 限制或來源狀態）。",
+        detail: fetchErrMsg || "Fetch returned empty or invalid JSON",
+        timestamp: nowIso,
+      };
+      console.error("[TonerApp][NCDR RSS] 急難快報來源抓取失敗：", state.introEmergencyError);
     }
 
     if (typeof onAfterUpdate === "function") onAfterUpdate();

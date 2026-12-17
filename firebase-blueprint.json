@@ -316,6 +316,14 @@
           "type": "string",
           "maxLength": 64,
           "description": "Last successful daily GitHub sync timestamp."
+        },
+        "ai_summary_24h": {
+          "type": "object",
+          "description": "24-hour AI news digest summary (lead_summary, highlights, full_sections, updated_at, window_label); stored exclusively in Firestore and excluded from GitHub sync."
+        },
+        "intro_dashboard": {
+          "type": "object",
+          "description": "Optional intro dashboard override payload stored in Firestore only."
         }
       },
       "required": ["updated_at", "edition_total_count"]

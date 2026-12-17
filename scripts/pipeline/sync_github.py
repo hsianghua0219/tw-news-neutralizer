@@ -320,8 +320,8 @@ def prepare_github_archive(
 def finalize_github_archive(
     *,
     manifest_file: str = DEFAULT_MANIFEST_PATH,
-    retain_article_days: int = 7,
-    retain_log_days: int = 2,
+    retain_article_days: int = 1,
+    retain_log_days: int = 1,
     now_dt: datetime | None = None,
 ) -> dict[str, Any]:
     """
@@ -342,11 +342,13 @@ def finalize_github_archive(
     exported_log_ids = {str(x).strip() for x in (manifest.get("exported_log_ids") or []) if str(x).strip()}
 
     client = get_firestore_client(require_write=True)
+    meta_now = client.get_sync_meta()
     article_docs = client.list_collection_docs("articles")
     log_docs = client.list_collection_docs("run_logs")
+    stage_docs = client.list_collection_docs("stage_cache")
     status_doc = client.get_document("system_status", "main") or {}
 
-    article_cutoff = base_dt - timedelta(days=max(1, int(retain_article_days)))
+    article_cutoff = base_dt - timedelta(days=max(0, int(retain_article_days)))
     articles_to_update: list[tuple[str, dict[str, Any]]] = []
     articles_to_delete: list[str] = []
     pruned_articles = 0
@@ -357,7 +359,12 @@ def finalize_github_archive(
         if not fp:
             continue
         is_synced = "1" if (fp in exported_fps or str(raw_doc.get("synced_to_github") or "").strip() == "1") else "0"
-        doc_dt = _parse_yymmdd_date(raw_doc.get("date")) or parse_iso_taipei(raw_doc.get("published_at"))
+        doc_dt = (
+            _parse_yymmdd_date(raw_doc.get("date"))
+            or parse_iso_taipei(raw_doc.get("published_at"))
+            or parse_iso_taipei(raw_doc.get("updated_at"))
+            or parse_iso_taipei(raw_doc.get("generated_at"))
+        )
         if is_synced == "1" and doc_dt is not None and doc_dt.date() < article_cutoff.date():
             articles_to_delete.append(fp)
             pruned_articles += 1
@@ -372,7 +379,7 @@ def finalize_github_archive(
     if articles_to_delete:
         client.delete_documents("articles", articles_to_delete)
 
-    log_cutoff = base_dt - timedelta(days=max(1, int(retain_log_days)))
+    log_cutoff = base_dt - timedelta(days=max(0, int(retain_log_days)))
     logs_to_update: list[tuple[str, dict[str, Any]]] = []
     logs_to_delete: list[str] = []
     pruned_logs = 0
@@ -398,6 +405,24 @@ def finalize_github_archive(
     if logs_to_delete:
         client.delete_documents("run_logs", logs_to_delete)
 
+    # 清理逾期待留的 stage_cache（寫入閒置時清理超過 1 天之暫存分塊）
+    pruned_stage_cache = 0
+    if str(meta_now.get("pipeline_write_state") or "").strip().lower() != "writing" and stage_docs:
+        stage_cutoff = base_dt - timedelta(days=1)
+        stale_stage_ids: list[str] = []
+        for raw_stage in stage_docs:
+            if not isinstance(raw_stage, dict):
+                continue
+            sid = str(raw_stage.get("_doc_id") or raw_stage.get("chunk_key") or "").strip()
+            if not sid:
+                continue
+            st_dt = parse_iso_taipei(raw_stage.get("updated_at"))
+            if st_dt is None or st_dt.date() < stage_cutoff.date():
+                stale_stage_ids.append(sid)
+        if stale_stage_ids:
+            client.delete_documents("stage_cache", stale_stage_ids)
+            pruned_stage_cache = len(stale_stage_ids)
+
     clean_status = {k: v for k, v in status_doc.items() if k != "_doc_id"}
     if clean_status:
         clean_status["last_github_sync_at"] = sync_at
@@ -414,6 +439,7 @@ def finalize_github_archive(
                     "logs_exported": manifest.get("logs_exported", 0),
                     "pruned_articles": pruned_articles,
                     "pruned_logs": pruned_logs,
+                    "pruned_stage_cache": pruned_stage_cache,
                 },
                 ensure_ascii=False,
                 separators=(",", ":"),
@@ -423,7 +449,7 @@ def finalize_github_archive(
     )
     print(
         f"[每日同步完成] last_github_sync_at={sync_at}｜"
-        f"清理逾期待留文章 {pruned_articles} 筆、日誌 {pruned_logs} 筆"
+        f"清理逾期待留文章 {pruned_articles} 筆、日誌 {pruned_logs} 筆、階段暫存 {pruned_stage_cache} 筆"
     )
     return {
         "finalized": True,
@@ -431,6 +457,7 @@ def finalize_github_archive(
         "last_github_sync_date": sync_date,
         "pruned_articles": pruned_articles,
         "pruned_logs": pruned_logs,
+        "pruned_stage_cache": pruned_stage_cache,
     }
 
 
@@ -457,8 +484,8 @@ def main() -> None:
     parser.add_argument("--log-dir", type=str, default="output", help="日誌輸出根目錄")
     parser.add_argument("--pool-file", type=str, default="output/topic_candidate_pool.json", help="候選權重池檔案路徑")
     parser.add_argument("--manifest", type=str, default=DEFAULT_MANIFEST_PATH, help="兩階段同步 manifest 暫存檔")
-    parser.add_argument("--retain-article-days", type=int, default=7, help="已同步文章於 Firestore 保留天數")
-    parser.add_argument("--retain-log-days", type=int, default=2, help="已同步日誌於 Firestore 保留天數")
+    parser.add_argument("--retain-article-days", type=int, default=1, help="已同步文章於 Firestore 保留天數")
+    parser.add_argument("--retain-log-days", type=int, default=1, help="已同步日誌於 Firestore 保留天數")
     parser.add_argument("--github-output", type=str, default="", help="寫入 should_sync=true/false 的 GITHUB_OUTPUT 路徑")
     args = parser.parse_args()
 

@@ -22,7 +22,7 @@ on:
         default: false
         type: boolean
       mode:
-        description: "執行模式 (full / digest / neutralize / dry-run)"
+        description: "執行模式 (full / digest / neutralize / summary / dry-run)"
         required: true
         default: "full"
         type: choice
@@ -30,6 +30,7 @@ on:
           - full
           - digest
           - neutralize
+          - summary
           - dry-run
       hours:
         description: "RSS 時間窗（小時，預設 4）"
@@ -157,6 +158,9 @@ jobs:
               ;;
             neutralize)
               python scripts/pipeline/main.py --neutralize --slot "$RUN_LABEL" --max-editions "$MAX_EDITIONS"
+              ;;
+            summary)
+              python scripts/pipeline/main.py --summary --slot "$RUN_LABEL"
               ;;
             dry-run)
               python scripts/pipeline/main.py --dry-run --slot "$RUN_LABEL" --hours "$HOURS"
