@@ -251,8 +251,11 @@ def prepare_github_archive(
             {"updated_at": topics_updated_at, "count": len(topics_list), "topics": topics_list},
         )
 
-    # 3. 寫回 docs/system_status.json（含本次同步時間）
-    status_payload = {k: v for k, v in status_doc.items() if k != "_doc_id"}
+    # 3. 寫回 docs/system_status.json（含本次同步時間；嚴格排除不寫回 GitHub 的 ai_summary_24h 與 intro_dashboard）
+    status_payload = {
+        k: v for k, v in status_doc.items()
+        if k not in ("_doc_id", "ai_summary_24h", "intro_dashboard")
+    }
     if status_payload:
         status_payload["last_github_sync_at"] = now_iso
         write_json_file(docs_root / "system_status.json", status_payload)

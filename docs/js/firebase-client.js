@@ -338,13 +338,14 @@ async function fetchViaCloudflareCache(cfg, { forceRefresh = false } = {}) {
   const pipelineVer = toCacheVersionToken(syncMeta.last_pipeline_run_at || syncMeta.last_github_sync_at || "live");
   const topicsVer = toCacheVersionToken(syncMeta.topics_updated_at || syncMeta.last_github_sync_at || "live");
 
+  const statusVer = toCacheVersionToken(
+    syncMeta.ai_summary_updated_at || syncMeta.last_pipeline_run_at || syncMeta.last_github_sync_at || "live"
+  );
   const [statusPayload, articlesPayload, topicsPayload] = await Promise.all([
-    needPipeline
-      ? fetchCacheableRestJson(
-          `${prefix}/system_status/main?${[keyParam, pipelineVer ? `v=${encodeURIComponent(pipelineVer)}` : ""].filter(Boolean).join("&")}`,
-          { forceRefresh }
-        )
-      : Promise.resolve(null),
+    fetchCacheableRestJson(
+      `${prefix}/system_status/main?${[keyParam, statusVer ? `v=${encodeURIComponent(statusVer)}` : ""].filter(Boolean).join("&")}`,
+      { forceRefresh }
+    ).catch(() => null),
     needPipeline
       ? fetchCacheableRestJson(
           `${prefix}/articles?${["pageSize=200", keyParam, pipelineVer ? `v=${encodeURIComponent(pipelineVer)}` : ""].filter(Boolean).join("&")}`,
@@ -419,11 +420,9 @@ async function fetchViaFirestoreSdk(cfg, { forceRefresh = false } = {}) {
   const needPipeline = shouldFetchUnarchivedFromFirestore(syncMeta);
   const needTopics = shouldFetchTopicsFromFirestore(syncMeta);
 
-  const statusPromise = needPipeline
-    ? getDoc(doc(db, "system_status", "main")).catch((error) =>
-        handleFirestoreError(error, OperationType.GET, "system_status/main")
-      )
-    : Promise.resolve(null);
+  const statusPromise = getDoc(doc(db, "system_status", "main")).catch((error) =>
+    handleFirestoreError(error, OperationType.GET, "system_status/main")
+  );
 
   const articlesPromise = needPipeline
     ? getDocs(

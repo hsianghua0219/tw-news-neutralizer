@@ -1236,7 +1236,10 @@
     if (!data) {
       if (metaEl) metaEl.textContent = "";
       if (toggleBtn) toggleBtn.hidden = true;
-      bodyEl.innerHTML = `<p class="intro-summary-lead">正在整理過去 24 小時新聞提要…</p>`;
+      const msg = state.introSummaryLoaded
+        ? "目前暫無 24 小時新聞摘要紀錄。"
+        : "正在整理過去 24 小時新聞提要…";
+      bodyEl.innerHTML = `<p class="intro-summary-lead">${escapeHtml(msg)}</p>`;
       return;
     }
 

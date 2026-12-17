@@ -625,6 +625,10 @@ def _update_system_status(
     }
     if existing.get("last_github_sync_at"):
         status_payload["last_github_sync_at"] = existing["last_github_sync_at"]
+    if existing.get("ai_summary_24h"):
+        status_payload["ai_summary_24h"] = existing["ai_summary_24h"]
+    if existing.get("intro_dashboard"):
+        status_payload["intro_dashboard"] = existing["intro_dashboard"]
 
     if use_firestore:
         client = get_firestore_client(require_write=True)

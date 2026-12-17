@@ -52,6 +52,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--digest", action="store_true", help="僅執行第一階段即時摘要與正刊線索篩選")
     parser.add_argument("--neutralize", action="store_true", help="僅執行第二階段正刊長文生成")
     parser.add_argument("--full", action="store_true", help="完整執行摘要 ＋ 正刊長文 ＋ 議題追蹤")
+    parser.add_argument("--summary", action="store_true", help="執行 24 小時新聞摘要懶人包管線（存入 Firestore，不寫回 GitHub）")
     parser.add_argument("--skip-topic", action="store_true", help="略過議題追蹤")
     parser.add_argument("--force-topic", action="store_true", help="忽略每日一次限制，強制執行議題追蹤")
     parser.add_argument("--enable-fulltext", action="store_true", help="對搜尋連結啟用 trafilatura 正文擷取與壓縮")
@@ -79,6 +80,11 @@ def main() -> None:
     args = parse_args()
     if args.reset:
         clean_test_json(dry_run=args.dry_run)
+        return
+
+    if args.summary and not (args.digest or args.neutralize or args.full):
+        from scripts.pipeline.summary_24h import run_summary_24h_pipeline
+        run_summary_24h_pipeline(dry_run=args.dry_run)
         return
 
     run_dt = now_taipei()
@@ -196,6 +202,13 @@ def main() -> None:
                 once_per_day=not args.force_topic,
                 enable_fulltext=args.enable_fulltext,
             )
+
+        if (args.summary or args.full) and not args.dry_run:
+            try:
+                from scripts.pipeline.summary_24h import run_summary_24h_pipeline
+                run_summary_24h_pipeline(dry_run=args.dry_run)
+            except Exception as sum_exc:
+                print(f"[警告] 24 小時新聞摘要產出失敗（不影響正刊發布）：{sum_exc}")
 
         log_file = publish_run_log(
             run_dt=run_dt,
