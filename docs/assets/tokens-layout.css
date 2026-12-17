@@ -62,7 +62,18 @@ html[data-text-size="standard"] { --base-size: 16px; font-size: var(--base-size)
 html[data-text-size="large"]    { --base-size: 18px; font-size: var(--base-size); }
 html[data-text-size="xlarge"]   { --base-size: 20px; font-size: var(--base-size); }
 
+:root {
+  --header-full-height: 82px;
+  --header-compact-height: 62px;
+  --header-current-height: var(--header-full-height);
+  --nav-height: 46px;
+}
+
 * { box-sizing: border-box; }
+
+html, body {
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
@@ -76,26 +87,54 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.masthead, main, footer {
+.masthead-inner, .intro-dashboard-inner, main, footer {
   max-width: 900px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
 @media (min-width: 640px) {
-  .masthead, main, footer {
+  .masthead-inner, .intro-dashboard-inner, main, footer {
     padding: 0 20px;
   }
 }
 
-/* 報頭區塊：層級分明、排版簡約典雅 */
+/* 報頭佔位器與固定報頭：維持文件流座標穩定，閱讀時微幅縮減留白 */
+.masthead-spacer {
+  height: var(--header-full-height);
+  width: 100%;
+  pointer-events: none;
+}
+
 .masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.18s ease;
+}
+
+.masthead.is-compact {
+  border-bottom-color: var(--border);
+}
+
+.masthead-inner {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   padding-top: 20px;
   padding-bottom: 12px;
   gap: 12px;
+  transition: padding 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.masthead.is-compact .masthead-inner {
+  padding-top: 9px;
+  padding-bottom: 7px;
+  align-items: center;
 }
 
 .masthead-brand a {
@@ -116,6 +155,13 @@ body {
   letter-spacing: 0.12em;
   color: var(--muted);
   margin-bottom: 3px;
+  transition: font-size 0.18s cubic-bezier(0.2, 0.9, 0.3, 1), margin-bottom 0.18s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.18s ease;
+}
+
+.masthead.is-compact .kicker {
+  font-size: 0.66rem;
+  margin-bottom: 1px;
+  opacity: 0.85;
 }
 
 .brand-title-row {
@@ -133,6 +179,12 @@ body {
   stroke-width: 1.85;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: width 0.18s cubic-bezier(0.2, 0.9, 0.3, 1), height 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.masthead.is-compact .brand-cat-icon {
+  width: 38px;
+  height: 26px;
 }
 
 .masthead h1 {
@@ -142,6 +194,11 @@ body {
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.15;
+  transition: font-size 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.masthead.is-compact h1 {
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
 }
 
 /* 主題切換器：柔和膠囊按鈕，具備足夠觸控區域 */
@@ -153,6 +210,7 @@ body {
   border-radius: 999px;
   padding: 3px;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .theme-button {
@@ -190,12 +248,484 @@ body {
   stroke-linejoin: round;
 }
 
-/* 頂部導覽列：平滑水平滑動、書報細線底框 */
+/* ==========================================================================
+   進站首頁看板 (Intro Dashboard)：報頭與導航列之間，民國報刊低對比質感
+   ========================================================================== */
+.intro-dashboard {
+  width: 100%;
+  min-height: calc(100dvh - var(--header-full-height) - var(--nav-height));
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.intro-dashboard-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.intro-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.intro-block[hidden] {
+  display: none;
+}
+
+.intro-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.intro-block-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.intro-block-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.intro-block-meta {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-toggle-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  min-height: 30px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.intro-toggle-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.intro-toggle-btn[hidden] {
+  display: none;
+}
+
+/* 1. 急難快報區塊（NCDR 即時生效警情） */
+.intro-emergency-block {
+  background: var(--notice-bg);
+  border-color: var(--notice-bd);
+}
+
+.intro-emergency-block .intro-block-head {
+  border-bottom-color: var(--notice-bd);
+  opacity: 0.95;
+}
+
+.intro-emergency-block .intro-block-title {
+  color: var(--notice-fg);
+}
+
+.intro-emergency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intro-emergency-item {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.intro-emergency-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.intro-emergency-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 0.75rem;
+  color: var(--notice-fg);
+  margin-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-emergency-cat {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--notice-bd);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--notice-fg);
+  background: var(--surface);
+}
+
+.intro-emergency-title {
+  margin: 0 0 3px;
+  font-family: var(--heading-font);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.intro-emergency-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.intro-emergency-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--notice-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.intro-emergency-link:hover {
+  color: var(--ink);
+}
+
+/* 2. 簡易七日天氣區塊（Open-Meteo 全臺綜合） */
+.intro-weather-note {
+  margin: 0 0 10px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.intro-weather-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 700px) {
+  .intro-weather-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .intro-weather-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .intro-weather-day {
+    flex: 0 0 88px;
+  }
+}
+
+.intro-weather-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-weather-day.is-today {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.intro-weather-wd {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.intro-weather-date {
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+
+.intro-weather-icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--ink-secondary);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin: 2px 0;
+}
+
+.intro-weather-cond {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.intro-weather-temp {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.intro-weather-pop {
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+
+.intro-weather-empty {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+/* 3. 24 小時新聞摘要懶人包（AI 總結） */
+.intro-summary-lead {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.intro-summary-highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.intro-summary-highlight-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+.intro-summary-cat {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+}
+
+.intro-summary-full {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intro-summary-full[hidden] {
+  display: none;
+}
+
+.intro-summary-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.intro-summary-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.intro-summary-sec-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.intro-summary-sec-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+/* 4. 重點關注 */
+.intro-focus-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .intro-focus-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.intro-focus-card {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  font: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.intro-focus-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.intro-focus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-focus-cat {
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.intro-focus-title {
+  font-family: var(--heading-font);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+}
+
+.intro-focus-empty {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+  color: var(--muted);
+  padding: 6px 0;
+}
+
+/* ==========================================================================
+   導航列定位錨點與三階段狀態機 (bottom -> flowing -> top sticky)
+   ========================================================================== */
+.nav-dock-anchor {
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.nav-spacer {
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.nav-spacer.is-active {
+  height: var(--nav-height);
+}
+
+/* 導覽列：進站置底、跟隨上推、抵達標題下方後固定於頂部 */
 .publication-nav {
   width: 100%;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  z-index: 38;
+  transition: box-shadow 0.18s ease;
+}
+
+.publication-nav[data-nav-phase="bottom"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  box-shadow: 0 -2px 10px rgba(31, 32, 35, 0.05);
+}
+
+.publication-nav[data-nav-phase="flowing"] {
+  position: relative;
+  top: auto;
+  bottom: auto;
+}
+
+.publication-nav[data-nav-phase="top"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--header-current-height);
+  bottom: auto;
+  box-shadow: var(--shadow-sm);
+  transition: top 0.18s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.18s ease;
+}
+
+body[data-nav-phase="bottom"] .news-controls-wrap {
+  bottom: calc(var(--nav-height, 46px) + 14px);
+}
+
+body[data-nav-phase="bottom"] .news-controls-wrap[open] .reader-tool-controls {
+  bottom: calc(var(--nav-height, 46px) + 64px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead,
+  .masthead-inner,
+  .kicker,
+  .brand-cat-icon,
+  .masthead h1,
+  .publication-nav {
+    transition: none !important;
+  }
 }
 
 .publication-nav-inner {
@@ -247,6 +777,10 @@ body {
   border-radius: 2px 2px 0 0;
   transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1), width 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
   pointer-events: none;
+}
+
+main {
+  min-height: calc(100dvh - var(--header-compact-height) - var(--nav-height) - 32px);
 }
 
 /* 標題與日期行：右對齊或左右呼應 */

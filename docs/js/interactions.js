@@ -7,11 +7,19 @@
     fetchGitHubRepoInfo,
     ensureArticleDetail,
     loadFeedsAndTopics,
+    loadNcdrActiveAlerts,
+    loadOpenMeteoTaiwan7Day,
+    loadIntroDashboardData,
     applyPreferences,
     syncNavUI,
     updateTabIndicator,
     renderDashboard,
     renderStories,
+    renderIntroDashboard,
+    renderIntroEmergencyBlock,
+    renderIntroWeatherBlock,
+    renderIntroSummaryBlock,
+    renderIntroFocusBlock,
     getFilteredArticles,
   } = window.TonerApp;
 
@@ -34,7 +42,13 @@
 
   let activeScrollRafId = null;
   let pendingAlignRafId = null;
+  let navDockRafId = null;
   let isAutoScrolling = false;
+  let touchStartedInHorizontalScroll = false;
+
+  let measuredFullHeaderHeight = 82;
+  let measuredCompactHeaderHeight = 62;
+  let measuredNavHeight = 46;
 
   function stopAutoScrollForUser() {
     if (activeScrollRafId !== null) {
@@ -84,11 +98,104 @@
     activeScrollRafId = requestAnimationFrame(step);
   }
 
+  function measureLayoutMetrics() {
+    const headerEl = els.siteHeader;
+    const navEl = els.slotNav;
+    if (navEl) {
+      const nh = Math.round(navEl.getBoundingClientRect().height);
+      if (nh > 0) measuredNavHeight = nh;
+    }
+    if (headerEl) {
+      const wasCompact = headerEl.classList.contains("is-compact");
+      const prevTransition = headerEl.style.transition;
+      const innerEl = headerEl.querySelector(".masthead-inner");
+      const prevInnerTransition = innerEl ? innerEl.style.transition : "";
+
+      headerEl.style.transition = "none";
+      if (innerEl) innerEl.style.transition = "none";
+
+      headerEl.classList.remove("is-compact");
+      const fh = Math.round(headerEl.getBoundingClientRect().height);
+      if (fh > 0) measuredFullHeaderHeight = fh;
+
+      headerEl.classList.add("is-compact");
+      const ch = Math.round(headerEl.getBoundingClientRect().height);
+      if (ch > 0) measuredCompactHeaderHeight = ch;
+
+      headerEl.classList.toggle("is-compact", wasCompact);
+      void headerEl.offsetHeight;
+      headerEl.style.transition = prevTransition;
+      if (innerEl) innerEl.style.transition = prevInnerTransition;
+    }
+
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--header-full-height", `${measuredFullHeaderHeight}px`);
+    rootStyle.setProperty("--header-compact-height", `${measuredCompactHeaderHeight}px`);
+    rootStyle.setProperty("--nav-height", `${measuredNavHeight}px`);
+  }
+
+  function syncNavDockState() {
+    const anchorEl = els.navDockAnchor;
+    const navEl = els.slotNav;
+    const spacerEl = els.navSpacer;
+    const headerEl = els.siteHeader;
+    if (!anchorEl || !navEl || !spacerEl || !headerEl) return;
+
+    const anchorTop = anchorEl.getBoundingClientRect().top;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    const fullH = measuredFullHeaderHeight;
+    const compactH = measuredCompactHeaderHeight;
+    const navH = measuredNavHeight;
+
+    const bottomThreshold = vh - navH - 0.5;
+    const enterTopThreshold = fullH + 0.5;
+    const leaveTopThreshold = compactH + 0.5;
+
+    let nextPhase = "flowing";
+    if (anchorTop > bottomThreshold) {
+      nextPhase = "bottom";
+    } else if (state.navScrollPhase === "top") {
+      nextPhase = anchorTop <= leaveTopThreshold ? "top" : "flowing";
+    } else if (anchorTop <= enterTopThreshold) {
+      nextPhase = "top";
+    }
+
+    const wasCompact = headerEl.classList.contains("is-compact");
+    const shouldCompact =
+      nextPhase === "top" || (nextPhase === "flowing" && wasCompact && anchorTop < fullH);
+
+    state.navScrollPhase = nextPhase;
+    navEl.setAttribute("data-nav-phase", nextPhase);
+    document.body.setAttribute("data-nav-phase", nextPhase);
+    spacerEl.classList.toggle("is-active", nextPhase === "bottom" || nextPhase === "top");
+    headerEl.classList.toggle("is-compact", shouldCompact);
+    document.documentElement.style.setProperty(
+      "--header-current-height",
+      `${shouldCompact ? compactH : fullH}px`
+    );
+  }
+
+  function scheduleNavDockSync() {
+    if (navDockRafId !== null) return;
+    navDockRafId = requestAnimationFrame(() => {
+      navDockRafId = null;
+      syncNavDockState();
+    });
+  }
+
+  function scrollToMainContentStart() {
+    const anchorEl = els.navDockAnchor;
+    if (!anchorEl) return;
+    const currentY = window.scrollY || window.pageYOffset || 0;
+    const anchorDocY = anchorEl.getBoundingClientRect().top + currentY;
+    const targetY = Math.max(0, Math.round(anchorDocY - measuredCompactHeaderHeight));
+    smoothScrollToY(targetY, 300);
+  }
+
   function getTopMargin() {
-    const navEl = document.getElementById("slot-nav");
-    const isFixedTop = navEl && getComputedStyle(navEl).position === "fixed";
-    const navHeight = isFixedTop && navEl ? navEl.getBoundingClientRect().height : 0;
-    return navHeight + 10;
+    const headerH = measuredCompactHeaderHeight || 62;
+    const navH = measuredNavHeight || 46;
+    return headerH + navH + 10;
   }
 
   function capturePrevRowInfo(targetFp) {
@@ -189,7 +296,8 @@
     if (!els.storyList) return "";
     const viewHeight = window.innerHeight || document.documentElement.clientHeight || 0;
     const topSafe = getTopMargin();
-    const bottomSafe = viewHeight - 8;
+    const bottomSafe =
+      state.navScrollPhase === "bottom" ? viewHeight - (measuredNavHeight || 46) - 8 : viewHeight - 8;
 
     const allChildren = [...els.storyList.children];
     const activeDomIdx = state.activeItemFp
@@ -230,8 +338,14 @@
     return fallback.getAttribute("data-fp") || "";
   }
 
-  function switchView(nextView) {
-    if (!nextView || !VIEW_ORDER.includes(nextView) || nextView === state.view) return;
+  function switchView(nextView, { ensureMainVisible = false } = {}) {
+    if (!nextView || !VIEW_ORDER.includes(nextView)) return;
+    if (nextView === state.view) {
+      if (ensureMainVisible && state.navScrollPhase !== "top") {
+        scrollToMainContentStart();
+      }
+      return;
+    }
     stopAutoScrollForUser();
     state.view = nextView;
     state.freeScrollMode = false;
@@ -241,6 +355,9 @@
     scrollDirection = 0;
     syncNavUI();
     renderStories();
+    if (ensureMainVisible) {
+      requestAnimationFrame(() => scrollToMainContentStart());
+    }
   }
 
   async function openEditionArticleByFp(fp) {
@@ -250,6 +367,7 @@
     syncNavUI();
     if (!fp) {
       renderStories();
+      scrollToMainContentStart();
       return;
     }
     const skipScroll = isBeyondFiveRowWindow(fp);
@@ -263,6 +381,41 @@
   }
 
   function bindEvents() {
+    const brandLink = document.querySelector(".brand-lockup");
+    if (brandLink) {
+      brandLink.addEventListener("click", (e) => {
+        if ((window.scrollY || window.pageYOffset || 0) > 16) {
+          e.preventDefault();
+          smoothScrollToY(0, 300);
+        }
+      });
+    }
+
+    if (els.introEmergencyToggle) {
+      els.introEmergencyToggle.addEventListener("click", () => {
+        state.introEmergencyExpanded = !state.introEmergencyExpanded;
+        renderIntroEmergencyBlock();
+        requestAnimationFrame(syncNavDockState);
+      });
+    }
+
+    if (els.introSummaryToggle) {
+      els.introSummaryToggle.addEventListener("click", () => {
+        state.introSummaryExpanded = !state.introSummaryExpanded;
+        renderIntroSummaryBlock();
+        requestAnimationFrame(syncNavDockState);
+      });
+    }
+
+    if (els.introFocusList) {
+      els.introFocusList.addEventListener("click", async (e) => {
+        const focusBtn = e.target.closest("[data-intro-focus-fp]");
+        if (!focusBtn) return;
+        const fp = focusBtn.getAttribute("data-intro-focus-fp") || "";
+        await openEditionArticleByFp(fp);
+      });
+    }
+
     const closeToolsBtn = document.querySelector(".reader-tools-close");
     if (closeToolsBtn) {
       closeToolsBtn.addEventListener("click", () => {
@@ -279,7 +432,9 @@
     });
 
     for (const btn of els.viewButtons) {
-      btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+      btn.addEventListener("click", () =>
+        switchView(btn.getAttribute("data-view"), { ensureMainVisible: true })
+      );
     }
 
     for (const btn of els.catButtons) {
@@ -324,6 +479,9 @@
         if (prop === "font") state.font = val;
         if (prop === "text-size") state.textSize = val;
         applyPreferences();
+        measureLayoutMetrics();
+        syncNavDockState();
+        requestAnimationFrame(updateTabIndicator);
       });
     }
 
@@ -431,6 +589,9 @@
       if (e.touches.length !== 1) return;
       const t = e.touches[0];
       const now = Date.now();
+      touchStartedInHorizontalScroll = Boolean(
+        e.target.closest(".intro-weather-grid, .category-bar, .publication-nav-inner")
+      );
       inContinuousSwipe = lastTouchEndTime > 0 && now - lastTouchEndTime <= CONTINUOUS_SWIPE_WINDOW_MS;
       touchStartX = t.clientX;
       touchStartY = t.clientY;
@@ -552,7 +713,7 @@
       wasFastOrLargeSwipe = false;
       scrollDirection = 0;
 
-      if (swipeLocked) return;
+      if (swipeLocked || touchStartedInHorizontalScroll) return;
       if (Math.abs(dx) < 64 || Math.abs(dx) < absDy * 1.45) return;
 
       const idx = VIEW_ORDER.indexOf(state.view);
@@ -565,7 +726,20 @@
       stopAutoScrollForUser();
     }, { passive: true });
 
-    window.addEventListener("resize", () => requestAnimationFrame(updateTabIndicator));
+    window.addEventListener("scroll", scheduleNavDockSync, { passive: true });
+
+    window.addEventListener("resize", () => {
+      measureLayoutMetrics();
+      scheduleNavDockSync();
+      requestAnimationFrame(updateTabIndicator);
+    });
+
+    if (typeof ResizeObserver === "function" && els.introDashboard) {
+      const ro = new ResizeObserver(() => {
+        scheduleNavDockSync();
+      });
+      ro.observe(els.introDashboard);
+    }
   }
 
   async function init() {
@@ -575,18 +749,50 @@
     applyPreferences();
     bindEvents();
     syncNavUI();
+    measureLayoutMetrics();
+    renderIntroDashboard();
+    syncNavDockState();
+
+    const ncdrPromise = loadNcdrActiveAlerts(() => {
+      renderIntroEmergencyBlock();
+      requestAnimationFrame(syncNavDockState);
+    });
+    const weatherPromise = loadOpenMeteoTaiwan7Day(() => {
+      renderIntroWeatherBlock();
+      requestAnimationFrame(syncNavDockState);
+    });
 
     await loadSystemStatus();
     renderDashboard();
 
     await Promise.all([
-      loadFeedsAndTopics(renderStories),
+      loadIntroDashboardData(() => {
+        renderIntroSummaryBlock();
+        renderIntroWeatherBlock();
+        renderIntroFocusBlock();
+        requestAnimationFrame(syncNavDockState);
+      }),
+      loadFeedsAndTopics(() => {
+        renderStories();
+        renderIntroFocusBlock();
+        requestAnimationFrame(syncNavDockState);
+      }),
       fetchGitHubRepoInfo(),
+      ncdrPromise,
+      weatherPromise,
     ]);
 
     renderDashboard();
+    renderIntroDashboard();
+    syncNavDockState();
     requestAnimationFrame(updateTabIndicator);
   }
+
+  window.TonerApp = Object.assign(window.TonerApp || {}, {
+    syncNavDockState,
+    measureLayoutMetrics,
+    scrollToMainContentStart,
+  });
 
   document.addEventListener("DOMContentLoaded", init);
   if (document.readyState !== "loading") init();

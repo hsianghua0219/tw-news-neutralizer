@@ -25,6 +25,7 @@
     getFilteredArticles,
     getLongTermTopics,
     getTimelineNodes,
+    getIntroFocusItems,
   } = window.TonerApp;
 
   const DEFAULT_STORAGE_CAP_MB = 1024;
@@ -1098,11 +1099,257 @@
     }
   }
 
+  function renderWeatherSvgIcon(iconType) {
+    switch (iconType) {
+      case "sun":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+      case "partly":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M17.5 19H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 19Z"/><path d="M12 6a4 4 0 0 1 3.7 2.5"/></svg>`;
+      case "fog":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M3 14h18M5 18h14"/><path d="M7 10a5 5 0 0 1 10 0"/></svg>`;
+      case "rain":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>`;
+      case "storm":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M13 15l-2 4h3l-2 3"/></svg>`;
+      case "cloud":
+      default:
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 18H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 18Z"/></svg>`;
+    }
+  }
+
+  function renderIntroEmergencyBlock() {
+    const block = els.introEmergencyBlock;
+    const listEl = els.introEmergencyList;
+    const metaEl = els.introEmergencyMeta;
+    const toggleBtn = els.introEmergencyToggle;
+    if (!block || !listEl) return;
+
+    const alerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
+    if (!alerts.length) {
+      block.hidden = true;
+      listEl.innerHTML = "";
+      if (metaEl) metaEl.textContent = "";
+      if (toggleBtn) toggleBtn.hidden = true;
+      return;
+    }
+
+    block.hidden = false;
+    const updatedStr = state.introEmergencyUpdatedAt ? formatTime(state.introEmergencyUpdatedAt) : "";
+    if (metaEl) {
+      metaEl.textContent = updatedStr
+        ? `NCDR 生效中 ${alerts.length} 則 · 更新 ${updatedStr}`
+        : `NCDR 生效中 ${alerts.length} 則`;
+    }
+
+    const canExpand = alerts.length > 2;
+    if (toggleBtn) {
+      toggleBtn.hidden = !canExpand;
+      toggleBtn.setAttribute("aria-expanded", state.introEmergencyExpanded ? "true" : "false");
+      toggleBtn.textContent = state.introEmergencyExpanded ? "收合快報" : `展開全部（${alerts.length} 則）`;
+    }
+
+    const visible = state.introEmergencyExpanded ? alerts : alerts.slice(0, 2);
+    listEl.innerHTML = visible
+      .map((item) => {
+        const timeText = item.updatedAt ? formatTime(item.updatedAt) : item.effectiveStr || "";
+        const expiresText = item.expiresStr ? `有效至 ${item.expiresStr}` : "";
+        const metaParts = [item.source, timeText, expiresText].filter(Boolean);
+        const linkHtml =
+          item.url && isSafeHttpUrl(item.url)
+            ? `<a class="intro-emergency-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">查看原始 CAP 通報 ↗</a>`
+            : "";
+
+        return `
+          <article class="intro-emergency-item">
+            <div class="intro-emergency-meta-row">
+              <span class="intro-emergency-cat">${escapeHtml(item.category)}</span>
+              <span>${escapeHtml(metaParts.join(" · "))}</span>
+            </div>
+            <h3 class="intro-emergency-title">${escapeHtml(item.title)}</h3>
+            ${item.summary ? `<p class="intro-emergency-summary">${escapeHtml(item.summary)}</p>` : ""}
+            ${linkHtml}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderIntroWeatherBlock() {
+    const gridEl = els.introWeatherGrid;
+    const metaEl = els.introWeatherMeta;
+    const noteEl = els.introWeatherNote;
+    if (!gridEl) return;
+
+    const w = state.introWeather;
+    if (!w || !Array.isArray(w.days) || !w.days.length) {
+      if (metaEl) metaEl.textContent = "Open-Meteo · 全臺綜合";
+      if (noteEl) {
+        noteEl.hidden = true;
+        noteEl.textContent = "";
+      }
+      gridEl.innerHTML = `<div class="intro-weather-empty">正在取得全臺七日氣象資料…</div>`;
+      return;
+    }
+
+    if (metaEl) {
+      metaEl.textContent = `${w.regionLabel || "全臺綜合"} · ${w.source || "Open-Meteo"}`;
+    }
+    if (noteEl) {
+      if (w.summaryNote) {
+        noteEl.hidden = false;
+        noteEl.textContent = w.summaryNote;
+      } else {
+        noteEl.hidden = true;
+        noteEl.textContent = "";
+      }
+    }
+
+    gridEl.innerHTML = w.days
+      .slice(0, 7)
+      .map((d) => {
+        const tempStr =
+          Number.isFinite(Number(d.tempLow)) && Number.isFinite(Number(d.tempHigh))
+            ? `${d.tempLow}°–${d.tempHigh}°`
+            : "—";
+        const popStr = Number.isFinite(Number(d.popMax)) ? `降雨 ${d.popMax}%` : "";
+        return `
+          <div class="intro-weather-day ${d.isToday ? "is-today" : ""}">
+            <span class="intro-weather-wd">${escapeHtml(d.weekday || "")}</span>
+            <span class="intro-weather-date">${escapeHtml(d.dateLabel || d.date || "")}</span>
+            ${renderWeatherSvgIcon(d.icon)}
+            <span class="intro-weather-cond">${escapeHtml(d.condition || "")}</span>
+            <span class="intro-weather-temp">${escapeHtml(tempStr)}</span>
+            ${popStr ? `<span class="intro-weather-pop">${escapeHtml(popStr)}</span>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderIntroSummaryBlock() {
+    const bodyEl = els.introSummaryBody;
+    const metaEl = els.introSummaryMeta;
+    const toggleBtn = els.introSummaryToggle;
+    if (!bodyEl) return;
+
+    const data = state.introSummary;
+    if (!data) {
+      if (metaEl) metaEl.textContent = "";
+      if (toggleBtn) toggleBtn.hidden = true;
+      bodyEl.innerHTML = `<p class="intro-summary-lead">正在整理過去 24 小時新聞提要…</p>`;
+      return;
+    }
+
+    if (metaEl) {
+      const timeLabel = data.updated_at ? ` · ${formatTime(data.updated_at)}` : "";
+      metaEl.textContent = `${data.window_label || "過去 24 小時"}${timeLabel}`;
+    }
+
+    const highlights = Array.isArray(data.highlights) ? data.highlights : [];
+    const fullSections = Array.isArray(data.full_sections) ? data.full_sections : [];
+    const hasFull = fullSections.length > 0;
+
+    if (toggleBtn) {
+      toggleBtn.hidden = !hasFull;
+      toggleBtn.setAttribute("aria-expanded", state.introSummaryExpanded ? "true" : "false");
+      toggleBtn.textContent = state.introSummaryExpanded ? "收合完整彙整" : "展開完整彙整";
+    }
+
+    const highlightsHtml = highlights.length
+      ? `<ul class="intro-summary-highlights">${highlights
+          .slice(0, 3)
+          .map(
+            (h) => `
+          <li class="intro-summary-highlight-item">
+            <span class="intro-summary-cat">${escapeHtml(h.category || "重點")}</span>
+            <span>${escapeHtml(h.text || h.summary || "")}</span>
+          </li>`
+          )
+          .join("")}</ul>`
+      : "";
+
+    const fullHtml = hasFull
+      ? `<div class="intro-summary-full" ${state.introSummaryExpanded ? "" : "hidden"}>
+          ${fullSections
+            .map(
+              (sec) => `
+            <div class="intro-summary-sec">
+              <div class="intro-summary-sec-head">
+                <span class="intro-summary-cat">${escapeHtml(sec.category || "綜合")}</span>
+                <h3 class="intro-summary-sec-title">${escapeHtml(sec.headline || "")}</h3>
+              </div>
+              <p class="intro-summary-sec-desc">${escapeHtml(sec.summary || "")}</p>
+            </div>`
+            )
+            .join("")}
+        </div>`
+      : "";
+
+    bodyEl.innerHTML = `
+      <p class="intro-summary-lead">${escapeHtml(data.lead_summary || "")}</p>
+      ${highlightsHtml}
+      ${fullHtml}
+    `;
+  }
+
+  function renderIntroFocusBlock() {
+    const listEl = els.introFocusList;
+    const metaEl = els.introFocusMeta;
+    if (!listEl) return;
+
+    const items = typeof getIntroFocusItems === "function" ? getIntroFocusItems(4) : [];
+    if (metaEl) {
+      metaEl.textContent = items.length ? `高權重多源彙整精選 ${items.length} 則` : "多源彙整精選";
+    }
+
+    if (!items.length) {
+      const msg = (state.articles || []).length
+        ? "目前尚無可呈現的多源彙整焦點。"
+        : "正在彙整近期高權重焦點報導…";
+      listEl.innerHTML = `<div class="intro-focus-empty">${escapeHtml(msg)}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map((item) => {
+        const metaParts = [];
+        if (item.outletCount > 0) metaParts.push(`${item.outletCount} 則來源`);
+        if (item.publishedAt) metaParts.push(formatTime(item.publishedAt));
+        if (item.topicTitle) metaParts.push(`議題：${item.topicTitle}`);
+
+        return `
+          <button type="button" class="intro-focus-card" data-intro-focus-fp="${escapeHtml(item.fp)}">
+            <div class="intro-focus-meta">
+              <span class="intro-focus-cat">${escapeHtml(item.category)}</span>
+              ${metaParts.length ? `<span>· ${escapeHtml(metaParts.join(" · "))}</span>` : ""}
+            </div>
+            <span class="intro-focus-title">${escapeHtml(item.title)}</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function renderIntroDashboard() {
+    renderIntroEmergencyBlock();
+    renderIntroWeatherBlock();
+    renderIntroSummaryBlock();
+    renderIntroFocusBlock();
+    if (typeof window.TonerApp?.syncNavDockState === "function") {
+      requestAnimationFrame(() => window.TonerApp.syncNavDockState());
+    }
+  }
+
   window.TonerApp = Object.assign(window.TonerApp || {}, {
     applyPreferences,
     syncNavUI,
     updateTabIndicator,
     renderDashboard,
     renderStories,
+    renderIntroDashboard,
+    renderIntroEmergencyBlock,
+    renderIntroWeatherBlock,
+    renderIntroSummaryBlock,
+    renderIntroFocusBlock,
   });
 })();

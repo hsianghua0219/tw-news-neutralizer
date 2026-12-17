@@ -29,6 +29,24 @@
   const storedPrefs = loadStoredPrefs();
 
   const els = {
+    siteHeader: document.getElementById("site-header"),
+    mastheadSpacer: document.getElementById("masthead-spacer"),
+    introDashboard: document.getElementById("intro-dashboard"),
+    introEmergencyBlock: document.getElementById("intro-emergency-block"),
+    introEmergencyMeta: document.getElementById("intro-emergency-meta"),
+    introEmergencyToggle: document.getElementById("intro-emergency-toggle"),
+    introEmergencyList: document.getElementById("intro-emergency-list"),
+    introWeatherMeta: document.getElementById("intro-weather-meta"),
+    introWeatherNote: document.getElementById("intro-weather-note"),
+    introWeatherGrid: document.getElementById("intro-weather-grid"),
+    introSummaryMeta: document.getElementById("intro-summary-meta"),
+    introSummaryToggle: document.getElementById("intro-summary-toggle"),
+    introSummaryBody: document.getElementById("intro-summary-body"),
+    introFocusMeta: document.getElementById("intro-focus-meta"),
+    introFocusList: document.getElementById("intro-focus-list"),
+    navDockAnchor: document.getElementById("nav-dock-anchor"),
+    navSpacer: document.getElementById("nav-spacer"),
+    slotNav: document.getElementById("slot-nav"),
     navInner: document.querySelector(".publication-nav-inner"),
     categoryBar: document.querySelector(".category-bar"),
     controlsWrap: document.querySelector(".news-controls-wrap"),
@@ -77,6 +95,14 @@
     editionDetailExpanded: false,
     expandedTopicId: "",
     detailCache: new Map(),
+    introEmergencyAlerts: [],
+    introEmergencyUpdatedAt: "",
+    introEmergencyExpanded: false,
+    introWeather: null,
+    introSummary: null,
+    introSummaryExpanded: false,
+    introFocusOverride: [],
+    navScrollPhase: "bottom",
     initialized: false,
   };
 
@@ -903,6 +929,392 @@
     if (typeof onAfterRender === "function") onAfterRender();
   }
 
+  /* ------------------------------------------------------------------------
+     進站首頁看板資料管線：
+     1. NCDR 即時防災資訊 (JSONAtomFeeds.ashx) 生效警情篩選
+     2. Open-Meteo 全臺七日綜合氣象預報
+     3. 24 小時新聞摘要懶人包 JSON 介面與結構化 Mock Fallback
+     4. 高權重多源彙整重點關注自動擷取
+     ------------------------------------------------------------------------ */
+  const NCDR_DEFAULT_FEED_URL = "https://alerts.ncdr.nat.gov.tw/webapi/JSONAtomFeeds.ashx";
+  const OPEN_METEO_TW_URL =
+    "https://api.open-meteo.com/v1/forecast?latitude=25.0330,24.1477,22.6273,23.9872&longitude=121.5654,120.6736,120.3014,121.6015&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7";
+  const WEATHER_CACHE_KEY = "toner_open_meteo_tw_7d_v1";
+  const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+
+  const DEFAULT_AI_SUMMARY_FALLBACK = {
+    updated_at: "",
+    window_label: "過去 24 小時公共新聞提要",
+    lead_summary:
+      "過去 24 小時公共討論聚焦於財政預算協調、民生與交通氣象應變，以及產業供應鏈動向；詳細背景與多方陳述可展開下方完整彙整或進入主報閱讀。",
+    highlights: [
+      {
+        category: "政策",
+        text: "年度預算與能源配套方案進入細項對焦，主管機關陸續公布補充評估說明。",
+      },
+      {
+        category: "民生",
+        text: "受季風天候變化影響，北部與東部交通及農產供應狀況列為近兩日觀察重點。",
+      },
+    ],
+    full_sections: [
+      {
+        category: "政策",
+        headline: "年度預算與公共補助機制審議",
+        summary: "各方就補貼對象、財源結構與執行進度提出對照版本，後續仍待委員會實質審查。",
+      },
+      {
+        category: "民生",
+        headline: "冬季天候變化與跨區疏運整備",
+        summary: "交通與防災單位同步更新邊坡監測及海空運班次提醒，建議民眾出門前留意最新通報。",
+      },
+    ],
+  };
+
+  function stripHtmlClean(raw) {
+    return String(raw ?? "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function parseNcdrTimestampMs(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return NaN;
+
+    if (/[T]\d{2}:\d{2}/.test(s) || /(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+      const isoMs = Date.parse(s);
+      if (Number.isFinite(isoMs)) return isoMs;
+    }
+
+    const twMatch = s.match(
+      /^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\s+(?:(上午|下午|AM|PM)\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?$/i
+    );
+    if (twMatch) {
+      const yyyy = Number(twMatch[1]);
+      const mm = String(Number(twMatch[2])).padStart(2, "0");
+      const dd = String(Number(twMatch[3])).padStart(2, "0");
+      const meridiem = String(twMatch[4] || "").toUpperCase();
+      let hh = Number(twMatch[5]);
+      const min = String(Number(twMatch[6])).padStart(2, "0");
+      const sec = String(Number(twMatch[7] || 0)).padStart(2, "0");
+
+      if (meridiem === "上午" || meridiem === "AM") {
+        if (hh === 12) hh = 0;
+      } else if (meridiem === "下午" || meridiem === "PM") {
+        if (hh < 12) hh += 12;
+      }
+      const hhStr = String(hh).padStart(2, "0");
+      const ms = Date.parse(`${yyyy}-${mm}-${dd}T${hhStr}:${min}:${sec}+08:00`);
+      if (Number.isFinite(ms)) return ms;
+    }
+
+    const fallbackMs = Date.parse(s);
+    return Number.isFinite(fallbackMs) ? fallbackMs : NaN;
+  }
+
+  function extractNcdrLinkUrl(linkField) {
+    const pickHref = (obj) => {
+      if (!obj || typeof obj !== "object") return "";
+      const raw = String(obj["@href"] || obj.href || obj.url || "").trim();
+      return isSafeHttpUrl(raw) ? raw : "";
+    };
+    if (Array.isArray(linkField)) {
+      const alt = linkField.find((l) => String(l?.["@rel"] || l?.rel || "").toLowerCase() === "alternate");
+      return pickHref(alt) || pickHref(linkField[0]);
+    }
+    return pickHref(linkField);
+  }
+
+  function filterActiveNcdrEntries(payload, nowMs = Date.now()) {
+    if (!payload || typeof payload !== "object") return [];
+    const rawList = Array.isArray(payload.entry)
+      ? payload.entry
+      : payload.entry && typeof payload.entry === "object"
+        ? [payload.entry]
+        : [];
+
+    const active = [];
+    for (const entry of rawList) {
+      if (!entry || typeof entry !== "object") continue;
+
+      const status = String(entry.status || "").trim().toLowerCase();
+      if (status && status !== "actual") continue;
+
+      const msgType = String(entry.msgType || "").trim().toLowerCase();
+      if (msgType === "cancel") continue;
+
+      const effectiveMs = parseNcdrTimestampMs(entry.effective);
+      if (Number.isFinite(effectiveMs) && effectiveMs > nowMs) continue;
+
+      const expiresMs = parseNcdrTimestampMs(entry.expires);
+      if (Number.isFinite(expiresMs) && expiresMs <= nowMs) continue;
+
+      const updatedMs = parseNcdrTimestampMs(entry.updated);
+      const summaryRaw =
+        typeof entry.summary === "object" && entry.summary !== null
+          ? entry.summary["#text"] ?? entry.summary.text ?? ""
+          : entry.summary ?? "";
+      const catTerm =
+        typeof entry.category === "object" && entry.category !== null
+          ? entry.category["@term"] ?? entry.category.term ?? ""
+          : entry.category ?? "";
+      const authorName =
+        typeof entry.author === "object" && entry.author !== null
+          ? entry.author.name ?? ""
+          : entry.author ?? "";
+
+      active.push({
+        id: String(entry.id || "").trim(),
+        title: stripHtmlClean(entry.title) || stripHtmlClean(catTerm) || "防災警特報",
+        category: stripHtmlClean(catTerm) || stripHtmlClean(entry.title) || "警特報",
+        source: stripHtmlClean(authorName) || "防災機關",
+        summary: stripHtmlClean(summaryRaw),
+        url: extractNcdrLinkUrl(entry.link),
+        updatedAt: String(entry.updated || "").trim(),
+        updatedMs: Number.isFinite(updatedMs) ? updatedMs : effectiveMs || 0,
+        effectiveStr: String(entry.effective || "").trim(),
+        expiresStr: String(entry.expires || "").trim(),
+        msgType: String(entry.msgType || "").trim(),
+      });
+    }
+
+    active.sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0));
+    return active;
+  }
+
+  async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, {
+        cache: "no-cache",
+        headers: { Accept: "application/json" },
+        signal: controller ? controller.signal : undefined,
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function loadNcdrActiveAlerts(onAfterUpdate) {
+    const feedUrl = String(state.systemStatus?.ncdr_feed_url || NCDR_DEFAULT_FEED_URL).trim();
+    let payload = isSafeHttpUrl(feedUrl) ? await fetchJsonWithTimeout(feedUrl, 6000) : null;
+    if (!payload) {
+      payload = await fetchJsonOrNull("./ncdr_alerts.json", { cache: "no-cache" });
+    }
+
+    if (payload && typeof payload === "object") {
+      state.introEmergencyUpdatedAt = String(payload.updated || "").trim();
+      state.introEmergencyAlerts = filterActiveNcdrEntries(payload, Date.now());
+    } else {
+      state.introEmergencyUpdatedAt = "";
+      state.introEmergencyAlerts = [];
+    }
+
+    if (typeof onAfterUpdate === "function") onAfterUpdate();
+    return state.introEmergencyAlerts;
+  }
+
+  function mapWmoCodeInfo(codeRaw) {
+    const code = Number(codeRaw);
+    if (code === 0) return { label: "晴朗", icon: "sun", severity: 1 };
+    if (code === 1 || code === 2) return { label: "晴時多雲", icon: "partly", severity: 2 };
+    if (code === 3) return { label: "陰天多雲", icon: "cloud", severity: 3 };
+    if (code === 45 || code === 48) return { label: "有霧", icon: "fog", severity: 4 };
+    if ((code >= 51 && code <= 57) || code === 80) return { label: "局部短暫雨", icon: "rain", severity: 5 };
+    if ((code >= 61 && code <= 67) || code === 81 || code === 82) return { label: "陣雨", icon: "rain", severity: 6 };
+    if (code >= 71 && code <= 77 || code === 85 || code === 86) return { label: "高山降雪", icon: "cloud", severity: 6 };
+    if (code >= 95) return { label: "雷陣雨", icon: "storm", severity: 7 };
+    return { label: "多雲", icon: "cloud", severity: 3 };
+  }
+
+  function formatWeatherDateAndWeekday(dateStr, index) {
+    const parts = String(dateStr || "").split("-").map(Number);
+    if (parts.length !== 3 || !parts.every(Number.isFinite)) {
+      return { weekday: index === 0 ? "今日" : "—", dateLabel: dateStr || "" };
+    }
+    const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    const weekday = index === 0 ? "今日" : WEEKDAY_LABELS[dt.getUTCDay()] || "";
+    const dateLabel = `${String(parts[1]).padStart(2, "0")}/${String(parts[2]).padStart(2, "0")}`;
+    return { weekday, dateLabel };
+  }
+
+  function buildTaiwanWeatherSummaryNote(days) {
+    if (!Array.isArray(days) || !days.length) return "";
+    const minT = Math.min(...days.map((d) => Number(d.tempLow)).filter(Number.isFinite));
+    const maxT = Math.max(...days.map((d) => Number(d.tempHigh)).filter(Number.isFinite));
+    const rainyDays = days.filter((d) => Number(d.popMax) >= 50).map((d) => d.weekday);
+    const tempPart = Number.isFinite(minT) && Number.isFinite(maxT) ? `未來一週全臺氣溫約 ${minT}°–${maxT}°C` : "未來一週全臺綜合預報";
+    if (rainyDays.length >= 4) return `${tempPart}，多數時段降雨機率較高，外出建議攜帶雨具。`;
+    if (rainyDays.length > 0) return `${tempPart}，${rainyDays.slice(0, 3).join("、")}局部降雨機率較高。`;
+    return `${tempPart}，整體天氣型態相對穩定。`;
+  }
+
+  function aggregateOpenMeteoPayload(raw) {
+    const locations = Array.isArray(raw) ? raw : raw && typeof raw === "object" ? [raw] : [];
+    const baseDaily = locations[0]?.daily;
+    if (!baseDaily || !Array.isArray(baseDaily.time) || !baseDaily.time.length) return null;
+
+    const days = baseDaily.time.slice(0, 7).map((dateStr, idx) => {
+      const mins = [];
+      const maxs = [];
+      const pops = [];
+      let chosenCode = Number(baseDaily.weather_code?.[idx] ?? 2);
+      let maxSeverity = mapWmoCodeInfo(chosenCode).severity;
+
+      for (const loc of locations) {
+        const d = loc?.daily;
+        if (!d) continue;
+        const tMin = Number(d.temperature_2m_min?.[idx]);
+        const tMax = Number(d.temperature_2m_max?.[idx]);
+        const pop = Number(d.precipitation_probability_max?.[idx]);
+        const code = Number(d.weather_code?.[idx]);
+        if (Number.isFinite(tMin)) mins.push(tMin);
+        if (Number.isFinite(tMax)) maxs.push(tMax);
+        if (Number.isFinite(pop)) pops.push(pop);
+        if (Number.isFinite(code)) {
+          const sev = mapWmoCodeInfo(code).severity;
+          if (sev > maxSeverity) {
+            maxSeverity = sev;
+            chosenCode = code;
+          }
+        }
+      }
+
+      const info = mapWmoCodeInfo(chosenCode);
+      const { weekday, dateLabel } = formatWeatherDateAndWeekday(dateStr, idx);
+      return {
+        date: dateStr,
+        weekday,
+        dateLabel,
+        weatherCode: chosenCode,
+        condition: info.label,
+        icon: info.icon,
+        tempLow: mins.length ? Math.round(Math.min(...mins)) : null,
+        tempHigh: maxs.length ? Math.round(Math.max(...maxs)) : null,
+        popMax: pops.length ? Math.round(Math.max(...pops)) : null,
+        isToday: idx === 0,
+      };
+    });
+
+    return {
+      source: "Open-Meteo",
+      regionLabel: "全臺綜合",
+      updatedAt: new Date().toISOString(),
+      summaryNote: buildTaiwanWeatherSummaryNote(days),
+      days,
+    };
+  }
+
+  async function loadOpenMeteoTaiwan7Day(onAfterUpdate) {
+    try {
+      const cachedRaw = sessionStorage.getItem(WEATHER_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Date.now() - Number(cached.ts || 0) < WEATHER_CACHE_TTL_MS && cached.data?.days?.length) {
+          state.introWeather = cached.data;
+          if (typeof onAfterUpdate === "function") onAfterUpdate();
+          return cached.data;
+        }
+      }
+    } catch {}
+
+    const raw = await fetchJsonWithTimeout(OPEN_METEO_TW_URL, 6500);
+    const aggregated = aggregateOpenMeteoPayload(raw);
+    if (aggregated) {
+      state.introWeather = aggregated;
+      try {
+        sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: aggregated }));
+      } catch {}
+    }
+
+    if (typeof onAfterUpdate === "function") onAfterUpdate();
+    return state.introWeather;
+  }
+
+  async function loadIntroDashboardData(onAfterUpdate) {
+    const syncVer = getSyncVersionToken();
+    const jsonData = await fetchJsonOrNull(
+      "./intro_dashboard.json",
+      syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
+    );
+    const embedded = state.systemStatus?.intro_dashboard || null;
+    const sourceObj = embedded && typeof embedded === "object" ? embedded : jsonData;
+
+    const rawSummary = sourceObj?.ai_summary_24h || sourceObj?.summary_24h || null;
+    state.introSummary =
+      rawSummary && typeof rawSummary === "object"
+        ? {
+            updated_at: String(rawSummary.updated_at || "").trim(),
+            window_label: String(rawSummary.window_label || "過去 24 小時公共新聞提要").trim(),
+            lead_summary: String(rawSummary.lead_summary || DEFAULT_AI_SUMMARY_FALLBACK.lead_summary).trim(),
+            highlights: Array.isArray(rawSummary.highlights) ? rawSummary.highlights : DEFAULT_AI_SUMMARY_FALLBACK.highlights,
+            full_sections: Array.isArray(rawSummary.full_sections) ? rawSummary.full_sections : DEFAULT_AI_SUMMARY_FALLBACK.full_sections,
+          }
+        : DEFAULT_AI_SUMMARY_FALLBACK;
+
+    state.introFocusOverride = Array.isArray(sourceObj?.focus_override) ? sourceObj.focus_override : [];
+
+    if (!state.introWeather && sourceObj?.weather_7d?.days?.length) {
+      state.introWeather = sourceObj.weather_7d;
+    }
+
+    if (typeof onAfterUpdate === "function") onAfterUpdate();
+    return sourceObj;
+  }
+
+  function getIntroFocusItems(limitCount = 4) {
+    if (Array.isArray(state.introFocusOverride) && state.introFocusOverride.length) {
+      return state.introFocusOverride.slice(0, limitCount).map((f, idx) => ({
+        fp: String(f.fp || "").trim(),
+        title: String(f.title || "焦點報導").trim(),
+        category: String(f.category || "焦點").trim(),
+        publishedAt: String(f.published_at || "").trim(),
+        outletCount: Number(f.outlet_count || 0),
+        topicTitle: String(f.topic_title || "").trim(),
+        weight: Number(f.weight || 100 - idx),
+      }));
+    }
+
+    const topicMap = buildTopicLinkMap();
+    const editions = (state.articles || [])
+      .filter((item) => item && getContentType(item) === "edition")
+      .map((item, idx) => {
+        const fp = String(item.fp || `edition-${idx}`).trim();
+        const prevFp = String(item?.previous_edition?.fp || "").trim();
+        const topicHit = topicMap.get(fp) || (prevFp ? topicMap.get(prevFp) : null) || null;
+        const intrinsic = computeIntrinsicImportanceScore(item);
+        const weight = Math.round((intrinsic + (topicHit ? topicHit.bonus : 0)) * 10) / 10;
+        return {
+          fp,
+          title: item.title || "未命名多源彙整",
+          category: getCategory(item),
+          publishedAt: item.published_at || "",
+          outletCount: getOutletCount(item),
+          topicTitle: topicHit?.title || "",
+          weight,
+        };
+      });
+
+    editions.sort((a, b) => {
+      if (b.weight !== a.weight) return b.weight - a.weight;
+      return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
+    });
+
+    return editions.slice(0, limitCount);
+  }
+
   window.TonerApp = {
     VIEW_ORDER,
     VIEW_LABELS,
@@ -938,5 +1350,11 @@
     ensureArticleDetail,
     toggleArticleDetail,
     loadFeedsAndTopics,
+    parseNcdrTimestampMs,
+    filterActiveNcdrEntries,
+    loadNcdrActiveAlerts,
+    loadOpenMeteoTaiwan7Day,
+    loadIntroDashboardData,
+    getIntroFocusItems,
   };
 })();
