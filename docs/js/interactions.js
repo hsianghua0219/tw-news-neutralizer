@@ -697,6 +697,164 @@
       });
       ro.observe(els.introDashboard);
     }
+
+    bindSiteDialogsAndPWA();
+  }
+
+  let deferredInstallPrompt = null;
+
+  function isRunningStandalone() {
+    return (
+      (typeof window.matchMedia === "function" &&
+        window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function syncPwaInstalledUI(installed) {
+    document.documentElement.setAttribute("data-pwa-installed", installed ? "true" : "false");
+    const installBtns = document.querySelectorAll("[data-pwa-install]");
+    for (const btn of installBtns) {
+      btn.hidden = Boolean(installed);
+    }
+  }
+
+  function renderPwaGuideHtml() {
+    const ua = String(window.navigator.userAgent || "").toLowerCase();
+    const isIOS = /iphone|ipad|ipod/.test(ua);
+    const isAndroid = /android/.test(ua);
+    const isLineOrInApp = /line\/|fbav|fban|instagram|micromessenger/.test(ua);
+
+    if (isLineOrInApp) {
+      return `
+        <p class="site-dialog-lead">您目前可能正在應用程式內建瀏覽器中開啟本網站。</p>
+        <ol class="site-dialog-steps">
+          <li>點擊右上角或右下角選單，選擇<strong>「以預設瀏覽器開啟」</strong>（Safari 或 Chrome）。</li>
+          <li>切換至外部瀏覽器後，再點選<strong>「加入主畫面」</strong>即可像 App 一樣快速開啟。</li>
+        </ol>
+      `;
+    }
+
+    if (isIOS) {
+      return `
+        <p class="site-dialog-lead">將「臺灣觀聞摘錄」加入 iPhone／iPad 主畫面，開啟更像原生閱讀器：</p>
+        <ol class="site-dialog-steps">
+          <li>點擊 Safari 工具列上的<strong>「分享」</strong>圖示
+            <svg class="inline-guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg>。
+          </li>
+          <li>往下滑動選單，選擇<strong>「加入主畫面」</strong>。</li>
+          <li>確認名稱「臺灣觀聞」後點擊右上角<strong>「新增」</strong>。</li>
+        </ol>
+      `;
+    }
+
+    if (isAndroid) {
+      return `
+        <p class="site-dialog-lead">將「臺灣觀聞摘錄」安裝至手機主畫面，方便隨時閱讀即時焦點新聞：</p>
+        <ol class="site-dialog-steps">
+          <li>點擊瀏覽器右上角的<strong>「⋮」選單</strong>。</li>
+          <li>選擇<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong>。</li>
+          <li>依照畫面確認即可在桌面看到「臺灣觀聞」圖示。</li>
+        </ol>
+      `;
+    }
+
+    return `
+      <p class="site-dialog-lead">將「臺灣觀聞摘錄」加入主畫面或桌面捷徑：</p>
+      <ol class="site-dialog-steps">
+        <li>點擊瀏覽器網址列右側的<strong>「安裝」圖示</strong>，或開啟瀏覽器選單。</li>
+        <li>選擇<strong>「安裝臺灣觀聞摘錄」</strong>或<strong>「加入主畫面」</strong>即可快速啟動。</li>
+      </ol>
+    `;
+  }
+
+  function openSiteDialog(dialogEl) {
+    if (!dialogEl) return;
+    if (typeof dialogEl.showModal === "function") {
+      if (!dialogEl.open) dialogEl.showModal();
+    } else {
+      dialogEl.setAttribute("open", "");
+    }
+  }
+
+  function closeSiteDialog(dialogEl) {
+    if (!dialogEl) return;
+    if (typeof dialogEl.close === "function") {
+      if (dialogEl.open) dialogEl.close();
+    } else {
+      dialogEl.removeAttribute("open");
+    }
+  }
+
+  function bindSiteDialogsAndPWA() {
+    const aiDialog = document.getElementById("ai-notice-dialog");
+    const pwaDialog = document.getElementById("pwa-install-dialog");
+    const pwaBody = document.getElementById("pwa-install-dialog-body");
+
+    syncPwaInstalledUI(isRunningStandalone());
+
+    for (const btn of document.querySelectorAll("[data-ai-notice-open]")) {
+      btn.addEventListener("click", () => {
+        openSiteDialog(aiDialog);
+      });
+    }
+
+    for (const dialog of [aiDialog, pwaDialog]) {
+      if (!dialog) continue;
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog || e.target.closest("[data-dialog-close]")) {
+          closeSiteDialog(dialog);
+        }
+      });
+    }
+
+    for (const btn of document.querySelectorAll("[data-pwa-install]")) {
+      btn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          const promptEvt = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          try {
+            await promptEvt.prompt();
+            const choice = await promptEvt.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              syncPwaInstalledUI(true);
+            }
+            return;
+          } catch {
+            // 若原生安裝提示無法喚起，改以教學視窗引導
+          }
+        }
+        if (pwaBody) {
+          pwaBody.innerHTML = renderPwaGuideHtml();
+        }
+        openSiteDialog(pwaDialog);
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isRunningStandalone()) {
+        syncPwaInstalledUI(false);
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      syncPwaInstalledUI(true);
+      closeSiteDialog(pwaDialog);
+    });
+
+    if (
+      "serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
   }
 
   async function init() {

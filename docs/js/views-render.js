@@ -95,6 +95,11 @@
     document.documentElement.setAttribute("data-font", state.font);
     document.documentElement.setAttribute("data-text-size", state.textSize);
 
+    const themeMeta = document.getElementById("theme-color-meta");
+    if (themeMeta) {
+      themeMeta.setAttribute("content", state.theme === "dark" ? "#151619" : "#f7f5f0");
+    }
+
     for (const btn of els.prefButtons) {
       const prop = btn.getAttribute("data-pref");
       const val = btn.getAttribute("data-value");
