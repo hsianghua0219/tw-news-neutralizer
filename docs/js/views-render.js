@@ -29,6 +29,7 @@
     getTimelineNodes,
     getFilteredEmergencyAlerts,
     getIntroFocusItems,
+    normalizeSafeArticleFile,
   } = window.TonerApp;
 
   const DEFAULT_STORAGE_CAP_MB = 1024;
@@ -74,7 +75,8 @@
     return `<div class="tag-row">${tags.map((t) => renderSoftPill(`#${t}`, "tag-chip")).join("")}</div>`;
   }
 
-  function updateTabIndicator() {
+  function updateTabIndicator(options) {
+    const immediate = Boolean(options && typeof options === "object" && options.immediate);
     if (!els.navInner) return;
     if (!indicatorEl) {
       indicatorEl = els.navInner.querySelector(".pub-tab-indicator") || document.createElement("span");
@@ -84,10 +86,21 @@
     }
     const activeBtn = els.viewButtons.find((btn) => btn.getAttribute("data-view") === state.view);
     if (!activeBtn) return;
-    const left = Math.max(0, activeBtn.offsetLeft + 10);
-    const width = Math.max(16, activeBtn.offsetWidth - 20);
-    indicatorEl.style.width = `${width}px`;
-    indicatorEl.style.transform = `translateX(${left}px)`;
+
+    const left = Math.max(0, Math.round(activeBtn.offsetLeft + 10));
+    const width = Math.max(16, Math.round(activeBtn.offsetWidth - 20));
+
+    if (immediate) {
+      indicatorEl.classList.add("is-repositioning");
+      indicatorEl.style.setProperty("--indicator-w", `${width}px`);
+      indicatorEl.style.setProperty("--indicator-x", `${left}px`);
+      void indicatorEl.offsetWidth;
+      indicatorEl.classList.remove("is-repositioning");
+      return;
+    }
+
+    indicatorEl.style.setProperty("--indicator-w", `${width}px`);
+    indicatorEl.style.setProperty("--indicator-x", `${left}px`);
   }
 
   function applyPreferences() {
@@ -975,6 +988,30 @@
     `;
   }
 
+  function renderEditionShareButtonHtml(item, fp, { expanded = false } = {}) {
+    const safeFile =
+      typeof normalizeSafeArticleFile === "function"
+        ? normalizeSafeArticleFile(item?.article_file || "")
+        : "";
+    const cls = expanded
+      ? "action-btn edition-share-btn edition-share-btn--expanded"
+      : "edition-share-btn";
+    const label = expanded ? "分享連結" : "分享";
+    return `
+      <button
+        type="button"
+        class="${cls}"
+        data-share-fp="${escapeHtml(fp)}"
+        ${safeFile ? `data-share-file="${escapeHtml(safeFile)}"` : ""}
+        aria-label="分享「${escapeHtml(item?.title || "此篇新聞")}」的定位連結"
+        title="複製分享連結（可直接定位到此篇新聞）"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        <span class="edition-share-label">${label}</span>
+      </button>
+    `;
+  }
+
   function renderTwoLineEditionRow(item, fp) {
     const cat = getCategory(item);
     const srcCount = normalizeSources(item).length;
@@ -993,10 +1030,14 @@
           </div>
           <h3 class="edition-card-title">${escapeHtml(title)}</h3>
           ${lead ? `<p class="edition-card-lead">${escapeHtml(lead)}</p>` : ""}
-          <div class="edition-card-foot">
-            <span class="edition-card-cta">閱讀完整整理 <span aria-hidden="true">›</span></span>
-          </div>
         </button>
+        <div class="edition-card-foot">
+          ${renderEditionShareButtonHtml(item, fp, { expanded: false })}
+          <button type="button" class="edition-card-cta-btn" data-list-open="${escapeHtml(fp)}">
+            <span>閱讀完整整理</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
       </article>
     `;
   }
@@ -1151,10 +1192,16 @@
       bodySectionHtml = `<p class="story-lead">${escapeHtml(leadText)}</p>`;
     }
 
+    const isShareTarget = state.highlightedFp === fp;
+
     return `
-      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
+      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
         ${coverHtml}
         ${bodySectionHtml}
+        <div class="story-share-bar">
+          <span class="story-share-hint">此連結可直接開啟並定位到此篇報導</span>
+          ${renderEditionShareButtonHtml(detailSource, fp, { expanded: true })}
+        </div>
         ${renderReadingNavFooter(fp, prevFp, nextFp)}
       </article>
     `;

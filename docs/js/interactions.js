@@ -24,6 +24,9 @@
     renderIntroSummaryBlock,
     renderIntroFocusBlock,
     getFilteredArticles,
+    normalizeSafeArticleFile,
+    buildArticleShareUrl,
+    parseArticleDeepLink,
   } = window.TonerApp;
 
   const titleScrollByFp = new Map();
@@ -39,9 +42,141 @@
   let isAutoScrolling = false;
 
   let measuredNavHeight = 48;
+  let lastNavPhase = "";
+  let indicatorTrackRafId = null;
   let emergencyTickerTimerId = null;
+  let toastTimerId = null;
+  let shareHighlightTimerId = null;
+  let pendingDeepLink = null;
+  let deepLinkOpenedFp = "";
+  let deepLinkUserScrolled = false;
 
   const EMERGENCY_TICKER_INTERVAL_MS = 4500;
+  const SHARE_ICON_SVG = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`;
+  const CHECK_ICON_SVG = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>`;
+
+  function showToast(message, durationMs = 2400) {
+    const toastEl = document.getElementById("site-toast");
+    if (!toastEl || !message) return;
+    if (toastTimerId !== null) {
+      clearTimeout(toastTimerId);
+      toastTimerId = null;
+    }
+    toastEl.textContent = String(message);
+    toastEl.hidden = false;
+    requestAnimationFrame(() => {
+      toastEl.classList.add("is-visible");
+    });
+    toastTimerId = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+      setTimeout(() => {
+        if (!toastEl.classList.contains("is-visible")) {
+          toastEl.hidden = true;
+        }
+      }, 220);
+      toastTimerId = null;
+    }, durationMs);
+  }
+
+  async function copyTextToClipboard(text) {
+    const value = String(text || "");
+    if (!value) return false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  function flashShareButtonCopied(btnEl, label = "已複製連結") {
+    if (!btnEl) return;
+    const origLabel = btnEl.dataset.origLabel || btnEl.querySelector(".edition-share-label")?.textContent || "分享";
+    btnEl.dataset.origLabel = origLabel;
+    btnEl.classList.add("is-copied");
+    btnEl.innerHTML = `${CHECK_ICON_SVG}<span class="edition-share-label">${label}</span>`;
+    if (btnEl._copyResetTimer) clearTimeout(btnEl._copyResetTimer);
+    btnEl._copyResetTimer = setTimeout(() => {
+      btnEl.classList.remove("is-copied");
+      btnEl.innerHTML = `${SHARE_ICON_SVG}<span class="edition-share-label">${btnEl.dataset.origLabel || origLabel}</span>`;
+      btnEl._copyResetTimer = null;
+    }, 2000);
+  }
+
+  async function handleShareArticle(btnEl) {
+    const fp = String(btnEl?.getAttribute("data-share-fp") || "").trim();
+    if (!fp) return;
+    const attrFile = String(btnEl?.getAttribute("data-share-file") || "").trim();
+    const cached = state.detailCache.get(fp);
+    const listItem = (state.articles || []).find((a) => String(a?.fp || "").trim() === fp);
+    const mergedItem = {
+      ...(listItem || {}),
+      ...(cached || {}),
+      fp,
+      article_file: cached?.article_file || listItem?.article_file || attrFile || "",
+    };
+    const shareUrl =
+      typeof buildArticleShareUrl === "function" ? buildArticleShareUrl(mergedItem, fp) : window.location.href;
+    if (!shareUrl) return;
+    const title = String(mergedItem.title || "臺灣觀聞摘錄報導").trim();
+
+    const isCoarsePointer =
+      typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
+
+    if (isCoarsePointer && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title,
+          text: `${title}｜臺灣觀聞摘錄`,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    const copied = await copyTextToClipboard(shareUrl);
+    if (copied) {
+      flashShareButtonCopied(btnEl, "已複製");
+      showToast("已複製新聞分享連結");
+    } else {
+      showToast("無法自動複製連結，請手動複製網址");
+    }
+  }
+
+  function trackTabIndicatorDuringNavTransition(durationMs = 280) {
+    if (indicatorTrackRafId !== null) {
+      cancelAnimationFrame(indicatorTrackRafId);
+      indicatorTrackRafId = null;
+    }
+    const startTime = performance.now();
+    const tick = (now) => {
+      updateTabIndicator({ immediate: true });
+      if (now - startTime < durationMs) {
+        indicatorTrackRafId = requestAnimationFrame(tick);
+      } else {
+        indicatorTrackRafId = null;
+        updateTabIndicator({ immediate: true });
+      }
+    };
+    indicatorTrackRafId = requestAnimationFrame(tick);
+  }
 
   function syncEmergencyTickerTimer() {
     const canRotate =
@@ -158,10 +293,19 @@
       nextPhase = "top";
     }
 
+    const prevPhase = lastNavPhase;
+    lastNavPhase = nextPhase;
     state.navScrollPhase = nextPhase;
     navEl.setAttribute("data-nav-phase", nextPhase);
     document.body.setAttribute("data-nav-phase", nextPhase);
     spacerEl.classList.toggle("is-active", nextPhase === "bottom" || nextPhase === "top");
+
+    if (prevPhase !== nextPhase) {
+      updateTabIndicator({ immediate: true });
+      if (prevPhase === "top" || nextPhase === "top") {
+        trackTabIndicatorDuringNavTransition(300);
+      }
+    }
   }
 
   function scheduleNavDockSync() {
@@ -325,6 +469,9 @@
       }
       if (state.activeItemFp === fp) {
         renderStories();
+        if (forceScrollToTop && !deepLinkUserScrolled) {
+          alignElementInView(`#story-list [data-fp="${safeEscape}"]`, { forceScrollToTop: true });
+        }
       }
     }
   }
@@ -338,6 +485,7 @@
       return;
     }
     stopAutoScrollForUser();
+    deepLinkOpenedFp = "";
     state.view = nextView;
     state.highlightedFp = "";
     state.editionDetailExpanded = false;
@@ -350,35 +498,79 @@
     }
   }
 
-  async function openEditionArticleByFp(fp, articleFile = "") {
+  async function openEditionArticleByFp(fp, articleFile = "", { fromDeepLink = false } = {}) {
+    const cleanFp = String(fp || "").trim();
+    const safeFile =
+      typeof normalizeSafeArticleFile === "function" ? normalizeSafeArticleFile(articleFile) : "";
+
     state.view = "live";
     state.highlightedFp = "";
-    if (fp) {
-      const hasInAll = (state.articles || []).some((it, i) => String(it.fp || `item-${i}`) === fp);
-      if (!hasInAll && articleFile && /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(articleFile) && !articleFile.includes("..")) {
-        const loaded = typeof fetchJsonOrNull === "function" ? await fetchJsonOrNull(articleFile, { cache: "default" }) : null;
-        if (loaded && typeof loaded === "object") {
-          const doc = { ...loaded, fp: String(loaded.fp || fp), content_type: loaded.content_type || "edition" };
-          state.articles = [...(state.articles || []), doc].sort((a, b) =>
-            String(b.published_at || "").localeCompare(String(a.published_at || ""))
-          );
-          state.detailCache.set(fp, doc);
-        }
-      }
-      const visibleNow = getFilteredArticles().some(
-        (it, i) => String(it.fp || `item-${i}`) === fp
-      );
-      if (!visibleNow && Array.isArray(state.defaultCategoryList) && state.defaultCategoryList.length) {
-        state.activeCategories = new Set(state.defaultCategoryList);
-      }
-    }
-    syncNavUI();
-    if (!fp) {
+
+    if (!cleanFp) {
+      syncNavUI();
       renderStories();
       scrollToMainContentStart();
-      return;
+      return false;
     }
-    await openListArticleByFp(fp, { forceScrollToTop: true });
+
+    let foundInAll = (state.articles || []).some((it, i) => String(it.fp || `item-${i}`) === cleanFp);
+    if (!foundInAll && safeFile) {
+      const loaded =
+        typeof fetchJsonOrNull === "function" ? await fetchJsonOrNull(`./${safeFile}`, { cache: "default" }) : null;
+      if (loaded && typeof loaded === "object") {
+        const doc = {
+          ...loaded,
+          fp: String(loaded.fp || cleanFp),
+          content_type: loaded.content_type || "edition",
+          article_file: loaded.article_file || `./${safeFile}`,
+        };
+        state.articles = [...(state.articles || []), doc].sort((a, b) =>
+          String(b.published_at || "").localeCompare(String(a.published_at || ""))
+        );
+        state.detailCache.set(String(doc.fp), doc);
+        foundInAll = true;
+      }
+    }
+
+    if (!foundInAll) {
+      syncNavUI();
+      renderStories();
+      return false;
+    }
+
+    const visibleNow = getFilteredArticles().some(
+      (it, i) => String(it.fp || `item-${i}`) === cleanFp
+    );
+    if (!visibleNow && Array.isArray(state.defaultCategoryList) && state.defaultCategoryList.length) {
+      state.activeCategories = new Set(state.defaultCategoryList);
+    }
+
+    if (fromDeepLink) {
+      deepLinkUserScrolled = false;
+      deepLinkOpenedFp = cleanFp;
+      state.highlightedFp = cleanFp;
+      if (shareHighlightTimerId !== null) {
+        clearTimeout(shareHighlightTimerId);
+      }
+      shareHighlightTimerId = setTimeout(() => {
+        if (state.highlightedFp === cleanFp) {
+          state.highlightedFp = "";
+          const el = els.storyList?.querySelector(
+            `[data-fp="${typeof CSS !== "undefined" && CSS.escape ? CSS.escape(cleanFp) : cleanFp}"]`
+          );
+          el?.classList.remove("is-share-target");
+        }
+        shareHighlightTimerId = null;
+      }, 2400);
+    }
+
+    syncNavUI();
+    await openListArticleByFp(cleanFp, { forceScrollToTop: true });
+    requestAnimationFrame(() => {
+      syncNavDockState();
+      updateTabIndicator({ immediate: true });
+    });
+    return true;
   }
 
   function bindEvents() {
@@ -602,6 +794,7 @@
         const collapseTitleBtn = e.target.closest("[data-list-collapse]");
         if (collapseTitleBtn) {
           const fp = collapseTitleBtn.getAttribute("data-list-collapse") || "";
+          deepLinkOpenedFp = "";
           if (state.activeItemFp === fp) {
             state.activeItemFp = "";
           }
@@ -639,6 +832,14 @@
           return;
         }
 
+        const shareBtn = e.target.closest("[data-share-fp]");
+        if (shareBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          await handleShareArticle(shareBtn);
+          return;
+        }
+
         const timelineLink = e.target.closest("[data-open-from-timeline]");
         if (timelineLink) {
           const fp = timelineLink.getAttribute("data-open-from-timeline") || "";
@@ -651,6 +852,7 @@
       "touchstart",
       (e) => {
         stopAutoScrollForUser();
+        if (deepLinkOpenedFp) deepLinkUserScrolled = true;
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
         touchStartedInHorizontalScroll = Boolean(
@@ -692,6 +894,7 @@
       "wheel",
       () => {
         stopAutoScrollForUser();
+        if (deepLinkOpenedFp) deepLinkUserScrolled = true;
       },
       { passive: true }
     );
@@ -701,14 +904,50 @@
     window.addEventListener("resize", () => {
       measureLayoutMetrics();
       scheduleNavDockSync();
-      requestAnimationFrame(updateTabIndicator);
+      updateTabIndicator({ immediate: true });
     });
 
-    if (typeof ResizeObserver === "function" && els.introDashboard) {
-      const ro = new ResizeObserver(() => {
-        scheduleNavDockSync();
+    window.addEventListener("hashchange", async () => {
+      const nextDeepLink = typeof parseArticleDeepLink === "function" ? parseArticleDeepLink() : null;
+      if (!nextDeepLink?.fp) return;
+      pendingDeepLink = nextDeepLink;
+      const opened = await openEditionArticleByFp(nextDeepLink.fp, nextDeepLink.articleFile, {
+        fromDeepLink: true,
       });
-      ro.observe(els.introDashboard);
+      if (opened) {
+        pendingDeepLink = null;
+      } else {
+        showToast("找不到該篇新聞存檔，可能尚未同步或已移除");
+      }
+    });
+
+    if (els.navBackTopBtn) {
+      els.navBackTopBtn.addEventListener("transitionend", (e) => {
+        if (e.propertyName === "width" || e.propertyName === "margin-right") {
+          updateTabIndicator({ immediate: true });
+        }
+      });
+    }
+
+    if (typeof ResizeObserver === "function") {
+      if (els.introDashboard) {
+        const ro = new ResizeObserver(() => {
+          scheduleNavDockSync();
+        });
+        ro.observe(els.introDashboard);
+      }
+      if (els.navInner) {
+        const tabsRo = new ResizeObserver(() => {
+          updateTabIndicator({ immediate: true });
+        });
+        tabsRo.observe(els.navInner);
+      }
+    }
+
+    if (document.fonts && typeof document.fonts.ready?.then === "function") {
+      document.fonts.ready.then(() => {
+        updateTabIndicator({ immediate: true });
+      });
     }
 
     bindSiteDialogsAndPWA();
@@ -879,6 +1118,7 @@
 
     // 若有本機 12 小時內 SWR 快照，立即水合；否則先繪製骨架避免空白等待
     hydrateFromSnapshot();
+    pendingDeepLink = typeof parseArticleDeepLink === "function" ? parseArticleDeepLink() : null;
     syncNavUI();
     measureLayoutMetrics();
     renderIntroDashboard();
@@ -886,7 +1126,25 @@
     renderDashboard();
     syncNavDockState();
     syncEmergencyTickerTimer();
-    requestAnimationFrame(updateTabIndicator);
+    updateTabIndicator({ immediate: true });
+
+    const tryResolvePendingDeepLink = async ({ isFinalAttempt = false } = {}) => {
+      if (!pendingDeepLink?.fp) return;
+      const target = pendingDeepLink;
+      const opened = await openEditionArticleByFp(target.fp, target.articleFile, {
+        fromDeepLink: true,
+      });
+      if (opened) {
+        pendingDeepLink = null;
+      } else if (isFinalAttempt) {
+        pendingDeepLink = null;
+        showToast("找不到該篇新聞存檔，可能尚未同步或已移除");
+      }
+    };
+
+    if (pendingDeepLink?.fp) {
+      await tryResolvePendingDeepLink({ isFinalAttempt: false });
+    }
 
     const ncdrPromise = loadNcdrActiveAlerts(() => {
       renderIntroEmergencyBlock();
@@ -921,10 +1179,13 @@
       renderIntroSummaryBlock();
     });
 
-    const feedsPromise = loadFeedsAndTopics(() => {
+    const feedsPromise = loadFeedsAndTopics(async () => {
       renderStories();
       renderIntroFocusBlock();
       renderDashboard();
+      if (pendingDeepLink?.fp) {
+        await tryResolvePendingDeepLink({ isFinalAttempt: false });
+      }
       requestAnimationFrame(syncNavDockState);
     }).catch(() => {
       state.feedsLoaded = true;
@@ -942,8 +1203,17 @@
 
     renderDashboard();
     renderIntroDashboard();
+    if (pendingDeepLink?.fp) {
+      await tryResolvePendingDeepLink({ isFinalAttempt: true });
+    } else if (deepLinkOpenedFp && state.activeItemFp === deepLinkOpenedFp && !deepLinkUserScrolled) {
+      const safeEscape =
+        typeof CSS !== "undefined" && typeof CSS.escape === "function"
+          ? CSS.escape(deepLinkOpenedFp)
+          : String(deepLinkOpenedFp).replace(/["\\]/g, "\\$&");
+      alignElementInView(`#story-list [data-fp="${safeEscape}"]`, { forceScrollToTop: true });
+    }
     syncNavDockState();
-    requestAnimationFrame(updateTabIndicator);
+    updateTabIndicator({ immediate: true });
   }
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {
