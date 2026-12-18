@@ -131,14 +131,10 @@ export function toCacheVersionToken(raw) {
 
 /**
  * 判斷是否需要讀取歸檔前 Firestore 的「文章 / 系統狀態」：
- * 若已有 last_github_sync_at 且最後管線寫入時間 <= 最後同步時間，代表最新資料已全數歸檔至 GitHub。
+ * 選讀（digest）不推進 GitHub 歸檔、僅保留於 Firestore 待留期間內，故維持讀取未歸檔文件。
  */
-export function shouldFetchUnarchivedFromFirestore(syncMeta = {}) {
-  const lastSyncMs = parseIsoTimestampMs(syncMeta.last_github_sync_at);
-  if (!Number.isFinite(lastSyncMs)) return true;
-  const lastRunMs = parseIsoTimestampMs(syncMeta.last_pipeline_run_at);
-  if (!Number.isFinite(lastRunMs)) return true;
-  return lastRunMs > lastSyncMs;
+export function shouldFetchUnarchivedFromFirestore() {
+  return true;
 }
 
 /**
@@ -335,7 +331,10 @@ async function fetchViaCloudflareCache(cfg, { forceRefresh = false } = {}) {
 
   const needPipeline = shouldFetchUnarchivedFromFirestore(syncMeta);
   const needTopics = shouldFetchTopicsFromFirestore(syncMeta);
-  const pipelineVer = toCacheVersionToken(syncMeta.last_pipeline_run_at || syncMeta.last_github_sync_at || "live");
+  const pipelineVer = [
+    toCacheVersionToken(syncMeta.last_pipeline_run_at || ""),
+    toCacheVersionToken(syncMeta.last_github_sync_at || ""),
+  ].filter(Boolean).join("_") || "live";
   const topicsVer = toCacheVersionToken(syncMeta.topics_updated_at || syncMeta.last_github_sync_at || "live");
 
   const statusVer = toCacheVersionToken(
