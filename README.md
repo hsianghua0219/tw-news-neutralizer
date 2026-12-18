@@ -7,7 +7,12 @@ Taiwan Observe News Excerpt Record
 一套以 AI 驅動的臺灣新聞多源彙整與去情緒化閱讀系統。透過自動化新聞篩選、跨媒體事件聚類、語意去重與多方觀點整理，降低資訊重複與情緒渲染，建立可追溯的公共新聞紀錄。
 
 Automated Taiwan News Aggregation · Multi-source Perspectives · Traceable Archive
-
+![Last Commit](https://img.shields.io/github/last-commit/hsianghua0219/tw-news-neutralizer)
+![Repo Size](https://img.shields.io/github/repo-size/hsianghua0219/tw-news-neutralizer)
+![Issues](https://img.shields.io/github/issues/hsianghua0219/tw-news-neutralizer)
+![Stars](https://img.shields.io/github/stars/hsianghua0219/tw-news-neutralizer)
+![Forks](https://img.shields.io/github/forks/hsianghua0219/tw-news-neutralizer)
+![Workflow](https://img.shields.io/github/actions/workflow/status/hsianghua0219/tw-news-neutralizer/news_pipeline.yml)
 <p align="center">
   <a href="https://hsianghua0219.github.io/tw-news-neutralizer/">
     <strong>閱讀網站 ↗</strong>
