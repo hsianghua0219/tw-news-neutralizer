@@ -422,6 +422,57 @@ class TestSecondaryDedup(unittest.TestCase):
         self.assertEqual(state["reviewed_pairs"], {})
         self.assertEqual(state["merged_fps"], {})
 
+    def test_judge_unwraps_list_string_and_nested_json_responses(self):
+        from pipeline.triage import judge_cluster_pair
+
+        t_now = self.now.isoformat(timespec="seconds")
+        ev_a = _make_event("fp_a", "標題A", "摘要A", published_at=t_now)
+        ev_b = _make_event("fp_b", "標題B", "摘要B", published_at=t_now)
+
+        # 1) 單元素陣列包裹 [{"decision": ...}]
+        with patch("pipeline.triage.call_gemma_semantic_judge", return_value={
+            "data": [{"decision": "merge", "keep_primary": "A", "reason": "同事件"}],
+            "text": '[{"decision":"merge","keep_primary":"A","reason":"同事件"}]',
+            "model": "gemma-4-31b-it",
+            "usage": {"prompt_tokens": 5, "candidates_tokens": 5, "total_tokens": 10},
+        }):
+            out1 = judge_cluster_pair(ev_a, ev_b)
+        self.assertEqual(out1["decision"], "merge")
+        self.assertEqual(out1["keep_primary"], "A")
+
+        # 2) 雙重編碼 JSON 字串
+        with patch("pipeline.triage.call_gemma_semantic_judge", return_value={
+            "data": '{"decision":"keep_separate","keep_primary":null,"reason":"不同事件"}',
+            "text": '"{\\"decision\\":\\"keep_separate\\"}"',
+            "model": "gemma-4-26b-a4b-it",
+            "usage": {"prompt_tokens": 5, "candidates_tokens": 5, "total_tokens": 10},
+        }):
+            out2 = judge_cluster_pair(ev_a, ev_b)
+        self.assertEqual(out2["decision"], "keep_separate")
+        self.assertIsNone(out2["keep_primary"])
+
+        # 3) 外層物件包裹 {"result": {"decision": ...}}
+        with patch("pipeline.triage.call_gemma_semantic_judge", return_value={
+            "data": {"result": {"decision": "merge", "keep_primary": "B", "reason": "同事件不同切角"}},
+            "text": "",
+            "model": "gemma-4-31b-it",
+            "usage": {"prompt_tokens": 5, "candidates_tokens": 5, "total_tokens": 10},
+        }):
+            out3 = judge_cluster_pair(ev_a, ev_b)
+        self.assertEqual(out3["decision"], "merge")
+        self.assertEqual(out3["keep_primary"], "B")
+
+        # 4) 無法解析時降級 error 且 reason 帶入 model/type 資訊供排查
+        with patch("pipeline.triage.call_gemma_semantic_judge", return_value={
+            "data": [],
+            "text": "[]",
+            "model": "gemma-4-31b-it",
+            "usage": {"prompt_tokens": 5, "candidates_tokens": 1, "total_tokens": 6},
+        }):
+            out4 = judge_cluster_pair(ev_a, ev_b)
+        self.assertEqual(out4["decision"], "error")
+        self.assertIn("type=list", out4["reason"])
+
 
 class TestPublishAndArchiveProtection(unittest.TestCase):
     def test_append_update_merges_unified_perspectives_and_merged_from_fps(self):

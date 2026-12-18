@@ -31,6 +31,7 @@ from tools.tool_ai import (
     load_prompt_text,
     now_taipei,
     parse_iso_taipei,
+    parse_json_dict,
     parse_json_list,
     resolve_api_key,
 )
@@ -69,7 +70,7 @@ _DEDUP_JUDGE_SYSTEM_INSTRUCTION = (
     "你是新聞事件二次去重裁決器。請判斷兩則新聞叢集 A 與 B 是否屬於「同一新聞事件」"
     "（包含同日不同切角、機構裁決與當事人回應、行政說明與質詢等）；"
     "若屬於不同日期的新進展階段、不同事件或僅背景相關，請判定 keep_separate。"
-    "嚴禁輸出任何解釋文字或 markdown，僅輸出純 JSON："
+    "嚴禁輸出任何解釋文字、markdown 或陣列包裹，僅輸出單一 JSON 物件："
     '{"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}'
 )
 
@@ -1667,9 +1668,37 @@ def judge_cluster_pair(
             max_retries=max_retries,
             rotation_index=rotation_index,
         )
-        data = res.get("data")
+        data: Any = res.get("data")
+        if isinstance(data, str) and data.strip():
+            try:
+                data = parse_json_dict(data, extract_brace_fallback=True)
+            except Exception:
+                pass
+        if isinstance(data, list):
+            first_dict = next((x for x in data if isinstance(x, dict)), None)
+            if first_dict is not None:
+                data = first_dict
+        if isinstance(data, dict) and "decision" not in data:
+            for wrap_key in ("result", "data", "output", "item", "judgment", "verdict"):
+                nested = data.get(wrap_key)
+                if isinstance(nested, dict) and "decision" in nested:
+                    data = nested
+                    break
+                if isinstance(nested, list):
+                    first_nested = next((x for x in nested if isinstance(x, dict) and "decision" in x), None)
+                    if first_nested is not None:
+                        data = first_nested
+                        break
+        if not isinstance(data, dict) and res.get("text"):
+            try:
+                data = parse_json_dict(str(res.get("text") or ""), extract_brace_fallback=True)
+            except Exception:
+                pass
         if not isinstance(data, dict):
-            raise ValueError("裁決回應非 JSON 物件")
+            raw_preview = compact_text(str(res.get("text") or data or ""), max_chars=120)
+            raise ValueError(
+                f"裁決回應非 JSON 物件（model={res.get('model') or 'unknown'}, type={type(data).__name__}, raw={raw_preview!r}）"
+            )
         decision = str(data.get("decision") or "").strip().lower()
         if decision not in {"merge", "keep_separate"}:
             raise ValueError(f"無效裁決結果：{decision!r}")
