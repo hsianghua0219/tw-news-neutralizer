@@ -5,9 +5,9 @@ Cloud Firestore 臨時資料庫每日一次寫回 GitHub 歸檔同步模組（�
 - 檢查 `sync_meta` 中的 `last_github_sync_at` / `last_github_sync_date` 與 `pipeline_write_state` 寫入鎖，
   確保每日僅同步一次且嚴禁在寫新文／寫入進行中時觸發。
 - `--prepare`: 自 Firestore 讀出資料並嚴格依每筆記錄自身日期（`published_at` / `date`）輸出至
-  `docs/articles/YY/MM/DD/<fp>.json`、`docs/editions/YY/MM/DD/latest.json`、`docs/topics.json`、
-  `docs/system_status.json`、`output/topic_candidate_pool.json` 與 `output/YY/MM/DD/<slot>_log.json`。
-- `--finalize`: GitHub 推送成功後更新 `last_github_sync_at` 與 `last_github_sync_date`，標記已同步並清理逾期待留天數的舊暫存文件。
+  `docs/articles/YY/MM/DD/<fp>.json`、`docs/editions/YY/MM/DD/latest.json`（僅限 `content_type == "edition"` 長文正刊，選讀 `digest` 不歸檔）、
+  `docs/topics.json`、`docs/system_status.json`、`output/topic_candidate_pool.json` 與 `output/YY/MM/DD/<slot>_log.json`。
+- `--finalize`: GitHub 推送成功後更新 `last_github_sync_at` 與 `last_github_sync_date`，標記已同步長文正刊並清理逾期待留天數的舊暫存文件（含逾期選讀與已合併條目）。
 - `--abort`: 同步或推送失敗時僅解除 `sync_state` 鎖定，保留原 `last_github_sync_at` 供下次重試。
 """
 from __future__ import annotations
@@ -30,6 +30,7 @@ from pipeline.publish import (
     sanitize_fp_filename,
     sanitize_slot_name,
 )
+from pipeline.triage import DEDUP_STATE_DOC_ID, load_dedup_state
 from tools.tool_ai import TAIPEI_TZ, now_taipei, parse_iso_taipei
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import resolve_path, write_json_file
@@ -197,24 +198,38 @@ def prepare_github_archive(
     status_doc = client.get_document("system_status", "main") or {}
     pool_docs = client.list_collection_docs("topic_pool")
     log_docs = client.list_collection_docs("run_logs")
+    dedup_state = load_dedup_state(now_dt=base_dt)
+    merged_fps = {
+        str(k).strip()
+        for k in (dedup_state.get("merged_fps") or {}).keys()
+        if str(k).strip()
+    }
 
     docs_root = resolve_path(docs_dir)
     log_root = resolve_path(log_dir)
 
-    # 1. 嚴格依文章自身 published_at / date 寫回 docs/articles/{YY/MM/DD}/{fp}.json 與 docs/editions/{YY/MM/DD}/latest.json
+    # 1. 嚴格依文章自身 published_at / date 寫回長文正刊（content_type == "edition"）；選讀（digest）不推進 GitHub 歸檔
     cards_by_date: dict[str, list[dict[str, Any]]] = {}
     exported_fps: list[str] = []
     articles_exported = 0
+    skipped_merged_articles = 0
+    skipped_digest_articles = 0
     for raw_doc in article_docs:
         if not isinstance(raw_doc, dict):
             continue
         fp = str(raw_doc.get("fp") or "").strip()
         if not fp:
             continue
+        if fp in merged_fps:
+            skipped_merged_articles += 1
+            continue
+        content_type = str(raw_doc.get("content_type") or "digest").strip().lower()
+        if content_type != "edition":
+            skipped_digest_articles += 1
+            continue
         doc = {k: v for k, v in raw_doc.items() if k not in _ARTICLE_INTERNAL_KEYS}
         doc["fp"] = fp
-        if not doc.get("content_type"):
-            doc["content_type"] = "digest"
+        doc["content_type"] = "edition"
         if not doc.get("category"):
             doc["category"] = "社會"
 
@@ -303,6 +318,8 @@ def prepare_github_archive(
         "sync_date": today_str,
         "reason": reason,
         "articles_exported": articles_exported,
+        "skipped_digest_articles": skipped_digest_articles,
+        "skipped_merged_articles": skipped_merged_articles,
         "editions_rebuilt": editions_rebuilt,
         "topics_exported": len(topics_list),
         "logs_exported": logs_exported,
@@ -310,8 +327,14 @@ def prepare_github_archive(
         "exported_log_ids": exported_log_ids,
     }
     write_json_file(resolve_path(manifest_file), manifest)
+    notes: list[str] = []
+    if skipped_digest_articles:
+        notes.append(f"略過選讀不歸檔 {skipped_digest_articles} 篇")
+    if skipped_merged_articles:
+        notes.append(f"略過已合併 {skipped_merged_articles} 篇")
+    note_str = f"（{'、'.join(notes)}）" if notes else ""
     print(
-        f"[每日同步準備完成] 文章 {articles_exported} 篇（依日期重建 {editions_rebuilt} 份 daily feed）、"
+        f"[每日同步準備完成] 長文正刊 {articles_exported} 篇{note_str}（依日期重建 {editions_rebuilt} 份 daily feed）、"
         f"議題 {len(topics_list)} 筆、日誌 {logs_exported} 筆"
     )
     return {"should_sync": True, **manifest}
@@ -347,24 +370,50 @@ def finalize_github_archive(
     log_docs = client.list_collection_docs("run_logs")
     stage_docs = client.list_collection_docs("stage_cache")
     status_doc = client.get_document("system_status", "main") or {}
+    dedup_state = load_dedup_state(now_dt=base_dt)
+    merged_fps = {
+        str(k).strip()
+        for k in (dedup_state.get("merged_fps") or {}).keys()
+        if str(k).strip()
+    }
 
     article_cutoff = base_dt - timedelta(days=max(0, int(retain_article_days)))
     articles_to_update: list[tuple[str, dict[str, Any]]] = []
     articles_to_delete: list[str] = []
     pruned_articles = 0
+    pruned_digests = 0
     for raw_doc in article_docs:
         if not isinstance(raw_doc, dict):
             continue
         fp = str(raw_doc.get("fp") or "").strip()
         if not fp:
             continue
-        is_synced = "1" if (fp in exported_fps or str(raw_doc.get("synced_to_github") or "").strip() == "1") else "0"
+        content_type = str(raw_doc.get("content_type") or "digest").strip().lower()
         doc_dt = (
             _parse_yymmdd_date(raw_doc.get("date"))
             or parse_iso_taipei(raw_doc.get("published_at"))
             or parse_iso_taipei(raw_doc.get("updated_at"))
             or parse_iso_taipei(raw_doc.get("generated_at"))
         )
+        # 選讀不歸檔 GitHub：未逾期維持 synced_to_github="0" 供即時閱讀，逾期直接清理避免暫存庫膨脹
+        if content_type != "edition":
+            if doc_dt is not None and doc_dt.date() < article_cutoff.date():
+                articles_to_delete.append(fp)
+                pruned_digests += 1
+            elif str(raw_doc.get("synced_to_github") or "") == "1":
+                updated = {k: v for k, v in raw_doc.items() if k != "_doc_id"}
+                updated["synced_to_github"] = "0"
+                articles_to_update.append((fp, updated))
+            continue
+
+        # 已被合併的舊指紋正刊不歸檔 GitHub，逾期直接清理
+        if fp in merged_fps:
+            if doc_dt is not None and doc_dt.date() < article_cutoff.date():
+                articles_to_delete.append(fp)
+                pruned_articles += 1
+            continue
+
+        is_synced = "1" if (fp in exported_fps or str(raw_doc.get("synced_to_github") or "").strip() == "1") else "0"
         if is_synced == "1" and doc_dt is not None and doc_dt.date() < article_cutoff.date():
             articles_to_delete.append(fp)
             pruned_articles += 1
@@ -405,7 +454,7 @@ def finalize_github_archive(
     if logs_to_delete:
         client.delete_documents("run_logs", logs_to_delete)
 
-    # 清理逾期待留的 stage_cache（寫入閒置時清理超過 1 天之暫存分塊）
+    # 清理逾期待留的 stage_cache（寫入閒置時清理超過 1 天之暫存分塊，但永久保留 dedup_state）
     pruned_stage_cache = 0
     if str(meta_now.get("pipeline_write_state") or "").strip().lower() != "writing" and stage_docs:
         stage_cutoff = base_dt - timedelta(days=1)
@@ -414,7 +463,7 @@ def finalize_github_archive(
             if not isinstance(raw_stage, dict):
                 continue
             sid = str(raw_stage.get("_doc_id") or raw_stage.get("chunk_key") or "").strip()
-            if not sid:
+            if not sid or sid == DEDUP_STATE_DOC_ID:
                 continue
             st_dt = parse_iso_taipei(raw_stage.get("updated_at"))
             if st_dt is None or st_dt.date() < stage_cutoff.date():
@@ -436,8 +485,10 @@ def finalize_github_archive(
             "last_github_sync_summary": json.dumps(
                 {
                     "articles_exported": manifest.get("articles_exported", 0),
+                    "skipped_digest_articles": manifest.get("skipped_digest_articles", 0),
                     "logs_exported": manifest.get("logs_exported", 0),
                     "pruned_articles": pruned_articles,
+                    "pruned_digests": pruned_digests,
                     "pruned_logs": pruned_logs,
                     "pruned_stage_cache": pruned_stage_cache,
                 },
@@ -449,13 +500,14 @@ def finalize_github_archive(
     )
     print(
         f"[每日同步完成] last_github_sync_at={sync_at}｜"
-        f"清理逾期待留文章 {pruned_articles} 筆、日誌 {pruned_logs} 筆、階段暫存 {pruned_stage_cache} 筆"
+        f"清理逾期待留長文正刊 {pruned_articles} 筆、選讀 {pruned_digests} 筆、日誌 {pruned_logs} 筆、階段暫存 {pruned_stage_cache} 筆"
     )
     return {
         "finalized": True,
         "last_github_sync_at": sync_at,
         "last_github_sync_date": sync_date,
         "pruned_articles": pruned_articles,
+        "pruned_digests": pruned_digests,
         "pruned_logs": pruned_logs,
         "pruned_stage_cache": pruned_stage_cache,
     }

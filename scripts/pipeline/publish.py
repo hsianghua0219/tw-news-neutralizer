@@ -22,6 +22,7 @@ import re
 from typing import Any
 
 from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
+from pipeline.topic import merge_perspectives, normalize_perspectives
 from tools.tool_ai import now_taipei, parse_iso_taipei
 from tools.tool_filter import clamp_compact_label
 from tools.tool_firestore import (
@@ -232,11 +233,10 @@ def compute_article_importance_score(doc: dict[str, Any]) -> float:
     needs_followup = bool(doc.get("needs_followup", False))
     continuity_score = min(20, updates_count * 6 + (8 if has_prev_stage else 0) + (2 if needs_followup else 0))
 
-    persp = doc.get("perspectives") if isinstance(doc.get("perspectives"), dict) else {}
-    side_a_pts = [p for p in ((persp.get("side_a") or {}).get("points") or []) if str(p or "").strip()]
-    side_b_pts = [p for p in ((persp.get("side_b") or {}).get("points") or []) if str(p or "").strip()]
-    dual_perspectives = bool(side_a_pts and side_b_pts)
-    total_points = len(side_a_pts) + len(side_b_pts)
+    persp_list = normalize_perspectives(doc.get("perspectives"), max_items=0, max_point_chars=240)
+    actor_count = sum(1 for item in persp_list if str(item.get("actor") or "").strip() and item.get("points"))
+    total_points = sum(len(item.get("points") or []) for item in persp_list)
+    dual_perspectives = actor_count >= 2 or len([item for item in persp_list if item.get("points")]) >= 2
     body_chars = len(str(doc.get("background") or "").strip())
     depth_score = (6 if dual_perspectives else 0) + (3 if total_points >= 4 else 0) + (3 if body_chars >= 420 else 0)
 
@@ -273,10 +273,7 @@ def _build_digest_canonical(
         "tag": clamp_compact_label(ev.get("tag"), max_chars=4),
         "published_at": published_at,
         "background": digest_text,
-        "perspectives": {
-            "side_a": {"label": "重點整理", "points": []},
-            "side_b": {"label": "", "points": []},
-        },
+        "perspectives": [],
         "notice": "",
         "needs_followup": bool(ev.get("to_edition", ev.get("promote_to_edition", False))),
         "sources": valid_sources,
@@ -286,6 +283,8 @@ def _build_digest_canonical(
         "primary_source": primary,
         "supplemental_refs": ev.get("supplemental_refs") or [],
     }
+    if ev.get("merged_from_fps"):
+        canonical["merged_from_fps"] = list(dict.fromkeys(str(x).strip() for x in ev["merged_from_fps"] if str(x).strip()))
     if image_url:
         canonical["image"] = image_url
     if int(ev.get("google_hot_rank") or 0) > 0:
@@ -309,7 +308,6 @@ def _build_edition_canonical(
     article_rel_path: str,
 ) -> dict[str, Any]:
     art = item.get("article") if isinstance(item.get("article"), dict) else {}
-    persp = art.get("perspectives") if isinstance(art.get("perspectives"), dict) else {}
     primary = item.get("primary") or item.get("primary_source") or {}
 
     title = str(art.get("title") or item.get("title") or "未命名正刊報導").strip() or "未命名正刊報導"
@@ -340,10 +338,7 @@ def _build_edition_canonical(
         "tag": resolved_tag,
         "published_at": published_at,
         "background": bg_text,
-        "perspectives": {
-            "side_a": _normalize_side(persp.get("side_a"), "重點整理"),
-            "side_b": _normalize_side(persp.get("side_b"), ""),
-        },
+        "perspectives": normalize_perspectives(art.get("perspectives"), max_items=8, max_point_chars=240),
         "notice": str(art.get("notice") or "").strip(),
         "needs_followup": bool(art.get("needs_followup", False)),
         "sources": valid_sources,
@@ -354,6 +349,9 @@ def _build_edition_canonical(
         "supplemental_refs": item.get("supplemental_refs") or [],
         "related_coverage": item.get("related_coverage") or related_links,
     }
+    merged_from = list(dict.fromkeys(str(x).strip() for x in (item.get("merged_from_fps") or art.get("merged_from_fps") or []) if str(x).strip()))
+    if merged_from:
+        canonical["merged_from_fps"] = merged_from
     if image_url:
         canonical["image"] = image_url
     if isinstance(item.get("previous_edition"), dict) and item["previous_edition"].get("fp"):
@@ -379,7 +377,7 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "tag": canonical.get("tag", ""),
         "published_at": str(canonical.get("published_at") or ""),
         "background": str(canonical.get("background") or ""),
-        "perspectives": canonical.get("perspectives") or {"side_a": {"label": "", "points": []}, "side_b": {"label": "", "points": []}},
+        "perspectives": normalize_perspectives(canonical.get("perspectives"), max_items=8, max_point_chars=240),
         "notice": canonical.get("notice", ""),
         "needs_followup": bool(canonical.get("needs_followup", False)),
         "sources": canonical.get("sources") or [],
@@ -390,6 +388,8 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
     }
     if canonical.get("image"):
         card["image"] = canonical["image"]
+    if isinstance(canonical.get("merged_from_fps"), list) and canonical["merged_from_fps"]:
+        card["merged_from_fps"] = list(canonical["merged_from_fps"])
     if int(canonical.get("google_hot_rank") or 0) > 0:
         card["google_hot_rank"] = int(canonical["google_hot_rank"])
     if float(canonical.get("google_hot_score") or 0.0) > 0:
@@ -664,20 +664,28 @@ def _apply_edition_append_update(
         })
         updated["updates"] = updates_log[-10:]
 
-    persp = dict(updated.get("perspectives") or {}) if isinstance(updated.get("perspectives"), dict) else {}
-    side_a = _normalize_side(persp.get("side_a"), "重點整理")
-    side_b = _normalize_side(persp.get("side_b"), "")
-    for pt in payload.get("side_a_new_points") or []:
-        p_str = str(pt or "").strip()
-        if p_str and p_str not in side_a["points"]:
-            side_a["points"].append(p_str)
-    for pt in payload.get("side_b_new_points") or []:
-        p_str = str(pt or "").strip()
-        if p_str and p_str not in side_b["points"]:
-            if not side_b["label"]:
-                side_b["label"] = "最新回應"
-            side_b["points"].append(p_str)
-    updated["perspectives"] = {"side_a": side_a, "side_b": side_b}
+    incoming_persp = payload.get("new_perspectives")
+    if incoming_persp is None:
+        legacy_items: list[dict[str, Any]] = []
+        sa_pts = [str(pt or "").strip() for pt in (payload.get("side_a_new_points") or []) if str(pt or "").strip()]
+        sb_pts = [str(pt or "").strip() for pt in (payload.get("side_b_new_points") or []) if str(pt or "").strip()]
+        if sa_pts:
+            legacy_items.append({"actor": "重點整理", "points": sa_pts})
+        if sb_pts:
+            legacy_items.append({"actor": "最新回應", "points": sb_pts})
+        incoming_persp = legacy_items
+    updated["perspectives"] = merge_perspectives(
+        updated.get("perspectives"),
+        incoming_persp,
+        max_items=8,
+        max_point_chars=240,
+        prefer_new_first=False,
+    )
+    existing_merged = [str(x).strip() for x in (updated.get("merged_from_fps") or []) if str(x).strip()]
+    incoming_merged = [str(x).strip() for x in (item.get("merged_from_fps") or []) if str(x).strip()]
+    combined_merged = list(dict.fromkeys(existing_merged + incoming_merged))
+    if combined_merged:
+        updated["merged_from_fps"] = combined_merged
 
     new_notice = str(payload.get("notice") or "").strip()
     old_notice = str(updated.get("notice") or "").strip()
@@ -753,7 +761,18 @@ def publish_triage_preview(
             )
             for idx, chunk in enumerate(chunks)
         ]
-        client.replace_collection("stage_cache", docs_to_save)
+        # 僅替換 digest_preview_* 分塊，避免誤刪 stage_cache 內的 dedup_state
+        new_keys = {k for k, _ in docs_to_save}
+        existing_docs = client.list_collection_docs("stage_cache")
+        stale_preview_ids = [
+            str(d.get("_doc_id") or d.get("chunk_key") or "").strip()
+            for d in existing_docs
+            if str(d.get("chunk_key") or d.get("_doc_id") or "").startswith("digest_preview_")
+            and str(d.get("_doc_id") or d.get("chunk_key") or "").strip() not in new_keys
+        ]
+        client.upsert_documents("stage_cache", docs_to_save)
+        if stale_preview_ids:
+            client.delete_documents("stage_cache", stale_preview_ids)
         return "firestore://stage_cache/digest_preview"
     return write_json_file(resolve_path(digest_output), stage1_report)
 
@@ -1059,6 +1078,7 @@ def publish_run_log(
             "skipped_edition_no_progress": int(s1.get("skipped_edition_no_progress") or 0),
             "invalid_match_dropped": int(s1.get("invalid_match_dropped") or 0),
             "append_update_count": int(s1.get("append_update_count") or 0),
+            "secondary_dedup": s1.get("secondary_dedup") or {},
             "usage": s1_usage,
         },
         "stage2_log": {

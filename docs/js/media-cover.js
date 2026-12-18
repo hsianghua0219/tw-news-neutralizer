@@ -452,7 +452,11 @@
       if (Array.isArray(item.perspectives)) {
         for (const p of item.perspectives) {
           if (p && typeof p === "object") {
-            pushSeg(`${p.actor || ""} ${p.content || p.stance || ""}`, 2);
+            pushSeg(p.actor || "", 2);
+            if (Array.isArray(p.points)) {
+              for (const pt of p.points) pushSeg(pt, 2);
+            }
+            if (p.content || p.stance) pushSeg(p.content || p.stance, 2);
           }
         }
       } else {

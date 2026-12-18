@@ -19,6 +19,7 @@
     getTaipeiTodayYYMMDD,
     getResetAnchorInfo,
     normalizeSources,
+    normalizeStructuredPerspectives,
     parseTopicPerspectives,
     getDigestLink,
     getRelatedNewsLinks,
@@ -380,18 +381,8 @@
       }
     }
 
-    const persp = item.perspectives || {};
-    const hasA = Array.isArray(persp.side_a?.points) && persp.side_a.points.some((p) => String(p || "").trim());
-    const hasB = Array.isArray(persp.side_b?.points) && persp.side_b.points.some((p) => String(p || "").trim());
-
-    let perspHtml = "";
-    if (hasA && hasB) {
-      perspHtml = renderPerspectiveCard(persp.side_a, "甲說法") + renderPerspectiveCard(persp.side_b, "乙說法");
-    } else if (hasA) {
-      perspHtml = renderPerspectiveCard(persp.side_a, "甲說法");
-    } else if (hasB) {
-      perspHtml = renderPerspectiveCard(persp.side_b, "乙說法");
-    }
+    const perspList = normalizeStructuredPerspectives(item.perspectives);
+    const perspHtml = renderTopicPerspectivesList(perspList, "觀點整理");
 
     const sourcesHtml = sources.length
       ? `<div class="related-report-list">${sources.map((s) => renderRelatedReportRow(s)).join("")}</div>`
@@ -410,7 +401,7 @@
       <div class="story-expanded-body is-hydrating-in">
         ${tagsHtml}
         ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
-        ${perspHtml ? `<h4 class="detail-subheading">觀點整理</h4><div class="perspectives-grid">${perspHtml}</div>` : ""}
+        ${perspHtml}
         ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
         ${externalMediaHtml}
         <div class="sources-panel">
@@ -706,11 +697,11 @@
     }));
   }
 
-  function renderTopicPerspectivesList(perspectives) {
+  function renderTopicPerspectivesList(perspectives, heading = "各方立場與觀點") {
     if (!Array.isArray(perspectives) || !perspectives.length) return "";
     return `
       <div class="topic-perspectives-block">
-        <h4 class="detail-subheading">各方立場與觀點</h4>
+        <h4 class="detail-subheading">${escapeHtml(heading)}</h4>
         <div class="topic-perspectives-list">
           ${perspectives
             .map((p) => {
@@ -820,7 +811,7 @@
           (state.articles || []).find((a) => String(a?.fp || "") === generatedEdition.fp) ||
           null;
         if (linkedArt?.perspectives) {
-          perspectives = parseTopicPerspectives(linkedArt.perspectives);
+          perspectives = normalizeStructuredPerspectives(linkedArt.perspectives);
         }
       }
       const reflection = Array.isArray(selectedTopic.reflection) ? selectedTopic.reflection : [];
@@ -1523,15 +1514,17 @@
     const bodyEl = els.introSummaryBody;
     const metaEl = els.introSummaryMeta;
     const toggleBtn = els.introSummaryToggle;
+    const footEl = els.introSummaryFoot || document.getElementById("intro-summary-foot");
     if (!bodyEl) return;
 
     const data = state.introSummary;
     if (!data) {
       if (metaEl) metaEl.textContent = state.introSummaryLoaded ? "" : "載入彙整提要中";
       if (toggleBtn) toggleBtn.hidden = true;
+      if (footEl) footEl.hidden = true;
       if (!state.introSummaryLoaded) {
         bodyEl.innerHTML = `
-          <div class="intro-summary-skeleton" aria-busy="true" aria-label="正在載入 24 小時新聞摘要">
+          <div class="intro-summary-skeleton" aria-busy="true" aria-label="正在載入即時焦點新聞">
             <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
             <span class="skeleton-line skeleton-line--md skeleton-w-80"></span>
             <span class="skeleton-line skeleton-line--sm skeleton-w-90"></span>
@@ -1540,7 +1533,7 @@
         `;
         return;
       }
-      bodyEl.innerHTML = `<p class="intro-summary-lead">目前暫無 24 小時新聞摘要紀錄。</p>`;
+      bodyEl.innerHTML = `<p class="intro-summary-lead">目前暫無即時焦點新聞紀錄。</p>`;
       return;
     }
 
@@ -1553,6 +1546,9 @@
     const fullSections = Array.isArray(data.full_sections) ? data.full_sections : [];
     const hasFull = fullSections.length > 0;
 
+    if (footEl) {
+      footEl.hidden = !hasFull;
+    }
     if (toggleBtn) {
       toggleBtn.hidden = !hasFull;
       toggleBtn.setAttribute("aria-expanded", state.introSummaryExpanded ? "true" : "false");

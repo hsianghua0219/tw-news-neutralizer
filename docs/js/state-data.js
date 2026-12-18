@@ -45,6 +45,7 @@
     introWeatherNote: document.getElementById("intro-weather-note"),
     introWeatherGrid: document.getElementById("intro-weather-grid"),
     introSummaryMeta: document.getElementById("intro-summary-meta"),
+    introSummaryFoot: document.getElementById("intro-summary-foot"),
     introSummaryToggle: document.getElementById("intro-summary-toggle"),
     introSummaryBody: document.getElementById("intro-summary-body"),
     introFocusMeta: document.getElementById("intro-focus-meta"),
@@ -650,6 +651,51 @@
     return { actor, points };
   }
 
+  function normalizeStructuredPerspectives(rawPersp) {
+    if (!rawPersp || typeof rawPersp !== "object") return [];
+
+    const items = [];
+    if (Array.isArray(rawPersp)) {
+      for (const entry of rawPersp) {
+        if (!entry || typeof entry !== "object") continue;
+        const actor = String(entry.actor || entry.label || "").trim();
+        const rawPoints = Array.isArray(entry.points) ? entry.points : [];
+        const points = rawPoints.map((pt) => String(pt || "").trim()).filter(Boolean);
+        if (!actor && !points.length) continue;
+        items.push({ actor, points });
+      }
+    } else {
+      for (const [key, fallbackLabel] of [
+        ["side_a", "甲說法"],
+        ["side_b", "乙說法"],
+      ]) {
+        const side = rawPersp[key];
+        if (!side || typeof side !== "object") continue;
+        const rawPoints = Array.isArray(side.points) ? side.points : [];
+        const points = rawPoints.map((pt) => String(pt || "").trim()).filter(Boolean);
+        if (!points.length) continue;
+        const actor = String(side.actor || side.label || fallbackLabel).trim();
+        items.push({ actor, points });
+      }
+    }
+
+    const merged = [];
+    const byActor = new Map();
+    for (const it of items) {
+      if (it.actor && byActor.has(it.actor)) {
+        const existing = byActor.get(it.actor);
+        for (const pt of it.points) {
+          if (!existing.points.includes(pt)) existing.points.push(pt);
+        }
+      } else {
+        const entry = { actor: it.actor, points: [...new Set(it.points)] };
+        merged.push(entry);
+        if (it.actor) byActor.set(it.actor, entry);
+      }
+    }
+    return merged;
+  }
+
   function parseTopicPerspectives(rawPersp) {
     if (!rawPersp) return [];
 
@@ -845,16 +891,12 @@
       updatesCount * 6 + (hasPrevStage ? 8 : 0) + (needsFollowup ? 2 : 0)
     );
 
-    const persp = item?.perspectives || {};
-    const sideAPts = Array.isArray(persp.side_a?.points)
-      ? persp.side_a.points.filter((p) => String(p || "").trim()).length
-      : 0;
-    const sideBPts = Array.isArray(persp.side_b?.points)
-      ? persp.side_b.points.filter((p) => String(p || "").trim()).length
-      : 0;
-    const dualPersp = sideAPts > 0 && sideBPts > 0;
+    const perspList = normalizeStructuredPerspectives(item?.perspectives);
+    const activeActors = perspList.filter((p) => p.points.length > 0).length;
+    const totalPts = perspList.reduce((sum, p) => sum + p.points.length, 0);
+    const dualPersp = activeActors >= 2;
     const bodyChars = String(item?.background || "").trim().length;
-    const depthScore = (dualPersp ? 6 : 0) + (sideAPts + sideBPts >= 4 ? 3 : 0) + (bodyChars >= 420 ? 3 : 0);
+    const depthScore = (dualPersp ? 6 : 0) + (totalPts >= 4 ? 3 : 0) + (bodyChars >= 420 ? 3 : 0);
 
     return outletScore + corrobScore + continuityScore + depthScore;
   }
@@ -1234,7 +1276,7 @@
      進站首頁看板資料管線：
      1. NCDR 示警資料（Google 試算表 CSV）解析與生效篩選
      2. Open-Meteo 全臺七日綜合氣象預報
-     3. 24 小時新聞摘要懶人包 JSON 介面
+     3. 即時焦點新聞 JSON 介面
      4. 高權重多源彙整重點關注自動擷取
      ------------------------------------------------------------------------ */
   const CSV_BASE =
@@ -1912,6 +1954,7 @@
     fetchFirestoreData,
     fetchGitHubRepoInfo,
     normalizeSources,
+    normalizeStructuredPerspectives,
     parseTopicPerspectives,
     getDigestLink,
     getRelatedNewsLinks,

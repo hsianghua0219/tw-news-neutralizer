@@ -9,20 +9,18 @@ MODES:
 1. STANDARD (`new`) / NEW STAGE (`new_stage`):
    - `title`: 20-35字中性標題（禁 ? / !）。
    - `background`: 整合多源事實、制度脈絡與公共影響的平衡報導，總長 <=750字，段落以 `\n\n` 分隔。若附帶 `new_stage` 前情脈絡，於開頭簡潔交代前情並自然銜接新階段發展。
-   - `perspectives`:
-     - `side_a`: {"label": 中性標籤, "points": [實質立場與回應條列]}
-     - `side_b`: {"label": 中性標籤 (無他方回應則 ""), "points": [他方立場條列，無則 []，嚴禁硬湊]}
+   - `perspectives`: 陣列，每項為 `{"actor": "立場主體或單位（明確具名，禁空字串）", "points": ["實質立場與回應條列"]}`；若無明確立場回應則 `[]`，嚴禁硬湊。相同主體請合併於同一項，不同立場主體各自保留。
    - `notice`: 僅填需審慎查核事實或關懷／救助管道簡短提示，無則 ""。
 
 2. APPEND UPDATE (`append_update`, 僅於提示標明為此模式時使用):
    - 嚴格比對新來源與既有正刊：若僅重複舊聞或無新數據、新裁決、新回應或新進展，設 `has_new_progress: false`、其餘留空或 `[]`。
    - 若確有實質新進展，設 `has_new_progress: true`：
      - `update_note`: 1-3句客觀新進展補充（<=200字，勿重複舊文背景）。
-     - `side_a_new_points` / `side_b_new_points`: 僅列新增立場要點，無則 `[]`。
+     - `new_perspectives`: 僅列本次新增之立場與要點（格式 `[{"actor": "立場主體或單位", "points": ["新增論點"]}]`），無則 `[]`。
      - `notice`: 新增查核或關懷提示，無則 ""。
 
 SCHEMA:
 - STANDARD / NEW STAGE:
-{"title":"","background":"","perspectives":{"side_a":{"label":"","points":[]},"side_b":{"label":"","points":[]}},"notice":"","used_ref_ids":["main","supp_1"]}
+{"title":"","background":"","perspectives":[{"actor":"","points":[]}],"notice":"","used_ref_ids":["main","supp_1"]}
 - APPEND UPDATE:
-{"has_new_progress":true,"update_note":"","side_a_new_points":[],"side_b_new_points":[],"notice":"","used_ref_ids":["main"]}
+{"has_new_progress":true,"update_note":"","new_perspectives":[],"notice":"","used_ref_ids":["main"]}

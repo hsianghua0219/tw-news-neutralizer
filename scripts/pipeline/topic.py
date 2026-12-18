@@ -444,43 +444,81 @@ def _resolve_category_and_tag(
     return "社會", ""
 
 
-def _normalize_perspectives(raw_persp: Any) -> list[dict[str, Any]]:
+def normalize_perspectives(
+    raw_persp: Any,
+    *,
+    max_items: int = MAX_TOPIC_PERSPECTIVES,
+    max_actor_chars: int = 40,
+    max_point_chars: int = 240,
+) -> list[dict[str, Any]]:
+    """
+    將觀點資料統一正規化為 `[{"actor": str, "points": [str, ...]}]` 陣列。
+    相容舊版 `{"side_a": {"label": ..., "points": ...}, "side_b": {...}}` 雙欄物件，
+    並自動合併重複的非空 actor、去除重複論點。
+    """
     if isinstance(raw_persp, list):
         items = raw_persp
     elif isinstance(raw_persp, dict):
-        items = list(raw_persp.values())
+        if "side_a" in raw_persp or "side_b" in raw_persp:
+            items = [raw_persp.get("side_a"), raw_persp.get("side_b")]
+        else:
+            items = list(raw_persp.values())
     elif raw_persp:
         items = [raw_persp]
     else:
         items = []
 
-    out: list[dict[str, Any]] = []
+    merged: list[dict[str, Any]] = []
+    by_actor: dict[str, dict[str, Any]] = {}
     for item in items:
+        actor = ""
+        clean_points: list[str] = []
         if isinstance(item, dict):
-            actor = compact_text(str(item.get("actor") or item.get("label") or item.get("side") or "").strip(), max_chars=40)
+            actor = compact_text(
+                str(item.get("actor") or item.get("label") or item.get("side") or "").strip(),
+                max_chars=max_actor_chars,
+            )
             raw_points = item.get("points")
             if isinstance(raw_points, list):
-                point_list = [compact_text(str(pt or "").strip(), max_chars=140) for pt in raw_points]
+                point_list = [compact_text(str(pt or "").strip(), max_chars=max_point_chars) for pt in raw_points]
             elif raw_points:
-                point_list = [compact_text(str(raw_points).strip(), max_chars=140)]
+                point_list = [compact_text(str(raw_points).strip(), max_chars=max_point_chars)]
             else:
-                alt_text = item.get("content") or item.get("stance") or item.get("standpoint") or item.get("text") or item.get("summary")
-                point_list = [compact_text(str(alt_text or "").strip(), max_chars=140)] if alt_text else []
-
-            clean_points = [p for p in point_list if p]
-            if not actor and not clean_points:
-                continue
-
-            out.append({
-                "actor": actor,
-                "points": clean_points,
-            })
+                alt_text = (
+                    item.get("content")
+                    or item.get("stance")
+                    or item.get("standpoint")
+                    or item.get("text")
+                    or item.get("summary")
+                )
+                point_list = [compact_text(str(alt_text or "").strip(), max_chars=max_point_chars)] if alt_text else []
+            clean_points = list(dict.fromkeys(p for p in point_list if p))
         elif isinstance(item, str):
-            s = compact_text(str(item or "").strip(), max_chars=140)
+            s = compact_text(str(item or "").strip(), max_chars=max_point_chars)
             if s:
-                out.append({"actor": "", "points": [s]})
+                clean_points = [s]
+        else:
+            continue
 
-    return out[:MAX_TOPIC_PERSPECTIVES]
+        if not actor and not clean_points:
+            continue
+
+        if actor and actor in by_actor:
+            existing_pts = by_actor[actor]["points"]
+            for pt in clean_points:
+                if pt not in existing_pts:
+                    existing_pts.append(pt)
+        else:
+            entry = {"actor": actor, "points": clean_points}
+            merged.append(entry)
+            if actor:
+                by_actor[actor] = entry
+
+    return merged[:max_items] if max_items > 0 else merged
+
+
+def _normalize_perspectives(raw_persp: Any) -> list[dict[str, Any]]:
+    return normalize_perspectives(raw_persp, max_items=MAX_TOPIC_PERSPECTIVES, max_point_chars=140)
 
 
 def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: str) -> str:
@@ -504,13 +542,24 @@ def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: s
     return f"{old_clean[:keep_old].rstrip('；，。 ')}；{new_clean}"[:MAX_TOPIC_SUMMARY_CHARS]
 
 
-def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[dict[str, Any]]:
-    old_list = _normalize_perspectives(old_persp)
-    new_list = _normalize_perspectives(new_persp)
+def merge_perspectives(
+    old_persp: Any,
+    new_persp: Any,
+    *,
+    max_items: int = MAX_TOPIC_PERSPECTIVES,
+    max_point_chars: int = 240,
+    prefer_new_first: bool = True,
+) -> list[dict[str, Any]]:
+    """
+    合併兩組觀點（相容舊版雙欄與新版陣列）：相同非空 actor 合併 points 並去重，不同 actor 完整保留。
+    """
+    old_list = normalize_perspectives(old_persp, max_items=0, max_point_chars=max_point_chars)
+    new_list = normalize_perspectives(new_persp, max_items=0, max_point_chars=max_point_chars)
+    ordered = (new_list + old_list) if prefer_new_first else (old_list + new_list)
     merged: list[dict[str, Any]] = []
     by_actor: dict[str, dict[str, Any]] = {}
 
-    for item in new_list + old_list:
+    for item in ordered:
         actor = str(item.get("actor") or "").strip()
         points = [str(pt).strip() for pt in (item.get("points") or []) if str(pt).strip()]
         if not actor and not points:
@@ -522,12 +571,22 @@ def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[dict[str, 
                 if pt not in existing_pts:
                     existing_pts.append(pt)
         else:
-            entry = {"actor": actor, "points": points}
+            entry = {"actor": actor, "points": list(dict.fromkeys(points))}
             merged.append(entry)
             if actor:
                 by_actor[actor] = entry
 
-    return merged[:MAX_TOPIC_PERSPECTIVES]
+    return merged[:max_items] if max_items > 0 else merged
+
+
+def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[dict[str, Any]]:
+    return merge_perspectives(
+        old_persp,
+        new_persp,
+        max_items=MAX_TOPIC_PERSPECTIVES,
+        max_point_chars=140,
+        prefer_new_first=True,
+    )
 
 
 def _normalize_reflections(raw_refl: Any) -> list[str]:

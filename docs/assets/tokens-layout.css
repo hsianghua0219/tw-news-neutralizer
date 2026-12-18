@@ -45,6 +45,36 @@
   --tone-5-bg: #ebf3f2; --tone-5-fg: #2f5b58; --tone-5-bd: #c8dcd9; /* 青石 Teal */
   --tone-6-bg: #f7efe8; --tone-6-fg: #70492e; --tone-6-bd: #e4d1c2; /* 陶土 Clay */
   --tone-7-bg: #eff0f3; --tone-7-fg: #454a57; --tone-7-bd: #d5d8e0; /* 墨灰 Pewter */
+
+  /* 溫潤低刺眼流動炫彩光暈變數 (Subtle Editorial Spectral Aura - Light) */
+  --ai-c1: rgba(88, 158, 228, 0.5);
+  --ai-c2: rgba(146, 118, 220, 0.46);
+  --ai-c3: rgba(218, 128, 166, 0.42);
+  --ai-c4: rgba(88, 186, 170, 0.46);
+  --ai-wash-1: rgba(112, 172, 232, 0.13);
+  --ai-wash-2: rgba(164, 134, 226, 0.11);
+  --ai-wash-3: rgba(226, 152, 182, 0.09);
+  --ai-wash-4: rgba(102, 194, 178, 0.1);
+  --ai-border-opacity: 0.46;
+  --ai-card-wash-opacity: 0.65;
+  --ai-focus-ring: 0 6px 24px -10px rgba(124, 132, 218, 0.24), 0 4px 18px -10px rgba(96, 186, 178, 0.18);
+  --ai-line-gradient: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(88, 158, 228, 0.52) 18%,
+    rgba(148, 120, 224, 0.54) 38%,
+    rgba(220, 130, 168, 0.48) 58%,
+    rgba(88, 186, 170, 0.5) 78%,
+    transparent 100%
+  );
+  --ai-rim-gradient: linear-gradient(
+    125deg,
+    rgba(88, 158, 228, 0.52),
+    rgba(148, 120, 224, 0.48),
+    rgba(220, 130, 168, 0.4),
+    rgba(88, 186, 170, 0.48),
+    rgba(88, 158, 228, 0.52)
+  );
 }
 
 html[data-theme="dark"] {
@@ -82,6 +112,36 @@ html[data-theme="dark"] {
   --tone-5-bg: #1b2827; --tone-5-fg: #9cc7c3; --tone-5-bd: #2c4140;
   --tone-6-bg: #2c221b; --tone-6-fg: #d9b296; --tone-6-bd: #463529;
   --tone-7-bg: #23262c; --tone-7-fg: #bcc1cc; --tone-7-bd: #363b45;
+
+  /* 溫潤低刺眼流動炫彩光暈變數 (Subtle Editorial Spectral Aura - Dark) */
+  --ai-c1: rgba(102, 172, 248, 0.56);
+  --ai-c2: rgba(168, 136, 248, 0.52);
+  --ai-c3: rgba(232, 142, 184, 0.44);
+  --ai-c4: rgba(94, 202, 186, 0.5);
+  --ai-wash-1: rgba(92, 162, 246, 0.11);
+  --ai-wash-2: rgba(158, 124, 240, 0.1);
+  --ai-wash-3: rgba(224, 132, 176, 0.08);
+  --ai-wash-4: rgba(84, 194, 178, 0.09);
+  --ai-border-opacity: 0.52;
+  --ai-card-wash-opacity: 0.72;
+  --ai-focus-ring: 0 8px 28px -10px rgba(128, 146, 246, 0.28), 0 4px 20px -10px rgba(92, 202, 186, 0.22);
+  --ai-line-gradient: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(102, 172, 248, 0.6) 18%,
+    rgba(168, 136, 248, 0.58) 38%,
+    rgba(232, 142, 184, 0.48) 58%,
+    rgba(94, 202, 186, 0.56) 78%,
+    transparent 100%
+  );
+  --ai-rim-gradient: linear-gradient(
+    125deg,
+    rgba(102, 172, 248, 0.62),
+    rgba(168, 136, 248, 0.56),
+    rgba(232, 142, 184, 0.46),
+    rgba(94, 202, 186, 0.56),
+    rgba(102, 172, 248, 0.62)
+  );
 }
 
 html[data-font="classic"] { --heading-font: var(--font-serif); --body-font: var(--font-sans); }
@@ -100,6 +160,8 @@ html, body {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -109,6 +171,53 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 全域氛圍層：極柔和流動炫彩光暈，不占版面、不幹擾點擊與閱讀 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 14% 16%, var(--ai-wash-1) 0%, transparent 72%),
+    radial-gradient(38% 34% at 86% 20%, var(--ai-wash-2) 0%, transparent 70%),
+    radial-gradient(44% 38% at 72% 84%, var(--ai-wash-3) 0%, transparent 74%),
+    radial-gradient(40% 36% at 24% 80%, var(--ai-wash-4) 0%, transparent 72%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  animation: aiAmbientDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes aiAmbientDrift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.8%, 1.2%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-0.8%, 1.6%, 0) scale(1.01);
+  }
+}
+
+@keyframes aiSpectralFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aiVerticalFlow {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 50% 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
 }
 
 button:focus-visible,
@@ -162,9 +271,33 @@ input:focus-visible {
    ========================================================================== */
 .masthead {
   position: relative;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 報頭底緣：沿既有 1px 分隔線融入的細緻流動虹光 */
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  pointer-events: none;
+  background: var(--ai-line-gradient);
+  background-size: 220% 100%;
+  opacity: 0.72;
+  animation: aiSpectralFlow 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead::after {
+    animation: none;
+    background-position: 50% 50%;
+  }
 }
 
 .masthead-inner {
@@ -293,12 +426,13 @@ input:focus-visible {
 .skeleton-box {
   background: linear-gradient(
     90deg,
-    var(--skeleton-base) 25%,
-    var(--skeleton-highlight) 50%,
-    var(--skeleton-base) 75%
+    var(--skeleton-base) 18%,
+    color-mix(in srgb, var(--skeleton-highlight) 86%, var(--ai-c1) 14%) 42%,
+    color-mix(in srgb, var(--skeleton-highlight) 88%, var(--ai-c2) 12%) 56%,
+    var(--skeleton-base) 82%
   );
-  background-size: 200% 100%;
-  animation: editorialShimmer 1.6s ease-in-out infinite;
+  background-size: 220% 100%;
+  animation: editorialShimmer 1.9s ease-in-out infinite;
   border-radius: var(--radius-sm);
 }
 
@@ -929,7 +1063,69 @@ input:focus-visible {
   padding: 8px 0;
 }
 
-/* 3. 24 小時新聞摘要懶人包 */
+/* 3. 即時焦點新聞 */
+.intro-summary-block {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+/* 極細 1px 流動虹光外框：疊加於邊框位置，不額外占用空間 */
+.intro-summary-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--ai-rim-gradient);
+  background-size: 260% 260%;
+  opacity: var(--ai-border-opacity);
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: aiSpectralFlow 18s ease-in-out infinite;
+}
+
+/* 卡片角落柔和光暈渲染：淡雅襯托，不影響文字對比 */
+.intro-summary-block::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -18%;
+  width: 72%;
+  height: 155%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--ai-card-wash-opacity);
+  background:
+    radial-gradient(closest-side at 62% 38%, var(--ai-wash-2), transparent 76%),
+    radial-gradient(closest-side at 36% 62%, var(--ai-wash-4), transparent 74%),
+    radial-gradient(closest-side at 76% 66%, var(--ai-wash-1), transparent 78%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  animation: aiAmbientDrift 22s ease-in-out infinite alternate-reverse;
+}
+
+.intro-summary-block > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-summary-block::before,
+  .intro-summary-block::after {
+    animation: none;
+  }
+}
+
 .intro-summary-lead {
   margin: 0 0 10px;
   font-size: 0.92rem;
@@ -1013,6 +1209,56 @@ input:focus-visible {
   color: var(--ink-secondary);
 }
 
+/* 展開／收合操作列置於區塊末尾 */
+.intro-summary-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.intro-summary-foot[hidden] {
+  display: none;
+}
+
+.intro-summary-toggle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--surface-subtle) 86%, transparent);
+}
+
+.intro-summary-toggle-btn::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.78;
+}
+
+.intro-summary-toggle-btn[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.intro-summary-toggle-btn:hover {
+  border-color: color-mix(in srgb, var(--ai-c2) 56%, var(--border-strong));
+  box-shadow: var(--ai-focus-ring);
+}
+
+@media (max-width: 520px) {
+  .intro-summary-toggle-btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
 /* 4. 重點關注 */
 .intro-focus-list {
   display: grid;
@@ -1028,6 +1274,7 @@ input:focus-visible {
 }
 
 .intro-focus-card {
+  position: relative;
   appearance: none;
   padding: 0;
   border: 1px solid var(--border);
@@ -1043,13 +1290,46 @@ input:focus-visible {
   min-height: 132px;
   box-shadow: var(--shadow-sm);
   font: inherit;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.2s ease, transform 0.16s ease;
 }
 
-.intro-focus-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+.intro-focus-card:not(.is-skeleton)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--ai-rim-gradient);
+  background-size: 240% 240%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.2s ease;
+}
+
+.intro-focus-card:not(.is-skeleton):hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-md), var(--ai-focus-ring);
   transform: translateY(-1px);
+}
+
+.intro-focus-card:not(.is-skeleton):hover::after {
+  opacity: 0.7;
+  animation: aiSpectralFlow 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-focus-card:not(.is-skeleton):hover::after {
+    animation: none;
+  }
 }
 
 .intro-focus-card.is-skeleton {
@@ -1144,6 +1424,25 @@ input:focus-visible {
   transition: box-shadow 0.18s ease, background-color 0.2s ease;
 }
 
+.publication-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: var(--ai-line-gradient);
+  background-size: 220% 100%;
+  opacity: 0.45;
+  animation: aiSpectralFlow 18s ease-in-out infinite;
+}
+
+.publication-nav[data-nav-phase="bottom"]::after {
+  bottom: auto;
+  top: -1px;
+}
+
 .publication-nav[data-nav-phase="bottom"] {
   position: fixed;
   left: 0;
@@ -1171,9 +1470,11 @@ input:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .publication-nav,
+  .publication-nav::after,
   .pub-top-btn,
   .pub-tab-indicator {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -1268,9 +1569,18 @@ input:focus-visible {
   bottom: 0;
   height: 2px;
   width: 0;
-  background: var(--ink);
+  background: linear-gradient(
+    90deg,
+    var(--ink) 0%,
+    color-mix(in srgb, var(--ink) 52%, var(--ai-c1)) 32%,
+    color-mix(in srgb, var(--ink) 48%, var(--ai-c2)) 58%,
+    color-mix(in srgb, var(--ink) 56%, var(--ai-c4)) 82%,
+    var(--ink) 100%
+  );
+  background-size: 240% 100%;
   border-radius: 2px 2px 0 0;
   transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1), width 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+  animation: aiSpectralFlow 12s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -1379,6 +1689,7 @@ h2 {
   border-color: var(--ink);
   color: var(--surface);
   font-weight: 700;
+  box-shadow: var(--ai-focus-ring);
 }
 
 /* 空白狀態 */

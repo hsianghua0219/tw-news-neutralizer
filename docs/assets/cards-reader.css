@@ -142,18 +142,52 @@
 
 /* 強化版多源彙整新聞卡片：顯著視覺層級與導言預覽 */
 .edition-preview-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-top: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+/* 卡片頂緣：2px 內嵌流動虹光細線，標記多源彙整但不額外占位 */
+.edition-preview-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 70%, var(--ai-c1)) 0%,
+    var(--ai-c1) 26%,
+    var(--ai-c2) 50%,
+    var(--ai-c3) 74%,
+    var(--ai-c4) 100%
+  );
+  background-size: 240% 100%;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+  animation: aiSpectralFlow 15s ease-in-out infinite;
 }
 
 .edition-preview-card:hover {
-  border-color: var(--ink);
-  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--ai-c2) 38%, var(--border-strong));
+  box-shadow: var(--shadow-md), var(--ai-focus-ring);
   transform: translateY(-1px);
+}
+
+.edition-preview-card:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edition-preview-card::before {
+    animation: none;
+  }
 }
 
 .edition-card-trigger {
@@ -268,8 +302,8 @@
    3. 展開新聞卡片（Expanded Story Card - 連續閱讀體驗）
    -------------------------------------------------------------------------- */
 .story-card.list-active-card {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--ai-c1) 26%, var(--border-strong));
+  box-shadow: var(--shadow-md), var(--ai-focus-ring);
   overflow: hidden;
   padding: 16px;
 }
@@ -699,7 +733,8 @@ a.related-report-item:hover .related-report-title {
 }
 
 .visit-source-btn:hover {
-  opacity: 0.88;
+  opacity: 0.92;
+  box-shadow: var(--ai-focus-ring);
 }
 
 /* --------------------------------------------------------------------------
@@ -899,6 +934,7 @@ a.related-report-item:hover .related-report-title {
 }
 
 .poker-topic-card {
+  position: relative;
   appearance: none;
   padding: 0;
   border-radius: var(--radius-md);
@@ -913,18 +949,57 @@ a.related-report-item:hover .related-report-title {
   box-shadow: var(--shadow-sm);
   min-height: 132px;
   width: 100%;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+.poker-topic-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--ai-rim-gradient);
+  background-size: 240% 240%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.2s ease;
 }
 
 .poker-topic-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
+  border-color: transparent;
+  box-shadow: var(--shadow-md), var(--ai-focus-ring);
   transform: translateY(-1px);
 }
 
+.poker-topic-card:hover::after {
+  opacity: 0.65;
+  animation: aiSpectralFlow 10s ease-in-out infinite;
+}
+
 .poker-topic-card.is-selected {
-  border-color: var(--ink);
-  box-shadow: var(--shadow-md);
+  border-color: transparent;
+  box-shadow: var(--shadow-md), var(--ai-focus-ring);
+}
+
+.poker-topic-card.is-selected::after {
+  opacity: 0.92;
+  animation: aiSpectralFlow 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poker-topic-card:hover::after,
+  .poker-topic-card.is-selected::after {
+    animation: none;
+  }
 }
 
 .poker-topic-card .story-gradient-cover {

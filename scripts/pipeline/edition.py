@@ -26,6 +26,7 @@ from tools.tool_ai import (
     parse_json_dict,
     resolve_api_key,
 )
+from pipeline.topic import normalize_perspectives
 from tools.tool_filter import clamp_compact_label
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import load_json_dict, resolve_path
@@ -230,15 +231,13 @@ def _format_append_update_prompt(
 ) -> str:
     existing_title = str(existing_doc.get("title") or ev.get("title") or "").strip()
     existing_bg = compact_text(str(existing_doc.get("background") or ""), max_chars=520)
-    existing_persp = existing_doc.get("perspectives") if isinstance(existing_doc.get("perspectives"), dict) else {}
+    existing_persp = normalize_perspectives(existing_doc.get("perspectives"), max_items=8, max_point_chars=240)
     existing_pts: list[str] = []
-    for sk in ("side_a", "side_b"):
-        so = existing_persp.get(sk)
-        if isinstance(so, dict):
-            lbl = str(so.get("label") or "").strip()
-            pts = [str(x).strip() for x in (so.get("points") or []) if str(x).strip()]
-            if pts:
-                existing_pts.append(f"{lbl}：{'；'.join(pts[:3])}")
+    for entry in existing_persp:
+        lbl = str(entry.get("actor") or "").strip()
+        pts = [str(x).strip() for x in (entry.get("points") or []) if str(x).strip()]
+        if pts:
+            existing_pts.append(f"{lbl}：{'；'.join(pts[:3])}" if lbl else "；".join(pts[:3]))
 
     lines = [
         "【任務模式：同事件後續進展補充（append_update）】",
@@ -256,30 +255,14 @@ def _format_append_update_prompt(
     lines.extend(_format_refs_block(ev, ordered_supps, summary_max_chars=summary_max_chars))
     lines.append(
         "\n請嚴格比對新來源與既有正刊內文：\n"
-        "1. 若僅重複既有事實、單純換標題或無新數據／新裁決／新回應，請回傳 {\"has_new_progress\": false, \"update_note\": \"\", \"side_a_new_points\": [], \"side_b_new_points\": [], \"notice\": \"\", \"used_ref_ids\": []}。\n"
-        "2. 若確有實質新進展，請回傳 has_new_progress=true，並以 1-3 句客觀補充說明（update_note，<=200字，不重複舊文背景）及 used_ref_ids。"
+        "1. 若僅重複既有事實、單純換標題或無新數據／新裁決／新回應，請回傳 {\"has_new_progress\": false, \"update_note\": \"\", \"new_perspectives\": [], \"notice\": \"\", \"used_ref_ids\": []}。\n"
+        "2. 若確有實質新進展，請回傳 has_new_progress=true，並以 1-3 句客觀補充說明（update_note，<=200字，不重複舊文背景）、new_perspectives（格式 [{\"actor\": \"立場主體或單位\", \"points\": [\"新增論點\"]}]）及 used_ref_ids。"
     )
     return "\n".join(lines)
 
 
-def _normalize_perspectives(raw_persp: Any) -> dict[str, Any]:
-    persp = raw_persp if isinstance(raw_persp, dict) else {}
-
-    def _norm_side(side_key: str, default_label: str, allow_empty: bool) -> dict[str, Any]:
-        side_obj = persp.get(side_key)
-        if not isinstance(side_obj, dict):
-            return {"label": "" if allow_empty else default_label, "points": []}
-        label = str(side_obj.get("label") or "").strip()
-        raw_pts = side_obj.get("points") if isinstance(side_obj.get("points"), list) else []
-        points = [compact_text(str(p), max_chars=240) for p in raw_pts if str(p).strip()]
-        if allow_empty and not points and not label:
-            return {"label": "", "points": []}
-        return {"label": label or default_label, "points": points}
-
-    return {
-        "side_a": _norm_side("side_a", "重點整理", allow_empty=False),
-        "side_b": _norm_side("side_b", "", allow_empty=True),
-    }
+def _normalize_perspectives(raw_persp: Any) -> list[dict[str, Any]]:
+    return normalize_perspectives(raw_persp, max_items=8, max_point_chars=240)
 
 
 def _filter_sources_by_ids(
@@ -457,17 +440,26 @@ def run_edition(
                         ev,
                         adopted_ids=set(used_ids),
                     )
-                    side_a_pts = [
-                        compact_text(str(p), max_chars=240)
-                        for p in (parsed_obj.get("side_a_new_points") or [])
-                        if str(p).strip()
-                    ]
-                    side_b_pts = [
-                        compact_text(str(p), max_chars=240)
-                        for p in (parsed_obj.get("side_b_new_points") or [])
-                        if str(p).strip()
-                    ]
-                    articles_out.append({
+                    raw_new_persp = parsed_obj.get("new_perspectives")
+                    if raw_new_persp is None:
+                        fallback_legacy: list[dict[str, Any]] = []
+                        sa_pts = [
+                            compact_text(str(p), max_chars=240)
+                            for p in (parsed_obj.get("side_a_new_points") or [])
+                            if str(p).strip()
+                        ]
+                        sb_pts = [
+                            compact_text(str(p), max_chars=240)
+                            for p in (parsed_obj.get("side_b_new_points") or [])
+                            if str(p).strip()
+                        ]
+                        if sa_pts:
+                            fallback_legacy.append({"actor": "重點整理", "points": sa_pts})
+                        if sb_pts:
+                            fallback_legacy.append({"actor": "最新回應", "points": sb_pts})
+                        raw_new_persp = fallback_legacy
+                    new_persp = normalize_perspectives(raw_new_persp, max_items=8, max_point_chars=240)
+                    append_out: dict[str, Any] = {
                         "fp": fp,
                         "mode": "append_update",
                         "status": "ok",
@@ -491,13 +483,15 @@ def run_edition(
                         "google_fallback": bool(ev.get("google_fallback", False)),
                         "update_payload": {
                             "update_note": update_note,
-                            "side_a_new_points": side_a_pts,
-                            "side_b_new_points": side_b_pts,
+                            "new_perspectives": new_persp,
                             "notice": compact_text(str(parsed_obj.get("notice") or ""), max_chars=240),
                         },
                         "article": None,
                         "usage": usage,
-                    })
+                    }
+                    if ev.get("merged_from_fps"):
+                        append_out["merged_from_fps"] = list(dict.fromkeys(str(x).strip() for x in ev["merged_from_fps"] if str(x).strip()))
+                    articles_out.append(append_out)
                     append_ok_count += 1
                     continue
                 except Exception as exc:
@@ -595,6 +589,8 @@ def run_edition(
                 "article": article_obj,
                 "usage": usage,
             }
+            if ev.get("merged_from_fps"):
+                out_record["merged_from_fps"] = list(dict.fromkeys(str(x).strip() for x in ev["merged_from_fps"] if str(x).strip()))
             if event_action == "new_stage" and prev_edition_meta:
                 out_record["previous_edition"] = {
                     "fp": str(ev.get("previous_fp") or prev_edition_meta.get("fp") or "").strip(),

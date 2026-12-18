@@ -27,7 +27,7 @@
     },
     "Article": {
       "title": "Article",
-      "description": "Normalized news digest or balanced multi-source edition article stored temporarily in Firestore prior to daily GitHub archival.",
+      "description": "Normalized news digest or balanced multi-source edition article stored temporarily in Firestore; only edition articles are archived daily to GitHub, while digests expire in place.",
       "type": "object",
       "properties": {
         "fp": {
@@ -91,8 +91,12 @@
           "description": "Neutral narrative body or digest summary."
         },
         "perspectives": {
-          "type": "object",
-          "description": "Structured dual perspectives (side_a, side_b)."
+          "type": "array",
+          "description": "Unified stakeholder viewpoints [{actor, points}] (readers retain legacy side_a/side_b object compatibility)."
+        },
+        "merged_from_fps": {
+          "type": "array",
+          "description": "Superseded event fingerprints merged into this article for audit."
         },
         "notice": {
           "type": "string",
@@ -168,7 +172,7 @@
         "synced_to_github": {
           "type": "string",
           "enum": ["0", "1"],
-          "description": "Daily GitHub archive sync status flag."
+          "description": "Daily GitHub archive sync status flag (edition articles set to 1 after sync; digests remain 0 until pruned)."
         }
       },
       "required": ["fp", "date", "content_type", "published_at", "updated_at", "title", "category", "synced_to_github"]
@@ -400,7 +404,7 @@
     },
     "StageCache": {
       "title": "StageCache",
-      "description": "Internal stage1->stage2 JSON chunk cache (server-only).",
+      "description": "Internal stage1->stage2 JSON chunk cache and secondary dedup state (dedup_state: reviewed_pairs & merged_fps) (server-only).",
       "type": "object",
       "properties": {
         "chunk_key": {
@@ -461,7 +465,7 @@
     },
     "/stage_cache/{cacheKey}": {
       "schema": { "$ref": "#/entities/StageCache" },
-      "description": "Internal stage1-to-stage2 cache (strictly server-only; client access denied)."
+      "description": "Internal stage1-to-stage2 cache and dedup_state (strictly server-only; client access denied)."
     },
     "/test/{docId}": {
       "schema": { "$ref": "#/entities/ConnectionProbe" },

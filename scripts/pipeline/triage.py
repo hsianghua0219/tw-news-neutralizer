@@ -35,6 +35,7 @@ from tools.tool_ai import (
     resolve_api_key,
 )
 from tools.tool_filter import (
+    _informative_ngrams,
     clamp_compact_label,
     compute_title_match_score,
     is_junk_item,
@@ -49,7 +50,7 @@ from tools.tool_filter import (
 )
 from tools.tool_rss import fetch_recent_rss, print_run_report
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
-from tools.tool_storage import resolve_path, scan_recent_json_dicts
+from tools.tool_storage import load_json_dict, resolve_path, scan_recent_json_dicts, write_json_file
 from tools.tool_web import extract_og_image_url, fetch_dual_news_evidence
 
 DEFAULT_SCOUT_MODEL = "gemini-3.1-flash-lite"
@@ -58,6 +59,19 @@ DEFAULT_PRE_TRIAGE_PROMPT_FILE = "prompts/pre_triage.md"
 PRE_TRIAGE_BATCH_SIZE = 15
 PRE_TRIAGE_TITLE_MAX_CHARS = 48
 _ALLOWED_CATEGORIES = {"政治", "政策", "民生", "社會", "國際", "科技"}
+DEDUP_STATE_DOC_ID = "dedup_state"
+DEDUP_STATE_LOCAL_PATH = "output/dedup_state.json"
+DEDUP_STATE_TTL_HOURS = 72
+DEDUP_STATE_MAX_ENTRIES = 500
+DEDUP_WINDOW_HOURS = 24
+DEDUP_MAX_PAIRS_PER_RUN = 15
+_DEDUP_JUDGE_SYSTEM_INSTRUCTION = (
+    "你是新聞事件二次去重裁決器。請判斷兩則新聞叢集 A 與 B 是否屬於「同一新聞事件」"
+    "（包含同日不同切角、機構裁決與當事人回應、行政說明與質詢等）；"
+    "若屬於不同日期的新進展階段、不同事件或僅背景相關，請判定 keep_separate。"
+    "嚴禁輸出任何解釋文字或 markdown，僅輸出純 JSON："
+    '{"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}'
+)
 
 
 def _extract_record_history(
@@ -1356,6 +1370,612 @@ def _recover_batch_item_by_entry(
     return best_code, best_item
 
 
+def _dedup_pair_key(fp_a: str, fp_b: str) -> str:
+    a, b = sorted((str(fp_a or "").strip(), str(fp_b or "").strip()))
+    return f"{a}||{b}"
+
+
+def _prune_dedup_state(state: dict[str, Any], base_dt: datetime) -> dict[str, Any]:
+    cutoff = base_dt - timedelta(hours=DEDUP_STATE_TTL_HOURS)
+    raw_reviewed = state.get("reviewed_pairs") if isinstance(state.get("reviewed_pairs"), dict) else {}
+    raw_merged = state.get("merged_fps") if isinstance(state.get("merged_fps"), dict) else {}
+
+    kept_reviewed: list[tuple[str, str]] = []
+    for k, ts in raw_reviewed.items():
+        key_s = str(k or "").strip()
+        ts_s = str(ts or "").strip()
+        if not key_s or "||" not in key_s:
+            continue
+        dt = parse_iso_taipei(ts_s)
+        if dt is not None and dt < cutoff:
+            continue
+        kept_reviewed.append((key_s, ts_s or base_dt.isoformat(timespec="seconds")))
+    kept_reviewed.sort(key=lambda pair: pair[1], reverse=True)
+
+    kept_merged: list[tuple[str, dict[str, str]]] = []
+    for fp, info in raw_merged.items():
+        fp_s = str(fp or "").strip()
+        if not fp_s:
+            continue
+        if isinstance(info, dict):
+            into_s = str(info.get("into") or "").strip()
+            at_s = str(info.get("at") or "").strip()
+        else:
+            into_s = str(info or "").strip()
+            at_s = ""
+        dt = parse_iso_taipei(at_s)
+        if dt is not None and dt < cutoff:
+            continue
+        kept_merged.append((fp_s, {"into": into_s, "at": at_s or base_dt.isoformat(timespec="seconds")}))
+    kept_merged.sort(key=lambda pair: pair[1].get("at") or "", reverse=True)
+
+    return {
+        "reviewed_pairs": dict(kept_reviewed[:DEDUP_STATE_MAX_ENTRIES]),
+        "merged_fps": dict(kept_merged[:DEDUP_STATE_MAX_ENTRIES]),
+    }
+
+
+def load_dedup_state(
+    state_path: str = DEDUP_STATE_LOCAL_PATH,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """讀取二次去重狀態（`reviewed_pairs` 與 `merged_fps`），優先自 Firestore `stage_cache/dedup_state` 載入。"""
+    base_dt = now_dt or now_taipei()
+    if is_firestore_configured(require_write=False):
+        try:
+            client = get_firestore_client(require_write=False)
+            doc = client.get_document("stage_cache", DEDUP_STATE_DOC_ID)
+            if isinstance(doc, dict) and doc.get("value"):
+                parsed = json.loads(str(doc["value"]))
+                if isinstance(parsed, dict):
+                    return _prune_dedup_state(parsed, base_dt)
+        except Exception as exc:
+            print(f"[警告] 自 Firestore 讀取 dedup_state 失敗（改讀本地檔案）：{exc}")
+
+    local_data = load_json_dict(resolve_path(state_path))
+    if isinstance(local_data, dict) and local_data:
+        return _prune_dedup_state(local_data, base_dt)
+    return {"reviewed_pairs": {}, "merged_fps": {}}
+
+
+def save_dedup_state(
+    state: dict[str, Any],
+    now_dt: datetime | None = None,
+    state_path: str = DEDUP_STATE_LOCAL_PATH,
+) -> str:
+    """持久化二次去重狀態（72 小時 TTL 與容量上限裁剪）；優先寫入 server-only `stage_cache/dedup_state`。"""
+    base_dt = now_dt or now_taipei()
+    pruned = _prune_dedup_state(state, base_dt)
+    now_iso = base_dt.isoformat(timespec="seconds")
+    if is_firestore_configured(require_write=True):
+        client = get_firestore_client(require_write=True)
+        serialized = json.dumps(pruned, ensure_ascii=False, separators=(",", ":"))
+        client.upsert_documents(
+            "stage_cache",
+            [(
+                DEDUP_STATE_DOC_ID,
+                {
+                    "chunk_key": DEDUP_STATE_DOC_ID,
+                    "value": serialized,
+                    "updated_at": now_iso,
+                },
+            )],
+        )
+        return f"firestore://stage_cache/{DEDUP_STATE_DOC_ID}"
+
+    return write_json_file(resolve_path(state_path), {**pruned, "updated_at": now_iso})
+
+
+def _extract_record_dt(record: dict[str, Any]) -> datetime | None:
+    primary = record.get("primary") if isinstance(record.get("primary"), dict) else {}
+    for cand in (
+        record.get("updated_at"),
+        record.get("published_at"),
+        primary.get("published_at"),
+        record.get("generated_at"),
+    ):
+        dt = parse_iso_taipei(cand)
+        if dt is not None:
+            return dt
+    return None
+
+
+def _extract_core_tokens(record: dict[str, Any]) -> set[str]:
+    title = strip_media_title_suffix(str(record.get("title") or ""))
+    digest = compact_text(str(record.get("digest") or record.get("background") or ""), max_chars=180)
+    _, fp_target, fp_anchor = split_fp_slots(str(record.get("fp") or ""))
+    tokens = set(_informative_ngrams(title, 2))
+    tokens |= set(_informative_ngrams(digest, 2))
+    for part in (fp_target, fp_anchor):
+        clean_part = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(part or "").lower())
+        if len(clean_part) >= 2:
+            tokens.add(clean_part)
+            tokens |= _informative_ngrams(clean_part, 2)
+    for kw in record.get("search_keywords") or []:
+        clean_kw = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(kw or "").lower())
+        if len(clean_kw) >= 2:
+            tokens.add(clean_kw)
+    return tokens
+
+
+def find_secondary_dedup_candidates(
+    new_events: list[dict[str, Any]],
+    history_fp_meta: dict[str, dict[str, Any]],
+    dedup_state: dict[str, Any],
+    *,
+    now_dt: datetime | None = None,
+    window_hours: int = DEDUP_WINDOW_HOURS,
+    max_pairs: int = DEDUP_MAX_PAIRS_PER_RUN,
+    min_overlap: int = 2,
+) -> list[dict[str, Any]]:
+    """
+    確定性候選配對篩選（零 LLM 成本）：
+    依 category 分組、時間差 <= 24h、fp_a != fp_b、排除 reviewed_pairs 與 merged_fps，
+    並僅保留標題／摘要／指紋核心詞重疊數 >= min_overlap 的配對。
+    """
+    base_dt = now_dt or now_taipei()
+    reviewed = set((dedup_state.get("reviewed_pairs") or {}).keys())
+    merged_fps = set((dedup_state.get("merged_fps") or {}).keys())
+    active_new = [
+        ev for ev in new_events
+        if isinstance(ev, dict)
+        and str(ev.get("event_action") or "new").strip().lower() == "new"
+        and str(ev.get("fp") or "").strip()
+        and str(ev.get("fp") or "").strip() not in merged_fps
+    ]
+    if not active_new:
+        return []
+
+    new_fp_set = {str(ev["fp"]).strip() for ev in active_new}
+    token_cache: dict[str, set[str]] = {}
+    dt_cache: dict[str, datetime | None] = {}
+
+    def _get_tokens(rec: dict[str, Any], fp: str) -> set[str]:
+        if fp not in token_cache:
+            token_cache[fp] = _extract_core_tokens(rec)
+        return token_cache[fp]
+
+    def _get_dt(rec: dict[str, Any], fp: str) -> datetime | None:
+        if fp not in dt_cache:
+            dt_cache[fp] = _extract_record_dt(rec)
+        return dt_cache[fp]
+
+    def _within_window(dt_a: datetime | None, dt_b: datetime | None) -> bool:
+        if dt_a is None or dt_b is None:
+            return True
+        return abs((dt_a - dt_b).total_seconds()) <= window_hours * 3600.0
+
+    # 1. 同輪批次間候選配對
+    pairs: list[dict[str, Any]] = []
+    seen_keys: set[str] = set()
+    by_cat_new: dict[str, list[dict[str, Any]]] = {}
+    for ev in active_new:
+        cat = str(ev.get("category") or "社會").strip()
+        by_cat_new.setdefault(cat, []).append(ev)
+
+    for cat, group in by_cat_new.items():
+        for i in range(len(group)):
+            ev_a = group[i]
+            fp_a = str(ev_a["fp"]).strip()
+            tok_a = _get_tokens(ev_a, fp_a)
+            dt_a = _get_dt(ev_a, fp_a)
+            for j in range(i + 1, len(group)):
+                ev_b = group[j]
+                fp_b = str(ev_b["fp"]).strip()
+                if fp_a == fp_b:
+                    continue
+                pk = _dedup_pair_key(fp_a, fp_b)
+                if pk in reviewed or pk in seen_keys:
+                    continue
+                if not _within_window(dt_a, _get_dt(ev_b, fp_b)):
+                    continue
+                overlap = len(tok_a & _get_tokens(ev_b, fp_b))
+                if overlap < min_overlap:
+                    continue
+                seen_keys.add(pk)
+                priority = float(ev_a.get("candidate_weight") or 0.0) + float(ev_b.get("candidate_weight") or 0.0)
+                pairs.append({
+                    "kind": "intra",
+                    "pair_key": pk,
+                    "fp_a": fp_a,
+                    "fp_b": fp_b,
+                    "category": cat,
+                    "overlap": overlap,
+                    "priority": priority,
+                })
+
+    # 2. 跨輪比對近 24h 既有文章（Firestore／本地歸檔）
+    cutoff_history = base_dt - timedelta(hours=window_hours)
+    history_by_cat: dict[str, list[dict[str, Any]]] = {}
+    for h_fp, meta in (history_fp_meta or {}).items():
+        if not isinstance(meta, dict):
+            continue
+        clean_hfp = str(h_fp or meta.get("fp") or "").strip()
+        if not clean_hfp or clean_hfp in new_fp_set or clean_hfp in merged_fps:
+            continue
+        h_dt = _get_dt(meta, clean_hfp)
+        if h_dt is not None and h_dt < cutoff_history:
+            continue
+        cat = str(meta.get("category") or "社會").strip()
+        history_by_cat.setdefault(cat, []).append(meta)
+
+    for cat, group in by_cat_new.items():
+        hist_group = history_by_cat.get(cat) or []
+        if not hist_group:
+            continue
+        for ev_a in group:
+            fp_a = str(ev_a["fp"]).strip()
+            tok_a = _get_tokens(ev_a, fp_a)
+            dt_a = _get_dt(ev_a, fp_a)
+            for meta_b in hist_group:
+                fp_b = str(meta_b.get("fp") or "").strip()
+                if not fp_b or fp_a == fp_b:
+                    continue
+                pk = _dedup_pair_key(fp_a, fp_b)
+                if pk in reviewed or pk in seen_keys:
+                    continue
+                if not _within_window(dt_a, _get_dt(meta_b, fp_b)):
+                    continue
+                overlap = len(tok_a & _get_tokens(meta_b, fp_b))
+                if overlap < min_overlap:
+                    continue
+                seen_keys.add(pk)
+                is_ed_bonus = 2.0 if str(meta_b.get("content_type") or "").lower() == "edition" else 0.0
+                pairs.append({
+                    "kind": "cross",
+                    "pair_key": pk,
+                    "fp_a": fp_a,
+                    "fp_b": fp_b,
+                    "category": cat,
+                    "overlap": overlap,
+                    "priority": float(ev_a.get("candidate_weight") or 0.0) + is_ed_bonus,
+                })
+
+    pairs.sort(key=lambda r: (r["overlap"], 1 if r["kind"] == "cross" else 0, r["priority"]), reverse=True)
+    return pairs[: max(0, int(max_pairs))]
+
+
+def judge_cluster_pair(
+    rec_a: dict[str, Any],
+    rec_b: dict[str, Any],
+    *,
+    client: Any = None,
+    max_retries: int = 3,
+    rotation_index: int | None = None,
+) -> dict[str, Any]:
+    """呼叫輕量 Gemma 4 模型判定兩叢集是否屬於同一新聞事件。失敗時回傳 decision='error' 以便安全降級。"""
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    summary_a = compact_text(str(rec_a.get("digest") or rec_a.get("background") or ""), max_chars=180)
+    summary_b = compact_text(str(rec_b.get("digest") or rec_b.get("background") or ""), max_chars=180)
+    user_prompt = (
+        f"分類：{rec_a.get('category') or rec_b.get('category') or '社會'}\n"
+        f"[A] fp={rec_a.get('fp') or ''}｜時間={rec_a.get('published_at') or (rec_a.get('primary') or {}).get('published_at') or ''}\n"
+        f"標題：{compact_text(str(rec_a.get('title') or ''), max_chars=80)}\n"
+        f"摘要：{summary_a}\n\n"
+        f"[B] fp={rec_b.get('fp') or ''}｜時間={rec_b.get('published_at') or (rec_b.get('primary') or {}).get('published_at') or ''}\n"
+        f"標題：{compact_text(str(rec_b.get('title') or ''), max_chars=80)}\n"
+        f"摘要：{summary_b}"
+    )
+    try:
+        res = call_gemma_semantic_judge(
+            prompt=user_prompt,
+            system_instruction=_DEDUP_JUDGE_SYSTEM_INSTRUCTION,
+            expect_json=True,
+            temperature=0.0,
+            thinking_level="MINIMAL",
+            client=client,
+            max_retries=max_retries,
+            rotation_index=rotation_index,
+        )
+        data = res.get("data")
+        if not isinstance(data, dict):
+            raise ValueError("裁決回應非 JSON 物件")
+        decision = str(data.get("decision") or "").strip().lower()
+        if decision not in {"merge", "keep_separate"}:
+            raise ValueError(f"無效裁決結果：{decision!r}")
+        raw_keep = str(data.get("keep_primary") or "").strip().upper()
+        keep_primary: str | None = raw_keep if raw_keep in {"A", "B"} else None
+        reason = compact_text(str(data.get("reason") or ""), max_chars=30)
+        return {
+            "decision": decision,
+            "keep_primary": keep_primary,
+            "reason": reason,
+            "model": str(res.get("model") or ""),
+            "usage": res.get("usage") or empty_usage,
+        }
+    except Exception as exc:
+        print(f"[警告] 二次去重裁決失敗（保守維持分開不寫入 reviewed_pairs）：{exc}")
+        return {
+            "decision": "error",
+            "keep_primary": None,
+            "reason": compact_text(str(exc), max_chars=60),
+            "model": "",
+            "usage": empty_usage,
+        }
+
+
+def _merge_event_clusters(primary_ev: dict[str, Any], secondary_ev: dict[str, Any]) -> None:
+    """確定性地將次要叢集的來源、關鍵字、熱度、摘要補充與 merged_from_fps 併入保留主體。"""
+    sec_fp = str(secondary_ev.get("fp") or "").strip()
+    sec_primary = secondary_ev.get("primary") if isinstance(secondary_ev.get("primary"), dict) else None
+    if sec_primary:
+        _append_unique_ref(primary_ev.setdefault("supplemental_refs", []), {**sec_primary, "role": "相關新聞"})
+    for sr in secondary_ev.get("supplemental_refs") or []:
+        if isinstance(sr, dict):
+            _append_unique_ref(primary_ev.setdefault("supplemental_refs", []), sr)
+    primary_ev["duplicates"] = list(primary_ev.get("supplemental_refs") or [])
+
+    sources, source_links = _build_multi_source_fields(
+        primary_ev.get("primary") or {},
+        primary_ev.get("supplemental_refs") or [],
+    )
+    primary_ev["sources"] = sources
+    primary_ev["source_links"] = source_links
+
+    if secondary_ev.get("to_edition") or secondary_ev.get("promote_to_edition"):
+        primary_ev["to_edition"] = True
+        primary_ev["promote_to_edition"] = True
+    primary_ev["is_topic_candidate"] = bool(
+        primary_ev.get("is_topic_candidate") or secondary_ev.get("is_topic_candidate")
+    )
+
+    kws = list(primary_ev.get("search_keywords") or [])
+    for kw in secondary_ev.get("search_keywords") or []:
+        k_s = str(kw or "").strip()
+        if k_s and k_s not in kws and len(kws) < 3:
+            kws.append(k_s)
+    primary_ev["search_keywords"] = kws
+
+    p_digest = str(primary_ev.get("digest") or "").strip()
+    s_digest = str(secondary_ev.get("digest") or "").strip()
+    if s_digest and s_digest not in p_digest:
+        combined = f"{p_digest}；{s_digest}".strip("； ")
+        primary_ev["digest"] = combined if len(combined) <= 260 else (p_digest if len(p_digest) >= len(s_digest) else s_digest)
+
+    hot_meta = _extract_event_hot_meta([primary_ev, secondary_ev, primary_ev.get("primary") or {}, *(primary_ev.get("supplemental_refs") or [])])
+    if hot_meta["google_hot_rank"]:
+        primary_ev["google_hot_rank"] = hot_meta["google_hot_rank"]
+    if hot_meta["google_hot_score"]:
+        primary_ev["google_hot_score"] = hot_meta["google_hot_score"]
+    primary_ev["google_hot_matched"] = bool(primary_ev.get("google_hot_matched") or hot_meta["google_hot_matched"])
+    primary_ev["google_fallback"] = bool(primary_ev.get("google_fallback") and hot_meta["google_fallback"])
+
+    merged_from = [str(x).strip() for x in (primary_ev.get("merged_from_fps") or []) if str(x).strip()]
+    for x in [sec_fp, *(secondary_ev.get("merged_from_fps") or [])]:
+        xs = str(x or "").strip()
+        if xs and xs != str(primary_ev.get("fp") or "").strip() and xs not in merged_from:
+            merged_from.append(xs)
+    if merged_from:
+        primary_ev["merged_from_fps"] = merged_from
+
+    primary_ev["candidate_weight"] = _compute_event_weight(
+        has_public_value=bool(primary_ev.get("has_public_value", True)),
+        dup_count=len(primary_ev.get("supplemental_refs") or []),
+        source_count=len(sources),
+        to_edition=bool(primary_ev.get("to_edition")),
+        google_hot_score=float(primary_ev.get("google_hot_score") or 0.0),
+    )
+
+
+def resolve_secondary_dedup(
+    event_records: dict[str, dict[str, Any]],
+    new_fps: list[str],
+    update_keys: list[str],
+    history_fp_meta: dict[str, dict[str, Any]],
+    *,
+    dedup_state: dict[str, Any] | None = None,
+    client: Any = None,
+    now_dt: datetime | None = None,
+    max_pairs: int = DEDUP_MAX_PAIRS_PER_RUN,
+    max_retries: int = 3,
+    enabled: bool = True,
+    persist_state: bool = True,
+    state_path: str = DEDUP_STATE_LOCAL_PATH,
+) -> tuple[list[str], list[str], dict[str, Any]]:
+    """
+    於初篩完成後、外部搜尋與正刊撰寫前執行叢集層級二次去重（涵蓋批次內互併與近 24h 既有文章比對）。
+    """
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    if not enabled or not new_fps:
+        return list(new_fps), list(update_keys), {
+            "status": "skipped",
+            "candidate_pairs": 0,
+            "merged_intra": 0,
+            "converted_append_update": 0,
+            "upgraded_digest": 0,
+            "skipped_duplicate_digest": 0,
+            "kept_separate": 0,
+            "judge_errors": 0,
+            "usage": empty_usage,
+        }
+
+    base_dt = now_dt or now_taipei()
+    now_iso = base_dt.isoformat(timespec="seconds")
+    state = _prune_dedup_state(dedup_state if isinstance(dedup_state, dict) else load_dedup_state(state_path=state_path, now_dt=base_dt), base_dt)
+    reviewed_pairs: dict[str, str] = state["reviewed_pairs"]
+    merged_fps: dict[str, dict[str, str]] = state["merged_fps"]
+
+    new_events = [event_records[k] for k in new_fps if k in event_records]
+    candidates = find_secondary_dedup_candidates(
+        new_events=new_events,
+        history_fp_meta=history_fp_meta,
+        dedup_state=state,
+        now_dt=base_dt,
+        max_pairs=max_pairs,
+    )
+    if not candidates:
+        return list(new_fps), list(update_keys), {
+            "status": "ok",
+            "candidate_pairs": 0,
+            "merged_intra": 0,
+            "converted_append_update": 0,
+            "upgraded_digest": 0,
+            "skipped_duplicate_digest": 0,
+            "kept_separate": 0,
+            "judge_errors": 0,
+            "usage": empty_usage,
+        }
+
+    redirect: dict[str, str] = {}
+
+    def _resolve_active_fp(fp: str) -> str:
+        cur = fp
+        visited: set[str] = set()
+        while cur in redirect and cur not in visited:
+            visited.add(cur)
+            cur = redirect[cur]
+        return cur
+
+    dropped_new_fps: set[str] = set()
+    updated_keys = list(update_keys)
+    total_usage = dict(empty_usage)
+    state_dirty = False
+    stats = {
+        "status": "ok",
+        "candidate_pairs": len(candidates),
+        "merged_intra": 0,
+        "converted_append_update": 0,
+        "upgraded_digest": 0,
+        "skipped_duplicate_digest": 0,
+        "kept_separate": 0,
+        "judge_errors": 0,
+    }
+
+    for idx, pair in enumerate(candidates):
+        kind = pair["kind"]
+        pk = pair["pair_key"]
+        fp_a = _resolve_active_fp(pair["fp_a"])
+        fp_b = pair["fp_b"] if kind == "cross" else _resolve_active_fp(pair["fp_b"])
+        if fp_a in dropped_new_fps or fp_a not in event_records:
+            continue
+        if kind == "intra" and (fp_b in dropped_new_fps or fp_b not in event_records or fp_a == fp_b):
+            continue
+        if kind == "cross" and (fp_b in merged_fps or fp_b not in history_fp_meta):
+            continue
+
+        rec_a = event_records[fp_a]
+        rec_b = event_records[fp_b] if kind == "intra" else history_fp_meta[fp_b]
+        verdict = judge_cluster_pair(
+            rec_a,
+            rec_b,
+            client=client,
+            max_retries=max_retries,
+            rotation_index=idx,
+        )
+        u = verdict.get("usage") or {}
+        for k in total_usage:
+            total_usage[k] += int(u.get(k) or 0)
+
+        decision = verdict["decision"]
+        if decision == "error":
+            stats["judge_errors"] += 1
+            continue
+
+        if decision == "keep_separate":
+            reviewed_pairs[pk] = now_iso
+            state_dirty = True
+            stats["kept_separate"] += 1
+            continue
+
+        # decision == "merge"
+        if kind == "intra":
+            keep_choice = verdict.get("keep_primary")
+            if keep_choice == "B":
+                primary_fp, secondary_fp = fp_b, fp_a
+            elif keep_choice == "A":
+                primary_fp, secondary_fp = fp_a, fp_b
+            else:
+                score_a = (1 if rec_a.get("to_edition") else 0, float(rec_a.get("candidate_weight") or 0.0), len(str(rec_a.get("digest") or "")))
+                score_b = (1 if rec_b.get("to_edition") else 0, float(rec_b.get("candidate_weight") or 0.0), len(str(rec_b.get("digest") or "")))
+                primary_fp, secondary_fp = (fp_a, fp_b) if score_a >= score_b else (fp_b, fp_a)
+
+            _merge_event_clusters(event_records[primary_fp], event_records[secondary_fp])
+            redirect[secondary_fp] = primary_fp
+            dropped_new_fps.add(secondary_fp)
+            merged_fps[secondary_fp] = {"into": primary_fp, "at": now_iso}
+            state_dirty = True
+            stats["merged_intra"] += 1
+            print(f"[二次去重｜同批合併] {secondary_fp} -> {primary_fp}（{verdict.get('reason') or '同事件'}）")
+            continue
+
+        # kind == "cross"
+        prev_type = str(rec_b.get("content_type") or "digest").strip().lower()
+        if prev_type == "edition":
+            update_key = f"{fp_b}__update"
+            if update_key in event_records:
+                _merge_event_clusters(event_records[update_key], rec_a)
+            else:
+                converted = dict(rec_a)
+                converted["fp"] = fp_b
+                converted["event_action"] = "append_update"
+                converted["target_fp"] = fp_b
+                converted["existing_article_meta"] = rec_b
+                converted["content_type"] = "edition"
+                converted["category"] = rec_b.get("category") or rec_a.get("category") or "社會"
+                converted["tag"] = rec_b.get("tag") or rec_a.get("tag") or ""
+                converted["title"] = rec_b.get("title") or rec_a.get("title") or ""
+                converted["progress_summary"] = str(rec_a.get("digest") or "").strip()
+                converted["to_digest"] = False
+                converted["to_edition"] = True
+                converted["promote_to_edition"] = True
+                converted["is_topic_candidate"] = True
+                merged_from = [str(x).strip() for x in (rec_a.get("merged_from_fps") or []) if str(x).strip()]
+                if fp_a not in merged_from:
+                    merged_from.append(fp_a)
+                converted["merged_from_fps"] = merged_from
+                event_records[update_key] = converted
+                updated_keys.append(update_key)
+            dropped_new_fps.add(fp_a)
+            merged_fps[fp_a] = {"into": fp_b, "at": now_iso}
+            state_dirty = True
+            stats["converted_append_update"] += 1
+            print(f"[二次去重｜轉 append_update] {fp_a} -> {fp_b}（{verdict.get('reason') or '既有正刊後續'}）")
+        else:
+            if rec_a.get("to_edition") or rec_a.get("promote_to_edition"):
+                canon_b = rec_b.get("canonical_doc") if isinstance(rec_b.get("canonical_doc"), dict) else {}
+                b_primary = canon_b.get("primary_source") if isinstance(canon_b.get("primary_source"), dict) else None
+                if b_primary:
+                    _append_unique_ref(rec_a.setdefault("supplemental_refs", []), {**b_primary, "role": "相關新聞"})
+                for sr in canon_b.get("supplemental_refs") or []:
+                    if isinstance(sr, dict):
+                        _append_unique_ref(rec_a.setdefault("supplemental_refs", []), sr)
+                rec_a["duplicates"] = list(rec_a.get("supplemental_refs") or [])
+                sources, source_links = _build_multi_source_fields(
+                    rec_a.get("primary") or {},
+                    rec_a.get("supplemental_refs") or [],
+                )
+                rec_a["sources"] = sources
+                rec_a["source_links"] = source_links
+                merged_from = [str(x).strip() for x in (rec_a.get("merged_from_fps") or []) if str(x).strip()]
+                if fp_b not in merged_from:
+                    merged_from.append(fp_b)
+                rec_a["merged_from_fps"] = merged_from
+                merged_fps[fp_b] = {"into": fp_a, "at": now_iso}
+                state_dirty = True
+                stats["upgraded_digest"] += 1
+                print(f"[二次去重｜導讀升級併入] {fp_b} -> {fp_a}（{verdict.get('reason') or '升級正刊'}）")
+            else:
+                dropped_new_fps.add(fp_a)
+                merged_fps[fp_a] = {"into": fp_b, "at": now_iso}
+                state_dirty = True
+                stats["skipped_duplicate_digest"] += 1
+                print(f"[二次去重｜重複導讀略過] {fp_a} -> {fp_b}（{verdict.get('reason') or '同事件'}）")
+
+    if isinstance(dedup_state, dict):
+        dedup_state["reviewed_pairs"] = state["reviewed_pairs"]
+        dedup_state["merged_fps"] = state["merged_fps"]
+
+    if state_dirty and persist_state:
+        try:
+            save_dedup_state(state, now_dt=base_dt, state_path=state_path)
+        except Exception as exc:
+            print(f"[警告] 保存 dedup_state 失敗（不影響主流程）：{exc}")
+
+    remaining_new_fps = [fp for fp in new_fps if fp not in dropped_new_fps]
+    stats["usage"] = total_usage
+    return remaining_new_fps, updated_keys, stats
+
+
 def run_triage(
     collected: dict[str, Any],
     hours: int,
@@ -1555,7 +2175,9 @@ def run_triage(
                         continue
                     batch_claimed_codes.add(p_code)
 
-                    if action == "append_update" and prev_meta.get("file_path"):
+                    if action == "append_update" and (
+                        prev_meta.get("file_path") or prev_meta.get("canonical_doc") or prev_meta.get("from_firestore")
+                    ):
                         update_key = f"{matched_fp}__update"
                         supp_refs: list[dict[str, Any]] = []
                         for code in rem_dups:
@@ -1768,6 +2390,24 @@ def run_triage(
             f"舊正刊補源追加：{appended_updates} | 命中既有指紋：{matched_history_or_existing}"
         )
 
+    dedup_state = load_dedup_state(now_dt=now_taipei())
+    new_fps, update_keys, secondary_dedup_report = resolve_secondary_dedup(
+        event_records=event_records,
+        new_fps=new_fps,
+        update_keys=update_keys,
+        history_fp_meta=inherited_fp_meta,
+        dedup_state=dedup_state,
+        client=client,
+        now_dt=now_taipei(),
+        max_retries=max_retries,
+        enabled=True,
+        persist_state=True,
+    )
+    sd_usage = secondary_dedup_report.get("usage") or {}
+    for k in total_usage:
+        total_usage[k] += int(sd_usage.get(k) or 0)
+    skipped_digest_hits += int(secondary_dedup_report.get("skipped_duplicate_digest") or 0)
+
     events_for_downstream = [event_records[k] for k in new_fps + update_keys]
     for ev in events_for_downstream:
         is_ed = bool(ev.get("to_edition", ev.get("promote_to_edition")))
@@ -1788,6 +2428,8 @@ def run_triage(
         f"=== Scout 摘要完成｜成功批次：{ok_batches}/{len(batches)}｜"
         f"本輪新事件：{len(new_fps)}（正刊候選：{edition_candidates_count - len(update_keys)}、僅摘要：{digest_new_count}）｜"
         f"舊正刊追加：{len(update_keys)}｜導讀略過：{skipped_digest_hits}｜無進展正刊略過：{skipped_edition_no_progress}｜"
+        f"二次去重：同批合併 {secondary_dedup_report.get('merged_intra', 0)}、轉追加 {secondary_dedup_report.get('converted_append_update', 0)}、"
+        f"導讀升級 {secondary_dedup_report.get('upgraded_digest', 0)}｜"
         f"無效比對剔除：{invalid_match_dropped}｜業配剔除：{total_ad_skipped}｜Tokens：{total_usage['total_tokens']} ==="
     )
 
@@ -1807,6 +2449,7 @@ def run_triage(
         "skipped_edition_no_progress": skipped_edition_no_progress,
         "invalid_match_dropped": invalid_match_dropped,
         "append_update_count": len(update_keys),
+        "secondary_dedup": secondary_dedup_report,
         "candidate_count": len(candidates),
         "pre_triage_kept_count": len(filtered_candidates),
         "pre_triage": pre_triage_report,
