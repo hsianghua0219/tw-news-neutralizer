@@ -10,6 +10,7 @@
     formatParagraphsHtml,
     isSafeHttpUrl,
     getCategory,
+    getSoftToneClass,
     getTags,
     getContentType,
     buildShortLead,
@@ -59,9 +60,17 @@
 
   let indicatorEl = null;
 
+  function renderSoftPill(label, extraClass = "") {
+    const clean = String(label || "").trim();
+    if (!clean) return "";
+    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(clean) : "tone-0";
+    const cls = ["soft-pill", toneClass, extraClass].filter(Boolean).join(" ");
+    return `<span class="${cls}">${escapeHtml(clean)}</span>`;
+  }
+
   function renderTopicKeywords(tags) {
     if (!tags.length) return "";
-    return `<div class="tag-row">${tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`;
+    return `<div class="tag-row">${tags.map((t) => renderSoftPill(`#${t}`, "tag-chip")).join("")}</div>`;
   }
 
   function updateTabIndicator() {
@@ -96,7 +105,7 @@
     }
 
     saveStoredPrefs({ theme: state.theme, font: state.font, textSize: state.textSize });
-    if (state.view === "live" || state.view === "editions") {
+    if (state.view === "live") {
       renderStories();
     }
   }
@@ -148,9 +157,10 @@
     const href = isSafeHttpUrl(entry.url) ? entry.url : "";
     const publisher = String(entry.source || "新聞來源").trim();
     const headline = String(entry.title || href || "查看報導").trim();
+    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(publisher) : "tone-0";
 
     const innerHtml = `
-      <span class="related-report-pub">${escapeHtml(publisher)}</span>
+      <span class="related-report-pub soft-pill ${toneClass}" title="${escapeHtml(publisher)}">${escapeHtml(publisher)}</span>
       <span class="related-report-title">${escapeHtml(headline)}</span>
     `;
 
@@ -449,7 +459,7 @@
       <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${m.name} — ${m.url}`)}">
         <div class="about-item-main">
           <div class="about-item-head">
-            ${m.tag ? `<span class="badge">${escapeHtml(m.tag)}</span>` : ""}
+            ${m.tag ? renderSoftPill(m.tag, "badge") : ""}
             <strong class="about-item-title">${escapeHtml(m.name)}</strong>
           </div>
           <span class="about-item-url">${escapeHtml(m.url)}</span>
@@ -659,7 +669,7 @@
           <div class="chronicle-item ${tierClass}">
             <div class="chronicle-meta-inline">
               <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
-              <span class="chronicle-cat">${escapeHtml(node.category)}</span>
+              ${renderSoftPill(node.category, "chronicle-cat-pill")}
               ${cues.join("")}
             </div>
             <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
@@ -704,14 +714,21 @@
         <div class="topic-perspectives-list">
           ${perspectives
             .map((p) => {
-              const actor = escapeHtml(p?.actor || "相關立場");
-              const points = Array.isArray(p?.points) ? p.points.filter(Boolean) : [];
+              const rawActor = String(p?.actor || "").trim();
+              const points = Array.isArray(p?.points)
+                ? p.points.map((pt) => String(pt || "").trim()).filter(Boolean)
+                : [];
+              const actorTone = rawActor && typeof getSoftToneClass === "function" ? getSoftToneClass(rawActor) : "tone-0";
+              const actorHtml = rawActor
+                ? `<div class="topic-perspective-actor"><span class="soft-pill ${actorTone}">${escapeHtml(rawActor)}</span></div>`
+                : "";
               const bodyHtml = points.length
                 ? points.map((pt) => `<p class="topic-para">${escapeHtml(pt)}</p>`).join("")
                 : "";
+              if (!actorHtml && !bodyHtml) return "";
               return `
                 <div class="topic-perspective-row">
-                  <div class="topic-perspective-actor">${actor}</div>
+                  ${actorHtml}
                   ${bodyHtml ? `<div class="topic-perspective-content">${bodyHtml}</div>` : ""}
                 </div>
               `;
@@ -795,7 +812,17 @@
       const reportCount = Number(selectedTopic.report_count ?? selectedTopic.hit_count ?? 1);
       const generatedEdition = findGeneratedEdition(selectedTopic);
       const sourceEntries = buildTopicExternalSourceEntries(selectedTopic);
-      const perspectives = parseTopicPerspectives(selectedTopic.perspectives);
+      const rawTopicPersp = selectedTopic.perspectives ?? selectedTopic.stances ?? selectedTopic.viewpoints ?? null;
+      let perspectives = parseTopicPerspectives(rawTopicPersp);
+      if (!perspectives.length && generatedEdition?.fp) {
+        const linkedArt =
+          state.detailCache.get(generatedEdition.fp) ||
+          (state.articles || []).find((a) => String(a?.fp || "") === generatedEdition.fp) ||
+          null;
+        if (linkedArt?.perspectives) {
+          perspectives = parseTopicPerspectives(linkedArt.perspectives);
+        }
+      }
       const reflection = Array.isArray(selectedTopic.reflection) ? selectedTopic.reflection : [];
 
       const sourceItemsHtml = sourceEntries.length
@@ -881,21 +908,14 @@
   function renderTwoLineDigestRow(item, fp) {
     const cat = getCategory(item);
     const title = item.title || "未命名選讀";
+    const timeStr = formatTime(item.published_at);
 
     return `
-      <div class="list-two-line list-two-line--digest" data-fp="${escapeHtml(fp)}">
-        <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
-          <div class="two-line-main">
-            <div class="two-line-info">
-              <span class="row-type">選讀</span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-              <span>${escapeHtml(cat)}</span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-              <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-            </div>
-            <div class="two-line-title two-line-title--digest">${escapeHtml(title)}</div>
-          </div>
-          <span class="two-line-chevron" aria-hidden="true">›</span>
+      <div class="list-two-line list-two-line--digest digest-row" data-fp="${escapeHtml(fp)}">
+        <button type="button" class="digest-row-trigger" data-list-open="${escapeHtml(fp)}">
+          ${renderSoftPill(cat, "digest-cat-pill")}
+          <span class="digest-row-title">${escapeHtml(title)}</span>
+          ${timeStr ? `<time class="digest-row-time story-time">${escapeHtml(timeStr)}</time>` : ""}
         </button>
       </div>
     `;
@@ -905,24 +925,25 @@
     const cat = getCategory(item);
     const srcCount = normalizeSources(item).length;
     const title = item.title || "未命名多源彙整";
+    const lead = buildShortLead(item.background);
+    const timeStr = formatTime(item.published_at);
 
     return `
-      <div class="list-two-line list-two-line--edition" data-fp="${escapeHtml(fp)}">
-        <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
-          <div class="two-line-main">
-            <div class="two-line-info">
-              <span class="row-type row-type--edition">多源彙整</span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-              <span>${escapeHtml(cat)}</span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-              <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-              ${srcCount > 0 ? `<span class="meta-sep" aria-hidden="true">·</span><span class="story-source-count">${srcCount} 則來源</span>` : ""}
-            </div>
-            <div class="two-line-title two-line-title--edition">${escapeHtml(title)}</div>
+      <article class="list-two-line list-two-line--edition edition-preview-card" data-fp="${escapeHtml(fp)}">
+        <button type="button" class="edition-card-trigger" data-list-open="${escapeHtml(fp)}">
+          <div class="edition-card-meta">
+            <span class="edition-kicker">多源彙整</span>
+            ${renderSoftPill(cat, "edition-cat-pill")}
+            ${srcCount > 0 ? `<span class="story-source-count">${srcCount} 則來源</span>` : ""}
+            ${timeStr ? `<time class="edition-card-time story-time">${escapeHtml(timeStr)}</time>` : ""}
           </div>
-          <span class="two-line-chevron" aria-hidden="true">›</span>
+          <h3 class="edition-card-title">${escapeHtml(title)}</h3>
+          ${lead ? `<p class="edition-card-lead">${escapeHtml(lead)}</p>` : ""}
+          <div class="edition-card-foot">
+            <span class="edition-card-cta">閱讀完整整理 <span aria-hidden="true">›</span></span>
+          </div>
         </button>
-      </div>
+      </article>
     `;
   }
 
@@ -1088,7 +1109,7 @@
   function renderStories() {
     if (!els.storyList) return;
 
-    if (els.editionHeading) els.editionHeading.textContent = VIEW_LABELS[state.view] || "即時";
+    if (els.editionHeading) els.editionHeading.textContent = VIEW_LABELS[state.view] || "新聞";
     if (els.editionDate) {
       els.editionDate.textContent = state.editionDateYYMMDD
         ? formatFullEditionDate(state.editionDateYYMMDD)
@@ -1135,21 +1156,35 @@
       return;
     }
 
-    els.storyList.innerHTML = list
-      .map((item, idx) => {
-        const fp = String(item.fp || `item-${idx}`);
-        if (state.activeItemFp === fp) {
-          const prevItem = idx > 0 ? list[idx - 1] : null;
-          const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
-          const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
-          const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
-          return renderExpandedActiveCard(item, fp, prevFp, nextFp);
-        }
-        return getContentType(item) === "edition"
-          ? renderTwoLineEditionRow(item, fp)
-          : renderTwoLineDigestRow(item, fp);
-      })
-      .join("");
+    const blocks = [];
+    let digestBuffer = [];
+    const flushDigests = () => {
+      if (!digestBuffer.length) return;
+      blocks.push(`<div class="digest-group" role="list" aria-label="新聞選讀清單">${digestBuffer.join("")}</div>`);
+      digestBuffer = [];
+    };
+
+    list.forEach((item, idx) => {
+      const fp = String(item.fp || `item-${idx}`);
+      if (state.activeItemFp === fp) {
+        flushDigests();
+        const prevItem = idx > 0 ? list[idx - 1] : null;
+        const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
+        const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
+        const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
+        blocks.push(renderExpandedActiveCard(item, fp, prevFp, nextFp));
+        return;
+      }
+      if (getContentType(item) === "edition") {
+        flushDigests();
+        blocks.push(renderTwoLineEditionRow(item, fp));
+      } else {
+        digestBuffer.push(renderTwoLineDigestRow(item, fp));
+      }
+    });
+    flushDigests();
+
+    els.storyList.innerHTML = blocks.join("");
 
     bindMediaFallbackHandlers(els.storyList);
 
@@ -1530,7 +1565,7 @@
           .map(
             (h) => `
           <li class="intro-summary-highlight-item">
-            <span class="intro-summary-cat">${escapeHtml(h.category || "重點")}</span>
+            ${renderSoftPill(h.category || "重點", "intro-summary-cat")}
             <span>${escapeHtml(h.text || h.summary || "")}</span>
           </li>`
           )
@@ -1544,7 +1579,7 @@
               (sec) => `
             <div class="intro-summary-sec">
               <div class="intro-summary-sec-head">
-                <span class="intro-summary-cat">${escapeHtml(sec.category || "綜合")}</span>
+                ${renderSoftPill(sec.category || "綜合", "intro-summary-cat")}
                 <h3 class="intro-summary-sec-title">${escapeHtml(sec.headline || "")}</h3>
               </div>
               <p class="intro-summary-sec-desc">${escapeHtml(sec.summary || "")}</p>
