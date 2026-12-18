@@ -38,8 +38,8 @@
     "RSS / Bing 檢索",
     "篩選去重",
     "AI 整理",
-    "Cloud Firestore 臨時資料庫",
-    "每日一次 GitHub 歸檔同步",
+    "Cloud Firestore 資料庫",
+    "GitHub 歸檔",
     "前端閱讀器",
   ];
 
@@ -52,11 +52,11 @@
   ];
 
   const RESOURCE_CREDITS = [
-    { name: "Bing API / 檢索工具", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
-    { name: "Google Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
-    { name: "Firebase Cloud Firestore", role: "即時臨時資料庫與狀態暫存", url: "https://firebase.google.com/docs/firestore", anchorTarget: "" },
-    { name: "GitHub Actions / Pages", role: "每日定期歸檔同步與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
-    { name: "Google Fonts（Noto 字型家族）", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
+    { name: "Bing API", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
+    { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
+    { name: "Firebase Cloud Firestore", role: "即時資料庫與狀態暫存", url: "https://firebase.google.com/docs/firestore", anchorTarget: "" },
+    { name: "GitHub Actions / Pages", role: "定期歸檔同步與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
+    { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
     { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
   ];
 
