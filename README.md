@@ -26,16 +26,16 @@
 - [資料儲存與資安設計](#資料儲存與資安設計)
 - [專案目錄結構](#專案目錄結構)
 - [開源工具、免費服務與資料來源](#開源工具免費服務與資料來源)
-- [環境變數與 GitHub Secrets](#環境變數與-github-secrets)
-- [排程、部署與本地指令](#排程部署與本地指令)
 - [揭露事項、免責聲明與隱私說明](#揭露事項免責聲明與隱私說明)
-- [授權與貢獻](#授權與貢獻)
+- [專案狀態與授權](#專案狀態與授權)
 
 ---
 
 ## 專案簡介與編輯理念
 
-本專案以「**無偏自動彙編**」為目標，嘗試在極低成本、全免費／低配額工具鏈上，建立一個可長期運作、無管理員主觀選題介入的公共新聞閱讀器與歷史記憶庫。
+本專案以「**無偏自動彙編**」為目標，在極低成本、免費／低配額工具鏈上建立一個可長期運作、無管理員主觀選題介入的公共新聞閱讀器與歷史記憶庫。
+
+> **專案現況說明**：本儲存庫目前處於**自洽可用的獨立站點階段**，程式碼與設定皆圍繞「臺灣觀聞摘錄」本身的需求與架構運作，**尚未進行公版化或模板化設計**，無法直接以開箱即用方式輕鬆移植或復刻為其他站點。本文件僅用於透明說明運作邏輯、技術選型與相關揭露，不提供部署教學或復刻指引。
 
 管線內的提示詞（`prompts/`）與編輯規則參考 **BBC 編輯準則**、**公視製播準則**與 **Constructive Journalism（建設性新聞）** 框架，聚焦四大原則：
 
@@ -110,6 +110,7 @@ flowchart LR
 - **`main` 分支保持乾淨**：透過 `.gitignore` 排除 `docs/articles/`、`docs/editions/`、`docs/topics.json`、`docs/system_status.json`、`output/` 等運行產物，僅追蹤程式碼、提示詞、規則與前端原始碼。
 - **`pages_publisher` 分支專職託管與歷史歸檔**：保存前端靜態檔與每日歸檔的長文正刊 JSON（`digest` 選讀不歸檔 GitHub，逾期自動自 Firestore 清理以控制容量與提交頻率）。
 - **前端修改即時上線**：推送 `docs/**` 至 `main` 時，工作流程會略過 Python 管線，直接同步前端檔案與公開設定至 `pages_publisher`。
+- **自動執行節奏**：後端管線由 GitHub Actions 每 2 小時（UTC `0 */2 * * *`）自動排程執行一次，歸檔作業則限制為每日同步一次至 `pages_publisher`。
 
 ---
 
@@ -173,8 +174,6 @@ flowchart LR
 | 長線議題追蹤 | `gemini-4-hydrogen` → `gemini-3.8-flash` → `gemini-3.6-flash` | `prompts/topic.md` | 每日最多 1 次，`temperature=0.15` |
 | 24 小時焦點摘要 | 第 1 棒 `gemma-4-31b-it` → 第 2 棒 `gemma-4-26b-a4b-it` | `prompts/summary_round1.md`<br/>`prompts/summary_round2.md` | 最多兩輪，強制收斂終稿 |
 | **全域總備援鏈** | `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` | — | 所有階段鏈路末尾自動銜接 |
-
-> API Key 優先順序：初篩／議題／摘要優先讀取 `GEMINI_KEY_SCOUT`，正刊編輯優先讀取 `GEMINI_KEY_WRITER`，皆未設定時回退共用 `GEMINI_API_KEY`。
 
 ---
 
@@ -313,79 +312,7 @@ tw-news-neutralizer/
 3. **上下游 News&Market** — `https://www.newsmarket.com.tw/feed/`（農業食安；附 Atom / site RSS 備援）
 4. **中央廣播電臺（Rti）** — `https://www.rti.org.tw/rss`（公共廣播；附備援網址）
 5. **中央通訊社（CNA）** — FeedBurner 分版 RSS（政治、國際、兩岸、生活健康、社會、地方、文化）
-6. **Google 新聞台灣焦點** — 聚合熱度榜單對照（`is_aggregator: true`，用於排名加權與缺口補檢）
-
----
-
-## 環境變數與 GitHub Secrets
-
-於 GitHub 儲存庫的 **Settings → Secrets and variables → Actions** 中設定以下機密與參數：
-
-| 名稱 | 必填 | 用途 |
-| :--- | :---: | :--- |
-| `GEMINI_API_KEY` | 條件必填 | 共用 Gemini / Gemma 4 API Key（若未分拆填寫下列專用 Key） |
-| `GEMINI_KEY_SCOUT` | 選填 | 初篩、議題追蹤與 24 小時摘要專用 Key（可分散免費配額） |
-| `GEMINI_KEY_WRITER` | 選填 | 正刊長文編輯專用 Key |
-| `FIREBASE_SERVICE_ACCOUNT_JSON` | 是（寫入時） | Firebase Service Account JSON（支援純 JSON 或 Base64 編碼），供後端管線寫入與讀取內部集合 |
-| `FIREBASE_PROJECT_ID` | 是 | GCP / Firebase 專案 ID |
-| `FIREBASE_DATABASE_ID` | 是 | 具名 Firestore 資料庫 ID（絕不硬寫預設值） |
-| `FIREBASE_WEB_CONFIG_JSON` | 選填 | 前端公開 Web Config JSON（自動產出至 `docs/firebase-config.json`，嚴禁含 `private_key`） |
-| `FIREBASE_WEB_API_KEY` | 選填 | 前端公開 Web API Key（亦會自動剔除誤填入的 Service Account JSON） |
-| `FIREBASE_CACHE_BASE_URL` | 選填 | Cloudflare Worker / CDN REST 快取代理基底網址（留空則直連 Firebase SDK） |
-
-> ⚠️ **安全提醒**：`docs/firebase-config.json` 僅會包含公開的 Web 識別設定；`FIREBASE_SERVICE_ACCOUNT_JSON` 僅存在於 GitHub Actions 執行環境中，絕不會寫入任何前端檔案或提交至 Git。
-
----
-
-## 排程、部署與本地指令
-
-### GitHub Actions 自動排程與手動觸發
-
-- **定時排程**：`.github/workflows/news_pipeline.yml` 以 UTC `0 */2 * * *`（**每 2 小時**）執行一次 `full` 模式（預設 `hours=4`、`batch_size=20`、`max_integrate=3`、`max_editions=3`）。
-- **前端即時同步**：推送至 `main` 分支且異動 `docs/**` 時，僅同步前端檔案與公開設定至 `pages_publisher`。
-- **手動觸發（`workflow_dispatch`）**：支援以下輸入參數：
-  - `mode`：`full` / `digest` / `neutralize` / `summary` / `dry-run`
-  - `hours`：RSS 回溯時間窗（工作流程預設 `4`）
-  - `batch_size`：每批候選篇數（工作流程預設 `20`）
-  - `max_integrate`：第一階段最多處理批次數，`0` 為全數（工作流程預設 `3`）
-  - `max_editions`：單輪最多產出正刊長文篇數（工作流程預設 `3`）
-  - `force_github_sync`：忽略每日一次限制，立即歸檔回 GitHub
-  - `clean_test_env`：執行前清理測試環境 `.json` 檔（**僅限測試用途**）
-
-### 本地安裝與常用指令
-
-```bash
-# 安裝 Python 依賴（建議 Python 3.11+）
-pip install -r requirements.txt
-
-# 僅做本地 RSS 抓取與去重預覽（不呼叫 AI、不寫入雲端）
-python scripts/pipeline/main.py --dry-run --hours 4
-
-# 執行完整管線（需設定 Gemini 與 Firebase 環境變數）
-python scripts/pipeline/main.py --full --hours 4 --batch-size 20 --max-integrate 3 --max-editions 3
-
-# 單獨執行各階段
-python scripts/pipeline/main.py --digest --hours 4
-python scripts/pipeline/main.py --neutralize --max-editions 3
-python scripts/pipeline/main.py --summary --dry-run
-
-# 檢查每日歸檔同步狀態
-python scripts/pipeline/sync_github.py --check
-
-# 預覽可清理的測試 JSON 檔案
-python scripts/pipeline/main.py --reset --dry-run
-```
-
-> 註：CLI 直接呼叫時，`main.py` 參數預設值為 `--hours 1`、`--batch-size 10`、`--max-integrate 6`、`--max-editions 6`；GitHub Actions 工作流程會明確帶入排程參數覆蓋之。
-
-### 測試
-
-```bash
-# 執行去重、指紋配對與多元觀點正規化測試
-python -m unittest scripts/tests/test_dedup_and_perspectives.py
-```
-
-Firestore 安全規則測試檔案為 `firestore.rules.test.ts`（需搭配 Firebase Emulator 與 `@firebase/rules-unit-testing` 執行）。
+6. **Google 新聞台灣焦點** — 聚合熱度榜單對照（用於排名加權與缺口補檢）
 
 ---
 
@@ -416,7 +343,8 @@ Firestore 安全規則測試檔案為 `firestore.rules.test.ts`（需搭配 Fire
 
 ---
 
-## 授權與貢獻
+## 專案狀態與授權
 
-- **授權狀態**：本儲存庫目前**尚未指定開源授權條款（All Rights Reserved by default）**。若欲重用、修改或部署為公開服務，請先聯繫維護者確認授權方式；第三方開源套件、字型與新聞來源則各依其原授權與使用條款規範。
-- **歡迎交流與改進**：若您對更佳的台灣公共新聞 RSS 來源、去情緒化提示詞優化、語意去重演算法或前端無障礙排版有建議，歡迎提交 Issue 或 Pull Request。
+- **開發定位**：目前仍是專注於自洽可用性的**獨立站點**，程式碼未針對跨站點移植或公版化重構，亦不保證外部服務或免費配額變動下的持續相容性。
+- **授權狀態**：本儲存庫目前**尚未指定開源授權條款（All Rights Reserved by default）**；第三方開源套件、字型與新聞來源則各依其原授權與使用條款規範。
+- **意見回饋**：若您發現內容誤植、來源問題、異常錯誤或有改進建議，歡迎透過 Issues 回報交流。
