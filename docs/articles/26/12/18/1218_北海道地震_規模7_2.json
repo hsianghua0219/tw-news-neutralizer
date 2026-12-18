@@ -1,0 +1,145 @@
+{
+  "title": "日本北海道外海發生規模7.2地震 最大震度5強",
+  "google_hot_score": 20.0,
+  "article_file": "./articles/26/12/18/1218_北海道地震_規模7_2.json",
+  "background": "日本北海道東方外海18日晚間發生規模7.2地震，北海道別海町觀測到最大震度5強，搖晃範圍廣泛。日本氣象廳發布後續地震注意情報，呼籲民眾警戒。",
+  "category": "國際",
+  "content_type": "digest",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-19T01:24:40+08:00",
+  "slot": "run_0124",
+  "tag": "地震",
+  "image": "http://www.bing.com/th?id=ONUT.Gu6hBpNYDpBag5Z7lZatAQ&pid=News",
+  "published_at": "2026-12-18T21:30:55+08:00",
+  "supplemental_refs": [
+    {
+      "batch_code": "N2",
+      "url": "https://www.cna.com.tw/news/aopl/202612180347.aspx",
+      "title": "北海道規模7.2地震 日本呼籲未來1週警戒",
+      "google_hot_rank": 1,
+      "google_hot_score": 20.0,
+      "role": "相關新聞",
+      "published_at": "2026-12-18T23:44:32+08:00",
+      "summary": "（中央社記者戴雅真東京19日專電）日本北海道東方外海18日晚間9時55分發生規模7.2地震，北海道別海町觀測到最大震度5強。日本氣象廳與防災廳19日凌晨發布「北海道、三陸外海後續地震注意情報」，呼籲北海道、東北及關東地區共7道縣、182個市町村，未來1週留意可能發生更大規模地震。",
+      "id": "https://www.cna.com.tw/news/aopl/202612180347.aspx",
+      "source": "中央通訊社",
+      "google_hot_matched": true
+    }
+  ],
+  "fp": "1218_北海道地震_規模7_2",
+  "google_hot_matched": true,
+  "notice": "",
+  "updated_at": "2026-12-19T01:24:40+08:00",
+  "importance_score": 54.0,
+  "source_names": [
+    "中央廣播電臺 Rti",
+    "中央通訊社",
+    "TVBS新聞網",
+    "Yahoo奇摩新聞",
+    "三立新聞"
+  ],
+  "needs_followup": false,
+  "related_links": [
+    {
+      "url": "https://www.cna.com.tw/news/aopl/202612180347.aspx",
+      "tag": "相關新聞",
+      "published_at": "2026-12-18T23:44:32+08:00",
+      "title": "北海道規模7.2地震 日本呼籲未來1週警戒",
+      "source": "中央通訊社",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "TVBS新聞網",
+      "published_at": "Fri, 18 Dec 2026 01:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Gu6hBpNYDpBag5Z7lZatAQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0744e346fa8fda7a4ed6712c72&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4067440&c=13030208384155916530&mkt=zh-tw",
+      "title": "北海道7.2強震！日本發布「後續地震注意資訊」 籲民眾做好逃生準備",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Y_1XUUIzD__bQ28kSOK1aA&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "title": "北海道規模7.2地震！一大票台旅客遇「1突發狀況」驚險畫面曝",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0744e346fa8fda7a4ed6712c72&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258C%2597%25E6%25B5%25B7%25E9%2581%2593%25E8%25A6%258F%25E6%25A8%25A17-2%25E5%259C%25B0%25E9%259C%2587-%25E5%25A4%25A7%25E7%25A5%25A8%25E5%258F%25B0%25E6%2597%2585%25E5%25AE%25A2%25E9%2581%2587-1%25E7%25AA%2581%25E7%2599%25BC%25E7%258B%2580%25E6%25B3%2581-%25E9%25A9%259A%25E9%259A%25AA%25E7%2595%25AB%25E9%259D%25A2%25E6%259B%259D-144421639.html&c=9277836149104370800&mkt=zh-tw",
+      "published_at": "Fri, 18 Dec 2026 07:10:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 13:34:00 GMT",
+      "source": "三立新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9RNVJtSkVpM1czZWlRUnhhTDduZ0trcVZaQjdYSkFZaHZjOWdFcWs0eXBfSzlRd0VsMy0xUUwwb2htdDBsNDd1YdIBTEFVX3lxTE4teDNJcGhJUnp5VzdMZVNodXBlWVNwQlhjMnI4ejFfeGU3OTZNSExGUXd5bGRxX3AwWmREUkJmVV8xWHlOZFplV0MxWlc?oc=5",
+      "title": "日本北海道東方近海爆規模7.2強震！多地震度5強 海嘯預報同步發布 - 三立新聞"
+    }
+  ],
+  "sources": [
+    {
+      "published_at": "2026-12-18T21:30:55+08:00",
+      "title": "[國際] 日本北海道外海規模7.2地震 最大震度5強",
+      "tag": "整合採納",
+      "source": "中央廣播電臺 Rti",
+      "role": "整合採納",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058438"
+    },
+    {
+      "title": "北海道規模7.2地震 日本呼籲未來1週警戒",
+      "role": "相關新聞",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aopl/202612180347.aspx",
+      "tag": "相關新聞",
+      "published_at": "2026-12-18T23:44:32+08:00"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0744e346fa8fda7a4ed6712c72&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4067440&c=13030208384155916530&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "TVBS新聞網",
+      "title": "北海道7.2強震！日本發布「後續地震注意資訊」 籲民眾做好逃生準備",
+      "published_at": "Fri, 18 Dec 2026 01:57:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Gu6hBpNYDpBag5Z7lZatAQ&pid=News"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0744e346fa8fda7a4ed6712c72&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258C%2597%25E6%25B5%25B7%25E9%2581%2593%25E8%25A6%258F%25E6%25A8%25A17-2%25E5%259C%25B0%25E9%259C%2587-%25E5%25A4%25A7%25E7%25A5%25A8%25E5%258F%25B0%25E6%2597%2585%25E5%25AE%25A2%25E9%2581%2587-1%25E7%25AA%2581%25E7%2599%25BC%25E7%258B%2580%25E6%25B3%2581-%25E9%25A9%259A%25E9%259A%25AA%25E7%2595%25AB%25E9%259D%25A2%25E6%259B%259D-144421639.html&c=9277836149104370800&mkt=zh-tw",
+      "title": "北海道規模7.2地震！一大票台旅客遇「1突發狀況」驚險畫面曝",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 07:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Y_1XUUIzD__bQ28kSOK1aA&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 13:34:00 GMT",
+      "title": "日本北海道東方近海爆規模7.2強震！多地震度5強 海嘯預報同步發布 - 三立新聞",
+      "source": "三立新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9RNVJtSkVpM1czZWlRUnhhTDduZ0trcVZaQjdYSkFZaHZjOWdFcWs0eXBfSzlRd0VsMy0xUUwwb2htdDBsNDd1YdIBTEFVX3lxTE4teDNJcGhJUnp5VzdMZVNodXBlWVNwQlhjMnI4ejFfeGU3OTZNSExGUXd5bGRxX3AwWmREUkJmVV8xWHlOZFplV0MxWlc?oc=5"
+    }
+  ],
+  "google_hot_rank": 1,
+  "primary_source": {
+    "title": "[國際] 日本北海道外海規模7.2地震 最大震度5強",
+    "source": "中央廣播電臺 Rti",
+    "summary": "日本北海道東方外海今天(18日)晚間發生規模7.2地震，震源深度40公里，北海道別海町觀測到最大震度5強，搖晃範圍遍及北海道、東北及關東部分地區。日本氣象廳指出，日本沿岸可能出現些微海面變動，但無須擔心海嘯造成災害。 根據日本氣象廳觀測，地震發生於日本時間18日晚間9時55分左右(台灣時間晚間8時55分)，震央位於北緯43.7度、東經147.0度，氣象廳一度發布緊急地震速報。 北海道別海町觀測到最大震度5強；根室市、清里町、濱中町、中標津町及標津町觀測到震度5弱；函館市、釧路",
+    "url": "https://www.rti.org.tw/news?uid=3&pid=1058438",
+    "google_hot_score": 20.0,
+    "published_at": "2026-12-18T21:30:55+08:00",
+    "google_hot_matched": true,
+    "google_hot_rank": 1,
+    "id": "https://www.rti.org.tw/news?uid=3&pid=1058438",
+    "role": "整合採納",
+    "batch_code": "N1"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "image": "http://www.bing.com/th?id=ONUT.1GuLiGP09sgI6HmekBsI9Q&pid=News",
+  "needs_followup": false,
+  "google_fallback": true,
+  "notice": "",
+  "primary_source": {
+    "google_fallback": true,
+    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fZXFISXB0MlpOaTBKc2Z5bHVVS0d0aXhJVHp1aHpNZ2dJZzhyR2V5ZXBvbkR4dzRqaWNMaEdsZUI2ZnNzNkpKWEhrVFBpSjh1eWdFempFenN3WGxDQnNn0gFkQVVfeXFMTndSYnNTQzlwNjBTY0x4RGpVQ0pLMTdBeTB3TjV0dUVNN3pSSm9MR1Y1cllBQ29SOENLSlJtdWwtOE5MNERZOGFVNHJjekJxUnBVRkRBcVdMX25CRkdreTNvYVpUbA?oc=5",
+    "summary": "美股收盤》輝達強彈近12％！道瓊飆千點 台積電ADR漲逾7％ 自由財經 美股連二揚！輝達飆近12％領軍半導體強彈 費半重返萬點、道瓊大漲逾千點 Yahoo股市 〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴 鉅亨網 美股｜輝達回魂！費半再漲8.7％ 道瓊收紅逾千點 台積電ADR勁揚逾7％ 工商時報 快訊／美股開盤噴發！輝達大漲逾7％ 費半飆近5％ ETtoday財經雲",
+    "google_hot_rank": 1,
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fZXFISXB0MlpOaTBKc2Z5bHVVS0d0aXhJVHp1aHpNZ2dJZzhyR2V5ZXBvbkR4dzRqaWNMaEdsZUI2ZnNzNkpKWEhrVFBpSjh1eWdFempFenN3WGxDQnNn0gFkQVVfeXFMTndSYnNTQzlwNjBTY0x4RGpVQ0pLMTdBeTB3TjV0dUVNN3pSSm9MR1Y1cllBQ29SOENLSlJtdWwtOE5MNERZOGFVNHJjekJxUnBVRkRBcVdMX25CRkdreTNvYVpUbA?oc=5",
+    "title": "美股收盤》輝達強彈近12％！道瓊飆千點 台積電ADR漲逾7％",
+    "role": "整合採納",
+    "published_at": "2026-12-18T06:00:14+08:00",
+    "source": "自由財經",
+    "batch_code": "N7",
+    "google_hot_score": 20.0
+  },
+  "sources": [
+    {
+      "title": "美股收盤》輝達強彈近12％！道瓊飆千點 台積電ADR漲逾7％",
+      "published_at": "2026-12-18T06:00:14+08:00",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fZXFISXB0MlpOaTBKc2Z5bHVVS0d0aXhJVHp1aHpNZ2dJZzhyR2V5ZXBvbkR4dzRqaWNMaEdsZUI2ZnNzNkpKWEhrVFBpSjh1eWdFempFenN3WGxDQnNn0gFkQVVfeXFMTndSYnNTQzlwNjBTY0x4RGpVQ0pLMTdBeTB3TjV0dUVNN3pSSm9MR1Y1cllBQ29SOENLSlJtdWwtOE5MNERZOGFVNHJjekJxUnBVRkRBcVdMX25CRkdreTNvYVpUbA?oc=5",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "自由財經"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2b1d4a48fb8a53ed12404516c5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E7%25A7%2591%25E6%258A%2580%25E6%259D%25BF%25E5%25A1%258A%25E9%25A0%2598%25E8%25BB%258D%25E5%258F%258D%25E5%25BD%2588%25E7%25BE%258E%25E8%2582%25A1%25E8%25B2%25BB%25E5%258D%258A%25E9%2587%258D%25E5%259B%259E%25E8%2590%25AC%25E9%25BB%259E%25E5%25A4%25A7%25E9%2597%259C%2far-AA2jOsxM&c=2042498384064056329&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "NOWnews今日新聞 on MSN",
+      "published_at": "Thu, 17 Dec 2026 13:58:26 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.1GuLiGP09sgI6HmekBsI9Q&pid=News",
+      "title": "科技板塊領軍反彈!美股費半重回萬點大關"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "Anue鉅亨",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2b1d4a48fb8a53ed12404516c5&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6697257&c=2070639403323440330&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:36:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.5DlHRzMyd75r8df9Rpi3Bw&pid=News",
+      "title": "〈美股盤後〉輝達飆近12%！費半大漲8%那指強彈4% 科技股領軍反彈"
+    },
+    {
+      "role": "相關新聞",
+      "source": "鉅亨網",
+      "title": "〈美股盤後〉輝達飆近12%！費半大漲8%那指強彈4% 科技股領軍反彈 - 鉅亨網",
+      "published_at": "Thu, 17 Dec 2026 21:36:36 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0xU3pYM192Ui1LdEYzS1RNcGdqaWU5OVRxdFFDUEdJRDc3OHlyRXdHRU5xQTJjS2dmek1zUmlDU1BYVWxzZ29VVl93dlRXTk0?oc=5",
+      "tag": "相關新聞"
+    }
+  ],
+  "title": "輝達強彈領軍美股反彈 道瓊飆漲逾千點",
+  "updated_at": "2026-12-18T07:11:22+08:00",
+  "supplemental_refs": [],
+  "source_names": [
+    "自由財經",
+    "NOWnews今日新聞 on MSN",
+    "Anue鉅亨",
+    "鉅亨網"
+  ],
+  "google_hot_score": 20.0,
+  "slot": "run_0711",
+  "published_at": "2026-12-18T06:00:14+08:00",
+  "fp": "1218_美股反彈_輝達領軍",
+  "related_links": [
+    {
+      "title": "科技板塊領軍反彈!美股費半重回萬點大關",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2b1d4a48fb8a53ed12404516c5&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E7%25A7%2591%25E6%258A%2580%25E6%259D%25BF%25E5%25A1%258A%25E9%25A0%2598%25E8%25BB%258D%25E5%258F%258D%25E5%25BD%2588%25E7%25BE%258E%25E8%2582%25A1%25E8%25B2%25BB%25E5%258D%258A%25E9%2587%258D%25E5%259B%259E%25E8%2590%25AC%25E9%25BB%259E%25E5%25A4%25A7%25E9%2597%259C%2far-AA2jOsxM&c=2042498384064056329&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.1GuLiGP09sgI6HmekBsI9Q&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:58:26 GMT",
+      "source": "NOWnews今日新聞 on MSN"
+    },
+    {
+      "title": "〈美股盤後〉輝達飆近12%！費半大漲8%那指強彈4% 科技股領軍反彈",
+      "image": "http://www.bing.com/th?id=ONUT.5DlHRzMyd75r8df9Rpi3Bw&pid=News",
+      "source": "Anue鉅亨",
+      "published_at": "Thu, 17 Dec 2026 13:36:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2b1d4a48fb8a53ed12404516c5&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6697257&c=2070639403323440330&mkt=zh-tw",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0xU3pYM192Ui1LdEYzS1RNcGdqaWU5OVRxdFFDUEdJRDc3OHlyRXdHRU5xQTJjS2dmek1zUmlDU1BYVWxzZ29VVl93dlRXTk0?oc=5",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 21:36:36 GMT",
+      "source": "鉅亨網",
+      "title": "〈美股盤後〉輝達飆近12%！費半大漲8%那指強彈4% 科技股領軍反彈 - 鉅亨網"
+    }
+  ],
+  "tag": "美股動態",
+  "content_type": "digest",
+  "article_file": "./articles/26/12/18/1218_美股反彈_輝達領軍.json",
+  "background": "美股受AI族群回神激勵，輝達股價強彈近12%，帶動費城半導體指數重返萬點，道瓊工業指數大漲逾千點，台積電ADR同步收高逾7%。",
+  "google_hot_rank": 1,
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-18T07:11:22+08:00",
+  "importance_score": 42.0,
+  "category": "科技"
+}

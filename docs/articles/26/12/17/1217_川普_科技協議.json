@@ -1,108 +1,108 @@
 {
-  "fp": "1217_川普_科技協議",
-  "importance_score": 28.0,
-  "supplemental_refs": [],
+  "article_file": "./articles/26/12/17/1217_川普_科技協議.json",
+  "content_type": "digest",
+  "image": "http://www.bing.com/th?id=ONUT.G89jvwS3GbydWbW9h6lLcg&pid=News",
+  "slot": "run_1242",
   "source_names": [
     "中央廣播電臺 Rti",
     "TVBS新聞網",
     "Yahoo奇摩新聞",
     "iThome"
   ],
-  "background": "美國總統川普宣布，亞馬遜與微軟將與白宮簽署超級智慧協議，推動相關科技發展。",
-  "title": "川普：亞馬遜和微軟將簽署白宮超級智慧協議",
-  "sources": [
-    {
-      "source": "中央廣播電臺 Rti",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "title": "川普：亞馬遜和微軟將簽署白宮超級智慧協議 - Rti 中央廣播電臺",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXdXh2cXgxNTgxWk5DRmhaZW1jWTlZNWo0RC1RZXNvRDhlbkFLSVVSLXNxQlUyRGlaX1FuYTY4S1lVNHJJbm9BMHNZZ05XZlF0SW5DTWN0Y1Q?oc=5",
-      "published_at": "2026-12-17T09:10:26+08:00"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 12:04:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.G89jvwS3GbydWbW9h6lLcg&pid=News",
-      "source": "TVBS新聞網",
-      "tag": "相關新聞",
-      "title": "川普宣布亞馬遜、微軟加入「白宮超級智慧協議」 8大科技巨頭聯手",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4066435&c=17308253933686019428&mkt=zh-tw"
-    },
-    {
-      "title": "川普再納兩大科技巨頭 亞馬遜、微軟加入「白宮超級智慧協議」",
-      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%2586%258D%25E7%25B4%258D%25E5%2585%25A9%25E5%25A4%25A7%25E7%25A7%2591%25E6%258A%2580%25E5%25B7%25A8%25E9%25A0%25AD-%25E4%25BA%259E%25E9%25A6%25AC%25E9%2581%259C-%25E5%25BE%25AE%25E8%25BB%259F%25E5%258A%25A0%25E5%2585%25A5-%25E7%2599%25BD%25E5%25AE%25AE%25E8%25B6%2585%25E7%25B4%259A%25E6%2599%25BA%25E6%2585%25A7%25E5%258D%2594%25E8%25AD%25B0-015800183.html&c=17206027174772264398&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ZMNyL3wqMybBL2y2JNea8w&pid=News",
-      "role": "相關新聞"
-    },
-    {
-      "title": "川普與OpenAI、Google等科技巨頭簽署AI安全協議，引進外部獨立稽核 - iThome",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1Xb1k5UUdfbkFtQW1CT2x1QWcxM1FZRl9UWWxSOV9UZzBBTWYzSUdWUmNuRFhKLUdaeG10UHRhSS1TOVVqLVRZLXppcHdiUQ?oc=5",
-      "source": "iThome",
-      "published_at": "Wed, 30 Sep 2026 07:00:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞"
-    }
-  ],
+  "importance_score": 28.0,
+  "tag": "科技政策",
   "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
     "side_b": {
       "label": "",
       "points": []
-    },
-    "side_a": {
-      "label": "重點整理",
-      "points": []
     }
   },
-  "image": "http://www.bing.com/th?id=ONUT.G89jvwS3GbydWbW9h6lLcg&pid=News",
-  "content_type": "digest",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "background": "美國總統川普宣布，亞馬遜與微軟將與白宮簽署超級智慧協議，推動相關科技發展。",
+  "supplemental_refs": [],
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "notice": "",
+  "published_at": "2026-12-17T09:10:26+08:00",
+  "needs_followup": false,
   "related_links": [
     {
-      "role": "相關新聞",
-      "source": "TVBS新聞網",
-      "tag": "相關新聞",
-      "title": "川普宣布亞馬遜、微軟加入「白宮超級智慧協議」 8大科技巨頭聯手",
-      "image": "http://www.bing.com/th?id=ONUT.G89jvwS3GbydWbW9h6lLcg&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4066435&c=17308253933686019428&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 12:04:00 GMT"
-    },
-    {
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%2586%258D%25E7%25B4%258D%25E5%2585%25A9%25E5%25A4%25A7%25E7%25A7%2591%25E6%258A%2580%25E5%25B7%25A8%25E9%25A0%25AD-%25E4%25BA%259E%25E9%25A6%25AC%25E9%2581%259C-%25E5%25BE%25AE%25E8%25BB%259F%25E5%258A%25A0%25E5%2585%25A5-%25E7%2599%25BD%25E5%25AE%25AE%25E8%25B6%2585%25E7%25B4%259A%25E6%2599%25BA%25E6%2585%25A7%25E5%258D%2594%25E8%25AD%25B0-015800183.html&c=17206027174772264398&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.ZMNyL3wqMybBL2y2JNea8w&pid=News",
-      "title": "川普再納兩大科技巨頭 亞馬遜、微軟加入「白宮超級智慧協議」",
+      "image": "http://www.bing.com/th?id=ONUT.G89jvwS3GbydWbW9h6lLcg&pid=News",
       "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
-      "role": "相關新聞"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1Xb1k5UUdfbkFtQW1CT2x1QWcxM1FZRl9UWWxSOV9UZzBBTWYzSUdWUmNuRFhKLUdaeG10UHRhSS1TOVVqLVRZLXppcHdiUQ?oc=5",
+      "source": "TVBS新聞網",
       "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 12:04:00 GMT",
+      "title": "川普宣布亞馬遜、微軟加入「白宮超級智慧協議」 8大科技巨頭聯手"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ZMNyL3wqMybBL2y2JNea8w&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%2586%258D%25E7%25B4%258D%25E5%2585%25A9%25E5%25A4%25A7%25E7%25A7%2591%25E6%258A%2580%25E5%25B7%25A8%25E9%25A0%25AD-%25E4%25BA%259E%25E9%25A6%25AC%25E9%2581%259C-%25E5%25BE%25AE%25E8%25BB%259F%25E5%258A%25A0%25E5%2585%25A5-%25E7%2599%25BD%25E5%25AE%25AE%25E8%25B6%2585%25E7%25B4%259A%25E6%2599%25BA%25E6%2585%25A7%25E5%258D%2594%25E8%25AD%25B0-015800183.html&c=17206027174772264398&mkt=zh-tw",
       "tag": "相關新聞",
+      "title": "川普再納兩大科技巨頭 亞馬遜、微軟加入「白宮超級智慧協議」"
+    },
+    {
+      "published_at": "Wed, 30 Sep 2026 07:00:00 GMT",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1Xb1k5UUdfbkFtQW1CT2x1QWcxM1FZRl9UWWxSOV9UZzBBTWYzSUdWUmNuRFhKLUdaeG10UHRhSS1TOVVqLVRZLXppcHdiUQ?oc=5",
       "title": "川普與OpenAI、Google等科技巨頭簽署AI安全協議，引進外部獨立稽核 - iThome",
       "source": "iThome",
-      "published_at": "Wed, 30 Sep 2026 07:00:00 GMT"
+      "role": "相關新聞"
     }
   ],
-  "published_at": "2026-12-17T09:10:26+08:00",
-  "updated_at": "2026-12-17T12:42:06+08:00",
+  "sources": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXdXh2cXgxNTgxWk5DRmhaZW1jWTlZNWo0RC1RZXNvRDhlbkFLSVVSLXNxQlUyRGlaX1FuYTY4S1lVNHJJbm9BMHNZZ05XZlF0SW5DTWN0Y1Q?oc=5",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T09:10:26+08:00",
+      "title": "川普：亞馬遜和微軟將簽署白宮超級智慧協議 - Rti 中央廣播電臺",
+      "role": "整合採納",
+      "source": "中央廣播電臺 Rti"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4066435&c=17308253933686019428&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:04:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.G89jvwS3GbydWbW9h6lLcg&pid=News",
+      "tag": "相關新聞",
+      "source": "TVBS新聞網",
+      "role": "相關新聞",
+      "title": "川普宣布亞馬遜、微軟加入「白宮超級智慧協議」 8大科技巨頭聯手"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 17:58:00 GMT",
+      "title": "川普再納兩大科技巨頭 亞馬遜、微軟加入「白宮超級智慧協議」",
+      "image": "http://www.bing.com/th?id=ONUT.ZMNyL3wqMybBL2y2JNea8w&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236909d3e34af7b69b2a5ef18aca69&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B7%259D%25E6%2599%25AE%25E5%2586%258D%25E7%25B4%258D%25E5%2585%25A9%25E5%25A4%25A7%25E7%25A7%2591%25E6%258A%2580%25E5%25B7%25A8%25E9%25A0%25AD-%25E4%25BA%259E%25E9%25A6%25AC%25E9%2581%259C-%25E5%25BE%25AE%25E8%25BB%259F%25E5%258A%25A0%25E5%2585%25A5-%25E7%2599%25BD%25E5%25AE%25AE%25E8%25B6%2585%25E7%25B4%259A%25E6%2599%25BA%25E6%2585%25A7%25E5%258D%2594%25E8%25AD%25B0-015800183.html&c=17206027174772264398&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1Xb1k5UUdfbkFtQW1CT2x1QWcxM1FZRl9UWWxSOV9UZzBBTWYzSUdWUmNuRFhKLUdaeG10UHRhSS1TOVVqLVRZLXppcHdiUQ?oc=5",
+      "title": "川普與OpenAI、Google等科技巨頭簽署AI安全協議，引進外部獨立稽核 - iThome",
+      "published_at": "Wed, 30 Sep 2026 07:00:00 GMT",
+      "role": "相關新聞",
+      "source": "iThome"
+    }
+  ],
+  "title": "川普：亞馬遜和微軟將簽署白宮超級智慧協議",
   "primary_source": {
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXdXh2cXgxNTgxWk5DRmhaZW1jWTlZNWo0RC1RZXNvRDhlbkFLSVVSLXNxQlUyRGlaX1FuYTY4S1lVNHJJbm9BMHNZZ05XZlF0SW5DTWN0Y1Q?oc=5",
-    "published_at": "2026-12-17T09:10:26+08:00",
     "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXdXh2cXgxNTgxWk5DRmhaZW1jWTlZNWo0RC1RZXNvRDhlbkFLSVVSLXNxQlUyRGlaX1FuYTY4S1lVNHJJbm9BMHNZZ05XZlF0SW5DTWN0Y1Q?oc=5",
-    "summary": "川普：亞馬遜和微軟將簽署白宮超級智慧協議 Rti 中央廣播電臺",
-    "title": "川普：亞馬遜和微軟將簽署白宮超級智慧協議 - Rti 中央廣播電臺",
     "batch_code": "N7",
-    "role": "整合採納",
-    "source": "中央廣播電臺 Rti"
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXdXh2cXgxNTgxWk5DRmhaZW1jWTlZNWo0RC1RZXNvRDhlbkFLSVVSLXNxQlUyRGlaX1FuYTY4S1lVNHJJbm9BMHNZZ05XZlF0SW5DTWN0Y1Q?oc=5",
+    "title": "川普：亞馬遜和微軟將簽署白宮超級智慧協議 - Rti 中央廣播電臺",
+    "published_at": "2026-12-17T09:10:26+08:00",
+    "summary": "川普：亞馬遜和微軟將簽署白宮超級智慧協議 Rti 中央廣播電臺",
+    "source": "中央廣播電臺 Rti",
+    "role": "整合採納"
   },
   "category": "科技",
-  "tag": "科技政策",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "slot": "run_1242",
-  "needs_followup": false,
-  "article_file": "./articles/26/12/17/1217_川普_科技協議.json",
-  "notice": ""
+  "fp": "1217_川普_科技協議"
 }

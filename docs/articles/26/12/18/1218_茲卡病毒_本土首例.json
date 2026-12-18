@@ -1,0 +1,139 @@
+{
+  "source_names": [
+    "中央通訊社",
+    "ETtoday新聞雲 on MSN",
+    "康健",
+    "鏡週刊",
+    "自由健康網",
+    "知新聞"
+  ],
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "article_file": "./articles/26/12/18/1218_茲卡病毒_本土首例.json",
+  "notice": "",
+  "image": "http://www.bing.com/th?id=ONUT.PeGZ_hBPfffEkcveD79Nhw&pid=News",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "slot": "run_1827",
+  "category": "社會",
+  "sources": [
+    {
+      "title": "首例本土茲卡足跡遍及4處 疾管署發布醫界通函",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/ahel/202612180209.aspx",
+      "role": "整合採納",
+      "published_at": "2026-12-18T16:23:26+08:00"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a7dbb4ca1bae54952e1f4a1b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25A6%2596%25E4%25BE%258B%25E6%259C%25AC%25E5%259C%259F%25E8%258C%25B2%25E5%258D%25A1%25E8%25B6%25B3%25E8%25B7%25A1%25E5%2588%2586%25E5%25B8%2583%25E5%258F%25B0%25E4%25B8%25AD4%25E5%258D%2580-%25E5%259F%25BA%25E5%259B%25A0%25E5%25BA%258F%25E5%2588%2597%25E8%2588%2587%25E6%25B3%25B0%25E5%259C%258B%25E5%25A2%2583%25E5%25A4%2596%25E7%25A7%25BB%25E5%2585%25A5%25E7%259B%25B8%25E4%25BC%25BC%2far-AA2jQw0j&c=4306231740798725826&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.PeGZ_hBPfffEkcveD79Nhw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 23:42:00 GMT",
+      "title": "首例本土茲卡足跡分布台中4區 基因序列與泰國境外移入相似"
+    },
+    {
+      "source": "康健",
+      "published_at": "Thu, 17 Dec 2026 20:06:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a7dbb4ca1bae54952e1f4a1b7&url=https%3a%2f%2fwww.commonhealth.com.tw%2farticle%2f95119&c=16874560179233444026&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.HRB-Hj_2G5ATHU1oOM34vw&pid=News",
+      "title": "台灣監測23年首見本土茲卡病毒！台中男無出國確診，「咬人狗坑步道」列風險區"
+    },
+    {
+      "role": "相關新聞",
+      "source": "鏡週刊",
+      "image": "http://www.bing.com/th?id=ONUT.4QTiMyq3RBBQ-9EMM3w4XQ&pid=News",
+      "published_at": "Thu, 17 Dec 2026 16:11:00 GMT",
+      "title": "新／茲卡個案4活動地點曝！醫界通函示警",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a7dbb4ca1bae54952e1f4a1b7&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957932&c=15147528365715014906&mkt=zh-tw"
+    },
+    {
+      "title": "首例本土茲卡「4活動地點」曝 疾管署發醫界通函示警",
+      "tag": "相關新聞",
+      "source": "自由健康網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5bc9c54c79a8b07116dd91ccae&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5676995&c=8798356409497971358&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Pv1WS8ijkTmzUb9-XPGOFg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 17:59:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "source": "知新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5bc9c54c79a8b07116dd91ccae&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2fF5E57C167C0270F784F87CFD66391217&c=3011834489486259157&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 19:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News",
+      "title": "首例本土茲卡感染源成謎 病毒基因近似3年前泰國移入病例"
+    }
+  ],
+  "primary_source": {
+    "published_at": "2026-12-18T16:23:26+08:00",
+    "source": "中央通訊社",
+    "summary": "（中央社記者沈佩瑤台北18日電）台灣首現茲卡本土病例，疾管署今天發布醫界通函指出，個案潛伏期足跡遍及台中大里區、太平區、東區及咬人狗坑步道，提醒醫師注意發燒、紅疹、關節痛、關節炎等可疑症狀病患。",
+    "id": "https://www.cna.com.tw/news/ahel/202612180209.aspx",
+    "title": "首例本土茲卡足跡遍及4處 疾管署發布醫界通函",
+    "batch_code": "N2",
+    "url": "https://www.cna.com.tw/news/ahel/202612180209.aspx",
+    "role": "整合採納"
+  },
+  "related_links": [
+    {
+      "source": "ETtoday新聞雲 on MSN",
+      "published_at": "Thu, 17 Dec 2026 23:42:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a7dbb4ca1bae54952e1f4a1b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25A6%2596%25E4%25BE%258B%25E6%259C%25AC%25E5%259C%259F%25E8%258C%25B2%25E5%258D%25A1%25E8%25B6%25B3%25E8%25B7%25A1%25E5%2588%2586%25E5%25B8%2583%25E5%258F%25B0%25E4%25B8%25AD4%25E5%258D%2580-%25E5%259F%25BA%25E5%259B%25A0%25E5%25BA%258F%25E5%2588%2597%25E8%2588%2587%25E6%25B3%25B0%25E5%259C%258B%25E5%25A2%2583%25E5%25A4%2596%25E7%25A7%25BB%25E5%2585%25A5%25E7%259B%25B8%25E4%25BC%25BC%2far-AA2jQw0j&c=4306231740798725826&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "首例本土茲卡足跡分布台中4區 基因序列與泰國境外移入相似",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.PeGZ_hBPfffEkcveD79Nhw&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.HRB-Hj_2G5ATHU1oOM34vw&pid=News",
+      "role": "相關新聞",
+      "title": "台灣監測23年首見本土茲卡病毒！台中男無出國確診，「咬人狗坑步道」列風險區",
+      "source": "康健",
+      "published_at": "Thu, 17 Dec 2026 20:06:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a7dbb4ca1bae54952e1f4a1b7&url=https%3a%2f%2fwww.commonhealth.com.tw%2farticle%2f95119&c=16874560179233444026&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "新／茲卡個案4活動地點曝！醫界通函示警",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.4QTiMyq3RBBQ-9EMM3w4XQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a7dbb4ca1bae54952e1f4a1b7&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957932&c=15147528365715014906&mkt=zh-tw",
+      "source": "鏡週刊",
+      "published_at": "Thu, 17 Dec 2026 16:11:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Pv1WS8ijkTmzUb9-XPGOFg&pid=News",
+      "role": "相關新聞",
+      "title": "首例本土茲卡「4活動地點」曝 疾管署發醫界通函示警",
+      "published_at": "Thu, 17 Dec 2026 17:59:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5bc9c54c79a8b07116dd91ccae&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5676995&c=8798356409497971358&mkt=zh-tw",
+      "source": "自由健康網",
+      "tag": "相關新聞"
+    }
+  ],
+  "tag": "防疫",
+  "fp": "1218_茲卡病毒_本土首例",
+  "published_at": "2026-12-18T16:23:26+08:00",
+  "importance_score": 40.0,
+  "title": "台灣首現本土茲卡病例 疾管署發布醫界通函示警",
+  "background": "台灣出現首例本土茲卡病毒感染個案，疾管署發布醫界通函，指出個案潛伏期足跡遍及台中大里、太平、東區及咬人狗坑步道，提醒醫師加強疑似症狀監測。",
+  "needs_followup": true,
+  "updated_at": "2026-12-18T18:27:05+08:00"
+}

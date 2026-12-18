@@ -1,30 +1,119 @@
 {
-  "notice": "",
-  "needs_followup": true,
-  "image": "http://www.bing.com/th?id=ONUT.NYjPPghh-R1qd5choZx3NA&pid=News",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "title": "老農津貼補足至1萬 6大社福津貼28日起補發",
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.NYjPPghh-R1qd5choZx3NA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612170018%2f&c=14173708698676618490&mkt=zh-tw",
+      "title": "老農津貼每月1萬、國民年金差額補發，318萬人發錢了！回溯至7月、入帳發放時間、津貼調升金額一次看",
+      "role": "相關新聞",
+      "source": "今周刊",
+      "published_at": "Wed, 16 Dec 2026 13:24:00 GMT"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw",
+      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News"
+    },
+    {
+      "source": "工商時報",
+      "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700796-430104&c=517166744494880052&mkt=zh-tw"
+    },
+    {
+      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
+      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691090934edabb594f7cd5251d3f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw"
+    }
+  ],
   "published_at": "2026-12-17T09:40:20+08:00",
-  "category": "民生",
-  "fp": "1217_社福津貼_補發預算",
-  "background": "立法院通過追加預算，老農津貼將補足至每月1萬元，國民年金及其他社福津貼差額預計於28日起陸續補發。",
-  "tag": "社福津貼",
+  "importance_score": 40.0,
+  "image": "http://www.bing.com/th?id=ONUT.NYjPPghh-R1qd5choZx3NA&pid=News",
+  "content_type": "digest",
+  "updated_at": "2026-12-17T12:42:06+08:00",
   "article_file": "./articles/26/12/17/1217_社福津貼_補發預算.json",
   "primary_source": {
-    "summary": "（中央社記者賴于榛台北17日電）立法院日前三讀通過115年度中央政府總預算追加預算案，攸關老農津貼、國民年金、6大社福津貼等調增金額，預計28日起陸續補發，其中老農津貼將補足為每月新台幣1萬元、國民年金給付也會補足差額至每月5000元至6715元，整體受益人數318萬人。",
     "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發",
-    "url": "https://www.cna.com.tw/news/aipl/202612170039.aspx",
-    "role": "整合採納",
-    "source": "中央通訊社",
     "batch_code": "N14",
+    "summary": "（中央社記者賴于榛台北17日電）立法院日前三讀通過115年度中央政府總預算追加預算案，攸關老農津貼、國民年金、6大社福津貼等調增金額，預計28日起陸續補發，其中老農津貼將補足為每月新台幣1萬元、國民年金給付也會補足差額至每月5000元至6715元，整體受益人數318萬人。",
+    "published_at": "2026-12-17T09:40:20+08:00",
+    "role": "整合採納",
     "id": "https://www.cna.com.tw/news/aipl/202612170039.aspx",
-    "published_at": "2026-12-17T09:40:20+08:00"
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aipl/202612170039.aspx"
   },
-  "importance_score": 40.0,
-  "updated_at": "2026-12-17T12:42:06+08:00",
+  "notice": "",
+  "background": "立法院通過追加預算，老農津貼將補足至每月1萬元，國民年金及其他社福津貼差額預計於28日起陸續補發。",
   "supplemental_refs": [],
   "slot": "run_1242",
-  "content_type": "digest",
+  "fp": "1217_社福津貼_補發預算",
+  "needs_followup": true,
+  "sources": [
+    {
+      "published_at": "2026-12-17T09:40:20+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612170039.aspx",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發",
+      "source": "中央通訊社"
+    },
+    {
+      "source": "今周刊",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:24:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.NYjPPghh-R1qd5choZx3NA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612170018%2f&c=14173708698676618490&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "老農津貼每月1萬、國民年金差額補發，318萬人發錢了！回溯至7月、入帳發放時間、津貼調升金額一次看"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "source": "工商時報",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700796-430104&c=517166744494880052&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691090934edabb594f7cd5251d3f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "source": "鏡週刊",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691090934edabb594f7cd5251d3f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957196&c=9751549824294304121&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "title": "八大社福津貼調增 補發差額、時間一次看",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.SscGIpy7L7nT2UgwPth7eA&pid=News"
+    }
+  ],
   "source_names": [
     "中央通訊社",
     "今周刊",
@@ -32,107 +121,18 @@
     "工商時報",
     "鏡週刊"
   ],
-  "sources": [
-    {
-      "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發",
-      "url": "https://www.cna.com.tw/news/aipl/202612170039.aspx",
-      "published_at": "2026-12-17T09:40:20+08:00",
-      "tag": "整合採納",
-      "source": "中央通訊社",
-      "role": "整合採納"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.NYjPPghh-R1qd5choZx3NA&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 13:24:00 GMT",
-      "source": "今周刊",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612170018%2f&c=14173708698676618490&mkt=zh-tw",
-      "title": "老農津貼每月1萬、國民年金差額補發，318萬人發錢了！回溯至7月、入帳發放時間、津貼調升金額一次看"
-    },
-    {
-      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "role": "相關新聞",
-      "source": "工商時報",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700796-430104&c=517166744494880052&mkt=zh-tw",
-      "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發"
-    },
-    {
-      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691090934edabb594f7cd5251d3f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
-    },
-    {
-      "title": "八大社福津貼調增 補發差額、時間一次看",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "source": "鏡週刊",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691090934edabb594f7cd5251d3f&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957196&c=9751549824294304121&mkt=zh-tw",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.SscGIpy7L7nT2UgwPth7eA&pid=News",
-      "role": "相關新聞"
-    }
-  ],
-  "related_links": [
-    {
-      "source": "今周刊",
-      "published_at": "Wed, 16 Dec 2026 13:24:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612170018%2f&c=14173708698676618490&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "老農津貼每月1萬、國民年金差額補發，318萬人發錢了！回溯至7月、入帳發放時間、津貼調升金額一次看",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.NYjPPghh-R1qd5choZx3NA&pid=News"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
-      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "tag": "相關新聞",
-      "source": "工商時報",
-      "title": "老農津貼補足至1萬、6大社福津貼等調增 28日起補發",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690fcfa84fbe96efb86709e97ad5&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700796-430104&c=517166744494880052&mkt=zh-tw"
-    },
-    {
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "tag": "相關新聞",
-      "title": "社福津貼調增23.5%創新高 老農津貼、國民年金補發時程出爐",
-      "image": "http://www.bing.com/th?id=ONUT.w-zqgLzN5Sx3lLNA-J_5XQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691090934edabb594f7cd5251d3f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A4%25BE%25E7%25A6%258F%25E6%25B4%25A5%25E8%25B2%25BC%25E8%25AA%25BF%25E5%25A2%259E23-5-%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%2580%2581%25E8%25BE%25B2%25E6%25B4%25A5%25E8%25B2%25BC-%25E5%259C%258B%25E6%25B0%2591%25E5%25B9%25B4%25E9%2587%2591%25E8%25A3%259C%25E7%2599%25BC%25E6%2599%2582%25E7%25A8%258B%25E5%2587%25BA%25E7%2588%2590-034800942.html&c=12038984495888251119&mkt=zh-tw"
-    }
-  ],
+  "category": "民生",
+  "title": "老農津貼補足至1萬 6大社福津貼28日起補發",
   "perspectives": {
-    "side_b": {
-      "label": "",
+    "side_a": {
+      "label": "重點整理",
       "points": []
     },
-    "side_a": {
+    "side_b": {
       "points": [],
-      "label": "重點整理"
+      "label": ""
     }
-  }
+  },
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "tag": "社福津貼"
 }

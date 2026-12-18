@@ -1,126 +1,121 @@
 {
   "importance_score": 53.0,
-  "related_links": [
+  "image": "http://www.bing.com/th?id=ONUT.5RMGeirudVThqyrARm9Hyg&pid=News",
+  "sources": [
     {
-      "role": "相關新聞",
+      "title": "台股連2天狂飆逾2,100點！不是國安基金護盤？周代運點名3大族群領軍：「四大天王」已先吃肉",
+      "tag": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxQU1BueTlLVlRBQ1BSRUpCMEpkS0c4VWRwNml0VzRaeDFueHItYnJ5WFR1N2JjQ1VIN1RWZFZsNk1zbUFOSy1uZlp0Q1gtcnVNbDJsVjFpRDdjN1MzbWdUdjVPcFpTcTZFa3VZZnk0YUlNdGU3cks4VlNROUVBZTUyOTVMUTRCNXlKeTNrRXprX1JSRlRTSEJkUXBCcHF1d1pEUm9PUHFnd1dkSHpEaEVDQS1Pa0xialY0WDFDM0cwampvUUVLOExpUklfakZaTWlwXzJiWFpwUFRGTzNtR19GSHhpR2pkWjNXNTBzdzBWaGJfX2NzY2xNMWdyRFNVZGlZVW5yR1BCNkM4U19wTm1qNXBGSmxfWUpCVmhEVzU0dlJ2ZFZiWVN5c0NwVGpCNG5vRVA1YTlLZUVINmE0OVA1dmpwNEQ1eUo0U1phOXdvX2d1MG5nODVOQy1tcFdVbkEzeEFXOGFXTTlxX09BUFRUUmwzRWUzZzd3VnQ5S1dmSkVzMDlyNkVGZVNWTUY3U1ZSUnVCblY1SlFVdEJUOURpcUVQY0Jfc2FDRkotRHRLejFybVl3cVZyY0NfRU9TTzEzRFJMSHlVNXRTOEhpT0pMVQ?oc=5",
+      "source": "Yahoo股市",
+      "published_at": "2026-12-17T10:58:35+08:00",
+      "role": "整合採納"
+    },
+    {
       "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5",
+      "role": "相關新聞",
       "source": "鉅亨網",
       "published_at": "2026-12-17T06:02:57+08:00",
-      "title": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5"
+      "title": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945374&c=7401995790012850612&mkt=zh-tw",
-      "source": "聯合新聞網",
       "image": "http://www.bing.com/th?id=ONUT.5RMGeirudVThqyrARm9Hyg&pid=News",
-      "title": "台股狂飆逾千點！半導體三雄領軍反攻 年底倒數十個交易日拚重返4萬點",
       "published_at": "Wed, 16 Dec 2026 12:17:00 GMT",
+      "source": "聯合新聞網",
       "tag": "相關新聞",
-      "role": "相關新聞"
+      "role": "相關新聞",
+      "title": "台股狂飆逾千點！半導體三雄領軍反攻 年底倒數十個交易日拚重返4萬點",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945374&c=7401995790012850612&mkt=zh-tw"
     },
     {
+      "title": "電子權值股領軍 台股飆漲逾1,433點重返38,000點",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700973-430201&c=5501613052146955620&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
       "tag": "相關新聞",
-      "title": "電子權值股領軍 台股飆漲逾1,433點重返38,000點",
       "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700973-430201&c=5501613052146955620&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
       "source": "工商時報"
     },
     {
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.4Ubj3msb7z2t2UL_u8bC2Q&pid=News",
-      "source": "Anue鉅亨",
-      "published_at": "Wed, 16 Dec 2026 13:35:00 GMT",
-      "role": "相關新聞",
-      "title": "台股『破底翻』是回升還是逃命？緊盯『三大關鍵』訊號！內資點火與法人進場這些績優股",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6696466&c=8153514643699995010&mkt=zh-tw"
-    }
-  ],
-  "google_hot_score": 10.02,
-  "category": "科技",
-  "background": "受美股費半指數強彈激勵，台股連續兩日大幅反彈，半導體與AI族群領軍，市場關注後續反彈動能。",
-  "sources": [
-    {
-      "tag": "整合採納",
-      "role": "整合採納",
-      "url": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxQU1BueTlLVlRBQ1BSRUpCMEpkS0c4VWRwNml0VzRaeDFueHItYnJ5WFR1N2JjQ1VIN1RWZFZsNk1zbUFOSy1uZlp0Q1gtcnVNbDJsVjFpRDdjN1MzbWdUdjVPcFpTcTZFa3VZZnk0YUlNdGU3cks4VlNROUVBZTUyOTVMUTRCNXlKeTNrRXprX1JSRlRTSEJkUXBCcHF1d1pEUm9PUHFnd1dkSHpEaEVDQS1Pa0xialY0WDFDM0cwampvUUVLOExpUklfakZaTWlwXzJiWFpwUFRGTzNtR19GSHhpR2pkWjNXNTBzdzBWaGJfX2NzY2xNMWdyRFNVZGlZVW5yR1BCNkM4U19wTm1qNXBGSmxfWUpCVmhEVzU0dlJ2ZFZiWVN5c0NwVGpCNG5vRVA1YTlLZUVINmE0OVA1dmpwNEQ1eUo0U1phOXdvX2d1MG5nODVOQy1tcFdVbkEzeEFXOGFXTTlxX09BUFRUUmwzRWUzZzd3VnQ5S1dmSkVzMDlyNkVGZVNWTUY3U1ZSUnVCblY1SlFVdEJUOURpcUVQY0Jfc2FDRkotRHRLejFybVl3cVZyY0NfRU9TTzEzRFJMSHlVNXRTOEhpT0pMVQ?oc=5",
-      "title": "台股連2天狂飆逾2,100點！不是國安基金護盤？周代運點名3大族群領軍：「四大天王」已先吃肉",
-      "source": "Yahoo股市",
-      "published_at": "2026-12-17T10:58:35+08:00"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5",
-      "source": "鉅亨網",
-      "title": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴",
-      "published_at": "2026-12-17T06:02:57+08:00",
-      "role": "相關新聞",
-      "tag": "相關新聞"
-    },
-    {
-      "title": "台股狂飆逾千點！半導體三雄領軍反攻 年底倒數十個交易日拚重返4萬點",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945374&c=7401995790012850612&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 12:17:00 GMT",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.5RMGeirudVThqyrARm9Hyg&pid=News"
-    },
-    {
-      "source": "工商時報",
-      "title": "電子權值股領軍 台股飆漲逾1,433點重返38,000點",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700973-430201&c=5501613052146955620&mkt=zh-tw",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "tag": "相關新聞",
-      "title": "台股『破底翻』是回升還是逃命？緊盯『三大關鍵』訊號！內資點火與法人進場這些績優股",
-      "source": "Anue鉅亨",
-      "role": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6696466&c=8153514643699995010&mkt=zh-tw",
+      "title": "台股『破底翻』是回升還是逃命？緊盯『三大關鍵』訊號！內資點火與法人進場這些績優股",
+      "published_at": "Wed, 16 Dec 2026 13:35:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.4Ubj3msb7z2t2UL_u8bC2Q&pid=News",
-      "published_at": "Wed, 16 Dec 2026 13:35:00 GMT"
+      "role": "相關新聞",
+      "source": "Anue鉅亨"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.98Hb9thK4GGNwpe_QI3utg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 11:15:00 GMT",
+      "title": "費半狂飆5.99%點火！台股強彈逾1200點重返38K 台積電躍過5日線",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691f464747fdbaf374be65955b2e&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9945219&c=6491224282898418418&mkt=zh-tw",
       "source": "經濟日報",
-      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.98Hb9thK4GGNwpe_QI3utg&pid=News",
       "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 11:15:00 GMT",
-      "title": "費半狂飆5.99%點火！台股強彈逾1200點重返38K 台積電躍過5日線"
+      "role": "相關新聞"
     },
     {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691f464747fdbaf374be65955b2e&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700529-430201&c=14812057950735042642&mkt=zh-tw",
       "tag": "相關新聞",
-      "title": "費半勁揚近6％ 法人：台股留意5日線反壓",
       "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
       "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691f464747fdbaf374be65955b2e&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700529-430201&c=14812057950735042642&mkt=zh-tw",
       "source": "工商時報",
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "title": "費半勁揚近6％ 法人：台股留意5日線反壓"
     }
   ],
+  "published_at": "2026-12-17T10:58:35+08:00",
   "slot": "run_1242",
-  "fp": "1217_台股反彈_市場分析",
-  "google_hot_rank": 15,
-  "title": "台股連兩日強彈 費半指數領軍科技股回神",
-  "image": "http://www.bing.com/th?id=ONUT.5RMGeirudVThqyrARm9Hyg&pid=News",
+  "needs_followup": true,
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
   "primary_source": {
     "id": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxQU1BueTlLVlRBQ1BSRUpCMEpkS0c4VWRwNml0VzRaeDFueHItYnJ5WFR1N2JjQ1VIN1RWZFZsNk1zbUFOSy1uZlp0Q1gtcnVNbDJsVjFpRDdjN1MzbWdUdjVPcFpTcTZFa3VZZnk0YUlNdGU3cks4VlNROUVBZTUyOTVMUTRCNXlKeTNrRXprX1JSRlRTSEJkUXBCcHF1d1pEUm9PUHFnd1dkSHpEaEVDQS1Pa0xialY0WDFDM0cwampvUUVLOExpUklfakZaTWlwXzJiWFpwUFRGTzNtR19GSHhpR2pkWjNXNTBzdzBWaGJfX2NzY2xNMWdyRFNVZGlZVW5yR1BCNkM4U19wTm1qNXBGSmxfWUpCVmhEVzU0dlJ2ZFZiWVN5c0NwVGpCNG5vRVA1YTlLZUVINmE0OVA1dmpwNEQ1eUo0U1phOXdvX2d1MG5nODVOQy1tcFdVbkEzeEFXOGFXTTlxX09BUFRUUmwzRWUzZzd3VnQ5S1dmSkVzMDlyNkVGZVNWTUY3U1ZSUnVCblY1SlFVdEJUOURpcUVQY0Jfc2FDRkotRHRLejFybVl3cVZyY0NfRU9TTzEzRFJMSHlVNXRTOEhpT0pMVQ?oc=5",
-    "google_hot_score": 10.02,
-    "batch_code": "N16",
     "published_at": "2026-12-17T10:58:35+08:00",
-    "role": "整合採納",
-    "title": "台股連2天狂飆逾2,100點！不是國安基金護盤？周代運點名3大族群領軍：「四大天王」已先吃肉",
     "url": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxQU1BueTlLVlRBQ1BSRUpCMEpkS0c4VWRwNml0VzRaeDFueHItYnJ5WFR1N2JjQ1VIN1RWZFZsNk1zbUFOSy1uZlp0Q1gtcnVNbDJsVjFpRDdjN1MzbWdUdjVPcFpTcTZFa3VZZnk0YUlNdGU3cks4VlNROUVBZTUyOTVMUTRCNXlKeTNrRXprX1JSRlRTSEJkUXBCcHF1d1pEUm9PUHFnd1dkSHpEaEVDQS1Pa0xialY0WDFDM0cwampvUUVLOExpUklfakZaTWlwXzJiWFpwUFRGTzNtR19GSHhpR2pkWjNXNTBzdzBWaGJfX2NzY2xNMWdyRFNVZGlZVW5yR1BCNkM4U19wTm1qNXBGSmxfWUpCVmhEVzU0dlJ2ZFZiWVN5c0NwVGpCNG5vRVA1YTlLZUVINmE0OVA1dmpwNEQ1eUo0U1phOXdvX2d1MG5nODVOQy1tcFdVbkEzeEFXOGFXTTlxX09BUFRUUmwzRWUzZzd3VnQ5S1dmSkVzMDlyNkVGZVNWTUY3U1ZSUnVCblY1SlFVdEJUOURpcUVQY0Jfc2FDRkotRHRLejFybVl3cVZyY0NfRU9TTzEzRFJMSHlVNXRTOEhpT0pMVQ?oc=5",
-    "summary": "台股連2天狂飆逾2,100點！不是國安基金護盤？周代運點名3大族群領軍：「四大天王」已先吃肉 Yahoo股市 有錢也買不到！半導體類股紅通通 景碩、創見漲停「逾萬張排隊搶買」 Yahoo股市 台指期夜盤狂飆935點！川普釋晶片利多、美光喜迎85億美元合作案台股反攻3萬8仍有考驗- 上市櫃 旺得富理財網 台股反攻訊號出現？ 專家說法一次看 ETtoday財經雲 台股開盤／台積電飆45元！台股大漲逾千點 AI這些族群強勢反攻 三立新聞",
-    "source": "Yahoo股市",
+    "google_fallback": true,
+    "batch_code": "N16",
+    "title": "台股連2天狂飆逾2,100點！不是國安基金護盤？周代運點名3大族群領軍：「四大天王」已先吃肉",
+    "google_hot_score": 10.02,
+    "role": "整合採納",
     "google_hot_rank": 15,
-    "google_fallback": true
+    "summary": "台股連2天狂飆逾2,100點！不是國安基金護盤？周代運點名3大族群領軍：「四大天王」已先吃肉 Yahoo股市 有錢也買不到！半導體類股紅通通 景碩、創見漲停「逾萬張排隊搶買」 Yahoo股市 台指期夜盤狂飆935點！川普釋晶片利多、美光喜迎85億美元合作案台股反攻3萬8仍有考驗- 上市櫃 旺得富理財網 台股反攻訊號出現？ 專家說法一次看 ETtoday財經雲 台股開盤／台積電飆45元！台股大漲逾千點 AI這些族群強勢反攻 三立新聞",
+    "source": "Yahoo股市"
   },
+  "content_type": "digest",
+  "title": "台股連兩日強彈 費半指數領軍科技股回神",
+  "article_file": "./articles/26/12/17/1217_台股反彈_市場分析.json",
+  "tag": "台股分析",
+  "google_fallback": true,
+  "google_hot_score": 10.02,
+  "supplemental_refs": [
+    {
+      "published_at": "2026-12-17T06:02:57+08:00",
+      "role": "相關新聞",
+      "summary": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴 鉅亨網 【盤前】AI股大反攻費半飆近6%！台指夜盤漲935點 台股今有戲拚續攻 Yahoo新聞 美股收盤》科技股反攻！費半大漲近6％ 台積電ADR漲逾5％ 自由財經 12／17群益早安｜全球財經時事深度解說- 證券 工商時報 美股收盤／川普願擴大對陸出口晶片 費半飆6% 美光大漲7.9% 經濟日報",
+      "batch_code": "N18",
+      "google_hot_score": 8.76,
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5",
+      "google_fallback": true,
+      "title": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴",
+      "source": "鉅亨網",
+      "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5",
+      "google_hot_rank": 17
+    }
+  ],
+  "google_hot_rank": 15,
+  "fp": "1217_台股反彈_市場分析",
+  "notice": "",
   "source_names": [
     "Yahoo股市",
     "鉅亨網",
@@ -129,38 +124,43 @@
     "Anue鉅亨",
     "經濟日報"
   ],
-  "notice": "",
-  "tag": "台股分析",
-  "published_at": "2026-12-17T10:58:35+08:00",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "article_file": "./articles/26/12/17/1217_台股反彈_市場分析.json",
-  "google_fallback": true,
-  "needs_followup": true,
-  "supplemental_refs": [
+  "related_links": [
     {
-      "summary": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴 鉅亨網 【盤前】AI股大反攻費半飆近6%！台指夜盤漲935點 台股今有戲拚續攻 Yahoo新聞 美股收盤》科技股反攻！費半大漲近6％ 台積電ADR漲逾5％ 自由財經 12／17群益早安｜全球財經時事深度解說- 證券 工商時報 美股收盤／川普願擴大對陸出口晶片 費半飆6% 美光大漲7.9% 經濟日報",
-      "google_hot_score": 8.76,
-      "batch_code": "N18",
-      "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5",
-      "role": "相關新聞",
-      "title": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴",
       "published_at": "2026-12-17T06:02:57+08:00",
       "source": "鉅亨網",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kMjdpaEZqV0Z0d2Noc2l3NWh2ckJ5UEVZSUFsZEhOQkNyX2ZSX3hUQ0hxWDQzR2huNlhERlNHUFF2T3NZUi1Zd3JrU05KWmM?oc=5",
-      "google_hot_rank": 17,
-      "google_fallback": true
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "〈美股盤後〉AI股回神！費半飆近6% 台積ADR漲超5% 美光、SanDisk齊噴"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9945374&c=7401995790012850612&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:17:00 GMT",
+      "tag": "相關新聞",
+      "title": "台股狂飆逾千點！半導體三雄領軍反攻 年底倒數十個交易日拚重返4萬點",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.5RMGeirudVThqyrARm9Hyg&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "電子權值股領軍 台股飆漲逾1,433點重返38,000點",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "source": "工商時報",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217700973-430201&c=5501613052146955620&mkt=zh-tw"
+    },
+    {
+      "source": "Anue鉅亨",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691e820b4a19b82cf6bca11c930d&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6696466&c=8153514643699995010&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.4Ubj3msb7z2t2UL_u8bC2Q&pid=News",
+      "title": "台股『破底翻』是回升還是逃命？緊盯『三大關鍵』訊號！內資點火與法人進場這些績優股",
+      "published_at": "Wed, 16 Dec 2026 13:35:00 GMT"
     }
   ],
-  "perspectives": {
-    "side_b": {
-      "label": "",
-      "points": []
-    },
-    "side_a": {
-      "label": "重點整理",
-      "points": []
-    }
-  },
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "content_type": "digest"
+  "background": "受美股費半指數強彈激勵，台股連續兩日大幅反彈，半導體與AI族群領軍，市場關注後續反彈動能。",
+  "category": "科技"
 }

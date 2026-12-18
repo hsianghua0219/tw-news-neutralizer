@@ -1,0 +1,138 @@
+{
+  "source_names": [
+    "中央通訊社",
+    "Newtalk新聞 on MSN",
+    "鏡週刊",
+    "FTNN 新聞網",
+    "聯合新聞網"
+  ],
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "background": "劍青檢改針對馬德案審理延宕指出，核心問題在於台灣缺乏國安案件證據程序規範，導致院檢雙方擔憂二次洩密而陷入僵局，呼籲儘速修法完善相關機制。",
+  "category": "社會",
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "slot": "run_1158",
+  "article_file": "./articles/26/12/18/1218_馬德案_新階段.json",
+  "tag": "司法爭議",
+  "supplemental_refs": [],
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/asoc/202612180061.aspx",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "title": "馬德案延宕 劍青檢改籲建立國安證據程序規範",
+      "published_at": "2026-12-18T11:15:05+08:00",
+      "role": "整合採納"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd754a24aafbe0231557261a423&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25A6%25AC%25E5%25BE%25B7%25E6%25A1%2588%25E5%25BC%2595%25E7%2588%2586%25E5%258F%25B8%25E6%25B3%2595%25E9%2599%25A2-%25E6%25B3%2595%25E5%258B%2599%25E9%2583%25A8%25E4%25BA%2592%25E6%25A7%2593-%25E8%258E%258A%25E7%2591%259E%25E9%259B%2584%25E8%2599%25A7-%25E4%25BE%2586%25E7%25AB%258B%25E9%2599%25A2%25E4%25B9%2585%25E4%25BA%2586%25E4%25B9%259F%25E5%25AD%25B8%25E6%259C%2583%25E7%2581%25AB%25E6%258B%259A%2far-AA2jPV2P&c=6934904184027124760&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "馬德案引爆司法院、法務部互槓 莊瑞雄虧：來立院久了也學會火拚",
+      "source": "Newtalk新聞 on MSN",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 19:34:08 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.qRfcI514TDKUHSe7wr-7aQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.oSvIpFBttWSgR2Aqeoobpg&pid=News",
+      "source": "鏡週刊",
+      "title": "「馬德案」延宕近7個月掀院檢互槓！律師揭最大爭議：雙方恐都有疏失",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd754a24aafbe0231557261a423&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104699&c=764995259103775912&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "鏡週刊",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd754a24aafbe0231557261a423&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957640&c=12881451601288368966&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.koZdLlgJSmD6qlpvKjka9A&pid=News",
+      "title": "「馬德」案外案！院、檢互嗆…筆戰內容曝"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.zfoYDL04kRGco8N65jLA1g&pid=News",
+      "role": "相關新聞",
+      "title": "馬德案非國安？司院秘書長高金枝國會暴走失言惹議 劍青檢改轟：漏洞百出、停止卸責",
+      "source": "FTNN 新聞網",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd8bfe446a98ae77cdcb029e4fb&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f606292&c=4316446652488783301&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 13:38:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd8bfe446a98ae77cdcb029e4fb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9947854&c=14533687491641873698&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.z5yYsc-3j02-u1CBnXUg3Q&pid=News",
+      "source": "聯合新聞網",
+      "title": "鄭銘謙、高金枝立院互槓 劍青檢改揭共諜案延宕關鍵：都怕二次洩密",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 12:28:00 GMT"
+    }
+  ],
+  "content_type": "digest",
+  "importance_score": 40.0,
+  "title": "馬德案延宕 劍青檢改籲建立國安證據程序規範",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd754a24aafbe0231557261a423&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25A6%25AC%25E5%25BE%25B7%25E6%25A1%2588%25E5%25BC%2595%25E7%2588%2586%25E5%258F%25B8%25E6%25B3%2595%25E9%2599%25A2-%25E6%25B3%2595%25E5%258B%2599%25E9%2583%25A8%25E4%25BA%2592%25E6%25A7%2593-%25E8%258E%258A%25E7%2591%259E%25E9%259B%2584%25E8%2599%25A7-%25E4%25BE%2586%25E7%25AB%258B%25E9%2599%25A2%25E4%25B9%2585%25E4%25BA%2586%25E4%25B9%259F%25E5%25AD%25B8%25E6%259C%2583%25E7%2581%25AB%25E6%258B%259A%2far-AA2jPV2P&c=6934904184027124760&mkt=zh-tw",
+      "source": "Newtalk新聞 on MSN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 19:34:08 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.qRfcI514TDKUHSe7wr-7aQ&pid=News",
+      "title": "馬德案引爆司法院、法務部互槓 莊瑞雄虧：來立院久了也學會火拚"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.oSvIpFBttWSgR2Aqeoobpg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd754a24aafbe0231557261a423&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104699&c=764995259103775912&mkt=zh-tw",
+      "role": "相關新聞",
+      "title": "「馬德案」延宕近7個月掀院檢互槓！律師揭最大爭議：雙方恐都有疏失",
+      "tag": "相關新聞",
+      "source": "鏡週刊"
+    },
+    {
+      "source": "鏡週刊",
+      "role": "相關新聞",
+      "title": "「馬德」案外案！院、檢互嗆…筆戰內容曝",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd754a24aafbe0231557261a423&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957640&c=12881451601288368966&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.koZdLlgJSmD6qlpvKjka9A&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 13:38:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd8bfe446a98ae77cdcb029e4fb&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f606292&c=4316446652488783301&mkt=zh-tw",
+      "title": "馬德案非國安？司院秘書長高金枝國會暴走失言惹議 劍青檢改轟：漏洞百出、停止卸責",
+      "source": "FTNN 新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.zfoYDL04kRGco8N65jLA1g&pid=News"
+    }
+  ],
+  "notice": "",
+  "primary_source": {
+    "batch_code": "N1",
+    "title": "馬德案延宕 劍青檢改籲建立國安證據程序規範",
+    "published_at": "2026-12-18T11:15:05+08:00",
+    "summary": "（中央社記者李念庭台北18日電）馬德案是否適用國民法官審理，引發司法院、法務部攻防。劍青檢改今天指出，案件延宕關鍵在於台灣欠缺國安證據程序規範，院檢擔心二次洩密，呼籲儘速修法完善，也請司法院負起責任。",
+    "id": "https://www.cna.com.tw/news/asoc/202612180061.aspx",
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/asoc/202612180061.aspx",
+    "source": "中央通訊社"
+  },
+  "published_at": "2026-12-18T11:15:05+08:00",
+  "fp": "1218_馬德案_新階段",
+  "needs_followup": true,
+  "image": "http://www.bing.com/th?id=ONUT.qRfcI514TDKUHSe7wr-7aQ&pid=News"
+}

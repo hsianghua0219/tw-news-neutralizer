@@ -1,144 +1,144 @@
 {
-  "perspectives": {
-    "side_b": {
-      "points": [],
-      "label": ""
-    },
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    }
-  },
-  "google_hot_rank": 13,
+  "google_hot_matched": true,
   "supplemental_refs": [
     {
-      "title": "菲律賓副總統彈劾案 參院已14票支持定罪達解職門檻",
-      "id": "https://www.cna.com.tw/news/aopl/202612170255.aspx",
-      "google_hot_score": 11.32,
       "summary": "（中央社馬尼拉17日綜合外電報導）菲律賓參議院今天下午針對副總統薩拉．杜特蒂（Sara Duterte）彈劾案進行表決，目前已經有14張票支持定罪，達到她被定罪並解職的門檻。",
-      "role": "相關新聞",
-      "published_at": "2026-12-17T17:18:04+08:00",
+      "source": "中央通訊社",
       "url": "https://www.cna.com.tw/news/aopl/202612170255.aspx",
-      "batch_code": "N8",
+      "role": "相關新聞",
+      "google_hot_score": 11.32,
       "google_hot_rank": 13,
-      "google_hot_matched": true,
-      "source": "中央通訊社"
-    }
-  ],
-  "content_type": "digest",
-  "title": "菲副總統薩拉遭彈劾定罪 終身失去公職資格",
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "importance_score": 41.9,
-  "slot": "run_2024",
-  "google_hot_score": 11.32,
-  "google_hot_matched": true,
-  "notice": "",
-  "image": "http://www.bing.com/th?id=ONUT.vtJGV82go0wnXb9WTe5e4w&pid=News",
-  "article_file": "./articles/26/12/17/1217_菲律賓彈劾_薩拉.json",
-  "published_at": "2026-12-17T17:41:28+08:00",
-  "sources": [
-    {
-      "role": "整合採納",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "url": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
-      "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪 終身失去擔任公職資格",
-      "published_at": "2026-12-17T17:41:28+08:00"
-    },
-    {
-      "url": "https://www.cna.com.tw/news/aopl/202612170255.aspx",
+      "published_at": "2026-12-17T17:18:04+08:00",
+      "batch_code": "N8",
+      "id": "https://www.cna.com.tw/news/aopl/202612170255.aspx",
       "title": "菲律賓副總統彈劾案 參院已14票支持定罪達解職門檻",
-      "role": "相關新聞",
-      "source": "中央通訊社",
-      "tag": "相關新聞",
-      "published_at": "2026-12-17T17:18:04+08:00"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 22:18:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.vtJGV82go0wnXb9WTe5e4w&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840517&c=18436016787295546040&mkt=zh-tw",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "菲律賓副總統彈劾案 參議院投票通過免職",
-      "source": "公視新聞網 PNN"
-    },
-    {
-      "title": "菲副總統薩拉遭彈劾下台 兩大家族鬥爭仍未歇",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612173113144.html&c=9067373746211166126&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 21:45:00 GMT",
-      "source": "華視新聞網",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.EVs5CUTiRKCkuczaRdMH4A&pid=News"
-    },
-    {
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪終身失去擔任公職資格| 國際 - 中央社 CNA",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QUEpFdmdOZUFWSFQ0LTB0Y0pHWWlKMnFZdnFOVHg4M3hYWFctLU1sSkx2SXRMdXVRNWhldlJ2RFQ3OC1tZG9aaFBHUW91VU9QRjdURDBJY2tMR19TSDhz?oc=5",
-      "published_at": "Thu, 17 Dec 2026 09:41:00 GMT",
-      "source": "中央社 CNA"
+      "google_hot_matched": true
     }
   ],
   "primary_source": {
-    "google_hot_rank": 13,
-    "google_hot_matched": true,
-    "url": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
-    "source": "中央通訊社",
-    "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪 終身失去擔任公職資格",
-    "role": "整合採納",
-    "id": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
-    "batch_code": "N7",
     "google_hot_score": 11.32,
+    "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪 終身失去擔任公職資格",
+    "batch_code": "N7",
+    "id": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
     "published_at": "2026-12-17T17:41:28+08:00",
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "google_hot_rank": 13,
+    "url": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
+    "google_hot_matched": true,
     "summary": "（中央社記者林行健馬尼拉17日專電）菲律賓參議院今天對副總統薩拉．杜特蒂彈劾案進行表決，以15票對4票、1票棄權，超過定罪門檻，判定薩拉涉及擁有來源不明財富的指控成立。"
   },
-  "generated_at": "2026-12-17T20:24:19+08:00",
+  "importance_score": 41.9,
+  "image": "http://www.bing.com/th?id=ONUT.vtJGV82go0wnXb9WTe5e4w&pid=News",
   "source_names": [
     "中央通訊社",
     "公視新聞網 PNN",
     "華視新聞網",
     "中央社 CNA"
   ],
-  "fp": "1217_菲律賓彈劾_薩拉",
-  "related_links": [
+  "google_hot_rank": 13,
+  "needs_followup": false,
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "title": "菲副總統薩拉遭彈劾定罪 終身失去公職資格",
+  "article_file": "./articles/26/12/17/1217_菲律賓彈劾_薩拉.json",
+  "google_hot_score": 11.32,
+  "content_type": "digest",
+  "slot": "run_2024",
+  "sources": [
     {
-      "published_at": "2026-12-17T17:18:04+08:00",
-      "tag": "相關新聞",
-      "title": "菲律賓副總統彈劾案 參院已14票支持定罪達解職門檻",
+      "source": "中央通訊社",
+      "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪 終身失去擔任公職資格",
+      "role": "整合採納",
+      "published_at": "2026-12-17T17:41:28+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612170266.aspx",
+      "tag": "整合採納"
+    },
+    {
       "role": "相關新聞",
-      "url": "https://www.cna.com.tw/news/aopl/202612170255.aspx",
-      "source": "中央通訊社"
+      "published_at": "2026-12-17T17:18:04+08:00",
+      "source": "中央通訊社",
+      "title": "菲律賓副總統彈劾案 參院已14票支持定罪達解職門檻",
+      "tag": "相關新聞",
+      "url": "https://www.cna.com.tw/news/aopl/202612170255.aspx"
     },
     {
       "title": "菲律賓副總統彈劾案 參議院投票通過免職",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840517&c=18436016787295546040&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 22:18:00 GMT",
       "tag": "相關新聞",
       "source": "公視新聞網 PNN",
-      "published_at": "Wed, 16 Dec 2026 22:18:00 GMT",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.vtJGV82go0wnXb9WTe5e4w&pid=News"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840517&c=18436016787295546040&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.vtJGV82go0wnXb9WTe5e4w&pid=News",
+      "role": "相關新聞"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612173113144.html&c=9067373746211166126&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.EVs5CUTiRKCkuczaRdMH4A&pid=News",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 21:45:00 GMT",
-      "tag": "相關新聞",
       "title": "菲副總統薩拉遭彈劾下台 兩大家族鬥爭仍未歇",
-      "source": "華視新聞網"
+      "published_at": "Wed, 16 Dec 2026 21:45:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.EVs5CUTiRKCkuczaRdMH4A&pid=News",
+      "source": "華視新聞網",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612173113144.html&c=9067373746211166126&mkt=zh-tw",
+      "role": "相關新聞"
     },
     {
+      "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪終身失去擔任公職資格| 國際 - 中央社 CNA",
       "role": "相關新聞",
-      "source": "中央社 CNA",
-      "tag": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 09:41:00 GMT",
+      "tag": "相關新聞",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QUEpFdmdOZUFWSFQ0LTB0Y0pHWWlKMnFZdnFOVHg4M3hYWFctLU1sSkx2SXRMdXVRNWhldlJ2RFQ3OC1tZG9aaFBHUW91VU9QRjdURDBJY2tMR19TSDhz?oc=5",
-      "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪終身失去擔任公職資格| 國際 - 中央社 CNA"
+      "source": "中央社 CNA"
     }
   ],
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "notice": "",
+  "published_at": "2026-12-17T17:41:28+08:00",
   "category": "國際",
+  "background": "菲律賓參議院以15票對4票通過副總統薩拉彈劾案，判定其擁有來源不明財富，薩拉遭解職並終身不得擔任公職。",
   "tag": "菲國政局",
-  "needs_followup": false,
-  "background": "菲律賓參議院以15票對4票通過副總統薩拉彈劾案，判定其擁有來源不明財富，薩拉遭解職並終身不得擔任公職。"
+  "related_links": [
+    {
+      "source": "中央通訊社",
+      "tag": "相關新聞",
+      "published_at": "2026-12-17T17:18:04+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612170255.aspx",
+      "title": "菲律賓副總統彈劾案 參院已14票支持定罪達解職門檻",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.vtJGV82go0wnXb9WTe5e4w&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840517&c=18436016787295546040&mkt=zh-tw",
+      "source": "公視新聞網 PNN",
+      "title": "菲律賓副總統彈劾案 參議院投票通過免職",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 22:18:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.EVs5CUTiRKCkuczaRdMH4A&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c0c66e44bf8668f49e6f441088&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2finternational%2f202612%2f202612173113144.html&c=9067373746211166126&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "華視新聞網",
+      "title": "菲副總統薩拉遭彈劾下台 兩大家族鬥爭仍未歇",
+      "published_at": "Wed, 16 Dec 2026 21:45:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "中央社 CNA",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 09:41:00 GMT",
+      "title": "菲律賓副總統薩拉．杜特蒂遭彈劾定罪終身失去擔任公職資格| 國際 - 中央社 CNA",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1QUEpFdmdOZUFWSFQ0LTB0Y0pHWWlKMnFZdnFOVHg4M3hYWFctLU1sSkx2SXRMdXVRNWhldlJ2RFQ3OC1tZG9aaFBHUW91VU9QRjdURDBJY2tMR19TSDhz?oc=5"
+    }
+  ],
+  "fp": "1217_菲律賓彈劾_薩拉"
 }

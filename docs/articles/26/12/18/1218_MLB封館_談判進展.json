@@ -1,0 +1,114 @@
+{
+  "source_names": [
+    "Yahoo運動",
+    "東森新聞",
+    "中時新聞網",
+    "華視新聞網"
+  ],
+  "google_hot_rank": 29,
+  "importance_score": 29.7,
+  "fp": "1218_MLB封館_談判進展",
+  "slot": "run_1158",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "sources": [
+    {
+      "source": "Yahoo運動",
+      "role": "整合採納",
+      "title": "沒有聖誕奇蹟！MLB封館2度談判無進展 2027開幕戰預測日期曝光",
+      "tag": "整合採納",
+      "published_at": "2026-12-18T09:52:30+08:00",
+      "url": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxOeGJBbmx0c3E4VmZzMndmQUo1ODVYeHhQcVZQV2ZlaEYzNTBFblVIbUk2dWVNRy10UklhblFZU0hfWnhkQzRhYllSWW5SWHQyUThhMVFWQ3pGSFduUC1oNlptVmxmM0ZLM2t5UjgzNkQ2T0NEVzNCRkg0V18zbVB1MXdVMERheFJBWXlpTUpwUzVWWEY2WWNRTTh6WWM5eHRsdGFRV3R4bVMxTEZSNl9WUFpNMFVlSjhCdmozY2F5cWt6ZDhRTC1jLVZNcUJiaTFsc0V2bzItSDNyWDl6RUlKemMtZzJXS2pndW5fVDNkZXlKZHlDRDJ6NXR5TzZRUmxYX0tBa1ZhNVFjX1FGUmdLTW52U21MeHJvXzF1bmpkR1g5UHU3TjlxZjAzV2doNWQyZnJfcnRRTHQ5ZjhMcUlnSldnU1llVlBzcXQ4X3ptdC1ZQlFuVDZvZzh6aHVPcGtnTFJUWVVzMTJjYW52Qm00a2dvWXFlQ1owcUJiSEdR?oc=5"
+    },
+    {
+      "source": "東森新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe0844a403d97e27cdbc4710cba&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fsport%2f586197&c=1294694473928188457&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.GshdohfMg9bsj6w-fbSNDA&pid=News",
+      "title": "MLB／勞資今年最後談判無進展 封館確定跨入2027年",
+      "published_at": "Thu, 17 Dec 2026 10:34:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "MLB》二度協商無進展！封館恐威脅明年春訓與開幕戰",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe0844a403d97e27cdbc4710cba&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218001227-260403&c=2078648322215629903&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.SewSX21OZRU-eFtTC3BElQ&pid=News",
+      "source": "中時新聞網",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "title": "沒有「耶誕奇蹟」！MLB封館2度談判無進展- 運動 - 華視新聞網",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE96NWpCZ0pwZGt0djZiUDVGTGQ1ckdJQXVmZTJ5VTlLeTNfNDNIaDBnVGtWcTVteTY4UHNBMjNsUjkwaWtkZVM2QUVtVTBJOTJTbjctdDgwcV9LZ3VqTHNTVHlzLTYxdXlpanNON19HNA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 03:50:00 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.GshdohfMg9bsj6w-fbSNDA&pid=News",
+  "notice": "",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "content_type": "digest",
+  "article_file": "./articles/26/12/18/1218_MLB封館_談判進展.json",
+  "tag": "體育",
+  "related_links": [
+    {
+      "title": "MLB／勞資今年最後談判無進展 封館確定跨入2027年",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe0844a403d97e27cdbc4710cba&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fsport%2f586197&c=1294694473928188457&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "東森新聞",
+      "image": "http://www.bing.com/th?id=ONUT.GshdohfMg9bsj6w-fbSNDA&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 10:34:00 GMT"
+    },
+    {
+      "title": "MLB》二度協商無進展！封館恐威脅明年春訓與開幕戰",
+      "image": "http://www.bing.com/th?id=ONUT.SewSX21OZRU-eFtTC3BElQ&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe0844a403d97e27cdbc4710cba&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218001227-260403&c=2078648322215629903&mkt=zh-tw",
+      "source": "中時新聞網",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 03:50:00 GMT",
+      "role": "相關新聞",
+      "source": "華視新聞網",
+      "title": "沒有「耶誕奇蹟」！MLB封館2度談判無進展- 運動 - 華視新聞網",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE96NWpCZ0pwZGt0djZiUDVGTGQ1ckdJQXVmZTJ5VTlLeTNfNDNIaDBnVGtWcTVteTY4UHNBMjNsUjkwaWtkZVM2QUVtVTBJOTJTbjctdDgwcV9LZ3VqTHNTVHlzLTYxdXlpanNON19HNA?oc=5"
+    }
+  ],
+  "category": "國際",
+  "google_hot_score": 2.49,
+  "title": "MLB封館談判無進展 2027開幕戰期程受影響",
+  "primary_source": {
+    "id": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxOeGJBbmx0c3E4VmZzMndmQUo1ODVYeHhQcVZQV2ZlaEYzNTBFblVIbUk2dWVNRy10UklhblFZU0hfWnhkQzRhYllSWW5SWHQyUThhMVFWQ3pGSFduUC1oNlptVmxmM0ZLM2t5UjgzNkQ2T0NEVzNCRkg0V18zbVB1MXdVMERheFJBWXlpTUpwUzVWWEY2WWNRTTh6WWM5eHRsdGFRV3R4bVMxTEZSNl9WUFpNMFVlSjhCdmozY2F5cWt6ZDhRTC1jLVZNcUJiaTFsc0V2bzItSDNyWDl6RUlKemMtZzJXS2pndW5fVDNkZXlKZHlDRDJ6NXR5TzZRUmxYX0tBa1ZhNVFjX1FGUmdLTW52U21MeHJvXzF1bmpkR1g5UHU3TjlxZjAzV2doNWQyZnJfcnRRTHQ5ZjhMcUlnSldnU1llVlBzcXQ4X3ptdC1ZQlFuVDZvZzh6aHVPcGtnTFJUWVVzMTJjYW52Qm00a2dvWXFlQ1owcUJiSEdR?oc=5",
+    "batch_code": "N13",
+    "source": "Yahoo運動",
+    "summary": "沒有聖誕奇蹟！MLB封館2度談判無進展 2027開幕戰預測日期曝光 Yahoo運動 MLB》封館後二度協商仍無進展 美媒曝1跡象值得樂觀 Yahoo運動 MLB》大聯盟封館中！ 約60％美國球迷支持薪資上限 自由體育 MLB老闆把球員當傻子？ 山本由伸經紀人開砲：把我們當愚蠢弱者 | MLB | 運動 NOWnews今日新聞 觀點投書：共苦時講情義，同甘時談制度？美國職棒勞資爭議給台灣企業的一堂課 | 鐘志明 | 評論 風傳媒",
+    "title": "沒有聖誕奇蹟！MLB封館2度談判無進展 2027開幕戰預測日期曝光",
+    "google_hot_score": 2.49,
+    "published_at": "2026-12-18T09:52:30+08:00",
+    "url": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxOeGJBbmx0c3E4VmZzMndmQUo1ODVYeHhQcVZQV2ZlaEYzNTBFblVIbUk2dWVNRy10UklhblFZU0hfWnhkQzRhYllSWW5SWHQyUThhMVFWQ3pGSFduUC1oNlptVmxmM0ZLM2t5UjgzNkQ2T0NEVzNCRkg0V18zbVB1MXdVMERheFJBWXlpTUpwUzVWWEY2WWNRTTh6WWM5eHRsdGFRV3R4bVMxTEZSNl9WUFpNMFVlSjhCdmozY2F5cWt6ZDhRTC1jLVZNcUJiaTFsc0V2bzItSDNyWDl6RUlKemMtZzJXS2pndW5fVDNkZXlKZHlDRDJ6NXR5TzZRUmxYX0tBa1ZhNVFjX1FGUmdLTW52U21MeHJvXzF1bmpkR1g5UHU3TjlxZjAzV2doNWQyZnJfcnRRTHQ5ZjhMcUlnSldnU1llVlBzcXQ4X3ptdC1ZQlFuVDZvZzh6aHVPcGtnTFJUWVVzMTJjYW52Qm00a2dvWXFlQ1owcUJiSEdR?oc=5",
+    "google_hot_rank": 29,
+    "role": "整合採納",
+    "google_fallback": true
+  },
+  "background": "MLB勞資談判二度協商仍無具體進展，封館狀態持續，外界對於2027年賽季能否如期開幕表示擔憂。",
+  "supplemental_refs": [],
+  "published_at": "2026-12-18T09:52:30+08:00",
+  "google_fallback": true,
+  "needs_followup": false
+}

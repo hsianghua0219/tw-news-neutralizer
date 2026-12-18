@@ -1,0 +1,114 @@
+{
+  "source_names": [
+    "UDN",
+    "ETtoday新聞雲 on MSN",
+    "nexttv",
+    "食尚玩家"
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.4UbaMTJmFXOtdAJfxEHtWw&pid=News",
+  "tag": "氣象預報",
+  "background": "氣象署預報明晚起鋒面挾強烈冷氣團南下，全台將面臨斷崖式降溫，預計冬至清晨北部低溫下探8度，提醒民眾注意保暖。",
+  "importance_score": 40.9,
+  "google_hot_rank": 3,
+  "title": "入冬最強冷空氣報到 氣象署示警冬至低溫探8度",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "generated_at": "2026-12-18T07:11:22+08:00",
+  "fp": "1218_冷氣團預報_斷崖式降溫",
+  "sources": [
+    {
+      "title": "今晨大雨濃霧 吳德榮：明晚鋒面挾首波冷氣團 凍到冬至晨下探8度低溫",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE13Yi0xYVoxQ3pLT19lY0o0RDZVTDJKMVFfUld4bmZLa2dZUFlDWVAxQ0xmOHdHZGp6TTVuLXZ2Smd3VEU5UW12T2I1cXk3ZlJH0gFWQVVfeXFMUGJHdlQ4QU5pQmoyaVdNX1FCd1BsN3U2dzZwZ1RZVzFKNmRVSG41UFpoQnBwWFRVVnJtVjJJZzBGRWlRcUJreXdQcGt5UGplN3lnTXgwOGc?oc=5",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "published_at": "2026-12-18T05:19:25+08:00",
+      "source": "UDN"
+    },
+    {
+      "title": "逼近強烈大陸冷氣團！全台「斷崖式」暴跌10℃ 北往南急凍",
+      "role": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.4UbaMTJmFXOtdAJfxEHtWw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2ccd124728ba82a7b46d4e9313&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fweather%2f%25E6%25B0%25A3%25E8%25B1%25A1%25E5%25AD%25B8%2f%25E9%2580%25BC%25E8%25BF%2591%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-%25E5%2585%25A8%25E5%258F%25B0-%25E6%2596%25B7%25E5%25B4%2596%25E5%25BC%258F-%25E6%259A%25B4%25E8%25B7%258C10-%25E5%258C%2597%25E5%25BE%2580%25E5%258D%2597%25E6%2580%25A5%25E5%2587%258D%2far-AA2jMIil&c=13306857511576883077&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 05:39:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 06:41:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2ccd124728ba82a7b46d4e9313&url=https%3a%2f%2fwww.nexttv.com.tw%2fNextTV%2fNews%2fHome%2fLife%2f2026-12-17%2f2558271.html&c=2625826328939967789&mkt=zh-tw",
+      "source": "nexttv",
+      "title": "入冬首波冷氣團即將報到！全台斷崖降溫、周日下探8度",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Pk0wdC3fT6wulJ45Lg30dw&pid=News"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 03:00:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBuVnJNLU5HTG1SUTRXZkl1LWtEa0g0Z3NKdVR0VEhoRDloSGlBaGJVREM2U2kwSzdLeVRXemR1SWZ6NUhxQ3UteThFNzNXSjFnSC0w?oc=5",
+      "tag": "相關新聞",
+      "title": "首波冷氣團要來了！斷崖式降溫「僅剩８度」連冷３天，週末鋒面到全台有雨 - 食尚玩家",
+      "source": "食尚玩家",
+      "role": "相關新聞"
+    }
+  ],
+  "article_file": "./articles/26/12/18/1218_冷氣團預報_斷崖式降溫.json",
+  "content_type": "digest",
+  "google_fallback": true,
+  "category": "民生",
+  "notice": "",
+  "updated_at": "2026-12-18T07:11:22+08:00",
+  "needs_followup": false,
+  "google_hot_score": 18.46,
+  "supplemental_refs": [],
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.4UbaMTJmFXOtdAJfxEHtWw&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "逼近強烈大陸冷氣團！全台「斷崖式」暴跌10℃ 北往南急凍",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2ccd124728ba82a7b46d4e9313&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fweather%2f%25E6%25B0%25A3%25E8%25B1%25A1%25E5%25AD%25B8%2f%25E9%2580%25BC%25E8%25BF%2591%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-%25E5%2585%25A8%25E5%258F%25B0-%25E6%2596%25B7%25E5%25B4%2596%25E5%25BC%258F-%25E6%259A%25B4%25E8%25B7%258C10-%25E5%258C%2597%25E5%25BE%2580%25E5%258D%2597%25E6%2580%25A5%25E5%2587%258D%2far-AA2jMIil&c=13306857511576883077&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 05:39:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 06:41:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2ccd124728ba82a7b46d4e9313&url=https%3a%2f%2fwww.nexttv.com.tw%2fNextTV%2fNews%2fHome%2fLife%2f2026-12-17%2f2558271.html&c=2625826328939967789&mkt=zh-tw",
+      "title": "入冬首波冷氣團即將報到！全台斷崖降溫、周日下探8度",
+      "source": "nexttv",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Pk0wdC3fT6wulJ45Lg30dw&pid=News"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBuVnJNLU5HTG1SUTRXZkl1LWtEa0g0Z3NKdVR0VEhoRDloSGlBaGJVREM2U2kwSzdLeVRXemR1SWZ6NUhxQ3UteThFNzNXSjFnSC0w?oc=5",
+      "tag": "相關新聞",
+      "source": "食尚玩家",
+      "published_at": "Thu, 17 Dec 2026 03:00:00 GMT",
+      "title": "首波冷氣團要來了！斷崖式降溫「僅剩８度」連冷３天，週末鋒面到全台有雨 - 食尚玩家",
+      "role": "相關新聞"
+    }
+  ],
+  "primary_source": {
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE13Yi0xYVoxQ3pLT19lY0o0RDZVTDJKMVFfUld4bmZLa2dZUFlDWVAxQ0xmOHdHZGp6TTVuLXZ2Smd3VEU5UW12T2I1cXk3ZlJH0gFWQVVfeXFMUGJHdlQ4QU5pQmoyaVdNX1FCd1BsN3U2dzZwZ1RZVzFKNmRVSG41UFpoQnBwWFRVVnJtVjJJZzBGRWlRcUJreXdQcGt5UGplN3lnTXgwOGc?oc=5",
+    "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE13Yi0xYVoxQ3pLT19lY0o0RDZVTDJKMVFfUld4bmZLa2dZUFlDWVAxQ0xmOHdHZGp6TTVuLXZ2Smd3VEU5UW12T2I1cXk3ZlJH0gFWQVVfeXFMUGJHdlQ4QU5pQmoyaVdNX1FCd1BsN3U2dzZwZ1RZVzFKNmRVSG41UFpoQnBwWFRVVnJtVjJJZzBGRWlRcUJreXdQcGt5UGplN3lnTXgwOGc?oc=5",
+    "summary": "今晨大雨濃霧 吳德榮：明晚鋒面挾首波冷氣團 凍到冬至晨下探8度低溫 UDN 今又變熱飆32度！週日冷氣團報到低溫破8度 一路冷到下週二 Yahoo新聞 明晚入冬最強冷空氣抵達 專家曝3特徵：上看強烈冷氣團 非階梯式降溫 UDN 斷崖式降溫「恐探9度」最冷時刻曝 週日高山有望下雪 東森新聞 明天天氣／30度高溫快閃！周六冷氣團全台轉濕冷 最低溫只剩9度 | 天氣預報 | 生活 NOWnews今日新聞",
+    "google_hot_score": 18.46,
+    "role": "整合採納",
+    "google_hot_rank": 3,
+    "published_at": "2026-12-18T05:19:25+08:00",
+    "google_fallback": true,
+    "source": "UDN",
+    "batch_code": "N8",
+    "title": "今晨大雨濃霧 吳德榮：明晚鋒面挾首波冷氣團 凍到冬至晨下探8度低溫"
+  },
+  "published_at": "2026-12-18T05:19:25+08:00",
+  "slot": "run_0711"
+}

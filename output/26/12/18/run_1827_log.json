@@ -1,0 +1,487 @@
+{
+  "date": "26/12/18",
+  "stage1_log": {
+    "invalid_match_dropped": 0,
+    "skipped_digest_hits": 2,
+    "edition_candidate_count": 12,
+    "pre_triage": {
+      "input_count": 73,
+      "dropped_count": 13,
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "kept_count": 60,
+      "batch_count": 5,
+      "usage": {
+        "total_tokens": 3848,
+        "prompt_tokens": 2790,
+        "candidates_tokens": 1058
+      },
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemma-4-31b-it",
+        "gemma-4-26b-a4b-it"
+      ],
+      "status": "ok"
+    },
+    "usage": {
+      "total_tokens": 32457,
+      "prompt_tokens": 26531,
+      "candidates_tokens": 5926
+    },
+    "skipped_edition_no_progress": 1,
+    "event_count": 21,
+    "append_update_count": 0
+  },
+  "stage2_log": {
+    "edition_ok_count": 3,
+    "skipped_no_progress_count": 0,
+    "usage": {
+      "candidates_tokens": 1860,
+      "prompt_tokens": 5965,
+      "total_tokens": 11027
+    },
+    "edition_file": "firestore://articles",
+    "system_status_file": "firestore://system_status/main",
+    "total_events": 3,
+    "append_ok_count": 0,
+    "articles": [
+      {
+        "status": "ok",
+        "article_file": "./articles/26/12/18/1218_立院總預算_普發一萬.json",
+        "error": null,
+        "usage": {
+          "total_tokens": 2582,
+          "prompt_tokens": 2084,
+          "candidates_tokens": 498
+        },
+        "mode": "new",
+        "content_type": "edition",
+        "fp": "1218_立院總預算_普發一萬"
+      },
+      {
+        "fp": "1218_立委補選_中選會",
+        "usage": {
+          "total_tokens": 4232,
+          "prompt_tokens": 2022,
+          "candidates_tokens": 502
+        },
+        "error": null,
+        "article_file": "./articles/26/12/18/1218_立委補選_中選會.json",
+        "status": "ok",
+        "mode": "new",
+        "content_type": "edition"
+      },
+      {
+        "mode": "new",
+        "fp": "1218_台南殺警案_二審改判",
+        "article_file": "./articles/26/12/18/1218_台南殺警案_二審改判.json",
+        "error": null,
+        "status": "ok",
+        "content_type": "edition",
+        "usage": {
+          "prompt_tokens": 1859,
+          "total_tokens": 4213,
+          "candidates_tokens": 860
+        }
+      }
+    ],
+    "failed_count": 0
+  },
+  "recorded_at": "2026-12-18T18:27:05+08:00",
+  "errors": [],
+  "slot": "run_1827",
+  "collection_log": {
+    "already_published_skipped": 0,
+    "google_hot_stats": {
+      "total": 30,
+      "already_published": 2,
+      "matched_direct": 6,
+      "skipped_stale": 1,
+      "skipped_junk": 0,
+      "fallback_added": 21
+    },
+    "source_stats": [
+      {
+        "errors": 0,
+        "priority": 10,
+        "is_aggregator": false,
+        "scanned": 25,
+        "source": "公視新聞網",
+        "kept": 18
+      },
+      {
+        "errors": 0,
+        "scanned": 25,
+        "is_aggregator": false,
+        "priority": 20,
+        "source": "環境資訊中心",
+        "kept": 0
+      },
+      {
+        "kept": 0,
+        "priority": 25,
+        "errors": 0,
+        "scanned": 40,
+        "source": "上下游 News&Market",
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "scanned": 40,
+        "kept": 6,
+        "errors": 0,
+        "is_aggregator": false,
+        "priority": 30
+      },
+      {
+        "kept": 28,
+        "errors": 0,
+        "source": "中央通訊社",
+        "priority": 50,
+        "scanned": 40,
+        "is_aggregator": false
+      }
+    ],
+    "filtered_out_skipped": 0,
+    "raw_count": 52,
+    "aggregator_stats": [
+      {
+        "is_aggregator": true,
+        "priority": 60,
+        "source": "Google新聞台灣焦點",
+        "errors": 0,
+        "kept": 30,
+        "scanned": 34
+      }
+    ],
+    "candidate_count": 73,
+    "google_hot_ranking": [
+      {
+        "matched_titles": [
+          "總預算普發現金1萬先予動支案 藍營人數優勢立院二讀通過"
+        ],
+        "title": "農曆年前有望領紅包！白反對、綠棄權 藍委表決通過動支普發1萬預算",
+        "hot_score": 20.0,
+        "published_at": "2026-12-18T16:26:33+08:00",
+        "rank": 1,
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "resolution": "matched_direct",
+        "publisher": "UDN",
+        "cluster_count": 5
+      },
+      {
+        "matched_sources": [
+          "中央廣播電臺 Rti",
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "8席立委補選 中選會： 明年3/13投票 - Rti 中央廣播電臺",
+          "8席立委補選 明年3/13投開票"
+        ],
+        "published_at": "2026-12-18T15:50:16+08:00",
+        "publisher": "自由時報",
+        "rank": 2,
+        "hot_score": 19.23,
+        "title": "8席區域立委補選時程出爐！中選會：明年3/13投票",
+        "resolution": "matched_direct",
+        "cluster_count": 5
+      },
+      {
+        "rank": 3,
+        "title": "台南殺警案二審逆轉！55刀奪兩命 林信吾逃死改判無期徒刑",
+        "matched_sources": [
+          "公視新聞網"
+        ],
+        "published_at": "2026-12-18T09:39:00+08:00",
+        "publisher": "TVBS新聞",
+        "matched_titles": [
+          "台南殺警案兇嫌二審撤銷死刑 高分院：並非全無改善可能性"
+        ],
+        "hot_score": 18.46,
+        "resolution": "matched_direct",
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-18T11:52:00+08:00",
+        "rank": 4,
+        "title": "疑遭討債離家3年！北市母女雙亡 最後身影曝光",
+        "resolution": "already_published",
+        "publisher": "東森新聞",
+        "hot_score": 17.71,
+        "cluster_count": 5
+      },
+      {
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "rank": 5,
+        "published_at": "2026-12-18T11:01:00+08:00",
+        "title": "急凍倒數！冷氣團襲台「北部恐下探9度」 這天高山有望下雪",
+        "publisher": "三立新聞",
+        "hot_score": 16.96
+      },
+      {
+        "cluster_count": 5,
+        "published_at": "2026-12-17T20:36:38+08:00",
+        "title": "沈伯洋：民眾黨「有夠無聊」濫權向台北大學索資 如白色恐怖追殺",
+        "rank": 6,
+        "resolution": "skipped_stale",
+        "hot_score": 16.22,
+        "publisher": "Yahoo新聞"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "hot_score": 15.49,
+        "publisher": "自由時報",
+        "rank": 7,
+        "published_at": "2026-12-18T14:27:44+08:00",
+        "cluster_count": 1,
+        "title": "有笑有淚！8立委將轉任縣市首長 國會畢業感言一次看"
+      },
+      {
+        "rank": 8,
+        "publisher": "三立新聞",
+        "hot_score": 14.77,
+        "title": "韓國瑜力挺羅智強「光榮台灣站出來」！聽到鄭麗文、盧秀燕「只回3字」",
+        "cluster_count": 5,
+        "published_at": "2026-12-18T11:40:00+08:00",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "resolution": "matched_direct",
+        "cluster_count": 5,
+        "publisher": "東森新聞",
+        "published_at": "2026-12-18T11:53:00+08:00",
+        "matched_titles": [
+          "第3批F-16新式戰機抵台 飛官比「21」手勢降落台東"
+        ],
+        "rank": 9,
+        "matched_sources": [
+          "公視新聞網"
+        ],
+        "title": "第三批「F-16戰機」抵達台灣了！ 帥氣降落畫面曝光",
+        "hot_score": 14.06
+      },
+      {
+        "title": "美眾院報告挺台軍購 籲售6架E-2D並合造現代化巡防艦艇",
+        "publisher": "自由軍武頻道",
+        "rank": 10,
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "published_at": "2026-12-18T10:32:00+08:00",
+        "cluster_count": 5,
+        "hot_score": 13.36,
+        "resolution": "matched_direct",
+        "matched_titles": [
+          "粵語晚間新聞 - 2026-12-18 - Rti 中央廣播電臺"
+        ]
+      },
+      {
+        "rank": 11,
+        "publisher": "工商時報",
+        "hot_score": 12.67,
+        "title": "輝達走私風暴！盧特尼克聽證會七大重點：黃仁勳不該被起訴、開撕內閣同僚、黃樂很快被起訴- 國際",
+        "published_at": "2026-12-18T11:11:00+08:00",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5
+      },
+      {
+        "cluster_count": 5,
+        "hot_score": 11.99,
+        "title": "15票罷黜副總統莎拉．杜特蒂：菲律賓彈劾政治中的忠誠、責任與民主",
+        "published_at": "2026-12-18T10:52:31+08:00",
+        "rank": 12,
+        "resolution": "matched_direct",
+        "publisher": "轉角國際udn Global",
+        "matched_titles": [
+          "粵語晚間新聞 - 2026-12-18 - Rti 中央廣播電臺"
+        ],
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ]
+      },
+      {
+        "rank": 14,
+        "title": "紅衣長髮「女鬼」 現身深山！警方怒喊「蹲下」 抓到了",
+        "published_at": "2026-12-18T11:36:18+08:00",
+        "hot_score": 10.66,
+        "publisher": "Yahoo新聞",
+        "cluster_count": 1,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "cluster_count": 5,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T16:58:00+08:00",
+        "title": "台股2日反彈幾乎全吐光！ 分析師示警：大屠殺恐才剛開始",
+        "rank": 15,
+        "hot_score": 10.02,
+        "publisher": "Yahoo股市"
+      },
+      {
+        "title": "央行升息半碼！台銀等行庫活存利率不調滿 升約0.08~0.125個百分點",
+        "published_at": "2026-12-18T15:58:36+08:00",
+        "rank": 16,
+        "resolution": "fallback_candidate",
+        "publisher": "UDN",
+        "hot_score": 9.38,
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-18T14:39:00+08:00",
+        "hot_score": 8.76,
+        "publisher": "工商時報",
+        "title": "台股3天狂拉逾4,500點！郭哲榮喊年底「神龍擺尾」點名10檔、看好2大族群補漲- 證券",
+        "resolution": "fallback_candidate",
+        "rank": 17,
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-18T17:45:17+08:00",
+        "title": "Hooded Horse 旗下《地球不屈》《鼠寶小鎮》參與 2026 年 Steam 冬季特賣",
+        "cluster_count": 5,
+        "rank": 19,
+        "hot_score": 7.55,
+        "publisher": "GNN 新聞網",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "title": "《落櫻散華抄 Re：Member》Web 版公開",
+        "cluster_count": 1,
+        "rank": 21,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T16:33:24+08:00",
+        "hot_score": 6.4,
+        "publisher": "news.omg.com.tw"
+      },
+      {
+        "published_at": "2026-12-18T10:05:06+08:00",
+        "rank": 22,
+        "title": "Google Finance iOS應用全球上線，此前已於6月推出Android版",
+        "hot_score": 5.85,
+        "publisher": "鉅亨網",
+        "cluster_count": 1,
+        "resolution": "already_published"
+      },
+      {
+        "published_at": "2026-12-18T15:47:29+08:00",
+        "resolution": "fallback_candidate",
+        "title": "周幼婷離婚後罕見露面！偕張翰松菸擺攤賣鉤織包 網狂讚：職人水準",
+        "cluster_count": 5,
+        "rank": 23,
+        "publisher": "噓！星聞",
+        "hot_score": 5.31
+      },
+      {
+        "rank": 24,
+        "cluster_count": 5,
+        "publisher": "自由娛樂",
+        "hot_score": 4.79,
+        "title": "謝新達沒死！豬哥亮賀歲片暌違10年回來了：ㄟ唉就不會死",
+        "published_at": "2026-12-18T12:29:04+08:00",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "title": "收9萬盜刷通知嚇壞！謝金燕緊急發聲求救 蝦皮官方示警「1關鍵勿受騙」",
+        "hot_score": 4.29,
+        "publisher": "自由娛樂",
+        "rank": 25,
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "published_at": "2026-12-18T15:14:40+08:00"
+      },
+      {
+        "title": "他快可以當你爸！詹皇坦克切回敬旗子哥空中接力 76人板凳秀肌肉助陣",
+        "cluster_count": 5,
+        "published_at": "2026-12-18T11:44:54+08:00",
+        "publisher": "Yahoo運動",
+        "hot_score": 3.34,
+        "rank": 27,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T12:42:00+08:00",
+        "cluster_count": 5,
+        "rank": 28,
+        "title": "韓職》傳韓華鷹想網羅「費仔」 有望與台灣左投王彥程當隊友",
+        "publisher": "自由體育",
+        "hot_score": 2.9
+      },
+      {
+        "rank": 29,
+        "resolution": "fallback_candidate",
+        "title": "日職/旅美態度確定生變 田中將大評織田翔希：改變想法不丟臉",
+        "cluster_count": 5,
+        "hot_score": 2.49,
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-18T16:00:54+08:00"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T10:01:36+08:00",
+        "title": "NBA/金塊AG才剛到快艇 ESPN名記預測：他會再被交易",
+        "publisher": "Yahoo運動",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "rank": 30
+      },
+      {
+        "cluster_count": 1,
+        "title": "不菸不酒還吃素！父子先後得大腸癌 營養師揭「3大地雷」",
+        "rank": 31,
+        "hot_score": 1.75,
+        "publisher": "三立新聞",
+        "published_at": "2026-12-18T17:57:09+08:00",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "publisher": "Marie Claire 美麗佳人",
+        "hot_score": 1.43,
+        "title": "59歲測出生理年齡僅21歲、自曝0根白髮！牛津長壽計畫創辦人Leslie Kenny公開5個抗老習慣，平常都吃些什麼？",
+        "rank": 32,
+        "cluster_count": 1,
+        "published_at": "2026-12-18T16:34:37+08:00"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "hot_score": 1.17,
+        "publisher": "商傳媒 - SUN MEDIA",
+        "title": "聽音樂能改變肝臟代謝藥物能力 加拿大研究首度證實",
+        "published_at": "2026-12-18T13:39:06+08:00",
+        "cluster_count": 1,
+        "rank": 33
+      },
+      {
+        "title": "骨質疏鬆非長者專利 日本醫師會示警存骨本須趁年輕",
+        "rank": 34,
+        "publisher": "LIFE 生活網",
+        "hot_score": 1.0,
+        "published_at": "2026-12-18T12:48:08+08:00",
+        "resolution": "fallback_candidate",
+        "cluster_count": 1
+      }
+    ],
+    "deduped_skipped": 0
+  },
+  "token_summary": {
+    "phenomenon_tokens": 0,
+    "total_tokens": 43484,
+    "stage1_tokens": 32457,
+    "stage2_tokens": 11027
+  },
+  "phenomenon_log": {
+    "phenomenon_id": "",
+    "recorded": false,
+    "usage": {
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "candidates_tokens": 0
+    },
+    "status": "skipped",
+    "keyword_used": ""
+  },
+  "mode": "full"
+}

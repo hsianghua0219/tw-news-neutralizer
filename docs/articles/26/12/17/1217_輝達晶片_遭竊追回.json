@@ -1,18 +1,5 @@
 {
-  "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News",
-  "needs_followup": true,
-  "tag": "晶片竊案",
-  "updated_at": "2026-12-17T04:02:55+08:00",
-  "slot": "run_0402",
-  "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
-  "content_type": "digest",
-  "source_names": [
-    "中央通訊社",
-    "Yahoo奇摩新聞",
-    "經濟日報",
-    "聯合新聞網",
-    "中時新聞網"
-  ],
+  "generated_at": "2026-12-17T04:02:55+08:00",
   "perspectives": {
     "side_a": {
       "label": "重點整理",
@@ -23,134 +10,147 @@
       "label": ""
     }
   },
-  "primary_source": {
-    "batch_code": "N2",
-    "summary": "（中央社洛杉磯16日綜合外電報導）美國調查人員昨天表示，加州洛杉磯附近警方追捕一輛遭竊曳引車，尋獲估計價值2億美元（新台幣約66億元）的遭竊輝達（Nvidia）運算晶片。",
-    "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
-    "source": "中央通訊社",
-    "published_at": "2026-12-17T02:52:05+08:00",
-    "role": "整合採納",
-    "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
-    "id": "https://www.cna.com.tw/news/aopl/202612170008.aspx"
-  },
-  "notice": "",
-  "generated_at": "2026-12-17T04:02:55+08:00",
-  "supplemental_refs": [
+  "sources": [
     {
-      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
-      "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
-      "batch_code": "N4",
-      "source": "中央通訊社",
-      "id": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
-      "published_at": "2026-12-17T01:55:58+08:00",
-      "summary": "（中央社首爾16日綜合外電報導）美國民主黨籍聯邦參議員華倫要求提供相關紀錄，以調查輝達（Nvidia）先進人工智慧（AI）晶片是否透過規避出口管制流入中國軍方，台灣、韓國等10個國家被列入調查範圍。",
-      "role": "相關新聞"
-    }
-  ],
-  "importance_score": 46.0,
-  "related_links": [
+      "tag": "整合採納",
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
+      "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
+      "published_at": "2026-12-17T02:52:05+08:00",
+      "source": "中央通訊社"
+    },
     {
       "source": "中央通訊社",
-      "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
-      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
+      "role": "相關新聞",
       "tag": "相關新聞",
+      "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
       "published_at": "2026-12-17T01:55:58+08:00",
-      "role": "相關新聞"
+      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查"
     },
     {
       "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Tue, 15 Dec 2026 19:38:00 GMT",
       "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw",
+      "published_at": "Tue, 15 Dec 2026 19:38:00 GMT",
       "title": "2億美元輝達晶片遭竊！加州警跨區攔截追回 恐牽動國安引發FBI關注",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw"
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞"
     },
     {
+      "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
+      "published_at": "Wed, 16 Dec 2026 03:10:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.nqnUmAkUx4zuqgJqQ6fnFg&pid=News",
       "tag": "相關新聞",
-      "source": "經濟日報",
-      "published_at": "Wed, 16 Dec 2026 03:10:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw",
       "role": "相關新聞",
-      "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw"
+      "source": "經濟日報"
     },
     {
+      "source": "聯合新聞網",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.R0WUqHjqh-sfqGdDrTzNnA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
+      "title": "美警方追捕遭竊曳引車 尋獲價值66億元輝達晶片",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9944982&c=9803198761851176950&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
+      "image": "http://www.bing.com/th?id=ONUT.64x1Eg9cFPhXY2a2WEI_FA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 04:03:00 GMT",
+      "role": "相關新聞",
+      "source": "聯合新聞網"
+    },
+    {
+      "source": "中時新聞網",
+      "published_at": "Wed, 16 Dec 2026 07:03:00 GMT",
+      "title": "「輝達醜聞」究責！國會拷問盧特尼克 4大問題難迴避",
       "role": "相關新聞",
       "tag": "相關新聞",
-      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.sIcOyhgfvjDAkAutkhBhuA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004978-260408&c=10275857222108130888&mkt=zh-tw"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "經濟日報",
+    "聯合新聞網",
+    "中時新聞網"
+  ],
+  "supplemental_refs": [
+    {
+      "role": "相關新聞",
+      "source": "中央通訊社",
+      "id": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
+      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
+      "batch_code": "N4",
+      "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
+      "published_at": "2026-12-17T01:55:58+08:00",
+      "summary": "（中央社首爾16日綜合外電報導）美國民主黨籍聯邦參議員華倫要求提供相關紀錄，以調查輝達（Nvidia）先進人工智慧（AI）晶片是否透過規避出口管制流入中國軍方，台灣、韓國等10個國家被列入調查範圍。"
+    }
+  ],
+  "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
+  "slot": "run_0402",
+  "article_file": "./articles/26/12/17/1217_輝達晶片_遭竊追回.json",
+  "content_type": "digest",
+  "fp": "1217_輝達晶片_遭竊追回",
+  "tag": "晶片竊案",
+  "primary_source": {
+    "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
+    "id": "https://www.cna.com.tw/news/aopl/202612170008.aspx",
+    "summary": "（中央社洛杉磯16日綜合外電報導）美國調查人員昨天表示，加州洛杉磯附近警方追捕一輛遭竊曳引車，尋獲估計價值2億美元（新台幣約66億元）的遭竊輝達（Nvidia）運算晶片。",
+    "batch_code": "N2",
+    "published_at": "2026-12-17T02:52:05+08:00",
+    "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
+    "source": "中央通訊社",
+    "role": "整合採納"
+  },
+  "notice": "",
+  "category": "科技",
+  "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News",
+  "background": "美國洛杉磯警方在追捕一輛遭竊曳引車後，成功尋獲車上價值約2億美元（約新台幣66億元）的輝達（Nvidia）運算晶片，相關調查工作持續進行中。",
+  "published_at": "2026-12-17T02:52:05+08:00",
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx",
+      "tag": "相關新聞",
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T01:55:58+08:00",
+      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查"
+    },
+    {
+      "title": "2億美元輝達晶片遭竊！加州警跨區攔截追回 恐牽動國安引發FBI關注",
+      "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 19:38:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "source": "經濟日報",
+      "tag": "相關新聞",
+      "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.nqnUmAkUx4zuqgJqQ6fnFg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 03:10:00 GMT"
+    },
+    {
+      "role": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.R0WUqHjqh-sfqGdDrTzNnA&pid=News",
       "published_at": "Wed, 16 Dec 2026 05:41:00 GMT",
       "title": "美警方追捕遭竊曳引車 尋獲價值66億元輝達晶片"
     }
   ],
-  "published_at": "2026-12-17T02:52:05+08:00",
-  "category": "科技",
-  "background": "美國洛杉磯警方在追捕一輛遭竊曳引車後，成功尋獲車上價值約2億美元（約新台幣66億元）的輝達（Nvidia）運算晶片，相關調查工作持續進行中。",
-  "sources": [
-    {
-      "title": "美警方追捕遭竊曳引車 尋獲價值66億輝達晶片",
-      "tag": "整合採納",
-      "source": "中央通訊社",
-      "published_at": "2026-12-17T02:52:05+08:00",
-      "role": "整合採納",
-      "url": "https://www.cna.com.tw/news/aopl/202612170008.aspx"
-    },
-    {
-      "tag": "相關新聞",
-      "source": "中央通訊社",
-      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查",
-      "published_at": "2026-12-17T01:55:58+08:00",
-      "role": "相關新聞",
-      "url": "https://www.cna.com.tw/news/aopl/202612170005.aspx"
-    },
-    {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.f-iOow-Bwi1StrpCsK8XNQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2ftw.news.yahoo.com%2f2%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E9%2581%25AD%25E7%25AB%258A-%25E5%258A%25A0%25E5%25B7%259E%25E8%25AD%25A6%25E8%25B7%25A8%25E5%258D%2580%25E6%2594%2594%25E6%2588%25AA%25E8%25BF%25BD%25E5%259B%259E-033929616.html&c=4140211014207997229&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "2億美元輝達晶片遭竊！加州警跨區攔截追回 恐牽動國安引發FBI關注",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Tue, 15 Dec 2026 19:38:00 GMT"
-    },
-    {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.nqnUmAkUx4zuqgJqQ6fnFg&pid=News",
-      "published_at": "Wed, 16 Dec 2026 03:10:00 GMT",
-      "role": "相關新聞",
-      "title": "輝達價值2億美元晶片險遭劫！加州警攔截兩失竊大貨車成功追回",
-      "source": "經濟日報",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9943121&c=3206204081442111807&mkt=zh-tw"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "美警方追捕遭竊曳引車 尋獲價值66億元輝達晶片",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee97c5964ff8aa97514d8e6376c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9944997&c=10020183126476829010&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.R0WUqHjqh-sfqGdDrTzNnA&pid=News",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 05:41:00 GMT"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9944982&c=9803198761851176950&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.64x1Eg9cFPhXY2a2WEI_FA&pid=News",
-      "source": "聯合新聞網",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 04:03:00 GMT",
-      "title": "美參議員追查輝達晶片是否流入中國 台灣等10國列入調查"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.sIcOyhgfvjDAkAutkhBhuA&pid=News",
-      "source": "中時新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee984401491d827aae50196cb541&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261216004978-260408&c=10275857222108130888&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 07:03:00 GMT",
-      "role": "相關新聞",
-      "title": "「輝達醜聞」究責！國會拷問盧特尼克 4大問題難迴避",
-      "tag": "相關新聞"
-    }
-  ],
-  "fp": "1217_輝達晶片_遭竊追回",
-  "article_file": "./articles/26/12/17/1217_輝達晶片_遭竊追回.json"
+  "updated_at": "2026-12-17T04:02:55+08:00",
+  "importance_score": 46.0,
+  "needs_followup": true
 }

@@ -1,0 +1,138 @@
+{
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "importance_score": 40.0,
+  "needs_followup": true,
+  "slot": "run_1827",
+  "source_names": [
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "公視新聞網 PNN",
+    "ETtoday新聞雲",
+    "自由財經"
+  ],
+  "related_links": [
+    {
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "title": "歐盟對TikTok祭680億重罰 要求停用無限滑動等易上癮功能",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.IYhho0O3YgEdQt6V7fxY9Q&pid=News",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4fafa344d9ace903a35ba27a83&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E7%259B%259F%25E5%25B0%258Dtiktok%25E7%25A5%25AD680%25E5%2584%2584%25E9%2587%258D%25E7%25BD%25B0-%25E8%25A6%2581%25E6%25B1%2582%25E5%2581%259C%25E7%2594%25A8%25E7%2584%25A1%25E9%2599%2590%25E6%25BB%2591%25E5%258B%2595%25E7%25AD%2589%25E6%2598%2593%25E4%25B8%258A%25E7%2599%25AE%25E5%258A%259F%25E8%2583%25BD-043438003.html&c=10884118456290478929&mkt=zh-tw"
+    },
+    {
+      "title": "TikTok功能設計致兒少成癮 歐盟重罰19.1億歐元",
+      "image": "http://www.bing.com/th?id=ONUT.mm4x_TZmYJEDV0eyceISYA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4fafa344d9ace903a35ba27a83&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840556&c=13117139311161296962&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:17:00 GMT",
+      "source": "公視新聞網 PNN"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ICL5ybnj6Ojo5Ni9jymR4A&pid=News",
+      "title": "TikTok遭歐盟重罰678億：對未成年身心健康構成嚴重風險",
+      "published_at": "Thu, 17 Dec 2026 14:02:00 GMT",
+      "source": "ETtoday新聞雲",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4fafa344d9ace903a35ba27a83&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261218%2f3290974.htm&c=8044496053391256569&mkt=zh-tw"
+    },
+    {
+      "source": "公視新聞網 PNN",
+      "published_at": "Thu, 17 Dec 2026 16:17:00 GMT",
+      "title": "TikTok功能設計致兒少成癮 歐盟重罰19.1億歐元",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b509e1d4d6fb2b9d21731074f0b&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840556&c=13117139311161296962&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.mm4x_TZmYJEDV0eyceISYA&pid=News"
+    }
+  ],
+  "primary_source": {
+    "id": "https://news.pts.org.tw/article/840556",
+    "role": "整合採納",
+    "title": "歐盟對TikTok祭680億重罰 要求停用無限滑動等易上癮功能",
+    "source": "公視新聞網",
+    "published_at": "2026-12-18T14:31:43+08:00",
+    "url": "https://news.pts.org.tw/article/840556",
+    "batch_code": "N1",
+    "summary": "歐盟17日對TikTok開出近680億台幣天價罰款，創下《數位服務法》上路以來最高紀錄。歐盟指出，平台無限滑動、自動播放等設計，容易讓人沉迷且危害兒童健康，要求限縮成癮功能，並禁止未成年人夜間使用；TikTok對此反批缺乏客觀證據，將提出上訴。"
+  },
+  "fp": "1218_TikTok_歐盟重罰",
+  "article_file": "./articles/26/12/18/1218_TikTok_歐盟重罰.json",
+  "content_type": "digest",
+  "image": "http://www.bing.com/th?id=ONUT.IYhho0O3YgEdQt6V7fxY9Q&pid=News",
+  "tag": "數位監管",
+  "background": "歐盟對TikTok開出近680億台幣天價罰款，創下《數位服務法》紀錄。歐盟指出平台無限滑動、自動播放等設計易使兒童沉迷，要求限縮成癮功能並禁止未成年人夜間使用。",
+  "updated_at": "2026-12-18T18:27:05+08:00",
+  "sources": [
+    {
+      "title": "歐盟對TikTok祭680億重罰 要求停用無限滑動等易上癮功能",
+      "published_at": "2026-12-18T14:31:43+08:00",
+      "role": "整合採納",
+      "url": "https://news.pts.org.tw/article/840556",
+      "tag": "整合採納",
+      "source": "公視新聞網"
+    },
+    {
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.IYhho0O3YgEdQt6V7fxY9Q&pid=News",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "title": "歐盟對TikTok祭680億重罰 要求停用無限滑動等易上癮功能",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4fafa344d9ace903a35ba27a83&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E7%259B%259F%25E5%25B0%258Dtiktok%25E7%25A5%25AD680%25E5%2584%2584%25E9%2587%258D%25E7%25BD%25B0-%25E8%25A6%2581%25E6%25B1%2582%25E5%2581%259C%25E7%2594%25A8%25E7%2584%25A1%25E9%2599%2590%25E6%25BB%2591%25E5%258B%2595%25E7%25AD%2589%25E6%2598%2593%25E4%25B8%258A%25E7%2599%25AE%25E5%258A%259F%25E8%2583%25BD-043438003.html&c=10884118456290478929&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "published_at": "Thu, 17 Dec 2026 16:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.mm4x_TZmYJEDV0eyceISYA&pid=News",
+      "title": "TikTok功能設計致兒少成癮 歐盟重罰19.1億歐元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4fafa344d9ace903a35ba27a83&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840556&c=13117139311161296962&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "TikTok遭歐盟重罰678億：對未成年身心健康構成嚴重風險",
+      "published_at": "Thu, 17 Dec 2026 14:02:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ICL5ybnj6Ojo5Ni9jymR4A&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4fafa344d9ace903a35ba27a83&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261218%2f3290974.htm&c=8044496053391256569&mkt=zh-tw",
+      "source": "ETtoday新聞雲",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "TikTok功能設計致兒少成癮 歐盟重罰19.1億歐元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b509e1d4d6fb2b9d21731074f0b&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840556&c=13117139311161296962&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 16:17:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.mm4x_TZmYJEDV0eyceISYA&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN"
+    },
+    {
+      "source": "自由財經",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 17:45:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b509e1d4d6fb2b9d21731074f0b&url=https%3a%2f%2fec.ltn.com.tw%2farticle%2fbreakingnews%2f5676866&c=11852765921772255401&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.FTLunwQKrS5UNOgNSl6pRQ&pid=News",
+      "tag": "相關新聞",
+      "title": "TikTok遭歐盟重罰19.1億歐元 全因「設計上有成癮性」"
+    }
+  ],
+  "category": "科技",
+  "notice": "",
+  "published_at": "2026-12-18T14:31:43+08:00",
+  "title": "歐盟對TikTok祭680億重罰 要求停用無限滑動等功能",
+  "supplemental_refs": []
+}

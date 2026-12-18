@@ -1,0 +1,158 @@
+{
+  "published_at": "2026-12-18T22:49:08+08:00",
+  "supplemental_refs": [
+    {
+      "batch_code": "N18",
+      "role": "相關新聞",
+      "published_at": "2026-12-18T22:13:14+08:00",
+      "source": "中央通訊社",
+      "title": "南早：美中俄峰會爭辯二戰表述 美建議稱中華民國",
+      "summary": "（中央社台北18日電）港媒揭露，11月在深圳舉行的美中俄三方會談，對二戰歷史表述出現爭論，美國建議使用各國當時的國名，即「中華民國」與「蘇聯」。3國在核武管制方面態度也不一致。顯示美中俄在全球重要議題上仍存在巨大分歧。",
+      "id": "https://www.cna.com.tw/news/acn/202612180340.aspx",
+      "url": "https://www.cna.com.tw/news/acn/202612180340.aspx"
+    }
+  ],
+  "slot": "run_0124",
+  "title": "美中俄峰會爭辯二戰表述 美建議稱中華民國",
+  "importance_score": 46.0,
+  "notice": "",
+  "background": "港媒報導，美中俄三方會談中對二戰歷史表述出現爭論，美國建議使用各國當時國名，即「中華民國」與「蘇聯」，顯示三方在重大議題上分歧巨大。",
+  "article_file": "./articles/26/12/18/1218_美中俄峰會_二戰表述.json",
+  "updated_at": "2026-12-19T01:24:40+08:00",
+  "related_links": [
+    {
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/acn/202612180340.aspx",
+      "title": "南早：美中俄峰會爭辯二戰表述 美建議稱中華民國",
+      "published_at": "2026-12-18T22:13:14+08:00",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "title": "深圳峰會角力：中共提抗日同盟 美建議稱中華民國",
+      "image": "http://www.bing.com/th?id=ONUT.6h6jvud7YFgWewPVI0E3-A&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d082fff4c7b83bc211b3eaffbcd&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f18%2fa104160270.html&c=653684170905816078&mkt=zh-tw",
+      "source": "新唐人電視台",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 00:13:00 GMT",
+      "source": "華視新聞網",
+      "tag": "相關新聞",
+      "title": "南早：美中俄峰會爭辯二戰表述 美建議稱中華民國",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d082fff4c7b83bc211b3eaffbcd&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612183113618.html&c=9958724718334552559&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.3nkrWvs4lS2WOCBOmvR3AA&pid=News",
+      "role": "相關新聞",
+      "source": "工商時報",
+      "title": "陸提二戰抗日遭美要求寫「中華民國」 傳美中俄峰會明年再現",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d082fff4c7b83bc211b3eaffbcd&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218701413-430701&c=5297036527822899797&mkt=zh-tw",
+      "tag": "相關新聞"
+    }
+  ],
+  "content_type": "digest",
+  "needs_followup": true,
+  "image": "http://www.bing.com/th?id=ONUT.6h6jvud7YFgWewPVI0E3-A&pid=News",
+  "sources": [
+    {
+      "role": "整合採納",
+      "tag": "整合採納",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058447",
+      "title": "[兩岸] 南早：美中俄峰會爭辯二戰表述 美建議稱中華民國",
+      "source": "中央廣播電臺 Rti",
+      "published_at": "2026-12-18T22:49:08+08:00"
+    },
+    {
+      "role": "相關新聞",
+      "title": "南早：美中俄峰會爭辯二戰表述 美建議稱中華民國",
+      "published_at": "2026-12-18T22:13:14+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612180340.aspx",
+      "source": "中央通訊社",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "新唐人電視台",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d082fff4c7b83bc211b3eaffbcd&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f18%2fa104160270.html&c=653684170905816078&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "深圳峰會角力：中共提抗日同盟 美建議稱中華民國",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.6h6jvud7YFgWewPVI0E3-A&pid=News"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 00:13:00 GMT",
+      "source": "華視新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d082fff4c7b83bc211b3eaffbcd&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612183113618.html&c=9958724718334552559&mkt=zh-tw",
+      "title": "南早：美中俄峰會爭辯二戰表述 美建議稱中華民國"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.3nkrWvs4lS2WOCBOmvR3AA&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "title": "陸提二戰抗日遭美要求寫「中華民國」 傳美中俄峰會明年再現",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d082fff4c7b83bc211b3eaffbcd&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218701413-430701&c=5297036527822899797&mkt=zh-tw",
+      "source": "工商時報"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 03:05:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d093043494bbb7319988512318f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958153&c=6549952706314425550&mkt=zh-tw",
+      "source": "三立新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.GweJEv-qBWjJMBXrrcmh_g&pid=News",
+      "title": "南早：美中俄峰會爭辯二戰表述 美建議稱中華民國"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.-VTEnXwvc4rAdEUu8fCnPA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d093043494bbb7319988512318f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2599%25B8%25E6%258F%2590%25E4%25BA%258C%25E6%2588%25B0%25E6%258A%2597%25E6%2597%25A5%25E9%2581%25AD%25E7%25BE%258E%25E8%25A6%2581%25E6%25B1%2582%25E5%25AF%25AB-%25E4%25B8%25AD%25E8%258F%25AF%25E6%25B0%2591%25E5%259C%258B-%25E5%2582%25B3%25E7%25BE%258E%25E4%25B8%25AD%25E4%25BF%2584%25E5%25B3%25B0%25E6%259C%2583%25E6%2598%258E%25E5%25B9%25B4%25E5%2586%258D%25E7%258F%25BE%2far-AA2jQdUJ&c=768395547600942278&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 22:34:23 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "陸提二戰抗日遭美要求寫「中華民國」 傳美中俄峰會明年再現",
+      "source": "中時新聞網 on MSN"
+    }
+  ],
+  "fp": "1218_美中俄峰會_二戰表述",
+  "primary_source": {
+    "summary": "港媒揭露，11月在深圳舉行的美中俄三方會談，對二戰歷史表述出現爭論，美國建議使用各國當時的國名，即「中華民國」與「蘇聯」。3國在核武管制方面態度也不一致。顯示美中俄在全球重要議題上仍存在巨大分歧。 美中俄元首11月19日在深圳舉行歷史性三方會談，會後發表「和平宣言」，對推動聯合國改革、能源穩定與防止核擴散等方面達成共識。 香港南華早報17日引述3名知情人士報導，在會談前的協商過程，三方激烈爭論。 知情人士指出，中國官員提議在領袖聲明中加入3國在第二次世界大戰期間聯手對抗日本的",
+    "role": "整合採納",
+    "url": "https://www.rti.org.tw/news?uid=3&pid=1058447",
+    "batch_code": "N8",
+    "source": "中央廣播電臺 Rti",
+    "published_at": "2026-12-18T22:49:08+08:00",
+    "title": "[兩岸] 南早：美中俄峰會爭辯二戰表述 美建議稱中華民國",
+    "id": "https://www.rti.org.tw/news?uid=3&pid=1058447"
+  },
+  "source_names": [
+    "中央廣播電臺 Rti",
+    "中央通訊社",
+    "新唐人電視台",
+    "華視新聞網",
+    "工商時報",
+    "三立新聞網",
+    "中時新聞網 on MSN"
+  ],
+  "category": "國際",
+  "generated_at": "2026-12-19T01:24:40+08:00",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "tag": "外交"
+}

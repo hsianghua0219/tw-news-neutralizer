@@ -1,220 +1,220 @@
 {
-  "perspectives": {
-    "side_a": {
-      "points": [
-        "強調絕不容許營建廢土進入農地，將嚴格把關流向管理。",
-        "草案旨在規範營建土石方再利用，避免不法業者以再利用名義就地洗白。",
-        "針對環團質疑，將確保再利用程序符合環境保護標準，並加強行政監督。"
-      ],
-      "label": "國土管理署"
+  "supplemental_refs": [
+    {
+      "summary": "刑事局南部打擊犯罪中心破獲非法傾倒案，不法業者將嘉義一處工地的營建廢棄物，非法回填在雲林縣某漁電共生案場；高雄大樹區統嶺段山坡地也出現同樣手法，載運司機會前往合法土資場繞場後再離開，假冒已進入土資場處理，其實是將廢棄物傾倒到山坡地及漁電共生案場。",
+      "url": "https://news.pts.org.tw/article/840423",
+      "role": "相關新聞",
+      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
+      "id": "https://news.pts.org.tw/article/840423",
+      "published_at": "2026-12-17T13:59:10+08:00",
+      "batch_code": "N13",
+      "source": "公視新聞網"
+    }
+  ],
+  "slot": "run_1648",
+  "notice": "民眾若發現農地、魚塭有不明土方回填或疑似非法傾倒營建廢棄物，可向地方環保局或撥打公害陳情專線 0800-066-666 檢舉。",
+  "related_links": [
+    {
+      "title": "高雄、雲林非法傾倒營建廢棄物 12輛曳引車遭查扣責付司機",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945844&c=2867004151017096079&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 14:30:00 GMT"
     },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945750&c=15215883108634584294&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "雲林破獲非法傾倒廢棄物集團 起訴47人1家公司建請沒收40輛砂石車",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.IcvVaE2ovHC5rlXho_dZXg&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.86CERfKdoB78doJF0claqw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840423&c=7554287498131448169&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
+      "source": "公視新聞網 PNN",
+      "published_at": "Wed, 16 Dec 2026 15:59:00 GMT"
+    },
+    {
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 15:01:00 GMT",
+      "tag": "相關新聞",
+      "title": "指國土署擬將工地開挖土壤定義為營建原土 環團轟：恐讓廢土回填農地",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945917&c=13703235051643271469&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.o0mkBj246jax_7AdLMZp4A&pid=News"
+    },
+    {
+      "title": "改課田賦免等明年！農地恢復農用年底前申請 「已繳地價稅也能退」",
+      "image": "http://www.bing.com/th?id=ONUT.ZB6t4c1gWuEtY6NDAbAVtw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2festate.ltn.com.tw%2farticle%2f29673&c=9484061252298429382&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 04:17:00 GMT",
+      "source": "地產天下 - 自由電子報"
+    }
+  ],
+  "needs_followup": false,
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "background": "內政部國土管理署近期預告《營建土石方再利用管理辦法》草案，引發環境保護團體高度關注。該草案擬將建築工程開挖出的土壤定義為「營建原土」，並於附件中列出允許再利用於農地、魚塭等場域。環團質疑此舉恐規避《農業發展條例》中禁止營建剩餘土石方回填農地的規定，形同為廢土入侵農地「開後門」。環團指出，國土署將原本法定的60天預告期縮短為7天，程序上缺乏充分討論。民間擔憂，一旦營建原土被獨立定義並允許進入農地，恐導致農地、魚塭及過去遭盜濫採的天坑，成為營建廢棄物合法去化的管道，進而威脅糧食安全與國土環境。對此，國土署回應強調，絕不容許廢土進入農地，亦不會讓不法業者以再利用之名行「就地洗白」之實，未來將透過嚴格把關確保土石方流向。與此同時，地方非法傾倒營建廢棄物的亂象仍頻傳。刑事局南部打擊犯罪中心與雲林、橋頭地檢署近期聯手破獲多起非法回填案。調查發現，不法業者將嘉義等地的建築工地廢棄物，非法載運至雲林水林鄉的漁電共生案場及高雄大樹區山坡地傾倒。其手法多為載運司機前往合法土資場「繞場」後隨即離開，偽造已進入土資場處理的紀錄，實則將廢棄物棄置於農漁用地。雲林地檢署偵辦發現，有業者假借漁電共生回填土方之名，違法回填建案廢土與營建混合物，估計回填量高達7400公噸。全案已依違反《廢棄物清理法》起訴多達47人，並查扣多輛運土車輛。此類案件顯示，現行土石方管理機制在執行層面仍存在漏洞，也成為環團反對國土署放寬再利用標準的主要理由。",
+  "primary_source": {
+    "title": "允營建原土再利用於農業 國土署草案遭環團批開後門",
+    "url": "https://news.pts.org.tw/article/840424",
+    "summary": "針對土石方之亂，內政部國土署近期預告《營建土石方再利用管理辦法》草案，但環團質疑，草案的附件一，允許營建工程及土資場產出的天然土砂石再利用於農地，痛批大開後門。國土署回應，絕不會容許廢土進農地，與以再利用之名、就地洗白。",
+    "published_at": "2026-12-17T13:59:43+08:00",
+    "id": "https://news.pts.org.tw/article/840424",
+    "batch_code": "N12",
+    "role": "整合採納",
+    "source": "公視新聞網"
+  },
+  "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
+  "published_at": "2026-12-17T13:59:43+08:00",
+  "fp": "1217_營建廢棄物_農地再利用",
+  "perspectives": {
     "side_b": {
+      "label": "環境保護團體",
       "points": [
         "質疑「營建原土」定義規避農發條例，恐使農地淪為廢土合法去化場。",
         "批評國土署將60天預告期縮短至7天，程序不透明且缺乏社會溝通。",
         "憂心放寬標準將加劇農地、魚塭遭非法回填營建混合物的風險，威脅國土安全。"
-      ],
-      "label": "環境保護團體"
+      ]
+    },
+    "side_a": {
+      "label": "國土管理署",
+      "points": [
+        "強調絕不容許營建廢土進入農地，將嚴格把關流向管理。",
+        "草案旨在規範營建土石方再利用，避免不法業者以再利用名義就地洗白。",
+        "針對環團質疑，將確保再利用程序符合環境保護標準，並加強行政監督。"
+      ]
     }
   },
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "tag": "環保",
   "source_names": [
     "公視新聞網",
     "聯合新聞網",
     "公視新聞網 PNN",
     "地產天下 - 自由電子報"
   ],
-  "related_links": [
-    {
-      "source": "聯合新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945844&c=2867004151017096079&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "高雄、雲林非法傾倒營建廢棄物 12輛曳引車遭查扣責付司機",
-      "published_at": "Wed, 16 Dec 2026 14:30:00 GMT",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "雲林破獲非法傾倒廢棄物集團 起訴47人1家公司建請沒收40輛砂石車",
-      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.IcvVaE2ovHC5rlXho_dZXg&pid=News",
-      "source": "聯合新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945750&c=15215883108634584294&mkt=zh-tw"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.86CERfKdoB78doJF0claqw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840423&c=7554287498131448169&mkt=zh-tw",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 15:59:00 GMT",
-      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
-      "source": "公視新聞網 PNN"
-    },
-    {
-      "title": "指國土署擬將工地開挖土壤定義為營建原土 環團轟：恐讓廢土回填農地",
-      "source": "聯合新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945917&c=13703235051643271469&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 15:01:00 GMT",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.o0mkBj246jax_7AdLMZp4A&pid=News",
-      "role": "相關新聞"
-    },
-    {
-      "tag": "相關新聞",
-      "title": "改課田賦免等明年！農地恢復農用年底前申請 「已繳地價稅也能退」",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2festate.ltn.com.tw%2farticle%2f29673&c=9484061252298429382&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "地產天下 - 自由電子報",
-      "published_at": "Wed, 16 Dec 2026 04:17:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.ZB6t4c1gWuEtY6NDAbAVtw&pid=News"
-    }
-  ],
-  "updated_at": "2026-12-17T16:48:16+08:00",
-  "tag": "環保",
-  "content_type": "edition",
-  "needs_followup": false,
-  "category": "政策",
-  "fp": "1217_營建廢棄物_農地再利用",
-  "primary_source": {
-    "batch_code": "N12",
-    "summary": "針對土石方之亂，內政部國土署近期預告《營建土石方再利用管理辦法》草案，但環團質疑，草案的附件一，允許營建工程及土資場產出的天然土砂石再利用於農地，痛批大開後門。國土署回應，絕不會容許廢土進農地，與以再利用之名、就地洗白。",
-    "published_at": "2026-12-17T13:59:43+08:00",
-    "source": "公視新聞網",
-    "url": "https://news.pts.org.tw/article/840424",
-    "title": "允營建原土再利用於農業 國土署草案遭環團批開後門",
-    "id": "https://news.pts.org.tw/article/840424",
-    "role": "整合採納"
-  },
-  "notice": "民眾若發現農地、魚塭有不明土方回填或疑似非法傾倒營建廢棄物，可向地方環保局或撥打公害陳情專線 0800-066-666 檢舉。",
-  "importance_score": 50.0,
-  "article_file": "./articles/26/12/17/1217_營建廢棄物_農地再利用.json",
-  "sources": [
-    {
-      "published_at": "2026-12-17T13:59:43+08:00",
-      "url": "https://news.pts.org.tw/article/840424",
-      "title": "允營建原土再利用於農業 國土署草案遭環團批開後門",
-      "tag": "整合採納",
-      "source": "公視新聞網",
-      "role": "整合採納"
-    },
-    {
-      "source": "公視新聞網",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
-      "published_at": "2026-12-17T13:59:10+08:00",
-      "url": "https://news.pts.org.tw/article/840423"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "高雄、雲林非法傾倒營建廢棄物 12輛曳引車遭查扣責付司機",
-      "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 14:30:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945844&c=2867004151017096079&mkt=zh-tw"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
-      "title": "雲林破獲非法傾倒廢棄物集團 起訴47人1家公司建請沒收40輛砂石車",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945750&c=15215883108634584294&mkt=zh-tw",
-      "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.IcvVaE2ovHC5rlXho_dZXg&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 15:59:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840423&c=7554287498131448169&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.86CERfKdoB78doJF0claqw&pid=News",
-      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "公視新聞網 PNN"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.o0mkBj246jax_7AdLMZp4A&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945917&c=13703235051643271469&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 15:01:00 GMT",
-      "role": "相關新聞",
-      "title": "指國土署擬將工地開挖土壤定義為營建原土 環團轟：恐讓廢土回填農地",
-      "source": "聯合新聞網",
-      "tag": "相關新聞"
-    },
-    {
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ZB6t4c1gWuEtY6NDAbAVtw&pid=News",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2festate.ltn.com.tw%2farticle%2f29673&c=9484061252298429382&mkt=zh-tw",
-      "source": "地產天下 - 自由電子報",
-      "title": "改課田賦免等明年！農地恢復農用年底前申請 「已繳地價稅也能退」",
-      "published_at": "Wed, 16 Dec 2026 04:17:00 GMT"
-    }
-  ],
-  "title": "國土署擬放寬營建原土再利用 環團憂農地淪廢土場與檢警查獲非法傾倒案",
-  "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
-  "supplemental_refs": [
-    {
-      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
-      "published_at": "2026-12-17T13:59:10+08:00",
-      "url": "https://news.pts.org.tw/article/840423",
-      "summary": "刑事局南部打擊犯罪中心破獲非法傾倒案，不法業者將嘉義一處工地的營建廢棄物，非法回填在雲林縣某漁電共生案場；高雄大樹區統嶺段山坡地也出現同樣手法，載運司機會前往合法土資場繞場後再離開，假冒已進入土資場處理，其實是將廢棄物傾倒到山坡地及漁電共生案場。",
-      "source": "公視新聞網",
-      "batch_code": "N13",
-      "id": "https://news.pts.org.tw/article/840423",
-      "role": "相關新聞"
-    }
-  ],
   "related_coverage": [
     {
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945844&c=2867004151017096079&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
-      "role": "相關新聞",
+      "tag": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 14:30:00 GMT",
-      "tag": "相關新聞",
-      "title": "高雄、雲林非法傾倒營建廢棄物 12輛曳引車遭查扣責付司機",
-      "source": "聯合新聞網"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945750&c=15215883108634584294&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
       "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.IcvVaE2ovHC5rlXho_dZXg&pid=News",
-      "title": "雲林破獲非法傾倒廢棄物集團 起訴47人1家公司建請沒收40輛砂石車",
-      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
-      "tag": "相關新聞",
+      "title": "高雄、雲林非法傾倒營建廢棄物 12輛曳引車遭查扣責付司機",
       "role": "相關新聞"
     },
     {
-      "source": "公視新聞網 PNN",
-      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840423&c=7554287498131448169&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.86CERfKdoB78doJF0claqw&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 15:59:00 GMT"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945917&c=13703235051643271469&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 15:01:00 GMT",
-      "role": "相關新聞",
-      "title": "指國土署擬將工地開挖土壤定義為營建原土 環團轟：恐讓廢土回填農地",
       "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.o0mkBj246jax_7AdLMZp4A&pid=News",
-      "tag": "相關新聞"
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.IcvVaE2ovHC5rlXho_dZXg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945750&c=15215883108634584294&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "雲林破獲非法傾倒廢棄物集團 起訴47人1家公司建請沒收40輛砂石車",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT"
     },
     {
+      "source": "公視新聞網 PNN",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840423&c=7554287498131448169&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.86CERfKdoB78doJF0claqw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 15:59:00 GMT",
+      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.o0mkBj246jax_7AdLMZp4A&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "title": "指國土署擬將工地開挖土壤定義為營建原土 環團轟：恐讓廢土回填農地",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945917&c=13703235051643271469&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 15:01:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.ZB6t4c1gWuEtY6NDAbAVtw&pid=News",
+      "role": "相關新聞",
       "title": "改課田賦免等明年！農地恢復農用年底前申請 「已繳地價稅也能退」",
       "source": "地產天下 - 自由電子報",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2festate.ltn.com.tw%2farticle%2f29673&c=9484061252298429382&mkt=zh-tw",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ZB6t4c1gWuEtY6NDAbAVtw&pid=News",
       "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2festate.ltn.com.tw%2farticle%2f29673&c=9484061252298429382&mkt=zh-tw",
       "published_at": "Wed, 16 Dec 2026 04:17:00 GMT"
     }
   ],
-  "published_at": "2026-12-17T13:59:43+08:00",
-  "slot": "run_1648",
-  "background": "內政部國土管理署近期預告《營建土石方再利用管理辦法》草案，引發環境保護團體高度關注。該草案擬將建築工程開挖出的土壤定義為「營建原土」，並於附件中列出允許再利用於農地、魚塭等場域。環團質疑此舉恐規避《農業發展條例》中禁止營建剩餘土石方回填農地的規定，形同為廢土入侵農地「開後門」。環團指出，國土署將原本法定的60天預告期縮短為7天，程序上缺乏充分討論。民間擔憂，一旦營建原土被獨立定義並允許進入農地，恐導致農地、魚塭及過去遭盜濫採的天坑，成為營建廢棄物合法去化的管道，進而威脅糧食安全與國土環境。對此，國土署回應強調，絕不容許廢土進入農地，亦不會讓不法業者以再利用之名行「就地洗白」之實，未來將透過嚴格把關確保土石方流向。與此同時，地方非法傾倒營建廢棄物的亂象仍頻傳。刑事局南部打擊犯罪中心與雲林、橋頭地檢署近期聯手破獲多起非法回填案。調查發現，不法業者將嘉義等地的建築工地廢棄物，非法載運至雲林水林鄉的漁電共生案場及高雄大樹區山坡地傾倒。其手法多為載運司機前往合法土資場「繞場」後隨即離開，偽造已進入土資場處理的紀錄，實則將廢棄物棄置於農漁用地。雲林地檢署偵辦發現，有業者假借漁電共生回填土方之名，違法回填建案廢土與營建混合物，估計回填量高達7400公噸。全案已依違反《廢棄物清理法》起訴多達47人，並查扣多輛運土車輛。此類案件顯示，現行土石方管理機制在執行層面仍存在漏洞，也成為環團反對國土署放寬再利用標準的主要理由。",
-  "generated_at": "2026-12-17T16:48:16+08:00"
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "公視新聞網",
+      "url": "https://news.pts.org.tw/article/840424",
+      "title": "允營建原土再利用於農業 國土署草案遭環團批開後門",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T13:59:43+08:00"
+    },
+    {
+      "url": "https://news.pts.org.tw/article/840423",
+      "role": "整合採納",
+      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T13:59:10+08:00",
+      "source": "公視新聞網"
+    },
+    {
+      "title": "高雄、雲林非法傾倒營建廢棄物 12輛曳引車遭查扣責付司機",
+      "image": "http://www.bing.com/th?id=ONUT.LRhbB-JoUrZpFmZIdOsmIA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 14:30:00 GMT",
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945844&c=2867004151017096079&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9945750&c=15215883108634584294&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.IcvVaE2ovHC5rlXho_dZXg&pid=News",
+      "title": "雲林破獲非法傾倒廢棄物集團 起訴47人1家公司建請沒收40輛砂石車"
+    },
+    {
+      "title": "雲林漁電共生案場遭回填廢棄物 檢警追查來自嘉義工地",
+      "published_at": "Wed, 16 Dec 2026 15:59:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.86CERfKdoB78doJF0claqw&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae85a24795999bae8e3ab2592a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840423&c=7554287498131448169&mkt=zh-tw"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 15:01:00 GMT",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9945917&c=13703235051643271469&mkt=zh-tw",
+      "title": "指國土署擬將工地開挖土壤定義為營建原土 環團轟：恐讓廢土回填農地",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.o0mkBj246jax_7AdLMZp4A&pid=News"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 04:17:00 GMT",
+      "title": "改課田賦免等明年！農地恢復農用年底前申請 「已繳地價稅也能退」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2afb58846d0b8436d7970777868&url=https%3a%2f%2festate.ltn.com.tw%2farticle%2f29673&c=9484061252298429382&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "地產天下 - 自由電子報",
+      "image": "http://www.bing.com/th?id=ONUT.ZB6t4c1gWuEtY6NDAbAVtw&pid=News",
+      "role": "相關新聞"
+    }
+  ],
+  "title": "國土署擬放寬營建原土再利用 環團憂農地淪廢土場與檢警查獲非法傾倒案",
+  "category": "政策",
+  "content_type": "edition",
+  "article_file": "./articles/26/12/17/1217_營建廢棄物_農地再利用.json",
+  "importance_score": 50.0
 }

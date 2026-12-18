@@ -1,0 +1,108 @@
+{
+  "needs_followup": false,
+  "fp": "1218_護理師拍片_個資外洩",
+  "importance_score": 28.0,
+  "article_file": "./articles/26/12/18/1218_護理師拍片_個資外洩.json",
+  "tag": "醫療隱私",
+  "category": "社會",
+  "content_type": "digest",
+  "title": "中醫大護理師管制區拍片 衛生局介入調查個資外洩",
+  "notice": "",
+  "slot": "run_1827",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "supplemental_refs": [],
+  "primary_source": {
+    "published_at": "2026-12-18T14:32:16+08:00",
+    "url": "https://news.pts.org.tw/article/840559",
+    "role": "整合採納",
+    "title": "中國附醫護理師疑管制區拍片 衛生局：涉犯醫療法可罰25萬",
+    "id": "https://news.pts.org.tw/article/840559",
+    "batch_code": "N18",
+    "summary": "台中中國醫藥大學附設醫院遭投訴，有護理師在手術室的管制區內拿手機拍片擺拍並上傳社群平台，不僅涉及在留言區疑似霸凌學妹，影片背景的白板更直接拍到病患姓名、年齡與臨床診斷等私密個資。台中市衛生局介入了解後已立即啟動行政調查，認定行為人涉犯《醫療法》，最高可處25萬元罰鍰；院方則強調，已完成內部調查並依規懲處。",
+    "source": "公視新聞網"
+  },
+  "source_names": [
+    "公視新聞網",
+    "華視新聞網",
+    "Yahoo奇摩新聞",
+    "TVBS新聞"
+  ],
+  "published_at": "2026-12-18T14:32:16+08:00",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4f889d4009aec610b9c9680eda&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2flocal%2f202612%2f202612183113459.html&c=6910121823267698386&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "title": "【台語新聞】護理師手術室內拍限動惹議！遭檢舉白板洩病患個資",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 14:30:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.lUqk7eqyYuS9LoFm5qVSTQ&pid=News"
+    },
+    {
+      "title": "護理師手術室外管制區拍限動! 遭檢舉洩漏\"病患個資\"",
+      "image": "http://www.bing.com/th?id=ONUT.ziNKj3KEUybL8Ge-LxH4Vw&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Thu, 17 Dec 2026 20:20:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4f889d4009aec610b9c9680eda&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25AD%25B7%25E7%2590%2586%25E5%25B8%25AB%25E6%2589%258B%25E8%25A1%2593%25E5%25AE%25A4%25E5%25A4%2596%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2580%25E6%258B%258D%25E9%2599%2590%25E5%258B%2595-%25E9%2581%25AD%25E6%25AA%25A2%25E8%2588%2589%25E6%25B4%25A9%25E6%25BC%258F-%25E7%2597%2585%25E6%2582%25A3%25E5%2580%258B%25E8%25B3%2587-041904667.html&c=2489750938065222850&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "手術室白板有病患個資！護理師拍片上傳社群 台中衛生局啟動調查 - TVBS新聞",
+      "published_at": "Thu, 17 Dec 2026 10:15:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE0zV19QMzZqTl9pdDRpdFlKcWI1YlNrY1ZHM3dVanRub3BYcmEzNmo4elBlcEhkUG8yWVpNUHQ0a0J0R2FBSVR2QkRlejRLdw?oc=5",
+      "role": "相關新聞",
+      "source": "TVBS新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.lUqk7eqyYuS9LoFm5qVSTQ&pid=News",
+  "updated_at": "2026-12-18T18:27:05+08:00",
+  "background": "台中中國醫藥大學附設醫院護理師遭投訴，在手術室管制區拍片並上傳社群，影片背景拍到病患姓名、年齡與診斷等個資。台中市衛生局已啟動行政調查，認定行為涉犯醫療法。",
+  "sources": [
+    {
+      "url": "https://news.pts.org.tw/article/840559",
+      "tag": "整合採納",
+      "published_at": "2026-12-18T14:32:16+08:00",
+      "role": "整合採納",
+      "source": "公視新聞網",
+      "title": "中國附醫護理師疑管制區拍片 衛生局：涉犯醫療法可罰25萬"
+    },
+    {
+      "title": "【台語新聞】護理師手術室內拍限動惹議！遭檢舉白板洩病患個資",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 14:30:00 GMT",
+      "source": "華視新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.lUqk7eqyYuS9LoFm5qVSTQ&pid=News",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4f889d4009aec610b9c9680eda&url=https%3a%2f%2fnews.cts.com.tw%2fcts%2flocal%2f202612%2f202612183113459.html&c=6910121823267698386&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.ziNKj3KEUybL8Ge-LxH4Vw&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "護理師手術室外管制區拍限動! 遭檢舉洩漏\"病患個資\"",
+      "published_at": "Thu, 17 Dec 2026 20:20:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4f889d4009aec610b9c9680eda&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25AD%25B7%25E7%2590%2586%25E5%25B8%25AB%25E6%2589%258B%25E8%25A1%2593%25E5%25AE%25A4%25E5%25A4%2596%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2580%25E6%258B%258D%25E9%2599%2590%25E5%258B%2595-%25E9%2581%25AD%25E6%25AA%25A2%25E8%2588%2589%25E6%25B4%25A9%25E6%25BC%258F-%25E7%2597%2585%25E6%2582%25A3%25E5%2580%258B%25E8%25B3%2587-041904667.html&c=2489750938065222850&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "source": "TVBS新聞",
+      "title": "手術室白板有病患個資！護理師拍片上傳社群 台中衛生局啟動調查 - TVBS新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE0zV19QMzZqTl9pdDRpdFlKcWI1YlNrY1ZHM3dVanRub3BYcmEzNmo4elBlcEhkUG8yWVpNUHQ0a0J0R2FBSVR2QkRlejRLdw?oc=5",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 10:15:00 GMT"
+    }
+  ]
+}

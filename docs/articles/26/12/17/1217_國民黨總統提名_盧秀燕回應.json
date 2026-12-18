@@ -1,114 +1,114 @@
 {
-  "needs_followup": false,
-  "title": "藍黨團促明年3月提總統參選人 盧秀燕：理解立委焦慮",
-  "image": "http://www.bing.com/th?id=ONUT.inuYjk038SGvHWawrHc9zw&pid=News",
-  "background": "國民黨立院黨團聲明應於明年3月中旬前提出總統參選人，台中市長盧秀燕回應，理解黨內立委對2028大選的焦慮與關心。",
   "google_hot_rank": 3,
+  "google_hot_matched": true,
   "source_names": [
     "中央通訊社",
     "Yahoo奇摩新聞",
     "CTWANT",
     "LINE TODAY"
   ],
-  "slot": "run_1242",
-  "category": "政治",
-  "article_file": "./articles/26/12/17/1217_國民黨總統提名_盧秀燕回應.json",
-  "supplemental_refs": [],
-  "google_hot_matched": true,
   "fp": "1217_國民黨總統提名_盧秀燕回應",
-  "published_at": "2026-12-17T10:57:09+08:00",
+  "supplemental_refs": [],
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "google_hot_score": 18.46,
   "related_links": [
     {
       "title": "國民黨團架空鄭麗文？40藍委喊「總統候選人有組隊權」 盧秀燕回應了",
-      "source": "Yahoo奇摩新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.inuYjk038SGvHWawrHc9zw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E6%259E%25B6%25E7%25A9%25BA%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-40%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A-%25E7%25B8%25BD%25E7%25B5%25B1%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%25E6%259C%2589%25E7%25B5%2584%25E9%259A%258A%25E6%25AC%258A-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E5%259B%259E%25E6%2587%2589%25E4%25BA%2586-024152976.html&c=14358089288588544505&mkt=zh-tw"
-    },
-    {
-      "title": "盧秀燕喊卸任後為台灣奉獻 許宇甄樂見承擔2028 國民黨團將邀總統有意參選人交流",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
       "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 14:28:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E6%259E%25B6%25E7%25A9%25BA%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-40%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A-%25E7%25B8%25BD%25E7%25B5%25B1%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%25E6%259C%2589%25E7%25B5%2584%25E9%259A%258A%25E6%25AC%258A-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E5%259B%259E%25E6%2587%2589%25E4%25BA%2586-024152976.html&c=14358089288588544505&mkt=zh-tw",
       "role": "相關新聞",
-      "source": "CTWANT",
-      "image": "http://www.bing.com/th?id=ONUT.W80GSdaxKIrPjloNqRWxwA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511783%2f&c=13058381700929219128&mkt=zh-tw"
+      "source": "Yahoo奇摩新聞"
     },
     {
+      "source": "CTWANT",
+      "title": "盧秀燕喊卸任後為台灣奉獻 許宇甄樂見承擔2028 國民黨團將邀總統有意參選人交流",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511783%2f&c=13058381700929219128&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.W80GSdaxKIrPjloNqRWxwA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 14:28:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Kc204QXEtbWRNS1FtOEZzaXNFdVZtZHJwMWtmMW50OXZPSXpndVBUdzllVHhVaThwRVhlV2VNYnZSZ1lkM0hxV05DZmEzeTdMRnd4NjB3?oc=5",
+      "role": "相關新聞",
       "title": "否認「盧鄭會」定調立委補選後再談總統選舉 盧營：沒談提名時程 | 太報 - LINE TODAY",
       "source": "LINE TODAY",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Kc204QXEtbWRNS1FtOEZzaXNFdVZtZHJwMWtmMW50OXZPSXpndVBUdzllVHhVaThwRVhlV2VNYnZSZ1lkM0hxV05DZmEzeTdMRnd4NjB3?oc=5",
-      "published_at": "Thu, 17 Dec 2026 02:43:18 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞"
+      "published_at": "Thu, 17 Dec 2026 02:43:18 GMT"
     }
   ],
   "primary_source": {
-    "source": "中央通訊社",
-    "batch_code": "N2",
-    "summary": "（中央社記者賴于榛台北17日電）國民黨立法院黨團聲明，應於明年3月中旬前提出總統參選人。台中市長盧秀燕今天說，她有注意到聲明，也看到國民黨立委對2028年大選，除了關心，甚至著急以及焦慮。至於國民黨主席鄭麗文昨天與她閉門會談的內容，盧秀燕說，未討論總統大選。",
-    "role": "整合採納",
-    "title": "藍黨團促明年3月提總統參選人 盧秀燕：藍委焦慮2028",
-    "google_hot_rank": 3,
-    "google_hot_matched": true,
-    "published_at": "2026-12-17T10:57:09+08:00",
     "google_hot_score": 18.46,
+    "summary": "（中央社記者賴于榛台北17日電）國民黨立法院黨團聲明，應於明年3月中旬前提出總統參選人。台中市長盧秀燕今天說，她有注意到聲明，也看到國民黨立委對2028年大選，除了關心，甚至著急以及焦慮。至於國民黨主席鄭麗文昨天與她閉門會談的內容，盧秀燕說，未討論總統大選。",
+    "google_hot_rank": 3,
+    "batch_code": "N2",
     "url": "https://www.cna.com.tw/news/aipl/202612170062.aspx",
+    "google_hot_matched": true,
+    "source": "中央通訊社",
+    "title": "藍黨團促明年3月提總統參選人 盧秀燕：藍委焦慮2028",
+    "published_at": "2026-12-17T10:57:09+08:00",
+    "role": "整合採納",
     "id": "https://www.cna.com.tw/news/aipl/202612170062.aspx"
   },
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "updated_at": "2026-12-17T12:42:06+08:00",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T10:57:09+08:00",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aipl/202612170062.aspx",
+      "title": "藍黨團促明年3月提總統參選人 盧秀燕：藍委焦慮2028",
+      "role": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.inuYjk038SGvHWawrHc9zw&pid=News",
+      "role": "相關新聞",
+      "title": "國民黨團架空鄭麗文？40藍委喊「總統候選人有組隊權」 盧秀燕回應了",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E6%259E%25B6%25E7%25A9%25BA%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-40%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A-%25E7%25B8%25BD%25E7%25B5%25B1%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%25E6%259C%2589%25E7%25B5%2584%25E9%259A%258A%25E6%25AC%258A-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E5%259B%259E%25E6%2587%2589%25E4%25BA%2586-024152976.html&c=14358089288588544505&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511783%2f&c=13058381700929219128&mkt=zh-tw",
+      "source": "CTWANT",
+      "published_at": "Wed, 16 Dec 2026 14:28:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.W80GSdaxKIrPjloNqRWxwA&pid=News",
+      "title": "盧秀燕喊卸任後為台灣奉獻 許宇甄樂見承擔2028 國民黨團將邀總統有意參選人交流"
+    },
+    {
+      "role": "相關新聞",
+      "title": "否認「盧鄭會」定調立委補選後再談總統選舉 盧營：沒談提名時程 | 太報 - LINE TODAY",
+      "published_at": "Thu, 17 Dec 2026 02:43:18 GMT",
+      "source": "LINE TODAY",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Kc204QXEtbWRNS1FtOEZzaXNFdVZtZHJwMWtmMW50OXZPSXpndVBUdzllVHhVaThwRVhlV2VNYnZSZ1lkM0hxV05DZmEzeTdMRnd4NjB3?oc=5",
+      "tag": "相關新聞"
+    }
+  ],
+  "needs_followup": false,
+  "notice": "",
+  "published_at": "2026-12-17T10:57:09+08:00",
+  "title": "藍黨團促明年3月提總統參選人 盧秀燕：理解立委焦慮",
+  "category": "政治",
+  "slot": "run_1242",
+  "tag": "總統提名",
   "perspectives": {
     "side_b": {
-      "points": [],
-      "label": ""
+      "label": "",
+      "points": []
     },
     "side_a": {
       "label": "重點整理",
       "points": []
     }
   },
-  "notice": "",
-  "tag": "總統提名",
-  "content_type": "digest",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "background": "國民黨立院黨團聲明應於明年3月中旬前提出總統參選人，台中市長盧秀燕回應，理解黨內立委對2028大選的焦慮與關心。",
   "importance_score": 40.9,
-  "sources": [
-    {
-      "source": "中央通訊社",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "title": "藍黨團促明年3月提總統參選人 盧秀燕：藍委焦慮2028",
-      "published_at": "2026-12-17T10:57:09+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612170062.aspx"
-    },
-    {
-      "title": "國民黨團架空鄭麗文？40藍委喊「總統候選人有組隊權」 盧秀燕回應了",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.inuYjk038SGvHWawrHc9zw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E6%259E%25B6%25E7%25A9%25BA%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-40%25E8%2597%258D%25E5%25A7%2594%25E5%2596%258A-%25E7%25B8%25BD%25E7%25B5%25B1%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%25E6%259C%2589%25E7%25B5%2584%25E9%259A%258A%25E6%25AC%258A-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E5%259B%259E%25E6%2587%2589%25E4%25BA%2586-024152976.html&c=14358089288588544505&mkt=zh-tw"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690660054f0280b6d29667ca6daa&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f511783%2f&c=13058381700929219128&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.W80GSdaxKIrPjloNqRWxwA&pid=News",
-      "source": "CTWANT",
-      "title": "盧秀燕喊卸任後為台灣奉獻 許宇甄樂見承擔2028 國民黨團將邀總統有意參選人交流",
-      "published_at": "Wed, 16 Dec 2026 14:28:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞"
-    },
-    {
-      "tag": "相關新聞",
-      "source": "LINE TODAY",
-      "published_at": "Thu, 17 Dec 2026 02:43:18 GMT",
-      "title": "否認「盧鄭會」定調立委補選後再談總統選舉 盧營：沒談提名時程 | 太報 - LINE TODAY",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Kc204QXEtbWRNS1FtOEZzaXNFdVZtZHJwMWtmMW50OXZPSXpndVBUdzllVHhVaThwRVhlV2VNYnZSZ1lkM0hxV05DZmEzeTdMRnd4NjB3?oc=5"
-    }
-  ],
-  "google_hot_score": 18.46
+  "image": "http://www.bing.com/th?id=ONUT.inuYjk038SGvHWawrHc9zw&pid=News",
+  "article_file": "./articles/26/12/17/1217_國民黨總統提名_盧秀燕回應.json",
+  "content_type": "digest"
 }

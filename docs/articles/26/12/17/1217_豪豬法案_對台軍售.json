@@ -1,124 +1,66 @@
 {
-  "image": "http://www.bing.com/th?id=ONUT.bmb3G7dOorfSRnPXCVduhA&pid=News",
-  "supplemental_refs": [],
-  "tag": "豪豬法案",
-  "notice": "",
-  "background": "美國眾議院通過強化台灣防衛的「豪豬法案」，將送交總統川普簽署，旨在加速對台軍售流程。",
+  "published_at": "2026-12-17T08:46:58+08:00",
   "slot": "run_1242",
-  "primary_source": {
-    "batch_code": "N15",
-    "id": "https://www.cna.com.tw/news/aipl/202612170029.aspx",
-    "source": "中央通訊社",
-    "role": "整合採納",
-    "title": "美國國會通過豪豬法案加速對台軍售流程 將送川普簽署",
-    "published_at": "2026-12-17T08:46:58+08:00",
-    "summary": "（中央社記者廖漢原華盛頓16日專電）美國聯邦眾議院今天通過強化台灣防衛能力的「豪豬法案」，參院版法案已於去年底通過，全案將送交白宮由總統川普（Donald Trump）簽署。",
-    "url": "https://www.cna.com.tw/news/aipl/202612170029.aspx"
-  },
-  "sources": [
-    {
-      "role": "整合採納",
-      "tag": "整合採納",
-      "title": "美國國會通過豪豬法案加速對台軍售流程 將送川普簽署",
-      "source": "中央通訊社",
-      "url": "https://www.cna.com.tw/news/aipl/202612170029.aspx",
-      "published_at": "2026-12-17T08:46:58+08:00"
-    },
-    {
-      "title": "美眾院通過豪豬法案 加速對台軍售待遇",
-      "published_at": "Wed, 16 Dec 2026 11:42:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E7%259C%25BE%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%25BE%2585%25E9%2581%2587-033000606.html&c=552089556013166563&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.bmb3G7dOorfSRnPXCVduhA&pid=News",
-      "role": "相關新聞"
-    },
-    {
-      "source": "Newtalk新聞 on MSN",
-      "tag": "相關新聞",
-      "title": "美國會通過《豪豬法案》加速軍售 FAPA：台灣自我防衛新里程碑 促川普儘速簽署",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E-%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E8%25BB%258D%25E5%2594%25AE-fapa-%25E5%258F%25B0%25E7%2581%25A3%25E8%2587%25AA%25E6%2588%2591%25E9%2598%25B2%25E8%25A1%259B%25E6%2596%25B0%25E9%2587%258C%25E7%25A8%258B%25E7%25A2%2591-%25E4%25BF%2583%25E5%25B7%259D%25E6%2599%25AE%25E5%2584%2598%25E9%2580%259F%25E7%25B0%25BD%25E7%25BD%25B2%2far-AA2jJ27o&c=15669232935686548815&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.ZNd_-Aff3cyWX0KXBIXw4Q&pid=News",
-      "published_at": "Wed, 16 Dec 2026 19:21:11 GMT"
-    },
-    {
-      "source": "東森新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fworld%2f586007&c=4184816959614159217&mkt=zh-tw",
-      "title": "美國會通過《豪豬法案》 台灣軍售享「北約＋」待遇",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 14:11:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.2Ck6ITIon-uzEpAJqHbS8A&pid=News"
-    },
-    {
-      "source": "Yahoo奇摩新聞",
-      "title": "4620億元對台軍售拖延7個月！美議員批川普違反「六項保證」要求立即推進",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236911da954de5a5c3471d1ac6366a&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "tag": "相關新聞",
-      "title": "美國會通過《豪豬法案》比照「北約+」 加速對台軍售",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236911da954de5a5c3471d1ac6366a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E3%2580%258A%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588%25E3%2580%258B%25E6%25AF%2594%25E7%2585%25A7%25E3%2580%258C%25E5%258C%2597%25E7%25B4%2584%25E3%2580%258D-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-031124715.html&c=246898990220963403&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "image": "http://www.bing.com/th?id=ONUT.e07ZxHeymLjuAXaIzhrHcg&pid=News"
-    }
-  ],
-  "title": "美眾院通過豪豬法案 加速對台軍售流程",
-  "content_type": "digest",
-  "category": "政治",
-  "fp": "1217_豪豬法案_對台軍售",
-  "source_names": [
-    "中央通訊社",
-    "Yahoo奇摩新聞",
-    "Newtalk新聞 on MSN",
-    "東森新聞"
-  ],
   "needs_followup": true,
+  "title": "美眾院通過豪豬法案 加速對台軍售流程",
+  "fp": "1217_豪豬法案_對台軍售",
   "related_links": [
     {
-      "published_at": "Wed, 16 Dec 2026 11:42:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.bmb3G7dOorfSRnPXCVduhA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E7%259C%25BE%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%25BE%2585%25E9%2581%2587-033000606.html&c=552089556013166563&mkt=zh-tw",
-      "role": "相關新聞",
+      "tag": "相關新聞",
       "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E7%259C%25BE%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%25BE%2585%25E9%2581%2587-033000606.html&c=552089556013166563&mkt=zh-tw",
       "title": "美眾院通過豪豬法案 加速對台軍售待遇",
-      "tag": "相關新聞"
+      "published_at": "Wed, 16 Dec 2026 11:42:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.bmb3G7dOorfSRnPXCVduhA&pid=News"
     },
     {
-      "role": "相關新聞",
-      "title": "美國會通過《豪豬法案》加速軍售 FAPA：台灣自我防衛新里程碑 促川普儘速簽署",
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ZNd_-Aff3cyWX0KXBIXw4Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E-%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E8%25BB%258D%25E5%2594%25AE-fapa-%25E5%258F%25B0%25E7%2581%25A3%25E8%2587%25AA%25E6%2588%2591%25E9%2598%25B2%25E8%25A1%259B%25E6%2596%25B0%25E9%2587%258C%25E7%25A8%258B%25E7%25A2%2591-%25E4%25BF%2583%25E5%25B7%259D%25E6%2599%25AE%25E5%2584%2598%25E9%2580%259F%25E7%25B0%25BD%25E7%25BD%25B2%2far-AA2jJ27o&c=15669232935686548815&mkt=zh-tw",
+      "role": "相關新聞",
       "source": "Newtalk新聞 on MSN",
-      "published_at": "Wed, 16 Dec 2026 19:21:11 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E-%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E8%25BB%258D%25E5%2594%25AE-fapa-%25E5%258F%25B0%25E7%2581%25A3%25E8%2587%25AA%25E6%2588%2591%25E9%2598%25B2%25E8%25A1%259B%25E6%2596%25B0%25E9%2587%258C%25E7%25A8%258B%25E7%25A2%2591-%25E4%25BF%2583%25E5%25B7%259D%25E6%2599%25AE%25E5%2584%2598%25E9%2580%259F%25E7%25B0%25BD%25E7%25BD%25B2%2far-AA2jJ27o&c=15669232935686548815&mkt=zh-tw"
+      "image": "http://www.bing.com/th?id=ONUT.ZNd_-Aff3cyWX0KXBIXw4Q&pid=News",
+      "title": "美國會通過《豪豬法案》加速軍售 FAPA：台灣自我防衛新里程碑 促川普儘速簽署",
+      "published_at": "Wed, 16 Dec 2026 19:21:11 GMT"
     },
     {
       "image": "http://www.bing.com/th?id=ONUT.2Ck6ITIon-uzEpAJqHbS8A&pid=News",
       "role": "相關新聞",
-      "source": "東森新聞",
-      "tag": "相關新聞",
+      "title": "美國會通過《豪豬法案》 台灣軍售享「北約＋」待遇",
       "published_at": "Wed, 16 Dec 2026 14:11:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fworld%2f586007&c=4184816959614159217&mkt=zh-tw",
-      "title": "美國會通過《豪豬法案》 台灣軍售享「北約＋」待遇"
+      "tag": "相關新聞",
+      "source": "東森新聞"
     },
     {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT",
-      "role": "相關新聞",
       "title": "4620億元對台軍售拖延7個月！美議員批川普違反「六項保證」要求立即推進",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236911da954de5a5c3471d1ac6366a&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw"
+      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236911da954de5a5c3471d1ac6366a&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞"
     }
   ],
+  "importance_score": 34.0,
+  "category": "政治",
+  "primary_source": {
+    "role": "整合採納",
+    "published_at": "2026-12-17T08:46:58+08:00",
+    "id": "https://www.cna.com.tw/news/aipl/202612170029.aspx",
+    "summary": "（中央社記者廖漢原華盛頓16日專電）美國聯邦眾議院今天通過強化台灣防衛能力的「豪豬法案」，參院版法案已於去年底通過，全案將送交白宮由總統川普（Donald Trump）簽署。",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aipl/202612170029.aspx",
+    "title": "美國國會通過豪豬法案加速對台軍售流程 將送川普簽署",
+    "batch_code": "N15"
+  },
+  "background": "美國眾議院通過強化台灣防衛的「豪豬法案」，將送交總統川普簽署，旨在加速對台軍售流程。",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.bmb3G7dOorfSRnPXCVduhA&pid=News",
+  "article_file": "./articles/26/12/17/1217_豪豬法案_對台軍售.json",
+  "supplemental_refs": [],
+  "content_type": "digest",
+  "generated_at": "2026-12-17T12:42:06+08:00",
   "perspectives": {
     "side_a": {
       "label": "重點整理",
@@ -129,9 +71,67 @@
       "label": ""
     }
   },
-  "importance_score": 34.0,
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "published_at": "2026-12-17T08:46:58+08:00",
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "article_file": "./articles/26/12/17/1217_豪豬法案_對台軍售.json"
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "Newtalk新聞 on MSN",
+    "東森新聞"
+  ],
+  "tag": "豪豬法案",
+  "notice": "",
+  "sources": [
+    {
+      "published_at": "2026-12-17T08:46:58+08:00",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aipl/202612170029.aspx",
+      "tag": "整合採納",
+      "title": "美國國會通過豪豬法案加速對台軍售流程 將送川普簽署",
+      "role": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.bmb3G7dOorfSRnPXCVduhA&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "title": "美眾院通過豪豬法案 加速對台軍售待遇",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E7%259C%25BE%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E5%25BE%2585%25E9%2581%2587-033000606.html&c=552089556013166563&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 11:42:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 19:21:11 GMT",
+      "source": "Newtalk新聞 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E-%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588-%25E5%258A%25A0%25E9%2580%259F%25E8%25BB%258D%25E5%2594%25AE-fapa-%25E5%258F%25B0%25E7%2581%25A3%25E8%2587%25AA%25E6%2588%2591%25E9%2598%25B2%25E8%25A1%259B%25E6%2596%25B0%25E9%2587%258C%25E7%25A8%258B%25E7%25A2%2591-%25E4%25BF%2583%25E5%25B7%259D%25E6%2599%25AE%25E5%2584%2598%25E9%2580%259F%25E7%25B0%25BD%25E7%25BD%25B2%2far-AA2jJ27o&c=15669232935686548815&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.ZNd_-Aff3cyWX0KXBIXw4Q&pid=News",
+      "tag": "相關新聞",
+      "title": "美國會通過《豪豬法案》加速軍售 FAPA：台灣自我防衛新里程碑 促川普儘速簽署"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 14:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2Ck6ITIon-uzEpAJqHbS8A&pid=News",
+      "role": "相關新聞",
+      "title": "美國會通過《豪豬法案》 台灣軍售享「北約＋」待遇",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369110c1842f492ccbc36c23952a6&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fworld%2f586007&c=4184816959614159217&mkt=zh-tw",
+      "source": "東森新聞"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:25:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236911da954de5a5c3471d1ac6366a&url=https%3a%2f%2ftw.news.yahoo.com%2f4620%25E5%2584%2584%25E5%2585%2583%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE%25E6%258B%2596%25E5%25BB%25B67%25E5%2580%258B%25E6%259C%2588-%25E7%25BE%258E%25E8%25AD%25B0%25E5%2593%25A1%25E6%2589%25B9%25E5%25B7%259D%25E6%2599%25AE%25E9%2581%2595%25E5%258F%258D-%25E5%2585%25AD%25E9%25A0%2585%25E4%25BF%259D%25E8%25AD%2589-%25E8%25A6%2581%25E6%25B1%2582%25E7%25AB%258B%25E5%258D%25B3%25E6%258E%25A8%25E9%2580%25B2-023900957.html&c=11013585688867997228&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.6n-ToGC-PQ6gfsel89JHJQ&pid=News",
+      "title": "4620億元對台軍售拖延7個月！美議員批川普違反「六項保證」要求立即推進"
+    },
+    {
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.e07ZxHeymLjuAXaIzhrHcg&pid=News",
+      "title": "美國會通過《豪豬法案》比照「北約+」 加速對台軍售",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236911da954de5a5c3471d1ac6366a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E3%2580%258A%25E8%25B1%25AA%25E8%25B1%25AC%25E6%25B3%2595%25E6%25A1%2588%25E3%2580%258B%25E6%25AF%2594%25E7%2585%25A7%25E3%2580%258C%25E5%258C%2597%25E7%25B4%2584%25E3%2580%258D-%25E5%258A%25A0%25E9%2580%259F%25E5%25B0%258D%25E5%258F%25B0%25E8%25BB%258D%25E5%2594%25AE-031124715.html&c=246898990220963403&mkt=zh-tw"
+    }
+  ]
 }

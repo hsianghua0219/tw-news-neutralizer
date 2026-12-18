@@ -1,0 +1,107 @@
+{
+  "fp": "1218_英國政治_柏南改革",
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "needs_followup": false,
+  "category": "國際",
+  "source_names": [
+    "中央通訊社",
+    "華視新聞網",
+    "中時新聞網"
+  ],
+  "importance_score": 22.0,
+  "notice": "",
+  "generated_at": "2026-12-18T07:21:22+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "content_type": "digest",
+  "article_file": "./articles/26/12/18/1218_英國政治_柏南改革.json",
+  "primary_source": {
+    "batch_code": "N4",
+    "source": "中央通訊社",
+    "role": "整合採納",
+    "title": "英相柏南提重塑國家10年計畫 上議院改革入列",
+    "id": "https://www.cna.com.tw/news/aopl/202612180007.aspx",
+    "summary": "（中央社倫敦17日綜合外電報導）英國首相柏南（Andy Burnham）今天公布「重塑」英國10年計畫，包括廢除現行未經選舉產生的上議院、將經營不善的自來水公司收歸國有，以及全面改革住宅政策。",
+    "url": "https://www.cna.com.tw/news/aopl/202612180007.aspx",
+    "published_at": "2026-12-18T03:56:02+08:00"
+  },
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246e963c1746cf905fb8f4993c5f33&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612183113219.html&c=15723513674437950131&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "published_at": "Thu, 17 Dec 2026 05:57:00 GMT",
+      "title": "英相柏南提重塑國家10年計畫 上議院改革入列",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "英國首相公布10年計畫 廢除上議院引發震撼 預計阻力極大",
+      "tag": "相關新聞",
+      "source": "中時新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.AqvbWoU8skd2CTP_tKklmQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246e963c1746cf905fb8f4993c5f33&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217005332-260408&c=12225267317700648337&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 06:01:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IQl9HZDJkUE9kODBsaEYtaXZFRUpkZDlPdkpBYVd3alZlSVVQelhkendMUXVfSkJOUXR1YUMwemhiTDk0R0hoLVg0dGpLWHM3NnEyNmZfaG45T1g0MEx2SXFwVjExS0xoMDdkVElB?oc=5",
+      "source": "中時新聞網",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 14:01:04 GMT",
+      "title": "英國首相公布10年計畫廢除上議院引發震撼預計阻力極大- 國際 - 中時新聞網",
+      "role": "相關新聞"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/aopl/202612180007.aspx",
+      "tag": "整合採納",
+      "title": "英相柏南提重塑國家10年計畫 上議院改革入列",
+      "published_at": "2026-12-18T03:56:02+08:00",
+      "source": "中央通訊社",
+      "role": "整合採納"
+    },
+    {
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246e963c1746cf905fb8f4993c5f33&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612183113219.html&c=15723513674437950131&mkt=zh-tw",
+      "source": "華視新聞網",
+      "published_at": "Thu, 17 Dec 2026 05:57:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "tag": "相關新聞",
+      "title": "英相柏南提重塑國家10年計畫 上議院改革入列"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 06:01:00 GMT",
+      "role": "相關新聞",
+      "title": "英國首相公布10年計畫 廢除上議院引發震撼 預計阻力極大",
+      "source": "中時新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.AqvbWoU8skd2CTP_tKklmQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246e963c1746cf905fb8f4993c5f33&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261217005332-260408&c=12225267317700648337&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "title": "英國首相公布10年計畫廢除上議院引發震撼預計阻力極大- 國際 - 中時新聞網",
+      "source": "中時新聞網",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 14:01:04 GMT",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IQl9HZDJkUE9kODBsaEYtaXZFRUpkZDlPdkpBYVd3alZlSVVQelhkendMUXVfSkJOUXR1YUMwemhiTDk0R0hoLVg0dGpLWHM3NnEyNmZfaG45T1g0MEx2SXFwVjExS0xoMDdkVElB?oc=5"
+    }
+  ],
+  "title": "英相柏南公布十年重塑計畫 擬廢除上議院並收歸水務",
+  "updated_at": "2026-12-18T07:21:22+08:00",
+  "background": "英國首相柏南公布十年國家重塑計畫，核心政策包括廢除未經選舉產生的上議院、將經營不善的自來水公司收歸國有，並推動全面性的住宅政策改革。",
+  "published_at": "2026-12-18T03:56:02+08:00",
+  "tag": "英國政治",
+  "supplemental_refs": [],
+  "slot": "run_0721"
+}

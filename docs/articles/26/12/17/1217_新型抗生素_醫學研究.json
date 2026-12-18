@@ -1,92 +1,92 @@
 {
-  "notice": "",
+  "importance_score": 21.0,
   "sources": [
     {
-      "tag": "整合採納",
-      "source": "Martin Cid Magazine",
       "published_at": "2026-12-17T21:11:57+08:00",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbjJtMXBaSE5ER2hNWEZFcDA2MzY3REwybDFRa1NoZm1TTlZHOVI5cVpORGZIMGNubW1nQmdGNDhReWNnRUhvNnhJUWlJZTBjMmswcU1hNmFiUGVhcDVZRFJYQnFwMlNTRjZsT3RPVi1TQm9IU1pUdjBEbVRoM0ZnT2RQNzEwUlEyQjk4b19FUkxLU1A3WjRTUHMzajFUZ3N1OFcwLUpuYjEtUjV5Y1dKSGNqdTV6ZVg0c3gzR2dWWTFDUWd3em9XcGdiRkRwVkxSN1M0eTJsai02UktmZzVwV3NRUHBGRWxXWW1hc0tROWZ0UUhJbmgw?oc=5",
       "role": "整合採納",
-      "title": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌"
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbjJtMXBaSE5ER2hNWEZFcDA2MzY3REwybDFRa1NoZm1TTlZHOVI5cVpORGZIMGNubW1nQmdGNDhReWNnRUhvNnhJUWlJZTBjMmswcU1hNmFiUGVhcDVZRFJYQnFwMlNTRjZsT3RPVi1TQm9IU1pUdjBEbVRoM0ZnT2RQNzEwUlEyQjk4b19FUkxLU1A3WjRTUHMzajFUZ3N1OFcwLUpuYjEtUjV5Y1dKSGNqdTV6ZVg0c3gzR2dWWTFDUWd3em9XcGdiRkRwVkxSN1M0eTJsai02UktmZzVwV3NRUHBGRWxXWW1hc0tROWZ0UUhJbmgw?oc=5",
+      "tag": "整合採納",
+      "title": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌",
+      "source": "Martin Cid Magazine"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XOURvd21ueUJRaFhpS0NZc3JCekxELUJLeWozSnJZSmZDeDFCdG9wOEl0emVZRkxNMUZwcVI4S3RLTzRBQnRKV05DY1NBUVcyd0ItbG9YZkNJVEU?oc=5",
       "role": "相關新聞",
-      "source": "鏡週刊Mirror Media",
       "published_at": "Mon, 26 Oct 2026 07:00:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XOURvd21ueUJRaFhpS0NZc3JCekxELUJLeWozSnJZSmZDeDFCdG9wOEl0emVZRkxNMUZwcVI4S3RLTzRBQnRKV05DY1NBUVcyd0ItbG9YZkNJVEU?oc=5",
+      "source": "鏡週刊Mirror Media",
       "tag": "相關新聞",
       "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 - 鏡週刊Mirror Media"
     },
     {
-      "source": "LINE TODAY",
-      "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 | 鏡週刊 - LINE TODAY",
-      "tag": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CUnEwSWFndWtiMXVxS2VXM1BBUGRua0NOeVA1bmRDSERtQkxKVG10YV84R28ydTFkR1RNaHZiNUZ1SEk2aDZ5YVZZYkNJNUMyRkh1TTF3?oc=5",
       "published_at": "Tue, 27 Oct 2026 07:00:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CUnEwSWFndWtiMXVxS2VXM1BBUGRua0NOeVA1bmRDSERtQkxKVG10YV84R28ydTFkR1RNaHZiNUZ1SEk2aDZ5YVZZYkNJNUMyRkh1TTF3?oc=5",
+      "source": "LINE TODAY",
+      "tag": "相關新聞",
+      "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 | 鏡週刊 - LINE TODAY",
       "role": "相關新聞"
     }
   ],
-  "article_file": "./articles/26/12/17/1217_新型抗生素_醫學研究.json",
-  "google_hot_rank": 32,
-  "generated_at": "2026-12-18T02:50:11+08:00",
-  "published_at": "2026-12-17T21:11:57+08:00",
-  "slot": "run_0250",
-  "content_type": "digest",
+  "background": "研究人員在加拿大農田土壤中發現一種新型抗生素，能針對現有藥物無法攻擊的位點殺死結核菌，為抗藥性治療帶來新契機。",
   "tag": "醫學研究",
+  "source_names": [
+    "Martin Cid Magazine",
+    "鏡週刊Mirror Media",
+    "LINE TODAY"
+  ],
+  "category": "科技",
+  "notice": "",
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 - 鏡週刊Mirror Media",
+      "source": "鏡週刊Mirror Media",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XOURvd21ueUJRaFhpS0NZc3JCekxELUJLeWozSnJZSmZDeDFCdG9wOEl0emVZRkxNMUZwcVI4S3RLTzRBQnRKV05DY1NBUVcyd0ItbG9YZkNJVEU?oc=5",
+      "published_at": "Mon, 26 Oct 2026 07:00:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 | 鏡週刊 - LINE TODAY",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CUnEwSWFndWtiMXVxS2VXM1BBUGRua0NOeVA1bmRDSERtQkxKVG10YV84R28ydTFkR1RNaHZiNUZ1SEk2aDZ5YVZZYkNJNUMyRkh1TTF3?oc=5",
+      "published_at": "Tue, 27 Oct 2026 07:00:00 GMT",
+      "source": "LINE TODAY"
+    }
+  ],
+  "supplemental_refs": [],
+  "google_hot_rank": 32,
+  "google_hot_score": 1.43,
+  "google_fallback": true,
+  "slot": "run_0250",
+  "published_at": "2026-12-17T21:11:57+08:00",
+  "fp": "1217_新型抗生素_醫學研究",
   "updated_at": "2026-12-18T02:50:11+08:00",
-  "needs_followup": false,
+  "title": "加拿大發現新型抗生素 可殺死結核菌",
   "perspectives": {
     "side_b": {
-      "points": [],
-      "label": ""
+      "label": "",
+      "points": []
     },
     "side_a": {
       "points": [],
       "label": "重點整理"
     }
   },
-  "related_links": [
-    {
-      "tag": "相關新聞",
-      "source": "鏡週刊Mirror Media",
-      "role": "相關新聞",
-      "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 - 鏡週刊Mirror Media",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XOURvd21ueUJRaFhpS0NZc3JCekxELUJLeWozSnJZSmZDeDFCdG9wOEl0emVZRkxNMUZwcVI4S3RLTzRBQnRKV05DY1NBUVcyd0ItbG9YZkNJVEU?oc=5",
-      "published_at": "Mon, 26 Oct 2026 07:00:00 GMT"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Tue, 27 Oct 2026 07:00:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CUnEwSWFndWtiMXVxS2VXM1BBUGRua0NOeVA1bmRDSERtQkxKVG10YV84R28ydTFkR1RNaHZiNUZ1SEk2aDZ5YVZZYkNJNUMyRkh1TTF3?oc=5",
-      "source": "LINE TODAY",
-      "title": "新型抗藥細菌現蹤台灣！常用抗生素恐失效 醫學研究獲美疾管署刊登示警 | 鏡週刊 - LINE TODAY"
-    }
-  ],
-  "category": "科技",
-  "title": "加拿大發現新型抗生素 可殺死結核菌",
-  "google_fallback": true,
-  "fp": "1217_新型抗生素_醫學研究",
-  "importance_score": 21.0,
-  "background": "研究人員在加拿大農田土壤中發現一種新型抗生素，能針對現有藥物無法攻擊的位點殺死結核菌，為抗藥性治療帶來新契機。",
-  "supplemental_refs": [],
-  "google_hot_score": 1.43,
-  "source_names": [
-    "Martin Cid Magazine",
-    "鏡週刊Mirror Media",
-    "LINE TODAY"
-  ],
+  "generated_at": "2026-12-18T02:50:11+08:00",
   "primary_source": {
-    "google_fallback": true,
+    "title": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌",
+    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbjJtMXBaSE5ER2hNWEZFcDA2MzY3REwybDFRa1NoZm1TTlZHOVI5cVpORGZIMGNubW1nQmdGNDhReWNnRUhvNnhJUWlJZTBjMmswcU1hNmFiUGVhcDVZRFJYQnFwMlNTRjZsT3RPVi1TQm9IU1pUdjBEbVRoM0ZnT2RQNzEwUlEyQjk4b19FUkxLU1A3WjRTUHMzajFUZ3N1OFcwLUpuYjEtUjV5Y1dKSGNqdTV6ZVg0c3gzR2dWWTFDUWd3em9XcGdiRkRwVkxSN1M0eTJsai02UktmZzVwV3NRUHBGRWxXWW1hc0tROWZ0UUhJbmgw?oc=5",
+    "role": "整合採納",
+    "google_hot_score": 1.43,
+    "source": "Martin Cid Magazine",
     "published_at": "2026-12-17T21:11:57+08:00",
     "google_hot_rank": 32,
     "id": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbjJtMXBaSE5ER2hNWEZFcDA2MzY3REwybDFRa1NoZm1TTlZHOVI5cVpORGZIMGNubW1nQmdGNDhReWNnRUhvNnhJUWlJZTBjMmswcU1hNmFiUGVhcDVZRFJYQnFwMlNTRjZsT3RPVi1TQm9IU1pUdjBEbVRoM0ZnT2RQNzEwUlEyQjk4b19FUkxLU1A3WjRTUHMzajFUZ3N1OFcwLUpuYjEtUjV5Y1dKSGNqdTV6ZVg0c3gzR2dWWTFDUWd3em9XcGdiRkRwVkxSN1M0eTJsai02UktmZzVwV3NRUHBGRWxXWW1hc0tROWZ0UUhJbmgw?oc=5",
     "batch_code": "N8",
-    "summary": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌 Martin Cid Magazine",
-    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQbjJtMXBaSE5ER2hNWEZFcDA2MzY3REwybDFRa1NoZm1TTlZHOVI5cVpORGZIMGNubW1nQmdGNDhReWNnRUhvNnhJUWlJZTBjMmswcU1hNmFiUGVhcDVZRFJYQnFwMlNTRjZsT3RPVi1TQm9IU1pUdjBEbVRoM0ZnT2RQNzEwUlEyQjk4b19FUkxLU1A3WjRTUHMzajFUZ3N1OFcwLUpuYjEtUjV5Y1dKSGNqdTV6ZVg0c3gzR2dWWTFDUWd3em9XcGdiRkRwVkxSN1M0eTJsai02UktmZzVwV3NRUHBGRWxXWW1hc0tROWZ0UUhJbmgw?oc=5",
-    "source": "Martin Cid Magazine",
-    "title": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌",
-    "google_hot_score": 1.43,
-    "role": "整合採納"
-  }
+    "google_fallback": true,
+    "summary": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌 Martin Cid Magazine"
+  },
+  "content_type": "digest",
+  "article_file": "./articles/26/12/17/1217_新型抗生素_醫學研究.json",
+  "needs_followup": false
 }

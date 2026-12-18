@@ -1,106 +1,106 @@
 {
-  "sources": [
-    {
-      "source": "公視新聞網",
-      "tag": "整合採納",
-      "published_at": "2026-12-17T14:00:22+08:00",
-      "role": "整合採納",
-      "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化",
-      "url": "https://news.pts.org.tw/article/840428"
-    },
-    {
-      "source": "公視新聞網 PNN",
-      "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840428&c=8938474603108619172&mkt=zh-tw",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.V8ZTVQuSvTiFKbc3lb3piw&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 15:09:00 GMT"
-    },
-    {
-      "title": "聖嬰現象恐強勢回歸 專家憂全球珊瑚礁面臨毀滅性白化危機",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%2596%25E5%25AC%25B0%25E7%258F%25BE%25E8%25B1%25A1%25E6%2581%2590%25E5%25BC%25B7%25E5%258B%25A2%25E5%259B%259E%25E6%25AD%25B8-%25E5%25B0%2588%25E5%25AE%25B6%25E6%2586%2582%25E5%2585%25A8%25E7%2590%2583%25E7%258F%258A%25E7%2591%259A%25E7%25A4%2581%25E9%259D%25A2%25E8%2587%25A8%25E6%25AF%2580%25E6%25BB%2585%25E6%2580%25A7%25E7%2599%25BD%25E5%258C%2596%25E5%258D%25B1%25E6%25A9%259F-023103109.html&c=3467136140169771625&mkt=zh-tw",
-      "published_at": "Thu, 21 May 2026 20:06:00 GMT"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 04:34:44 GMT",
-      "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化 - 公視新聞",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "公視新聞",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9zU19fM0drZFgyVzFnRmtTdFB2ZlFRTnNuUFJtWFFuTEI1bS03NE9aN21nRnh6NnZ3dTkyT2ZyVkhhemJ6MGpHV2dmOUF3eTQ?oc=5"
-    }
-  ],
-  "category": "國際",
-  "article_file": "./articles/26/12/17/1217_全球珊瑚_白化危機.json",
-  "supplemental_refs": [],
+  "slot": "run_1648",
+  "title": "暖化與聖嬰雙重夾擊 全球珊瑚恐迎第5次白化",
   "related_links": [
     {
-      "source": "公視新聞網 PNN",
       "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840428&c=8938474603108619172&mkt=zh-tw",
       "role": "相關新聞",
+      "source": "公視新聞網 PNN",
       "published_at": "Wed, 16 Dec 2026 15:09:00 GMT",
+      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.V8ZTVQuSvTiFKbc3lb3piw&pid=News",
-      "tag": "相關新聞"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840428&c=8938474603108619172&mkt=zh-tw"
     },
     {
-      "title": "聖嬰現象恐強勢回歸 專家憂全球珊瑚礁面臨毀滅性白化危機",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%2596%25E5%25AC%25B0%25E7%258F%25BE%25E8%25B1%25A1%25E6%2581%2590%25E5%25BC%25B7%25E5%258B%25A2%25E5%259B%259E%25E6%25AD%25B8-%25E5%25B0%2588%25E5%25AE%25B6%25E6%2586%2582%25E5%2585%25A8%25E7%2590%2583%25E7%258F%258A%25E7%2591%259A%25E7%25A4%2581%25E9%259D%25A2%25E8%2587%25A8%25E6%25AF%2580%25E6%25BB%2585%25E6%2580%25A7%25E7%2599%25BD%25E5%258C%2596%25E5%258D%25B1%25E6%25A9%259F-023103109.html&c=3467136140169771625&mkt=zh-tw",
       "published_at": "Thu, 21 May 2026 20:06:00 GMT",
-      "source": "Yahoo奇摩新聞",
       "tag": "相關新聞",
-      "role": "相關新聞"
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%2596%25E5%25AC%25B0%25E7%258F%25BE%25E8%25B1%25A1%25E6%2581%2590%25E5%25BC%25B7%25E5%258B%25A2%25E5%259B%259E%25E6%25AD%25B8-%25E5%25B0%2588%25E5%25AE%25B6%25E6%2586%2582%25E5%2585%25A8%25E7%2590%2583%25E7%258F%258A%25E7%2591%259A%25E7%25A4%2581%25E9%259D%25A2%25E8%2587%25A8%25E6%25AF%2580%25E6%25BB%2585%25E6%2580%25A7%25E7%2599%25BD%25E5%258C%2596%25E5%258D%25B1%25E6%25A9%259F-023103109.html&c=3467136140169771625&mkt=zh-tw",
+      "title": "聖嬰現象恐強勢回歸 專家憂全球珊瑚礁面臨毀滅性白化危機"
     },
     {
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9zU19fM0drZFgyVzFnRmtTdFB2ZlFRTnNuUFJtWFFuTEI1bS03NE9aN21nRnh6NnZ3dTkyT2ZyVkhhemJ6MGpHV2dmOUF3eTQ?oc=5",
+      "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化 - 公視新聞",
+      "tag": "相關新聞",
+      "source": "公視新聞",
+      "published_at": "Thu, 17 Dec 2026 04:34:44 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "importance_score": 28.0,
+  "tag": "氣候",
+  "published_at": "2026-12-17T14:00:22+08:00",
+  "sources": [
+    {
+      "role": "整合採納",
+      "url": "https://news.pts.org.tw/article/840428",
+      "source": "公視新聞網",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T14:00:22+08:00",
+      "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 15:09:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840428&c=8938474603108619172&mkt=zh-tw",
+      "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化",
+      "source": "公視新聞網 PNN",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.V8ZTVQuSvTiFKbc3lb3piw&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ae20ea437d902b7a3b52a6f861&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%2596%25E5%25AC%25B0%25E7%258F%25BE%25E8%25B1%25A1%25E6%2581%2590%25E5%25BC%25B7%25E5%258B%25A2%25E5%259B%259E%25E6%25AD%25B8-%25E5%25B0%2588%25E5%25AE%25B6%25E6%2586%2582%25E5%2585%25A8%25E7%2590%2583%25E7%258F%258A%25E7%2591%259A%25E7%25A4%2581%25E9%259D%25A2%25E8%2587%25A8%25E6%25AF%2580%25E6%25BB%2585%25E6%2580%25A7%25E7%2599%25BD%25E5%258C%2596%25E5%258D%25B1%25E6%25A9%259F-023103109.html&c=3467136140169771625&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Thu, 21 May 2026 20:06:00 GMT",
+      "title": "聖嬰現象恐強勢回歸 專家憂全球珊瑚礁面臨毀滅性白化危機"
+    },
+    {
+      "source": "公視新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9zU19fM0drZFgyVzFnRmtTdFB2ZlFRTnNuUFJtWFFuTEI1bS03NE9aN21nRnh6NnZ3dTkyT2ZyVkhhemJ6MGpHV2dmOUF3eTQ?oc=5",
+      "role": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 04:34:44 GMT",
       "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化 - 公視新聞",
-      "role": "相關新聞",
-      "source": "公視新聞",
       "tag": "相關新聞"
     }
   ],
-  "published_at": "2026-12-17T14:00:22+08:00",
-  "tag": "氣候",
-  "fp": "1217_全球珊瑚_白化危機",
-  "generated_at": "2026-12-17T16:48:16+08:00",
-  "importance_score": 28.0,
+  "background": "氣候預測顯示，受暖化與超級聖嬰影響，全球珊瑚礁將面臨史上第5次大規模白化，包含大堡礁在內高達92%珊瑚礁受威脅。",
   "updated_at": "2026-12-17T16:48:16+08:00",
+  "supplemental_refs": [],
+  "primary_source": {
+    "published_at": "2026-12-17T14:00:22+08:00",
+    "url": "https://news.pts.org.tw/article/840428",
+    "summary": "根據最新國際氣候預測警告，在人為暖化與「超級聖嬰」雙重夾擊下，從今（2026）年12月開始直到明（2027）年5月，全球預計將迎來史上第5次大規模珊瑚白化，包含菲律賓和印尼的潛水勝地，以及澳洲大堡礁等地都首當其衝，高達92%的珊瑚礁面臨白化危機，海底生態正拉響最高級別警報。",
+    "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化",
+    "id": "https://news.pts.org.tw/article/840428",
+    "source": "公視新聞網",
+    "role": "整合採納",
+    "batch_code": "N11"
+  },
+  "category": "國際",
+  "content_type": "digest",
+  "fp": "1217_全球珊瑚_白化危機",
+  "article_file": "./articles/26/12/17/1217_全球珊瑚_白化危機.json",
+  "image": "http://www.bing.com/th?id=ONUT.V8ZTVQuSvTiFKbc3lb3piw&pid=News",
+  "generated_at": "2026-12-17T16:48:16+08:00",
   "perspectives": {
-    "side_b": {
-      "label": "",
-      "points": []
-    },
     "side_a": {
       "label": "重點整理",
       "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
     }
   },
-  "title": "暖化與聖嬰雙重夾擊 全球珊瑚恐迎第5次白化",
+  "needs_followup": false,
+  "notice": "",
   "source_names": [
     "公視新聞網",
     "公視新聞網 PNN",
     "Yahoo奇摩新聞",
     "公視新聞"
-  ],
-  "content_type": "digest",
-  "background": "氣候預測顯示，受暖化與超級聖嬰影響，全球珊瑚礁將面臨史上第5次大規模白化，包含大堡礁在內高達92%珊瑚礁受威脅。",
-  "image": "http://www.bing.com/th?id=ONUT.V8ZTVQuSvTiFKbc3lb3piw&pid=News",
-  "needs_followup": false,
-  "primary_source": {
-    "published_at": "2026-12-17T14:00:22+08:00",
-    "summary": "根據最新國際氣候預測警告，在人為暖化與「超級聖嬰」雙重夾擊下，從今（2026）年12月開始直到明（2027）年5月，全球預計將迎來史上第5次大規模珊瑚白化，包含菲律賓和印尼的潛水勝地，以及澳洲大堡礁等地都首當其衝，高達92%的珊瑚礁面臨白化危機，海底生態正拉響最高級別警報。",
-    "id": "https://news.pts.org.tw/article/840428",
-    "title": "報告：暖化與超強聖嬰推升海溫 全球珊瑚將迎第5次大規模白化",
-    "role": "整合採納",
-    "batch_code": "N11",
-    "source": "公視新聞網",
-    "url": "https://news.pts.org.tw/article/840428"
-  },
-  "notice": "",
-  "slot": "run_1648"
+  ]
 }

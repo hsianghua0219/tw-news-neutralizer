@@ -1,499 +1,499 @@
 {
+  "slot": "run_2004",
+  "date": "26/12/17",
   "stage1_log": {
-    "skipped_edition_no_progress": 0,
-    "event_count": 6,
     "skipped_digest_hits": 4,
+    "invalid_match_dropped": 0,
+    "skipped_edition_no_progress": 0,
+    "append_update_count": 0,
+    "usage": {
+      "total_tokens": 11369,
+      "prompt_tokens": 9339,
+      "candidates_tokens": 2030
+    },
+    "edition_candidate_count": 3,
     "pre_triage": {
+      "dropped_count": 14,
+      "status": "ok",
+      "input_count": 33,
       "usage": {
-        "prompt_tokens": 1405,
         "total_tokens": 1832,
+        "prompt_tokens": 1405,
         "candidates_tokens": 427
       },
       "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
-      "status": "ok",
-      "dropped_count": 14,
+      "batch_count": 3,
       "kept_count": 19,
       "models_used": [
         "gemma-4-31b-it",
         "gemma-4-26b-a4b-it"
-      ],
-      "input_count": 33,
-      "batch_count": 3
+      ]
     },
-    "invalid_match_dropped": 0,
-    "append_update_count": 0,
-    "usage": {
-      "candidates_tokens": 2030,
-      "total_tokens": 11369,
-      "prompt_tokens": 9339
-    },
-    "edition_candidate_count": 3
-  },
-  "slot": "run_2004",
-  "token_summary": {
-    "stage1_tokens": 11369,
-    "stage2_tokens": 12817,
-    "total_tokens": 24186,
-    "phenomenon_tokens": 0
-  },
-  "mode": "full",
-  "phenomenon_log": {
-    "phenomenon_id": "",
-    "status": "skipped",
-    "usage": {
-      "candidates_tokens": 0,
-      "total_tokens": 0,
-      "prompt_tokens": 0
-    },
-    "recorded": false,
-    "keyword_used": ""
+    "event_count": 6
   },
   "stage2_log": {
-    "total_events": 3,
+    "skipped_no_progress_count": 0,
     "edition_ok_count": 3,
     "system_status_file": "firestore://system_status/main",
-    "append_ok_count": 0,
     "articles": [
       {
-        "mode": "new_stage",
-        "fp": "1217_總預算案_進展",
         "usage": {
           "candidates_tokens": 556,
-          "prompt_tokens": 2418,
-          "total_tokens": 2974
+          "total_tokens": 2974,
+          "prompt_tokens": 2418
         },
-        "article_file": "./articles/26/12/17/1217_總預算案_進展.json",
         "error": null,
+        "content_type": "edition",
+        "mode": "new_stage",
+        "fp": "1217_總預算案_進展",
         "status": "ok",
-        "content_type": "edition"
+        "article_file": "./articles/26/12/17/1217_總預算案_進展.json"
       },
       {
+        "fp": "1217_央行升息_利率調整",
+        "mode": "new",
+        "article_file": "./articles/26/12/17/1217_央行升息_利率調整.json",
+        "status": "ok",
+        "error": null,
+        "content_type": "edition",
         "usage": {
           "candidates_tokens": 585,
           "prompt_tokens": 1870,
           "total_tokens": 4895
-        },
-        "article_file": "./articles/26/12/17/1217_央行升息_利率調整.json",
-        "mode": "new",
-        "error": null,
-        "content_type": "edition",
-        "fp": "1217_央行升息_利率調整",
-        "status": "ok"
+        }
       },
       {
-        "content_type": "edition",
-        "fp": "1217_國安基金_進展",
-        "article_file": "./articles/26/12/17/1217_國安基金_進展.json",
         "mode": "new_stage",
+        "content_type": "edition",
+        "article_file": "./articles/26/12/17/1217_國安基金_進展.json",
         "error": null,
+        "fp": "1217_國安基金_進展",
         "status": "ok",
         "usage": {
+          "prompt_tokens": 2586,
           "candidates_tokens": 865,
-          "total_tokens": 4948,
-          "prompt_tokens": 2586
+          "total_tokens": 4948
         }
       }
     ],
-    "skipped_no_progress_count": 0,
+    "append_ok_count": 0,
     "failed_count": 0,
+    "edition_file": "firestore://articles",
     "usage": {
       "candidates_tokens": 2006,
       "prompt_tokens": 6874,
       "total_tokens": 12817
     },
-    "edition_file": "firestore://articles"
+    "total_events": 3
   },
-  "date": "26/12/17",
-  "recorded_at": "2026-12-17T20:04:56+08:00",
+  "token_summary": {
+    "phenomenon_tokens": 0,
+    "stage2_tokens": 12817,
+    "stage1_tokens": 11369,
+    "total_tokens": 24186
+  },
+  "mode": "full",
+  "errors": [],
   "collection_log": {
-    "filtered_out_skipped": 0,
-    "raw_count": 13,
-    "deduped_skipped": 1,
-    "google_hot_stats": {
-      "skipped_stale": 2,
-      "already_published": 6,
-      "skipped_junk": 0,
-      "fallback_added": 21,
-      "total": 33,
-      "matched_direct": 4
-    },
     "google_hot_ranking": [
       {
-        "resolution": "fallback_candidate",
-        "rank": 1,
-        "hot_score": 20.0,
-        "publisher": "UDN",
         "title": "濕冷十二月天！挑戰「強烈」大陸冷氣團 周六晚冷到下周二",
+        "resolution": "fallback_candidate",
+        "publisher": "UDN",
+        "hot_score": 20.0,
+        "rank": 1,
         "cluster_count": 5,
         "published_at": "2026-12-17T18:00:38+08:00"
       },
       {
-        "title": "「馬德」70萬換自由生變數！檢抗告成功…要二度開羈押庭",
-        "hot_score": 19.23,
-        "cluster_count": 5,
-        "published_at": "2026-12-17T10:19:00+08:00",
-        "rank": 2,
-        "resolution": "matched_direct",
         "matched_titles": [
           "林宸佑涉共諜案二度交保遭撤銷 橋院更裁羈押禁見"
         ],
-        "publisher": "三立新聞",
         "matched_sources": [
           "公視新聞網"
-        ]
-      },
-      {
-        "publisher": "中央社 CNA",
-        "title": "首例本土茲卡病毒現蹤台中咬人狗坑步道列風險區",
-        "published_at": "2026-12-17T15:16:00+08:00",
-        "rank": 3,
-        "hot_score": 18.46,
-        "resolution": "already_published",
-        "cluster_count": 5
-      },
-      {
-        "published_at": "2026-12-17T15:45:00+08:00",
-        "title": "教育部 重大改革",
-        "resolution": "fallback_candidate",
-        "rank": 4,
-        "hot_score": 17.71,
+        ],
+        "hot_score": 19.23,
+        "title": "「馬德」70萬換自由生變數！檢抗告成功…要二度開羈押庭",
+        "resolution": "matched_direct",
         "cluster_count": 5,
+        "published_at": "2026-12-17T10:19:00+08:00",
+        "publisher": "三立新聞",
+        "rank": 2
+      },
+      {
+        "hot_score": 18.46,
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-17T15:16:00+08:00",
+        "title": "首例本土茲卡病毒現蹤台中咬人狗坑步道列風險區",
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "rank": 3
+      },
+      {
+        "title": "教育部 重大改革",
+        "published_at": "2026-12-17T15:45:00+08:00",
+        "cluster_count": 5,
+        "rank": 4,
+        "resolution": "fallback_candidate",
+        "hot_score": 17.71,
         "publisher": "東森新聞"
       },
       {
-        "published_at": "2026-12-17T14:23:00+08:00",
-        "rank": 5,
-        "publisher": "風傳媒",
-        "cluster_count": 5,
-        "hot_score": 16.96,
         "resolution": "fallback_candidate",
-        "title": "賴清德國防大學演講中學員竊笑！當眾叫起訓斥 點名唐華校長「該如何處置」 | 張曜麟"
+        "cluster_count": 5,
+        "publisher": "風傳媒",
+        "hot_score": 16.96,
+        "title": "賴清德國防大學演講中學員竊笑！當眾叫起訓斥 點名唐華校長「該如何處置」 | 張曜麟",
+        "published_at": "2026-12-17T14:23:00+08:00",
+        "rank": 5
       },
       {
-        "cluster_count": 5,
-        "hot_score": 16.22,
-        "published_at": "2026-12-17T11:00:00+08:00",
+        "rank": 6,
         "publisher": "中央社 CNA",
+        "cluster_count": 5,
         "resolution": "matched_direct",
+        "published_at": "2026-12-17T11:00:00+08:00",
         "title": "中方稱川習四會談台灣議題川普：幾乎沒討論台灣",
-        "matched_sources": [
-          "中央廣播電臺 Rti"
-        ],
+        "hot_score": 16.22,
         "matched_titles": [
           "(新聞)晚間新聞 - 2026-12-17 - Rti 中央廣播電臺"
         ],
-        "rank": 6
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ]
       },
       {
         "cluster_count": 5,
-        "publisher": "三立新聞",
-        "title": "吳克群出席中國文聯 行政院表態：若違法且傷害台灣絕不寬容依法裁處",
-        "hot_score": 15.49,
         "rank": 7,
         "resolution": "fallback_candidate",
-        "published_at": "2026-12-17T14:33:00+08:00"
+        "title": "吳克群出席中國文聯 行政院表態：若違法且傷害台灣絕不寬容依法裁處",
+        "hot_score": 15.49,
+        "published_at": "2026-12-17T14:33:00+08:00",
+        "publisher": "三立新聞"
       },
       {
-        "hot_score": 14.77,
-        "title": "民眾黨廣徵總統參選人 管中閔任遴選會召集人也不排除被提名",
-        "cluster_count": 5,
-        "published_at": "2026-12-17T14:20:26+08:00",
-        "publisher": "UDN",
         "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T14:20:26+08:00",
+        "cluster_count": 5,
+        "title": "民眾黨廣徵總統參選人 管中閔任遴選會召集人也不排除被提名",
+        "hot_score": 14.77,
+        "publisher": "UDN",
         "rank": 8
       },
       {
-        "publisher": "Yahoo新聞",
-        "published_at": "2026-12-17T07:10:00+08:00",
-        "resolution": "skipped_stale",
         "rank": 9,
         "cluster_count": 5,
-        "hot_score": 14.06,
-        "title": "沈伯洋書單秒殺卻挨轟？網紅曝「1暗黑原因」酸：難怪島上有一群巨嬰"
-      },
-      {
-        "cluster_count": 5,
-        "rank": 10,
-        "title": "花蓮縣長驗票差距238票 張峻提選舉、當選無效之訴",
-        "published_at": "2026-12-17T10:48:34+08:00",
         "publisher": "Yahoo新聞",
+        "hot_score": 14.06,
+        "resolution": "skipped_stale",
+        "title": "沈伯洋書單秒殺卻挨轟？網紅曝「1暗黑原因」酸：難怪島上有一群巨嬰",
+        "published_at": "2026-12-17T07:10:00+08:00"
+      },
+      {
         "hot_score": 13.36,
-        "resolution": "already_published"
-      },
-      {
-        "rank": 11,
-        "title": "熊本餐廳公告禁台灣人！ 老闆怒批「2大雷點」：留用過牙線棒、討熱水",
-        "hot_score": 12.67,
-        "published_at": "2026-12-17T18:58:00+08:00",
-        "cluster_count": 5,
-        "resolution": "fallback_candidate",
-        "publisher": "Yahoo新聞"
-      },
-      {
-        "rank": 12,
-        "resolution": "fallback_candidate",
-        "title": "菲副總統薩拉杜特蒂遭彈劾將下台 無法參選總統",
-        "published_at": "2026-12-17T17:11:12+08:00",
-        "publisher": "UDN",
-        "hot_score": 11.99,
+        "publisher": "Yahoo新聞",
+        "rank": 10,
+        "published_at": "2026-12-17T10:48:34+08:00",
+        "title": "花蓮縣長驗票差距238票 張峻提選舉、當選無效之訴",
+        "resolution": "already_published",
         "cluster_count": 5
       },
       {
-        "cluster_count": 5,
-        "rank": 14,
-        "title": "川普：增加對中晶片出口- 財經要聞- 工商時報",
-        "published_at": "2026-12-17T04:10:00+08:00",
-        "publisher": "中時新聞網",
-        "hot_score": 10.66,
-        "resolution": "skipped_stale"
+        "hot_score": 12.67,
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-17T18:58:00+08:00",
+        "resolution": "fallback_candidate",
+        "rank": 11,
+        "title": "熊本餐廳公告禁台灣人！ 老闆怒批「2大雷點」：留用過牙線棒、討熱水",
+        "cluster_count": 5
       },
       {
-        "matched_titles": [
-          "央行宣布升息半碼 終結利率連十凍"
-        ],
+        "published_at": "2026-12-17T17:11:12+08:00",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "publisher": "UDN",
+        "hot_score": 11.99,
+        "rank": 12,
+        "title": "菲副總統薩拉杜特蒂遭彈劾將下台 無法參選總統"
+      },
+      {
+        "hot_score": 10.66,
+        "title": "川普：增加對中晶片出口- 財經要聞- 工商時報",
+        "publisher": "中時新聞網",
+        "resolution": "skipped_stale",
+        "published_at": "2026-12-17T04:10:00+08:00",
+        "cluster_count": 5,
+        "rank": 14
+      },
+      {
+        "cluster_count": 5,
         "publisher": "工商時報",
-        "rank": 15,
-        "matched_sources": [
-          "公視新聞網"
-        ],
-        "published_at": "2026-12-17T16:57:00+08:00",
         "resolution": "matched_direct",
         "title": "央行「一手升息、一手鬆綁房市管制」！第2戶房貸取消成數上限4大新制明上路- 金融",
         "hot_score": 10.02,
-        "cluster_count": 5
+        "published_at": "2026-12-17T16:57:00+08:00",
+        "matched_sources": [
+          "公視新聞網"
+        ],
+        "matched_titles": [
+          "央行宣布升息半碼 終結利率連十凍"
+        ],
+        "rank": 15
       },
       {
-        "rank": 16,
-        "hot_score": 9.38,
-        "published_at": "2026-12-17T16:10:09+08:00",
+        "resolution": "fallback_candidate",
         "publisher": "Yahoo股市",
-        "resolution": "fallback_candidate",
+        "hot_score": 9.38,
+        "title": "三大法人砸129億助陣！台股今飛升1400點收復38K 股民嗨喊：嘎爆小兒",
         "cluster_count": 5,
-        "title": "三大法人砸129億助陣！台股今飛升1400點收復38K 股民嗨喊：嘎爆小兒"
+        "rank": 16,
+        "published_at": "2026-12-17T16:10:09+08:00"
       },
       {
-        "resolution": "fallback_candidate",
-        "cluster_count": 5,
         "title": "點火沒人跟！國安基金操盤手：護盤資金捉襟見肘 盼提高到1兆",
-        "publisher": "自由財經",
+        "resolution": "fallback_candidate",
         "rank": 17,
-        "published_at": "2026-12-17T15:29:52+08:00",
-        "hot_score": 8.76
-      },
-      {
-        "resolution": "fallback_candidate",
-        "hot_score": 8.15,
-        "publisher": "MoneyDJ",
-        "title": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞",
-        "rank": 18,
-        "published_at": "2026-12-17T15:38:00+08:00",
-        "cluster_count": 5
-      },
-      {
-        "publisher": "PChome Online 新聞",
+        "hot_score": 8.76,
+        "publisher": "自由財經",
         "cluster_count": 5,
-        "hot_score": 7.55,
-        "title": "《多可比》公開「開發進度更新：2026實機遊玩展示」影片",
-        "published_at": "2026-12-17T12:09:40+08:00",
-        "resolution": "fallback_candidate",
-        "rank": 19
+        "published_at": "2026-12-17T15:29:52+08:00"
       },
       {
-        "publisher": "CMoney",
-        "cluster_count": 1,
-        "rank": 20,
-        "hot_score": 6.97,
-        "title": "用吸塵器保護世界！ 街機名作重製版《吸塵器小子：回憶錄》今日發售- 股市爆料同學會",
-        "published_at": "2026-12-17T15:04:06+08:00",
+        "published_at": "2026-12-17T15:38:00+08:00",
+        "rank": 18,
+        "title": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞",
+        "cluster_count": 5,
+        "publisher": "MoneyDJ",
+        "hot_score": 8.15,
         "resolution": "fallback_candidate"
       },
       {
-        "rank": 21,
-        "title": "賽璐璐風動作遊戲《天祝我也》2027 年 1 月 26 日問世踏上尋找賢者之石的旅程《Bless You Again》",
-        "cluster_count": 1,
-        "hot_score": 6.4,
-        "resolution": "fallback_candidate",
-        "published_at": "2026-12-17T17:08:24+08:00",
-        "publisher": "GNN 新聞網"
+        "cluster_count": 5,
+        "rank": 19,
+        "hot_score": 7.55,
+        "publisher": "PChome Online 新聞",
+        "published_at": "2026-12-17T12:09:40+08:00",
+        "title": "《多可比》公開「開發進度更新：2026實機遊玩展示」影片",
+        "resolution": "fallback_candidate"
       },
       {
-        "resolution": "already_published",
+        "rank": 20,
+        "published_at": "2026-12-17T15:04:06+08:00",
+        "title": "用吸塵器保護世界！ 街機名作重製版《吸塵器小子：回憶錄》今日發售- 股市爆料同學會",
+        "hot_score": 6.97,
+        "publisher": "CMoney",
+        "resolution": "fallback_candidate",
+        "cluster_count": 1
+      },
+      {
+        "published_at": "2026-12-17T17:08:24+08:00",
+        "title": "賽璐璐風動作遊戲《天祝我也》2027 年 1 月 26 日問世踏上尋找賢者之石的旅程《Bless You Again》",
+        "hot_score": 6.4,
+        "publisher": "GNN 新聞網",
+        "resolution": "fallback_candidate",
+        "rank": 21,
+        "cluster_count": 1
+      },
+      {
         "hot_score": 5.85,
         "published_at": "2026-12-17T15:54:00+08:00",
-        "rank": 22,
         "publisher": "Saiga NAK",
+        "title": "「洛克人：雙重超載」確定4月23日發售！數位版與周邊套組也開放預購",
         "cluster_count": 5,
-        "title": "「洛克人：雙重超載」確定4月23日發售！數位版與周邊套組也開放預購"
+        "resolution": "already_published",
+        "rank": 22
       },
       {
+        "published_at": "2026-12-17T17:40:25+08:00",
+        "publisher": "Yahoo新聞",
+        "hot_score": 5.31,
         "cluster_count": 5,
         "rank": 23,
-        "published_at": "2026-12-17T17:40:25+08:00",
-        "hot_score": 5.31,
         "resolution": "fallback_candidate",
-        "title": "孟耿如「離婚黃子佼」定居英國！閨密心疼爆內幕：壓力很大",
-        "publisher": "Yahoo新聞"
+        "title": "孟耿如「離婚黃子佼」定居英國！閨密心疼爆內幕：壓力很大"
       },
       {
-        "resolution": "fallback_candidate",
-        "rank": 24,
         "hot_score": 4.79,
-        "published_at": "2026-12-17T09:42:22+08:00",
-        "title": "誰敢信她47歲還剛生完二胎！湯唯產後首露面「生圖超扯大回春」自帶鬆弛感的女神美絕了",
         "publisher": "udnSTYLE",
-        "cluster_count": 5
+        "title": "誰敢信她47歲還剛生完二胎！湯唯產後首露面「生圖超扯大回春」自帶鬆弛感的女神美絕了",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "published_at": "2026-12-17T09:42:22+08:00",
+        "rank": 24
       },
       {
+        "cluster_count": 4,
+        "published_at": "2026-12-17T11:07:06+08:00",
         "resolution": "fallback_candidate",
         "hot_score": 4.29,
-        "title": "「雙克里斯」合體笑料滿點！雷神、美隊登韓綜揭《復仇者聯盟》拍攝趣事 自曝訪韓被aespa圈粉",
         "publisher": "udnSTYLE",
-        "rank": 25,
-        "published_at": "2026-12-17T11:07:06+08:00",
-        "cluster_count": 4
+        "title": "「雙克里斯」合體笑料滿點！雷神、美隊登韓綜揭《復仇者聯盟》拍攝趣事 自曝訪韓被aespa圈粉",
+        "rank": 25
       },
       {
+        "hot_score": 3.8,
+        "publisher": "Yahoo新聞",
         "rank": 26,
         "cluster_count": 5,
-        "title": "突被換角丟主持棒！8點檔女神認失業「月燒20萬」 台股賠上千萬慘況曝",
-        "hot_score": 3.8,
-        "published_at": "2026-12-17T17:55:00+08:00",
         "resolution": "fallback_candidate",
-        "publisher": "Yahoo新聞"
+        "title": "突被換角丟主持棒！8點檔女神認失業「月燒20萬」 台股賠上千萬慘況曝",
+        "published_at": "2026-12-17T17:55:00+08:00"
       },
       {
         "cluster_count": 5,
-        "hot_score": 3.34,
-        "published_at": "2026-12-17T17:49:28+08:00",
-        "publisher": "Yahoo運動",
-        "rank": 27,
         "resolution": "fallback_candidate",
-        "title": "王齊麟震撼宣布「最後一舞」！洛杉磯奧運後確定退休"
+        "publisher": "Yahoo運動",
+        "hot_score": 3.34,
+        "title": "王齊麟震撼宣布「最後一舞」！洛杉磯奧運後確定退休",
+        "published_at": "2026-12-17T17:49:28+08:00",
+        "rank": 27
       },
       {
+        "published_at": "2026-12-17T16:23:00+08:00",
+        "resolution": "fallback_candidate",
         "hot_score": 2.9,
         "publisher": "自由體育",
         "cluster_count": 1,
-        "title": "中職》放棄轉隊再戰有原因 味全前隊長吳東融宣布引退",
-        "resolution": "fallback_candidate",
         "rank": 28,
-        "published_at": "2026-12-17T16:23:00+08:00"
+        "title": "中職》放棄轉隊再戰有原因 味全前隊長吳東融宣布引退"
       },
       {
-        "cluster_count": 5,
-        "resolution": "matched_direct",
-        "hot_score": 2.49,
-        "matched_titles": [
-          "(新聞)晚間新聞 - 2026-12-17 - Rti 中央廣播電臺"
-        ],
-        "published_at": "2026-12-17T12:44:05+08:00",
-        "rank": 29,
-        "title": "NBA》弗拉格砍35分、13助攻！距離詹姆斯紀錄僅差1場 獨行俠逆轉籃網3連勝",
+        "publisher": "Yahoo運動",
         "matched_sources": [
           "中央廣播電臺 Rti"
         ],
-        "publisher": "Yahoo運動"
+        "cluster_count": 5,
+        "hot_score": 2.49,
+        "published_at": "2026-12-17T12:44:05+08:00",
+        "resolution": "matched_direct",
+        "matched_titles": [
+          "(新聞)晚間新聞 - 2026-12-17 - Rti 中央廣播電臺"
+        ],
+        "title": "NBA》弗拉格砍35分、13助攻！距離詹姆斯紀錄僅差1場 獨行俠逆轉籃網3連勝",
+        "rank": 29
       },
       {
-        "cluster_count": 5,
-        "published_at": "2026-12-17T08:49:10+08:00",
-        "rank": 30,
-        "resolution": "already_published",
-        "publisher": "UDN",
         "title": "日職／不能虛度時光！ 織田翔希為了實現「世界第一」加盟巨人",
-        "hot_score": 2.1
-      },
-      {
-        "publisher": "商傳媒 - SUN MEDIA",
-        "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
+        "rank": 30,
+        "hot_score": 2.1,
         "cluster_count": 5,
-        "hot_score": 1.75,
-        "rank": 31,
+        "publisher": "UDN",
         "resolution": "already_published",
-        "published_at": "2026-12-17T09:26:38+08:00"
+        "published_at": "2026-12-17T08:49:10+08:00"
       },
       {
-        "title": "新家床墊怎麼挑？猶豫超久，最後選了雲朵飯店系列的心得分享",
+        "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
+        "hot_score": 1.75,
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-17T09:26:38+08:00",
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "rank": 31
+      },
+      {
+        "rank": 32,
         "published_at": "2026-12-17T18:35:59+08:00",
+        "resolution": "fallback_candidate",
         "publisher": "Mobile01",
         "hot_score": 1.43,
-        "resolution": "fallback_candidate",
-        "cluster_count": 1,
-        "rank": 32
+        "title": "新家床墊怎麼挑？猶豫超久，最後選了雲朵飯店系列的心得分享",
+        "cluster_count": 1
       },
       {
+        "rank": 33,
         "title": "父子吃素仍得大腸癌 專家曝3缺口：不吃紅肉不等於0風險",
-        "cluster_count": 1,
+        "published_at": "2026-12-17T18:07:10+08:00",
         "hot_score": 1.17,
         "publisher": "中時新聞網",
         "resolution": "fallback_candidate",
-        "rank": 33,
-        "published_at": "2026-12-17T18:07:10+08:00"
+        "cluster_count": 1
       },
       {
-        "rank": 34,
-        "resolution": "already_published",
         "published_at": "2026-12-17T09:30:00+08:00",
+        "rank": 34,
         "hot_score": 1.0,
-        "cluster_count": 1,
+        "resolution": "already_published",
+        "title": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染",
         "publisher": "健康醫療網",
-        "title": "血糖控制不佳恐影響免疫力！糖友慎防肺炎鏈球菌感染"
+        "cluster_count": 1
       }
     ],
+    "filtered_out_skipped": 0,
+    "candidate_count": 33,
+    "deduped_skipped": 1,
     "already_published_skipped": 0,
     "aggregator_stats": [
       {
-        "errors": 0,
         "kept": 33,
         "priority": 60,
-        "is_aggregator": true,
+        "errors": 0,
         "scanned": 34,
-        "source": "Google新聞台灣焦點"
+        "source": "Google新聞台灣焦點",
+        "is_aggregator": true
       }
     ],
-    "candidate_count": 33,
+    "raw_count": 13,
     "source_stats": [
       {
         "scanned": 25,
+        "errors": 0,
+        "priority": 10,
         "source": "公視新聞網",
         "kept": 3,
-        "priority": 10,
-        "errors": 0,
         "is_aggregator": false
       },
       {
-        "is_aggregator": false,
-        "errors": 0,
         "scanned": 25,
-        "priority": 20,
+        "kept": 0,
+        "errors": 0,
+        "is_aggregator": false,
         "source": "環境資訊中心",
-        "kept": 0
+        "priority": 20
       },
       {
-        "errors": 0,
         "priority": 25,
+        "scanned": 40,
+        "errors": 0,
         "is_aggregator": false,
         "kept": 0,
-        "source": "上下游 News&Market",
-        "scanned": 40
+        "source": "上下游 News&Market"
       },
       {
+        "scanned": 40,
         "errors": 0,
-        "priority": 30,
-        "source": "中央廣播電臺 Rti",
-        "is_aggregator": false,
         "kept": 3,
-        "scanned": 40
+        "is_aggregator": false,
+        "source": "中央廣播電臺 Rti",
+        "priority": 30
       },
       {
-        "scanned": 56,
         "is_aggregator": false,
-        "kept": 7,
         "source": "中央通訊社",
+        "priority": 50,
+        "kept": 7,
         "errors": 0,
-        "priority": 50
+        "scanned": 56
       }
-    ]
+    ],
+    "google_hot_stats": {
+      "already_published": 6,
+      "skipped_junk": 0,
+      "skipped_stale": 2,
+      "fallback_added": 21,
+      "total": 33,
+      "matched_direct": 4
+    }
   },
-  "errors": []
+  "phenomenon_log": {
+    "recorded": false,
+    "keyword_used": "",
+    "status": "skipped",
+    "phenomenon_id": "",
+    "usage": {
+      "total_tokens": 0,
+      "prompt_tokens": 0,
+      "candidates_tokens": 0
+    }
+  },
+  "recorded_at": "2026-12-17T20:04:56+08:00"
 }

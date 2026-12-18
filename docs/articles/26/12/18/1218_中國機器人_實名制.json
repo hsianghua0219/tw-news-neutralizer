@@ -1,0 +1,87 @@
+{
+  "published_at": "2026-12-18T14:41:42+08:00",
+  "updated_at": "2026-12-18T18:27:05+08:00",
+  "title": "中國機器人將採實名制 明年2月實施一機一碼",
+  "importance_score": 20.0,
+  "background": "中國市場監管總局發布機器人產品識別碼國家標準，將於2027年2月實施「一機一碼」，以實現個體精準識別與品質責任追溯。",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "title": "中國機器人將採實名制 明年2月實施「一機一碼」",
+      "published_at": "2026-12-18T14:41:42+08:00",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/acn/202612180161.aspx"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbC10N0ozLVkxc1dxYjdJYlB2TlB3Y2JvQ2ppNklUaHhzb3BXTFhGTjJtaWx0cVZLQmNqaU9RTEFlQTZBRmlibnR2THM4UEhjRmpEOEl3dnMyd1RtcGptdU92WElVWjAyaDUwZWt3M1BONFFCVkRxQzZJN1BlS2xyVGdSQ0lsTkxkdWJtS3J3LXdaX3JTVU5VcmwtSDN5YnlYOTFETzdfU2p5OXMtbTU1alZ3?oc=5",
+      "tag": "相關新聞",
+      "title": "中國機器人將採實名制，明年 2 月實施「一機一碼」 - TechNews 科技新報",
+      "source": "TechNews 科技新報",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 09:07:43 GMT"
+    },
+    {
+      "source": "經濟日報",
+      "role": "相關新聞",
+      "title": "中國機器人將採實名制 明年2月實施「一機一碼」 - 經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMll4LTl0OC05YlNBWHI0VzZpcTdtUHVaWWRLUVQtcWJDeEJMWnRsS1F6VTAxLWRpZjFSZkRuZUE3aDFtOWxsS0RKTmxhTVpNUjU4Y3YtZmpxeXNvczBuYUpYckNyNUVXVktCTXI4cnNka0VkOV9QV3hqUzVCSEYzRdIBX0FVX3lxTFBpTGRNMGhKQ1l6bFBncVBhUW1KMk1sY3VEU3B3aktGT1Q1MGg2RjMwemFhck0yUXQ4NGQzc0RHWnRJS251a2RuRDFjOVdXS3ZDcUZOODREbllPd0pPYUFR?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:54:30 GMT",
+      "tag": "相關新聞"
+    }
+  ],
+  "primary_source": {
+    "source": "中央通訊社",
+    "published_at": "2026-12-18T14:41:42+08:00",
+    "summary": "（中央社台北18日電）中國市場監管總局17日批准發布「機器人產品識別碼」國家標準，於2027年2月1日起實施。標準實施後，將透過「一機一碼」賦予機器人身分，實現個體精準識別，產品信息可查、品質責任可溯，協助機器人產業健康有序發展。",
+    "id": "https://www.cna.com.tw/news/acn/202612180161.aspx",
+    "title": "中國機器人將採實名制 明年2月實施「一機一碼」",
+    "batch_code": "N18",
+    "url": "https://www.cna.com.tw/news/acn/202612180161.aspx",
+    "role": "整合採納"
+  },
+  "article_file": "./articles/26/12/18/1218_中國機器人_實名制.json",
+  "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+  "fp": "1218_中國機器人_實名制",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "title": "中國機器人將採實名制，明年 2 月實施「一機一碼」 - TechNews 科技新報",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbC10N0ozLVkxc1dxYjdJYlB2TlB3Y2JvQ2ppNklUaHhzb3BXTFhGTjJtaWx0cVZLQmNqaU9RTEFlQTZBRmlibnR2THM4UEhjRmpEOEl3dnMyd1RtcGptdU92WElVWjAyaDUwZWt3M1BONFFCVkRxQzZJN1BlS2xyVGdSQ0lsTkxkdWJtS3J3LXdaX3JTVU5VcmwtSDN5YnlYOTFETzdfU2p5OXMtbTU1alZ3?oc=5",
+      "tag": "相關新聞",
+      "source": "TechNews 科技新報",
+      "published_at": "Fri, 18 Dec 2026 09:07:43 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMll4LTl0OC05YlNBWHI0VzZpcTdtUHVaWWRLUVQtcWJDeEJMWnRsS1F6VTAxLWRpZjFSZkRuZUE3aDFtOWxsS0RKTmxhTVpNUjU4Y3YtZmpxeXNvczBuYUpYckNyNUVXVktCTXI4cnNka0VkOV9QV3hqUzVCSEYzRdIBX0FVX3lxTFBpTGRNMGhKQ1l6bFBncVBhUW1KMk1sY3VEU3B3aktGT1Q1MGg2RjMwemFhck0yUXQ4NGQzc0RHWnRJS251a2RuRDFjOVdXS3ZDcUZOODREbllPd0pPYUFR?oc=5",
+      "title": "中國機器人將採實名制 明年2月實施「一機一碼」 - 經濟日報",
+      "source": "經濟日報",
+      "published_at": "Fri, 18 Dec 2026 06:54:30 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "TechNews 科技新報",
+    "經濟日報"
+  ],
+  "needs_followup": false,
+  "tag": "中國科技",
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "slot": "run_1827",
+  "notice": "",
+  "category": "科技"
+}

@@ -1,0 +1,108 @@
+{
+  "importance_score": 28.0,
+  "related_links": [
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a062945ebb45bf5f5a7ee08e3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E5%2582%25B3-%25E7%25A7%25BB%25E5%25B7%25A5%25E5%25A4%25B1%25E8%2581%25AF%25E9%259B%2587%25E4%25B8%25BB%25E4%25B8%258D%25E8%2583%25BD%25E8%25A7%25A3%25E9%2599%25A4%25E5%25A5%2591%25E7%25B4%2584-%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E9%25A7%2581%25E6%2596%25A5%25E8%25AC%25A0%25E8%25A8%2580-%25E9%258C%25AF%25E8%25AA%25A4%25E8%25B3%2587%25E8%25A8%258A-075900045.html&c=8851214210326955733&mkt=zh-tw",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.l8tG2GSnP4h7bMvCMIygZg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 23:59:00 GMT",
+      "title": "網傳「移工失聯雇主不能解除契約」 勞動部駁斥謠言：錯誤資訊！"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a062945ebb45bf5f5a7ee08e3&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25A7%25BB%25E5%25B7%25A5%25E5%25A4%25B1%25E8%2581%25AF%25E9%259B%2587%25E4%25B8%25BB%25E4%25B8%258D%25E8%2583%25BD%25E8%25A7%25A3%25E7%25B4%2584%25EF%25BC%259F%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E9%25A7%2581%25E6%2596%25A5%25EF%25BC%259A%25E7%2584%25A1%25E6%2595%2585%25E9%2580%25A3%25E7%25BA%258C%25E6%259B%25A0%25E8%2581%25B73%25E5%25A4%25A9%25E5%258F%25AF%25E7%25B5%2582%25E6%25AD%25A2%25E5%25A5%2591%25E7%25B4%2584-081525864.html&c=17290599771429578266&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "移工失聯雇主不能解約？勞動部駁斥：無故連續曠職3天可終止契約",
+      "published_at": "Fri, 18 Dec 2026 00:15:00 GMT",
+      "source": "tw.stock",
+      "image": "http://www.bing.com/th?id=ONUT.2vOtIxri_tdO-TdoJu1DIw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "【澄清稿】網傳「移工失聯雇主不能解除契約」？勞動部嚴正澄清：此為錯誤訊息！雇主依法可終止勞動契約 - 勞動部全球資訊網",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE41RjJhUEg5YkZUbWVReXQySVJiNVAxckQ5Mk51SnJRdzVGcHJqNDNmOG9rX21zTHFZZG5JZTZZbEtKd3FXMmFHb01rZnJlS0h5Mk4zNzZvSk94c2d4dUE?oc=5",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 07:37:12 GMT",
+      "source": "勞動部全球資訊網"
+    }
+  ],
+  "category": "民生",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "article_file": "./articles/26/12/18/1218_移工失聯_勞動部闢謠.json",
+  "image": "http://www.bing.com/th?id=ONUT.l8tG2GSnP4h7bMvCMIygZg&pid=News",
+  "notice": "",
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "tw.stock",
+    "勞動部全球資訊網"
+  ],
+  "slot": "run_1827",
+  "primary_source": {
+    "published_at": "2026-12-18T16:29:32+08:00",
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "title": "移工失聯雇主不能解除勞動契約？勞動部闢謠",
+    "url": "https://www.cna.com.tw/news/ahel/202612180212.aspx",
+    "batch_code": "N1",
+    "id": "https://www.cna.com.tw/news/ahel/202612180212.aspx",
+    "summary": "（中央社記者吳欣紜台北18日電）近日社群網路流傳「移工失聯雇主不能解除契約、失聯不算曠職」等說法，勞動部今天表示，移工只要曠工達3天，雇主就可以終止契約，網傳說法為錯誤訊息。"
+  },
+  "sources": [
+    {
+      "title": "移工失聯雇主不能解除勞動契約？勞動部闢謠",
+      "published_at": "2026-12-18T16:29:32+08:00",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/ahel/202612180212.aspx",
+      "source": "中央通訊社"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a062945ebb45bf5f5a7ee08e3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25B6%25B2%25E5%2582%25B3-%25E7%25A7%25BB%25E5%25B7%25A5%25E5%25A4%25B1%25E8%2581%25AF%25E9%259B%2587%25E4%25B8%25BB%25E4%25B8%258D%25E8%2583%25BD%25E8%25A7%25A3%25E9%2599%25A4%25E5%25A5%2591%25E7%25B4%2584-%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E9%25A7%2581%25E6%2596%25A5%25E8%25AC%25A0%25E8%25A8%2580-%25E9%258C%25AF%25E8%25AA%25A4%25E8%25B3%2587%25E8%25A8%258A-075900045.html&c=8851214210326955733&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 23:59:00 GMT",
+      "tag": "相關新聞",
+      "title": "網傳「移工失聯雇主不能解除契約」 勞動部駁斥謠言：錯誤資訊！",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.l8tG2GSnP4h7bMvCMIygZg&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "source": "tw.stock",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.2vOtIxri_tdO-TdoJu1DIw&pid=News",
+      "title": "移工失聯雇主不能解約？勞動部駁斥：無故連續曠職3天可終止契約",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b5a062945ebb45bf5f5a7ee08e3&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25A7%25BB%25E5%25B7%25A5%25E5%25A4%25B1%25E8%2581%25AF%25E9%259B%2587%25E4%25B8%25BB%25E4%25B8%258D%25E8%2583%25BD%25E8%25A7%25A3%25E7%25B4%2584%25EF%25BC%259F%25E5%258B%259E%25E5%258B%2595%25E9%2583%25A8%25E9%25A7%2581%25E6%2596%25A5%25EF%25BC%259A%25E7%2584%25A1%25E6%2595%2585%25E9%2580%25A3%25E7%25BA%258C%25E6%259B%25A0%25E8%2581%25B73%25E5%25A4%25A9%25E5%258F%25AF%25E7%25B5%2582%25E6%25AD%25A2%25E5%25A5%2591%25E7%25B4%2584-081525864.html&c=17290599771429578266&mkt=zh-tw",
+      "published_at": "Fri, 18 Dec 2026 00:15:00 GMT"
+    },
+    {
+      "title": "【澄清稿】網傳「移工失聯雇主不能解除契約」？勞動部嚴正澄清：此為錯誤訊息！雇主依法可終止勞動契約 - 勞動部全球資訊網",
+      "published_at": "Fri, 18 Dec 2026 07:37:12 GMT",
+      "source": "勞動部全球資訊網",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE41RjJhUEg5YkZUbWVReXQySVJiNVAxckQ5Mk51SnJRdzVGcHJqNDNmOG9rX21zTHFZZG5JZTZZbEtKd3FXMmFHb01rZnJlS0h5Mk4zNzZvSk94c2d4dUE?oc=5"
+    }
+  ],
+  "updated_at": "2026-12-18T18:27:05+08:00",
+  "background": "針對網路流傳移工失聯雇主無法解除契約之說法，勞動部澄清，依現行法規，移工曠工達3日，雇主即可合法終止勞動契約，呼籲民眾勿信錯誤訊息。",
+  "published_at": "2026-12-18T16:29:32+08:00",
+  "tag": "移工管理",
+  "fp": "1218_移工失聯_勞動部闢謠",
+  "needs_followup": false,
+  "title": "勞動部闢謠：移工曠職達3天 雇主即可終止契約"
+}

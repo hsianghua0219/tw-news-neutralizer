@@ -1,108 +1,108 @@
 {
-  "perspectives": {
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
+  "sources": [
+    {
+      "tag": "整合採納",
+      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
+      "url": "https://www.cna.com.tw/news/aopl/202612170275.aspx",
+      "published_at": "2026-12-17T18:00:47+08:00",
+      "role": "整合採納",
+      "source": "中央通訊社"
     },
-    "side_b": {
-      "label": "",
-      "points": []
+    {
+      "published_at": "Thu, 17 Dec 2026 02:00:47 GMT",
+      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.2O_P5TYRBlaM8GUfkGN0_Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8-%25E5%25B7%25B2%25E6%258B%2586%25E9%2599%25A4%25E4%25B8%25BB%25E8%25A6%2581%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E9%2580%25AE%25E6%258D%259532%25E8%2590%25AC%25E4%25BA%25BA-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%2far-AA2jLN4M&c=5151037481173651835&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "中央社 on MSN"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8%25E6%25B8%2585%25E9%2599%25A4%25E6%2589%2580%25E6%259C%2589%25E5%25A4%25A7%25E5%259E%258B%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583-%25E8%25BF%25912-4%25E8%2590%25AC%25E5%25A4%2596%25E7%25B1%258D%25E4%25BA%25BA%25E5%25A3%25AB%25E8%25A2%25AB%25E9%2581%25A3%25E8%25BF%2594-104307816.html&c=1350641490314109420&mkt=zh-tw",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.bLdUZvTKkZWEZBJz59XTig&pid=News",
+      "published_at": "Thu, 17 Dec 2026 02:42:00 GMT",
+      "title": "柬埔寨清除所有大型詐騙園區「凍結逾3億美元」 近2.4萬外籍人士被遣返"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DcUp4eUkyYm9sQURNOTUtVzIyLVo5WEhtVW9HTnMyaGNZd3phQmU4dkNtTXF3Q3luNlV3NVV5eUhSNUN3TWRiYTN1Z0poSGtVdERtS3ZnV00xQdIBX0FVX3lxTE9ZT3M0UHVtSHJlV29xTnZKQ0ZOT3FFaW5FMmpSTHl5emNHdHdqVllvalU4V1hrUWl0R0Z4RzVmUk5QZ0dHdy14TzVEM0M3VmVza191aVB2TlJMNTlMME5Z?oc=5",
+      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元 - 經濟日報",
+      "published_at": "Thu, 17 Dec 2026 10:12:29 GMT",
+      "source": "經濟日報",
+      "role": "相關新聞"
     }
-  },
+  ],
+  "fp": "1217_柬埔寨詐騙_園區拆除",
+  "notice": "",
+  "article_file": "./articles/26/12/17/1217_柬埔寨詐騙_園區拆除.json",
+  "content_type": "digest",
+  "image": "http://www.bing.com/th?id=ONUT.2O_P5TYRBlaM8GUfkGN0_Q&pid=News",
   "source_names": [
     "中央通訊社",
     "中央社 on MSN",
     "Yahoo奇摩新聞",
     "經濟日報"
   ],
-  "background": "柬埔寨政府宣布打擊網詐成果，已拆除全國主要大型園區，逮捕逾3.2萬人並凍結3億美元資產。當局示警犯罪集團正轉向小型化與分散式運作。",
-  "content_type": "digest",
-  "tag": "跨國詐騙",
-  "category": "國際",
-  "importance_score": 28.0,
-  "slot": "run_2024",
-  "article_file": "./articles/26/12/17/1217_柬埔寨詐騙_園區拆除.json",
-  "sources": [
-    {
-      "source": "中央通訊社",
-      "url": "https://www.cna.com.tw/news/aopl/202612170275.aspx",
-      "role": "整合採納",
-      "published_at": "2026-12-17T18:00:47+08:00",
-      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
-      "tag": "整合採納"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
-      "source": "中央社 on MSN",
-      "image": "http://www.bing.com/th?id=ONUT.2O_P5TYRBlaM8GUfkGN0_Q&pid=News",
-      "published_at": "Thu, 17 Dec 2026 02:00:47 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8-%25E5%25B7%25B2%25E6%258B%2586%25E9%2599%25A4%25E4%25B8%25BB%25E8%25A6%2581%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E9%2580%25AE%25E6%258D%259532%25E8%2590%25AC%25E4%25BA%25BA-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%2far-AA2jLN4M&c=5151037481173651835&mkt=zh-tw"
-    },
-    {
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "柬埔寨清除所有大型詐騙園區「凍結逾3億美元」 近2.4萬外籍人士被遣返",
-      "published_at": "Thu, 17 Dec 2026 02:42:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.bLdUZvTKkZWEZBJz59XTig&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8%25E6%25B8%2585%25E9%2599%25A4%25E6%2589%2580%25E6%259C%2589%25E5%25A4%25A7%25E5%259E%258B%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583-%25E8%25BF%25912-4%25E8%2590%25AC%25E5%25A4%2596%25E7%25B1%258D%25E4%25BA%25BA%25E5%25A3%25AB%25E8%25A2%25AB%25E9%2581%25A3%25E8%25BF%2594-104307816.html&c=1350641490314109420&mkt=zh-tw"
-    },
-    {
-      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元 - 經濟日報",
-      "tag": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DcUp4eUkyYm9sQURNOTUtVzIyLVo5WEhtVW9HTnMyaGNZd3phQmU4dkNtTXF3Q3luNlV3NVV5eUhSNUN3TWRiYTN1Z0poSGtVdERtS3ZnV00xQdIBX0FVX3lxTE9ZT3M0UHVtSHJlV29xTnZKQ0ZOT3FFaW5FMmpSTHl5emNHdHdqVllvalU4V1hrUWl0R0Z4RzVmUk5QZ0dHdy14TzVEM0M3VmVza191aVB2TlJMNTlMME5Z?oc=5",
-      "role": "相關新聞",
-      "source": "經濟日報",
-      "published_at": "Thu, 17 Dec 2026 10:12:29 GMT"
-    }
-  ],
-  "title": "柬埔寨拆除主要詐騙園區 逮捕逾3.2萬人並凍結資產",
-  "needs_followup": false,
-  "image": "http://www.bing.com/th?id=ONUT.2O_P5TYRBlaM8GUfkGN0_Q&pid=News",
-  "primary_source": {
-    "published_at": "2026-12-17T18:00:47+08:00",
-    "summary": "（中央社記者李宗憲曼谷17日專電）柬埔寨政府公布打擊網路詐騙成果，表示已拆除全國主要大型詐騙園區，截至11月底，共查緝1018處疑似詐騙據點，逮捕逾3.2萬人，並凍結逾3億美元資產。不過，當局同時指出，犯罪集團正轉向小型化、分散式運作，增加執法難度。",
-    "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
-    "id": "https://www.cna.com.tw/news/aopl/202612170275.aspx",
-    "batch_code": "N3",
-    "role": "整合採納",
-    "url": "https://www.cna.com.tw/news/aopl/202612170275.aspx",
-    "source": "中央通訊社"
-  },
-  "published_at": "2026-12-17T18:00:47+08:00",
-  "notice": "",
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "generated_at": "2026-12-17T20:24:19+08:00",
-  "fp": "1217_柬埔寨詐騙_園區拆除",
   "related_links": [
     {
       "image": "http://www.bing.com/th?id=ONUT.2O_P5TYRBlaM8GUfkGN0_Q&pid=News",
-      "tag": "相關新聞",
-      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
-      "published_at": "Thu, 17 Dec 2026 02:00:47 GMT",
       "role": "相關新聞",
       "source": "中央社 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8-%25E5%25B7%25B2%25E6%258B%2586%25E9%2599%25A4%25E4%25B8%25BB%25E8%25A6%2581%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E9%2580%25AE%25E6%258D%259532%25E8%2590%25AC%25E4%25BA%25BA-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%2far-AA2jLN4M&c=5151037481173651835&mkt=zh-tw"
+      "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
+      "published_at": "Thu, 17 Dec 2026 02:00:47 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8-%25E5%25B7%25B2%25E6%258B%2586%25E9%2599%25A4%25E4%25B8%25BB%25E8%25A6%2581%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E9%2580%25AE%25E6%258D%259532%25E8%2590%25AC%25E4%25BA%25BA-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%2far-AA2jLN4M&c=5151037481173651835&mkt=zh-tw",
+      "tag": "相關新聞"
     },
     {
-      "published_at": "Thu, 17 Dec 2026 02:42:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8%25E6%25B8%2585%25E9%2599%25A4%25E6%2589%2580%25E6%259C%2589%25E5%25A4%25A7%25E5%259E%258B%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583-%25E8%25BF%25912-4%25E8%2590%25AC%25E5%25A4%2596%25E7%25B1%258D%25E4%25BA%25BA%25E5%25A3%25AB%25E8%25A2%25AB%25E9%2581%25A3%25E8%25BF%2594-104307816.html&c=1350641490314109420&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.bLdUZvTKkZWEZBJz59XTig&pid=News",
       "source": "Yahoo奇摩新聞",
-      "title": "柬埔寨清除所有大型詐騙園區「凍結逾3億美元」 近2.4萬外籍人士被遣返",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 02:42:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.bLdUZvTKkZWEZBJz59XTig&pid=News",
       "tag": "相關新聞",
-      "role": "相關新聞"
+      "title": "柬埔寨清除所有大型詐騙園區「凍結逾3億美元」 近2.4萬外籍人士被遣返",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c88c364e3aaf4cf7e7a60426ec&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%25AC%25E5%259F%2594%25E5%25AF%25A8%25E6%25B8%2585%25E9%2599%25A4%25E6%2589%2580%25E6%259C%2589%25E5%25A4%25A7%25E5%259E%258B%25E8%25A9%2590%25E9%25A8%2599%25E5%259C%2592%25E5%258D%2580-%25E5%2587%258D%25E7%25B5%2590%25E9%2580%25BE3%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583-%25E8%25BF%25912-4%25E8%2590%25AC%25E5%25A4%2596%25E7%25B1%258D%25E4%25BA%25BA%25E5%25A3%25AB%25E8%25A2%25AB%25E9%2581%25A3%25E8%25BF%2594-104307816.html&c=1350641490314109420&mkt=zh-tw"
     },
     {
       "tag": "相關新聞",
-      "source": "經濟日報",
-      "role": "相關新聞",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DcUp4eUkyYm9sQURNOTUtVzIyLVo5WEhtVW9HTnMyaGNZd3phQmU4dkNtTXF3Q3luNlV3NVV5eUhSNUN3TWRiYTN1Z0poSGtVdERtS3ZnV00xQdIBX0FVX3lxTE9ZT3M0UHVtSHJlV29xTnZKQ0ZOT3FFaW5FMmpSTHl5emNHdHdqVllvalU4V1hrUWl0R0Z4RzVmUk5QZ0dHdy14TzVEM0M3VmVza191aVB2TlJMNTlMME5Z?oc=5",
       "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元 - 經濟日報",
-      "published_at": "Thu, 17 Dec 2026 10:12:29 GMT"
+      "published_at": "Thu, 17 Dec 2026 10:12:29 GMT",
+      "source": "經濟日報",
+      "role": "相關新聞"
     }
   ],
-  "supplemental_refs": []
+  "background": "柬埔寨政府宣布打擊網詐成果，已拆除全國主要大型園區，逮捕逾3.2萬人並凍結3億美元資產。當局示警犯罪集團正轉向小型化與分散式運作。",
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "slot": "run_2024",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "published_at": "2026-12-17T18:00:47+08:00",
+  "primary_source": {
+    "title": "柬埔寨：已拆除主要詐騙園區 逮捕3.2萬人、凍結逾3億美元",
+    "summary": "（中央社記者李宗憲曼谷17日專電）柬埔寨政府公布打擊網路詐騙成果，表示已拆除全國主要大型詐騙園區，截至11月底，共查緝1018處疑似詐騙據點，逮捕逾3.2萬人，並凍結逾3億美元資產。不過，當局同時指出，犯罪集團正轉向小型化、分散式運作，增加執法難度。",
+    "batch_code": "N3",
+    "id": "https://www.cna.com.tw/news/aopl/202612170275.aspx",
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/aopl/202612170275.aspx",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T18:00:47+08:00"
+  },
+  "category": "國際",
+  "title": "柬埔寨拆除主要詐騙園區 逮捕逾3.2萬人並凍結資產",
+  "supplemental_refs": [],
+  "tag": "跨國詐騙",
+  "importance_score": 28.0,
+  "needs_followup": false
 }

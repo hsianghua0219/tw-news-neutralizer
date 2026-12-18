@@ -1,96 +1,96 @@
 {
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "supplemental_refs": [],
+  "content_type": "digest",
+  "article_file": "./articles/26/12/17/1217_G20峰會_全球經貿分歧.json",
+  "category": "國際",
+  "slot": "run_1242",
   "google_hot_rank": 13,
-  "needs_followup": false,
   "google_hot_matched": true,
+  "google_hot_score": 11.32,
   "sources": [
     {
       "source": "中央廣播電臺 Rti",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TX3FLc3BudG5ocVlkX05uOUQzQWhzMHktTzBLMnRESHU4YlFtSF94N240SFFaTXRjbmRQQ3dzblc2OFlQTmRJd3RzOXVNV1dOREdkWjFoeG0?oc=5",
-      "role": "整合採納",
       "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變 - Rti 中央廣播電臺",
-      "published_at": "2026-12-17T11:49:41+08:00",
-      "tag": "整合採納"
+      "tag": "整合採納",
+      "role": "整合採納",
+      "published_at": "2026-12-17T11:49:41+08:00"
     },
     {
+      "role": "相關新聞",
       "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變",
       "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E5%2587%25B8%25E9%25A1%25AF%25E5%2590%2584%25E5%259C%258B%25E5%2588%2586%25E6%25AD%25A7-%25E5%2585%25A8%25E7%2590%2583%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582%25E9%259D%25A2%25E8%2587%25A8%25E8%25BD%2589%25E8%25AE%258A-034941736.html&c=13410476339358349389&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 19:49:00 GMT",
       "tag": "相關新聞",
-      "role": "相關新聞"
+      "published_at": "Wed, 16 Dec 2026 19:49:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E5%2587%25B8%25E9%25A1%25AF%25E5%2590%2584%25E5%259C%258B%25E5%2588%2586%25E6%25AD%25A7-%25E5%2585%25A8%25E7%2590%2583%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582%25E9%259D%25A2%25E8%2587%25A8%25E8%25BD%2589%25E8%25AE%258A-034941736.html&c=13410476339358349389&mkt=zh-tw"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135374&c=13759797486082005107&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.O-OhS2vnDNeVDJQmNhKVyw&pid=News",
+      "published_at": "Tue, 15 Dec 2026 19:52:00 GMT",
       "source": "遠見雜誌",
-      "role": "相關新聞",
-      "tag": "相關新聞",
       "title": "G20邁阿密峰會成果如何？川習會難解AI治理分歧、川普不顧歐洲抨擊挺普丁",
-      "published_at": "Tue, 15 Dec 2026 19:52:00 GMT"
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135374&c=13759797486082005107&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.O-OhS2vnDNeVDJQmNhKVyw&pid=News"
     }
   ],
-  "fp": "1217_G20峰會_全球經貿分歧",
+  "image": "http://www.bing.com/th?id=ONUT.O-OhS2vnDNeVDJQmNhKVyw&pid=News",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "published_at": "2026-12-17T11:49:41+08:00",
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 19:49:00 GMT",
+      "tag": "相關新聞",
+      "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E5%2587%25B8%25E9%25A1%25AF%25E5%2590%2584%25E5%259C%258B%25E5%2588%2586%25E6%25AD%25A7-%25E5%2585%25A8%25E7%2590%2583%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582%25E9%259D%25A2%25E8%2587%25A8%25E8%25BD%2589%25E8%25AE%258A-034941736.html&c=13410476339358349389&mkt=zh-tw"
+    },
+    {
+      "published_at": "Tue, 15 Dec 2026 19:52:00 GMT",
+      "tag": "相關新聞",
+      "title": "G20邁阿密峰會成果如何？川習會難解AI治理分歧、川普不顧歐洲抨擊挺普丁",
+      "source": "遠見雜誌",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135374&c=13759797486082005107&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.O-OhS2vnDNeVDJQmNhKVyw&pid=News"
+    }
+  ],
+  "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變",
+  "supplemental_refs": [],
+  "importance_score": 33.9,
+  "needs_followup": false,
   "source_names": [
     "中央廣播電臺 Rti",
     "Yahoo奇摩新聞",
     "遠見雜誌",
     "Rti 中央廣播電臺"
   ],
-  "notice": "",
-  "tag": "G20峰",
-  "google_hot_score": 11.32,
-  "importance_score": 33.9,
   "primary_source": {
-    "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TX3FLc3BudG5ocVlkX05uOUQzQWhzMHktTzBLMnRESHU4YlFtSF94N240SFFaTXRjbmRQQ3dzblc2OFlQTmRJd3RzOXVNV1dOREdkWjFoeG0?oc=5",
-    "source": "中央廣播電臺 Rti",
-    "summary": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變 Rti 中央廣播電臺",
-    "published_at": "2026-12-17T11:49:41+08:00",
     "role": "整合採納",
     "batch_code": "N3",
-    "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變 - Rti 中央廣播電臺",
-    "google_hot_rank": 13,
+    "summary": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變 Rti 中央廣播電臺",
+    "google_hot_score": 11.32,
+    "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TX3FLc3BudG5ocVlkX05uOUQzQWhzMHktTzBLMnRESHU4YlFtSF94N240SFFaTXRjbmRQQ3dzblc2OFlQTmRJd3RzOXVNV1dOREdkWjFoeG0?oc=5",
+    "published_at": "2026-12-17T11:49:41+08:00",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TX3FLc3BudG5ocVlkX05uOUQzQWhzMHktTzBLMnRESHU4YlFtSF94N240SFFaTXRjbmRQQ3dzblc2OFlQTmRJd3RzOXVNV1dOREdkWjFoeG0?oc=5",
     "google_hot_matched": true,
-    "google_hot_score": 11.32
-  },
-  "article_file": "./articles/26/12/17/1217_G20峰會_全球經貿分歧.json",
-  "category": "國際",
-  "related_links": [
-    {
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583%25E5%2587%25B8%25E9%25A1%25AF%25E5%2590%2584%25E5%259C%258B%25E5%2588%2586%25E6%25AD%25A7-%25E5%2585%25A8%25E7%2590%2583%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582%25E9%259D%25A2%25E8%2587%25A8%25E8%25BD%2589%25E8%25AE%258A-034941736.html&c=13410476339358349389&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 19:49:00 GMT"
-    },
-    {
-      "role": "相關新聞",
-      "source": "遠見雜誌",
-      "tag": "相關新聞",
-      "title": "G20邁阿密峰會成果如何？川習會難解AI治理分歧、川普不顧歐洲抨擊挺普丁",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236907466148eeb4c6914e6d02737b&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135374&c=13759797486082005107&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.O-OhS2vnDNeVDJQmNhKVyw&pid=News",
-      "published_at": "Tue, 15 Dec 2026 19:52:00 GMT"
-    }
-  ],
-  "slot": "run_1242",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "published_at": "2026-12-17T11:49:41+08:00",
-  "content_type": "digest",
-  "perspectives": {
-    "side_b": {
-      "label": "",
-      "points": []
-    },
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    }
+    "source": "中央廣播電臺 Rti",
+    "google_hot_rank": 13,
+    "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變 - Rti 中央廣播電臺"
   },
   "background": "G20峰會落幕，各國在貿易與地緣政治議題上分歧明顯，全球經貿關係正處於轉變關鍵期。",
-  "title": "G20峰會凸顯各國分歧 全球經貿關係面臨轉變",
-  "image": "http://www.bing.com/th?id=ONUT.O-OhS2vnDNeVDJQmNhKVyw&pid=News"
+  "notice": "",
+  "fp": "1217_G20峰會_全球經貿分歧",
+  "tag": "G20峰"
 }

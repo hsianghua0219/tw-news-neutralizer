@@ -1,0 +1,108 @@
+{
+  "article_file": "./articles/26/12/18/1218_艾普斯坦_檔案公開.json",
+  "image": "http://www.bing.com/th?id=ONUT.UvMu-qlQwREd0M9UOBpLdQ&pid=News",
+  "content_type": "digest",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "importance_score": 28.0,
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd01951496cb3271cf586752b02&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135438&c=1460852440036944180&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "source": "遠見雜誌",
+      "image": "http://www.bing.com/th?id=ONUT.UvMu-qlQwREd0M9UOBpLdQ&pid=News",
+      "title": "美兩院罕見推翻川普「總統否決權」！艾普斯坦檔案法案過關"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd01951496cb3271cf586752b02&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2585%25B1%25E5%2592%258C%25E9%25BB%25A8%25E5%25A4%25A7%25E5%2580%2592%25E6%2588%2588-%25E5%25B7%259D%25E6%2599%25AE%25E9%2598%25BB%25E6%2593%258B%25E8%2589%25BE%25E6%2599%25AE%25E6%2596%25AF%25E5%259D%25A6%25E6%25AA%2594%25E6%25A1%2588%25E5%2585%25AC%25E9%2596%258B%25E5%25A4%25B1%25E6%2595%2597-%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583415%25E7%25A5%25A8%25E5%25A3%2593%25E5%2580%2592%25E6%2580%25A7%25E6%258E%25A8%25E7%25BF%25BB-230400935.html&c=8762463786832243089&mkt=zh-tw",
+      "title": "共和黨大倒戈！川普阻擋艾普斯坦檔案公開失敗 美國會415票壓倒性推翻",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.eCln3KuhmLf_nYZQC1CR9A&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 15:03:00 GMT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5sOWFwd2g1cmtGajFWUGRyU2sxRVJHTnFxYzY0T3gwelA4bjBTYWczVXRla3hMenlSd0NxVWxmaVUtcGZ5dHNaeVZJNmtKTjdpUEtuM2xVNHA5Mmo4QXRz?oc=5",
+      "published_at": "Thu, 17 Dec 2026 22:00:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "美兩院壓倒性推翻川普否決艾普斯坦檔案法案過關| 國際 - 中央社 CNA",
+      "source": "中央社 CNA"
+    }
+  ],
+  "source_names": [
+    "公視新聞網",
+    "遠見雜誌",
+    "Yahoo奇摩新聞",
+    "中央社 CNA"
+  ],
+  "sources": [
+    {
+      "role": "整合採納",
+      "published_at": "2026-12-18T09:42:05+08:00",
+      "source": "公視新聞網",
+      "title": "美國會跨黨派推翻川普否決權 要求公開艾普斯坦案資料",
+      "url": "https://news.pts.org.tw/article/840549",
+      "tag": "整合採納"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd01951496cb3271cf586752b02&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135438&c=1460852440036944180&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "遠見雜誌",
+      "title": "美兩院罕見推翻川普「總統否決權」！艾普斯坦檔案法案過關",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.UvMu-qlQwREd0M9UOBpLdQ&pid=News",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 15:03:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd01951496cb3271cf586752b02&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2585%25B1%25E5%2592%258C%25E9%25BB%25A8%25E5%25A4%25A7%25E5%2580%2592%25E6%2588%2588-%25E5%25B7%259D%25E6%2599%25AE%25E9%2598%25BB%25E6%2593%258B%25E8%2589%25BE%25E6%2599%25AE%25E6%2596%25AF%25E5%259D%25A6%25E6%25AA%2594%25E6%25A1%2588%25E5%2585%25AC%25E9%2596%258B%25E5%25A4%25B1%25E6%2595%2597-%25E7%25BE%258E%25E5%259C%258B%25E6%259C%2583415%25E7%25A5%25A8%25E5%25A3%2593%25E5%2580%2592%25E6%2580%25A7%25E6%258E%25A8%25E7%25BF%25BB-230400935.html&c=8762463786832243089&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.eCln3KuhmLf_nYZQC1CR9A&pid=News",
+      "role": "相關新聞",
+      "title": "共和黨大倒戈！川普阻擋艾普斯坦檔案公開失敗 美國會415票壓倒性推翻",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "source": "中央社 CNA",
+      "published_at": "Thu, 17 Dec 2026 22:00:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5sOWFwd2g1cmtGajFWUGRyU2sxRVJHTnFxYzY0T3gwelA4bjBTYWczVXRla3hMenlSd0NxVWxmaVUtcGZ5dHNaeVZJNmtKTjdpUEtuM2xVNHA5Mmo4QXRz?oc=5",
+      "title": "美兩院壓倒性推翻川普否決艾普斯坦檔案法案過關| 國際 - 中央社 CNA",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "published_at": "2026-12-18T09:42:05+08:00",
+  "needs_followup": false,
+  "slot": "run_1158",
+  "category": "國際",
+  "title": "美參眾院推翻川普否決 要求公開艾普斯坦案檔案",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "tag": "美國政治",
+  "background": "美國國會以壓倒性票數推翻總統川普對公開艾普斯坦檔案的否決權，迫使政府必須公布與該名已故性犯罪者相關的調查檔案。",
+  "supplemental_refs": [],
+  "fp": "1218_艾普斯坦_檔案公開",
+  "primary_source": {
+    "url": "https://news.pts.org.tw/article/840549",
+    "batch_code": "N7",
+    "id": "https://news.pts.org.tw/article/840549",
+    "role": "整合採納",
+    "source": "公視新聞網",
+    "summary": "美國國會展現罕見跨黨派共識，眾議院與參議院接力以壓倒性票數，推翻總統川普的否決，迫使川普政府必須公布更多，與已故性犯罪者艾普斯坦相關的檔案。川普先前在法案即將生效前夕，緊急行使否決權，並揚言若重送將一再否決；但兩院都跨過三分之二門檻推翻否決，讓法案直接生效，也凸顯川普在華府的影響力正面臨嚴峻考驗。",
+    "published_at": "2026-12-18T09:42:05+08:00",
+    "title": "美國會跨黨派推翻川普否決權 要求公開艾普斯坦案資料"
+  },
+  "notice": ""
+}

@@ -1,45 +1,14 @@
 {
-  "tag": "外交",
-  "category": "國際",
-  "supplemental_refs": [],
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "slot": "run_1242",
+  "background": "宏都拉斯國會通過成立友台小組，獲8成以上議員支持，旨在促進科技、公衛及農業等領域交流。",
+  "importance_score": 28.0,
+  "fp": "1217_宏都拉斯_友台小組",
+  "published_at": "2026-12-17T11:35:02+08:00",
   "notice": "",
   "title": "宏都拉斯國會通過動議成立友台小組 獲逾8成支持",
-  "background": "宏都拉斯國會通過成立友台小組，獲8成以上議員支持，旨在促進科技、公衛及農業等領域交流。",
-  "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-  "sources": [
-    {
-      "tag": "整合採納",
-      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持",
-      "role": "整合採納",
-      "url": "https://www.cna.com.tw/news/aipl/202612170087.aspx",
-      "published_at": "2026-12-17T11:35:02+08:00",
-      "source": "中央通訊社"
-    },
-    {
-      "role": "相關新聞",
-      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690d6bdd43f195587bb64a93765c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%258F%25E9%2583%25BD%25E6%258B%2589%25E6%2596%25AF%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E5%258B%2595%25E8%25AD%25B0%25E6%2588%2590%25E7%25AB%258B%25E5%258F%258B%25E5%258F%25B0%25E5%25B0%258F%25E7%25B5%2584-%25E9%2580%25BE8%25E6%2588%2590%25E8%25AD%25B0%25E5%2593%25A1%25E6%2594%25AF%25E6%258C%2581-033502565.html&c=4112690200979941780&mkt=zh-tw"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 03:45:57 GMT",
-      "source": "經濟日報",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持 - 經濟日報",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNVW9RV2lCSExwemdqOUpJLUNUNlEwM1RFOTkzVHZHejctN1dKRE5kYzliUjZRd3BOMWxQLWUwMk1HcjFLcTk4LWJ0alVpSk1uTEhnTnJjeXVad9IBX0FVX3lxTFBoeEYwam9iUFRMclVjdFNMbnI4cGxabkI4eHRScmFXeFVQVks0NHV5a25YSWR1aF9tTjZvQnBhaXZDUDY2RGU4Sl9vUW1PVS1KS0lwYTdMbmlNek5LRlEw?oc=5"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxPV1Z5YlBFNXFQOUhiOXRvQTBncUZmUU0xMWdmR1pyZ2gyWlpsZU5aZDdsSWNUc1ppQThRckJiOTZNMkR0RmluN1VUTXY3WXFZcWg4N3BwbzlyaVFFYWNXZEpmbTRLWGlSZlNrUmZ2ZG9KYnFGSXZsZF9aOXpOQ0ZxQ0JPSHR3cHV4dlFNMlRSY3Y5WjA3VWFTMzJYb19qMUZNYjNEc3dRbVlNanIwWXBsU0tMUVBPclhqb1hkU1BoVV9vamszQlZtRW81aHZMQkMtQWRDOFRZdEp3QkozS2hSZlRkdTVjQ25RTVJUTGtxMjJJV2duMm1MbWV6TVlON0dMYUttWTkyU1RLZlBBdUFPQUhZZXZUeVJEWXZzYW1fOFpndk5LU25jd0JxaFJySUV0NWF3TlRKUTBLT0wzRUFpaEJPS0xyWE9PZXpQTVN1c2xSYUwwTURDR2FYZmtLR0tfa3RUQzdaYkw1dnhsQkdfcjlteUF4UWZZdUFVdDRxaUlQRkNjR05hazc1b1VXZW9qVExtM0hOdjRlbThhcF9UOTBlb1E3Zw?oc=5",
-      "published_at": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "title": "台宏復交有新進展？宏都拉斯執政黨議員訪台 當面向林佳龍表態了 - Yahoo新聞",
-      "role": "相關新聞",
-      "source": "Yahoo新聞",
-      "tag": "相關新聞"
-    }
-  ],
+  "category": "國際",
+  "needs_followup": false,
   "source_names": [
     "中央通訊社",
     "Yahoo奇摩新聞",
@@ -47,58 +16,89 @@
     "Yahoo新聞"
   ],
   "perspectives": {
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    },
     "side_b": {
       "points": [],
       "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
     }
   },
-  "content_type": "digest",
-  "importance_score": 28.0,
-  "published_at": "2026-12-17T11:35:02+08:00",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "tag": "外交",
+  "article_file": "./articles/26/12/17/1217_宏都拉斯_友台小組.json",
   "primary_source": {
-    "role": "整合採納",
-    "batch_code": "N10",
     "id": "https://www.cna.com.tw/news/aipl/202612170087.aspx",
+    "url": "https://www.cna.com.tw/news/aipl/202612170087.aspx",
+    "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持",
     "source": "中央通訊社",
+    "role": "整合採納",
     "summary": "（中央社記者楊堯茹台北17日電）宏都拉斯國會通過動議成立國會友好暨合作小組案，期盼拓展雙邊國會對話，並促進科技、公衛、農業等領域政策交流。外交部發言人蕭光偉表示，此動議獲得8成以上議員簽署支持，此為推動台宏關係正向發展邁出重要一步。",
     "published_at": "2026-12-17T11:35:02+08:00",
-    "url": "https://www.cna.com.tw/news/aipl/202612170087.aspx",
-    "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持"
+    "batch_code": "N10"
   },
-  "generated_at": "2026-12-17T12:42:06+08:00",
   "related_links": [
     {
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690d6bdd43f195587bb64a93765c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%258F%25E9%2583%25BD%25E6%258B%2589%25E6%2596%25AF%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E5%258B%2595%25E8%25AD%25B0%25E6%2588%2590%25E7%25AB%258B%25E5%258F%258B%25E5%258F%25B0%25E5%25B0%258F%25E7%25B5%2584-%25E9%2580%25BE8%25E6%2588%2590%25E8%25AD%25B0%25E5%2593%25A1%25E6%2594%25AF%25E6%258C%2581-033502565.html&c=4112690200979941780&mkt=zh-tw",
+      "tag": "相關新聞",
       "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持",
-      "source": "Yahoo奇摩新聞"
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNVW9RV2lCSExwemdqOUpJLUNUNlEwM1RFOTkzVHZHejctN1dKRE5kYzliUjZRd3BOMWxQLWUwMk1HcjFLcTk4LWJ0alVpSk1uTEhnTnJjeXVad9IBX0FVX3lxTFBoeEYwam9iUFRMclVjdFNMbnI4cGxabkI4eHRScmFXeFVQVks0NHV5a25YSWR1aF9tTjZvQnBhaXZDUDY2RGU4Sl9vUW1PVS1KS0lwYTdMbmlNek5LRlEw?oc=5",
       "published_at": "Thu, 17 Dec 2026 03:45:57 GMT",
-      "tag": "相關新聞",
-      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持 - 經濟日報",
       "role": "相關新聞",
+      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持 - 經濟日報",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNVW9RV2lCSExwemdqOUpJLUNUNlEwM1RFOTkzVHZHejctN1dKRE5kYzliUjZRd3BOMWxQLWUwMk1HcjFLcTk4LWJ0alVpSk1uTEhnTnJjeXVad9IBX0FVX3lxTFBoeEYwam9iUFRMclVjdFNMbnI4cGxabkI4eHRScmFXeFVQVks0NHV5a25YSWR1aF9tTjZvQnBhaXZDUDY2RGU4Sl9vUW1PVS1KS0lwYTdMbmlNek5LRlEw?oc=5",
       "source": "經濟日報"
     },
     {
-      "title": "台宏復交有新進展？宏都拉斯執政黨議員訪台 當面向林佳龍表態了 - Yahoo新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxPV1Z5YlBFNXFQOUhiOXRvQTBncUZmUU0xMWdmR1pyZ2gyWlpsZU5aZDdsSWNUc1ppQThRckJiOTZNMkR0RmluN1VUTXY3WXFZcWg4N3BwbzlyaVFFYWNXZEpmbTRLWGlSZlNrUmZ2ZG9KYnFGSXZsZF9aOXpOQ0ZxQ0JPSHR3cHV4dlFNMlRSY3Y5WjA3VWFTMzJYb19qMUZNYjNEc3dRbVlNanIwWXBsU0tMUVBPclhqb1hkU1BoVV9vamszQlZtRW81aHZMQkMtQWRDOFRZdEp3QkozS2hSZlRkdTVjQ25RTVJUTGtxMjJJV2duMm1MbWV6TVlON0dMYUttWTkyU1RLZlBBdUFPQUhZZXZUeVJEWXZzYW1fOFpndk5LU25jd0JxaFJySUV0NWF3TlRKUTBLT0wzRUFpaEJPS0xyWE9PZXpQTVN1c2xSYUwwTURDR2FYZmtLR0tfa3RUQzdaYkw1dnhsQkdfcjlteUF4UWZZdUFVdDRxaUlQRkNjR05hazc1b1VXZW9qVExtM0hOdjRlbThhcF9UOTBlb1E3Zw?oc=5",
+      "role": "相關新聞",
+      "source": "Yahoo新聞",
+      "published_at": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "title": "台宏復交有新進展？宏都拉斯執政黨議員訪台 當面向林佳龍表態了 - Yahoo新聞"
+    }
+  ],
+  "content_type": "digest",
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T11:35:02+08:00",
+      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aipl/202612170087.aspx"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690d6bdd43f195587bb64a93765c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%258F%25E9%2583%25BD%25E6%258B%2589%25E6%2596%25AF%25E5%259C%258B%25E6%259C%2583%25E9%2580%259A%25E9%2581%258E%25E5%258B%2595%25E8%25AD%25B0%25E6%2588%2590%25E7%25AB%258B%25E5%258F%258B%25E5%258F%25B0%25E5%25B0%258F%25E7%25B5%2584-%25E9%2580%25BE8%25E6%2588%2590%25E8%25AD%25B0%25E5%2593%25A1%25E6%2594%25AF%25E6%258C%2581-033502565.html&c=4112690200979941780&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNVW9RV2lCSExwemdqOUpJLUNUNlEwM1RFOTkzVHZHejctN1dKRE5kYzliUjZRd3BOMWxQLWUwMk1HcjFLcTk4LWJ0alVpSk1uTEhnTnJjeXVad9IBX0FVX3lxTFBoeEYwam9iUFRMclVjdFNMbnI4cGxabkI4eHRScmFXeFVQVks0NHV5a25YSWR1aF9tTjZvQnBhaXZDUDY2RGU4Sl9vUW1PVS1KS0lwYTdMbmlNek5LRlEw?oc=5",
+      "title": "宏都拉斯國會通過動議成立友台小組 逾8成議員支持 - 經濟日報",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "published_at": "Thu, 17 Dec 2026 03:45:57 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
       "source": "Yahoo新聞",
       "published_at": "Thu, 03 Dec 2026 08:00:00 GMT",
       "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxPV1Z5YlBFNXFQOUhiOXRvQTBncUZmUU0xMWdmR1pyZ2gyWlpsZU5aZDdsSWNUc1ppQThRckJiOTZNMkR0RmluN1VUTXY3WXFZcWg4N3BwbzlyaVFFYWNXZEpmbTRLWGlSZlNrUmZ2ZG9KYnFGSXZsZF9aOXpOQ0ZxQ0JPSHR3cHV4dlFNMlRSY3Y5WjA3VWFTMzJYb19qMUZNYjNEc3dRbVlNanIwWXBsU0tMUVBPclhqb1hkU1BoVV9vamszQlZtRW81aHZMQkMtQWRDOFRZdEp3QkozS2hSZlRkdTVjQ25RTVJUTGtxMjJJV2duMm1MbWV6TVlON0dMYUttWTkyU1RLZlBBdUFPQUhZZXZUeVJEWXZzYW1fOFpndk5LU25jd0JxaFJySUV0NWF3TlRKUTBLT0wzRUFpaEJPS0xyWE9PZXpQTVN1c2xSYUwwTURDR2FYZmtLR0tfa3RUQzdaYkw1dnhsQkdfcjlteUF4UWZZdUFVdDRxaUlQRkNjR05hazc1b1VXZW9qVExtM0hOdjRlbThhcF9UOTBlb1E3Zw?oc=5",
-      "tag": "相關新聞",
-      "role": "相關新聞"
+      "title": "台宏復交有新進展？宏都拉斯執政黨議員訪台 當面向林佳龍表態了 - Yahoo新聞",
+      "tag": "相關新聞"
     }
   ],
-  "needs_followup": false,
-  "slot": "run_1242",
-  "fp": "1217_宏都拉斯_友台小組",
-  "article_file": "./articles/26/12/17/1217_宏都拉斯_友台小組.json",
-  "updated_at": "2026-12-17T12:42:06+08:00"
+  "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+  "supplemental_refs": []
 }

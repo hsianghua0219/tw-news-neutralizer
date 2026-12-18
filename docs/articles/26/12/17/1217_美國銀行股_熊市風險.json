@@ -1,91 +1,91 @@
 {
-  "related_links": [
+  "sources": [
     {
+      "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮",
+      "published_at": "2026-12-17T11:47:13+08:00",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612170093.aspx",
+      "source": "中央通訊社",
+      "role": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.grsibVs2KDhvH-eYO6bJhw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f%25E7%25BE%258E%25E5%259C%258B%25E9%258A%2580%25E8%25A1%258C%25E8%2582%25A1%25E9%2580%25A312%25E8%25B7%258C%25E5%2589%25B5%25E7%25B4%2580%25E9%258C%2584-%25E9%2580%25B2%25E5%2585%25A5%25E7%2586%258A%25E5%25B8%2582%25E5%25BC%2595%25E7%2599%25BC%25E7%25BE%258E%25E8%2582%25A1%25E5%25A4%259A%25E9%25A0%25AD%25E7%2596%2591%25E6%2585%25AE%2far-AA2jJbZe&c=6745245813568455976&mkt=zh-tw",
+      "source": "中央社 on MSN",
       "role": "相關新聞",
       "tag": "相關新聞",
       "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮",
-      "source": "中央社 on MSN",
-      "published_at": "Wed, 16 Dec 2026 19:47:13 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f%25E7%25BE%258E%25E5%259C%258B%25E9%258A%2580%25E8%25A1%258C%25E8%2582%25A1%25E9%2580%25A312%25E8%25B7%258C%25E5%2589%25B5%25E7%25B4%2580%25E9%258C%2584-%25E9%2580%25B2%25E5%2585%25A5%25E7%2586%258A%25E5%25B8%2582%25E5%25BC%2595%25E7%2599%25BC%25E7%25BE%258E%25E8%2582%25A1%25E5%25A4%259A%25E9%25A0%25AD%25E7%2596%2591%25E6%2585%25AE%2far-AA2jJbZe&c=6745245813568455976&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.grsibVs2KDhvH-eYO6bJhw&pid=News"
+      "published_at": "Wed, 16 Dec 2026 19:47:13 GMT"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.2nwYon5mzieiGQZWw4rR-w&pid=News",
-      "source": "工商時報",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
       "title": "美股多頭拉警報？美國2大銀行ETF創史上最長連跌紀錄 高盛揭2大隱憂",
+      "image": "http://www.bing.com/th?id=ONUT.2nwYon5mzieiGQZWw4rR-w&pid=News",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "tag": "相關新聞",
       "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701135-430702&c=13059568232108829275&mkt=zh-tw"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701135-430702&c=13059568232108829275&mkt=zh-tw",
+      "source": "工商時報"
     }
   ],
-  "article_file": "./articles/26/12/17/1217_美國銀行股_熊市風險.json",
-  "primary_source": {
-    "id": "https://www.cna.com.tw/news/aopl/202612170093.aspx",
-    "published_at": "2026-12-17T11:47:13+08:00",
-    "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮",
-    "summary": "（中央社紐約16日綜合外電報導）美國銀行股年底前跌勢加劇，銀行類股ETF連續12個交易日下滑，寫下史上最長連跌紀錄，部分銀行股更已跌入熊市。分析師指出，殖利率曲線趨平、網路安全風險升高，正對銀行業形成壓力，引發市場對美股多頭行情能否延續的疑慮。",
-    "role": "整合採納",
-    "url": "https://www.cna.com.tw/news/aopl/202612170093.aspx",
-    "source": "中央通訊社",
-    "batch_code": "N16"
-  },
   "notice": "",
-  "slot": "run_1242",
-  "supplemental_refs": [],
-  "background": "美國銀行類股ETF連續12個交易日下跌，創下歷史紀錄，部分個股進入熊市，引發市場對美股多頭行情的擔憂。",
-  "published_at": "2026-12-17T11:47:13+08:00",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "needs_followup": false,
   "perspectives": {
     "side_a": {
-      "label": "重點整理",
-      "points": []
+      "points": [],
+      "label": "重點整理"
     },
     "side_b": {
       "label": "",
       "points": []
     }
   },
-  "fp": "1217_美國銀行股_熊市風險",
+  "generated_at": "2026-12-17T12:42:06+08:00",
   "source_names": [
     "中央通訊社",
     "中央社 on MSN",
     "工商時報"
   ],
-  "content_type": "digest",
-  "category": "國際",
   "image": "http://www.bing.com/th?id=ONUT.grsibVs2KDhvH-eYO6bJhw&pid=News",
-  "title": "美國銀行股連12跌創紀錄 進入熊市引發市場疑慮",
   "importance_score": 20.0,
-  "sources": [
+  "article_file": "./articles/26/12/17/1217_美國銀行股_熊市風險.json",
+  "related_links": [
     {
-      "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮",
-      "url": "https://www.cna.com.tw/news/aopl/202612170093.aspx",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "published_at": "2026-12-17T11:47:13+08:00",
-      "role": "整合採納"
-    },
-    {
+      "source": "中央社 on MSN",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f%25E7%25BE%258E%25E5%259C%258B%25E9%258A%2580%25E8%25A1%258C%25E8%2582%25A1%25E9%2580%25A312%25E8%25B7%258C%25E5%2589%25B5%25E7%25B4%2580%25E9%258C%2584-%25E9%2580%25B2%25E5%2585%25A5%25E7%2586%258A%25E5%25B8%2582%25E5%25BC%2595%25E7%2599%25BC%25E7%25BE%258E%25E8%2582%25A1%25E5%25A4%259A%25E9%25A0%25AD%25E7%2596%2591%25E6%2585%25AE%2far-AA2jJbZe&c=6745245813568455976&mkt=zh-tw",
       "published_at": "Wed, 16 Dec 2026 19:47:13 GMT",
       "image": "http://www.bing.com/th?id=ONUT.grsibVs2KDhvH-eYO6bJhw&pid=News",
-      "source": "中央社 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f%25E7%25BE%258E%25E5%259C%258B%25E9%258A%2580%25E8%25A1%258C%25E8%2582%25A1%25E9%2580%25A312%25E8%25B7%258C%25E5%2589%25B5%25E7%25B4%2580%25E9%258C%2584-%25E9%2580%25B2%25E5%2585%25A5%25E7%2586%258A%25E5%25B8%2582%25E5%25BC%2595%25E7%2599%25BC%25E7%25BE%258E%25E8%2582%25A1%25E5%25A4%259A%25E9%25A0%25AD%25E7%2596%2591%25E6%2585%25AE%2far-AA2jJbZe&c=6745245813568455976&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮",
-      "tag": "相關新聞"
+      "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.2nwYon5mzieiGQZWw4rR-w&pid=News",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "role": "相關新聞",
-      "source": "工商時報",
-      "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236912920a46f6893fe7065beb8ab7&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217701135-430702&c=13059568232108829275&mkt=zh-tw",
-      "title": "美股多頭拉警報？美國2大銀行ETF創史上最長連跌紀錄 高盛揭2大隱憂"
+      "tag": "相關新聞",
+      "title": "美股多頭拉警報？美國2大銀行ETF創史上最長連跌紀錄 高盛揭2大隱憂",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.2nwYon5mzieiGQZWw4rR-w&pid=News",
+      "source": "工商時報",
+      "role": "相關新聞"
     }
   ],
+  "supplemental_refs": [],
+  "content_type": "digest",
   "tag": "金融市場",
-  "updated_at": "2026-12-17T12:42:06+08:00"
+  "fp": "1217_美國銀行股_熊市風險",
+  "needs_followup": false,
+  "category": "國際",
+  "title": "美國銀行股連12跌創紀錄 進入熊市引發市場疑慮",
+  "background": "美國銀行類股ETF連續12個交易日下跌，創下歷史紀錄，部分個股進入熊市，引發市場對美股多頭行情的擔憂。",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "published_at": "2026-12-17T11:47:13+08:00",
+  "slot": "run_1242",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/aopl/202612170093.aspx",
+    "batch_code": "N16",
+    "url": "https://www.cna.com.tw/news/aopl/202612170093.aspx",
+    "summary": "（中央社紐約16日綜合外電報導）美國銀行股年底前跌勢加劇，銀行類股ETF連續12個交易日下滑，寫下史上最長連跌紀錄，部分銀行股更已跌入熊市。分析師指出，殖利率曲線趨平、網路安全風險升高，正對銀行業形成壓力，引發市場對美股多頭行情能否延續的疑慮。",
+    "title": "美國銀行股連12跌創紀錄 進入熊市引發美股多頭疑慮",
+    "role": "整合採納",
+    "published_at": "2026-12-17T11:47:13+08:00",
+    "source": "中央通訊社"
+  }
 }

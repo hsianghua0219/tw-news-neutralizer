@@ -1,0 +1,112 @@
+{
+  "image": "http://www.bing.com/th?id=ONUT.95lB_a3q5Ij45F_6g78txg&pid=News",
+  "primary_source": {
+    "google_fallback": true,
+    "google_hot_score": 10.02,
+    "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxOODVFTGZ2cXhTRUhvbXlDWThubU1PY2dhOWo5U09fMVVTQXZKWVpnd05Fc0wxSWVGOVprdWx0bEFoZ1gyMURWT0h3WFB3YkVIMmdjQU1wTS0tYmdYaWk5NmpiUUJtYXNUMHZxQ1pYZDVyM3JtNVRKSHFpaTlHTXFyRUxqZ1JWdjZJRWZhcm9oWFRrSk1HaWUxVHdPMm9KQk1aQ2ZGSGJ4YlhMcy1mYlM3NldsR2c1YWlXMVNidHdjY3VCVjZURDJZUGVoUEpRWWt2ZFNIelhlQ3lmaEhkWmhybWNNZUxXd1lkWjFhZjVSTHlNNHQ1bFlYbzJTZFJPb2dPS2JpdkhrSzVjMU1HNjBUelRVdEZFckU4MktGLWpQSmJIOXhZc0xzOXJZaTVTZ21QY3B3Z0R5RkVEMGVvaEstQnJBamw2VndUa3RjcmtvaUpONlM0YkNMdi1URHFxcjlqNEt5VXBrVVpJWTRLN1VIaUhUajFKS25OaThrOFhWQWlVVHFnLWNRYW5sREVjaUJEX0Q0YVR5bEt4ai1tYklCZWtxaExmY2ZxSXlJLTZxQUxHbm9faHE5UHZ4VnlUZjVMbGhXclVJcWQ4bU5tNGVTYXFHTQ?oc=5",
+    "id": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxOODVFTGZ2cXhTRUhvbXlDWThubU1PY2dhOWo5U09fMVVTQXZKWVpnd05Fc0wxSWVGOVprdWx0bEFoZ1gyMURWT0h3WFB3YkVIMmdjQU1wTS0tYmdYaWk5NmpiUUJtYXNUMHZxQ1pYZDVyM3JtNVRKSHFpaTlHTXFyRUxqZ1JWdjZJRWZhcm9oWFRrSk1HaWUxVHdPMm9KQk1aQ2ZGSGJ4YlhMcy1mYlM3NldsR2c1YWlXMVNidHdjY3VCVjZURDJZUGVoUEpRWWt2ZFNIelhlQ3lmaEhkWmhybWNNZUxXd1lkWjFhZjVSTHlNNHQ1bFlYbzJTZFJPb2dPS2JpdkhrSzVjMU1HNjBUelRVdEZFckU4MktGLWpQSmJIOXhZc0xzOXJZaTVTZ21QY3B3Z0R5RkVEMGVvaEstQnJBamw2VndUa3RjcmtvaUpONlM0YkNMdi1URHFxcjlqNEt5VXBrVVpJWTRLN1VIaUhUajFKS25OaThrOFhWQWlVVHFnLWNRYW5sREVjaUJEX0Q0YVR5bEt4ai1tYklCZWtxaExmY2ZxSXlJLTZxQUxHbm9faHE5UHZ4VnlUZjVMbGhXclVJcWQ4bU5tNGVTYXFHTQ?oc=5",
+    "source": "Yahoo股市",
+    "google_hot_rank": 15,
+    "published_at": "2026-12-18T09:30:00+08:00",
+    "summary": "【Yahoo早盤】台股一度漲逾1100點重返3萬9 分析師陳石輝：想買股下半場再進場 Yahoo股市 台股開盤秒破3萬9！指數暴漲逾1,100點 台積電開2155元 Yahoo股市 台股開高一度強漲逾1,100點挑戰39K！營建股剽悍 台積電遇月線添壓 UDN 台股重返3萬9！台積電狂飆 指數漲逾1100點 自由財經 2天狂噴2160點！台股重返38267點 專家喊「今晚保留體力」：3大事連環爆 三立新聞",
+    "title": "台股一度漲逾1100點重返3萬9 分析師陳石輝：想買股下半場再進場",
+    "batch_code": "N9",
+    "role": "整合採納"
+  },
+  "needs_followup": false,
+  "background": "台股盤中一度大漲逾1100點，重返3萬9千點關卡，分析師提醒投資人應關注市場波動，建議採取分批進場策略。",
+  "importance_score": 35.0,
+  "source_names": [
+    "Yahoo股市",
+    "聯合新聞網",
+    "東森財經 on MSN",
+    "口袋證券"
+  ],
+  "title": "台股盤中強彈逾千點 分析師建議審慎操作",
+  "notice": "",
+  "google_hot_rank": 15,
+  "slot": "run_1158",
+  "google_fallback": true,
+  "google_hot_score": 10.02,
+  "published_at": "2026-12-18T09:30:00+08:00",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "supplemental_refs": [],
+  "fp": "1218_台股反彈_市場分析",
+  "sources": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxOODVFTGZ2cXhTRUhvbXlDWThubU1PY2dhOWo5U09fMVVTQXZKWVpnd05Fc0wxSWVGOVprdWx0bEFoZ1gyMURWT0h3WFB3YkVIMmdjQU1wTS0tYmdYaWk5NmpiUUJtYXNUMHZxQ1pYZDVyM3JtNVRKSHFpaTlHTXFyRUxqZ1JWdjZJRWZhcm9oWFRrSk1HaWUxVHdPMm9KQk1aQ2ZGSGJ4YlhMcy1mYlM3NldsR2c1YWlXMVNidHdjY3VCVjZURDJZUGVoUEpRWWt2ZFNIelhlQ3lmaEhkWmhybWNNZUxXd1lkWjFhZjVSTHlNNHQ1bFlYbzJTZFJPb2dPS2JpdkhrSzVjMU1HNjBUelRVdEZFckU4MktGLWpQSmJIOXhZc0xzOXJZaTVTZ21QY3B3Z0R5RkVEMGVvaEstQnJBamw2VndUa3RjcmtvaUpONlM0YkNMdi1URHFxcjlqNEt5VXBrVVpJWTRLN1VIaUhUajFKS25OaThrOFhWQWlVVHFnLWNRYW5sREVjaUJEX0Q0YVR5bEt4ai1tYklCZWtxaExmY2ZxSXlJLTZxQUxHbm9faHE5UHZ4VnlUZjVMbGhXclVJcWQ4bU5tNGVTYXFHTQ?oc=5",
+      "role": "整合採納",
+      "title": "台股一度漲逾1100點重返3萬9 分析師陳石輝：想買股下半場再進場",
+      "tag": "整合採納",
+      "source": "Yahoo股市",
+      "published_at": "2026-12-18T09:30:00+08:00"
+    },
+    {
+      "source": "聯合新聞網",
+      "role": "相關新聞",
+      "published_at": "Mon, 14 Dec 2026 07:29:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.95lB_a3q5Ij45F_6g78txg&pid=News",
+      "title": "台股收漲逾200點 投顧：呈弱勢反彈、市場追價意願低",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdc22754b7db795c75ba1d46f87&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939257&c=1230858831787044412&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "title": "台股強彈是W底？杜金龍點「14檔黑馬」迎補漲行情",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdc22754b7db795c75ba1d46f87&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258F%25B0%25E8%2582%25A1%25E5%25BC%25B7%25E5%25BD%2588%25E6%2598%25AFw%25E5%25BA%2595%25E6%259D%259C%25E9%2587%2591%25E9%25BE%258D%25E9%25BB%259E-14%25E6%25AA%2594%25E9%25BB%2591%25E9%25A6%25AC-%25E8%25BF%258E%25E8%25A3%259C%25E6%25BC%25B2%25E8%25A1%258C%25E6%2583%2585%2far-AA2jPjfy&c=12904649579561033650&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 18:57:00 GMT",
+      "tag": "相關新聞",
+      "source": "東森財經 on MSN"
+    },
+    {
+      "title": "【12/17 台股收盤】為什麼大漲 1,400 點？台積電漲 70 元 - 口袋證券",
+      "published_at": "Thu, 17 Dec 2026 09:03:21 GMT",
+      "source": "口袋證券",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lWUZFQUhQVTJGNkJCTHR6UHh2dHhIUjU5NkFOTkE2bGFpUTZUM0JWMi1qakhsZVJTWHhKTlFsR1FNQWtmb3Jzb3RNLVZqN2FYMXRSZ0dGN1ExYzlod0FVRkdPdE16UQ?oc=5",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    }
+  ],
+  "article_file": "./articles/26/12/18/1218_台股反彈_市場分析.json",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdc22754b7db795c75ba1d46f87&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9939257&c=1230858831787044412&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "published_at": "Mon, 14 Dec 2026 07:29:00 GMT",
+      "title": "台股收漲逾200點 投顧：呈弱勢反彈、市場追價意願低",
+      "image": "http://www.bing.com/th?id=ONUT.95lB_a3q5Ij45F_6g78txg&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "台股強彈是W底？杜金龍點「14檔黑馬」迎補漲行情",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdc22754b7db795c75ba1d46f87&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258F%25B0%25E8%2582%25A1%25E5%25BC%25B7%25E5%25BD%2588%25E6%2598%25AFw%25E5%25BA%2595%25E6%259D%259C%25E9%2587%2591%25E9%25BE%258D%25E9%25BB%259E-14%25E6%25AA%2594%25E9%25BB%2591%25E9%25A6%25AC-%25E8%25BF%258E%25E8%25A3%259C%25E6%25BC%25B2%25E8%25A1%258C%25E6%2583%2585%2far-AA2jPjfy&c=12904649579561033650&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "東森財經 on MSN",
+      "published_at": "Thu, 17 Dec 2026 18:57:00 GMT"
+    },
+    {
+      "source": "口袋證券",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lWUZFQUhQVTJGNkJCTHR6UHh2dHhIUjU5NkFOTkE2bGFpUTZUM0JWMi1qakhsZVJTWHhKTlFsR1FNQWtmb3Jzb3RNLVZqN2FYMXRSZ0dGN1ExYzlod0FVRkdPdE16UQ?oc=5",
+      "published_at": "Thu, 17 Dec 2026 09:03:21 GMT",
+      "title": "【12/17 台股收盤】為什麼大漲 1,400 點？台積電漲 70 元 - 口袋證券"
+    }
+  ],
+  "category": "科技",
+  "content_type": "digest",
+  "tag": "台股"
+}

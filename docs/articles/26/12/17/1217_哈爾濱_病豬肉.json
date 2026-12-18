@@ -1,108 +1,108 @@
 {
-  "content_type": "digest",
-  "background": "針對哈爾濱市屠宰銷售瀕死豬肉並流入多省市的報導，中國官方通報國務院食安辦已介入並掛牌督辦，承諾將依法嚴懲相關違法行為。",
-  "source_names": [
-    "中央通訊社",
-    "新唐人電視台",
-    "華視新聞網",
-    "自由時報"
-  ],
-  "slot": "run_0250",
-  "sources": [
-    {
-      "role": "整合採納",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
-      "published_at": "2026-12-17T22:55:33+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612170377.aspx"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f17%2fa104160015.html&c=16062404924657078130&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "role": "相關新聞",
-      "title": "哈爾濱病豬肉流向成謎 揭黑報導遭刪",
-      "tag": "相關新聞",
-      "source": "新唐人電視台",
-      "image": "http://www.bing.com/th?id=ONUT.Lh72knsCBsTUJeFSfLnLJg&pid=News"
-    },
-    {
-      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173113211.html&c=15826793453059297482&mkt=zh-tw",
-      "published_at": "Thu, 17 Dec 2026 00:55:00 GMT",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uR3dkNDRkSlNVYmNwNDJ6TDF0TF95RGFYOFhmMHpZQ2gteDNCNW9WRVQ2S3lLeXQwZ1lEOGRBdlF5cGF4V21SaHZCX2lhX0tBVVBGeWdQc2h5V2tPWjRnUWc0YWs0Z9IBa0FVX3lxTE9FOEdDWjNGRmNmWnh4UmRLR25xcFZjSlZ3anctSUVnZmlzZVVycC1XSU90M0lETUdwekV0VGVSVnBaQ1RJcHNDdHJyc3VUeDAwM3lScUFTU19MbVpheG5sYWhZZ0lZQm95R3RF?oc=5",
-      "role": "相關新聞",
-      "source": "自由時報",
-      "tag": "相關新聞",
-      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦 - 自由時報",
-      "published_at": "Thu, 17 Dec 2026 15:15:01 GMT"
-    }
-  ],
+  "supplemental_refs": [],
+  "generated_at": "2026-12-18T02:50:11+08:00",
   "perspectives": {
     "side_a": {
       "label": "重點整理",
       "points": []
     },
     "side_b": {
-      "label": "",
-      "points": []
+      "points": [],
+      "label": ""
     }
   },
-  "image": "http://www.bing.com/th?id=ONUT.Lh72knsCBsTUJeFSfLnLJg&pid=News",
-  "tag": "食安風波",
-  "importance_score": 28.0,
+  "category": "國際",
+  "needs_followup": false,
+  "source_names": [
+    "中央通訊社",
+    "新唐人電視台",
+    "華視新聞網",
+    "自由時報"
+  ],
   "title": "哈爾濱病豬肉流向多省 中國國務院掛牌督辦",
-  "primary_source": {
-    "summary": "（中央社記者張淑伶北京17日電）陸媒日前揭露黑龍江省哈爾濱市屠宰銷售瀕死豬肉，而且這些豬肉流入多省市，隨後這篇報導被撤。官方今天通報，中國國務院食安辦高度重視此事，已對該起事件查處掛牌督辦，將依法嚴懲重處。",
-    "role": "整合採納",
-    "batch_code": "N3",
-    "source": "中央通訊社",
-    "published_at": "2026-12-17T22:55:33+08:00",
-    "id": "https://www.cna.com.tw/news/acn/202612170377.aspx",
-    "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
-    "url": "https://www.cna.com.tw/news/acn/202612170377.aspx"
-  },
+  "fp": "1217_哈爾濱_病豬肉",
+  "content_type": "digest",
   "related_links": [
     {
-      "tag": "相關新聞",
-      "title": "哈爾濱病豬肉流向成謎 揭黑報導遭刪",
-      "source": "新唐人電視台",
+      "image": "http://www.bing.com/th?id=ONUT.Lh72knsCBsTUJeFSfLnLJg&pid=News",
+      "role": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f17%2fa104160015.html&c=16062404924657078130&mkt=zh-tw",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Lh72knsCBsTUJeFSfLnLJg&pid=News"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173113211.html&c=15826793453059297482&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "published_at": "Thu, 17 Dec 2026 00:55:00 GMT",
-      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
+      "title": "哈爾濱病豬肉流向成謎 揭黑報導遭刪",
       "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "華視新聞網"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f17%2fa104160015.html&c=16062404924657078130&mkt=zh-tw",
+      "source": "新唐人電視台"
     },
     {
-      "published_at": "Thu, 17 Dec 2026 15:15:01 GMT",
+      "source": "華視新聞網",
+      "published_at": "Thu, 17 Dec 2026 00:55:00 GMT",
+      "tag": "相關新聞",
+      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173113211.html&c=15826793453059297482&mkt=zh-tw",
       "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
       "tag": "相關新聞",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uR3dkNDRkSlNVYmNwNDJ6TDF0TF95RGFYOFhmMHpZQ2gteDNCNW9WRVQ2S3lLeXQwZ1lEOGRBdlF5cGF4V21SaHZCX2lhX0tBVVBGeWdQc2h5V2tPWjRnUWc0YWs0Z9IBa0FVX3lxTE9FOEdDWjNGRmNmWnh4UmRLR25xcFZjSlZ3anctSUVnZmlzZVVycC1XSU90M0lETUdwekV0VGVSVnBaQ1RJcHNDdHJyc3VUeDAwM3lScUFTU19MbVpheG5sYWhZZ0lZQm95R3RF?oc=5",
       "source": "自由時報",
-      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦 - 自由時報"
+      "role": "相關新聞",
+      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦 - 自由時報",
+      "published_at": "Thu, 17 Dec 2026 15:15:01 GMT"
     }
   ],
-  "notice": "",
+  "primary_source": {
+    "url": "https://www.cna.com.tw/news/acn/202612170377.aspx",
+    "id": "https://www.cna.com.tw/news/acn/202612170377.aspx",
+    "summary": "（中央社記者張淑伶北京17日電）陸媒日前揭露黑龍江省哈爾濱市屠宰銷售瀕死豬肉，而且這些豬肉流入多省市，隨後這篇報導被撤。官方今天通報，中國國務院食安辦高度重視此事，已對該起事件查處掛牌督辦，將依法嚴懲重處。",
+    "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
+    "role": "整合採納",
+    "batch_code": "N3",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T22:55:33+08:00"
+  },
   "article_file": "./articles/26/12/17/1217_哈爾濱_病豬肉.json",
-  "supplemental_refs": [],
-  "fp": "1217_哈爾濱_病豬肉",
-  "generated_at": "2026-12-18T02:50:11+08:00",
-  "category": "國際",
-  "updated_at": "2026-12-18T02:50:11+08:00",
-  "needs_followup": false,
-  "published_at": "2026-12-17T22:55:33+08:00"
+  "notice": "",
+  "importance_score": 28.0,
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
+      "url": "https://www.cna.com.tw/news/acn/202612170377.aspx",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T22:55:33+08:00"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f17%2fa104160015.html&c=16062404924657078130&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Lh72knsCBsTUJeFSfLnLJg&pid=News",
+      "source": "新唐人電視台",
+      "title": "哈爾濱病豬肉流向成謎 揭黑報導遭刪",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 00:55:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2ff27248cdb935f947e96c8085&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173113211.html&c=15826793453059297482&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "source": "華視新聞網",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "title": "哈爾濱病豬屠宰流向多省市風波延燒 中國國務院食安辦掛牌督辦 - 自由時報",
+      "source": "自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uR3dkNDRkSlNVYmNwNDJ6TDF0TF95RGFYOFhmMHpZQ2gteDNCNW9WRVQ2S3lLeXQwZ1lEOGRBdlF5cGF4V21SaHZCX2lhX0tBVVBGeWdQc2h5V2tPWjRnUWc0YWs0Z9IBa0FVX3lxTE9FOEdDWjNGRmNmWnh4UmRLR25xcFZjSlZ3anctSUVnZmlzZVVycC1XSU90M0lETUdwekV0VGVSVnBaQ1RJcHNDdHJyc3VUeDAwM3lScUFTU19MbVpheG5sYWhZZ0lZQm95R3RF?oc=5",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 15:15:01 GMT"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.Lh72knsCBsTUJeFSfLnLJg&pid=News",
+  "tag": "食安風波",
+  "background": "針對哈爾濱市屠宰銷售瀕死豬肉並流入多省市的報導，中國官方通報國務院食安辦已介入並掛牌督辦，承諾將依法嚴懲相關違法行為。",
+  "slot": "run_0250",
+  "published_at": "2026-12-17T22:55:33+08:00",
+  "updated_at": "2026-12-18T02:50:11+08:00"
 }

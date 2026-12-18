@@ -1,0 +1,454 @@
+{
+  "mode": "full",
+  "stage1_log": {
+    "edition_candidate_count": 9,
+    "pre_triage": {
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemma-4-31b-it"
+      ],
+      "kept_count": 34,
+      "batch_count": 4,
+      "status": "ok",
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "usage": {
+        "candidates_tokens": 560,
+        "total_tokens": 2465,
+        "prompt_tokens": 1905
+      },
+      "input_count": 46,
+      "dropped_count": 12
+    },
+    "event_count": 20,
+    "skipped_edition_no_progress": 0,
+    "append_update_count": 0,
+    "invalid_match_dropped": 0,
+    "usage": {
+      "prompt_tokens": 17367,
+      "total_tokens": 21914,
+      "candidates_tokens": 4547
+    },
+    "skipped_digest_hits": 1
+  },
+  "stage2_log": {
+    "system_status_file": "firestore://system_status/main",
+    "failed_count": 0,
+    "append_ok_count": 0,
+    "edition_file": "firestore://articles",
+    "usage": {
+      "total_tokens": 12765,
+      "prompt_tokens": 6432,
+      "candidates_tokens": 1941
+    },
+    "total_events": 3,
+    "skipped_no_progress_count": 0,
+    "edition_ok_count": 3,
+    "articles": [
+      {
+        "content_type": "edition",
+        "status": "ok",
+        "mode": "new",
+        "fp": "1218_宜陽軍艦_火警殉職",
+        "article_file": "./articles/26/12/18/1218_宜陽軍艦_火警殉職.json",
+        "error": null,
+        "usage": {
+          "prompt_tokens": 1894,
+          "total_tokens": 2394,
+          "candidates_tokens": 500
+        }
+      },
+      {
+        "mode": "new_stage",
+        "fp": "1218_立院總預算_新階段",
+        "article_file": "./articles/26/12/18/1218_立院總預算_新階段.json",
+        "error": null,
+        "status": "ok",
+        "content_type": "edition",
+        "usage": {
+          "candidates_tokens": 538,
+          "prompt_tokens": 2315,
+          "total_tokens": 5554
+        }
+      },
+      {
+        "article_file": "./articles/26/12/18/1218_輝達晶片_走私管制.json",
+        "usage": {
+          "prompt_tokens": 2223,
+          "candidates_tokens": 903,
+          "total_tokens": 4817
+        },
+        "content_type": "edition",
+        "mode": "new",
+        "fp": "1218_輝達晶片_走私管制",
+        "status": "ok",
+        "error": null
+      }
+    ]
+  },
+  "token_summary": {
+    "stage2_tokens": 12765,
+    "phenomenon_tokens": 9821,
+    "total_tokens": 44500,
+    "stage1_tokens": 21914
+  },
+  "errors": [],
+  "phenomenon_log": {
+    "recorded": true,
+    "keyword_used": "",
+    "status": "ok",
+    "phenomenon_id": "",
+    "usage": {
+      "total_tokens": 9821,
+      "candidates_tokens": 508,
+      "prompt_tokens": 7419
+    }
+  },
+  "slot": "run_0124",
+  "collection_log": {
+    "source_stats": [
+      {
+        "is_aggregator": false,
+        "errors": 0,
+        "kept": 3,
+        "priority": 10,
+        "scanned": 25,
+        "source": "公視新聞網"
+      },
+      {
+        "priority": 20,
+        "is_aggregator": false,
+        "scanned": 25,
+        "errors": 0,
+        "kept": 0,
+        "source": "環境資訊中心"
+      },
+      {
+        "kept": 0,
+        "is_aggregator": false,
+        "scanned": 40,
+        "priority": 25,
+        "errors": 0,
+        "source": "上下游 News&Market"
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "errors": 0,
+        "is_aggregator": false,
+        "priority": 30,
+        "scanned": 40,
+        "kept": 9
+      },
+      {
+        "source": "中央通訊社",
+        "scanned": 56,
+        "errors": 0,
+        "kept": 17,
+        "priority": 50,
+        "is_aggregator": false
+      }
+    ],
+    "deduped_skipped": 1,
+    "google_hot_stats": {
+      "matched_direct": 2,
+      "skipped_stale": 2,
+      "skipped_junk": 0,
+      "fallback_added": 21,
+      "already_published": 4,
+      "total": 29
+    },
+    "google_hot_ranking": [
+      {
+        "hot_score": 20.0,
+        "rank": 1,
+        "title": "最大震度5強！日本北海道外海規模7.2地震 搖晃範圍遍及東北、關東",
+        "cluster_count": 5,
+        "matched_sources": [
+          "中央廣播電臺 Rti",
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "[國際] 日本北海道外海規模7.2地震 最大震度5強",
+          "俄羅斯千島群島規模7.2地震 氣象署發布海嘯消息嚴密監視",
+          "北海道規模7.2地震 日本呼籲未來1週警戒"
+        ],
+        "publisher": "udn",
+        "resolution": "matched_direct",
+        "published_at": "2026-12-19T00:39:40+08:00"
+      },
+      {
+        "published_at": "2026-12-18T18:38:00+08:00",
+        "publisher": "東森新聞",
+        "hot_score": 19.23,
+        "rank": 2,
+        "title": "軍艦火警釀死 身分曝光",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-18T18:25:58+08:00",
+        "resolution": "fallback_candidate",
+        "publisher": "udn",
+        "hot_score": 18.46,
+        "title": "昨會面約1小時與鄭麗文談什麼？ 蔣萬安曝給3建議",
+        "cluster_count": 1,
+        "rank": 3
+      },
+      {
+        "published_at": "2026-12-18T18:13:01+08:00",
+        "rank": 4,
+        "resolution": "fallback_candidate",
+        "title": "明天天氣鋒面通過中部以北有雨 晚間冷氣團南下 21日入夜至22日清晨低溫探11℃",
+        "hot_score": 17.71,
+        "publisher": "Yahoo新聞",
+        "cluster_count": 5
+      },
+      {
+        "cluster_count": 5,
+        "rank": 5,
+        "resolution": "fallback_candidate",
+        "publisher": "中央社 CNA",
+        "hot_score": 16.96,
+        "title": "立院通過總預算普發1萬先予動支案白投反對綠全數棄權",
+        "published_at": "2026-12-18T17:22:00+08:00"
+      },
+      {
+        "publisher": "自由時報",
+        "hot_score": 15.49,
+        "published_at": "2026-12-18T17:49:58+08:00",
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "title": "諮委周宇平涉共諜案 台灣智庫聲明：終止一切合作、不容危害國安",
+        "rank": 7
+      },
+      {
+        "rank": 8,
+        "hot_score": 14.77,
+        "publisher": "自由時報",
+        "title": "國民黨團+盧秀燕對抗鄭麗文1人 沈富雄：藍委命快沒了",
+        "published_at": "2026-12-18T23:26:45+08:00",
+        "resolution": "already_published",
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-18T10:31:19+08:00",
+        "cluster_count": 5,
+        "title": "沒地點、沒時間、沒表單！美光桃園工會會員退會卡關 基層無奈求助無門",
+        "publisher": "Yahoo新聞",
+        "hot_score": 14.06,
+        "resolution": "skipped_stale",
+        "rank": 9
+      },
+      {
+        "title": "行政院拍板中正紀念堂轉型「民主教育園區」 蔣萬安說話了| 政治 | 要聞",
+        "rank": 10,
+        "resolution": "already_published",
+        "published_at": "2026-12-18T18:50:37+08:00",
+        "cluster_count": 5,
+        "hot_score": 13.36,
+        "publisher": "udn"
+      },
+      {
+        "rank": 11,
+        "cluster_count": 5,
+        "hot_score": 12.67,
+        "publisher": "Yahoo股市",
+        "resolution": "fallback_candidate",
+        "title": "輝達晶片進大陸就「變磚」？外媒揭驚人代價 2大晶片廠恐被拖下水",
+        "published_at": "2026-12-18T16:11:36+08:00"
+      },
+      {
+        "published_at": "2026-12-18T15:12:00+08:00",
+        "cluster_count": 5,
+        "resolution": "fallback_candidate",
+        "rank": 12,
+        "title": "早盤進場的人哭了？台股開高後一路滑下坡 專家揭罪魁禍首是「它」：表現很驚人 | 張大任",
+        "hot_score": 11.99,
+        "publisher": "風傳媒"
+      },
+      {
+        "publisher": "中時新聞網",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "published_at": "2026-12-18T12:54:33+08:00",
+        "cluster_count": 5,
+        "hot_score": 11.32,
+        "resolution": "matched_direct",
+        "matched_titles": [
+          "美媒：以色列女接觸白宮年輕幕僚 FBI示警慎防美人計"
+        ],
+        "rank": 13,
+        "title": "「滿分美女」是間諜！以色列鎖定川普年輕幕僚驚動中情局- 國際"
+      },
+      {
+        "publisher": "Yahoo新聞",
+        "hot_score": 10.66,
+        "resolution": "fallback_candidate",
+        "title": "北海道史上最慘！老婦被誘買禮物卡、寄金條去東京 1年內遭騙走6.6億",
+        "cluster_count": 1,
+        "published_at": "2026-12-18T16:11:49+08:00",
+        "rank": 14
+      },
+      {
+        "title": "美股四巫日 VS. 富時指數調整生效 台股收盤上漲170點爆量突破兆元",
+        "published_at": "2026-12-18T13:51:02+08:00",
+        "rank": 15,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate",
+        "hot_score": 10.02,
+        "publisher": "udn"
+      },
+      {
+        "rank": 16,
+        "published_at": "2026-12-18T21:10:48+08:00",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "title": "「財次護盤護到血壓飆高」 謝金河喊「擋土牆加碼」：外資狂賣2兆，國安基金5000億擋不住",
+        "publisher": "Yahoo新聞",
+        "hot_score": 9.38
+      },
+      {
+        "rank": 17,
+        "publisher": "工商時報",
+        "hot_score": 8.76,
+        "published_at": "2026-12-18T21:26:00+08:00",
+        "resolution": "fallback_candidate",
+        "title": "台積電跌出黃金買點 反而是進場時機？外媒喊2030年上看「這價位」",
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-18T20:04:00+08:00",
+        "resolution": "fallback_candidate",
+        "hot_score": 8.15,
+        "publisher": "工商時報",
+        "rank": 18,
+        "title": "定存族有福了！公股銀跟進央行升息12／21起存款利率全面調升- 金融",
+        "cluster_count": 5
+      },
+      {
+        "title": "AUTO ONLINE 汽車線上",
+        "rank": 20,
+        "publisher": "AUTO ONLINE 汽車線上",
+        "hot_score": 6.97,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T21:15:02+08:00"
+      },
+      {
+        "rank": 21,
+        "title": "Steam 冬季特賣開跑 多款熱門遊戲下殺一折起",
+        "publisher": "樂聯網",
+        "resolution": "fallback_candidate",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "published_at": "2026-12-18T13:33:24+08:00"
+      },
+      {
+        "publisher": "CMoney",
+        "hot_score": 5.85,
+        "published_at": "2026-12-18T21:09:40+08:00",
+        "cluster_count": 5,
+        "title": "836 集 Nihon Falcom 宣布推出《界之軌跡II》、《空之軌跡the 3rd》完全重製等消息- 股市爆料同學會",
+        "resolution": "fallback_candidate",
+        "rank": 22
+      },
+      {
+        "resolution": "fallback_candidate",
+        "rank": 23,
+        "hot_score": 5.31,
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-18T19:51:00+08:00",
+        "cluster_count": 5,
+        "title": "巴鈺痛批蔣萬安惹議！陳沂力挺孫德榮 狠酸「出道至今最紅」：智商低落"
+      },
+      {
+        "cluster_count": 5,
+        "title": "霍啟山婚禮「信託買單、禮金自留」？財經專欄推演掀熱議 網驚：豪門連紅包都算得精",
+        "rank": 24,
+        "publisher": "Yahoo新聞",
+        "hot_score": 4.79,
+        "resolution": "skipped_stale",
+        "published_at": "2026-12-18T11:05:51+08:00"
+      },
+      {
+        "rank": 25,
+        "published_at": "2026-12-18T15:51:54+08:00",
+        "title": "大樂透頭獎1億！3生肖年底偏財運噴發 意外之財找上門",
+        "resolution": "fallback_candidate",
+        "publisher": "Yahoo新聞",
+        "hot_score": 4.29,
+        "cluster_count": 5
+      },
+      {
+        "title": "甜茶私下常聽鄧麗君 《沙丘：第三部》爆米花指數達90%",
+        "hot_score": 3.8,
+        "publisher": "立報傳媒",
+        "published_at": "2026-12-18T15:32:19+08:00",
+        "rank": 26,
+        "resolution": "fallback_candidate",
+        "cluster_count": 5
+      },
+      {
+        "rank": 27,
+        "cluster_count": 1,
+        "resolution": "fallback_candidate",
+        "title": "新北U18／王建民協助調整 林亞倫完投6局飆8K找回151公里火球",
+        "published_at": "2026-12-18T20:47:41+08:00",
+        "hot_score": 3.34,
+        "publisher": "Yahoo運動"
+      },
+      {
+        "hot_score": 2.9,
+        "publisher": "自由體育",
+        "resolution": "fallback_candidate",
+        "cluster_count": 3,
+        "title": "中職》黃衫軍寄予厚望！再度送到日本取經 兄弟新星吐心聲",
+        "rank": 28,
+        "published_at": "2026-12-18T21:44:00+08:00"
+      },
+      {
+        "hot_score": 2.1,
+        "publisher": "自由體育",
+        "published_at": "2026-12-18T17:17:00+08:00",
+        "resolution": "fallback_candidate",
+        "title": "台日交流賽》台灣隊大戰日本武士隊 3/6門票完售！",
+        "rank": 30,
+        "cluster_count": 5
+      },
+      {
+        "publisher": "三立新聞",
+        "hot_score": 1.75,
+        "title": "不菸不酒還吃素！父子先後得大腸癌 營養師揭「3大地雷」",
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T17:57:09+08:00",
+        "rank": 31,
+        "cluster_count": 1
+      },
+      {
+        "publisher": "中央社 CNA",
+        "hot_score": 1.0,
+        "title": "巴西M痘確診破3000例釀5死專家籲旅客提高警覺",
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "rank": 34,
+        "published_at": "2026-12-18T09:57:00+08:00"
+      }
+    ],
+    "candidate_count": 46,
+    "filtered_out_skipped": 2,
+    "aggregator_stats": [
+      {
+        "scanned": 34,
+        "kept": 29,
+        "priority": 60,
+        "errors": 0,
+        "source": "Google新聞台灣焦點",
+        "is_aggregator": true
+      }
+    ],
+    "already_published_skipped": 1,
+    "raw_count": 29
+  },
+  "date": "26/12/19",
+  "recorded_at": "2026-12-19T01:24:40+08:00"
+}

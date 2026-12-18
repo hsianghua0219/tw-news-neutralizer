@@ -1,0 +1,112 @@
+{
+  "source_names": [
+    "中央社 CNA",
+    "PChome Online新聞",
+    "三立新聞網",
+    "民視財經網"
+  ],
+  "category": "國際",
+  "primary_source": {
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0xQV9zREc5S0NWWFEwUk1JVzhzeFBhcUxTbUZieERZOHE2TXJHTEdmX3FsYi1EQThaeFd2Rld2YVZkQ212d2JNN0ZSZTNqWVY5eDgtZnFEOTB5U2JJV284?oc=5",
+    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0xQV9zREc5S0NWWFEwUk1JVzhzeFBhcUxTbUZieERZOHE2TXJHTEdmX3FsYi1EQThaeFd2Rld2YVZkQ212d2JNN0ZSZTNqWVY5eDgtZnFEOTB5U2JJV284?oc=5",
+    "google_hot_score": 1.17,
+    "summary": "巴西M痘確診破3000例釀5死專家籲旅客提高警覺| 國際 中央社 CNA",
+    "batch_code": "N15",
+    "title": "巴西M痘確診破3000例釀5死專家籲旅客提高警覺",
+    "google_hot_rank": 33,
+    "google_fallback": true,
+    "published_at": "2026-12-18T09:57:00+08:00",
+    "role": "整合採納",
+    "source": "中央社 CNA"
+  },
+  "title": "巴西M痘確診破3000例 專家籲旅客提高防疫",
+  "importance_score": 28.8,
+  "needs_followup": false,
+  "background": "巴西M痘疫情持續擴大，確診病例已突破3000例並造成5人死亡，專家呼籲前往該地區的旅客應提高防疫意識。",
+  "google_fallback": true,
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.hKQ0fFMm4IXSmk3s_z8nXQ&pid=News",
+  "notice": "",
+  "tag": "公衛",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "google_hot_rank": 33,
+  "article_file": "./articles/26/12/18/1218_巴西M痘_疫情警訊.json",
+  "slot": "run_1158",
+  "content_type": "digest",
+  "google_hot_score": 1.17,
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "fp": "1218_巴西M痘_疫情警訊",
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 11:57:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe2788141d39a2138d5aace48f8&url=https%3a%2f%2fnews.pchome.com.tw%2finternation%2fcna%2f20261218%2findex-17975590386778018011.html&c=5818454200589438225&mkt=zh-tw",
+      "source": "PChome Online新聞",
+      "image": "http://www.bing.com/th?id=ONUT.hKQ0fFMm4IXSmk3s_z8nXQ&pid=News",
+      "title": "巴西M痘確診破3000例釀5死 專家籲旅客提高警覺"
+    },
+    {
+      "source": "三立新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe2788141d39a2138d5aace48f8&url=https%3a%2f%2fwww.setn.com%2fnews%2f1515410&c=16244492052388317323&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Fri, 16 Aug 2024 03:36:00 GMT",
+      "title": "M痘疫情擴大！世衛列「全球衛生緊急事件」 專家：不應低估新變種"
+    },
+    {
+      "published_at": "Sun, 15 Nov 2026 08:00:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE12dGRPdFdIQXFoUlg0RTdneFdqUFVDNTFFN1FqZHFjRTVfdlIya2tZclh0VUJzQ0gxX3ZEQWxUX0VRZHNQb01CN1lmZHRHN0dqOTIyeWNFMUVBS1VHOGFFZU1TTmtSdw?oc=5",
+      "source": "民視財經網",
+      "title": "38歲女「左右乳房不對稱」 忙工作晚3個月回診腫瘤大1倍！- 民視財經網"
+    }
+  ],
+  "published_at": "2026-12-18T09:57:00+08:00",
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0xQV9zREc5S0NWWFEwUk1JVzhzeFBhcUxTbUZieERZOHE2TXJHTEdmX3FsYi1EQThaeFd2Rld2YVZkQ212d2JNN0ZSZTNqWVY5eDgtZnFEOTB5U2JJV284?oc=5",
+      "tag": "整合採納",
+      "title": "巴西M痘確診破3000例釀5死專家籲旅客提高警覺",
+      "published_at": "2026-12-18T09:57:00+08:00"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.hKQ0fFMm4IXSmk3s_z8nXQ&pid=News",
+      "role": "相關新聞",
+      "source": "PChome Online新聞",
+      "title": "巴西M痘確診破3000例釀5死 專家籲旅客提高警覺",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 11:57:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe2788141d39a2138d5aace48f8&url=https%3a%2f%2fnews.pchome.com.tw%2finternation%2fcna%2f20261218%2findex-17975590386778018011.html&c=5818454200589438225&mkt=zh-tw"
+    },
+    {
+      "published_at": "Fri, 16 Aug 2024 03:36:00 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afe2788141d39a2138d5aace48f8&url=https%3a%2f%2fwww.setn.com%2fnews%2f1515410&c=16244492052388317323&mkt=zh-tw",
+      "source": "三立新聞網",
+      "tag": "相關新聞",
+      "title": "M痘疫情擴大！世衛列「全球衛生緊急事件」 專家：不應低估新變種"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "民視財經網",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE12dGRPdFdIQXFoUlg0RTdneFdqUFVDNTFFN1FqZHFjRTVfdlIya2tZclh0VUJzQ0gxX3ZEQWxUX0VRZHNQb01CN1lmZHRHN0dqOTIyeWNFMUVBS1VHOGFFZU1TTmtSdw?oc=5",
+      "title": "38歲女「左右乳房不對稱」 忙工作晚3個月回診腫瘤大1倍！- 民視財經網",
+      "published_at": "Sun, 15 Nov 2026 08:00:00 GMT"
+    }
+  ]
+}

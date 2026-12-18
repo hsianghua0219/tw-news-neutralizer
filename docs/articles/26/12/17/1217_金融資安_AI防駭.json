@@ -1,26 +1,88 @@
 {
   "primary_source": {
-    "batch_code": "N6",
-    "role": "整合採納",
-    "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HZl9lX3RFc2NDbk1ncjF1X01CeVdlUm9zM1lkYmdGeW5RTlVOd2phZkIzOGJZLXVqSXdlTThtMXdnWlhPNFpYMWpsOTBhOVUwMzRiR2NScVA?oc=5",
-    "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？ - Rti 中央廣播電臺",
-    "source": "中央廣播電臺 Rti",
+    "published_at": "2026-12-17T10:30:00+08:00",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HZl9lX3RFc2NDbk1ncjF1X01CeVdlUm9zM1lkYmdGeW5RTlVOd2phZkIzOGJZLXVqSXdlTThtMXdnWlhPNFpYMWpsOTBhOVUwMzRiR2NScVA?oc=5",
-    "summary": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？ Rti 中央廣播電臺",
-    "published_at": "2026-12-17T10:30:00+08:00"
+    "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HZl9lX3RFc2NDbk1ncjF1X01CeVdlUm9zM1lkYmdGeW5RTlVOd2phZkIzOGJZLXVqSXdlTThtMXdnWlhPNFpYMWpsOTBhOVUwMzRiR2NScVA?oc=5",
+    "source": "中央廣播電臺 Rti",
+    "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？ - Rti 中央廣播電臺",
+    "role": "整合採納",
+    "batch_code": "N6",
+    "summary": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？ Rti 中央廣播電臺"
   },
-  "article_file": "./articles/26/12/17/1217_金融資安_AI防駭.json",
-  "supplemental_refs": [],
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "needs_followup": false,
-  "importance_score": 28.0,
-  "published_at": "2026-12-17T10:30:00+08:00",
-  "title": "金融業資安攻防戰 專家探討以AI抗AI防駭策略",
-  "content_type": "digest",
-  "background": "面對日益嚴峻的資安威脅，金融業正積極導入AI技術進行防禦，以應對AI驅動的駭客攻擊。",
   "fp": "1217_金融資安_AI防駭",
+  "title": "金融業資安攻防戰 專家探討以AI抗AI防駭策略",
+  "slot": "run_1242",
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058002&c=10168227066411961795&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:30:00 GMT",
+      "role": "相關新聞",
+      "source": "中央廣播電臺",
+      "image": "http://www.bing.com/th?id=ONUT.YmEb94lRAz30Agvv9QyjxQ&pid=News",
+      "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？"
+    },
+    {
+      "role": "相關新聞",
+      "title": "資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%2587%25E5%25AE%2589%25E6%2594%25BB%25E9%2598%25B2%25E6%2588%25B0-%25E4%25BB%25A5ai%25E6%258A%2597ai-%25E9%2587%2591%25E8%259E%258D%25E6%25A5%25AD%25E9%2598%25B2%25E9%25A7%25AD%25E9%2582%2584%25E6%259C%2589%25E5%2593%25AA%25E4%25BA%259B%25E6%258B%259B-050837728.html&c=15029879623265020825&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNSG1IZkZycWFPYlNTOGhQdHFfUUhLZmFzN1Q2YkNOTm16aWMyTlFta2xyRklTNG9QbmVHYl95Smo3Y0FCSDhINXl6dDlFTHQ0WHFaMWVIS3dmMzdTWkJZZG9ETTdoNVFXR0NHcHkyM21IUktKNEROclRUdk5FVmttMmg0d0tweFh6bWkzSTc5ckNhRWJXZU1KYVhLR3pQVmRCdWozYXpUaDJ5bFgybFRTUExaX3FEanp6VFh0dHlHVjBIUnVTcU5qMVQzYWZ1cmMweWI3M0FsRHkzSU9MaFZFWDg3a1QtSXRLanVKQ1Z0UTBtWndoRGVuU3ZaZnBzZnRUbzJzcFJ5dGQ5V2kyajMyT2g0aEIzWTJMcHZSU01iRkQybHA3djBWdEx3bXhZdWdFNnZFV1ZFbXd5UTFPTTZ1TmMzbklQaEJoY2t1Z0dlOXZKelJiSEI2dVBPN0ZEWGp6NWRMbzdVS0JIdmplbTdTendwNTBSemI3NnpOMGdyclN0ZFctRURJWFJvQXB4N3loRXNZbzRDWDB1dk45R1o5Uk5IR0h6QTV1eU9fanBSWTVwdzJTMEpxUWhiWlNyNkEtaHNjaWkxcm5pS1B6ZDN0Q2ZNdml1a1dBYlhDWW9GSEp1Mm5JV0NSSlcyWFJPUV9reGRUNWgwM1hRc2t4UXpHVlk3eHIzRHJubktaR1Yza09vZldTems5Wkdyb2wzODNFaEhaT0tQV0NCMjJEWDRyM2xpNEstc080RWFTVGdsUmxJZDRYVWRkMkxqS2w1WFpaNWlR?oc=5",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 05:06:10 GMT",
+      "source": "永豐金證券",
+      "title": "AI 駭客攻擊頻傳！資安商機爆發，台灣概念股有哪些？中華資安、零壹等 6 大受惠股一次看｜產業熱話 - 永豐金證券",
+      "role": "相關新聞"
+    }
+  ],
+  "background": "面對日益嚴峻的資安威脅，金融業正積極導入AI技術進行防禦，以應對AI驅動的駭客攻擊。",
+  "needs_followup": false,
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "supplemental_refs": [],
+  "published_at": "2026-12-17T10:30:00+08:00",
+  "category": "科技",
+  "sources": [
+    {
+      "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？ - Rti 中央廣播電臺",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HZl9lX3RFc2NDbk1ncjF1X01CeVdlUm9zM1lkYmdGeW5RTlVOd2phZkIzOGJZLXVqSXdlTThtMXdnWlhPNFpYMWpsOTBhOVUwMzRiR2NScVA?oc=5",
+      "source": "中央廣播電臺 Rti",
+      "role": "整合採納",
+      "published_at": "2026-12-17T10:30:00+08:00",
+      "tag": "整合採納"
+    },
+    {
+      "role": "相關新聞",
+      "source": "中央廣播電臺",
+      "image": "http://www.bing.com/th?id=ONUT.YmEb94lRAz30Agvv9QyjxQ&pid=News",
+      "published_at": "Wed, 16 Dec 2026 12:30:00 GMT",
+      "tag": "相關新聞",
+      "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058002&c=10168227066411961795&mkt=zh-tw"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%2587%25E5%25AE%2589%25E6%2594%25BB%25E9%2598%25B2%25E6%2588%25B0-%25E4%25BB%25A5ai%25E6%258A%2597ai-%25E9%2587%2591%25E8%259E%258D%25E6%25A5%25AD%25E9%2598%25B2%25E9%25A7%25AD%25E9%2582%2584%25E6%259C%2589%25E5%2593%25AA%25E4%25BA%259B%25E6%258B%259B-050837728.html&c=15029879623265020825&mkt=zh-tw",
+      "title": "資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "AI 駭客攻擊頻傳！資安商機爆發，台灣概念股有哪些？中華資安、零壹等 6 大受惠股一次看｜產業熱話 - 永豐金證券",
+      "published_at": "Tue, 15 Dec 2026 05:06:10 GMT",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNSG1IZkZycWFPYlNTOGhQdHFfUUhLZmFzN1Q2YkNOTm16aWMyTlFta2xyRklTNG9QbmVHYl95Smo3Y0FCSDhINXl6dDlFTHQ0WHFaMWVIS3dmMzdTWkJZZG9ETTdoNVFXR0NHcHkyM21IUktKNEROclRUdk5FVmttMmg0d0tweFh6bWkzSTc5ckNhRWJXZU1KYVhLR3pQVmRCdWozYXpUaDJ5bFgybFRTUExaX3FEanp6VFh0dHlHVjBIUnVTcU5qMVQzYWZ1cmMweWI3M0FsRHkzSU9MaFZFWDg3a1QtSXRLanVKQ1Z0UTBtWndoRGVuU3ZaZnBzZnRUbzJzcFJ5dGQ5V2kyajMyT2g0aEIzWTJMcHZSU01iRkQybHA3djBWdEx3bXhZdWdFNnZFV1ZFbXd5UTFPTTZ1TmMzbklQaEJoY2t1Z0dlOXZKelJiSEI2dVBPN0ZEWGp6NWRMbzdVS0JIdmplbTdTendwNTBSemI3NnpOMGdyclN0ZFctRURJWFJvQXB4N3loRXNZbzRDWDB1dk45R1o5Uk5IR0h6QTV1eU9fanBSWTVwdzJTMEpxUWhiWlNyNkEtaHNjaWkxcm5pS1B6ZDN0Q2ZNdml1a1dBYlhDWW9GSEp1Mm5JV0NSSlcyWFJPUV9reGRUNWgwM1hRc2t4UXpHVlk3eHIzRHJubktaR1Yza09vZldTems5Wkdyb2wzODNFaEhaT0tQV0NCMjJEWDRyM2xpNEstc080RWFTVGdsUmxJZDRYVWRkMkxqS2w1WFpaNWlR?oc=5",
+      "tag": "相關新聞",
+      "source": "永豐金證券"
+    }
+  ],
   "notice": "",
+  "tag": "資安",
+  "generated_at": "2026-12-17T12:42:06+08:00",
   "perspectives": {
     "side_a": {
       "label": "重點整理",
@@ -31,76 +93,14 @@
       "points": []
     }
   },
-  "sources": [
-    {
-      "published_at": "2026-12-17T10:30:00+08:00",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HZl9lX3RFc2NDbk1ncjF1X01CeVdlUm9zM1lkYmdGeW5RTlVOd2phZkIzOGJZLXVqSXdlTThtMXdnWlhPNFpYMWpsOTBhOVUwMzRiR2NScVA?oc=5",
-      "role": "整合採納",
-      "source": "中央廣播電臺 Rti",
-      "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？ - Rti 中央廣播電臺",
-      "tag": "整合採納"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058002&c=10168227066411961795&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.YmEb94lRAz30Agvv9QyjxQ&pid=News",
-      "role": "相關新聞",
-      "source": "中央廣播電臺",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 12:30:00 GMT",
-      "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？"
-    },
-    {
-      "title": "資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%2587%25E5%25AE%2589%25E6%2594%25BB%25E9%2598%25B2%25E6%2588%25B0-%25E4%25BB%25A5ai%25E6%258A%2597ai-%25E9%2587%2591%25E8%259E%258D%25E6%25A5%25AD%25E9%2598%25B2%25E9%25A7%25AD%25E9%2582%2584%25E6%259C%2589%25E5%2593%25AA%25E4%25BA%259B%25E6%258B%259B-050837728.html&c=15029879623265020825&mkt=zh-tw",
-      "tag": "相關新聞",
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "role": "相關新聞"
-    },
-    {
-      "published_at": "Tue, 15 Dec 2026 05:06:10 GMT",
-      "source": "永豐金證券",
-      "title": "AI 駭客攻擊頻傳！資安商機爆發，台灣概念股有哪些？中華資安、零壹等 6 大受惠股一次看｜產業熱話 - 永豐金證券",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNSG1IZkZycWFPYlNTOGhQdHFfUUhLZmFzN1Q2YkNOTm16aWMyTlFta2xyRklTNG9QbmVHYl95Smo3Y0FCSDhINXl6dDlFTHQ0WHFaMWVIS3dmMzdTWkJZZG9ETTdoNVFXR0NHcHkyM21IUktKNEROclRUdk5FVmttMmg0d0tweFh6bWkzSTc5ckNhRWJXZU1KYVhLR3pQVmRCdWozYXpUaDJ5bFgybFRTUExaX3FEanp6VFh0dHlHVjBIUnVTcU5qMVQzYWZ1cmMweWI3M0FsRHkzSU9MaFZFWDg3a1QtSXRLanVKQ1Z0UTBtWndoRGVuU3ZaZnBzZnRUbzJzcFJ5dGQ5V2kyajMyT2g0aEIzWTJMcHZSU01iRkQybHA3djBWdEx3bXhZdWdFNnZFV1ZFbXd5UTFPTTZ1TmMzbklQaEJoY2t1Z0dlOXZKelJiSEI2dVBPN0ZEWGp6NWRMbzdVS0JIdmplbTdTendwNTBSemI3NnpOMGdyclN0ZFctRURJWFJvQXB4N3loRXNZbzRDWDB1dk45R1o5Uk5IR0h6QTV1eU9fanBSWTVwdzJTMEpxUWhiWlNyNkEtaHNjaWkxcm5pS1B6ZDN0Q2ZNdml1a1dBYlhDWW9GSEp1Mm5JV0NSSlcyWFJPUV9reGRUNWgwM1hRc2t4UXpHVlk3eHIzRHJubktaR1Yza09vZldTems5Wkdyb2wzODNFaEhaT0tQV0NCMjJEWDRyM2xpNEstc080RWFTVGdsUmxJZDRYVWRkMkxqS2w1WFpaNWlR?oc=5",
-      "tag": "相關新聞"
-    }
-  ],
   "source_names": [
     "中央廣播電臺 Rti",
     "中央廣播電臺",
     "Yahoo奇摩新聞",
     "永豐金證券"
   ],
+  "importance_score": 28.0,
   "image": "http://www.bing.com/th?id=ONUT.YmEb94lRAz30Agvv9QyjxQ&pid=News",
-  "related_links": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.YmEb94lRAz30Agvv9QyjxQ&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058002&c=10168227066411961795&mkt=zh-tw",
-      "source": "中央廣播電臺",
-      "published_at": "Wed, 16 Dec 2026 12:30:00 GMT",
-      "title": "Rti精選專題導讀／資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？"
-    },
-    {
-      "published_at": "Tue, 15 Dec 2026 16:00:00 GMT",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "資安攻防戰／「以AI抗AI」金融業防駭還有哪些招？",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23690940d841ccac56eb2ea3abdfb0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%2587%25E5%25AE%2589%25E6%2594%25BB%25E9%2598%25B2%25E6%2588%25B0-%25E4%25BB%25A5ai%25E6%258A%2597ai-%25E9%2587%2591%25E8%259E%258D%25E6%25A5%25AD%25E9%2598%25B2%25E9%25A7%25AD%25E9%2582%2584%25E6%259C%2589%25E5%2593%25AA%25E4%25BA%259B%25E6%258B%259B-050837728.html&c=15029879623265020825&mkt=zh-tw"
-    },
-    {
-      "source": "永豐金證券",
-      "url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNSG1IZkZycWFPYlNTOGhQdHFfUUhLZmFzN1Q2YkNOTm16aWMyTlFta2xyRklTNG9QbmVHYl95Smo3Y0FCSDhINXl6dDlFTHQ0WHFaMWVIS3dmMzdTWkJZZG9ETTdoNVFXR0NHcHkyM21IUktKNEROclRUdk5FVmttMmg0d0tweFh6bWkzSTc5ckNhRWJXZU1KYVhLR3pQVmRCdWozYXpUaDJ5bFgybFRTUExaX3FEanp6VFh0dHlHVjBIUnVTcU5qMVQzYWZ1cmMweWI3M0FsRHkzSU9MaFZFWDg3a1QtSXRLanVKQ1Z0UTBtWndoRGVuU3ZaZnBzZnRUbzJzcFJ5dGQ5V2kyajMyT2g0aEIzWTJMcHZSU01iRkQybHA3djBWdEx3bXhZdWdFNnZFV1ZFbXd5UTFPTTZ1TmMzbklQaEJoY2t1Z0dlOXZKelJiSEI2dVBPN0ZEWGp6NWRMbzdVS0JIdmplbTdTendwNTBSemI3NnpOMGdyclN0ZFctRURJWFJvQXB4N3loRXNZbzRDWDB1dk45R1o5Uk5IR0h6QTV1eU9fanBSWTVwdzJTMEpxUWhiWlNyNkEtaHNjaWkxcm5pS1B6ZDN0Q2ZNdml1a1dBYlhDWW9GSEp1Mm5JV0NSSlcyWFJPUV9reGRUNWgwM1hRc2t4UXpHVlk3eHIzRHJubktaR1Yza09vZldTems5Wkdyb2wzODNFaEhaT0tQV0NCMjJEWDRyM2xpNEstc080RWFTVGdsUmxJZDRYVWRkMkxqS2w1WFpaNWlR?oc=5",
-      "role": "相關新聞",
-      "title": "AI 駭客攻擊頻傳！資安商機爆發，台灣概念股有哪些？中華資安、零壹等 6 大受惠股一次看｜產業熱話 - 永豐金證券",
-      "tag": "相關新聞",
-      "published_at": "Tue, 15 Dec 2026 05:06:10 GMT"
-    }
-  ],
-  "category": "科技",
-  "slot": "run_1242",
-  "tag": "資安"
+  "content_type": "digest",
+  "article_file": "./articles/26/12/17/1217_金融資安_AI防駭.json"
 }

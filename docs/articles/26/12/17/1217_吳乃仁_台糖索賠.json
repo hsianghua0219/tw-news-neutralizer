@@ -1,108 +1,108 @@
 {
-  "supplemental_refs": [],
-  "published_at": "2026-12-17T17:39:23+08:00",
-  "generated_at": "2026-12-17T20:24:19+08:00",
   "article_file": "./articles/26/12/17/1217_吳乃仁_台糖索賠.json",
-  "tag": "預算審查",
+  "content_type": "digest",
   "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-  "title": "吳乃仁欠台糖1.8億 民眾黨提案砍預算促索賠",
-  "fp": "1217_吳乃仁_台糖索賠",
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "category": "政治",
-  "notice": "",
-  "related_links": [
-    {
-      "published_at": "Wed, 16 Dec 2026 19:39:00 GMT",
-      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113069.html&c=1388303653063140756&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.0YRXvXCEaz_sApHWZlD7RA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2590%25B3%25E4%25B9%2583%25E4%25BB%25811-8%25E5%2584%2584%25E5%2585%2583%25E8%25B3%25A0%25E5%2584%259F%25E6%25AC%25BE%25E6%259C%25AA%25E8%25BF%25BD%25E5%259B%259E-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%2590%25E5%2588%25AA%25E5%258F%25B0%25E7%25B3%2596%25E5%2590%258C%25E9%25A1%258D%25E9%25A0%2590%25E7%25AE%2597-%25E9%259F%2593%25E5%259C%258B%25E7%2591%259C%25E8%25A3%2581%25E7%25A4%25BA%25E9%2580%2581%25E9%2599%25A2%25E6%259C%2583-111619857.html&c=6085241368297645831&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "吳乃仁1.8億元賠償款未追回 民眾黨團提刪台糖同額預算 韓國瑜裁示送院會",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Thu, 17 Dec 2026 03:15:00 GMT"
-    },
-    {
-      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠 - 經濟日報",
-      "source": "經濟日報",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oVmdUZFBCNlpvLXNUX1EtYVN6WGlUZ25KWkVKVlhkb2gwN0U2SmhTdUg5MHBYX1hUcXNfemVUY1k3RVMyWWZ0cUdqT2xsRlVEX05WV09qZnpoZ9IBX0FVX3lxTE1QOW82WFpiekM2S0lXajl0R3pCeEl2OVZtZ3JrSU91OGJFS09fSVRIMEtaZzNQLXVsalNzMEh5RVI3Zk00NkFUaVlsYVBRLTdoQ2I4YUhwaExiRXV3Zzc4?oc=5",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 09:46:46 GMT",
-      "role": "相關新聞"
-    }
-  ],
-  "importance_score": 28.0,
-  "background": "民眾黨團針對台糖前董座吳乃仁積欠1.8億元賠償金未果，提案減列台糖預算，要求台糖積極追討債務。",
-  "sources": [
-    {
-      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "published_at": "2026-12-17T17:39:23+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612170264.aspx",
-      "role": "整合採納"
-    },
-    {
-      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113069.html&c=1388303653063140756&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 19:39:00 GMT",
-      "role": "相關新聞",
-      "source": "華視新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.0YRXvXCEaz_sApHWZlD7RA&pid=News",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 03:15:00 GMT",
-      "title": "吳乃仁1.8億元賠償款未追回 民眾黨團提刪台糖同額預算 韓國瑜裁示送院會",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2590%25B3%25E4%25B9%2583%25E4%25BB%25811-8%25E5%2584%2584%25E5%2585%2583%25E8%25B3%25A0%25E5%2584%259F%25E6%25AC%25BE%25E6%259C%25AA%25E8%25BF%25BD%25E5%259B%259E-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%2590%25E5%2588%25AA%25E5%258F%25B0%25E7%25B3%2596%25E5%2590%258C%25E9%25A1%258D%25E9%25A0%2590%25E7%25AE%2597-%25E9%259F%2593%25E5%259C%258B%25E7%2591%259C%25E8%25A3%2581%25E7%25A4%25BA%25E9%2580%2581%25E9%2599%25A2%25E6%259C%2583-111619857.html&c=6085241368297645831&mkt=zh-tw"
-    },
-    {
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 09:46:46 GMT",
-      "source": "經濟日報",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oVmdUZFBCNlpvLXNUX1EtYVN6WGlUZ25KWkVKVlhkb2gwN0U2SmhTdUg5MHBYX1hUcXNfemVUY1k3RVMyWWZ0cUdqT2xsRlVEX05WV09qZnpoZ9IBX0FVX3lxTE1QOW82WFpiekM2S0lXajl0R3pCeEl2OVZtZ3JrSU91OGJFS09fSVRIMEtaZzNQLXVsalNzMEh5RVI3Zk00NkFUaVlsYVBRLTdoQ2I4YUhwaExiRXV3Zzc4?oc=5",
-      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠 - 經濟日報"
-    }
-  ],
-  "primary_source": {
-    "summary": "（中央社記者王承中台北17日電）台糖前董事長吳乃仁因台糖土地案，需賠償台糖新台幣1.8億元，立法院民眾黨團總召陳清龍今天表示，吳乃仁積欠國家將近1.8億元，台糖卻一再寬限，因此提案減列台糖預算1.8億元，要求台糖積極索賠。（中央社記者王承中台北17日電）台糖前董事長吳乃仁因台糖土地案，需賠償台糖新台幣1.8億元，立法院民眾黨團總召陳清龍今天表示，吳乃仁積欠國家將近1.8億元，台糖卻一再寬限，因此提案減列台糖預算1.8億元，要求台糖積極索賠。",
-    "source": "中央通訊社",
-    "batch_code": "N16",
-    "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
-    "role": "整合採納",
-    "url": "https://www.cna.com.tw/news/aipl/202612170264.aspx",
-    "published_at": "2026-12-17T17:39:23+08:00",
-    "id": "https://www.cna.com.tw/news/aipl/202612170264.aspx"
-  },
-  "slot": "run_2024",
   "perspectives": {
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    },
     "side_b": {
       "points": [],
       "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
     }
   },
-  "needs_followup": false,
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "importance_score": 28.0,
   "source_names": [
     "中央通訊社",
     "華視新聞網",
     "Yahoo奇摩新聞",
     "經濟日報"
   ],
-  "content_type": "digest"
+  "notice": "",
+  "sources": [
+    {
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/aipl/202612170264.aspx",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T17:39:23+08:00",
+      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113069.html&c=1388303653063140756&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "source": "華視新聞網",
+      "role": "相關新聞",
+      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
+      "published_at": "Wed, 16 Dec 2026 19:39:00 GMT"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:15:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.0YRXvXCEaz_sApHWZlD7RA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2590%25B3%25E4%25B9%2583%25E4%25BB%25811-8%25E5%2584%2584%25E5%2585%2583%25E8%25B3%25A0%25E5%2584%259F%25E6%25AC%25BE%25E6%259C%25AA%25E8%25BF%25BD%25E5%259B%259E-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%2590%25E5%2588%25AA%25E5%258F%25B0%25E7%25B3%2596%25E5%2590%258C%25E9%25A1%258D%25E9%25A0%2590%25E7%25AE%2597-%25E9%259F%2593%25E5%259C%258B%25E7%2591%259C%25E8%25A3%2581%25E7%25A4%25BA%25E9%2580%2581%25E9%2599%25A2%25E6%259C%2583-111619857.html&c=6085241368297645831&mkt=zh-tw",
+      "title": "吳乃仁1.8億元賠償款未追回 民眾黨團提刪台糖同額預算 韓國瑜裁示送院會"
+    },
+    {
+      "role": "相關新聞",
+      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠 - 經濟日報",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 09:46:46 GMT",
+      "source": "經濟日報",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oVmdUZFBCNlpvLXNUX1EtYVN6WGlUZ25KWkVKVlhkb2gwN0U2SmhTdUg5MHBYX1hUcXNfemVUY1k3RVMyWWZ0cUdqT2xsRlVEX05WV09qZnpoZ9IBX0FVX3lxTE1QOW82WFpiekM2S0lXajl0R3pCeEl2OVZtZ3JrSU91OGJFS09fSVRIMEtaZzNQLXVsalNzMEh5RVI3Zk00NkFUaVlsYVBRLTdoQ2I4YUhwaExiRXV3Zzc4?oc=5"
+    }
+  ],
+  "tag": "預算審查",
+  "related_links": [
+    {
+      "published_at": "Wed, 16 Dec 2026 19:39:00 GMT",
+      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113069.html&c=1388303653063140756&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "華視新聞網"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "title": "吳乃仁1.8億元賠償款未追回 民眾黨團提刪台糖同額預算 韓國瑜裁示送院會",
+      "published_at": "Thu, 17 Dec 2026 03:15:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.0YRXvXCEaz_sApHWZlD7RA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c3e8844cada622cda8e4d2684c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2590%25B3%25E4%25B9%2583%25E4%25BB%25811-8%25E5%2584%2584%25E5%2585%2583%25E8%25B3%25A0%25E5%2584%259F%25E6%25AC%25BE%25E6%259C%25AA%25E8%25BF%25BD%25E5%259B%259E-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%2590%25E5%2588%25AA%25E5%258F%25B0%25E7%25B3%2596%25E5%2590%258C%25E9%25A1%258D%25E9%25A0%2590%25E7%25AE%2597-%25E9%259F%2593%25E5%259C%258B%25E7%2591%259C%25E8%25A3%2581%25E7%25A4%25BA%25E9%2580%2581%25E9%2599%25A2%25E6%259C%2583-111619857.html&c=6085241368297645831&mkt=zh-tw"
+    },
+    {
+      "source": "經濟日報",
+      "role": "相關新聞",
+      "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠 - 經濟日報",
+      "published_at": "Thu, 17 Dec 2026 09:46:46 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oVmdUZFBCNlpvLXNUX1EtYVN6WGlUZ25KWkVKVlhkb2gwN0U2SmhTdUg5MHBYX1hUcXNfemVUY1k3RVMyWWZ0cUdqT2xsRlVEX05WV09qZnpoZ9IBX0FVX3lxTE1QOW82WFpiekM2S0lXajl0R3pCeEl2OVZtZ3JrSU91OGJFS09fSVRIMEtaZzNQLXVsalNzMEh5RVI3Zk00NkFUaVlsYVBRLTdoQ2I4YUhwaExiRXV3Zzc4?oc=5",
+      "tag": "相關新聞"
+    }
+  ],
+  "slot": "run_2024",
+  "published_at": "2026-12-17T17:39:23+08:00",
+  "title": "吳乃仁欠台糖1.8億 民眾黨提案砍預算促索賠",
+  "category": "政治",
+  "supplemental_refs": [],
+  "needs_followup": false,
+  "fp": "1217_吳乃仁_台糖索賠",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "background": "民眾黨團針對台糖前董座吳乃仁積欠1.8億元賠償金未果，提案減列台糖預算，要求台糖積極追討債務。",
+  "primary_source": {
+    "title": "吳乃仁欠台糖1.8億 白提案砍預算促積極索賠",
+    "summary": "（中央社記者王承中台北17日電）台糖前董事長吳乃仁因台糖土地案，需賠償台糖新台幣1.8億元，立法院民眾黨團總召陳清龍今天表示，吳乃仁積欠國家將近1.8億元，台糖卻一再寬限，因此提案減列台糖預算1.8億元，要求台糖積極索賠。（中央社記者王承中台北17日電）台糖前董事長吳乃仁因台糖土地案，需賠償台糖新台幣1.8億元，立法院民眾黨團總召陳清龍今天表示，吳乃仁積欠國家將近1.8億元，台糖卻一再寬限，因此提案減列台糖預算1.8億元，要求台糖積極索賠。",
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/aipl/202612170264.aspx",
+    "url": "https://www.cna.com.tw/news/aipl/202612170264.aspx",
+    "published_at": "2026-12-17T17:39:23+08:00",
+    "batch_code": "N16",
+    "source": "中央通訊社"
+  }
 }

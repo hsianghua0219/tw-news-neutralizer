@@ -1,108 +1,108 @@
 {
-  "background": "桃園一名李姓男子假釋期間勒斃前女友，桃園地方法院審理後，依殺人罪判處無期徒刑，褫奪公權終身。",
+  "notice": "",
+  "image": "http://www.bing.com/th?id=ONUT.xZ_SOVRHiFfzFutc-pX8zQ&pid=News",
+  "fp": "1217_桃園殺人案_無期徒刑",
+  "published_at": "2026-12-17T15:53:05+08:00",
   "primary_source": {
-    "role": "整合採納",
     "id": "https://www.cna.com.tw/news/asoc/202612170200.aspx",
     "batch_code": "N4",
     "published_at": "2026-12-17T15:53:05+08:00",
+    "summary": "（中央社記者葉臻桃園17日電）桃園市李姓男子因殺害歐姓女友判刑18年6月入監，假釋出獄後，又在去年勒斃周姓前女友，桃園地檢署起訴並建議加重其刑，桃園地方法院依殺人罪判處李男無期徒刑，褫奪公權終身。",
     "title": "桃園男子殺女友出獄後又勒斃分手女友 一審判無期徒刑",
-    "source": "中央通訊社",
     "url": "https://www.cna.com.tw/news/asoc/202612170200.aspx",
-    "summary": "（中央社記者葉臻桃園17日電）桃園市李姓男子因殺害歐姓女友判刑18年6月入監，假釋出獄後，又在去年勒斃周姓前女友，桃園地檢署起訴並建議加重其刑，桃園地方法院依殺人罪判處李男無期徒刑，褫奪公權終身。"
+    "source": "中央通訊社",
+    "role": "整合採納"
   },
-  "title": "假釋出獄再犯殺人罪 桃園男遭判無期徒刑",
-  "notice": "",
-  "image": "http://www.bing.com/th?id=ONUT.xZ_SOVRHiFfzFutc-pX8zQ&pid=News",
-  "related_links": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.xZ_SOVRHiFfzFutc-pX8zQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaoyuan%2fbreakingnews%2f5675405&c=17109819566356889897&mkt=zh-tw",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 19:16:00 GMT",
-      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑",
-      "source": "自由時報電子報",
-      "tag": "相關新聞"
+  "tag": "司法判決",
+  "importance_score": 28.0,
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
     },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f18%25E5%25B9%25B4%25E5%2589%258D%25E5%258B%2592%25E6%25AE%25BA%25E4%25BA%25BA%25E5%25A6%25BB%25E5%2588%25A415%25E5%25B9%25B4%25E7%258D%25B2%25E5%2581%2587%25E9%2587%258B-%25E6%2581%2590%25E6%2580%2596%25E6%2583%2585%25E4%25BA%25BA%25E5%2586%258D%25E6%25AE%25BA%25E5%25A5%25B3%25E5%258F%258B%25E5%2588%25A4%25E7%2584%25A1%25E6%259C%259F%25E5%25BE%2592%25E5%2588%2591%2far-AA2jJAQZ&c=4957597168119293705&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.m04bXoRPvZAxm08YHEcS3w&pid=News",
-      "source": "ETtoday新聞雲 on MSN",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 18:52:00 GMT",
-      "tag": "相關新聞",
-      "title": "18年前勒殺人妻判15年獲假釋 恐怖情人再殺女友判無期徒刑"
-    },
-    {
-      "source": "Yahoo新聞",
-      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑 - Yahoo新聞",
-      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxPOTYzeGpCaERkdnNMVFFxeWp1Wnh5X0Z4S1lRbU04X1Ribi1tdzV2WDB5aXZ5NHktbEc0VWxMYkxrYTd3dmVNTllPOFhFSVRwZHI2Uk5mNU9QTVFMVDNTcGdkVjdoNDI1YjcydmR2ZE9nZEt5U3dvUFE2MDJ2bDVqV3MxN3Nob050b2o5cnY4NG15aFdpdlU2VVNRN01ESmZEQmpRN0ZMQThwUEVPOWwtZUdFS1RnVFkwX0VkaVVHeTNjRm5ETm0zX0l6bVhmVkFBdGVnMU9xNmFacEtlZVl1U2dSWFBvM2xKelJ0WG1RV2hJd3VyN3pFN0o1dTdUUXFSSUl0N0lLWU9UX1NodE8tXy1Ra0U1VUlLMWxPSktTV284LUd1X1djUDJRZzZGeUJwaEhvb0otWEV6Z2pTd2NWQndnaG9qemthckNNSVJQYkY?oc=5",
-      "role": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 03:25:56 GMT",
-      "tag": "相關新聞"
+    "side_b": {
+      "label": "",
+      "points": []
     }
-  ],
-  "sources": [
-    {
-      "tag": "整合採納",
-      "source": "中央通訊社",
-      "published_at": "2026-12-17T15:53:05+08:00",
-      "title": "桃園男子殺女友出獄後又勒斃分手女友 一審判無期徒刑",
-      "role": "整合採納",
-      "url": "https://www.cna.com.tw/news/asoc/202612170200.aspx"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaoyuan%2fbreakingnews%2f5675405&c=17109819566356889897&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.xZ_SOVRHiFfzFutc-pX8zQ&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "自由時報電子報",
-      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑",
-      "published_at": "Wed, 16 Dec 2026 19:16:00 GMT"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.m04bXoRPvZAxm08YHEcS3w&pid=News",
-      "source": "ETtoday新聞雲 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f18%25E5%25B9%25B4%25E5%2589%258D%25E5%258B%2592%25E6%25AE%25BA%25E4%25BA%25BA%25E5%25A6%25BB%25E5%2588%25A415%25E5%25B9%25B4%25E7%258D%25B2%25E5%2581%2587%25E9%2587%258B-%25E6%2581%2590%25E6%2580%2596%25E6%2583%2585%25E4%25BA%25BA%25E5%2586%258D%25E6%25AE%25BA%25E5%25A5%25B3%25E5%258F%258B%25E5%2588%25A4%25E7%2584%25A1%25E6%259C%259F%25E5%25BE%2592%25E5%2588%2591%2far-AA2jJAQZ&c=4957597168119293705&mkt=zh-tw",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 18:52:00 GMT",
-      "tag": "相關新聞",
-      "title": "18年前勒殺人妻判15年獲假釋 恐怖情人再殺女友判無期徒刑"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo新聞",
-      "published_at": "Thu, 17 Dec 2026 03:25:56 GMT",
-      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxPOTYzeGpCaERkdnNMVFFxeWp1Wnh5X0Z4S1lRbU04X1Ribi1tdzV2WDB5aXZ5NHktbEc0VWxMYkxrYTd3dmVNTllPOFhFSVRwZHI2Uk5mNU9QTVFMVDNTcGdkVjdoNDI1YjcydmR2ZE9nZEt5U3dvUFE2MDJ2bDVqV3MxN3Nob050b2o5cnY4NG15aFdpdlU2VVNRN01ESmZEQmpRN0ZMQThwUEVPOWwtZUdFS1RnVFkwX0VkaVVHeTNjRm5ETm0zX0l6bVhmVkFBdGVnMU9xNmFacEtlZVl1U2dSWFBvM2xKelJ0WG1RV2hJd3VyN3pFN0o1dTdUUXFSSUl0N0lLWU9UX1NodE8tXy1Ra0U1VUlLMWxPSktTV284LUd1X1djUDJRZzZGeUJwaEhvb0otWEV6Z2pTd2NWQndnaG9qemthckNNSVJQYkY?oc=5",
-      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑 - Yahoo新聞"
-    }
-  ],
-  "content_type": "digest",
-  "slot": "run_1648",
+  },
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "updated_at": "2026-12-17T16:48:16+08:00",
   "source_names": [
     "中央通訊社",
     "自由時報電子報",
     "ETtoday新聞雲 on MSN",
     "Yahoo新聞"
   ],
-  "fp": "1217_桃園殺人案_無期徒刑",
-  "perspectives": {
-    "side_b": {
-      "points": [],
-      "label": ""
-    },
-    "side_a": {
-      "label": "重點整理",
-      "points": []
-    }
-  },
-  "supplemental_refs": [],
-  "needs_followup": false,
-  "tag": "司法判決",
-  "generated_at": "2026-12-17T16:48:16+08:00",
   "category": "社會",
-  "published_at": "2026-12-17T15:53:05+08:00",
-  "updated_at": "2026-12-17T16:48:16+08:00",
-  "importance_score": 28.0,
+  "background": "桃園一名李姓男子假釋期間勒斃前女友，桃園地方法院審理後，依殺人罪判處無期徒刑，褫奪公權終身。",
+  "title": "假釋出獄再犯殺人罪 桃園男遭判無期徒刑",
+  "slot": "run_1648",
+  "needs_followup": false,
+  "sources": [
+    {
+      "title": "桃園男子殺女友出獄後又勒斃分手女友 一審判無期徒刑",
+      "published_at": "2026-12-17T15:53:05+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612170200.aspx",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "source": "中央通訊社"
+    },
+    {
+      "source": "自由時報電子報",
+      "tag": "相關新聞",
+      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaoyuan%2fbreakingnews%2f5675405&c=17109819566356889897&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 19:16:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.xZ_SOVRHiFfzFutc-pX8zQ&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f18%25E5%25B9%25B4%25E5%2589%258D%25E5%258B%2592%25E6%25AE%25BA%25E4%25BA%25BA%25E5%25A6%25BB%25E5%2588%25A415%25E5%25B9%25B4%25E7%258D%25B2%25E5%2581%2587%25E9%2587%258B-%25E6%2581%2590%25E6%2580%2596%25E6%2583%2585%25E4%25BA%25BA%25E5%2586%258D%25E6%25AE%25BA%25E5%25A5%25B3%25E5%258F%258B%25E5%2588%25A4%25E7%2584%25A1%25E6%259C%259F%25E5%25BE%2592%25E5%2588%2591%2far-AA2jJAQZ&c=4957597168119293705&mkt=zh-tw",
+      "title": "18年前勒殺人妻判15年獲假釋 恐怖情人再殺女友判無期徒刑",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.m04bXoRPvZAxm08YHEcS3w&pid=News",
+      "source": "ETtoday新聞雲 on MSN",
+      "published_at": "Wed, 16 Dec 2026 18:52:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:25:56 GMT",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxPOTYzeGpCaERkdnNMVFFxeWp1Wnh5X0Z4S1lRbU04X1Ribi1tdzV2WDB5aXZ5NHktbEc0VWxMYkxrYTd3dmVNTllPOFhFSVRwZHI2Uk5mNU9QTVFMVDNTcGdkVjdoNDI1YjcydmR2ZE9nZEt5U3dvUFE2MDJ2bDVqV3MxN3Nob050b2o5cnY4NG15aFdpdlU2VVNRN01ESmZEQmpRN0ZMQThwUEVPOWwtZUdFS1RnVFkwX0VkaVVHeTNjRm5ETm0zX0l6bVhmVkFBdGVnMU9xNmFacEtlZVl1U2dSWFBvM2xKelJ0WG1RV2hJd3VyN3pFN0o1dTdUUXFSSUl0N0lLWU9UX1NodE8tXy1Ra0U1VUlLMWxPSktTV284LUd1X1djUDJRZzZGeUJwaEhvb0otWEV6Z2pTd2NWQndnaG9qemthckNNSVJQYkY?oc=5",
+      "source": "Yahoo新聞",
+      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑 - Yahoo新聞"
+    }
+  ],
+  "related_links": [
+    {
+      "published_at": "Wed, 16 Dec 2026 19:16:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.xZ_SOVRHiFfzFutc-pX8zQ&pid=News",
+      "role": "相關新聞",
+      "source": "自由時報電子報",
+      "tag": "相關新聞",
+      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaoyuan%2fbreakingnews%2f5675405&c=17109819566356889897&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
+      "title": "18年前勒殺人妻判15年獲假釋 恐怖情人再殺女友判無期徒刑",
+      "source": "ETtoday新聞雲 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.m04bXoRPvZAxm08YHEcS3w&pid=News",
+      "published_at": "Wed, 16 Dec 2026 18:52:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2c519224d65834ee8a419325177&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f18%25E5%25B9%25B4%25E5%2589%258D%25E5%258B%2592%25E6%25AE%25BA%25E4%25BA%25BA%25E5%25A6%25BB%25E5%2588%25A415%25E5%25B9%25B4%25E7%258D%25B2%25E5%2581%2587%25E9%2587%258B-%25E6%2581%2590%25E6%2580%2596%25E6%2583%2585%25E4%25BA%25BA%25E5%2586%258D%25E6%25AE%25BA%25E5%25A5%25B3%25E5%258F%258B%25E5%2588%25A4%25E7%2584%25A1%25E6%259C%259F%25E5%25BE%2592%25E5%2588%2591%2far-AA2jJAQZ&c=4957597168119293705&mkt=zh-tw"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxPOTYzeGpCaERkdnNMVFFxeWp1Wnh5X0Z4S1lRbU04X1Ribi1tdzV2WDB5aXZ5NHktbEc0VWxMYkxrYTd3dmVNTllPOFhFSVRwZHI2Uk5mNU9QTVFMVDNTcGdkVjdoNDI1YjcydmR2ZE9nZEt5U3dvUFE2MDJ2bDVqV3MxN3Nob050b2o5cnY4NG15aFdpdlU2VVNRN01ESmZEQmpRN0ZMQThwUEVPOWwtZUdFS1RnVFkwX0VkaVVHeTNjRm5ETm0zX0l6bVhmVkFBdGVnMU9xNmFacEtlZVl1U2dSWFBvM2xKelJ0WG1RV2hJd3VyN3pFN0o1dTdUUXFSSUl0N0lLWU9UX1NodE8tXy1Ra0U1VUlLMWxPSktTV284LUd1X1djUDJRZzZGeUJwaEhvb0otWEV6Z2pTd2NWQndnaG9qemthckNNSVJQYkY?oc=5",
+      "published_at": "Thu, 17 Dec 2026 03:25:56 GMT",
+      "title": "出獄後再犯情殺案 桃園男勒斃前女友判無期徒刑 - Yahoo新聞",
+      "role": "相關新聞",
+      "source": "Yahoo新聞"
+    }
+  ],
+  "content_type": "digest",
+  "supplemental_refs": [],
   "article_file": "./articles/26/12/17/1217_桃園殺人案_無期徒刑.json"
 }

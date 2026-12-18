@@ -1,66 +1,103 @@
 {
-  "slot": "run_0402",
-  "published_at": "2026-12-17T02:12:03+08:00",
-  "needs_followup": true,
-  "tag": "AI風險",
-  "related_links": [
+  "sources": [
     {
-      "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
-      "tag": "相關新聞",
-      "source": "中央社 on MSN",
-      "role": "相關新聞",
-      "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
-      "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw"
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T02:12:03+08:00",
+      "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮"
     },
     {
+      "source": "中央社 on MSN",
+      "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
+      "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮"
+    },
+    {
+      "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
       "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9938193&c=5081416995751053023&mkt=zh-tw",
-      "published_at": "Sun, 13 Dec 2026 23:58:00 GMT",
+      "tag": "相關新聞",
       "role": "相關新聞",
-      "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
-      "source": "經濟日報",
-      "tag": "相關新聞"
+      "published_at": "Sun, 13 Dec 2026 23:58:00 GMT",
+      "source": "經濟日報"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News",
-      "role": "相關新聞",
       "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701645-430702&c=3551082693033085188&mkt=zh-tw",
       "source": "工商時報",
+      "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點",
+      "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News",
       "published_at": "Wed, 16 Dec 2026 08:34:00 GMT",
-      "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點"
+      "role": "相關新聞"
+    },
+    {
+      "source": "leho",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fleho.com.tw%2farchives%2f453411&c=7684186984817372655&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Tue, 15 Dec 2026 04:30:00 GMT",
+      "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.GrAkYI8Q7VrLlFKW9RZqKw&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261211701629-430803&c=15466987200287813036&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "大陸金融工作會議閉幕 何立峰部署2027：嚴防爆雷、穩市場、強監管",
+      "published_at": "Fri, 11 Dec 2026 10:12:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    }
+  ],
+  "tag": "AI風險",
+  "related_links": [
+    {
+      "source": "中央社 on MSN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
+      "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
+      "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
+      "source": "經濟日報",
+      "published_at": "Sun, 13 Dec 2026 23:58:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9938193&c=5081416995751053023&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 08:34:00 GMT",
+      "source": "工商時報",
+      "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News",
+      "tag": "相關新聞",
+      "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701645-430702&c=3551082693033085188&mkt=zh-tw"
     },
     {
       "image": "http://www.bing.com/th?id=ONUT.GrAkYI8Q7VrLlFKW9RZqKw&pid=News",
-      "published_at": "Tue, 15 Dec 2026 04:30:00 GMT",
       "role": "相關新聞",
-      "tag": "相關新聞",
+      "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法",
       "source": "leho",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fleho.com.tw%2farchives%2f453411&c=7684186984817372655&mkt=zh-tw",
-      "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法"
+      "published_at": "Tue, 15 Dec 2026 04:30:00 GMT",
+      "tag": "相關新聞"
     }
   ],
-  "generated_at": "2026-12-17T04:02:55+08:00",
-  "category": "國際",
-  "primary_source": {
-    "id": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
-    "role": "整合採納",
-    "published_at": "2026-12-17T02:12:03+08:00",
-    "source": "中央通訊社",
-    "summary": "（中央社紐約16日綜合外電報導）美國聯準會負責銀行監管業務的最高官員警告，推動人工智慧（AI）熱潮的不透明融資模式恐引發市場劇烈拋售與信貸緊縮。當前各國監管機關愈發擔憂相關風險可能危及金融穩定。",
-    "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
-    "batch_code": "N3",
-    "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮"
-  },
-  "article_file": "./articles/26/12/17/1217_AI融資_金融風險.json",
-  "background": "美國聯準會銀行監管官員警告，當前推動AI熱潮的不透明融資模式，可能引發市場劇烈拋售與信貸緊縮，各國監管機構正密切關注其對金融穩定的潛在威脅。",
-  "importance_score": 40.0,
-  "notice": "",
-  "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
-  "updated_at": "2026-12-17T04:02:55+08:00",
   "fp": "1217_AI融資_金融風險",
   "title": "Fed高官示警AI融資風險 恐致市場崩跌與信貸緊縮",
+  "updated_at": "2026-12-17T04:02:55+08:00",
+  "published_at": "2026-12-17T02:12:03+08:00",
+  "background": "美國聯準會銀行監管官員警告，當前推動AI熱潮的不透明融資模式，可能引發市場劇烈拋售與信貸緊縮，各國監管機構正密切關注其對金融穩定的潛在威脅。",
   "source_names": [
     "中央通訊社",
     "中央社 on MSN",
@@ -69,70 +106,33 @@
     "leho"
   ],
   "perspectives": {
-    "side_b": {
-      "label": "",
+    "side_a": {
+      "label": "重點整理",
       "points": []
     },
-    "side_a": {
+    "side_b": {
       "points": [],
-      "label": "重點整理"
+      "label": ""
     }
   },
-  "sources": [
-    {
-      "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
-      "role": "整合採納",
-      "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "published_at": "2026-12-17T02:12:03+08:00"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 10:12:03 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
-      "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
-      "source": "中央社 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2ffed%25E9%25AB%2598%25E5%25AE%2598%25E7%25A4%25BA%25E8%25AD%25A6ai%25E8%259E%258D%25E8%25B3%2587%25E9%25A2%25A8%25E9%259A%25AA-%25E6%2581%2590%25E8%2587%25B4%25E5%25B8%2582%25E5%25A0%25B4%25E5%25B4%25A9%25E8%25B7%258C%25E5%258F%258A%25E4%25BF%25A1%25E8%25B2%25B8%25E7%25B7%258A%25E7%25B8%25AE%2far-AA2jGVwN&c=14066889588801394469&mkt=zh-tw"
-    },
-    {
-      "title": "AI 基建融資新玩法！「拿晶片當擔保」貸款突破2,300億美元 同時釀風險",
-      "published_at": "Sun, 13 Dec 2026 23:58:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9938193&c=5081416995751053023&mkt=zh-tw",
-      "source": "經濟日報",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.xYd9NzX67RsSgkeE0-tIng&pid=News",
-      "role": "相關新聞"
-    },
-    {
-      "source": "工商時報",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "升息未完、AI融資又拉警報！全球股市承壓 台股資安、工業電腦成焦點",
-      "image": "http://www.bing.com/th?id=ONUT.qIptMNV1UIj9knCEpF2UCg&pid=News",
-      "published_at": "Wed, 16 Dec 2026 08:34:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9ad9bb4a6aa7b1728ac964c76a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261216701645-430702&c=3551082693033085188&mkt=zh-tw"
-    },
-    {
-      "published_at": "Tue, 15 Dec 2026 04:30:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.GrAkYI8Q7VrLlFKW9RZqKw&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "leho",
-      "title": "Bybit CEO Ben Zhou在阿布扎比金融周上，就穩定幣的可用性、監管優勢以及AI發表看法",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fleho.com.tw%2farchives%2f453411&c=7684186984817372655&mkt=zh-tw"
-    },
-    {
-      "title": "大陸金融工作會議閉幕 何立峰部署2027：嚴防爆雷、穩市場、強監管",
-      "published_at": "Fri, 11 Dec 2026 10:12:00 GMT",
-      "source": "工商時報",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22ee9a56984ac187a506223d278ed7&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261211701629-430803&c=15466987200287813036&mkt=zh-tw",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
-    }
-  ],
+  "generated_at": "2026-12-17T04:02:55+08:00",
   "supplemental_refs": [],
-  "content_type": "digest"
+  "needs_followup": true,
+  "importance_score": 40.0,
+  "article_file": "./articles/26/12/17/1217_AI融資_金融風險.json",
+  "notice": "",
+  "slot": "run_0402",
+  "content_type": "digest",
+  "category": "國際",
+  "image": "http://www.bing.com/th?id=ONUT.HZR4tB9NYtfNN28S7TfG8g&pid=News",
+  "primary_source": {
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "batch_code": "N3",
+    "summary": "（中央社紐約16日綜合外電報導）美國聯準會負責銀行監管業務的最高官員警告，推動人工智慧（AI）熱潮的不透明融資模式恐引發市場劇烈拋售與信貸緊縮。當前各國監管機關愈發擔憂相關風險可能危及金融穩定。",
+    "published_at": "2026-12-17T02:12:03+08:00",
+    "title": "Fed高官示警AI融資風險 恐致市場崩跌及信貸緊縮",
+    "url": "https://www.cna.com.tw/news/aopl/202612170007.aspx",
+    "id": "https://www.cna.com.tw/news/aopl/202612170007.aspx"
+  }
 }

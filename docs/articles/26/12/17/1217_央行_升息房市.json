@@ -1,204 +1,204 @@
 {
-  "needs_followup": false,
-  "notice": "涉及個人房貸規劃與金融財務佈局，民眾應審慎評估利率變動風險與個人還款能力。",
-  "google_fallback": true,
-  "sources": [
+  "related_coverage": [
     {
-      "title": "央行「一手升息、一手鬆綁房市管制」！第2戶房貸取消成數上限4大新制明上路- 金融",
-      "source": "工商時報",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
-      "published_at": "2026-12-17T16:57:00+08:00",
-      "tag": "整合採納",
-      "role": "整合採納"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
       "published_at": "Wed, 16 Dec 2026 20:37:00 GMT",
+      "title": "央行升息、第三度鬆綁房市…專家：兼顧產經平衡 房市「審慎樂觀」",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946848&c=140366854579298526&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
       "tag": "相關新聞",
-      "title": "央行升息、第三度鬆綁房市…專家：兼顧產經平衡 房市「審慎樂觀」"
+      "role": "相關新聞",
+      "source": "聯合新聞網"
     },
     {
-      "title": "央行上修今、明兩年CPI估值 明年CPI及核心CPI均逾2%",
-      "published_at": "Wed, 16 Dec 2026 19:01:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946577&c=10550354089869324618&mkt=zh-tw",
-      "source": "聯合新聞網",
       "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 19:01:00 GMT",
+      "source": "聯合新聞網",
+      "title": "央行上修今、明兩年CPI估值 明年CPI及核心CPI均逾2%",
       "image": "http://www.bing.com/th?id=ONUT.GNXC0ZlZduVuUc6hEdH5NA&pid=News",
       "role": "相關新聞"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.RQUIFWLSv4vULYWc8bhZcA&pid=News",
-      "source": "ETtoday房產雲",
+      "published_at": "Wed, 16 Dec 2026 19:17:00 GMT",
       "tag": "相關新聞",
       "role": "相關新聞",
-      "title": "第二戶限貸鬆綁！學者揭一殘酷現況：房市回溫有限",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fhouse.ettoday.net%2fnews%2f3290044&c=1860685276811849702&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 19:17:00 GMT"
+      "source": "ETtoday房產雲",
+      "image": "http://www.bing.com/th?id=ONUT.RQUIFWLSv4vULYWc8bhZcA&pid=News",
+      "title": "第二戶限貸鬆綁！學者揭一殘酷現況：房市回溫有限"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.JImOqcsSmrsCnPG8Cxywmw&pid=News",
-      "role": "相關新聞",
       "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.JImOqcsSmrsCnPG8Cxywmw&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946821&c=8367515853608168847&mkt=zh-tw",
       "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 20:25:00 GMT",
-      "title": "央行為何選在此時升息半碼？連賢明揭三大考量"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 21:17:00 GMT",
-      "source": "工商時報",
       "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702275-430601&c=11968612869367653087&mkt=zh-tw",
-      "title": "央行升息 永慶：第二戶房貸利率恐突破3％大關",
-      "tag": "相關新聞"
-    }
-  ],
-  "related_links": [
-    {
-      "title": "央行升息、第三度鬆綁房市…專家：兼顧產經平衡 房市「審慎樂觀」",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946848&c=140366854579298526&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 20:37:00 GMT"
-    },
-    {
-      "title": "央行上修今、明兩年CPI估值 明年CPI及核心CPI均逾2%",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946577&c=10550354089869324618&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 19:01:00 GMT",
-      "role": "相關新聞",
-      "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.GNXC0ZlZduVuUc6hEdH5NA&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "source": "ETtoday房產雲",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fhouse.ettoday.net%2fnews%2f3290044&c=1860685276811849702&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "第二戶限貸鬆綁！學者揭一殘酷現況：房市回溫有限",
-      "image": "http://www.bing.com/th?id=ONUT.RQUIFWLSv4vULYWc8bhZcA&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 19:17:00 GMT"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 20:25:00 GMT",
       "title": "央行為何選在此時升息半碼？連賢明揭三大考量",
-      "image": "http://www.bing.com/th?id=ONUT.JImOqcsSmrsCnPG8Cxywmw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946821&c=8367515853608168847&mkt=zh-tw"
+      "published_at": "Wed, 16 Dec 2026 20:25:00 GMT"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 21:17:00 GMT",
-      "title": "央行升息 永慶：第二戶房貸利率恐突破3％大關",
       "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
       "source": "工商時報",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 21:17:00 GMT",
+      "title": "央行升息 永慶：第二戶房貸利率恐突破3％大關",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702275-430601&c=11968612869367653087&mkt=zh-tw"
     }
   ],
+  "article_file": "./articles/26/12/17/1217_央行_升息房市.json",
+  "google_hot_score": 10.02,
+  "category": "政策",
+  "content_type": "edition",
+  "google_fallback": true,
+  "background": "中央銀行召開理監事會議，決議調升政策利率半碼（0.125%），終止自2024年第二季以來連續十季維持利率不變的局面。央行總裁楊金龍將此次決議定調為「預防性升息」，主要考量國內通膨壓力回升，消費者物價指數（CPI）年增率高於2%警戒線，加上國際油價預估與國內調升最低工資、軍公教薪資等推升成本。央行預測明年國內CPI與核心CPI年增率分別為2.02%與2.03%，未來是否進入升息循環將逐季觀察。在貨幣政策緊縮之際，央行同步放寬房市選擇性信用管制措施，呈現「利率緊、信用鬆」的政策格局。四大新制包括：取消自然人第二戶購屋貸款成數上限；豪宅總價門檻上修1,000萬元；第三戶以上多屋貸款上限由三成提高至四成；以及建商餘屋貸款上限由三成上修至四成。此舉旨在降解換屋族的自備款壓力，並調控市場流動性。政策影響層面上，存款族百萬存款預估年利息可增加約1,250元。然而針對房市後續走勢，學者分析指出，雖然信用管制放寬有利於換屋需求，但科技產業吸納大量資金引發「資金排擠效應」，銀行體系放款放量受限，評估房市短期內全面回溫的空間仍相對有限。",
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [
+        "將升息半碼定調為預防性措施，以因應CPI年增率高於2%及國內工資調整帶來的通膨壓力，並將逐季觀察是否進入升息循環。",
+        "適度放寬第二戶房貸上限、豪宅門檻與餘屋貸款等四大管制，建立「利率緊、信用鬆」機制以提供資金彈性。"
+      ],
+      "label": "央行與金融監理主管機關"
+    },
+    "side_b": {
+      "points": [
+        "放寬房市信用管制有助於降低換屋族自備款壓力，且升息適度提升存款族利息收益。",
+        "指出當前市場存在科技產業吸引資金的「資金排擠效應」，銀行可放貸資本受限，預估對房市刺激與回溫效果相對有限。"
+      ],
+      "label": "學者與房產市場分析機構"
+    }
+  },
+  "fp": "1217_央行_升息房市",
+  "published_at": "2026-12-17T16:57:00+08:00",
+  "related_links": [
+    {
+      "title": "央行升息、第三度鬆綁房市…專家：兼顧產經平衡 房市「審慎樂觀」",
+      "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
+      "published_at": "Wed, 16 Dec 2026 20:37:00 GMT",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946848&c=140366854579298526&mkt=zh-tw"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.GNXC0ZlZduVuUc6hEdH5NA&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 19:01:00 GMT",
+      "source": "聯合新聞網",
+      "title": "央行上修今、明兩年CPI估值 明年CPI及核心CPI均逾2%",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946577&c=10550354089869324618&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fhouse.ettoday.net%2fnews%2f3290044&c=1860685276811849702&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "第二戶限貸鬆綁！學者揭一殘酷現況：房市回溫有限",
+      "image": "http://www.bing.com/th?id=ONUT.RQUIFWLSv4vULYWc8bhZcA&pid=News",
+      "published_at": "Wed, 16 Dec 2026 19:17:00 GMT",
+      "source": "ETtoday房產雲",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946821&c=8367515853608168847&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "title": "央行為何選在此時升息半碼？連賢明揭三大考量",
+      "published_at": "Wed, 16 Dec 2026 20:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.JImOqcsSmrsCnPG8Cxywmw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 21:17:00 GMT",
+      "title": "央行升息 永慶：第二戶房貸利率恐突破3％大關",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702275-430601&c=11968612869367653087&mkt=zh-tw",
+      "source": "工商時報",
+      "role": "相關新聞"
+    }
+  ],
+  "supplemental_refs": [],
+  "tag": "金融政策",
+  "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
+  "importance_score": 45.0,
   "source_names": [
     "工商時報",
     "聯合新聞網",
     "ETtoday房產雲"
   ],
-  "google_hot_score": 10.02,
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "fp": "1217_央行_升息房市",
-  "importance_score": 45.0,
-  "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
-  "category": "政策",
-  "supplemental_refs": [],
-  "title": "央行升息半碼終結連十凍 並大幅放寬第二戶房貸與豪宅等信用管制",
   "slot": "run_2024",
-  "google_hot_rank": 15,
-  "content_type": "edition",
-  "background": "中央銀行召開理監事會議，決議調升政策利率半碼（0.125%），終止自2024年第二季以來連續十季維持利率不變的局面。央行總裁楊金龍將此次決議定調為「預防性升息」，主要考量國內通膨壓力回升，消費者物價指數（CPI）年增率高於2%警戒線，加上國際油價預估與國內調升最低工資、軍公教薪資等推升成本。央行預測明年國內CPI與核心CPI年增率分別為2.02%與2.03%，未來是否進入升息循環將逐季觀察。在貨幣政策緊縮之際，央行同步放寬房市選擇性信用管制措施，呈現「利率緊、信用鬆」的政策格局。四大新制包括：取消自然人第二戶購屋貸款成數上限；豪宅總價門檻上修1,000萬元；第三戶以上多屋貸款上限由三成提高至四成；以及建商餘屋貸款上限由三成上修至四成。此舉旨在降解換屋族的自備款壓力，並調控市場流動性。政策影響層面上，存款族百萬存款預估年利息可增加約1,250元。然而針對房市後續走勢，學者分析指出，雖然信用管制放寬有利於換屋需求，但科技產業吸納大量資金引發「資金排擠效應」，銀行體系放款放量受限，評估房市短期內全面回溫的空間仍相對有限。",
-  "related_coverage": [
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "title": "央行升息半碼終結連十凍 並大幅放寬第二戶房貸與豪宅等信用管制",
+  "sources": [
     {
-      "title": "央行升息、第三度鬆綁房市…專家：兼顧產經平衡 房市「審慎樂觀」",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946848&c=140366854579298526&mkt=zh-tw",
+      "published_at": "2026-12-17T16:57:00+08:00",
+      "role": "整合採納",
+      "title": "央行「一手升息、一手鬆綁房市管制」！第2戶房貸取消成數上限4大新制明上路- 金融",
+      "tag": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
+      "source": "工商時報"
+    },
+    {
       "published_at": "Wed, 16 Dec 2026 20:37:00 GMT",
+      "title": "央行升息、第三度鬆綁房市…專家：兼顧產經平衡 房市「審慎樂觀」",
       "role": "相關新聞",
       "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946848&c=140366854579298526&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.eGYGDtiaAjNZ4YH5blh81A&pid=News",
       "tag": "相關新聞"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.GNXC0ZlZduVuUc6hEdH5NA&pid=News",
+      "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946577&c=10550354089869324618&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 19:01:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.GNXC0ZlZduVuUc6hEdH5NA&pid=News",
       "source": "聯合新聞網",
-      "role": "相關新聞",
       "title": "央行上修今、明兩年CPI估值 明年CPI及核心CPI均逾2%",
-      "tag": "相關新聞"
+      "published_at": "Wed, 16 Dec 2026 19:01:00 GMT",
+      "role": "相關新聞"
     },
     {
-      "title": "第二戶限貸鬆綁！學者揭一殘酷現況：房市回溫有限",
       "source": "ETtoday房產雲",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fhouse.ettoday.net%2fnews%2f3290044&c=1860685276811849702&mkt=zh-tw",
-      "tag": "相關新聞",
-      "role": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 19:17:00 GMT",
+      "tag": "相關新聞",
+      "title": "第二戶限貸鬆綁！學者揭一殘酷現況：房市回溫有限",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d050ea4c77be331311a544a28a&url=https%3a%2f%2fhouse.ettoday.net%2fnews%2f3290044&c=1860685276811849702&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.RQUIFWLSv4vULYWc8bhZcA&pid=News"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.JImOqcsSmrsCnPG8Cxywmw&pid=News",
-      "source": "聯合新聞網",
       "published_at": "Wed, 16 Dec 2026 20:25:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.JImOqcsSmrsCnPG8Cxywmw&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9946821&c=8367515853608168847&mkt=zh-tw",
-      "title": "央行為何選在此時升息半碼？連賢明揭三大考量"
+      "role": "相關新聞",
+      "title": "央行為何選在此時升息半碼？連賢明揭三大考量",
+      "tag": "相關新聞",
+      "source": "聯合新聞網"
     },
     {
       "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
       "role": "相關新聞",
-      "tag": "相關新聞",
+      "title": "央行升息 永慶：第二戶房貸利率恐突破3％大關",
       "source": "工商時報",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702275-430601&c=11968612869367653087&mkt=zh-tw",
+      "tag": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 21:17:00 GMT",
-      "title": "央行升息 永慶：第二戶房貸利率恐突破3％大關"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4d1a2634efb90b9ae1785d9d42c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702275-430601&c=11968612869367653087&mkt=zh-tw"
     }
   ],
   "primary_source": {
-    "source": "工商時報",
     "role": "整合採納",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
     "summary": "央行「一手升息、一手鬆綁房市管制」！第2戶房貸取消成數上限4大新制明上路- 金融 工商時報 快評》遲來的升息半碼：非誤判 而是不能說的秘密 Yahoo股市 楊金龍定調預防性升息半碼 是否進入升息循環將逐季觀察 經濟日報 央行「預防性升息」半碼 楊金龍：不必然減緩新台幣貶值 Rti 中央廣播電臺 〈房產〉「利率緊、信用鬆」格局下 購屋自備款壓力降低有利換屋族 鉅亨網",
-    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
-    "batch_code": "N16",
-    "title": "央行「一手升息、一手鬆綁房市管制」！第2戶房貸取消成數上限4大新制明上路- 金融",
     "published_at": "2026-12-17T16:57:00+08:00",
-    "google_hot_rank": 15,
+    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
     "google_hot_score": 10.02,
+    "google_hot_rank": 15,
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0dUZYX3hEeElBanJDWU5aWnk2ZmpzcVFFVTBZdkQ0ZWNUeTQ2dm5QSjZLbS1KSWt1S2c3M3JhczFnOHYzaDBGd1FiR2psRlJYZTZnVlNZT2tYdlFkcHJv?oc=5",
+    "batch_code": "N16",
+    "source": "工商時報",
+    "title": "央行「一手升息、一手鬆綁房市管制」！第2戶房貸取消成數上限4大新制明上路- 金融",
     "google_fallback": true
   },
-  "perspectives": {
-    "side_b": {
-      "label": "學者與房產市場分析機構",
-      "points": [
-        "放寬房市信用管制有助於降低換屋族自備款壓力，且升息適度提升存款族利息收益。",
-        "指出當前市場存在科技產業吸引資金的「資金排擠效應」，銀行可放貸資本受限，預估對房市刺激與回溫效果相對有限。"
-      ]
-    },
-    "side_a": {
-      "label": "央行與金融監理主管機關",
-      "points": [
-        "將升息半碼定調為預防性措施，以因應CPI年增率高於2%及國內工資調整帶來的通膨壓力，並將逐季觀察是否進入升息循環。",
-        "適度放寬第二戶房貸上限、豪宅門檻與餘屋貸款等四大管制，建立「利率緊、信用鬆」機制以提供資金彈性。"
-      ]
-    }
-  },
-  "generated_at": "2026-12-17T20:24:19+08:00",
-  "tag": "金融政策",
-  "published_at": "2026-12-17T16:57:00+08:00",
-  "article_file": "./articles/26/12/17/1217_央行_升息房市.json"
+  "notice": "涉及個人房貸規劃與金融財務佈局，民眾應審慎評估利率變動風險與個人還款能力。",
+  "needs_followup": false,
+  "google_hot_rank": 15
 }

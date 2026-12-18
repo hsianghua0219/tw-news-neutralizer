@@ -1,0 +1,108 @@
+{
+  "supplemental_refs": [],
+  "published_at": "2026-12-18T09:35:13+08:00",
+  "primary_source": {
+    "role": "整合採納",
+    "url": "https://www.cna.com.tw/news/asoc/202612180037.aspx",
+    "published_at": "2026-12-18T09:35:13+08:00",
+    "source": "中央通訊社",
+    "id": "https://www.cna.com.tw/news/asoc/202612180037.aspx",
+    "batch_code": "N4",
+    "summary": "（中央社記者沈如峰基隆18日電）基隆市基金二路一處疑似堆置資源回收物的鐵皮屋倉庫，今天凌晨發生火警。基隆市消防局獲報後，動員40多名消防員搶救，火勢已於清晨撲滅，無人受困受傷，起火原因待查。",
+    "title": "基隆鐵皮屋倉庫火警 所幸無人受困受傷"
+  },
+  "related_links": [
+    {
+      "title": "基隆倉庫凌晨火警！回收物狂燒4小時 火光沖天畫面曝光",
+      "published_at": "Thu, 17 Dec 2026 12:03:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.s24Y2OoKtk4d6qt7hYYivA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9eeda485d88ece63be53c84db&url=https%3a%2f%2fnews.nextapple.com%2flocal%2f20261218%2f24D180404E1F465BDC994C47CAE2873B&c=10768141192652768327&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "news.nextapple"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 18:36:00 GMT",
+      "title": "基隆鐵皮屋倉庫火警 (圖)",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9eeda485d88ece63be53c84db&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259F%25BA%25E9%259A%2586%25E9%2590%25B5%25E7%259A%25AE%25E5%25B1%258B%25E5%2580%2589%25E5%25BA%25AB%25E7%2581%25AB%25E8%25AD%25A6-%25E5%259C%2596-023647435.html&c=4860916836784009576&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.GXpsI9d6xtBdlQAnjE588g&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "基隆鐵皮倉庫凌晨惡火！堆滿資源回收物全面燃燒 灌救4小時才撲滅 | 社會 | CTWANT - CTWANT",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzYWhWMllqRlJoSU44VkVtdVFvUTFxcWtjTGhSMXlEdWhaSnRUbnpialItaEN3VGo1Yl9CU3BFQk1ZNXNveXFjZ3Niek9Wd0HSAVRBVV95cUxNSFN6MWVMU2JkX3Y5bC1hWDBvdGFrQjZJZFQzSlVCTWE1eDJPZ2hyR0pOSWdiOXZnUm9TcHZyQ3Ntc0QxWm5wcE5yWkNheW83S1V0T2g?oc=5",
+      "published_at": "Fri, 18 Dec 2026 00:57:51 GMT",
+      "source": "CTWANT",
+      "role": "相關新聞"
+    }
+  ],
+  "title": "基隆基金二路鐵皮倉庫火警 消防動員撲滅無人傷",
+  "needs_followup": false,
+  "content_type": "digest",
+  "fp": "1218_基隆火警_資源回收",
+  "category": "社會",
+  "article_file": "./articles/26/12/18/1218_基隆火警_資源回收.json",
+  "image": "http://www.bing.com/th?id=ONUT.s24Y2OoKtk4d6qt7hYYivA&pid=News",
+  "notice": "",
+  "background": "基隆市基金二路一處疑似堆置資源回收物的鐵皮倉庫於凌晨發生火警，消防局出動40餘人搶救，火勢已撲滅，無人受困受傷，起火原因待查。",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "slot": "run_1158",
+  "sources": [
+    {
+      "title": "基隆鐵皮屋倉庫火警 所幸無人受困受傷",
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "published_at": "2026-12-18T09:35:13+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612180037.aspx",
+      "tag": "整合採納"
+    },
+    {
+      "role": "相關新聞",
+      "source": "news.nextapple",
+      "image": "http://www.bing.com/th?id=ONUT.s24Y2OoKtk4d6qt7hYYivA&pid=News",
+      "published_at": "Thu, 17 Dec 2026 12:03:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9eeda485d88ece63be53c84db&url=https%3a%2f%2fnews.nextapple.com%2flocal%2f20261218%2f24D180404E1F465BDC994C47CAE2873B&c=10768141192652768327&mkt=zh-tw",
+      "title": "基隆倉庫凌晨火警！回收物狂燒4小時 火光沖天畫面曝光",
+      "tag": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.GXpsI9d6xtBdlQAnjE588g&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 18:36:00 GMT",
+      "title": "基隆鐵皮屋倉庫火警 (圖)",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9eeda485d88ece63be53c84db&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259F%25BA%25E9%259A%2586%25E9%2590%25B5%25E7%259A%25AE%25E5%25B1%258B%25E5%2580%2589%25E5%25BA%25AB%25E7%2581%25AB%25E8%25AD%25A6-%25E5%259C%2596-023647435.html&c=4860916836784009576&mkt=zh-tw"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 00:57:51 GMT",
+      "title": "基隆鐵皮倉庫凌晨惡火！堆滿資源回收物全面燃燒 灌救4小時才撲滅 | 社會 | CTWANT - CTWANT",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzYWhWMllqRlJoSU44VkVtdVFvUTFxcWtjTGhSMXlEdWhaSnRUbnpialItaEN3VGo1Yl9CU3BFQk1ZNXNveXFjZ3Niek9Wd0HSAVRBVV95cUxNSFN6MWVMU2JkX3Y5bC1hWDBvdGFrQjZJZFQzSlVCTWE1eDJPZ2hyR0pOSWdiOXZnUm9TcHZyQ3Ntc0QxWm5wcE5yWkNheW83S1V0T2g?oc=5",
+      "role": "相關新聞"
+    }
+  ],
+  "tag": "火警",
+  "source_names": [
+    "中央通訊社",
+    "news.nextapple",
+    "Yahoo奇摩新聞",
+    "CTWANT"
+  ],
+  "importance_score": 28.0
+}

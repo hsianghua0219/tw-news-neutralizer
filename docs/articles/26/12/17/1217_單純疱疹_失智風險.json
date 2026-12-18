@@ -1,114 +1,114 @@
 {
-  "perspectives": {
-    "side_b": {
-      "points": [],
-      "label": ""
-    },
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    }
-  },
-  "content_type": "digest",
-  "supplemental_refs": [],
-  "related_links": [
-    {
-      "source": "商傳媒",
-      "tag": "相關新聞",
-      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fsunmedia.tw%2fnews%2fcollaborative%2f2ltRw1FMqqFyC2aA7XLzVqOddsurNdCxODNguh6bHEbaIa7XhH1dBjrrMTyWSzhuUWLg87IvALj0JP2Mx5ZbDKrGYCiGX6IzR713LT0TPv7P6vhP7JLFPFHNVAW3IPOJP8gx5xjxNuC0lemyQ8mhSmFlJC9z07LIOJ&c=6926888345970319424&mkt=zh-tw",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.uxQhSCHWeZmhng5kfcn5kw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 13:38:00 GMT"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5670742&c=16752577375426564616&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "65歲後失智盛行率每5歲翻倍 控制14項危險因子可望降低風險",
-      "source": "自由健康網",
-      "published_at": "Sat, 12 Dec 2026 04:50:00 GMT",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.QK6G0ABGfQ-_zpnlLuPCeA&pid=News"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 03:37:10 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警 - 商傳媒 - SUN MEDIA",
-      "source": "商傳媒 - SUN MEDIA",
-      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQNGZDN2ZCMVpnT0ZQV2lkdThkNHZSUi1ZS1pGbTdRT0t2NGplbGZJVm9EOHktMk9OelNacGxwRXVWUENSU19KOGVmZTAxN01GOEt2MGdGUE45Z2J2dEQ0ekp0WXhhU1VlYWdrbUh3VVQ2VVpCbmt5Qjk3NW1kaUY1ZGlldUxQcGUwWHI3c0VmT3B2U2cyR2w3LVk1VzBTd1A4V2NuTVlJU0UwQmxKMnhRZGVPbWVva2FsdGxQOGdZRkM1bF9CNW1qM3hfM0czY05FTmhFNnRUN2l3bmJoSVFQSG1WUXc3d3dXYXlyQzJZZFNyaVI2aUo3V1hEdXRmaWltUzV1bENNNUV2Tl9GRWgyaFNERklMTEREaTJRY29FNGdMbWlPcHZTcg?oc=5"
-    }
-  ],
-  "sources": [
-    {
-      "published_at": "2026-12-17T11:37:10+08:00",
-      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOWXpEZkZ3T2lKaE5LYWI1Y0h2cHFULTFjYVQwS2NVT0JFUHpLc193dlRuSEFjRWVnS2tYeTZ3NDhUSjY2MVhldGV3aXV5ZFlfLUFNdm1SNE9zcE9vd0lRYlNpQzByUkF6R1lKejdvMGI4bTZ2N1ppYW5MU2tBSVFENkhGOHNpcVhZRFd4TzhYRlZKbzdzLU1KRUV5cDRTY2RiN0NLNFUzdmdaSlJvTnFzd2NKQ0hMOWxWclFzRlFGdzFtbjFkcGw0bmluZG5uTkNrN2d1Q0xUdXN2Vk1nU2tOVEU1VW9ybFhoaHAxeTFCTnN3UjVWcWE4NGZBQU5mMTBvMUlFSlp1WDBNdVI3NEdZeXdmOHl3VEYxZElzdk5XQ1paOHVMQmtScVZwdnlVWkFtRUQzSU5KeHR2ejRQV0ExYWE0dnlFSFVNMWRpQzJ0QU8?oc=5",
-      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "source": "LIFE 生活網"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.uxQhSCHWeZmhng5kfcn5kw&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 13:38:00 GMT",
-      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
-      "role": "相關新聞",
-      "source": "商傳媒",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fsunmedia.tw%2fnews%2fcollaborative%2f2ltRw1FMqqFyC2aA7XLzVqOddsurNdCxODNguh6bHEbaIa7XhH1dBjrrMTyWSzhuUWLg87IvALj0JP2Mx5ZbDKrGYCiGX6IzR713LT0TPv7P6vhP7JLFPFHNVAW3IPOJP8gx5xjxNuC0lemyQ8mhSmFlJC9z07LIOJ&c=6926888345970319424&mkt=zh-tw"
-    },
-    {
-      "published_at": "Sat, 12 Dec 2026 04:50:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5670742&c=16752577375426564616&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "65歲後失智盛行率每5歲翻倍 控制14項危險因子可望降低風險",
-      "tag": "相關新聞",
-      "source": "自由健康網",
-      "image": "http://www.bing.com/th?id=ONUT.QK6G0ABGfQ-_zpnlLuPCeA&pid=News"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQNGZDN2ZCMVpnT0ZQV2lkdThkNHZSUi1ZS1pGbTdRT0t2NGplbGZJVm9EOHktMk9OelNacGxwRXVWUENSU19KOGVmZTAxN01GOEt2MGdGUE45Z2J2dEQ0ekp0WXhhU1VlYWdrbUh3VVQ2VVpCbmt5Qjk3NW1kaUY1ZGlldUxQcGUwWHI3c0VmT3B2U2cyR2w3LVk1VzBTd1A4V2NuTVlJU0UwQmxKMnhRZGVPbWVva2FsdGxQOGdZRkM1bF9CNW1qM3hfM0czY05FTmhFNnRUN2l3bmJoSVFQSG1WUXc3d3dXYXlyQzJZZFNyaVI2aUo3V1hEdXRmaWltUzV1bENNNUV2Tl9GRWgyaFNERklMTEREaTJRY29FNGdMbWlPcHZTcg?oc=5",
-      "role": "相關新聞",
-      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警 - 商傳媒 - SUN MEDIA",
-      "source": "商傳媒 - SUN MEDIA",
-      "published_at": "Thu, 17 Dec 2026 03:37:10 GMT",
-      "tag": "相關新聞"
-    }
-  ],
-  "fp": "1217_單純疱疹_失智風險",
-  "primary_source": {
-    "role": "整合採納",
-    "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
-    "batch_code": "N15",
-    "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOWXpEZkZ3T2lKaE5LYWI1Y0h2cHFULTFjYVQwS2NVT0JFUHpLc193dlRuSEFjRWVnS2tYeTZ3NDhUSjY2MVhldGV3aXV5ZFlfLUFNdm1SNE9zcE9vd0lRYlNpQzByUkF6R1lKejdvMGI4bTZ2N1ppYW5MU2tBSVFENkhGOHNpcVhZRFd4TzhYRlZKbzdzLU1KRUV5cDRTY2RiN0NLNFUzdmdaSlJvTnFzd2NKQ0hMOWxWclFzRlFGdzFtbjFkcGw0bmluZG5uTkNrN2d1Q0xUdXN2Vk1nU2tOVEU1VW9ybFhoaHAxeTFCTnN3UjVWcWE4NGZBQU5mMTBvMUlFSlp1WDBNdVI3NEdZeXdmOHl3VEYxZElzdk5XQ1paOHVMQmtScVZwdnlVWkFtRUQzSU5KeHR2ejRQV0ExYWE0dnlFSFVNMWRpQzJ0QU8?oc=5",
-    "google_fallback": true,
-    "published_at": "2026-12-17T11:37:10+08:00",
-    "google_hot_score": 1.0,
-    "summary": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警 LIFE 生活網",
-    "source": "LIFE 生活網",
-    "google_hot_rank": 34,
-    "id": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOWXpEZkZ3T2lKaE5LYWI1Y0h2cHFULTFjYVQwS2NVT0JFUHpLc193dlRuSEFjRWVnS2tYeTZ3NDhUSjY2MVhldGV3aXV5ZFlfLUFNdm1SNE9zcE9vd0lRYlNpQzByUkF6R1lKejdvMGI4bTZ2N1ppYW5MU2tBSVFENkhGOHNpcVhZRFd4TzhYRlZKbzdzLU1KRUV5cDRTY2RiN0NLNFUzdmdaSlJvTnFzd2NKQ0hMOWxWclFzRlFGdzFtbjFkcGw0bmluZG5uTkNrN2d1Q0xUdXN2Vk1nU2tOVEU1VW9ybFhoaHAxeTFCTnN3UjVWcWE4NGZBQU5mMTBvMUlFSlp1WDBNdVI3NEdZeXdmOHl3VEYxZElzdk5XQ1paOHVMQmtScVZwdnlVWkFtRUQzSU5KeHR2ejRQV0ExYWE0dnlFSFVNMWRpQzJ0QU8?oc=5"
-  },
-  "updated_at": "2026-12-17T16:48:16+08:00",
-  "published_at": "2026-12-17T11:37:10+08:00",
-  "slot": "run_1648",
-  "generated_at": "2026-12-17T16:48:16+08:00",
-  "google_fallback": true,
-  "article_file": "./articles/26/12/17/1217_單純疱疹_失智風險.json",
-  "notice": "",
   "image": "http://www.bing.com/th?id=ONUT.uxQhSCHWeZmhng5kfcn5kw&pid=News",
-  "title": "美國研究：感染單純疱疹恐增加失智風險",
-  "background": "美國最新研究指出，感染單純疱疹病毒可能導致失智風險翻倍，提醒民眾注意病毒感染對長期腦部健康的影響。",
+  "tag": "健康研究",
+  "importance_score": 28.7,
   "source_names": [
     "LIFE 生活網",
     "商傳媒",
     "自由健康網",
     "商傳媒 - SUN MEDIA"
   ],
-  "google_hot_score": 1.0,
-  "importance_score": 28.7,
-  "tag": "健康研究",
   "category": "民生",
+  "title": "美國研究：感染單純疱疹恐增加失智風險",
+  "primary_source": {
+    "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOWXpEZkZ3T2lKaE5LYWI1Y0h2cHFULTFjYVQwS2NVT0JFUHpLc193dlRuSEFjRWVnS2tYeTZ3NDhUSjY2MVhldGV3aXV5ZFlfLUFNdm1SNE9zcE9vd0lRYlNpQzByUkF6R1lKejdvMGI4bTZ2N1ppYW5MU2tBSVFENkhGOHNpcVhZRFd4TzhYRlZKbzdzLU1KRUV5cDRTY2RiN0NLNFUzdmdaSlJvTnFzd2NKQ0hMOWxWclFzRlFGdzFtbjFkcGw0bmluZG5uTkNrN2d1Q0xUdXN2Vk1nU2tOVEU1VW9ybFhoaHAxeTFCTnN3UjVWcWE4NGZBQU5mMTBvMUlFSlp1WDBNdVI3NEdZeXdmOHl3VEYxZElzdk5XQ1paOHVMQmtScVZwdnlVWkFtRUQzSU5KeHR2ejRQV0ExYWE0dnlFSFVNMWRpQzJ0QU8?oc=5",
+    "id": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOWXpEZkZ3T2lKaE5LYWI1Y0h2cHFULTFjYVQwS2NVT0JFUHpLc193dlRuSEFjRWVnS2tYeTZ3NDhUSjY2MVhldGV3aXV5ZFlfLUFNdm1SNE9zcE9vd0lRYlNpQzByUkF6R1lKejdvMGI4bTZ2N1ppYW5MU2tBSVFENkhGOHNpcVhZRFd4TzhYRlZKbzdzLU1KRUV5cDRTY2RiN0NLNFUzdmdaSlJvTnFzd2NKQ0hMOWxWclFzRlFGdzFtbjFkcGw0bmluZG5uTkNrN2d1Q0xUdXN2Vk1nU2tOVEU1VW9ybFhoaHAxeTFCTnN3UjVWcWE4NGZBQU5mMTBvMUlFSlp1WDBNdVI3NEdZeXdmOHl3VEYxZElzdk5XQ1paOHVMQmtScVZwdnlVWkFtRUQzSU5KeHR2ejRQV0ExYWE0dnlFSFVNMWRpQzJ0QU8?oc=5",
+    "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
+    "google_hot_rank": 34,
+    "summary": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警 LIFE 生活網",
+    "source": "LIFE 生活網",
+    "google_fallback": true,
+    "published_at": "2026-12-17T11:37:10+08:00",
+    "google_hot_score": 1.0,
+    "batch_code": "N15",
+    "role": "整合採納"
+  },
   "google_hot_rank": 34,
-  "needs_followup": false
+  "notice": "",
+  "background": "美國最新研究指出，感染單純疱疹病毒可能導致失智風險翻倍，提醒民眾注意病毒感染對長期腦部健康的影響。",
+  "related_links": [
+    {
+      "source": "商傳媒",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fsunmedia.tw%2fnews%2fcollaborative%2f2ltRw1FMqqFyC2aA7XLzVqOddsurNdCxODNguh6bHEbaIa7XhH1dBjrrMTyWSzhuUWLg87IvALj0JP2Mx5ZbDKrGYCiGX6IzR713LT0TPv7P6vhP7JLFPFHNVAW3IPOJP8gx5xjxNuC0lemyQ8mhSmFlJC9z07LIOJ&c=6926888345970319424&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:38:00 GMT",
+      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.uxQhSCHWeZmhng5kfcn5kw&pid=News"
+    },
+    {
+      "published_at": "Sat, 12 Dec 2026 04:50:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.QK6G0ABGfQ-_zpnlLuPCeA&pid=News",
+      "role": "相關新聞",
+      "title": "65歲後失智盛行率每5歲翻倍 控制14項危險因子可望降低風險",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5670742&c=16752577375426564616&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "自由健康網"
+    },
+    {
+      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警 - 商傳媒 - SUN MEDIA",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:37:10 GMT",
+      "tag": "相關新聞",
+      "source": "商傳媒 - SUN MEDIA",
+      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQNGZDN2ZCMVpnT0ZQV2lkdThkNHZSUi1ZS1pGbTdRT0t2NGplbGZJVm9EOHktMk9OelNacGxwRXVWUENSU19KOGVmZTAxN01GOEt2MGdGUE45Z2J2dEQ0ekp0WXhhU1VlYWdrbUh3VVQ2VVpCbmt5Qjk3NW1kaUY1ZGlldUxQcGUwWHI3c0VmT3B2U2cyR2w3LVk1VzBTd1A4V2NuTVlJU0UwQmxKMnhRZGVPbWVva2FsdGxQOGdZRkM1bF9CNW1qM3hfM0czY05FTmhFNnRUN2l3bmJoSVFQSG1WUXc3d3dXYXlyQzJZZFNyaVI2aUo3V1hEdXRmaWltUzV1bENNNUV2Tl9GRWgyaFNERklMTEREaTJRY29FNGdMbWlPcHZTcg?oc=5"
+    }
+  ],
+  "supplemental_refs": [],
+  "needs_followup": false,
+  "slot": "run_1648",
+  "google_fallback": true,
+  "google_hot_score": 1.0,
+  "sources": [
+    {
+      "source": "LIFE 生活網",
+      "url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxOWXpEZkZ3T2lKaE5LYWI1Y0h2cHFULTFjYVQwS2NVT0JFUHpLc193dlRuSEFjRWVnS2tYeTZ3NDhUSjY2MVhldGV3aXV5ZFlfLUFNdm1SNE9zcE9vd0lRYlNpQzByUkF6R1lKejdvMGI4bTZ2N1ppYW5MU2tBSVFENkhGOHNpcVhZRFd4TzhYRlZKbzdzLU1KRUV5cDRTY2RiN0NLNFUzdmdaSlJvTnFzd2NKQ0hMOWxWclFzRlFGdzFtbjFkcGw0bmluZG5uTkNrN2d1Q0xUdXN2Vk1nU2tOVEU1VW9ybFhoaHAxeTFCTnN3UjVWcWE4NGZBQU5mMTBvMUlFSlp1WDBNdVI3NEdZeXdmOHl3VEYxZElzdk5XQ1paOHVMQmtScVZwdnlVWkFtRUQzSU5KeHR2ejRQV0ExYWE0dnlFSFVNMWRpQzJ0QU8?oc=5",
+      "published_at": "2026-12-17T11:37:10+08:00",
+      "tag": "整合採納",
+      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
+      "role": "整合採納"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fsunmedia.tw%2fnews%2fcollaborative%2f2ltRw1FMqqFyC2aA7XLzVqOddsurNdCxODNguh6bHEbaIa7XhH1dBjrrMTyWSzhuUWLg87IvALj0JP2Mx5ZbDKrGYCiGX6IzR713LT0TPv7P6vhP7JLFPFHNVAW3IPOJP8gx5xjxNuC0lemyQ8mhSmFlJC9z07LIOJ&c=6926888345970319424&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警",
+      "source": "商傳媒",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:38:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.uxQhSCHWeZmhng5kfcn5kw&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2cd5e7c4906a7d3054ec0adaf68&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5670742&c=16752577375426564616&mkt=zh-tw",
+      "title": "65歲後失智盛行率每5歲翻倍 控制14項危險因子可望降低風險",
+      "source": "自由健康網",
+      "image": "http://www.bing.com/th?id=ONUT.QK6G0ABGfQ-_zpnlLuPCeA&pid=News",
+      "published_at": "Sat, 12 Dec 2026 04:50:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQNGZDN2ZCMVpnT0ZQV2lkdThkNHZSUi1ZS1pGbTdRT0t2NGplbGZJVm9EOHktMk9OelNacGxwRXVWUENSU19KOGVmZTAxN01GOEt2MGdGUE45Z2J2dEQ0ekp0WXhhU1VlYWdrbUh3VVQ2VVpCbmt5Qjk3NW1kaUY1ZGlldUxQcGUwWHI3c0VmT3B2U2cyR2w3LVk1VzBTd1A4V2NuTVlJU0UwQmxKMnhRZGVPbWVva2FsdGxQOGdZRkM1bF9CNW1qM3hfM0czY05FTmhFNnRUN2l3bmJoSVFQSG1WUXc3d3dXYXlyQzJZZFNyaVI2aUo3V1hEdXRmaWltUzV1bENNNUV2Tl9GRWgyaFNERklMTEREaTJRY29FNGdMbWlPcHZTcg?oc=5",
+      "title": "感染單純疱疹恐讓失智風險翻倍 美國最新研究示警 - 商傳媒 - SUN MEDIA",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:37:10 GMT",
+      "role": "相關新聞",
+      "source": "商傳媒 - SUN MEDIA"
+    }
+  ],
+  "article_file": "./articles/26/12/17/1217_單純疱疹_失智風險.json",
+  "content_type": "digest",
+  "generated_at": "2026-12-17T16:48:16+08:00",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "fp": "1217_單純疱疹_失智風險",
+  "published_at": "2026-12-17T11:37:10+08:00",
+  "updated_at": "2026-12-17T16:48:16+08:00"
 }

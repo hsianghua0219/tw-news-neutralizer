@@ -1,108 +1,108 @@
 {
-  "content_type": "digest",
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "perspectives": {
-    "side_a": {
-      "label": "重點整理",
-      "points": []
+  "published_at": "2026-12-17T09:49:28+08:00",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612170043.aspx",
+      "published_at": "2026-12-17T09:49:28+08:00",
+      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵"
     },
-    "side_b": {
-      "label": "",
-      "points": []
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173112809.html&c=16376252338708381180&mkt=zh-tw",
+      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵",
+      "published_at": "Wed, 16 Dec 2026 11:49:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25BE%258E%25E5%259C%258B%25E5%258F%25B8%25E6%25B3%2595%25E9%2583%25A8%25E9%2581%25ADai%25E7%25B6%25B2%25E8%25B7%25AF%25E6%2594%25BB%25E6%2593%258A-%25E5%25BE%25AE%25E8%25BB%259Fiis%25E6%25BC%258F%25E6%25B4%259E%25E6%25B3%25A2%25E5%258F%258A%25E5%2585%25A8%25E7%2590%258356%25E5%259C%258B-013551300.html&c=16869100785104156888&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "tw.stock",
+      "published_at": "Wed, 16 Dec 2026 17:36:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.szAGD5OlRapttOF7I55FuA&pid=News",
+      "title": "美國司法部遭AI網路攻擊 微軟IIS漏洞波及全球56國"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1pcEVqYXkya1dPVThQbDVlS0t5NkFYUnc0VFlKQ0VrNEdlcVlIMmswRlVzcUlMdjhBVW8zd0xLRDBFeEFvTVFYV1RFUWdGLTJQ?oc=5",
+      "source": "UDN",
+      "role": "相關新聞",
+      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵 - UDN",
+      "published_at": "Thu, 17 Dec 2026 02:12:47 GMT"
     }
+  ],
+  "title": "美司法部系統遭AI駭客入侵 利用微軟漏洞攻擊",
+  "slot": "run_1242",
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173112809.html&c=16376252338708381180&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "published_at": "Wed, 16 Dec 2026 11:49:00 GMT"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 17:36:00 GMT",
+      "source": "tw.stock",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25BE%258E%25E5%259C%258B%25E5%258F%25B8%25E6%25B3%2595%25E9%2583%25A8%25E9%2581%25ADai%25E7%25B6%25B2%25E8%25B7%25AF%25E6%2594%25BB%25E6%2593%258A-%25E5%25BE%25AE%25E8%25BB%259Fiis%25E6%25BC%258F%25E6%25B4%259E%25E6%25B3%25A2%25E5%258F%258A%25E5%2585%25A8%25E7%2590%258356%25E5%259C%258B-013551300.html&c=16869100785104156888&mkt=zh-tw",
+      "title": "美國司法部遭AI網路攻擊 微軟IIS漏洞波及全球56國",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.szAGD5OlRapttOF7I55FuA&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1pcEVqYXkya1dPVThQbDVlS0t5NkFYUnc0VFlKQ0VrNEdlcVlIMmswRlVzcUlMdjhBVW8zd0xLRDBFeEFvTVFYV1RFUWdGLTJQ?oc=5",
+      "source": "UDN",
+      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵 - UDN",
+      "published_at": "Thu, 17 Dec 2026 02:12:47 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "fp": "1217_司法部系統_AI駭客",
+  "article_file": "./articles/26/12/17/1217_司法部系統_AI駭客.json",
+  "primary_source": {
+    "summary": "（中央社華盛頓16日綜合外電報導）美國司法部緊急通報系統日前遭入侵，AI驅動的駭客利用微軟系統漏洞發動攻擊。目前這類攻擊已影響約80個政府機構，最新受害者司法部稱舊系統已下線並展開調查。",
+    "url": "https://www.cna.com.tw/news/aopl/202612170043.aspx",
+    "id": "https://www.cna.com.tw/news/aopl/202612170043.aspx",
+    "batch_code": "N19",
+    "source": "中央通訊社",
+    "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵",
+    "published_at": "2026-12-17T09:49:28+08:00",
+    "role": "整合採納"
   },
-  "notice": "",
+  "content_type": "digest",
+  "tag": "資安",
+  "importance_score": 28.0,
   "source_names": [
     "中央通訊社",
     "華視新聞網",
     "tw.stock",
     "UDN"
   ],
-  "tag": "資安",
-  "title": "美司法部系統遭AI駭客入侵 利用微軟漏洞攻擊",
-  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-  "supplemental_refs": [],
-  "importance_score": 28.0,
-  "article_file": "./articles/26/12/17/1217_司法部系統_AI駭客.json",
   "needs_followup": false,
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "primary_source": {
-    "role": "整合採納",
-    "id": "https://www.cna.com.tw/news/aopl/202612170043.aspx",
-    "summary": "（中央社華盛頓16日綜合外電報導）美國司法部緊急通報系統日前遭入侵，AI驅動的駭客利用微軟系統漏洞發動攻擊。目前這類攻擊已影響約80個政府機構，最新受害者司法部稱舊系統已下線並展開調查。",
-    "batch_code": "N19",
-    "published_at": "2026-12-17T09:49:28+08:00",
-    "url": "https://www.cna.com.tw/news/aopl/202612170043.aspx",
-    "source": "中央通訊社",
-    "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵"
-  },
-  "related_links": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 11:49:00 GMT",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173112809.html&c=16376252338708381180&mkt=zh-tw",
-      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵"
-    },
-    {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.szAGD5OlRapttOF7I55FuA&pid=News",
-      "source": "tw.stock",
-      "title": "美國司法部遭AI網路攻擊 微軟IIS漏洞波及全球56國",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 17:36:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25BE%258E%25E5%259C%258B%25E5%258F%25B8%25E6%25B3%2595%25E9%2583%25A8%25E9%2581%25ADai%25E7%25B6%25B2%25E8%25B7%25AF%25E6%2594%25BB%25E6%2593%258A-%25E5%25BE%25AE%25E8%25BB%259Fiis%25E6%25BC%258F%25E6%25B4%259E%25E6%25B3%25A2%25E5%258F%258A%25E5%2585%25A8%25E7%2590%258356%25E5%259C%258B-013551300.html&c=16869100785104156888&mkt=zh-tw"
-    },
-    {
-      "source": "UDN",
-      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵 - UDN",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1pcEVqYXkya1dPVThQbDVlS0t5NkFYUnc0VFlKQ0VrNEdlcVlIMmswRlVzcUlMdjhBVW8zd0xLRDBFeEFvTVFYV1RFUWdGLTJQ?oc=5",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 02:12:47 GMT"
-    }
-  ],
-  "published_at": "2026-12-17T09:49:28+08:00",
-  "background": "美國司法部緊急通報系統遭AI驅動的駭客利用微軟漏洞入侵，約80個政府機構受影響，目前已展開調查。",
-  "fp": "1217_司法部系統_AI駭客",
+  "notice": "",
   "category": "科技",
-  "slot": "run_1242",
-  "sources": [
-    {
-      "source": "中央通訊社",
-      "role": "整合採納",
-      "published_at": "2026-12-17T09:49:28+08:00",
-      "tag": "整合採納",
-      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵",
-      "url": "https://www.cna.com.tw/news/aopl/202612170043.aspx"
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
     },
-    {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "source": "華視新聞網",
-      "role": "相關新聞",
-      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵",
-      "published_at": "Wed, 16 Dec 2026 11:49:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612173112809.html&c=16376252338708381180&mkt=zh-tw"
-    },
-    {
-      "title": "美國司法部遭AI網路攻擊 微軟IIS漏洞波及全球56國",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369148aac4428a133f11930fec6af&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25BE%258E%25E5%259C%258B%25E5%258F%25B8%25E6%25B3%2595%25E9%2583%25A8%25E9%2581%25ADai%25E7%25B6%25B2%25E8%25B7%25AF%25E6%2594%25BB%25E6%2593%258A-%25E5%25BE%25AE%25E8%25BB%259Fiis%25E6%25BC%258F%25E6%25B4%259E%25E6%25B3%25A2%25E5%258F%258A%25E5%2585%25A8%25E7%2590%258356%25E5%259C%258B-013551300.html&c=16869100785104156888&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 17:36:00 GMT",
-      "source": "tw.stock",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.szAGD5OlRapttOF7I55FuA&pid=News"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 02:12:47 GMT",
-      "source": "UDN",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1pcEVqYXkya1dPVThQbDVlS0t5NkFYUnc0VFlKQ0VrNEdlcVlIMmswRlVzcUlMdjhBVW8zd0xLRDBFeEFvTVFYV1RFUWdGLTJQ?oc=5",
-      "title": "美司法部緊急通報系統遭襲 AI駭客利用微軟漏洞入侵 - UDN"
+    "side_b": {
+      "points": [],
+      "label": ""
     }
-  ]
+  },
+  "supplemental_refs": [],
+  "background": "美國司法部緊急通報系統遭AI驅動的駭客利用微軟漏洞入侵，約80個政府機構受影響，目前已展開調查。",
+  "updated_at": "2026-12-17T12:42:06+08:00"
 }

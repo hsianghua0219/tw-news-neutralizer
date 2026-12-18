@@ -1,0 +1,227 @@
+{
+  "perspectives": {
+    "side_b": {
+      "points": [
+        "總統府與執政團隊呼籲立法院盡速審議總預算案，盼於明年1月5日前完成三讀以利春節前發放。",
+        "民眾黨8席立委於表決時投下反對票，民進黨立委則全數棄權。"
+      ],
+      "label": "朝野各黨團與府方反應"
+    },
+    "side_a": {
+      "label": "提案國民黨團",
+      "points": [
+        "提案將普發現金1萬元所需的2357億元預算抽出並先行二讀動支。",
+        "力求讓國人共享經濟成長紅利，並期盼行政團隊確保後續發放作業於春節前順利到位。"
+      ]
+    }
+  },
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "primary_source": {
+    "role": "整合採納",
+    "title": "總預算普發現金1萬先予動支案 藍營人數優勢立院二讀通過",
+    "google_hot_matched": true,
+    "source": "中央通訊社",
+    "batch_code": "N4",
+    "google_hot_rank": 1,
+    "published_at": "2026-12-18T16:25:30+08:00",
+    "summary": "（中央社記者王承中台北18日電）立法院會今天下午經表決，二讀通過國民黨團所提出的「116年度中央政府總預算普發現金先予動支案」，針對全民普發現金新台幣1萬元，金額為2357億1727萬元，立法院同意先行予以動支。",
+    "google_hot_score": 20.0,
+    "url": "https://www.cna.com.tw/news/aipl/202612180211.aspx",
+    "id": "https://www.cna.com.tw/news/aipl/202612180211.aspx"
+  },
+  "related_coverage": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.yCzUG8dB_yFL1JYpSlIKVA&pid=News",
+      "role": "相關新聞",
+      "title": "立院通過總預算普發1萬先予動支案 賴清德下令：政院做好農曆年前發放準備",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E4%25B8%258B%25E4%25BB%25A4-%25E6%2594%25BF%25E9%2599%25A2%25E5%2581%259A%25E5%25A5%25BD%25E8%25BE%25B2%25E6%259B%2586%25E5%25B9%25B4%25E5%2589%258D%25E7%2599%25BC%25E6%2594%25BE%25E6%25BA%2596%25E5%2582%2599-100700458.html&c=617376994329887609&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Fri, 18 Dec 2026 02:08:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 01:22:49 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.9y-dl97b4CcJPjOqbewZqA&pid=News",
+      "source": "中央社 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E7%2599%25BD%25E6%258A%2595%25E5%258F%258D%25E5%25B0%258D%25E7%25B6%25A0%25E5%2585%25A8%25E6%2595%25B8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jQC1R&c=7827237313166360334&mkt=zh-tw",
+      "title": "立院通過總預算普發1萬先予動支案 白投反對綠全數棄權",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "中時新聞網",
+      "published_at": "Fri, 18 Dec 2026 02:04:00 GMT",
+      "title": "立院通過普發現行動支案 賴清德遺憾「總預算未審完」",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218003881-260407&c=512101032543832120&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Kz15XPaWa25V49mytAdlvw&pid=News"
+    },
+    {
+      "source": "經濟日報",
+      "published_at": "Thu, 17 Dec 2026 18:35:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b444ea04344a6ba3ea7c0025651&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9948885&c=17603595104266807418&mkt=zh-tw",
+      "title": "普發現金1萬元來了！立院表決通過預算 估1月26日發錢",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.fwiOAGuRhJ77LeIf-90Sow&pid=News"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 01:29:57 GMT",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b444ea04344a6ba3ea7c0025651&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2599%25AE%25E7%2599%25BC%25E7%258F%25BE%25E9%2587%25911%25E8%2590%25AC%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E7%2582%25BA%25E4%25BA%2586-%25E9%2580%2599%25E7%2590%2586%25E7%2594%25B1-40%25E7%25A5%25A8%25E5%2585%25A8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jQVVa&c=2152036332072576001&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "中時新聞網 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.BNMYCQGmnirRr_5XnkuORw&pid=News",
+      "title": "普發現金1萬動支案 民進黨為了「這理由」40票全棄權"
+    }
+  ],
+  "google_hot_score": 20.0,
+  "google_hot_rank": 1,
+  "needs_followup": false,
+  "article_file": "./articles/26/12/18/1218_立院總預算_普發一萬.json",
+  "content_type": "edition",
+  "tag": "總預算",
+  "background": "立法院會於18日進行表決，在國民黨團人數優勢下，二讀通過國民黨團所提出的「116年度中央政府總預算普發現金先予動支案」。該案金額共計新台幣2357億1727萬元，針對全民普發1萬元進行先行統籌動支。據推估，若後續程序順利，普發現金最快可於2027年1月26日首批入帳，趕在農曆春節前發放。針對總預算審議進度與普發現金時程，總統府表示，明年度中央政府總預算案仍在立法院審議中，總統府呼籲立法院盡速審議，期盼能在明年1月5日前完成三讀，以利民眾於春節前順利領取紅利。總統賴清德也請行政團隊預先做好各項準備，確保後續發放作業順利進行。",
+  "supplemental_refs": [
+    {
+      "url": "https://news.pts.org.tw/article/840574",
+      "published_at": "2026-12-18T14:33:00+08:00",
+      "id": "https://news.pts.org.tw/article/840574",
+      "summary": "九合一大選落幕，有8位立委將轉戰地方首長職務，立法院會今（18）日安排臨別感言，要「畢業」的立委也找同仁合照留念。不過明（2027）年度總預算案仍在立法院審議，何時能三讀通過，牽動普發現金1萬元的時程。總統府再喊話要立院盡速審議，希望能在明年1月5日前完成三讀，普發1萬元就有機會趕在農曆年前入帳。",
+      "batch_code": "N8",
+      "role": "相關新聞",
+      "title": "總預算案牽動普發1萬時程 總統府籲明年1/5前完成三讀",
+      "source": "公視新聞網"
+    }
+  ],
+  "published_at": "2026-12-18T16:25:30+08:00",
+  "sources": [
+    {
+      "source": "中央通訊社",
+      "role": "整合採納",
+      "title": "總預算普發現金1萬先予動支案 藍營人數優勢立院二讀通過",
+      "tag": "整合採納",
+      "published_at": "2026-12-18T16:25:30+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180211.aspx"
+    },
+    {
+      "tag": "整合採納",
+      "url": "https://news.pts.org.tw/article/840574",
+      "role": "整合採納",
+      "source": "公視新聞網",
+      "published_at": "2026-12-18T14:33:00+08:00",
+      "title": "總預算案牽動普發1萬時程 總統府籲明年1/5前完成三讀"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E4%25B8%258B%25E4%25BB%25A4-%25E6%2594%25BF%25E9%2599%25A2%25E5%2581%259A%25E5%25A5%25BD%25E8%25BE%25B2%25E6%259B%2586%25E5%25B9%25B4%25E5%2589%258D%25E7%2599%25BC%25E6%2594%25BE%25E6%25BA%2596%25E5%2582%2599-100700458.html&c=617376994329887609&mkt=zh-tw",
+      "title": "立院通過總預算普發1萬先予動支案 賴清德下令：政院做好農曆年前發放準備",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.yCzUG8dB_yFL1JYpSlIKVA&pid=News",
+      "published_at": "Fri, 18 Dec 2026 02:08:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "中央社 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E7%2599%25BD%25E6%258A%2595%25E5%258F%258D%25E5%25B0%258D%25E7%25B6%25A0%25E5%2585%25A8%25E6%2595%25B8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jQC1R&c=7827237313166360334&mkt=zh-tw",
+      "title": "立院通過總預算普發1萬先予動支案 白投反對綠全數棄權",
+      "published_at": "Fri, 18 Dec 2026 01:22:49 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.9y-dl97b4CcJPjOqbewZqA&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Kz15XPaWa25V49mytAdlvw&pid=News",
+      "role": "相關新聞",
+      "source": "中時新聞網",
+      "title": "立院通過普發現行動支案 賴清德遺憾「總預算未審完」",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218003881-260407&c=512101032543832120&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 02:04:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b444ea04344a6ba3ea7c0025651&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9948885&c=17603595104266807418&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 18:35:00 GMT",
+      "source": "經濟日報",
+      "title": "普發現金1萬元來了！立院表決通過預算 估1月26日發錢",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.fwiOAGuRhJ77LeIf-90Sow&pid=News"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 01:29:57 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b444ea04344a6ba3ea7c0025651&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2599%25AE%25E7%2599%25BC%25E7%258F%25BE%25E9%2587%25911%25E8%2590%25AC%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E7%2582%25BA%25E4%25BA%2586-%25E9%2580%2599%25E7%2590%2586%25E7%2594%25B1-40%25E7%25A5%25A8%25E5%2585%25A8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jQVVa&c=2152036332072576001&mkt=zh-tw",
+      "title": "普發現金1萬動支案 民進黨為了「這理由」40票全棄權",
+      "source": "中時新聞網 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.BNMYCQGmnirRr_5XnkuORw&pid=News",
+      "role": "相關新聞"
+    }
+  ],
+  "importance_score": 67.0,
+  "fp": "1218_立院總預算_普發一萬",
+  "source_names": [
+    "中央通訊社",
+    "公視新聞網",
+    "Yahoo奇摩新聞",
+    "中央社 on MSN",
+    "中時新聞網",
+    "經濟日報",
+    "中時新聞網 on MSN"
+  ],
+  "title": "立院二讀通過總預算普發一萬案 府籲明年1月5日前三讀",
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.yCzUG8dB_yFL1JYpSlIKVA&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E4%25B8%258B%25E4%25BB%25A4-%25E6%2594%25BF%25E9%2599%25A2%25E5%2581%259A%25E5%25A5%25BD%25E8%25BE%25B2%25E6%259B%2586%25E5%25B9%25B4%25E5%2589%258D%25E7%2599%25BC%25E6%2594%25BE%25E6%25BA%2596%25E5%2582%2599-100700458.html&c=617376994329887609&mkt=zh-tw",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 02:08:00 GMT",
+      "tag": "相關新聞",
+      "title": "立院通過總預算普發1萬先予動支案 賴清德下令：政院做好農曆年前發放準備",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "source": "中央社 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E7%2599%25BD%25E6%258A%2595%25E5%258F%258D%25E5%25B0%258D%25E7%25B6%25A0%25E5%2585%25A8%25E6%2595%25B8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jQC1R&c=7827237313166360334&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 01:22:49 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.9y-dl97b4CcJPjOqbewZqA&pid=News",
+      "title": "立院通過總預算普發1萬先予動支案 白投反對綠全數棄權"
+    },
+    {
+      "title": "立院通過普發現行動支案 賴清德遺憾「總預算未審完」",
+      "published_at": "Fri, 18 Dec 2026 02:04:00 GMT",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Kz15XPaWa25V49mytAdlvw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b4334ad4de0a0ae69691dc96484&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218003881-260407&c=512101032543832120&mkt=zh-tw",
+      "source": "中時新聞網",
+      "role": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.fwiOAGuRhJ77LeIf-90Sow&pid=News",
+      "role": "相關新聞",
+      "title": "普發現金1萬元來了！立院表決通過預算 估1月26日發錢",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b444ea04344a6ba3ea7c0025651&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9948885&c=17603595104266807418&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "經濟日報",
+      "published_at": "Thu, 17 Dec 2026 18:35:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 01:29:57 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.BNMYCQGmnirRr_5XnkuORw&pid=News",
+      "source": "中時新聞網 on MSN",
+      "title": "普發現金1萬動支案 民進黨為了「這理由」40票全棄權",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b444ea04344a6ba3ea7c0025651&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2599%25AE%25E7%2599%25BC%25E7%258F%25BE%25E9%2587%25911%25E8%2590%25AC%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E7%2582%25BA%25E4%25BA%2586-%25E9%2580%2599%25E7%2590%2586%25E7%2594%25B1-40%25E7%25A5%25A8%25E5%2585%25A8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jQVVa&c=2152036332072576001&mkt=zh-tw",
+      "tag": "相關新聞"
+    }
+  ],
+  "notice": "",
+  "category": "政策",
+  "slot": "run_1827",
+  "updated_at": "2026-12-18T18:27:05+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.yCzUG8dB_yFL1JYpSlIKVA&pid=News",
+  "google_hot_matched": true
+}

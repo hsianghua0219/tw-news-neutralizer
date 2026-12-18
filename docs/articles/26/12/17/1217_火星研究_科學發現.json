@@ -1,113 +1,113 @@
 {
-  "importance_score": 26.1,
-  "image": "http://www.bing.com/th?id=ONUT.ujimMK8JgBw9Ho8tdouStg&pid=News",
-  "article_file": "./articles/26/12/17/1217_火星研究_科學發現.json",
-  "title": "NASA影像揭露火星冰層表面出現完美圓洞",
-  "google_hot_score": 5.85,
-  "tag": "太空科學",
-  "generated_at": "2026-12-18T02:50:11+08:00",
-  "category": "科技",
-  "published_at": "2026-12-17T22:42:07+08:00",
-  "content_type": "digest",
-  "needs_followup": false,
-  "perspectives": {
-    "side_a": {
-      "label": "重點整理",
-      "points": []
-    },
-    "side_b": {
-      "points": [],
-      "label": ""
-    }
-  },
-  "google_fallback": true,
-  "background": "NASA最新影像顯示火星冰層上出現近乎完美的圓形洞穴，引發科學界對火星地質構造與環境變化的討論。",
-  "fp": "1217_火星研究_科學發現",
   "updated_at": "2026-12-18T02:50:11+08:00",
-  "sources": [
+  "google_fallback": true,
+  "category": "科技",
+  "related_links": [
     {
-      "title": "NASA 影像揭露火星冰層上的近乎完美圓洞",
-      "published_at": "2026-12-17T22:42:07+08:00",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PZm5xUWlkRGFkWG1LQkZFQU9nYk91anp2VHpXdFhnYXlZdzNPM19BUENqVmJZMlFpVTR0YzJRZXgyZXlCaFBfejAweTFzeVg1X1E5ZlIwbWhCSHVkUFhRbHN6XzBMSGtzRUZITUdGRQ?oc=5",
-      "tag": "整合採納",
-      "source": "國家地理雜誌",
-      "role": "整合採納"
-    },
-    {
-      "title": "科學家在火星隕石中發現了意想不到的驚喜",
-      "published_at": "Mon, 30 Nov 2026 16:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2fwww.natgeomedia.com%2fscience%2farticle%2fcontent-19601.html&c=6902858725520031939&mkt=zh-tw",
-      "source": "國家地理雜誌官方網站",
+      "image": "http://www.bing.com/th?id=ONUT.ujimMK8JgBw9Ho8tdouStg&pid=News",
       "tag": "相關新聞",
       "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ujimMK8JgBw9Ho8tdouStg&pid=News"
+      "published_at": "Mon, 30 Nov 2026 16:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2fwww.natgeomedia.com%2fscience%2farticle%2fcontent-19601.html&c=6902858725520031939&mkt=zh-tw",
+      "title": "科學家在火星隕石中發現了意想不到的驚喜",
+      "source": "國家地理雜誌官方網站"
     },
     {
       "image": "http://www.bing.com/th?id=ONUT.5MPj-V0yvOZ0j3iNirp9XQ&pid=News",
+      "source": "TechNews 科技新報",
       "role": "相關新聞",
       "tag": "相關新聞",
+      "title": "火星隕石首度發現石榴石，比罌粟籽還小的碎片藏著紅色星球的地質謎團",
       "published_at": "Sun, 06 Dec 2026 16:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2ftechnews.tw%2f2026%2f12%2f07%2fscientists-find-a-garnet-bearing-clast-in-martian-meteorite%2f&c=3594346358765843242&mkt=zh-tw",
-      "source": "TechNews 科技新報",
-      "title": "火星隕石首度發現石榴石，比罌粟籽還小的碎片藏著紅色星球的地質謎團"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2ftechnews.tw%2f2026%2f12%2f07%2fscientists-find-a-garnet-bearing-clast-in-martian-meteorite%2f&c=3594346358765843242&mkt=zh-tw"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBxeWI3RUY4SVU3bEZQY1BhT2UzTHVMVVlkc1c5U0dad2FuUjlkTVhwNkx0NUI1Y1h2MUdUZElHeEZ6eHRJdXI1SHQxMXhwNTQ0elhuVGFxZWlXOC1MMEZ3bXdjRkR6SkgxenRROVhDbmlkOHBRbnc?oc=5",
-      "source": "TechNews 科技新報",
       "title": "一個溫吞一個激烈，新研究發現地球、火星形成方式截然不同 - TechNews 科技新報",
+      "role": "相關新聞",
       "tag": "相關新聞",
       "published_at": "Mon, 05 Oct 2026 07:00:00 GMT",
-      "role": "相關新聞"
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBxeWI3RUY4SVU3bEZQY1BhT2UzTHVMVVlkc1c5U0dad2FuUjlkTVhwNkx0NUI1Y1h2MUdUZElHeEZ6eHRJdXI1SHQxMXhwNTQ0elhuVGFxZWlXOC1MMEZ3bXdjRkR6SkgxenRROVhDbmlkOHBRbnc?oc=5",
+      "source": "TechNews 科技新報"
     }
   ],
-  "slot": "run_0250",
-  "notice": "",
   "source_names": [
     "國家地理雜誌",
     "國家地理雜誌官方網站",
     "TechNews 科技新報"
   ],
-  "related_links": [
+  "google_hot_score": 5.85,
+  "tag": "太空科學",
+  "image": "http://www.bing.com/th?id=ONUT.ujimMK8JgBw9Ho8tdouStg&pid=News",
+  "sources": [
     {
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ujimMK8JgBw9Ho8tdouStg&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Mon, 30 Nov 2026 16:00:00 GMT",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PZm5xUWlkRGFkWG1LQkZFQU9nYk91anp2VHpXdFhnYXlZdzNPM19BUENqVmJZMlFpVTR0YzJRZXgyZXlCaFBfejAweTFzeVg1X1E5ZlIwbWhCSHVkUFhRbHN6XzBMSGtzRUZITUdGRQ?oc=5",
+      "title": "NASA 影像揭露火星冰層上的近乎完美圓洞",
+      "published_at": "2026-12-17T22:42:07+08:00",
+      "source": "國家地理雜誌"
+    },
+    {
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2fwww.natgeomedia.com%2fscience%2farticle%2fcontent-19601.html&c=6902858725520031939&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Mon, 30 Nov 2026 16:00:00 GMT",
       "source": "國家地理雜誌官方網站",
+      "image": "http://www.bing.com/th?id=ONUT.ujimMK8JgBw9Ho8tdouStg&pid=News",
       "title": "科學家在火星隕石中發現了意想不到的驚喜"
     },
     {
-      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.5MPj-V0yvOZ0j3iNirp9XQ&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Sun, 06 Dec 2026 16:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2ftechnews.tw%2f2026%2f12%2f07%2fscientists-find-a-garnet-bearing-clast-in-martian-meteorite%2f&c=3594346358765843242&mkt=zh-tw",
+      "role": "相關新聞",
       "source": "TechNews 科技新報",
-      "title": "火星隕石首度發現石榴石，比罌粟籽還小的碎片藏著紅色星球的地質謎團"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f339ac64171969442a4b46064fa&url=https%3a%2f%2ftechnews.tw%2f2026%2f12%2f07%2fscientists-find-a-garnet-bearing-clast-in-martian-meteorite%2f&c=3594346358765843242&mkt=zh-tw",
+      "published_at": "Sun, 06 Dec 2026 16:00:00 GMT",
+      "title": "火星隕石首度發現石榴石，比罌粟籽還小的碎片藏著紅色星球的地質謎團",
+      "tag": "相關新聞"
     },
     {
-      "published_at": "Mon, 05 Oct 2026 07:00:00 GMT",
-      "source": "TechNews 科技新報",
-      "role": "相關新聞",
-      "tag": "相關新聞",
       "title": "一個溫吞一個激烈，新研究發現地球、火星形成方式截然不同 - TechNews 科技新報",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBxeWI3RUY4SVU3bEZQY1BhT2UzTHVMVVlkc1c5U0dad2FuUjlkTVhwNkx0NUI1Y1h2MUdUZElHeEZ6eHRJdXI1SHQxMXhwNTQ0elhuVGFxZWlXOC1MMEZ3bXdjRkR6SkgxenRROVhDbmlkOHBRbnc?oc=5"
+      "published_at": "Mon, 05 Oct 2026 07:00:00 GMT",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBxeWI3RUY4SVU3bEZQY1BhT2UzTHVMVVlkc1c5U0dad2FuUjlkTVhwNkx0NUI1Y1h2MUdUZElHeEZ6eHRJdXI1SHQxMXhwNTQ0elhuVGFxZWlXOC1MMEZ3bXdjRkR6SkgxenRROVhDbmlkOHBRbnc?oc=5",
+      "source": "TechNews 科技新報",
+      "tag": "相關新聞"
     }
   ],
-  "supplemental_refs": [],
-  "google_hot_rank": 22,
+  "needs_followup": false,
+  "content_type": "digest",
+  "notice": "",
+  "background": "NASA最新影像顯示火星冰層上出現近乎完美的圓形洞穴，引發科學界對火星地質構造與環境變化的討論。",
+  "article_file": "./articles/26/12/17/1217_火星研究_科學發現.json",
   "primary_source": {
-    "source": "國家地理雜誌",
-    "google_hot_rank": 22,
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PZm5xUWlkRGFkWG1LQkZFQU9nYk91anp2VHpXdFhnYXlZdzNPM19BUENqVmJZMlFpVTR0YzJRZXgyZXlCaFBfejAweTFzeVg1X1E5ZlIwbWhCSHVkUFhRbHN6XzBMSGtzRUZITUdGRQ?oc=5",
-    "role": "整合採納",
     "google_fallback": true,
-    "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PZm5xUWlkRGFkWG1LQkZFQU9nYk91anp2VHpXdFhnYXlZdzNPM19BUENqVmJZMlFpVTR0YzJRZXgyZXlCaFBfejAweTFzeVg1X1E5ZlIwbWhCSHVkUFhRbHN6XzBMSGtzRUZITUdGRQ?oc=5",
     "google_hot_score": 5.85,
-    "summary": "NASA 影像揭露火星冰層上的近乎完美圓洞 國家地理雜誌",
-    "title": "NASA 影像揭露火星冰層上的近乎完美圓洞",
+    "role": "整合採納",
+    "google_hot_rank": 22,
+    "published_at": "2026-12-17T22:42:07+08:00",
     "batch_code": "N7",
-    "published_at": "2026-12-17T22:42:07+08:00"
-  }
+    "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PZm5xUWlkRGFkWG1LQkZFQU9nYk91anp2VHpXdFhnYXlZdzNPM19BUENqVmJZMlFpVTR0YzJRZXgyZXlCaFBfejAweTFzeVg1X1E5ZlIwbWhCSHVkUFhRbHN6XzBMSGtzRUZITUdGRQ?oc=5",
+    "source": "國家地理雜誌",
+    "summary": "NASA 影像揭露火星冰層上的近乎完美圓洞 國家地理雜誌",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PZm5xUWlkRGFkWG1LQkZFQU9nYk91anp2VHpXdFhnYXlZdzNPM19BUENqVmJZMlFpVTR0YzJRZXgyZXlCaFBfejAweTFzeVg1X1E5ZlIwbWhCSHVkUFhRbHN6XzBMSGtzRUZITUdGRQ?oc=5",
+    "title": "NASA 影像揭露火星冰層上的近乎完美圓洞"
+  },
+  "generated_at": "2026-12-18T02:50:11+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "slot": "run_0250",
+  "title": "NASA影像揭露火星冰層表面出現完美圓洞",
+  "supplemental_refs": [],
+  "fp": "1217_火星研究_科學發現",
+  "published_at": "2026-12-17T22:42:07+08:00",
+  "google_hot_rank": 22,
+  "importance_score": 26.1
 }

@@ -1,108 +1,108 @@
 {
-  "sources": [
-    {
-      "published_at": "2026-12-17T09:26:11+08:00",
-      "source": "中央通訊社",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "title": "勞保紓困貸款12/18起開辦 每人最高可貸10萬元",
-      "url": "https://www.cna.com.tw/news/ahel/202612170035.aspx"
-    },
-    {
-      "title": "勞保紓困貸款12月18日起開辦 每人最高可貸10萬元",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 11:48:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.vonXtDIxcnfOXDFgjKEhLQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9945255&c=1135903067735799440&mkt=zh-tw"
-    },
-    {
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "title": "勞保紓困貸款18日開辦 最高可貸10萬元",
-      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
-      "source": "中央廣播電臺",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057998&c=15362506518407490015&mkt=zh-tw"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 01:26:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfU3lIWGs5dGswMFFtVnRxSjlqc3pKazdtTlo5V3F5NGYyVURFYWNCeGJLSE9TdmxIOFZYQVlNLVRNQjJyaDZaa3A4bEhVN3cycG1MNFg0bFRrUGZDeFhR?oc=5",
-      "source": "中央社 CNA",
-      "title": "勞保紓困貸款12/18起開辦每人最高可貸10萬元| 生活 - 中央社 CNA"
-    }
-  ],
-  "category": "民生",
+  "primary_source": {
+    "batch_code": "N6",
+    "title": "勞保紓困貸款12/18起開辦 每人最高可貸10萬元",
+    "published_at": "2026-12-17T09:26:11+08:00",
+    "url": "https://www.cna.com.tw/news/ahel/202612170035.aspx",
+    "source": "中央通訊社",
+    "role": "整合採納",
+    "summary": "（中央社記者吳欣紜台北17日電）協助有資金需求的勞工安心度過年關，勞動部「116年勞工保險被保險人紓困貸款」明天起開辦，只要參加勞保年資滿15年，每人最高可貸10萬元，使用手機或電腦就能直接申辦。",
+    "id": "https://www.cna.com.tw/news/ahel/202612170035.aspx"
+  },
   "article_file": "./articles/26/12/17/1217_勞保紓困_貸款開辦.json",
-  "supplemental_refs": [],
+  "content_type": "digest",
   "updated_at": "2026-12-17T12:42:06+08:00",
-  "published_at": "2026-12-17T09:26:11+08:00",
-  "tag": "勞工紓困",
-  "importance_score": 28.0,
-  "generated_at": "2026-12-17T12:42:06+08:00",
+  "background": "勞動部宣布116年勞保紓困貸款於18日開辦，符合年資滿15年條件之勞工可申請，最高額度10萬元以協助度過年關。",
+  "fp": "1217_勞保紓困_貸款開辦",
   "source_names": [
     "中央通訊社",
     "聯合新聞網",
     "中央廣播電臺",
     "中央社 CNA"
   ],
+  "notice": "",
+  "needs_followup": false,
   "title": "116年勞保紓困貸款18日開辦 每人最高可貸10萬元",
-  "primary_source": {
-    "role": "整合採納",
-    "source": "中央通訊社",
-    "id": "https://www.cna.com.tw/news/ahel/202612170035.aspx",
-    "batch_code": "N6",
-    "published_at": "2026-12-17T09:26:11+08:00",
-    "url": "https://www.cna.com.tw/news/ahel/202612170035.aspx",
-    "title": "勞保紓困貸款12/18起開辦 每人最高可貸10萬元",
-    "summary": "（中央社記者吳欣紜台北17日電）協助有資金需求的勞工安心度過年關，勞動部「116年勞工保險被保險人紓困貸款」明天起開辦，只要參加勞保年資滿15年，每人最高可貸10萬元，使用手機或電腦就能直接申辦。"
-  },
   "perspectives": {
-    "side_b": {
-      "label": "",
-      "points": []
-    },
     "side_a": {
       "points": [],
       "label": "重點整理"
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
     }
   },
-  "image": "http://www.bing.com/th?id=ONUT.vonXtDIxcnfOXDFgjKEhLQ&pid=News",
-  "content_type": "digest",
-  "fp": "1217_勞保紓困_貸款開辦",
-  "notice": "",
-  "related_links": [
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "sources": [
     {
-      "image": "http://www.bing.com/th?id=ONUT.vonXtDIxcnfOXDFgjKEhLQ&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 11:48:00 GMT",
-      "title": "勞保紓困貸款12月18日起開辦 每人最高可貸10萬元",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9945255&c=1135903067735799440&mkt=zh-tw"
+      "title": "勞保紓困貸款12/18起開辦 每人最高可貸10萬元",
+      "url": "https://www.cna.com.tw/news/ahel/202612170035.aspx",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "published_at": "2026-12-17T09:26:11+08:00"
     },
     {
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9945255&c=1135903067735799440&mkt=zh-tw",
+      "title": "勞保紓困貸款12月18日起開辦 每人最高可貸10萬元",
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
-      "source": "中央廣播電臺",
       "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.vonXtDIxcnfOXDFgjKEhLQ&pid=News",
+      "published_at": "Wed, 16 Dec 2026 11:48:00 GMT"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
       "title": "勞保紓困貸款18日開辦 最高可貸10萬元",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057998&c=15362506518407490015&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "中央廣播電臺"
     },
     {
       "source": "中央社 CNA",
       "title": "勞保紓困貸款12/18起開辦每人最高可貸10萬元| 生活 - 中央社 CNA",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfU3lIWGs5dGswMFFtVnRxSjlqc3pKazdtTlo5V3F5NGYyVURFYWNCeGJLSE9TdmxIOFZYQVlNLVRNQjJyaDZaa3A4bEhVN3cycG1MNFg0bFRrUGZDeFhR?oc=5",
-      "published_at": "Thu, 17 Dec 2026 01:26:00 GMT",
       "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 01:26:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfU3lIWGs5dGswMFFtVnRxSjlqc3pKazdtTlo5V3F5NGYyVURFYWNCeGJLSE9TdmxIOFZYQVlNLVRNQjJyaDZaa3A4bEhVN3cycG1MNFg0bFRrUGZDeFhR?oc=5",
       "tag": "相關新聞"
     }
   ],
-  "needs_followup": false,
+  "supplemental_refs": [],
   "slot": "run_1242",
-  "background": "勞動部宣布116年勞保紓困貸款於18日開辦，符合年資滿15年條件之勞工可申請，最高額度10萬元以協助度過年關。"
+  "published_at": "2026-12-17T09:26:11+08:00",
+  "category": "民生",
+  "importance_score": 28.0,
+  "tag": "勞工紓困",
+  "related_links": [
+    {
+      "source": "聯合新聞網",
+      "title": "勞保紓困貸款12月18日起開辦 每人最高可貸10萬元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7239%2f9945255&c=1135903067735799440&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 11:48:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.vonXtDIxcnfOXDFgjKEhLQ&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "source": "中央廣播電臺",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+      "tag": "相關新聞",
+      "title": "勞保紓困貸款18日開辦 最高可貸10萬元",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369194c424e199f603ff6b83a34d5&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057998&c=15362506518407490015&mkt=zh-tw"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 01:26:00 GMT",
+      "title": "勞保紓困貸款12/18起開辦每人最高可貸10萬元| 生活 - 中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBfU3lIWGs5dGswMFFtVnRxSjlqc3pKazdtTlo5V3F5NGYyVURFYWNCeGJLSE9TdmxIOFZYQVlNLVRNQjJyaDZaa3A4bEhVN3cycG1MNFg0bFRrUGZDeFhR?oc=5",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "中央社 CNA"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.vonXtDIxcnfOXDFgjKEhLQ&pid=News"
 }

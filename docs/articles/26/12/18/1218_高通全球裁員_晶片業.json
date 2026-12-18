@@ -1,0 +1,106 @@
+{
+  "category": "科技",
+  "fp": "1218_高通全球裁員_晶片業",
+  "title": "高通證實全球裁員 反映手機晶片業績壓力",
+  "published_at": "2026-12-18T21:34:54+08:00",
+  "sources": [
+    {
+      "published_at": "2026-12-18T21:34:54+08:00",
+      "tag": "整合採納",
+      "title": "高通證實正在全球裁員 反映手機晶片業績差衝擊",
+      "url": "https://www.cna.com.tw/news/aopl/202612180332.aspx",
+      "source": "中央通訊社",
+      "role": "整合採納"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 23:50:00 GMT",
+      "tag": "相關新聞",
+      "title": "高通證實正全球裁員！反映手機晶片業績差衝擊 未說明多少職位受影響",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d10f9ec494e83c6ad012dd59fed&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9949376&c=5866018165933671933&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.oa5ciK86h-Wbxzz4Cr5vXw&pid=News",
+      "role": "相關新聞",
+      "source": "聯合新聞網"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d10f9ec494e83c6ad012dd59fed&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6666792&c=9885500844825146214&mkt=zh-tw",
+      "title": "加州科技業裁員潮升溫 晶片大廠高通裁撤數百名員工",
+      "role": "相關新聞",
+      "published_at": "Wed, 18 Nov 2026 15:30:00 GMT",
+      "source": "Anue鉅亨"
+    },
+    {
+      "role": "相關新聞",
+      "title": "高通證實正在全球裁員反映手機晶片業績差衝擊| 國際 - 中央社 CNA",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 13:34:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBvdC1rNXRQdEJINW9hVUc4anNIZXJseUhDdElMd0NudDBmS0JRYXhBN3ItMUwzUmdEWWZsR3U1b1dlMDRiV0tjR1ZvN2d0NXdfXzNSeTNjTGMyZkdxYmJR?oc=5",
+      "source": "中央社 CNA"
+    }
+  ],
+  "background": "美國晶片巨擘高通向監管機構證實正在全球進行裁員，反映手機晶片市場需求疲軟帶來的業績衝擊。",
+  "updated_at": "2026-12-19T01:24:40+08:00",
+  "importance_score": 28.0,
+  "slot": "run_0124",
+  "article_file": "./articles/26/12/18/1218_高通全球裁員_晶片業.json",
+  "tag": "裁員",
+  "content_type": "digest",
+  "image": "http://www.bing.com/th?id=ONUT.oa5ciK86h-Wbxzz4Cr5vXw&pid=News",
+  "needs_followup": false,
+  "generated_at": "2026-12-19T01:24:40+08:00",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "supplemental_refs": [],
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.oa5ciK86h-Wbxzz4Cr5vXw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 23:50:00 GMT",
+      "role": "相關新聞",
+      "title": "高通證實正全球裁員！反映手機晶片業績差衝擊 未說明多少職位受影響",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d10f9ec494e83c6ad012dd59fed&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9949376&c=5866018165933671933&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "聯合新聞網"
+    },
+    {
+      "source": "Anue鉅亨",
+      "role": "相關新聞",
+      "title": "加州科技業裁員潮升溫 晶片大廠高通裁撤數百名員工",
+      "published_at": "Wed, 18 Nov 2026 15:30:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d10f9ec494e83c6ad012dd59fed&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6666792&c=9885500844825146214&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "中央社 CNA",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBvdC1rNXRQdEJINW9hVUc4anNIZXJseUhDdElMd0NudDBmS0JRYXhBN3ItMUwzUmdEWWZsR3U1b1dlMDRiV0tjR1ZvN2d0NXdfXzNSeTNjTGMyZkdxYmJR?oc=5",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 13:34:00 GMT",
+      "title": "高通證實正在全球裁員反映手機晶片業績差衝擊| 國際 - 中央社 CNA"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "Anue鉅亨",
+    "中央社 CNA"
+  ],
+  "primary_source": {
+    "source": "中央通訊社",
+    "published_at": "2026-12-18T21:34:54+08:00",
+    "role": "整合採納",
+    "summary": "（中央社倫敦18日綜合外電報導）美國晶片業巨擘高通（Qualcomm）今天在向倫敦證券交易所遞交有關收購英國同業Alphawave的監管文件中揭露，其正在全球進行裁員，但未說明集團有多少職位會受影響。",
+    "batch_code": "N19",
+    "title": "高通證實正在全球裁員 反映手機晶片業績差衝擊",
+    "id": "https://www.cna.com.tw/news/aopl/202612180332.aspx",
+    "url": "https://www.cna.com.tw/news/aopl/202612180332.aspx"
+  },
+  "notice": ""
+}

@@ -1,173 +1,85 @@
 {
-  "needs_followup": false,
-  "slot": "run_2210",
+  "category": "民生",
   "sources": [
     {
+      "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位",
+      "url": "https://news.pts.org.tw/article/840511",
       "role": "整合採納",
       "tag": "整合採納",
       "source": "公視新聞網",
-      "published_at": "2026-12-17T21:11:03+08:00",
-      "url": "https://news.pts.org.tw/article/840511",
+      "published_at": "2026-12-17T21:11:03+08:00"
+    },
+    {
+      "source": "公視新聞網 PNN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:03:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840511&c=2478958776265566951&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
       "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840511&c=2478958776265566951&mkt=zh-tw",
-      "source": "公視新聞網 PNN",
-      "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
-      "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位",
-      "published_at": "Wed, 16 Dec 2026 23:03:00 GMT",
+      "published_at": "Wed, 16 Dec 2026 21:21:00 GMT",
+      "title": "台灣高鐵再購新車今簽約 交通部長陳世凱、安倍昭惠等見證",
       "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Dw-Ptx7_nQ225YuWZeDUUw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901701&c=13593152578670381337&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "NOWnews今日新聞"
+    },
+    {
+      "title": "運量超預期！台灣高鐵再購新車今簽約",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Thu, 17 Dec 2026 03:22:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%258B%25E9%2587%258F%25E8%25B6%2585%25E9%25A0%2590%25E6%259C%259F-%25E5%258F%25B0%25E7%2581%25A3%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E8%25B3%25BC%25E6%2596%25B0%25E8%25BB%258A%25E4%25BB%258A%25E7%25B0%25BD%25E7%25B4%2584-112234593.html&c=11807042794649187236&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.z7RHR-QsUAwkzuZowR5esg&pid=News",
       "role": "相關新聞"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901701&c=13593152578670381337&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 21:21:00 GMT",
-      "title": "台灣高鐵再購新車今簽約 交通部長陳世凱、安倍昭惠等見證",
-      "source": "NOWnews今日新聞",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Dw-Ptx7_nQ225YuWZeDUUw&pid=News"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 03:22:00 GMT",
-      "tag": "相關新聞",
-      "title": "運量超預期！台灣高鐵再購新車今簽約",
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%258B%25E9%2587%258F%25E8%25B6%2585%25E9%25A0%2590%25E6%259C%259F-%25E5%258F%25B0%25E7%2581%25A3%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E8%25B3%25BC%25E6%2596%25B0%25E8%25BB%258A%25E4%25BB%258A%25E7%25B0%25BD%25E7%25B4%2584-112234593.html&c=11807042794649187236&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.z7RHR-QsUAwkzuZowR5esg&pid=News"
-    },
-    {
-      "tag": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.4xJeGLRwK8fx8YHxC_UL_w&pid=News",
-      "published_at": "Wed, 16 Dec 2026 21:06:00 GMT",
-      "source": "news.nextapple",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fnews.nextapple.com%2flife%2f20261217%2f84AB94A4E3086BB04CE76D03B6A11A96&c=15988967459500643625&mkt=zh-tw",
-      "title": "高鐵最快5分鐘一班車！今簽約增購列車 安倍昭惠見證"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 02:20:00 GMT",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.WivzdKJ7yclP_cGqUGPYsw&pid=News",
-      "source": "風傳媒 on MSN",
-      "role": "相關新聞",
-      "title": "高鐵再砸250億增購12組日本新列車! 史哲曝上路時間：先讓民眾有感再來談票價",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E7%25A0%25B8250%25E5%2584%2584%25E5%25A2%259E%25E8%25B3%25BC12%25E7%25B5%2584%25E6%2597%25A5%25E6%259C%25AC%25E6%2596%25B0%25E5%2588%2597%25E8%25BB%258A-%25E5%258F%25B2%25E5%2593%25B2%25E6%259B%259D%25E4%25B8%258A%25E8%25B7%25AF%25E6%2599%2582%25E9%2596%2593-%25E5%2585%2588%25E8%25AE%2593%25E6%25B0%2591%25E7%259C%25BE%25E6%259C%2589%25E6%2584%259F%25E5%2586%258D%25E4%25BE%2586%25E8%25AB%2587%25E7%25A5%25A8%25E5%2583%25B9%2far-AA2jLqtt&c=15120496734181377926&mkt=zh-tw"
-    }
-  ],
-  "article_file": "./articles/26/12/17/1217_台灣高鐵_增購列車.json",
-  "generated_at": "2026-12-17T22:10:59+08:00",
-  "related_coverage": [
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840511&c=2478958776265566951&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
-      "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位",
-      "published_at": "Wed, 16 Dec 2026 23:03:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "公視新聞網 PNN"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901701&c=13593152578670381337&mkt=zh-tw",
-      "title": "台灣高鐵再購新車今簽約 交通部長陳世凱、安倍昭惠等見證",
-      "published_at": "Wed, 16 Dec 2026 21:21:00 GMT",
-      "tag": "相關新聞",
-      "source": "NOWnews今日新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Dw-Ptx7_nQ225YuWZeDUUw&pid=News"
-    },
-    {
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "title": "運量超預期！台灣高鐵再購新車今簽約",
-      "published_at": "Thu, 17 Dec 2026 03:22:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.z7RHR-QsUAwkzuZowR5esg&pid=News",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%258B%25E9%2587%258F%25E8%25B6%2585%25E9%25A0%2590%25E6%259C%259F-%25E5%258F%25B0%25E7%2581%25A3%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E8%25B3%25BC%25E6%2596%25B0%25E8%25BB%258A%25E4%25BB%258A%25E7%25B0%25BD%25E7%25B4%2584-112234593.html&c=11807042794649187236&mkt=zh-tw"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 21:06:00 GMT",
-      "title": "高鐵最快5分鐘一班車！今簽約增購列車 安倍昭惠見證",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fnews.nextapple.com%2flife%2f20261217%2f84AB94A4E3086BB04CE76D03B6A11A96&c=15988967459500643625&mkt=zh-tw",
       "role": "相關新聞",
-      "source": "news.nextapple",
-      "image": "http://www.bing.com/th?id=ONUT.4xJeGLRwK8fx8YHxC_UL_w&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "高鐵再砸250億增購12組日本新列車! 史哲曝上路時間：先讓民眾有感再來談票價",
-      "image": "http://www.bing.com/th?id=ONUT.WivzdKJ7yclP_cGqUGPYsw&pid=News",
-      "source": "風傳媒 on MSN",
-      "published_at": "Thu, 17 Dec 2026 02:20:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E7%25A0%25B8250%25E5%2584%2584%25E5%25A2%259E%25E8%25B3%25BC12%25E7%25B5%2584%25E6%2597%25A5%25E6%259C%25AC%25E6%2596%25B0%25E5%2588%2597%25E8%25BB%258A-%25E5%258F%25B2%25E5%2593%25B2%25E6%259B%259D%25E4%25B8%258A%25E8%25B7%25AF%25E6%2599%2582%25E9%2596%2593-%25E5%2585%2588%25E8%25AE%2593%25E6%25B0%2591%25E7%259C%25BE%25E6%259C%2589%25E6%2584%259F%25E5%2586%258D%25E4%25BE%2586%25E8%25AB%2587%25E7%25A5%25A8%25E5%2583%25B9%2far-AA2jLqtt&c=15120496734181377926&mkt=zh-tw"
-    }
-  ],
-  "primary_source": {
-    "published_at": "2026-12-17T21:11:03+08:00",
-    "summary": "台灣高鐵向日本增購12組新列車，今（17）日傍晚在東京舉行簽約儀式，包括我國交通部長陳世凱、日本前首相夫人安倍昭惠、前國土交通大臣等重量級人物都出席。高鐵董事長史哲表示，目前陸續交車在加上增購後，共58組列車，將有望大幅提升運量，他也說在明（2027）年7月新車上路前，不會調整票價。",
-    "role": "整合採納",
-    "url": "https://news.pts.org.tw/article/840511",
-    "batch_code": "N5",
-    "id": "https://news.pts.org.tw/article/840511",
-    "source": "公視新聞網",
-    "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位"
-  },
-  "background": "台灣高速鐵路公司於12月17日在日本東京正式與日立東芝聯盟（Hitachi Toshiba Strategy Corporation）簽署增購12組新世代列車（N700ST）契約。此次採購金額約為新台幣249億元，預計至2030年底，高鐵全線車隊規模將由現行的34組逐步擴大至58組。簽約儀式由高鐵董事長史哲主持，我國交通部長陳世凱、日本前首相夫人安倍昭惠及多位日本政要均出席見證，顯示此案在台日經貿與交通合作上的指標意義。根據高鐵公司統計，台灣高鐵運量成長速度遠超預期。2024年日均運量已達23.3萬人次，提前9年達成原定2035年的運量目標。為因應日益增長的旅運需求並緩解尖峰時段擁擠壓力，高鐵決定啟動增購計畫。新採購的N700ST車型將具備更佳的節能效率與乘車舒適度。待2030年58組列車全數到位後，整體運能預計可提升逾七成，尖峰時段班距最快可縮短至每5分鐘一班。針對外界關切的票價議題，高鐵董事長史哲於儀式中明確表示，在新車於2027年7月正式投入營運前，高鐵將維持現行票價，暫無調整計畫。交通部則指出，此次增購不僅是硬體設備的升級，更是為了確保台灣西部走廊長途運輸的穩定性與服務品質。未來政府將持續督導高鐵公司優化營運效率，並在提升運能的同時，兼顧公共運輸的平穩與永續經營。",
-  "published_at": "2026-12-17T21:11:03+08:00",
-  "supplemental_refs": [],
-  "related_links": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 23:03:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840511&c=2478958776265566951&mkt=zh-tw",
-      "source": "公視新聞網 PNN",
-      "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.Dw-Ptx7_nQ225YuWZeDUUw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 21:21:00 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901701&c=13593152578670381337&mkt=zh-tw",
-      "source": "NOWnews今日新聞",
-      "title": "台灣高鐵再購新車今簽約 交通部長陳世凱、安倍昭惠等見證"
-    },
-    {
-      "title": "運量超預期！台灣高鐵再購新車今簽約",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%258B%25E9%2587%258F%25E8%25B6%2585%25E9%25A0%2590%25E6%259C%259F-%25E5%258F%25B0%25E7%2581%25A3%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E8%25B3%25BC%25E6%2596%25B0%25E8%25BB%258A%25E4%25BB%258A%25E7%25B0%25BD%25E7%25B4%2584-112234593.html&c=11807042794649187236&mkt=zh-tw",
-      "published_at": "Thu, 17 Dec 2026 03:22:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.z7RHR-QsUAwkzuZowR5esg&pid=News"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.4xJeGLRwK8fx8YHxC_UL_w&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 21:06:00 GMT",
-      "source": "news.nextapple",
-      "role": "相關新聞",
       "title": "高鐵最快5分鐘一班車！今簽約增購列車 安倍昭惠見證",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fnews.nextapple.com%2flife%2f20261217%2f84AB94A4E3086BB04CE76D03B6A11A96&c=15988967459500643625&mkt=zh-tw"
+      "tag": "相關新聞",
+      "source": "news.nextapple",
+      "published_at": "Wed, 16 Dec 2026 21:06:00 GMT"
     },
     {
       "tag": "相關新聞",
-      "title": "高鐵再砸250億增購12組日本新列車! 史哲曝上路時間：先讓民眾有感再來談票價",
-      "published_at": "Thu, 17 Dec 2026 02:20:00 GMT",
       "role": "相關新聞",
-      "source": "風傳媒 on MSN",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E7%25A0%25B8250%25E5%2584%2584%25E5%25A2%259E%25E8%25B3%25BC12%25E7%25B5%2584%25E6%2597%25A5%25E6%259C%25AC%25E6%2596%25B0%25E5%2588%2597%25E8%25BB%258A-%25E5%258F%25B2%25E5%2593%25B2%25E6%259B%259D%25E4%25B8%258A%25E8%25B7%25AF%25E6%2599%2582%25E9%2596%2593-%25E5%2585%2588%25E8%25AE%2593%25E6%25B0%2591%25E7%259C%25BE%25E6%259C%2589%25E6%2584%259F%25E5%2586%258D%25E4%25BE%2586%25E8%25AB%2587%25E7%25A5%25A8%25E5%2583%25B9%2far-AA2jLqtt&c=15120496734181377926&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.WivzdKJ7yclP_cGqUGPYsw&pid=News"
+      "published_at": "Thu, 17 Dec 2026 02:20:00 GMT",
+      "source": "風傳媒 on MSN",
+      "image": "http://www.bing.com/th?id=ONUT.WivzdKJ7yclP_cGqUGPYsw&pid=News",
+      "title": "高鐵再砸250億增購12組日本新列車! 史哲曝上路時間：先讓民眾有感再來談票價"
     }
   ],
-  "fp": "1217_台灣高鐵_增購列車",
-  "content_type": "edition",
   "notice": "高鐵提醒旅客，尖峰時段建議提前預訂對號座以確保行程順暢；相關購票優惠與營運資訊請以官方公告為準。",
+  "article_file": "./articles/26/12/17/1217_台灣高鐵_增購列車.json",
+  "content_type": "edition",
+  "slot": "run_2210",
+  "background": "台灣高速鐵路公司於12月17日在日本東京正式與日立東芝聯盟（Hitachi Toshiba Strategy Corporation）簽署增購12組新世代列車（N700ST）契約。此次採購金額約為新台幣249億元，預計至2030年底，高鐵全線車隊規模將由現行的34組逐步擴大至58組。簽約儀式由高鐵董事長史哲主持，我國交通部長陳世凱、日本前首相夫人安倍昭惠及多位日本政要均出席見證，顯示此案在台日經貿與交通合作上的指標意義。根據高鐵公司統計，台灣高鐵運量成長速度遠超預期。2024年日均運量已達23.3萬人次，提前9年達成原定2035年的運量目標。為因應日益增長的旅運需求並緩解尖峰時段擁擠壓力，高鐵決定啟動增購計畫。新採購的N700ST車型將具備更佳的節能效率與乘車舒適度。待2030年58組列車全數到位後，整體運能預計可提升逾七成，尖峰時段班距最快可縮短至每5分鐘一班。針對外界關切的票價議題，高鐵董事長史哲於儀式中明確表示，在新車於2027年7月正式投入營運前，高鐵將維持現行票價，暫無調整計畫。交通部則指出，此次增購不僅是硬體設備的升級，更是為了確保台灣西部走廊長途運輸的穩定性與服務品質。未來政府將持續督導高鐵公司優化營運效率，並在提升運能的同時，兼顧公共運輸的平穩與永續經營。",
+  "generated_at": "2026-12-17T22:10:59+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [
+        "車隊規模擴大至58組後，運能提升七成可望解決長期以來的自由座擁擠問題",
+        "台日交通產業深度合作，有助於未來維修技術轉移與零件供應鏈穩定",
+        "需關注2027年後因採購成本與營運壓力可能帶來的票價檢討壓力"
+      ],
+      "label": "營運觀察與公共影響"
+    },
+    "side_a": {
+      "label": "高鐵公司與交通部",
+      "points": [
+        "因應運量提前9年達標，增購列車以緩解尖峰擁擠並提升服務品質",
+        "確認2027年7月新車上路前不調整票價，兼顧民生負擔",
+        "透過引進新世代N700ST車型，達成節能減碳與運能極大化目標"
+      ]
+    }
+  },
+  "updated_at": "2026-12-17T22:10:59+08:00",
   "source_names": [
     "公視新聞網",
     "公視新聞網 PNN",
@@ -176,28 +88,116 @@
     "news.nextapple",
     "風傳媒 on MSN"
   ],
-  "importance_score": 50.0,
-  "perspectives": {
-    "side_a": {
-      "label": "高鐵公司與交通部",
-      "points": [
-        "因應運量提前9年達標，增購列車以緩解尖峰擁擠並提升服務品質",
-        "確認2027年7月新車上路前不調整票價，兼顧民生負擔",
-        "透過引進新世代N700ST車型，達成節能減碳與運能極大化目標"
-      ]
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "tag": "相關新聞",
+      "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840511&c=2478958776265566951&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 23:03:00 GMT"
     },
-    "side_b": {
-      "label": "營運觀察與公共影響",
-      "points": [
-        "車隊規模擴大至58組後，運能提升七成可望解決長期以來的自由座擁擠問題",
-        "台日交通產業深度合作，有助於未來維修技術轉移與零件供應鏈穩定",
-        "需關注2027年後因採購成本與營運壓力可能帶來的票價檢討壓力"
-      ]
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901701&c=13593152578670381337&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 21:21:00 GMT",
+      "title": "台灣高鐵再購新車今簽約 交通部長陳世凱、安倍昭惠等見證",
+      "source": "NOWnews今日新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Dw-Ptx7_nQ225YuWZeDUUw&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%258B%25E9%2587%258F%25E8%25B6%2585%25E9%25A0%2590%25E6%259C%259F-%25E5%258F%25B0%25E7%2581%25A3%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E8%25B3%25BC%25E6%2596%25B0%25E8%25BB%258A%25E4%25BB%258A%25E7%25B0%25BD%25E7%25B4%2584-112234593.html&c=11807042794649187236&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "運量超預期！台灣高鐵再購新車今簽約",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.z7RHR-QsUAwkzuZowR5esg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 03:22:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "news.nextapple",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fnews.nextapple.com%2flife%2f20261217%2f84AB94A4E3086BB04CE76D03B6A11A96&c=15988967459500643625&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.4xJeGLRwK8fx8YHxC_UL_w&pid=News",
+      "published_at": "Wed, 16 Dec 2026 21:06:00 GMT",
+      "title": "高鐵最快5分鐘一班車！今簽約增購列車 安倍昭惠見證"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "高鐵再砸250億增購12組日本新列車! 史哲曝上路時間：先讓民眾有感再來談票價",
+      "source": "風傳媒 on MSN",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E7%25A0%25B8250%25E5%2584%2584%25E5%25A2%259E%25E8%25B3%25BC12%25E7%25B5%2584%25E6%2597%25A5%25E6%259C%25AC%25E6%2596%25B0%25E5%2588%2597%25E8%25BB%258A-%25E5%258F%25B2%25E5%2593%25B2%25E6%259B%259D%25E4%25B8%258A%25E8%25B7%25AF%25E6%2599%2582%25E9%2596%2593-%25E5%2585%2588%25E8%25AE%2593%25E6%25B0%2591%25E7%259C%25BE%25E6%259C%2589%25E6%2584%259F%25E5%2586%258D%25E4%25BE%2586%25E8%25AB%2587%25E7%25A5%25A8%25E5%2583%25B9%2far-AA2jLqtt&c=15120496734181377926&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 02:20:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.WivzdKJ7yclP_cGqUGPYsw&pid=News"
     }
-  },
-  "updated_at": "2026-12-17T22:10:59+08:00",
-  "category": "民生",
-  "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
+  ],
   "title": "台灣高鐵簽約增購12組新世代列車 預計2030年車隊規模達58組",
-  "tag": "交通建設"
+  "importance_score": 50.0,
+  "related_coverage": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840511&c=2478958776265566951&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
+      "tag": "相關新聞",
+      "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位",
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "published_at": "Wed, 16 Dec 2026 23:03:00 GMT"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 21:21:00 GMT",
+      "source": "NOWnews今日新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Dw-Ptx7_nQ225YuWZeDUUw&pid=News",
+      "title": "台灣高鐵再購新車今簽約 交通部長陳世凱、安倍昭惠等見證",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901701&c=13593152578670381337&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.z7RHR-QsUAwkzuZowR5esg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 03:22:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "title": "運量超預期！台灣高鐵再購新車今簽約",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb8661a4090998c5adc85df1a4c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%258B%25E9%2587%258F%25E8%25B6%2585%25E9%25A0%2590%25E6%259C%259F-%25E5%258F%25B0%25E7%2581%25A3%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E8%25B3%25BC%25E6%2596%25B0%25E8%25BB%258A%25E4%25BB%258A%25E7%25B0%25BD%25E7%25B4%2584-112234593.html&c=11807042794649187236&mkt=zh-tw"
+    },
+    {
+      "title": "高鐵最快5分鐘一班車！今簽約增購列車 安倍昭惠見證",
+      "image": "http://www.bing.com/th?id=ONUT.4xJeGLRwK8fx8YHxC_UL_w&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 21:06:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fnews.nextapple.com%2flife%2f20261217%2f84AB94A4E3086BB04CE76D03B6A11A96&c=15988967459500643625&mkt=zh-tw",
+      "source": "news.nextapple",
+      "tag": "相關新聞"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 02:20:00 GMT",
+      "source": "風傳媒 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edb9173141a1b12700075760ae21&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%25AB%2598%25E9%2590%25B5%25E5%2586%258D%25E7%25A0%25B8250%25E5%2584%2584%25E5%25A2%259E%25E8%25B3%25BC12%25E7%25B5%2584%25E6%2597%25A5%25E6%259C%25AC%25E6%2596%25B0%25E5%2588%2597%25E8%25BB%258A-%25E5%258F%25B2%25E5%2593%25B2%25E6%259B%259D%25E4%25B8%258A%25E8%25B7%25AF%25E6%2599%2582%25E9%2596%2593-%25E5%2585%2588%25E8%25AE%2593%25E6%25B0%2591%25E7%259C%25BE%25E6%259C%2589%25E6%2584%259F%25E5%2586%258D%25E4%25BE%2586%25E8%25AB%2587%25E7%25A5%25A8%25E5%2583%25B9%2far-AA2jLqtt&c=15120496734181377926&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "高鐵再砸250億增購12組日本新列車! 史哲曝上路時間：先讓民眾有感再來談票價",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.WivzdKJ7yclP_cGqUGPYsw&pid=News"
+    }
+  ],
+  "published_at": "2026-12-17T21:11:03+08:00",
+  "primary_source": {
+    "summary": "台灣高鐵向日本增購12組新列車，今（17）日傍晚在東京舉行簽約儀式，包括我國交通部長陳世凱、日本前首相夫人安倍昭惠、前國土交通大臣等重量級人物都出席。高鐵董事長史哲表示，目前陸續交車在加上增購後，共58組列車，將有望大幅提升運量，他也說在明（2027）年7月新車上路前，不會調整票價。",
+    "published_at": "2026-12-17T21:11:03+08:00",
+    "batch_code": "N5",
+    "role": "整合採納",
+    "title": "高鐵向日本增購12組新列車 58組列車估2030年底到位",
+    "id": "https://news.pts.org.tw/article/840511",
+    "source": "公視新聞網",
+    "url": "https://news.pts.org.tw/article/840511"
+  },
+  "tag": "交通建設",
+  "supplemental_refs": [],
+  "fp": "1217_台灣高鐵_增購列車",
+  "image": "http://www.bing.com/th?id=ONUT.RcSLerGWADd6TfnQl9Rjcg&pid=News",
+  "needs_followup": false
 }

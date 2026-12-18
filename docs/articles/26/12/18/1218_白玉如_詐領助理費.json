@@ -1,0 +1,108 @@
+{
+  "category": "社會",
+  "sources": [
+    {
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/asoc/202612180045.aspx",
+      "title": "彰化縣議員白玉如涉詐領助理費 檢方聲押禁見",
+      "source": "中央通訊社",
+      "published_at": "2026-12-18T10:29:31+08:00",
+      "role": "整合採納"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:32:00 GMT",
+      "source": "自由時報電子報",
+      "image": "http://www.bing.com/th?id=ONUT.j1YAxf_q9H1GMX9RLQ013Q&pid=News",
+      "title": "國民黨彰化5連霸縣議員白玉如涉貪助理費 檢聲押禁見",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9355540d98c6d55a01b76aedd&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fChanghua%2fbreakingnews%2f5676630&c=6422458942215468424&mkt=zh-tw"
+    },
+    {
+      "title": "快訊／檢方聲押藍營彰化5連霸女議員 涉詐助理費就職前遭搜索",
+      "image": "http://www.bing.com/th?id=ONUT.3PX3blDhWLyg7RALIGX_Ow&pid=News",
+      "source": "ETtoday新聞雲",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:00:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9355540d98c6d55a01b76aedd&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261218%2f3290904.htm&c=6678347162823623839&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "中央社 CNA",
+      "title": "彰化縣議員白玉如涉詐領助理費檢方聲押禁見| 社會 - 中央社 CNA",
+      "published_at": "Fri, 18 Dec 2026 02:29:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1VTGlad2pFbEJyZ09NT0w1OFJGUnhDOWdNM3JMcjhKVVd0YTlpQXFVU1FQQ0cwcnI3c0VHREdOVV94WmNUeXhKSVRZbTVndlFJdFlBY1hoX2FpTXQwUXVJ?oc=5",
+      "tag": "相關新聞"
+    }
+  ],
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "notice": "",
+  "source_names": [
+    "中央通訊社",
+    "自由時報電子報",
+    "ETtoday新聞雲",
+    "中央社 CNA"
+  ],
+  "background": "國民黨籍彰化縣議員白玉如涉嫌詐領助理費，檢調搜索後帶回多人說明，檢方認定其涉犯貪污治罪條例且罪嫌重大，向法院聲請羈押禁見。",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "importance_score": 28.0,
+  "image": "http://www.bing.com/th?id=ONUT.j1YAxf_q9H1GMX9RLQ013Q&pid=News",
+  "article_file": "./articles/26/12/18/1218_白玉如_詐領助理費.json",
+  "content_type": "digest",
+  "slot": "run_1158",
+  "needs_followup": false,
+  "fp": "1218_白玉如_詐領助理費",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9355540d98c6d55a01b76aedd&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fChanghua%2fbreakingnews%2f5676630&c=6422458942215468424&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 13:32:00 GMT",
+      "tag": "相關新聞",
+      "title": "國民黨彰化5連霸縣議員白玉如涉貪助理費 檢聲押禁見",
+      "image": "http://www.bing.com/th?id=ONUT.j1YAxf_q9H1GMX9RLQ013Q&pid=News",
+      "source": "自由時報電子報",
+      "role": "相關新聞"
+    },
+    {
+      "title": "快訊／檢方聲押藍營彰化5連霸女議員 涉詐助理費就職前遭搜索",
+      "published_at": "Thu, 17 Dec 2026 13:00:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd9355540d98c6d55a01b76aedd&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261218%2f3290904.htm&c=6678347162823623839&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.3PX3blDhWLyg7RALIGX_Ow&pid=News",
+      "source": "ETtoday新聞雲",
+      "role": "相關新聞"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 02:29:00 GMT",
+      "title": "彰化縣議員白玉如涉詐領助理費檢方聲押禁見| 社會 - 中央社 CNA",
+      "source": "中央社 CNA",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1VTGlad2pFbEJyZ09NT0w1OFJGUnhDOWdNM3JMcjhKVVd0YTlpQXFVU1FQQ0cwcnI3c0VHREdOVV94WmNUeXhKSVRZbTVndlFJdFlBY1hoX2FpTXQwUXVJ?oc=5",
+      "tag": "相關新聞"
+    }
+  ],
+  "published_at": "2026-12-18T10:29:31+08:00",
+  "title": "彰化縣議員白玉如涉詐領助理費 檢方聲押禁見",
+  "supplemental_refs": [],
+  "tag": "助理費",
+  "primary_source": {
+    "url": "https://www.cna.com.tw/news/asoc/202612180045.aspx",
+    "id": "https://www.cna.com.tw/news/asoc/202612180045.aspx",
+    "published_at": "2026-12-18T10:29:31+08:00",
+    "source": "中央通訊社",
+    "title": "彰化縣議員白玉如涉詐領助理費 檢方聲押禁見",
+    "batch_code": "N3",
+    "summary": "（中央社記者鄭維真彰化18日電）連任4屆的國民黨彰化縣議員白玉如涉嫌詐領助理費，昨天檢調搜索多處並帶回近10人說明，檢方訊後認其涉違反貪污治罪條例，罪嫌重大，向法院聲押禁見。",
+    "role": "整合採納"
+  }
+}

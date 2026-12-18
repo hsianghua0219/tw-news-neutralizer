@@ -1,76 +1,35 @@
 {
+  "slot": "run_0447",
   "recorded_at": "2026-12-17T04:48:00+08:00",
   "date": "26/12/17",
-  "stage2_log": {
-    "system_status_file": "firestore://system_status/main",
-    "usage": {
-      "prompt_tokens": 6430,
-      "total_tokens": 10472,
-      "candidates_tokens": 1039
-    },
-    "total_events": 3,
-    "append_ok_count": 1,
-    "skipped_no_progress_count": 0,
-    "articles": [
-      {
-        "error": null,
-        "status": "ok",
-        "article_file": "./articles/26/12/16/1216_輝達市值_跌破三兆.json",
-        "usage": {
-          "candidates_tokens": 521,
-          "prompt_tokens": 2225,
-          "total_tokens": 2746
-        },
-        "content_type": "edition",
-        "mode": "new",
-        "fp": "1216_輝達市值_跌破三兆"
-      },
-      {
-        "status": "ok",
-        "fp": "1216_美光蘋果_晶片協議",
-        "content_type": "edition",
-        "error": null,
-        "mode": "new",
-        "article_file": "./articles/26/12/16/1216_美光蘋果_晶片協議.json",
-        "usage": {
-          "candidates_tokens": 326,
-          "total_tokens": 2971,
-          "prompt_tokens": 1686
-        }
-      },
-      {
-        "article_file": "./articles/26/12/16/1216_交通罰鍰_道安預算.json",
-        "fp": "1216_交通罰鍰_道安預算",
-        "mode": "append_update",
-        "content_type": "edition",
-        "usage": {
-          "prompt_tokens": 2519,
-          "candidates_tokens": 192,
-          "total_tokens": 4755
-        },
-        "error": null,
-        "status": "ok"
-      }
-    ],
-    "edition_ok_count": 2,
-    "failed_count": 0,
-    "edition_file": "firestore://articles"
-  },
   "errors": [],
-  "stage1_log": {
+  "phenomenon_log": {
     "usage": {
-      "candidates_tokens": 1883,
-      "prompt_tokens": 14686,
-      "total_tokens": 16569
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
     },
-    "invalid_match_dropped": 0,
-    "append_update_count": 1,
-    "event_count": 5,
-    "skipped_edition_no_progress": 1,
+    "recorded": false,
+    "status": "skipped",
+    "phenomenon_id": "",
+    "keyword_used": ""
+  },
+  "mode": "full",
+  "stage1_log": {
     "skipped_digest_hits": 2,
+    "usage": {
+      "total_tokens": 16569,
+      "prompt_tokens": 14686,
+      "candidates_tokens": 1883
+    },
+    "append_update_count": 1,
     "edition_candidate_count": 3,
+    "skipped_edition_no_progress": 1,
     "pre_triage": {
-      "status": "ok",
+      "dropped_count": 6,
+      "kept_count": 23,
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "input_count": 29,
       "models_used": [
         "gemma-4-26b-a4b-it",
         "gemini-3.5-flash-lite"
@@ -80,406 +39,447 @@
         "total_tokens": 1440,
         "candidates_tokens": 337
       },
-      "input_count": 29,
-      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
-      "batch_count": 2,
-      "kept_count": 23,
-      "dropped_count": 6
-    }
+      "status": "ok",
+      "batch_count": 2
+    },
+    "event_count": 5,
+    "invalid_match_dropped": 0
+  },
+  "stage2_log": {
+    "edition_ok_count": 2,
+    "system_status_file": "firestore://system_status/main",
+    "failed_count": 0,
+    "articles": [
+      {
+        "article_file": "./articles/26/12/16/1216_輝達市值_跌破三兆.json",
+        "status": "ok",
+        "mode": "new",
+        "content_type": "edition",
+        "usage": {
+          "candidates_tokens": 521,
+          "total_tokens": 2746,
+          "prompt_tokens": 2225
+        },
+        "error": null,
+        "fp": "1216_輝達市值_跌破三兆"
+      },
+      {
+        "usage": {
+          "total_tokens": 2971,
+          "candidates_tokens": 326,
+          "prompt_tokens": 1686
+        },
+        "error": null,
+        "content_type": "edition",
+        "mode": "new",
+        "status": "ok",
+        "article_file": "./articles/26/12/16/1216_美光蘋果_晶片協議.json",
+        "fp": "1216_美光蘋果_晶片協議"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 2519,
+          "total_tokens": 4755,
+          "candidates_tokens": 192
+        },
+        "error": null,
+        "fp": "1216_交通罰鍰_道安預算",
+        "content_type": "edition",
+        "mode": "append_update",
+        "status": "ok",
+        "article_file": "./articles/26/12/16/1216_交通罰鍰_道安預算.json"
+      }
+    ],
+    "total_events": 3,
+    "skipped_no_progress_count": 0,
+    "edition_file": "firestore://articles",
+    "usage": {
+      "total_tokens": 10472,
+      "prompt_tokens": 6430,
+      "candidates_tokens": 1039
+    },
+    "append_ok_count": 1
+  },
+  "token_summary": {
+    "stage2_tokens": 10472,
+    "stage1_tokens": 16569,
+    "phenomenon_tokens": 0,
+    "total_tokens": 27041
   },
   "collection_log": {
     "google_hot_ranking": [
       {
-        "cluster_count": 5,
-        "published_at": "2026-12-16T20:45:22+08:00",
-        "rank": 1,
         "resolution": "fallback_candidate",
+        "published_at": "2026-12-16T20:45:22+08:00",
         "title": "G20川習會溫度差？川普熱情接待喊「我喜歡他」 專家分析習近平反應冷淡原因| 國際焦點| 全球",
-        "hot_score": 20.0,
-        "publisher": "UDN"
+        "cluster_count": 5,
+        "rank": 1,
+        "publisher": "UDN",
+        "hot_score": 20.0
       },
       {
-        "publisher": "UDN",
-        "matched_titles": [
-          "黨團決議明年3月中前提總統參選人 藍：制度不該因人而廢"
-        ],
-        "title": "鄭麗文感謝盧秀燕輔選、談立委補選 與會人士揭閉門會50分鐘談話內容",
-        "resolution": "matched_direct",
         "published_at": "2026-12-17T02:04:15+08:00",
         "matched_sources": [
           "中央通訊社"
         ],
-        "hot_score": 19.23,
+        "publisher": "UDN",
+        "title": "鄭麗文感謝盧秀燕輔選、談立委補選 與會人士揭閉門會50分鐘談話內容",
         "rank": 2,
+        "matched_titles": [
+          "黨團決議明年3月中前提總統參選人 藍：制度不該因人而廢"
+        ],
+        "resolution": "matched_direct",
+        "hot_score": 19.23,
         "cluster_count": 5
       },
       {
         "publisher": "三立新聞",
-        "resolution": "skipped_stale",
-        "title": "主持雙城論壇被出征？蔣萬安挺陶晶瑩：非常不認同網路攻擊與出征",
         "hot_score": 18.46,
         "rank": 3,
-        "cluster_count": 5,
-        "published_at": "2026-12-16T11:13:00+08:00"
+        "title": "主持雙城論壇被出征？蔣萬安挺陶晶瑩：非常不認同網路攻擊與出征",
+        "resolution": "skipped_stale",
+        "published_at": "2026-12-16T11:13:00+08:00",
+        "cluster_count": 5
       },
       {
-        "rank": 4,
         "resolution": "already_published",
         "title": "農曆年前恐難普發1萬？賴清德說話了",
         "published_at": "2026-12-16T21:41:00+08:00",
-        "hot_score": 17.71,
+        "rank": 4,
         "publisher": "東森新聞",
+        "hot_score": 17.71,
         "cluster_count": 5
       },
       {
         "rank": 5,
-        "hot_score": 16.96,
+        "title": "涉詐領助理費 國民黨台北市議員汪志冰凌晨移送複訊後聲押",
         "cluster_count": 5,
         "publisher": "自由時報",
         "resolution": "already_published",
-        "published_at": "2026-12-16T07:30:00+08:00",
-        "title": "涉詐領助理費 國民黨台北市議員汪志冰凌晨移送複訊後聲押"
+        "hot_score": 16.96,
+        "published_at": "2026-12-16T07:30:00+08:00"
       },
       {
         "resolution": "skipped_stale",
-        "rank": 6,
-        "hot_score": 16.22,
-        "publisher": "NOWnews今日新聞",
-        "title": "入冬最強冷空氣來了？吳德榮：最低溫跌破8度 可能成首波冷氣團 | 天氣預報",
+        "cluster_count": 5,
         "published_at": "2026-12-16T07:15:46+08:00",
-        "cluster_count": 5
+        "publisher": "NOWnews今日新聞",
+        "hot_score": 16.22,
+        "title": "入冬最強冷空氣來了？吳德榮：最低溫跌破8度 可能成首波冷氣團 | 天氣預報",
+        "rank": 6
       },
       {
         "published_at": "2026-12-16T17:24:10+08:00",
         "cluster_count": 5,
-        "title": "吳克群赴中國文聯「罰再多都願意」 台南手搖飲開第1槍：停播他的歌",
-        "resolution": "fallback_candidate",
         "hot_score": 15.49,
+        "publisher": "自由時報",
+        "title": "吳克群赴中國文聯「罰再多都願意」 台南手搖飲開第1槍：停播他的歌",
         "rank": 7,
-        "publisher": "自由時報"
+        "resolution": "fallback_candidate"
       },
       {
-        "hot_score": 14.77,
-        "cluster_count": 5,
         "matched_titles": [
           "李四川小內閣確定19日公布 侯團隊多人可望留任"
         ],
-        "resolution": "matched_direct",
-        "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
-        "publisher": "Yahoo新聞",
-        "published_at": "2026-12-16T21:06:41+08:00",
         "rank": 8,
+        "hot_score": 14.77,
+        "resolution": "matched_direct",
         "matched_sources": [
           "中央通訊社"
-        ]
+        ],
+        "title": "李四川小內閣19日揭曉 副市長不是「他」白營推人選組閣",
+        "cluster_count": 5,
+        "published_at": "2026-12-16T21:06:41+08:00",
+        "publisher": "Yahoo新聞"
       },
       {
+        "published_at": "2026-12-16T17:24:00+08:00",
+        "publisher": "三立新聞",
+        "title": "雲林斗六市長驗票出爐！尹令瑛苦吞8票之差落敗 她：感謝大家給予信任",
         "resolution": "matched_direct",
-        "matched_titles": [
-          "斗六市長重新計票結果出爐 雙方票數拉近但未翻轉"
-        ],
         "matched_sources": [
           "公視新聞網"
         ],
-        "publisher": "三立新聞",
-        "cluster_count": 5,
+        "matched_titles": [
+          "斗六市長重新計票結果出爐 雙方票數拉近但未翻轉"
+        ],
         "hot_score": 14.06,
         "rank": 9,
-        "published_at": "2026-12-16T17:24:00+08:00",
-        "title": "雲林斗六市長驗票出爐！尹令瑛苦吞8票之差落敗 她：感謝大家給予信任"
+        "cluster_count": 5
       },
       {
-        "cluster_count": 5,
         "title": "中國跳腳！台日「簽協議」 外交部：「總合外交」重要成果",
-        "rank": 10,
-        "resolution": "matched_direct",
-        "publisher": "民視新聞網",
+        "cluster_count": 5,
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
         "matched_titles": [
           "台日簽署經濟架構協議 知情人士揭3大戰略意義 - Rti 中央廣播電臺",
           "(新聞)央廣主播台23點 - 2026-12-16 - Rti 中央廣播電臺"
         ],
-        "published_at": "2026-12-16T18:05:11+08:00",
         "hot_score": 13.36,
-        "matched_sources": [
-          "中央廣播電臺 Rti"
-        ]
+        "rank": 10,
+        "resolution": "matched_direct",
+        "published_at": "2026-12-16T18:05:11+08:00",
+        "publisher": "民視新聞網"
       },
       {
-        "title": "華裔廚師遭毆死竟稱「也沒打多久」美饒舌歌手：我不信任何孩子生來邪惡",
-        "hot_score": 12.67,
         "publisher": "Yahoo新聞",
+        "hot_score": 12.67,
         "resolution": "fallback_candidate",
-        "rank": 11,
         "cluster_count": 5,
+        "title": "華裔廚師遭毆死竟稱「也沒打多久」美饒舌歌手：我不信任何孩子生來邪惡",
+        "rank": 11,
         "published_at": "2026-12-16T17:27:00+08:00"
       },
       {
-        "cluster_count": 5,
-        "resolution": "already_published",
-        "published_at": "2026-12-16T14:23:25+08:00",
-        "title": "G20峰會落幕：俄烏戰爭、黃仁勳、高市早苗對華表態與AI監管等六大看點",
         "rank": 12,
+        "cluster_count": 5,
+        "publisher": "BBC",
         "hot_score": 11.99,
-        "publisher": "BBC"
+        "resolution": "already_published",
+        "title": "G20峰會落幕：俄烏戰爭、黃仁勳、高市早苗對華表態與AI監管等六大看點",
+        "published_at": "2026-12-16T14:23:25+08:00"
       },
       {
-        "publisher": "Yahoo股市",
-        "title": "澤倫斯基拋出震撼彈！若俄羅斯同意停戰，願卸任且不再參選總統",
-        "matched_titles": [
-          "(新聞)央廣主播台23點 - 2026-12-16 - Rti 中央廣播電臺"
-        ],
+        "cluster_count": 5,
+        "hot_score": 11.32,
         "matched_sources": [
           "中央廣播電臺 Rti"
         ],
+        "matched_titles": [
+          "(新聞)央廣主播台23點 - 2026-12-16 - Rti 中央廣播電臺"
+        ],
+        "resolution": "matched_direct",
         "published_at": "2026-12-16T07:32:48+08:00",
+        "publisher": "Yahoo股市",
         "rank": 13,
-        "hot_score": 11.32,
+        "title": "澤倫斯基拋出震撼彈！若俄羅斯同意停戰，願卸任且不再參選總統"
+      },
+      {
         "cluster_count": 5,
+        "hot_score": 10.02,
+        "publisher": "Yahoo股市",
+        "resolution": "fallback_candidate",
+        "rank": 15,
+        "title": "黃仁勳復職不到1個月漲幅全吐！輝達市值跌破3兆美元 美媒籲培養「自己的庫克」",
+        "published_at": "2026-12-16T20:24:00+08:00"
+      },
+      {
+        "hot_score": 9.38,
+        "publisher": "工商時報",
+        "published_at": "2026-12-16T21:45:00+08:00",
+        "cluster_count": 5,
+        "title": "中信金肯砸310億娶安泰銀、隆力願咬牙賣股原因一次看- 金融",
+        "rank": 16,
+        "resolution": "already_published"
+      },
+      {
+        "hot_score": 8.76,
+        "publisher": "UDN",
+        "cluster_count": 5,
+        "resolution": "already_published",
+        "rank": 17,
+        "published_at": "2026-12-16T16:59:43+08:00",
+        "title": "國安基金擴大規模 財政部認為這個數字就好"
+      },
+      {
+        "hot_score": 8.15,
+        "matched_titles": [
+          "(新聞)央廣主播台23點 - 2026-12-16 - Rti 中央廣播電臺"
+        ],
+        "published_at": "2026-12-16T09:23:00+08:00",
+        "publisher": "ETtoday財經雲",
+        "cluster_count": 5,
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "rank": 18,
+        "title": "台股35K沒了！狂殺千點 高價股5檔觸跌停、1檔盤中脫隊",
         "resolution": "matched_direct"
       },
       {
-        "rank": 15,
-        "resolution": "fallback_candidate",
-        "publisher": "Yahoo股市",
-        "hot_score": 10.02,
-        "cluster_count": 5,
-        "published_at": "2026-12-16T20:24:00+08:00",
-        "title": "黃仁勳復職不到1個月漲幅全吐！輝達市值跌破3兆美元 美媒籲培養「自己的庫克」"
-      },
-      {
-        "title": "中信金肯砸310億娶安泰銀、隆力願咬牙賣股原因一次看- 金融",
-        "published_at": "2026-12-16T21:45:00+08:00",
-        "hot_score": 9.38,
-        "cluster_count": 5,
-        "resolution": "already_published",
-        "rank": 16,
-        "publisher": "工商時報"
-      },
-      {
-        "title": "國安基金擴大規模 財政部認為這個數字就好",
-        "cluster_count": 5,
-        "hot_score": 8.76,
-        "resolution": "already_published",
-        "rank": 17,
-        "publisher": "UDN",
-        "published_at": "2026-12-16T16:59:43+08:00"
-      },
-      {
-        "title": "台股35K沒了！狂殺千點 高價股5檔觸跌停、1檔盤中脫隊",
-        "hot_score": 8.15,
-        "matched_sources": [
-          "中央廣播電臺 Rti"
-        ],
-        "matched_titles": [
-          "(新聞)央廣主播台23點 - 2026-12-16 - Rti 中央廣播電臺"
-        ],
-        "cluster_count": 5,
-        "resolution": "matched_direct",
-        "published_at": "2026-12-16T09:23:00+08:00",
-        "rank": 18,
-        "publisher": "ETtoday財經雲"
-      },
-      {
-        "hot_score": 7.55,
         "published_at": "2026-12-16T21:16:49+08:00",
+        "resolution": "fallback_candidate",
         "title": "《白銀之城》凌晨3點台灣實況主集體開台引發討論 Twitch空投別錯過",
-        "publisher": "4Gamers",
-        "resolution": "fallback_candidate",
         "rank": 19,
-        "cluster_count": 5
-      },
-      {
-        "title": "「2026 年 Steam 回顧」今登場！個人 Steam 年度遊戲成績單結算出爐冬季特賣本週五接力開跑- 遊戲新聞",
         "cluster_count": 5,
-        "publisher": "PChome Online 新聞",
-        "rank": 20,
-        "hot_score": 6.97,
-        "published_at": "2026-12-16T13:17:47+08:00",
-        "resolution": "fallback_candidate"
+        "hot_score": 7.55,
+        "publisher": "4Gamers"
       },
       {
-        "publisher": "4Gamers",
+        "publisher": "PChome Online 新聞",
+        "hot_score": 6.97,
+        "cluster_count": 5,
+        "rank": 20,
         "resolution": "fallback_candidate",
+        "title": "「2026 年 Steam 回顧」今登場！個人 Steam 年度遊戲成績單結算出爐冬季特賣本週五接力開跑- 遊戲新聞",
+        "published_at": "2026-12-16T13:17:47+08:00"
+      },
+      {
         "cluster_count": 1,
-        "rank": 21,
         "hot_score": 6.4,
+        "publisher": "4Gamers",
+        "rank": 21,
+        "resolution": "fallback_candidate",
         "published_at": "2026-12-17T04:35:06+08:00",
         "title": "Intel Core Ultra 7 4850K和Core Ultra 5 4650KF相繼現身Geekbench 7資料庫，證實更多規格資訊"
       },
       {
         "hot_score": 5.85,
-        "published_at": "2026-12-17T03:32:50+08:00",
-        "rank": 22,
         "publisher": "Root-Nation.com",
-        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T03:32:50+08:00",
+        "title": "《Squadron 42》開發商終於公佈了遊戲的發售日期",
         "cluster_count": 1,
-        "title": "《Squadron 42》開發商終於公佈了遊戲的發售日期"
+        "resolution": "fallback_candidate",
+        "rank": 22
       },
       {
-        "title": "史努比狗狗掏出麥當勞神祕金卡！巴菲特、比爾蓋茲都持有 全球免費吃",
-        "rank": 23,
         "published_at": "2026-12-16T22:52:00+08:00",
         "hot_score": 5.31,
-        "resolution": "fallback_candidate",
         "publisher": "Yahoo新聞",
-        "cluster_count": 5
-      },
-      {
-        "rank": 24,
-        "resolution": "fallback_candidate",
-        "publisher": "Yahoo新聞",
-        "hot_score": 4.79,
+        "rank": 23,
         "cluster_count": 5,
-        "published_at": "2026-12-16T17:02:33+08:00",
-        "title": "煞到言承旭！19歲劉恩君「母胎單身」 陳建寧出手逼脫單"
+        "title": "史努比狗狗掏出麥當勞神祕金卡！巴菲特、比爾蓋茲都持有 全球免費吃",
+        "resolution": "fallback_candidate"
       },
       {
-        "hot_score": 4.29,
-        "rank": 25,
+        "published_at": "2026-12-16T17:02:33+08:00",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "title": "煞到言承旭！19歲劉恩君「母胎單身」 陳建寧出手逼脫單",
+        "hot_score": 4.79,
+        "publisher": "Yahoo新聞",
+        "rank": 24
+      },
+      {
         "published_at": "2026-12-16T10:22:07+08:00",
+        "title": "水的瞬間「躍、滴、綻、漾」變成玻璃小物 北美館日12/19現場開賣",
+        "hot_score": 4.29,
         "publisher": "立報傳媒",
         "resolution": "skipped_stale",
         "cluster_count": 5,
-        "title": "水的瞬間「躍、滴、綻、漾」變成玻璃小物 北美館日12/19現場開賣"
+        "rank": 25
       },
       {
-        "cluster_count": 1,
-        "published_at": "2026-12-16T15:09:16+08:00",
-        "resolution": "fallback_candidate",
         "title": "日職／松井秀喜談「55號」舉例名投林西肯 織田翔希坦言被打動了！",
         "publisher": "Yahoo運動",
+        "resolution": "fallback_candidate",
         "hot_score": 3.34,
+        "published_at": "2026-12-16T15:09:16+08:00",
+        "cluster_count": 1,
         "rank": 27
       },
       {
-        "rank": 28,
-        "cluster_count": 5,
-        "publisher": "自由體育",
         "title": "NBA》溫班亞瑪砍39分改寫隊史44年來紀錄 馬刺賞騎士4連敗",
-        "hot_score": 2.9,
+        "published_at": "2026-12-16T12:18:00+08:00",
+        "cluster_count": 5,
+        "rank": 28,
         "resolution": "skipped_stale",
-        "published_at": "2026-12-16T12:18:00+08:00"
+        "publisher": "自由體育",
+        "hot_score": 2.9
       },
       {
         "title": "游泳》榮膺本屆國光獎金王！王冠閎獎金運用交給父母 笑說自己先準備好明天口頭報告",
-        "cluster_count": 5,
-        "published_at": "2026-12-16T17:36:48+08:00",
-        "resolution": "already_published",
         "rank": 29,
-        "publisher": "Yahoo運動",
-        "hot_score": 2.49
+        "cluster_count": 5,
+        "resolution": "already_published",
+        "published_at": "2026-12-16T17:36:48+08:00",
+        "hot_score": 2.49,
+        "publisher": "Yahoo運動"
       },
       {
         "cluster_count": 1,
         "rank": 32,
-        "hot_score": 1.43,
         "published_at": "2026-12-16T13:27:45+08:00",
+        "publisher": "LIFE 生活網",
+        "hot_score": 1.43,
         "title": "多數人攝取不足！營養師揭「膽鹼」顧腦護肝吃法 盲補恐飄魚腥味",
-        "resolution": "fallback_candidate",
-        "publisher": "LIFE 生活網"
+        "resolution": "fallback_candidate"
       },
       {
+        "title": "家族性高膽固醇也能調整飲食？掌握植物性飲食 2 關鍵",
+        "resolution": "fallback_candidate",
         "publisher": "樂聯網",
-        "rank": 33,
         "hot_score": 1.17,
+        "rank": 33,
         "published_at": "2026-12-16T16:27:16+08:00",
-        "resolution": "fallback_candidate",
-        "cluster_count": 1,
-        "title": "家族性高膽固醇也能調整飲食？掌握植物性飲食 2 關鍵"
+        "cluster_count": 1
       },
       {
+        "title": "加拿大研究追蹤15萬人 中風首年失智風險翻倍且威脅長達5年",
         "rank": 34,
         "cluster_count": 1,
-        "title": "加拿大研究追蹤15萬人 中風首年失智風險翻倍且威脅長達5年",
         "hot_score": 1.0,
-        "resolution": "already_published",
         "publisher": "商傳媒 - SUN MEDIA",
-        "published_at": "2026-12-16T14:01:57+08:00"
+        "published_at": "2026-12-16T14:01:57+08:00",
+        "resolution": "already_published"
       }
     ],
     "candidate_count": 29,
-    "raw_count": 39,
+    "already_published_skipped": 22,
     "filtered_out_skipped": 1,
-    "google_hot_stats": {
-      "fallback_added": 13,
-      "matched_direct": 6,
-      "skipped_stale": 4,
-      "already_published": 7,
-      "total": 30,
-      "skipped_junk": 0
-    },
+    "deduped_skipped": 0,
+    "aggregator_stats": [
+      {
+        "is_aggregator": true,
+        "scanned": 34,
+        "errors": 0,
+        "kept": 30,
+        "priority": 60,
+        "source": "Google新聞台灣焦點"
+      }
+    ],
+    "raw_count": 39,
     "source_stats": [
       {
-        "scanned": 25,
+        "errors": 0,
         "is_aggregator": false,
         "source": "公視新聞網",
         "priority": 10,
-        "kept": 16,
-        "errors": 0
-      },
-      {
-        "errors": 0,
-        "kept": 0,
-        "source": "環境資訊中心",
-        "priority": 20,
         "scanned": 25,
-        "is_aggregator": false
+        "kept": 16
       },
       {
-        "errors": 0,
-        "scanned": 40,
-        "kept": 0,
         "is_aggregator": false,
+        "kept": 0,
+        "priority": 20,
+        "errors": 0,
+        "source": "環境資訊中心",
+        "scanned": 25
+      },
+      {
+        "is_aggregator": false,
+        "scanned": 40,
         "priority": 25,
+        "kept": 0,
+        "errors": 0,
         "source": "上下游 News&Market"
       },
       {
         "priority": 30,
-        "kept": 5,
-        "errors": 0,
-        "scanned": 40,
         "is_aggregator": false,
+        "scanned": 40,
+        "errors": 0,
+        "kept": 5,
         "source": "中央廣播電臺 Rti"
       },
       {
-        "kept": 18,
-        "is_aggregator": false,
-        "source": "中央通訊社",
         "scanned": 56,
-        "priority": 50,
-        "errors": 0
-      }
-    ],
-    "already_published_skipped": 22,
-    "aggregator_stats": [
-      {
-        "source": "Google新聞台灣焦點",
-        "is_aggregator": true,
-        "scanned": 34,
         "errors": 0,
-        "priority": 60,
-        "kept": 30
+        "is_aggregator": false,
+        "priority": 50,
+        "source": "中央通訊社",
+        "kept": 18
       }
     ],
-    "deduped_skipped": 0
-  },
-  "mode": "full",
-  "token_summary": {
-    "phenomenon_tokens": 0,
-    "stage1_tokens": 16569,
-    "stage2_tokens": 10472,
-    "total_tokens": 27041
-  },
-  "slot": "run_0447",
-  "phenomenon_log": {
-    "recorded": false,
-    "phenomenon_id": "",
-    "usage": {
-      "prompt_tokens": 0,
-      "total_tokens": 0,
-      "candidates_tokens": 0
-    },
-    "status": "skipped",
-    "keyword_used": ""
+    "google_hot_stats": {
+      "skipped_junk": 0,
+      "total": 30,
+      "skipped_stale": 4,
+      "matched_direct": 6,
+      "already_published": 7,
+      "fallback_added": 13
+    }
   }
 }

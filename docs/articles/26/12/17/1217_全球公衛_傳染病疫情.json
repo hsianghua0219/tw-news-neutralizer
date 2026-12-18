@@ -1,34 +1,93 @@
 {
+  "needs_followup": false,
+  "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
+  "published_at": "2026-12-17T09:26:38+08:00",
   "background": "2026年全球公衛面臨嚴峻挑戰，美國失去麻疹消除地位，全球麻疹病例激增，同時伊波拉疫情亦在部分地區肆虐。",
-  "content_type": "digest",
+  "primary_source": {
+    "id": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPUWk4TTRVY1k2RWttbk5LSDJhSzE5MGZGRDgxMnc4S2lqY0ZNZV9zbmFCYUc3QlE3a2taOXB4WHJwbUNUQXJxYUl5WWxuMXl2TXpqa1pCS0Z0QzF4ck04UmRwcUZ3cWdBSHF1Q19CamdFbG1SdEtwMUNYT05uWWdaQ3YySkpnLWdLTzlTYk1vUlVUcUtCVG0zSGg0UmQ1ZzZxTjlLTHBSN1UxRGJUenptbmVZQXFlWUljcl9fbWdaSmdJVV9LUUJKaGloaGpDYWZrV1hJWUJCdXZHTWp3VzhfbUlMY0RDbFpkVWVLcmFlaXRYNUI5TGlpYzBpckJ6OUdpZzM1XzktZm4wRHo4TWxSMmlLTDJtN1lHbW9YS3lVa3duUXF4VENXbXhNUUtuQzRPVVBtaFAwY3g0NHpTZk80?oc=5",
+    "batch_code": "N5",
+    "source": "商傳媒 - SUN MEDIA",
+    "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
+    "google_fallback": true,
+    "google_hot_rank": 32,
+    "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPUWk4TTRVY1k2RWttbk5LSDJhSzE5MGZGRDgxMnc4S2lqY0ZNZV9zbmFCYUc3QlE3a2taOXB4WHJwbUNUQXJxYUl5WWxuMXl2TXpqa1pCS0Z0QzF4ck04UmRwcUZ3cWdBSHF1Q19CamdFbG1SdEtwMUNYT05uWWdaQ3YySkpnLWdLTzlTYk1vUlVUcUtCVG0zSGg0UmQ1ZzZxTjlLTHBSN1UxRGJUenptbmVZQXFlWUljcl9fbWdaSmdJVV9LUUJKaGloaGpDYWZrV1hJWUJCdXZHTWp3VzhfbUlMY0RDbFpkVWVLcmFlaXRYNUI5TGlpYzBpckJ6OUdpZzM1XzktZm4wRHo4TWxSMmlLTDJtN1lHbW9YS3lVa3duUXF4VENXbXhNUUtuQzRPVVBtaFAwY3g0NHpTZk80?oc=5",
+    "google_hot_score": 1.43,
+    "role": "整合採納",
+    "summary": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐 商傳媒 - SUN MEDIA 美洲麻疹暴增4.7倍突破6萬例！美17歲未接種疫苗少年死亡 Yahoo新聞 2026 流行病學重點藍圖：全球傳染病影響與潛伏風險 GeneOnline 全球公衛動態彙整：Gavi增資抗伊波拉與美麻疹疫情更新 | 民視新聞網 LINE TODAY TWiV 1382：Daniel Griffin 醫師的臨床快報｜This Week in Virology BigGo 財經",
+    "published_at": "2026-12-17T09:26:38+08:00"
+  },
+  "title": "2026全球公衛回顧：麻疹疫情擴散與伊波拉威脅",
   "related_links": [
     {
-      "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
-      "tag": "相關新聞",
+      "published_at": "Sat, 12 Dec 2026 07:48:00 GMT",
       "source": "Newtalk新聞",
       "title": "台灣公共衛生體系韌性的轉型與建議",
-      "published_at": "Sat, 12 Dec 2026 07:48:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw",
       "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw"
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2ftfc-taiwan.org.tw%2ffact-check-reports%2fno-new-global-virus-outbreak-pj21-facts%2f&c=8995135109832861344&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.pwfv9G6gQuAZg75BqMQGJw&pid=News",
       "role": "相關新聞",
+      "title": "網傳「更強的新冠變異株已經開始擴散，可怕程度翻倍」？",
       "source": "台灣事實查核中心",
-      "published_at": "Fri, 11 Dec 2026 00:41:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2ftfc-taiwan.org.tw%2ffact-check-reports%2fno-new-global-virus-outbreak-pj21-facts%2f&c=8995135109832861344&mkt=zh-tw",
       "tag": "相關新聞",
-      "title": "網傳「更強的新冠變異株已經開始擴散，可怕程度翻倍」？"
+      "published_at": "Fri, 11 Dec 2026 00:41:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "國際近期並無新興病毒疫情，社群謠言誇大新冠變異株PJ.2.1威脅 - 台灣事實查核中心",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPV25JR2g3UGZpZXdMdlM1MzZHOTNZQlpULV9JTEpxQ3JPMGFIV0VTaXhfVjhmZF85OHd0LW5ocG1oSFJSZ0QzU3FMV1lSZGoxUm1CTGhOb3FXS1hGTmYzdUZGT2wyck9DUnNSOEc3S0R3S3BVT2xMOWZ2ZEcxdFR2OUV1aVpRY2RnMTBtbG5B?oc=5",
+      "published_at": "Fri, 11 Dec 2026 08:49:18 GMT",
+      "source": "台灣事實查核中心",
+      "role": "相關新聞"
+    }
+  ],
+  "google_hot_score": 1.43,
+  "sources": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPUWk4TTRVY1k2RWttbk5LSDJhSzE5MGZGRDgxMnc4S2lqY0ZNZV9zbmFCYUc3QlE3a2taOXB4WHJwbUNUQXJxYUl5WWxuMXl2TXpqa1pCS0Z0QzF4ck04UmRwcUZ3cWdBSHF1Q19CamdFbG1SdEtwMUNYT05uWWdaQ3YySkpnLWdLTzlTYk1vUlVUcUtCVG0zSGg0UmQ1ZzZxTjlLTHBSN1UxRGJUenptbmVZQXFlWUljcl9fbWdaSmdJVV9LUUJKaGloaGpDYWZrV1hJWUJCdXZHTWp3VzhfbUlMY0RDbFpkVWVLcmFlaXRYNUI5TGlpYzBpckJ6OUdpZzM1XzktZm4wRHo4TWxSMmlLTDJtN1lHbW9YS3lVa3duUXF4VENXbXhNUUtuQzRPVVBtaFAwY3g0NHpTZk80?oc=5",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "source": "商傳媒 - SUN MEDIA",
+      "published_at": "2026-12-17T09:26:38+08:00",
+      "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐"
     },
     {
       "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
+      "source": "Newtalk新聞",
+      "title": "台灣公共衛生體系韌性的轉型與建議",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw",
       "tag": "相關新聞",
+      "published_at": "Sat, 12 Dec 2026 07:48:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.pwfv9G6gQuAZg75BqMQGJw&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "網傳「更強的新冠變異株已經開始擴散，可怕程度翻倍」？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2ftfc-taiwan.org.tw%2ffact-check-reports%2fno-new-global-virus-outbreak-pj21-facts%2f&c=8995135109832861344&mkt=zh-tw",
+      "source": "台灣事實查核中心",
+      "published_at": "Fri, 11 Dec 2026 00:41:00 GMT"
+    },
+    {
+      "title": "國際近期並無新興病毒疫情，社群謠言誇大新冠變異株PJ.2.1威脅 - 台灣事實查核中心",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPV25JR2g3UGZpZXdMdlM1MzZHOTNZQlpULV9JTEpxQ3JPMGFIV0VTaXhfVjhmZF85OHd0LW5ocG1oSFJSZ0QzU3FMV1lSZGoxUm1CTGhOb3FXS1hGTmYzdUZGT2wyck9DUnNSOEc3S0R3S3BVT2xMOWZ2ZEcxdFR2OUV1aVpRY2RnMTBtbG5B?oc=5",
       "source": "台灣事實查核中心",
       "published_at": "Fri, 11 Dec 2026 08:49:18 GMT",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPV25JR2g3UGZpZXdMdlM1MzZHOTNZQlpULV9JTEpxQ3JPMGFIV0VTaXhfVjhmZF85OHd0LW5ocG1oSFJSZ0QzU3FMV1lSZGoxUm1CTGhOb3FXS1hGTmYzdUZGT2wyck9DUnNSOEc3S0R3S3BVT2xMOWZ2ZEcxdFR2OUV1aVpRY2RnMTBtbG5B?oc=5",
-      "title": "國際近期並無新興病毒疫情，社群謠言誇大新冠變異株PJ.2.1威脅 - 台灣事實查核中心"
+      "role": "相關新聞"
     }
   ],
+  "fp": "1217_全球公衛_傳染病疫情",
+  "content_type": "digest",
+  "tag": "公衛",
+  "article_file": "./articles/26/12/17/1217_全球公衛_傳染病疫情.json",
+  "google_fallback": true,
+  "generated_at": "2026-12-17T12:42:06+08:00",
   "perspectives": {
     "side_b": {
       "points": [],
@@ -39,75 +98,16 @@
       "label": "重點整理"
     }
   },
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "published_at": "2026-12-17T09:26:38+08:00",
+  "supplemental_refs": [],
+  "slot": "run_1242",
+  "updated_at": "2026-12-17T12:42:06+08:00",
   "google_hot_rank": 32,
-  "importance_score": 23.0,
   "category": "國際",
-  "article_file": "./articles/26/12/17/1217_全球公衛_傳染病疫情.json",
-  "fp": "1217_全球公衛_傳染病疫情",
-  "google_hot_score": 1.43,
-  "needs_followup": false,
   "notice": "",
-  "title": "2026全球公衛回顧：麻疹疫情擴散與伊波拉威脅",
-  "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
+  "importance_score": 23.0,
   "source_names": [
     "商傳媒 - SUN MEDIA",
     "Newtalk新聞",
     "台灣事實查核中心"
-  ],
-  "google_fallback": true,
-  "primary_source": {
-    "summary": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐 商傳媒 - SUN MEDIA 美洲麻疹暴增4.7倍突破6萬例！美17歲未接種疫苗少年死亡 Yahoo新聞 2026 流行病學重點藍圖：全球傳染病影響與潛伏風險 GeneOnline 全球公衛動態彙整：Gavi增資抗伊波拉與美麻疹疫情更新 | 民視新聞網 LINE TODAY TWiV 1382：Daniel Griffin 醫師的臨床快報｜This Week in Virology BigGo 財經",
-    "role": "整合採納",
-    "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPUWk4TTRVY1k2RWttbk5LSDJhSzE5MGZGRDgxMnc4S2lqY0ZNZV9zbmFCYUc3QlE3a2taOXB4WHJwbUNUQXJxYUl5WWxuMXl2TXpqa1pCS0Z0QzF4ck04UmRwcUZ3cWdBSHF1Q19CamdFbG1SdEtwMUNYT05uWWdaQ3YySkpnLWdLTzlTYk1vUlVUcUtCVG0zSGg0UmQ1ZzZxTjlLTHBSN1UxRGJUenptbmVZQXFlWUljcl9fbWdaSmdJVV9LUUJKaGloaGpDYWZrV1hJWUJCdXZHTWp3VzhfbUlMY0RDbFpkVWVLcmFlaXRYNUI5TGlpYzBpckJ6OUdpZzM1XzktZm4wRHo4TWxSMmlLTDJtN1lHbW9YS3lVa3duUXF4VENXbXhNUUtuQzRPVVBtaFAwY3g0NHpTZk80?oc=5",
-    "published_at": "2026-12-17T09:26:38+08:00",
-    "source": "商傳媒 - SUN MEDIA",
-    "google_fallback": true,
-    "batch_code": "N5",
-    "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
-    "id": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPUWk4TTRVY1k2RWttbk5LSDJhSzE5MGZGRDgxMnc4S2lqY0ZNZV9zbmFCYUc3QlE3a2taOXB4WHJwbUNUQXJxYUl5WWxuMXl2TXpqa1pCS0Z0QzF4ck04UmRwcUZ3cWdBSHF1Q19CamdFbG1SdEtwMUNYT05uWWdaQ3YySkpnLWdLTzlTYk1vUlVUcUtCVG0zSGg0UmQ1ZzZxTjlLTHBSN1UxRGJUenptbmVZQXFlWUljcl9fbWdaSmdJVV9LUUJKaGloaGpDYWZrV1hJWUJCdXZHTWp3VzhfbUlMY0RDbFpkVWVLcmFlaXRYNUI5TGlpYzBpckJ6OUdpZzM1XzktZm4wRHo4TWxSMmlLTDJtN1lHbW9YS3lVa3duUXF4VENXbXhNUUtuQzRPVVBtaFAwY3g0NHpTZk80?oc=5",
-    "google_hot_score": 1.43,
-    "google_hot_rank": 32
-  },
-  "tag": "公衛",
-  "supplemental_refs": [],
-  "sources": [
-    {
-      "published_at": "2026-12-17T09:26:38+08:00",
-      "role": "整合採納",
-      "tag": "整合採納",
-      "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
-      "source": "商傳媒 - SUN MEDIA",
-      "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPUWk4TTRVY1k2RWttbk5LSDJhSzE5MGZGRDgxMnc4S2lqY0ZNZV9zbmFCYUc3QlE3a2taOXB4WHJwbUNUQXJxYUl5WWxuMXl2TXpqa1pCS0Z0QzF4ck04UmRwcUZ3cWdBSHF1Q19CamdFbG1SdEtwMUNYT05uWWdaQ3YySkpnLWdLTzlTYk1vUlVUcUtCVG0zSGg0UmQ1ZzZxTjlLTHBSN1UxRGJUenptbmVZQXFlWUljcl9fbWdaSmdJVV9LUUJKaGloaGpDYWZrV1hJWUJCdXZHTWp3VzhfbUlMY0RDbFpkVWVLcmFlaXRYNUI5TGlpYzBpckJ6OUdpZzM1XzktZm4wRHo4TWxSMmlLTDJtN1lHbW9YS3lVa3duUXF4VENXbXhNUUtuQzRPVVBtaFAwY3g0NHpTZk80?oc=5"
-    },
-    {
-      "source": "Newtalk新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
-      "title": "台灣公共衛生體系韌性的轉型與建議",
-      "published_at": "Sat, 12 Dec 2026 07:48:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.pwfv9G6gQuAZg75BqMQGJw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236925ee8c4db5824226227f548dc4&url=https%3a%2f%2ftfc-taiwan.org.tw%2ffact-check-reports%2fno-new-global-virus-outbreak-pj21-facts%2f&c=8995135109832861344&mkt=zh-tw",
-      "published_at": "Fri, 11 Dec 2026 00:41:00 GMT",
-      "title": "網傳「更強的新冠變異株已經開始擴散，可怕程度翻倍」？",
-      "tag": "相關新聞",
-      "source": "台灣事實查核中心",
-      "role": "相關新聞"
-    },
-    {
-      "title": "國際近期並無新興病毒疫情，社群謠言誇大新冠變異株PJ.2.1威脅 - 台灣事實查核中心",
-      "tag": "相關新聞",
-      "published_at": "Fri, 11 Dec 2026 08:49:18 GMT",
-      "source": "台灣事實查核中心",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPV25JR2g3UGZpZXdMdlM1MzZHOTNZQlpULV9JTEpxQ3JPMGFIV0VTaXhfVjhmZF85OHd0LW5ocG1oSFJSZ0QzU3FMV1lSZGoxUm1CTGhOb3FXS1hGTmYzdUZGT2wyck9DUnNSOEc3S0R3S3BVT2xMOWZ2ZEcxdFR2OUV1aVpRY2RnMTBtbG5B?oc=5"
-    }
-  ],
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "slot": "run_1242"
+  ]
 }

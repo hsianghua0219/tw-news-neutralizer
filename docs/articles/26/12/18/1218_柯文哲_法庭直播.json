@@ -1,0 +1,108 @@
+{
+  "source_names": [
+    "中央通訊社",
+    "中時新聞網",
+    "news.nextapple",
+    "UDN"
+  ],
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.ucYD1rq6hr-vME4LNz300Q&pid=News",
+      "role": "相關新聞",
+      "title": "柯文哲決戰二審要求「法庭直播」 檢察官堅持反對法官駁回聲請",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "source": "中時新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afda9f4e49af9413833ad47e380a&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218001699-260402&c=4395637320257701711&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.FwHY6e4Ikvws63u4rKX-cg&pid=News",
+      "role": "相關新聞",
+      "title": "柯文哲二審再聲請「法庭直播」 高院15日裁定駁回",
+      "source": "news.nextapple",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afda9f4e49af9413833ad47e380a&url=https%3a%2f%2fnews.nextapple.com%2flocal%2f20261218%2fA039EDC9BE57BA90B12FD595949F20C9&c=3864005907837019651&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 12:35:00 GMT"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 01:53:36 GMT",
+      "role": "相關新聞",
+      "title": "柯文哲二審要法庭直播高等法院駁回：無從妥善處理隱私、個資| 法律前線| 社會 - UDN",
+      "source": "UDN",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41d0UtVGJBQ1U5YXBPSlhPOXRYOC10ZjZmMGxBc3p0MENvRjF3b2wwVjdvZU9IZ1M3SWRWZVEzWEtQcTN3emE4SFBEc0NsQVNB?oc=5",
+      "tag": "相關新聞"
+    }
+  ],
+  "slot": "run_1158",
+  "fp": "1218_柯文哲_法庭直播",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "title": "柯文哲聲請二審法庭直播 高院以隱私疑慮駁回",
+  "article_file": "./articles/26/12/18/1218_柯文哲_法庭直播.json",
+  "category": "政策",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "tag": "司法改革",
+  "notice": "",
+  "needs_followup": false,
+  "importance_score": 28.0,
+  "image": "http://www.bing.com/th?id=ONUT.ucYD1rq6hr-vME4LNz300Q&pid=News",
+  "background": "前民眾黨主席柯文哲涉案二審聲請法庭即時公開播送，高等法院認為恐有隱私外洩疑慮，且相關修法尚未完成，裁定駁回其聲請。",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "sources": [
+    {
+      "title": "柯文哲聲請二審法庭即時公開播送 高院裁定駁回",
+      "role": "整合採納",
+      "published_at": "2026-12-18T09:33:09+08:00",
+      "tag": "整合採納",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/asoc/202612180035.aspx"
+    },
+    {
+      "source": "中時新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afda9f4e49af9413833ad47e380a&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218001699-260402&c=4395637320257701711&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ucYD1rq6hr-vME4LNz300Q&pid=News",
+      "title": "柯文哲決戰二審要求「法庭直播」 檢察官堅持反對法官駁回聲請"
+    },
+    {
+      "source": "news.nextapple",
+      "role": "相關新聞",
+      "title": "柯文哲二審再聲請「法庭直播」 高院15日裁定駁回",
+      "published_at": "Thu, 17 Dec 2026 12:35:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.FwHY6e4Ikvws63u4rKX-cg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afda9f4e49af9413833ad47e380a&url=https%3a%2f%2fnews.nextapple.com%2flocal%2f20261218%2fA039EDC9BE57BA90B12FD595949F20C9&c=3864005907837019651&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "柯文哲二審要法庭直播高等法院駁回：無從妥善處理隱私、個資| 法律前線| 社會 - UDN",
+      "tag": "相關新聞",
+      "source": "UDN",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE41d0UtVGJBQ1U5YXBPSlhPOXRYOC10ZjZmMGxBc3p0MENvRjF3b2wwVjdvZU9IZ1M3SWRWZVEzWEtQcTN3emE4SFBEc0NsQVNB?oc=5",
+      "published_at": "Fri, 18 Dec 2026 01:53:36 GMT"
+    }
+  ],
+  "published_at": "2026-12-18T09:33:09+08:00",
+  "primary_source": {
+    "source": "中央通訊社",
+    "published_at": "2026-12-18T09:33:09+08:00",
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/asoc/202612180035.aspx",
+    "summary": "（中央社記者劉世怡台北18日電）前民眾黨主席柯文哲涉京華城、政治獻金等案，一審判刑17年，二審聲請法庭即時公開播送。高院認為，即時播送恐有隱私外洩等疑慮，且相關修法尚未完成立法程序，裁定駁回。",
+    "url": "https://www.cna.com.tw/news/asoc/202612180035.aspx",
+    "title": "柯文哲聲請二審法庭即時公開播送 高院裁定駁回",
+    "batch_code": "N5"
+  }
+}

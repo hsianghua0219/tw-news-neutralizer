@@ -1,0 +1,114 @@
+{
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0789b14be1af2b7279f74c9ce4&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f512089%2f&c=5257423547308377147&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "CTWANT",
+      "image": "http://www.bing.com/th?id=ONUT.rSZHHkSz6YHsI-xIIzr1cg&pid=News",
+      "title": "千島群島晚間7.2強震！太平洋恐有海嘯威脅 氣象署密切監測",
+      "published_at": "Thu, 17 Dec 2026 23:26:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT._HvgM4wvBrd4FA90wJNFfQ&pid=News",
+      "role": "相關新聞",
+      "title": "太平洋又有強震!日本北海道外海規模7.2地震、海嘯狀況受矚目",
+      "published_at": "Fri, 18 Dec 2026 05:33:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0789b14be1af2b7279f74c9ce4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25A4%25AA%25E5%25B9%25B3%25E6%25B4%258B%25E5%258F%2588%25E6%259C%2589%25E5%25BC%25B7%25E9%259C%2587-%25E6%2597%25A5%25E6%259C%25AC%25E5%258C%2597%25E6%25B5%25B7%25E9%2581%2593%25E5%25A4%2596%25E6%25B5%25B7%25E8%25A6%258F%25E6%25A8%25A17-2%25E5%259C%25B0%25E9%259C%2587-%25E6%25B5%25B7%25E5%2598%25AF%25E7%258B%2580%25E6%25B3%2581%25E5%258F%2597%25E7%259F%259A%25E7%259B%25AE%2far-AA2jRKm3&c=3341941081156668518&mkt=zh-tw",
+      "source": "三立新聞網 on MSN",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1jS0MxNEZDcFo2LTU0YzVsY2daMGxQM0dwQ1pOXzBkWXc5cjl1ejExZlRFNE93QU81UnFKTUZOSHNJYXd5aDNhX0Iwcm11ZkNscXM2QnZobmltZ1lzSm51a3dFdmTSAWpBVV95cUxNTGhmT0c3NHJZbDRBdmRKZUFEbHdaMS1uZDBDVUtCX0pjYzk3VWtnOEVOQnNxYndVZGtPampaRk5TQkFaMFVXaUxVZklRSWJsNE9aUzNneEp5QlZOTUhLd19nZzM0YXJNbDF3?oc=5",
+      "source": "自由時報",
+      "published_at": "Fri, 18 Dec 2026 13:50:39 GMT",
+      "title": "俄羅斯千島群島規模7.2地震 氣象署發布海嘯消息嚴密監視 - 自由時報"
+    }
+  ],
+  "importance_score": 42.0,
+  "slot": "run_0124",
+  "updated_at": "2026-12-19T01:24:40+08:00",
+  "source_names": [
+    "中央通訊社",
+    "CTWANT",
+    "三立新聞網 on MSN",
+    "自由時報"
+  ],
+  "tag": "海嘯",
+  "google_hot_matched": true,
+  "google_hot_rank": 1,
+  "title": "俄羅斯千島群島規模7.2地震 氣象署嚴密監控海嘯",
+  "primary_source": {
+    "google_hot_score": 20.0,
+    "google_hot_matched": true,
+    "published_at": "2026-12-18T21:38:59+08:00",
+    "summary": "（中央社記者黃巧雯台北18日電）交通部中央氣象署今晚9時6分發布海嘯消息，俄羅斯千島群島發生規模7.2地震，太平洋海嘯警報中心研判可能在太平洋地區引發海嘯威脅，氣象署將嚴密監視海嘯的後續影響。",
+    "batch_code": "N3",
+    "google_hot_rank": 1,
+    "role": "整合採納",
+    "title": "俄羅斯千島群島規模7.2地震 氣象署發布海嘯消息嚴密監視",
+    "id": "https://www.cna.com.tw/news/ahel/202612180333.aspx",
+    "url": "https://www.cna.com.tw/news/ahel/202612180333.aspx",
+    "source": "中央通訊社"
+  },
+  "sources": [
+    {
+      "url": "https://www.cna.com.tw/news/ahel/202612180333.aspx",
+      "tag": "整合採納",
+      "published_at": "2026-12-18T21:38:59+08:00",
+      "title": "俄羅斯千島群島規模7.2地震 氣象署發布海嘯消息嚴密監視",
+      "source": "中央通訊社",
+      "role": "整合採納"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 23:26:00 GMT",
+      "title": "千島群島晚間7.2強震！太平洋恐有海嘯威脅 氣象署密切監測",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0789b14be1af2b7279f74c9ce4&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f512089%2f&c=5257423547308377147&mkt=zh-tw",
+      "source": "CTWANT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.rSZHHkSz6YHsI-xIIzr1cg&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 05:33:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT._HvgM4wvBrd4FA90wJNFfQ&pid=News",
+      "source": "三立新聞網 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d0789b14be1af2b7279f74c9ce4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25A4%25AA%25E5%25B9%25B3%25E6%25B4%258B%25E5%258F%2588%25E6%259C%2589%25E5%25BC%25B7%25E9%259C%2587-%25E6%2597%25A5%25E6%259C%25AC%25E5%258C%2597%25E6%25B5%25B7%25E9%2581%2593%25E5%25A4%2596%25E6%25B5%25B7%25E8%25A6%258F%25E6%25A8%25A17-2%25E5%259C%25B0%25E9%259C%2587-%25E6%25B5%25B7%25E5%2598%25AF%25E7%258B%2580%25E6%25B3%2581%25E5%258F%2597%25E7%259F%259A%25E7%259B%25AE%2far-AA2jRKm3&c=3341941081156668518&mkt=zh-tw",
+      "title": "太平洋又有強震!日本北海道外海規模7.2地震、海嘯狀況受矚目",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 13:50:39 GMT",
+      "source": "自由時報",
+      "tag": "相關新聞",
+      "title": "俄羅斯千島群島規模7.2地震 氣象署發布海嘯消息嚴密監視 - 自由時報",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1jS0MxNEZDcFo2LTU0YzVsY2daMGxQM0dwQ1pOXzBkWXc5cjl1ejExZlRFNE93QU81UnFKTUZOSHNJYXd5aDNhX0Iwcm11ZkNscXM2QnZobmltZ1lzSm51a3dFdmTSAWpBVV95cUxNTGhmT0c3NHJZbDRBdmRKZUFEbHdaMS1uZDBDVUtCX0pjYzk3VWtnOEVOQnNxYndVZGtPampaRk5TQkFaMFVXaUxVZklRSWJsNE9aUzNneEp5QlZOTUhLd19nZzM0YXJNbDF3?oc=5"
+    }
+  ],
+  "category": "國際",
+  "google_hot_score": 20.0,
+  "needs_followup": false,
+  "published_at": "2026-12-18T21:38:59+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.rSZHHkSz6YHsI-xIIzr1cg&pid=News",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-19T01:24:40+08:00",
+  "background": "俄羅斯千島群島發生規模7.2地震，太平洋海嘯警報中心研判可能引發海嘯威脅，台灣中央氣象署發布海嘯消息並持續監控。",
+  "notice": "",
+  "supplemental_refs": [],
+  "content_type": "digest",
+  "fp": "1218_千島群島地震_海嘯監測",
+  "article_file": "./articles/26/12/18/1218_千島群島地震_海嘯監測.json"
+}

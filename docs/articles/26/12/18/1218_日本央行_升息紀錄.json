@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-18T18:27:05+08:00",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "category": "國際",
+  "source_names": [
+    "中央通訊社",
+    "Yahoo奇摩新聞",
+    "民視財經網"
+  ],
+  "fp": "1218_日本央行_升息紀錄",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/aopl/202612180216.aspx",
+    "title": "日銀利率升至31年新高 植田和男任內7度升息創戰後紀錄",
+    "published_at": "2026-12-18T16:33:41+08:00",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aopl/202612180216.aspx",
+    "role": "整合採納",
+    "batch_code": "N17",
+    "summary": "（中央社記者戴雅真東京18日專電）日本銀行今天決定升息1碼，將政策利率由1.25%調升至1.5%，創1995年以來新高，這也是日銀總裁植田和男上任以來第7次升息，創二戰結束以來日銀總裁最多次升息紀錄。他預期，日本經濟將持續溫和成長。"
+  },
+  "title": "日銀利率升至31年新高 植田和男任內7度升息",
+  "importance_score": 22.0,
+  "needs_followup": false,
+  "article_file": "./articles/26/12/18/1218_日本央行_升息紀錄.json",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 00:34:00 GMT",
+      "source": "Yahoo奇摩新聞",
+      "title": "日銀利率升至31年新高 植田和男任內7度升息創戰後紀錄",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b57437a4ef292566c49aa273147&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E9%258A%2580%25E5%2588%25A9%25E7%258E%2587%25E5%258D%2587%25E8%2587%25B331%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-%25E6%25A4%258D%25E7%2594%25B0%25E5%2592%258C%25E7%2594%25B7%25E4%25BB%25BB%25E5%2585%25A77%25E5%25BA%25A6%25E5%258D%2587%25E6%2581%25AF%25E5%2589%25B5%25E6%2588%25B0%25E5%25BE%258C%25E7%25B4%2580%25E9%258C%2584-083341241.html&c=5167867985463992638&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b57437a4ef292566c49aa273147&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B9%25B4%25E4%25B8%2589%25E5%25BA%25A6%25E5%258D%2587%25E6%2581%25AF-%25E5%2588%25A9%25E7%258E%2587%25E8%25A1%259D%25E4%25B8%258A31%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-%25E6%2597%25A5%25E6%259C%25AC%25E5%25A4%25AE%25E8%25A1%258C%25E5%2586%258D%25E5%258D%25871%25E7%25A2%25BC%25E8%2587%25B31-5-%25E6%2597%25A5%25E5%259C%2593%25E6%2580%25A5%25E5%258D%2587%25E6%2580%25A5%25E5%259B%259E-034538119.html&c=10113889108935313808&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Brbk1V_3TcaQitzAnjPDvw&pid=News",
+      "title": "一年三度升息、利率衝上31年新高！日本央行再升1碼至1.5%，日圓急升急回、明年還會再升？"
+    },
+    {
+      "source": "民視財經網",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1aaFJMSENIQjdoelJyMlhZNUZWV3doTVJheFQ3Z2d4R01Bdm4wOWZ2YjBfTXcwdjlRUEF4T05nR045VWExSnNSakhzbUY2MW5TMlo1NjdxY3JyMGNoekZEcENEXzJuUQ?oc=5",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 03:49:54 GMT",
+      "title": "日本央行升息至1.5% 日圓自低點回升 美元週線連8紅 - 民視財經網",
+      "role": "相關新聞"
+    }
+  ],
+  "sources": [
+    {
+      "role": "整合採納",
+      "title": "日銀利率升至31年新高 植田和男任內7度升息創戰後紀錄",
+      "published_at": "2026-12-18T16:33:41+08:00",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/aopl/202612180216.aspx"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Fri, 18 Dec 2026 00:34:00 GMT",
+      "title": "日銀利率升至31年新高 植田和男任內7度升息創戰後紀錄",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b57437a4ef292566c49aa273147&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2597%25A5%25E9%258A%2580%25E5%2588%25A9%25E7%258E%2587%25E5%258D%2587%25E8%2587%25B331%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-%25E6%25A4%258D%25E7%2594%25B0%25E5%2592%258C%25E7%2594%25B7%25E4%25BB%25BB%25E5%2585%25A77%25E5%25BA%25A6%25E5%258D%2587%25E6%2581%25AF%25E5%2589%25B5%25E6%2588%25B0%25E5%25BE%258C%25E7%25B4%2580%25E9%258C%2584-083341241.html&c=5167867985463992638&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "一年三度升息、利率衝上31年新高！日本央行再升1碼至1.5%，日圓急升急回、明年還會再升？",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b250b57437a4ef292566c49aa273147&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B9%25B4%25E4%25B8%2589%25E5%25BA%25A6%25E5%258D%2587%25E6%2581%25AF-%25E5%2588%25A9%25E7%258E%2587%25E8%25A1%259D%25E4%25B8%258A31%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-%25E6%2597%25A5%25E6%259C%25AC%25E5%25A4%25AE%25E8%25A1%258C%25E5%2586%258D%25E5%258D%25871%25E7%25A2%25BC%25E8%2587%25B31-5-%25E6%2597%25A5%25E5%259C%2593%25E6%2580%25A5%25E5%258D%2587%25E6%2580%25A5%25E5%259B%259E-034538119.html&c=10113889108935313808&mkt=zh-tw",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Brbk1V_3TcaQitzAnjPDvw&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "source": "民視財經網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1aaFJMSENIQjdoelJyMlhZNUZWV3doTVJheFQ3Z2d4R01Bdm4wOWZ2YjBfTXcwdjlRUEF4T05nR045VWExSnNSakhzbUY2MW5TMlo1NjdxY3JyMGNoekZEcENEXzJuUQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 03:49:54 GMT",
+      "title": "日本央行升息至1.5% 日圓自低點回升 美元週線連8紅 - 民視財經網"
+    }
+  ],
+  "tag": "日本經濟",
+  "slot": "run_1827",
+  "notice": "",
+  "image": "http://www.bing.com/th?id=ONUT.Brbk1V_3TcaQitzAnjPDvw&pid=News",
+  "background": "日本銀行決定升息1碼，政策利率調升至1.5%，創1995年以來新高。總裁植田和男任內7度升息，創下二戰後日銀總裁最多次升息紀錄。",
+  "published_at": "2026-12-18T16:33:41+08:00",
+  "updated_at": "2026-12-18T18:27:05+08:00"
+}

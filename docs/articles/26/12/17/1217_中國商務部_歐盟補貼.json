@@ -1,108 +1,108 @@
 {
-  "content_type": "digest",
-  "tag": "經貿摩擦",
   "title": "中國商務部對3家歐盟在華企業展開外國補貼調查",
-  "notice": "",
-  "category": "國際",
-  "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-  "perspectives": {
-    "side_a": {
-      "label": "重點整理",
-      "points": []
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "role": "相關新聞",
+      "title": "中國對三家歐企在陸實體 展開外國補貼影響初步調查",
+      "published_at": "Wed, 16 Dec 2026 21:50:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702361-430801&c=2300029202598880575&mkt=zh-tw",
+      "source": "工商時報"
     },
-    "side_b": {
-      "label": "",
-      "points": []
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058174&c=2035241308082157418&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 03:34:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "中央廣播電臺",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
+      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查"
+    },
+    {
+      "source": "經濟日報",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HS2RtSkhUdHMxUlJ6VEFqc3VUQ1BQc2QxWU9EWW01V0pjZ1phWFk0MEg4TGVObHp5N3BwWE1tNnRwMXdkdGZjLV9WcnJ4WUVteVB1TDBLLVhwQdIBX0FVX3lxTE4wRnQza01IY0hfdTNJa3JfUGZVOEJNNjJpWVdmeUVMQmR3Y3hackJlYUlBUkhpb1BqVXEtNjNhWm4yYnJHQldnS2h4VGdmcDRGQ1c2R1Z2ZDFYaWdhUXlF?oc=5",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 11:21:42 GMT",
+      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查 - 經濟日報"
     }
-  },
+  ],
+  "published_at": "2026-12-17T19:13:12+08:00",
   "sources": [
     {
-      "role": "整合採納",
-      "tag": "整合採納",
-      "published_at": "2026-12-17T19:13:12+08:00",
-      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查",
       "source": "中央通訊社",
-      "url": "https://www.cna.com.tw/news/acn/202612170315.aspx"
+      "url": "https://www.cna.com.tw/news/acn/202612170315.aspx",
+      "published_at": "2026-12-17T19:13:12+08:00",
+      "tag": "整合採納",
+      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查",
+      "role": "整合採納"
     },
     {
       "title": "中國對三家歐企在陸實體 展開外國補貼影響初步調查",
       "published_at": "Wed, 16 Dec 2026 21:50:00 GMT",
-      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
       "role": "相關新聞",
+      "tag": "相關新聞",
       "source": "工商時報",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702361-430801&c=2300029202598880575&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702361-430801&c=2300029202598880575&mkt=zh-tw"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
-      "role": "相關新聞",
       "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 03:34:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058174&c=2035241308082157418&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 03:34:00 GMT",
+      "role": "相關新聞",
       "source": "中央廣播電臺",
+      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
       "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查"
     },
     {
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HS2RtSkhUdHMxUlJ6VEFqc3VUQ1BQc2QxWU9EWW01V0pjZ1phWFk0MEg4TGVObHp5N3BwWE1tNnRwMXdkdGZjLV9WcnJ4WUVteVB1TDBLLVhwQdIBX0FVX3lxTE4wRnQza01IY0hfdTNJa3JfUGZVOEJNNjJpWVdmeUVMQmR3Y3hackJlYUlBUkhpb1BqVXEtNjNhWm4yYnJHQldnS2h4VGdmcDRGQ1c2R1Z2ZDFYaWdhUXlF?oc=5",
       "tag": "相關新聞",
-      "role": "相關新聞",
       "source": "經濟日報",
       "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查 - 經濟日報",
       "published_at": "Thu, 17 Dec 2026 11:21:42 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HS2RtSkhUdHMxUlJ6VEFqc3VUQ1BQc2QxWU9EWW01V0pjZ1phWFk0MEg4TGVObHp5N3BwWE1tNnRwMXdkdGZjLV9WcnJ4WUVteVB1TDBLLVhwQdIBX0FVX3lxTE4wRnQza01IY0hfdTNJa3JfUGZVOEJNNjJpWVdmeUVMQmR3Y3hackJlYUlBUkhpb1BqVXEtNjNhWm4yYnJHQldnS2h4VGdmcDRGQ1c2R1Z2ZDFYaWdhUXlF?oc=5"
+      "role": "相關新聞"
     }
   ],
+  "primary_source": {
+    "source": "中央通訊社",
+    "batch_code": "N4",
+    "role": "整合採納",
+    "published_at": "2026-12-17T19:13:12+08:00",
+    "id": "https://www.cna.com.tw/news/acn/202612170315.aspx",
+    "summary": "（中央社台北17日電）中國與歐盟近期再因產業補貼問題出現經貿摩擦。中國商務部今天表示，近期已對3家歐盟企業在中國的實體展開外國補貼影響初步調查，將視結果決定是否正式啟動調查。中國商務部稱，相關補貼可能影響中國對外貿易秩序及公平競爭環境。",
+    "url": "https://www.cna.com.tw/news/acn/202612170315.aspx",
+    "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查"
+  },
   "updated_at": "2026-12-17T20:24:19+08:00",
+  "slot": "run_2024",
+  "background": "中國商務部宣布對3家歐盟在華實體展開外國補貼影響初步調查，以評估其對貿易秩序與公平競爭環境的影響，此舉加劇中歐經貿摩擦。",
+  "category": "國際",
+  "needs_followup": false,
+  "supplemental_refs": [],
+  "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+  "fp": "1217_中國商務部_歐盟補貼",
+  "article_file": "./articles/26/12/17/1217_中國商務部_歐盟補貼.json",
+  "tag": "經貿摩擦",
+  "content_type": "digest",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "generated_at": "2026-12-17T20:24:19+08:00",
+  "notice": "",
   "source_names": [
     "中央通訊社",
     "工商時報",
     "中央廣播電臺",
     "經濟日報"
   ],
-  "fp": "1217_中國商務部_歐盟補貼",
-  "related_links": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702361-430801&c=2300029202598880575&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 21:50:00 GMT",
-      "role": "相關新聞",
-      "title": "中國對三家歐企在陸實體 展開外國補貼影響初步調查",
-      "source": "工商時報",
-      "tag": "相關新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c9578d40a88f253887762f55f0&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058174&c=2035241308082157418&mkt=zh-tw",
-      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查",
-      "published_at": "Thu, 17 Dec 2026 03:34:00 GMT",
-      "tag": "相關新聞",
-      "source": "中央廣播電臺",
-      "role": "相關新聞"
-    },
-    {
-      "source": "經濟日報",
-      "published_at": "Thu, 17 Dec 2026 11:21:42 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HS2RtSkhUdHMxUlJ6VEFqc3VUQ1BQc2QxWU9EWW01V0pjZ1phWFk0MEg4TGVObHp5N3BwWE1tNnRwMXdkdGZjLV9WcnJ4WUVteVB1TDBLLVhwQdIBX0FVX3lxTE4wRnQza01IY0hfdTNJa3JfUGZVOEJNNjJpWVdmeUVMQmR3Y3hackJlYUlBUkhpb1BqVXEtNjNhWm4yYnJHQldnS2h4VGdmcDRGQ1c2R1Z2ZDFYaWdhUXlF?oc=5",
-      "role": "相關新聞",
-      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查 - 經濟日報",
-      "tag": "相關新聞"
-    }
-  ],
-  "importance_score": 28.0,
-  "primary_source": {
-    "role": "整合採納",
-    "summary": "（中央社台北17日電）中國與歐盟近期再因產業補貼問題出現經貿摩擦。中國商務部今天表示，近期已對3家歐盟企業在中國的實體展開外國補貼影響初步調查，將視結果決定是否正式啟動調查。中國商務部稱，相關補貼可能影響中國對外貿易秩序及公平競爭環境。",
-    "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查",
-    "source": "中央通訊社",
-    "batch_code": "N4",
-    "id": "https://www.cna.com.tw/news/acn/202612170315.aspx",
-    "published_at": "2026-12-17T19:13:12+08:00",
-    "url": "https://www.cna.com.tw/news/acn/202612170315.aspx"
-  },
-  "article_file": "./articles/26/12/17/1217_中國商務部_歐盟補貼.json",
-  "supplemental_refs": [],
-  "generated_at": "2026-12-17T20:24:19+08:00",
-  "slot": "run_2024",
-  "background": "中國商務部宣布對3家歐盟在華實體展開外國補貼影響初步調查，以評估其對貿易秩序與公平競爭環境的影響，此舉加劇中歐經貿摩擦。",
-  "published_at": "2026-12-17T19:13:12+08:00",
-  "needs_followup": false
+  "importance_score": 28.0
 }

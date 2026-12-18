@@ -1,136 +1,136 @@
 {
-  "content_type": "digest",
+  "fp": "1217_兵役改革_配套措施",
+  "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
+    "side_b": {
+      "points": [],
+      "label": ""
+    }
+  },
+  "generated_at": "2026-12-17T16:48:16+08:00",
   "source_names": [
     "公視新聞網",
     "Yahoo奇摩新聞",
     "公視新聞網 PNN",
     "鏡週刊"
   ],
-  "importance_score": 34.0,
-  "perspectives": {
-    "side_b": {
-      "points": [],
-      "label": ""
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.eSCQlMjMnpKi2kVselWTeA&pid=News",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "title": "94年役男注意! 一年兵將入伍 青年團體邀立委談兵役改革",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2ftw.news.yahoo.com%2f94%25E5%25B9%25B4%25E5%25BD%25B9%25E7%2594%25B7%25E6%25B3%25A8%25E6%2584%258F-%25E5%25B9%25B4%25E5%2585%25B5%25E5%25B0%2587%25E5%2585%25A5%25E4%25BC%258D-%25E9%259D%2592%25E5%25B9%25B4%25E5%259C%2598%25E9%25AB%2594%25E9%2582%2580%25E7%25AB%258B%25E5%25A7%2594%25E8%25AB%2587%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9-070128372.html&c=12086620527491154661&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 12:05:00 GMT"
     },
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840418&c=1502072850902717070&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 15:57:00 GMT",
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "image": "http://www.bing.com/th?id=ONUT.SEVcKG4p84saRuBdHabPmw&pid=News",
+      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jleMQWhQFqKS7EjgsjBjGQ&pid=News",
+      "source": "鏡週刊",
+      "title": "青年團體批兵役改革牛步：役男不被尊重",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957143&c=1964544170653359044&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b536de4ae8b6feb5952caa0124&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E8%25BB%258D%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9%25E6%2581%25A2%25E5%25BE%25A91%25E5%25B9%25B4%25E6%259C%259F%25E7%25BE%25A9%25E5%258B%2599%25E5%25BD%25B9-%25E9%259D%2592%25E5%25B9%25B4%25E6%25B0%2591%25E5%259C%2598%25E7%259B%25BC%25E9%2587%258D%25E8%25A6%2596%25E5%25AD%25B8%25E8%2581%25B7%25E6%25B6%25AF%25E9%258A%259C%25E6%258E%25A5%25E5%25BD%25B1%25E9%259F%25BF-055717996.html&c=14046328403100960161&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.h4KP0F2x4C3Jsx8IEi_FrQ&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
+      "published_at": "Wed, 16 Dec 2026 21:57:00 GMT",
+      "source": "Yahoo奇摩新聞"
     }
-  },
+  ],
+  "title": "兵役改革恢復1年期義務役 青年民團籲重視銜接",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "background": "隨1年期義務役明年入營，青年民團呼籲國防部重視學職涯銜接配套，並針對教召制度調整與社福單位加強溝通。",
+  "article_file": "./articles/26/12/17/1217_兵役改革_配套措施.json",
+  "tag": "兵役",
+  "content_type": "digest",
   "sources": [
     {
-      "source": "公視新聞網",
       "url": "https://news.pts.org.tw/article/840418",
-      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
+      "source": "公視新聞網",
       "tag": "整合採納",
+      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
       "published_at": "2026-12-17T14:33:54+08:00",
       "role": "整合採納"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2ftw.news.yahoo.com%2f94%25E5%25B9%25B4%25E5%25BD%25B9%25E7%2594%25B7%25E6%25B3%25A8%25E6%2584%258F-%25E5%25B9%25B4%25E5%2585%25B5%25E5%25B0%2587%25E5%2585%25A5%25E4%25BC%258D-%25E9%259D%2592%25E5%25B9%25B4%25E5%259C%2598%25E9%25AB%2594%25E9%2582%2580%25E7%25AB%258B%25E5%25A7%2594%25E8%25AB%2587%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9-070128372.html&c=12086620527491154661&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.eSCQlMjMnpKi2kVselWTeA&pid=News",
       "published_at": "Wed, 16 Dec 2026 12:05:00 GMT",
-      "source": "Yahoo奇摩新聞",
       "role": "相關新聞",
       "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2ftw.news.yahoo.com%2f94%25E5%25B9%25B4%25E5%25BD%25B9%25E7%2594%25B7%25E6%25B3%25A8%25E6%2584%258F-%25E5%25B9%25B4%25E5%2585%25B5%25E5%25B0%2587%25E5%2585%25A5%25E4%25BC%258D-%25E9%259D%2592%25E5%25B9%25B4%25E5%259C%2598%25E9%25AB%2594%25E9%2582%2580%25E7%25AB%258B%25E5%25A7%2594%25E8%25AB%2587%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9-070128372.html&c=12086620527491154661&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.eSCQlMjMnpKi2kVselWTeA&pid=News",
       "title": "94年役男注意! 一年兵將入伍 青年團體邀立委談兵役改革"
     },
     {
-      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840418&c=1502072850902717070&mkt=zh-tw",
-      "source": "公視新聞網 PNN",
       "published_at": "Wed, 16 Dec 2026 15:57:00 GMT",
       "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.SEVcKG4p84saRuBdHabPmw&pid=News"
+      "image": "http://www.bing.com/th?id=ONUT.SEVcKG4p84saRuBdHabPmw&pid=News",
+      "source": "公視新聞網 PNN",
+      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
+      "role": "相關新聞"
     },
     {
-      "source": "鏡週刊",
-      "title": "青年團體批兵役改革牛步：役男不被尊重",
+      "image": "http://www.bing.com/th?id=ONUT.jleMQWhQFqKS7EjgsjBjGQ&pid=News",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957143&c=1964544170653359044&mkt=zh-tw",
       "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.jleMQWhQFqKS7EjgsjBjGQ&pid=News",
+      "title": "青年團體批兵役改革牛步：役男不被尊重",
       "tag": "相關新聞",
+      "source": "鏡週刊",
       "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
     },
     {
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 21:57:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.h4KP0F2x4C3Jsx8IEi_FrQ&pid=News",
-      "role": "相關新聞",
-      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b536de4ae8b6feb5952caa0124&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E8%25BB%258D%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9%25E6%2581%25A2%25E5%25BE%25A91%25E5%25B9%25B4%25E6%259C%259F%25E7%25BE%25A9%25E5%258B%2599%25E5%25BD%25B9-%25E9%259D%2592%25E5%25B9%25B4%25E6%25B0%2591%25E5%259C%2598%25E7%259B%25BC%25E9%2587%258D%25E8%25A6%2596%25E5%25AD%25B8%25E8%2581%25B7%25E6%25B6%25AF%25E9%258A%259C%25E6%258E%25A5%25E5%25BD%25B1%25E9%259F%25BF-055717996.html&c=14046328403100960161&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b536de4ae8b6feb5952caa0124&url=https%3a%2f%2ftw.news.yahoo.com%2f1%25E5%25B9%25B4%25E6%259C%259F%25E7%25BE%25A9%25E5%258B%2599%25E5%25BD%25B9%25E6%2598%258E%25E5%25B9%25B4%25E5%2585%25A5%25E4%25BC%258D-%25E9%259D%2592%25E5%25B9%25B4%25E5%259C%2598%25E9%25AB%2594%25E8%25A8%25B4%25E6%25B1%2582%25E5%2585%25B5%25E5%25BD%25B95%25E9%259D%25A2%25E5%2590%2591%25E6%2594%25B9%25E9%259D%25A9-031607513.html&c=13617814489264431423&mkt=zh-tw",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 19:16:00 GMT",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "title": "1年期義務役明年入伍 青年團體訴求兵役5面向改革"
-    }
-  ],
-  "related_links": [
-    {
-      "title": "94年役男注意! 一年兵將入伍 青年團體邀立委談兵役改革",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2ftw.news.yahoo.com%2f94%25E5%25B9%25B4%25E5%25BD%25B9%25E7%2594%25B7%25E6%25B3%25A8%25E6%2584%258F-%25E5%25B9%25B4%25E5%2585%25B5%25E5%25B0%2587%25E5%2585%25A5%25E4%25BC%258D-%25E9%259D%2592%25E5%25B9%25B4%25E5%259C%2598%25E9%25AB%2594%25E9%2582%2580%25E7%25AB%258B%25E5%25A7%2594%25E8%25AB%2587%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9-070128372.html&c=12086620527491154661&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 12:05:00 GMT",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.eSCQlMjMnpKi2kVselWTeA&pid=News"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.SEVcKG4p84saRuBdHabPmw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840418&c=1502072850902717070&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 15:57:00 GMT",
-      "role": "相關新聞",
-      "source": "公視新聞網 PNN",
-      "tag": "相關新聞",
-      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響"
-    },
-    {
-      "source": "鏡週刊",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b40b55444081c786858b427270&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957143&c=1964544170653359044&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "青年團體批兵役改革牛步：役男不被尊重",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.jleMQWhQFqKS7EjgsjBjGQ&pid=News",
-      "tag": "相關新聞"
-    },
-    {
-      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b536de4ae8b6feb5952caa0124&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E8%25BB%258D%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9%25E6%2581%25A2%25E5%25BE%25A91%25E5%25B9%25B4%25E6%259C%259F%25E7%25BE%25A9%25E5%258B%2599%25E5%25BD%25B9-%25E9%259D%2592%25E5%25B9%25B4%25E6%25B0%2591%25E5%259C%2598%25E7%259B%25BC%25E9%2587%258D%25E8%25A6%2596%25E5%25AD%25B8%25E8%2581%25B7%25E6%25B6%25AF%25E9%258A%259C%25E6%258E%25A5%25E5%25BD%25B1%25E9%259F%25BF-055717996.html&c=14046328403100960161&mkt=zh-tw",
       "published_at": "Wed, 16 Dec 2026 21:57:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b536de4ae8b6feb5952caa0124&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E8%25BB%258D%25E5%2585%25B5%25E5%25BD%25B9%25E6%2594%25B9%25E9%259D%25A9%25E6%2581%25A2%25E5%25BE%25A91%25E5%25B9%25B4%25E6%259C%259F%25E7%25BE%25A9%25E5%258B%2599%25E5%25BD%25B9-%25E9%259D%2592%25E5%25B9%25B4%25E6%25B0%2591%25E5%259C%2598%25E7%259B%25BC%25E9%2587%258D%25E8%25A6%2596%25E5%25AD%25B8%25E8%2581%25B7%25E6%25B6%25AF%25E9%258A%259C%25E6%258E%25A5%25E5%25BD%25B1%25E9%259F%25BF-055717996.html&c=14046328403100960161&mkt=zh-tw"
+    },
+    {
       "tag": "相關新聞",
       "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.h4KP0F2x4C3Jsx8IEi_FrQ&pid=News"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b536de4ae8b6feb5952caa0124&url=https%3a%2f%2ftw.news.yahoo.com%2f1%25E5%25B9%25B4%25E6%259C%259F%25E7%25BE%25A9%25E5%258B%2599%25E5%25BD%25B9%25E6%2598%258E%25E5%25B9%25B4%25E5%2585%25A5%25E4%25BC%258D-%25E9%259D%2592%25E5%25B9%25B4%25E5%259C%2598%25E9%25AB%2594%25E8%25A8%25B4%25E6%25B1%2582%25E5%2585%25B5%25E5%25BD%25B95%25E9%259D%25A2%25E5%2590%2591%25E6%2594%25B9%25E9%259D%25A9-031607513.html&c=13617814489264431423&mkt=zh-tw",
+      "title": "1年期義務役明年入伍 青年團體訴求兵役5面向改革",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 19:16:00 GMT"
     }
   ],
-  "background": "隨1年期義務役明年入營，青年民團呼籲國防部重視學職涯銜接配套，並針對教召制度調整與社福單位加強溝通。",
-  "slot": "run_1648",
+  "needs_followup": true,
+  "image": "http://www.bing.com/th?id=ONUT.eSCQlMjMnpKi2kVselWTeA&pid=News",
   "supplemental_refs": [],
-  "fp": "1217_兵役改革_配套措施",
+  "slot": "run_1648",
   "category": "政策",
   "primary_source": {
-    "source": "公視新聞網",
-    "batch_code": "N17",
     "role": "整合採納",
-    "summary": "國軍推動兵役改革恢復1年期義務役，2005年出生的役男明（2027）年將會大學畢業、大量入營，青年民團關切國軍有無落實配套措施。另外，國防部調整教召制度，明年採取1年1召、每次14天，教召人數將增加到約21萬多人。對此立委認為，國軍應跟社會充溝通說明，減輕後備軍人受到的衝擊。",
-    "published_at": "2026-12-17T14:33:54+08:00",
     "title": "國軍兵役改革恢復1年期義務役 青年民團盼重視學職涯銜接影響",
-    "id": "https://news.pts.org.tw/article/840418",
-    "url": "https://news.pts.org.tw/article/840418"
+    "published_at": "2026-12-17T14:33:54+08:00",
+    "batch_code": "N17",
+    "summary": "國軍推動兵役改革恢復1年期義務役，2005年出生的役男明（2027）年將會大學畢業、大量入營，青年民團關切國軍有無落實配套措施。另外，國防部調整教召制度，明年採取1年1召、每次14天，教召人數將增加到約21萬多人。對此立委認為，國軍應跟社會充溝通說明，減輕後備軍人受到的衝擊。",
+    "source": "公視新聞網",
+    "url": "https://news.pts.org.tw/article/840418",
+    "id": "https://news.pts.org.tw/article/840418"
   },
-  "updated_at": "2026-12-17T16:48:16+08:00",
-  "notice": "",
-  "article_file": "./articles/26/12/17/1217_兵役改革_配套措施.json",
-  "title": "兵役改革恢復1年期義務役 青年民團籲重視銜接",
-  "generated_at": "2026-12-17T16:48:16+08:00",
-  "needs_followup": true,
   "published_at": "2026-12-17T14:33:54+08:00",
-  "tag": "兵役",
-  "image": "http://www.bing.com/th?id=ONUT.eSCQlMjMnpKi2kVselWTeA&pid=News"
+  "importance_score": 34.0,
+  "notice": ""
 }

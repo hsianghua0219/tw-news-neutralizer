@@ -1,108 +1,108 @@
 {
-  "background": "為落實健康台灣深耕計畫，衛福部所屬醫院與雙和醫院組成「7星聯盟」，啟動跨院合作以提升醫療服務量能與照護韌性。",
-  "fp": "1217_衛福部_7星聯盟",
-  "notice": "",
-  "tag": "醫療合作",
-  "importance_score": 28.0,
-  "content_type": "digest",
+  "generated_at": "2026-12-17T20:24:19+08:00",
   "perspectives": {
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    },
     "side_b": {
       "label": "",
       "points": []
-    },
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
     }
   },
+  "category": "民生",
   "source_names": [
     "中央通訊社",
     "華視新聞網",
     "Yahoo奇摩新聞",
     "Yahoo新聞"
   ],
-  "generated_at": "2026-12-17T20:24:19+08:00",
-  "supplemental_refs": [],
-  "slot": "run_2024",
-  "needs_followup": false,
-  "category": "民生",
-  "published_at": "2026-12-17T19:30:29+08:00",
-  "sources": [
+  "related_links": [
     {
-      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
-      "url": "https://www.cna.com.tw/news/ahel/202612170323.aspx",
-      "published_at": "2026-12-17T19:30:29+08:00",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "role": "整合採納"
-    },
-    {
-      "role": "相關新聞",
-      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
       "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612173113153.html&c=3061466741170669753&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
       "source": "華視新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612173113153.html&c=3061466741170669753&mkt=zh-tw",
+      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
+      "role": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 21:30:00 GMT"
     },
     {
-      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖)",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 03:57:00 GMT",
-      "role": "相關新聞",
       "source": "Yahoo奇摩新聞",
-      "image": "http://www.bing.com/th?id=ONUT.SKpIPR2uMFsxU1JCt9HG1w&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2ftw.news.yahoo.com%2f7%25E9%2586%25AB%25E9%2599%25A2%25E7%25B5%2584-7%25E6%2598%259F%25E8%2581%25AF%25E7%259B%259F-%25E6%2588%25B0%25E9%259A%258A-%25E6%25B7%25B1%25E5%258C%2596%25E9%2586%25AB%25E7%2599%2582%25E5%2590%2588%25E4%25BD%259C-%25E5%259C%2596-115703173.html&c=10460119242959242009&mkt=zh-tw"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQSDFYaVdyeExBWmQ2eUlHN29VMmt4ank4SlFGcGRUSHZYVDhuZUd5NnVzNWd3UURVWnE4U3lrZDlGaVBsaTdSMmoyVUJqUDBjYURobjVidVNDTlUxakxodVY2MEVQRjcwOXhMMWZQRnE5QWNxZGM5Z0dLUWQyaUI4XzVUZDF5M2Vac3VrU3lDRkhjNVZyaTJXdHBqek9lUFZOQzk3QjFFMm82eVFxeHNrV0lBanBvY0dlNllXaDNYVVhEZ3FwbkZvWFNpeENLYTlaT2xGSzFveU40NVVuMDRUTDZNRDFQa001d3NXOGx6Y3RlZEF6YWVzOXNJdVA5dXcwOWpYWThTUVhJMFNYWmlj?oc=5",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖) - Yahoo新聞",
-      "source": "Yahoo新聞",
-      "published_at": "Thu, 17 Dec 2026 11:57:03 GMT"
-    }
-  ],
-  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "article_file": "./articles/26/12/17/1217_衛福部_7星聯盟.json",
-  "related_links": [
-    {
-      "published_at": "Wed, 16 Dec 2026 21:30:00 GMT",
-      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612173113153.html&c=3061466741170669753&mkt=zh-tw",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖)",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2ftw.news.yahoo.com%2f7%25E9%2586%25AB%25E9%2599%25A2%25E7%25B5%2584-7%25E6%2598%259F%25E8%2581%25AF%25E7%259B%259F-%25E6%2588%25B0%25E9%259A%258A-%25E6%25B7%25B1%25E5%258C%2596%25E9%2586%25AB%25E7%2599%2582%25E5%2590%2588%25E4%25BD%259C-%25E5%259C%2596-115703173.html&c=10460119242959242009&mkt=zh-tw",
+      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖)",
+      "published_at": "Thu, 17 Dec 2026 03:57:00 GMT",
       "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
       "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.SKpIPR2uMFsxU1JCt9HG1w&pid=News",
-      "published_at": "Thu, 17 Dec 2026 03:57:00 GMT"
+      "image": "http://www.bing.com/th?id=ONUT.SKpIPR2uMFsxU1JCt9HG1w&pid=News"
     },
     {
-      "source": "Yahoo新聞",
-      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖) - Yahoo新聞",
-      "role": "相關新聞",
+      "tag": "相關新聞",
       "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQSDFYaVdyeExBWmQ2eUlHN29VMmt4ank4SlFGcGRUSHZYVDhuZUd5NnVzNWd3UURVWnE4U3lrZDlGaVBsaTdSMmoyVUJqUDBjYURobjVidVNDTlUxakxodVY2MEVQRjcwOXhMMWZQRnE5QWNxZGM5Z0dLUWQyaUI4XzVUZDF5M2Vac3VrU3lDRkhjNVZyaTJXdHBqek9lUFZOQzk3QjFFMm82eVFxeHNrV0lBanBvY0dlNllXaDNYVVhEZ3FwbkZvWFNpeENLYTlaT2xGSzFveU40NVVuMDRUTDZNRDFQa001d3NXOGx6Y3RlZEF6YWVzOXNJdVA5dXcwOWpYWThTUVhJMFNYWmlj?oc=5",
       "published_at": "Thu, 17 Dec 2026 11:57:03 GMT",
-      "tag": "相關新聞"
+      "source": "Yahoo新聞",
+      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖) - Yahoo新聞",
+      "role": "相關新聞"
     }
   ],
   "title": "衛福部打造「7星聯盟」 串聯7家醫院深化跨院合作",
+  "article_file": "./articles/26/12/17/1217_衛福部_7星聯盟.json",
+  "content_type": "digest",
+  "notice": "",
   "primary_source": {
-    "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
-    "source": "中央通訊社",
-    "published_at": "2026-12-17T19:30:29+08:00",
-    "summary": "（中央社記者沈佩瑤台北17日電）為落實「健康台灣深耕計畫」，衛生福利部所屬醫院與雙和醫院組「7星聯盟」戰隊今天在桃園醫院辦聯合會議，串聯7家醫院啟動跨院合作，提升醫療服務量能與照護韌性。",
-    "url": "https://www.cna.com.tw/news/ahel/202612170323.aspx",
     "batch_code": "N9",
     "id": "https://www.cna.com.tw/news/ahel/202612170323.aspx",
-    "role": "整合採納"
-  }
+    "summary": "（中央社記者沈佩瑤台北17日電）為落實「健康台灣深耕計畫」，衛生福利部所屬醫院與雙和醫院組「7星聯盟」戰隊今天在桃園醫院辦聯合會議，串聯7家醫院啟動跨院合作，提升醫療服務量能與照護韌性。",
+    "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
+    "url": "https://www.cna.com.tw/news/ahel/202612170323.aspx",
+    "role": "整合採納",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T19:30:29+08:00"
+  },
+  "sources": [
+    {
+      "tag": "整合採納",
+      "published_at": "2026-12-17T19:30:29+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612170323.aspx",
+      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
+      "role": "整合採納",
+      "source": "中央通訊社"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 21:30:00 GMT",
+      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612173113153.html&c=3061466741170669753&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4cce9214043b5f619a325402162&url=https%3a%2f%2ftw.news.yahoo.com%2f7%25E9%2586%25AB%25E9%2599%25A2%25E7%25B5%2584-7%25E6%2598%259F%25E8%2581%25AF%25E7%259B%259F-%25E6%2588%25B0%25E9%259A%258A-%25E6%25B7%25B1%25E5%258C%2596%25E9%2586%25AB%25E7%2599%2582%25E5%2590%2588%25E4%25BD%259C-%25E5%259C%2596-115703173.html&c=10460119242959242009&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.SKpIPR2uMFsxU1JCt9HG1w&pid=News",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖)",
+      "published_at": "Thu, 17 Dec 2026 03:57:00 GMT"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 11:57:03 GMT",
+      "tag": "相關新聞",
+      "source": "Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQSDFYaVdyeExBWmQ2eUlHN29VMmt4ank4SlFGcGRUSHZYVDhuZUd5NnVzNWd3UURVWnE4U3lrZDlGaVBsaTdSMmoyVUJqUDBjYURobjVidVNDTlUxakxodVY2MEVQRjcwOXhMMWZQRnE5QWNxZGM5Z0dLUWQyaUI4XzVUZDF5M2Vac3VrU3lDRkhjNVZyaTJXdHBqek9lUFZOQzk3QjFFMm82eVFxeHNrV0lBanBvY0dlNllXaDNYVVhEZ3FwbkZvWFNpeENLYTlaT2xGSzFveU40NVVuMDRUTDZNRDFQa001d3NXOGx6Y3RlZEF6YWVzOXNJdVA5dXcwOWpYWThTUVhJMFNYWmlj?oc=5",
+      "role": "相關新聞",
+      "title": "7醫院組「7星聯盟」戰隊 深化醫療合作 (圖) - Yahoo新聞"
+    }
+  ],
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "importance_score": 28.0,
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "tag": "醫療合作",
+  "background": "為落實健康台灣深耕計畫，衛福部所屬醫院與雙和醫院組成「7星聯盟」，啟動跨院合作以提升醫療服務量能與照護韌性。",
+  "published_at": "2026-12-17T19:30:29+08:00",
+  "supplemental_refs": [],
+  "needs_followup": false,
+  "fp": "1217_衛福部_7星聯盟",
+  "slot": "run_2024"
 }

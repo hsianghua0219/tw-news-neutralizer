@@ -1,93 +1,93 @@
 {
-  "tag": "醫療",
+  "content_type": "digest",
+  "article_file": "./articles/26/12/17/1217_印度口腔癌_篩檢議題.json",
   "perspectives": {
-    "side_a": {
-      "label": "重點整理",
-      "points": []
-    },
     "side_b": {
       "label": "",
       "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
     }
   },
-  "slot": "run_1242",
-  "content_type": "digest",
-  "needs_followup": false,
-  "supplemental_refs": [],
-  "google_hot_score": 1.0,
+  "generated_at": "2026-12-17T12:42:06+08:00",
   "importance_score": 20.7,
+  "category": "國際",
+  "image": "https://attach.setn.com/newsimages/2026/06/29/5610172-PH.jpg",
+  "background": "印度每年有超過5萬人死於口腔癌，且數據顯示超過七成患者確診時已進入晚期，凸顯早期篩檢的重要性。",
+  "tag": "醫療",
+  "published_at": "2026-12-17T08:36:17+08:00",
+  "title": "印度口腔癌死亡率高 逾七成確診已屬晚期",
   "sources": [
     {
       "source": "LIFE 生活網",
+      "published_at": "2026-12-17T08:36:17+08:00",
       "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNbndKRlliUnUxNzdhUVUteXZFYmpGTXNhOVA2Y2xfeG5TNXZpaFRUbjk5YWM4cWpGZk1COTIyVHgxbm5HRU5tSTF5TkFXMldZMEdZY1JnY2NqZHYtd2IwY01lNURjVE8xR1lFcUg1WHVuN1MyOENYbFFrTzdUa2xERFNiZ0JaYWhIemVvV3kxWVpuQWh4V3EzMU5yOW1PaGJFdEZtRk4yX296eXdRUlRDLXJLMFZaaGVpT09MdVZYM0doQzRYcmM1c1VxM3ZFVi13MFpnUE1Xd3pfbndDenBQb1pvMmpoNUdHMlkteldUQlBDZi1PRWNIbzlTa3F4cE1UNFNqX21GTTFvS2VnQXR2V2k5TUQ5WC0xUDRVRGpFNDQ1QjUxNDNxbnZ5QVVsdw?oc=5",
       "title": "印度年逾5萬人死於口腔癌 逾七成確診已晚期",
-      "published_at": "2026-12-17T08:36:17+08:00",
       "role": "整合採納",
       "tag": "整合採納"
     },
     {
       "tag": "相關新聞",
       "published_at": "Mon, 07 Sep 2026 09:13:00 GMT",
-      "source": "三立新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236926f72048f6af0a90e8a96afcf8&url=https%3a%2f%2fwww.setn.com%2fnews%2f1902973&c=4636843954856474523&mkt=zh-tw",
       "role": "相關新聞",
-      "title": "狗狗嗅覺成癌篩利器 印度新創結合AI助揪7種癌",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236926f72048f6af0a90e8a96afcf8&url=https%3a%2f%2fwww.setn.com%2fnews%2f1902973&c=4636843954856474523&mkt=zh-tw"
+      "source": "三立新聞網",
+      "title": "狗狗嗅覺成癌篩利器 印度新創結合AI助揪7種癌"
     },
     {
       "source": "自由健康網",
+      "role": "相關新聞",
       "title": "彰基舉辦國際研討會 各國專家向檳榔口腔癌宣戰！- 自由健康網",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNcjUzbUt4eXp0ZFhyNkNQWmdYMTg0TjlKSU1VS19aNG5DUG9tSndPbWVVOW93NE9RTDBKdE5sZ3pxUVVCdF90dGJycGM4QTd0WnpBM1FCLTZBUTFTQ1JrakdILVE?oc=5",
-      "role": "相關新聞",
       "published_at": "Tue, 15 Oct 2024 07:00:00 GMT",
       "tag": "相關新聞"
     }
   ],
-  "article_file": "./articles/26/12/17/1217_印度口腔癌_篩檢議題.json",
-  "background": "印度每年有超過5萬人死於口腔癌，且數據顯示超過七成患者確診時已進入晚期，凸顯早期篩檢的重要性。",
   "google_hot_rank": 34,
-  "published_at": "2026-12-17T08:36:17+08:00",
-  "generated_at": "2026-12-17T12:42:06+08:00",
+  "needs_followup": false,
+  "primary_source": {
+    "google_hot_rank": 34,
+    "published_at": "2026-12-17T08:36:17+08:00",
+    "google_fallback": true,
+    "role": "整合採納",
+    "title": "印度年逾5萬人死於口腔癌 逾七成確診已晚期",
+    "batch_code": "N7",
+    "id": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNbndKRlliUnUxNzdhUVUteXZFYmpGTXNhOVA2Y2xfeG5TNXZpaFRUbjk5YWM4cWpGZk1COTIyVHgxbm5HRU5tSTF5TkFXMldZMEdZY1JnY2NqZHYtd2IwY01lNURjVE8xR1lFcUg1WHVuN1MyOENYbFFrTzdUa2xERFNiZ0JaYWhIemVvV3kxWVpuQWh4V3EzMU5yOW1PaGJFdEZtRk4yX296eXdRUlRDLXJLMFZaaGVpT09MdVZYM0doQzRYcmM1c1VxM3ZFVi13MFpnUE1Xd3pfbndDenBQb1pvMmpoNUdHMlkteldUQlBDZi1PRWNIbzlTa3F4cE1UNFNqX21GTTFvS2VnQXR2V2k5TUQ5WC0xUDRVRGpFNDQ1QjUxNDNxbnZ5QVVsdw?oc=5",
+    "summary": "印度年逾5萬人死於口腔癌 逾七成確診已晚期 LIFE 生活網",
+    "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNbndKRlliUnUxNzdhUVUteXZFYmpGTXNhOVA2Y2xfeG5TNXZpaFRUbjk5YWM4cWpGZk1COTIyVHgxbm5HRU5tSTF5TkFXMldZMEdZY1JnY2NqZHYtd2IwY01lNURjVE8xR1lFcUg1WHVuN1MyOENYbFFrTzdUa2xERFNiZ0JaYWhIemVvV3kxWVpuQWh4V3EzMU5yOW1PaGJFdEZtRk4yX296eXdRUlRDLXJLMFZaaGVpT09MdVZYM0doQzRYcmM1c1VxM3ZFVi13MFpnUE1Xd3pfbndDenBQb1pvMmpoNUdHMlkteldUQlBDZi1PRWNIbzlTa3F4cE1UNFNqX21GTTFvS2VnQXR2V2k5TUQ5WC0xUDRVRGpFNDQ1QjUxNDNxbnZ5QVVsdw?oc=5",
+    "source": "LIFE 生活網",
+    "google_hot_score": 1.0
+  },
+  "google_fallback": true,
+  "google_hot_score": 1.0,
+  "notice": "",
+  "supplemental_refs": [],
   "source_names": [
     "LIFE 生活網",
     "三立新聞網",
     "自由健康網"
   ],
+  "fp": "1217_印度口腔癌_篩檢議題",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "slot": "run_1242",
   "related_links": [
     {
-      "source": "三立新聞網",
-      "published_at": "Mon, 07 Sep 2026 09:13:00 GMT",
       "role": "相關新聞",
+      "source": "三立新聞網",
       "title": "狗狗嗅覺成癌篩利器 印度新創結合AI助揪7種癌",
+      "published_at": "Mon, 07 Sep 2026 09:13:00 GMT",
       "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236926f72048f6af0a90e8a96afcf8&url=https%3a%2f%2fwww.setn.com%2fnews%2f1902973&c=4636843954856474523&mkt=zh-tw"
     },
     {
-      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNcjUzbUt4eXp0ZFhyNkNQWmdYMTg0TjlKSU1VS19aNG5DUG9tSndPbWVVOW93NE9RTDBKdE5sZ3pxUVVCdF90dGJycGM4QTd0WnpBM1FCLTZBUTFTQ1JrakdILVE?oc=5",
       "tag": "相關新聞",
-      "published_at": "Tue, 15 Oct 2024 07:00:00 GMT",
-      "source": "自由健康網",
       "title": "彰基舉辦國際研討會 各國專家向檳榔口腔癌宣戰！- 自由健康網",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBNcjUzbUt4eXp0ZFhyNkNQWmdYMTg0TjlKSU1VS19aNG5DUG9tSndPbWVVOW93NE9RTDBKdE5sZ3pxUVVCdF90dGJycGM4QTd0WnpBM1FCLTZBUTFTQ1JrakdILVE?oc=5"
+      "source": "自由健康網",
+      "published_at": "Tue, 15 Oct 2024 07:00:00 GMT",
+      "role": "相關新聞"
     }
-  ],
-  "primary_source": {
-    "id": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNbndKRlliUnUxNzdhUVUteXZFYmpGTXNhOVA2Y2xfeG5TNXZpaFRUbjk5YWM4cWpGZk1COTIyVHgxbm5HRU5tSTF5TkFXMldZMEdZY1JnY2NqZHYtd2IwY01lNURjVE8xR1lFcUg1WHVuN1MyOENYbFFrTzdUa2xERFNiZ0JaYWhIemVvV3kxWVpuQWh4V3EzMU5yOW1PaGJFdEZtRk4yX296eXdRUlRDLXJLMFZaaGVpT09MdVZYM0doQzRYcmM1c1VxM3ZFVi13MFpnUE1Xd3pfbndDenBQb1pvMmpoNUdHMlkteldUQlBDZi1PRWNIbzlTa3F4cE1UNFNqX21GTTFvS2VnQXR2V2k5TUQ5WC0xUDRVRGpFNDQ1QjUxNDNxbnZ5QVVsdw?oc=5",
-    "published_at": "2026-12-17T08:36:17+08:00",
-    "title": "印度年逾5萬人死於口腔癌 逾七成確診已晚期",
-    "summary": "印度年逾5萬人死於口腔癌 逾七成確診已晚期 LIFE 生活網",
-    "source": "LIFE 生活網",
-    "google_fallback": true,
-    "batch_code": "N7",
-    "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNbndKRlliUnUxNzdhUVUteXZFYmpGTXNhOVA2Y2xfeG5TNXZpaFRUbjk5YWM4cWpGZk1COTIyVHgxbm5HRU5tSTF5TkFXMldZMEdZY1JnY2NqZHYtd2IwY01lNURjVE8xR1lFcUg1WHVuN1MyOENYbFFrTzdUa2xERFNiZ0JaYWhIemVvV3kxWVpuQWh4V3EzMU5yOW1PaGJFdEZtRk4yX296eXdRUlRDLXJLMFZaaGVpT09MdVZYM0doQzRYcmM1c1VxM3ZFVi13MFpnUE1Xd3pfbndDenBQb1pvMmpoNUdHMlkteldUQlBDZi1PRWNIbzlTa3F4cE1UNFNqX21GTTFvS2VnQXR2V2k5TUQ5WC0xUDRVRGpFNDQ1QjUxNDNxbnZ5QVVsdw?oc=5",
-    "google_hot_score": 1.0,
-    "google_hot_rank": 34,
-    "role": "整合採納"
-  },
-  "notice": "",
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "image": "https://attach.setn.com/newsimages/2026/06/29/5610172-PH.jpg",
-  "category": "國際",
-  "google_fallback": true,
-  "title": "印度口腔癌死亡率高 逾七成確診已屬晚期",
-  "fp": "1217_印度口腔癌_篩檢議題"
+  ]
 }

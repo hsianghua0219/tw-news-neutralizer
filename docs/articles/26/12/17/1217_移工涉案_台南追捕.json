@@ -1,100 +1,89 @@
 {
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "supplemental_refs": [],
-  "primary_source": {
-    "url": "https://www.cna.com.tw/news/asoc/202612170088.aspx",
-    "role": "整合採納",
-    "id": "https://www.cna.com.tw/news/asoc/202612170088.aspx",
-    "batch_code": "N8",
-    "published_at": "2026-12-17T11:37:04+08:00",
-    "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮",
-    "source": "中央通訊社",
-    "summary": "（中央社記者張榮祥台南17日電）越南籍失聯移工高姓男子昨晚在台南市北區涉嫌竊車毒駕，且在警方追捕時，沿途擦撞2輛機車，造成2名騎士受傷，高男也摔車被逮，依法送辦。"
-  },
-  "published_at": "2026-12-17T11:37:04+08:00",
-  "notice": "",
-  "title": "越南籍失聯移工台南毒駕竊車 追捕過程釀傷",
   "tag": "治安事件",
-  "needs_followup": false,
-  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-  "slot": "run_1242",
-  "category": "社會",
-  "article_file": "./articles/26/12/17/1217_移工涉案_台南追捕.json",
-  "background": "一名越南籍失聯移工在台南涉嫌竊車並毒駕，逃避警方追捕時擦撞機車造成騎士受傷，目前已遭逮捕送辦。",
-  "importance_score": 28.0,
-  "updated_at": "2026-12-17T12:42:06+08:00",
+  "supplemental_refs": [],
+  "title": "越南籍失聯移工台南毒駕竊車 追捕過程釀傷",
+  "notice": "",
+  "published_at": "2026-12-17T11:37:04+08:00",
   "related_links": [
     {
-      "tag": "相關新聞",
+      "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮",
+      "published_at": "Wed, 16 Dec 2026 13:38:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
       "source": "華視新聞網",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 13:38:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691a057a49c984ffb72f68b953aa&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fsociety%2f202612%2f202612173112857.html&c=11846103233113283163&mkt=zh-tw",
-      "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮"
-    },
-    {
-      "title": "影／越南失聯移工吸毒後偷車 還毒駕撞2騎士倒地遭逮",
-      "source": "聯合新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691a057a49c984ffb72f68b953aa&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7315%2f9945463&c=11515134868735108339&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 12:49:00 GMT",
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.zqQFcD80x-ZnIZylwP_kwQ&pid=News",
       "role": "相關新聞"
     },
     {
       "role": "相關新聞",
-      "title": "台鐵掉4百萬扯出2.3億地下金融帝國 粗心移工跑了鉅款全充公 - TVBS新聞",
+      "source": "聯合新聞網",
+      "published_at": "Wed, 16 Dec 2026 12:49:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.zqQFcD80x-ZnIZylwP_kwQ&pid=News",
+      "title": "影／越南失聯移工吸毒後偷車 還毒駕撞2騎士倒地遭逮",
       "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691a057a49c984ffb72f68b953aa&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7315%2f9945463&c=11515134868735108339&mkt=zh-tw"
+    },
+    {
+      "role": "相關新聞",
       "source": "TVBS新聞",
+      "title": "台鐵掉4百萬扯出2.3億地下金融帝國 粗心移工跑了鉅款全充公 - TVBS新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5relZnUDRFdlNHaU5VcFBjNUExajVWNUo0OGdka1c4bGUwUHdmbTlNOThFbl9HQTlWd3hvMl90clEta0s3Vmk4ZjRld1U1QTg?oc=5",
       "published_at": "Tue, 01 Sep 2026 07:00:00 GMT",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5relZnUDRFdlNHaU5VcFBjNUExajVWNUo0OGdka1c4bGUwUHdmbTlNOThFbl9HQTlWd3hvMl90clEta0s3Vmk4ZjRld1U1QTg?oc=5"
+      "tag": "相關新聞"
     }
-  ],
-  "fp": "1217_移工涉案_台南追捕",
-  "content_type": "digest",
-  "source_names": [
-    "中央通訊社",
-    "華視新聞網",
-    "聯合新聞網",
-    "TVBS新聞"
   ],
   "sources": [
     {
-      "tag": "整合採納",
       "published_at": "2026-12-17T11:37:04+08:00",
       "role": "整合採納",
-      "url": "https://www.cna.com.tw/news/asoc/202612170088.aspx",
+      "source": "中央通訊社",
       "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮",
-      "source": "中央通訊社"
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/asoc/202612170088.aspx"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "role": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691a057a49c984ffb72f68b953aa&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fsociety%2f202612%2f202612173112857.html&c=11846103233113283163&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
       "published_at": "Wed, 16 Dec 2026 13:38:00 GMT",
       "source": "華視新聞網",
-      "tag": "相關新聞",
-      "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮"
+      "role": "相關新聞"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
+      "title": "影／越南失聯移工吸毒後偷車 還毒駕撞2騎士倒地遭逮",
       "image": "http://www.bing.com/th?id=ONUT.zqQFcD80x-ZnIZylwP_kwQ&pid=News",
       "published_at": "Wed, 16 Dec 2026 12:49:00 GMT",
-      "source": "聯合新聞網",
+      "role": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23691a057a49c984ffb72f68b953aa&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7315%2f9945463&c=11515134868735108339&mkt=zh-tw",
-      "title": "影／越南失聯移工吸毒後偷車 還毒駕撞2騎士倒地遭逮"
+      "source": "聯合新聞網",
+      "tag": "相關新聞"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5relZnUDRFdlNHaU5VcFBjNUExajVWNUo0OGdka1c4bGUwUHdmbTlNOThFbl9HQTlWd3hvMl90clEta0s3Vmk4ZjRld1U1QTg?oc=5",
       "role": "相關新聞",
       "title": "台鐵掉4百萬扯出2.3億地下金融帝國 粗心移工跑了鉅款全充公 - TVBS新聞",
+      "published_at": "Tue, 01 Sep 2026 07:00:00 GMT",
       "source": "TVBS新聞",
       "tag": "相關新聞",
-      "published_at": "Tue, 01 Sep 2026 07:00:00 GMT"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5relZnUDRFdlNHaU5VcFBjNUExajVWNUo0OGdka1c4bGUwUHdmbTlNOThFbl9HQTlWd3hvMl90clEta0s3Vmk4ZjRld1U1QTg?oc=5"
     }
   ],
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "background": "一名越南籍失聯移工在台南涉嫌竊車並毒駕，逃避警方追捕時擦撞機車造成騎士受傷，目前已遭逮捕送辦。",
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "article_file": "./articles/26/12/17/1217_移工涉案_台南追捕.json",
+  "primary_source": {
+    "role": "整合採納",
+    "title": "越南籍失聯移工台南涉竊車毒駕 逃避追捕擦撞2車被逮",
+    "batch_code": "N8",
+    "id": "https://www.cna.com.tw/news/asoc/202612170088.aspx",
+    "url": "https://www.cna.com.tw/news/asoc/202612170088.aspx",
+    "source": "中央通訊社",
+    "published_at": "2026-12-17T11:37:04+08:00",
+    "summary": "（中央社記者張榮祥台南17日電）越南籍失聯移工高姓男子昨晚在台南市北區涉嫌竊車毒駕，且在警方追捕時，沿途擦撞2輛機車，造成2名騎士受傷，高男也摔車被逮，依法送辦。"
+  },
+  "content_type": "digest",
+  "generated_at": "2026-12-17T12:42:06+08:00",
   "perspectives": {
     "side_a": {
       "points": [],
@@ -104,5 +93,16 @@
       "points": [],
       "label": ""
     }
-  }
+  },
+  "fp": "1217_移工涉案_台南追捕",
+  "slot": "run_1242",
+  "source_names": [
+    "中央通訊社",
+    "華視新聞網",
+    "聯合新聞網",
+    "TVBS新聞"
+  ],
+  "category": "社會",
+  "needs_followup": false,
+  "importance_score": 28.0
 }

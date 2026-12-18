@@ -1,0 +1,108 @@
+{
+  "tag": "美國大選",
+  "image": "http://www.bing.com/th?id=ONUT.gNGcLUO0NYujTcXDqOgsVA&pid=News",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "needs_followup": false,
+  "background": "美國總統川普公開表態支持副總統范斯與國務卿盧比歐搭檔角逐2028年總統大選，但未明確指出兩人誰將領軍。",
+  "published_at": "2026-12-18T08:28:34+08:00",
+  "fp": "1218_川普_2028大選",
+  "notice": "",
+  "primary_source": {
+    "summary": "（中央社邁阿密17日綜合外電報導）美國總統川普今天表態支持副總統范斯（JD Vance）與國務卿盧比歐（Marco Rubio）搭檔角逐2028年總統大選，但未言明兩人應由誰領軍。",
+    "source": "中央通訊社",
+    "batch_code": "N18",
+    "published_at": "2026-12-18T08:28:34+08:00",
+    "title": "川普看好范斯盧比歐拚2028大選 稱聯手無人能敵",
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/aopl/202612180019.aspx",
+    "url": "https://www.cna.com.tw/news/aopl/202612180019.aspx"
+  },
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd6505a4708b45fb58ae19420f9&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218700570-430701&c=5111418020057555903&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "工商時報",
+      "title": "川普接班人呼之欲出？力挺范斯、盧比歐搭檔拚2028 誰正誰副留懸念",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gNGcLUO0NYujTcXDqOgsVA&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "TVBS新聞網",
+      "published_at": "Thu, 17 Dec 2026 11:37:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd6505a4708b45fb58ae19420f9&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4066979&c=4090093211808474249&mkt=zh-tw",
+      "title": "范斯、盧比歐搭檔戰2028大選？川普力挺狂讚：無人能敵",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.d32CPlOR-cQt4NzSiCQe7Q&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1GOERVcXBoUHoxSE5TTTQ0RXJkZ3E2X3RWYmtmSUZDbmg5RHRRczU5UE9SZVpyUkhXc0FXOUxZYVVwbXBDZWEwVmJyQnpkYjR6MHY2LUR6UVpMdWR2d0lV?oc=5",
+      "source": "中央社 CNA",
+      "title": "川普看好范斯盧比歐拚2028大選稱聯手無人能敵| 國際 - 中央社 CNA",
+      "published_at": "Fri, 18 Dec 2026 00:28:00 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "importance_score": 28.0,
+  "title": "川普表態支持范斯盧比歐搭檔角逐2028大選",
+  "supplemental_refs": [],
+  "content_type": "digest",
+  "category": "國際",
+  "article_file": "./articles/26/12/18/1218_川普_2028大選.json",
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "slot": "run_1158",
+  "sources": [
+    {
+      "title": "川普看好范斯盧比歐拚2028大選 稱聯手無人能敵",
+      "tag": "整合採納",
+      "published_at": "2026-12-18T08:28:34+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180019.aspx",
+      "source": "中央通訊社",
+      "role": "整合採納"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd6505a4708b45fb58ae19420f9&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218700570-430701&c=5111418020057555903&mkt=zh-tw",
+      "source": "工商時報",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gNGcLUO0NYujTcXDqOgsVA&pid=News",
+      "title": "川普接班人呼之欲出？力挺范斯、盧比歐搭檔拚2028 誰正誰副留懸念"
+    },
+    {
+      "source": "TVBS新聞網",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.d32CPlOR-cQt4NzSiCQe7Q&pid=News",
+      "published_at": "Thu, 17 Dec 2026 11:37:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afd6505a4708b45fb58ae19420f9&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4066979&c=4090093211808474249&mkt=zh-tw",
+      "title": "范斯、盧比歐搭檔戰2028大選？川普力挺狂讚：無人能敵"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1GOERVcXBoUHoxSE5TTTQ0RXJkZ3E2X3RWYmtmSUZDbmg5RHRRczU5UE9SZVpyUkhXc0FXOUxZYVVwbXBDZWEwVmJyQnpkYjR6MHY2LUR6UVpMdWR2d0lV?oc=5",
+      "published_at": "Fri, 18 Dec 2026 00:28:00 GMT",
+      "tag": "相關新聞",
+      "title": "川普看好范斯盧比歐拚2028大選稱聯手無人能敵| 國際 - 中央社 CNA",
+      "source": "中央社 CNA",
+      "role": "相關新聞"
+    }
+  ],
+  "source_names": [
+    "中央通訊社",
+    "工商時報",
+    "TVBS新聞網",
+    "中央社 CNA"
+  ]
+}

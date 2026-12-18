@@ -1,88 +1,61 @@
 {
-  "title": "聯合國秘書長人選陷僵局 安理會第11次投票仍無共識",
-  "article_file": "./articles/26/12/17/1217_聯合國秘書長_人選僵局.json",
-  "image": "http://www.bing.com/th?id=ONUT.0bDjXeq6Wq_E8evx3YD_Hw&pid=News",
   "generated_at": "2026-12-17T20:24:19+08:00",
-  "related_links": [
-    {
-      "title": "聯合國秘書長難產! 11輪投票仍喬不定 65年來首度恐改由「臨時人選」接掌",
-      "source": "Newtalk新聞 on MSN",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E7%25A7%2598%25E6%259B%25B8%25E9%2595%25B7%25E9%259B%25A3%25E7%2594%25A2-11%25E8%25BC%25AA%25E6%258A%2595%25E7%25A5%25A8%25E4%25BB%258D%25E5%2596%25AC%25E4%25B8%258D%25E5%25AE%259A-65%25E5%25B9%25B4%25E4%25BE%2586%25E9%25A6%2596%25E5%25BA%25A6%25E6%2581%2590%25E6%2594%25B9%25E7%2594%25B1-%25E8%2587%25A8%25E6%2599%2582%25E4%25BA%25BA%25E9%2581%25B8-%25E6%258E%25A5%25E6%258E%258C%2far-AA2jJBKV&c=15141652790122632767&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 20:35:37 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.0bDjXeq6Wq_E8evx3YD_Hw&pid=News"
+  "perspectives": {
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
     },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.EeEavZeG--A5eWu7oYo4eg&pid=News",
-      "source": "中央廣播電臺",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058171&c=4807067469683914834&mkt=zh-tw",
-      "published_at": "Thu, 17 Dec 2026 03:18:00 GMT",
-      "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
-      "tag": "相關新聞"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 10:28:36 GMT",
-      "tag": "相關新聞",
-      "source": "UDN",
-      "title": "聯合國秘書長人選陷僵局安理會依然無共識| 國際焦點| 全球 - UDN",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBnWnNsQUxUVUluOXU2OHAxSEdDYW1YWExVMzRHTlgxN19TZDYzWjhOMktzeExWd04tN2dmSm55aWFxalJhTVdHS0FYTUFSbVBv?oc=5"
+    "side_b": {
+      "points": [],
+      "label": ""
     }
-  ],
-  "category": "國際",
-  "importance_score": 28.0,
-  "published_at": "2026-12-17T18:14:02+08:00",
-  "background": "聯合國安理會針對秘書長人選進行第11次非正式投票，主要強權間仍未達成共識。現任秘書長古特瑞斯即將卸任，接任人選持續懸而未決。",
-  "tag": "聯合國",
-  "content_type": "digest",
+  },
   "sources": [
     {
       "url": "https://www.cna.com.tw/news/aopl/202612170282.aspx",
-      "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
-      "published_at": "2026-12-17T18:14:02+08:00",
       "tag": "整合採納",
-      "role": "整合採納",
-      "source": "中央通訊社"
-    },
-    {
-      "tag": "相關新聞",
-      "title": "聯合國秘書長難產! 11輪投票仍喬不定 65年來首度恐改由「臨時人選」接掌",
-      "source": "Newtalk新聞 on MSN",
-      "published_at": "Wed, 16 Dec 2026 20:35:37 GMT",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E7%25A7%2598%25E6%259B%25B8%25E9%2595%25B7%25E9%259B%25A3%25E7%2594%25A2-11%25E8%25BC%25AA%25E6%258A%2595%25E7%25A5%25A8%25E4%25BB%258D%25E5%2596%25AC%25E4%25B8%258D%25E5%25AE%259A-65%25E5%25B9%25B4%25E4%25BE%2586%25E9%25A6%2596%25E5%25BA%25A6%25E6%2581%2590%25E6%2594%25B9%25E7%2594%25B1-%25E8%2587%25A8%25E6%2599%2582%25E4%25BA%25BA%25E9%2581%25B8-%25E6%258E%25A5%25E6%258E%258C%2far-AA2jJBKV&c=15141652790122632767&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.0bDjXeq6Wq_E8evx3YD_Hw&pid=News"
-    },
-    {
+      "source": "中央通訊社",
+      "published_at": "2026-12-17T18:14:02+08:00",
       "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
+      "role": "整合採納"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 20:35:37 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E7%25A7%2598%25E6%259B%25B8%25E9%2595%25B7%25E9%259B%25A3%25E7%2594%25A2-11%25E8%25BC%25AA%25E6%258A%2595%25E7%25A5%25A8%25E4%25BB%258D%25E5%2596%25AC%25E4%25B8%258D%25E5%25AE%259A-65%25E5%25B9%25B4%25E4%25BE%2586%25E9%25A6%2596%25E5%25BA%25A6%25E6%2581%2590%25E6%2594%25B9%25E7%2594%25B1-%25E8%2587%25A8%25E6%2599%2582%25E4%25BA%25BA%25E9%2581%25B8-%25E6%258E%25A5%25E6%258E%258C%2far-AA2jJBKV&c=15141652790122632767&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.0bDjXeq6Wq_E8evx3YD_Hw&pid=News",
+      "source": "Newtalk新聞 on MSN",
+      "title": "聯合國秘書長難產! 11輪投票仍喬不定 65年來首度恐改由「臨時人選」接掌",
+      "role": "相關新聞"
+    },
+    {
       "source": "中央廣播電臺",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058171&c=4807067469683914834&mkt=zh-tw",
-      "tag": "相關新聞",
-      "role": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 03:18:00 GMT",
+      "tag": "相關新聞",
+      "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.EeEavZeG--A5eWu7oYo4eg&pid=News"
     },
     {
-      "source": "UDN",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBnWnNsQUxUVUluOXU2OHAxSEdDYW1YWExVMzRHTlgxN19TZDYzWjhOMktzeExWd04tN2dmSm55aWFxalJhTVdHS0FYTUFSbVBv?oc=5",
-      "title": "聯合國秘書長人選陷僵局安理會依然無共識| 國際焦點| 全球 - UDN",
       "tag": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 10:28:36 GMT",
+      "title": "聯合國秘書長人選陷僵局安理會依然無共識| 國際焦點| 全球 - UDN",
+      "source": "UDN",
       "role": "相關新聞"
     }
   ],
-  "fp": "1217_聯合國秘書長_人選僵局",
-  "perspectives": {
-    "side_b": {
-      "label": "",
-      "points": []
-    },
-    "side_a": {
-      "label": "重點整理",
-      "points": []
-    }
+  "title": "聯合國秘書長人選陷僵局 安理會第11次投票仍無共識",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/aopl/202612170282.aspx",
+    "source": "中央通訊社",
+    "summary": "（中央社日內瓦16日綜合外電報導）聯合國安理會今天未能就聯合國秘書長人選達共識，第11次非正式投票結果顯示，主要強權間仍無共識。現任秘書長古特瑞斯（Antonio Guterres）任職將滿10年，兩週後卸任。",
+    "published_at": "2026-12-17T18:14:02+08:00",
+    "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
+    "url": "https://www.cna.com.tw/news/aopl/202612170282.aspx",
+    "role": "整合採納",
+    "batch_code": "N2"
   },
   "source_names": [
     "中央通訊社",
@@ -90,19 +63,46 @@
     "中央廣播電臺",
     "UDN"
   ],
+  "background": "聯合國安理會針對秘書長人選進行第11次非正式投票，主要強權間仍未達成共識。現任秘書長古特瑞斯即將卸任，接任人選持續懸而未決。",
+  "importance_score": 28.0,
   "updated_at": "2026-12-17T20:24:19+08:00",
-  "primary_source": {
-    "role": "整合採納",
-    "published_at": "2026-12-17T18:14:02+08:00",
-    "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
-    "source": "中央通訊社",
-    "summary": "（中央社日內瓦16日綜合外電報導）聯合國安理會今天未能就聯合國秘書長人選達共識，第11次非正式投票結果顯示，主要強權間仍無共識。現任秘書長古特瑞斯（Antonio Guterres）任職將滿10年，兩週後卸任。",
-    "batch_code": "N2",
-    "id": "https://www.cna.com.tw/news/aopl/202612170282.aspx",
-    "url": "https://www.cna.com.tw/news/aopl/202612170282.aspx"
-  },
+  "fp": "1217_聯合國秘書長_人選僵局",
   "needs_followup": false,
-  "notice": "",
+  "content_type": "digest",
+  "supplemental_refs": [],
+  "article_file": "./articles/26/12/17/1217_聯合國秘書長_人選僵局.json",
+  "tag": "聯合國",
+  "category": "國際",
+  "related_links": [
+    {
+      "source": "Newtalk新聞 on MSN",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.0bDjXeq6Wq_E8evx3YD_Hw&pid=News",
+      "published_at": "Wed, 16 Dec 2026 20:35:37 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E7%25A7%2598%25E6%259B%25B8%25E9%2595%25B7%25E9%259B%25A3%25E7%2594%25A2-11%25E8%25BC%25AA%25E6%258A%2595%25E7%25A5%25A8%25E4%25BB%258D%25E5%2596%25AC%25E4%25B8%258D%25E5%25AE%259A-65%25E5%25B9%25B4%25E4%25BE%2586%25E9%25A6%2596%25E5%25BA%25A6%25E6%2581%2590%25E6%2594%25B9%25E7%2594%25B1-%25E8%2587%25A8%25E6%2599%2582%25E4%25BA%25BA%25E9%2581%25B8-%25E6%258E%25A5%25E6%258E%258C%2far-AA2jJBKV&c=15141652790122632767&mkt=zh-tw",
+      "title": "聯合國秘書長難產! 11輪投票仍喬不定 65年來首度恐改由「臨時人選」接掌"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 03:18:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c83f144b48b657eed01d3c10d3&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058171&c=4807067469683914834&mkt=zh-tw",
+      "source": "中央廣播電臺",
+      "title": "聯合國秘書長人選陷僵局 安理會依然無共識",
+      "image": "http://www.bing.com/th?id=ONUT.EeEavZeG--A5eWu7oYo4eg&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "UDN",
+      "published_at": "Thu, 17 Dec 2026 10:28:36 GMT",
+      "title": "聯合國秘書長人選陷僵局安理會依然無共識| 國際焦點| 全球 - UDN",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBnWnNsQUxUVUluOXU2OHAxSEdDYW1YWExVMzRHTlgxN19TZDYzWjhOMktzeExWd04tN2dmSm55aWFxalJhTVdHS0FYTUFSbVBv?oc=5"
+    }
+  ],
   "slot": "run_2024",
-  "supplemental_refs": []
+  "notice": "",
+  "image": "http://www.bing.com/th?id=ONUT.0bDjXeq6Wq_E8evx3YD_Hw&pid=News",
+  "published_at": "2026-12-17T18:14:02+08:00"
 }

@@ -1,0 +1,511 @@
+{
+  "stage1_log": {
+    "invalid_match_dropped": 0,
+    "event_count": 25,
+    "edition_candidate_count": 5,
+    "skipped_digest_hits": 2,
+    "pre_triage": {
+      "kept_count": 36,
+      "input_count": 44,
+      "models_used": [
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it",
+        "gemini-3.5-flash-lite"
+      ],
+      "dropped_count": 8,
+      "status": "ok",
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "batch_count": 3,
+      "usage": {
+        "prompt_tokens": 1561,
+        "total_tokens": 2146,
+        "candidates_tokens": 585
+      }
+    },
+    "skipped_edition_no_progress": 1,
+    "usage": {
+      "total_tokens": 22355,
+      "prompt_tokens": 16749,
+      "candidates_tokens": 5606
+    },
+    "append_update_count": 0
+  },
+  "token_summary": {
+    "stage2_tokens": 9942,
+    "stage1_tokens": 22355,
+    "phenomenon_tokens": 0,
+    "total_tokens": 32297
+  },
+  "stage2_log": {
+    "articles": [
+      {
+        "error": null,
+        "usage": {
+          "total_tokens": 2513,
+          "prompt_tokens": 2059,
+          "candidates_tokens": 454
+        },
+        "article_file": "./articles/26/12/18/1218_林信吾_殺警案改判.json",
+        "mode": "new",
+        "status": "ok",
+        "fp": "1218_林信吾_殺警案改判",
+        "content_type": "edition"
+      },
+      {
+        "article_file": "./articles/26/12/18/1218_歐洲議會_台海和平.json",
+        "usage": {
+          "prompt_tokens": 1649,
+          "candidates_tokens": 251,
+          "total_tokens": 3046
+        },
+        "content_type": "edition",
+        "mode": "new",
+        "fp": "1218_歐洲議會_台海和平",
+        "status": "ok",
+        "error": null
+      },
+      {
+        "content_type": "edition",
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 1847,
+          "total_tokens": 4383,
+          "candidates_tokens": 677
+        },
+        "article_file": "./articles/26/12/18/1218_豪豬法案_對台軍售.json",
+        "mode": "new",
+        "fp": "1218_豪豬法案_對台軍售",
+        "error": null
+      }
+    ],
+    "failed_count": 0,
+    "system_status_file": "firestore://system_status/main",
+    "total_events": 3,
+    "edition_file": "firestore://articles",
+    "skipped_no_progress_count": 0,
+    "append_ok_count": 0,
+    "edition_ok_count": 3,
+    "usage": {
+      "candidates_tokens": 1382,
+      "total_tokens": 9942,
+      "prompt_tokens": 5555
+    }
+  },
+  "mode": "full",
+  "recorded_at": "2026-12-18T11:58:15+08:00",
+  "date": "26/12/18",
+  "collection_log": {
+    "google_hot_stats": {
+      "matched_direct": 7,
+      "fallback_added": 13,
+      "skipped_stale": 8,
+      "already_published": 4,
+      "skipped_junk": 0,
+      "total": 32
+    },
+    "aggregator_stats": [
+      {
+        "priority": 60,
+        "source": "Google新聞台灣焦點",
+        "kept": 32,
+        "errors": 0,
+        "scanned": 34,
+        "is_aggregator": true
+      }
+    ],
+    "deduped_skipped": 0,
+    "google_hot_ranking": [
+      {
+        "title": "夏珍專欄：「清德宗」的威儀與國防大學壓不住的兩聲笑 | 夏珍 | 評論",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "rank": 1,
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "resolution": "matched_direct",
+        "matched_titles": [
+          "國防大學軍紀風波 府：賴總統主動要求不再處罰"
+        ],
+        "publisher": "風傳媒",
+        "published_at": "2026-12-18T06:10:00+08:00"
+      },
+      {
+        "rank": 2,
+        "cluster_count": 5,
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-18T10:06:28+08:00",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "title": "55刀砍死台南雙警！林信吾二審逆轉逃死…凃大姊聽判昏倒",
+        "hot_score": 19.23,
+        "resolution": "matched_direct",
+        "matched_titles": [
+          "林信吾殺警奪槍 台南高分院改判無期徒刑"
+        ]
+      },
+      {
+        "matched_titles": [
+          "吳德榮：白天偏熱 20日起苗栗以北低溫探8度以下",
+          "2026/12/18 Rti精選新聞 - Rti 中央廣播電臺"
+        ],
+        "hot_score": 18.46,
+        "matched_sources": [
+          "中央通訊社",
+          "中央廣播電臺 Rti"
+        ],
+        "rank": 3,
+        "resolution": "matched_direct",
+        "publisher": "UDN",
+        "cluster_count": 5,
+        "title": "今晨大雨濃霧 吳德榮：明晚鋒面挾首波冷氣團 凍到冬至晨下探8度低溫",
+        "published_at": "2026-12-18T05:19:25+08:00"
+      },
+      {
+        "publisher": "UDN",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "published_at": "2026-12-18T09:35:17+08:00",
+        "rank": 4,
+        "cluster_count": 5,
+        "hot_score": 17.71,
+        "resolution": "matched_direct",
+        "matched_titles": [
+          "男自認遭挑釁開車兩度輾壓女子致死 中檢起訴"
+        ],
+        "title": "「覺得被針對」！台中男半夜開車猛撞陌生護理師迴轉加速二度輾斃她| 法律前線"
+      },
+      {
+        "resolution": "skipped_stale",
+        "rank": 5,
+        "published_at": "2026-12-17T14:47:00+08:00",
+        "hot_score": 16.96,
+        "publisher": "中央社 CNA",
+        "title": "嘉義高中一年級生遭糾正後嗆老師學生聚集以行動支持師長",
+        "cluster_count": 5
+      },
+      {
+        "publisher": "三立新聞",
+        "hot_score": 16.22,
+        "resolution": "skipped_stale",
+        "title": "馬德案院檢首長互轟10分鐘 鄭銘謙嗆別插嘴、高金枝回擊「你都說謊」",
+        "cluster_count": 5,
+        "published_at": "2026-12-17T19:01:00+08:00",
+        "rank": 6
+      },
+      {
+        "cluster_count": 5,
+        "hot_score": 15.49,
+        "publisher": "UDN",
+        "published_at": "2026-12-17T19:27:23+08:00",
+        "resolution": "already_published",
+        "title": "陳亭妃延攬陳致中入南市府 陳水扁曾談要尊重賴總統：沒本錢對抗中央",
+        "rank": 7
+      },
+      {
+        "published_at": "2026-12-18T09:44:12+08:00",
+        "title": "台中人期待普發5萬元！他拋分4年發放方案 籲何欣純給市民明確答案",
+        "resolution": "fallback_candidate",
+        "rank": 8,
+        "publisher": "Yahoo新聞",
+        "hot_score": 14.77,
+        "cluster_count": 5
+      },
+      {
+        "hot_score": 14.06,
+        "rank": 9,
+        "published_at": "2026-12-18T01:48:00+08:00",
+        "resolution": "matched_direct",
+        "cluster_count": 5,
+        "title": "民眾黨向北大調7700萬資料！沈伯洋親揭經費流向：早就辭職了",
+        "publisher": "三立新聞",
+        "matched_titles": [
+          "白指外國補助款入個人帳戶 沈伯洋反駁控誹謗"
+        ],
+        "matched_sources": [
+          "中央通訊社"
+        ]
+      },
+      {
+        "publisher": "鉅亨網",
+        "title": "黃仁勳風暴延燒商務部 盧特尼克聽證7大重點一次看",
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央通訊社"
+        ],
+        "matched_titles": [
+          "美商務部長稱黃樂很快被起訴 參院作證5大重點一次看"
+        ],
+        "hot_score": 12.67,
+        "rank": 11,
+        "cluster_count": 5,
+        "published_at": "2026-12-18T05:51:41+08:00"
+      },
+      {
+        "hot_score": 11.99,
+        "publisher": "Yahoo新聞",
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T09:32:46+08:00",
+        "title": "紐約地鐵治安亮紅燈！華人廚師慘死引爆怒火 美聯邦罕見出手重辦2案",
+        "rank": 12,
+        "cluster_count": 5
+      },
+      {
+        "resolution": "skipped_stale",
+        "publisher": "自由財經",
+        "hot_score": 11.32,
+        "cluster_count": 1,
+        "title": "砸錢讓兒子拚上頂大！59歲阿北一看存款 後悔自己太虛榮",
+        "published_at": "2026-12-17T22:18:39+08:00",
+        "rank": 13
+      },
+      {
+        "cluster_count": 5,
+        "resolution": "fallback_candidate",
+        "title": "700年上議院走入歷史？英相拋民選取代 白金漢宮罕見發聲",
+        "publisher": "自由時報",
+        "hot_score": 10.66,
+        "rank": 14,
+        "published_at": "2026-12-18T09:34:32+08:00"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "hot_score": 10.02,
+        "publisher": "Yahoo股市",
+        "rank": 15,
+        "published_at": "2026-12-18T09:30:00+08:00",
+        "title": "台股一度漲逾1100點重返3萬9 分析師陳石輝：想買股下半場再進場",
+        "cluster_count": 5
+      },
+      {
+        "resolution": "matched_direct",
+        "matched_sources": [
+          "中央廣播電臺 Rti"
+        ],
+        "title": "12／18盤前｜央行揮「貨幣緊縮、信用鬆綁」組合拳 除了營建股 誰受惠、誰受害？",
+        "publisher": "工商時報",
+        "matched_titles": [
+          "2026/12/18 Rti精選新聞 - Rti 中央廣播電臺"
+        ],
+        "rank": 16,
+        "cluster_count": 5,
+        "published_at": "2026-12-18T07:39:00+08:00",
+        "hot_score": 9.38
+      },
+      {
+        "rank": 17,
+        "title": "美股收盤》輝達強彈近12％！道瓊飆千點 台積電ADR漲逾7％",
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "published_at": "2026-12-18T06:00:14+08:00",
+        "publisher": "自由財經",
+        "hot_score": 8.76
+      },
+      {
+        "publisher": "Yahoo股市",
+        "hot_score": 8.15,
+        "resolution": "already_published",
+        "rank": 18,
+        "title": "記憶體漲價已傷PC買氣！宏碁陳俊聖：筆電降價還要等很久",
+        "cluster_count": 5,
+        "published_at": "2026-12-18T09:47:23+08:00"
+      },
+      {
+        "published_at": "2026-12-18T10:05:06+08:00",
+        "rank": 19,
+        "hot_score": 7.55,
+        "publisher": "鉅亨網",
+        "resolution": "fallback_candidate",
+        "title": "Google Finance iOS應用全球上線，此前已於6月推出Android版",
+        "cluster_count": 1
+      },
+      {
+        "hot_score": 6.97,
+        "publisher": "Yahoo股市",
+        "resolution": "fallback_candidate",
+        "cluster_count": 1,
+        "published_at": "2026-12-18T06:42:52+08:00",
+        "title": "Steam 冬季特賣開跑 多款熱門遊戲下殺一折起",
+        "rank": 20
+      },
+      {
+        "cluster_count": 5,
+        "hot_score": 6.4,
+        "publisher": "JUKSY 街星",
+        "resolution": "skipped_stale",
+        "rank": 21,
+        "published_at": "2026-12-17T19:38:25+08:00",
+        "title": "《英雄傳說 界之軌跡II》2027年發售！共和國編完結作公開，登陸Switch 2、PS5、Steam！"
+      },
+      {
+        "hot_score": 5.85,
+        "publisher": "天天上新聞",
+        "resolution": "fallback_candidate",
+        "rank": 22,
+        "published_at": "2026-12-18T08:22:21+08:00",
+        "cluster_count": 1,
+        "title": "AI一句話就能做遊戲嗎？Aftershock爆紅與莊子「輪扁斲輪」"
+      },
+      {
+        "published_at": "2026-12-17T17:46:45+08:00",
+        "cluster_count": 5,
+        "resolution": "already_published",
+        "rank": 23,
+        "title": "搶到蔡依林演唱會竟「付款失敗」！遠大售票道歉了 補償方式曝光",
+        "hot_score": 5.31,
+        "publisher": "Yahoo新聞"
+      },
+      {
+        "rank": 24,
+        "resolution": "fallback_candidate",
+        "title": "紅遍亞洲突消失演藝圈！大咖女星轉戰國防部上班 「驚人近況」曝",
+        "cluster_count": 5,
+        "publisher": "Yahoo新聞",
+        "hot_score": 4.79,
+        "published_at": "2026-12-18T08:59:43+08:00"
+      },
+      {
+        "resolution": "skipped_stale",
+        "cluster_count": 5,
+        "rank": 25,
+        "hot_score": 4.29,
+        "publisher": "娛樂星聞",
+        "published_at": "2026-12-17T17:19:28+08:00",
+        "title": "韓籍3大啦啦隊女神誰會嫁台灣郎？天機尹大滿點名她：感情能量非常強"
+      },
+      {
+        "rank": 26,
+        "title": "《新聊齋》常華森演捉妖師追緝狐妖張淼怡首播收視不敵《雲初令》 卻因3關鍵口碑獲好評",
+        "published_at": "2026-12-17T12:10:00+08:00",
+        "resolution": "skipped_stale",
+        "hot_score": 3.8,
+        "publisher": "上報Up Media",
+        "cluster_count": 5
+      },
+      {
+        "published_at": "2026-12-17T22:20:34+08:00",
+        "rank": 27,
+        "cluster_count": 5,
+        "resolution": "skipped_stale",
+        "title": "MLB/道奇煮熟的鴨子飛了！織田翔希轉戰日職 美媒點出最大遺憾",
+        "hot_score": 3.34,
+        "publisher": "Yahoo運動"
+      },
+      {
+        "published_at": "2026-12-18T07:06:00+08:00",
+        "title": "MLB》肯定大谷投出塞揚級身手 名人堂巨投：追求偉大得付出代價",
+        "hot_score": 2.9,
+        "publisher": "自由體育",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "rank": 28
+      },
+      {
+        "rank": 29,
+        "published_at": "2026-12-18T09:52:30+08:00",
+        "hot_score": 2.49,
+        "publisher": "Yahoo運動",
+        "title": "沒有聖誕奇蹟！MLB封館2度談判無進展 2027開幕戰預測日期曝光",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5
+      },
+      {
+        "publisher": "UDN",
+        "published_at": "2026-12-17T16:29:52+08:00",
+        "hot_score": 2.1,
+        "title": "羽球／拚最後一屆奧運再換搭檔 王齊麟先找劉廣珩促膝長談兩小時",
+        "resolution": "skipped_stale",
+        "rank": 30,
+        "cluster_count": 1
+      },
+      {
+        "rank": 32,
+        "title": "勃起功能障礙與內膜異位症成心臟病警訊 美新指南示警生殖健康風險",
+        "published_at": "2026-12-18T09:07:10+08:00",
+        "hot_score": 1.43,
+        "publisher": "LIFE 生活網",
+        "resolution": "fallback_candidate",
+        "cluster_count": 1
+      },
+      {
+        "published_at": "2026-12-18T09:57:00+08:00",
+        "title": "巴西M痘確診破3000例釀5死專家籲旅客提高警覺",
+        "resolution": "fallback_candidate",
+        "publisher": "中央社 CNA",
+        "hot_score": 1.17,
+        "rank": 33,
+        "cluster_count": 1
+      },
+      {
+        "cluster_count": 1,
+        "title": "癌症新藥竟能改善阿茲海默症 南卡醫科大學重啟腦部粒線體代謝",
+        "rank": 34,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-18T08:41:05+08:00",
+        "hot_score": 1.0,
+        "publisher": "商傳媒 - SUN MEDIA"
+      }
+    ],
+    "already_published_skipped": 0,
+    "filtered_out_skipped": 0,
+    "candidate_count": 44,
+    "raw_count": 31,
+    "source_stats": [
+      {
+        "kept": 3,
+        "errors": 0,
+        "source": "公視新聞網",
+        "priority": 10,
+        "scanned": 25,
+        "is_aggregator": false
+      },
+      {
+        "scanned": 25,
+        "priority": 20,
+        "is_aggregator": false,
+        "source": "環境資訊中心",
+        "errors": 0,
+        "kept": 0
+      },
+      {
+        "priority": 25,
+        "is_aggregator": false,
+        "source": "上下游 News&Market",
+        "errors": 0,
+        "scanned": 40,
+        "kept": 0
+      },
+      {
+        "priority": 30,
+        "kept": 8,
+        "is_aggregator": false,
+        "source": "中央廣播電臺 Rti",
+        "errors": 0,
+        "scanned": 40
+      },
+      {
+        "source": "中央通訊社",
+        "is_aggregator": false,
+        "priority": 50,
+        "kept": 20,
+        "errors": 0,
+        "scanned": 56
+      }
+    ]
+  },
+  "errors": [],
+  "phenomenon_log": {
+    "keyword_used": "",
+    "phenomenon_id": "",
+    "recorded": false,
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    },
+    "status": "skipped"
+  },
+  "slot": "run_1158"
+}

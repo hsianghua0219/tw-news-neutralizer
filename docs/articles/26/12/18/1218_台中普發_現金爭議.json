@@ -1,0 +1,112 @@
+{
+  "background": "台中市普發5萬元現金議題持續引發討論，有議員針對財政負擔提出分4年發放的建議，並呼籲相關立委對市民做出明確回應。",
+  "source_names": [
+    "Yahoo新聞",
+    "Yahoo奇摩新聞",
+    "CTWANT",
+    "風傳媒"
+  ],
+  "category": "政治",
+  "tag": "地方政策",
+  "google_fallback": true,
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.GxUHy-t7Jzee8sLudYm3Xg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdb3e2c42828b9590c94fd26688&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E4%25B8%25AD%25E4%25BA%25BA%25E6%259C%259F%25E5%25BE%2585%25E6%2599%25AE%25E7%2599%25BC5%25E8%2590%25AC%25E5%2585%2583-%25E4%25BB%2596%25E6%258B%258B%25E5%2588%25864%25E5%25B9%25B4%25E7%2599%25BC%25E6%2594%25BE%25E6%2596%25B9%25E6%25A1%2588-%25E7%25B1%25B2%25E4%25BD%2595%25E6%25AC%25A3%25E7%25B4%2594%25E7%25B5%25A6%25E5%25B8%2582%25E6%25B0%2591%25E6%2598%258E%25E7%25A2%25BA%25E7%25AD%2594%25E6%25A1%2588-014000166.html&c=15250394861187664449&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "title": "台中人期待普發5萬元！他拋分4年發放方案 籲何欣純給市民明確答案",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdb3e2c42828b9590c94fd26688&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f509701%2f&c=15031359775873514403&mkt=zh-tw",
+      "published_at": "Thu, 03 Dec 2026 03:14:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "title": "台中普發5萬元爭議延燒 黃心華批綠營選前選後說法不一 質疑財政承諾",
+      "source": "CTWANT"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLMHQzVHp3M0VmbjFGV01uNHB5b1BjOXhjemx6eUlxNFduNXJOZ2xWVlJwZG14T1BVYmFwbnN5Q3VaUXJITWVvOUhpb2w1QQ?oc=5",
+      "tag": "相關新聞",
+      "source": "風傳媒",
+      "title": "台中普發5萬元有變數？何欣純遭公民團體醞釀罷免 本人鬆口回應了 | 林子靖 | 新聞 - 風傳媒",
+      "published_at": "Sun, 13 Dec 2026 12:05:00 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "google_hot_score": 14.77,
+  "slot": "run_1158",
+  "needs_followup": false,
+  "article_file": "./articles/26/12/18/1218_台中普發_現金爭議.json",
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "content_type": "digest",
+  "sources": [
+    {
+      "source": "Yahoo新聞",
+      "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxPcE5McGJac0ZEbTR3OGVmUS1PMVNQSjN6blAycnN2bnV6NUpzYU1rRkhmd2hhektWamFubGo0QVQtZDlWQlVTLW9LbzYtU0dId3k3c3Zhb0hhQVVVRDRPZDdtUFFzUHFSakJaX1dmQzdrWWF1aWJUQ2hqZEluTXc0a3VFVFdSZmNuT25sRFB4R3BMc01EVnE1YWFBSmVaMFJYMFc2OHdGWU42bVV1ZFpwcjZtS0RWOTRINTFaNGxyV0NDLWs3RlFOSFFmYU53SGdXX3BZZGtQSUNpOGlpMzFFT3d6WWkteGRYYWpsSkRpYXc4RXFSdWUzN0dMd3R3OXRST1M2UjRHS2x5ZTFPSzlUQVZIYTJ3bmNxUVBCMmViYzJnU01hYjBrVTM4cFRNa3NsbDBzUm9VUnhWNExuMWVQNXNHbUNjWUU0Nkdmbks3aDRxV3RvYW9LTmd3bzltQzZKUHJxQUpfZmpUU3Zpbk9CQjd5RS1HWFVYYjZvTFZiTGtsOUdyd05vdXI4TmJQbUVJaTRNQ2lPRW1kRkprMGxTX21McGlxMXc1?oc=5",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "published_at": "2026-12-18T09:44:12+08:00",
+      "title": "台中人期待普發5萬元！他拋分4年發放方案 籲何欣純給市民明確答案"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdb3e2c42828b9590c94fd26688&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E4%25B8%25AD%25E4%25BA%25BA%25E6%259C%259F%25E5%25BE%2585%25E6%2599%25AE%25E7%2599%25BC5%25E8%2590%25AC%25E5%2585%2583-%25E4%25BB%2596%25E6%258B%258B%25E5%2588%25864%25E5%25B9%25B4%25E7%2599%25BC%25E6%2594%25BE%25E6%2596%25B9%25E6%25A1%2588-%25E7%25B1%25B2%25E4%25BD%2595%25E6%25AC%25A3%25E7%25B4%2594%25E7%25B5%25A6%25E5%25B8%2582%25E6%25B0%2591%25E6%2598%258E%25E7%25A2%25BA%25E7%25AD%2594%25E6%25A1%2588-014000166.html&c=15250394861187664449&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.GxUHy-t7Jzee8sLudYm3Xg&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "title": "台中人期待普發5萬元！他拋分4年發放方案 籲何欣純給市民明確答案"
+    },
+    {
+      "published_at": "Thu, 03 Dec 2026 03:14:00 GMT",
+      "title": "台中普發5萬元爭議延燒 黃心華批綠營選前選後說法不一 質疑財政承諾",
+      "role": "相關新聞",
+      "source": "CTWANT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afdb3e2c42828b9590c94fd26688&url=https%3a%2f%2fwww.ctwant.com%2farticle%2f509701%2f&c=15031359775873514403&mkt=zh-tw"
+    },
+    {
+      "title": "台中普發5萬元有變數？何欣純遭公民團體醞釀罷免 本人鬆口回應了 | 林子靖 | 新聞 - 風傳媒",
+      "published_at": "Sun, 13 Dec 2026 12:05:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBLMHQzVHp3M0VmbjFGV01uNHB5b1BjOXhjemx6eUlxNFduNXJOZ2xWVlJwZG14T1BVYmFwbnN5Q3VaUXJITWVvOUhpb2w1QQ?oc=5",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "風傳媒"
+    }
+  ],
+  "fp": "1218_台中普發_現金爭議",
+  "google_hot_rank": 8,
+  "notice": "",
+  "title": "台中普發5萬元議題延燒 議員獻策分期發放方案",
+  "primary_source": {
+    "summary": "台中人期待普發5萬元！他拋分4年發放方案 籲何欣純給市民明確答案 Yahoo新聞 台中普發5萬最新進度，遷戶籍來得及嗎？普發現金懶人包：他獻策何欣純一解方 | 李瑋萱 | 新聞 風傳媒 一次發5萬太吃力？白營議員獻策何欣純一解方「分期發放」 TVBS新聞 晚安快評》沒給「普發五萬元」就不算買票？（史學勤） 中時新聞網 【柱(自)言、柱(自)語】何欣純政見〜擴大敬老愛心卡使用、普發現金 台中日報",
+    "published_at": "2026-12-18T09:44:12+08:00",
+    "batch_code": "N6",
+    "url": "https://news.google.com/rss/articles/CBMiqANBVV95cUxPcE5McGJac0ZEbTR3OGVmUS1PMVNQSjN6blAycnN2bnV6NUpzYU1rRkhmd2hhektWamFubGo0QVQtZDlWQlVTLW9LbzYtU0dId3k3c3Zhb0hhQVVVRDRPZDdtUFFzUHFSakJaX1dmQzdrWWF1aWJUQ2hqZEluTXc0a3VFVFdSZmNuT25sRFB4R3BMc01EVnE1YWFBSmVaMFJYMFc2OHdGWU42bVV1ZFpwcjZtS0RWOTRINTFaNGxyV0NDLWs3RlFOSFFmYU53SGdXX3BZZGtQSUNpOGlpMzFFT3d6WWkteGRYYWpsSkRpYXc4RXFSdWUzN0dMd3R3OXRST1M2UjRHS2x5ZTFPSzlUQVZIYTJ3bmNxUVBCMmViYzJnU01hYjBrVTM4cFRNa3NsbDBzUm9VUnhWNExuMWVQNXNHbUNjWUU0Nkdmbks3aDRxV3RvYW9LTmd3bzltQzZKUHJxQUpfZmpUU3Zpbk9CQjd5RS1HWFVYYjZvTFZiTGtsOUdyd05vdXI4TmJQbUVJaTRNQ2lPRW1kRkprMGxTX21McGlxMXc1?oc=5",
+    "role": "整合採納",
+    "source": "Yahoo新聞",
+    "google_fallback": true,
+    "google_hot_score": 14.77,
+    "id": "https://news.google.com/rss/articles/CBMiqANBVV95cUxPcE5McGJac0ZEbTR3OGVmUS1PMVNQSjN6blAycnN2bnV6NUpzYU1rRkhmd2hhektWamFubGo0QVQtZDlWQlVTLW9LbzYtU0dId3k3c3Zhb0hhQVVVRDRPZDdtUFFzUHFSakJaX1dmQzdrWWF1aWJUQ2hqZEluTXc0a3VFVFdSZmNuT25sRFB4R3BMc01EVnE1YWFBSmVaMFJYMFc2OHdGWU42bVV1ZFpwcjZtS0RWOTRINTFaNGxyV0NDLWs3RlFOSFFmYU53SGdXX3BZZGtQSUNpOGlpMzFFT3d6WWkteGRYYWpsSkRpYXc4RXFSdWUzN0dMd3R3OXRST1M2UjRHS2x5ZTFPSzlUQVZIYTJ3bmNxUVBCMmViYzJnU01hYjBrVTM4cFRNa3NsbDBzUm9VUnhWNExuMWVQNXNHbUNjWUU0Nkdmbks3aDRxV3RvYW9LTmd3bzltQzZKUHJxQUpfZmpUU3Zpbk9CQjd5RS1HWFVYYjZvTFZiTGtsOUdyd05vdXI4TmJQbUVJaTRNQ2lPRW1kRkprMGxTX21McGlxMXc1?oc=5",
+    "title": "台中人期待普發5萬元！他拋分4年發放方案 籲何欣純給市民明確答案",
+    "google_hot_rank": 8
+  },
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "published_at": "2026-12-18T09:44:12+08:00",
+  "importance_score": 38.3,
+  "image": "http://www.bing.com/th?id=ONUT.GxUHy-t7Jzee8sLudYm3Xg&pid=News",
+  "supplemental_refs": []
+}

@@ -1,89 +1,89 @@
 {
-  "fp": "1217_以軍砲擊_聯合國設施",
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "article_file": "./articles/26/12/17/1217_以軍砲擊_聯合國設施.json",
-  "supplemental_refs": [],
-  "tag": "以軍行動",
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "related_links": [
-    {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.B7UUEhwEVtw-4kNwR4_93A&pid=News",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369071e7c41438ffdfd6f00544666&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840402&c=12886576874738625699&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 10:25:00 GMT",
-      "title": "以軍砲彈誤擊聯合國設施 釀12傷、2名維和人員死亡",
-      "source": "公視新聞網 PNN"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369071e7c41438ffdfd6f00544666&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BB%25A5%25E8%2589%25B2%25E5%2588%2597%25E6%2596%25B0%25E6%2594%25BF%25E5%25BA%259C%25E9%259D%25A2%25E8%2587%25A8%25E5%25A4%2596%25E4%25BA%25A4%25E8%2580%2583%25E9%25A9%2597-%25E4%25BB%25A5%25E8%25BB%258D%25E8%25AA%25A4%25E6%2593%258A%25E6%2595%2598%25E5%2588%25A9%25E4%25BA%259E%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E8%25A8%25AD%25E6%2596%25BD%25E9%2587%25804%25E4%25BA%25BA%25E6%25AD%25BB%25E4%25BA%25A1-%25E6%2595%2598%25E5%2588%25A9%25E4%25BA%259E%25E5%25BC%25B7%25E7%2583%2588%25E8%25AD%25B4%25E8%25B2%25AC-034630443.html&c=16350625626003862330&mkt=zh-tw",
-      "title": "以色列新政府面臨外交考驗！以軍誤擊敘利亞聯合國設施釀4人死亡 敘利亞強烈譴責",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 11:22:00 GMT"
-    }
-  ],
-  "published_at": "2026-12-17T09:21:36+08:00",
-  "importance_score": 20.0,
-  "slot": "run_1242",
-  "image": "http://www.bing.com/th?id=ONUT.B7UUEhwEVtw-4kNwR4_93A&pid=News",
-  "notice": "",
-  "content_type": "digest",
-  "needs_followup": false,
-  "source_names": [
-    "公視新聞網",
-    "公視新聞網 PNN",
-    "Yahoo奇摩新聞"
-  ],
-  "perspectives": {
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    },
-    "side_b": {
-      "points": [],
-      "label": ""
-    }
-  },
-  "title": "以軍砲彈擊中聯合國設施 釀2名維和人員死亡",
-  "category": "國際",
-  "background": "以色列軍隊在敘利亞行動時，砲彈意外擊中聯合國觀察員部隊設施，造成2名尼泊爾籍維和人員死亡、12人受傷，以方已致歉。",
   "primary_source": {
-    "id": "https://news.pts.org.tw/article/840402",
-    "url": "https://news.pts.org.tw/article/840402",
-    "role": "整合採納",
-    "summary": "以色列總理艾森科特上任不到1週，就面臨棘手的外交考驗。以軍16日在敘利亞南部展開軍事行動時，一枚砲彈偏離預定目標，意外擊中聯合國設在戈蘭高地緩衝區的觀察員部隊設施，造成2名尼泊爾籍維和人員死亡、還有12人受傷。以色列方面隨即發聲明致歉，並下令徹查。敘利亞外交部則是強烈譴責以軍嚴重侵犯主權、威脅區域穩定。聯合國秘書長古提瑞斯也表達哀悼，強調維和人員不該成為戰火下的犧牲品。",
-    "title": "以軍砲彈擊中聯合國設施 釀12傷、2名維和人員死亡",
-    "published_at": "2026-12-17T09:21:36+08:00",
     "batch_code": "N4",
-    "source": "公視新聞網"
+    "published_at": "2026-12-17T09:21:36+08:00",
+    "role": "整合採納",
+    "url": "https://news.pts.org.tw/article/840402",
+    "source": "公視新聞網",
+    "summary": "以色列總理艾森科特上任不到1週，就面臨棘手的外交考驗。以軍16日在敘利亞南部展開軍事行動時，一枚砲彈偏離預定目標，意外擊中聯合國設在戈蘭高地緩衝區的觀察員部隊設施，造成2名尼泊爾籍維和人員死亡、還有12人受傷。以色列方面隨即發聲明致歉，並下令徹查。敘利亞外交部則是強烈譴責以軍嚴重侵犯主權、威脅區域穩定。聯合國秘書長古提瑞斯也表達哀悼，強調維和人員不該成為戰火下的犧牲品。",
+    "id": "https://news.pts.org.tw/article/840402",
+    "title": "以軍砲彈擊中聯合國設施 釀12傷、2名維和人員死亡"
   },
+  "tag": "以軍行動",
+  "importance_score": 20.0,
+  "notice": "",
+  "image": "http://www.bing.com/th?id=ONUT.B7UUEhwEVtw-4kNwR4_93A&pid=News",
+  "published_at": "2026-12-17T09:21:36+08:00",
+  "needs_followup": false,
   "sources": [
     {
-      "published_at": "2026-12-17T09:21:36+08:00",
-      "source": "公視新聞網",
       "url": "https://news.pts.org.tw/article/840402",
       "title": "以軍砲彈擊中聯合國設施 釀12傷、2名維和人員死亡",
       "tag": "整合採納",
+      "published_at": "2026-12-17T09:21:36+08:00",
+      "source": "公視新聞網",
       "role": "整合採納"
     },
     {
       "image": "http://www.bing.com/th?id=ONUT.B7UUEhwEVtw-4kNwR4_93A&pid=News",
       "role": "相關新聞",
       "source": "公視新聞網 PNN",
+      "title": "以軍砲彈誤擊聯合國設施 釀12傷、2名維和人員死亡",
+      "published_at": "Wed, 16 Dec 2026 10:25:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369071e7c41438ffdfd6f00544666&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840402&c=12886576874738625699&mkt=zh-tw"
+    },
+    {
+      "title": "以色列新政府面臨外交考驗！以軍誤擊敘利亞聯合國設施釀4人死亡 敘利亞強烈譴責",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369071e7c41438ffdfd6f00544666&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BB%25A5%25E8%2589%25B2%25E5%2588%2597%25E6%2596%25B0%25E6%2594%25BF%25E5%25BA%259C%25E9%259D%25A2%25E8%2587%25A8%25E5%25A4%2596%25E4%25BA%25A4%25E8%2580%2583%25E9%25A9%2597-%25E4%25BB%25A5%25E8%25BB%258D%25E8%25AA%25A4%25E6%2593%258A%25E6%2595%2598%25E5%2588%25A9%25E4%25BA%259E%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E8%25A8%25AD%25E6%2596%25BD%25E9%2587%25804%25E4%25BA%25BA%25E6%25AD%25BB%25E4%25BA%25A1-%25E6%2595%2598%25E5%2588%25A9%25E4%25BA%259E%25E5%25BC%25B7%25E7%2583%2588%25E8%25AD%25B4%25E8%25B2%25AC-034630443.html&c=16350625626003862330&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:22:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    }
+  ],
+  "fp": "1217_以軍砲擊_聯合國設施",
+  "slot": "run_1242",
+  "title": "以軍砲彈擊中聯合國設施 釀2名維和人員死亡",
+  "content_type": "digest",
+  "category": "國際",
+  "article_file": "./articles/26/12/17/1217_以軍砲擊_聯合國設施.json",
+  "related_links": [
+    {
       "tag": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 10:25:00 GMT",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369071e7c41438ffdfd6f00544666&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840402&c=12886576874738625699&mkt=zh-tw",
-      "title": "以軍砲彈誤擊聯合國設施 釀12傷、2名維和人員死亡"
+      "title": "以軍砲彈誤擊聯合國設施 釀12傷、2名維和人員死亡",
+      "image": "http://www.bing.com/th?id=ONUT.B7UUEhwEVtw-4kNwR4_93A&pid=News",
+      "source": "公視新聞網 PNN",
+      "role": "相關新聞"
     },
     {
-      "tag": "相關新聞",
-      "role": "相關新聞",
       "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2369071e7c41438ffdfd6f00544666&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BB%25A5%25E8%2589%25B2%25E5%2588%2597%25E6%2596%25B0%25E6%2594%25BF%25E5%25BA%259C%25E9%259D%25A2%25E8%2587%25A8%25E5%25A4%2596%25E4%25BA%25A4%25E8%2580%2583%25E9%25A9%2597-%25E4%25BB%25A5%25E8%25BB%258D%25E8%25AA%25A4%25E6%2593%258A%25E6%2595%2598%25E5%2588%25A9%25E4%25BA%259E%25E8%2581%25AF%25E5%2590%2588%25E5%259C%258B%25E8%25A8%25AD%25E6%2596%25BD%25E9%2587%25804%25E4%25BA%25BA%25E6%25AD%25BB%25E4%25BA%25A1-%25E6%2595%2598%25E5%2588%25A9%25E4%25BA%259E%25E5%25BC%25B7%25E7%2583%2588%25E8%25AD%25B4%25E8%25B2%25AC-034630443.html&c=16350625626003862330&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 11:22:00 GMT",
-      "title": "以色列新政府面臨外交考驗！以軍誤擊敘利亞聯合國設施釀4人死亡 敘利亞強烈譴責"
+      "title": "以色列新政府面臨外交考驗！以軍誤擊敘利亞聯合國設施釀4人死亡 敘利亞強烈譴責",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 11:22:00 GMT"
     }
+  ],
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "background": "以色列軍隊在敘利亞行動時，砲彈意外擊中聯合國觀察員部隊設施，造成2名尼泊爾籍維和人員死亡、12人受傷，以方已致歉。",
+  "supplemental_refs": [],
+  "source_names": [
+    "公視新聞網",
+    "公視新聞網 PNN",
+    "Yahoo奇摩新聞"
   ]
 }

@@ -1,474 +1,474 @@
 {
-  "stage1_log": {
-    "skipped_digest_hits": 1,
-    "event_count": 7,
-    "pre_triage": {
-      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
-      "usage": {
-        "candidates_tokens": 389,
-        "prompt_tokens": 1112,
-        "total_tokens": 1501
-      },
-      "kept_count": 17,
-      "batch_count": 2,
-      "input_count": 26,
-      "status": "ok",
-      "models_used": [
-        "gemini-3.5-flash-lite"
-      ],
-      "dropped_count": 9
-    },
-    "append_update_count": 0,
-    "invalid_match_dropped": 0,
-    "skipped_edition_no_progress": 3,
-    "usage": {
-      "total_tokens": 11024,
-      "prompt_tokens": 8671,
-      "candidates_tokens": 2353
-    },
-    "edition_candidate_count": 3
-  },
-  "date": "26/12/17",
+  "mode": "full",
   "stage2_log": {
-    "edition_ok_count": 3,
+    "system_status_file": "firestore://system_status/main",
+    "total_events": 3,
     "edition_file": "firestore://articles",
+    "failed_count": 0,
+    "edition_ok_count": 3,
+    "skipped_no_progress_count": 0,
+    "usage": {
+      "total_tokens": 11174,
+      "prompt_tokens": 6362,
+      "candidates_tokens": 1891
+    },
     "articles": [
       {
+        "status": "ok",
         "error": null,
-        "article_file": "./articles/26/12/17/1217_晶片走私_中國.json",
+        "mode": "new",
         "fp": "1217_晶片走私_中國",
         "content_type": "edition",
         "usage": {
-          "candidates_tokens": 526,
+          "prompt_tokens": 2050,
           "total_tokens": 2576,
-          "prompt_tokens": 2050
+          "candidates_tokens": 526
         },
-        "status": "ok",
-        "mode": "new"
+        "article_file": "./articles/26/12/17/1217_晶片走私_中國.json"
       },
       {
-        "fp": "1217_國安基金_後續",
-        "status": "ok",
+        "usage": {
+          "total_tokens": 4375,
+          "candidates_tokens": 590,
+          "prompt_tokens": 2342
+        },
         "content_type": "edition",
         "error": null,
+        "fp": "1217_國安基金_後續",
+        "status": "ok",
         "mode": "new_stage",
-        "article_file": "./articles/26/12/17/1217_國安基金_後續.json",
-        "usage": {
-          "candidates_tokens": 590,
-          "prompt_tokens": 2342,
-          "total_tokens": 4375
-        }
+        "article_file": "./articles/26/12/17/1217_國安基金_後續.json"
       },
       {
+        "content_type": "edition",
         "fp": "1217_台灣高鐵_增購列車",
-        "usage": {
-          "total_tokens": 4223,
-          "candidates_tokens": 775,
-          "prompt_tokens": 1970
-        },
+        "status": "ok",
         "mode": "new",
         "error": null,
-        "status": "ok",
         "article_file": "./articles/26/12/17/1217_台灣高鐵_增購列車.json",
-        "content_type": "edition"
+        "usage": {
+          "candidates_tokens": 775,
+          "total_tokens": 4223,
+          "prompt_tokens": 1970
+        }
       }
     ],
-    "append_ok_count": 0,
-    "failed_count": 0,
-    "total_events": 3,
-    "usage": {
-      "prompt_tokens": 6362,
-      "total_tokens": 11174,
-      "candidates_tokens": 1891
-    },
-    "system_status_file": "firestore://system_status/main",
-    "skipped_no_progress_count": 0
+    "append_ok_count": 0
   },
-  "phenomenon_log": {
-    "usage": {
-      "total_tokens": 0,
-      "candidates_tokens": 0,
-      "prompt_tokens": 0
-    },
-    "status": "skipped",
-    "phenomenon_id": "",
-    "keyword_used": "",
-    "recorded": false
-  },
-  "mode": "full",
-  "errors": [],
-  "slot": "run_2210",
-  "token_summary": {
-    "stage1_tokens": 11024,
-    "stage2_tokens": 11174,
-    "total_tokens": 22198,
-    "phenomenon_tokens": 0
-  },
-  "recorded_at": "2026-12-17T22:10:59+08:00",
   "collection_log": {
-    "candidate_count": 26,
-    "filtered_out_skipped": 0,
-    "deduped_skipped": 0,
-    "raw_count": 8,
-    "google_hot_stats": {
-      "total": 33,
-      "matched_direct": 0,
-      "skipped_stale": 3,
-      "fallback_added": 19,
-      "skipped_junk": 0,
-      "already_published": 11
-    },
-    "aggregator_stats": [
+    "google_hot_ranking": [
       {
-        "source": "Google新聞台灣焦點",
-        "scanned": 34,
-        "priority": 60,
-        "errors": 0,
-        "kept": 33,
-        "is_aggregator": true
+        "cluster_count": 5,
+        "published_at": "2026-12-17T12:05:49+08:00",
+        "hot_score": 20.0,
+        "publisher": "UDN",
+        "title": "馬德案誰審？法務部長嗆司法院秘書長「不要插嘴」 反挨批「你說謊」",
+        "rank": 1,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 2,
+        "cluster_count": 5,
+        "published_at": "2026-12-17T06:28:00+08:00",
+        "hot_score": 19.23,
+        "publisher": "三立新聞",
+        "resolution": "skipped_stale",
+        "title": "今2地炸大雨！首波冷氣團將殺到 北台灣「低溫跌破8℃」最冷時段曝"
+      },
+      {
+        "publisher": "風傳媒",
+        "hot_score": 18.46,
+        "cluster_count": 5,
+        "rank": 3,
+        "title": "賴清德國防大學演講中學員竊笑！當眾叫起訓斥 點名唐華校長「該如何處置」 | 張曜麟",
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T14:23:00+08:00"
+      },
+      {
+        "title": "教育部 重大改革",
+        "hot_score": 17.71,
+        "publisher": "東森新聞",
+        "rank": 4,
+        "cluster_count": 5,
+        "resolution": "already_published",
+        "published_at": "2026-12-17T15:45:00+08:00"
+      },
+      {
+        "rank": 5,
+        "resolution": "already_published",
+        "title": "教召改1年1召引熱議！青年團體偕藍綠白籲兵役大改革",
+        "publisher": "Yahoo新聞",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "published_at": "2026-12-17T13:04:11+08:00"
+      },
+      {
+        "cluster_count": 5,
+        "publisher": "中央社 CNA",
+        "hot_score": 16.22,
+        "rank": 6,
+        "published_at": "2026-12-17T11:00:00+08:00",
+        "title": "中方稱川習四會談台灣議題川普：幾乎沒討論台灣",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 7,
+        "resolution": "already_published",
+        "published_at": "2026-12-17T13:50:29+08:00",
+        "publisher": "Yahoo新聞",
+        "hot_score": 15.49,
+        "title": "吳克群出席中國文聯大會！好友温嵐一聽直接愣住 曝私下聯繫近況",
+        "cluster_count": 5
+      },
+      {
+        "hot_score": 14.77,
+        "publisher": "UDN",
+        "rank": 8,
+        "cluster_count": 5,
+        "resolution": "already_published",
+        "title": "民眾黨廣徵總統參選人 管中閔任遴選會召集人也不排除被提名",
+        "published_at": "2026-12-17T14:20:26+08:00"
+      },
+      {
+        "hot_score": 14.06,
+        "publisher": "Yahoo新聞",
+        "cluster_count": 5,
+        "rank": 9,
+        "title": "鄭麗文批網內互打！傅崐萁強勢回擊了",
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T15:59:30+08:00"
+      },
+      {
+        "publisher": "Yahoo新聞",
+        "hot_score": 13.36,
+        "resolution": "fallback_candidate",
+        "rank": 10,
+        "published_at": "2026-12-17T18:11:43+08:00",
+        "cluster_count": 5,
+        "title": "羅智強喊「做好坐牢準備」！前國民黨發言人「公開驚人決定」：畫面太美"
+      },
+      {
+        "rank": 11,
+        "title": "小獼猴Punch病逝！「猴姊姊」頻頻尋找弟弟 網：看著看著就哭了",
+        "cluster_count": 5,
+        "publisher": "自由時報",
+        "hot_score": 12.67,
+        "published_at": "2026-12-17T19:23:32+08:00",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 12,
+        "cluster_count": 5,
+        "publisher": "中時新聞網",
+        "hot_score": 11.99,
+        "resolution": "skipped_stale",
+        "title": "每周幫忙接孫子2次！女兒說話超傷人65歲嬤拒做免費保母- 生活",
+        "published_at": "2026-12-17T08:15:30+08:00"
+      },
+      {
+        "published_at": "2026-12-17T17:11:12+08:00",
+        "hot_score": 11.32,
+        "publisher": "UDN",
+        "resolution": "already_published",
+        "title": "菲副總統將下台！薩拉杜特蒂遭彈劾通過 無緣爭取2028總統大位",
+        "cluster_count": 5,
+        "rank": 13
+      },
+      {
+        "rank": 15,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T16:50:43+08:00",
+        "title": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了",
+        "publisher": "自由財經",
+        "hot_score": 10.02
+      },
+      {
+        "publisher": "Yahoo新聞",
+        "hot_score": 9.38,
+        "title": "黃仁勳身家蒸發3.37兆！輝達股價慘遭腰斬 富豪榜跌至第18",
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "published_at": "2026-12-17T10:14:06+08:00",
+        "rank": 16
+      },
+      {
+        "resolution": "already_published",
+        "cluster_count": 5,
+        "rank": 17,
+        "title": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞",
+        "hot_score": 8.76,
+        "publisher": "MoneyDJ",
+        "published_at": "2026-12-17T15:38:00+08:00"
+      },
+      {
+        "hot_score": 8.15,
+        "publisher": "Business Insider Taiwan",
+        "title": "國安基金遭批「護盤兼護票」！操盤手阮清華揭這一輪護盤究竟有多難？",
+        "rank": 18,
+        "cluster_count": 5,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T14:03:00+08:00"
+      },
+      {
+        "rank": 19,
+        "title": "《多可比》公開「開發進度更新：2026實機遊玩展示」影片",
+        "published_at": "2026-12-17T12:09:40+08:00",
+        "cluster_count": 5,
+        "hot_score": 7.55,
+        "publisher": "PChome Online 新聞",
+        "resolution": "fallback_candidate"
+      },
+      {
+        "published_at": "2026-12-17T15:04:06+08:00",
+        "cluster_count": 5,
+        "title": "用吸塵器保護世界！ 街機名作重製版《吸塵器小子：回憶錄》今日發售- 股市爆料同學會",
+        "resolution": "fallback_candidate",
+        "rank": 20,
+        "hot_score": 6.97,
+        "publisher": "CMoney"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T17:08:24+08:00",
+        "hot_score": 6.4,
+        "publisher": "GNN 新聞網",
+        "rank": 21,
+        "cluster_count": 1,
+        "title": "賽璐璐風動作遊戲《天祝我也》2027 年 1 月 26 日問世踏上尋找賢者之石的旅程《Bless You Again》"
+      },
+      {
+        "rank": 22,
+        "cluster_count": 1,
+        "title": "6758 冠亞- 《勁舞團Audition》舞與倫比情侶賽落幕揭曉北區最強情侶- 股市爆料同學會",
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T18:13:54+08:00",
+        "hot_score": 5.85,
+        "publisher": "CMoney"
+      },
+      {
+        "rank": 23,
+        "title": "57歲女星自爆嫁法國尪30年想離婚！愛兒荷蘭求學被模仿華人口音嘲弄、潑水心疼喊：盼早日回來",
+        "publisher": "Yahoo新聞",
+        "hot_score": 5.31,
+        "resolution": "fallback_candidate",
+        "cluster_count": 5,
+        "published_at": "2026-12-17T16:28:00+08:00"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T12:07:56+08:00",
+        "cluster_count": 5,
+        "rank": 24,
+        "hot_score": 4.79,
+        "publisher": "Yahoo新聞",
+        "title": "豬哥亮過世9年「復活了」！突驚喜現身康康節目 震撼畫面全流出"
+      },
+      {
+        "rank": 25,
+        "published_at": "2026-12-17T09:42:22+08:00",
+        "title": "誰敢信她47歲還剛生完二胎！湯唯產後首露面「生圖超扯大回春」自帶鬆弛感的女神美絕了",
+        "hot_score": 4.29,
+        "publisher": "udnSTYLE",
+        "resolution": "skipped_stale",
+        "cluster_count": 5
+      },
+      {
+        "title": "謝忻睽違4年公開受訪！轉型當運動員曝財務狀況：老本早就吃完了",
+        "published_at": "2026-12-17T16:52:35+08:00",
+        "resolution": "fallback_candidate",
+        "cluster_count": 1,
+        "publisher": "Yahoo新聞",
+        "hot_score": 3.8,
+        "rank": 26
+      },
+      {
+        "rank": 27,
+        "published_at": "2026-12-17T16:23:00+08:00",
+        "resolution": "already_published",
+        "hot_score": 3.34,
+        "publisher": "自由體育",
+        "title": "中職》放棄轉隊再戰有原因 味全前隊長吳東融宣布引退",
+        "cluster_count": 5
+      },
+      {
+        "cluster_count": 5,
+        "resolution": "already_published",
+        "published_at": "2026-12-17T17:49:28+08:00",
+        "hot_score": 2.9,
+        "publisher": "Yahoo運動",
+        "rank": 28,
+        "title": "王齊麟震撼宣布「最後一舞」！洛杉磯奧運後確定退休"
+      },
+      {
+        "publisher": "Yahoo運動",
+        "hot_score": 2.49,
+        "cluster_count": 5,
+        "published_at": "2026-12-17T17:25:00+08:00",
+        "title": "中職／新生代業餘強投將挑戰選秀 大前輩吳昇峰：少奮鬥2、30年",
+        "rank": 29,
+        "resolution": "fallback_candidate"
+      },
+      {
+        "resolution": "already_published",
+        "published_at": "2026-12-17T11:24:14+08:00",
+        "cluster_count": 5,
+        "hot_score": 2.1,
+        "publisher": "UDN",
+        "rank": 30,
+        "title": "MLB／道奇挖角織田翔希夢碎 美媒：未來不再是「純白的畫布」"
+      },
+      {
+        "resolution": "fallback_candidate",
+        "title": "健康網》半夜醒來難入睡 新研究：缺維生素D每晚少睡23分鐘",
+        "cluster_count": 1,
+        "hot_score": 1.75,
+        "publisher": "自由健康網",
+        "rank": 31,
+        "published_at": "2026-12-17T19:22:00+08:00"
+      },
+      {
+        "hot_score": 1.43,
+        "publisher": "Martin Cid Magazine",
+        "cluster_count": 1,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T21:11:57+08:00",
+        "rank": 32,
+        "title": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌"
+      },
+      {
+        "resolution": "already_published",
+        "published_at": "2026-12-17T09:26:38+08:00",
+        "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
+        "cluster_count": 5,
+        "rank": 33,
+        "publisher": "商傳媒 - SUN MEDIA",
+        "hot_score": 1.17
+      },
+      {
+        "title": "新家床墊怎麼挑？猶豫超久，最後選了雲朵飯店系列的心得分享",
+        "cluster_count": 1,
+        "hot_score": 1.0,
+        "publisher": "Mobile01",
+        "rank": 34,
+        "resolution": "fallback_candidate",
+        "published_at": "2026-12-17T18:35:59+08:00"
       }
     ],
     "source_stats": [
       {
+        "scanned": 25,
+        "priority": 10,
+        "errors": 0,
         "kept": 6,
         "is_aggregator": false,
-        "errors": 0,
-        "priority": 10,
-        "scanned": 25,
         "source": "公視新聞網"
       },
       {
-        "kept": 0,
         "errors": 0,
         "scanned": 25,
         "is_aggregator": false,
+        "source": "環境資訊中心",
         "priority": 20,
-        "source": "環境資訊中心"
+        "kept": 0
       },
       {
-        "source": "上下游 News&Market",
-        "kept": 0,
+        "priority": 25,
         "is_aggregator": false,
-        "scanned": 40,
         "errors": 0,
-        "priority": 25
+        "scanned": 40,
+        "source": "上下游 News&Market",
+        "kept": 0
       },
       {
         "source": "中央廣播電臺 Rti",
-        "kept": 1,
-        "scanned": 40,
-        "priority": 30,
-        "errors": 0,
-        "is_aggregator": false
-      },
-      {
-        "errors": 0,
-        "scanned": 56,
-        "kept": 1,
         "is_aggregator": false,
+        "errors": 0,
+        "priority": 30,
+        "kept": 1,
+        "scanned": 40
+      },
+      {
         "source": "中央通訊社",
-        "priority": 50
+        "kept": 1,
+        "priority": 50,
+        "errors": 0,
+        "is_aggregator": false,
+        "scanned": 56
       }
     ],
-    "google_hot_ranking": [
+    "already_published_skipped": 1,
+    "filtered_out_skipped": 0,
+    "aggregator_stats": [
       {
-        "title": "馬德案誰審？法務部長嗆司法院秘書長「不要插嘴」 反挨批「你說謊」",
-        "resolution": "already_published",
-        "publisher": "UDN",
-        "hot_score": 20.0,
-        "cluster_count": 5,
-        "rank": 1,
-        "published_at": "2026-12-17T12:05:49+08:00"
-      },
-      {
-        "title": "今2地炸大雨！首波冷氣團將殺到 北台灣「低溫跌破8℃」最冷時段曝",
-        "resolution": "skipped_stale",
-        "hot_score": 19.23,
-        "cluster_count": 5,
-        "published_at": "2026-12-17T06:28:00+08:00",
-        "publisher": "三立新聞",
-        "rank": 2
-      },
-      {
-        "resolution": "fallback_candidate",
-        "cluster_count": 5,
-        "published_at": "2026-12-17T14:23:00+08:00",
-        "hot_score": 18.46,
-        "publisher": "風傳媒",
-        "rank": 3,
-        "title": "賴清德國防大學演講中學員竊笑！當眾叫起訓斥 點名唐華校長「該如何處置」 | 張曜麟"
-      },
-      {
-        "rank": 4,
-        "publisher": "東森新聞",
-        "published_at": "2026-12-17T15:45:00+08:00",
-        "cluster_count": 5,
-        "hot_score": 17.71,
-        "resolution": "already_published",
-        "title": "教育部 重大改革"
-      },
-      {
-        "resolution": "already_published",
-        "hot_score": 16.96,
-        "cluster_count": 5,
-        "rank": 5,
-        "publisher": "Yahoo新聞",
-        "published_at": "2026-12-17T13:04:11+08:00",
-        "title": "教召改1年1召引熱議！青年團體偕藍綠白籲兵役大改革"
-      },
-      {
-        "hot_score": 16.22,
-        "published_at": "2026-12-17T11:00:00+08:00",
-        "publisher": "中央社 CNA",
-        "cluster_count": 5,
-        "title": "中方稱川習四會談台灣議題川普：幾乎沒討論台灣",
-        "resolution": "fallback_candidate",
-        "rank": 6
-      },
-      {
-        "hot_score": 15.49,
-        "cluster_count": 5,
-        "published_at": "2026-12-17T13:50:29+08:00",
-        "rank": 7,
-        "title": "吳克群出席中國文聯大會！好友温嵐一聽直接愣住 曝私下聯繫近況",
-        "publisher": "Yahoo新聞",
-        "resolution": "already_published"
-      },
-      {
-        "rank": 8,
-        "resolution": "already_published",
-        "title": "民眾黨廣徵總統參選人 管中閔任遴選會召集人也不排除被提名",
-        "cluster_count": 5,
-        "hot_score": 14.77,
-        "publisher": "UDN",
-        "published_at": "2026-12-17T14:20:26+08:00"
-      },
-      {
-        "rank": 9,
-        "cluster_count": 5,
-        "resolution": "fallback_candidate",
-        "title": "鄭麗文批網內互打！傅崐萁強勢回擊了",
-        "published_at": "2026-12-17T15:59:30+08:00",
-        "hot_score": 14.06,
-        "publisher": "Yahoo新聞"
-      },
-      {
-        "rank": 10,
-        "publisher": "Yahoo新聞",
-        "hot_score": 13.36,
-        "published_at": "2026-12-17T18:11:43+08:00",
-        "title": "羅智強喊「做好坐牢準備」！前國民黨發言人「公開驚人決定」：畫面太美",
-        "cluster_count": 5,
-        "resolution": "fallback_candidate"
-      },
-      {
-        "resolution": "fallback_candidate",
-        "cluster_count": 5,
-        "rank": 11,
-        "hot_score": 12.67,
-        "title": "小獼猴Punch病逝！「猴姊姊」頻頻尋找弟弟 網：看著看著就哭了",
-        "publisher": "自由時報",
-        "published_at": "2026-12-17T19:23:32+08:00"
-      },
-      {
-        "cluster_count": 5,
-        "rank": 12,
-        "hot_score": 11.99,
-        "resolution": "skipped_stale",
-        "published_at": "2026-12-17T08:15:30+08:00",
-        "title": "每周幫忙接孫子2次！女兒說話超傷人65歲嬤拒做免費保母- 生活",
-        "publisher": "中時新聞網"
-      },
-      {
-        "hot_score": 11.32,
-        "title": "菲副總統將下台！薩拉杜特蒂遭彈劾通過 無緣爭取2028總統大位",
-        "cluster_count": 5,
-        "publisher": "UDN",
-        "resolution": "already_published",
-        "published_at": "2026-12-17T17:11:12+08:00",
-        "rank": 13
-      },
-      {
-        "hot_score": 10.02,
-        "resolution": "fallback_candidate",
-        "title": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了",
-        "publisher": "自由財經",
-        "rank": 15,
-        "published_at": "2026-12-17T16:50:43+08:00",
-        "cluster_count": 5
-      },
-      {
-        "cluster_count": 5,
-        "resolution": "fallback_candidate",
-        "publisher": "Yahoo新聞",
-        "title": "黃仁勳身家蒸發3.37兆！輝達股價慘遭腰斬 富豪榜跌至第18",
-        "published_at": "2026-12-17T10:14:06+08:00",
-        "rank": 16,
-        "hot_score": 9.38
-      },
-      {
-        "published_at": "2026-12-17T15:38:00+08:00",
-        "rank": 17,
-        "publisher": "MoneyDJ",
-        "resolution": "already_published",
-        "hot_score": 8.76,
-        "title": "傳陸記憶體晶片現貨價鬆動，部分型號跌回一年前- 新聞",
-        "cluster_count": 5
-      },
-      {
-        "cluster_count": 5,
-        "published_at": "2026-12-17T14:03:00+08:00",
-        "resolution": "fallback_candidate",
-        "title": "國安基金遭批「護盤兼護票」！操盤手阮清華揭這一輪護盤究竟有多難？",
-        "publisher": "Business Insider Taiwan",
-        "rank": 18,
-        "hot_score": 8.15
-      },
-      {
-        "resolution": "fallback_candidate",
-        "title": "《多可比》公開「開發進度更新：2026實機遊玩展示」影片",
-        "hot_score": 7.55,
-        "publisher": "PChome Online 新聞",
-        "published_at": "2026-12-17T12:09:40+08:00",
-        "rank": 19,
-        "cluster_count": 5
-      },
-      {
-        "cluster_count": 5,
-        "resolution": "fallback_candidate",
-        "title": "用吸塵器保護世界！ 街機名作重製版《吸塵器小子：回憶錄》今日發售- 股市爆料同學會",
-        "publisher": "CMoney",
-        "rank": 20,
-        "published_at": "2026-12-17T15:04:06+08:00",
-        "hot_score": 6.97
-      },
-      {
-        "publisher": "GNN 新聞網",
-        "cluster_count": 1,
-        "hot_score": 6.4,
-        "title": "賽璐璐風動作遊戲《天祝我也》2027 年 1 月 26 日問世踏上尋找賢者之石的旅程《Bless You Again》",
-        "resolution": "fallback_candidate",
-        "published_at": "2026-12-17T17:08:24+08:00",
-        "rank": 21
-      },
-      {
-        "cluster_count": 1,
-        "rank": 22,
-        "hot_score": 5.85,
-        "publisher": "CMoney",
-        "resolution": "fallback_candidate",
-        "title": "6758 冠亞- 《勁舞團Audition》舞與倫比情侶賽落幕揭曉北區最強情侶- 股市爆料同學會",
-        "published_at": "2026-12-17T18:13:54+08:00"
-      },
-      {
-        "rank": 23,
-        "published_at": "2026-12-17T16:28:00+08:00",
-        "title": "57歲女星自爆嫁法國尪30年想離婚！愛兒荷蘭求學被模仿華人口音嘲弄、潑水心疼喊：盼早日回來",
-        "hot_score": 5.31,
-        "cluster_count": 5,
-        "publisher": "Yahoo新聞",
-        "resolution": "fallback_candidate"
-      },
-      {
-        "publisher": "Yahoo新聞",
-        "resolution": "fallback_candidate",
-        "hot_score": 4.79,
-        "title": "豬哥亮過世9年「復活了」！突驚喜現身康康節目 震撼畫面全流出",
-        "published_at": "2026-12-17T12:07:56+08:00",
-        "rank": 24,
-        "cluster_count": 5
-      },
-      {
-        "title": "誰敢信她47歲還剛生完二胎！湯唯產後首露面「生圖超扯大回春」自帶鬆弛感的女神美絕了",
-        "hot_score": 4.29,
-        "cluster_count": 5,
-        "publisher": "udnSTYLE",
-        "resolution": "skipped_stale",
-        "published_at": "2026-12-17T09:42:22+08:00",
-        "rank": 25
-      },
-      {
-        "resolution": "fallback_candidate",
-        "rank": 26,
-        "cluster_count": 1,
-        "title": "謝忻睽違4年公開受訪！轉型當運動員曝財務狀況：老本早就吃完了",
-        "hot_score": 3.8,
-        "published_at": "2026-12-17T16:52:35+08:00",
-        "publisher": "Yahoo新聞"
-      },
-      {
-        "title": "中職》放棄轉隊再戰有原因 味全前隊長吳東融宣布引退",
-        "resolution": "already_published",
-        "published_at": "2026-12-17T16:23:00+08:00",
-        "publisher": "自由體育",
-        "cluster_count": 5,
-        "hot_score": 3.34,
-        "rank": 27
-      },
-      {
-        "cluster_count": 5,
-        "published_at": "2026-12-17T17:49:28+08:00",
-        "rank": 28,
-        "hot_score": 2.9,
-        "resolution": "already_published",
-        "title": "王齊麟震撼宣布「最後一舞」！洛杉磯奧運後確定退休",
-        "publisher": "Yahoo運動"
-      },
-      {
-        "title": "中職／新生代業餘強投將挑戰選秀 大前輩吳昇峰：少奮鬥2、30年",
-        "published_at": "2026-12-17T17:25:00+08:00",
-        "resolution": "fallback_candidate",
-        "cluster_count": 5,
-        "hot_score": 2.49,
-        "publisher": "Yahoo運動",
-        "rank": 29
-      },
-      {
-        "title": "MLB／道奇挖角織田翔希夢碎 美媒：未來不再是「純白的畫布」",
-        "cluster_count": 5,
-        "rank": 30,
-        "hot_score": 2.1,
-        "published_at": "2026-12-17T11:24:14+08:00",
-        "resolution": "already_published",
-        "publisher": "UDN"
-      },
-      {
-        "rank": 31,
-        "published_at": "2026-12-17T19:22:00+08:00",
-        "hot_score": 1.75,
-        "cluster_count": 1,
-        "resolution": "fallback_candidate",
-        "title": "健康網》半夜醒來難入睡 新研究：缺維生素D每晚少睡23分鐘",
-        "publisher": "自由健康網"
-      },
-      {
-        "title": "加拿大農田土壤發現新抗生素 從現有藥物未曾攻擊的位點殺死結核菌",
-        "cluster_count": 1,
-        "rank": 32,
-        "hot_score": 1.43,
-        "resolution": "fallback_candidate",
-        "published_at": "2026-12-17T21:11:57+08:00",
-        "publisher": "Martin Cid Magazine"
-      },
-      {
-        "title": "2026全球公衛關鍵回顧 美國失麻疹消除地位與伊波拉疫情肆虐",
-        "publisher": "商傳媒 - SUN MEDIA",
-        "resolution": "already_published",
-        "published_at": "2026-12-17T09:26:38+08:00",
-        "rank": 33,
-        "cluster_count": 5,
-        "hot_score": 1.17
-      },
-      {
-        "resolution": "fallback_candidate",
-        "title": "新家床墊怎麼挑？猶豫超久，最後選了雲朵飯店系列的心得分享",
-        "hot_score": 1.0,
-        "publisher": "Mobile01",
-        "published_at": "2026-12-17T18:35:59+08:00",
-        "rank": 34,
-        "cluster_count": 1
+        "kept": 33,
+        "errors": 0,
+        "source": "Google新聞台灣焦點",
+        "scanned": 34,
+        "priority": 60,
+        "is_aggregator": true
       }
     ],
-    "already_published_skipped": 1
-  }
+    "raw_count": 8,
+    "deduped_skipped": 0,
+    "google_hot_stats": {
+      "fallback_added": 19,
+      "skipped_stale": 3,
+      "matched_direct": 0,
+      "already_published": 11,
+      "skipped_junk": 0,
+      "total": 33
+    },
+    "candidate_count": 26
+  },
+  "stage1_log": {
+    "invalid_match_dropped": 0,
+    "edition_candidate_count": 3,
+    "event_count": 7,
+    "usage": {
+      "prompt_tokens": 8671,
+      "total_tokens": 11024,
+      "candidates_tokens": 2353
+    },
+    "append_update_count": 0,
+    "pre_triage": {
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/prompts/pre_triage.md",
+      "batch_count": 2,
+      "models_used": [
+        "gemini-3.5-flash-lite"
+      ],
+      "usage": {
+        "prompt_tokens": 1112,
+        "total_tokens": 1501,
+        "candidates_tokens": 389
+      },
+      "dropped_count": 9,
+      "status": "ok",
+      "input_count": 26,
+      "kept_count": 17
+    },
+    "skipped_edition_no_progress": 3,
+    "skipped_digest_hits": 1
+  },
+  "phenomenon_log": {
+    "keyword_used": "",
+    "status": "skipped",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "total_tokens": 0,
+      "candidates_tokens": 0
+    }
+  },
+  "slot": "run_2210",
+  "token_summary": {
+    "stage2_tokens": 11174,
+    "stage1_tokens": 11024,
+    "total_tokens": 22198,
+    "phenomenon_tokens": 0
+  },
+  "recorded_at": "2026-12-17T22:10:59+08:00",
+  "date": "26/12/17",
+  "errors": []
 }

@@ -1,202 +1,202 @@
 {
-  "fp": "1217_中正紀念堂_轉型計畫",
-  "content_type": "edition",
+  "source_names": [
+    "中央廣播電臺 Rti",
+    "Yahoo奇摩新聞",
+    "鏡週刊"
+  ],
   "importance_score": 36.8,
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
+      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
+      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957596&c=7652779039924233158&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 23:05:00 GMT",
+      "source": "鏡週刊",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.biAMT05MPwTIfLMTVvn6ig&pid=News"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
+      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
+      "role": "相關新聞",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT"
+    }
+  ],
+  "category": "政策",
+  "google_hot_rank": 7,
+  "notice": "",
+  "google_hot_matched": true,
+  "needs_followup": false,
+  "background": "行政院長卓榮泰於17日主持行政院推動轉型正義會報第9次會議，正式同意中正紀念堂轉型為「民主教育園區空間計畫」。卓榮泰指出，轉型不單是改變地理與物理空間，更重要的是改變國家面對歷史及傳承歷史的態度與方式。文化部後續將展開各項展示、教育與推廣作為，讓民主教育園區成為國人反思威權統治、深化人權思潮的教室，同時成為國際旅客認識台灣民主自由的重要窗口。在制度脈絡與業務推進方面，行政院推動轉型正義會報持續綜理各部會執行進度。本次會議除了聽取轉型正義業務推動報告外，亦頒獎表揚辦理「國家轉型正義教育行動綱領」成果優異的機關。政府強調，將持續深化轉型正義的社會推廣與教育扎根。文化部未來將積極推動園區內各項展示、導覽與深化教育工作，強化人權與威權歷史對話，逐步落實空間轉型與民主價值推廣的公共目標。",
+  "primary_source": {
+    "google_hot_matched": true,
+    "url": "https://www.rti.org.tw/news?uid=3&pid=1058219",
+    "summary": "行政院長卓榮泰今天(17日)主持推動轉型正義會報，並同意中正紀念堂轉型民主教育園區空間計畫。他表示，轉型不單是改變空間，更重要是改變國家面對歷史及傳承歷史的態度及方式，文化部已可展開展示、教育、推廣等作為，讓民主教育園區成為民眾反思威權統治、補課人權思潮的教室。 卓榮泰今天主持行政院推動轉型正義會報第9次會議，並頒獎表揚114年辦理「國家轉型正義教育行動綱領」成果優異機關，同時聽取115年第4季轉型正義業務推動進度及中正紀念堂轉型民主教育園區空間計畫。會中也通過「推動轉型正義",
+    "id": "https://www.rti.org.tw/news?uid=3&pid=1058219",
+    "published_at": "2026-12-17T22:59:34+08:00",
+    "source": "中央廣播電臺 Rti",
+    "title": "[政治] 卓榮泰：續推中正紀念堂轉型 成反思威權人權補課教室",
+    "batch_code": "N1",
+    "google_hot_score": 15.49,
+    "google_hot_rank": 7,
+    "role": "整合採納"
+  },
+  "sources": [
+    {
+      "source": "中央廣播電臺 Rti",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1058219",
+      "role": "整合採納",
+      "published_at": "2026-12-17T22:59:34+08:00",
+      "tag": "整合採納",
+      "title": "[政治] 卓榮泰：續推中正紀念堂轉型 成反思威權人權補課教室"
+    },
+    {
+      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
+      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
+      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗"
+    },
+    {
+      "role": "相關新聞",
+      "source": "鏡週刊",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.biAMT05MPwTIfLMTVvn6ig&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957596&c=7652779039924233158&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 23:05:00 GMT",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室"
+    },
+    {
+      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    }
+  ],
+  "generated_at": "2026-12-18T02:50:11+08:00",
   "perspectives": {
     "side_a": {
-      "label": "行政院與政府機關",
       "points": [
         "轉型關鍵在於改變國家面對歷史與傳承歷史的態度，而非僅單純空間改變",
         "文化部將展開展示與教育推廣，將園區打造為國人反思威權統治與深化人權思潮的場所",
         "期許園區發揮民主教育功能，並成為國外旅客認識台灣民主自由的重要櫥窗"
-      ]
+      ],
+      "label": "行政院與政府機關"
     },
     "side_b": {
       "label": "",
       "points": []
     }
   },
-  "google_hot_score": 15.49,
-  "sources": [
-    {
-      "tag": "整合採納",
-      "source": "中央廣播電臺 Rti",
-      "title": "[政治] 卓榮泰：續推中正紀念堂轉型 成反思威權人權補課教室",
-      "role": "整合採納",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1058219",
-      "published_at": "2026-12-17T22:59:34+08:00"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
-      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
-      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957596&c=7652779039924233158&mkt=zh-tw",
-      "source": "鏡週刊",
-      "image": "http://www.bing.com/th?id=ONUT.biAMT05MPwTIfLMTVvn6ig&pid=News",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區",
-      "published_at": "Wed, 16 Dec 2026 23:05:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞"
-    },
-    {
-      "source": "Yahoo奇摩新聞",
-      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
-      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
-      "tag": "相關新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
-      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
-      "source": "Yahoo奇摩新聞"
-    }
-  ],
-  "title": "卓榮泰同意中正紀念堂轉型計畫 打造民主教育園區反思威權歷史",
-  "generated_at": "2026-12-18T02:50:11+08:00",
-  "google_hot_matched": true,
-  "published_at": "2026-12-17T22:59:34+08:00",
-  "primary_source": {
-    "google_hot_score": 15.49,
-    "source": "中央廣播電臺 Rti",
-    "batch_code": "N1",
-    "role": "整合採納",
-    "published_at": "2026-12-17T22:59:34+08:00",
-    "title": "[政治] 卓榮泰：續推中正紀念堂轉型 成反思威權人權補課教室",
-    "google_hot_rank": 7,
-    "summary": "行政院長卓榮泰今天(17日)主持推動轉型正義會報，並同意中正紀念堂轉型民主教育園區空間計畫。他表示，轉型不單是改變空間，更重要是改變國家面對歷史及傳承歷史的態度及方式，文化部已可展開展示、教育、推廣等作為，讓民主教育園區成為民眾反思威權統治、補課人權思潮的教室。 卓榮泰今天主持行政院推動轉型正義會報第9次會議，並頒獎表揚114年辦理「國家轉型正義教育行動綱領」成果優異機關，同時聽取115年第4季轉型正義業務推動進度及中正紀念堂轉型民主教育園區空間計畫。會中也通過「推動轉型正義",
-    "google_hot_matched": true,
-    "url": "https://www.rti.org.tw/news?uid=3&pid=1058219",
-    "id": "https://www.rti.org.tw/news?uid=3&pid=1058219"
-  },
-  "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
+  "slot": "run_0250",
+  "fp": "1217_中正紀念堂_轉型計畫",
   "article_file": "./articles/26/12/17/1217_中正紀念堂_轉型計畫.json",
-  "updated_at": "2026-12-18T02:50:11+08:00",
-  "notice": "",
-  "background": "行政院長卓榮泰於17日主持行政院推動轉型正義會報第9次會議，正式同意中正紀念堂轉型為「民主教育園區空間計畫」。卓榮泰指出，轉型不單是改變地理與物理空間，更重要的是改變國家面對歷史及傳承歷史的態度與方式。文化部後續將展開各項展示、教育與推廣作為，讓民主教育園區成為國人反思威權統治、深化人權思潮的教室，同時成為國際旅客認識台灣民主自由的重要窗口。在制度脈絡與業務推進方面，行政院推動轉型正義會報持續綜理各部會執行進度。本次會議除了聽取轉型正義業務推動報告外，亦頒獎表揚辦理「國家轉型正義教育行動綱領」成果優異的機關。政府強調，將持續深化轉型正義的社會推廣與教育扎根。文化部未來將積極推動園區內各項展示、導覽與深化教育工作，強化人權與威權歷史對話，逐步落實空間轉型與民主價值推廣的公共目標。",
-  "supplemental_refs": [],
-  "category": "政策",
-  "source_names": [
-    "中央廣播電臺 Rti",
-    "Yahoo奇摩新聞",
-    "鏡週刊"
-  ],
+  "google_hot_score": 15.49,
+  "title": "卓榮泰同意中正紀念堂轉型計畫 打造民主教育園區反思威權歷史",
   "related_coverage": [
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
-      "source": "Yahoo奇摩新聞",
-      "tag": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
+      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
       "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
       "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
       "tag": "相關新聞",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗"
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT"
     },
     {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957596&c=7652779039924233158&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.biAMT05MPwTIfLMTVvn6ig&pid=News",
       "role": "相關新聞",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957596&c=7652779039924233158&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 23:05:00 GMT",
-      "source": "鏡週刊",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室"
-    },
-    {
-      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
-      "role": "相關新聞"
-    }
-  ],
-  "google_hot_rank": 7,
-  "related_links": [
-    {
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
-      "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
-      "source": "Yahoo奇摩新聞",
-      "role": "相關新聞",
-      "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
-      "tag": "相關新聞"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 23:05:00 GMT",
-      "tag": "相關新聞",
       "title": "行政院通過！中正紀念堂轉型民主教育園區",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f29b4c74f2d85f3a349ff257c03&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1957596&c=7652779039924233158&mkt=zh-tw",
-      "source": "鏡週刊",
-      "image": "http://www.bing.com/th?id=ONUT.biAMT05MPwTIfLMTVvn6ig&pid=News"
+      "published_at": "Wed, 16 Dec 2026 23:05:00 GMT",
+      "source": "鏡週刊"
     },
     {
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
       "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News",
       "tag": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 08:43:00 GMT",
       "title": "續推中正紀念堂轉型 卓榮泰：讓民主教育園區成為反思威權補課人權的教室",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw",
-      "source": "Yahoo奇摩新聞"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BA%258C%25E6%258E%25A8%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E8%25AE%2593%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580%25E6%2588%2590%25E7%2582%25BA%25E5%258F%258D%25E6%2580%259D%25E5%25A8%2581%25E6%25AC%258A%25E8%25A3%259C%25E8%25AA%25B2%25E4%25BA%25BA%25E6%25AC%258A%25E7%259A%2584%25E6%2595%2599%25E5%25AE%25A4-164320053.html&c=17428257440545648694&mkt=zh-tw"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
       "published_at": "Thu, 17 Dec 2026 07:04:00 GMT",
-      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗",
+      "role": "相關新聞",
       "source": "Yahoo奇摩新聞",
       "image": "http://www.bing.com/th?id=ONUT.zC2TKjAdTg-tNmeVJu68lw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw"
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f2a564f465aa561e5a92c650d48&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E-%25E4%25B8%25AD%25E6%25AD%25A3%25E7%25B4%2580%25E5%25BF%25B5%25E5%25A0%2582%25E8%25BD%2589%25E5%259E%258B%25E6%25B0%2591%25E4%25B8%25BB%25E6%2595%2599%25E8%2582%25B2%25E5%259C%2592%25E5%258D%2580-%25E5%258D%2593%25E6%25A6%25AE%25E6%25B3%25B0-%25E6%2588%2590%25E7%2582%25BA%25E6%25B0%2591%25E4%25B8%25BB%25E8%2587%25AA%25E7%2594%25B1%25E7%259A%2584%25E6%25AB%25A5%25E7%25AA%2597-150400778.html&c=4998973850677705262&mkt=zh-tw",
+      "title": "行政院通過！中正紀念堂轉型民主教育園區 卓榮泰：成為民主自由的櫥窗"
     }
   ],
-  "needs_followup": false,
-  "slot": "run_0250",
-  "tag": "轉型正義"
+  "supplemental_refs": [],
+  "content_type": "edition",
+  "tag": "轉型正義",
+  "updated_at": "2026-12-18T02:50:11+08:00",
+  "published_at": "2026-12-17T22:59:34+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.TN_RL65BerIKxGdtTONgZQ&pid=News"
 }

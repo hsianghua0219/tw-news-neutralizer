@@ -1,0 +1,97 @@
+{
+  "background": "美光公布第一季財報，營收年增逾4倍優於預期，但受PC與手機市場需求疲軟影響，盤後股價出現逾5%跌幅，市場聚焦HBM合約價走勢。",
+  "notice": "",
+  "published_at": "2026-12-18T06:23:57+08:00",
+  "title": "美光首季營收年增逾4倍 盤後股價震盪",
+  "needs_followup": false,
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "label": "重點整理",
+      "points": []
+    }
+  },
+  "generated_at": "2026-12-18T07:11:22+08:00",
+  "importance_score": 25.7,
+  "article_file": "./articles/26/12/18/1218_美光財報_營收超預期.json",
+  "content_type": "digest",
+  "fp": "1218_美光財報_營收超預期",
+  "primary_source": {
+    "id": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IaDhlbmVSUXhCU2thT3ZjcXkxNUJ0Y05BQTJ0c0t3WTE4TzVKb1E2TDEzdlBocWM0VElBMFAzUVRsQmhfUWtrelFjc0ZVcTg?oc=5",
+    "google_hot_score": 8.15,
+    "source": "鉅亨網",
+    "title": "〈財報〉美光Q1超預期 營收年增逾4倍 盤後卻跌逾5%",
+    "published_at": "2026-12-18T06:23:57+08:00",
+    "google_hot_rank": 18,
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IaDhlbmVSUXhCU2thT3ZjcXkxNUJ0Y05BQTJ0c0t3WTE4TzVKb1E2TDEzdlBocWM0VElBMFAzUVRsQmhfUWtrelFjc0ZVcTg?oc=5",
+    "batch_code": "N13",
+    "summary": "〈財報〉美光Q1超預期 營收年增逾4倍 盤後卻跌逾5% 鉅亨網 美光財報前記憶體需求兩樣情！PC與手機買氣偏弱 大摩估HBM合約價翻倍 Yahoo股市 法人預期美光財測維持正向 HBM4市占率貼近整體 DRAM 水準 經濟日報 美光高點回檔32% 2027年前撿便宜好時機？ 三立新聞 記憶體重返榮耀？ 大摩揭美光「業績大利多」：穩定出貨就好 東森電視",
+    "role": "整合採納",
+    "google_fallback": true
+  },
+  "google_hot_rank": 18,
+  "image": "http://www.bing.com/th?id=ONUT.2i6b1yaboSXRh5-TcxDkuA&pid=News",
+  "supplemental_refs": [],
+  "updated_at": "2026-12-18T07:11:22+08:00",
+  "slot": "run_0711",
+  "sources": [
+    {
+      "tag": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5IaDhlbmVSUXhCU2thT3ZjcXkxNUJ0Y05BQTJ0c0t3WTE4TzVKb1E2TDEzdlBocWM0VElBMFAzUVRsQmhfUWtrelFjc0ZVcTg?oc=5",
+      "published_at": "2026-12-18T06:23:57+08:00",
+      "title": "〈財報〉美光Q1超預期 營收年增逾4倍 盤後卻跌逾5%",
+      "source": "鉅亨網",
+      "role": "整合採納"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.2i6b1yaboSXRh5-TcxDkuA&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 14:24:00 GMT",
+      "title": "美光營收暴增366%優於預期 盤後股價反跌逾5%",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2d0ce9424b8413d546746f59a3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%2585%2589%25E7%2587%259F%25E6%2594%25B6%25E6%259A%25B4%25E5%25A2%259E366-%25E5%2584%25AA%25E6%2596%25BC%25E9%25A0%2590%25E6%259C%259F-%25E7%259B%25A4%25E5%25BE%258C%25E8%2582%25A1%25E5%2583%25B9%25E5%258F%258D%25E8%25B7%258C%25E9%2580%25BE5-222448532.html&c=5585494728059091102&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 14:22:00 GMT",
+      "role": "相關新聞",
+      "source": "Anue鉅亨",
+      "image": "http://www.bing.com/th?id=ONUT.iwUZUHGALxL0JHh5m4EKCw&pid=News",
+      "title": "〈財報〉美光Q1超預期 營收年增逾4倍 盤後卻跌逾5%",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2d0ce9424b8413d546746f59a3&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6697258&c=17786449334964987460&mkt=zh-tw",
+      "tag": "相關新聞"
+    }
+  ],
+  "google_fallback": true,
+  "related_links": [
+    {
+      "image": "http://www.bing.com/th?id=ONUT.2i6b1yaboSXRh5-TcxDkuA&pid=News",
+      "role": "相關新聞",
+      "title": "美光營收暴增366%優於預期 盤後股價反跌逾5%",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2d0ce9424b8413d546746f59a3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%2585%2589%25E7%2587%259F%25E6%2594%25B6%25E6%259A%25B4%25E5%25A2%259E366-%25E5%2584%25AA%25E6%2596%25BC%25E9%25A0%2590%25E6%259C%259F-%25E7%259B%25A4%25E5%25BE%258C%25E8%2582%25A1%25E5%2583%25B9%25E5%258F%258D%25E8%25B7%258C%25E9%2580%25BE5-222448532.html&c=5585494728059091102&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 14:24:00 GMT"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 14:22:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Anue鉅亨",
+      "image": "http://www.bing.com/th?id=ONUT.iwUZUHGALxL0JHh5m4EKCw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b246c2d0ce9424b8413d546746f59a3&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6697258&c=17786449334964987460&mkt=zh-tw",
+      "title": "〈財報〉美光Q1超預期 營收年增逾4倍 盤後卻跌逾5%"
+    }
+  ],
+  "source_names": [
+    "鉅亨網",
+    "Yahoo奇摩新聞",
+    "Anue鉅亨"
+  ],
+  "tag": "半導體",
+  "google_hot_score": 8.15,
+  "category": "科技"
+}

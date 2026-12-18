@@ -1,0 +1,205 @@
+{
+  "generated_at": "2026-12-19T01:24:40+08:00",
+  "perspectives": {
+    "side_a": {
+      "points": [
+        "海軍艦隊指揮部證實宜陽軍艦於維修焊接時發生火警，造成1死2傷，將全力協助家屬處理撫卹與治喪事宜。",
+        "總統賴清德已指示國防部與海軍全力協助家屬，並要求查明原因、檢討工安，防止憾事重演。",
+        "海軍將全力配合憲檢機關調查，釐清火警確切發生原因與相關責任。"
+      ],
+      "label": "軍方與政府單位"
+    },
+    "side_b": {
+      "label": "",
+      "points": []
+    }
+  },
+  "tag": "軍事意外",
+  "needs_followup": false,
+  "category": "社會",
+  "article_file": "./articles/26/12/18/1218_宜陽軍艦_火警殉職.json",
+  "related_coverage": [
+    {
+      "role": "相關新聞",
+      "title": "宜陽軍艦失火1士官不幸殉職 賴清德要求查明原因檢討工安",
+      "source": "鏡週刊 on MSN",
+      "published_at": "Fri, 18 Dec 2026 05:21:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.jTjoJzFQ5iK1vm3PYdAD8Q&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AE%259C%25E9%2599%25BD%25E8%25BB%258D%25E8%2589%25A6%25E5%25A4%25B1%25E7%2581%25AB1%25E5%25A3%25AB%25E5%25AE%2598%25E4%25B8%258D%25E5%25B9%25B8%25E6%25AE%2589%25E8%2581%25B7-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E8%25A6%2581%25E6%25B1%2582%25E6%259F%25A5%25E6%2598%258E%25E5%258E%259F%25E5%259B%25A0%25E6%25AA%25A2%25E8%25A8%258E%25E5%25B7%25A5%25E5%25AE%2589%2far-AA2jRK7y&c=2194585593928732045&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 22:28:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9949285&c=9374996858104881155&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "title": "宜陽軍艦火警上士不幸殉職 賴總統：要求查明原因、檢討工安",
+      "image": "http://www.bing.com/th?id=ONUT.ELfhM37oyNN1ixmi7YV4Ng&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%259C%25E9%2599%25BD%25E8%25BB%258D%25E8%2589%25A6%25E7%2581%25AB%25E8%25AD%25A6-39%25E6%25AD%25B2%25E4%25B8%258A%25E5%25A3%25AB%25E6%25AE%2589%25E8%2581%25B7-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2593%2580%25E7%2597%259B%25E7%2599%25BC%25E8%2581%25B2-132200396.html&c=12843755077978236259&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Jmhd2Sze_gBdrpRfdHg08w&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 05:22:00 GMT",
+      "title": "宜陽軍艦火警「39歲上士殉職」 賴清德哀痛發聲"
+    },
+    {
+      "source": "三立新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d13e4a8441caa401d4b36b0213f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958066&c=11436109100707245173&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.CY5zl1cDDe9BUeFyRjILBw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 22:47:00 GMT",
+      "title": "「宜陽軍艦」火警！39歲士官殉職 賴清德指示：查明原因、檢討工安"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 04:35:25 GMT",
+      "title": "蘇澳軍港「宜陽號」軍艦火警！39歲上士送醫不治 傷亡名單曝光",
+      "role": "相關新聞",
+      "source": "SETN三立新聞網 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d13e4a8441caa401d4b36b0213f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%2598%2587%25E6%25BE%25B3%25E8%25BB%258D%25E6%25B8%25AF-%25E5%25AE%259C%25E9%2599%25BD%25E8%2599%259F-%25E8%25BB%258D%25E8%2589%25A6%25E7%2581%25AB%25E8%25AD%25A6-39%25E6%25AD%25B2%25E4%25B8%258A%25E5%25A3%25ABohca%25E9%2580%2581%25E9%2586%25AB%25E4%25B8%258D%25E6%25B2%25BB-%25E5%2582%25B7%25E4%25BA%25A1%25E5%2590%258D%25E5%2596%25AE%25E6%259B%259D%25E5%2585%2589%2far-AA2jQN3e&c=14767655171753252379&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.sbICgYDD3n3sWqGkJBXWyQ&pid=News",
+      "tag": "相關新聞"
+    }
+  ],
+  "google_hot_score": 19.23,
+  "google_fallback": true,
+  "content_type": "edition",
+  "fp": "1218_宜陽軍艦_火警殉職",
+  "primary_source": {
+    "google_hot_rank": 2,
+    "source": "東森新聞",
+    "published_at": "2026-12-18T18:38:00+08:00",
+    "role": "整合採納",
+    "title": "軍艦火警釀死 身分曝光",
+    "google_hot_score": 19.23,
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Qa055RTZiVlFKSXVFZlctcWtOcjZYSWFZMkdselBpb3pfVGNmbHJ4eEtLM2pNeWNORGJybjlUcTNEZG1MM3BISXpYMXFzR1R1cTVHWVp3?oc=5",
+    "google_fallback": true,
+    "summary": "軍艦火警釀死 身分曝光 東森新聞 焊接船板疑釀意外…宜陽軍艦船艙冒濃煙 39歲上士送醫不治 udn 宜陽軍艦火警上士殉職賴總統要求查明原因檢討工安| 政治 中央社 CNA 軍艦起火釀1死2傷！艦隊指揮部回應了 東森新聞 蘇澳宜陽艦士官救火受困殉職 海軍艦隊指揮部：全力協助撫卹 自由時報",
+    "batch_code": "N4",
+    "id": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Qa055RTZiVlFKSXVFZlctcWtOcjZYSWFZMkdselBpb3pfVGNmbHJ4eEtLM2pNeWNORGJybjlUcTNEZG1MM3BISXpYMXFzR1R1cTVHWVp3?oc=5"
+  },
+  "supplemental_refs": [],
+  "background": "海軍舷號939的「宜陽軍艦」於宜蘭縣蘇澳鎮乾塢營區進行廠級維修與船板焊接作業時，船艙突然起火並冒出大量濃煙，一度造成3名官兵受困。其中39歲的張姓上士在救火期間不幸受困，晚間被救出時已無呼吸心跳，經送醫搶救後宣告不治；另有2名官兵輕微嗆傷，包含28歲邱姓上尉診斷為一氧化碳中毒，所幸送醫後無生命危險。針對這起軍安事故，總統賴清德隨後表達深感哀痛與不捨，向殉職官兵家屬致上最深哀悼，並盼受傷人員早日康復。賴總統已指示國防部與海軍司令部全力協助家屬處理後續治喪與撫卹事宜，同時要求儘速查明起火原因，全面檢討工安環節，以避免類似憾事再次重演。海軍艦隊指揮部則表示，將全力配合憲兵及檢警單位調查，徹底釐清肇事責任。",
+  "notice": "",
+  "published_at": "2026-12-18T18:38:00+08:00",
+  "sources": [
+    {
+      "title": "軍艦火警釀死 身分曝光",
+      "source": "東森新聞",
+      "role": "整合採納",
+      "published_at": "2026-12-18T18:38:00+08:00",
+      "tag": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Qa055RTZiVlFKSXVFZlctcWtOcjZYSWFZMkdselBpb3pfVGNmbHJ4eEtLM2pNeWNORGJybjlUcTNEZG1MM3BISXpYMXFzR1R1cTVHWVp3?oc=5"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 05:21:00 GMT",
+      "title": "宜陽軍艦失火1士官不幸殉職 賴清德要求查明原因檢討工安",
+      "tag": "相關新聞",
+      "source": "鏡週刊 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AE%259C%25E9%2599%25BD%25E8%25BB%258D%25E8%2589%25A6%25E5%25A4%25B1%25E7%2581%25AB1%25E5%25A3%25AB%25E5%25AE%2598%25E4%25B8%258D%25E5%25B9%25B8%25E6%25AE%2589%25E8%2581%25B7-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E8%25A6%2581%25E6%25B1%2582%25E6%259F%25A5%25E6%2598%258E%25E5%258E%259F%25E5%259B%25A0%25E6%25AA%25A2%25E8%25A8%258E%25E5%25B7%25A5%25E5%25AE%2589%2far-AA2jRK7y&c=2194585593928732045&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.jTjoJzFQ5iK1vm3PYdAD8Q&pid=News"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9949285&c=9374996858104881155&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ELfhM37oyNN1ixmi7YV4Ng&pid=News",
+      "published_at": "Thu, 17 Dec 2026 22:28:00 GMT",
+      "title": "宜陽軍艦火警上士不幸殉職 賴總統：要求查明原因、檢討工安"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Jmhd2Sze_gBdrpRfdHg08w&pid=News",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%259C%25E9%2599%25BD%25E8%25BB%258D%25E8%2589%25A6%25E7%2581%25AB%25E8%25AD%25A6-39%25E6%25AD%25B2%25E4%25B8%258A%25E5%25A3%25AB%25E6%25AE%2589%25E8%2581%25B7-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2593%2580%25E7%2597%259B%25E7%2599%25BC%25E8%2581%25B2-132200396.html&c=12843755077978236259&mkt=zh-tw",
+      "title": "宜陽軍艦火警「39歲上士殉職」 賴清德哀痛發聲",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 05:22:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d13e4a8441caa401d4b36b0213f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958066&c=11436109100707245173&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 22:47:00 GMT",
+      "source": "三立新聞網",
+      "title": "「宜陽軍艦」火警！39歲士官殉職 賴清德指示：查明原因、檢討工安",
+      "image": "http://www.bing.com/th?id=ONUT.CY5zl1cDDe9BUeFyRjILBw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "source": "SETN三立新聞網 on MSN",
+      "published_at": "Fri, 18 Dec 2026 04:35:25 GMT",
+      "role": "相關新聞",
+      "title": "蘇澳軍港「宜陽號」軍艦火警！39歲上士送醫不治 傷亡名單曝光",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.sbICgYDD3n3sWqGkJBXWyQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d13e4a8441caa401d4b36b0213f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%2598%2587%25E6%25BE%25B3%25E8%25BB%258D%25E6%25B8%25AF-%25E5%25AE%259C%25E9%2599%25BD%25E8%2599%259F-%25E8%25BB%258D%25E8%2589%25A6%25E7%2581%25AB%25E8%25AD%25A6-39%25E6%25AD%25B2%25E4%25B8%258A%25E5%25A3%25ABohca%25E9%2580%2581%25E9%2586%25AB%25E4%25B8%258D%25E6%25B2%25BB-%25E5%2582%25B7%25E4%25BA%25A1%25E5%2590%258D%25E5%2596%25AE%25E6%259B%259D%25E5%2585%2589%2far-AA2jQN3e&c=14767655171753252379&mkt=zh-tw"
+    }
+  ],
+  "source_names": [
+    "東森新聞",
+    "鏡週刊 on MSN",
+    "聯合新聞網",
+    "Yahoo奇摩新聞",
+    "三立新聞網",
+    "SETN三立新聞網 on MSN"
+  ],
+  "importance_score": 51.5,
+  "image": "http://www.bing.com/th?id=ONUT.jTjoJzFQ5iK1vm3PYdAD8Q&pid=News",
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AE%259C%25E9%2599%25BD%25E8%25BB%258D%25E8%2589%25A6%25E5%25A4%25B1%25E7%2581%25AB1%25E5%25A3%25AB%25E5%25AE%2598%25E4%25B8%258D%25E5%25B9%25B8%25E6%25AE%2589%25E8%2581%25B7-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E8%25A6%2581%25E6%25B1%2582%25E6%259F%25A5%25E6%2598%258E%25E5%258E%259F%25E5%259B%25A0%25E6%25AA%25A2%25E8%25A8%258E%25E5%25B7%25A5%25E5%25AE%2589%2far-AA2jRK7y&c=2194585593928732045&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.jTjoJzFQ5iK1vm3PYdAD8Q&pid=News",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 05:21:00 GMT",
+      "title": "宜陽軍艦失火1士官不幸殉職 賴清德要求查明原因檢討工安",
+      "source": "鏡週刊 on MSN"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.ELfhM37oyNN1ixmi7YV4Ng&pid=News",
+      "role": "相關新聞",
+      "title": "宜陽軍艦火警上士不幸殉職 賴總統：要求查明原因、檢討工安",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9949285&c=9374996858104881155&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 22:28:00 GMT"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "宜陽軍艦火警「39歲上士殉職」 賴清德哀痛發聲",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d12e2d442c78c435bbc54853ead&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%259C%25E9%2599%25BD%25E8%25BB%258D%25E8%2589%25A6%25E7%2581%25AB%25E8%25AD%25A6-39%25E6%25AD%25B2%25E4%25B8%258A%25E5%25A3%25AB%25E6%25AE%2589%25E8%2581%25B7-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2593%2580%25E7%2597%259B%25E7%2599%25BC%25E8%2581%25B2-132200396.html&c=12843755077978236259&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Jmhd2Sze_gBdrpRfdHg08w&pid=News",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 05:22:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d13e4a8441caa401d4b36b0213f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958066&c=11436109100707245173&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "「宜陽軍艦」火警！39歲士官殉職 賴清德指示：查明原因、檢討工安",
+      "published_at": "Thu, 17 Dec 2026 22:47:00 GMT",
+      "source": "三立新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.CY5zl1cDDe9BUeFyRjILBw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "蘇澳軍港「宜陽號」軍艦火警！39歲上士送醫不治 傷亡名單曝光",
+      "image": "http://www.bing.com/th?id=ONUT.sbICgYDD3n3sWqGkJBXWyQ&pid=News",
+      "source": "SETN三立新聞網 on MSN",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 04:35:25 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d13e4a8441caa401d4b36b0213f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%2598%2587%25E6%25BE%25B3%25E8%25BB%258D%25E6%25B8%25AF-%25E5%25AE%259C%25E9%2599%25BD%25E8%2599%259F-%25E8%25BB%258D%25E8%2589%25A6%25E7%2581%25AB%25E8%25AD%25A6-39%25E6%25AD%25B2%25E4%25B8%258A%25E5%25A3%25ABohca%25E9%2580%2581%25E9%2586%25AB%25E4%25B8%258D%25E6%25B2%25BB-%25E5%2582%25B7%25E4%25BA%25A1%25E5%2590%258D%25E5%2596%25AE%25E6%259B%259D%25E5%2585%2589%2far-AA2jQN3e&c=14767655171753252379&mkt=zh-tw"
+    }
+  ],
+  "updated_at": "2026-12-19T01:24:40+08:00",
+  "google_hot_rank": 2,
+  "title": "宜陽軍艦蘇澳維修船艙起火 焊接作業釀1死2傷",
+  "slot": "run_0124"
+}

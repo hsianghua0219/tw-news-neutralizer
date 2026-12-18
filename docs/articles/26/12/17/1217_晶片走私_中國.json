@@ -1,138 +1,137 @@
 {
-  "content_type": "edition",
-  "notice": "相關出口管制與調查進展仍須以美中官方及我國經貿主管機關最新公告為準。",
-  "importance_score": 54.0,
-  "perspectives": {
-    "side_b": {
-      "label": "美國國會與行政部門",
-      "points": [
-        "外媒與美參議員將矛頭指向晶片走私問題，並要求清查高階晶片流向多國的紀錄。",
-        "美國商務部持續緊縮對中半導體與AI相關技術的出口管制，防堵灰色地帶。"
-      ]
+  "title": "外媒指台灣淪晶片走私中國震央 政院：密切溝通打擊",
+  "supplemental_refs": [],
+  "google_hot_rank": 15,
+  "published_at": "2026-12-17T16:50:43+08:00",
+  "related_links": [
+    {
+      "title": "美眾院三度否決《國防授權法案》 對中晶片管制措施恐受影響",
+      "published_at": "Wed, 16 Dec 2026 23:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702490-430701&c=6039507373911995073&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "工商時報"
     },
+    {
+      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
+      "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
+      "source": "公視新聞網 PNN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 22:43:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f03DD84EE37D91EBB9E276A3B14AF1A4C&c=1413210332486073971&mkt=zh-tw",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 04:45:00 GMT",
+      "role": "相關新聞",
+      "source": "知新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ipQaK-T-YWDMbNCHXk0qwA&pid=News",
+      "title": "美國擬增加晶片出口管制 經部：台美打擊不法已有數起案件進入司法調查"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 20:30:00 GMT",
+      "source": "鏡週刊",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104635&c=17347914714122890426&mkt=zh-tw",
+      "title": "輝達防走私新制 緯創林憲銘：不一定實施 談這行業「有人會消失」",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.iJrlGqKekFVVxeqv--rzKQ&pid=News"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 01:49:00 GMT",
+      "title": "台灣成走私中心！美國務院駐台官員半年前警告 至少12億美元晶片輸中",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9945282&c=8080046669592035498&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.3A4S7XKkk_PsQ__Byy8pVw&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞"
+    }
+  ],
+  "fp": "1217_晶片走私_中國",
+  "tag": "晶片管制",
+  "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+  "generated_at": "2026-12-17T22:10:59+08:00",
+  "perspectives": {
     "side_a": {
-      "label": "台灣政府與產業界",
       "points": [
         "行政院強調已與美方密切溝通，將持續打擊非法轉運與走私行為。",
         "經濟部針對美國商務部將半導體關鍵技術與EDA軟體納入出口管制進行評估與因應。",
         "產業界認為晶片管制將成常態，正持續觀察相關政策並配合法規布局。"
-      ]
+      ],
+      "label": "台灣政府與產業界"
+    },
+    "side_b": {
+      "points": [
+        "外媒與美參議員將矛頭指向晶片走私問題，並要求清查高階晶片流向多國的紀錄。",
+        "美國商務部持續緊縮對中半導體與AI相關技術的出口管制，防堵灰色地帶。"
+      ],
+      "label": "美國國會與行政部門"
     }
   },
-  "google_hot_score": 10.02,
-  "slot": "run_2210",
-  "category": "科技",
-  "title": "外媒指台灣淪晶片走私中國震央 政院：密切溝通打擊",
-  "related_links": [
+  "content_type": "edition",
+  "article_file": "./articles/26/12/17/1217_晶片走私_中國.json",
+  "importance_score": 54.0,
+  "background": "針對外媒報導指稱有大量高階晶片透過台灣等管道流入中國，涉及金額高達12億美元，引發國際高度關注。美國參議員進一步追查輝達（NVIDIA）等高階晶片是否透過轉運流向中國及其他相關國家，並將台灣等10國列入調查名單，凸顯跨國出口管制與防範走私灰色地帶的挑戰。對此，行政院與經濟部等相關部會回應表示，政府已與美方保持密切溝通，並持續打擊非法的轉運與走私行為。同時，美國商務部針對量子、半導體等關鍵軟體與技術擴大出口管制，其中涵蓋晶背供電相關EDA軟體及製程技術，也牽動我國半導體與AI供應鏈的布局。產業人士則認為，相關管制措施與新制將成為常態，企業正密切觀察後續發展並積極因應法規要求。",
+  "notice": "相關出口管制與調查進展仍須以美中官方及我國經貿主管機關最新公告為準。",
+  "sources": [
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702490-430701&c=6039507373911995073&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 23:56:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "title": "美眾院三度否決《國防授權法案》 對中晶片管制措施恐受影響",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "工商時報"
+      "role": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
+      "source": "自由財經",
+      "published_at": "2026-12-17T16:50:43+08:00",
+      "tag": "整合採納",
+      "title": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了"
     },
     {
+      "published_at": "Wed, 16 Dec 2026 23:56:00 GMT",
+      "title": "美眾院三度否決《國防授權法案》 對中晶片管制措施恐受影響",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "source": "工商時報",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702490-430701&c=6039507373911995073&mkt=zh-tw",
+      "role": "相關新聞"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw",
       "tag": "相關新聞",
       "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw",
       "source": "公視新聞網 PNN",
+      "role": "相關新聞",
       "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
       "published_at": "Wed, 16 Dec 2026 22:43:00 GMT"
     },
     {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ipQaK-T-YWDMbNCHXk0qwA&pid=News",
+      "title": "美國擬增加晶片出口管制 經部：台美打擊不法已有數起案件進入司法調查",
+      "published_at": "Thu, 17 Dec 2026 04:45:00 GMT",
       "source": "知新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f03DD84EE37D91EBB9E276A3B14AF1A4C&c=1413210332486073971&mkt=zh-tw",
-      "role": "相關新聞",
-      "title": "美國擬增加晶片出口管制 經部：台美打擊不法已有數起案件進入司法調查",
-      "image": "http://www.bing.com/th?id=ONUT.ipQaK-T-YWDMbNCHXk0qwA&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 04:45:00 GMT"
+      "tag": "相關新聞"
     },
     {
-      "published_at": "Wed, 16 Dec 2026 20:30:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104635&c=17347914714122890426&mkt=zh-tw",
       "image": "http://www.bing.com/th?id=ONUT.iJrlGqKekFVVxeqv--rzKQ&pid=News",
       "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "鏡週刊",
-      "title": "輝達防走私新制 緯創林憲銘：不一定實施 談這行業「有人會消失」"
-    },
-    {
-      "source": "聯合新聞網",
-      "published_at": "Thu, 17 Dec 2026 01:49:00 GMT",
-      "role": "相關新聞",
-      "title": "台灣成走私中心！美國務院駐台官員半年前警告 至少12億美元晶片輸中",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.3A4S7XKkk_PsQ__Byy8pVw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9945282&c=8080046669592035498&mkt=zh-tw"
-    }
-  ],
-  "needs_followup": false,
-  "updated_at": "2026-12-17T22:10:59+08:00",
-  "article_file": "./articles/26/12/17/1217_晶片走私_中國.json",
-  "supplemental_refs": [],
-  "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-  "generated_at": "2026-12-17T22:10:59+08:00",
-  "google_fallback": true,
-  "sources": [
-    {
-      "role": "整合採納",
-      "tag": "整合採納",
-      "source": "自由財經",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
-      "published_at": "2026-12-17T16:50:43+08:00",
-      "title": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了"
-    },
-    {
-      "source": "工商時報",
-      "title": "美眾院三度否決《國防授權法案》 對中晶片管制措施恐受影響",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 23:56:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702490-430701&c=6039507373911995073&mkt=zh-tw"
-    },
-    {
-      "published_at": "Wed, 16 Dec 2026 22:43:00 GMT",
-      "source": "公視新聞網 PNN",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
-      "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 04:45:00 GMT",
-      "title": "美國擬增加晶片出口管制 經部：台美打擊不法已有數起案件進入司法調查",
-      "tag": "相關新聞",
-      "source": "知新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.ipQaK-T-YWDMbNCHXk0qwA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f03DD84EE37D91EBB9E276A3B14AF1A4C&c=1413210332486073971&mkt=zh-tw"
-    },
-    {
       "source": "鏡週刊",
       "title": "輝達防走私新制 緯創林憲銘：不一定實施 談這行業「有人會消失」",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104635&c=17347914714122890426&mkt=zh-tw",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.iJrlGqKekFVVxeqv--rzKQ&pid=News",
       "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104635&c=17347914714122890426&mkt=zh-tw",
       "published_at": "Wed, 16 Dec 2026 20:30:00 GMT"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9945282&c=8080046669592035498&mkt=zh-tw",
-      "published_at": "Thu, 17 Dec 2026 01:49:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.3A4S7XKkk_PsQ__Byy8pVw&pid=News",
+      "role": "相關新聞",
       "title": "台灣成走私中心！美國務院駐台官員半年前警告 至少12億美元晶片輸中",
       "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "聯合新聞網"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9945282&c=8080046669592035498&mkt=zh-tw",
+      "source": "聯合新聞網",
+      "published_at": "Thu, 17 Dec 2026 01:49:00 GMT"
     }
   ],
-  "published_at": "2026-12-17T16:50:43+08:00",
+  "slot": "run_2210",
   "source_names": [
     "自由財經",
     "工商時報",
@@ -141,68 +140,69 @@
     "鏡週刊",
     "聯合新聞網"
   ],
-  "fp": "1217_晶片走私_中國",
-  "background": "針對外媒報導指稱有大量高階晶片透過台灣等管道流入中國，涉及金額高達12億美元，引發國際高度關注。美國參議員進一步追查輝達（NVIDIA）等高階晶片是否透過轉運流向中國及其他相關國家，並將台灣等10國列入調查名單，凸顯跨國出口管制與防範走私灰色地帶的挑戰。對此，行政院與經濟部等相關部會回應表示，政府已與美方保持密切溝通，並持續打擊非法的轉運與走私行為。同時，美國商務部針對量子、半導體等關鍵軟體與技術擴大出口管制，其中涵蓋晶背供電相關EDA軟體及製程技術，也牽動我國半導體與AI供應鏈的布局。產業人士則認為，相關管制措施與新制將成為常態，企業正密切觀察後續發展並積極因應法規要求。",
-  "tag": "晶片管制",
+  "primary_source": {
+    "google_hot_rank": 15,
+    "role": "整合採納",
+    "google_hot_score": 10.02,
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
+    "batch_code": "N12",
+    "google_fallback": true,
+    "published_at": "2026-12-17T16:50:43+08:00",
+    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
+    "summary": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了 自由財經 黃仁勳風暴越燒越大！不只盧特尼克 美議員將矛頭指向FBI 自由財經 共和黨想拉他下台也沒用？盧特尼克常深夜熱線川普 數十年交情撐過多次風暴 Yahoo股市 美參議員追查輝達晶片是否流入中國台灣等10國列入調查| 國際 中央社 CNA 美國管制堵不住？中國改租美國算力 微信還有人兜售輝達晶片 ETtoday財經雲",
+    "title": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了",
+    "source": "自由財經"
+  },
+  "category": "科技",
+  "needs_followup": false,
+  "google_hot_score": 10.02,
   "related_coverage": [
     {
-      "source": "工商時報",
-      "title": "美眾院三度否決《國防授權法案》 對中晶片管制措施恐受影響",
+      "tag": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261217702490-430701&c=6039507373911995073&mkt=zh-tw",
-      "role": "相關新聞",
+      "source": "工商時報",
       "published_at": "Wed, 16 Dec 2026 23:56:00 GMT",
+      "title": "美眾院三度否決《國防授權法案》 對中晶片管制措施恐受影響",
       "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
-      "tag": "相關新聞"
+      "role": "相關新聞"
     },
     {
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw",
+      "source": "公視新聞網 PNN",
+      "tag": "相關新聞",
+      "role": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 22:43:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
-      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "source": "公視新聞網 PNN"
+      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題"
     },
     {
-      "image": "http://www.bing.com/th?id=ONUT.ipQaK-T-YWDMbNCHXk0qwA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f03DD84EE37D91EBB9E276A3B14AF1A4C&c=1413210332486073971&mkt=zh-tw",
-      "published_at": "Thu, 17 Dec 2026 04:45:00 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞",
       "source": "知新聞",
-      "title": "美國擬增加晶片出口管制 經部：台美打擊不法已有數起案件進入司法調查"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edba33404793b44e0af73cc2767d&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f03DD84EE37D91EBB9E276A3B14AF1A4C&c=1413210332486073971&mkt=zh-tw",
+      "title": "美國擬增加晶片出口管制 經部：台美打擊不法已有數起案件進入司法調查",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 04:45:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ipQaK-T-YWDMbNCHXk0qwA&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104635&c=17347914714122890426&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.iJrlGqKekFVVxeqv--rzKQ&pid=News",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 20:30:00 GMT",
+      "role": "相關新聞",
+      "title": "輝達防走私新制 緯創林憲銘：不一定實施 談這行業「有人會消失」",
+      "source": "鏡週刊"
     },
     {
       "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.iJrlGqKekFVVxeqv--rzKQ&pid=News",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fmirrordaily_104635&c=17347914714122890426&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 20:30:00 GMT",
-      "source": "鏡週刊",
-      "title": "輝達防走私新制 緯創林憲銘：不一定實施 談這行業「有人會消失」"
-    },
-    {
-      "title": "台灣成走私中心！美國務院駐台官員半年前警告 至少12億美元晶片輸中",
-      "published_at": "Thu, 17 Dec 2026 01:49:00 GMT",
       "source": "聯合新聞網",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23edbb48ad4bc0b0acdf0773a520bb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6811%2f9945282&c=8080046669592035498&mkt=zh-tw",
-      "tag": "相關新聞",
       "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.3A4S7XKkk_PsQ__Byy8pVw&pid=News"
+      "image": "http://www.bing.com/th?id=ONUT.3A4S7XKkk_PsQ__Byy8pVw&pid=News",
+      "published_at": "Thu, 17 Dec 2026 01:49:00 GMT",
+      "title": "台灣成走私中心！美國務院駐台官員半年前警告 至少12億美元晶片輸中"
     }
   ],
-  "google_hot_rank": 15,
-  "primary_source": {
-    "role": "整合採納",
-    "google_fallback": true,
-    "summary": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了 自由財經 黃仁勳風暴越燒越大！不只盧特尼克 美議員將矛頭指向FBI 自由財經 共和黨想拉他下台也沒用？盧特尼克常深夜熱線川普 數十年交情撐過多次風暴 Yahoo股市 美參議員追查輝達晶片是否流入中國台灣等10國列入調查| 國際 中央社 CNA 美國管制堵不住？中國改租美國算力 微信還有人兜售輝達晶片 ETtoday財經雲",
-    "title": "台灣淪晶片走私中國「震央」？AIT官員早示警 走私金額曝光了",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
-    "google_hot_rank": 15,
-    "google_hot_score": 10.02,
-    "batch_code": "N12",
-    "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9QdTJxOUt0ODZZUFZTNFpmcDl0eWNtbExqSXBacVpaR2laOFlUdnF4ZUNQYzJ4c2g0RUVkdUxrZ1dQVDUxNHlyWE9Nc3AyUGpzOWpPRlk0cnNvbGJxN21j0gFkQVVfeXFMT1N1WXd2ZmYxUzN3N09lTVo3Z1JJV1o3bmp4b19qVkctcHgyZkZmWE5QTVozTlBneDVxTThoZmtUTWRqeVRCNlExTVhkTHpZQXFwczkzYXhFZ1ZuUDl5Ml9CbC1zeQ?oc=5",
-    "source": "自由財經",
-    "published_at": "2026-12-17T16:50:43+08:00"
-  }
+  "updated_at": "2026-12-17T22:10:59+08:00",
+  "google_fallback": true
 }

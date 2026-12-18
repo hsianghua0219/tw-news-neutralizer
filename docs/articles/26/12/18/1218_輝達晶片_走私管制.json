@@ -1,0 +1,209 @@
+{
+  "source_names": [
+    "Yahoo股市",
+    "工商時報",
+    "Newtalk新聞",
+    "聯合新聞網",
+    "Yahoo奇摩新聞",
+    "公視新聞網 PNN"
+  ],
+  "updated_at": "2026-12-19T01:24:40+08:00",
+  "tag": "晶片管制",
+  "google_hot_rank": 11,
+  "slot": "run_0124",
+  "importance_score": 58.9,
+  "background": "美國商務部長盧特尼克（Howard Lutnick）近日於國會聽證會明確表示，將針對高階人工智慧（AI）晶片非法流入中國的問題展開嚴厲調查。商務部研擬要求晶片製造商落實「了解你的客戶」（KYC）審查，範圍須涵蓋至「客戶的客戶的客戶」，並考慮推動在晶片中內建追蹤技術。若偵測到晶片被非法轉運至受管制地區，美方不排除透過技術手段使其「變磚」（失去功能），以確保美國尖端技術不被用於軍事用途。此項政策動向源於市場對輝達（NVIDIA）晶片透過迂迴管道進入中國市場的疑慮。盧特尼克透露，輝達執行長黃仁勳曾私下表達對出口管制的擔憂，認為嚴格限制可能導致該公司損失高達400億美元的潛在生意。然而，美方立場堅定，強調國家安全優先於商業利益。與此同時，中國本土廠商如華為正加速研發，目標在2027年將AI晶片出貨量提升至200萬顆，試圖填補因美方管制留下的市場真空。在供應鏈端，台灣近期發生的晶片走私案引發高度關注。鴻海旗下子公司鴻佰科技（Ingrasys）傳出近百片輝達晶片遭竊並疑似轉售，目前已有11名涉案人員遭收押。此事件凸顯了現行監管制度的漏洞。目前台灣《貿易法》對於AI晶片出口中國的違規行為，最高僅處以新台幣300萬元的行政罰鍰，刑事責任門檻較高，被外界認為缺乏足夠嚇阻力。為因應國際壓力並維護半導體供應鏈地位，台灣行政與立法部門正研擬修正《貿易法》。草案擬將違法出口或以「迂迴手段」轉運特定戰略性高科技貨品至中國的刑責，提高至最高10年有期徒刑。此舉旨在向美方展現台灣落實出口管制的決心，防止台廠成為規避制裁的破口。專家分析，隨著美方審查趨嚴，半導體業者將面臨更高的合規成本，必須在追求業績成長與遵守地緣政治規範間取得平衡。",
+  "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+  "notice": "台灣《貿易法》修正草案尚在審議階段，相關出口管制規範應以經濟部最新公告為準；涉及刑事案件部分已進入司法程序，應尊重無罪推定原則。",
+  "supplemental_refs": [],
+  "perspectives": {
+    "side_a": {
+      "points": [
+        "要求落實KYC審查至供應鏈末端，嚴防AI技術流向受管制地區。",
+        "研擬晶片內建追蹤與遠端鎖定技術，確保出口管制具備實質執行力。",
+        "強調國家安全利益高於企業營收，將對未落實審查之企業處以重罰。"
+      ],
+      "label": "美國政府與監管機構"
+    },
+    "side_b": {
+      "points": [
+        "輝達等業者憂心過度管制將導致鉅額營收損失，並加速中國本土晶片替代進程。",
+        "台灣立委推動修法將違法出口刑責提高至10年，以彌補行政罰鍰嚇阻力不足之缺口。",
+        "業者面臨合規成本大幅增加，需在維持美方信任與市場競爭力間尋求平衡。"
+      ],
+      "label": "產業代表與台灣立法機關"
+    }
+  },
+  "generated_at": "2026-12-19T01:24:40+08:00",
+  "category": "科技",
+  "article_file": "./articles/26/12/18/1218_輝達晶片_走私管制.json",
+  "content_type": "edition",
+  "related_links": [
+    {
+      "source": "工商時報",
+      "published_at": "Fri, 18 Dec 2026 07:22:00 GMT",
+      "tag": "相關新聞",
+      "title": "《國際產業》挑戰輝達！傳華為拚AI晶片出貨突破200萬顆 現實狠打臉",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218701493-430701&c=2188299285196859584&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-18%2f1077751&c=3185988667024326555&mkt=zh-tw",
+      "title": "AI晶片需求炸裂！全球前十大IC設計營收暴增81% 輝達吃下65%市占",
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 08:49:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.ndYtAhpT5JY3WsV38gW8sw&pid=News",
+      "source": "Newtalk新聞",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 06:06:00 GMT",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.iiWWOWEQzI84G8c8CSTkbg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9948478&c=9048142092144587496&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "查輝達卻重壓持股？美40議員最高抱6,200萬美元 民主黨遠超共和黨"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d170377448a8f43eb75460e92b0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25BB%25A0%25E5%2595%2586%25E8%258B%25A5%25E5%25B0%258A%25E5%25BE%25AA%25E7%25BE%258E%25E5%259C%258B%25E5%259A%25B4%25E5%258E%25B2ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E8%25A6%258F%25E5%25AE%259A-%25E6%2581%2590%25E9%2581%25AD%25E5%2588%25B0%25E7%25BE%258E%25E4%25B8%25AD%25E6%25B3%2595%25E5%25BE%258B%25E9%25AB%2594%25E7%25B3%25BB%25E5%25A4%25BE%25E6%25AE%25BA-071000934.html&c=11774701680292225542&mkt=zh-tw",
+      "title": "台灣廠商若尊循美國嚴厲AI晶片管制規定 恐遭到美中法律體系夾殺",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.soXYhxKhGIfaTiNf2e7TWQ&pid=News",
+      "published_at": "Thu, 17 Dec 2026 23:10:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d170377448a8f43eb75460e92b0&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
+      "source": "公視新聞網 PNN",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 13:31:00 GMT"
+    }
+  ],
+  "title": "美商務部擬強化AI晶片追蹤機制 嚴查輝達產品流向並落實KYC審查",
+  "needs_followup": false,
+  "fp": "1218_輝達晶片_走私管制",
+  "published_at": "2026-12-18T16:11:36+08:00",
+  "google_fallback": true,
+  "related_coverage": [
+    {
+      "published_at": "Fri, 18 Dec 2026 07:22:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218701493-430701&c=2188299285196859584&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "工商時報",
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "title": "《國際產業》挑戰輝達！傳華為拚AI晶片出貨突破200萬顆 現實狠打臉"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "AI晶片需求炸裂！全球前十大IC設計營收暴增81% 輝達吃下65%市占",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-18%2f1077751&c=3185988667024326555&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.ndYtAhpT5JY3WsV38gW8sw&pid=News",
+      "published_at": "Fri, 18 Dec 2026 08:49:00 GMT",
+      "source": "Newtalk新聞",
+      "role": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 06:06:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9948478&c=9048142092144587496&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.iiWWOWEQzI84G8c8CSTkbg&pid=News",
+      "title": "查輝達卻重壓持股？美40議員最高抱6,200萬美元 民主黨遠超共和黨"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d170377448a8f43eb75460e92b0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25BB%25A0%25E5%2595%2586%25E8%258B%25A5%25E5%25B0%258A%25E5%25BE%25AA%25E7%25BE%258E%25E5%259C%258B%25E5%259A%25B4%25E5%258E%25B2ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E8%25A6%258F%25E5%25AE%259A-%25E6%2581%2590%25E9%2581%25AD%25E5%2588%25B0%25E7%25BE%258E%25E4%25B8%25AD%25E6%25B3%2595%25E5%25BE%258B%25E9%25AB%2594%25E7%25B3%25BB%25E5%25A4%25BE%25E6%25AE%25BA-071000934.html&c=11774701680292225542&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 23:10:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.soXYhxKhGIfaTiNf2e7TWQ&pid=News",
+      "title": "台灣廠商若尊循美國嚴厲AI晶片管制規定 恐遭到美中法律體系夾殺"
+    },
+    {
+      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
+      "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
+      "published_at": "Thu, 17 Dec 2026 13:31:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d170377448a8f43eb75460e92b0&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN"
+    }
+  ],
+  "sources": [
+    {
+      "tag": "整合採納",
+      "published_at": "2026-12-18T16:11:36+08:00",
+      "url": "https://news.google.com/rss/articles/CBMimANBVV95cUxOZEhISXVuendhVm5OejJzZVpLNl9OcEYyNzhBVXA1aHpXSmRkV3QzT3NHdHJ1ZVpoaEFPVzRUUFB5UTFxNTlTNGQybFZIdW1OWmNMRk5fc2RpYXdtdHNvZXhESkFab1UyZGxlR2EwblhtZWhCbXc5em1uQkd0SXdpek44MHBNQzFJRVhkU2JpWjRhMzV5NEJTZEd3LWlkMkFXNkFXRDFBMEdBTHB2RG9aaGJrbkw4ZHdLODdZU0VUT1BxWmJNZDVnTnV0MUQtZEZRRWRSaGRfeEl2SVFBUVktVjVxcDY5ZTR5Tks3emNZWHVCbTJ1LVN2LWt6cGxtczNKX0FwaWNCd0RWd0FvdjZ3Q3FTaTJYNUp3cEJ0SzhMNE94M2gySTVQTHk0SGFMTkNYTk1VR2tIU3NQbURVcllldmNUbTZTMjF5R0tNcmx5UVBOb3JwQUVGRzcyYm1DU1RnSUR2SHBqYm1xRDUza1hQYUtfTnFrLTV1T1NiM2dhaWhVODV3X3FzM1hMOHRKM3NpdVVZY21UVFo?oc=5",
+      "role": "整合採納",
+      "source": "Yahoo股市",
+      "title": "輝達晶片進大陸就「變磚」？外媒揭驚人代價 2大晶片廠恐被拖下水"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News",
+      "role": "相關新聞",
+      "published_at": "Fri, 18 Dec 2026 07:22:00 GMT",
+      "title": "《國際產業》挑戰輝達！傳華為拚AI晶片出貨突破200萬顆 現實狠打臉",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261218701493-430701&c=2188299285196859584&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "工商時報"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "Newtalk新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-18%2f1077751&c=3185988667024326555&mkt=zh-tw",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.ndYtAhpT5JY3WsV38gW8sw&pid=News",
+      "published_at": "Fri, 18 Dec 2026 08:49:00 GMT",
+      "title": "AI晶片需求炸裂！全球前十大IC設計營收暴增81% 輝達吃下65%市占"
+    },
+    {
+      "title": "查輝達卻重壓持股？美40議員最高抱6,200萬美元 民主黨遠超共和黨",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.iiWWOWEQzI84G8c8CSTkbg&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d167cea4124a6d482f431c4cf8a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f12806%2f9948478&c=9048142092144587496&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "published_at": "Fri, 18 Dec 2026 06:06:00 GMT"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.soXYhxKhGIfaTiNf2e7TWQ&pid=News",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d170377448a8f43eb75460e92b0&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%25BB%25A0%25E5%2595%2586%25E8%258B%25A5%25E5%25B0%258A%25E5%25BE%25AA%25E7%25BE%258E%25E5%259C%258B%25E5%259A%25B4%25E5%258E%25B2ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E8%25A6%258F%25E5%25AE%259A-%25E6%2581%2590%25E9%2581%25AD%25E5%2588%25B0%25E7%25BE%258E%25E4%25B8%25AD%25E6%25B3%2595%25E5%25BE%258B%25E9%25AB%2594%25E7%25B3%25BB%25E5%25A4%25BE%25E6%25AE%25BA-071000934.html&c=11774701680292225542&mkt=zh-tw",
+      "title": "台灣廠商若尊循美國嚴厲AI晶片管制規定 恐遭到美中法律體系夾殺",
+      "published_at": "Thu, 17 Dec 2026 23:10:00 GMT",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "公視新聞網 PNN",
+      "image": "http://www.bing.com/th?id=ONUT.0b9lMMB9z0NQSh0oL4GiaQ&pid=News",
+      "published_at": "Thu, 17 Dec 2026 13:31:00 GMT",
+      "title": "美商務部長將赴參議院作證 將聚焦輝達晶片管制議題",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d170377448a8f43eb75460e92b0&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840522&c=16689438810586817348&mkt=zh-tw"
+    }
+  ],
+  "google_hot_score": 12.67,
+  "primary_source": {
+    "title": "輝達晶片進大陸就「變磚」？外媒揭驚人代價 2大晶片廠恐被拖下水",
+    "google_fallback": true,
+    "google_hot_rank": 11,
+    "summary": "輝達晶片進大陸就「變磚」？外媒揭驚人代價 2大晶片廠恐被拖下水 Yahoo股市 黃仁勳三重壓力夾擊 復職後再陷去留危機 Yahoo新聞 就是要查「客戶的客戶的客戶」 盧特尼克：輝達若沒做好KYC重罰 自由財經 狂提台灣、還要讓晶片變磚頭！盧特尼克聽證會6大重點 天下雜誌 輝達股價飆1成盤後又跌…盧特尼克聽證被封戰神，談黃仁勳怨上兆生意沒了、中國攻台美國麻煩大…7重點整理 今周刊",
+    "role": "整合採納",
+    "source": "Yahoo股市",
+    "published_at": "2026-12-18T16:11:36+08:00",
+    "id": "https://news.google.com/rss/articles/CBMimANBVV95cUxOZEhISXVuendhVm5OejJzZVpLNl9OcEYyNzhBVXA1aHpXSmRkV3QzT3NHdHJ1ZVpoaEFPVzRUUFB5UTFxNTlTNGQybFZIdW1OWmNMRk5fc2RpYXdtdHNvZXhESkFab1UyZGxlR2EwblhtZWhCbXc5em1uQkd0SXdpek44MHBNQzFJRVhkU2JpWjRhMzV5NEJTZEd3LWlkMkFXNkFXRDFBMEdBTHB2RG9aaGJrbkw4ZHdLODdZU0VUT1BxWmJNZDVnTnV0MUQtZEZRRWRSaGRfeEl2SVFBUVktVjVxcDY5ZTR5Tks3emNZWHVCbTJ1LVN2LWt6cGxtczNKX0FwaWNCd0RWd0FvdjZ3Q3FTaTJYNUp3cEJ0SzhMNE94M2gySTVQTHk0SGFMTkNYTk1VR2tIU3NQbURVcllldmNUbTZTMjF5R0tNcmx5UVBOb3JwQUVGRzcyYm1DU1RnSUR2SHBqYm1xRDUza1hQYUtfTnFrLTV1T1NiM2dhaWhVODV3X3FzM1hMOHRKM3NpdVVZY21UVFo?oc=5",
+    "batch_code": "N7",
+    "url": "https://news.google.com/rss/articles/CBMimANBVV95cUxOZEhISXVuendhVm5OejJzZVpLNl9OcEYyNzhBVXA1aHpXSmRkV3QzT3NHdHJ1ZVpoaEFPVzRUUFB5UTFxNTlTNGQybFZIdW1OWmNMRk5fc2RpYXdtdHNvZXhESkFab1UyZGxlR2EwblhtZWhCbXc5em1uQkd0SXdpek44MHBNQzFJRVhkU2JpWjRhMzV5NEJTZEd3LWlkMkFXNkFXRDFBMEdBTHB2RG9aaGJrbkw4ZHdLODdZU0VUT1BxWmJNZDVnTnV0MUQtZEZRRWRSaGRfeEl2SVFBUVktVjVxcDY5ZTR5Tks3emNZWHVCbTJ1LVN2LWt6cGxtczNKX0FwaWNCd0RWd0FvdjZ3Q3FTaTJYNUp3cEJ0SzhMNE94M2gySTVQTHk0SGFMTkNYTk1VR2tIU3NQbURVcllldmNUbTZTMjF5R0tNcmx5UVBOb3JwQUVGRzcyYm1DU1RnSUR2SHBqYm1xRDUza1hQYUtfTnFrLTV1T1NiM2dhaWhVODV3X3FzM1hMOHRKM3NpdVVZY21UVFo?oc=5",
+    "google_hot_score": 12.67
+  }
+}

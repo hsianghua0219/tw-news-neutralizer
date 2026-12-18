@@ -1,114 +1,114 @@
 {
-  "published_at": "2026-12-17T18:35:38+08:00",
-  "fp": "1217_吳克群_中國文聯",
-  "generated_at": "2026-12-17T20:24:19+08:00",
-  "sources": [
-    {
-      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
-      "url": "https://www.cna.com.tw/news/acn/202612170299.aspx",
-      "published_at": "2026-12-17T18:35:38+08:00",
-      "tag": "整合採納",
-      "source": "中央通訊社",
-      "role": "整合採納"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.VBMSyqtc5AakzYqbTPzBXQ&pid=News",
-      "tag": "相關新聞",
-      "source": "ctinews",
-      "title": "吳克群加入文聯喊「罰再多都願意」 梁文傑：形同效忠非身不由己",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 22:22:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fbyWjMvQ8nY&c=3825149778661822869&mkt=zh-tw"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "role": "相關新聞",
-      "source": "華視新聞網",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 20:35:00 GMT",
-      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113118.html&c=17653911701794536689&mkt=zh-tw"
-    },
-    {
-      "title": "吳克群出席中國文聯 行政院表態：若違法且傷害台灣絕不寬容依法裁處 - 三立新聞",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE95UkJvRmJhVTZKdGNYbmo2SzhEeXRkX250VHpFUW1BSUFZX2p0cW13Z0VzNTR1aW9jYm1DNExMZE9sUGN1X3hGMtIBTEFVX3lxTFBYM2Q1ZlNNNUJYMWtnNWdvTXJnUmNEVkUwemNKRWd0VEh6RGdIUS0wanV2S0k4ek9mcUJZUG5SVDcwM1dxY3Z1azVUbDU?oc=5",
-      "published_at": "Thu, 17 Dec 2026 06:33:00 GMT",
-      "tag": "相關新聞",
-      "source": "三立新聞",
-      "role": "相關新聞"
-    }
-  ],
   "article_file": "./articles/26/12/17/1217_吳克群_中國文聯.json",
+  "needs_followup": false,
+  "content_type": "digest",
+  "slot": "run_2024",
+  "fp": "1217_吳克群_中國文聯",
+  "title": "吳克群出席中國文聯 陸委會：加入即向中共效忠",
+  "importance_score": 37.8,
   "primary_source": {
-    "source": "中央通訊社",
-    "url": "https://www.cna.com.tw/news/acn/202612170299.aspx",
-    "id": "https://www.cna.com.tw/news/acn/202612170299.aspx",
-    "role": "整合採納",
-    "summary": "（中央社記者呂佳蓉台北17日電）藝人吳克群以「正式代表」身分出席中國文聯、中國作協全國代表大會，引發爭議。陸委會發言人梁文傑今天表示，文聯是中國共產黨的外圍組織，是中共的一環，加入文聯就是向中共效忠。",
     "google_hot_rank": 9,
+    "url": "https://www.cna.com.tw/news/acn/202612170299.aspx",
+    "google_hot_score": 14.06,
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/acn/202612170299.aspx",
     "batch_code": "N6",
     "google_hot_matched": true,
-    "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
+    "summary": "（中央社記者呂佳蓉台北17日電）藝人吳克群以「正式代表」身分出席中國文聯、中國作協全國代表大會，引發爭議。陸委會發言人梁文傑今天表示，文聯是中國共產黨的外圍組織，是中共的一環，加入文聯就是向中共效忠。",
     "published_at": "2026-12-17T18:35:38+08:00",
-    "google_hot_score": 14.06
+    "source": "中央通訊社",
+    "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠"
   },
+  "generated_at": "2026-12-17T20:24:19+08:00",
   "perspectives": {
     "side_b": {
       "points": [],
       "label": ""
     },
     "side_a": {
-      "label": "重點整理",
-      "points": []
+      "points": [],
+      "label": "重點整理"
     }
   },
-  "content_type": "digest",
+  "published_at": "2026-12-17T18:35:38+08:00",
+  "image": "http://www.bing.com/th?id=ONUT.VBMSyqtc5AakzYqbTPzBXQ&pid=News",
   "background": "藝人吳克群以正式代表身分出席中國文聯大會，陸委會表示文聯為中共外圍組織，加入即視為向中共效忠。",
-  "slot": "run_2024",
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "google_hot_rank": 9,
-  "google_hot_matched": true,
+  "supplemental_refs": [],
+  "category": "政治",
+  "notice": "",
   "related_links": [
     {
-      "title": "吳克群加入文聯喊「罰再多都願意」 梁文傑：形同效忠非身不由己",
-      "source": "ctinews",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fbyWjMvQ8nY&c=3825149778661822869&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.VBMSyqtc5AakzYqbTPzBXQ&pid=News",
       "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 22:22:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.VBMSyqtc5AakzYqbTPzBXQ&pid=News"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fbyWjMvQ8nY&c=3825149778661822869&mkt=zh-tw",
+      "title": "吳克群加入文聯喊「罰再多都願意」 梁文傑：形同效忠非身不由己",
+      "tag": "相關新聞",
+      "source": "ctinews",
+      "published_at": "Wed, 16 Dec 2026 22:22:00 GMT"
     },
     {
-      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 20:35:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
       "source": "華視新聞網",
       "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 20:35:00 GMT",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113118.html&c=17653911701794536689&mkt=zh-tw"
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113118.html&c=17653911701794536689&mkt=zh-tw",
+      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠"
     },
     {
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE95UkJvRmJhVTZKdGNYbmo2SzhEeXRkX250VHpFUW1BSUFZX2p0cW13Z0VzNTR1aW9jYm1DNExMZE9sUGN1X3hGMtIBTEFVX3lxTFBYM2Q1ZlNNNUJYMWtnNWdvTXJnUmNEVkUwemNKRWd0VEh6RGdIUS0wanV2S0k4ek9mcUJZUG5SVDcwM1dxY3Z1azVUbDU?oc=5",
       "source": "三立新聞",
-      "title": "吳克群出席中國文聯 行政院表態：若違法且傷害台灣絕不寬容依法裁處 - 三立新聞",
-      "role": "相關新聞",
       "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE95UkJvRmJhVTZKdGNYbmo2SzhEeXRkX250VHpFUW1BSUFZX2p0cW13Z0VzNTR1aW9jYm1DNExMZE9sUGN1X3hGMtIBTEFVX3lxTFBYM2Q1ZlNNNUJYMWtnNWdvTXJnUmNEVkUwemNKRWd0VEh6RGdIUS0wanV2S0k4ek9mcUJZUG5SVDcwM1dxY3Z1azVUbDU?oc=5",
+      "title": "吳克群出席中國文聯 行政院表態：若違法且傷害台灣絕不寬容依法裁處 - 三立新聞",
       "published_at": "Thu, 17 Dec 2026 06:33:00 GMT"
     }
   ],
-  "notice": "",
   "google_hot_score": 14.06,
-  "needs_followup": false,
-  "category": "政治",
   "source_names": [
     "中央通訊社",
     "ctinews",
     "華視新聞網",
     "三立新聞"
   ],
-  "image": "http://www.bing.com/th?id=ONUT.VBMSyqtc5AakzYqbTPzBXQ&pid=News",
-  "title": "吳克群出席中國文聯 陸委會：加入即向中共效忠",
-  "supplemental_refs": [],
+  "google_hot_rank": 9,
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "google_hot_matched": true,
   "tag": "兩岸交流",
-  "importance_score": 37.8
+  "sources": [
+    {
+      "role": "整合採納",
+      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
+      "url": "https://www.cna.com.tw/news/acn/202612170299.aspx",
+      "tag": "整合採納",
+      "published_at": "2026-12-17T18:35:38+08:00",
+      "source": "中央通訊社"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 22:22:00 GMT",
+      "tag": "相關新聞",
+      "title": "吳克群加入文聯喊「罰再多都願意」 梁文傑：形同效忠非身不由己",
+      "source": "ctinews",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fbyWjMvQ8nY&c=3825149778661822869&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.VBMSyqtc5AakzYqbTPzBXQ&pid=News"
+    },
+    {
+      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4bfac7b478b83879904bed8038e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113118.html&c=17653911701794536689&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 20:35:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "source": "華視新聞網"
+    },
+    {
+      "tag": "相關新聞",
+      "source": "三立新聞",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE95UkJvRmJhVTZKdGNYbmo2SzhEeXRkX250VHpFUW1BSUFZX2p0cW13Z0VzNTR1aW9jYm1DNExMZE9sUGN1X3hGMtIBTEFVX3lxTFBYM2Q1ZlNNNUJYMWtnNWdvTXJnUmNEVkUwemNKRWd0VEh6RGdIUS0wanV2S0k4ek9mcUJZUG5SVDcwM1dxY3Z1azVUbDU?oc=5",
+      "published_at": "Thu, 17 Dec 2026 06:33:00 GMT",
+      "title": "吳克群出席中國文聯 行政院表態：若違法且傷害台灣絕不寬容依法裁處 - 三立新聞",
+      "role": "相關新聞"
+    }
+  ]
 }

@@ -1,0 +1,93 @@
+{
+  "primary_source": {
+    "batch_code": "N10",
+    "role": "整合採納",
+    "published_at": "2026-12-18T10:05:06+08:00",
+    "google_hot_score": 7.55,
+    "google_hot_rank": 19,
+    "id": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8wVlJFOTN1S1pLMmFrTWx2T3ZWVXBhR19IMEFyUXJzbXoxbXQ1eUxYUW5wVkNkY2tPNnZ3bXUwLVVXRVV3b1lfQVlnSQ?oc=5",
+    "source": "鉅亨網",
+    "summary": "Google Finance iOS應用全球上線，此前已於6月推出Android版 鉅亨網",
+    "google_fallback": true,
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8wVlJFOTN1S1pLMmFrTWx2T3ZWVXBhR19IMEFyUXJzbXoxbXQ1eUxYUW5wVkNkY2tPNnZ3bXUwLVVXRVV3b1lfQVlnSQ?oc=5",
+    "title": "Google Finance iOS應用全球上線，此前已於6月推出Android版"
+  },
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "google_hot_rank": 19,
+  "needs_followup": false,
+  "source_names": [
+    "鉅亨網",
+    "電腦王阿達",
+    "Yahoo奇摩新聞"
+  ],
+  "supplemental_refs": [],
+  "tag": "科技應用",
+  "google_hot_score": 7.55,
+  "background": "Google Finance正式推出iOS應用程式，繼6月Android版上線後，完成全球跨平台布局，提供用戶即時金融市場資訊。",
+  "content_type": "digest",
+  "title": "Google Finance iOS版全球上線 擴大金融資訊服務",
+  "article_file": "./articles/26/12/18/1218_Google_Finance應用.json",
+  "sources": [
+    {
+      "published_at": "2026-12-18T10:05:06+08:00",
+      "role": "整合採納",
+      "tag": "整合採納",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8wVlJFOTN1S1pLMmFrTWx2T3ZWVXBhR19IMEFyUXJzbXoxbXQ1eUxYUW5wVkNkY2tPNnZ3bXUwLVVXRVV3b1lfQVlnSQ?oc=5",
+      "source": "鉅亨網",
+      "title": "Google Finance iOS應用全球上線，此前已於6月推出Android版"
+    },
+    {
+      "role": "相關新聞",
+      "title": "全新 Android 應用「Google Finance」正式版推出，改進投資組合追蹤功能",
+      "source": "電腦王阿達",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afddc170431ba106d7c4bd286408&url=https%3a%2f%2fwww.kocpc.com.tw%2farchives%2f647177&c=966882897483522487&mkt=zh-tw",
+      "published_at": "Thu, 25 Jun 2026 19:06:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afddc170431ba106d7c4bd286408&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2585%25A8%25E6%2596%25B0-android-%25E6%2587%2589%25E7%2594%25A8-google-finance-230409573.html&c=15798884174471056247&mkt=zh-tw",
+      "published_at": "Sat, 27 Jun 2026 16:04:00 GMT",
+      "title": "全新 Android 應用「Google Finance」正式版推出，改進投資組合追蹤功能",
+      "source": "Yahoo奇摩新聞",
+      "role": "相關新聞"
+    }
+  ],
+  "related_links": [
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afddc170431ba106d7c4bd286408&url=https%3a%2f%2fwww.kocpc.com.tw%2farchives%2f647177&c=966882897483522487&mkt=zh-tw",
+      "source": "電腦王阿達",
+      "published_at": "Thu, 25 Jun 2026 19:06:00 GMT",
+      "title": "全新 Android 應用「Google Finance」正式版推出，改進投資組合追蹤功能",
+      "role": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afddc170431ba106d7c4bd286408&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2585%25A8%25E6%2596%25B0-android-%25E6%2587%2589%25E7%2594%25A8-google-finance-230409573.html&c=15798884174471056247&mkt=zh-tw",
+      "title": "全新 Android 應用「Google Finance」正式版推出，改進投資組合追蹤功能",
+      "published_at": "Sat, 27 Jun 2026 16:04:00 GMT"
+    }
+  ],
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "notice": "",
+  "google_fallback": true,
+  "fp": "1218_Google_Finance應用",
+  "category": "科技",
+  "image": "https://www.kocpc.com.tw/wp-content/uploads/2026/06/20260626100057_0_b85f14.jpg",
+  "slot": "run_1158",
+  "published_at": "2026-12-18T10:05:06+08:00",
+  "importance_score": 25.3
+}

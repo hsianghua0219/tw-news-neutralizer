@@ -1,0 +1,114 @@
+{
+  "google_hot_matched": true,
+  "perspectives": {
+    "side_b": {
+      "label": "",
+      "points": []
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "generated_at": "2026-12-18T11:58:15+08:00",
+  "fp": "1218_國防大學_軍紀事件",
+  "content_type": "digest",
+  "image": "http://www.bing.com/th?id=ONUT.O_nr0_okBpcB3-mvlpV6Kg&pid=News",
+  "notice": "",
+  "article_file": "./articles/26/12/18/1218_國防大學_軍紀事件.json",
+  "importance_score": 42.0,
+  "slot": "run_1158",
+  "needs_followup": false,
+  "tag": "軍紀風波",
+  "published_at": "2026-12-18T11:17:10+08:00",
+  "title": "國防大學軍紀風波 府：賴總統主動要求不再處罰",
+  "primary_source": {
+    "url": "https://www.cna.com.tw/news/aipl/202612180063.aspx",
+    "title": "國防大學軍紀風波 府：賴總統主動要求不再處罰",
+    "role": "整合採納",
+    "id": "https://www.cna.com.tw/news/aipl/202612180063.aspx",
+    "google_hot_rank": 1,
+    "source": "中央通訊社",
+    "batch_code": "N1",
+    "published_at": "2026-12-18T11:17:10+08:00",
+    "google_hot_score": 20.0,
+    "google_hot_matched": true,
+    "summary": "（中央社記者葉素萍台北18日電）總統賴清德昨天赴國防大學訓勉軍官，因軍紀問題引發議論。總統府發言人郭雅慧今天表示，總統身為三軍統帥，重視國軍幹部貫徹軍紀、以身作則；總統昨天在演講後的座談會上，也主動提及稍早發生的狀況，請校長不要再做後續處罰。"
+  },
+  "updated_at": "2026-12-18T11:58:15+08:00",
+  "supplemental_refs": [],
+  "category": "社會",
+  "source_names": [
+    "中央通訊社",
+    "聯合新聞網",
+    "Yahoo奇摩新聞",
+    "自由時報"
+  ],
+  "google_hot_rank": 1,
+  "google_hot_score": 20.0,
+  "sources": [
+    {
+      "role": "整合採納",
+      "source": "中央通訊社",
+      "url": "https://www.cna.com.tw/news/aipl/202612180063.aspx",
+      "published_at": "2026-12-18T11:17:10+08:00",
+      "tag": "整合採納",
+      "title": "國防大學軍紀風波 府：賴總統主動要求不再處罰"
+    },
+    {
+      "source": "聯合新聞網",
+      "published_at": "Thu, 17 Dec 2026 13:36:00 GMT",
+      "role": "相關新聞",
+      "title": "影／賴總統訓斥國防大學學員 府：盼軍官重視榮譽及軍紀",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afccc659497daf8fd631bcbd01ba&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9948082&c=8691257713385001988&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.O_nr0_okBpcB3-mvlpV6Kg&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "國防大學「訕笑學員」傳遭記小過 郭雅慧僅還原現場",
+      "image": "http://www.bing.com/th?id=ONUT.ZeMiDKgnwsiGNbTZovTgDg&pid=News",
+      "published_at": "Thu, 17 Dec 2026 19:04:00 GMT",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afccc659497daf8fd631bcbd01ba&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2598%25B2%25E5%25A4%25A7%25E5%25AD%25B8-%25E8%25A8%2595%25E7%25AC%2591%25E5%25AD%25B8%25E5%2593%25A1-%25E5%2582%25B3%25E9%2581%25AD%25E8%25A8%2598%25E5%25B0%258F%25E9%2581%258E-%25E9%2583%25AD%25E9%259B%2585%25E6%2585%25A7%25E5%2583%2585%25E9%2582%2584%25E5%258E%259F%25E7%258F%25BE%25E5%25A0%25B4-030414401.html&c=9631728440765188235&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "published_at": "Fri, 18 Dec 2026 00:34:47 GMT",
+      "source": "自由時報",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1MOGJmTXVnVkN2bkZrdWRjOEI1NHJLWXI5ejFWX2pKNDBvTkI0djNCUW95M3hZTzhiaE9uYzF3MDVsejJfRURFOWU0TDhKQXRreU9MeE5veGZpeUVoeXRIVDAyZU1SRW80Q1HSAW9BVV95cUxOM01hUG5FbVp2WEtZelhwOFBQMzRzM3RlZFNlNmlwNXEzRWY2YUxremp0QmhrNjVwbnVwc0xTS01vcmU3YkJLS1o0NlRKV1NiVTdPcTRDTkhVMDdDUkFxSHdac0FjbFNDZERVNlM3Qkk?oc=5",
+      "title": "徐巧芯嘲諷賴清德軍紀事件！蕭敬嚴翻違停舊帳照樣造句「誰不覺得噁芯」 - 自由時報"
+    }
+  ],
+  "related_links": [
+    {
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afccc659497daf8fd631bcbd01ba&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10930%2f9948082&c=8691257713385001988&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.O_nr0_okBpcB3-mvlpV6Kg&pid=News",
+      "title": "影／賴總統訓斥國防大學學員 府：盼軍官重視榮譽及軍紀",
+      "published_at": "Thu, 17 Dec 2026 13:36:00 GMT"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 19:04:00 GMT",
+      "role": "相關新聞",
+      "title": "國防大學「訕笑學員」傳遭記小過 郭雅慧僅還原現場",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afccc659497daf8fd631bcbd01ba&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E9%2598%25B2%25E5%25A4%25A7%25E5%25AD%25B8-%25E8%25A8%2595%25E7%25AC%2591%25E5%25AD%25B8%25E5%2593%25A1-%25E5%2582%25B3%25E9%2581%25AD%25E8%25A8%2598%25E5%25B0%258F%25E9%2581%258E-%25E9%2583%25AD%25E9%259B%2585%25E6%2585%25A7%25E5%2583%2585%25E9%2582%2584%25E5%258E%259F%25E7%258F%25BE%25E5%25A0%25B4-030414401.html&c=9631728440765188235&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.ZeMiDKgnwsiGNbTZovTgDg&pid=News",
+      "tag": "相關新聞"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1MOGJmTXVnVkN2bkZrdWRjOEI1NHJLWXI5ejFWX2pKNDBvTkI0djNCUW95M3hZTzhiaE9uYzF3MDVsejJfRURFOWU0TDhKQXRreU9MeE5veGZpeUVoeXRIVDAyZU1SRW80Q1HSAW9BVV95cUxOM01hUG5FbVp2WEtZelhwOFBQMzRzM3RlZFNlNmlwNXEzRWY2YUxremp0QmhrNjVwbnVwc0xTS01vcmU3YkJLS1o0NlRKV1NiVTdPcTRDTkhVMDdDUkFxSHdac0FjbFNDZERVNlM3Qkk?oc=5",
+      "title": "徐巧芯嘲諷賴清德軍紀事件！蕭敬嚴翻違停舊帳照樣造句「誰不覺得噁芯」 - 自由時報",
+      "tag": "相關新聞",
+      "source": "自由時報",
+      "published_at": "Fri, 18 Dec 2026 00:34:47 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "background": "總統賴清德赴國防大學訓勉時，針對軍紀問題引發的議論，總統府發言人表示，總統身為三軍統帥，重視幹部以身作則，並在座談會中主動請校長勿再對相關狀況進行後續處罰。"
+}

@@ -1,102 +1,15 @@
 {
-  "supplemental_refs": [],
-  "updated_at": "2026-12-17T16:48:16+08:00",
-  "sources": [
-    {
-      "tag": "整合採納",
-      "role": "整合採納",
-      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
-      "published_at": "2026-12-17T16:11:26+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
-      "source": "中央通訊社"
-    },
-    {
-      "source": "聯合新聞網",
-      "title": "沙崙園區明年3月送二階環評 最快第三季交地台積電",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:22:00 GMT",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Nl8FgnnLQaea6E0-zQxybA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9946136&c=15834908388651852089&mkt=zh-tw"
-    },
-    {
-      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
-      "source": "華視新聞網",
-      "published_at": "Wed, 16 Dec 2026 18:11:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113010.html&c=114769518646917781&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
-    },
-    {
-      "source": "中央廣播電臺",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058064&c=17728417231872809045&mkt=zh-tw",
-      "title": "沙崙園區開發兼顧草鴞保育 力拚明年第三季交地台積電",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.i0ErKXZb49ysvrKYjAgSkQ&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.Xzk-ipThglRMgHV4SpSLDw&pid=News",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b938b14d18a848b5538de5d302&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9946301&c=9022658186671813057&mkt=zh-tw",
-      "title": "台積電美國擴廠 ASU拚培訓逾2,000名技術員、考慮開辦雙語學校",
-      "tag": "相關新聞",
-      "source": "聯合新聞網",
-      "published_at": "Wed, 16 Dec 2026 17:10:00 GMT"
-    },
-    {
-      "source": "商業周刊",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b938b14d18a848b5538de5d302&url=https%3a%2f%2fwww.businessweekly.com.tw%2fbusiness%2fblog%2f3023805&c=3508937052936694849&mkt=zh-tw",
-      "title": "台積電、三星大舉加碼德州！馬斯克Terafab將成台積新客戶？專家解析晶片戰局",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.IyhJ9a2jZVD6ZJMMcdS-Ig&pid=News",
-      "published_at": "Wed, 16 Dec 2026 17:10:00 GMT",
-      "tag": "相關新聞"
-    }
-  ],
-  "related_links": [
-    {
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Nl8FgnnLQaea6E0-zQxybA&pid=News",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9946136&c=15834908388651852089&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 16:22:00 GMT",
-      "source": "聯合新聞網",
-      "title": "沙崙園區明年3月送二階環評 最快第三季交地台積電"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "華視新聞網",
-      "published_at": "Wed, 16 Dec 2026 18:11:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113010.html&c=114769518646917781&mkt=zh-tw",
-      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.i0ErKXZb49ysvrKYjAgSkQ&pid=News",
-      "tag": "相關新聞",
-      "source": "中央廣播電臺",
-      "role": "相關新聞",
-      "title": "沙崙園區開發兼顧草鴞保育 力拚明年第三季交地台積電",
-      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058064&c=17728417231872809045&mkt=zh-tw"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.Xzk-ipThglRMgHV4SpSLDw&pid=News",
-      "published_at": "Wed, 16 Dec 2026 17:10:00 GMT",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b938b14d18a848b5538de5d302&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9946301&c=9022658186671813057&mkt=zh-tw",
-      "source": "聯合新聞網",
-      "title": "台積電美國擴廠 ASU拚培訓逾2,000名技術員、考慮開辦雙語學校"
-    }
-  ],
-  "slot": "run_1648",
-  "content_type": "digest",
-  "category": "科技",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
+    "source": "中央通訊社",
+    "url": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
+    "role": "整合採納",
+    "batch_code": "N4",
+    "published_at": "2026-12-17T16:11:26+08:00",
+    "summary": "（中央社記者賴于榛台北17日電）南部科學園區沙崙園區開發計畫攸關台積電布局，但草鴞保育也備受關注。國科會今天報告指，行政院已成立「沙崙保育共生示範專區推動小組」協助生態保育，至於計畫推進部分，估計明年3月送二階環評報告書，最快第3季交地予台積電建廠。",
+    "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電"
+  },
+  "generated_at": "2026-12-17T16:48:16+08:00",
   "perspectives": {
     "side_b": {
       "points": [],
@@ -114,25 +27,112 @@
     "中央廣播電臺",
     "商業周刊"
   ],
-  "notice": "",
-  "generated_at": "2026-12-17T16:48:16+08:00",
-  "needs_followup": true,
-  "image": "http://www.bing.com/th?id=ONUT.Nl8FgnnLQaea6E0-zQxybA&pid=News",
-  "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
-  "published_at": "2026-12-17T16:11:26+08:00",
-  "fp": "1217_沙崙園區_台積電設廠",
-  "background": "行政院成立「沙崙保育共生示範專區推動小組」協助草鴞生態保育，國科會預計明年3月送交二階環評報告，最快第3季交付土地供台積電使用。",
-  "importance_score": 40.0,
+  "slot": "run_1648",
   "tag": "台積電",
+  "fp": "1217_沙崙園區_台積電設廠",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "needs_followup": true,
+  "background": "行政院成立「沙崙保育共生示範專區推動小組」協助草鴞生態保育，國科會預計明年3月送交二階環評報告，最快第3季交付土地供台積電使用。",
   "article_file": "./articles/26/12/17/1217_沙崙園區_台積電設廠.json",
-  "primary_source": {
-    "summary": "（中央社記者賴于榛台北17日電）南部科學園區沙崙園區開發計畫攸關台積電布局，但草鴞保育也備受關注。國科會今天報告指，行政院已成立「沙崙保育共生示範專區推動小組」協助生態保育，至於計畫推進部分，估計明年3月送二階環評報告書，最快第3季交地予台積電建廠。",
-    "source": "中央通訊社",
-    "batch_code": "N4",
-    "id": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
-    "role": "整合採納",
-    "published_at": "2026-12-17T16:11:26+08:00",
-    "url": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
-    "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電"
-  }
+  "image": "http://www.bing.com/th?id=ONUT.Nl8FgnnLQaea6E0-zQxybA&pid=News",
+  "content_type": "digest",
+  "category": "科技",
+  "related_links": [
+    {
+      "published_at": "Wed, 16 Dec 2026 16:22:00 GMT",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Nl8FgnnLQaea6E0-zQxybA&pid=News",
+      "title": "沙崙園區明年3月送二階環評 最快第三季交地台積電",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9946136&c=15834908388651852089&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113010.html&c=114769518646917781&mkt=zh-tw",
+      "tag": "相關新聞",
+      "source": "華視新聞網",
+      "published_at": "Wed, 16 Dec 2026 18:11:00 GMT",
+      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.i0ErKXZb49ysvrKYjAgSkQ&pid=News",
+      "title": "沙崙園區開發兼顧草鴞保育 力拚明年第三季交地台積電",
+      "tag": "相關新聞",
+      "source": "中央廣播電臺",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058064&c=17728417231872809045&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT"
+    },
+    {
+      "title": "台積電美國擴廠 ASU拚培訓逾2,000名技術員、考慮開辦雙語學校",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b938b14d18a848b5538de5d302&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9946301&c=9022658186671813057&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Xzk-ipThglRMgHV4SpSLDw&pid=News",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:10:00 GMT",
+      "role": "相關新聞"
+    }
+  ],
+  "supplemental_refs": [],
+  "notice": "",
+  "published_at": "2026-12-17T16:11:26+08:00",
+  "importance_score": 40.0,
+  "sources": [
+    {
+      "tag": "整合採納",
+      "published_at": "2026-12-17T16:11:26+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612170210.aspx",
+      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
+      "source": "中央通訊社",
+      "role": "整合採納"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:22:00 GMT",
+      "source": "聯合新聞網",
+      "image": "http://www.bing.com/th?id=ONUT.Nl8FgnnLQaea6E0-zQxybA&pid=News",
+      "title": "沙崙園區明年3月送二階環評 最快第三季交地台積電",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9946136&c=15834908388651852089&mkt=zh-tw"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 18:11:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "role": "相關新聞",
+      "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電",
+      "source": "華視新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fpolitics%2f202612%2f202612173113010.html&c=114769518646917781&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 16:00:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.i0ErKXZb49ysvrKYjAgSkQ&pid=News",
+      "source": "中央廣播電臺",
+      "title": "沙崙園區開發兼顧草鴞保育 力拚明年第三季交地台積電",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b9c07048e0acb1183ca8725b2c&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058064&c=17728417231872809045&mkt=zh-tw",
+      "tag": "相關新聞"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.Xzk-ipThglRMgHV4SpSLDw&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b938b14d18a848b5538de5d302&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9946301&c=9022658186671813057&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "title": "台積電美國擴廠 ASU拚培訓逾2,000名技術員、考慮開辦雙語學校",
+      "published_at": "Wed, 16 Dec 2026 17:10:00 GMT"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2b938b14d18a848b5538de5d302&url=https%3a%2f%2fwww.businessweekly.com.tw%2fbusiness%2fblog%2f3023805&c=3508937052936694849&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 17:10:00 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "商業周刊",
+      "image": "http://www.bing.com/th?id=ONUT.IyhJ9a2jZVD6ZJMMcdS-Ig&pid=News",
+      "title": "台積電、三星大舉加碼德州！馬斯克Terafab將成台積新客戶？專家解析晶片戰局"
+    }
+  ],
+  "title": "政院設小組護草鴞棲地 沙崙園區最快明年第3季交地台積電"
 }

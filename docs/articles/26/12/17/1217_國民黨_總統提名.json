@@ -1,62 +1,174 @@
 {
-  "article_file": "./articles/26/12/17/1217_國民黨_總統提名.json",
-  "updated_at": "2026-12-17T16:48:16+08:00",
   "sources": [
     {
       "role": "整合採納",
       "source": "Yahoo新聞",
-      "tag": "整合採納",
-      "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSWxJUjA3T1JGM3QyYWNQU2ZMZnh2N1VSSW9xRktQYm1LZGVvdk9xbmkwd0RCWEhRLU5aaXpmSUhMYm5NNXZQUlZwaFhqb1QtOGhkSmp2SlJKVVpGOUo4cVFwR2Ytc29FbmVZbkNxbVk5dnU1UEZtN2xpSExKbDVmUVE1RDkzbnhYSFRKLWQ1eHhlX1RIbzBad2xIY3lEb2JJMEFzN0RzMW9FTlJPMnRTTEhpcEhmMG9NaUd3YjRfcllhYlppNGl2ZGtxNzlGMW9NNlZDQkx3REFiTVZXdlVidUpwZUhZM0pjSV9hRHBDZ3JvZnVueWNnWGw2N1BBZmpNM08yeWd6UzhjUFhfbXd2SUplRGJlVVU3dGtDaDB6MWZxSWdITmRQWnBqRnRLcFBTbkVJeUhKeWFDci1LVjg0X09GLVdCQUxmSDJGSkpqY3FDMUhIWU9TcFhZTWdKR2ZnbTUtUXUzN3I4Z0x0OGlUOUJxaU9GOVhibHUtRnVIQTVQNzR0SllsYmc3aE9Fay10eHVYUGZxQXZsWGVvLVMwVjFhR05uUQ?oc=5",
       "published_at": "2026-12-17T12:04:32+08:00",
-      "title": "國民黨恐迎來半年黑暗期 羅智強：政黨輪替將是所有分歧的公約數"
+      "title": "國民黨恐迎來半年黑暗期 羅智強：政黨輪替將是所有分歧的公約數",
+      "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSWxJUjA3T1JGM3QyYWNQU2ZMZnh2N1VSSW9xRktQYm1LZGVvdk9xbmkwd0RCWEhRLU5aaXpmSUhMYm5NNXZQUlZwaFhqb1QtOGhkSmp2SlJKVVpGOUo4cVFwR2Ytc29FbmVZbkNxbVk5dnU1UEZtN2xpSExKbDVmUVE1RDkzbnhYSFRKLWQ1eHhlX1RIbzBad2xIY3lEb2JJMEFzN0RzMW9FTlJPMnRTTEhpcEhmMG9NaUd3YjRfcllhYlppNGl2ZGtxNzlGMW9NNlZDQkx3REFiTVZXdlVidUpwZUhZM0pjSV9hRHBDZ3JvZnVueWNnWGw2N1BBZmpNM08yeWd6UzhjUFhfbXd2SUplRGJlVVU3dGtDaDB6MWZxSWdITmRQWnBqRnRLcFBTbkVJeUhKeWFDci1LVjg0X09GLVdCQUxmSDJGSkpqY3FDMUhIWU9TcFhZTWdKR2ZnbTUtUXUzN3I4Z0x0OGlUOUJxaU9GOVhibHUtRnVIQTVQNzR0SllsYmc3aE9Fay10eHVYUGZxQXZsWGVvLVMwVjFhR05uUQ?oc=5",
+      "tag": "整合採納"
     },
     {
       "title": "回擊鄭麗文「沒黨內互打」 傅崐萁：國民黨不能再拖垮黨籍候選人",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259B%259E%25E6%2593%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B2%2592%25E9%25BB%25A8%25E5%2585%25A7%25E4%25BA%2592%25E6%2589%2593-%25E5%2582%2585%25E5%25B4%2590%25E8%2590%2581-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596%25E5%259E%25AE%25E9%25BB%25A8%25E7%25B1%258D%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%2far-AA2jKFS4&c=2564443695548916292&mkt=zh-tw",
-      "source": "ETtoday新聞雲 on MSN",
-      "published_at": "Wed, 16 Dec 2026 22:41:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
       "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259B%259E%25E6%2593%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B2%2592%25E9%25BB%25A8%25E5%2585%25A7%25E4%25BA%2592%25E6%2589%2593-%25E5%2582%2585%25E5%25B4%2590%25E8%2590%2581-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596%25E5%259E%25AE%25E9%25BB%25A8%25E7%25B1%258D%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%2far-AA2jKFS4&c=2564443695548916292&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 22:41:00 GMT",
+      "source": "ETtoday新聞雲 on MSN"
+    },
+    {
+      "published_at": "Wed, 16 Dec 2026 17:49:00 GMT",
+      "source": "NOWnews今日新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901619&c=10983849080835932612&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "鄭麗文批網內互打！傅崐萁強勢回擊：宮廷文化不能再留在國民黨",
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.M_uDo5uCKSbQW203fiQqIg&pid=News"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.zXqdAiLza6qese5iA7RzWw&pid=News",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:11:00 GMT",
+      "title": "國民黨又爆內鬥？黨團提1事「疑逼宮鄭麗文」 民進黨團：已水火不容",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%258F%2588%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25A5-%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25901%25E4%25BA%258B-%25E7%2596%2591%25E9%2580%25BC%25E5%25AE%25AE%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598-%25E5%25B7%25B2%25E6%25B0%25B4%25E7%2581%25AB%25E4%25B8%258D%25E5%25AE%25B9-031300151.html&c=16789824201585797014&mkt=zh-tw"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C2028%25E5%2587%25BA%25E5%25A5%2587%25E6%258B%259B-%25E6%258B%258B-%25E6%258D%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%2596%2580%25E7%25A5%25A8-%25E6%259B%259D%25E7%25AE%25A1%25E4%25B8%25AD%25E9%2596%2594%25E9%25BB%259E%25E9%25A0%25AD%25E6%258E%25A51%25E8%2581%25B7%25E5%258B%2599-080522952.html&c=7688453811784111039&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "source": "Yahoo奇摩新聞",
+      "image": "http://www.bing.com/th?id=ONUT.zi--s1MBoKP0rq3YxTHOdg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 17:15:00 GMT",
+      "title": "黃國昌2028出奇招？拋「捐總統提名門票」 曝管中閔點頭接1職務"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%25AC%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%25873%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E8%2597%258D%25E9%25BB%25A8%25E5%259C%2598%25E5%2588%2597%25E6%2599%2582%25E9%2596%2593%25E8%25A1%25A8%25E7%25B1%25B2-%25E7%258F%25BE%25E5%259C%25A8%25E9%2596%258B%25E5%25A7%258B%25E5%258F%25AF%25E8%25BE%25A6%25E5%2588%25B0%2far-AA2jJVkm&c=9607978491514461648&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.hLaJyqXFXhUm0nH0BzObLA&pid=News",
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "催鄭麗文3月中完成總統提名 藍黨團列時間表籲：現在開始可辦到",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 19:56:00 GMT"
+    }
+  ],
+  "importance_score": 50.8,
+  "related_links": [
+    {
+      "title": "回擊鄭麗文「沒黨內互打」 傅崐萁：國民黨不能再拖垮黨籍候選人",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
+      "source": "ETtoday新聞雲 on MSN",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259B%259E%25E6%2593%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B2%2592%25E9%25BB%25A8%25E5%2585%25A7%25E4%25BA%2592%25E6%2589%2593-%25E5%2582%2585%25E5%25B4%2590%25E8%2590%2581-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596%25E5%259E%25AE%25E9%25BB%25A8%25E7%25B1%258D%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%2far-AA2jKFS4&c=2564443695548916292&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 22:41:00 GMT",
       "role": "相關新聞"
     },
     {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901619&c=10983849080835932612&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.M_uDo5uCKSbQW203fiQqIg&pid=News",
-      "role": "相關新聞",
+      "title": "鄭麗文批網內互打！傅崐萁強勢回擊：宮廷文化不能再留在國民黨",
       "published_at": "Wed, 16 Dec 2026 17:49:00 GMT",
-      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.M_uDo5uCKSbQW203fiQqIg&pid=News",
       "source": "NOWnews今日新聞",
-      "title": "鄭麗文批網內互打！傅崐萁強勢回擊：宮廷文化不能再留在國民黨"
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901619&c=10983849080835932612&mkt=zh-tw"
     },
     {
-      "tag": "相關新聞",
+      "title": "國民黨又爆內鬥？黨團提1事「疑逼宮鄭麗文」 民進黨團：已水火不容",
       "image": "http://www.bing.com/th?id=ONUT.zXqdAiLza6qese5iA7RzWw&pid=News",
       "role": "相關新聞",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%258F%2588%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25A5-%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25901%25E4%25BA%258B-%25E7%2596%2591%25E9%2580%25BC%25E5%25AE%25AE%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598-%25E5%25B7%25B2%25E6%25B0%25B4%25E7%2581%25AB%25E4%25B8%258D%25E5%25AE%25B9-031300151.html&c=16789824201585797014&mkt=zh-tw",
-      "title": "國民黨又爆內鬥？黨團提1事「疑逼宮鄭麗文」 民進黨團：已水火不容",
-      "published_at": "Wed, 16 Dec 2026 13:11:00 GMT",
-      "source": "Yahoo奇摩新聞"
+      "source": "Yahoo奇摩新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 13:11:00 GMT"
     },
     {
-      "role": "相關新聞",
-      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 17:15:00 GMT",
       "title": "黃國昌2028出奇招？拋「捐總統提名門票」 曝管中閔點頭接1職務",
       "image": "http://www.bing.com/th?id=ONUT.zi--s1MBoKP0rq3YxTHOdg&pid=News",
       "source": "Yahoo奇摩新聞",
-      "published_at": "Wed, 16 Dec 2026 17:15:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C2028%25E5%2587%25BA%25E5%25A5%2587%25E6%258B%259B-%25E6%258B%258B-%25E6%258D%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%2596%2580%25E7%25A5%25A8-%25E6%259B%259D%25E7%25AE%25A1%25E4%25B8%25AD%25E9%2596%2594%25E9%25BB%259E%25E9%25A0%25AD%25E6%258E%25A51%25E8%2581%25B7%25E5%258B%2599-080522952.html&c=7688453811784111039&mkt=zh-tw"
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C2028%25E5%2587%25BA%25E5%25A5%2587%25E6%258B%259B-%25E6%258B%258B-%25E6%258D%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%2596%2580%25E7%25A5%25A8-%25E6%259B%259D%25E7%25AE%25A1%25E4%25B8%25AD%25E9%2596%2594%25E9%25BB%259E%25E9%25A0%25AD%25E6%258E%25A51%25E8%2581%25B7%25E5%258B%2599-080522952.html&c=7688453811784111039&mkt=zh-tw",
+      "tag": "相關新聞"
     },
     {
-      "tag": "相關新聞",
+      "role": "相關新聞",
       "published_at": "Wed, 16 Dec 2026 19:56:00 GMT",
       "image": "http://www.bing.com/th?id=ONUT.hLaJyqXFXhUm0nH0BzObLA&pid=News",
       "source": "ETtoday新聞雲 on MSN",
-      "role": "相關新聞",
+      "tag": "相關新聞",
       "title": "催鄭麗文3月中完成總統提名 藍黨團列時間表籲：現在開始可辦到",
       "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%25AC%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%25873%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E8%2597%258D%25E9%25BB%25A8%25E5%259C%2598%25E5%2588%2597%25E6%2599%2582%25E9%2596%2593%25E8%25A1%25A8%25E7%25B1%25B2-%25E7%258F%25BE%25E5%259C%25A8%25E9%2596%258B%25E5%25A7%258B%25E5%258F%25AF%25E8%25BE%25A6%25E5%2588%25B0%2far-AA2jJVkm&c=9607978491514461648&mkt=zh-tw"
     }
   ],
+  "supplemental_refs": [],
+  "slot": "run_1648",
+  "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
+  "fp": "1217_國民黨_總統提名",
+  "notice": "",
+  "google_fallback": true,
+  "tag": "黨內選舉",
+  "source_names": [
+    "Yahoo新聞",
+    "ETtoday新聞雲 on MSN",
+    "NOWnews今日新聞",
+    "Yahoo奇摩新聞"
+  ],
+  "category": "政治",
+  "title": "國民黨總統提名時程惹議 黨內呼籲凝聚共識促團結",
+  "updated_at": "2026-12-17T16:48:16+08:00",
+  "google_hot_score": 14.06,
+  "google_hot_rank": 9,
+  "related_coverage": [
+    {
+      "source": "ETtoday新聞雲 on MSN",
+      "role": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 22:41:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259B%259E%25E6%2593%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B2%2592%25E9%25BB%25A8%25E5%2585%25A7%25E4%25BA%2592%25E6%2589%2593-%25E5%2582%2585%25E5%25B4%2590%25E8%2590%2581-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596%25E5%259E%25AE%25E9%25BB%25A8%25E7%25B1%258D%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%2far-AA2jKFS4&c=2564443695548916292&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
+      "tag": "相關新聞",
+      "title": "回擊鄭麗文「沒黨內互打」 傅崐萁：國民黨不能再拖垮黨籍候選人"
+    },
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901619&c=10983849080835932612&mkt=zh-tw",
+      "title": "鄭麗文批網內互打！傅崐萁強勢回擊：宮廷文化不能再留在國民黨",
+      "tag": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.M_uDo5uCKSbQW203fiQqIg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 17:49:00 GMT",
+      "role": "相關新聞",
+      "source": "NOWnews今日新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%258F%2588%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25A5-%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25901%25E4%25BA%258B-%25E7%2596%2591%25E9%2580%25BC%25E5%25AE%25AE%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598-%25E5%25B7%25B2%25E6%25B0%25B4%25E7%2581%25AB%25E4%25B8%258D%25E5%25AE%25B9-031300151.html&c=16789824201585797014&mkt=zh-tw",
+      "source": "Yahoo奇摩新聞",
+      "published_at": "Wed, 16 Dec 2026 13:11:00 GMT",
+      "title": "國民黨又爆內鬥？黨團提1事「疑逼宮鄭麗文」 民進黨團：已水火不容",
+      "image": "http://www.bing.com/th?id=ONUT.zXqdAiLza6qese5iA7RzWw&pid=News",
+      "role": "相關新聞"
+    },
+    {
+      "title": "黃國昌2028出奇招？拋「捐總統提名門票」 曝管中閔點頭接1職務",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C2028%25E5%2587%25BA%25E5%25A5%2587%25E6%258B%259B-%25E6%258B%258B-%25E6%258D%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%2596%2580%25E7%25A5%25A8-%25E6%259B%259D%25E7%25AE%25A1%25E4%25B8%25AD%25E9%2596%2594%25E9%25BB%259E%25E9%25A0%25AD%25E6%258E%25A51%25E8%2581%25B7%25E5%258B%2599-080522952.html&c=7688453811784111039&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.zi--s1MBoKP0rq3YxTHOdg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 17:15:00 GMT",
+      "role": "相關新聞",
+      "source": "Yahoo奇摩新聞"
+    },
+    {
+      "source": "ETtoday新聞雲 on MSN",
+      "title": "催鄭麗文3月中完成總統提名 藍黨團列時間表籲：現在開始可辦到",
+      "role": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%25AC%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%25873%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E8%2597%258D%25E9%25BB%25A8%25E5%259C%2598%25E5%2588%2597%25E6%2599%2582%25E9%2596%2593%25E8%25A1%25A8%25E7%25B1%25B2-%25E7%258F%25BE%25E5%259C%25A8%25E9%2596%258B%25E5%25A7%258B%25E5%258F%25AF%25E8%25BE%25A6%25E5%2588%25B0%2far-AA2jJVkm&c=9607978491514461648&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 19:56:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.hLaJyqXFXhUm0nH0BzObLA&pid=News",
+      "tag": "相關新聞"
+    }
+  ],
   "published_at": "2026-12-17T12:04:32+08:00",
+  "needs_followup": false,
   "generated_at": "2026-12-17T16:48:16+08:00",
   "perspectives": {
     "side_b": {
@@ -76,131 +188,19 @@
     }
   },
   "primary_source": {
+    "google_hot_score": 14.06,
+    "source": "Yahoo新聞",
+    "published_at": "2026-12-17T12:04:32+08:00",
+    "role": "整合採納",
+    "summary": "國民黨恐迎來半年黑暗期 羅智強：政黨輪替將是所有分歧的公約數 Yahoo新聞 點名不只徐巧芯恐落選！羅智強突爆破「震撼1事」全放送 認了：我已做好坐牢準備 民視新聞網 【總編開箱】獅群變病貓 國民黨怎麼了？ UDN 社論》國民黨的逃生門在哪裡？ 自由評論網 不解決「討厭國民黨」的根源 2028只是複製今年結局 ETtoday新聞雲",
     "title": "國民黨恐迎來半年黑暗期 羅智強：政黨輪替將是所有分歧的公約數",
+    "batch_code": "N10",
+    "google_fallback": true,
     "google_hot_rank": 9,
     "id": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSWxJUjA3T1JGM3QyYWNQU2ZMZnh2N1VSSW9xRktQYm1LZGVvdk9xbmkwd0RCWEhRLU5aaXpmSUhMYm5NNXZQUlZwaFhqb1QtOGhkSmp2SlJKVVpGOUo4cVFwR2Ytc29FbmVZbkNxbVk5dnU1UEZtN2xpSExKbDVmUVE1RDkzbnhYSFRKLWQ1eHhlX1RIbzBad2xIY3lEb2JJMEFzN0RzMW9FTlJPMnRTTEhpcEhmMG9NaUd3YjRfcllhYlppNGl2ZGtxNzlGMW9NNlZDQkx3REFiTVZXdlVidUpwZUhZM0pjSV9hRHBDZ3JvZnVueWNnWGw2N1BBZmpNM08yeWd6UzhjUFhfbXd2SUplRGJlVVU3dGtDaDB6MWZxSWdITmRQWnBqRnRLcFBTbkVJeUhKeWFDci1LVjg0X09GLVdCQUxmSDJGSkpqY3FDMUhIWU9TcFhZTWdKR2ZnbTUtUXUzN3I4Z0x0OGlUOUJxaU9GOVhibHUtRnVIQTVQNzR0SllsYmc3aE9Fay10eHVYUGZxQXZsWGVvLVMwVjFhR05uUQ?oc=5",
-    "google_fallback": true,
-    "role": "整合採納",
-    "batch_code": "N10",
-    "google_hot_score": 14.06,
-    "summary": "國民黨恐迎來半年黑暗期 羅智強：政黨輪替將是所有分歧的公約數 Yahoo新聞 點名不只徐巧芯恐落選！羅智強突爆破「震撼1事」全放送 認了：我已做好坐牢準備 民視新聞網 【總編開箱】獅群變病貓 國民黨怎麼了？ UDN 社論》國民黨的逃生門在哪裡？ 自由評論網 不解決「討厭國民黨」的根源 2028只是複製今年結局 ETtoday新聞雲",
-    "published_at": "2026-12-17T12:04:32+08:00",
-    "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSWxJUjA3T1JGM3QyYWNQU2ZMZnh2N1VSSW9xRktQYm1LZGVvdk9xbmkwd0RCWEhRLU5aaXpmSUhMYm5NNXZQUlZwaFhqb1QtOGhkSmp2SlJKVVpGOUo4cVFwR2Ytc29FbmVZbkNxbVk5dnU1UEZtN2xpSExKbDVmUVE1RDkzbnhYSFRKLWQ1eHhlX1RIbzBad2xIY3lEb2JJMEFzN0RzMW9FTlJPMnRTTEhpcEhmMG9NaUd3YjRfcllhYlppNGl2ZGtxNzlGMW9NNlZDQkx3REFiTVZXdlVidUpwZUhZM0pjSV9hRHBDZ3JvZnVueWNnWGw2N1BBZmpNM08yeWd6UzhjUFhfbXd2SUplRGJlVVU3dGtDaDB6MWZxSWdITmRQWnBqRnRLcFBTbkVJeUhKeWFDci1LVjg0X09GLVdCQUxmSDJGSkpqY3FDMUhIWU9TcFhZTWdKR2ZnbTUtUXUzN3I4Z0x0OGlUOUJxaU9GOVhibHUtRnVIQTVQNzR0SllsYmc3aE9Fay10eHVYUGZxQXZsWGVvLVMwVjFhR05uUQ?oc=5",
-    "source": "Yahoo新聞"
+    "url": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSWxJUjA3T1JGM3QyYWNQU2ZMZnh2N1VSSW9xRktQYm1LZGVvdk9xbmkwd0RCWEhRLU5aaXpmSUhMYm5NNXZQUlZwaFhqb1QtOGhkSmp2SlJKVVpGOUo4cVFwR2Ytc29FbmVZbkNxbVk5dnU1UEZtN2xpSExKbDVmUVE1RDkzbnhYSFRKLWQ1eHhlX1RIbzBad2xIY3lEb2JJMEFzN0RzMW9FTlJPMnRTTEhpcEhmMG9NaUd3YjRfcllhYlppNGl2ZGtxNzlGMW9NNlZDQkx3REFiTVZXdlVidUpwZUhZM0pjSV9hRHBDZ3JvZnVueWNnWGw2N1BBZmpNM08yeWd6UzhjUFhfbXd2SUplRGJlVVU3dGtDaDB6MWZxSWdITmRQWnBqRnRLcFBTbkVJeUhKeWFDci1LVjg0X09GLVdCQUxmSDJGSkpqY3FDMUhIWU9TcFhZTWdKR2ZnbTUtUXUzN3I4Z0x0OGlUOUJxaU9GOVhibHUtRnVIQTVQNzR0SllsYmc3aE9Fay10eHVYUGZxQXZsWGVvLVMwVjFhR05uUQ?oc=5"
   },
-  "slot": "run_1648",
   "content_type": "edition",
-  "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
-  "google_hot_rank": 9,
-  "notice": "",
-  "related_coverage": [
-    {
-      "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 22:41:00 GMT",
-      "title": "回擊鄭麗文「沒黨內互打」 傅崐萁：國民黨不能再拖垮黨籍候選人",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259B%259E%25E6%2593%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B2%2592%25E9%25BB%25A8%25E5%2585%25A7%25E4%25BA%2592%25E6%2589%2593-%25E5%2582%2585%25E5%25B4%2590%25E8%2590%2581-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596%25E5%259E%25AE%25E9%25BB%25A8%25E7%25B1%258D%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%2far-AA2jKFS4&c=2564443695548916292&mkt=zh-tw",
-      "source": "ETtoday新聞雲 on MSN"
-    },
-    {
-      "title": "鄭麗文批網內互打！傅崐萁強勢回擊：宮廷文化不能再留在國民黨",
-      "source": "NOWnews今日新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901619&c=10983849080835932612&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 17:49:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.M_uDo5uCKSbQW203fiQqIg&pid=News"
-    },
-    {
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Wed, 16 Dec 2026 13:11:00 GMT",
-      "role": "相關新聞",
-      "title": "國民黨又爆內鬥？黨團提1事「疑逼宮鄭麗文」 民進黨團：已水火不容",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.zXqdAiLza6qese5iA7RzWw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%258F%2588%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25A5-%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25901%25E4%25BA%258B-%25E7%2596%2591%25E9%2580%25BC%25E5%25AE%25AE%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598-%25E5%25B7%25B2%25E6%25B0%25B4%25E7%2581%25AB%25E4%25B8%258D%25E5%25AE%25B9-031300151.html&c=16789824201585797014&mkt=zh-tw"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "黃國昌2028出奇招？拋「捐總統提名門票」 曝管中閔點頭接1職務",
-      "published_at": "Wed, 16 Dec 2026 17:15:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.zi--s1MBoKP0rq3YxTHOdg&pid=News",
-      "source": "Yahoo奇摩新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C2028%25E5%2587%25BA%25E5%25A5%2587%25E6%258B%259B-%25E6%258B%258B-%25E6%258D%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%2596%2580%25E7%25A5%25A8-%25E6%259B%259D%25E7%25AE%25A1%25E4%25B8%25AD%25E9%2596%2594%25E9%25BB%259E%25E9%25A0%25AD%25E6%258E%25A51%25E8%2581%25B7%25E5%258B%2599-080522952.html&c=7688453811784111039&mkt=zh-tw"
-    },
-    {
-      "source": "ETtoday新聞雲 on MSN",
-      "title": "催鄭麗文3月中完成總統提名 藍黨團列時間表籲：現在開始可辦到",
-      "published_at": "Wed, 16 Dec 2026 19:56:00 GMT",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%25AC%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%25873%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E8%2597%258D%25E9%25BB%25A8%25E5%259C%2598%25E5%2588%2597%25E6%2599%2582%25E9%2596%2593%25E8%25A1%25A8%25E7%25B1%25B2-%25E7%258F%25BE%25E5%259C%25A8%25E9%2596%258B%25E5%25A7%258B%25E5%258F%25AF%25E8%25BE%25A6%25E5%2588%25B0%2far-AA2jJVkm&c=9607978491514461648&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.hLaJyqXFXhUm0nH0BzObLA&pid=News"
-    }
-  ],
-  "title": "國民黨總統提名時程惹議 黨內呼籲凝聚共識促團結",
-  "tag": "黨內選舉",
-  "google_hot_score": 14.06,
-  "importance_score": 50.8,
-  "supplemental_refs": [],
-  "source_names": [
-    "Yahoo新聞",
-    "ETtoday新聞雲 on MSN",
-    "NOWnews今日新聞",
-    "Yahoo奇摩新聞"
-  ],
-  "background": "國民黨內近期對於2028年總統選戰布局與提名時程出現不同聲音與討論。國民黨立法院黨團日前發布「台灣必須贏」四點共同聲明，要求黨中央於明年3月中旬前完成總統候選人提名，並主張不分區立委名單應由黨主席與總統候選人共同協商，引發外界對黨內權力結構與提名節奏的關注。針對黨內出現的紛擾與不同意見，黨主席鄭麗文表示，團結是國民黨長期必須學習的課題，不能每逢選舉就因內部矛盾付出代價，未來必須改變內部相互攻擊的文化，並強調對於破壞團結者將祭出黨紀。黨團總召傅崐萁則回應指出，儘快推出總統候選人是當前非常重要的課題，相關討論旨在凝聚共識。黨內人士如羅智強等人也呼籲，政黨輪替應作為所有分歧的最大公約數，期盼化解內部歧見，共同面對未來的選戰挑戰。",
-  "google_fallback": true,
-  "related_links": [
-    {
-      "source": "ETtoday新聞雲 on MSN",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 22:41:00 GMT",
-      "title": "回擊鄭麗文「沒黨內互打」 傅崐萁：國民黨不能再拖垮黨籍候選人",
-      "image": "http://www.bing.com/th?id=ONUT.dDoAporWGKus5r0CB7Dv1g&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259B%259E%25E6%2593%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B2%2592%25E9%25BB%25A8%25E5%2585%25A7%25E4%25BA%2592%25E6%2589%2593-%25E5%2582%2585%25E5%25B4%2590%25E8%2590%2581-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%258D%25E8%2583%25BD%25E5%2586%258D%25E6%258B%2596%25E5%259E%25AE%25E9%25BB%25A8%25E7%25B1%258D%25E5%2580%2599%25E9%2581%25B8%25E4%25BA%25BA%2far-AA2jKFS4&c=2564443695548916292&mkt=zh-tw"
-    },
-    {
-      "title": "鄭麗文批網內互打！傅崐萁強勢回擊：宮廷文化不能再留在國民黨",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6901619&c=10983849080835932612&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "NOWnews今日新聞",
-      "image": "http://www.bing.com/th?id=ONUT.M_uDo5uCKSbQW203fiQqIg&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 17:49:00 GMT"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "published_at": "Wed, 16 Dec 2026 13:11:00 GMT",
-      "title": "國民黨又爆內鬥？黨團提1事「疑逼宮鄭麗文」 民進黨團：已水火不容",
-      "image": "http://www.bing.com/th?id=ONUT.zXqdAiLza6qese5iA7RzWw&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca179144ce99982e738b02b56e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%258F%2588%25E7%2588%2586%25E5%2585%25A7%25E9%25AC%25A5-%25E9%25BB%25A8%25E5%259C%2598%25E6%258F%25901%25E4%25BA%258B-%25E7%2596%2591%25E9%2580%25BC%25E5%25AE%25AE%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E5%259C%2598-%25E5%25B7%25B2%25E6%25B0%25B4%25E7%2581%25AB%25E4%25B8%258D%25E5%25AE%25B9-031300151.html&c=16789824201585797014&mkt=zh-tw"
-    },
-    {
-      "title": "黃國昌2028出奇招？拋「捐總統提名門票」 曝管中閔點頭接1職務",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C2028%25E5%2587%25BA%25E5%25A5%2587%25E6%258B%259B-%25E6%258B%258B-%25E6%258D%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%2596%2580%25E7%25A5%25A8-%25E6%259B%259D%25E7%25AE%25A1%25E4%25B8%25AD%25E9%2596%2594%25E9%25BB%259E%25E9%25A0%25AD%25E6%258E%25A51%25E8%2581%25B7%25E5%258B%2599-080522952.html&c=7688453811784111039&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "Yahoo奇摩新聞",
-      "image": "http://www.bing.com/th?id=ONUT.zi--s1MBoKP0rq3YxTHOdg&pid=News",
-      "published_at": "Wed, 16 Dec 2026 17:15:00 GMT",
-      "tag": "相關新聞"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "催鄭麗文3月中完成總統提名 藍黨團列時間表籲：現在開始可辦到",
-      "source": "ETtoday新聞雲 on MSN",
-      "image": "http://www.bing.com/th?id=ONUT.hLaJyqXFXhUm0nH0BzObLA&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23a2ca890042d8b7b1dab3230eb417&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%25AC%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%25873%25E6%259C%2588%25E4%25B8%25AD%25E5%25AE%258C%25E6%2588%2590%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D-%25E8%2597%258D%25E9%25BB%25A8%25E5%259C%2598%25E5%2588%2597%25E6%2599%2582%25E9%2596%2593%25E8%25A1%25A8%25E7%25B1%25B2-%25E7%258F%25BE%25E5%259C%25A8%25E9%2596%258B%25E5%25A7%258B%25E5%258F%25AF%25E8%25BE%25A6%25E5%2588%25B0%2far-AA2jJVkm&c=9607978491514461648&mkt=zh-tw",
-      "published_at": "Wed, 16 Dec 2026 19:56:00 GMT"
-    }
-  ],
-  "category": "政治",
-  "needs_followup": false,
-  "fp": "1217_國民黨_總統提名"
+  "article_file": "./articles/26/12/17/1217_國民黨_總統提名.json",
+  "background": "國民黨內近期對於2028年總統選戰布局與提名時程出現不同聲音與討論。國民黨立法院黨團日前發布「台灣必須贏」四點共同聲明，要求黨中央於明年3月中旬前完成總統候選人提名，並主張不分區立委名單應由黨主席與總統候選人共同協商，引發外界對黨內權力結構與提名節奏的關注。針對黨內出現的紛擾與不同意見，黨主席鄭麗文表示，團結是國民黨長期必須學習的課題，不能每逢選舉就因內部矛盾付出代價，未來必須改變內部相互攻擊的文化，並強調對於破壞團結者將祭出黨紀。黨團總召傅崐萁則回應指出，儘快推出總統候選人是當前非常重要的課題，相關討論旨在凝聚共識。黨內人士如羅智強等人也呼籲，政黨輪替應作為所有分歧的最大公約數，期盼化解內部歧見，共同面對未來的選戰挑戰。"
 }

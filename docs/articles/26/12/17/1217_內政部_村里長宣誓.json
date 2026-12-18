@@ -1,19 +1,93 @@
 {
-  "fp": "1217_內政部_村里長宣誓",
-  "notice": "",
-  "needs_followup": false,
-  "content_type": "digest",
-  "background": "內政部宣布新一屆地方公職宣誓將納入村里長，共計1萬1030人，旨在提升村里長尊榮感與責任感。",
   "primary_source": {
+    "batch_code": "N15",
     "url": "https://www.cna.com.tw/news/aipl/202612170285.aspx",
-    "title": "內政部提醒公職宣誓儀節 協調納村里長提升尊榮感",
     "id": "https://www.cna.com.tw/news/aipl/202612170285.aspx",
-    "published_at": "2026-12-17T18:17:08+08:00",
+    "summary": "（中央社記者吳書緯台北17日電）新一屆地方民選公職人員將於25日宣誓就職，內政部今天指出，包含村里長在內，這次宣誓就職人數共1萬1030人，今年並協調各地方政府納入村里長宣誓就職的規劃，提升村里長尊榮感與了解其所肩負職責。",
+    "title": "內政部提醒公職宣誓儀節 協調納村里長提升尊榮感",
     "source": "中央通訊社",
     "role": "整合採納",
-    "batch_code": "N15",
-    "summary": "（中央社記者吳書緯台北17日電）新一屆地方民選公職人員將於25日宣誓就職，內政部今天指出，包含村里長在內，這次宣誓就職人數共1萬1030人，今年並協調各地方政府納入村里長宣誓就職的規劃，提升村里長尊榮感與了解其所肩負職責。"
+    "published_at": "2026-12-17T18:17:08+08:00"
   },
+  "category": "政策",
+  "sources": [
+    {
+      "title": "內政部提醒公職宣誓儀節 協調納村里長提升尊榮感",
+      "published_at": "2026-12-17T18:17:08+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612170285.aspx",
+      "tag": "整合採納",
+      "role": "整合採納",
+      "source": "中央通訊社"
+    },
+    {
+      "image": "http://www.bing.com/th?id=ONUT.0OaMcllEjllP9xn4CwJC2w&pid=News",
+      "role": "相關新聞",
+      "title": "內政部新增村里長宣誓就職 劉世芳否認跟陸籍村里長有關",
+      "source": "聯合新聞網",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9946624&c=5479622764105857786&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 19:18:00 GMT"
+    },
+    {
+      "source": "三立新聞網 on MSN",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 02:26:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.p19276T4O2DQiO1QDYm0JQ&pid=News",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%259C%25B0%25E6%2596%25B9%25E5%2585%25AC%25E8%2581%25B71225%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7-%25E5%25AE%25A3%25E8%25AA%2593%25E9%25A6%2596%25E7%25B4%258D%25E6%259D%2591%25E9%2587%258C%25E9%2595%25B7-%25E5%258A%2589%25E4%25B8%2596%25E8%258A%25B3%25E5%25BC%25B7%25E8%25AA%25BF%25E8%2588%2587%25E4%25B8%25AD%25E9%2585%258D%25E7%2584%25A1%25E9%2597%259C%2far-AA2jLXwr&c=17940647857927937937&mkt=zh-tw",
+      "title": "地方公職12/25宣誓就職！宣誓首納村里長 劉世芳強調與中配無關",
+      "tag": "相關新聞"
+    },
+    {
+      "role": "相關新聞",
+      "title": "內政部提醒公職宣誓儀節協調納村里長提升尊榮感| 政治 - 中央社 CNA",
+      "published_at": "Thu, 17 Dec 2026 10:17:00 GMT",
+      "source": "中央社 CNA",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1jbm0zWjdWN2xvZmJzNkhkXzFuSmo0bDhVVFRhSHZtVHdhdHp1ci10VS1JZzFxTHZlNHI5ZWJ1VkdkdU9aUE1Vdi14T1BndVhZVGJ6Zi11cWx5eTNzaXhZ?oc=5"
+    }
+  ],
+  "published_at": "2026-12-17T18:17:08+08:00",
+  "notice": "",
+  "title": "內政部協調地方政府 納入村里長宣誓就職儀節",
+  "fp": "1217_內政部_村里長宣誓",
+  "supplemental_refs": [],
+  "needs_followup": false,
+  "importance_score": 28.0,
+  "related_links": [
+    {
+      "title": "內政部新增村里長宣誓就職 劉世芳否認跟陸籍村里長有關",
+      "published_at": "Wed, 16 Dec 2026 19:18:00 GMT",
+      "image": "http://www.bing.com/th?id=ONUT.0OaMcllEjllP9xn4CwJC2w&pid=News",
+      "source": "聯合新聞網",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9946624&c=5479622764105857786&mkt=zh-tw",
+      "role": "相關新聞",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "地方公職12/25宣誓就職！宣誓首納村里長 劉世芳強調與中配無關",
+      "image": "http://www.bing.com/th?id=ONUT.p19276T4O2DQiO1QDYm0JQ&pid=News",
+      "role": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 02:26:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%259C%25B0%25E6%2596%25B9%25E5%2585%25AC%25E8%2581%25B71225%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7-%25E5%25AE%25A3%25E8%25AA%2593%25E9%25A6%2596%25E7%25B4%258D%25E6%259D%2591%25E9%2587%258C%25E9%2595%25B7-%25E5%258A%2589%25E4%25B8%2596%25E8%258A%25B3%25E5%25BC%25B7%25E8%25AA%25BF%25E8%2588%2587%25E4%25B8%25AD%25E9%2585%258D%25E7%2584%25A1%25E9%2597%259C%2far-AA2jLXwr&c=17940647857927937937&mkt=zh-tw",
+      "source": "三立新聞網 on MSN",
+      "tag": "相關新聞"
+    },
+    {
+      "title": "內政部提醒公職宣誓儀節協調納村里長提升尊榮感| 政治 - 中央社 CNA",
+      "tag": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1jbm0zWjdWN2xvZmJzNkhkXzFuSmo0bDhVVFRhSHZtVHdhdHp1ci10VS1JZzFxTHZlNHI5ZWJ1VkdkdU9aUE1Vdi14T1BndVhZVGJ6Zi11cWx5eTNzaXhZ?oc=5",
+      "published_at": "Thu, 17 Dec 2026 10:17:00 GMT",
+      "role": "相關新聞",
+      "source": "中央社 CNA"
+    }
+  ],
+  "background": "內政部宣布新一屆地方公職宣誓將納入村里長，共計1萬1030人，旨在提升村里長尊榮感與責任感。",
+  "updated_at": "2026-12-17T20:24:19+08:00",
+  "content_type": "digest",
+  "image": "http://www.bing.com/th?id=ONUT.0OaMcllEjllP9xn4CwJC2w&pid=News",
+  "article_file": "./articles/26/12/17/1217_內政部_村里長宣誓.json",
+  "slot": "run_2024",
+  "tag": "地方自治",
   "perspectives": {
     "side_a": {
       "points": [],
@@ -24,85 +98,11 @@
       "points": []
     }
   },
+  "generated_at": "2026-12-17T20:24:19+08:00",
   "source_names": [
     "中央通訊社",
     "聯合新聞網",
     "三立新聞網 on MSN",
     "中央社 CNA"
-  ],
-  "supplemental_refs": [],
-  "category": "政策",
-  "title": "內政部協調地方政府 納入村里長宣誓就職儀節",
-  "updated_at": "2026-12-17T20:24:19+08:00",
-  "generated_at": "2026-12-17T20:24:19+08:00",
-  "importance_score": 28.0,
-  "related_links": [
-    {
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.0OaMcllEjllP9xn4CwJC2w&pid=News",
-      "tag": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 19:18:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9946624&c=5479622764105857786&mkt=zh-tw",
-      "source": "聯合新聞網",
-      "title": "內政部新增村里長宣誓就職 劉世芳否認跟陸籍村里長有關"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 02:26:00 GMT",
-      "source": "三立新聞網 on MSN",
-      "title": "地方公職12/25宣誓就職！宣誓首納村里長 劉世芳強調與中配無關",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.p19276T4O2DQiO1QDYm0JQ&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%259C%25B0%25E6%2596%25B9%25E5%2585%25AC%25E8%2581%25B71225%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7-%25E5%25AE%25A3%25E8%25AA%2593%25E9%25A6%2596%25E7%25B4%258D%25E6%259D%2591%25E9%2587%258C%25E9%2595%25B7-%25E5%258A%2589%25E4%25B8%2596%25E8%258A%25B3%25E5%25BC%25B7%25E8%25AA%25BF%25E8%2588%2587%25E4%25B8%25AD%25E9%2585%258D%25E7%2584%25A1%25E9%2597%259C%2far-AA2jLXwr&c=17940647857927937937&mkt=zh-tw"
-    },
-    {
-      "source": "中央社 CNA",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1jbm0zWjdWN2xvZmJzNkhkXzFuSmo0bDhVVFRhSHZtVHdhdHp1ci10VS1JZzFxTHZlNHI5ZWJ1VkdkdU9aUE1Vdi14T1BndVhZVGJ6Zi11cWx5eTNzaXhZ?oc=5",
-      "role": "相關新聞",
-      "title": "內政部提醒公職宣誓儀節協調納村里長提升尊榮感| 政治 - 中央社 CNA",
-      "tag": "相關新聞",
-      "published_at": "Thu, 17 Dec 2026 10:17:00 GMT"
-    }
-  ],
-  "published_at": "2026-12-17T18:17:08+08:00",
-  "image": "http://www.bing.com/th?id=ONUT.0OaMcllEjllP9xn4CwJC2w&pid=News",
-  "slot": "run_2024",
-  "article_file": "./articles/26/12/17/1217_內政部_村里長宣誓.json",
-  "sources": [
-    {
-      "url": "https://www.cna.com.tw/news/aipl/202612170285.aspx",
-      "role": "整合採納",
-      "source": "中央通訊社",
-      "published_at": "2026-12-17T18:17:08+08:00",
-      "tag": "整合採納",
-      "title": "內政部提醒公職宣誓儀節 協調納村里長提升尊榮感"
-    },
-    {
-      "title": "內政部新增村里長宣誓就職 劉世芳否認跟陸籍村里長有關",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9946624&c=5479622764105857786&mkt=zh-tw",
-      "role": "相關新聞",
-      "source": "聯合新聞網",
-      "image": "http://www.bing.com/th?id=ONUT.0OaMcllEjllP9xn4CwJC2w&pid=News",
-      "published_at": "Wed, 16 Dec 2026 19:18:00 GMT",
-      "tag": "相關新聞"
-    },
-    {
-      "image": "http://www.bing.com/th?id=ONUT.p19276T4O2DQiO1QDYm0JQ&pid=News",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4c2aa0647e99d187c01872ba2ac&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%259C%25B0%25E6%2596%25B9%25E5%2585%25AC%25E8%2581%25B71225%25E5%25AE%25A3%25E8%25AA%2593%25E5%25B0%25B1%25E8%2581%25B7-%25E5%25AE%25A3%25E8%25AA%2593%25E9%25A6%2596%25E7%25B4%258D%25E6%259D%2591%25E9%2587%258C%25E9%2595%25B7-%25E5%258A%2589%25E4%25B8%2596%25E8%258A%25B3%25E5%25BC%25B7%25E8%25AA%25BF%25E8%2588%2587%25E4%25B8%25AD%25E9%2585%258D%25E7%2584%25A1%25E9%2597%259C%2far-AA2jLXwr&c=17940647857927937937&mkt=zh-tw",
-      "source": "三立新聞網 on MSN",
-      "title": "地方公職12/25宣誓就職！宣誓首納村里長 劉世芳強調與中配無關",
-      "published_at": "Thu, 17 Dec 2026 02:26:00 GMT"
-    },
-    {
-      "tag": "相關新聞",
-      "title": "內政部提醒公職宣誓儀節協調納村里長提升尊榮感| 政治 - 中央社 CNA",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1jbm0zWjdWN2xvZmJzNkhkXzFuSmo0bDhVVFRhSHZtVHdhdHp1ci10VS1JZzFxTHZlNHI5ZWJ1VkdkdU9aUE1Vdi14T1BndVhZVGJ6Zi11cWx5eTNzaXhZ?oc=5",
-      "source": "中央社 CNA",
-      "published_at": "Thu, 17 Dec 2026 10:17:00 GMT"
-    }
-  ],
-  "tag": "地方自治"
+  ]
 }

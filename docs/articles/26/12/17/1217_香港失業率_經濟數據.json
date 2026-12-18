@@ -1,104 +1,104 @@
 {
-  "updated_at": "2026-12-17T20:24:19+08:00",
+  "needs_followup": false,
+  "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
+  "primary_source": {
+    "source": "中央通訊社",
+    "id": "https://www.cna.com.tw/news/acn/202612170283.aspx",
+    "url": "https://www.cna.com.tw/news/acn/202612170283.aspx",
+    "summary": "（中央社記者張謙香港17日電）香港最新失業率維持3.8%，相關官員表示，香港勞工市場大致維持穩定。",
+    "role": "整合採納",
+    "batch_code": "N6",
+    "published_at": "2026-12-17T18:14:04+08:00",
+    "title": "香港9至11月失業率維持3.8%"
+  },
   "tag": "香港經濟",
-  "category": "國際",
-  "related_links": [
-    {
-      "tag": "相關新聞",
-      "source": "tw.stock",
-      "role": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E9%25A6%2599%25E6%25B8%25AF9%25E8%2587%25B311%25E6%259C%2588%25E5%25A4%25B1%25E6%25A5%25AD%25E7%258E%2587%25E7%25B6%25AD%25E6%258C%25813-8-102644935.html&c=17469761165341286882&mkt=zh-tw",
-      "title": "香港9至11月失業率維持3.8%",
-      "published_at": "Thu, 17 Dec 2026 02:27:00 GMT"
-    },
-    {
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2facn%2f202612170283.aspx&c=5243592506014678777&mkt=zh-tw",
-      "title": "香港9至11月失業率維持3.8%香港9至11月失業率維持3.8%",
-      "source": "中央社",
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 20:14:00 GMT"
-    },
-    {
-      "source": "大紀元新聞網",
-      "title": "閉店潮持續 失業率飆高 香港經濟怎麼了 - 大紀元新聞網",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nU0hUb1o1Nmpyc0tENFIwQ0xDcTNxamhObXdoenk0V3F6WHVoeGZoMXdSRHctNGtoRFdNOW43NHo1X0h4d2xqQ011U0t1QkVYQXR6WEtoQVA3YTBlTGViR9IBZkFVX3lxTE5ERVJjYkRVZjlnYzExMy00QjBNQUt4UGg4OVdfNFhYUF8tLWhDbnpqV3RIMVdhSG53d2lSMWdDVmphN25RMGVrSTZmWnV3QllaczEtZXgzM1p6MmZzc0hlRkd0SV9zZw?oc=5",
-      "role": "相關新聞",
-      "published_at": "Fri, 09 Oct 2026 07:00:00 GMT",
-      "tag": "相關新聞"
-    }
-  ],
+  "published_at": "2026-12-17T18:14:04+08:00",
   "importance_score": 28.0,
-  "slot": "run_2024",
-  "content_type": "digest",
-  "source_names": [
-    "中央通訊社",
-    "tw.stock",
-    "中央社",
-    "大紀元新聞網"
-  ],
-  "sources": [
-    {
-      "published_at": "2026-12-17T18:14:04+08:00",
-      "title": "香港9至11月失業率維持3.8%",
-      "url": "https://www.cna.com.tw/news/acn/202612170283.aspx",
-      "source": "中央通訊社",
-      "tag": "整合採納",
-      "role": "整合採納"
-    },
-    {
-      "published_at": "Thu, 17 Dec 2026 02:27:00 GMT",
-      "source": "tw.stock",
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "香港9至11月失業率維持3.8%",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E9%25A6%2599%25E6%25B8%25AF9%25E8%2587%25B311%25E6%259C%2588%25E5%25A4%25B1%25E6%25A5%25AD%25E7%258E%2587%25E7%25B6%25AD%25E6%258C%25813-8-102644935.html&c=17469761165341286882&mkt=zh-tw"
-    },
-    {
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 20:14:00 GMT",
-      "tag": "相關新聞",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2facn%2f202612170283.aspx&c=5243592506014678777&mkt=zh-tw",
-      "source": "中央社",
-      "title": "香港9至11月失業率維持3.8%香港9至11月失業率維持3.8%"
-    },
-    {
-      "tag": "相關新聞",
-      "role": "相關新聞",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nU0hUb1o1Nmpyc0tENFIwQ0xDcTNxamhObXdoenk0V3F6WHVoeGZoMXdSRHctNGtoRFdNOW43NHo1X0h4d2xqQ011U0t1QkVYQXR6WEtoQVA3YTBlTGViR9IBZkFVX3lxTE5ERVJjYkRVZjlnYzExMy00QjBNQUt4UGg4OVdfNFhYUF8tLWhDbnpqV3RIMVdhSG53d2lSMWdDVmphN25RMGVrSTZmWnV3QllaczEtZXgzM1p6MmZzc0hlRkd0SV9zZw?oc=5",
-      "published_at": "Fri, 09 Oct 2026 07:00:00 GMT",
-      "source": "大紀元新聞網",
-      "title": "閉店潮持續 失業率飆高 香港經濟怎麼了 - 大紀元新聞網"
-    }
-  ],
+  "fp": "1217_香港失業率_經濟數據",
+  "generated_at": "2026-12-17T20:24:19+08:00",
   "perspectives": {
     "side_b": {
       "label": "",
       "points": []
     },
     "side_a": {
-      "points": [],
-      "label": "重點整理"
+      "label": "重點整理",
+      "points": []
     }
   },
+  "slot": "run_2024",
   "title": "香港9至11月失業率維持3.8% 勞工市場穩定",
-  "generated_at": "2026-12-17T20:24:19+08:00",
+  "source_names": [
+    "中央通訊社",
+    "tw.stock",
+    "中央社",
+    "大紀元新聞網"
+  ],
   "notice": "",
-  "image": "https://imgcdn.cna.com.tw/www/images/pic_fb.jpg",
-  "primary_source": {
-    "title": "香港9至11月失業率維持3.8%",
-    "id": "https://www.cna.com.tw/news/acn/202612170283.aspx",
-    "source": "中央通訊社",
-    "role": "整合採納",
-    "published_at": "2026-12-17T18:14:04+08:00",
-    "summary": "（中央社記者張謙香港17日電）香港最新失業率維持3.8%，相關官員表示，香港勞工市場大致維持穩定。",
-    "batch_code": "N6",
-    "url": "https://www.cna.com.tw/news/acn/202612170283.aspx"
-  },
-  "fp": "1217_香港失業率_經濟數據",
-  "published_at": "2026-12-17T18:14:04+08:00",
-  "needs_followup": false,
+  "updated_at": "2026-12-17T20:24:19+08:00",
   "background": "香港官方公布最新失業率維持3.8%，相關官員表示勞工市場大致維持穩定。",
   "supplemental_refs": [],
+  "sources": [
+    {
+      "title": "香港9至11月失業率維持3.8%",
+      "published_at": "2026-12-17T18:14:04+08:00",
+      "role": "整合採納",
+      "url": "https://www.cna.com.tw/news/acn/202612170283.aspx",
+      "tag": "整合採納",
+      "source": "中央通訊社"
+    },
+    {
+      "published_at": "Thu, 17 Dec 2026 02:27:00 GMT",
+      "title": "香港9至11月失業率維持3.8%",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E9%25A6%2599%25E6%25B8%25AF9%25E8%2587%25B311%25E6%259C%2588%25E5%25A4%25B1%25E6%25A5%25AD%25E7%258E%2587%25E7%25B6%25AD%25E6%258C%25813-8-102644935.html&c=17469761165341286882&mkt=zh-tw",
+      "role": "相關新聞",
+      "source": "tw.stock"
+    },
+    {
+      "source": "中央社",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "published_at": "Wed, 16 Dec 2026 20:14:00 GMT",
+      "title": "香港9至11月失業率維持3.8%香港9至11月失業率維持3.8%",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2facn%2f202612170283.aspx&c=5243592506014678777&mkt=zh-tw"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nU0hUb1o1Nmpyc0tENFIwQ0xDcTNxamhObXdoenk0V3F6WHVoeGZoMXdSRHctNGtoRFdNOW43NHo1X0h4d2xqQ011U0t1QkVYQXR6WEtoQVA3YTBlTGViR9IBZkFVX3lxTE5ERVJjYkRVZjlnYzExMy00QjBNQUt4UGg4OVdfNFhYUF8tLWhDbnpqV3RIMVdhSG53d2lSMWdDVmphN25RMGVrSTZmWnV3QllaczEtZXgzM1p6MmZzc0hlRkd0SV9zZw?oc=5",
+      "tag": "相關新聞",
+      "published_at": "Fri, 09 Oct 2026 07:00:00 GMT",
+      "source": "大紀元新聞網",
+      "title": "閉店潮持續 失業率飆高 香港經濟怎麼了 - 大紀元新聞網",
+      "role": "相關新聞"
+    }
+  ],
+  "content_type": "digest",
+  "category": "國際",
+  "related_links": [
+    {
+      "published_at": "Thu, 17 Dec 2026 02:27:00 GMT",
+      "role": "相關新聞",
+      "tag": "相關新聞",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E9%25A6%2599%25E6%25B8%25AF9%25E8%2587%25B311%25E6%259C%2588%25E5%25A4%25B1%25E6%25A5%25AD%25E7%258E%2587%25E7%25B6%25AD%25E6%258C%25813-8-102644935.html&c=17469761165341286882&mkt=zh-tw",
+      "source": "tw.stock",
+      "title": "香港9至11月失業率維持3.8%"
+    },
+    {
+      "role": "相關新聞",
+      "title": "香港9至11月失業率維持3.8%香港9至11月失業率維持3.8%",
+      "source": "中央社",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23d4ca386b4e0fbf86cd458097be34&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2facn%2f202612170283.aspx&c=5243592506014678777&mkt=zh-tw",
+      "published_at": "Wed, 16 Dec 2026 20:14:00 GMT",
+      "tag": "相關新聞"
+    },
+    {
+      "source": "大紀元新聞網",
+      "title": "閉店潮持續 失業率飆高 香港經濟怎麼了 - 大紀元新聞網",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nU0hUb1o1Nmpyc0tENFIwQ0xDcTNxamhObXdoenk0V3F6WHVoeGZoMXdSRHctNGtoRFdNOW43NHo1X0h4d2xqQ011U0t1QkVYQXR6WEtoQVA3YTBlTGViR9IBZkFVX3lxTE5ERVJjYkRVZjlnYzExMy00QjBNQUt4UGg4OVdfNFhYUF8tLWhDbnpqV3RIMVdhSG53d2lSMWdDVmphN25RMGVrSTZmWnV3QllaczEtZXgzM1p6MmZzc0hlRkd0SV9zZw?oc=5",
+      "published_at": "Fri, 09 Oct 2026 07:00:00 GMT",
+      "tag": "相關新聞"
+    }
+  ],
   "article_file": "./articles/26/12/17/1217_香港失業率_經濟數據.json"
 }

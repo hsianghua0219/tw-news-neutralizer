@@ -1,108 +1,108 @@
 {
-  "generated_at": "2026-12-17T12:42:06+08:00",
-  "primary_source": {
-    "role": "整合採納",
-    "source": "中央通訊社",
-    "batch_code": "N7",
-    "id": "https://www.cna.com.tw/news/asoc/202612170092.aspx",
-    "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
-    "url": "https://www.cna.com.tw/news/asoc/202612170092.aspx",
-    "published_at": "2026-12-17T11:45:11+08:00",
-    "summary": "（中央社記者蘇木春台中17日電）刑事局破獲假投資詐騙機房，幫派成員以台中合法公司作掩護，誘騙民眾投資，造成8人財損逾6600萬元。警方帶回王姓男子等11人，並查扣改造槍枝等贓證物送辦，其中5人遭羈押。"
-  },
-  "published_at": "2026-12-17T11:45:11+08:00",
-  "importance_score": 28.0,
-  "sources": [
-    {
-      "published_at": "2026-12-17T11:45:11+08:00",
-      "source": "中央通訊社",
-      "role": "整合採納",
-      "url": "https://www.cna.com.tw/news/asoc/202612170092.aspx",
-      "tag": "整合採納",
-      "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人"
-    },
-    {
-      "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
-      "published_at": "Wed, 16 Dec 2026 13:45:00 GMT",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fsociety%2f202612%2f202612173112861.html&c=10480876833095379303&mkt=zh-tw",
-      "source": "華視新聞網",
-      "tag": "相關新聞",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "role": "相關新聞"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "投資老師攏係假!警攻堅搜出改造手槍1支、子彈12顆 再扣押6118萬豪宅",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%258A%2595%25E8%25B3%2587%25E8%2580%2581%25E5%25B8%25AB%25E6%2594%258F%25E4%25BF%2582%25E5%2581%2587-%25E8%25AD%25A6%25E6%2594%25BB%25E5%25A0%2585%25E6%2590%259C%25E5%2587%25BA%25E6%2594%25B9%25E9%2580%25A0%25E6%2589%258B%25E6%25A7%258D1%25E6%2594%25AF-%25E5%25AD%2590%25E5%25BD%258812%25E9%25A1%2586-%25E5%2586%258D%25E6%2589%25A3%25E6%258A%25BC6118%25E8%2590%25AC%25E8%25B1%25AA%25E5%25AE%2585%2far-AA2jJjWM&c=3134469038457915062&mkt=zh-tw",
-      "image": "http://www.bing.com/th?id=ONUT.Ios3JFLSdRaFbWR3bfncGg&pid=News",
-      "source": "三立新聞網 on MSN",
-      "published_at": "Wed, 16 Dec 2026 19:47:00 GMT"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9IaXMzNVFkTUtadWJKNGRYU2FobXZray1VMkNNaVFDdEFic0hhdjd4LTFtc3oyUkZHdHdUdTVxUUJoMTVlMGhpaVQtcm5GZ0E?oc=5",
-      "title": "LINE群貼假交易明細還買新聞版面 刑事局破假投資詐團逮21嫌示警 - 品傳媒",
-      "tag": "相關新聞",
-      "source": "品傳媒",
-      "published_at": "Thu, 17 Dec 2026 01:46:34 GMT",
-      "role": "相關新聞"
-    }
-  ],
-  "updated_at": "2026-12-17T12:42:06+08:00",
-  "category": "社會",
-  "article_file": "./articles/26/12/17/1217_假投資詐騙_刑事局破獲.json",
-  "needs_followup": false,
-  "tag": "打擊詐騙",
-  "fp": "1217_假投資詐騙_刑事局破獲",
-  "notice": "",
-  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-  "title": "刑事局破獲假投資詐騙機房 財損逾6600萬元",
-  "slot": "run_1242",
   "content_type": "digest",
-  "related_links": [
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
-      "published_at": "Wed, 16 Dec 2026 13:45:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-      "source": "華視新聞網",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fsociety%2f202612%2f202612173112861.html&c=10480876833095379303&mkt=zh-tw"
-    },
-    {
-      "title": "投資老師攏係假!警攻堅搜出改造手槍1支、子彈12顆 再扣押6118萬豪宅",
-      "tag": "相關新聞",
-      "source": "三立新聞網 on MSN",
-      "role": "相關新聞",
-      "published_at": "Wed, 16 Dec 2026 19:47:00 GMT",
-      "image": "http://www.bing.com/th?id=ONUT.Ios3JFLSdRaFbWR3bfncGg&pid=News",
-      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%258A%2595%25E8%25B3%2587%25E8%2580%2581%25E5%25B8%25AB%25E6%2594%258F%25E4%25BF%2582%25E5%2581%2587-%25E8%25AD%25A6%25E6%2594%25BB%25E5%25A0%2585%25E6%2590%259C%25E5%2587%25BA%25E6%2594%25B9%25E9%2580%25A0%25E6%2589%258B%25E6%25A7%258D1%25E6%2594%25AF-%25E5%25AD%2590%25E5%25BD%258812%25E9%25A1%2586-%25E5%2586%258D%25E6%2589%25A3%25E6%258A%25BC6118%25E8%2590%25AC%25E8%25B1%25AA%25E5%25AE%2585%2far-AA2jJjWM&c=3134469038457915062&mkt=zh-tw"
-    },
-    {
-      "role": "相關新聞",
-      "tag": "相關新聞",
-      "source": "品傳媒",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9IaXMzNVFkTUtadWJKNGRYU2FobXZray1VMkNNaVFDdEFic0hhdjd4LTFtc3oyUkZHdHdUdTVxUUJoMTVlMGhpaVQtcm5GZ0E?oc=5",
-      "title": "LINE群貼假交易明細還買新聞版面 刑事局破假投資詐團逮21嫌示警 - 品傳媒",
-      "published_at": "Thu, 17 Dec 2026 01:46:34 GMT"
-    }
-  ],
-  "background": "刑事局破獲以合法公司掩護的假投資詐騙機房，逮捕11名嫌犯，該集團造成8名被害人損失逾6600萬元。",
-  "perspectives": {
-    "side_b": {
-      "label": "",
-      "points": []
-    },
-    "side_a": {
-      "points": [],
-      "label": "重點整理"
-    }
-  },
+  "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+  "importance_score": 28.0,
+  "article_file": "./articles/26/12/17/1217_假投資詐騙_刑事局破獲.json",
   "supplemental_refs": [],
   "source_names": [
     "中央通訊社",
     "華視新聞網",
     "三立新聞網 on MSN",
     "品傳媒"
-  ]
+  ],
+  "slot": "run_1242",
+  "related_links": [
+    {
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fsociety%2f202612%2f202612173112861.html&c=10480876833095379303&mkt=zh-tw",
+      "tag": "相關新聞",
+      "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "source": "華視新聞網",
+      "published_at": "Wed, 16 Dec 2026 13:45:00 GMT",
+      "role": "相關新聞"
+    },
+    {
+      "title": "投資老師攏係假!警攻堅搜出改造手槍1支、子彈12顆 再扣押6118萬豪宅",
+      "image": "http://www.bing.com/th?id=ONUT.Ios3JFLSdRaFbWR3bfncGg&pid=News",
+      "published_at": "Wed, 16 Dec 2026 19:47:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%258A%2595%25E8%25B3%2587%25E8%2580%2581%25E5%25B8%25AB%25E6%2594%258F%25E4%25BF%2582%25E5%2581%2587-%25E8%25AD%25A6%25E6%2594%25BB%25E5%25A0%2585%25E6%2590%259C%25E5%2587%25BA%25E6%2594%25B9%25E9%2580%25A0%25E6%2589%258B%25E6%25A7%258D1%25E6%2594%25AF-%25E5%25AD%2590%25E5%25BD%258812%25E9%25A1%2586-%25E5%2586%258D%25E6%2589%25A3%25E6%258A%25BC6118%25E8%2590%25AC%25E8%25B1%25AA%25E5%25AE%2585%2far-AA2jJjWM&c=3134469038457915062&mkt=zh-tw",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "source": "三立新聞網 on MSN"
+    },
+    {
+      "title": "LINE群貼假交易明細還買新聞版面 刑事局破假投資詐團逮21嫌示警 - 品傳媒",
+      "source": "品傳媒",
+      "published_at": "Thu, 17 Dec 2026 01:46:34 GMT",
+      "tag": "相關新聞",
+      "role": "相關新聞",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9IaXMzNVFkTUtadWJKNGRYU2FobXZray1VMkNNaVFDdEFic0hhdjd4LTFtc3oyUkZHdHdUdTVxUUJoMTVlMGhpaVQtcm5GZ0E?oc=5"
+    }
+  ],
+  "background": "刑事局破獲以合法公司掩護的假投資詐騙機房，逮捕11名嫌犯，該集團造成8名被害人損失逾6600萬元。",
+  "updated_at": "2026-12-17T12:42:06+08:00",
+  "generated_at": "2026-12-17T12:42:06+08:00",
+  "perspectives": {
+    "side_b": {
+      "points": [],
+      "label": ""
+    },
+    "side_a": {
+      "points": [],
+      "label": "重點整理"
+    }
+  },
+  "published_at": "2026-12-17T11:45:11+08:00",
+  "title": "刑事局破獲假投資詐騙機房 財損逾6600萬元",
+  "needs_followup": false,
+  "fp": "1217_假投資詐騙_刑事局破獲",
+  "category": "社會",
+  "notice": "",
+  "primary_source": {
+    "id": "https://www.cna.com.tw/news/asoc/202612170092.aspx",
+    "url": "https://www.cna.com.tw/news/asoc/202612170092.aspx",
+    "source": "中央通訊社",
+    "role": "整合採納",
+    "published_at": "2026-12-17T11:45:11+08:00",
+    "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
+    "summary": "（中央社記者蘇木春台中17日電）刑事局破獲假投資詐騙機房，幫派成員以台中合法公司作掩護，誘騙民眾投資，造成8人財損逾6600萬元。警方帶回王姓男子等11人，並查扣改造槍枝等贓證物送辦，其中5人遭羈押。",
+    "batch_code": "N7"
+  },
+  "sources": [
+    {
+      "published_at": "2026-12-17T11:45:11+08:00",
+      "source": "中央通訊社",
+      "tag": "整合採納",
+      "url": "https://www.cna.com.tw/news/asoc/202612170092.aspx",
+      "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
+      "role": "整合採納"
+    },
+    {
+      "role": "相關新聞",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "source": "華視新聞網",
+      "published_at": "Wed, 16 Dec 2026 13:45:00 GMT",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fsociety%2f202612%2f202612173112861.html&c=10480876833095379303&mkt=zh-tw",
+      "title": "假投資詐騙案8人財損逾6千萬 刑事局破獲機房、送辦11人",
+      "tag": "相關新聞"
+    },
+    {
+      "tag": "相關新聞",
+      "title": "投資老師攏係假!警攻堅搜出改造手槍1支、子彈12顆 再扣押6118萬豪宅",
+      "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b236919c1ed4046bee9396202b61c65&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%258A%2595%25E8%25B3%2587%25E8%2580%2581%25E5%25B8%25AB%25E6%2594%258F%25E4%25BF%2582%25E5%2581%2587-%25E8%25AD%25A6%25E6%2594%25BB%25E5%25A0%2585%25E6%2590%259C%25E5%2587%25BA%25E6%2594%25B9%25E9%2580%25A0%25E6%2589%258B%25E6%25A7%258D1%25E6%2594%25AF-%25E5%25AD%2590%25E5%25BD%258812%25E9%25A1%2586-%25E5%2586%258D%25E6%2589%25A3%25E6%258A%25BC6118%25E8%2590%25AC%25E8%25B1%25AA%25E5%25AE%2585%2far-AA2jJjWM&c=3134469038457915062&mkt=zh-tw",
+      "image": "http://www.bing.com/th?id=ONUT.Ios3JFLSdRaFbWR3bfncGg&pid=News",
+      "role": "相關新聞",
+      "source": "三立新聞網 on MSN",
+      "published_at": "Wed, 16 Dec 2026 19:47:00 GMT"
+    },
+    {
+      "title": "LINE群貼假交易明細還買新聞版面 刑事局破假投資詐團逮21嫌示警 - 品傳媒",
+      "tag": "相關新聞",
+      "published_at": "Thu, 17 Dec 2026 01:46:34 GMT",
+      "source": "品傳媒",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9IaXMzNVFkTUtadWJKNGRYU2FobXZray1VMkNNaVFDdEFic0hhdjd4LTFtc3oyUkZHdHdUdTVxUUJoMTVlMGhpaVQtcm5GZ0E?oc=5",
+      "role": "相關新聞"
+    }
+  ],
+  "tag": "打擊詐騙"
 }
