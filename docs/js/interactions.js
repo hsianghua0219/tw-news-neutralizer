@@ -995,7 +995,7 @@
             <svg class="inline-guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg>。
           </li>
           <li>往下滑動選單，選擇<strong>「加入主畫面」</strong>。</li>
-          <li>確認名稱「臺灣觀聞」後點擊右上角<strong>「新增」</strong>。</li>
+          <li>確認名稱「觀聞摘錄」後點擊右上角<strong>「新增」</strong>。</li>
         </ol>
       `;
     }
@@ -1006,7 +1006,7 @@
         <ol class="site-dialog-steps">
           <li>點擊瀏覽器右上角的<strong>「⋮」選單</strong>。</li>
           <li>選擇<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong>。</li>
-          <li>依照畫面確認即可在桌面看到「臺灣觀聞」圖示。</li>
+          <li>依照畫面確認即可在桌面看到「觀聞摘錄」圖示。</li>
         </ol>
       `;
     }
