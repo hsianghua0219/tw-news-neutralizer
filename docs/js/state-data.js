@@ -183,6 +183,66 @@
     return raw.startsWith("./") ? raw : `./${raw.replace(/^\/+/, "")}`;
   }
 
+  function normalizeSafeArticleFile(rawFile) {
+    const clean = String(rawFile || "").trim().replace(/^\/+/, "");
+    if (!clean || clean.includes("..")) return "";
+    const noDot = clean.startsWith("./") ? clean.slice(2) : clean;
+    if (!/^articles\/[a-zA-Z0-9_./-]+\.json$/.test(noDot)) return "";
+    return noDot;
+  }
+
+  function buildArticleShareUrl(item, fp) {
+    const cleanFp = String(fp || item?.fp || "").trim();
+    if (!cleanFp) return "";
+    const url = new URL(window.location.href);
+    url.searchParams.delete("edition");
+    url.searchParams.delete("article");
+    url.searchParams.delete("file");
+    url.searchParams.set("article", cleanFp);
+    const safeFile = normalizeSafeArticleFile(item?.article_file || "");
+    if (safeFile) {
+      url.searchParams.set("file", safeFile);
+    }
+    url.hash = "";
+    return url.toString();
+  }
+
+  function parseArticleDeepLink() {
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      let fp = String(params.get("article") || params.get("edition") || "").trim();
+      let articleFile = normalizeSafeArticleFile(params.get("file") || "");
+
+      const rawHash = String(window.location.hash || "").trim();
+      if (!fp && rawHash) {
+        const cleanedHash = rawHash.replace(/^#/, "");
+        if (cleanedHash.startsWith("edition-")) {
+          const [fpPart, queryPart] = cleanedHash.slice("edition-".length).split("?");
+          try {
+            fp = decodeURIComponent(fpPart || "").trim();
+          } catch {
+            fp = String(fpPart || "").trim();
+          }
+          if (queryPart && !articleFile) {
+            const hParams = new URLSearchParams(queryPart);
+            articleFile = normalizeSafeArticleFile(hParams.get("file") || "");
+          }
+        } else if (cleanedHash.includes("=")) {
+          const hParams = new URLSearchParams(cleanedHash);
+          fp = String(hParams.get("article") || hParams.get("edition") || "").trim();
+          if (!articleFile) {
+            articleFile = normalizeSafeArticleFile(hParams.get("file") || "");
+          }
+        }
+      }
+
+      if (!fp) return null;
+      return { fp, articleFile };
+    } catch {
+      return null;
+    }
+  }
+
   function getCategory(item) {
     return String(item?.category ?? item?.main_category ?? "").trim() || "未分類";
   }
@@ -1976,6 +2036,9 @@
     loadOpenMeteoTaiwan7Day,
     loadIntroDashboardData,
     getIntroFocusItems,
+    normalizeSafeArticleFile,
+    buildArticleShareUrl,
+    parseArticleDeepLink,
     hydrateFromSnapshot,
     saveSnapshot,
   };
