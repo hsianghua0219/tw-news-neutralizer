@@ -28,9 +28,11 @@
 
   const storedPrefs = loadStoredPrefs();
 
+  const SNAPSHOT_STORAGE_KEY = "toner_swr_snapshot_v1";
+  const SNAPSHOT_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+
   const els = {
     siteHeader: document.getElementById("site-header"),
-    mastheadSpacer: document.getElementById("masthead-spacer"),
     introDashboard: document.getElementById("intro-dashboard"),
     introEmergencyBlock: document.getElementById("intro-emergency-block"),
     introEmergencyMeta: document.getElementById("intro-emergency-meta"),
@@ -51,12 +53,14 @@
     navDockAnchor: document.getElementById("nav-dock-anchor"),
     navSpacer: document.getElementById("nav-spacer"),
     slotNav: document.getElementById("slot-nav"),
-    navInner: document.querySelector(".publication-nav-inner"),
+    navBackTopBtn: document.getElementById("nav-back-top-btn"),
+    navInner: document.getElementById("publication-tabs-track") || document.querySelector(".publication-nav-inner"),
     categoryBar: document.querySelector(".category-bar"),
     controlsWrap: document.querySelector(".news-controls-wrap"),
     editionHeading: document.getElementById("edition-heading"),
     editionDate: document.getElementById("edition-date"),
     viewButtons: [...document.querySelectorAll("[data-view]")],
+    catAllButton: document.querySelector(".category-bar [data-cat-all]"),
     catButtons: [...document.querySelectorAll(".category-bar [data-cat]")],
     prefButtons: [...document.querySelectorAll(".preference-button[data-pref]")],
     zoomBar: document.getElementById("timeline-zoom-bar"),
@@ -77,6 +81,7 @@
 
   const state = {
     view: "live",
+    defaultCategoryList,
     activeCategories: new Set(defaultCategoryList),
     timelineZoom: "day",
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
@@ -92,10 +97,12 @@
     editionDateYYMMDD: "",
     articles: [],
     topics: [],
+    feedsLoaded: false,
+    hydratedFromCache: false,
     expandedFp: "",
     activeItemFp: "",
+    detailLoadingFp: "",
     highlightedFp: "",
-    freeScrollMode: false,
     editionDetailExpanded: false,
     expandedTopicId: "",
     detailCache: new Map(),
@@ -110,6 +117,7 @@
     introEmergencyKeyword: "",
     introEmergencyShowExpired: false,
     introWeather: null,
+    introWeatherLoaded: false,
     introSummary: null,
     introSummaryLoaded: false,
     introSummaryExpanded: false,
@@ -506,77 +514,34 @@
     return out;
   }
 
-  function extractUnclosedSingleQuoteField(str, keyName) {
-    const keyRe = new RegExp(`['"]${keyName}['"]\\s*:\\s*'`);
-    const match = keyRe.exec(str);
-    if (!match) return "";
-
-    let rest = str.slice(match.index + match[0].length);
-    rest = rest.replace(/^\s*/, "");
-
-    const nextFieldMatch = rest.match(
-      /['"]?\s*,\s*['"](?:actor|label|side|content|stance|text|summary|points)['"]\s*:/
-    );
-    if (nextFieldMatch && typeof nextFieldMatch.index === "number") {
-      rest = rest.slice(0, nextFieldMatch.index);
-    }
-
-    rest = rest.replace(/['"]?\s*\}+\s*$/, "").trim();
-    return rest;
-  }
-
   function parseTopicPerspectives(rawPersp) {
     if (!rawPersp) return [];
 
-    if (Array.isArray(rawPersp)) {
-      const items = [];
-      for (const entry of rawPersp) {
-        if (entry && typeof entry === "object") {
-          const actor = String(entry.actor || entry.label || entry.side || "相關立場").trim();
-          const content = String(
-            entry.content ||
-              entry.stance ||
-              entry.text ||
-              entry.summary ||
-              (Array.isArray(entry.points) ? entry.points.join("；") : "")
-          ).trim();
-          if (actor || content) items.push({ actor: actor || "相關立場", content });
-          continue;
-        }
+    const list = Array.isArray(rawPersp)
+      ? rawPersp
+      : typeof rawPersp === "object"
+        ? Object.values(rawPersp)
+        : [];
 
-        if (typeof entry === "string") {
-          const s = entry.trim();
-          if (!s) continue;
+    const items = [];
+    for (const entry of list) {
+      if (!entry || typeof entry !== "object") continue;
+      const actor = String(entry.actor || "").trim();
+      const rawPoints = Array.isArray(entry.points)
+        ? entry.points
+        : entry.point
+          ? [entry.point]
+          : [];
+      const points = rawPoints.map((p) => String(p || "").trim()).filter(Boolean);
 
-          const actor =
-            extractUnclosedSingleQuoteField(s, "actor") ||
-            extractUnclosedSingleQuoteField(s, "label") ||
-            extractUnclosedSingleQuoteField(s, "side");
-          const content =
-            extractUnclosedSingleQuoteField(s, "content") ||
-            extractUnclosedSingleQuoteField(s, "stance") ||
-            extractUnclosedSingleQuoteField(s, "text") ||
-            extractUnclosedSingleQuoteField(s, "summary");
-
-          if (actor || content) {
-            items.push({ actor: actor || "相關立場", content });
-            continue;
-          }
-
-          items.push({ actor: "相關立場", content: s });
-        }
+      if (actor || points.length) {
+        items.push({
+          actor: actor || "相關立場",
+          points,
+        });
       }
-      return items;
     }
-
-    if (typeof rawPersp === "object") {
-      return Object.entries(rawPersp).map(([k, v]) => ({
-        actor: String(k || "相關立場").trim(),
-        content: typeof v === "string" ? v.trim() : String(v?.content || v?.stance || v?.text || "").trim(),
-      }));
-    }
-
-    return [];
+    return items;
   }
 
   function getDigestLink(item) {
@@ -792,6 +757,89 @@
       .sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
   }
 
+  function hydrateFromSnapshot() {
+    try {
+      const raw = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
+      if (!raw) return false;
+      const snap = JSON.parse(raw);
+      if (!snap || Date.now() - Number(snap.ts || 0) > SNAPSHOT_MAX_AGE_MS) return false;
+
+      if (snap.systemStatus && typeof snap.systemStatus === "object") {
+        state.systemStatus = snap.systemStatus;
+      }
+      if (snap.editionDateYYMMDD) {
+        state.editionDateYYMMDD = snap.editionDateYYMMDD;
+      }
+      if (Array.isArray(snap.articles) && snap.articles.length) {
+        state.articles = snap.articles;
+        state.feedsLoaded = true;
+      }
+      if (Array.isArray(snap.topics) && snap.topics.length) {
+        state.topics = snap.topics;
+      }
+      if (snap.introSummary && typeof snap.introSummary === "object") {
+        state.introSummary = snap.introSummary;
+        state.introSummaryLoaded = true;
+      }
+      if (Array.isArray(snap.introFocusOverride)) {
+        state.introFocusOverride = snap.introFocusOverride;
+      }
+      if (Array.isArray(snap.introEmergencyAllAlerts)) {
+        const nowMs = Date.now();
+        const refreshed = snap.introEmergencyAllAlerts.map((it) => {
+          const isExpired = Number.isFinite(it.expiresMs) && it.expiresMs <= nowMs;
+          const isNotYetEffective = Number.isFinite(it.effectiveMs) && it.effectiveMs > nowMs;
+          return { ...it, isExpired, isNotYetEffective, isActive: !isExpired && !isNotYetEffective };
+        });
+        state.introEmergencyAllAlerts = refreshed;
+        state.introEmergencyAlerts = refreshed.filter((it) => !it.isExpired);
+        state.introEmergencyUpdatedAt = String(snap.introEmergencyUpdatedAt || "");
+        state.introEmergencyLoaded = true;
+      }
+      state.hydratedFromCache = true;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function saveSnapshot() {
+    try {
+      const compactArticles = (state.articles || []).slice(0, 36).map((a) => ({
+        fp: a.fp,
+        title: a.title,
+        category: a.category,
+        main_category: a.main_category,
+        content_type: a.content_type,
+        published_at: a.published_at,
+        tags: a.tags,
+        source_names: a.source_names,
+        source: a.source,
+        primary: a.primary,
+        url: a.url,
+        article_file: a.article_file,
+        importance_score: a.importance_score,
+        background: typeof a.background === "string" ? a.background.slice(0, 320) : "",
+        digest: typeof a.digest === "string" ? a.digest.slice(0, 320) : "",
+        summary: typeof a.summary === "string" ? a.summary.slice(0, 320) : "",
+        external_links: Array.isArray(a.external_links) ? a.external_links.slice(0, 4) : undefined,
+        related_links: Array.isArray(a.related_links) ? a.related_links.slice(0, 4) : undefined,
+      }));
+      const payload = {
+        ts: Date.now(),
+        editionDateYYMMDD: state.editionDateYYMMDD,
+        systemStatus: state.systemStatus,
+        articles: compactArticles,
+        topics: (state.topics || []).slice(0, 20),
+        introSummary: state.introSummary,
+        introFocusOverride: state.introFocusOverride,
+        introEmergencyAllAlerts: (state.introEmergencyAllAlerts || []).slice(0, 20),
+        introEmergencyUpdatedAt: state.introEmergencyUpdatedAt,
+      };
+      localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(payload));
+    } catch {}
+  }
+
   async function ensureArticleDetail(fp) {
     if (!fp) return null;
     if (state.detailCache.has(fp)) return state.detailCache.get(fp);
@@ -847,20 +895,22 @@
   }
 
   async function loadSystemStatus() {
-    const fsData = await fetchFirestoreData();
+    const fsPromise = fetchFirestoreData();
+    const localPromise = fetchJsonOrNull("./system_status.json", { cache: "no-cache" });
+
+    const [fsData, initialLocal] = await Promise.all([fsPromise, localPromise]);
     const fsStatus = fsData?.systemStatus && typeof fsData.systemStatus === "object" ? fsData.systemStatus : null;
     const fetchedPipelineFromFs = Boolean(fsData?.routing?.fetchedPipelineFromFirestore);
     const fsHasArchiveMeta = Boolean(
       fsStatus && Array.isArray(fsStatus.recent_editions) && fsStatus.recent_editions.length && fsStatus.latest_edition
     );
 
-    let localStatus = null;
-    if (!fetchedPipelineFromFs || !fsHasArchiveMeta) {
+    let localStatus = initialLocal;
+    if (!localStatus && (!fetchedPipelineFromFs || !fsHasArchiveMeta)) {
       const syncVer = toStaticVersionToken(fsData?.syncMeta?.last_github_sync_at || "");
-      localStatus = await fetchJsonOrNull(
-        "./system_status.json",
-        syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
-      );
+      if (syncVer) {
+        localStatus = await fetchJsonOrNull("./system_status.json", { version: syncVer, cache: "default" });
+      }
     }
 
     let mergedStatus = null;
@@ -900,16 +950,27 @@
     const merged = [];
     const seen = new Set();
 
-    // 1. 歸檔前資料走 Firestore（只含 synced_to_github == "0" 的未歸檔新文與續報更新）
-    for (const art of fsData?.articles || []) {
-      if (!art || typeof art !== "object") continue;
-      const key = String(art.fp || `${art.title}|${art.published_at}`);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      merged.push(art);
-    }
+    const mergeArticleList = (list) => {
+      let added = 0;
+      for (const art of list || []) {
+        if (!art || typeof art !== "object") continue;
+        const key = String(art.fp || `${art.title}|${art.published_at}`);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push(art);
+        added += 1;
+      }
+      if (added > 0) {
+        merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
+        state.articles = [...merged];
+      }
+      return added;
+    };
 
-    // 2. 已歸檔資料全數走 GitHub 靜態 JSON（配合 Cloudflare 自動靜態快取）
+    // 1. 歸檔前資料走 Firestore
+    mergeArticleList(fsData?.articles || []);
+
+    // 2. 收集已歸檔靜態 JSON 路徑，分「首屏高優先（最新 3 份）」與「背景補齊（其餘歷史）」
     const recent = Array.isArray(state.systemStatus?.recent_editions) ? state.systemStatus.recent_editions : [];
     const candidateDatesByPath = new Map();
     const addCandidatePath = (pathStr, dateStr = "") => {
@@ -927,35 +988,23 @@
       else if (entry?.date) addCandidatePath(`./editions/${entry.date}/latest.json`, entry.date);
     }
 
-    const feedResults = await Promise.all(
-      [...candidateDatesByPath.entries()].map(([p, dStr]) => {
-        const isMutable = !dStr || dStr === todayYYMMDD || (lastSyncYYMMDD && dStr === lastSyncYYMMDD);
-        const opts = isMutable
-          ? (syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" })
-          : { cache: "default" };
-        return fetchJsonOrNull(p, opts);
-      })
-    );
+    const allPaths = [...candidateDatesByPath.entries()];
+    const priorityPaths = allPaths.slice(0, 3);
+    const backgroundPaths = allPaths.slice(3);
 
-    for (const ed of feedResults) {
-      if (!ed || !Array.isArray(ed.articles)) continue;
-      for (const art of ed.articles) {
-        if (!art || typeof art !== "object") continue;
-        const key = String(art.fp || `${art.title}|${art.published_at}`);
-        if (seen.has(key)) continue;
-        seen.add(key);
-        merged.push(art);
+    const fetchEditionEntry = ([p, dStr]) => {
+      const isMutable = !dStr || dStr === todayYYMMDD || (lastSyncYYMMDD && dStr === lastSyncYYMMDD);
+      const opts = isMutable
+        ? (syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" })
+        : { cache: "default" };
+      return fetchJsonOrNull(p, opts);
+    };
+
+    const topicsPromise = (async () => {
+      if (fsData?.routing?.fetchedTopicsFromFirestore && Array.isArray(fsData.topics) && fsData.topics.length) {
+        state.topics = fsData.topics;
+        return;
       }
-    }
-
-    merged.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
-    state.articles = merged;
-
-    // 3. 議題：僅在議題更新時間晚於最後 GitHub 同步時間時才採用 Firestore，否則先讀 GitHub topics.json；
-    //    若靜態 topics.json 尚未同步（如預覽環境 404），再補充讀取 Firestore topics
-    if (fsData?.routing?.fetchedTopicsFromFirestore && Array.isArray(fsData.topics) && fsData.topics.length) {
-      state.topics = fsData.topics;
-    } else {
       const topicsData = await fetchJsonOrNull(
         "./topics.json",
         syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
@@ -965,18 +1014,49 @@
       } else {
         try {
           const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
-          if (typeof fbMod?.fetchTopicsFallback === "function") {
-            state.topics = await fbMod.fetchTopicsFallback();
-          } else {
-            state.topics = [];
-          }
+          state.topics = typeof fbMod?.fetchTopicsFallback === "function" ? await fbMod.fetchTopicsFallback() : [];
         } catch {
           state.topics = [];
         }
       }
+    })();
+
+    // 第一階段：優先載入最新 3 份 + 議題，立即繪製畫面
+    const [priorityResults] = await Promise.all([
+      Promise.all(priorityPaths.map(fetchEditionEntry)),
+      topicsPromise,
+    ]);
+
+    for (const ed of priorityResults) {
+      if (ed && Array.isArray(ed.articles)) mergeArticleList(ed.articles);
+    }
+    if (!state.articles.length && merged.length) {
+      state.articles = [...merged];
+    }
+    state.feedsLoaded = true;
+    if (typeof onAfterRender === "function") onAfterRender({ isInitialStage: true });
+
+    // 第二階段：背景分批補齊其餘歷史期別，不阻塞首屏互動
+    if (backgroundPaths.length) {
+      const BATCH_SIZE = 6;
+      let totalBgAdded = 0;
+      for (let i = 0; i < backgroundPaths.length; i += BATCH_SIZE) {
+        const chunk = backgroundPaths.slice(i, i + BATCH_SIZE);
+        const chunkResults = await Promise.all(chunk.map(fetchEditionEntry));
+        let chunkAdded = 0;
+        for (const ed of chunkResults) {
+          if (ed && Array.isArray(ed.articles)) {
+            chunkAdded += mergeArticleList(ed.articles);
+          }
+        }
+        totalBgAdded += chunkAdded;
+      }
+      if (totalBgAdded > 0 && typeof onAfterRender === "function") {
+        onAfterRender({ isBackgroundUpdate: true });
+      }
     }
 
-    if (typeof onAfterRender === "function") onAfterRender();
+    saveSnapshot();
   }
 
   /* ------------------------------------------------------------------------
@@ -1386,11 +1466,12 @@
 
   async function loadOpenMeteoTaiwan7Day(onAfterUpdate) {
     try {
-      const cachedRaw = sessionStorage.getItem(WEATHER_CACHE_KEY);
+      const cachedRaw = localStorage.getItem(WEATHER_CACHE_KEY) || sessionStorage.getItem(WEATHER_CACHE_KEY);
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw);
         if (cached && Date.now() - Number(cached.ts || 0) < WEATHER_CACHE_TTL_MS && cached.data?.days?.length) {
           state.introWeather = cached.data;
+          state.introWeatherLoaded = true;
           if (typeof onAfterUpdate === "function") onAfterUpdate();
           return cached.data;
         }
@@ -1402,9 +1483,10 @@
     if (aggregated) {
       state.introWeather = aggregated;
       try {
-        sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: aggregated }));
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: aggregated }));
       } catch {}
     }
+    state.introWeatherLoaded = true;
 
     if (typeof onAfterUpdate === "function") onAfterUpdate();
     return state.introWeather;
@@ -1676,5 +1758,7 @@
     loadOpenMeteoTaiwan7Day,
     loadIntroDashboardData,
     getIntroFocusItems,
+    hydrateFromSnapshot,
+    saveSnapshot,
   };
 })();
