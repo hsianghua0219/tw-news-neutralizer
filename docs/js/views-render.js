@@ -59,47 +59,6 @@
 
   let indicatorEl = null;
 
-  function hashTag(str) {
-    let h = 2166136261;
-    const s = String(str || "");
-    for (let i = 0; i < s.length; i += 1) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return Math.abs(h);
-  }
-
-  function getComfortTagStyle(tagText) {
-    const h = hashTag(tagText) % 360;
-    const satBucket = hashTag(`${tagText}:s`) % 13;
-    const lumBucket = hashTag(`${tagText}:l`) % 5;
-
-    if (state.theme === "dark") {
-      const s = 20 + satBucket;
-      const bgL = 18 + lumBucket;
-      const fgL = 77 + lumBucket * 2;
-      const bdL = 29 + lumBucket;
-      return `--tag-bg:hsl(${h} ${s}% ${bgL}%);--tag-fg:hsl(${h} ${s + 4}% ${fgL}%);--tag-bd:hsl(${h} ${s}% ${bdL}%);`;
-    }
-
-    const s = 24 + satBucket;
-    const bgL = 89 + Math.min(4, lumBucket);
-    const fgL = 25 + lumBucket * 2;
-    const bdL = 77 + Math.min(4, lumBucket);
-    return `--tag-bg:hsl(${h} ${s}% ${bgL}%);--tag-fg:hsl(${h} ${s + 5}% ${fgL}%);--tag-bd:hsl(${h} ${s}% ${bdL}%);`;
-  }
-
-  function renderArticleTagBadges(item) {
-    const tags = getTags(item);
-    const labels = tags.length ? tags : [getCategory(item)];
-    return labels
-      .map(
-        (t) =>
-          `<span class="badge tag-badge" style="${escapeHtml(getComfortTagStyle(t))}">${escapeHtml(t)}</span>`
-      )
-      .join("");
-  }
-
   function renderTopicKeywords(tags) {
     if (!tags.length) return "";
     return `<div class="tag-row">${tags.map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}</div>`;
@@ -142,17 +101,30 @@
     }
   }
 
+  function isAllCategoriesSelected() {
+    const defaults = state.defaultCategoryList || [];
+    if (!defaults.length) return true;
+    return defaults.every((cat) => state.activeCategories.has(cat));
+  }
+
   function syncNavUI() {
     const isAbout = state.view === "about";
+    const allSelected = isAllCategoriesSelected();
 
     for (const btn of els.viewButtons) {
       btn.setAttribute("aria-current", btn.getAttribute("data-view") === state.view ? "true" : "false");
     }
+
+    if (els.catAllButton) {
+      els.catAllButton.setAttribute("aria-pressed", allSelected ? "true" : "false");
+      els.catAllButton.classList.toggle("is-active", allSelected);
+    }
+
     for (const btn of els.catButtons) {
       const cat = String(btn.getAttribute("data-cat") || "").trim();
-      const enabled = isCategoryEnabled(cat);
-      btn.setAttribute("aria-pressed", enabled ? "true" : "false");
-      btn.classList.toggle("is-active", enabled);
+      const active = !allSelected && isCategoryEnabled(cat);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.classList.toggle("is-active", active);
     }
 
     if (els.categoryBar) els.categoryBar.hidden = isAbout;
@@ -352,6 +324,30 @@
     return `<div class="side-box"><span class="side-label">${label}</span>${body}</div>`;
   }
 
+  function renderExpandedBodySkeleton() {
+    return `
+      <div class="story-expanded-body" aria-busy="true" aria-label="正在載入完整報導內容">
+        <div class="story-expanded-skeleton">
+          <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
+          <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
+          <span class="skeleton-line skeleton-line--md skeleton-w-80"></span>
+          <div class="perspectives-grid skeleton-perspectives-grid">
+            <div class="side-box skeleton-side-box">
+              <span class="skeleton-line skeleton-line--sm skeleton-w-35 skeleton-gap-lg"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-90 skeleton-gap-sm"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
+            </div>
+            <div class="side-box skeleton-side-box">
+              <span class="skeleton-line skeleton-line--sm skeleton-w-35 skeleton-gap-lg"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-90 skeleton-gap-sm"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-65"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderExpandedBody(item) {
     const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
       ? window.TonerApp.extractRssMediaInfo(item)
@@ -391,6 +387,8 @@
       ? `<div class="related-report-list">${sources.map((s) => renderRelatedReportRow(s)).join("")}</div>`
       : `<p class="muted">此篇暫無相關報導。</p>`;
 
+    const tags = getTags(item);
+    const tagsHtml = renderTopicKeywords(tags);
     const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
     const noticeHtml = formatParagraphsHtml(item.notice, "notice-paragraph");
     const externalMediaHtml =
@@ -399,13 +397,14 @@
         : "";
 
     return `
-      <div class="story-expanded-body">
+      <div class="story-expanded-body is-hydrating-in">
+        ${tagsHtml}
         ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
         ${perspHtml ? `<h4 class="detail-subheading">觀點整理</h4><div class="perspectives-grid">${perspHtml}</div>` : ""}
         ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
         ${externalMediaHtml}
         <div class="sources-panel">
-          <span class="sources-heading">相關報導</span>
+          <span class="sources-heading">相關報導（${sources.length}）</span>
           ${sourcesHtml}
         </div>
       </div>
@@ -514,14 +513,14 @@
           </div>
           <div id="standalone-storage-card" class="storage-metric-card" aria-label="儲存庫容量">
             <div class="metric-head">
-              <span class="metric-label" style="font-size: 0.74rem; color: var(--muted); font-weight: 600;">儲存庫容量</span>
-              <span class="metric-note" id="storage-card-source" style="font-size: 0.72rem; color: var(--muted);">GitHub</span>
+              <span class="storage-card-label">儲存庫容量</span>
+              <span class="storage-card-source" id="storage-card-source">GitHub</span>
             </div>
-            <div class="metric-value storage-card-figures" id="storage-card-figures" style="font-family: var(--heading-font); font-size: 0.95rem; font-weight: 700; color: var(--ink); margin: 4px 0;">已使用 — ／ 剩餘 —</div>
+            <div class="storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
             <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
-              <div class="repo-storage-fill" id="storage-card-fill" style="width: 0%;"></div>
+              <div class="repo-storage-fill" id="storage-card-fill"></div>
             </div>
-            <div class="metric-note repo-storage-meta" id="storage-card-meta" style="font-size: 0.72rem; color: var(--muted);">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
+            <div class="repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
           </div>
         </section>
 
@@ -573,6 +572,11 @@
 
   function renderChronicleTimeline() {
     if (!els.storyList) return;
+    if (!state.feedsLoaded) {
+      els.storyList.innerHTML = renderStoryListSkeleton(5);
+      return;
+    }
+
     const nodes = getTimelineNodes();
     if (!nodes.length) {
       els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的多源彙整節點。</div>`;
@@ -607,13 +611,13 @@
     if (els.zoomHint) {
       const omitted = total - visible.length;
       if (keepThreshold === 0) {
-        els.zoomHint.textContent = `完整顯示 ${visible.length} 個節點（依議題與多源權重區分層級）`;
+        els.zoomHint.textContent = `顯示 ${visible.length} 個節點`;
       } else if (fallbackUsed) {
-        els.zoomHint.textContent = `顯示最具代表性 ${visible.length} / ${total} 個節點（尚無高於門檻之長線節點）`;
+        els.zoomHint.textContent = `顯示代表性 ${visible.length} / ${total} 個節點`;
       } else {
         els.zoomHint.textContent = omitted > 0
-          ? `顯示 ${visible.length} / ${total} 個重點節點（隱藏 ${omitted} 個較輕量節點）`
-          : `完整顯示 ${visible.length} 個重點節點`;
+          ? `顯示 ${visible.length} / ${total} 個重點節點`
+          : `顯示 ${visible.length} 個重點節點`;
       }
     }
 
@@ -653,9 +657,11 @@
         return `
           ${stampHtml}
           <div class="chronicle-item ${tierClass}">
-            <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
-            <span class="chronicle-cat">${escapeHtml(node.category)}</span>
-            ${cues.join("")}
+            <div class="chronicle-meta-inline">
+              <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
+              <span class="chronicle-cat">${escapeHtml(node.category)}</span>
+              ${cues.join("")}
+            </div>
             <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
           </div>
         `;
@@ -691,20 +697,25 @@
   }
 
   function renderTopicPerspectivesList(perspectives) {
-    if (!perspectives.length) return "";
+    if (!Array.isArray(perspectives) || !perspectives.length) return "";
     return `
       <div class="topic-perspectives-block">
         <h4 class="detail-subheading">各方立場與觀點</h4>
         <div class="topic-perspectives-list">
           ${perspectives
-            .map(
-              (p) => `
-            <div class="topic-perspective-row">
-              <div class="topic-perspective-actor">${escapeHtml(p.actor)}</div>
-              ${p.content ? `<div class="topic-perspective-content">${formatParagraphsHtml(p.content, "topic-para")}</div>` : ""}
-            </div>
-          `
-            )
+            .map((p) => {
+              const actor = escapeHtml(p?.actor || "相關立場");
+              const points = Array.isArray(p?.points) ? p.points.filter(Boolean) : [];
+              const bodyHtml = points.length
+                ? points.map((pt) => `<p class="topic-para">${escapeHtml(pt)}</p>`).join("")
+                : "";
+              return `
+                <div class="topic-perspective-row">
+                  <div class="topic-perspective-actor">${actor}</div>
+                  ${bodyHtml ? `<div class="topic-perspective-content">${bodyHtml}</div>` : ""}
+                </div>
+              `;
+            })
             .join("")}
         </div>
       </div>
@@ -733,9 +744,20 @@
 
   function renderLongTermTopics() {
     if (!els.storyList) return;
+    if (!state.feedsLoaded && !(state.topics || []).length) {
+      els.storyList.innerHTML = renderStoryListSkeleton(4);
+      return;
+    }
+
     const topics = getLongTermTopics();
     if (!topics.length) {
-      els.storyList.innerHTML = `<div class="empty-state">目前尚無符合條件的議題追蹤紀錄。</div>`;
+      const showReset = !isAllCategoriesSelected();
+      els.storyList.innerHTML = `
+        <div class="empty-state">
+          <p>目前篩選條件下尚無議題追蹤紀錄。</p>
+          ${showReset ? `<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">顯示全部分類</button></div>` : ""}
+        </div>
+      `;
       return;
     }
 
@@ -781,10 +803,12 @@
         : `<p class="muted">尚無相關報導。</p>`;
 
       expandedPanelHtml = `
-        <article class="story-card topic-dossier-card is-expanded" data-topic-panel="${escapeHtml(state.expandedTopicId)}">
+        <article id="topic-dossier-panel" class="story-card topic-dossier-card is-expanded is-hydrating-in" data-topic-panel="${escapeHtml(state.expandedTopicId)}">
           <div class="story-meta topic-dossier-meta">
             <span class="topic-dossier-tag">議題檔案</span>
-            <span class="badge">整合 ${reportCount} 則報導</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>整合 ${reportCount} 則報導</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
             <time class="story-time">${escapeHtml(formatTime(selectedTopic.updated_at || selectedTopic.created_at))}</time>
           </div>
           <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
@@ -801,7 +825,7 @@
           </div>
           <div class="story-footer">
             <button type="button" class="action-btn" data-toggle-topic="${escapeHtml(state.expandedTopicId)}" aria-expanded="true">
-              <span>收合</span>
+              <span>收合議題檔案</span>
             </button>
           </div>
         </article>
@@ -841,41 +865,62 @@
     return `<div class="related-report-list related-report-list--digest" aria-label="相關報導">${rowsHtml}</div>`;
   }
 
+  function renderStoryListSkeleton(count = 6) {
+    const rows = Array.from({ length: count }, (_, idx) => {
+      const wClass = idx % 2 === 0 ? "skeleton-w-90" : "skeleton-w-80";
+      return `
+        <div class="list-two-line is-skeleton" aria-hidden="true">
+          <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
+          <span class="skeleton-line skeleton-line--md ${wClass}"></span>
+        </div>
+      `;
+    }).join("");
+    return `<div aria-busy="true" aria-label="正在載入報導清單" class="story-list">${rows}</div>`;
+  }
+
   function renderTwoLineDigestRow(item, fp) {
-    const tagBadgesHtml = renderArticleTagBadges(item);
+    const cat = getCategory(item);
     const title = item.title || "未命名選讀";
-    const isHighlighted = state.highlightedFp === fp;
 
     return `
-      <div class="list-two-line list-two-line--digest ${isHighlighted ? "is-swipe-highlight" : ""}" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--digest" data-fp="${escapeHtml(fp)}">
         <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
-          <div class="two-line-info">
-            ${tagBadgesHtml}
-            <span class="badge">選讀</span>
-            <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
+          <div class="two-line-main">
+            <div class="two-line-info">
+              <span class="row-type">選讀</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>${escapeHtml(cat)}</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
+            </div>
+            <div class="two-line-title two-line-title--digest">${escapeHtml(title)}</div>
           </div>
-          <div class="two-line-title two-line-title--digest">${escapeHtml(title)}</div>
+          <span class="two-line-chevron" aria-hidden="true">›</span>
         </button>
       </div>
     `;
   }
 
   function renderTwoLineEditionRow(item, fp) {
-    const tagBadgesHtml = renderArticleTagBadges(item);
+    const cat = getCategory(item);
     const srcCount = normalizeSources(item).length;
     const title = item.title || "未命名多源彙整";
-    const isHighlighted = state.highlightedFp === fp;
 
     return `
-      <div class="list-two-line list-two-line--edition ${isHighlighted ? "is-swipe-highlight" : ""}" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--edition" data-fp="${escapeHtml(fp)}">
         <button type="button" class="two-line-trigger" data-list-open="${escapeHtml(fp)}">
-          <div class="two-line-info">
-            ${tagBadgesHtml}
-            <span class="badge badge--strong">多源彙整</span>
-            <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
-            <span class="story-source-count">${srcCount} 則來源</span>
+          <div class="two-line-main">
+            <div class="two-line-info">
+              <span class="row-type row-type--edition">多源彙整</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>${escapeHtml(cat)}</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <time class="story-time">${escapeHtml(formatTime(item.published_at))}</time>
+              ${srcCount > 0 ? `<span class="meta-sep" aria-hidden="true">·</span><span class="story-source-count">${srcCount} 則來源</span>` : ""}
+            </div>
+            <div class="two-line-title two-line-title--edition">${escapeHtml(title)}</div>
           </div>
-          <div class="two-line-title two-line-title--edition">${escapeHtml(title)}</div>
+          <span class="two-line-chevron" aria-hidden="true">›</span>
         </button>
       </div>
     `;
@@ -943,7 +988,23 @@
     }
   }
 
-  function renderExpandedActiveCard(item, fp) {
+  function renderReadingNavFooter(fp, prevFp, nextFp) {
+    return `
+      <div class="story-footer story-footer--reading">
+        <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
+          <span>← 上一篇</span>
+        </button>
+        <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
+          <span>收合</span>
+        </button>
+        <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
+          <span>下一篇 →</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderExpandedActiveCard(item, fp, prevFp = "", nextFp = "") {
     const ctype = getContentType(item);
     const renderCoverSlot = window.TonerApp?.renderCoverSlotHtml;
     const renderExternalMedia = window.TonerApp?.renderExternalRelatedMediaHtml;
@@ -956,12 +1017,12 @@
         : null;
       const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
-      
+      const tagsHtml = renderTopicKeywords(getTags(item));
+
       const timeStr = formatTime(item.published_at);
       const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time>`;
       const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp, "選讀", extraMeta) : "";
 
-      // 圖片整合取代外連按鈕；若圖片非原始主要來源，將原本的來源往後列入相關報導
       const prependList = [];
       if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
         prependList.push({
@@ -971,12 +1032,12 @@
         });
       }
       const relatedHtml = renderDigestRelatedLinks(item, prependList);
-      // 有圖片關聯卡時由圖片整合外連；無圖片時才保留原先的獨立外連按鈕
       const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
 
       return `
-        <article class="story-card list-active-card" data-fp="${escapeHtml(fp)}">
+        <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}">
           ${coverHtml}
+          ${tagsHtml}
           ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
           ${
             showStandaloneBtn || externalMediaHtml || relatedHtml
@@ -989,36 +1050,37 @@
           `
               : ""
           }
-          <div class="story-footer" style="border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px; justify-content: flex-end;">
-            <button type="button" class="action-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-              <span>收合</span>
-            </button>
-          </div>
+          ${renderReadingNavFooter(fp, prevFp, nextFp)}
         </article>
       `;
     }
 
-    const isFull = state.editionDetailExpanded && state.activeItemFp === fp;
-    const detailSource = isFull && state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
+    const isLoadingDetail = state.detailLoadingFp === fp && !state.detailCache.has(fp);
+    const detailSource = state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
+    const isFull = Boolean(state.editionDetailExpanded);
     const srcCount = normalizeSources(detailSource).length;
-    const leadText = buildShortLead(item.background);
-    const timeStr = formatTime(item.published_at);
+    const leadText = buildShortLead(detailSource.background);
+    const timeStr = formatTime(detailSource.published_at);
     const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
     const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta) : "";
 
+    let bodySectionHtml = "";
+    if (isLoadingDetail) {
+      bodySectionHtml = `
+        ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
+        ${renderExpandedBodySkeleton()}
+      `;
+    } else if (isFull) {
+      bodySectionHtml = renderExpandedBody(detailSource);
+    } else if (leadText) {
+      bodySectionHtml = `<p class="story-lead">${escapeHtml(leadText)}</p>`;
+    }
+
     return `
-      <article class="story-card list-active-card ${isFull ? "is-expanded" : ""}" data-fp="${escapeHtml(fp)}">
+      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
         ${coverHtml}
-        ${!isFull && leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
-        ${isFull ? renderExpandedBody(detailSource) : ""}
-        <div class="story-footer">
-          <button type="button" class="action-btn" data-edition-expand="${escapeHtml(fp)}" aria-expanded="${isFull ? "true" : "false"}">
-            <span>${isFull ? "收合" : "展開"}</span>
-          </button>
-          <button type="button" class="action-btn" data-list-collapse="${escapeHtml(fp)}" title="點擊收合">
-            <span>關閉</span>
-          </button>
-        </div>
+        ${bodySectionHtml}
+        ${renderReadingNavFooter(fp, prevFp, nextFp)}
       </article>
     `;
   }
@@ -1056,9 +1118,20 @@
       return;
     }
 
+    if (!state.feedsLoaded && !(state.articles || []).length) {
+      els.storyList.innerHTML = renderStoryListSkeleton(6);
+      return;
+    }
+
     const list = getFilteredArticles();
     if (!list.length) {
-      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的報導。</div>`;
+      const showReset = !isAllCategoriesSelected();
+      els.storyList.innerHTML = `
+        <div class="empty-state">
+          <p>目前篩選條件下沒有符合的報導。</p>
+          ${showReset ? `<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">顯示全部分類</button></div>` : ""}
+        </div>
+      `;
       return;
     }
 
@@ -1066,7 +1139,11 @@
       .map((item, idx) => {
         const fp = String(item.fp || `item-${idx}`);
         if (state.activeItemFp === fp) {
-          return renderExpandedActiveCard(item, fp);
+          const prevItem = idx > 0 ? list[idx - 1] : null;
+          const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
+          const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
+          const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
+          return renderExpandedActiveCard(item, fp, prevFp, nextFp);
         }
         return getContentType(item) === "edition"
           ? renderTwoLineEditionRow(item, fp)
@@ -1081,7 +1158,7 @@
       const activeIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === activeFp);
       const activeItem = activeIdx >= 0 ? list[activeIdx] : null;
       const targetItem =
-        activeItem && state.editionDetailExpanded && state.detailCache.has(activeFp)
+        activeItem && state.detailCache.has(activeFp)
           ? state.detailCache.get(activeFp)
           : activeItem;
 
@@ -1139,12 +1216,18 @@
     block.hidden = false;
 
     if (!state.introEmergencyLoaded) {
-      block.classList.remove("is-collapsed", "is-clickable");
+      block.classList.add("is-collapsed");
+      block.classList.remove("is-clickable");
       clearEmergencyBlockInteractiveAttrs(block);
-      if (metaEl) metaEl.textContent = "資料讀取中…";
+      if (metaEl) metaEl.textContent = "載入即時示警中";
       if (toggleBtn) toggleBtn.hidden = true;
       if (controlsEl) controlsEl.hidden = true;
-      listEl.innerHTML = `<div class="intro-emergency-empty">正在讀取 NCDR 示警資料…</div>`;
+      listEl.innerHTML = `
+        <div class="intro-emergency-ticker-skeleton" aria-busy="true" aria-label="正在載入急難快報">
+          <span class="skeleton-box skeleton-tag"></span>
+          <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
+        </div>
+      `;
       return;
     }
 
@@ -1175,7 +1258,6 @@
     const activeAlerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
     const expiredCount = allAlerts.filter((item) => item.isExpired).length;
 
-    // 預設收合態：隱藏篩選條件與所有次要時間／單位資訊，僅以車站時刻表方式向上輪播單筆類型＋摘要
     if (!state.introEmergencyExpanded) {
       const canExpand = allAlerts.length > 0;
       block.classList.add("is-collapsed");
@@ -1226,7 +1308,6 @@
       return;
     }
 
-    // 展開態：完整顯示篩選條件、時間資訊與全部有效示警明細
     block.classList.remove("is-collapsed", "is-clickable");
     clearEmergencyBlockInteractiveAttrs(block);
 
@@ -1352,7 +1433,19 @@
         noteEl.hidden = true;
         noteEl.textContent = "";
       }
-      gridEl.innerHTML = `<div class="intro-weather-empty">正在取得全臺七日氣象資料…</div>`;
+      if (!state.introWeatherLoaded) {
+        gridEl.innerHTML = Array.from({ length: 7 }, (_, i) => `
+          <div class="intro-weather-day is-skeleton ${i === 0 ? "is-today" : ""}" aria-hidden="true">
+            <span class="skeleton-line skeleton-line--xs skeleton-w-50"></span>
+            <span class="skeleton-line skeleton-line--xs skeleton-w-65"></span>
+            <span class="skeleton-box intro-weather-skeleton-icon"></span>
+            <span class="skeleton-line skeleton-line--xs skeleton-w-65"></span>
+            <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
+          </div>
+        `).join("");
+        return;
+      }
+      gridEl.innerHTML = `<div class="intro-weather-empty">暫時無法取得全臺七日氣象資料。</div>`;
       return;
     }
 
@@ -1399,12 +1492,20 @@
 
     const data = state.introSummary;
     if (!data) {
-      if (metaEl) metaEl.textContent = "";
+      if (metaEl) metaEl.textContent = state.introSummaryLoaded ? "" : "載入彙整提要中";
       if (toggleBtn) toggleBtn.hidden = true;
-      const msg = state.introSummaryLoaded
-        ? "目前暫無 24 小時新聞摘要紀錄。"
-        : "正在整理過去 24 小時新聞提要…";
-      bodyEl.innerHTML = `<p class="intro-summary-lead">${escapeHtml(msg)}</p>`;
+      if (!state.introSummaryLoaded) {
+        bodyEl.innerHTML = `
+          <div class="intro-summary-skeleton" aria-busy="true" aria-label="正在載入 24 小時新聞摘要">
+            <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
+            <span class="skeleton-line skeleton-line--md skeleton-w-80"></span>
+            <span class="skeleton-line skeleton-line--sm skeleton-w-90"></span>
+            <span class="skeleton-line skeleton-line--sm skeleton-w-65"></span>
+          </div>
+        `;
+        return;
+      }
+      bodyEl.innerHTML = `<p class="intro-summary-lead">目前暫無 24 小時新聞摘要紀錄。</p>`;
       return;
     }
 
@@ -1471,10 +1572,19 @@
     }
 
     if (!items.length) {
-      const msg = (state.articles || []).length
-        ? "目前尚無可呈現的多源彙整焦點。"
-        : "正在彙整近期高權重焦點報導…";
-      listEl.innerHTML = `<div class="intro-focus-empty">${escapeHtml(msg)}</div>`;
+      if (!state.feedsLoaded) {
+        listEl.innerHTML = Array.from({ length: 4 }, () => `
+          <div class="intro-focus-card is-skeleton" aria-hidden="true">
+            <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
+            <div class="intro-focus-skeleton-lines">
+              <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
+              <span class="skeleton-line skeleton-line--md skeleton-w-65"></span>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+      listEl.innerHTML = `<div class="intro-focus-empty">目前尚無可呈現的多源彙整焦點。</div>`;
       return;
     }
 

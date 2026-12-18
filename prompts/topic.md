@@ -24,17 +24,19 @@ PIPELINE:
 1. MATCH existing_issues:
    - 若符合既有議題且具「實質新進展、新數據、新裁決或新政策表態」（非重複舊聞）：
      confirmed = true, matched_existing_id = exact existing id
-     更新 issue_title (10-22字)、summary (60-120字客觀最新脈絡)、perspectives (精簡條列各方最新立場與阻力)、reflection (2-3則延伸思考)、related_indices (相關候選整數 idx 陣列)。
+     更新 issue_title (10-22字)、summary (60-120字客觀最新脈絡)、perspectives (結構化陣列，每項為 {"actor": "立場人或單位名稱", "points": ["論點1"]})、reflection (2-3則延伸思考)、related_indices (相關候選整數 idx 陣列)。
 2. NEW PUBLIC ISSUE (unmatched):
    - 僅當通過 PUBLIC_NECESSITY_GATE 且具跨來源討論基礎時：
      confirmed = true, matched_existing_id = ""
      issue_title = 10-22字中性議題名稱
      summary = 60-120字客觀摘要（說明為何值得大眾關注及核心結構問題）
-     perspectives = 精簡陣列（有對立寫各方實質立場；具共識者寫推動阻力如預算、法規、土地或執行限制，嚴禁硬湊反方）
+     perspectives = 結構化陣列，每個元素包含：
+       - actor: 立場人或單位名稱（如「教師團體（全教總）」、「主管機關（教育部）」）
+       - points: 核心主張或論點字串陣列（每點 <= 120字，禁止與 actor 拼成單一字串）
      reflection = 2-3則延伸思考（涵蓋制度脈絡、多方權衡與後續觀察指標）
      related_indices = 相關候選整數 idx 陣列
 3. NONE QUALIFIED:
    - confirmed = false, matched_existing_id = "", issue_title = "", summary = "", perspectives = [], reflection = [], related_indices = []
 
 SCHEMA:
-{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[],"reflection":[],"related_indices":[]}
+{"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[{"actor":"","points":[]}],"reflection":[],"related_indices":[]}

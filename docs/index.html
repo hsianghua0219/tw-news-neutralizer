@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-theme="light" data-font="classic" data-text-size="standard">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。">
   <meta name="firebase-project-id" content="">
   <meta name="firebase-database-id" content="">
@@ -17,8 +17,6 @@
   <link rel="stylesheet" href="./assets/timeline.css">
   <!-- iPhone / iPad 加入主畫面圖示 -->
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <!-- Android / PWA 主畫面圖示 -->
-  <link rel="manifest" href="/site.webmanifest">
   <script type="module" src="./js/firebase-client.js"></script>
   <script defer src="./js/state-data.js"></script>
   <script defer src="./js/media-cover.js"></script>
@@ -26,7 +24,6 @@
   <script defer src="./js/interactions.js"></script>
 </head>
 <body>
-  <div id="masthead-spacer" class="masthead-spacer" aria-hidden="true"></div>
   <header id="site-header" class="masthead">
     <div class="masthead-inner">
       <div class="masthead-brand">
@@ -37,54 +34,36 @@
             <svg xmlns="http://www.w3.org/2000/svg"
                  viewBox="17 22 70 64"
                  class="brand-cat-logo"
-                 style="display: block; margin: 0; padding: 0; width: 38px; height: 38px;"
                  aria-hidden="true">
               <g fill="none" stroke="#2D3142" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
                 <!-- 1. [底層] 尾巴後段：從身體伸出，往右繞進麥克風握把「後面」 -->
                 <path d="M55 77 C65 77 77 71 75 61 C74 56 68 54 64 56" />
-            
-                <!-- 2. Q版小貓身體與小腳（頂部往上收進頭下緣，避免留縫） -->
+                <!-- 2. Q版小貓身體與小腳 -->
                 <path d="M27 67 C24 80 30 85 37 83 C40 82 44 82 47 83 C54 85 60 80 57 67" fill="#FFFFFF" />
-                <!-- 左右小手 -->
                 <path d="M31 73 C31 77 35 77 36 74" />
                 <path d="M48 74 C49 77 53 77 53 73" />
-            
-                <!-- 3. Q版小貓頭部與耳朵（畫在身體之後，自然蓋住脖子交界） -->
+                <!-- 3. Q版小貓頭部與耳朵 -->
                 <path d="M21 44 L23 23 L37 33 C40 32 44 32 47 33 L61 23 L63 44 C66 56 59 70 42 70 C25 70 18 56 21 44 Z" fill="#FFFFFF" />
-            
-                <!-- 耳朵內側粉紅填充 -->
                 <path d="M25.5 38 L26.5 29 L33 34 Z" fill="#FFCAD4" stroke="none" />
                 <path d="M58.5 38 L57.5 29 L51 34 Z" fill="#FFCAD4" stroke="none" />
-            
-                <!-- 圓圓大眼（微光亮點） -->
                 <circle cx="33" cy="50" r="3.6" fill="#2D3142" stroke="none" />
                 <circle cx="31.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
                 <circle cx="51" cy="50" r="3.6" fill="#2D3142" stroke="none" />
                 <circle cx="49.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
-            
-                <!-- 害羞腮紅 -->
                 <ellipse cx="26.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
                 <ellipse cx="57.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
-            
-                <!-- 可愛貓咪嘴巴 (w) 與小鼻子 -->
                 <path d="M37 56 Q39.5 60 42 56 Q44.5 60 47 56" stroke-width="2.8" />
                 <circle cx="42" cy="54.2" r="1.4" fill="#2D3142" stroke="none" />
-            
                 <!-- 4. [中層] 右側麥克風：微傾順時針 22 度 -->
                 <g transform="translate(76, 48) rotate(22)">
-                  <!-- 麥克風握把 -->
                   <path d="M-4.5 2 L4.5 2 L3.2 22 C3.2 24 -3.2 24 -3.2 22 Z" fill="#FFD166" />
-                  <!-- 握把開關小圓點 -->
                   <circle cx="0" cy="11" r="1.4" fill="#2D3142" stroke="none" />
-                  <!-- 麥克風圓頭 -->
                   <circle cx="0" cy="-6" r="10.5" fill="#F4F5F7" />
-                  <!-- 麥克風金屬網格線 -->
                   <path d="M-10.2 -6 L10.2 -6" stroke-width="3" />
                   <path d="M-8.5 -10.5 L8.5 -10.5" stroke-width="2.4" />
                   <path d="M-8.5 -1.5 L8.5 -1.5" stroke-width="2.4" />
                 </g>
-            
-                <!-- 5. [頂層] 尾巴前段：從麥克風握把左側「正面」橫跨過去，再可愛地向上勾起 -->
+                <!-- 5. [頂層] 尾巴前段 -->
                 <path d="M64 56 C61 61 67 65 76 62 C82 60 85 55 83 51" />
               </g>
             </svg>
@@ -161,61 +140,78 @@
 
   <nav id="slot-nav" class="publication-nav" aria-label="版面分頁切換" data-nav-phase="bottom">
     <div class="publication-nav-inner">
-      <button class="pub-tab" type="button" data-view="live" aria-current="page">即時</button>
-      <button class="pub-tab" type="button" data-view="editions" aria-current="false">多源彙整</button>
-      <button class="pub-tab" type="button" data-view="topics" aria-current="false">議題</button>
-      <button class="pub-tab" type="button" data-view="timeline" aria-current="false">時間軸</button>
-      <button class="pub-tab" type="button" data-view="about" aria-current="false">關於</button>
+      <button id="nav-back-top-btn" class="pub-top-btn" type="button" aria-label="回到首頁看板頂部" title="回到頂部">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+      <div class="publication-tabs-track" id="publication-tabs-track">
+        <button class="pub-tab" type="button" data-view="live" aria-current="page">即時</button>
+        <button class="pub-tab" type="button" data-view="editions" aria-current="false">多源彙整</button>
+        <button class="pub-tab" type="button" data-view="topics" aria-current="false">議題</button>
+        <button class="pub-tab" type="button" data-view="timeline" aria-current="false">時間軸</button>
+        <button class="pub-tab" type="button" data-view="about" aria-current="false">關於</button>
+      </div>
     </div>
   </nav>
 
   <main id="main-content">
     <section class="news-section" aria-label="本報內容閱覽">
       <div class="section-header-row">
-        <span id="edition-date" class="edition-date" aria-live="polite"></span>
-        <h2 id="edition-heading" class="edition-heading" aria-live="polite">即時</h2>
+        <div class="section-title-group">
+          <h2 id="edition-heading" class="edition-heading" aria-live="polite">即時</h2>
+          <span id="edition-date" class="edition-date" aria-live="polite"></span>
+        </div>
+
+        <details class="news-controls-wrap">
+          <summary class="reader-tools-trigger" aria-label="排版與字級設定" title="排版與字級設定">
+            <svg class="icon reader-tools-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h10M9 6v13"/>
+              <path d="M14 12h6M17 12v7"/>
+              <path d="M15.5 19h3"/>
+            </svg>
+            <span class="reader-tools-label">字級排版</span>
+          </summary>
+          <div class="reader-tool-controls" role="dialog" aria-label="閱讀排版設定">
+            <div class="reader-controls-head">
+              <span class="reader-controls-title">閱讀設定</span>
+              <button type="button" class="reader-tools-close" aria-label="關閉閱讀設定">✕</button>
+            </div>
+            <div class="reader-control-group">
+              <span class="reader-control-label">色彩主題</span>
+              <div class="segmented-control" role="group" aria-label="色彩主題">
+                <button class="segment preference-button" type="button" data-pref="theme" data-value="light" aria-pressed="true">明亮紙本</button>
+                <button class="segment preference-button" type="button" data-pref="theme" data-value="dark" aria-pressed="false">深色夜讀</button>
+              </div>
+            </div>
+            <div class="reader-control-group">
+              <span class="reader-control-label">字體風格</span>
+              <div class="segmented-control" role="group" aria-label="字體風格">
+                <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅</button>
+                <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">混合</button>
+                <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代</button>
+              </div>
+            </div>
+            <div class="reader-control-group">
+              <span class="reader-control-label">內文字級</span>
+              <div class="segmented-control" role="group" aria-label="內文字級">
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="small" aria-pressed="false">A−</button>
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="standard" aria-pressed="true">A</button>
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="large" aria-pressed="false">A+</button>
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
 
       <nav class="category-bar" aria-label="門類篩選">
-        <button class="cat-chip" type="button" data-cat="政策" aria-pressed="true">政策</button>
-        <button class="cat-chip" type="button" data-cat="民生" aria-pressed="true">民生</button>
-        <button class="cat-chip" type="button" data-cat="社會" aria-pressed="true">社會</button>
-        <button class="cat-chip" type="button" data-cat="政治" aria-pressed="true">政治</button>
-        <button class="cat-chip" type="button" data-cat="科技" aria-pressed="true">科技</button>
-        <button class="cat-chip" type="button" data-cat="國際" aria-pressed="true">國際</button>
+        <button class="cat-chip cat-chip--all is-active" type="button" data-cat-all="true" aria-pressed="true">全部</button>
+        <button class="cat-chip" type="button" data-cat="政策" aria-pressed="false">政策</button>
+        <button class="cat-chip" type="button" data-cat="民生" aria-pressed="false">民生</button>
+        <button class="cat-chip" type="button" data-cat="社會" aria-pressed="false">社會</button>
+        <button class="cat-chip" type="button" data-cat="政治" aria-pressed="false">政治</button>
+        <button class="cat-chip" type="button" data-cat="科技" aria-pressed="false">科技</button>
+        <button class="cat-chip" type="button" data-cat="國際" aria-pressed="false">國際</button>
       </nav>
-
-      <div id="swipe-jump-hud" class="swipe-jump-hud" aria-live="polite" hidden>
-        <div class="swipe-jump-track">
-          <div id="swipe-jump-bar" class="swipe-jump-bar"></div>
-        </div>
-        <span id="swipe-jump-label" class="swipe-jump-label"></span>
-      </div>
-
-      <details class="news-controls-wrap">
-        <summary class="reader-tools-trigger" aria-label="字體與字級設定" title="字體與字級設定">
-          <svg class="icon reader-tools-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6h10M9 6v13"/>
-            <path d="M14 12h6M17 12v7"/>
-            <path d="M15.5 19h3"/>
-          </svg>
-          <span class="reader-tools-label">字體與字級設定</span>
-        </summary>
-        <div class="reader-tool-controls">
-          <div class="segmented-control" role="group" aria-label="字體風格">
-            <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅</button>
-            <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">混合</button>
-            <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代</button>
-          </div>
-          <div class="segmented-control" role="group" aria-label="內文字級">
-            <button class="segment preference-button" type="button" data-pref="text-size" data-value="small" aria-pressed="false">A−</button>
-            <button class="segment preference-button" type="button" data-pref="text-size" data-value="standard" aria-pressed="true">A</button>
-            <button class="segment preference-button" type="button" data-pref="text-size" data-value="large" aria-pressed="false">A+</button>
-            <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
-          </div>
-          <button type="button" class="reader-tools-close" aria-label="關閉字體與字級設定">✕</button>
-        </div>
-      </details>
 
       <div id="timeline-zoom-bar" class="timeline-zoom-bar" hidden aria-label="時間軸級距縮放">
         <span class="zoom-label">時間軸級距</span>
@@ -230,8 +226,6 @@
 
       <div id="story-list" class="story-list" aria-live="polite"></div>
     </section>
-
-
   </main>
 
   <footer>

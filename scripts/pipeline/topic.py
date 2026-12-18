@@ -101,6 +101,7 @@ def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at
             payload["updated_at"] = str(it.get("updated_at") or updated_at).strip()
             payload["created_at"] = str(it.get("created_at") or updated_at).strip()
             payload["report_count"] = int(it.get("report_count") or 1)
+            payload["perspectives"] = _normalize_perspectives(it.get("perspectives"))
             payload["external_links"] = list(it.get("external_links") or [])[:20]
             payload["related_links"] = list(it.get("related_links") or [])[:20]
             docs_to_save.append((topic_id, payload))
@@ -108,12 +109,20 @@ def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at
         client.set_sync_meta({"topics_updated_at": updated_at}, updated_at=updated_at)
         return "firestore://topics"
 
+    normalized_items: list[dict[str, Any]] = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        entry = dict(it)
+        entry["perspectives"] = _normalize_perspectives(it.get("perspectives"))
+        normalized_items.append(entry)
+
     return write_json_file(
         store_path,
         {
             "updated_at": updated_at,
-            "count": len(items),
-            "topics": items,
+            "count": len(normalized_items),
+            "topics": normalized_items,
         },
     )
 
@@ -435,27 +444,43 @@ def _resolve_category_and_tag(
     return "社會", ""
 
 
-def _normalize_perspectives(raw_persp: Any) -> list[str]:
+def _normalize_perspectives(raw_persp: Any) -> list[dict[str, Any]]:
     if isinstance(raw_persp, list):
         items = raw_persp
     elif isinstance(raw_persp, dict):
-        items = []
-        for v in raw_persp.values():
-            if isinstance(v, list):
-                items.extend(v)
-            elif v:
-                items.append(v)
+        items = list(raw_persp.values())
     elif raw_persp:
         items = [raw_persp]
     else:
         items = []
 
-    out: list[str] = []
-    for p in items:
-        cleaned = compact_text(str(p or ""), max_chars=140)
-        if cleaned and cleaned not in out:
-            out.append(cleaned)
-    return out
+    out: list[dict[str, Any]] = []
+    for item in items:
+        if isinstance(item, dict):
+            actor = compact_text(str(item.get("actor") or item.get("label") or item.get("side") or "").strip(), max_chars=40)
+            raw_points = item.get("points")
+            if isinstance(raw_points, list):
+                point_list = [compact_text(str(pt or "").strip(), max_chars=140) for pt in raw_points]
+            elif raw_points:
+                point_list = [compact_text(str(raw_points).strip(), max_chars=140)]
+            else:
+                alt_text = item.get("content") or item.get("stance") or item.get("standpoint") or item.get("text") or item.get("summary")
+                point_list = [compact_text(str(alt_text or "").strip(), max_chars=140)] if alt_text else []
+
+            clean_points = [p for p in point_list if p]
+            if not actor and not clean_points:
+                continue
+
+            out.append({
+                "actor": actor,
+                "points": clean_points,
+            })
+        elif isinstance(item, str):
+            s = compact_text(str(item or "").strip(), max_chars=140)
+            if s:
+                out.append({"actor": "", "points": [s]})
+
+    return out[:MAX_TOPIC_PERSPECTIVES]
 
 
 def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: str) -> str:
@@ -479,13 +504,29 @@ def _merge_topic_summary(old_summary: str, new_summary: str, fallback_summary: s
     return f"{old_clean[:keep_old].rstrip('；，。 ')}；{new_clean}"[:MAX_TOPIC_SUMMARY_CHARS]
 
 
-def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[str]:
+def _merge_topic_perspectives(old_persp: Any, new_persp: Any) -> list[dict[str, Any]]:
     old_list = _normalize_perspectives(old_persp)
     new_list = _normalize_perspectives(new_persp)
-    merged: list[str] = []
-    for item in old_list + new_list:
-        if item not in merged:
-            merged.append(item)
+    merged: list[dict[str, Any]] = []
+    by_actor: dict[str, dict[str, Any]] = {}
+
+    for item in new_list + old_list:
+        actor = str(item.get("actor") or "").strip()
+        points = [str(pt).strip() for pt in (item.get("points") or []) if str(pt).strip()]
+        if not actor and not points:
+            continue
+
+        if actor and actor in by_actor:
+            existing_pts = by_actor[actor]["points"]
+            for pt in points:
+                if pt not in existing_pts:
+                    existing_pts.append(pt)
+        else:
+            entry = {"actor": actor, "points": points}
+            merged.append(entry)
+            if actor:
+                by_actor[actor] = entry
+
     return merged[:MAX_TOPIC_PERSPECTIVES]
 
 

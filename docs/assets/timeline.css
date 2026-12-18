@@ -21,7 +21,7 @@
   align-items: center;
   align-self: flex-start;
   padding: 4px 10px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-serif);
   font-size: 0.8rem;
   font-weight: 700;
@@ -37,8 +37,8 @@
   position: relative;
   display: flex;
   align-items: baseline;
-  margin: 12px 0 5px;
-  padding: 3px 8px;
+  margin: 14px 0 6px;
+  padding: 4px 8px;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-serif);
   font-weight: 700;
@@ -56,27 +56,37 @@
   background: var(--ink-secondary);
 }
 
-.chronicle-stamp--year { font-size: 1.02rem; font-weight: 900; }
-.chronicle-stamp--month { font-size: 0.92rem; }
+.chronicle-stamp--year { font-size: 1.04rem; font-weight: 900; }
+.chronicle-stamp--month { font-size: 0.94rem; }
 .chronicle-stamp--week,
-.chronicle-stamp--day { font-size: 0.84rem; color: var(--ink-secondary); }
+.chronicle-stamp--day { font-size: 0.86rem; color: var(--ink-secondary); }
 
 .chronicle-item {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px 8px;
-  padding: 4px 8px;
-  border-radius: 3px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
   transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+@media (min-width: 640px) {
+  .chronicle-item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 8px;
+    padding: 5px 10px;
+  }
 }
 
 .chronicle-item::before {
   content: "";
   position: absolute;
   left: -18px;
-  top: 0.78em;
+  top: 0.95em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -94,9 +104,10 @@
 
 .chronicle-item--spotlight {
   background: var(--notice-bg);
-  border-left: 3px solid var(--notice-bd);
-  padding: 6px 10px;
-  margin: 3px 0;
+  border: 1px solid var(--notice-bd);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  margin: 4px 0;
 }
 
 .chronicle-item--spotlight::before {
@@ -119,17 +130,24 @@
   opacity: 0.48;
 }
 
+.chronicle-meta-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .chronicle-time,
 .chronicle-cat,
 .chronicle-cue {
   flex-shrink: 0;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .chronicle-cue {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.02em;
   color: var(--ink-secondary);
 }
@@ -142,19 +160,20 @@
 .chronicle-link {
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 4px 0;
+  min-height: 36px;
   text-align: left;
   font-family: var(--heading-font);
   color: var(--ink);
   cursor: pointer;
-  line-height: 1.42;
+  line-height: 1.44;
   transition: color 0.16s ease, opacity 0.16s ease;
 }
 
 .chronicle-link:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 .chronicle-item--tier-xl .chronicle-link {
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 900;
   color: var(--ink);
 }
@@ -166,21 +185,16 @@
 }
 
 .chronicle-item--tier-md .chronicle-link {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--ink-secondary);
 }
 
-.chronicle-item--tier-sm {
-  padding-top: 2px;
-  padding-bottom: 2px;
-}
-
 .chronicle-item--tier-sm .chronicle-link {
-  font-size: 0.81rem;
+  font-size: 0.84rem;
   font-weight: 400;
   color: var(--muted);
-  opacity: 0.78;
+  opacity: 0.85;
 }
 
 .chronicle-item--tier-sm:hover .chronicle-link,
@@ -194,13 +208,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
+  gap: 8px 12px;
+  padding: 10px 14px;
   margin-bottom: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
 }
 
 .zoom-label {
@@ -227,14 +241,14 @@
   background: transparent;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 5px 12px;
-  min-height: 32px;
+  padding: 6px 14px;
+  min-height: 36px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.14s ease;
+  transition: color 0.14s ease, background-color 0.14s ease;
 }
 
 .zoom-btn:hover {
@@ -250,6 +264,14 @@
 
 .zoom-hint {
   margin-left: auto;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .zoom-hint {
+    margin-left: 0;
+    width: 100%;
+  }
 }

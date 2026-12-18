@@ -3,6 +3,7 @@
     VIEW_ORDER,
     state,
     els,
+    getContentType,
     loadSystemStatus,
     fetchGitHubRepoInfo,
     ensureArticleDetail,
@@ -10,6 +11,7 @@
     loadNcdrActiveAlerts,
     loadOpenMeteoTaiwan7Day,
     loadIntroDashboardData,
+    hydrateFromSnapshot,
     applyPreferences,
     syncNavUI,
     updateTabIndicator,
@@ -24,31 +26,18 @@
   } = window.TonerApp;
 
   const titleScrollByFp = new Map();
-  const MAX_AUTO_SCROLL_ROW_OFFSET = 5;
-  const FAST_SWIPE_DISTANCE_PX = 260;
-  const FAST_SWIPE_SPEED_PX_PER_MS = 1.15;
-  const CONTINUOUS_SWIPE_WINDOW_MS = 350;
 
   let touchStartX = 0;
   let touchStartY = 0;
   let touchStartTime = 0;
-  let lastMoveY = 0;
-  let lastMoveTime = 0;
-  let swipeLocked = false;
-  let wasFastOrLargeSwipe = false;
-  let lastTouchEndTime = 0;
-  let inContinuousSwipe = false;
-  let scrollDirection = 0; // 1 = 手指往下拉（頁面往上捲，看更上方新聞）, -1 = 手指往上推（頁面往下捲，看更下方新聞）
+  let touchStartedInHorizontalScroll = false;
 
   let activeScrollRafId = null;
   let pendingAlignRafId = null;
   let navDockRafId = null;
   let isAutoScrolling = false;
-  let touchStartedInHorizontalScroll = false;
 
-  let measuredFullHeaderHeight = 82;
-  let measuredCompactHeaderHeight = 62;
-  let measuredNavHeight = 46;
+  let measuredNavHeight = 48;
   let emergencyTickerTimerId = null;
 
   const EMERGENCY_TICKER_INTERVAL_MS = 4500;
@@ -100,13 +89,18 @@
     isAutoScrolling = false;
   }
 
-  function smoothScrollToY(targetY, duration = 240) {
+  function prefersReducedMotion() {
+    return typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function smoothScrollToY(targetY, duration = 260) {
     stopAutoScrollForUser();
     const startY = window.scrollY || window.pageYOffset || 0;
     const clampedTargetY = Math.max(0, targetY);
     const delta = clampedTargetY - startY;
 
-    if (Math.abs(delta) < 2 || duration <= 0) {
+    if (Math.abs(delta) < 2 || duration <= 0 || prefersReducedMotion()) {
       window.scrollTo({ top: clampedTargetY, behavior: "auto" });
       return;
     }
@@ -137,80 +131,36 @@
   }
 
   function measureLayoutMetrics() {
-    const headerEl = els.siteHeader;
     const navEl = els.slotNav;
     if (navEl) {
       const nh = Math.round(navEl.getBoundingClientRect().height);
       if (nh > 0) measuredNavHeight = nh;
     }
-    if (headerEl) {
-      const wasCompact = headerEl.classList.contains("is-compact");
-      const prevTransition = headerEl.style.transition;
-      const innerEl = headerEl.querySelector(".masthead-inner");
-      const prevInnerTransition = innerEl ? innerEl.style.transition : "";
-
-      headerEl.style.transition = "none";
-      if (innerEl) innerEl.style.transition = "none";
-
-      headerEl.classList.remove("is-compact");
-      const fh = Math.round(headerEl.getBoundingClientRect().height);
-      if (fh > 0) measuredFullHeaderHeight = fh;
-
-      headerEl.classList.add("is-compact");
-      const ch = Math.round(headerEl.getBoundingClientRect().height);
-      if (ch > 0) measuredCompactHeaderHeight = ch;
-
-      headerEl.classList.toggle("is-compact", wasCompact);
-      void headerEl.offsetHeight;
-      headerEl.style.transition = prevTransition;
-      if (innerEl) innerEl.style.transition = prevInnerTransition;
-    }
-
-    const rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--header-full-height", `${measuredFullHeaderHeight}px`);
-    rootStyle.setProperty("--header-compact-height", `${measuredCompactHeaderHeight}px`);
-    rootStyle.setProperty("--nav-height", `${measuredNavHeight}px`);
+    document.documentElement.style.setProperty("--nav-height", `${measuredNavHeight}px`);
   }
 
   function syncNavDockState() {
     const anchorEl = els.navDockAnchor;
     const navEl = els.slotNav;
     const spacerEl = els.navSpacer;
-    const headerEl = els.siteHeader;
-    if (!anchorEl || !navEl || !spacerEl || !headerEl) return;
+    if (!anchorEl || !navEl || !spacerEl) return;
 
     const anchorTop = anchorEl.getBoundingClientRect().top;
     const vh = window.innerHeight || document.documentElement.clientHeight || 0;
-    const fullH = measuredFullHeaderHeight;
-    const compactH = measuredCompactHeaderHeight;
-    const navH = measuredNavHeight;
+    const navH = measuredNavHeight || 48;
 
     const bottomThreshold = vh - navH - 0.5;
-    const enterTopThreshold = fullH + 0.5;
-    const leaveTopThreshold = compactH + 0.5;
-
     let nextPhase = "flowing";
     if (anchorTop > bottomThreshold) {
       nextPhase = "bottom";
-    } else if (state.navScrollPhase === "top") {
-      nextPhase = anchorTop <= leaveTopThreshold ? "top" : "flowing";
-    } else if (anchorTop <= enterTopThreshold) {
+    } else if (anchorTop <= 1) {
       nextPhase = "top";
     }
-
-    const wasCompact = headerEl.classList.contains("is-compact");
-    const shouldCompact =
-      nextPhase === "top" || (nextPhase === "flowing" && wasCompact && anchorTop < fullH);
 
     state.navScrollPhase = nextPhase;
     navEl.setAttribute("data-nav-phase", nextPhase);
     document.body.setAttribute("data-nav-phase", nextPhase);
     spacerEl.classList.toggle("is-active", nextPhase === "bottom" || nextPhase === "top");
-    headerEl.classList.toggle("is-compact", shouldCompact);
-    document.documentElement.style.setProperty(
-      "--header-current-height",
-      `${shouldCompact ? compactH : fullH}px`
-    );
   }
 
   function scheduleNavDockSync() {
@@ -221,94 +171,85 @@
     });
   }
 
+  function getTopMargin() {
+    return (measuredNavHeight || 48) + 12;
+  }
+
   function scrollToMainContentStart() {
     const anchorEl = els.navDockAnchor;
     if (!anchorEl) return;
     const currentY = window.scrollY || window.pageYOffset || 0;
     const anchorDocY = anchorEl.getBoundingClientRect().top + currentY;
-    const targetY = Math.max(0, Math.round(anchorDocY - measuredCompactHeaderHeight));
-    smoothScrollToY(targetY, 300);
+    smoothScrollToY(Math.max(0, Math.round(anchorDocY)), 280);
   }
 
-  function getTopMargin() {
-    const headerH = measuredCompactHeaderHeight || 62;
-    const navH = measuredNavHeight || 46;
-    return headerH + navH + 10;
-  }
-
-  function capturePrevRowInfo(targetFp) {
-    if (!els.storyList || !targetFp) return null;
-    const rows = [...els.storyList.children];
-    const targetIdx = rows.findIndex((el) => el.getAttribute("data-fp") === targetFp);
-    if (targetIdx <= 0) return { isFirst: targetIdx === 0, prevFp: "", targetIdx };
-    const prevEl = rows[targetIdx - 1];
-    return {
-      isFirst: false,
-      prevFp: prevEl?.getAttribute("data-fp") || "",
-      targetIdx,
-    };
-  }
-
-  function getArticleIndexByFp(fp) {
-    if (!fp) return -1;
-    const list = getFilteredArticles();
-    return list.findIndex((it, i) => String(it.fp || `item-${i}`) === fp);
-  }
-
-  function isBeyondFiveRowWindow(targetFp) {
-    const targetIdx = getArticleIndexByFp(targetFp);
-    if (targetIdx === -1) return false;
-
-    const anchorFp = state.activeItemFp || detectTargetVisibleRowFp(scrollDirection);
-    const anchorIdx = getArticleIndexByFp(anchorFp);
-    if (anchorIdx === -1) return false;
-
-    return Math.abs(targetIdx - anchorIdx) > MAX_AUTO_SCROLL_ROW_OFFSET;
-  }
-
-  function alignExpandedCardBelowPrevRow(targetFp, prevInfo, options = {}) {
-    if (!els.storyList || !targetFp) return;
-    if (options.skipScroll) return;
-
+  function alignElementInView(selector, { forceScrollToTop = false } = {}) {
+    if (!selector) return;
     stopAutoScrollForUser();
     const topMargin = getTopMargin();
 
     pendingAlignRafId = requestAnimationFrame(() => {
       pendingAlignRafId = requestAnimationFrame(() => {
         pendingAlignRafId = null;
-        const targetEl = els.storyList.querySelector(`[data-fp="${CSS.escape(targetFp)}"]`);
+        const targetEl = document.querySelector(selector);
         if (!targetEl) return;
 
-        const targetTopDocY = targetEl.getBoundingClientRect().top + window.scrollY;
-        const currentScrollY = window.scrollY || window.pageYOffset || 0;
+        const rect = targetEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        const currentY = window.scrollY || window.pageYOffset || 0;
+        const desiredTopY = Math.max(0, Math.round(rect.top + currentY - topMargin));
 
-        let desiredY = targetTopDocY - topMargin;
-
-        if (prevInfo && !prevInfo.isFirst && prevInfo.prevFp) {
-          const prevEl = els.storyList.querySelector(`[data-fp="${CSS.escape(prevInfo.prevFp)}"]`);
-          if (prevEl) {
-            const prevRect = prevEl.getBoundingClientRect();
-            const prevTopDocY = prevRect.top + window.scrollY;
-            const prevBottomDocY = prevRect.bottom + window.scrollY;
-
-            const keepPrevTopY = prevTopDocY - topMargin;
-            const keepPrevAndTargetStartY = prevBottomDocY - topMargin + 8;
-            desiredY = Math.min(keepPrevTopY, keepPrevAndTargetStartY);
-          }
+        if (forceScrollToTop) {
+          smoothScrollToY(desiredTopY, 260);
+          return;
         }
 
-        if (desiredY < currentScrollY - window.innerHeight * 0.65) {
-          desiredY = Math.max(0, targetTopDocY - topMargin);
+        const isOutOfComfortZone = rect.top < topMargin - 4 || rect.top > vh * 0.62;
+        if (isOutOfComfortZone) {
+          smoothScrollToY(desiredTopY, 240);
         }
-
-        smoothScrollToY(desiredY, 240);
       });
     });
   }
 
-  function scrollToSavedTitlePosition(fp) {
+  function restoreAfterCollapse(fp) {
     const savedY = fp && titleScrollByFp.has(fp) ? titleScrollByFp.get(fp) : null;
     if (fp) titleScrollByFp.delete(fp);
+
+    stopAutoScrollForUser();
+    pendingAlignRafId = requestAnimationFrame(() => {
+      pendingAlignRafId = null;
+      const safeEscape =
+        typeof CSS !== "undefined" && typeof CSS.escape === "function"
+          ? CSS.escape(fp)
+          : String(fp).replace(/["\\]/g, "\\$&");
+      const rowEl = fp && els.storyList ? els.storyList.querySelector(`[data-fp="${safeEscape}"]`) : null;
+      const topMargin = getTopMargin();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+
+      if (rowEl) {
+        const rect = rowEl.getBoundingClientRect();
+        if (rect.top >= topMargin && rect.bottom <= vh - 32) {
+          return;
+        }
+        const rowDocY = rect.top + (window.scrollY || window.pageYOffset || 0);
+        const targetY =
+          typeof savedY === "number"
+            ? savedY
+            : Math.max(0, Math.round(rowDocY - topMargin - 16));
+        smoothScrollToY(targetY, 220);
+        return;
+      }
+
+      if (typeof savedY === "number") {
+        smoothScrollToY(savedY, 220);
+      }
+    });
+  }
+
+  function scrollToSavedPosition(key) {
+    const savedY = key && titleScrollByFp.has(key) ? titleScrollByFp.get(key) : null;
+    if (key) titleScrollByFp.delete(key);
     if (typeof savedY === "number") {
       stopAutoScrollForUser();
       pendingAlignRafId = requestAnimationFrame(() => {
@@ -318,62 +259,73 @@
     }
   }
 
-  function syncHighlightDom() {
-    if (!els.storyList) return;
-    const rows = els.storyList.querySelectorAll(".list-two-line[data-fp]");
-    for (const row of rows) {
-      const fp = row.getAttribute("data-fp") || "";
-      row.classList.toggle("is-swipe-highlight", Boolean(state.highlightedFp && fp === state.highlightedFp));
-    }
+  function resetCategoriesToAll() {
+    const defaults = Array.isArray(state.defaultCategoryList) ? state.defaultCategoryList : [];
+    state.activeCategories = new Set(defaults);
+    syncNavUI();
+    renderStories();
   }
 
-  // 依據捲動方向篩選安全區內的完整清單列：
-  // 1. 往下捲（dir < 0）：排除目前展開列及更上方的列，直接選第一筆完整可見列（不跳篇抓第二個）
-  // 2. 往上捲（dir > 0）：排除目前展開列及更下方的列，選最靠近基準列上方的那一筆
-  function detectTargetVisibleRowFp(dir = scrollDirection) {
-    if (!els.storyList) return "";
-    const viewHeight = window.innerHeight || document.documentElement.clientHeight || 0;
-    const topSafe = getTopMargin();
-    const bottomSafe =
-      state.navScrollPhase === "bottom" ? viewHeight - (measuredNavHeight || 46) - 8 : viewHeight - 8;
+  function focusCategory(cat) {
+    const defaults = Array.isArray(state.defaultCategoryList) ? state.defaultCategoryList : [];
+    const wasAll = defaults.length > 0 && defaults.every((c) => state.activeCategories.has(c));
 
-    const allChildren = [...els.storyList.children];
-    const activeDomIdx = state.activeItemFp
-      ? allChildren.findIndex((el) => el.getAttribute("data-fp") === state.activeItemFp)
-      : -1;
+    if (!wasAll && state.activeCategories.size === 1 && state.activeCategories.has(cat)) {
+      state.activeCategories = new Set(defaults);
+    } else {
+      state.activeCategories = new Set([cat]);
+    }
 
-    const fullyVisibleRows = [];
-    for (let i = 0; i < allChildren.length; i += 1) {
-      const el = allChildren[i];
-      if (!el.classList.contains("list-two-line")) continue;
-
-      if (activeDomIdx !== -1) {
-        if (dir < 0 && i <= activeDomIdx) continue;
-        if (dir > 0 && i >= activeDomIdx) continue;
-      }
-
-      const rect = el.getBoundingClientRect();
-      const isFullyInsideSafeArea = rect.top >= topSafe && rect.bottom <= bottomSafe;
-      if (isFullyInsideSafeArea) {
-        fullyVisibleRows.push(el);
+    if (state.activeItemFp) {
+      const stillExists = getFilteredArticles().some(
+        (it, i) => String(it.fp || `item-${i}`) === state.activeItemFp
+      );
+      if (!stillExists) {
+        state.activeItemFp = "";
+        state.detailLoadingFp = "";
+        state.editionDetailExpanded = false;
       }
     }
 
-    if (!fullyVisibleRows.length) return "";
+    syncNavUI();
+    renderStories();
+  }
 
-    if (dir > 0) {
-      // 往上捲看上方新聞：取基準列上方最接近的那一筆；若無展開基準列則取安全區第 1 筆
-      const picked = activeDomIdx !== -1 ? fullyVisibleRows[fullyVisibleRows.length - 1] : fullyVisibleRows[0];
-      return picked.getAttribute("data-fp") || "";
+  async function openListArticleByFp(fp, { forceScrollToTop = false } = {}) {
+    if (!fp) return;
+
+    const list = getFilteredArticles();
+    const targetItem = list.find((it, i) => String(it.fp || `item-${i}`) === fp) || null;
+    const isEdition = targetItem ? getContentType(targetItem) === "edition" : true;
+    const needsDetailLoad =
+      isEdition && !state.detailCache.has(fp) && !(targetItem && targetItem._fromFirestore);
+
+    if (!forceScrollToTop) {
+      titleScrollByFp.set(fp, Math.max(0, window.scrollY || window.pageYOffset || 0));
     }
 
-    if (dir < 0) {
-      // 往下捲看下方新聞：直接取安全區內第 1 筆合格清單列，避免跳過一篇抓到第二個
-      return fullyVisibleRows[0].getAttribute("data-fp") || "";
-    }
+    state.highlightedFp = "";
+    state.activeItemFp = fp;
+    state.editionDetailExpanded = true;
+    state.detailLoadingFp = needsDetailLoad ? fp : "";
 
-    const fallback = fullyVisibleRows[1] || fullyVisibleRows[0];
-    return fallback.getAttribute("data-fp") || "";
+    renderStories();
+
+    const safeEscape =
+      typeof CSS !== "undefined" && typeof CSS.escape === "function"
+        ? CSS.escape(fp)
+        : String(fp).replace(/["\\]/g, "\\$&");
+    alignElementInView(`#story-list [data-fp="${safeEscape}"]`, { forceScrollToTop });
+
+    if (needsDetailLoad) {
+      await ensureArticleDetail(fp);
+      if (state.detailLoadingFp === fp) {
+        state.detailLoadingFp = "";
+      }
+      if (state.activeItemFp === fp) {
+        renderStories();
+      }
+    }
   }
 
   function switchView(nextView, { ensureMainVisible = false } = {}) {
@@ -386,11 +338,10 @@
     }
     stopAutoScrollForUser();
     state.view = nextView;
-    state.freeScrollMode = false;
     state.highlightedFp = "";
     state.editionDetailExpanded = false;
+    state.detailLoadingFp = "";
     state.activeItemFp = "";
-    scrollDirection = 0;
     syncNavUI();
     renderStories();
     if (ensureMainVisible) {
@@ -400,7 +351,6 @@
 
   async function openEditionArticleByFp(fp) {
     state.view = "editions";
-    state.freeScrollMode = false;
     state.highlightedFp = "";
     syncNavUI();
     if (!fp) {
@@ -408,14 +358,7 @@
       scrollToMainContentStart();
       return;
     }
-    const skipScroll = isBeyondFiveRowWindow(fp);
-    const prevInfo = capturePrevRowInfo(fp);
-    titleScrollByFp.set(fp, Math.max(0, window.scrollY));
-    state.activeItemFp = fp;
-    state.editionDetailExpanded = true;
-    await ensureArticleDetail(fp);
-    renderStories();
-    alignExpandedCardBelowPrevRow(fp, prevInfo, { skipScroll });
+    await openListArticleByFp(fp, { forceScrollToTop: true });
   }
 
   function bindEvents() {
@@ -424,8 +367,14 @@
       brandLink.addEventListener("click", (e) => {
         if ((window.scrollY || window.pageYOffset || 0) > 16) {
           e.preventDefault();
-          smoothScrollToY(0, 300);
+          smoothScrollToY(0, 280);
         }
+      });
+    }
+
+    if (els.navBackTopBtn) {
+      els.navBackTopBtn.addEventListener("click", () => {
+        smoothScrollToY(0, 280);
       });
     }
 
@@ -536,10 +485,26 @@
       }
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const controlsWrap = els.controlsWrap || document.querySelector(".news-controls-wrap");
+        if (controlsWrap && controlsWrap.open) {
+          controlsWrap.open = false;
+        }
+      }
+    });
+
     for (const btn of els.viewButtons) {
       btn.addEventListener("click", () =>
         switchView(btn.getAttribute("data-view"), { ensureMainVisible: true })
       );
+    }
+
+    if (els.catAllButton) {
+      els.catAllButton.addEventListener("click", () => {
+        stopAutoScrollForUser();
+        resetCategoriesToAll();
+      });
     }
 
     for (const btn of els.catButtons) {
@@ -547,20 +512,7 @@
         const cat = String(btn.getAttribute("data-cat") || "").trim();
         if (!cat) return;
         stopAutoScrollForUser();
-        if (state.activeCategories.has(cat)) {
-          state.activeCategories.delete(cat);
-        } else {
-          state.activeCategories.add(cat);
-        }
-        if (state.activeItemFp) {
-          const stillExists = getFilteredArticles().some((it, i) => String(it.fp || `item-${i}`) === state.activeItemFp);
-          if (!stillExists) {
-            state.activeItemFp = "";
-            state.editionDetailExpanded = false;
-          }
-        }
-        syncNavUI();
-        renderStories();
+        focusCategory(cat);
       });
     }
 
@@ -592,6 +544,13 @@
 
     if (els.storyList) {
       els.storyList.addEventListener("click", async (e) => {
+        const resetCatBtn = e.target.closest("[data-cat-reset]");
+        if (resetCatBtn) {
+          stopAutoScrollForUser();
+          resetCategoriesToAll();
+          return;
+        }
+
         const anchorBtn = e.target.closest("[data-scroll-anchor]");
         if (anchorBtn) {
           const targetId = anchorBtn.getAttribute("data-scroll-anchor") || "";
@@ -608,12 +567,14 @@
           const id = topicBtn.getAttribute("data-toggle-topic") || "";
           const wasExpanded = state.expandedTopicId === id;
           if (!wasExpanded && id) {
-            titleScrollByFp.set(`topic:${id}`, Math.max(0, window.scrollY));
+            titleScrollByFp.set(`topic:${id}`, Math.max(0, window.scrollY || window.pageYOffset || 0));
           }
           state.expandedTopicId = wasExpanded ? "" : id;
           renderStories();
           if (id && wasExpanded) {
-            scrollToSavedTitlePosition(`topic:${id}`);
+            scrollToSavedPosition(`topic:${id}`);
+          } else if (id && !wasExpanded) {
+            alignElementInView("#topic-dossier-panel", { forceScrollToTop: false });
           }
           return;
         }
@@ -624,11 +585,20 @@
           if (state.activeItemFp === fp) {
             state.activeItemFp = "";
           }
+          state.detailLoadingFp = "";
           state.highlightedFp = "";
           state.editionDetailExpanded = false;
-          state.freeScrollMode = true;
           renderStories();
-          scrollToSavedTitlePosition(fp);
+          restoreAfterCollapse(fp);
+          return;
+        }
+
+        const navStoryBtn = e.target.closest("[data-nav-story-fp]");
+        if (navStoryBtn && !navStoryBtn.disabled) {
+          const nextFp = navStoryBtn.getAttribute("data-nav-story-fp") || "";
+          if (nextFp) {
+            await openListArticleByFp(nextFp, { forceScrollToTop: true });
+          }
           return;
         }
 
@@ -636,39 +606,7 @@
         if (listOpenBtn) {
           const fp = listOpenBtn.getAttribute("data-list-open") || "";
           if (!fp) return;
-          const skipScroll = isBeyondFiveRowWindow(fp);
-          const prevInfo = capturePrevRowInfo(fp);
-          titleScrollByFp.set(fp, Math.max(0, window.scrollY));
-          state.freeScrollMode = false;
-          state.highlightedFp = "";
-          state.activeItemFp = fp;
-          state.editionDetailExpanded = false;
-          renderStories();
-          alignExpandedCardBelowPrevRow(fp, prevInfo, { skipScroll });
-          return;
-        }
-
-        const editionExpandBtn = e.target.closest("[data-edition-expand]");
-        if (editionExpandBtn) {
-          const fp = editionExpandBtn.getAttribute("data-edition-expand") || "";
-          if (!fp) return;
-          const isClosing = state.editionDetailExpanded && state.activeItemFp === fp;
-          if (!isClosing) {
-            const skipScroll = isBeyondFiveRowWindow(fp);
-            const prevInfo = capturePrevRowInfo(fp);
-            if (!titleScrollByFp.has(fp)) {
-              titleScrollByFp.set(fp, Math.max(0, window.scrollY));
-            }
-            state.activeItemFp = fp;
-            state.editionDetailExpanded = true;
-            await ensureArticleDetail(fp);
-            renderStories();
-            alignExpandedCardBelowPrevRow(fp, prevInfo, { skipScroll });
-          } else {
-            state.editionDetailExpanded = false;
-            renderStories();
-            scrollToSavedTitlePosition(fp);
-          }
+          await openListArticleByFp(fp, { forceScrollToTop: false });
           return;
         }
 
@@ -688,148 +626,54 @@
       });
     }
 
-    document.addEventListener("touchstart", (e) => {
-      stopAutoScrollForUser();
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        stopAutoScrollForUser();
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        touchStartedInHorizontalScroll = Boolean(
+          e.target.closest(
+            ".intro-emergency-controls, .intro-weather-grid, .category-bar, .publication-tabs-track, .publication-nav-inner, input, textarea, select, pre"
+          )
+        );
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchStartTime = performance.now();
+      },
+      { passive: true }
+    );
 
-      if (e.touches.length !== 1) return;
-      const t = e.touches[0];
-      const now = Date.now();
-      touchStartedInHorizontalScroll = Boolean(
-        e.target.closest(".intro-emergency-controls, .intro-weather-grid, .category-bar, .publication-nav-inner")
-      );
-      inContinuousSwipe = lastTouchEndTime > 0 && now - lastTouchEndTime <= CONTINUOUS_SWIPE_WINDOW_MS;
-      touchStartX = t.clientX;
-      touchStartY = t.clientY;
-      touchStartTime = performance.now();
-      lastMoveY = t.clientY;
-      lastMoveTime = touchStartTime;
-      swipeLocked = false;
-      wasFastOrLargeSwipe = false;
-      scrollDirection = 0;
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        if (touchStartedInHorizontalScroll || !e.changedTouches.length) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        const totalDt = Math.max(1, performance.now() - touchStartTime);
 
-      if (inContinuousSwipe && state.highlightedFp) {
-        state.highlightedFp = "";
-        syncHighlightDom();
-      }
-    }, { passive: true });
+        if (totalDt > 650) return;
+        if (Math.abs(dx) < 75 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
 
-    document.addEventListener("touchmove", (e) => {
-      if (e.touches.length !== 1) return;
-      const t = e.touches[0];
-      const now = performance.now();
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      const absDy = Math.abs(dy);
-
-      const deltaFromLast = t.clientY - lastMoveY;
-      if (Math.abs(deltaFromLast) > 1) {
-        scrollDirection = deltaFromLast > 0 ? 1 : -1;
-      } else if (absDy > 2) {
-        scrollDirection = dy > 0 ? 1 : -1;
-      }
-
-      const stepDy = Math.abs(deltaFromLast);
-      const stepDt = Math.max(1, now - lastMoveTime);
-      const stepSpeed = stepDy / stepDt;
-      const totalDt = Math.max(1, now - touchStartTime);
-      const avgSpeed = absDy / totalDt;
-
-      lastMoveY = t.clientY;
-      lastMoveTime = now;
-
-      if (!swipeLocked && absDy > Math.abs(dx) * 1.15) {
-        swipeLocked = true;
-      }
-
-      if (
-        swipeLocked &&
-        (absDy >= FAST_SWIPE_DISTANCE_PX ||
-          stepSpeed >= FAST_SWIPE_SPEED_PX_PER_MS ||
-          avgSpeed >= FAST_SWIPE_SPEED_PX_PER_MS)
-      ) {
-        wasFastOrLargeSwipe = true;
-        if (state.highlightedFp) {
-          state.highlightedFp = "";
-          syncHighlightDom();
+        const idx = VIEW_ORDER.indexOf(state.view);
+        if (idx === -1) return;
+        if (dx < 0 && idx < VIEW_ORDER.length - 1) {
+          switchView(VIEW_ORDER[idx + 1]);
+        } else if (dx > 0 && idx > 0) {
+          switchView(VIEW_ORDER[idx - 1]);
         }
-        return;
-      }
+      },
+      { passive: true }
+    );
 
-      if (inContinuousSwipe || wasFastOrLargeSwipe) {
-        if (state.highlightedFp) {
-          state.highlightedFp = "";
-          syncHighlightDom();
-        }
-        return;
-      }
-
-      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        const targetFp = detectTargetVisibleRowFp(scrollDirection);
-        const nextFp = targetFp && targetFp !== state.activeItemFp ? targetFp : "";
-        if (nextFp !== state.highlightedFp) {
-          state.highlightedFp = nextFp;
-          syncHighlightDom();
-        }
-      }
-    }, { passive: true });
-
-    document.addEventListener("touchend", (e) => {
-      if (!e.changedTouches.length) return;
-      const t = e.changedTouches[0];
-      const nowMs = performance.now();
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      const absDy = Math.abs(dy);
-      const totalDt = Math.max(1, nowMs - touchStartTime);
-      const releaseSpeed = absDy / totalDt;
-      lastTouchEndTime = Date.now();
-
-      const isFastOrLarge =
-        wasFastOrLargeSwipe ||
-        absDy >= FAST_SWIPE_DISTANCE_PX ||
-        releaseSpeed >= FAST_SWIPE_SPEED_PX_PER_MS;
-
-      if (swipeLocked && !state.freeScrollMode && (state.view === "live" || state.view === "editions")) {
-        const targetFp = state.highlightedFp;
-        state.highlightedFp = "";
-        syncHighlightDom();
-
-        if (inContinuousSwipe || isFastOrLarge) {
-          inContinuousSwipe = false;
-          wasFastOrLargeSwipe = false;
-          scrollDirection = 0;
-          return;
-        }
-
-        if (targetFp && targetFp !== state.activeItemFp) {
-          const skipScroll = isBeyondFiveRowWindow(targetFp);
-          const prevInfo = capturePrevRowInfo(targetFp);
-          titleScrollByFp.set(targetFp, Math.max(0, window.scrollY));
-          state.activeItemFp = targetFp;
-          state.editionDetailExpanded = false;
-          renderStories();
-          alignExpandedCardBelowPrevRow(targetFp, prevInfo, { skipScroll });
-          scrollDirection = 0;
-          return;
-        }
-      }
-
-      inContinuousSwipe = false;
-      wasFastOrLargeSwipe = false;
-      scrollDirection = 0;
-
-      if (swipeLocked || touchStartedInHorizontalScroll) return;
-      if (Math.abs(dx) < 64 || Math.abs(dx) < absDy * 1.45) return;
-
-      const idx = VIEW_ORDER.indexOf(state.view);
-      if (idx === -1) return;
-      if (dx < 0 && idx < VIEW_ORDER.length - 1) switchView(VIEW_ORDER[idx + 1]);
-      else if (dx > 0 && idx > 0) switchView(VIEW_ORDER[idx - 1]);
-    }, { passive: true });
-
-    window.addEventListener("wheel", () => {
-      stopAutoScrollForUser();
-    }, { passive: true });
+    window.addEventListener(
+      "wheel",
+      () => {
+        stopAutoScrollForUser();
+      },
+      { passive: true }
+    );
 
     window.addEventListener("scroll", scheduleNavDockSync, { passive: true });
 
@@ -853,37 +697,66 @@
 
     applyPreferences();
     bindEvents();
+
+    // 若有本機 12 小時內 SWR 快照，立即水合；否則先繪製骨架避免空白等待
+    hydrateFromSnapshot();
     syncNavUI();
     measureLayoutMetrics();
     renderIntroDashboard();
+    renderStories();
+    renderDashboard();
     syncNavDockState();
+    syncEmergencyTickerTimer();
+    requestAnimationFrame(updateTabIndicator);
 
     const ncdrPromise = loadNcdrActiveAlerts(() => {
       renderIntroEmergencyBlock();
       syncEmergencyTickerTimer();
       requestAnimationFrame(syncNavDockState);
+    }).catch(() => {
+      state.introEmergencyLoaded = true;
+      renderIntroEmergencyBlock();
     });
+
     const weatherPromise = loadOpenMeteoTaiwan7Day(() => {
       renderIntroWeatherBlock();
       requestAnimationFrame(syncNavDockState);
+    }).catch(() => {
+      state.introWeatherLoaded = true;
+      renderIntroWeatherBlock();
     });
 
-    await loadSystemStatus();
+    const githubPromise = fetchGitHubRepoInfo().catch(() => null);
+    const statusPromise = loadSystemStatus().catch(() => null);
+
+    await statusPromise;
     renderDashboard();
 
+    const introSummaryPromise = loadIntroDashboardData(() => {
+      renderIntroSummaryBlock();
+      renderIntroWeatherBlock();
+      renderIntroFocusBlock();
+      requestAnimationFrame(syncNavDockState);
+    }).catch(() => {
+      state.introSummaryLoaded = true;
+      renderIntroSummaryBlock();
+    });
+
+    const feedsPromise = loadFeedsAndTopics(() => {
+      renderStories();
+      renderIntroFocusBlock();
+      renderDashboard();
+      requestAnimationFrame(syncNavDockState);
+    }).catch(() => {
+      state.feedsLoaded = true;
+      renderStories();
+      renderIntroFocusBlock();
+    });
+
     await Promise.all([
-      loadIntroDashboardData(() => {
-        renderIntroSummaryBlock();
-        renderIntroWeatherBlock();
-        renderIntroFocusBlock();
-        requestAnimationFrame(syncNavDockState);
-      }),
-      loadFeedsAndTopics(() => {
-        renderStories();
-        renderIntroFocusBlock();
-        requestAnimationFrame(syncNavDockState);
-      }),
-      fetchGitHubRepoInfo(),
+      introSummaryPromise,
+      feedsPromise,
+      githubPromise,
       ncdrPromise,
       weatherPromise,
     ]);
