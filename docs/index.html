@@ -15,6 +15,13 @@
   <link rel="stylesheet" href="./assets/tokens-layout.css">
   <link rel="stylesheet" href="./assets/cards-reader.css">
   <link rel="stylesheet" href="./assets/timeline.css">
+  <meta name="theme-color" content="#f7f5f0" id="theme-color-meta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="臺灣觀聞">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
   <!-- iPhone / iPad 加入主畫面圖示 -->
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <script type="module" src="./js/firebase-client.js"></script>
@@ -70,13 +77,24 @@
           </span>
         </a>
       </div>
-      <div class="theme-switch" role="group" aria-label="色彩主題">
-        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+      <div class="masthead-actions">
+        <button id="ai-notice-btn" class="masthead-util-btn masthead-ai-btn" type="button" data-ai-notice-open aria-haspopup="dialog" aria-controls="ai-notice-dialog" aria-label="AI 整理聲明與查證提醒" title="AI 整理聲明">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v5.5"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor" stroke="none"/></svg>
+          <span class="masthead-btn-short">AI</span>
+          <span class="masthead-btn-long">AI 整理聲明</span>
         </button>
-        <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button id="pwa-install-btn" class="masthead-util-btn masthead-install-btn" type="button" data-pwa-install aria-label="加入主畫面" title="加入主畫面">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v5M9.5 11h5"/><path d="M10.5 18h3"/></svg>
+          <span class="masthead-btn-long">加入主畫面</span>
         </button>
+        <div class="theme-switch" role="group" aria-label="色彩主題">
+          <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+          <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -231,7 +249,50 @@
 
   <footer>
     <hr>
-    <p class="muted">T.O.N.E.R. — Taiwan Observe News Excerpt Record。本報彙編由自動化平衡報導管線依可追溯來源整理，司法裁決與官署公告概以原檔為準。</p>
+    <p class="footer-ai-note"><strong>AI 整理提醒：</strong>本站即時焦點、摘要與多源彙整皆由自動化管線及 AI 協助整理，內容可能存在簡化、誤差或遺漏。司法裁決、官署公告、急難資訊與各家原文概以原始來源為準。</p>
+    <div class="footer-actions">
+      <p class="muted footer-brand-line">T.O.N.E.R. — Taiwan Observe News Excerpt Record</p>
+      <div class="footer-action-links">
+        <button type="button" class="footer-util-btn" data-ai-notice-open aria-haspopup="dialog" aria-controls="ai-notice-dialog">AI 整理聲明</button>
+        <button type="button" class="footer-util-btn footer-install-btn" data-pwa-install>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v5M9.5 11h5"/><path d="M10.5 18h3"/></svg>
+          <span>加入手機主畫面</span>
+        </button>
+      </div>
+    </div>
   </footer>
+
+  <dialog id="ai-notice-dialog" class="site-dialog" aria-labelledby="ai-notice-dialog-title">
+    <div class="site-dialog-inner">
+      <div class="site-dialog-head">
+        <h2 id="ai-notice-dialog-title" class="site-dialog-title">AI 整理聲明與查證提醒</h2>
+        <button type="button" class="site-dialog-close" data-dialog-close aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="site-dialog-body">
+        <p class="site-dialog-lead">為兼顧資訊時效與跨媒體平衡閱讀，本網站部分內容由自動化管線搭配大型語言模型（AI）協助彙整與改寫。</p>
+        <ul class="site-dialog-list">
+          <li><strong>AI 整理範圍：</strong>即時焦點新聞、摘要提要、議題歸納、正反觀點對照與中立化報導草稿。</li>
+          <li><strong>可能誤差提醒：</strong>AI 生成內容仍可能出現語意簡化、脈絡偏差或時效落差，請勿作為唯一決策依據。</li>
+          <li><strong>核實原始來源：</strong>司法裁決、政府公告、急難快報與各媒體細節，請務必點擊各篇「前往原始來源」核對原檔。</li>
+        </ul>
+      </div>
+      <div class="site-dialog-foot">
+        <button type="button" class="site-dialog-confirm" data-dialog-close>了解</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="pwa-install-dialog" class="site-dialog" aria-labelledby="pwa-install-dialog-title">
+    <div class="site-dialog-inner">
+      <div class="site-dialog-head">
+        <h2 id="pwa-install-dialog-title" class="site-dialog-title">加入主畫面</h2>
+        <button type="button" class="site-dialog-close" data-dialog-close aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="pwa-install-dialog-body" class="site-dialog-body"></div>
+      <div class="site-dialog-foot">
+        <button type="button" class="site-dialog-confirm" data-dialog-close>知道了</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
