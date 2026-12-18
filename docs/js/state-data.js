@@ -1037,6 +1037,8 @@
         summary: typeof a.summary === "string" ? a.summary.slice(0, 320) : "",
         external_links: Array.isArray(a.external_links) ? a.external_links.slice(0, 4) : undefined,
         related_links: Array.isArray(a.related_links) ? a.related_links.slice(0, 4) : undefined,
+        previous_edition: a.previous_edition && typeof a.previous_edition === "object" ? a.previous_edition : undefined,
+        updates: Array.isArray(a.updates) && a.updates.length ? a.updates.slice(-5) : undefined,
       }));
       const payload = {
         ts: Date.now(),

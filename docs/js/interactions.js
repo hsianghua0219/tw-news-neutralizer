@@ -6,6 +6,7 @@
     getContentType,
     loadSystemStatus,
     fetchGitHubRepoInfo,
+    fetchJsonOrNull,
     ensureArticleDetail,
     loadFeedsAndTopics,
     loadNcdrActiveAlerts,
@@ -349,10 +350,21 @@
     }
   }
 
-  async function openEditionArticleByFp(fp) {
+  async function openEditionArticleByFp(fp, articleFile = "") {
     state.view = "live";
     state.highlightedFp = "";
     if (fp) {
+      const hasInAll = (state.articles || []).some((it, i) => String(it.fp || `item-${i}`) === fp);
+      if (!hasInAll && articleFile && /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(articleFile) && !articleFile.includes("..")) {
+        const loaded = typeof fetchJsonOrNull === "function" ? await fetchJsonOrNull(articleFile, { cache: "default" }) : null;
+        if (loaded && typeof loaded === "object") {
+          const doc = { ...loaded, fp: String(loaded.fp || fp), content_type: loaded.content_type || "edition" };
+          state.articles = [...(state.articles || []), doc].sort((a, b) =>
+            String(b.published_at || "").localeCompare(String(a.published_at || ""))
+          );
+          state.detailCache.set(fp, doc);
+        }
+      }
       const visibleNow = getFilteredArticles().some(
         (it, i) => String(it.fp || `item-${i}`) === fp
       );
@@ -622,7 +634,8 @@
         if (editionJumpLink) {
           e.preventDefault();
           const fp = editionJumpLink.getAttribute("data-open-edition-fp") || "";
-          await openEditionArticleByFp(fp);
+          const articleFile = editionJumpLink.getAttribute("data-open-edition-file") || "";
+          await openEditionArticleByFp(fp, articleFile);
           return;
         }
 

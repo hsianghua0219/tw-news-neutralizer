@@ -654,7 +654,7 @@ def _apply_edition_append_update(
     if update_note and update_note not in old_bg:
         stamped_note = f"【後續進展｜{time_label}】{update_note}"
         merged_bg = f"{old_bg}\n\n{stamped_note}" if old_bg else stamped_note
-        updated["background"] = merged_bg[:1600]
+        updated["background"] = merged_bg[:4000]
 
         updates_log = list(updated.get("updates") or []) if isinstance(updated.get("updates"), list) else []
         updates_log.append({
