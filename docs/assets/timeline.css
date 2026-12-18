@@ -146,6 +146,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.chronicle-cat-pill {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+}
+
 .chronicle-cue {
   font-size: 0.72rem;
   letter-spacing: 0.02em;

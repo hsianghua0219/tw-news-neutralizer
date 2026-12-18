@@ -350,8 +350,16 @@
   }
 
   async function openEditionArticleByFp(fp) {
-    state.view = "editions";
+    state.view = "live";
     state.highlightedFp = "";
+    if (fp) {
+      const visibleNow = getFilteredArticles().some(
+        (it, i) => String(it.fp || `item-${i}`) === fp
+      );
+      if (!visibleNow && Array.isArray(state.defaultCategoryList) && state.defaultCategoryList.length) {
+        state.activeCategories = new Set(state.defaultCategoryList);
+      }
+    }
     syncNavUI();
     if (!fp) {
       renderStories();

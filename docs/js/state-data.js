@@ -1,8 +1,7 @@
 (() => {
-  const VIEW_ORDER = ["live", "editions", "topics", "timeline", "about"];
+  const VIEW_ORDER = ["live", "topics", "timeline", "about"];
   const VIEW_LABELS = {
-    live: "即時",
-    editions: "多源彙整",
+    live: "新聞",
     topics: "議題",
     timeline: "時間軸",
     about: "關於",
@@ -185,6 +184,21 @@
 
   function getCategory(item) {
     return String(item?.category ?? item?.main_category ?? "").trim() || "未分類";
+  }
+
+  function hashSoftTone(label, count = 8) {
+    const s = String(label || "").trim();
+    if (!s) return 0;
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h) % count;
+  }
+
+  function getSoftToneClass(label) {
+    return `tone-${hashSoftTone(label, 8)}`;
   }
 
   function getTags(item) {
@@ -514,34 +528,192 @@
     return out;
   }
 
+  function extractPointTexts(rawVal) {
+    if (rawVal === null || rawVal === undefined) return [];
+    if (Array.isArray(rawVal)) {
+      const out = [];
+      for (const p of rawVal) {
+        if (typeof p === "string") {
+          const clean = p.trim();
+          if (clean) out.push(clean);
+        } else if (p && typeof p === "object") {
+          const txt = String(p.text || p.point || p.content || p.summary || "").trim();
+          if (txt) out.push(txt);
+        }
+      }
+      return out;
+    }
+    if (typeof rawVal === "string") {
+      const s = rawVal.trim();
+      if (!s) return [];
+      // 處理 Python list repr 字串，如 "['觀點1', '觀點2']"
+      if (s.startsWith("[")) {
+        const inner = s.replace(/^\[/, "").replace(/\]\s*\}?\s*$/, "").trim();
+        const quoted = [...inner.matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1].trim()).filter(Boolean);
+        if (quoted.length) return quoted;
+      }
+      return [s];
+    }
+    return [];
+  }
+
+  function parseSinglePerspectiveString(rawStr) {
+    const s = String(rawStr || "").trim();
+    if (!s) return null;
+
+    // 1. 嘗試解析合法 JSON 字串
+    if (s.startsWith("{") && s.endsWith("}")) {
+      try {
+        const parsed = JSON.parse(s);
+        if (parsed && typeof parsed === "object") {
+          return parseSinglePerspectiveObject(parsed);
+        }
+      } catch {}
+    }
+
+    // 2. 相容 Python dict repr（含舊管線截斷缺少結尾 '} 之資料）
+    // 例："{'actor': '衛福部', 'stance': '透過將三班護病比正式入法..."
+    if (s.startsWith("{") && /['"](?:actor|label|side|name|stakeholder|group|party)['"]\s*:/.test(s)) {
+      const actorMatch = s.match(
+        /['"](?:actor|label|side|name|stakeholder|group|party)['"]\s*:\s*['"]([^'"]+)['"]/
+      );
+      const bodyMatch = s.match(
+        /['"](?:points?|stance|content|standpoint|viewpoint|text|summary|description|arguments?)['"]\s*:\s*(.*)$/s
+      );
+      const actor = actorMatch ? actorMatch[1].trim() : "";
+      let points = [];
+      if (bodyMatch) {
+        let rawBody = bodyMatch[1].trim();
+        if (rawBody.startsWith("[")) {
+          points = extractPointTexts(rawBody);
+        } else {
+          rawBody = rawBody
+            .replace(/^['"]/, "")
+            .replace(/\s*\}\s*$/, "")
+            .replace(/['"]\s*$/, "")
+            .replace(/\\n/g, "\n")
+            .trim();
+          if (rawBody) points = [rawBody];
+        }
+      }
+      if (actor || points.length) {
+        return { actor, points };
+      }
+    }
+
+    // 3. 一般「立場主體：論點內容」字串
+    const colonMatch = s.match(/^([^：:]{2,34})[：:]\s*(.+)$/s);
+    if (colonMatch) {
+      const candidateActor = colonMatch[1].trim();
+      const rest = colonMatch[2].trim();
+      const looksLikeUrl = /^(?:https?|ftp)$/i.test(candidateActor);
+      const hasSentenceEnd = /[。！？!?]/.test(candidateActor);
+      if (!looksLikeUrl && !hasSentenceEnd && rest) {
+        return { actor: candidateActor, points: [rest] };
+      }
+    }
+
+    // 4. 純敘述句（不硬塞假標題）
+    return { actor: "", points: [s] };
+  }
+
+  function parseSinglePerspectiveObject(entry, fallbackActor = "") {
+    if (!entry || typeof entry !== "object") return null;
+    const actor = String(
+      entry.actor ||
+        entry.label ||
+        entry.side ||
+        entry.name ||
+        entry.stakeholder ||
+        entry.group ||
+        entry.party ||
+        entry.role ||
+        fallbackActor ||
+        ""
+    ).trim();
+
+    const rawPointField =
+      entry.points ??
+      entry.point ??
+      entry.content ??
+      entry.stance ??
+      entry.standpoint ??
+      entry.viewpoint ??
+      entry.summary ??
+      entry.text ??
+      entry.description ??
+      entry.arguments ??
+      entry.argument;
+
+    const points = extractPointTexts(rawPointField);
+    if (!actor && !points.length) return null;
+    return { actor, points };
+  }
+
   function parseTopicPerspectives(rawPersp) {
     if (!rawPersp) return [];
 
-    const list = Array.isArray(rawPersp)
-      ? rawPersp
-      : typeof rawPersp === "object"
-        ? Object.values(rawPersp)
-        : [];
-
-    const items = [];
-    for (const entry of list) {
-      if (!entry || typeof entry !== "object") continue;
-      const actor = String(entry.actor || "").trim();
-      const rawPoints = Array.isArray(entry.points)
-        ? entry.points
-        : entry.point
-          ? [entry.point]
-          : [];
-      const points = rawPoints.map((p) => String(p || "").trim()).filter(Boolean);
-
-      if (actor || points.length) {
-        items.push({
-          actor: actor || "相關立場",
-          points,
-        });
+    let normalized = rawPersp;
+    if (typeof normalized === "string") {
+      const trimmed = normalized.trim();
+      if (!trimmed) return [];
+      try {
+        normalized = JSON.parse(trimmed);
+      } catch {
+        normalized = [trimmed];
       }
     }
-    return items;
+
+    const parsedItems = [];
+    if (Array.isArray(normalized)) {
+      for (const entry of normalized) {
+        if (typeof entry === "string") {
+          const item = parseSinglePerspectiveString(entry);
+          if (item) parsedItems.push(item);
+        } else if (entry && typeof entry === "object") {
+          const item = parseSinglePerspectiveObject(entry);
+          if (item) parsedItems.push(item);
+        }
+      }
+    } else if (normalized && typeof normalized === "object") {
+      for (const [key, val] of Object.entries(normalized)) {
+        if (typeof val === "string") {
+          const isGenericKey = /^(?:side_[ab]|\d+)$/i.test(key);
+          const item = isGenericKey
+            ? parseSinglePerspectiveString(val)
+            : { actor: String(key).trim(), points: [val.trim()].filter(Boolean) };
+          if (item && (item.actor || item.points.length)) parsedItems.push(item);
+        } else if (Array.isArray(val)) {
+          const pts = extractPointTexts(val);
+          if (pts.length) parsedItems.push({ actor: String(key).trim(), points: pts });
+        } else if (val && typeof val === "object") {
+          const isGenericKey = /^(?:side_[ab]|\d+)$/i.test(key);
+          const item = parseSinglePerspectiveObject(val, isGenericKey ? "" : key);
+          if (item) parsedItems.push(item);
+        }
+      }
+    }
+
+    // 合併相同非空立場名稱，保留閱讀順序與去重論點
+    const merged = [];
+    const byActor = new Map();
+    for (const it of parsedItems) {
+      const actor = String(it.actor || "").trim();
+      const points = (it.points || []).map((p) => String(p || "").trim()).filter(Boolean);
+      if (!actor && !points.length) continue;
+
+      if (actor && byActor.has(actor)) {
+        const existing = byActor.get(actor);
+        for (const pt of points) {
+          if (!existing.points.includes(pt)) existing.points.push(pt);
+        }
+      } else {
+        const entry = { actor, points: [...new Set(points)] };
+        merged.push(entry);
+        if (actor) byActor.set(actor, entry);
+      }
+    }
+    return merged;
   }
 
   function getDigestLink(item) {
@@ -632,7 +804,6 @@
   function getFilteredArticles() {
     return (state.articles || []).filter((item) => {
       if (!item) return false;
-      if (state.view === "editions" && getContentType(item) !== "edition") return false;
       if (!isCategoryEnabled(getCategory(item))) return false;
       return true;
     });
@@ -1726,6 +1897,8 @@
     formatParagraphsHtml,
     isSafeHttpUrl,
     getCategory,
+    hashSoftTone,
+    getSoftToneClass,
     getTags,
     getContentType,
     buildShortLead,

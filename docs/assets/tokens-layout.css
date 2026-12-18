@@ -35,6 +35,16 @@
 
   --nav-height: 48px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* 溫和低彩度標籤色盤 (Soft Muted Editorial Tones - Light) */
+  --tone-0-bg: #eef2f6; --tone-0-fg: #3b536b; --tone-0-bd: #cfd9e4; /* 霧藍 Slate */
+  --tone-1-bg: #edf3ee; --tone-1-fg: #395b45; --tone-1-bd: #cddccf; /* 鼠尾草 Sage */
+  --tone-2-bg: #f6f1e4; --tone-2-fg: #6b5328; --tone-2-bd: #e3d6b8; /* 赭沙 Ochre */
+  --tone-3-bg: #f6ecec; --tone-3-fg: #6e3f44; --tone-3-bd: #e3cecf; /* 煙粉 Dusty Rose */
+  --tone-4-bg: #f2eef6; --tone-4-fg: #53426b; --tone-4-bd: #dad0e5; /* 藕紫 Muted Plum */
+  --tone-5-bg: #ebf3f2; --tone-5-fg: #2f5b58; --tone-5-bd: #c8dcd9; /* 青石 Teal */
+  --tone-6-bg: #f7efe8; --tone-6-fg: #70492e; --tone-6-bd: #e4d1c2; /* 陶土 Clay */
+  --tone-7-bg: #eff0f3; --tone-7-fg: #454a57; --tone-7-bd: #d5d8e0; /* 墨灰 Pewter */
 }
 
 html[data-theme="dark"] {
@@ -62,6 +72,16 @@ html[data-theme="dark"] {
 
   --skeleton-base: #23262b;
   --skeleton-highlight: #2c3037;
+
+  /* 溫和低彩度標籤色盤 (Soft Muted Editorial Tones - Dark) */
+  --tone-0-bg: #1e2630; --tone-0-fg: #a9c0d8; --tone-0-bd: #313e4e;
+  --tone-1-bg: #1d2821; --tone-1-fg: #a5c7af; --tone-1-bd: #2e4035;
+  --tone-2-bg: #2b2519; --tone-2-fg: #d9c296; --tone-2-bd: #443a26;
+  --tone-3-bg: #2b1f21; --tone-3-fg: #d9a9ae; --tone-3-bd: #443134;
+  --tone-4-bg: #25202e; --tone-4-fg: #c2b0da; --tone-4-bd: #3c344a;
+  --tone-5-bg: #1b2827; --tone-5-fg: #9cc7c3; --tone-5-bd: #2c4140;
+  --tone-6-bg: #2c221b; --tone-6-fg: #d9b296; --tone-6-bd: #463529;
+  --tone-7-bg: #23262c; --tone-7-fg: #bcc1cc; --tone-7-bd: #363b45;
 }
 
 html[data-font="classic"] { --heading-font: var(--font-serif); --body-font: var(--font-sans); }
@@ -98,6 +118,32 @@ input:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+/* 溫和低彩度隨機哈希標籤基底樣式 */
+.soft-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--badge-bd);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.soft-pill.tone-0 { background: var(--tone-0-bg); color: var(--tone-0-fg); border-color: var(--tone-0-bd); }
+.soft-pill.tone-1 { background: var(--tone-1-bg); color: var(--tone-1-fg); border-color: var(--tone-1-bd); }
+.soft-pill.tone-2 { background: var(--tone-2-bg); color: var(--tone-2-fg); border-color: var(--tone-2-bd); }
+.soft-pill.tone-3 { background: var(--tone-3-bg); color: var(--tone-3-fg); border-color: var(--tone-3-bd); }
+.soft-pill.tone-4 { background: var(--tone-4-bg); color: var(--tone-4-fg); border-color: var(--tone-4-bd); }
+.soft-pill.tone-5 { background: var(--tone-5-bg); color: var(--tone-5-fg); border-color: var(--tone-5-bd); }
+.soft-pill.tone-6 { background: var(--tone-6-bg); color: var(--tone-6-fg); border-color: var(--tone-6-bd); }
+.soft-pill.tone-7 { background: var(--tone-7-bg); color: var(--tone-7-fg); border-color: var(--tone-7-bd); }
 
 .masthead-inner, .intro-dashboard-inner, main, footer {
   max-width: 920px;
