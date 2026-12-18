@@ -198,6 +198,60 @@
     `;
   }
 
+  function renderPreviousEditionLink(prevEdition) {
+    if (!prevEdition || typeof prevEdition !== "object") return "";
+    const prevFp = String(prevEdition.fp || "").trim();
+    if (!prevFp) return "";
+    const linked = (state.articles || []).find((a) => String(a?.fp || "").trim() === prevFp) || null;
+    const title = String(prevEdition.title || linked?.title || "查看前一階段報導").trim();
+    const rawFile = String(prevEdition.article_file || linked?.article_file || "").trim();
+    const safeFile = /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(rawFile) && !rawFile.includes("..")
+      ? rawFile
+      : "";
+    const timeText = prevEdition.published_at ? formatTime(prevEdition.published_at) : "";
+    const badgeText = timeText ? `新階段・前篇 ${timeText}` : "新階段・前篇";
+    return `
+      <div class="topic-edition-jump-wrap">
+        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(prevFp)}" data-open-edition-fp="${escapeHtml(prevFp)}"${safeFile ? ` data-open-edition-file="${escapeHtml(safeFile)}"` : ""} title="${escapeHtml(title)}">
+          <span class="topic-edition-badge">${escapeHtml(badgeText)}</span>
+          <span class="topic-edition-title">${escapeHtml(title)}</span>
+          <span class="topic-edition-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    `;
+  }
+
+  function renderStageUpdatesBlock(updates, backgroundText) {
+    if (!Array.isArray(updates) || !updates.length) return "";
+    const bgStr = String(backgroundText || "");
+    const missing = updates.filter((u) => {
+      if (!u || typeof u !== "object") return false;
+      const note = String(u.note || u.update_note || "").trim();
+      if (!note) return false;
+      return !bgStr.includes(note);
+    });
+    if (!missing.length) return "";
+    const rowsHtml = missing
+      .map((u) => {
+        const note = String(u.note || u.update_note || "").trim();
+        const tsText = u.updated_at ? formatTime(u.updated_at) : "";
+        const label = tsText ? `後續進展・${tsText}` : "後續進展";
+        return `
+          <div class="topic-perspective-row">
+            <div class="topic-perspective-actor"><span class="soft-pill tone-0">${escapeHtml(label)}</span></div>
+            <div class="topic-perspective-content">${formatParagraphsHtml(note, "topic-para") || `<p class="topic-para">${escapeHtml(note)}</p>`}</div>
+          </div>
+        `;
+      })
+      .join("");
+    return `
+      <div class="topic-perspectives-block">
+        <h4 class="detail-subheading">後續進展</h4>
+        <div class="topic-perspectives-list">${rowsHtml}</div>
+      </div>
+    `;
+  }
+
   function formatMb(mbVal) {
     const num = Number(mbVal);
     if (!Number.isFinite(num) || num < 0) return "—";
@@ -395,7 +449,9 @@
 
     const tags = getTags(item);
     const tagsHtml = renderTopicKeywords(tags);
+    const prevStageHtml = renderPreviousEditionLink(item.previous_edition);
     const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
+    const updatesHtml = renderStageUpdatesBlock(item.updates, item.background);
     const noticeHtml = formatParagraphsHtml(item.notice, "notice-paragraph");
     const externalMediaHtml =
       typeof window.TonerApp?.renderExternalRelatedMediaHtml === "function"
@@ -405,7 +461,9 @@
     return `
       <div class="story-expanded-body is-hydrating-in">
         ${tagsHtml}
+        ${prevStageHtml}
         ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
+        ${updatesHtml}
         ${perspHtml}
         ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
         ${externalMediaHtml}
