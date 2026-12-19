@@ -1,0 +1,657 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19",
+  "aggregators": [
+    {
+      "id": "agg_yahoo",
+      "display_name": "Yahoo奇摩新聞",
+      "short_name": "Yahoo新聞",
+      "aliases": ["Yahoo奇摩新聞", "Yahoo奇摩", "Yahoo新聞", "Yahoo News", "Yahoo!新聞", "Yahoo"],
+      "typos": ["YAHOO奇摩", "Yaho新聞", "雅虎新聞", "雅虎奇摩"],
+      "prefixes": ["yahoo奇摩", "yahoo新聞"],
+      "domains": ["tw.news.yahoo.com", "news.yahoo.com", "yahoo.com"]
+    },
+    {
+      "id": "agg_msn",
+      "display_name": "MSN 新聞",
+      "short_name": "MSN",
+      "aliases": ["MSN", "MSN新聞", "MSN News", "MSN台灣"],
+      "typos": ["msn新問"],
+      "prefixes": ["msn新聞"],
+      "domains": ["msn.com"]
+    },
+    {
+      "id": "agg_line_today",
+      "display_name": "LINE TODAY",
+      "short_name": "LINE TODAY",
+      "aliases": ["LINE TODAY", "LINE新聞", "LINE Today"],
+      "typos": ["LINETODAY新聞", "LineToday"],
+      "prefixes": ["linetoday"],
+      "domains": ["today.line.me"]
+    },
+    {
+      "id": "agg_google_news",
+      "display_name": "Google 新聞",
+      "short_name": "Google新聞",
+      "aliases": ["Google新聞", "Google 新聞", "Google News", "Google新聞台灣焦點"],
+      "typos": ["GOOGLE新聞", "Googl新聞"],
+      "prefixes": ["google新聞", "googlenews"],
+      "domains": ["news.google.com"]
+    },
+    {
+      "id": "agg_bing_news",
+      "display_name": "Bing 新聞",
+      "short_name": "Bing新聞",
+      "aliases": ["Bing新聞", "Bing 新聞", "Bing News"],
+      "typos": ["BING新聞"],
+      "prefixes": ["bing新聞"],
+      "domains": ["bing.com"]
+    },
+    {
+      "id": "agg_pchome",
+      "display_name": "PChome 新聞",
+      "short_name": "PChome新聞",
+      "aliases": ["PChome新聞", "PChome 新聞", "PChome"],
+      "typos": ["Pchome新聞"],
+      "prefixes": ["pchome新聞"],
+      "domains": ["news.pchome.com.tw", "pchome.com.tw"]
+    },
+    {
+      "id": "agg_yam",
+      "display_name": "yam蕃薯藤新聞",
+      "short_name": "蕃薯藤",
+      "aliases": ["yam蕃薯藤新聞", "蕃薯藤新聞", "yam新聞", "蕃薯藤"],
+      "typos": ["番薯藤新聞", "番薯藤"],
+      "prefixes": ["yam新聞", "蕃薯藤新聞"],
+      "domains": ["n.yam.com", "yam.com"]
+    }
+  ],
+  "publishers": [
+    {
+      "id": "cna",
+      "display_name": "中央通訊社",
+      "short_name": "中央社",
+      "tag": "綜合通訊社",
+      "rss_url": "https://www.cna.com.tw/about/rss.aspx",
+      "aliases": ["中央通訊社", "中央社", "CNA", "Focus Taiwan"],
+      "typos": ["中央杜", "中央通訊杜", "中央通訊網"],
+      "domains": ["cna.com.tw", "focustaiwan.tw"]
+    },
+    {
+      "id": "pts",
+      "display_name": "公視新聞網",
+      "short_name": "公視",
+      "tag": "公共媒體",
+      "rss_url": "https://news.pts.org.tw/xml/newsfeed.xml",
+      "aliases": ["公視新聞網", "公視新聞", "公視", "PTS", "公視PNN", "PNN公視新聞議題中心", "公視台語台"],
+      "typos": ["公視新問網", "公視新問", "公視新開網"],
+      "domains": ["pts.org.tw"]
+    },
+    {
+      "id": "einfo",
+      "display_name": "環境資訊中心",
+      "short_name": "環境資訊中心",
+      "tag": "環境生態",
+      "rss_url": "https://e-info.org.tw/rss/eic.xml",
+      "aliases": ["環境資訊中心", "環境資訊中心 e-info", "E-info", "einfo"],
+      "typos": ["環境資訊", "環資中心"],
+      "domains": ["e-info.org.tw"]
+    },
+    {
+      "id": "newsmarket",
+      "display_name": "上下游",
+      "short_name": "上下游",
+      "tag": "農業食安",
+      "rss_url": "https://www.newsmarket.com.tw/feed/",
+      "aliases": ["上下游", "上下游新聞", "上下游 News&Market", "News&Market"],
+      "typos": ["上下遊", "上下游新聞市集"],
+      "domains": ["newsmarket.com.tw"]
+    },
+    {
+      "id": "rti",
+      "display_name": "中央廣播電臺 Rti",
+      "short_name": "央廣",
+      "tag": "公共廣播",
+      "rss_url": "https://www.rti.org.tw/rss",
+      "aliases": ["中央廣播電臺 Rti", "中央廣播電臺", "中央廣播電台", "央廣", "Rti", "RTI"],
+      "typos": ["央廣電台", "央廣新聞"],
+      "domains": ["rti.org.tw"]
+    },
+    {
+      "id": "setn",
+      "display_name": "三立新聞網",
+      "short_name": "三立",
+      "aliases": ["SETN三立新聞網", "三立新聞網", "三立新聞", "三立", "SETN", "三立iNEWS", "三立財經", "三立娛樂", "祝你健康"],
+      "typos": ["SETN三立新問網", "三立新問網", "三立新問", "SETM"],
+      "domains": ["setn.com"]
+    },
+    {
+      "id": "udn",
+      "display_name": "聯合新聞網",
+      "short_name": "聯合報",
+      "aliases": ["udn聯合新聞網", "聯合新聞網", "聯合報", "聯合報系", "元氣網", "UDN", "聯合新聞"],
+      "typos": ["聯合新問網", "聯合新開網", "聨合報", "聨合新聞網"],
+      "domains": ["udn.com"]
+    },
+    {
+      "id": "edn",
+      "display_name": "經濟日報",
+      "short_name": "經濟日報",
+      "aliases": ["經濟日報", "經濟日報網", "EDN"],
+      "typos": ["經濟日報名", "經濟時報"],
+      "domains": ["money.udn.com"]
+    },
+    {
+      "id": "ltn",
+      "display_name": "自由時報",
+      "short_name": "自由時報",
+      "aliases": ["自由時報電子報", "自由時報", "自由電子報", "自由健康網", "自由娛樂", "自由財經", "LTN"],
+      "typos": ["自由時報網", "自由日報", "自油時報"],
+      "domains": ["ltn.com.tw"]
+    },
+    {
+      "id": "chinatimes",
+      "display_name": "中時新聞網",
+      "short_name": "中時",
+      "aliases": ["中時新聞網", "中時電子報", "中國時報", "中時", "China Times"],
+      "typos": ["中時新問網", "中時新問", "中時電子網", "中過時報"],
+      "domains": ["chinatimes.com"]
+    },
+    {
+      "id": "ctee",
+      "display_name": "工商時報",
+      "short_name": "工商時報",
+      "aliases": ["工商時報", "CTEE", "工商時報網"],
+      "typos": ["工商業時報", "工商日報"],
+      "domains": ["ctee.com.tw"]
+    },
+    {
+      "id": "ctwant",
+      "display_name": "CTWANT",
+      "short_name": "CTWANT",
+      "aliases": ["CTWANT", "周刊王CTWANT", "周刊王"],
+      "typos": ["CTWant新聞"],
+      "domains": ["ctwant.com"]
+    },
+    {
+      "id": "wantdaily",
+      "display_name": "旺報",
+      "short_name": "旺報",
+      "aliases": ["旺報", "Want Daily"],
+      "typos": [],
+      "domains": []
+    },
+    {
+      "id": "ettoday",
+      "display_name": "ETtoday新聞雲",
+      "short_name": "ETtoday",
+      "aliases": ["ETtoday新聞雲", "ETtoday健康雲", "ETtoday星光雲", "ETtoday財經雲", "ETtoday房產雲", "ETtoday", "東森新聞雲"],
+      "typos": ["EToday", "ETtoday新問雲", "東森新聞云", "東森新雲"],
+      "domains": ["ettoday.net"]
+    },
+    {
+      "id": "ebc",
+      "display_name": "東森新聞",
+      "short_name": "東森新聞",
+      "aliases": ["EBC東森新聞", "東森新聞", "東森財經新聞", "EBC"],
+      "typos": ["東森新問", "EBC東森新問"],
+      "domains": ["ebc.net.tw"]
+    },
+    {
+      "id": "tvbs",
+      "display_name": "TVBS新聞網",
+      "short_name": "TVBS",
+      "aliases": ["TVBS新聞網", "TVBS新聞", "TVBS", "TVBS健康2.0", "健康2.0"],
+      "typos": ["TVBS新問網", "TVBS新問"],
+      "domains": ["tvbs.com.tw"]
+    },
+    {
+      "id": "ftv",
+      "display_name": "民視新聞網",
+      "short_name": "民視",
+      "aliases": ["民視新聞網", "民視新聞", "民視", "FTV", "四季線上"],
+      "typos": ["民視新問網", "民視新問"],
+      "domains": ["ftvnews.com.tw"]
+    },
+    {
+      "id": "cts",
+      "display_name": "華視新聞網",
+      "short_name": "華視",
+      "aliases": ["華視新聞網", "華視新聞", "華視", "CTS"],
+      "typos": ["華視新問網", "華視新問"],
+      "domains": ["cts.com.tw"]
+    },
+    {
+      "id": "ttv",
+      "display_name": "台視新聞網",
+      "short_name": "台視",
+      "aliases": ["台視新聞網", "台視新聞", "台視", "台灣電視台", "台灣電視公司", "TTV"],
+      "typos": ["台視新問網", "台視新問"],
+      "domains": ["ttv.com.tw"]
+    },
+    {
+      "id": "ctv",
+      "display_name": "中視新聞網",
+      "short_name": "中視",
+      "aliases": ["中視新聞網", "中視新聞", "中視", "CTV"],
+      "typos": ["中視新問網", "中視新問"],
+      "domains": ["ctv.com.tw"]
+    },
+    {
+      "id": "era",
+      "display_name": "年代新聞",
+      "short_name": "年代",
+      "aliases": ["年代新聞", "年代電視"],
+      "typos": ["年代新問"],
+      "domains": ["eracom.com.tw"]
+    },
+    {
+      "id": "nexttv",
+      "display_name": "壹電視",
+      "short_name": "壹電視",
+      "aliases": ["壹電視", "壹新聞", "壹電視新聞"],
+      "typos": ["一電視"],
+      "domains": ["nexttv.com.tw"]
+    },
+    {
+      "id": "mirrormedia",
+      "display_name": "鏡週刊",
+      "short_name": "鏡週刊",
+      "aliases": ["鏡週刊", "Mirror Media"],
+      "typos": ["鏡周刊", "鏡周刋"],
+      "domains": ["mirrormedia.mg"]
+    },
+    {
+      "id": "mnews",
+      "display_name": "鏡新聞",
+      "short_name": "鏡新聞",
+      "aliases": ["鏡新聞", "mnews"],
+      "typos": ["鏡新問"],
+      "domains": ["mnews.tw"]
+    },
+    {
+      "id": "storm",
+      "display_name": "風傳媒",
+      "short_name": "風傳媒",
+      "aliases": ["風傳媒", "Storm Media", "Storm"],
+      "typos": ["風傳煤"],
+      "domains": ["storm.mg"]
+    },
+    {
+      "id": "nownews",
+      "display_name": "NOWnews今日新聞",
+      "short_name": "NOWnews",
+      "aliases": ["NOWnews今日新聞", "NOWnews", "今日新聞"],
+      "typos": ["NOWnews今日新問"],
+      "domains": ["nownews.com"]
+    },
+    {
+      "id": "nextapple",
+      "display_name": "壹蘋新聞網",
+      "short_name": "壹蘋",
+      "aliases": ["壹蘋新聞網", "壹蘋新聞", "壹蘋", "NextApple"],
+      "typos": ["壹頻新聞網", "壹頻新聞", "壹頻", "一蘋新聞網", "一蘋"],
+      "domains": ["nextapple.com"]
+    },
+    {
+      "id": "taisounds",
+      "display_name": "太報",
+      "short_name": "太報",
+      "aliases": ["太報", "TaiSounds"],
+      "typos": ["太報網"],
+      "domains": ["taisounds.com"]
+    },
+    {
+      "id": "newtalk",
+      "display_name": "Newtalk新聞",
+      "short_name": "Newtalk",
+      "aliases": ["Newtalk新聞", "Newtalk", "新頭殼"],
+      "typos": ["新頭売", "新頭殼新聞網"],
+      "domains": ["newtalk.tw"]
+    },
+    {
+      "id": "upmedia",
+      "display_name": "上報",
+      "short_name": "上報",
+      "aliases": ["上報", "Up Media"],
+      "typos": ["上報網"],
+      "domains": ["upmedia.mg"]
+    },
+    {
+      "id": "cnews",
+      "display_name": "CNEWS匯流新聞網",
+      "short_name": "匯流新聞",
+      "aliases": ["CNEWS匯流新聞網", "匯流新聞網", "CNEWS"],
+      "typos": ["滙流新聞網", "CNEWS滙流新聞網", "匯流新聞"],
+      "domains": ["cnews.com.tw"]
+    },
+    {
+      "id": "thenewslens",
+      "display_name": "關鍵評論網",
+      "short_name": "關鍵評論網",
+      "aliases": ["關鍵評論網", "The News Lens"],
+      "typos": ["關鍵評論", "關鍵評倫網"],
+      "domains": ["thenewslens.com"]
+    },
+    {
+      "id": "twreporter",
+      "display_name": "報導者",
+      "short_name": "報導者",
+      "aliases": ["報導者", "The Reporter"],
+      "typos": ["報道者"],
+      "domains": ["twreporter.org"]
+    },
+    {
+      "id": "cmmedia",
+      "display_name": "信傳媒",
+      "short_name": "信傳媒",
+      "aliases": ["信傳媒"],
+      "typos": ["信傳煤"],
+      "domains": ["cmmedia.com.tw"]
+    },
+    {
+      "id": "rwnews",
+      "display_name": "菱傳媒",
+      "short_name": "菱傳媒",
+      "aliases": ["菱傳媒", "RWNews"],
+      "typos": ["菱傳煤"],
+      "domains": ["rwnews.tw"]
+    },
+    {
+      "id": "ctinews",
+      "display_name": "中天新聞網",
+      "short_name": "中天",
+      "aliases": ["中天新聞網", "中天新聞", "CTi"],
+      "typos": ["中天新問網"],
+      "domains": ["ctinews.com"]
+    },
+    {
+      "id": "peoplenews",
+      "display_name": "民報",
+      "short_name": "民報",
+      "aliases": ["民報", "People News"],
+      "typos": [],
+      "domains": ["peoplenews.tw"]
+    },
+    {
+      "id": "taronews",
+      "display_name": "芋傳媒",
+      "short_name": "芋傳媒",
+      "aliases": ["芋傳媒", "TaroNews"],
+      "typos": [],
+      "domains": ["taronews.tw"]
+    },
+    {
+      "id": "merit_times",
+      "display_name": "人間福報",
+      "short_name": "人間福報",
+      "aliases": ["人間福報", "Merit Times"],
+      "typos": ["人間福報網"],
+      "domains": ["merit-times.com"]
+    },
+    {
+      "id": "cw",
+      "display_name": "天下雜誌",
+      "short_name": "天下雜誌",
+      "aliases": ["天下雜誌", "天下Web", "CommonWealth"],
+      "typos": ["天下雜志"],
+      "domains": ["cw.com.tw"]
+    },
+    {
+      "id": "commonhealth",
+      "display_name": "康健雜誌",
+      "short_name": "康健",
+      "aliases": ["康健雜誌", "康健", "CommonHealth"],
+      "typos": ["康健雜志"],
+      "domains": ["commonhealth.com.tw"]
+    },
+    {
+      "id": "businesstoday",
+      "display_name": "今周刊",
+      "short_name": "今周刊",
+      "aliases": ["今周刊", "Business Today"],
+      "typos": ["今週刊", "今周刋"],
+      "domains": ["businesstoday.com.tw"]
+    },
+    {
+      "id": "businessweekly",
+      "display_name": "商業周刊",
+      "short_name": "商周",
+      "aliases": ["商業周刊", "商周", "Business Weekly"],
+      "typos": ["商業週刊", "商週刊"],
+      "domains": ["businessweekly.com.tw"]
+    },
+    {
+      "id": "gvm",
+      "display_name": "遠見雜誌",
+      "short_name": "遠見",
+      "aliases": ["遠見雜誌", "遠見", "GVM"],
+      "typos": ["遠見雜志"],
+      "domains": ["gvm.com.tw"]
+    },
+    {
+      "id": "wealth",
+      "display_name": "財訊",
+      "short_name": "財訊",
+      "aliases": ["財訊", "財訊快報"],
+      "typos": ["財訓"],
+      "domains": ["wealth.com.tw"]
+    },
+    {
+      "id": "cnyes",
+      "display_name": "Anue鉅亨",
+      "short_name": "鉅亨網",
+      "aliases": ["鉅亨網", "Anue鉅亨", "Anue鉅亨網", "cnyes"],
+      "typos": ["巨亨網", "巨亨", "鉅亨"],
+      "domains": ["cnyes.com"]
+    },
+    {
+      "id": "technews",
+      "display_name": "科技新報",
+      "short_name": "科技新報",
+      "aliases": ["科技新報", "TechNews"],
+      "typos": ["科技新聞報"],
+      "domains": ["technews.tw"]
+    },
+    {
+      "id": "ithome",
+      "display_name": "iThome",
+      "short_name": "iThome",
+      "aliases": ["iThome", "iThome Online"],
+      "typos": ["ITHome"],
+      "domains": ["ithome.com.tw"]
+    },
+    {
+      "id": "bnext",
+      "display_name": "數位時代",
+      "short_name": "數位時代",
+      "aliases": ["數位時代", "Business Next"],
+      "typos": ["數維時代"],
+      "domains": ["bnext.com.tw"]
+    },
+    {
+      "id": "inside",
+      "display_name": "INSIDE",
+      "short_name": "INSIDE",
+      "aliases": ["INSIDE", "硬塞的網路趨勢觀察"],
+      "typos": [],
+      "domains": ["inside.com.tw"]
+    },
+    {
+      "id": "edh",
+      "display_name": "早安健康",
+      "short_name": "早安健康",
+      "aliases": ["早安健康", "Everyday Health"],
+      "typos": ["早安健康網"],
+      "domains": ["edh.tw"]
+    },
+    {
+      "id": "heho",
+      "display_name": "Heho健康",
+      "short_name": "Heho健康",
+      "aliases": ["Heho健康", "Heho", "Heho健康網"],
+      "typos": [],
+      "domains": ["heho.com.tw"]
+    },
+    {
+      "id": "top1health",
+      "display_name": "華人健康網",
+      "short_name": "華人健康網",
+      "aliases": ["華人健康網", "Top1Health"],
+      "typos": ["華人健康"],
+      "domains": ["top1health.com"]
+    },
+    {
+      "id": "careonline",
+      "display_name": "照護線上",
+      "short_name": "照護線上",
+      "aliases": ["照護線上", "Care Online"],
+      "typos": [],
+      "domains": ["careonline.com.tw"]
+    },
+    {
+      "id": "uho",
+      "display_name": "優活健康網",
+      "short_name": "優活健康網",
+      "aliases": ["優活健康網", "uho優活健康網"],
+      "typos": ["優活健康"],
+      "domains": ["uho.com.tw"]
+    },
+    {
+      "id": "bbc",
+      "display_name": "BBC News 中文",
+      "short_name": "BBC中文",
+      "aliases": ["BBC News 中文", "BBC中文", "BBC", "BBC中文網"],
+      "typos": ["BBC中文網新聞", "BBC新聞中文"],
+      "domains": ["bbc.com", "bbc.co.uk"]
+    },
+    {
+      "id": "dw",
+      "display_name": "德國之聲",
+      "short_name": "德國之聲",
+      "aliases": ["DW 德國之聲", "德國之聲", "DW中文", "DW"],
+      "typos": ["德國之聲中文"],
+      "domains": ["dw.com"]
+    },
+    {
+      "id": "rfi",
+      "display_name": "法廣 RFI",
+      "short_name": "法廣",
+      "aliases": ["法廣", "RFI", "法國國際廣播電台"],
+      "typos": ["法廣網"],
+      "domains": ["rfi.fr"]
+    },
+    {
+      "id": "afp",
+      "display_name": "法新社",
+      "short_name": "法新社",
+      "aliases": ["法新社", "AFP"],
+      "typos": [],
+      "domains": ["afp.com"]
+    },
+    {
+      "id": "reuters",
+      "display_name": "路透社",
+      "short_name": "路透",
+      "aliases": ["路透社", "路透", "Reuters"],
+      "typos": ["Reuter", "路透通訊社"],
+      "domains": ["reuters.com"]
+    },
+    {
+      "id": "ap",
+      "display_name": "美聯社",
+      "short_name": "美聯社",
+      "aliases": ["美聯社", "AP", "AP News", "Associated Press"],
+      "typos": [],
+      "domains": ["apnews.com"]
+    },
+    {
+      "id": "nikkei",
+      "display_name": "日經中文網",
+      "short_name": "日經中文",
+      "aliases": ["日經中文網", "Nikkei Asia", "日本經濟新聞"],
+      "typos": ["日經中文"],
+      "domains": ["cn.nikkei.com", "asia.nikkei.com"]
+    },
+    {
+      "id": "nytimes",
+      "display_name": "紐約時報中文網",
+      "short_name": "紐約時報",
+      "aliases": ["紐約時報中文網", "紐約時報", "NYTimes", "New York Times"],
+      "typos": ["紐約時報中文"],
+      "domains": ["cn.nytimes.com", "nytimes.com"]
+    },
+    {
+      "id": "bloomberg",
+      "display_name": "彭博社",
+      "short_name": "彭博",
+      "aliases": ["彭博社", "彭博", "Bloomberg"],
+      "typos": [],
+      "domains": ["bloomberg.com"]
+    },
+    {
+      "id": "cnbc",
+      "display_name": "CNBC",
+      "short_name": "CNBC",
+      "aliases": ["CNBC"],
+      "typos": [],
+      "domains": ["cnbc.com"]
+    },
+    {
+      "id": "cnn",
+      "display_name": "CNN",
+      "short_name": "CNN",
+      "aliases": ["CNN"],
+      "typos": [],
+      "domains": ["cnn.com"]
+    },
+    {
+      "id": "nhk",
+      "display_name": "NHK",
+      "short_name": "NHK",
+      "aliases": ["NHK", "日本放送協會"],
+      "typos": [],
+      "domains": ["nhk.or.jp"]
+    },
+    {
+      "id": "kyodo",
+      "display_name": "共同社",
+      "short_name": "共同社",
+      "aliases": ["共同社", "Kyodo News"],
+      "typos": [],
+      "domains": ["kyodo.co.jp", "kyodonews.net"]
+    },
+    {
+      "id": "yonhap",
+      "display_name": "韓聯社",
+      "short_name": "韓聯社",
+      "aliases": ["韓聯社", "Yonhap"],
+      "typos": [],
+      "domains": ["yna.co.kr"]
+    },
+    {
+      "id": "voa",
+      "display_name": "美國之音",
+      "short_name": "美國之音",
+      "aliases": ["美國之音", "VOA"],
+      "typos": [],
+      "domains": ["voachinese.com"]
+    },
+    {
+      "id": "rfa",
+      "display_name": "自由亞洲電台",
+      "short_name": "RFA",
+      "aliases": ["自由亞洲電台", "RFA"],
+      "typos": [],
+      "domains": ["rfa.org"]
+    },
+    {
+      "id": "cdnews",
+      "display_name": "中央日報",
+      "short_name": "中央日報",
+      "aliases": ["中央日報", "中央日報網路報"],
+      "typos": [],
+      "domains": []
+    }
+  ]
+}
