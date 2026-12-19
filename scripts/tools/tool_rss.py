@@ -456,6 +456,7 @@ def _order_feeds_by_priority(
 def fetch_recent_rss(
     feeds: list[dict[str, Any]] | None = None,
     hours: int = 12,
+    minutes: int | None = None,
     max_items_per_feed: int = 40,
     timeout: int = 15,
     rss_text_max_chars: int = 1200,
@@ -469,14 +470,15 @@ def fetch_recent_rss(
 
     輸入：
     - feeds: 來源設定清單（預設使用 `DEFAULT_FEEDS`）。
-    - hours: 台北時區往前回溯小時數。
+    - hours: 台北時區往前回溯小時數（未指定 `minutes` 時生效）。
+    - minutes: 台北時區往前回溯分鐘數（有指定且大於 0 時優先於 `hours`）。
     - max_items_per_feed: 一般來源單一 URL 掃描上限。
     - timeout: HTTP 請求逾時秒數。
     - rss_text_max_chars: 內文擷取字元上限。
     - prioritize_sources: 是否依 priority 排序來源。
     - max_total_items: 一般來源收集總篇數上限（None 表示不限制）。
     - split_aggregators: True 時將聚合來源（`is_aggregator`）單獨收錄於 `report['aggregator_items']`，不混入回傳清單。
-    - aggregator_hours: 聚合來源回溯小時數（預設為 `max(hours * 3, 24)`，以保留完整排名榜）。
+    - aggregator_hours: 聚合來源回溯小時數（預設為 `max(round(hours_equiv * 3), 24)`，以保留完整排名榜）。
 
     輸出：
     - `(正規化 RSS 條目清單, 抓取統計報告字典)`。
@@ -488,8 +490,10 @@ def fetch_recent_rss(
     ordered_feeds = _order_feeds_by_priority(raw_feeds, prioritize_sources=prioritize_sources)
 
     now_tw = datetime.now(TZ_TAIPEI)
-    cutoff = now_tw - timedelta(hours=hours)
-    agg_window_hours = aggregator_hours if aggregator_hours is not None else max(hours * 3, 24)
+    window_minutes = int(minutes) if (minutes is not None and minutes > 0) else max(1, int(hours * 60))
+    window_hours_equiv = window_minutes / 60.0
+    cutoff = now_tw - timedelta(minutes=window_minutes)
+    agg_window_hours = aggregator_hours if aggregator_hours is not None else max(int(round(window_hours_equiv * 3)), 24)
     agg_cutoff = now_tw - timedelta(hours=agg_window_hours)
     collected: list[dict[str, Any]] = []
     aggregator_items: list[dict[str, Any]] = []
@@ -631,7 +635,8 @@ def fetch_recent_rss(
     report = {
         "now_tw": now_tw.strftime("%Y-%m-%d %H:%M:%S %z"),
         "cutoff_tw": cutoff.strftime("%Y-%m-%d %H:%M:%S %z"),
-        "hours": hours,
+        "hours": round(window_hours_equiv, 2),
+        "minutes": window_minutes,
         "raw_kept": len(collected),
         "source_stats": source_stats,
         "aggregator_stats": aggregator_stats,
@@ -649,9 +654,16 @@ def print_run_report(
 ) -> None:
     """列印來源抓取統計與候選樣本摘要至標準輸出。"""
     max_kept = max((s["kept"] for s in report["source_stats"]), default=1) or 1
+    report_minutes = int(report.get("minutes") or 0)
+    if report_minutes > 0 and report_minutes % 60 != 0:
+        window_label = f"近 {report_minutes} 分鐘"
+    elif report_minutes > 0:
+        window_label = f"近 {report_minutes // 60} 小時"
+    else:
+        window_label = f"近 {report['hours']} 小時"
     lines = [
         "=== RSS 抓取與查重報告 ===",
-        f"基準時間：{report['now_tw']}（近 {report['hours']} 小時，門檻：{report['cutoff_tw']}）",
+        f"基準時間：{report['now_tw']}（{window_label}，門檻：{report['cutoff_tw']}）",
         f"統計結果：時間窗內 {report['raw_kept']} 筆 -> 候選 {deduped_count} 筆（去重/略過 {dropped_count} 筆）",
         "來源分佈（依抓取優先序）：",
     ]

@@ -60,12 +60,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--force-topic", action="store_true", help="忽略每日一次限制，強制執行議題追蹤")
     parser.add_argument("--enable-fulltext", action="store_true", help="對搜尋連結啟用 trafilatura 正文擷取與壓縮")
     parser.add_argument("--slot", type=str, default="", help="執行批次標籤（留空自動以時間戳記命名）")
-    parser.add_argument("--hours", type=int, default=1, help="時間窗（小時，預設 1）")
+    parser.add_argument("--minutes", type=int, default=25, help="時間窗（分鐘，預設 25；未指定 --hours 時生效）")
+    parser.add_argument("--hours", type=int, default=None, help="時間窗（小時，選填；有指定時會覆寫 --minutes）")
     parser.add_argument("--threshold", type=float, default=0.42, help="關聯建圖門檻")
-    parser.add_argument("--max-integrate", type=int, default=6, help="第一階段最多處理幾個批次（0 為全數，預設 3）")
-    parser.add_argument("--batch-size", type=int, default=10, help="第一階段每批候選筆數（預設 20）")
+    parser.add_argument("--max-integrate", type=int, default=2, help="第一階段最多處理幾個批次（0 為全數，預設 2）")
+    parser.add_argument("--batch-size", type=int, default=12, help="第一階段每批候選筆數（預設 12）")
     parser.add_argument("--summary-max-chars", type=int, default=120, help="第一階段輸入摘要最大字元數")
-    parser.add_argument("--max-editions", type=int, default=6, help="單輪最多生成的正刊長文篇數（分散配額，預設 6）")
+    parser.add_argument("--max-editions", type=int, default=1, help="單輪最多生成的正刊長文篇數（分散配額，預設 1）")
     parser.add_argument("--model", type=str, default=None, help="第一階段與議題追蹤共用覆寫模型（未指定時各自採用階段預設模型）")
     parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段正刊模型")
     parser.add_argument("--prompt-file", type=str, default=DEFAULT_SCOUT_PROMPT_FILE, help="第一階段提示詞路徑")
@@ -101,10 +102,18 @@ def main() -> None:
     run_stage1 = args.digest or args.full
     run_stage2 = args.neutralize or args.full
 
+    if args.hours is not None and args.hours > 0:
+        effective_minutes = int(args.hours * 60)
+        effective_hours = int(args.hours)
+    else:
+        effective_minutes = max(1, int(args.minutes or 25))
+        effective_hours = max(1, (effective_minutes + 59) // 60)
+
     collected: dict[str, Any] | None = None
     if args.dry_run or (not run_stage1 and not run_stage2) or run_stage1:
         raw_collected = collect_candidates(
-            hours=args.hours,
+            hours=effective_hours,
+            minutes=effective_minutes,
             threshold=args.threshold,
             articles_dir=articles_dir,
         )
@@ -130,7 +139,8 @@ def main() -> None:
     if run_stage1:
         stage1_report = run_triage(
             collected=collected or {},
-            hours=args.hours,
+            hours=effective_hours,
+            minutes=effective_minutes,
             threshold=args.threshold,
             batch_size=args.batch_size,
             max_integrate=args.max_integrate,

@@ -36,8 +36,8 @@ from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import resolve_path, write_json_file
 
 DEFAULT_MANIFEST_PATH = "output/.sync_manifest.json"
-WRITE_LOCK_STALE_MINUTES = 120
-SYNC_LOCK_STALE_MINUTES = 45
+WRITE_LOCK_STALE_MINUTES = 30
+SYNC_LOCK_STALE_MINUTES = 30
 _ARTICLE_INTERNAL_KEYS = {"_doc_id", "synced_to_github", "date"}
 
 

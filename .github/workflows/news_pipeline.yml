@@ -7,8 +7,8 @@ on:
     paths:
       - "docs/**"
   schedule:
-    # GitHub Actions cron 為 UTC；每 2 小時執行一次（常態僅寫入 Cloud Firestore 臨時資料庫，每日一次依日期寫回 pages_publisher 歸檔）
-    - cron: "0 */2 * * *"
+    # GitHub Actions cron 為 UTC；每小時 07、27、47 分執行（每 20 分鐘一次，避開整點尖峰；常態僅寫入 Cloud Firestore 臨時資料庫，每日一次依日期寫回 pages_publisher 歸檔）
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
     inputs:
       clean_test_env:
@@ -32,25 +32,25 @@ on:
           - neutralize
           - summary
           - dry-run
-      hours:
-        description: "RSS 時間窗（小時，預設 4）"
+      minutes:
+        description: "RSS 時間窗（分鐘，預設 25）"
         required: false
-        default: "4"
+        default: "25"
         type: string
       batch_size:
-        description: "每批候選新聞篇數（預設 20）"
+        description: "每批候選新聞篇數（預設 12）"
         required: false
-        default: "20"
+        default: "12"
         type: string
       max_integrate:
-        description: "第一階段最多處理幾個批次（預設 3；0 代表全數分批）"
+        description: "第一階段最多處理幾個批次（預設 2；0 代表全數分批）"
         required: false
-        default: "3"
+        default: "2"
         type: string
       max_editions:
-        description: "單輪最多產出幾篇正刊長文（預設 3）"
+        description: "單輪最多產出幾篇正刊長文（預設 1）"
         required: false
-        default: "3"
+        default: "1"
         type: string
 
 permissions:
@@ -63,7 +63,7 @@ concurrency:
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout main (code, prompts & frontend source)
         uses: actions/checkout@v4
@@ -143,18 +143,18 @@ jobs:
           mkdir -p docs/articles docs/editions output
 
           MODE="${{ github.event.inputs.mode || 'full' }}"
-          HOURS="${{ github.event.inputs.hours || '4' }}"
-          BATCH_SIZE="${{ github.event.inputs.batch_size || '20' }}"
-          MAX_INTEGRATE="${{ github.event.inputs.max_integrate || '3' }}"
-          MAX_EDITIONS="${{ github.event.inputs.max_editions || '3' }}"
+          MINUTES="${{ github.event.inputs.minutes || '25' }}"
+          BATCH_SIZE="${{ github.event.inputs.batch_size || '12' }}"
+          MAX_INTEGRATE="${{ github.event.inputs.max_integrate || '2' }}"
+          MAX_EDITIONS="${{ github.event.inputs.max_editions || '1' }}"
           RUN_LABEL="run_$(date +%H%M)"
 
           case "$MODE" in
             full)
-              python scripts/pipeline/main.py --full --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max-editions "$MAX_EDITIONS"
+              python scripts/pipeline/main.py --full --slot "$RUN_LABEL" --minutes "$MINUTES" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE" --max-editions "$MAX_EDITIONS"
               ;;
             digest)
-              python scripts/pipeline/main.py --digest --slot "$RUN_LABEL" --hours "$HOURS" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
+              python scripts/pipeline/main.py --digest --slot "$RUN_LABEL" --minutes "$MINUTES" --batch-size "$BATCH_SIZE" --max-integrate "$MAX_INTEGRATE"
               ;;
             neutralize)
               python scripts/pipeline/main.py --neutralize --slot "$RUN_LABEL" --max-editions "$MAX_EDITIONS"
@@ -163,7 +163,7 @@ jobs:
               python scripts/pipeline/main.py --summary --slot "$RUN_LABEL"
               ;;
             dry-run)
-              python scripts/pipeline/main.py --dry-run --slot "$RUN_LABEL" --hours "$HOURS"
+              python scripts/pipeline/main.py --dry-run --slot "$RUN_LABEL" --minutes "$MINUTES"
               ;;
           esac
 

@@ -271,13 +271,15 @@ def _process_google_hot_feed(
     published_urls: set[str],
     published_fp_meta: dict[str, dict[str, Any]],
     hours: int,
+    minutes: int | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
     history_titles = [
         str(meta.get("title") or "").strip()
         for meta in published_fp_meta.values()
         if isinstance(meta, dict) and str(meta.get("title") or "").strip()
     ]
-    fallback_cutoff = now_taipei() - timedelta(hours=max(hours * 2, 12))
+    window_minutes = int(minutes) if (minutes is not None and minutes > 0) else max(1, int(hours * 60))
+    fallback_cutoff = now_taipei() - timedelta(minutes=max(window_minutes * 2, 12 * 60))
     ranking_log: list[dict[str, Any]] = []
     fallback_candidates: list[dict[str, Any]] = []
     seen_fallback_titles: list[str] = []
@@ -440,14 +442,16 @@ def collect_candidates(
     hours: int,
     threshold: float,
     articles_dir: str = "docs/articles",
+    minutes: int | None = None,
 ) -> dict[str, Any]:
     """
     執行本地源頭抓取、Google News 熱度榜單獨排名加權、源頭對照與垃圾文過濾。
 
     輸入：
-    - hours: RSS 時間窗（小時）。
+    - hours: RSS 時間窗（小時，未指定 `minutes` 時生效）。
     - threshold: 管線保留相容關聯門檻參數。
     - articles_dir: 既有文章目錄。
+    - minutes: RSS 時間窗（分鐘，有指定且大於 0 時優先於 `hours`）。
 
     輸出：
     - 候選與統計包裝字典，含 `google_hot_ranking` 與 `google_hot_stats`。
@@ -456,7 +460,7 @@ def collect_candidates(
     history = load_published_history(articles_dir=articles_dir)
     published_urls: set[str] = history["urls"]
 
-    raw_items, run_report = fetch_recent_rss(hours=hours, split_aggregators=True)
+    raw_items, run_report = fetch_recent_rss(hours=hours, minutes=minutes, split_aggregators=True)
     aggregator_items: list[dict[str, Any]] = list(run_report.get("aggregator_items") or [])
 
     seen_urls: set[str] = set()
@@ -490,6 +494,7 @@ def collect_candidates(
         published_urls=published_urls,
         published_fp_meta=history["fp_meta"],
         hours=hours,
+        minutes=minutes,
     )
     candidates = _sort_candidates_by_priority([*direct_candidates, *fallback_candidates])
 
@@ -2019,6 +2024,7 @@ def run_triage(
     enable_fulltext: bool = False,
     enable_pre_triage: bool = True,
     pre_triage_prompt_file: str = DEFAULT_PRE_TRIAGE_PROMPT_FILE,
+    minutes: int | None = None,
 ) -> dict[str, Any]:
     """
     執行第一階段 Gemma 標題預篩、初篩分流、既有指紋比對、三路決策與外部線索擴充。
@@ -2467,6 +2473,7 @@ def run_triage(
         "model": scout_label,
         "prompt_source": prompt_source,
         "hours": hours,
+        "minutes": int(minutes) if (minutes is not None and minutes > 0) else max(1, int(hours * 60)),
         "threshold": threshold,
         "raw_count": len(collected["raw_items"]),
         "already_published_count": collected.get("already_published_count", 0),
