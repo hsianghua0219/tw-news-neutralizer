@@ -81,6 +81,12 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     """依命令列參數執行測試環境重置或新聞去情緒化管線主流程。"""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(line_buffering=True)
+            except Exception:
+                pass
     args = parse_args()
     if args.reset:
         clean_test_json(dry_run=args.dry_run)

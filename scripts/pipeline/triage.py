@@ -73,13 +73,27 @@ DEDUP_STATE_LOCAL_PATH = "output/dedup_state.json"
 DEDUP_STATE_TTL_HOURS = 72
 DEDUP_STATE_MAX_ENTRIES = 500
 DEDUP_WINDOW_HOURS = 24
-DEDUP_MAX_PAIRS_PER_RUN = 15
+DEDUP_MAX_PAIRS_PER_RUN = 8
+DEDUP_BATCH_SIZE = 8
+_DEDUP_EXTRA_STOP_BIGRAMS = {
+    "台灣", "臺灣", "台北", "新北", "目前", "相關", "宣布", "強調", "討論",
+    "問題", "方案", "調查", "影響", "時間", "消息", "原因", "內容", "中心",
+    "小時", "上午", "下午", "晚間", "清晨", "可能", "引發", "關注", "進行",
+    "提出", "認為", "要求", "呼籲", "預計", "正式", "持續", "擴大",
+}
 _DEDUP_JUDGE_SYSTEM_INSTRUCTION = (
     "你是新聞事件二次去重裁決器。請判斷兩則新聞叢集 A 與 B 是否屬於「同一新聞事件」"
     "（包含同日不同切角、機構裁決與當事人回應、行政說明與質詢等）；"
     "若屬於不同日期的新進展階段、不同事件或僅背景相關，請判定 keep_separate。"
     "嚴禁輸出任何解釋文字、markdown 或陣列包裹，僅輸出單一 JSON 物件："
     '{"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}'
+)
+_DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION = (
+    "你是新聞事件二次去重批次裁決器。我會提供多組編號配對（idx=0,1,...），"
+    "請逐組判斷叢集 A 與 B 是否屬於「同一新聞事件」（包含同日不同切角、機構裁決與當事人回應、行政說明與質詢）；"
+    "若屬於不同日期新進展階段、不同事件或僅背景相關，請判定 keep_separate。"
+    "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件："
+    '{"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}]}'
 )
 
 
@@ -1553,20 +1567,42 @@ def _extract_record_dt(record: dict[str, Any]) -> datetime | None:
 
 def _extract_core_tokens(record: dict[str, Any]) -> set[str]:
     title = strip_media_title_suffix(str(record.get("title") or ""))
-    digest = compact_text(str(record.get("digest") or record.get("background") or ""), max_chars=180)
+    digest = compact_text(
+        str(record.get("digest") or record.get("background") or record.get("summary") or ""),
+        max_chars=180,
+    )
     _, fp_target, fp_anchor = split_fp_slots(str(record.get("fp") or ""))
     tokens = set(_informative_ngrams(title, 2))
     tokens |= set(_informative_ngrams(digest, 2))
+    tokens -= _DEDUP_EXTRA_STOP_BIGRAMS
     for part in (fp_target, fp_anchor):
         clean_part = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(part or "").lower())
-        if len(clean_part) >= 2:
+        if len(clean_part) >= 2 and clean_part not in _DEDUP_EXTRA_STOP_BIGRAMS:
             tokens.add(clean_part)
-            tokens |= _informative_ngrams(clean_part, 2)
-    for kw in record.get("search_keywords") or []:
+            tokens |= (_informative_ngrams(clean_part, 2) - _DEDUP_EXTRA_STOP_BIGRAMS)
+    for kw in [*(record.get("search_keywords") or []), *(record.get("keywords") or [])]:
         clean_kw = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(kw or "").lower())
-        if len(clean_kw) >= 2:
+        if len(clean_kw) >= 2 and clean_kw not in _DEDUP_EXTRA_STOP_BIGRAMS:
             tokens.add(clean_kw)
     return tokens
+
+
+def _extract_strong_anchor_tokens(record: dict[str, Any]) -> set[str]:
+    """抽取標題 3-gram、指紋目標/錨點槽位與關鍵詞等高識別度實體特徵，避免僅憑摘要常見 2 字詞誤配。"""
+    title = strip_media_title_suffix(str(record.get("title") or ""))
+    strong = set(_informative_ngrams(title, 3))
+    _, fp_target, fp_anchor = split_fp_slots(str(record.get("fp") or ""))
+    for part in (fp_target, fp_anchor):
+        clean_part = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(part or "").lower())
+        if len(clean_part) >= 2 and clean_part not in _DEDUP_EXTRA_STOP_BIGRAMS:
+            strong.add(clean_part)
+            if len(clean_part) >= 3:
+                strong |= _informative_ngrams(clean_part, 3)
+    for kw in [*(record.get("search_keywords") or []), *(record.get("keywords") or [])]:
+        clean_kw = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(kw or "").lower())
+        if len(clean_kw) >= 2 and clean_kw not in _DEDUP_EXTRA_STOP_BIGRAMS:
+            strong.add(clean_kw)
+    return strong
 
 
 def find_secondary_dedup_candidates(
@@ -1577,12 +1613,12 @@ def find_secondary_dedup_candidates(
     now_dt: datetime | None = None,
     window_hours: int = DEDUP_WINDOW_HOURS,
     max_pairs: int = DEDUP_MAX_PAIRS_PER_RUN,
-    min_overlap: int = 2,
+    min_overlap: int = 3,
 ) -> list[dict[str, Any]]:
     """
     確定性候選配對篩選（零 LLM 成本）：
     依 category 分組、時間差 <= 24h、fp_a != fp_b、排除 reviewed_pairs 與 merged_fps，
-    並僅保留標題／摘要／指紋核心詞重疊數 >= min_overlap 的配對。
+    且須同時滿足核心特徵重疊 >= min_overlap 及（強實體/標題 3-gram/關鍵詞重疊 >= 1 或標題相似度 >= 0.22）。
     """
     base_dt = now_dt or now_taipei()
     reviewed = set((dedup_state.get("reviewed_pairs") or {}).keys())
@@ -1599,12 +1635,24 @@ def find_secondary_dedup_candidates(
 
     new_fp_set = {str(ev["fp"]).strip() for ev in active_new}
     token_cache: dict[str, set[str]] = {}
+    strong_cache: dict[str, set[str]] = {}
+    title_cache: dict[str, str] = {}
     dt_cache: dict[str, datetime | None] = {}
 
     def _get_tokens(rec: dict[str, Any], fp: str) -> set[str]:
         if fp not in token_cache:
             token_cache[fp] = _extract_core_tokens(rec)
         return token_cache[fp]
+
+    def _get_strong(rec: dict[str, Any], fp: str) -> set[str]:
+        if fp not in strong_cache:
+            strong_cache[fp] = _extract_strong_anchor_tokens(rec)
+        return strong_cache[fp]
+
+    def _get_title(rec: dict[str, Any], fp: str) -> str:
+        if fp not in title_cache:
+            title_cache[fp] = str(rec.get("title") or "").strip()
+        return title_cache[fp]
 
     def _get_dt(rec: dict[str, Any], fp: str) -> datetime | None:
         if fp not in dt_cache:
@@ -1615,6 +1663,22 @@ def find_secondary_dedup_candidates(
         if dt_a is None or dt_b is None:
             return True
         return abs((dt_a - dt_b).total_seconds()) <= window_hours * 3600.0
+
+    def _is_strong_candidate(
+        rec_a: dict[str, Any], fp_a: str, tok_a: set[str], strong_a: set[str], title_a: str,
+        rec_b: dict[str, Any], fp_b: str,
+    ) -> int:
+        tok_b = _get_tokens(rec_b, fp_b)
+        overlap = len(tok_a & tok_b)
+        if overlap < min_overlap:
+            return 0
+        strong_b = _get_strong(rec_b, fp_b)
+        if strong_a & strong_b:
+            return overlap
+        title_b = _get_title(rec_b, fp_b)
+        if compute_title_match_score(title_a, title_b) >= 0.22:
+            return overlap
+        return 0
 
     # 1. 同輪批次間候選配對
     pairs: list[dict[str, Any]] = []
@@ -1629,6 +1693,8 @@ def find_secondary_dedup_candidates(
             ev_a = group[i]
             fp_a = str(ev_a["fp"]).strip()
             tok_a = _get_tokens(ev_a, fp_a)
+            strong_a = _get_strong(ev_a, fp_a)
+            title_a = _get_title(ev_a, fp_a)
             dt_a = _get_dt(ev_a, fp_a)
             for j in range(i + 1, len(group)):
                 ev_b = group[j]
@@ -1640,8 +1706,8 @@ def find_secondary_dedup_candidates(
                     continue
                 if not _within_window(dt_a, _get_dt(ev_b, fp_b)):
                     continue
-                overlap = len(tok_a & _get_tokens(ev_b, fp_b))
-                if overlap < min_overlap:
+                overlap = _is_strong_candidate(ev_a, fp_a, tok_a, strong_a, title_a, ev_b, fp_b)
+                if overlap <= 0:
                     continue
                 seen_keys.add(pk)
                 priority = float(ev_a.get("candidate_weight") or 0.0) + float(ev_b.get("candidate_weight") or 0.0)
@@ -1677,6 +1743,8 @@ def find_secondary_dedup_candidates(
         for ev_a in group:
             fp_a = str(ev_a["fp"]).strip()
             tok_a = _get_tokens(ev_a, fp_a)
+            strong_a = _get_strong(ev_a, fp_a)
+            title_a = _get_title(ev_a, fp_a)
             dt_a = _get_dt(ev_a, fp_a)
             for meta_b in hist_group:
                 fp_b = str(meta_b.get("fp") or "").strip()
@@ -1687,8 +1755,8 @@ def find_secondary_dedup_candidates(
                     continue
                 if not _within_window(dt_a, _get_dt(meta_b, fp_b)):
                     continue
-                overlap = len(tok_a & _get_tokens(meta_b, fp_b))
-                if overlap < min_overlap:
+                overlap = _is_strong_candidate(ev_a, fp_a, tok_a, strong_a, title_a, meta_b, fp_b)
+                if overlap <= 0:
                     continue
                 seen_keys.add(pk)
                 is_ed_bonus = 2.0 if str(meta_b.get("content_type") or "").lower() == "edition" else 0.0
@@ -1790,6 +1858,104 @@ def judge_cluster_pair(
             "reason": compact_text(str(exc), max_chars=60),
             "model": "",
             "usage": empty_usage,
+        }
+
+
+def judge_cluster_pairs_batch(
+    pair_items: list[tuple[dict[str, Any], dict[str, Any]]],
+    *,
+    client: Any = None,
+    max_retries: int = 1,
+    rotation_index: int | None = None,
+) -> dict[str, Any]:
+    """
+    將多組候選事件配對合併為單次輕量 Gemma 4 呼叫，大幅降低請求次數與 503 觸發機率。
+    回傳 {"verdicts": {idx: {...}}, "model": ..., "usage": ..., "fatal_error": str}。
+    """
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    if not pair_items:
+        return {"verdicts": {}, "model": "", "usage": empty_usage, "fatal_error": ""}
+
+    blocks: list[str] = []
+    for idx, (rec_a, rec_b) in enumerate(pair_items):
+        sum_a = compact_text(str(rec_a.get("digest") or rec_a.get("background") or rec_a.get("summary") or ""), max_chars=120)
+        sum_b = compact_text(str(rec_b.get("digest") or rec_b.get("background") or rec_b.get("summary") or ""), max_chars=120)
+        blocks.append(
+            f"[{idx}] 分類={rec_a.get('category') or rec_b.get('category') or '社會'}\n"
+            f"  A({rec_a.get('fp') or ''}): {compact_text(str(rec_a.get('title') or ''), max_chars=70)}｜{sum_a}\n"
+            f"  B({rec_b.get('fp') or ''}): {compact_text(str(rec_b.get('title') or ''), max_chars=70)}｜{sum_b}"
+        )
+    user_prompt = "請裁決以下配對是否屬於同一新聞事件：\n\n" + "\n\n".join(blocks)
+
+    try:
+        res = call_gemma_semantic_judge(
+            prompt=user_prompt,
+            system_instruction=_DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION,
+            expect_json=True,
+            temperature=0.0,
+            thinking_level="MINIMAL",
+            client=client,
+            max_retries=max_retries,
+            rotation_index=rotation_index,
+        )
+        data: Any = res.get("data")
+        if isinstance(data, str) and data.strip():
+            try:
+                data = parse_json_dict(data, extract_brace_fallback=True)
+            except Exception:
+                pass
+
+        rows: list[dict[str, Any]] = []
+        if isinstance(data, dict):
+            raw_list = None
+            for k in ("results", "items", "verdicts", "data", "judgments"):
+                if isinstance(data.get(k), list):
+                    raw_list = data[k]
+                    break
+            if raw_list is not None:
+                rows = [r for r in raw_list if isinstance(r, dict)]
+        elif isinstance(data, list):
+            rows = [r for r in data if isinstance(r, dict)]
+
+        if not rows and res.get("text"):
+            try:
+                rows = parse_json_list(str(res.get("text") or ""), wrapper_keys=("results", "items", "verdicts", "data"))
+            except Exception:
+                rows = []
+
+        verdicts: dict[int, dict[str, Any]] = {}
+        for row in rows:
+            try:
+                r_idx = int(row.get("idx"))
+            except Exception:
+                continue
+            if r_idx < 0 or r_idx >= len(pair_items):
+                continue
+            decision = str(row.get("decision") or "").strip().lower()
+            if decision not in {"merge", "keep_separate"}:
+                continue
+            raw_keep = str(row.get("keep_primary") or "").strip().upper()
+            keep_primary: str | None = raw_keep if raw_keep in {"A", "B"} else None
+            verdicts[r_idx] = {
+                "decision": decision,
+                "keep_primary": keep_primary,
+                "reason": compact_text(str(row.get("reason") or ""), max_chars=30),
+                "model": str(res.get("model") or ""),
+            }
+
+        return {
+            "verdicts": verdicts,
+            "model": str(res.get("model") or ""),
+            "usage": res.get("usage") or empty_usage,
+            "fatal_error": "" if verdicts else "批次裁決回應無有效項目",
+        }
+    except Exception as exc:
+        print(f"[警告] 二次去重批次裁決失敗（保守維持分開不寫入 reviewed_pairs）：{exc}")
+        return {
+            "verdicts": {},
+            "model": "",
+            "usage": empty_usage,
+            "fatal_error": compact_text(str(exc), max_chars=60),
         }
 
 
@@ -1944,6 +2110,63 @@ def resolve_secondary_dedup(
         "judge_errors": 0,
     }
 
+    intra_cnt = sum(1 for c in candidates if c.get("kind") == "intra")
+    cross_cnt = len(candidates) - intra_cnt
+    judge_retries = min(1, max(0, int(max_retries)))
+    batched_mode = len(candidates) > 1
+    num_batches = ((len(candidates) + DEDUP_BATCH_SIZE - 1) // DEDUP_BATCH_SIZE) if batched_mode else 1
+    print(
+        f"[二次去重] 確定性候選配對：{len(candidates)} 對（同批 {intra_cnt}、跨輪 {cross_cnt}），"
+        f"合併 {num_batches} 批送審"
+    )
+
+    batch_verdict_cache: dict[int, dict[str, Any]] = {}
+    if batched_mode:
+        for b_start in range(0, len(candidates), DEDUP_BATCH_SIZE):
+            b_slice = candidates[b_start : b_start + DEDUP_BATCH_SIZE]
+            b_inputs: list[tuple[dict[str, Any], dict[str, Any]]] = []
+            b_orig_indices: list[int] = []
+            for offset, pair in enumerate(b_slice):
+                rec_a = event_records.get(pair["fp_a"])
+                rec_b = (
+                    event_records.get(pair["fp_b"])
+                    if pair["kind"] == "intra"
+                    else history_fp_meta.get(pair["fp_b"])
+                )
+                if rec_a and rec_b:
+                    b_inputs.append((rec_a, rec_b))
+                    b_orig_indices.append(b_start + offset)
+            if not b_inputs:
+                continue
+            b_res = judge_cluster_pairs_batch(
+                b_inputs,
+                client=client,
+                max_retries=judge_retries,
+                rotation_index=b_start // DEDUP_BATCH_SIZE,
+            )
+            u = b_res.get("usage") or {}
+            for k in total_usage:
+                total_usage[k] += int(u.get(k) or 0)
+            verdicts_map = b_res.get("verdicts") or {}
+            for local_i, orig_i in enumerate(b_orig_indices):
+                if local_i in verdicts_map:
+                    batch_verdict_cache[orig_i] = verdicts_map[local_i]
+                else:
+                    batch_verdict_cache[orig_i] = {
+                        "decision": "error",
+                        "keep_primary": None,
+                        "reason": b_res.get("fatal_error") or "未回傳該組結果",
+                    }
+            if b_res.get("fatal_error") and not verdicts_map:
+                # 若整批模型皆無法服務，停止續送剩餘批次以免反覆觸發 503
+                for rem_i in range(b_start + DEDUP_BATCH_SIZE, len(candidates)):
+                    batch_verdict_cache[rem_i] = {
+                        "decision": "error",
+                        "keep_primary": None,
+                        "reason": b_res.get("fatal_error") or "模型暫時不可用略過",
+                    }
+                break
+
     for idx, pair in enumerate(candidates):
         kind = pair["kind"]
         pk = pair["pair_key"]
@@ -1958,16 +2181,19 @@ def resolve_secondary_dedup(
 
         rec_a = event_records[fp_a]
         rec_b = event_records[fp_b] if kind == "intra" else history_fp_meta[fp_b]
-        verdict = judge_cluster_pair(
-            rec_a,
-            rec_b,
-            client=client,
-            max_retries=max_retries,
-            rotation_index=idx,
-        )
-        u = verdict.get("usage") or {}
-        for k in total_usage:
-            total_usage[k] += int(u.get(k) or 0)
+        if batched_mode:
+            verdict = batch_verdict_cache.get(idx) or {"decision": "error", "keep_primary": None, "reason": "遺漏結果"}
+        else:
+            verdict = judge_cluster_pair(
+                rec_a,
+                rec_b,
+                client=client,
+                max_retries=judge_retries,
+                rotation_index=idx,
+            )
+            u = verdict.get("usage") or {}
+            for k in total_usage:
+                total_usage[k] += int(u.get(k) or 0)
 
         decision = verdict["decision"]
         if decision == "error":

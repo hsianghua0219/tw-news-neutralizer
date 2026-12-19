@@ -473,6 +473,92 @@ class TestSecondaryDedup(unittest.TestCase):
         self.assertEqual(out4["decision"], "error")
         self.assertIn("type=list", out4["reason"])
 
+    def test_boilerplate_summary_overlap_does_not_trigger_gemma(self):
+        t_now = self.now.isoformat(timespec="seconds")
+        ev_a = _make_event(
+            "1219_立院_預算案",
+            "黃國昌連任民眾黨主席",
+            "台灣台北最新消息，相關單位今日下午宣布進行內部會議討論並強調後續影響。",
+            category="政治",
+            published_at=t_now,
+            keywords=["黃國昌", "民眾黨"],
+        )
+        ev_b = _make_event(
+            "1219_德國_列車相撞",
+            "德國高速列車平交道相撞",
+            "台灣代表處今天上午表示已聯繫相關人員，目前持續關注調查原因與後續問題。",
+            category="政治",
+            published_at=t_now,
+            keywords=["德國列車", "平交道"],
+        )
+        cands = find_secondary_dedup_candidates(
+            [ev_a, ev_b],
+            {},
+            {"reviewed_pairs": {}, "merged_fps": {}},
+            now_dt=self.now,
+        )
+        self.assertEqual(cands, [])
+
+    def test_multiple_candidate_pairs_are_batched_into_single_gemma_call(self):
+        t_now = self.now.isoformat(timespec="seconds")
+        ev_1 = _make_event(
+            "fp_1",
+            "電價審議會拍板民生用電凍漲",
+            "經濟部電價審議會決議民生用電暫緩調漲。",
+            category="政策",
+            published_at=t_now,
+            keywords=["電價審議會", "經濟部"],
+        )
+        ev_2 = _make_event(
+            "fp_2",
+            "工商團體回應電價審議會方案",
+            "經濟部電價審議會公布方案後工商團體提出看法。",
+            category="政策",
+            published_at=t_now,
+            keywords=["電價審議會", "經濟部"],
+        )
+        ev_3 = _make_event(
+            "fp_3",
+            "捷運延伸線環評初審通過",
+            "捷運延伸線案今日通過環評審查。",
+            category="政策",
+            published_at=t_now,
+            keywords=["捷運延伸線", "環評"],
+        )
+        ev_4 = _make_event(
+            "fp_4",
+            "捷運延伸線預算引發議會討論",
+            "市議會就捷運延伸線環評與預算進行討論。",
+            category="政策",
+            published_at=t_now,
+            keywords=["捷運延伸線", "環評"],
+        )
+        records = {"fp_1": ev_1, "fp_2": ev_2, "fp_3": ev_3, "fp_4": ev_4}
+        state = {"reviewed_pairs": {}, "merged_fps": {}}
+        with patch("pipeline.triage.call_gemma_semantic_judge") as mock_judge:
+            mock_judge.return_value = _mock_judge_result(
+                {
+                    "results": [
+                        {"idx": 0, "decision": "merge", "keep_primary": "A", "reason": "同場電價審議"},
+                        {"idx": 1, "decision": "keep_separate", "keep_primary": None, "reason": "環評與預算不同"},
+                    ]
+                }
+            )
+            new_fps, _, rep = resolve_secondary_dedup(
+                records,
+                ["fp_1", "fp_2", "fp_3", "fp_4"],
+                [],
+                {},
+                dedup_state=state,
+                now_dt=self.now,
+                persist_state=False,
+            )
+        self.assertEqual(mock_judge.call_count, 1)
+        self.assertEqual(rep["candidate_pairs"], 2)
+        self.assertEqual(rep["merged_intra"], 1)
+        self.assertEqual(rep["kept_separate"], 1)
+        self.assertEqual(new_fps, ["fp_1", "fp_3", "fp_4"])
+
 
 class TestPublishAndArchiveProtection(unittest.TestCase):
     def test_append_update_merges_unified_perspectives_and_merged_from_fps(self):
