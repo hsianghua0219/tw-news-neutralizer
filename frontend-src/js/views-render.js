@@ -1,0 +1,2043 @@
+(() => {
+  const {
+    VIEW_LABELS,
+    WEEKDAY_LABELS,
+    state,
+    els,
+    isCategoryEnabled,
+    saveStoredPrefs,
+    escapeHtml,
+    formatParagraphsHtml,
+    isSafeHttpUrl,
+    getCategory,
+    getSoftToneClass,
+    getTags,
+    getContentType,
+    buildShortLead,
+    formatTime,
+    formatFullEditionDate,
+    getTaipeiTodayYYMMDD,
+    getResetAnchorInfo,
+    normalizeSources,
+    normalizeStructuredPerspectives,
+    parseTopicPerspectives,
+    getDigestLink,
+    getRelatedNewsLinks,
+    findGeneratedEdition,
+    getFilteredArticles,
+    getLongTermTopics,
+    getTimelineNodes,
+    getFilteredEmergencyAlerts,
+    getIntroFocusItems,
+    normalizeSafeArticleFile,
+  } = window.TonerApp;
+
+  const DEFAULT_STORAGE_CAP_MB = 1024;
+
+  const TECH_PIPELINE_STEPS = [
+    "RSS / Bing 檢索",
+    "篩選去重",
+    "AI 整理",
+    "Cloud Firestore 資料庫",
+    "GitHub 歸檔",
+    "前端閱讀器",
+  ];
+
+  const MEDIA_RSS_LIST = [
+    { name: "中央通訊社（CNA）", tag: "綜合通訊社", url: "https://www.cna.com.tw/about/rss.aspx" },
+    { name: "公視新聞網（PTS）", tag: "公共媒體", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
+    { name: "環境資訊中心（E-info）", tag: "環境生態", url: "https://e-info.org.tw/rss/eic.xml" },
+    { name: "上下游（News&Market）", tag: "農業食安", url: "https://www.newsmarket.com.tw/feed/" },
+    { name: "中央廣播電臺（Rti）", tag: "公共廣播", url: "https://www.rti.org.tw/rss/" },
+  ];
+
+  const RESOURCE_CREDITS = [
+    { name: "Bing API", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
+    { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
+    { name: "Firebase Cloud Firestore", role: "即時資料庫與狀態暫存", url: "https://firebase.google.com/docs/firestore", anchorTarget: "" },
+    { name: "GitHub Actions / Pages", role: "定期歸檔同步與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
+    { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
+    { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
+  ];
+
+  let indicatorEl = null;
+  let scrollSentinelObserver = null;
+  let cardViewportObserver = null;
+  let focusViewportObserver = null;
+  const scheduledPreloadFps = new Set();
+
+  function disconnectViewportObservers() {
+    if (scrollSentinelObserver) {
+      scrollSentinelObserver.disconnect();
+      scrollSentinelObserver = null;
+    }
+    if (cardViewportObserver) {
+      cardViewportObserver.disconnect();
+      cardViewportObserver = null;
+    }
+  }
+
+  function observeScrollSentinel() {
+    const sentinel = document.getElementById("story-scroll-sentinel");
+    if (!sentinel) return;
+    if (typeof IntersectionObserver !== "function") return;
+
+    scrollSentinelObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        if (scrollSentinelObserver) {
+          scrollSentinelObserver.disconnect();
+          scrollSentinelObserver = null;
+        }
+        handleScrollSentinelReached();
+      },
+      { rootMargin: "420px 0px", threshold: 0 }
+    );
+    scrollSentinelObserver.observe(sentinel);
+  }
+
+  function handleScrollSentinelReached() {
+    if (state.view === "live") {
+      const list = getFilteredArticles();
+      const curLimit = Math.max(18, Number(state.visibleStoryCount) || 18);
+      if (list.length > curLimit) {
+        state.visibleStoryCount = curLimit + 18;
+        renderStories();
+        return;
+      }
+      if (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length && typeof window.TonerApp?.loadMoreArchiveEditions === "function") {
+        window.TonerApp.loadMoreArchiveEditions({ batchSize: 4 }).then((added) => {
+          if (added > 0) {
+            state.visibleStoryCount = Math.max(curLimit + 18, Number(state.visibleStoryCount) || 18);
+            renderStories();
+          }
+        });
+      }
+      return;
+    }
+
+    if (state.view === "topics") {
+      const topics = getLongTermTopics();
+      const curLimit = Math.max(16, Number(state.visibleTopicCount) || 16);
+      if (topics.length > curLimit) {
+        state.visibleTopicCount = curLimit + 16;
+        renderStories();
+      }
+      return;
+    }
+
+    if (state.view === "timeline") {
+      const curLimit = Math.max(36, Number(state.visibleTimelineCount) || 36);
+      const nodes = getTimelineNodes();
+      const keepThreshold =
+        state.timelineZoom === "year" ? 55 :
+        state.timelineZoom === "month" ? 36 :
+        state.timelineZoom === "week" ? 18 : 0;
+      const visibleCount = keepThreshold > 0 ? nodes.filter((n) => n.weight >= keepThreshold).length : nodes.length;
+      if (visibleCount > curLimit) {
+        state.visibleTimelineCount = curLimit + 36;
+        renderStories();
+        return;
+      }
+      if (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length && typeof window.TonerApp?.loadMoreArchiveEditions === "function") {
+        window.TonerApp.loadMoreArchiveEditions({ batchSize: 6 }).then((added) => {
+          if (added > 0) {
+            state.visibleTimelineCount = Math.max(curLimit + 36, Number(state.visibleTimelineCount) || 36);
+            renderStories();
+          }
+        });
+      }
+    }
+  }
+
+  function scheduleIdleCoverPreload(item, fp) {
+    if (!item || !fp || scheduledPreloadFps.has(fp)) return;
+    if (typeof window.TonerApp?.preloadCoverForItem !== "function") return;
+    scheduledPreloadFps.add(fp);
+    const run = () => {
+      window.TonerApp.preloadCoverForItem(item, fp, { priority: "low", isHero: true });
+    };
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(run, { timeout: 1500 });
+    } else {
+      setTimeout(run, 180);
+    }
+  }
+
+  function renderSoftPill(label, extraClass = "") {
+    const clean = String(label || "").trim();
+    if (!clean) return "";
+    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(clean) : "tone-0";
+    const cls = ["soft-pill", toneClass, extraClass].filter(Boolean).join(" ");
+    return `<span class="${cls}">${escapeHtml(clean)}</span>`;
+  }
+
+  function renderTopicKeywords(tags) {
+    if (!tags.length) return "";
+    return `<div class="tag-row">${tags.map((t) => renderSoftPill(`#${t}`, "tag-chip")).join("")}</div>`;
+  }
+
+  function updateTabIndicator(options) {
+    const immediate = Boolean(options && typeof options === "object" && options.immediate);
+    if (!els.navInner) return;
+    if (!indicatorEl) {
+      indicatorEl = els.navInner.querySelector(".pub-tab-indicator") || document.createElement("span");
+      indicatorEl.className = "pub-tab-indicator";
+      indicatorEl.setAttribute("aria-hidden", "true");
+      if (!indicatorEl.parentElement) els.navInner.appendChild(indicatorEl);
+    }
+    const activeBtn = els.viewButtons.find((btn) => btn.getAttribute("data-view") === state.view);
+    if (!activeBtn) return;
+
+    const left = Math.max(0, Math.round(activeBtn.offsetLeft + 10));
+    const width = Math.max(16, Math.round(activeBtn.offsetWidth - 20));
+
+    if (immediate) {
+      indicatorEl.classList.add("is-repositioning");
+      indicatorEl.style.setProperty("--indicator-w", `${width}px`);
+      indicatorEl.style.setProperty("--indicator-x", `${left}px`);
+      void indicatorEl.offsetWidth;
+      indicatorEl.classList.remove("is-repositioning");
+      return;
+    }
+
+    indicatorEl.style.setProperty("--indicator-w", `${width}px`);
+    indicatorEl.style.setProperty("--indicator-x", `${left}px`);
+  }
+
+  function applyPreferences() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("data-font", state.font);
+    document.documentElement.setAttribute("data-text-size", state.textSize);
+
+    const themeMeta = document.getElementById("theme-color-meta");
+    if (themeMeta) {
+      themeMeta.setAttribute("content", state.theme === "dark" ? "#151619" : "#f7f5f0");
+    }
+
+    for (const btn of els.prefButtons) {
+      const prop = btn.getAttribute("data-pref");
+      const val = btn.getAttribute("data-value");
+      const active =
+        (prop === "theme" && state.theme === val) ||
+        (prop === "font" && state.font === val) ||
+        (prop === "text-size" && state.textSize === val);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+
+    saveStoredPrefs({ theme: state.theme, font: state.font, textSize: state.textSize });
+    if (state.view === "live") {
+      renderStories();
+    }
+  }
+
+  function isAllCategoriesSelected() {
+    const defaults = state.defaultCategoryList || [];
+    if (!defaults.length) return true;
+    return defaults.every((cat) => state.activeCategories.has(cat));
+  }
+
+  function syncNavUI() {
+    const isAbout = state.view === "about";
+    const allSelected = isAllCategoriesSelected();
+
+    for (const btn of els.viewButtons) {
+      btn.setAttribute("aria-current", btn.getAttribute("data-view") === state.view ? "true" : "false");
+    }
+
+    if (els.catAllButton) {
+      els.catAllButton.setAttribute("aria-pressed", allSelected ? "true" : "false");
+      els.catAllButton.classList.toggle("is-active", allSelected);
+    }
+
+    for (const btn of els.catButtons) {
+      const cat = String(btn.getAttribute("data-cat") || "").trim();
+      const active = !allSelected && isCategoryEnabled(cat);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.classList.toggle("is-active", active);
+    }
+
+    if (els.categoryBar) els.categoryBar.hidden = isAbout;
+    if (els.controlsWrap) els.controlsWrap.hidden = isAbout;
+    if (els.zoomBar) els.zoomBar.hidden = state.view !== "timeline";
+
+    for (const btn of els.zoomButtons) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-zoom") === state.timelineZoom ? "true" : "false");
+    }
+
+    requestAnimationFrame(updateTabIndicator);
+  }
+
+  function renderExternalLinkHtml(url, publisher) {
+    if (!isSafeHttpUrl(url)) return "";
+    const label = `訪問${String(publisher || "原站").trim()}閱讀全文 ↗`;
+    return `<a class="visit-source-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+  }
+
+  function renderRelatedReportRow(entry) {
+    const href = isSafeHttpUrl(entry.url) ? entry.url : "";
+    const publisher = String(entry.source || "新聞來源").trim();
+    const headline = String(entry.title || href || "查看報導").trim();
+    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(publisher) : "tone-0";
+
+    const innerHtml = `
+      <span class="related-report-pub soft-pill ${toneClass}" title="${escapeHtml(publisher)}">${escapeHtml(publisher)}</span>
+      <span class="related-report-title">${escapeHtml(headline)}</span>
+    `;
+
+    if (href) {
+      return `
+        <a class="related-report-item" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
+          ${innerHtml}
+        </a>
+      `;
+    }
+
+    return `
+      <div class="related-report-item is-unlinked" title="${escapeHtml(`${publisher}：${headline}`)}">
+        ${innerHtml}
+      </div>
+    `;
+  }
+
+  function renderTopicGeneratedEditionLink(edition) {
+    if (!edition || !edition.fp) return "";
+    return `
+      <div class="topic-edition-jump-wrap">
+        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(edition.fp)}" data-open-edition-fp="${escapeHtml(edition.fp)}" title="${escapeHtml(edition.title)}">
+          <span class="topic-edition-badge">原始報導</span>
+          <span class="topic-edition-title">${escapeHtml(edition.title)}</span>
+          <span class="topic-edition-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    `;
+  }
+
+  function renderPreviousEditionLink(prevEdition) {
+    if (!prevEdition || typeof prevEdition !== "object") return "";
+    const prevFp = String(prevEdition.fp || "").trim();
+    if (!prevFp) return "";
+    const linked = (state.articles || []).find((a) => String(a?.fp || "").trim() === prevFp) || null;
+    const title = String(prevEdition.title || linked?.title || "查看前一階段報導").trim();
+    const rawFile = String(prevEdition.article_file || linked?.article_file || "").trim();
+    const safeFile = /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(rawFile) && !rawFile.includes("..")
+      ? rawFile
+      : "";
+    const timeText = prevEdition.published_at ? formatTime(prevEdition.published_at) : "";
+    const badgeText = timeText ? `新階段・前篇 ${timeText}` : "新階段・前篇";
+    return `
+      <div class="topic-edition-jump-wrap">
+        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(prevFp)}" data-open-edition-fp="${escapeHtml(prevFp)}"${safeFile ? ` data-open-edition-file="${escapeHtml(safeFile)}"` : ""} title="${escapeHtml(title)}">
+          <span class="topic-edition-badge">${escapeHtml(badgeText)}</span>
+          <span class="topic-edition-title">${escapeHtml(title)}</span>
+          <span class="topic-edition-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    `;
+  }
+
+  function renderStageUpdatesBlock(updates, backgroundText) {
+    if (!Array.isArray(updates) || !updates.length) return "";
+    const bgStr = String(backgroundText || "");
+    const missing = updates.filter((u) => {
+      if (!u || typeof u !== "object") return false;
+      const note = String(u.note || u.update_note || "").trim();
+      if (!note) return false;
+      return !bgStr.includes(note);
+    });
+    if (!missing.length) return "";
+    const rowsHtml = missing
+      .map((u) => {
+        const note = String(u.note || u.update_note || "").trim();
+        const tsText = u.updated_at ? formatTime(u.updated_at) : "";
+        const label = tsText ? `後續進展・${tsText}` : "後續進展";
+        return `
+          <div class="topic-perspective-row">
+            <div class="topic-perspective-actor"><span class="soft-pill tone-0">${escapeHtml(label)}</span></div>
+            <div class="topic-perspective-content">${formatParagraphsHtml(note, "topic-para") || `<p class="topic-para">${escapeHtml(note)}</p>`}</div>
+          </div>
+        `;
+      })
+      .join("");
+    return `
+      <div class="topic-perspectives-block">
+        <h4 class="detail-subheading">後續進展</h4>
+        <div class="topic-perspectives-list">${rowsHtml}</div>
+      </div>
+    `;
+  }
+
+  function formatMb(mbVal) {
+    const num = Number(mbVal);
+    if (!Number.isFinite(num) || num < 0) return "—";
+    if (num >= 1024) return `${(num / 1024).toFixed(2)} GB`;
+    return `${num.toFixed(1)} MB`;
+  }
+
+  function ensureStandaloneStorageCard() {
+    const card = document.getElementById("standalone-storage-card");
+    if (!card) return null;
+
+    return {
+      sourceEl: document.getElementById("storage-card-source"),
+      figuresEl: document.getElementById("storage-card-figures"),
+      trackEl: document.getElementById("storage-card-track"),
+      fillEl: document.getElementById("storage-card-fill"),
+      metaEl: document.getElementById("storage-card-meta"),
+    };
+  }
+
+  function renderDashboard() {
+    const metricArticles = document.getElementById("metric-articles");
+    const metricModes = document.getElementById("metric-modes");
+    const metricTokens = document.getElementById("metric-tokens");
+    const metricUpdated = document.getElementById("metric-updated");
+    const metricMonthlyTokens = document.getElementById("metric-monthly-tokens");
+    const metricMonthlyNote = document.getElementById("metric-monthly-note");
+
+    const storageUi = ensureStandaloneStorageCard();
+    if (!metricArticles && !storageUi) return;
+
+    const st = state.systemStatus;
+    const anchor = getResetAnchorInfo(Date.now(), st?.daily_reset_hour ?? st?.quota_reset_hour ?? 0);
+
+    if (metricArticles) {
+      if (!st) {
+        metricArticles.textContent = "—";
+        if (metricModes) metricModes.textContent = "—";
+        if (metricTokens) metricTokens.textContent = "0 tokens";
+        if (metricUpdated) metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
+        if (metricMonthlyTokens) metricMonthlyTokens.textContent = "0 tokens";
+        if (metricMonthlyNote) metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
+      } else {
+        const latest = st.latest_edition || {};
+        const editionTotal = Number.isFinite(Number(st.edition_total_count))
+          ? Number(st.edition_total_count)
+          : (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
+
+        const cutoffMs = Date.now() - 86400000;
+        let edition24h = 0;
+        let digest24h = 0;
+        for (const item of state.articles || []) {
+          if (!item) continue;
+          const ts = new Date(item.published_at || "").getTime();
+          if (!Number.isFinite(ts) || ts >= cutoffMs) {
+            if (getContentType(item) === "edition") edition24h += 1;
+            else digest24h += 1;
+          }
+        }
+
+        const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
+        const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
+        const dailyTokens = cycleEntries.length
+          ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
+          : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
+            ? 0
+            : Number(st.total_usage?.total_tokens || 0);
+
+        const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
+        const monthlyTokens =
+          st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
+            ? Number(st.monthly_usage[anchor.cycleYM])
+            : monthEntries.length
+              ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
+              : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
+                ? 0
+                : Number(st.total_usage?.total_tokens || 0);
+
+        metricArticles.textContent = `${editionTotal} 篇`;
+        if (metricModes) metricModes.textContent = `${edition24h} / ${digest24h}`;
+        if (metricTokens) metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
+        if (metricUpdated) {
+          const ts = st.updated_at || latest.generated_at;
+          metricUpdated.textContent = ts
+            ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
+            : `本日用量（${anchor.resetLabel}）`;
+        }
+        if (metricMonthlyTokens) metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
+        if (metricMonthlyNote) metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
+      }
+    }
+
+    if (storageUi) {
+      const stStorage = st?.storage || {};
+      const gh = state.githubMeta;
+      const capMb = Number(
+        stStorage.quota_mb ?? stStorage.total_mb ?? st?.repo_quota_mb ?? DEFAULT_STORAGE_CAP_MB
+      );
+      const safeCap = Number.isFinite(capMb) && capMb > 0 ? capMb : DEFAULT_STORAGE_CAP_MB;
+
+      const rawUsed =
+        gh && typeof gh.usedMb === "number" && Number.isFinite(gh.usedMb)
+          ? gh.usedMb
+          : Number(stStorage.used_mb ?? st?.repo_used_mb ?? NaN);
+
+      if (Number.isFinite(rawUsed) && rawUsed >= 0) {
+        const clampedUsed = Math.min(safeCap, rawUsed);
+        const remainingMb = Math.max(0, safeCap - clampedUsed);
+        const pct = Math.min(100, Math.max(0, (clampedUsed / safeCap) * 100));
+
+        storageUi.sourceEl.textContent = gh?.fullName ? `GitHub · ${gh.fullName}` : "系統紀錄";
+        storageUi.figuresEl.textContent = `已使用 ${formatMb(clampedUsed)}（${pct.toFixed(1)}%）／ 剩餘 ${formatMb(remainingMb)}（基準 ${formatMb(safeCap)}）`;
+        storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
+        storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
+      } else {
+        storageUi.sourceEl.textContent = state.githubRepo ? `GitHub · ${state.githubRepo}` : "GitHub";
+        storageUi.figuresEl.textContent = `已使用 — ／ 剩餘 —（基準 ${formatMb(safeCap)}）`;
+        storageUi.fillEl.style.width = "0%";
+        storageUi.trackEl.setAttribute("aria-valuenow", "0");
+      }
+
+      const updatedTs = st?.updated_at || st?.latest_edition?.generated_at || gh?.pushedAt || gh?.updatedAt;
+      const updatedStr = updatedTs ? formatTime(updatedTs) : "—";
+      const syncTs = state.syncMeta?.last_github_sync_at || st?.last_github_sync_at || gh?.pushedAt || "";
+      const syncStr = syncTs ? formatTime(syncTs) : "待每日同步";
+      const retentionStr = String(stStorage.retention_policy || st?.retention_policy || "滾動歸檔").trim();
+      const quotaStatusStr = String(st?.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
+      storageUi.metaEl.textContent = `最近更新：${updatedStr} · GitHub 日同步：${syncStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
+    }
+  }
+
+  function renderPerspectiveCard(sideObj, fallbackLabel) {
+    const label = escapeHtml(sideObj?.label || fallbackLabel);
+    const points = Array.isArray(sideObj?.points)
+      ? sideObj.points.map((p) => String(p || "").trim()).filter(Boolean)
+      : [];
+    const body = points.length
+      ? `<ul>${points.map((p) => `<li>${formatParagraphsHtml(p, "side-point-para") || escapeHtml(p)}</li>`).join("")}</ul>`
+      : `<p class="side-empty">尚無明確立場重點。</p>`;
+    return `<div class="side-box"><span class="side-label">${label}</span>${body}</div>`;
+  }
+
+  function renderExpandedBodySkeleton() {
+    return `
+      <div class="story-expanded-body" aria-busy="true" aria-label="正在載入完整報導內容">
+        <div class="story-expanded-skeleton">
+          <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
+          <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
+          <span class="skeleton-line skeleton-line--md skeleton-w-80"></span>
+          <div class="perspectives-grid skeleton-perspectives-grid">
+            <div class="side-box skeleton-side-box">
+              <span class="skeleton-line skeleton-line--sm skeleton-w-35 skeleton-gap-lg"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-90 skeleton-gap-sm"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
+            </div>
+            <div class="side-box skeleton-side-box">
+              <span class="skeleton-line skeleton-line--sm skeleton-w-35 skeleton-gap-lg"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-90 skeleton-gap-sm"></span>
+              <span class="skeleton-line skeleton-line--sm skeleton-w-65"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderExpandedBody(item) {
+    const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
+      ? window.TonerApp.extractRssMediaInfo(item)
+      : null;
+    let sources = normalizeSources(item);
+
+    const primaryLink = getDigestLink(item);
+    if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
+      const primaryNorm = primaryLink.url.replace(/\/+$/, "").toLowerCase();
+      const exists = sources.some((s) => String(s.url || "").replace(/\/+$/, "").toLowerCase() === primaryNorm);
+      if (!exists) {
+        sources = [
+          {
+            source: primaryLink.publisher || "主要來源",
+            title: item.title || "報導原文",
+            url: primaryLink.url,
+          },
+          ...sources,
+        ];
+      }
+    }
+
+    const perspList = normalizeStructuredPerspectives(item.perspectives);
+    const perspHtml = renderTopicPerspectivesList(perspList, "觀點整理");
+
+    const sourcesHtml = sources.length
+      ? `<div class="related-report-list">${sources.map((s) => renderRelatedReportRow(s)).join("")}</div>`
+      : `<p class="muted">此篇暫無相關報導。</p>`;
+
+    const tags = getTags(item);
+    const tagsHtml = renderTopicKeywords(tags);
+    const prevStageHtml = renderPreviousEditionLink(item.previous_edition);
+    const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
+    const updatesHtml = renderStageUpdatesBlock(item.updates, item.background);
+    const noticeHtml = formatParagraphsHtml(item.notice, "notice-paragraph");
+    const externalMediaHtml =
+      typeof window.TonerApp?.renderExternalRelatedMediaHtml === "function"
+        ? window.TonerApp.renderExternalRelatedMediaHtml(item)
+        : "";
+
+    return `
+      <div class="story-expanded-body is-hydrating-in">
+        ${tagsHtml}
+        ${prevStageHtml}
+        ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
+        ${updatesHtml}
+        ${perspHtml}
+        ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
+        ${externalMediaHtml}
+        <div class="sources-panel">
+          <span class="sources-heading">相關報導（${sources.length}）</span>
+          ${sourcesHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAboutPage() {
+    if (!els.storyList) return;
+
+    const pipelineHtml = TECH_PIPELINE_STEPS.map(
+      (step, idx) =>
+        `<span class="pipeline-step">${escapeHtml(step)}</span>${
+          idx < TECH_PIPELINE_STEPS.length - 1 ? `<span class="pipeline-arrow" aria-hidden="true">→</span>` : ""
+        }`
+    ).join("");
+
+    const creditCardsHtml = RESOURCE_CREDITS.map((c) => {
+      if (c.anchorTarget) {
+        return `
+          <button type="button" class="about-item-card about-item-card--btn" data-scroll-anchor="${escapeHtml(c.anchorTarget)}">
+            <div class="about-item-main">
+              <strong class="about-item-title">${escapeHtml(c.name)}</strong>
+              <span class="about-item-sub">${escapeHtml(c.role)}</span>
+            </div>
+            <span class="about-item-arrow" aria-hidden="true">↓</span>
+          </button>
+        `;
+      }
+      return `
+        <a class="about-item-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="about-item-main">
+            <strong class="about-item-title">${escapeHtml(c.name)}</strong>
+            <span class="about-item-sub">${escapeHtml(c.role)}</span>
+          </div>
+          <span class="about-item-arrow" aria-hidden="true">↗</span>
+        </a>
+      `;
+    }).join("");
+
+    const rssCardsHtml = MEDIA_RSS_LIST.map(
+      (m) => `
+      <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${m.name} — ${m.url}`)}">
+        <div class="about-item-main">
+          <div class="about-item-head">
+            ${m.tag ? renderSoftPill(m.tag, "badge") : ""}
+            <strong class="about-item-title">${escapeHtml(m.name)}</strong>
+          </div>
+          <span class="about-item-url">${escapeHtml(m.url)}</span>
+        </div>
+        <span class="about-item-arrow" aria-hidden="true">↗</span>
+      </a>`
+    ).join("");
+
+    els.storyList.innerHTML = `
+      <div class="about-stack">
+        <section class="panel-card about-section">
+          <h3 class="panel-title">理念與原則</h3>
+          <div class="about-principles-grid">
+            <div class="about-principle-item">
+              <strong class="about-principle-name">據事直書</strong>
+              <p class="about-principle-desc">摒除浮誇煽情與情緒渲染，平實記載事實本末與公共脈絡。</p>
+            </div>
+            <div class="about-principle-item">
+              <strong class="about-principle-name">兼聽則明</strong>
+              <p class="about-principle-desc">平權並陳多元立場與各方論述，不預設結論，由讀者自為裁斷。</p>
+            </div>
+            <div class="about-principle-item">
+              <strong class="about-principle-name">循跡溯源</strong>
+              <p class="about-principle-desc">嚴格標註發布時戳與原始出處，確保報導行文皆有跡可循、存案留痕。</p>
+            </div>
+            <div class="about-principle-item">
+              <strong class="about-principle-name">無偏自動彙編</strong>
+              <p class="about-principle-desc">無人運作、沒有管理員主觀傾向的彙整報導，純粹依可溯源新聞事實進行自動化整理。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card about-section">
+          <h3 class="panel-title">技術流程</h3>
+          <div class="pipeline-flow" role="list" aria-label="技術流程">${pipelineHtml}</div>
+        </section>
+
+        <section class="panel-card about-section system-status-section" aria-labelledby="status-title">
+          <h3 id="status-title" class="panel-title">報社印務與儲存庫計量</h3>
+          <div class="dashboard" aria-live="polite">
+            <div class="metric">
+              <span>載錄篇目</span>
+              <strong id="metric-articles">—</strong>
+              <span id="metric-articles-note" class="status-note">多源彙整累積</span>
+            </div>
+            <div class="metric">
+              <span>體例分佈</span>
+              <strong id="metric-modes">—</strong>
+              <span id="metric-modes-note" class="status-note">近 24 小時（多源彙整 / 選讀）</span>
+            </div>
+            <div class="metric">
+              <span>本日耗用字元量</span>
+              <strong id="metric-tokens">—</strong>
+              <span id="metric-updated" class="status-note"></span>
+            </div>
+            <div class="metric">
+              <span>本月計量</span>
+              <strong id="metric-monthly-tokens">—</strong>
+              <span id="metric-monthly-note" class="status-note">當月累積</span>
+            </div>
+          </div>
+          <div id="standalone-storage-card" class="storage-metric-card" aria-label="儲存庫容量">
+            <div class="metric-head">
+              <span class="storage-card-label">儲存庫容量</span>
+              <span class="storage-card-source" id="storage-card-source">GitHub</span>
+            </div>
+            <div class="storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
+            <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
+              <div class="repo-storage-fill" id="storage-card-fill"></div>
+            </div>
+            <div class="repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
+          </div>
+        </section>
+
+        <section class="panel-card about-section">
+          <h3 class="panel-title">感謝與工具</h3>
+          <div class="about-cards-list">${creditCardsHtml}</div>
+        </section>
+
+        <section id="about-media-rss-section" class="panel-card about-section">
+          <h3 class="panel-title">原始媒體 RSS 清單</h3>
+          <div class="about-cards-list">${rssCardsHtml}</div>
+        </section>
+      </div>
+    `;
+
+    renderDashboard();
+  }
+
+  function getDateStampInfo(isoStr, zoom) {
+    const d = new Date(isoStr || "");
+    if (Number.isNaN(d.getTime())) {
+      const fallback = state.editionDateYYMMDD || getTaipeiTodayYYMMDD();
+      return { key: fallback, label: fallback, level: "day" };
+    }
+    const fmt = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
+    const y = Number(parts.year);
+    const m = Number(parts.month);
+    const day = Number(parts.day);
+    const wdLabel = WEEKDAY_LABELS[new Date(Date.UTC(y, m - 1, day)).getUTCDay()] || "";
+
+    if (zoom === "year") return { key: `${y}`, label: `${y} 年`, level: "year" };
+    if (zoom === "month") return { key: `${y}-${m}`, label: `${y} 年 ${String(m).padStart(2, "0")} 月`, level: "month" };
+    if (zoom === "week") {
+      const weekNum = Math.ceil((day + new Date(Date.UTC(y, m - 1, 1)).getUTCDay()) / 7);
+      return { key: `${y}-${m}-W${weekNum}`, label: `${y} 年 ${String(m).padStart(2, "0")} 月 第 ${weekNum} 週`, level: "week" };
+    }
+    return {
+      key: `${y}-${m}-${day}`,
+      label: `${y} 年 ${String(m).padStart(2, "0")} 月 ${String(day).padStart(2, "0")} 日（${wdLabel}）`,
+      level: "day",
+    };
+  }
+
+  function renderChronicleTimeline() {
+    if (!els.storyList) return;
+    if (!state.feedsLoaded) {
+      els.storyList.innerHTML = renderStoryListSkeleton(5);
+      return;
+    }
+
+    const nodes = getTimelineNodes();
+    if (!nodes.length) {
+      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的多源彙整節點。</div>`;
+      if (els.zoomHint) els.zoomHint.textContent = "";
+      return;
+    }
+
+    const total = nodes.length;
+    const keepThreshold =
+      state.timelineZoom === "year" ? 55 :
+      state.timelineZoom === "month" ? 36 :
+      state.timelineZoom === "week" ? 18 : 0;
+
+    let visible = keepThreshold > 0
+      ? nodes.filter((n) => n.weight >= keepThreshold)
+      : nodes;
+
+    let fallbackUsed = false;
+    if (!visible.length) {
+      const peakWeight = Math.max(...nodes.map((n) => n.weight));
+      const topIds = new Set(
+        [...nodes]
+          .sort((a, b) => b.weight - a.weight)
+          .slice(0, Math.min(3, total))
+          .filter((n) => n.weight >= peakWeight * 0.85)
+          .map((n) => n.id)
+      );
+      visible = nodes.filter((n) => topIds.has(n.id));
+      fallbackUsed = true;
+    }
+
+    if (els.zoomHint) {
+      const omitted = total - visible.length;
+      if (keepThreshold === 0) {
+        els.zoomHint.textContent = `顯示 ${visible.length} 個節點`;
+      } else if (fallbackUsed) {
+        els.zoomHint.textContent = `顯示代表性 ${visible.length} / ${total} 個節點`;
+      } else {
+        els.zoomHint.textContent = omitted > 0
+          ? `顯示 ${visible.length} / ${total} 個重點節點`
+          : `顯示 ${visible.length} 個重點節點`;
+      }
+    }
+
+    const totalVisibleCount = visible.length;
+    const timelineLimit = Math.max(36, Number(state.visibleTimelineCount) || 36);
+    const renderedVisible = visible.slice(0, timelineLimit);
+    const hasMoreTimeline =
+      totalVisibleCount > renderedVisible.length ||
+      (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length > 0);
+
+    const oldest = nodes[total - 1];
+    const originStamp = oldest?.timestamp
+      ? formatFullEditionDate(
+          new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "2-digit", month: "2-digit", day: "2-digit" })
+            .format(new Date(oldest.timestamp))
+            .replace(/-/g, "/")
+        )
+      : formatFullEditionDate(state.editionDateYYMMDD || getTaipeiTodayYYMMDD());
+
+    let prevStampKey = "";
+    const bodyHtml = renderedVisible
+      .map((node) => {
+        const stamp = getDateStampInfo(node.timestamp, state.timelineZoom);
+        const stampHtml = stamp.key !== prevStampKey
+          ? ((prevStampKey = stamp.key), `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
+          : "";
+
+        const tierClass = [
+          `chronicle-item--tier-${node.tier}`,
+          node.tier === "xl" ? "chronicle-item--prominent chronicle-item--spotlight" : "",
+          node.tier === "lg" ? "chronicle-item--prominent" : "",
+        ].filter(Boolean).join(" ");
+
+        const cues = [];
+        if (node.inTopic) cues.push(`<span class="chronicle-cue chronicle-cue--topic">議題</span>`);
+        if (node.isNewStage) cues.push(`<span class="chronicle-cue">新階段</span>`);
+        else if (node.updateCount > 0) cues.push(`<span class="chronicle-cue">續報</span>`);
+        if (node.outletCount >= 3) cues.push(`<span class="chronicle-cue">${node.outletCount}源</span>`);
+
+        const titleTooltip = node.inTopic && node.topicTitle
+          ? `收錄議題：${node.topicTitle}（權重 ${node.weight}）`
+          : `${node.outletCount || 1} 個媒體來源（權重 ${node.weight}）`;
+
+        return `
+          ${stampHtml}
+          <div class="chronicle-item ${tierClass}">
+            <div class="chronicle-meta-inline">
+              <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
+              ${renderSoftPill(node.category, "chronicle-cat-pill")}
+              ${cues.join("")}
+            </div>
+            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    els.storyList.innerHTML = `
+      <div class="chronicle-axis" aria-label="由下而上大事記時間軸">
+        <div class="chronicle-cap chronicle-cap--top">▲ 最新節點</div>
+        ${bodyHtml}
+        ${hasMoreTimeline ? `<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>` : ""}
+        <div class="chronicle-cap chronicle-cap--bottom">▼ 記錄起點・${escapeHtml(originStamp)}</div>
+      </div>
+    `;
+    observeScrollSentinel();
+  }
+
+  function buildTopicExternalSourceEntries(topic) {
+    const objectSources = normalizeSources(topic);
+    if (objectSources.length) return objectSources;
+
+    const recentTitles = Array.isArray(topic.recent_titles)
+      ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
+      : [];
+    const sourceNames = Array.isArray(topic.sources)
+      ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
+      : [];
+
+    return recentTitles.map((t, i) => ({
+      source: sourceNames[i] || sourceNames[0] || "媒體來源",
+      title: t,
+      url: "",
+      publishedAt: "",
+    }));
+  }
+
+  function renderTopicPerspectivesList(perspectives, heading = "各方立場與觀點") {
+    if (!Array.isArray(perspectives) || !perspectives.length) return "";
+    return `
+      <div class="topic-perspectives-block">
+        <h4 class="detail-subheading">${escapeHtml(heading)}</h4>
+        <div class="topic-perspectives-list">
+          ${perspectives
+            .map((p) => {
+              const rawActor = String(p?.actor || "").trim();
+              const points = Array.isArray(p?.points)
+                ? p.points.map((pt) => String(pt || "").trim()).filter(Boolean)
+                : [];
+              const actorTone = rawActor && typeof getSoftToneClass === "function" ? getSoftToneClass(rawActor) : "tone-0";
+              const actorHtml = rawActor
+                ? `<div class="topic-perspective-actor"><span class="soft-pill ${actorTone}">${escapeHtml(rawActor)}</span></div>`
+                : "";
+              const bodyHtml = points.length
+                ? points.map((pt) => `<p class="topic-para">${escapeHtml(pt)}</p>`).join("")
+                : "";
+              if (!actorHtml && !bodyHtml) return "";
+              return `
+                <div class="topic-perspective-row">
+                  ${actorHtml}
+                  ${bodyHtml ? `<div class="topic-perspective-content">${bodyHtml}</div>` : ""}
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTopicReflectionBlock(reflList) {
+    if (!Array.isArray(reflList) || !reflList.length) return "";
+    return `
+      <div class="topic-reflection-block">
+        <h4 class="detail-subheading">延伸思考與觀察</h4>
+        <div class="topic-reflection-list">
+          ${reflList
+            .map(
+              (r) => `
+            <div class="topic-reflection-item">
+              ${formatParagraphsHtml(r, "topic-para")}
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLongTermTopics() {
+    if (!els.storyList) return;
+    if (!state.feedsLoaded && !(state.topics || []).length) {
+      els.storyList.innerHTML = renderStoryListSkeleton(4);
+      return;
+    }
+
+    const topics = getLongTermTopics();
+    if (!topics.length) {
+      const showReset = !isAllCategoriesSelected();
+      els.storyList.innerHTML = `
+        <div class="empty-state">
+          <p>目前篩選條件下尚無議題追蹤紀錄。</p>
+          ${showReset ? `<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">顯示全部分類</button></div>` : ""}
+        </div>
+      `;
+      return;
+    }
+
+    let topicLimit = Math.max(16, Number(state.visibleTopicCount) || 16);
+    if (state.expandedTopicId) {
+      const selIdx = topics.findIndex((t, idx) => String(t.id || `topic-${idx}`) === state.expandedTopicId);
+      if (selIdx >= topicLimit) {
+        topicLimit = selIdx + 4;
+        state.visibleTopicCount = topicLimit;
+      }
+    }
+    const visibleTopics = topics.slice(0, topicLimit);
+    const hasMoreTopics = topics.length > visibleTopics.length;
+
+    const cardsHtml = visibleTopics
+      .map((topic, idx) => {
+        const id = String(topic.id || `topic-${idx}`);
+        const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
+        const isSelected = state.expandedTopicId === id;
+        const timeStr = formatTime(topic.updated_at || topic.created_at);
+        const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-gradient-tag">${reportCount} 則</span>`;
+        const gradientCoverHtml = typeof window.TonerApp?.renderGradientCoverCardHtml === "function"
+          ? window.TonerApp.renderGradientCoverCardHtml(topic, id, "議題", extraMeta)
+          : "";
+
+        return `
+          <button
+            type="button"
+            class="poker-topic-card ${isSelected ? "is-selected" : ""}"
+            data-toggle-topic="${escapeHtml(id)}"
+            aria-expanded="${isSelected ? "true" : "false"}"
+          >
+            ${gradientCoverHtml}
+          </button>
+        `;
+      })
+      .join("");
+
+    const selectedTopic = topics.find((t, idx) => String(t.id || `topic-${idx}`) === state.expandedTopicId);
+    let expandedPanelHtml = "";
+
+    if (selectedTopic) {
+      const tags = getTags(selectedTopic);
+      const title = selectedTopic.issue_title || selectedTopic.title || "未命名議題";
+      const contextText = selectedTopic.summary || selectedTopic.context || selectedTopic.latest_observation || "";
+      const reportCount = Number(selectedTopic.report_count ?? selectedTopic.hit_count ?? 1);
+      const generatedEdition = findGeneratedEdition(selectedTopic);
+      const sourceEntries = buildTopicExternalSourceEntries(selectedTopic);
+      const rawTopicPersp = selectedTopic.perspectives ?? selectedTopic.stances ?? selectedTopic.viewpoints ?? null;
+      let perspectives = parseTopicPerspectives(rawTopicPersp);
+      if (!perspectives.length && generatedEdition?.fp) {
+        const linkedArt =
+          state.detailCache.get(generatedEdition.fp) ||
+          (state.articles || []).find((a) => String(a?.fp || "") === generatedEdition.fp) ||
+          null;
+        if (linkedArt?.perspectives) {
+          perspectives = normalizeStructuredPerspectives(linkedArt.perspectives);
+        }
+      }
+      const reflection = Array.isArray(selectedTopic.reflection) ? selectedTopic.reflection : [];
+
+      const sourceItemsHtml = sourceEntries.length
+        ? `<div class="related-report-list">${sourceEntries.map((entry) => renderRelatedReportRow(entry)).join("")}</div>`
+        : `<p class="muted">尚無相關報導。</p>`;
+
+      expandedPanelHtml = `
+        <article id="topic-dossier-panel" class="story-card topic-dossier-card is-expanded is-hydrating-in" data-topic-panel="${escapeHtml(state.expandedTopicId)}">
+          <div class="story-meta topic-dossier-meta">
+            <span class="topic-dossier-tag">議題檔案</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>整合 ${reportCount} 則報導</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <time class="story-time">${escapeHtml(formatTime(selectedTopic.updated_at || selectedTopic.created_at))}</time>
+          </div>
+          <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
+          ${renderTopicKeywords(tags)}
+          ${contextText ? `<div class="story-background">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
+          ${renderTopicGeneratedEditionLink(generatedEdition)}
+          <div class="story-expanded-body topic-expanded-body">
+            ${renderTopicPerspectivesList(perspectives)}
+            ${renderTopicReflectionBlock(reflection)}
+            <div class="sources-panel">
+              <span class="sources-heading">相關報導（${sourceEntries.length}）</span>
+              ${sourceItemsHtml}
+            </div>
+          </div>
+          <div class="story-footer">
+            <button type="button" class="action-btn" data-toggle-topic="${escapeHtml(state.expandedTopicId)}" aria-expanded="true">
+              <span>收合議題檔案</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    els.storyList.innerHTML = `
+      <div class="poker-topic-grid" role="list" aria-label="議題迷你牌組">
+        ${cardsHtml}
+      </div>
+      ${hasMoreTopics ? `<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>` : ""}
+      ${expandedPanelHtml}
+    `;
+    return visibleTopics;
+  }
+
+  function renderDigestRelatedLinks(item, extraPrependLinks = []) {
+    const rawList = [...(Array.isArray(extraPrependLinks) ? extraPrependLinks : []), ...getRelatedNewsLinks(item)];
+    if (!rawList.length) return "";
+    const seen = new Set();
+    const unique = [];
+    for (const r of rawList) {
+      const u = String(r.url || "").replace(/\/+$/, "").toLowerCase();
+      if (u && !seen.has(u)) {
+        seen.add(u);
+        unique.push(r);
+      }
+    }
+    const rowsHtml = unique
+      .slice(0, 4)
+      .map((r) =>
+        renderRelatedReportRow({
+          source: r.source || "相關媒體",
+          title: r.title,
+          url: r.url,
+        })
+      )
+      .join("");
+    return `<div class="related-report-list related-report-list--digest" aria-label="相關報導">${rowsHtml}</div>`;
+  }
+
+  function renderStoryListSkeleton(count = 6) {
+    const rows = Array.from({ length: count }, (_, idx) => {
+      const wClass = idx % 2 === 0 ? "skeleton-w-90" : "skeleton-w-80";
+      return `
+        <div class="list-two-line is-skeleton" aria-hidden="true">
+          <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
+          <span class="skeleton-line skeleton-line--md ${wClass}"></span>
+        </div>
+      `;
+    }).join("");
+    return `<div aria-busy="true" aria-label="正在載入報導清單" class="story-list">${rows}</div>`;
+  }
+
+  function renderTwoLineDigestRow(item, fp) {
+    const cat = getCategory(item);
+    const title = item.title || "未命名選讀";
+    const timeStr = formatTime(item.published_at);
+
+    return `
+      <div class="list-two-line list-two-line--digest digest-row" data-fp="${escapeHtml(fp)}">
+        <button type="button" class="digest-row-trigger" data-list-open="${escapeHtml(fp)}">
+          ${renderSoftPill(cat, "digest-cat-pill")}
+          <span class="digest-row-title">${escapeHtml(title)}</span>
+          ${timeStr ? `<time class="digest-row-time story-time">${escapeHtml(timeStr)}</time>` : ""}
+        </button>
+      </div>
+    `;
+  }
+
+  function renderEditionShareButtonHtml(item, fp, { expanded = false } = {}) {
+    const safeFile =
+      typeof normalizeSafeArticleFile === "function"
+        ? normalizeSafeArticleFile(item?.article_file || "")
+        : "";
+    const cls = expanded
+      ? "action-btn edition-share-btn edition-share-btn--expanded"
+      : "edition-share-btn";
+    const label = "分享";
+    return `
+      <button
+        type="button"
+        class="${cls}"
+        data-share-fp="${escapeHtml(fp)}"
+        ${safeFile ? `data-share-file="${escapeHtml(safeFile)}"` : ""}
+        aria-label="分享「${escapeHtml(item?.title || "此篇新聞")}」的定位連結"
+        title="複製分享連結（可直接定位到此篇新聞）"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        <span class="edition-share-label">${label}</span>
+      </button>
+    `;
+  }
+
+  function renderTwoLineEditionRow(item, fp) {
+    const cat = getCategory(item);
+    const srcCount = normalizeSources(item).length;
+    const title = item.title || "未命名多源彙整";
+    const lead = buildShortLead(item.background);
+    const timeStr = formatTime(item.published_at);
+
+    return `
+      <article class="list-two-line list-two-line--edition edition-preview-card" data-fp="${escapeHtml(fp)}">
+        <button type="button" class="edition-card-trigger" data-list-open="${escapeHtml(fp)}">
+          <div class="edition-card-meta">
+            <span class="edition-kicker">多源彙整</span>
+            ${renderSoftPill(cat, "edition-cat-pill")}
+            ${srcCount > 0 ? `<span class="story-source-count">${srcCount} 則來源</span>` : ""}
+            ${timeStr ? `<time class="edition-card-time story-time">${escapeHtml(timeStr)}</time>` : ""}
+          </div>
+          <h3 class="edition-card-title">${escapeHtml(title)}</h3>
+          ${lead ? `<p class="edition-card-lead">${escapeHtml(lead)}</p>` : ""}
+        </button>
+        <div class="edition-card-foot">
+          ${renderEditionShareButtonHtml(item, fp, { expanded: false })}
+          <button type="button" class="edition-card-cta-btn" data-list-open="${escapeHtml(fp)}">
+            <span>閱讀完整整理</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  function activateExternalMediaFallback(imgEl) {
+    if (!imgEl) return;
+    const card = imgEl.closest("[data-external-media-card]");
+    imgEl.hidden = true;
+    if (card) {
+      card.classList.add("is-fallback-card");
+      const fb = card.querySelector(".rss-external-fallback-card");
+      if (fb) fb.hidden = false;
+      const cap = card.querySelector(".rss-external-media-caption");
+      if (cap && !cap.dataset.fallbackApplied) {
+        cap.dataset.fallbackApplied = "1";
+        cap.textContent = cap.textContent.replace("新聞關聯圖", "外連圖片暫時無法載入");
+      }
+    }
+  }
+
+  function bindMediaFallbackHandlers(container) {
+    if (!container) return;
+    for (const img of container.querySelectorAll("img[data-external-media-img]")) {
+      img.addEventListener("error", () => activateExternalMediaFallback(img), { once: true });
+      img.addEventListener(
+        "load",
+        () => {
+          if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
+            activateExternalMediaFallback(img);
+          }
+        },
+        { once: true }
+      );
+      if (img.complete && img.naturalWidth === 0) {
+        activateExternalMediaFallback(img);
+      }
+    }
+
+    for (const coverImg of container.querySelectorAll("img[data-cover-fp]")) {
+      coverImg.addEventListener(
+        "error",
+        () => {
+          coverImg.hidden = true;
+          const slot = coverImg.closest("[data-cover-slot-fp]");
+          const grad = slot?.querySelector(".story-gradient-cover");
+          if (grad) grad.hidden = false;
+        },
+        { once: true }
+      );
+    }
+
+    for (const bgImg of container.querySelectorAll("img[data-cover-bg-fp]")) {
+      bgImg.addEventListener(
+        "error",
+        () => {
+          bgImg.hidden = true;
+          const grad = bgImg.closest(".story-gradient-cover");
+          grad?.classList.remove("has-bg-photo");
+          const badge = grad?.querySelector(".story-gradient-badge");
+          if (badge) badge.hidden = true;
+        },
+        { once: true }
+      );
+    }
+  }
+
+  function renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml = "") {
+    return `
+      <div class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}">
+        <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
+          <span>← 上一篇</span>
+        </button>
+        <div class="reading-nav-center">
+          <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
+            <span>收合</span>
+          </button>
+          ${shareBtnHtml}
+        </div>
+        <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
+          <span>下一篇 →</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderExpandedActiveCard(item, fp, prevFp = "", nextFp = "") {
+    const ctype = getContentType(item);
+    const renderCoverSlot = window.TonerApp?.renderCoverSlotHtml;
+    const renderExternalMedia = window.TonerApp?.renderExternalRelatedMediaHtml;
+
+    if (ctype === "digest") {
+      const digestText = item.background || item.digest || item.summary || "";
+      const primaryLink = getDigestLink(item);
+      const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
+        ? window.TonerApp.extractRssMediaInfo(item)
+        : null;
+      const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
+      const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
+      const tagsHtml = renderTopicKeywords(getTags(item));
+
+      const timeStr = formatTime(item.published_at);
+      const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time>`;
+      const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp, "選讀", extraMeta) : "";
+
+      const prependList = [];
+      if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
+        prependList.push({
+          source: primaryLink.publisher || "原始來源",
+          title: item.title || "報導原文",
+          url: primaryLink.url,
+        });
+      }
+      const relatedHtml = renderDigestRelatedLinks(item, prependList);
+      const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
+
+      return `
+        <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}">
+          ${coverHtml}
+          ${tagsHtml}
+          ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
+          ${
+            showStandaloneBtn || externalMediaHtml || relatedHtml
+              ? `
+            <div class="story-footer story-footer--digest">
+              ${showStandaloneBtn ? renderExternalLinkHtml(primaryLink.url, primaryLink.publisher) : ""}
+              ${externalMediaHtml}
+              ${relatedHtml}
+            </div>
+          `
+              : ""
+          }
+          ${renderReadingNavFooter(fp, prevFp, nextFp)}
+        </article>
+      `;
+    }
+
+    const isLoadingDetail = state.detailLoadingFp === fp && !state.detailCache.has(fp);
+    const detailSource = state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
+    const isFull = Boolean(state.editionDetailExpanded);
+    const srcCount = normalizeSources(detailSource).length;
+    const leadText = buildShortLead(detailSource.background);
+    const timeStr = formatTime(detailSource.published_at);
+    const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
+    const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta) : "";
+
+    let bodySectionHtml = "";
+    if (isLoadingDetail) {
+      bodySectionHtml = `
+        ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
+        ${renderExpandedBodySkeleton()}
+      `;
+    } else if (isFull) {
+      bodySectionHtml = renderExpandedBody(detailSource);
+    } else if (leadText) {
+      bodySectionHtml = `<p class="story-lead">${escapeHtml(leadText)}</p>`;
+    }
+
+    const isShareTarget = state.highlightedFp === fp;
+
+    const shareBtnHtml = renderEditionShareButtonHtml(detailSource, fp, { expanded: true });
+
+    return `
+      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
+        ${coverHtml}
+        ${bodySectionHtml}
+        ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}
+      </article>
+    `;
+  }
+
+  function renderStories() {
+    if (!els.storyList) return;
+    disconnectViewportObservers();
+
+    if (els.editionHeading) els.editionHeading.textContent = VIEW_LABELS[state.view] || "新聞";
+    if (els.editionDate) {
+      els.editionDate.textContent = state.editionDateYYMMDD
+        ? formatFullEditionDate(state.editionDateYYMMDD)
+        : formatFullEditionDate(getTaipeiTodayYYMMDD());
+    }
+
+    if (state.view === "about") return renderAboutPage();
+    if (state.view === "timeline") return renderChronicleTimeline();
+    if (state.view === "topics") {
+      const visibleTopics = renderLongTermTopics() || [];
+      bindMediaFallbackHandlers(els.storyList);
+      observeScrollSentinel();
+
+      const resolveCandidates =
+        window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
+      if (typeof resolveCandidates === "function" && visibleTopics.length) {
+        const topicById = new Map();
+        visibleTopics.forEach((topic, idx) => {
+          topicById.set(String(topic.id || `topic-${idx}`), topic);
+        });
+
+        const loadTopicCover = (cardEl) => {
+          const id = cardEl?.getAttribute("data-toggle-topic") || "";
+          const topic = topicById.get(id);
+          if (!topic || cardEl.dataset.coverRequested === "1") return;
+          cardEl.dataset.coverRequested = "1";
+          resolveCandidates(topic, id).then((candidates) => {
+            if (!candidates || (Array.isArray(candidates) && !candidates.length) || state.view !== "topics") return;
+            const gradCard = cardEl.querySelector(".story-gradient-cover");
+            if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
+              window.TonerApp.applyPhotoToCover(gradCard, candidates, "", { isHero: false });
+            }
+          });
+        };
+
+        const cards = [...els.storyList.querySelectorAll(".poker-topic-card[data-toggle-topic]")];
+        if (typeof IntersectionObserver === "function") {
+          cardViewportObserver = new IntersectionObserver(
+            (entries, obs) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                obs.unobserve(entry.target);
+                loadTopicCover(entry.target);
+              }
+            },
+            { rootMargin: "260px 0px", threshold: 0 }
+          );
+          for (const c of cards) cardViewportObserver.observe(c);
+        } else {
+          cards.slice(0, 8).forEach(loadTopicCover);
+        }
+      }
+      return;
+    }
+
+    if (!state.feedsLoaded && !(state.articles || []).length) {
+      els.storyList.innerHTML = renderStoryListSkeleton(6);
+      return;
+    }
+
+    const list = getFilteredArticles();
+    if (!list.length) {
+      const showReset = !isAllCategoriesSelected();
+      els.storyList.innerHTML = `
+        <div class="empty-state">
+          <p>目前篩選條件下沒有符合的報導。</p>
+          ${showReset ? `<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">顯示全部分類</button></div>` : ""}
+        </div>
+      `;
+      return;
+    }
+
+    const activeFp = state.activeItemFp;
+    let storyLimit = Math.max(18, Number(state.visibleStoryCount) || 18);
+    if (activeFp) {
+      const activeIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === activeFp);
+      if (activeIdx >= storyLimit) {
+        storyLimit = activeIdx + 6;
+        state.visibleStoryCount = storyLimit;
+      }
+    }
+    const visibleList = list.slice(0, storyLimit);
+    const hasMoreStories =
+      list.length > visibleList.length ||
+      (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length > 0);
+
+    const blocks = [];
+    let digestBuffer = [];
+    const flushDigests = () => {
+      if (!digestBuffer.length) return;
+      blocks.push(`<div class="digest-group" role="list" aria-label="新聞選讀清單">${digestBuffer.join("")}</div>`);
+      digestBuffer = [];
+    };
+
+    const itemByFp = new Map();
+    visibleList.forEach((item, idx) => {
+      const fp = String(item.fp || `item-${idx}`);
+      itemByFp.set(fp, item);
+      if (state.activeItemFp === fp) {
+        flushDigests();
+        const prevItem = idx > 0 ? list[idx - 1] : null;
+        const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
+        const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
+        const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
+        blocks.push(renderExpandedActiveCard(item, fp, prevFp, nextFp));
+        return;
+      }
+      if (getContentType(item) === "edition") {
+        flushDigests();
+        blocks.push(renderTwoLineEditionRow(item, fp));
+      } else {
+        digestBuffer.push(renderTwoLineDigestRow(item, fp));
+      }
+    });
+    flushDigests();
+
+    if (hasMoreStories) {
+      blocks.push(`<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>`);
+    }
+
+    els.storyList.innerHTML = blocks.join("");
+
+    bindMediaFallbackHandlers(els.storyList);
+    observeScrollSentinel();
+
+    // 在使用者滑到文章附近時，於背景預載壓縮版開源示意圖，點開閱讀器即刻呈現
+    if (typeof window.TonerApp?.preloadCoverForItem === "function") {
+      const previewCards = [...els.storyList.querySelectorAll(".edition-preview-card[data-fp]")];
+      if (typeof IntersectionObserver === "function" && previewCards.length) {
+        cardViewportObserver = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              obs.unobserve(entry.target);
+              const fp = entry.target.getAttribute("data-fp") || "";
+              const item = itemByFp.get(fp);
+              if (item) scheduleIdleCoverPreload(item, fp);
+            }
+          },
+          { rootMargin: "160px 0px", threshold: 0 }
+        );
+        for (const card of previewCards) {
+          const fp = card.getAttribute("data-fp") || "";
+          if (fp && !scheduledPreloadFps.has(fp)) {
+            cardViewportObserver.observe(card);
+          }
+        }
+      }
+    }
+
+    if (activeFp) {
+      const activeIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === activeFp);
+      const activeItem = activeIdx >= 0 ? list[activeIdx] : null;
+      const targetItem =
+        activeItem && state.detailCache.has(activeFp)
+          ? state.detailCache.get(activeFp)
+          : activeItem;
+
+      const resolveCandidates =
+        window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
+      if (targetItem && typeof resolveCandidates === "function") {
+        resolveCandidates(targetItem, activeFp).then((candidates) => {
+          if (!candidates || (Array.isArray(candidates) && !candidates.length) || state.activeItemFp !== activeFp) return;
+          const slot = els.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(activeFp)}"]`);
+          const gradCard = slot?.querySelector(".story-gradient-cover");
+          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
+            window.TonerApp.applyPhotoToCover(gradCard, candidates, "", { isHero: true });
+          }
+        });
+      }
+
+      // 預載相鄰上一篇／下一篇的開源圖，切換篇目不等待
+      if (typeof window.TonerApp?.preloadCoverForItem === "function") {
+        const prevItem = activeIdx > 0 ? list[activeIdx - 1] : null;
+        const nextItem = activeIdx >= 0 && activeIdx < list.length - 1 ? list[activeIdx + 1] : null;
+        if (nextItem) scheduleIdleCoverPreload(nextItem, String(nextItem.fp || `item-${activeIdx + 1}`));
+        if (prevItem) scheduleIdleCoverPreload(prevItem, String(prevItem.fp || `item-${activeIdx - 1}`));
+      }
+    }
+  }
+
+  function renderWeatherSvgIcon(iconType) {
+    switch (iconType) {
+      case "sun":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+      case "partly":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M17.5 19H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 19Z"/><path d="M12 6a4 4 0 0 1 3.7 2.5"/></svg>`;
+      case "fog":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M3 14h18M5 18h14"/><path d="M7 10a5 5 0 0 1 10 0"/></svg>`;
+      case "rain":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>`;
+      case "storm":
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M13 15l-2 4h3l-2 3"/></svg>`;
+      case "cloud":
+      default:
+        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 18H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 18Z"/></svg>`;
+    }
+  }
+
+  function clearEmergencyBlockInteractiveAttrs(block) {
+    if (!block) return;
+    block.removeAttribute("role");
+    block.removeAttribute("tabindex");
+    block.removeAttribute("aria-expanded");
+    block.removeAttribute("aria-label");
+  }
+
+  function renderIntroEmergencyBlock() {
+    const block = els.introEmergencyBlock;
+    const listEl = els.introEmergencyList;
+    const metaEl = els.introEmergencyMeta;
+    const toggleBtn = els.introEmergencyToggle;
+    const controlsEl = els.introEmergencyControls;
+    const catsEl = els.introEmergencyCats;
+    const expiredBtn = els.introEmergencyExpiredToggle;
+    if (!block || !listEl) return;
+
+    block.hidden = false;
+
+    if (!state.introEmergencyLoaded) {
+      block.classList.add("is-collapsed");
+      block.classList.remove("is-clickable");
+      clearEmergencyBlockInteractiveAttrs(block);
+      if (metaEl) metaEl.textContent = "載入即時示警中";
+      if (toggleBtn) toggleBtn.hidden = true;
+      if (controlsEl) controlsEl.hidden = true;
+      listEl.innerHTML = `
+        <div class="intro-emergency-ticker-skeleton" aria-busy="true" aria-label="正在載入急難快報">
+          <span class="skeleton-box skeleton-tag"></span>
+          <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
+        </div>
+      `;
+      return;
+    }
+
+    const errInfo = state.introEmergencyError;
+    if (errInfo) {
+      block.classList.remove("is-collapsed", "is-clickable");
+      clearEmergencyBlockInteractiveAttrs(block);
+      const errTime = errInfo.timestamp ? formatTime(errInfo.timestamp) : "";
+      if (metaEl) {
+        metaEl.textContent = errTime ? `來源讀取異常 · ${errTime}` : "來源讀取異常";
+      }
+      if (toggleBtn) toggleBtn.hidden = true;
+      if (controlsEl) controlsEl.hidden = true;
+
+      listEl.innerHTML = `
+        <div class="intro-emergency-error-log" role="alert">
+          <div class="intro-emergency-error-title">無法取得急難快報來源資料</div>
+          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || "NCDR CSV 讀取失敗。")}</p>
+          <pre class="intro-emergency-error-detail">${escapeHtml(
+            `[ERROR LOG] ${errInfo.timestamp || ""}\nURL: ${errInfo.url || ""}\nDetail: ${errInfo.detail || "Unknown error"}`
+          )}</pre>
+        </div>
+      `;
+      return;
+    }
+
+    const allAlerts = Array.isArray(state.introEmergencyAllAlerts) ? state.introEmergencyAllAlerts : [];
+    const activeAlerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
+    const expiredCount = allAlerts.filter((item) => item.isExpired).length;
+
+    if (!state.introEmergencyExpanded) {
+      const canExpand = allAlerts.length > 0;
+      block.classList.add("is-collapsed");
+      block.classList.toggle("is-clickable", canExpand);
+      if (canExpand) {
+        block.setAttribute("role", "button");
+        block.setAttribute("tabindex", "0");
+        block.setAttribute("aria-expanded", "false");
+        block.setAttribute("aria-label", "急難快報，點擊展開完整示警清單");
+      } else {
+        clearEmergencyBlockInteractiveAttrs(block);
+      }
+
+      if (toggleBtn) {
+        toggleBtn.hidden = true;
+        toggleBtn.setAttribute("aria-expanded", "false");
+      }
+      if (controlsEl) controlsEl.hidden = true;
+
+      if (!activeAlerts.length) {
+        if (metaEl) {
+          metaEl.textContent = expiredCount > 0 ? `目前無有效示警 · 含 ${expiredCount} 則逾期（點擊查看）` : "目前無有效示警";
+        }
+        listEl.innerHTML = `<div class="intro-emergency-empty">目前無有效示警</div>`;
+        return;
+      }
+
+      const total = activeAlerts.length;
+      const rawIdx = Number(state.introEmergencyTickerIdx) || 0;
+      const tickerIdx = ((rawIdx % total) + total) % total;
+      state.introEmergencyTickerIdx = tickerIdx;
+      const current = activeAlerts[tickerIdx];
+      const summaryText = current.summary || current.title || "";
+
+      if (metaEl) {
+        metaEl.textContent =
+          total > 1 ? `生效中 ${total} 則 · ${tickerIdx + 1}/${total} · 點擊展開` : "生效中 1 則 · 點擊展開";
+      }
+
+      listEl.innerHTML = `
+        <div class="intro-emergency-ticker">
+          <div class="intro-emergency-ticker-row ${total > 1 ? "is-flipping" : ""}" data-ticker-index="${tickerIdx}">
+            <span class="intro-emergency-cat intro-emergency-ticker-cat">${escapeHtml(current.category)}</span>
+            <p class="intro-emergency-ticker-summary">${escapeHtml(summaryText)}</p>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    block.classList.remove("is-collapsed", "is-clickable");
+    clearEmergencyBlockInteractiveAttrs(block);
+
+    const categorySource = state.introEmergencyShowExpired ? allAlerts : activeAlerts;
+    const categories = [];
+    for (const item of categorySource) {
+      const c = String(item?.category || "").trim();
+      if (c && !categories.includes(c)) categories.push(c);
+    }
+    if (state.introEmergencyCategory !== "all" && !categories.includes(state.introEmergencyCategory)) {
+      state.introEmergencyCategory = "all";
+    }
+
+    const filteredAlerts =
+      typeof getFilteredEmergencyAlerts === "function" ? getFilteredEmergencyAlerts() : activeAlerts;
+
+    const updatedStr = state.introEmergencyUpdatedAt ? formatTime(state.introEmergencyUpdatedAt) : "";
+    if (metaEl) {
+      const baseMeta = activeAlerts.length
+        ? `NCDR 生效中 ${activeAlerts.length} 則`
+        : "目前無有效示警";
+      metaEl.textContent = updatedStr ? `${baseMeta} · 更新 ${updatedStr}` : baseMeta;
+    }
+
+    if (controlsEl) {
+      const showControls = allAlerts.length > 0;
+      controlsEl.hidden = !showControls;
+      if (showControls) {
+        if (catsEl) {
+          const chips = [
+            { value: "all", label: `全部（${categorySource.length}）` },
+            ...categories.map((catName) => ({
+              value: catName,
+              label: `${catName}（${categorySource.filter((it) => it.category === catName).length}）`,
+            })),
+          ];
+          catsEl.innerHTML = chips
+            .map(
+              (chip) =>
+                `<button type="button" class="intro-emergency-cat-btn" data-emergency-cat="${escapeHtml(chip.value)}" aria-pressed="${
+                  state.introEmergencyCategory === chip.value ? "true" : "false"
+                }">${escapeHtml(chip.label)}</button>`
+            )
+            .join("");
+        }
+
+        if (expiredBtn) {
+          expiredBtn.hidden = expiredCount === 0;
+          expiredBtn.setAttribute("aria-pressed", state.introEmergencyShowExpired ? "true" : "false");
+          expiredBtn.textContent = state.introEmergencyShowExpired
+            ? "僅看有效示警"
+            : `顯示已過期（${expiredCount}）`;
+        }
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.hidden = false;
+      toggleBtn.setAttribute("aria-expanded", "true");
+      toggleBtn.textContent = "收合快報";
+    }
+
+    if (!filteredAlerts.length) {
+      const hasUserFilter =
+        state.introEmergencyCategory !== "all" || Boolean(String(state.introEmergencyKeyword || "").trim());
+      let emptyMsg = "目前無有效示警";
+      if (hasUserFilter && categorySource.length > 0) {
+        emptyMsg = "沒有符合目前類別或關鍵字條件的示警";
+      } else if (!state.introEmergencyShowExpired && expiredCount > 0) {
+        emptyMsg = `目前無有效示警（共 ${expiredCount} 筆資料皆已逾期）`;
+      }
+      listEl.innerHTML = `<div class="intro-emergency-empty">${escapeHtml(emptyMsg)}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filteredAlerts
+      .map((item) => {
+        const updatedText = item.updatedAt ? `更新 ${formatTime(item.updatedAt)}` : "";
+        const metaParts = [item.author || item.source, updatedText].filter(Boolean);
+        const effStr = item.effectiveStr || item.effective || "";
+        const expStr = item.expiresStr || item.expires || "";
+        const windowStr =
+          effStr && expStr
+            ? `${effStr} ～ ${expStr}`
+            : effStr
+              ? `${effStr} 起`
+              : expStr
+                ? `至 ${expStr}`
+                : "";
+        const capHref = item.cap_url || item.url || "";
+        const linkHtml =
+          capHref && isSafeHttpUrl(capHref)
+            ? `<a class="intro-emergency-link" href="${escapeHtml(capHref)}" target="_blank" rel="noopener noreferrer">查看原始 CAP 示警 ↗</a>`
+            : "";
+
+        return `
+          <article class="intro-emergency-item ${item.isExpired ? "is-expired" : ""}">
+            <div class="intro-emergency-meta-row">
+              <span class="intro-emergency-cat">${escapeHtml(item.category)}</span>
+              ${item.isExpired ? `<span class="intro-emergency-expired-tag">已過期</span>` : ""}
+              <span>${escapeHtml(metaParts.join(" · "))}</span>
+            </div>
+            <h3 class="intro-emergency-title">${escapeHtml(item.title)}</h3>
+            ${windowStr ? `<p class="intro-emergency-window">有效時段：${escapeHtml(windowStr)}</p>` : ""}
+            ${item.summary ? `<p class="intro-emergency-summary">${escapeHtml(item.summary)}</p>` : ""}
+            ${linkHtml}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderIntroWeatherBlock() {
+    const gridEl = els.introWeatherGrid;
+    const metaEl = els.introWeatherMeta;
+    const noteEl = els.introWeatherNote;
+    if (!gridEl) return;
+
+    const w = state.introWeather;
+    if (!w || !Array.isArray(w.days) || !w.days.length) {
+      if (metaEl) metaEl.textContent = "Open-Meteo · 全臺綜合";
+      if (noteEl) {
+        noteEl.hidden = true;
+        noteEl.textContent = "";
+      }
+      if (!state.introWeatherLoaded) {
+        gridEl.innerHTML = Array.from({ length: 7 }, (_, i) => `
+          <div class="intro-weather-day is-skeleton ${i === 0 ? "is-today" : ""}" aria-hidden="true">
+            <span class="skeleton-line skeleton-line--xs skeleton-w-50"></span>
+            <span class="skeleton-line skeleton-line--xs skeleton-w-65"></span>
+            <span class="skeleton-box intro-weather-skeleton-icon"></span>
+            <span class="skeleton-line skeleton-line--xs skeleton-w-65"></span>
+            <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
+          </div>
+        `).join("");
+        return;
+      }
+      gridEl.innerHTML = `<div class="intro-weather-empty">暫時無法取得全臺七日氣象資料。</div>`;
+      return;
+    }
+
+    if (metaEl) {
+      metaEl.textContent = `${w.regionLabel || "全臺綜合"} · ${w.source || "Open-Meteo"}`;
+    }
+    if (noteEl) {
+      if (w.summaryNote) {
+        noteEl.hidden = false;
+        noteEl.textContent = w.summaryNote;
+      } else {
+        noteEl.hidden = true;
+        noteEl.textContent = "";
+      }
+    }
+
+    gridEl.innerHTML = w.days
+      .slice(0, 7)
+      .map((d) => {
+        const tempStr =
+          Number.isFinite(Number(d.tempLow)) && Number.isFinite(Number(d.tempHigh))
+            ? `${d.tempLow}°–${d.tempHigh}°`
+            : "—";
+        const popStr = Number.isFinite(Number(d.popMax)) ? `降雨 ${d.popMax}%` : "";
+        return `
+          <div class="intro-weather-day ${d.isToday ? "is-today" : ""}">
+            <span class="intro-weather-wd">${escapeHtml(d.weekday || "")}</span>
+            <span class="intro-weather-date">${escapeHtml(d.dateLabel || d.date || "")}</span>
+            ${renderWeatherSvgIcon(d.icon)}
+            <span class="intro-weather-cond">${escapeHtml(d.condition || "")}</span>
+            <span class="intro-weather-temp">${escapeHtml(tempStr)}</span>
+            ${popStr ? `<span class="intro-weather-pop">${escapeHtml(popStr)}</span>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderIntroSummaryBlock() {
+    const bodyEl = els.introSummaryBody;
+    const metaEl = els.introSummaryMeta;
+    const toggleBtn = els.introSummaryToggle;
+    const footEl = els.introSummaryFoot || document.getElementById("intro-summary-foot");
+    if (!bodyEl) return;
+
+    const data = state.introSummary;
+    if (!data) {
+      if (metaEl) metaEl.textContent = state.introSummaryLoaded ? "" : "載入彙整提要中";
+      if (toggleBtn) toggleBtn.hidden = true;
+      if (footEl) footEl.hidden = true;
+      if (!state.introSummaryLoaded) {
+        bodyEl.innerHTML = `
+          <div class="intro-summary-skeleton" aria-busy="true" aria-label="正在載入即時焦點新聞">
+            <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
+            <span class="skeleton-line skeleton-line--md skeleton-w-80"></span>
+            <span class="skeleton-line skeleton-line--sm skeleton-w-90"></span>
+            <span class="skeleton-line skeleton-line--sm skeleton-w-65"></span>
+          </div>
+        `;
+        return;
+      }
+      bodyEl.innerHTML = `<p class="intro-summary-lead">目前暫無即時焦點新聞紀錄。</p>`;
+      return;
+    }
+
+    if (metaEl) {
+      const timeLabel = data.updated_at ? ` · ${formatTime(data.updated_at)}` : "";
+      metaEl.textContent = `${data.window_label || "過去 24 小時"}${timeLabel}`;
+    }
+
+    const highlights = Array.isArray(data.highlights) ? data.highlights : [];
+    const fullSections = Array.isArray(data.full_sections) ? data.full_sections : [];
+    const hasFull = fullSections.length > 0;
+
+    if (footEl) {
+      footEl.hidden = !hasFull;
+    }
+    if (toggleBtn) {
+      toggleBtn.hidden = !hasFull;
+      toggleBtn.setAttribute("aria-expanded", state.introSummaryExpanded ? "true" : "false");
+      toggleBtn.textContent = state.introSummaryExpanded ? "收合完整彙整" : "展開完整彙整";
+    }
+
+    const highlightsHtml = highlights.length
+      ? `<ul class="intro-summary-highlights">${highlights
+          .slice(0, 3)
+          .map(
+            (h) => `
+          <li class="intro-summary-highlight-item">
+            ${renderSoftPill(h.category || "重點", "intro-summary-cat")}
+            <span>${escapeHtml(h.text || h.summary || "")}</span>
+          </li>`
+          )
+          .join("")}</ul>`
+      : "";
+
+    const fullHtml = hasFull
+      ? `<div class="intro-summary-full" ${state.introSummaryExpanded ? "" : "hidden"}>
+          ${fullSections
+            .map(
+              (sec) => `
+            <div class="intro-summary-sec">
+              <div class="intro-summary-sec-head">
+                ${renderSoftPill(sec.category || "綜合", "intro-summary-cat")}
+                <h3 class="intro-summary-sec-title">${escapeHtml(sec.headline || "")}</h3>
+              </div>
+              <p class="intro-summary-sec-desc">${escapeHtml(sec.summary || "")}</p>
+            </div>`
+            )
+            .join("")}
+        </div>`
+      : "";
+
+    bodyEl.innerHTML = `
+      <p class="intro-summary-lead">${escapeHtml(data.lead_summary || "")}</p>
+      ${highlightsHtml}
+      ${fullHtml}
+    `;
+  }
+
+  function renderIntroFocusBlock() {
+    const listEl = els.introFocusList;
+    const metaEl = els.introFocusMeta;
+    if (!listEl) return;
+
+    const items = typeof getIntroFocusItems === "function" ? getIntroFocusItems(4) : [];
+    if (metaEl) {
+      metaEl.textContent = items.length ? `高權重多源彙整精選 ${items.length} 則` : "多源彙整精選";
+    }
+
+    if (!items.length) {
+      if (!state.feedsLoaded) {
+        listEl.innerHTML = Array.from({ length: 4 }, () => `
+          <div class="intro-focus-card is-skeleton" aria-hidden="true">
+            <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
+            <div class="intro-focus-skeleton-lines">
+              <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
+              <span class="skeleton-line skeleton-line--md skeleton-w-65"></span>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+      listEl.innerHTML = `<div class="intro-focus-empty">目前尚無可呈現的多源彙整焦點。</div>`;
+      return;
+    }
+
+    const renderCover = window.TonerApp?.renderGradientCoverCardHtml;
+    const resolveCandidates =
+      window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
+
+    listEl.innerHTML = items
+      .map((item) => {
+        const coverTarget = item.sourceItem || item;
+        const timeStr = item.publishedAt ? formatTime(item.publishedAt) : "";
+        const extraMetaParts = [];
+        if (timeStr) extraMetaParts.push(`<time class="story-time">${escapeHtml(timeStr)}</time>`);
+        if (item.outletCount > 0) extraMetaParts.push(`<span class="story-gradient-tag">${item.outletCount} 則</span>`);
+        const extraMeta = extraMetaParts.join("");
+
+        const coverHtml =
+          typeof renderCover === "function"
+            ? renderCover(coverTarget, item.fp, item.category || "焦點", extraMeta)
+            : `
+              <div class="story-gradient-cover" data-gradient-cover-fp="${escapeHtml(item.fp)}">
+                <div class="story-gradient-cover-head">
+                  <div class="story-gradient-head-left">
+                    <span class="story-gradient-tag">${escapeHtml(item.category || "焦點")}</span>
+                  </div>
+                  <div class="story-gradient-head-right">${extraMeta}</div>
+                </div>
+                <div class="story-gradient-cover-title">${escapeHtml(item.title)}</div>
+              </div>
+            `;
+
+        return `
+          <button type="button" class="intro-focus-card" data-intro-focus-fp="${escapeHtml(item.fp)}">
+            ${coverHtml}
+          </button>
+        `;
+      })
+      .join("");
+
+    bindMediaFallbackHandlers(listEl);
+
+    if (focusViewportObserver) {
+      focusViewportObserver.disconnect();
+      focusViewportObserver = null;
+    }
+
+    if (typeof resolveCandidates === "function") {
+      const focusByFp = new Map();
+      items.forEach((item) => {
+        const fp = String(item.fp || "").trim();
+        if (fp) focusByFp.set(fp, item);
+      });
+
+      const loadFocusCover = (cardEl) => {
+        const fp = cardEl?.getAttribute("data-intro-focus-fp") || "";
+        const item = focusByFp.get(fp);
+        if (!item || cardEl.dataset.coverRequested === "1") return;
+        cardEl.dataset.coverRequested = "1";
+        const coverTarget = item.sourceItem || item;
+        resolveCandidates(coverTarget, fp).then((candidates) => {
+          if (!candidates || (Array.isArray(candidates) && !candidates.length)) return;
+          const gradCard = cardEl.querySelector(".story-gradient-cover");
+          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
+            window.TonerApp.applyPhotoToCover(gradCard, candidates, "", { isHero: false });
+          }
+        });
+      };
+
+      const focusCards = [...listEl.querySelectorAll(".intro-focus-card[data-intro-focus-fp]")];
+      if (typeof IntersectionObserver === "function" && focusCards.length) {
+        focusViewportObserver = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              obs.unobserve(entry.target);
+              loadFocusCover(entry.target);
+            }
+          },
+          { rootMargin: "280px 0px", threshold: 0 }
+        );
+        for (const fc of focusCards) focusViewportObserver.observe(fc);
+      } else {
+        focusCards.forEach(loadFocusCover);
+      }
+    }
+  }
+
+  function renderIntroDashboard() {
+    renderIntroEmergencyBlock();
+    renderIntroWeatherBlock();
+    renderIntroSummaryBlock();
+    renderIntroFocusBlock();
+    if (typeof window.TonerApp?.syncNavDockState === "function") {
+      requestAnimationFrame(() => window.TonerApp.syncNavDockState());
+    }
+  }
+
+  window.TonerApp = Object.assign(window.TonerApp || {}, {
+    applyPreferences,
+    syncNavUI,
+    updateTabIndicator,
+    renderDashboard,
+    renderStories,
+    renderIntroDashboard,
+    renderIntroEmergencyBlock,
+    renderIntroWeatherBlock,
+    renderIntroSummaryBlock,
+    renderIntroFocusBlock,
+  });
+})();

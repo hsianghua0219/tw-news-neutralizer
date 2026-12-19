@@ -1,415 +1,42 @@
-(() => {
-  const {
-    VIEW_LABELS,
-    WEEKDAY_LABELS,
-    state,
-    els,
-    isCategoryEnabled,
-    saveStoredPrefs,
-    escapeHtml,
-    formatParagraphsHtml,
-    isSafeHttpUrl,
-    getCategory,
-    getSoftToneClass,
-    getTags,
-    getContentType,
-    buildShortLead,
-    formatTime,
-    formatFullEditionDate,
-    getTaipeiTodayYYMMDD,
-    getResetAnchorInfo,
-    normalizeSources,
-    normalizeStructuredPerspectives,
-    parseTopicPerspectives,
-    getDigestLink,
-    getRelatedNewsLinks,
-    findGeneratedEdition,
-    getFilteredArticles,
-    getLongTermTopics,
-    getTimelineNodes,
-    getFilteredEmergencyAlerts,
-    getIntroFocusItems,
-    normalizeSafeArticleFile,
-  } = window.TonerApp;
-
-  const DEFAULT_STORAGE_CAP_MB = 1024;
-
-  const TECH_PIPELINE_STEPS = [
-    "RSS / Bing 檢索",
-    "篩選去重",
-    "AI 整理",
-    "Cloud Firestore 資料庫",
-    "GitHub 歸檔",
-    "前端閱讀器",
-  ];
-
-  const MEDIA_RSS_LIST = [
-    { name: "中央通訊社（CNA）", tag: "綜合通訊社", url: "https://www.cna.com.tw/about/rss.aspx" },
-    { name: "公視新聞網（PTS）", tag: "公共媒體", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
-    { name: "環境資訊中心（E-info）", tag: "環境生態", url: "https://e-info.org.tw/rss/eic.xml" },
-    { name: "上下游（News&Market）", tag: "農業食安", url: "https://www.newsmarket.com.tw/feed/" },
-    { name: "中央廣播電臺（Rti）", tag: "公共廣播", url: "https://www.rti.org.tw/rss/" },
-  ];
-
-  const RESOURCE_CREDITS = [
-    { name: "Bing API", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
-    { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
-    { name: "Firebase Cloud Firestore", role: "即時資料庫與狀態暫存", url: "https://firebase.google.com/docs/firestore", anchorTarget: "" },
-    { name: "GitHub Actions / Pages", role: "定期歸檔同步與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
-    { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
-    { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
-  ];
-
-  let indicatorEl = null;
-
-  function renderSoftPill(label, extraClass = "") {
-    const clean = String(label || "").trim();
-    if (!clean) return "";
-    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(clean) : "tone-0";
-    const cls = ["soft-pill", toneClass, extraClass].filter(Boolean).join(" ");
-    return `<span class="${cls}">${escapeHtml(clean)}</span>`;
-  }
-
-  function renderTopicKeywords(tags) {
-    if (!tags.length) return "";
-    return `<div class="tag-row">${tags.map((t) => renderSoftPill(`#${t}`, "tag-chip")).join("")}</div>`;
-  }
-
-  function updateTabIndicator(options) {
-    const immediate = Boolean(options && typeof options === "object" && options.immediate);
-    if (!els.navInner) return;
-    if (!indicatorEl) {
-      indicatorEl = els.navInner.querySelector(".pub-tab-indicator") || document.createElement("span");
-      indicatorEl.className = "pub-tab-indicator";
-      indicatorEl.setAttribute("aria-hidden", "true");
-      if (!indicatorEl.parentElement) els.navInner.appendChild(indicatorEl);
-    }
-    const activeBtn = els.viewButtons.find((btn) => btn.getAttribute("data-view") === state.view);
-    if (!activeBtn) return;
-
-    const left = Math.max(0, Math.round(activeBtn.offsetLeft + 10));
-    const width = Math.max(16, Math.round(activeBtn.offsetWidth - 20));
-
-    if (immediate) {
-      indicatorEl.classList.add("is-repositioning");
-      indicatorEl.style.setProperty("--indicator-w", `${width}px`);
-      indicatorEl.style.setProperty("--indicator-x", `${left}px`);
-      void indicatorEl.offsetWidth;
-      indicatorEl.classList.remove("is-repositioning");
-      return;
-    }
-
-    indicatorEl.style.setProperty("--indicator-w", `${width}px`);
-    indicatorEl.style.setProperty("--indicator-x", `${left}px`);
-  }
-
-  function applyPreferences() {
-    document.documentElement.setAttribute("data-theme", state.theme);
-    document.documentElement.setAttribute("data-font", state.font);
-    document.documentElement.setAttribute("data-text-size", state.textSize);
-
-    const themeMeta = document.getElementById("theme-color-meta");
-    if (themeMeta) {
-      themeMeta.setAttribute("content", state.theme === "dark" ? "#151619" : "#f7f5f0");
-    }
-
-    for (const btn of els.prefButtons) {
-      const prop = btn.getAttribute("data-pref");
-      const val = btn.getAttribute("data-value");
-      const active =
-        (prop === "theme" && state.theme === val) ||
-        (prop === "font" && state.font === val) ||
-        (prop === "text-size" && state.textSize === val);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    }
-
-    saveStoredPrefs({ theme: state.theme, font: state.font, textSize: state.textSize });
-    if (state.view === "live") {
-      renderStories();
-    }
-  }
-
-  function isAllCategoriesSelected() {
-    const defaults = state.defaultCategoryList || [];
-    if (!defaults.length) return true;
-    return defaults.every((cat) => state.activeCategories.has(cat));
-  }
-
-  function syncNavUI() {
-    const isAbout = state.view === "about";
-    const allSelected = isAllCategoriesSelected();
-
-    for (const btn of els.viewButtons) {
-      btn.setAttribute("aria-current", btn.getAttribute("data-view") === state.view ? "true" : "false");
-    }
-
-    if (els.catAllButton) {
-      els.catAllButton.setAttribute("aria-pressed", allSelected ? "true" : "false");
-      els.catAllButton.classList.toggle("is-active", allSelected);
-    }
-
-    for (const btn of els.catButtons) {
-      const cat = String(btn.getAttribute("data-cat") || "").trim();
-      const active = !allSelected && isCategoryEnabled(cat);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.classList.toggle("is-active", active);
-    }
-
-    if (els.categoryBar) els.categoryBar.hidden = isAbout;
-    if (els.controlsWrap) els.controlsWrap.hidden = isAbout;
-    if (els.zoomBar) els.zoomBar.hidden = state.view !== "timeline";
-
-    for (const btn of els.zoomButtons) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-zoom") === state.timelineZoom ? "true" : "false");
-    }
-
-    requestAnimationFrame(updateTabIndicator);
-  }
-
-  function renderExternalLinkHtml(url, publisher) {
-    if (!isSafeHttpUrl(url)) return "";
-    const label = `訪問${String(publisher || "原站").trim()}閱讀全文 ↗`;
-    return `<a class="visit-source-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
-  }
-
-  function renderRelatedReportRow(entry) {
-    const href = isSafeHttpUrl(entry.url) ? entry.url : "";
-    const publisher = String(entry.source || "新聞來源").trim();
-    const headline = String(entry.title || href || "查看報導").trim();
-    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(publisher) : "tone-0";
-
-    const innerHtml = `
-      <span class="related-report-pub soft-pill ${toneClass}" title="${escapeHtml(publisher)}">${escapeHtml(publisher)}</span>
-      <span class="related-report-title">${escapeHtml(headline)}</span>
-    `;
-
-    if (href) {
-      return `
-        <a class="related-report-item" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${publisher}：${headline}`)}">
-          ${innerHtml}
+(()=>{const{VIEW_LABELS:xt,WEEKDAY_LABELS:kt,state:i,els:f,isCategoryEnabled:At,saveStoredPrefs:St,escapeHtml:o,formatParagraphsHtml:E,isSafeHttpUrl:_,getCategory:Q,getSoftToneClass:B,getTags:q,getContentType:P,buildShortLead:X,formatTime:A,formatFullEditionDate:F,getTaipeiTodayYYMMDD:U,getResetAnchorInfo:Tt,normalizeSources:D,normalizeStructuredPerspectives:tt,parseTopicPerspectives:Ct,getDigestLink:et,getRelatedNewsLinks:Mt,findGeneratedEdition:Et,getFilteredArticles:nt,getLongTermTopics:st,getTimelineNodes:it,getFilteredEmergencyAlerts:rt,getIntroFocusItems:ot,normalizeSafeArticleFile:at}=window.TonerApp,lt=1024,ct=["RSS / Bing \u6AA2\u7D22","\u7BE9\u9078\u53BB\u91CD","AI \u6574\u7406","Cloud Firestore \u8CC7\u6599\u5EAB","GitHub \u6B78\u6A94","\u524D\u7AEF\u95B1\u8B80\u5668"],Lt=[{name:"\u4E2D\u592E\u901A\u8A0A\u793E\uFF08CNA\uFF09",tag:"\u7D9C\u5408\u901A\u8A0A\u793E",url:"https://www.cna.com.tw/about/rss.aspx"},{name:"\u516C\u8996\u65B0\u805E\u7DB2\uFF08PTS\uFF09",tag:"\u516C\u5171\u5A92\u9AD4",url:"https://news.pts.org.tw/xml/newsfeed.xml"},{name:"\u74B0\u5883\u8CC7\u8A0A\u4E2D\u5FC3\uFF08E-info\uFF09",tag:"\u74B0\u5883\u751F\u614B",url:"https://e-info.org.tw/rss/eic.xml"},{name:"\u4E0A\u4E0B\u6E38\uFF08News&Market\uFF09",tag:"\u8FB2\u696D\u98DF\u5B89",url:"https://www.newsmarket.com.tw/feed/"},{name:"\u4E2D\u592E\u5EE3\u64AD\u96FB\u81FA\uFF08Rti\uFF09",tag:"\u516C\u5171\u5EE3\u64AD",url:"https://www.rti.org.tw/rss/"}],Ht=[{name:"Bing API",role:"\u65B0\u805E\u7DDA\u7D22\u6AA2\u7D22",url:"https://www.bing.com/",anchorTarget:""},{name:"Gemini API",role:"\u6458\u8981\u8207\u89C0\u9EDE\u6574\u7406",url:"https://ai.google.dev/",anchorTarget:""},{name:"Firebase Cloud Firestore",role:"\u5373\u6642\u8CC7\u6599\u5EAB\u8207\u72C0\u614B\u66AB\u5B58",url:"https://firebase.google.com/docs/firestore",anchorTarget:""},{name:"GitHub Actions / Pages",role:"\u5B9A\u671F\u6B78\u6A94\u540C\u6B65\u8207\u975C\u614B\u8A17\u7BA1",url:"https://docs.github.com/pages",anchorTarget:""},{name:"Noto Fonts",role:"\u7E41\u9AD4\u4E2D\u6587\u896F\u7DDA\u8207\u7121\u896F\u7DDA\u6392\u7248",url:"https://fonts.google.com/noto",anchorTarget:""},{name:"\u5404\u516C\u958B\u65B0\u805E\u5A92\u9AD4",role:"\u8DF3\u8F49\u81F3\u4E0B\u65B9\u539F\u59CB\u5A92\u9AD4 RSS \u6E05\u55AE",url:"#about-media-rss-section",anchorTarget:"about-media-rss-section"}];let S=null,C=null,L=null,N=null;const z=new Set;function It(){C&&(C.disconnect(),C=null),L&&(L.disconnect(),L=null)}function Y(){const t=document.getElementById("story-scroll-sentinel");t&&typeof IntersectionObserver=="function"&&(C=new IntersectionObserver(e=>{e.some(n=>n.isIntersecting)&&(C&&(C.disconnect(),C=null),_t())},{rootMargin:"420px 0px",threshold:0}),C.observe(t))}function _t(){if(i.view==="live"){const t=nt(),e=Math.max(18,Number(i.visibleStoryCount)||18);if(t.length>e){i.visibleStoryCount=e+18,I();return}Array.isArray(i.archivePendingPaths)&&i.archivePendingPaths.length&&typeof window.TonerApp?.loadMoreArchiveEditions=="function"&&window.TonerApp.loadMoreArchiveEditions({batchSize:4}).then(n=>{n>0&&(i.visibleStoryCount=Math.max(e+18,Number(i.visibleStoryCount)||18),I())});return}if(i.view==="topics"){const t=st(),e=Math.max(16,Number(i.visibleTopicCount)||16);t.length>e&&(i.visibleTopicCount=e+16,I());return}if(i.view==="timeline"){const t=Math.max(36,Number(i.visibleTimelineCount)||36),e=it(),n=i.timelineZoom==="year"?55:i.timelineZoom==="month"?36:i.timelineZoom==="week"?18:0;if((n>0?e.filter(a=>a.weight>=n).length:e.length)>t){i.visibleTimelineCount=t+36,I();return}Array.isArray(i.archivePendingPaths)&&i.archivePendingPaths.length&&typeof window.TonerApp?.loadMoreArchiveEditions=="function"&&window.TonerApp.loadMoreArchiveEditions({batchSize:6}).then(a=>{a>0&&(i.visibleTimelineCount=Math.max(t+36,Number(i.visibleTimelineCount)||36),I())})}}function W(t,e){if(!t||!e||z.has(e)||typeof window.TonerApp?.preloadCoverForItem!="function")return;z.add(e);const n=()=>{window.TonerApp.preloadCoverForItem(t,e,{priority:"low",isHero:!0})};typeof requestIdleCallback=="function"?requestIdleCallback(n,{timeout:1500}):setTimeout(n,180)}function H(t,e=""){const n=String(t||"").trim();return n?`<span class="${["soft-pill",typeof B=="function"?B(n):"tone-0",e].filter(Boolean).join(" ")}">${o(n)}</span>`:""}function O(t){return t.length?`<div class="tag-row">${t.map(e=>H(`#${e}`,"tag-chip")).join("")}</div>`:""}function dt(t){const e=!!(t&&typeof t=="object"&&t.immediate);if(!f.navInner)return;S||(S=f.navInner.querySelector(".pub-tab-indicator")||document.createElement("span"),S.className="pub-tab-indicator",S.setAttribute("aria-hidden","true"),S.parentElement||f.navInner.appendChild(S));const n=f.viewButtons.find(r=>r.getAttribute("data-view")===i.view);if(!n)return;const s=Math.max(0,Math.round(n.offsetLeft+10)),a=Math.max(16,Math.round(n.offsetWidth-20));if(e){S.classList.add("is-repositioning"),S.style.setProperty("--indicator-w",`${a}px`),S.style.setProperty("--indicator-x",`${s}px`),S.offsetWidth,S.classList.remove("is-repositioning");return}S.style.setProperty("--indicator-w",`${a}px`),S.style.setProperty("--indicator-x",`${s}px`)}function Bt(){document.documentElement.setAttribute("data-theme",i.theme),document.documentElement.setAttribute("data-font",i.font),document.documentElement.setAttribute("data-text-size",i.textSize);const t=document.getElementById("theme-color-meta");t&&t.setAttribute("content",i.theme==="dark"?"#151619":"#f7f5f0");for(const e of f.prefButtons){const n=e.getAttribute("data-pref"),s=e.getAttribute("data-value"),a=n==="theme"&&i.theme===s||n==="font"&&i.font===s||n==="text-size"&&i.textSize===s;e.setAttribute("aria-pressed",a?"true":"false")}St({theme:i.theme,font:i.font,textSize:i.textSize}),i.view==="live"&&I()}function G(){const t=i.defaultCategoryList||[];return t.length?t.every(e=>i.activeCategories.has(e)):!0}function Nt(){const t=i.view==="about",e=G();for(const n of f.viewButtons)n.setAttribute("aria-current",n.getAttribute("data-view")===i.view?"true":"false");f.catAllButton&&(f.catAllButton.setAttribute("aria-pressed",e?"true":"false"),f.catAllButton.classList.toggle("is-active",e));for(const n of f.catButtons){const s=String(n.getAttribute("data-cat")||"").trim(),a=!e&&At(s);n.setAttribute("aria-pressed",a?"true":"false"),n.classList.toggle("is-active",a)}f.categoryBar&&(f.categoryBar.hidden=t),f.controlsWrap&&(f.controlsWrap.hidden=t),f.zoomBar&&(f.zoomBar.hidden=i.view!=="timeline");for(const n of f.zoomButtons)n.setAttribute("aria-pressed",n.getAttribute("data-zoom")===i.timelineZoom?"true":"false");requestAnimationFrame(dt)}function Pt(t,e){if(!_(t))return"";const n=`\u8A2A\u554F${String(e||"\u539F\u7AD9").trim()}\u95B1\u8B80\u5168\u6587 \u2197`;return`<a class="visit-source-btn" href="${o(t)}" target="_blank" rel="noopener noreferrer">${o(n)}</a>`}function Z(t){const e=_(t.url)?t.url:"",n=String(t.source||"\u65B0\u805E\u4F86\u6E90").trim(),s=String(t.title||e||"\u67E5\u770B\u5831\u5C0E").trim(),r=`
+      <span class="related-report-pub soft-pill ${typeof B=="function"?B(n):"tone-0"}" title="${o(n)}">${o(n)}</span>
+      <span class="related-report-title">${o(s)}</span>
+    `;return e?`
+        <a class="related-report-item" href="${o(e)}" target="_blank" rel="noopener noreferrer" title="${o(`${n}\uFF1A${s}`)}">
+          ${r}
         </a>
-      `;
-    }
-
-    return `
-      <div class="related-report-item is-unlinked" title="${escapeHtml(`${publisher}：${headline}`)}">
-        ${innerHtml}
+      `:`
+      <div class="related-report-item is-unlinked" title="${o(`${n}\uFF1A${s}`)}">
+        ${r}
       </div>
-    `;
-  }
-
-  function renderTopicGeneratedEditionLink(edition) {
-    if (!edition || !edition.fp) return "";
-    return `
+    `}function Ft(t){return!t||!t.fp?"":`
       <div class="topic-edition-jump-wrap">
-        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(edition.fp)}" data-open-edition-fp="${escapeHtml(edition.fp)}" title="${escapeHtml(edition.title)}">
-          <span class="topic-edition-badge">原始報導</span>
-          <span class="topic-edition-title">${escapeHtml(edition.title)}</span>
-          <span class="topic-edition-arrow" aria-hidden="true">→</span>
+        <a class="topic-edition-jump-link" href="#edition-${o(t.fp)}" data-open-edition-fp="${o(t.fp)}" title="${o(t.title)}">
+          <span class="topic-edition-badge">\u539F\u59CB\u5831\u5C0E</span>
+          <span class="topic-edition-title">${o(t.title)}</span>
+          <span class="topic-edition-arrow" aria-hidden="true">\u2192</span>
         </a>
       </div>
-    `;
-  }
-
-  function renderPreviousEditionLink(prevEdition) {
-    if (!prevEdition || typeof prevEdition !== "object") return "";
-    const prevFp = String(prevEdition.fp || "").trim();
-    if (!prevFp) return "";
-    const linked = (state.articles || []).find((a) => String(a?.fp || "").trim() === prevFp) || null;
-    const title = String(prevEdition.title || linked?.title || "查看前一階段報導").trim();
-    const rawFile = String(prevEdition.article_file || linked?.article_file || "").trim();
-    const safeFile = /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(rawFile) && !rawFile.includes("..")
-      ? rawFile
-      : "";
-    const timeText = prevEdition.published_at ? formatTime(prevEdition.published_at) : "";
-    const badgeText = timeText ? `新階段・前篇 ${timeText}` : "新階段・前篇";
-    return `
+    `}function Dt(t){if(!t||typeof t!="object")return"";const e=String(t.fp||"").trim();if(!e)return"";const n=(i.articles||[]).find(m=>String(m?.fp||"").trim()===e)||null,s=String(t.title||n?.title||"\u67E5\u770B\u524D\u4E00\u968E\u6BB5\u5831\u5C0E").trim(),a=String(t.article_file||n?.article_file||"").trim(),r=/^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(a)&&!a.includes("..")?a:"",d=t.published_at?A(t.published_at):"",l=d?`\u65B0\u968E\u6BB5\u30FB\u524D\u7BC7 ${d}`:"\u65B0\u968E\u6BB5\u30FB\u524D\u7BC7";return`
       <div class="topic-edition-jump-wrap">
-        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(prevFp)}" data-open-edition-fp="${escapeHtml(prevFp)}"${safeFile ? ` data-open-edition-file="${escapeHtml(safeFile)}"` : ""} title="${escapeHtml(title)}">
-          <span class="topic-edition-badge">${escapeHtml(badgeText)}</span>
-          <span class="topic-edition-title">${escapeHtml(title)}</span>
-          <span class="topic-edition-arrow" aria-hidden="true">→</span>
+        <a class="topic-edition-jump-link" href="#edition-${o(e)}" data-open-edition-fp="${o(e)}"${r?` data-open-edition-file="${o(r)}"`:""} title="${o(s)}">
+          <span class="topic-edition-badge">${o(l)}</span>
+          <span class="topic-edition-title">${o(s)}</span>
+          <span class="topic-edition-arrow" aria-hidden="true">\u2192</span>
         </a>
       </div>
-    `;
-  }
-
-  function renderStageUpdatesBlock(updates, backgroundText) {
-    if (!Array.isArray(updates) || !updates.length) return "";
-    const bgStr = String(backgroundText || "");
-    const missing = updates.filter((u) => {
-      if (!u || typeof u !== "object") return false;
-      const note = String(u.note || u.update_note || "").trim();
-      if (!note) return false;
-      return !bgStr.includes(note);
-    });
-    if (!missing.length) return "";
-    const rowsHtml = missing
-      .map((u) => {
-        const note = String(u.note || u.update_note || "").trim();
-        const tsText = u.updated_at ? formatTime(u.updated_at) : "";
-        const label = tsText ? `後續進展・${tsText}` : "後續進展";
-        return `
-          <div class="topic-perspective-row">
-            <div class="topic-perspective-actor"><span class="soft-pill tone-0">${escapeHtml(label)}</span></div>
-            <div class="topic-perspective-content">${formatParagraphsHtml(note, "topic-para") || `<p class="topic-para">${escapeHtml(note)}</p>`}</div>
-          </div>
-        `;
-      })
-      .join("");
-    return `
+    `}function Rt(t,e){if(!Array.isArray(t)||!t.length)return"";const n=String(e||""),s=t.filter(r=>{if(!r||typeof r!="object")return!1;const d=String(r.note||r.update_note||"").trim();return d?!n.includes(d):!1});return s.length?`
       <div class="topic-perspectives-block">
-        <h4 class="detail-subheading">後續進展</h4>
-        <div class="topic-perspectives-list">${rowsHtml}</div>
+        <h4 class="detail-subheading">\u5F8C\u7E8C\u9032\u5C55</h4>
+        <div class="topic-perspectives-list">${s.map(r=>{const d=String(r.note||r.update_note||"").trim(),l=r.updated_at?A(r.updated_at):"",m=l?`\u5F8C\u7E8C\u9032\u5C55\u30FB${l}`:"\u5F8C\u7E8C\u9032\u5C55";return`
+          <div class="topic-perspective-row">
+            <div class="topic-perspective-actor"><span class="soft-pill tone-0">${o(m)}</span></div>
+            <div class="topic-perspective-content">${E(d,"topic-para")||`<p class="topic-para">${o(d)}</p>`}</div>
+          </div>
+        `}).join("")}</div>
       </div>
-    `;
-  }
-
-  function formatMb(mbVal) {
-    const num = Number(mbVal);
-    if (!Number.isFinite(num) || num < 0) return "—";
-    if (num >= 1024) return `${(num / 1024).toFixed(2)} GB`;
-    return `${num.toFixed(1)} MB`;
-  }
-
-  function ensureStandaloneStorageCard() {
-    const card = document.getElementById("standalone-storage-card");
-    if (!card) return null;
-
-    return {
-      sourceEl: document.getElementById("storage-card-source"),
-      figuresEl: document.getElementById("storage-card-figures"),
-      trackEl: document.getElementById("storage-card-track"),
-      fillEl: document.getElementById("storage-card-fill"),
-      metaEl: document.getElementById("storage-card-meta"),
-    };
-  }
-
-  function renderDashboard() {
-    const metricArticles = document.getElementById("metric-articles");
-    const metricModes = document.getElementById("metric-modes");
-    const metricTokens = document.getElementById("metric-tokens");
-    const metricUpdated = document.getElementById("metric-updated");
-    const metricMonthlyTokens = document.getElementById("metric-monthly-tokens");
-    const metricMonthlyNote = document.getElementById("metric-monthly-note");
-
-    const storageUi = ensureStandaloneStorageCard();
-    if (!metricArticles && !storageUi) return;
-
-    const st = state.systemStatus;
-    const anchor = getResetAnchorInfo(Date.now(), st?.daily_reset_hour ?? st?.quota_reset_hour ?? 0);
-
-    if (metricArticles) {
-      if (!st) {
-        metricArticles.textContent = "—";
-        if (metricModes) metricModes.textContent = "—";
-        if (metricTokens) metricTokens.textContent = "0 tokens";
-        if (metricUpdated) metricUpdated.textContent = `本日用量 · ${anchor.resetLabel}`;
-        if (metricMonthlyTokens) metricMonthlyTokens.textContent = "0 tokens";
-        if (metricMonthlyNote) metricMonthlyNote.textContent = `本月用量 · ${anchor.resetLabel}`;
-      } else {
-        const latest = st.latest_edition || {};
-        const editionTotal = Number.isFinite(Number(st.edition_total_count))
-          ? Number(st.edition_total_count)
-          : (state.articles || []).filter((item) => item && getContentType(item) === "edition").length;
-
-        const cutoffMs = Date.now() - 86400000;
-        let edition24h = 0;
-        let digest24h = 0;
-        for (const item of state.articles || []) {
-          if (!item) continue;
-          const ts = new Date(item.published_at || "").getTime();
-          if (!Number.isFinite(ts) || ts >= cutoffMs) {
-            if (getContentType(item) === "edition") edition24h += 1;
-            else digest24h += 1;
-          }
-        }
-
-        const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
-        const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
-        const dailyTokens = cycleEntries.length
-          ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
-          : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
-            ? 0
-            : Number(st.total_usage?.total_tokens || 0);
-
-        const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
-        const monthlyTokens =
-          st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
-            ? Number(st.monthly_usage[anchor.cycleYM])
-            : monthEntries.length
-              ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
-              : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
-                ? 0
-                : Number(st.total_usage?.total_tokens || 0);
-
-        metricArticles.textContent = `${editionTotal} 篇`;
-        if (metricModes) metricModes.textContent = `${edition24h} / ${digest24h}`;
-        if (metricTokens) metricTokens.textContent = `${Number(dailyTokens || 0).toLocaleString()} tokens`;
-        if (metricUpdated) {
-          const ts = st.updated_at || latest.generated_at;
-          metricUpdated.textContent = ts
-            ? `本日用量（${anchor.resetLabel}）· ${formatTime(ts)}`
-            : `本日用量（${anchor.resetLabel}）`;
-        }
-        if (metricMonthlyTokens) metricMonthlyTokens.textContent = `${Number(monthlyTokens || 0).toLocaleString()} tokens`;
-        if (metricMonthlyNote) metricMonthlyNote.textContent = `本月用量（${anchor.cycleYM} · ${anchor.resetLabel}）`;
-      }
-    }
-
-    if (storageUi) {
-      const stStorage = st?.storage || {};
-      const gh = state.githubMeta;
-      const capMb = Number(
-        stStorage.quota_mb ?? stStorage.total_mb ?? st?.repo_quota_mb ?? DEFAULT_STORAGE_CAP_MB
-      );
-      const safeCap = Number.isFinite(capMb) && capMb > 0 ? capMb : DEFAULT_STORAGE_CAP_MB;
-
-      const rawUsed =
-        gh && typeof gh.usedMb === "number" && Number.isFinite(gh.usedMb)
-          ? gh.usedMb
-          : Number(stStorage.used_mb ?? st?.repo_used_mb ?? NaN);
-
-      if (Number.isFinite(rawUsed) && rawUsed >= 0) {
-        const clampedUsed = Math.min(safeCap, rawUsed);
-        const remainingMb = Math.max(0, safeCap - clampedUsed);
-        const pct = Math.min(100, Math.max(0, (clampedUsed / safeCap) * 100));
-
-        storageUi.sourceEl.textContent = gh?.fullName ? `GitHub · ${gh.fullName}` : "系統紀錄";
-        storageUi.figuresEl.textContent = `已使用 ${formatMb(clampedUsed)}（${pct.toFixed(1)}%）／ 剩餘 ${formatMb(remainingMb)}（基準 ${formatMb(safeCap)}）`;
-        storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
-        storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
-      } else {
-        storageUi.sourceEl.textContent = state.githubRepo ? `GitHub · ${state.githubRepo}` : "GitHub";
-        storageUi.figuresEl.textContent = `已使用 — ／ 剩餘 —（基準 ${formatMb(safeCap)}）`;
-        storageUi.fillEl.style.width = "0%";
-        storageUi.trackEl.setAttribute("aria-valuenow", "0");
-      }
-
-      const updatedTs = st?.updated_at || st?.latest_edition?.generated_at || gh?.pushedAt || gh?.updatedAt;
-      const updatedStr = updatedTs ? formatTime(updatedTs) : "—";
-      const syncTs = state.syncMeta?.last_github_sync_at || st?.last_github_sync_at || gh?.pushedAt || "";
-      const syncStr = syncTs ? formatTime(syncTs) : "待每日同步";
-      const retentionStr = String(stStorage.retention_policy || st?.retention_policy || "滾動歸檔").trim();
-      const quotaStatusStr = String(st?.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
-      storageUi.metaEl.textContent = `最近更新：${updatedStr} · GitHub 日同步：${syncStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
-    }
-  }
-
-  function renderPerspectiveCard(sideObj, fallbackLabel) {
-    const label = escapeHtml(sideObj?.label || fallbackLabel);
-    const points = Array.isArray(sideObj?.points)
-      ? sideObj.points.map((p) => String(p || "").trim()).filter(Boolean)
-      : [];
-    const body = points.length
-      ? `<ul>${points.map((p) => `<li>${formatParagraphsHtml(p, "side-point-para") || escapeHtml(p)}</li>`).join("")}</ul>`
-      : `<p class="side-empty">尚無明確立場重點。</p>`;
-    return `<div class="side-box"><span class="side-label">${label}</span>${body}</div>`;
-  }
-
-  function renderExpandedBodySkeleton() {
-    return `
-      <div class="story-expanded-body" aria-busy="true" aria-label="正在載入完整報導內容">
+    `:""}function R(t){const e=Number(t);return!Number.isFinite(e)||e<0?"\u2014":e>=1024?`${(e/1024).toFixed(2)} GB`:`${e.toFixed(1)} MB`}function jt(){return document.getElementById("standalone-storage-card")?{sourceEl:document.getElementById("storage-card-source"),figuresEl:document.getElementById("storage-card-figures"),trackEl:document.getElementById("storage-card-track"),fillEl:document.getElementById("storage-card-fill"),metaEl:document.getElementById("storage-card-meta")}:null}function pt(){const t=document.getElementById("metric-articles"),e=document.getElementById("metric-modes"),n=document.getElementById("metric-tokens"),s=document.getElementById("metric-updated"),a=document.getElementById("metric-monthly-tokens"),r=document.getElementById("metric-monthly-note"),d=jt();if(!t&&!d)return;const l=i.systemStatus,m=Tt(Date.now(),l?.daily_reset_hour??l?.quota_reset_hour??0);if(t)if(!l)t.textContent="\u2014",e&&(e.textContent="\u2014"),n&&(n.textContent="0 tokens"),s&&(s.textContent=`\u672C\u65E5\u7528\u91CF \xB7 ${m.resetLabel}`),a&&(a.textContent="0 tokens"),r&&(r.textContent=`\u672C\u6708\u7528\u91CF \xB7 ${m.resetLabel}`);else{const c=l.latest_edition||{},u=Number.isFinite(Number(l.edition_total_count))?Number(l.edition_total_count):(i.articles||[]).filter($=>$&&P($)==="edition").length,v=Date.now()-864e5;let y=0,g=0;for(const $ of i.articles||[]){if(!$)continue;const k=new Date($.published_at||"").getTime();(!Number.isFinite(k)||k>=v)&&(P($)==="edition"?y+=1:g+=1)}const h=Array.isArray(l.recent_editions)?l.recent_editions:[],p=h.filter($=>$&&$.date===m.cycleYYMMDD),b=p.length?p.reduce(($,k)=>$+Number(k.total_tokens||0),0):l.latest_edition?.date&&l.latest_edition.date!==m.cycleYYMMDD?0:Number(l.total_usage?.total_tokens||0),w=h.filter($=>$&&String($.date||"").startsWith(`${m.cycleYM}/`)),x=l.monthly_usage&&typeof l.monthly_usage=="object"&&Number.isFinite(Number(l.monthly_usage[m.cycleYM]))?Number(l.monthly_usage[m.cycleYM]):w.length?w.reduce(($,k)=>$+Number(k.total_tokens||0),0):l.latest_edition?.date&&!String(l.latest_edition.date).startsWith(`${m.cycleYM}/`)?0:Number(l.total_usage?.total_tokens||0);if(t.textContent=`${u} \u7BC7`,e&&(e.textContent=`${y} / ${g}`),n&&(n.textContent=`${Number(b||0).toLocaleString()} tokens`),s){const $=l.updated_at||c.generated_at;s.textContent=$?`\u672C\u65E5\u7528\u91CF\uFF08${m.resetLabel}\uFF09\xB7 ${A($)}`:`\u672C\u65E5\u7528\u91CF\uFF08${m.resetLabel}\uFF09`}a&&(a.textContent=`${Number(x||0).toLocaleString()} tokens`),r&&(r.textContent=`\u672C\u6708\u7528\u91CF\uFF08${m.cycleYM} \xB7 ${m.resetLabel}\uFF09`)}if(d){const c=l?.storage||{},u=i.githubMeta,v=Number(c.quota_mb??c.total_mb??l?.repo_quota_mb??lt),y=Number.isFinite(v)&&v>0?v:lt,g=u&&typeof u.usedMb=="number"&&Number.isFinite(u.usedMb)?u.usedMb:Number(c.used_mb??l?.repo_used_mb??NaN);if(Number.isFinite(g)&&g>=0){const k=Math.min(y,g),T=Math.max(0,y-k),M=Math.min(100,Math.max(0,k/y*100));d.sourceEl.textContent=u?.fullName?`GitHub \xB7 ${u.fullName}`:"\u7CFB\u7D71\u7D00\u9304",d.figuresEl.textContent=`\u5DF2\u4F7F\u7528 ${R(k)}\uFF08${M.toFixed(1)}%\uFF09\uFF0F \u5269\u9918 ${R(T)}\uFF08\u57FA\u6E96 ${R(y)}\uFF09`,d.fillEl.style.width=`${M.toFixed(1)}%`,d.trackEl.setAttribute("aria-valuenow",M.toFixed(1))}else d.sourceEl.textContent=i.githubRepo?`GitHub \xB7 ${i.githubRepo}`:"GitHub",d.figuresEl.textContent=`\u5DF2\u4F7F\u7528 \u2014 \uFF0F \u5269\u9918 \u2014\uFF08\u57FA\u6E96 ${R(y)}\uFF09`,d.fillEl.style.width="0%",d.trackEl.setAttribute("aria-valuenow","0");const h=l?.updated_at||l?.latest_edition?.generated_at||u?.pushedAt||u?.updatedAt,p=h?A(h):"\u2014",b=i.syncMeta?.last_github_sync_at||l?.last_github_sync_at||u?.pushedAt||"",w=b?A(b):"\u5F85\u6BCF\u65E5\u540C\u6B65",x=String(c.retention_policy||l?.retention_policy||"\u6EFE\u52D5\u6B78\u6A94").trim(),$=String(l?.quota_status||"\u6B63\u5E38 \xB7 \u9054\u4E0A\u9650\u6642\u505C\u66F4\u4E26\u4FDD\u7559\u65E2\u6709\u6B78\u6A94").trim();d.metaEl.textContent=`\u6700\u8FD1\u66F4\u65B0\uFF1A${p} \xB7 GitHub \u65E5\u540C\u6B65\uFF1A${w} \xB7 \u4FDD\u7559\uFF1A${x} \xB7 \u914D\u984D\uFF1A${$}`}}function re(t,e){const n=o(t?.label||e),s=Array.isArray(t?.points)?t.points.map(r=>String(r||"").trim()).filter(Boolean):[],a=s.length?`<ul>${s.map(r=>`<li>${E(r,"side-point-para")||o(r)}</li>`).join("")}</ul>`:'<p class="side-empty">\u5C1A\u7121\u660E\u78BA\u7ACB\u5834\u91CD\u9EDE\u3002</p>';return`<div class="side-box"><span class="side-label">${n}</span>${a}</div>`}function qt(){return`
+      <div class="story-expanded-body" aria-busy="true" aria-label="\u6B63\u5728\u8F09\u5165\u5B8C\u6574\u5831\u5C0E\u5167\u5BB9">
         <div class="story-expanded-skeleton">
           <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
           <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
@@ -428,1294 +55,371 @@
           </div>
         </div>
       </div>
-    `;
-  }
-
-  function renderExpandedBody(item) {
-    const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
-      ? window.TonerApp.extractRssMediaInfo(item)
-      : null;
-    let sources = normalizeSources(item);
-
-    const primaryLink = getDigestLink(item);
-    if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
-      const primaryNorm = primaryLink.url.replace(/\/+$/, "").toLowerCase();
-      const exists = sources.some((s) => String(s.url || "").replace(/\/+$/, "").toLowerCase() === primaryNorm);
-      if (!exists) {
-        sources = [
-          {
-            source: primaryLink.publisher || "主要來源",
-            title: item.title || "報導原文",
-            url: primaryLink.url,
-          },
-          ...sources,
-        ];
-      }
-    }
-
-    const perspList = normalizeStructuredPerspectives(item.perspectives);
-    const perspHtml = renderTopicPerspectivesList(perspList, "觀點整理");
-
-    const sourcesHtml = sources.length
-      ? `<div class="related-report-list">${sources.map((s) => renderRelatedReportRow(s)).join("")}</div>`
-      : `<p class="muted">此篇暫無相關報導。</p>`;
-
-    const tags = getTags(item);
-    const tagsHtml = renderTopicKeywords(tags);
-    const prevStageHtml = renderPreviousEditionLink(item.previous_edition);
-    const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
-    const updatesHtml = renderStageUpdatesBlock(item.updates, item.background);
-    const noticeHtml = formatParagraphsHtml(item.notice, "notice-paragraph");
-    const externalMediaHtml =
-      typeof window.TonerApp?.renderExternalRelatedMediaHtml === "function"
-        ? window.TonerApp.renderExternalRelatedMediaHtml(item)
-        : "";
-
-    return `
+    `}function Ut(t){const e=typeof window.TonerApp?.extractRssMediaInfo=="function"?window.TonerApp.extractRssMediaInfo(t):null;let n=D(t);const s=et(t);if(e&&!e.isPrimarySource&&s&&_(s.url)){const h=s.url.replace(/\/+$/,"").toLowerCase();n.some(b=>String(b.url||"").replace(/\/+$/,"").toLowerCase()===h)||(n=[{source:s.publisher||"\u4E3B\u8981\u4F86\u6E90",title:t.title||"\u5831\u5C0E\u539F\u6587",url:s.url},...n])}const a=tt(t.perspectives),r=ut(a,"\u89C0\u9EDE\u6574\u7406"),d=n.length?`<div class="related-report-list">${n.map(h=>Z(h)).join("")}</div>`:'<p class="muted">\u6B64\u7BC7\u66AB\u7121\u76F8\u95DC\u5831\u5C0E\u3002</p>',l=q(t),m=O(l),c=Dt(t.previous_edition),u=E(t.background,"story-paragraph"),v=Rt(t.updates,t.background),y=E(t.notice,"notice-paragraph"),g=typeof window.TonerApp?.renderExternalRelatedMediaHtml=="function"?window.TonerApp.renderExternalRelatedMediaHtml(t):"";return`
       <div class="story-expanded-body is-hydrating-in">
-        ${tagsHtml}
-        ${prevStageHtml}
-        ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
-        ${updatesHtml}
-        ${perspHtml}
-        ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
-        ${externalMediaHtml}
+        ${m}
+        ${c}
+        ${u?`<div class="story-background">${u}</div>`:""}
+        ${v}
+        ${r}
+        ${y?`<div class="notice-card"><span class="notice-title">\u5224\u8B80\u63D0\u9192</span>${y}</div>`:""}
+        ${g}
         <div class="sources-panel">
-          <span class="sources-heading">相關報導（${sources.length}）</span>
-          ${sourcesHtml}
+          <span class="sources-heading">\u76F8\u95DC\u5831\u5C0E\uFF08${n.length}\uFF09</span>
+          ${d}
         </div>
       </div>
-    `;
-  }
-
-  function renderAboutPage() {
-    if (!els.storyList) return;
-
-    const pipelineHtml = TECH_PIPELINE_STEPS.map(
-      (step, idx) =>
-        `<span class="pipeline-step">${escapeHtml(step)}</span>${
-          idx < TECH_PIPELINE_STEPS.length - 1 ? `<span class="pipeline-arrow" aria-hidden="true">→</span>` : ""
-        }`
-    ).join("");
-
-    const creditCardsHtml = RESOURCE_CREDITS.map((c) => {
-      if (c.anchorTarget) {
-        return `
-          <button type="button" class="about-item-card about-item-card--btn" data-scroll-anchor="${escapeHtml(c.anchorTarget)}">
+    `}function zt(){if(!f.storyList)return;const t=ct.map((s,a)=>`<span class="pipeline-step">${o(s)}</span>${a<ct.length-1?'<span class="pipeline-arrow" aria-hidden="true">\u2192</span>':""}`).join(""),e=Ht.map(s=>s.anchorTarget?`
+          <button type="button" class="about-item-card about-item-card--btn" data-scroll-anchor="${o(s.anchorTarget)}">
             <div class="about-item-main">
-              <strong class="about-item-title">${escapeHtml(c.name)}</strong>
-              <span class="about-item-sub">${escapeHtml(c.role)}</span>
+              <strong class="about-item-title">${o(s.name)}</strong>
+              <span class="about-item-sub">${o(s.role)}</span>
             </div>
-            <span class="about-item-arrow" aria-hidden="true">↓</span>
+            <span class="about-item-arrow" aria-hidden="true">\u2193</span>
           </button>
-        `;
-      }
-      return `
-        <a class="about-item-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
+        `:`
+        <a class="about-item-card" href="${o(s.url)}" target="_blank" rel="noopener noreferrer">
           <div class="about-item-main">
-            <strong class="about-item-title">${escapeHtml(c.name)}</strong>
-            <span class="about-item-sub">${escapeHtml(c.role)}</span>
+            <strong class="about-item-title">${o(s.name)}</strong>
+            <span class="about-item-sub">${o(s.role)}</span>
           </div>
-          <span class="about-item-arrow" aria-hidden="true">↗</span>
+          <span class="about-item-arrow" aria-hidden="true">\u2197</span>
         </a>
-      `;
-    }).join("");
-
-    const rssCardsHtml = MEDIA_RSS_LIST.map(
-      (m) => `
-      <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${m.name} — ${m.url}`)}">
+      `).join(""),n=Lt.map(s=>`
+      <a class="about-item-card about-item-card--rss" href="${o(s.url)}" target="_blank" rel="noopener noreferrer" title="${o(`${s.name} \u2014 ${s.url}`)}">
         <div class="about-item-main">
           <div class="about-item-head">
-            ${m.tag ? renderSoftPill(m.tag, "badge") : ""}
-            <strong class="about-item-title">${escapeHtml(m.name)}</strong>
+            ${s.tag?H(s.tag,"badge"):""}
+            <strong class="about-item-title">${o(s.name)}</strong>
           </div>
-          <span class="about-item-url">${escapeHtml(m.url)}</span>
+          <span class="about-item-url">${o(s.url)}</span>
         </div>
-        <span class="about-item-arrow" aria-hidden="true">↗</span>
-      </a>`
-    ).join("");
-
-    els.storyList.innerHTML = `
+        <span class="about-item-arrow" aria-hidden="true">\u2197</span>
+      </a>`).join("");f.storyList.innerHTML=`
       <div class="about-stack">
         <section class="panel-card about-section">
-          <h3 class="panel-title">理念與原則</h3>
+          <h3 class="panel-title">\u7406\u5FF5\u8207\u539F\u5247</h3>
           <div class="about-principles-grid">
             <div class="about-principle-item">
-              <strong class="about-principle-name">據事直書</strong>
-              <p class="about-principle-desc">摒除浮誇煽情與情緒渲染，平實記載事實本末與公共脈絡。</p>
+              <strong class="about-principle-name">\u64DA\u4E8B\u76F4\u66F8</strong>
+              <p class="about-principle-desc">\u6452\u9664\u6D6E\u8A87\u717D\u60C5\u8207\u60C5\u7DD2\u6E32\u67D3\uFF0C\u5E73\u5BE6\u8A18\u8F09\u4E8B\u5BE6\u672C\u672B\u8207\u516C\u5171\u8108\u7D61\u3002</p>
             </div>
             <div class="about-principle-item">
-              <strong class="about-principle-name">兼聽則明</strong>
-              <p class="about-principle-desc">平權並陳多元立場與各方論述，不預設結論，由讀者自為裁斷。</p>
+              <strong class="about-principle-name">\u517C\u807D\u5247\u660E</strong>
+              <p class="about-principle-desc">\u5E73\u6B0A\u4E26\u9673\u591A\u5143\u7ACB\u5834\u8207\u5404\u65B9\u8AD6\u8FF0\uFF0C\u4E0D\u9810\u8A2D\u7D50\u8AD6\uFF0C\u7531\u8B80\u8005\u81EA\u70BA\u88C1\u65B7\u3002</p>
             </div>
             <div class="about-principle-item">
-              <strong class="about-principle-name">循跡溯源</strong>
-              <p class="about-principle-desc">嚴格標註發布時戳與原始出處，確保報導行文皆有跡可循、存案留痕。</p>
+              <strong class="about-principle-name">\u5FAA\u8DE1\u6EAF\u6E90</strong>
+              <p class="about-principle-desc">\u56B4\u683C\u6A19\u8A3B\u767C\u5E03\u6642\u6233\u8207\u539F\u59CB\u51FA\u8655\uFF0C\u78BA\u4FDD\u5831\u5C0E\u884C\u6587\u7686\u6709\u8DE1\u53EF\u5FAA\u3001\u5B58\u6848\u7559\u75D5\u3002</p>
             </div>
             <div class="about-principle-item">
-              <strong class="about-principle-name">無偏自動彙編</strong>
-              <p class="about-principle-desc">無人運作、沒有管理員主觀傾向的彙整報導，純粹依可溯源新聞事實進行自動化整理。</p>
+              <strong class="about-principle-name">\u7121\u504F\u81EA\u52D5\u5F59\u7DE8</strong>
+              <p class="about-principle-desc">\u7121\u4EBA\u904B\u4F5C\u3001\u6C92\u6709\u7BA1\u7406\u54E1\u4E3B\u89C0\u50BE\u5411\u7684\u5F59\u6574\u5831\u5C0E\uFF0C\u7D14\u7CB9\u4F9D\u53EF\u6EAF\u6E90\u65B0\u805E\u4E8B\u5BE6\u9032\u884C\u81EA\u52D5\u5316\u6574\u7406\u3002</p>
             </div>
           </div>
         </section>
 
         <section class="panel-card about-section">
-          <h3 class="panel-title">技術流程</h3>
-          <div class="pipeline-flow" role="list" aria-label="技術流程">${pipelineHtml}</div>
+          <h3 class="panel-title">\u6280\u8853\u6D41\u7A0B</h3>
+          <div class="pipeline-flow" role="list" aria-label="\u6280\u8853\u6D41\u7A0B">${t}</div>
         </section>
 
         <section class="panel-card about-section system-status-section" aria-labelledby="status-title">
-          <h3 id="status-title" class="panel-title">報社印務與儲存庫計量</h3>
+          <h3 id="status-title" class="panel-title">\u5831\u793E\u5370\u52D9\u8207\u5132\u5B58\u5EAB\u8A08\u91CF</h3>
           <div class="dashboard" aria-live="polite">
             <div class="metric">
-              <span>載錄篇目</span>
-              <strong id="metric-articles">—</strong>
-              <span id="metric-articles-note" class="status-note">多源彙整累積</span>
+              <span>\u8F09\u9304\u7BC7\u76EE</span>
+              <strong id="metric-articles">\u2014</strong>
+              <span id="metric-articles-note" class="status-note">\u591A\u6E90\u5F59\u6574\u7D2F\u7A4D</span>
             </div>
             <div class="metric">
-              <span>體例分佈</span>
-              <strong id="metric-modes">—</strong>
-              <span id="metric-modes-note" class="status-note">近 24 小時（多源彙整 / 選讀）</span>
+              <span>\u9AD4\u4F8B\u5206\u4F48</span>
+              <strong id="metric-modes">\u2014</strong>
+              <span id="metric-modes-note" class="status-note">\u8FD1 24 \u5C0F\u6642\uFF08\u591A\u6E90\u5F59\u6574 / \u9078\u8B80\uFF09</span>
             </div>
             <div class="metric">
-              <span>本日耗用字元量</span>
-              <strong id="metric-tokens">—</strong>
+              <span>\u672C\u65E5\u8017\u7528\u5B57\u5143\u91CF</span>
+              <strong id="metric-tokens">\u2014</strong>
               <span id="metric-updated" class="status-note"></span>
             </div>
             <div class="metric">
-              <span>本月計量</span>
-              <strong id="metric-monthly-tokens">—</strong>
-              <span id="metric-monthly-note" class="status-note">當月累積</span>
+              <span>\u672C\u6708\u8A08\u91CF</span>
+              <strong id="metric-monthly-tokens">\u2014</strong>
+              <span id="metric-monthly-note" class="status-note">\u7576\u6708\u7D2F\u7A4D</span>
             </div>
           </div>
-          <div id="standalone-storage-card" class="storage-metric-card" aria-label="儲存庫容量">
+          <div id="standalone-storage-card" class="storage-metric-card" aria-label="\u5132\u5B58\u5EAB\u5BB9\u91CF">
             <div class="metric-head">
-              <span class="storage-card-label">儲存庫容量</span>
+              <span class="storage-card-label">\u5132\u5B58\u5EAB\u5BB9\u91CF</span>
               <span class="storage-card-source" id="storage-card-source">GitHub</span>
             </div>
-            <div class="storage-card-figures" id="storage-card-figures">已使用 — ／ 剩餘 —</div>
+            <div class="storage-card-figures" id="storage-card-figures">\u5DF2\u4F7F\u7528 \u2014 \uFF0F \u5269\u9918 \u2014</div>
             <div class="repo-storage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="storage-card-track">
               <div class="repo-storage-fill" id="storage-card-fill"></div>
             </div>
-            <div class="repo-storage-meta" id="storage-card-meta">最近更新：— · 保留：滾動歸檔 · 配額：正常</div>
+            <div class="repo-storage-meta" id="storage-card-meta">\u6700\u8FD1\u66F4\u65B0\uFF1A\u2014 \xB7 \u4FDD\u7559\uFF1A\u6EFE\u52D5\u6B78\u6A94 \xB7 \u914D\u984D\uFF1A\u6B63\u5E38</div>
           </div>
         </section>
 
         <section class="panel-card about-section">
-          <h3 class="panel-title">感謝與工具</h3>
-          <div class="about-cards-list">${creditCardsHtml}</div>
+          <h3 class="panel-title">\u611F\u8B1D\u8207\u5DE5\u5177</h3>
+          <div class="about-cards-list">${e}</div>
         </section>
 
         <section id="about-media-rss-section" class="panel-card about-section">
-          <h3 class="panel-title">原始媒體 RSS 清單</h3>
-          <div class="about-cards-list">${rssCardsHtml}</div>
+          <h3 class="panel-title">\u539F\u59CB\u5A92\u9AD4 RSS \u6E05\u55AE</h3>
+          <div class="about-cards-list">${n}</div>
         </section>
       </div>
-    `;
-
-    renderDashboard();
-  }
-
-  function getDateStampInfo(isoStr, zoom) {
-    const d = new Date(isoStr || "");
-    if (Number.isNaN(d.getTime())) {
-      const fallback = state.editionDateYYMMDD || getTaipeiTodayYYMMDD();
-      return { key: fallback, label: fallback, level: "day" };
-    }
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Taipei",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    });
-    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-    const y = Number(parts.year);
-    const m = Number(parts.month);
-    const day = Number(parts.day);
-    const wdLabel = WEEKDAY_LABELS[new Date(Date.UTC(y, m - 1, day)).getUTCDay()] || "";
-
-    if (zoom === "year") return { key: `${y}`, label: `${y} 年`, level: "year" };
-    if (zoom === "month") return { key: `${y}-${m}`, label: `${y} 年 ${String(m).padStart(2, "0")} 月`, level: "month" };
-    if (zoom === "week") {
-      const weekNum = Math.ceil((day + new Date(Date.UTC(y, m - 1, 1)).getUTCDay()) / 7);
-      return { key: `${y}-${m}-W${weekNum}`, label: `${y} 年 ${String(m).padStart(2, "0")} 月 第 ${weekNum} 週`, level: "week" };
-    }
-    return {
-      key: `${y}-${m}-${day}`,
-      label: `${y} 年 ${String(m).padStart(2, "0")} 月 ${String(day).padStart(2, "0")} 日（${wdLabel}）`,
-      level: "day",
-    };
-  }
-
-  function renderChronicleTimeline() {
-    if (!els.storyList) return;
-    if (!state.feedsLoaded) {
-      els.storyList.innerHTML = renderStoryListSkeleton(5);
-      return;
-    }
-
-    const nodes = getTimelineNodes();
-    if (!nodes.length) {
-      els.storyList.innerHTML = `<div class="empty-state">目前篩選條件下沒有可載入的多源彙整節點。</div>`;
-      if (els.zoomHint) els.zoomHint.textContent = "";
-      return;
-    }
-
-    const total = nodes.length;
-    const keepThreshold =
-      state.timelineZoom === "year" ? 55 :
-      state.timelineZoom === "month" ? 36 :
-      state.timelineZoom === "week" ? 18 : 0;
-
-    let visible = keepThreshold > 0
-      ? nodes.filter((n) => n.weight >= keepThreshold)
-      : nodes;
-
-    let fallbackUsed = false;
-    if (!visible.length) {
-      const peakWeight = Math.max(...nodes.map((n) => n.weight));
-      const topIds = new Set(
-        [...nodes]
-          .sort((a, b) => b.weight - a.weight)
-          .slice(0, Math.min(3, total))
-          .filter((n) => n.weight >= peakWeight * 0.85)
-          .map((n) => n.id)
-      );
-      visible = nodes.filter((n) => topIds.has(n.id));
-      fallbackUsed = true;
-    }
-
-    if (els.zoomHint) {
-      const omitted = total - visible.length;
-      if (keepThreshold === 0) {
-        els.zoomHint.textContent = `顯示 ${visible.length} 個節點`;
-      } else if (fallbackUsed) {
-        els.zoomHint.textContent = `顯示代表性 ${visible.length} / ${total} 個節點`;
-      } else {
-        els.zoomHint.textContent = omitted > 0
-          ? `顯示 ${visible.length} / ${total} 個重點節點`
-          : `顯示 ${visible.length} 個重點節點`;
-      }
-    }
-
-    const oldest = nodes[total - 1];
-    const originStamp = oldest?.timestamp
-      ? formatFullEditionDate(
-          new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "2-digit", month: "2-digit", day: "2-digit" })
-            .format(new Date(oldest.timestamp))
-            .replace(/-/g, "/")
-        )
-      : formatFullEditionDate(state.editionDateYYMMDD || getTaipeiTodayYYMMDD());
-
-    let prevStampKey = "";
-    const bodyHtml = visible
-      .map((node) => {
-        const stamp = getDateStampInfo(node.timestamp, state.timelineZoom);
-        const stampHtml = stamp.key !== prevStampKey
-          ? ((prevStampKey = stamp.key), `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
-          : "";
-
-        const tierClass = [
-          `chronicle-item--tier-${node.tier}`,
-          node.tier === "xl" ? "chronicle-item--prominent chronicle-item--spotlight" : "",
-          node.tier === "lg" ? "chronicle-item--prominent" : "",
-        ].filter(Boolean).join(" ");
-
-        const cues = [];
-        if (node.inTopic) cues.push(`<span class="chronicle-cue chronicle-cue--topic">議題</span>`);
-        if (node.isNewStage) cues.push(`<span class="chronicle-cue">新階段</span>`);
-        else if (node.updateCount > 0) cues.push(`<span class="chronicle-cue">續報</span>`);
-        if (node.outletCount >= 3) cues.push(`<span class="chronicle-cue">${node.outletCount}源</span>`);
-
-        const titleTooltip = node.inTopic && node.topicTitle
-          ? `收錄議題：${node.topicTitle}（權重 ${node.weight}）`
-          : `${node.outletCount || 1} 個媒體來源（權重 ${node.weight}）`;
-
-        return `
-          ${stampHtml}
-          <div class="chronicle-item ${tierClass}">
+    `,pt()}function Yt(t,e){const n=new Date(t||"");if(Number.isNaN(n.getTime())){const c=i.editionDateYYMMDD||U();return{key:c,label:c,level:"day"}}const s=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}),a=Object.fromEntries(s.formatToParts(n).map(c=>[c.type,c.value])),r=Number(a.year),d=Number(a.month),l=Number(a.day),m=kt[new Date(Date.UTC(r,d-1,l)).getUTCDay()]||"";if(e==="year")return{key:`${r}`,label:`${r} \u5E74`,level:"year"};if(e==="month")return{key:`${r}-${d}`,label:`${r} \u5E74 ${String(d).padStart(2,"0")} \u6708`,level:"month"};if(e==="week"){const c=Math.ceil((l+new Date(Date.UTC(r,d-1,1)).getUTCDay())/7);return{key:`${r}-${d}-W${c}`,label:`${r} \u5E74 ${String(d).padStart(2,"0")} \u6708 \u7B2C ${c} \u9031`,level:"week"}}return{key:`${r}-${d}-${l}`,label:`${r} \u5E74 ${String(d).padStart(2,"0")} \u6708 ${String(l).padStart(2,"0")} \u65E5\uFF08${m}\uFF09`,level:"day"}}function Wt(){if(!f.storyList)return;if(!i.feedsLoaded){f.storyList.innerHTML=V(5);return}const t=it();if(!t.length){f.storyList.innerHTML='<div class="empty-state">\u76EE\u524D\u7BE9\u9078\u689D\u4EF6\u4E0B\u6C92\u6709\u53EF\u8F09\u5165\u7684\u591A\u6E90\u5F59\u6574\u7BC0\u9EDE\u3002</div>',f.zoomHint&&(f.zoomHint.textContent="");return}const e=t.length,n=i.timelineZoom==="year"?55:i.timelineZoom==="month"?36:i.timelineZoom==="week"?18:0;let s=n>0?t.filter(g=>g.weight>=n):t,a=!1;if(!s.length){const g=Math.max(...t.map(p=>p.weight)),h=new Set([...t].sort((p,b)=>b.weight-p.weight).slice(0,Math.min(3,e)).filter(p=>p.weight>=g*.85).map(p=>p.id));s=t.filter(p=>h.has(p.id)),a=!0}if(f.zoomHint){const g=e-s.length;n===0?f.zoomHint.textContent=`\u986F\u793A ${s.length} \u500B\u7BC0\u9EDE`:a?f.zoomHint.textContent=`\u986F\u793A\u4EE3\u8868\u6027 ${s.length} / ${e} \u500B\u7BC0\u9EDE`:f.zoomHint.textContent=g>0?`\u986F\u793A ${s.length} / ${e} \u500B\u91CD\u9EDE\u7BC0\u9EDE`:`\u986F\u793A ${s.length} \u500B\u91CD\u9EDE\u7BC0\u9EDE`}const r=s.length,d=Math.max(36,Number(i.visibleTimelineCount)||36),l=s.slice(0,d),m=r>l.length||Array.isArray(i.archivePendingPaths)&&i.archivePendingPaths.length>0,c=t[e-1],u=c?.timestamp?F(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"2-digit",month:"2-digit",day:"2-digit"}).format(new Date(c.timestamp)).replace(/-/g,"/")):F(i.editionDateYYMMDD||U());let v="";const y=l.map(g=>{const h=Yt(g.timestamp,i.timelineZoom),p=h.key!==v?(v=h.key,`<div class="chronicle-stamp chronicle-stamp--${h.level}" role="heading" aria-level="3">${o(h.label)}</div>`):"",b=[`chronicle-item--tier-${g.tier}`,g.tier==="xl"?"chronicle-item--prominent chronicle-item--spotlight":"",g.tier==="lg"?"chronicle-item--prominent":""].filter(Boolean).join(" "),w=[];g.inTopic&&w.push('<span class="chronicle-cue chronicle-cue--topic">\u8B70\u984C</span>'),g.isNewStage?w.push('<span class="chronicle-cue">\u65B0\u968E\u6BB5</span>'):g.updateCount>0&&w.push('<span class="chronicle-cue">\u7E8C\u5831</span>'),g.outletCount>=3&&w.push(`<span class="chronicle-cue">${g.outletCount}\u6E90</span>`);const x=g.inTopic&&g.topicTitle?`\u6536\u9304\u8B70\u984C\uFF1A${g.topicTitle}\uFF08\u6B0A\u91CD ${g.weight}\uFF09`:`${g.outletCount||1} \u500B\u5A92\u9AD4\u4F86\u6E90\uFF08\u6B0A\u91CD ${g.weight}\uFF09`;return`
+          ${p}
+          <div class="chronicle-item ${b}">
             <div class="chronicle-meta-inline">
-              <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
-              ${renderSoftPill(node.category, "chronicle-cat-pill")}
-              ${cues.join("")}
+              <span class="chronicle-time">${o(A(g.timestamp))}</span>
+              ${H(g.category,"chronicle-cat-pill")}
+              ${w.join("")}
             </div>
-            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
+            <button type="button" class="chronicle-link" data-open-from-timeline="${o(g.id)}" title="${o(x)}">${o(g.title)}</button>
           </div>
-        `;
-      })
-      .join("");
-
-    els.storyList.innerHTML = `
-      <div class="chronicle-axis" aria-label="由下而上大事記時間軸">
-        <div class="chronicle-cap chronicle-cap--top">▲ 最新節點</div>
-        ${bodyHtml}
-        <div class="chronicle-cap chronicle-cap--bottom">▼ 記錄起點・${escapeHtml(originStamp)}</div>
+        `}).join("");f.storyList.innerHTML=`
+      <div class="chronicle-axis" aria-label="\u7531\u4E0B\u800C\u4E0A\u5927\u4E8B\u8A18\u6642\u9593\u8EF8">
+        <div class="chronicle-cap chronicle-cap--top">\u25B2 \u6700\u65B0\u7BC0\u9EDE</div>
+        ${y}
+        ${m?'<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>':""}
+        <div class="chronicle-cap chronicle-cap--bottom">\u25BC \u8A18\u9304\u8D77\u9EDE\u30FB${o(u)}</div>
       </div>
-    `;
-  }
-
-  function buildTopicExternalSourceEntries(topic) {
-    const objectSources = normalizeSources(topic);
-    if (objectSources.length) return objectSources;
-
-    const recentTitles = Array.isArray(topic.recent_titles)
-      ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
-      : [];
-    const sourceNames = Array.isArray(topic.sources)
-      ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
-      : [];
-
-    return recentTitles.map((t, i) => ({
-      source: sourceNames[i] || sourceNames[0] || "媒體來源",
-      title: t,
-      url: "",
-      publishedAt: "",
-    }));
-  }
-
-  function renderTopicPerspectivesList(perspectives, heading = "各方立場與觀點") {
-    if (!Array.isArray(perspectives) || !perspectives.length) return "";
-    return `
+    `,Y()}function Ot(t){const e=D(t);if(e.length)return e;const n=Array.isArray(t.recent_titles)?t.recent_titles.map(a=>String(a||"").trim()).filter(Boolean):[],s=Array.isArray(t.sources)?t.sources.map(a=>String(a||"").trim()).filter(Boolean):[];return n.map((a,r)=>({source:s[r]||s[0]||"\u5A92\u9AD4\u4F86\u6E90",title:a,url:"",publishedAt:""}))}function ut(t,e="\u5404\u65B9\u7ACB\u5834\u8207\u89C0\u9EDE"){return!Array.isArray(t)||!t.length?"":`
       <div class="topic-perspectives-block">
-        <h4 class="detail-subheading">${escapeHtml(heading)}</h4>
+        <h4 class="detail-subheading">${o(e)}</h4>
         <div class="topic-perspectives-list">
-          ${perspectives
-            .map((p) => {
-              const rawActor = String(p?.actor || "").trim();
-              const points = Array.isArray(p?.points)
-                ? p.points.map((pt) => String(pt || "").trim()).filter(Boolean)
-                : [];
-              const actorTone = rawActor && typeof getSoftToneClass === "function" ? getSoftToneClass(rawActor) : "tone-0";
-              const actorHtml = rawActor
-                ? `<div class="topic-perspective-actor"><span class="soft-pill ${actorTone}">${escapeHtml(rawActor)}</span></div>`
-                : "";
-              const bodyHtml = points.length
-                ? points.map((pt) => `<p class="topic-para">${escapeHtml(pt)}</p>`).join("")
-                : "";
-              if (!actorHtml && !bodyHtml) return "";
-              return `
+          ${t.map(n=>{const s=String(n?.actor||"").trim(),a=Array.isArray(n?.points)?n.points.map(m=>String(m||"").trim()).filter(Boolean):[],r=s&&typeof B=="function"?B(s):"tone-0",d=s?`<div class="topic-perspective-actor"><span class="soft-pill ${r}">${o(s)}</span></div>`:"",l=a.length?a.map(m=>`<p class="topic-para">${o(m)}</p>`).join(""):"";return!d&&!l?"":`
                 <div class="topic-perspective-row">
-                  ${actorHtml}
-                  ${bodyHtml ? `<div class="topic-perspective-content">${bodyHtml}</div>` : ""}
+                  ${d}
+                  ${l?`<div class="topic-perspective-content">${l}</div>`:""}
                 </div>
-              `;
-            })
-            .join("")}
+              `}).join("")}
         </div>
       </div>
-    `;
-  }
-
-  function renderTopicReflectionBlock(reflList) {
-    if (!Array.isArray(reflList) || !reflList.length) return "";
-    return `
+    `}function Gt(t){return!Array.isArray(t)||!t.length?"":`
       <div class="topic-reflection-block">
-        <h4 class="detail-subheading">延伸思考與觀察</h4>
+        <h4 class="detail-subheading">\u5EF6\u4F38\u601D\u8003\u8207\u89C0\u5BDF</h4>
         <div class="topic-reflection-list">
-          ${reflList
-            .map(
-              (r) => `
+          ${t.map(e=>`
             <div class="topic-reflection-item">
-              ${formatParagraphsHtml(r, "topic-para")}
+              ${E(e,"topic-para")}
             </div>
-          `
-            )
-            .join("")}
+          `).join("")}
         </div>
       </div>
-    `;
-  }
-
-  function renderLongTermTopics() {
-    if (!els.storyList) return;
-    if (!state.feedsLoaded && !(state.topics || []).length) {
-      els.storyList.innerHTML = renderStoryListSkeleton(4);
-      return;
-    }
-
-    const topics = getLongTermTopics();
-    if (!topics.length) {
-      const showReset = !isAllCategoriesSelected();
-      els.storyList.innerHTML = `
+    `}function Zt(){if(!f.storyList)return;if(!i.feedsLoaded&&!(i.topics||[]).length){f.storyList.innerHTML=V(4);return}const t=st();if(!t.length){const l=!G();f.storyList.innerHTML=`
         <div class="empty-state">
-          <p>目前篩選條件下尚無議題追蹤紀錄。</p>
-          ${showReset ? `<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">顯示全部分類</button></div>` : ""}
+          <p>\u76EE\u524D\u7BE9\u9078\u689D\u4EF6\u4E0B\u5C1A\u7121\u8B70\u984C\u8FFD\u8E64\u7D00\u9304\u3002</p>
+          ${l?'<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">\u986F\u793A\u5168\u90E8\u5206\u985E</button></div>':""}
         </div>
-      `;
-      return;
-    }
-
-    const cardsHtml = topics
-      .map((topic, idx) => {
-        const id = String(topic.id || `topic-${idx}`);
-        const reportCount = Number(topic.report_count ?? topic.hit_count ?? 1);
-        const isSelected = state.expandedTopicId === id;
-        const timeStr = formatTime(topic.updated_at || topic.created_at);
-        const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-gradient-tag">${reportCount} 則</span>`;
-        const gradientCoverHtml = typeof window.TonerApp?.renderGradientCoverCardHtml === "function"
-          ? window.TonerApp.renderGradientCoverCardHtml(topic, id, "議題", extraMeta)
-          : "";
-
-        return `
+      `;return}let e=Math.max(16,Number(i.visibleTopicCount)||16);if(i.expandedTopicId){const l=t.findIndex((m,c)=>String(m.id||`topic-${c}`)===i.expandedTopicId);l>=e&&(e=l+4,i.visibleTopicCount=e)}const n=t.slice(0,e),s=t.length>n.length,a=n.map((l,m)=>{const c=String(l.id||`topic-${m}`),u=Number(l.report_count??l.hit_count??1),v=i.expandedTopicId===c,y=A(l.updated_at||l.created_at),g=`<time class="story-time">${o(y)}</time><span class="story-gradient-tag">${u} \u5247</span>`,h=typeof window.TonerApp?.renderGradientCoverCardHtml=="function"?window.TonerApp.renderGradientCoverCardHtml(l,c,"\u8B70\u984C",g):"";return`
           <button
             type="button"
-            class="poker-topic-card ${isSelected ? "is-selected" : ""}"
-            data-toggle-topic="${escapeHtml(id)}"
-            aria-expanded="${isSelected ? "true" : "false"}"
+            class="poker-topic-card ${v?"is-selected":""}"
+            data-toggle-topic="${o(c)}"
+            aria-expanded="${v?"true":"false"}"
           >
-            ${gradientCoverHtml}
+            ${h}
           </button>
-        `;
-      })
-      .join("");
-
-    const selectedTopic = topics.find((t, idx) => String(t.id || `topic-${idx}`) === state.expandedTopicId);
-    let expandedPanelHtml = "";
-
-    if (selectedTopic) {
-      const tags = getTags(selectedTopic);
-      const title = selectedTopic.issue_title || selectedTopic.title || "未命名議題";
-      const contextText = selectedTopic.summary || selectedTopic.context || selectedTopic.latest_observation || "";
-      const reportCount = Number(selectedTopic.report_count ?? selectedTopic.hit_count ?? 1);
-      const generatedEdition = findGeneratedEdition(selectedTopic);
-      const sourceEntries = buildTopicExternalSourceEntries(selectedTopic);
-      const rawTopicPersp = selectedTopic.perspectives ?? selectedTopic.stances ?? selectedTopic.viewpoints ?? null;
-      let perspectives = parseTopicPerspectives(rawTopicPersp);
-      if (!perspectives.length && generatedEdition?.fp) {
-        const linkedArt =
-          state.detailCache.get(generatedEdition.fp) ||
-          (state.articles || []).find((a) => String(a?.fp || "") === generatedEdition.fp) ||
-          null;
-        if (linkedArt?.perspectives) {
-          perspectives = normalizeStructuredPerspectives(linkedArt.perspectives);
-        }
-      }
-      const reflection = Array.isArray(selectedTopic.reflection) ? selectedTopic.reflection : [];
-
-      const sourceItemsHtml = sourceEntries.length
-        ? `<div class="related-report-list">${sourceEntries.map((entry) => renderRelatedReportRow(entry)).join("")}</div>`
-        : `<p class="muted">尚無相關報導。</p>`;
-
-      expandedPanelHtml = `
-        <article id="topic-dossier-panel" class="story-card topic-dossier-card is-expanded is-hydrating-in" data-topic-panel="${escapeHtml(state.expandedTopicId)}">
+        `}).join(""),r=t.find((l,m)=>String(l.id||`topic-${m}`)===i.expandedTopicId);let d="";if(r){const l=q(r),m=r.issue_title||r.title||"\u672A\u547D\u540D\u8B70\u984C",c=r.summary||r.context||r.latest_observation||"",u=Number(r.report_count??r.hit_count??1),v=Et(r),y=Ot(r),g=r.perspectives??r.stances??r.viewpoints??null;let h=Ct(g);if(!h.length&&v?.fp){const w=i.detailCache.get(v.fp)||(i.articles||[]).find(x=>String(x?.fp||"")===v.fp)||null;w?.perspectives&&(h=tt(w.perspectives))}const p=Array.isArray(r.reflection)?r.reflection:[],b=y.length?`<div class="related-report-list">${y.map(w=>Z(w)).join("")}</div>`:'<p class="muted">\u5C1A\u7121\u76F8\u95DC\u5831\u5C0E\u3002</p>';d=`
+        <article id="topic-dossier-panel" class="story-card topic-dossier-card is-expanded is-hydrating-in" data-topic-panel="${o(i.expandedTopicId)}">
           <div class="story-meta topic-dossier-meta">
-            <span class="topic-dossier-tag">議題檔案</span>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <span>整合 ${reportCount} 則報導</span>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <time class="story-time">${escapeHtml(formatTime(selectedTopic.updated_at || selectedTopic.created_at))}</time>
+            <span class="topic-dossier-tag">\u8B70\u984C\u6A94\u6848</span>
+            <span class="meta-sep" aria-hidden="true">\xB7</span>
+            <span>\u6574\u5408 ${u} \u5247\u5831\u5C0E</span>
+            <span class="meta-sep" aria-hidden="true">\xB7</span>
+            <time class="story-time">${o(A(r.updated_at||r.created_at))}</time>
           </div>
-          <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
-          ${renderTopicKeywords(tags)}
-          ${contextText ? `<div class="story-background">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
-          ${renderTopicGeneratedEditionLink(generatedEdition)}
+          <h3 class="story-title topic-dossier-title">${o(m)}</h3>
+          ${O(l)}
+          ${c?`<div class="story-background">${E(c,"story-paragraph")}</div>`:""}
+          ${Ft(v)}
           <div class="story-expanded-body topic-expanded-body">
-            ${renderTopicPerspectivesList(perspectives)}
-            ${renderTopicReflectionBlock(reflection)}
+            ${ut(h)}
+            ${Gt(p)}
             <div class="sources-panel">
-              <span class="sources-heading">相關報導（${sourceEntries.length}）</span>
-              ${sourceItemsHtml}
+              <span class="sources-heading">\u76F8\u95DC\u5831\u5C0E\uFF08${y.length}\uFF09</span>
+              ${b}
             </div>
           </div>
           <div class="story-footer">
-            <button type="button" class="action-btn" data-toggle-topic="${escapeHtml(state.expandedTopicId)}" aria-expanded="true">
-              <span>收合議題檔案</span>
+            <button type="button" class="action-btn" data-toggle-topic="${o(i.expandedTopicId)}" aria-expanded="true">
+              <span>\u6536\u5408\u8B70\u984C\u6A94\u6848</span>
             </button>
           </div>
         </article>
-      `;
-    }
-
-    els.storyList.innerHTML = `
-      <div class="poker-topic-grid" role="list" aria-label="議題迷你牌組">
-        ${cardsHtml}
+      `}return f.storyList.innerHTML=`
+      <div class="poker-topic-grid" role="list" aria-label="\u8B70\u984C\u8FF7\u4F60\u724C\u7D44">
+        ${a}
       </div>
-      ${expandedPanelHtml}
-    `;
-  }
-
-  function renderDigestRelatedLinks(item, extraPrependLinks = []) {
-    const rawList = [...(Array.isArray(extraPrependLinks) ? extraPrependLinks : []), ...getRelatedNewsLinks(item)];
-    if (!rawList.length) return "";
-    const seen = new Set();
-    const unique = [];
-    for (const r of rawList) {
-      const u = String(r.url || "").replace(/\/+$/, "").toLowerCase();
-      if (u && !seen.has(u)) {
-        seen.add(u);
-        unique.push(r);
-      }
-    }
-    const rowsHtml = unique
-      .slice(0, 4)
-      .map((r) =>
-        renderRelatedReportRow({
-          source: r.source || "相關媒體",
-          title: r.title,
-          url: r.url,
-        })
-      )
-      .join("");
-    return `<div class="related-report-list related-report-list--digest" aria-label="相關報導">${rowsHtml}</div>`;
-  }
-
-  function renderStoryListSkeleton(count = 6) {
-    const rows = Array.from({ length: count }, (_, idx) => {
-      const wClass = idx % 2 === 0 ? "skeleton-w-90" : "skeleton-w-80";
-      return `
+      ${s?'<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>':""}
+      ${d}
+    `,n}function Vt(t,e=[]){const n=[...Array.isArray(e)?e:[],...Mt(t)];if(!n.length)return"";const s=new Set,a=[];for(const d of n){const l=String(d.url||"").replace(/\/+$/,"").toLowerCase();l&&!s.has(l)&&(s.add(l),a.push(d))}return`<div class="related-report-list related-report-list--digest" aria-label="\u76F8\u95DC\u5831\u5C0E">${a.slice(0,4).map(d=>Z({source:d.source||"\u76F8\u95DC\u5A92\u9AD4",title:d.title,url:d.url})).join("")}</div>`}function V(t=6){return`<div aria-busy="true" aria-label="\u6B63\u5728\u8F09\u5165\u5831\u5C0E\u6E05\u55AE" class="story-list">${Array.from({length:t},(n,s)=>`
         <div class="list-two-line is-skeleton" aria-hidden="true">
           <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
-          <span class="skeleton-line skeleton-line--md ${wClass}"></span>
+          <span class="skeleton-line skeleton-line--md ${s%2===0?"skeleton-w-90":"skeleton-w-80"}"></span>
         </div>
-      `;
-    }).join("");
-    return `<div aria-busy="true" aria-label="正在載入報導清單" class="story-list">${rows}</div>`;
-  }
-
-  function renderTwoLineDigestRow(item, fp) {
-    const cat = getCategory(item);
-    const title = item.title || "未命名選讀";
-    const timeStr = formatTime(item.published_at);
-
-    return `
-      <div class="list-two-line list-two-line--digest digest-row" data-fp="${escapeHtml(fp)}">
-        <button type="button" class="digest-row-trigger" data-list-open="${escapeHtml(fp)}">
-          ${renderSoftPill(cat, "digest-cat-pill")}
-          <span class="digest-row-title">${escapeHtml(title)}</span>
-          ${timeStr ? `<time class="digest-row-time story-time">${escapeHtml(timeStr)}</time>` : ""}
+      `).join("")}</div>`}function Kt(t,e){const n=Q(t),s=t.title||"\u672A\u547D\u540D\u9078\u8B80",a=A(t.published_at);return`
+      <div class="list-two-line list-two-line--digest digest-row" data-fp="${o(e)}">
+        <button type="button" class="digest-row-trigger" data-list-open="${o(e)}">
+          ${H(n,"digest-cat-pill")}
+          <span class="digest-row-title">${o(s)}</span>
+          ${a?`<time class="digest-row-time story-time">${o(a)}</time>`:""}
         </button>
       </div>
-    `;
-  }
-
-  function renderEditionShareButtonHtml(item, fp, { expanded = false } = {}) {
-    const safeFile =
-      typeof normalizeSafeArticleFile === "function"
-        ? normalizeSafeArticleFile(item?.article_file || "")
-        : "";
-    const cls = expanded
-      ? "action-btn edition-share-btn edition-share-btn--expanded"
-      : "edition-share-btn";
-    const label = "分享";
-    return `
+    `}function mt(t,e,{expanded:n=!1}={}){const s=typeof at=="function"?at(t?.article_file||""):"";return`
       <button
         type="button"
-        class="${cls}"
-        data-share-fp="${escapeHtml(fp)}"
-        ${safeFile ? `data-share-file="${escapeHtml(safeFile)}"` : ""}
-        aria-label="分享「${escapeHtml(item?.title || "此篇新聞")}」的定位連結"
-        title="複製分享連結（可直接定位到此篇新聞）"
+        class="${n?"action-btn edition-share-btn edition-share-btn--expanded":"edition-share-btn"}"
+        data-share-fp="${o(e)}"
+        ${s?`data-share-file="${o(s)}"`:""}
+        aria-label="\u5206\u4EAB\u300C${o(t?.title||"\u6B64\u7BC7\u65B0\u805E")}\u300D\u7684\u5B9A\u4F4D\u9023\u7D50"
+        title="\u8907\u88FD\u5206\u4EAB\u9023\u7D50\uFF08\u53EF\u76F4\u63A5\u5B9A\u4F4D\u5230\u6B64\u7BC7\u65B0\u805E\uFF09"
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-        <span class="edition-share-label">${label}</span>
+        <span class="edition-share-label">\u5206\u4EAB</span>
       </button>
-    `;
-  }
-
-  function renderTwoLineEditionRow(item, fp) {
-    const cat = getCategory(item);
-    const srcCount = normalizeSources(item).length;
-    const title = item.title || "未命名多源彙整";
-    const lead = buildShortLead(item.background);
-    const timeStr = formatTime(item.published_at);
-
-    return `
-      <article class="list-two-line list-two-line--edition edition-preview-card" data-fp="${escapeHtml(fp)}">
-        <button type="button" class="edition-card-trigger" data-list-open="${escapeHtml(fp)}">
+    `}function Jt(t,e){const n=Q(t),s=D(t).length,a=t.title||"\u672A\u547D\u540D\u591A\u6E90\u5F59\u6574",r=X(t.background),d=A(t.published_at);return`
+      <article class="list-two-line list-two-line--edition edition-preview-card" data-fp="${o(e)}">
+        <button type="button" class="edition-card-trigger" data-list-open="${o(e)}">
           <div class="edition-card-meta">
-            <span class="edition-kicker">多源彙整</span>
-            ${renderSoftPill(cat, "edition-cat-pill")}
-            ${srcCount > 0 ? `<span class="story-source-count">${srcCount} 則來源</span>` : ""}
-            ${timeStr ? `<time class="edition-card-time story-time">${escapeHtml(timeStr)}</time>` : ""}
+            <span class="edition-kicker">\u591A\u6E90\u5F59\u6574</span>
+            ${H(n,"edition-cat-pill")}
+            ${s>0?`<span class="story-source-count">${s} \u5247\u4F86\u6E90</span>`:""}
+            ${d?`<time class="edition-card-time story-time">${o(d)}</time>`:""}
           </div>
-          <h3 class="edition-card-title">${escapeHtml(title)}</h3>
-          ${lead ? `<p class="edition-card-lead">${escapeHtml(lead)}</p>` : ""}
+          <h3 class="edition-card-title">${o(a)}</h3>
+          ${r?`<p class="edition-card-lead">${o(r)}</p>`:""}
         </button>
         <div class="edition-card-foot">
-          ${renderEditionShareButtonHtml(item, fp, { expanded: false })}
-          <button type="button" class="edition-card-cta-btn" data-list-open="${escapeHtml(fp)}">
-            <span>閱讀完整整理</span>
-            <span aria-hidden="true">›</span>
+          ${mt(t,e,{expanded:!1})}
+          <button type="button" class="edition-card-cta-btn" data-list-open="${o(e)}">
+            <span>\u95B1\u8B80\u5B8C\u6574\u6574\u7406</span>
+            <span aria-hidden="true">\u203A</span>
           </button>
         </div>
       </article>
-    `;
-  }
-
-  function activateExternalMediaFallback(imgEl) {
-    if (!imgEl) return;
-    const card = imgEl.closest("[data-external-media-card]");
-    imgEl.hidden = true;
-    if (card) {
-      card.classList.add("is-fallback-card");
-      const fb = card.querySelector(".rss-external-fallback-card");
-      if (fb) fb.hidden = false;
-      const cap = card.querySelector(".rss-external-media-caption");
-      if (cap && !cap.dataset.fallbackApplied) {
-        cap.dataset.fallbackApplied = "1";
-        cap.textContent = cap.textContent.replace("新聞關聯圖", "外連圖片暫時無法載入");
-      }
-    }
-  }
-
-  function bindMediaFallbackHandlers(container) {
-    if (!container) return;
-    for (const img of container.querySelectorAll("img[data-external-media-img]")) {
-      img.addEventListener("error", () => activateExternalMediaFallback(img), { once: true });
-      img.addEventListener(
-        "load",
-        () => {
-          if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
-            activateExternalMediaFallback(img);
-          }
-        },
-        { once: true }
-      );
-      if (img.complete && img.naturalWidth === 0) {
-        activateExternalMediaFallback(img);
-      }
-    }
-
-    for (const coverImg of container.querySelectorAll("img[data-cover-fp]")) {
-      coverImg.addEventListener(
-        "error",
-        () => {
-          coverImg.hidden = true;
-          const slot = coverImg.closest("[data-cover-slot-fp]");
-          const grad = slot?.querySelector(".story-gradient-cover");
-          if (grad) grad.hidden = false;
-        },
-        { once: true }
-      );
-    }
-
-    for (const bgImg of container.querySelectorAll("img[data-cover-bg-fp]")) {
-      bgImg.addEventListener(
-        "error",
-        () => {
-          bgImg.hidden = true;
-          const grad = bgImg.closest(".story-gradient-cover");
-          grad?.classList.remove("has-bg-photo");
-          const badge = grad?.querySelector(".story-gradient-badge");
-          if (badge) badge.hidden = true;
-        },
-        { once: true }
-      );
-    }
-  }
-
-  function renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml = "") {
-    return `
-      <div class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}">
-        <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
-          <span>← 上一篇</span>
+    `}function K(t){if(!t)return;const e=t.closest("[data-external-media-card]");if(t.hidden=!0,e){e.classList.add("is-fallback-card");const n=e.querySelector(".rss-external-fallback-card");n&&(n.hidden=!1);const s=e.querySelector(".rss-external-media-caption");s&&!s.dataset.fallbackApplied&&(s.dataset.fallbackApplied="1",s.textContent=s.textContent.replace("\u65B0\u805E\u95DC\u806F\u5716","\u5916\u9023\u5716\u7247\u66AB\u6642\u7121\u6CD5\u8F09\u5165"))}}function J(t){if(t){for(const e of t.querySelectorAll("img[data-external-media-img]"))e.addEventListener("error",()=>K(e),{once:!0}),e.addEventListener("load",()=>{(e.naturalWidth<=1||e.naturalHeight<=1)&&K(e)},{once:!0}),e.complete&&e.naturalWidth===0&&K(e);for(const e of t.querySelectorAll("img[data-cover-fp]"))e.addEventListener("error",()=>{e.hidden=!0;const s=e.closest("[data-cover-slot-fp]")?.querySelector(".story-gradient-cover");s&&(s.hidden=!1)},{once:!0});for(const e of t.querySelectorAll("img[data-cover-bg-fp]"))e.addEventListener("error",()=>{e.hidden=!0;const n=e.closest(".story-gradient-cover");n?.classList.remove("has-bg-photo");const s=n?.querySelector(".story-gradient-badge");s&&(s.hidden=!0)},{once:!0})}}function gt(t,e,n,s=""){return`
+      <div class="story-footer story-footer--reading${s?" has-share":""}">
+        <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${o(e)}" ${e?"":"disabled"}>
+          <span>\u2190 \u4E0A\u4E00\u7BC7</span>
         </button>
         <div class="reading-nav-center">
-          <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
-            <span>收合</span>
+          <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${o(t)}" title="\u6536\u5408\u4E26\u8FD4\u56DE\u5217\u8868">
+            <span>\u6536\u5408</span>
           </button>
-          ${shareBtnHtml}
+          ${s}
         </div>
-        <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
-          <span>下一篇 →</span>
+        <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${o(n)}" ${n?"":"disabled"}>
+          <span>\u4E0B\u4E00\u7BC7 \u2192</span>
         </button>
       </div>
-    `;
-  }
-
-  function renderExpandedActiveCard(item, fp, prevFp = "", nextFp = "") {
-    const ctype = getContentType(item);
-    const renderCoverSlot = window.TonerApp?.renderCoverSlotHtml;
-    const renderExternalMedia = window.TonerApp?.renderExternalRelatedMediaHtml;
-
-    if (ctype === "digest") {
-      const digestText = item.background || item.digest || item.summary || "";
-      const primaryLink = getDigestLink(item);
-      const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
-        ? window.TonerApp.extractRssMediaInfo(item)
-        : null;
-      const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
-      const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
-      const tagsHtml = renderTopicKeywords(getTags(item));
-
-      const timeStr = formatTime(item.published_at);
-      const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time>`;
-      const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp, "選讀", extraMeta) : "";
-
-      const prependList = [];
-      if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
-        prependList.push({
-          source: primaryLink.publisher || "原始來源",
-          title: item.title || "報導原文",
-          url: primaryLink.url,
-        });
-      }
-      const relatedHtml = renderDigestRelatedLinks(item, prependList);
-      const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
-
-      return `
-        <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}">
-          ${coverHtml}
-          ${tagsHtml}
-          ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
-          ${
-            showStandaloneBtn || externalMediaHtml || relatedHtml
-              ? `
+    `}function Qt(t,e,n="",s=""){const a=P(t),r=window.TonerApp?.renderCoverSlotHtml,d=window.TonerApp?.renderExternalRelatedMediaHtml;if(a==="digest"){const x=t.background||t.digest||t.summary||"",$=et(t),k=typeof window.TonerApp?.extractRssMediaInfo=="function"?window.TonerApp.extractRssMediaInfo(t):null,T=typeof d=="function"?d(t):"",M=E(x,"story-paragraph"),ee=O(q(t)),ne=A(t.published_at),se=`<time class="story-time">${o(ne)}</time>`,ie=typeof r=="function"?r(t,e,"\u9078\u8B80",se):"",bt=[];k&&!k.isPrimarySource&&$&&_($.url)&&bt.push({source:$.publisher||"\u539F\u59CB\u4F86\u6E90",title:t.title||"\u5831\u5C0E\u539F\u6587",url:$.url});const $t=Vt(t,bt),wt=!T&&$&&_($.url);return`
+        <article class="story-card list-active-card is-hydrating-in" data-fp="${o(e)}">
+          ${ie}
+          ${ee}
+          ${M?`<div class="story-lead">${M}</div>`:""}
+          ${wt||T||$t?`
             <div class="story-footer story-footer--digest">
-              ${showStandaloneBtn ? renderExternalLinkHtml(primaryLink.url, primaryLink.publisher) : ""}
-              ${externalMediaHtml}
-              ${relatedHtml}
+              ${wt?Pt($.url,$.publisher):""}
+              ${T}
+              ${$t}
             </div>
-          `
-              : ""
-          }
-          ${renderReadingNavFooter(fp, prevFp, nextFp)}
+          `:""}
+          ${gt(e,n,s)}
         </article>
-      `;
-    }
-
-    const isLoadingDetail = state.detailLoadingFp === fp && !state.detailCache.has(fp);
-    const detailSource = state.detailCache.has(fp) ? state.detailCache.get(fp) : item;
-    const isFull = Boolean(state.editionDetailExpanded);
-    const srcCount = normalizeSources(detailSource).length;
-    const leadText = buildShortLead(detailSource.background);
-    const timeStr = formatTime(detailSource.published_at);
-    const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
-    const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta) : "";
-
-    let bodySectionHtml = "";
-    if (isLoadingDetail) {
-      bodySectionHtml = `
-        ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
-        ${renderExpandedBodySkeleton()}
-      `;
-    } else if (isFull) {
-      bodySectionHtml = renderExpandedBody(detailSource);
-    } else if (leadText) {
-      bodySectionHtml = `<p class="story-lead">${escapeHtml(leadText)}</p>`;
-    }
-
-    const isShareTarget = state.highlightedFp === fp;
-
-    const shareBtnHtml = renderEditionShareButtonHtml(detailSource, fp, { expanded: true });
-
-    return `
-      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
-        ${coverHtml}
-        ${bodySectionHtml}
-        ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}
+      `}const l=i.detailLoadingFp===e&&!i.detailCache.has(e),m=i.detailCache.has(e)?i.detailCache.get(e):t,c=!!i.editionDetailExpanded,u=D(m).length,v=X(m.background),y=A(m.published_at),g=`<time class="story-time">${o(y)}</time><span class="story-source-count">${u} \u5247\u4F86\u6E90</span>`,h=typeof r=="function"?r(m,e,"\u591A\u6E90\u5F59\u6574",g):"";let p="";l?p=`
+        ${v?`<p class="story-lead">${o(v)}</p>`:""}
+        ${qt()}
+      `:c?p=Ut(m):v&&(p=`<p class="story-lead">${o(v)}</p>`);const b=i.highlightedFp===e,w=mt(m,e,{expanded:!0});return`
+      <article class="story-card list-active-card ${c&&!l?"is-expanded":""} ${b?"is-share-target":""} is-hydrating-in" data-fp="${o(e)}">
+        ${h}
+        ${p}
+        ${gt(e,n,s,w)}
       </article>
-    `;
-  }
-
-  function renderStories() {
-    if (!els.storyList) return;
-
-    if (els.editionHeading) els.editionHeading.textContent = VIEW_LABELS[state.view] || "新聞";
-    if (els.editionDate) {
-      els.editionDate.textContent = state.editionDateYYMMDD
-        ? formatFullEditionDate(state.editionDateYYMMDD)
-        : formatFullEditionDate(getTaipeiTodayYYMMDD());
-    }
-
-    if (state.view === "about") return renderAboutPage();
-    if (state.view === "timeline") return renderChronicleTimeline();
-    if (state.view === "topics") {
-      renderLongTermTopics();
-      bindMediaFallbackHandlers(els.storyList);
-      const topics = getLongTermTopics();
-      const resolveCandidates =
-        window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
-      topics.forEach((topic, idx) => {
-        const id = String(topic.id || `topic-${idx}`);
-        if (typeof resolveCandidates !== "function") return;
-        resolveCandidates(topic, id).then((candidates) => {
-          if (!candidates || (Array.isArray(candidates) && !candidates.length) || state.view !== "topics") return;
-          const card = els.storyList?.querySelector(`[data-toggle-topic="${CSS.escape(id)}"]`);
-          const gradCard = card?.querySelector(".story-gradient-cover");
-          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
-            window.TonerApp.applyPhotoToCover(gradCard, candidates);
-          }
-        });
-      });
-      return;
-    }
-
-    if (!state.feedsLoaded && !(state.articles || []).length) {
-      els.storyList.innerHTML = renderStoryListSkeleton(6);
-      return;
-    }
-
-    const list = getFilteredArticles();
-    if (!list.length) {
-      const showReset = !isAllCategoriesSelected();
-      els.storyList.innerHTML = `
+    `}function I(){if(!f.storyList)return;if(It(),f.editionHeading&&(f.editionHeading.textContent=xt[i.view]||"\u65B0\u805E"),f.editionDate&&(f.editionDate.textContent=i.editionDateYYMMDD?F(i.editionDateYYMMDD):F(U())),i.view==="about")return zt();if(i.view==="timeline")return Wt();if(i.view==="topics"){const c=Zt()||[];J(f.storyList),Y();const u=window.TonerApp?.resolveCoverPhotoCandidates||window.TonerApp?.resolveCoverPhotoUrl;if(typeof u=="function"&&c.length){const v=new Map;c.forEach((h,p)=>{v.set(String(h.id||`topic-${p}`),h)});const y=h=>{const p=h?.getAttribute("data-toggle-topic")||"",b=v.get(p);!b||h.dataset.coverRequested==="1"||(h.dataset.coverRequested="1",u(b,p).then(w=>{if(!w||Array.isArray(w)&&!w.length||i.view!=="topics")return;const x=h.querySelector(".story-gradient-cover");x&&typeof window.TonerApp?.applyPhotoToCover=="function"&&window.TonerApp.applyPhotoToCover(x,w,"",{isHero:!1})}))},g=[...f.storyList.querySelectorAll(".poker-topic-card[data-toggle-topic]")];if(typeof IntersectionObserver=="function"){L=new IntersectionObserver((h,p)=>{for(const b of h)b.isIntersecting&&(p.unobserve(b.target),y(b.target))},{rootMargin:"260px 0px",threshold:0});for(const h of g)L.observe(h)}else g.slice(0,8).forEach(y)}return}if(!i.feedsLoaded&&!(i.articles||[]).length){f.storyList.innerHTML=V(6);return}const t=nt();if(!t.length){const c=!G();f.storyList.innerHTML=`
         <div class="empty-state">
-          <p>目前篩選條件下沒有符合的報導。</p>
-          ${showReset ? `<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">顯示全部分類</button></div>` : ""}
+          <p>\u76EE\u524D\u7BE9\u9078\u689D\u4EF6\u4E0B\u6C92\u6709\u7B26\u5408\u7684\u5831\u5C0E\u3002</p>
+          ${c?'<div class="empty-state-action"><button type="button" class="action-btn" data-cat-reset="true">\u986F\u793A\u5168\u90E8\u5206\u985E</button></div>':""}
         </div>
-      `;
-      return;
-    }
-
-    const blocks = [];
-    let digestBuffer = [];
-    const flushDigests = () => {
-      if (!digestBuffer.length) return;
-      blocks.push(`<div class="digest-group" role="list" aria-label="新聞選讀清單">${digestBuffer.join("")}</div>`);
-      digestBuffer = [];
-    };
-
-    list.forEach((item, idx) => {
-      const fp = String(item.fp || `item-${idx}`);
-      if (state.activeItemFp === fp) {
-        flushDigests();
-        const prevItem = idx > 0 ? list[idx - 1] : null;
-        const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
-        const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
-        const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
-        blocks.push(renderExpandedActiveCard(item, fp, prevFp, nextFp));
-        return;
-      }
-      if (getContentType(item) === "edition") {
-        flushDigests();
-        blocks.push(renderTwoLineEditionRow(item, fp));
-      } else {
-        digestBuffer.push(renderTwoLineDigestRow(item, fp));
-      }
-    });
-    flushDigests();
-
-    els.storyList.innerHTML = blocks.join("");
-
-    bindMediaFallbackHandlers(els.storyList);
-
-    const activeFp = state.activeItemFp;
-    if (activeFp) {
-      const activeIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === activeFp);
-      const activeItem = activeIdx >= 0 ? list[activeIdx] : null;
-      const targetItem =
-        activeItem && state.detailCache.has(activeFp)
-          ? state.detailCache.get(activeFp)
-          : activeItem;
-
-      const resolveCandidates =
-        window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
-      if (targetItem && typeof resolveCandidates === "function") {
-        resolveCandidates(targetItem, activeFp).then((candidates) => {
-          if (!candidates || (Array.isArray(candidates) && !candidates.length) || state.activeItemFp !== activeFp) return;
-          const slot = els.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(activeFp)}"]`);
-          const gradCard = slot?.querySelector(".story-gradient-cover");
-          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
-            window.TonerApp.applyPhotoToCover(gradCard, candidates);
-          }
-        });
-      }
-    }
-  }
-
-  function renderWeatherSvgIcon(iconType) {
-    switch (iconType) {
-      case "sun":
-        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
-      case "partly":
-        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M17.5 19H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 19Z"/><path d="M12 6a4 4 0 0 1 3.7 2.5"/></svg>`;
-      case "fog":
-        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M3 14h18M5 18h14"/><path d="M7 10a5 5 0 0 1 10 0"/></svg>`;
-      case "rain":
-        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>`;
-      case "storm":
-        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M13 15l-2 4h3l-2 3"/></svg>`;
-      case "cloud":
-      default:
-        return `<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 18H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 18Z"/></svg>`;
-    }
-  }
-
-  function clearEmergencyBlockInteractiveAttrs(block) {
-    if (!block) return;
-    block.removeAttribute("role");
-    block.removeAttribute("tabindex");
-    block.removeAttribute("aria-expanded");
-    block.removeAttribute("aria-label");
-  }
-
-  function renderIntroEmergencyBlock() {
-    const block = els.introEmergencyBlock;
-    const listEl = els.introEmergencyList;
-    const metaEl = els.introEmergencyMeta;
-    const toggleBtn = els.introEmergencyToggle;
-    const controlsEl = els.introEmergencyControls;
-    const catsEl = els.introEmergencyCats;
-    const expiredBtn = els.introEmergencyExpiredToggle;
-    if (!block || !listEl) return;
-
-    block.hidden = false;
-
-    if (!state.introEmergencyLoaded) {
-      block.classList.add("is-collapsed");
-      block.classList.remove("is-clickable");
-      clearEmergencyBlockInteractiveAttrs(block);
-      if (metaEl) metaEl.textContent = "載入即時示警中";
-      if (toggleBtn) toggleBtn.hidden = true;
-      if (controlsEl) controlsEl.hidden = true;
-      listEl.innerHTML = `
-        <div class="intro-emergency-ticker-skeleton" aria-busy="true" aria-label="正在載入急難快報">
+      `;return}const e=i.activeItemFp;let n=Math.max(18,Number(i.visibleStoryCount)||18);if(e){const c=t.findIndex((u,v)=>String(u.fp||`item-${v}`)===e);c>=n&&(n=c+6,i.visibleStoryCount=n)}const s=t.slice(0,n),a=t.length>s.length||Array.isArray(i.archivePendingPaths)&&i.archivePendingPaths.length>0,r=[];let d=[];const l=()=>{d.length&&(r.push(`<div class="digest-group" role="list" aria-label="\u65B0\u805E\u9078\u8B80\u6E05\u55AE">${d.join("")}</div>`),d=[])},m=new Map;if(s.forEach((c,u)=>{const v=String(c.fp||`item-${u}`);if(m.set(v,c),i.activeItemFp===v){l();const y=u>0?t[u-1]:null,g=u<t.length-1?t[u+1]:null,h=y?String(y.fp||`item-${u-1}`):"",p=g?String(g.fp||`item-${u+1}`):"";r.push(Qt(c,v,h,p));return}P(c)==="edition"?(l(),r.push(Jt(c,v))):d.push(Kt(c,v))}),l(),a&&r.push('<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>'),f.storyList.innerHTML=r.join(""),J(f.storyList),Y(),typeof window.TonerApp?.preloadCoverForItem=="function"){const c=[...f.storyList.querySelectorAll(".edition-preview-card[data-fp]")];if(typeof IntersectionObserver=="function"&&c.length){L=new IntersectionObserver((u,v)=>{for(const y of u){if(!y.isIntersecting)continue;v.unobserve(y.target);const g=y.target.getAttribute("data-fp")||"",h=m.get(g);h&&W(h,g)}},{rootMargin:"160px 0px",threshold:0});for(const u of c){const v=u.getAttribute("data-fp")||"";v&&!z.has(v)&&L.observe(u)}}}if(e){const c=t.findIndex((g,h)=>String(g.fp||`item-${h}`)===e),u=c>=0?t[c]:null,v=u&&i.detailCache.has(e)?i.detailCache.get(e):u,y=window.TonerApp?.resolveCoverPhotoCandidates||window.TonerApp?.resolveCoverPhotoUrl;if(v&&typeof y=="function"&&y(v,e).then(g=>{if(!g||Array.isArray(g)&&!g.length||i.activeItemFp!==e)return;const p=f.storyList?.querySelector(`[data-cover-slot-fp="${CSS.escape(e)}"]`)?.querySelector(".story-gradient-cover");p&&typeof window.TonerApp?.applyPhotoToCover=="function"&&window.TonerApp.applyPhotoToCover(p,g,"",{isHero:!0})}),typeof window.TonerApp?.preloadCoverForItem=="function"){const g=c>0?t[c-1]:null,h=c>=0&&c<t.length-1?t[c+1]:null;h&&W(h,String(h.fp||`item-${c+1}`)),g&&W(g,String(g.fp||`item-${c-1}`))}}}function Xt(t){switch(t){case"sun":return'<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';case"partly":return'<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M2 12h2M17.5 19H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 19Z"/><path d="M12 6a4 4 0 0 1 3.7 2.5"/></svg>';case"fog":return'<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M3 14h18M5 18h14"/><path d="M7 10a5 5 0 0 1 10 0"/></svg>';case"rain":return'<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>';case"storm":return'<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 15Z"/><path d="M13 15l-2 4h3l-2 3"/></svg>';default:return'<svg class="intro-weather-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 18H7a4 4 0 0 1-.4-7.98 5 5 0 0 1 9.6-1.4A3.5 3.5 0 0 1 17.5 18Z"/></svg>'}}function j(t){t&&(t.removeAttribute("role"),t.removeAttribute("tabindex"),t.removeAttribute("aria-expanded"),t.removeAttribute("aria-label"))}function ft(){const t=f.introEmergencyBlock,e=f.introEmergencyList,n=f.introEmergencyMeta,s=f.introEmergencyToggle,a=f.introEmergencyControls,r=f.introEmergencyCats,d=f.introEmergencyExpiredToggle;if(!t||!e)return;if(t.hidden=!1,!i.introEmergencyLoaded){t.classList.add("is-collapsed"),t.classList.remove("is-clickable"),j(t),n&&(n.textContent="\u8F09\u5165\u5373\u6642\u793A\u8B66\u4E2D"),s&&(s.hidden=!0),a&&(a.hidden=!0),e.innerHTML=`
+        <div class="intro-emergency-ticker-skeleton" aria-busy="true" aria-label="\u6B63\u5728\u8F09\u5165\u6025\u96E3\u5FEB\u5831">
           <span class="skeleton-box skeleton-tag"></span>
           <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
         </div>
-      `;
-      return;
-    }
-
-    const errInfo = state.introEmergencyError;
-    if (errInfo) {
-      block.classList.remove("is-collapsed", "is-clickable");
-      clearEmergencyBlockInteractiveAttrs(block);
-      const errTime = errInfo.timestamp ? formatTime(errInfo.timestamp) : "";
-      if (metaEl) {
-        metaEl.textContent = errTime ? `來源讀取異常 · ${errTime}` : "來源讀取異常";
-      }
-      if (toggleBtn) toggleBtn.hidden = true;
-      if (controlsEl) controlsEl.hidden = true;
-
-      listEl.innerHTML = `
+      `;return}const l=i.introEmergencyError;if(l){t.classList.remove("is-collapsed","is-clickable"),j(t);const p=l.timestamp?A(l.timestamp):"";n&&(n.textContent=p?`\u4F86\u6E90\u8B80\u53D6\u7570\u5E38 \xB7 ${p}`:"\u4F86\u6E90\u8B80\u53D6\u7570\u5E38"),s&&(s.hidden=!0),a&&(a.hidden=!0),e.innerHTML=`
         <div class="intro-emergency-error-log" role="alert">
-          <div class="intro-emergency-error-title">無法取得急難快報來源資料</div>
-          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || "NCDR CSV 讀取失敗。")}</p>
-          <pre class="intro-emergency-error-detail">${escapeHtml(
-            `[ERROR LOG] ${errInfo.timestamp || ""}\nURL: ${errInfo.url || ""}\nDetail: ${errInfo.detail || "Unknown error"}`
-          )}</pre>
+          <div class="intro-emergency-error-title">\u7121\u6CD5\u53D6\u5F97\u6025\u96E3\u5FEB\u5831\u4F86\u6E90\u8CC7\u6599</div>
+          <p class="intro-emergency-error-msg">${o(l.message||"NCDR CSV \u8B80\u53D6\u5931\u6557\u3002")}</p>
+          <pre class="intro-emergency-error-detail">${o(`[ERROR LOG] ${l.timestamp||""}
+URL: ${l.url||""}
+Detail: ${l.detail||"Unknown error"}`)}</pre>
         </div>
-      `;
-      return;
-    }
-
-    const allAlerts = Array.isArray(state.introEmergencyAllAlerts) ? state.introEmergencyAllAlerts : [];
-    const activeAlerts = Array.isArray(state.introEmergencyAlerts) ? state.introEmergencyAlerts : [];
-    const expiredCount = allAlerts.filter((item) => item.isExpired).length;
-
-    if (!state.introEmergencyExpanded) {
-      const canExpand = allAlerts.length > 0;
-      block.classList.add("is-collapsed");
-      block.classList.toggle("is-clickable", canExpand);
-      if (canExpand) {
-        block.setAttribute("role", "button");
-        block.setAttribute("tabindex", "0");
-        block.setAttribute("aria-expanded", "false");
-        block.setAttribute("aria-label", "急難快報，點擊展開完整示警清單");
-      } else {
-        clearEmergencyBlockInteractiveAttrs(block);
-      }
-
-      if (toggleBtn) {
-        toggleBtn.hidden = true;
-        toggleBtn.setAttribute("aria-expanded", "false");
-      }
-      if (controlsEl) controlsEl.hidden = true;
-
-      if (!activeAlerts.length) {
-        if (metaEl) {
-          metaEl.textContent = expiredCount > 0 ? `目前無有效示警 · 含 ${expiredCount} 則逾期（點擊查看）` : "目前無有效示警";
-        }
-        listEl.innerHTML = `<div class="intro-emergency-empty">目前無有效示警</div>`;
-        return;
-      }
-
-      const total = activeAlerts.length;
-      const rawIdx = Number(state.introEmergencyTickerIdx) || 0;
-      const tickerIdx = ((rawIdx % total) + total) % total;
-      state.introEmergencyTickerIdx = tickerIdx;
-      const current = activeAlerts[tickerIdx];
-      const summaryText = current.summary || current.title || "";
-
-      if (metaEl) {
-        metaEl.textContent =
-          total > 1 ? `生效中 ${total} 則 · ${tickerIdx + 1}/${total} · 點擊展開` : "生效中 1 則 · 點擊展開";
-      }
-
-      listEl.innerHTML = `
+      `;return}const m=Array.isArray(i.introEmergencyAllAlerts)?i.introEmergencyAllAlerts:[],c=Array.isArray(i.introEmergencyAlerts)?i.introEmergencyAlerts:[],u=m.filter(p=>p.isExpired).length;if(!i.introEmergencyExpanded){const p=m.length>0;if(t.classList.add("is-collapsed"),t.classList.toggle("is-clickable",p),p?(t.setAttribute("role","button"),t.setAttribute("tabindex","0"),t.setAttribute("aria-expanded","false"),t.setAttribute("aria-label","\u6025\u96E3\u5FEB\u5831\uFF0C\u9EDE\u64CA\u5C55\u958B\u5B8C\u6574\u793A\u8B66\u6E05\u55AE")):j(t),s&&(s.hidden=!0,s.setAttribute("aria-expanded","false")),a&&(a.hidden=!0),!c.length){n&&(n.textContent=u>0?`\u76EE\u524D\u7121\u6709\u6548\u793A\u8B66 \xB7 \u542B ${u} \u5247\u903E\u671F\uFF08\u9EDE\u64CA\u67E5\u770B\uFF09`:"\u76EE\u524D\u7121\u6709\u6548\u793A\u8B66"),e.innerHTML='<div class="intro-emergency-empty">\u76EE\u524D\u7121\u6709\u6548\u793A\u8B66</div>';return}const b=c.length,x=((Number(i.introEmergencyTickerIdx)||0)%b+b)%b;i.introEmergencyTickerIdx=x;const $=c[x],k=$.summary||$.title||"";n&&(n.textContent=b>1?`\u751F\u6548\u4E2D ${b} \u5247 \xB7 ${x+1}/${b} \xB7 \u9EDE\u64CA\u5C55\u958B`:"\u751F\u6548\u4E2D 1 \u5247 \xB7 \u9EDE\u64CA\u5C55\u958B"),e.innerHTML=`
         <div class="intro-emergency-ticker">
-          <div class="intro-emergency-ticker-row ${total > 1 ? "is-flipping" : ""}" data-ticker-index="${tickerIdx}">
-            <span class="intro-emergency-cat intro-emergency-ticker-cat">${escapeHtml(current.category)}</span>
-            <p class="intro-emergency-ticker-summary">${escapeHtml(summaryText)}</p>
+          <div class="intro-emergency-ticker-row ${b>1?"is-flipping":""}" data-ticker-index="${x}">
+            <span class="intro-emergency-cat intro-emergency-ticker-cat">${o($.category)}</span>
+            <p class="intro-emergency-ticker-summary">${o(k)}</p>
           </div>
         </div>
-      `;
-      return;
-    }
-
-    block.classList.remove("is-collapsed", "is-clickable");
-    clearEmergencyBlockInteractiveAttrs(block);
-
-    const categorySource = state.introEmergencyShowExpired ? allAlerts : activeAlerts;
-    const categories = [];
-    for (const item of categorySource) {
-      const c = String(item?.category || "").trim();
-      if (c && !categories.includes(c)) categories.push(c);
-    }
-    if (state.introEmergencyCategory !== "all" && !categories.includes(state.introEmergencyCategory)) {
-      state.introEmergencyCategory = "all";
-    }
-
-    const filteredAlerts =
-      typeof getFilteredEmergencyAlerts === "function" ? getFilteredEmergencyAlerts() : activeAlerts;
-
-    const updatedStr = state.introEmergencyUpdatedAt ? formatTime(state.introEmergencyUpdatedAt) : "";
-    if (metaEl) {
-      const baseMeta = activeAlerts.length
-        ? `NCDR 生效中 ${activeAlerts.length} 則`
-        : "目前無有效示警";
-      metaEl.textContent = updatedStr ? `${baseMeta} · 更新 ${updatedStr}` : baseMeta;
-    }
-
-    if (controlsEl) {
-      const showControls = allAlerts.length > 0;
-      controlsEl.hidden = !showControls;
-      if (showControls) {
-        if (catsEl) {
-          const chips = [
-            { value: "all", label: `全部（${categorySource.length}）` },
-            ...categories.map((catName) => ({
-              value: catName,
-              label: `${catName}（${categorySource.filter((it) => it.category === catName).length}）`,
-            })),
-          ];
-          catsEl.innerHTML = chips
-            .map(
-              (chip) =>
-                `<button type="button" class="intro-emergency-cat-btn" data-emergency-cat="${escapeHtml(chip.value)}" aria-pressed="${
-                  state.introEmergencyCategory === chip.value ? "true" : "false"
-                }">${escapeHtml(chip.label)}</button>`
-            )
-            .join("");
-        }
-
-        if (expiredBtn) {
-          expiredBtn.hidden = expiredCount === 0;
-          expiredBtn.setAttribute("aria-pressed", state.introEmergencyShowExpired ? "true" : "false");
-          expiredBtn.textContent = state.introEmergencyShowExpired
-            ? "僅看有效示警"
-            : `顯示已過期（${expiredCount}）`;
-        }
-      }
-    }
-
-    if (toggleBtn) {
-      toggleBtn.hidden = false;
-      toggleBtn.setAttribute("aria-expanded", "true");
-      toggleBtn.textContent = "收合快報";
-    }
-
-    if (!filteredAlerts.length) {
-      const hasUserFilter =
-        state.introEmergencyCategory !== "all" || Boolean(String(state.introEmergencyKeyword || "").trim());
-      let emptyMsg = "目前無有效示警";
-      if (hasUserFilter && categorySource.length > 0) {
-        emptyMsg = "沒有符合目前類別或關鍵字條件的示警";
-      } else if (!state.introEmergencyShowExpired && expiredCount > 0) {
-        emptyMsg = `目前無有效示警（共 ${expiredCount} 筆資料皆已逾期）`;
-      }
-      listEl.innerHTML = `<div class="intro-emergency-empty">${escapeHtml(emptyMsg)}</div>`;
-      return;
-    }
-
-    listEl.innerHTML = filteredAlerts
-      .map((item) => {
-        const updatedText = item.updatedAt ? `更新 ${formatTime(item.updatedAt)}` : "";
-        const metaParts = [item.author || item.source, updatedText].filter(Boolean);
-        const effStr = item.effectiveStr || item.effective || "";
-        const expStr = item.expiresStr || item.expires || "";
-        const windowStr =
-          effStr && expStr
-            ? `${effStr} ～ ${expStr}`
-            : effStr
-              ? `${effStr} 起`
-              : expStr
-                ? `至 ${expStr}`
-                : "";
-        const capHref = item.cap_url || item.url || "";
-        const linkHtml =
-          capHref && isSafeHttpUrl(capHref)
-            ? `<a class="intro-emergency-link" href="${escapeHtml(capHref)}" target="_blank" rel="noopener noreferrer">查看原始 CAP 示警 ↗</a>`
-            : "";
-
-        return `
-          <article class="intro-emergency-item ${item.isExpired ? "is-expired" : ""}">
+      `;return}t.classList.remove("is-collapsed","is-clickable"),j(t);const v=i.introEmergencyShowExpired?m:c,y=[];for(const p of v){const b=String(p?.category||"").trim();b&&!y.includes(b)&&y.push(b)}i.introEmergencyCategory!=="all"&&!y.includes(i.introEmergencyCategory)&&(i.introEmergencyCategory="all");const g=typeof rt=="function"?rt():c,h=i.introEmergencyUpdatedAt?A(i.introEmergencyUpdatedAt):"";if(n){const p=c.length?`NCDR \u751F\u6548\u4E2D ${c.length} \u5247`:"\u76EE\u524D\u7121\u6709\u6548\u793A\u8B66";n.textContent=h?`${p} \xB7 \u66F4\u65B0 ${h}`:p}if(a){const p=m.length>0;if(a.hidden=!p,p){if(r){const b=[{value:"all",label:`\u5168\u90E8\uFF08${v.length}\uFF09`},...y.map(w=>({value:w,label:`${w}\uFF08${v.filter(x=>x.category===w).length}\uFF09`}))];r.innerHTML=b.map(w=>`<button type="button" class="intro-emergency-cat-btn" data-emergency-cat="${o(w.value)}" aria-pressed="${i.introEmergencyCategory===w.value?"true":"false"}">${o(w.label)}</button>`).join("")}d&&(d.hidden=u===0,d.setAttribute("aria-pressed",i.introEmergencyShowExpired?"true":"false"),d.textContent=i.introEmergencyShowExpired?"\u50C5\u770B\u6709\u6548\u793A\u8B66":`\u986F\u793A\u5DF2\u904E\u671F\uFF08${u}\uFF09`)}}if(s&&(s.hidden=!1,s.setAttribute("aria-expanded","true"),s.textContent="\u6536\u5408\u5FEB\u5831"),!g.length){const p=i.introEmergencyCategory!=="all"||!!String(i.introEmergencyKeyword||"").trim();let b="\u76EE\u524D\u7121\u6709\u6548\u793A\u8B66";p&&v.length>0?b="\u6C92\u6709\u7B26\u5408\u76EE\u524D\u985E\u5225\u6216\u95DC\u9375\u5B57\u689D\u4EF6\u7684\u793A\u8B66":!i.introEmergencyShowExpired&&u>0&&(b=`\u76EE\u524D\u7121\u6709\u6548\u793A\u8B66\uFF08\u5171 ${u} \u7B46\u8CC7\u6599\u7686\u5DF2\u903E\u671F\uFF09`),e.innerHTML=`<div class="intro-emergency-empty">${o(b)}</div>`;return}e.innerHTML=g.map(p=>{const b=p.updatedAt?`\u66F4\u65B0 ${A(p.updatedAt)}`:"",w=[p.author||p.source,b].filter(Boolean),x=p.effectiveStr||p.effective||"",$=p.expiresStr||p.expires||"",k=x&&$?`${x} \uFF5E ${$}`:x?`${x} \u8D77`:$?`\u81F3 ${$}`:"",T=p.cap_url||p.url||"",M=T&&_(T)?`<a class="intro-emergency-link" href="${o(T)}" target="_blank" rel="noopener noreferrer">\u67E5\u770B\u539F\u59CB CAP \u793A\u8B66 \u2197</a>`:"";return`
+          <article class="intro-emergency-item ${p.isExpired?"is-expired":""}">
             <div class="intro-emergency-meta-row">
-              <span class="intro-emergency-cat">${escapeHtml(item.category)}</span>
-              ${item.isExpired ? `<span class="intro-emergency-expired-tag">已過期</span>` : ""}
-              <span>${escapeHtml(metaParts.join(" · "))}</span>
+              <span class="intro-emergency-cat">${o(p.category)}</span>
+              ${p.isExpired?'<span class="intro-emergency-expired-tag">\u5DF2\u904E\u671F</span>':""}
+              <span>${o(w.join(" \xB7 "))}</span>
             </div>
-            <h3 class="intro-emergency-title">${escapeHtml(item.title)}</h3>
-            ${windowStr ? `<p class="intro-emergency-window">有效時段：${escapeHtml(windowStr)}</p>` : ""}
-            ${item.summary ? `<p class="intro-emergency-summary">${escapeHtml(item.summary)}</p>` : ""}
-            ${linkHtml}
+            <h3 class="intro-emergency-title">${o(p.title)}</h3>
+            ${k?`<p class="intro-emergency-window">\u6709\u6548\u6642\u6BB5\uFF1A${o(k)}</p>`:""}
+            ${p.summary?`<p class="intro-emergency-summary">${o(p.summary)}</p>`:""}
+            ${M}
           </article>
-        `;
-      })
-      .join("");
-  }
-
-  function renderIntroWeatherBlock() {
-    const gridEl = els.introWeatherGrid;
-    const metaEl = els.introWeatherMeta;
-    const noteEl = els.introWeatherNote;
-    if (!gridEl) return;
-
-    const w = state.introWeather;
-    if (!w || !Array.isArray(w.days) || !w.days.length) {
-      if (metaEl) metaEl.textContent = "Open-Meteo · 全臺綜合";
-      if (noteEl) {
-        noteEl.hidden = true;
-        noteEl.textContent = "";
-      }
-      if (!state.introWeatherLoaded) {
-        gridEl.innerHTML = Array.from({ length: 7 }, (_, i) => `
-          <div class="intro-weather-day is-skeleton ${i === 0 ? "is-today" : ""}" aria-hidden="true">
+        `}).join("")}function ht(){const t=f.introWeatherGrid,e=f.introWeatherMeta,n=f.introWeatherNote;if(!t)return;const s=i.introWeather;if(!s||!Array.isArray(s.days)||!s.days.length){if(e&&(e.textContent="Open-Meteo \xB7 \u5168\u81FA\u7D9C\u5408"),n&&(n.hidden=!0,n.textContent=""),!i.introWeatherLoaded){t.innerHTML=Array.from({length:7},(a,r)=>`
+          <div class="intro-weather-day is-skeleton ${r===0?"is-today":""}" aria-hidden="true">
             <span class="skeleton-line skeleton-line--xs skeleton-w-50"></span>
             <span class="skeleton-line skeleton-line--xs skeleton-w-65"></span>
             <span class="skeleton-box intro-weather-skeleton-icon"></span>
             <span class="skeleton-line skeleton-line--xs skeleton-w-65"></span>
             <span class="skeleton-line skeleton-line--sm skeleton-w-80"></span>
           </div>
-        `).join("");
-        return;
-      }
-      gridEl.innerHTML = `<div class="intro-weather-empty">暫時無法取得全臺七日氣象資料。</div>`;
-      return;
-    }
-
-    if (metaEl) {
-      metaEl.textContent = `${w.regionLabel || "全臺綜合"} · ${w.source || "Open-Meteo"}`;
-    }
-    if (noteEl) {
-      if (w.summaryNote) {
-        noteEl.hidden = false;
-        noteEl.textContent = w.summaryNote;
-      } else {
-        noteEl.hidden = true;
-        noteEl.textContent = "";
-      }
-    }
-
-    gridEl.innerHTML = w.days
-      .slice(0, 7)
-      .map((d) => {
-        const tempStr =
-          Number.isFinite(Number(d.tempLow)) && Number.isFinite(Number(d.tempHigh))
-            ? `${d.tempLow}°–${d.tempHigh}°`
-            : "—";
-        const popStr = Number.isFinite(Number(d.popMax)) ? `降雨 ${d.popMax}%` : "";
-        return `
-          <div class="intro-weather-day ${d.isToday ? "is-today" : ""}">
-            <span class="intro-weather-wd">${escapeHtml(d.weekday || "")}</span>
-            <span class="intro-weather-date">${escapeHtml(d.dateLabel || d.date || "")}</span>
-            ${renderWeatherSvgIcon(d.icon)}
-            <span class="intro-weather-cond">${escapeHtml(d.condition || "")}</span>
-            <span class="intro-weather-temp">${escapeHtml(tempStr)}</span>
-            ${popStr ? `<span class="intro-weather-pop">${escapeHtml(popStr)}</span>` : ""}
+        `).join("");return}t.innerHTML='<div class="intro-weather-empty">\u66AB\u6642\u7121\u6CD5\u53D6\u5F97\u5168\u81FA\u4E03\u65E5\u6C23\u8C61\u8CC7\u6599\u3002</div>';return}e&&(e.textContent=`${s.regionLabel||"\u5168\u81FA\u7D9C\u5408"} \xB7 ${s.source||"Open-Meteo"}`),n&&(s.summaryNote?(n.hidden=!1,n.textContent=s.summaryNote):(n.hidden=!0,n.textContent="")),t.innerHTML=s.days.slice(0,7).map(a=>{const r=Number.isFinite(Number(a.tempLow))&&Number.isFinite(Number(a.tempHigh))?`${a.tempLow}\xB0\u2013${a.tempHigh}\xB0`:"\u2014",d=Number.isFinite(Number(a.popMax))?`\u964D\u96E8 ${a.popMax}%`:"";return`
+          <div class="intro-weather-day ${a.isToday?"is-today":""}">
+            <span class="intro-weather-wd">${o(a.weekday||"")}</span>
+            <span class="intro-weather-date">${o(a.dateLabel||a.date||"")}</span>
+            ${Xt(a.icon)}
+            <span class="intro-weather-cond">${o(a.condition||"")}</span>
+            <span class="intro-weather-temp">${o(r)}</span>
+            ${d?`<span class="intro-weather-pop">${o(d)}</span>`:""}
           </div>
-        `;
-      })
-      .join("");
-  }
-
-  function renderIntroSummaryBlock() {
-    const bodyEl = els.introSummaryBody;
-    const metaEl = els.introSummaryMeta;
-    const toggleBtn = els.introSummaryToggle;
-    const footEl = els.introSummaryFoot || document.getElementById("intro-summary-foot");
-    if (!bodyEl) return;
-
-    const data = state.introSummary;
-    if (!data) {
-      if (metaEl) metaEl.textContent = state.introSummaryLoaded ? "" : "載入彙整提要中";
-      if (toggleBtn) toggleBtn.hidden = true;
-      if (footEl) footEl.hidden = true;
-      if (!state.introSummaryLoaded) {
-        bodyEl.innerHTML = `
-          <div class="intro-summary-skeleton" aria-busy="true" aria-label="正在載入即時焦點新聞">
+        `}).join("")}function vt(){const t=f.introSummaryBody,e=f.introSummaryMeta,n=f.introSummaryToggle,s=f.introSummaryFoot||document.getElementById("intro-summary-foot");if(!t)return;const a=i.introSummary;if(!a){if(e&&(e.textContent=i.introSummaryLoaded?"":"\u8F09\u5165\u5F59\u6574\u63D0\u8981\u4E2D"),n&&(n.hidden=!0),s&&(s.hidden=!0),!i.introSummaryLoaded){t.innerHTML=`
+          <div class="intro-summary-skeleton" aria-busy="true" aria-label="\u6B63\u5728\u8F09\u5165\u5373\u6642\u7126\u9EDE\u65B0\u805E">
             <span class="skeleton-line skeleton-line--md skeleton-w-100"></span>
             <span class="skeleton-line skeleton-line--md skeleton-w-80"></span>
             <span class="skeleton-line skeleton-line--sm skeleton-w-90"></span>
             <span class="skeleton-line skeleton-line--sm skeleton-w-65"></span>
           </div>
-        `;
-        return;
-      }
-      bodyEl.innerHTML = `<p class="intro-summary-lead">目前暫無即時焦點新聞紀錄。</p>`;
-      return;
-    }
-
-    if (metaEl) {
-      const timeLabel = data.updated_at ? ` · ${formatTime(data.updated_at)}` : "";
-      metaEl.textContent = `${data.window_label || "過去 24 小時"}${timeLabel}`;
-    }
-
-    const highlights = Array.isArray(data.highlights) ? data.highlights : [];
-    const fullSections = Array.isArray(data.full_sections) ? data.full_sections : [];
-    const hasFull = fullSections.length > 0;
-
-    if (footEl) {
-      footEl.hidden = !hasFull;
-    }
-    if (toggleBtn) {
-      toggleBtn.hidden = !hasFull;
-      toggleBtn.setAttribute("aria-expanded", state.introSummaryExpanded ? "true" : "false");
-      toggleBtn.textContent = state.introSummaryExpanded ? "收合完整彙整" : "展開完整彙整";
-    }
-
-    const highlightsHtml = highlights.length
-      ? `<ul class="intro-summary-highlights">${highlights
-          .slice(0, 3)
-          .map(
-            (h) => `
+        `;return}t.innerHTML='<p class="intro-summary-lead">\u76EE\u524D\u66AB\u7121\u5373\u6642\u7126\u9EDE\u65B0\u805E\u7D00\u9304\u3002</p>';return}if(e){const u=a.updated_at?` \xB7 ${A(a.updated_at)}`:"";e.textContent=`${a.window_label||"\u904E\u53BB 24 \u5C0F\u6642"}${u}`}const r=Array.isArray(a.highlights)?a.highlights:[],d=Array.isArray(a.full_sections)?a.full_sections:[],l=d.length>0;s&&(s.hidden=!l),n&&(n.hidden=!l,n.setAttribute("aria-expanded",i.introSummaryExpanded?"true":"false"),n.textContent=i.introSummaryExpanded?"\u6536\u5408\u5B8C\u6574\u5F59\u6574":"\u5C55\u958B\u5B8C\u6574\u5F59\u6574");const m=r.length?`<ul class="intro-summary-highlights">${r.slice(0,3).map(u=>`
           <li class="intro-summary-highlight-item">
-            ${renderSoftPill(h.category || "重點", "intro-summary-cat")}
-            <span>${escapeHtml(h.text || h.summary || "")}</span>
-          </li>`
-          )
-          .join("")}</ul>`
-      : "";
-
-    const fullHtml = hasFull
-      ? `<div class="intro-summary-full" ${state.introSummaryExpanded ? "" : "hidden"}>
-          ${fullSections
-            .map(
-              (sec) => `
+            ${H(u.category||"\u91CD\u9EDE","intro-summary-cat")}
+            <span>${o(u.text||u.summary||"")}</span>
+          </li>`).join("")}</ul>`:"",c=l?`<div class="intro-summary-full" ${i.introSummaryExpanded?"":"hidden"}>
+          ${d.map(u=>`
             <div class="intro-summary-sec">
               <div class="intro-summary-sec-head">
-                ${renderSoftPill(sec.category || "綜合", "intro-summary-cat")}
-                <h3 class="intro-summary-sec-title">${escapeHtml(sec.headline || "")}</h3>
+                ${H(u.category||"\u7D9C\u5408","intro-summary-cat")}
+                <h3 class="intro-summary-sec-title">${o(u.headline||"")}</h3>
               </div>
-              <p class="intro-summary-sec-desc">${escapeHtml(sec.summary || "")}</p>
-            </div>`
-            )
-            .join("")}
-        </div>`
-      : "";
-
-    bodyEl.innerHTML = `
-      <p class="intro-summary-lead">${escapeHtml(data.lead_summary || "")}</p>
-      ${highlightsHtml}
-      ${fullHtml}
-    `;
-  }
-
-  function renderIntroFocusBlock() {
-    const listEl = els.introFocusList;
-    const metaEl = els.introFocusMeta;
-    if (!listEl) return;
-
-    const items = typeof getIntroFocusItems === "function" ? getIntroFocusItems(4) : [];
-    if (metaEl) {
-      metaEl.textContent = items.length ? `高權重多源彙整精選 ${items.length} 則` : "多源彙整精選";
-    }
-
-    if (!items.length) {
-      if (!state.feedsLoaded) {
-        listEl.innerHTML = Array.from({ length: 4 }, () => `
+              <p class="intro-summary-sec-desc">${o(u.summary||"")}</p>
+            </div>`).join("")}
+        </div>`:"";t.innerHTML=`
+      <p class="intro-summary-lead">${o(a.lead_summary||"")}</p>
+      ${m}
+      ${c}
+    `}function yt(){const t=f.introFocusList,e=f.introFocusMeta;if(!t)return;const n=typeof ot=="function"?ot(4):[];if(e&&(e.textContent=n.length?`\u9AD8\u6B0A\u91CD\u591A\u6E90\u5F59\u6574\u7CBE\u9078 ${n.length} \u5247`:"\u591A\u6E90\u5F59\u6574\u7CBE\u9078"),!n.length){if(!i.feedsLoaded){t.innerHTML=Array.from({length:4},()=>`
           <div class="intro-focus-card is-skeleton" aria-hidden="true">
             <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
             <div class="intro-focus-skeleton-lines">
@@ -1723,92 +427,18 @@
               <span class="skeleton-line skeleton-line--md skeleton-w-65"></span>
             </div>
           </div>
-        `).join("");
-        return;
-      }
-      listEl.innerHTML = `<div class="intro-focus-empty">目前尚無可呈現的多源彙整焦點。</div>`;
-      return;
-    }
-
-    const renderCover = window.TonerApp?.renderGradientCoverCardHtml;
-    const resolveCandidates =
-      window.TonerApp?.resolveCoverPhotoCandidates || window.TonerApp?.resolveCoverPhotoUrl;
-
-    listEl.innerHTML = items
-      .map((item) => {
-        const coverTarget = item.sourceItem || item;
-        const timeStr = item.publishedAt ? formatTime(item.publishedAt) : "";
-        const extraMetaParts = [];
-        if (timeStr) extraMetaParts.push(`<time class="story-time">${escapeHtml(timeStr)}</time>`);
-        if (item.outletCount > 0) extraMetaParts.push(`<span class="story-gradient-tag">${item.outletCount} 則</span>`);
-        const extraMeta = extraMetaParts.join("");
-
-        const coverHtml =
-          typeof renderCover === "function"
-            ? renderCover(coverTarget, item.fp, item.category || "焦點", extraMeta)
-            : `
-              <div class="story-gradient-cover" data-gradient-cover-fp="${escapeHtml(item.fp)}">
+        `).join("");return}t.innerHTML='<div class="intro-focus-empty">\u76EE\u524D\u5C1A\u7121\u53EF\u5448\u73FE\u7684\u591A\u6E90\u5F59\u6574\u7126\u9EDE\u3002</div>';return}const s=window.TonerApp?.renderGradientCoverCardHtml,a=window.TonerApp?.resolveCoverPhotoCandidates||window.TonerApp?.resolveCoverPhotoUrl;if(t.innerHTML=n.map(r=>{const d=r.sourceItem||r,l=r.publishedAt?A(r.publishedAt):"",m=[];l&&m.push(`<time class="story-time">${o(l)}</time>`),r.outletCount>0&&m.push(`<span class="story-gradient-tag">${r.outletCount} \u5247</span>`);const c=m.join(""),u=typeof s=="function"?s(d,r.fp,r.category||"\u7126\u9EDE",c):`
+              <div class="story-gradient-cover" data-gradient-cover-fp="${o(r.fp)}">
                 <div class="story-gradient-cover-head">
                   <div class="story-gradient-head-left">
-                    <span class="story-gradient-tag">${escapeHtml(item.category || "焦點")}</span>
+                    <span class="story-gradient-tag">${o(r.category||"\u7126\u9EDE")}</span>
                   </div>
-                  <div class="story-gradient-head-right">${extraMeta}</div>
+                  <div class="story-gradient-head-right">${c}</div>
                 </div>
-                <div class="story-gradient-cover-title">${escapeHtml(item.title)}</div>
+                <div class="story-gradient-cover-title">${o(r.title)}</div>
               </div>
-            `;
-
-        return `
-          <button type="button" class="intro-focus-card" data-intro-focus-fp="${escapeHtml(item.fp)}">
-            ${coverHtml}
+            `;return`
+          <button type="button" class="intro-focus-card" data-intro-focus-fp="${o(r.fp)}">
+            ${u}
           </button>
-        `;
-      })
-      .join("");
-
-    bindMediaFallbackHandlers(listEl);
-
-    if (typeof resolveCandidates === "function") {
-      items.forEach((item) => {
-        const fp = String(item.fp || "").trim();
-        if (!fp) return;
-        const coverTarget = item.sourceItem || item;
-        const safeSelectorFp =
-          typeof CSS !== "undefined" && typeof CSS.escape === "function"
-            ? CSS.escape(fp)
-            : fp.replace(/["\\]/g, "\\$&");
-        resolveCandidates(coverTarget, fp).then((candidates) => {
-          if (!candidates || (Array.isArray(candidates) && !candidates.length)) return;
-          const card = listEl.querySelector(`[data-intro-focus-fp="${safeSelectorFp}"]`);
-          const gradCard = card?.querySelector(".story-gradient-cover");
-          if (gradCard && typeof window.TonerApp?.applyPhotoToCover === "function") {
-            window.TonerApp.applyPhotoToCover(gradCard, candidates);
-          }
-        });
-      });
-    }
-  }
-
-  function renderIntroDashboard() {
-    renderIntroEmergencyBlock();
-    renderIntroWeatherBlock();
-    renderIntroSummaryBlock();
-    renderIntroFocusBlock();
-    if (typeof window.TonerApp?.syncNavDockState === "function") {
-      requestAnimationFrame(() => window.TonerApp.syncNavDockState());
-    }
-  }
-
-  window.TonerApp = Object.assign(window.TonerApp || {}, {
-    applyPreferences,
-    syncNavUI,
-    updateTabIndicator,
-    renderDashboard,
-    renderStories,
-    renderIntroDashboard,
-    renderIntroEmergencyBlock,
-    renderIntroWeatherBlock,
-    renderIntroSummaryBlock,
-    renderIntroFocusBlock,
-  });
-})();
+        `}).join(""),J(t),N&&(N.disconnect(),N=null),typeof a=="function"){const r=new Map;n.forEach(m=>{const c=String(m.fp||"").trim();c&&r.set(c,m)});const d=m=>{const c=m?.getAttribute("data-intro-focus-fp")||"",u=r.get(c);if(!u||m.dataset.coverRequested==="1")return;m.dataset.coverRequested="1";const v=u.sourceItem||u;a(v,c).then(y=>{if(!y||Array.isArray(y)&&!y.length)return;const g=m.querySelector(".story-gradient-cover");g&&typeof window.TonerApp?.applyPhotoToCover=="function"&&window.TonerApp.applyPhotoToCover(g,y,"",{isHero:!1})})},l=[...t.querySelectorAll(".intro-focus-card[data-intro-focus-fp]")];if(typeof IntersectionObserver=="function"&&l.length){N=new IntersectionObserver((m,c)=>{for(const u of m)u.isIntersecting&&(c.unobserve(u.target),d(u.target))},{rootMargin:"280px 0px",threshold:0});for(const m of l)N.observe(m)}else l.forEach(d)}}function te(){ft(),ht(),vt(),yt(),typeof window.TonerApp?.syncNavDockState=="function"&&requestAnimationFrame(()=>window.TonerApp.syncNavDockState())}window.TonerApp=Object.assign(window.TonerApp||{},{applyPreferences:Bt,syncNavUI:Nt,updateTabIndicator:dt,renderDashboard:pt,renderStories:I,renderIntroDashboard:te,renderIntroEmergencyBlock:ft,renderIntroWeatherBlock:ht,renderIntroSummaryBlock:vt,renderIntroFocusBlock:yt})})();
