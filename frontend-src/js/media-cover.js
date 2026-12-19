@@ -26,36 +26,66 @@
   const THUMB_MID_PX = 500;
   const THUMB_HIGH_PX = 960;
   const WIKIMEDIA_THUMB_RE = /^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/commons\/thumb\/.+?\/)(\d+)(px-[^/?#]+(?:\?.*)?)$/i;
-  const CANDIDATE_STORE_KEY = "toner_cover_candidates_v1";
+  const CANDIDATE_STORE_KEY = "toner_cover_candidates_v2";
   const CANDIDATE_STORE_TTL_MS = 6 * 60 * 60 * 1000;
   const CANDIDATE_STORE_MAX = 80;
 
-  // 所有預置開源圖庫均經過人工與 API 雙重確認，僅收錄無人物肖像與無可識別個資之建築、交通設施與物件圖
+  // 所有預置開源圖庫均經過確認：國內各分類套用台灣代表性刻板印象街景／地標／公共建築，國際新聞採用代表性地標或背景帶國旗場景
   const CURATED_OPEN_SOURCE_FALLBACKS = {
     政策: [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Legislative_Yuan_Building_20240626.jpg/500px-Legislative_Yuan_Building_20240626.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/%E8%A1%8C%E6%94%BF%E9%99%A2_%E8%87%BA%E5%8C%97%E5%B8%82_%E5%9C%8B%E5%AE%9A%E5%8F%A4%E8%B9%9F%E8%A1%99%E7%BD%B2_Venation_2.JPG/500px-%E8%A1%8C%E6%94%BF%E9%99%A2_%E8%87%BA%E5%8C%97%E5%B8%82_%E5%9C%8B%E5%AE%9A%E5%8F%A4%E8%B9%9F%E8%A1%99%E7%BD%B2_Venation_2.JPG",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Legislative_Yuan_Assembly_Hall_20240626.jpg/500px-Legislative_Yuan_Assembly_Hall_20240626.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Legislative_Yuan_Building_and_cityscape.jpg/500px-Legislative_Yuan_Building_and_cityscape.jpg",
     ],
     民生: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/East_Entrance_of_Raohe_Street_Night_Market_20170530_night.jpg/500px-East_Entrance_of_Raohe_Street_Night_Market_20170530_night.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/THSR_700T_TR17_20130907.jpg/500px-THSR_700T_TR17_20130907.jpg",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/A_Taipei_Metro_C371_train_leaving_Beitou_Station_toward_Xinbeitou_Station.jpg/500px-A_Taipei_Metro_C371_train_leaving_Beitou_Station_toward_Xinbeitou_Station.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/THSR_700T_train_at_Taichung_Station.jpg/500px-THSR_700T_train_at_Taichung_Station.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Taipei_main_station_exterior_2018.png/500px-Taipei_main_station_exterior_2018.png",
     ],
     社會: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Taipei_Bridge_seen_from_Sanchong_City_20071122.jpg/500px-Taipei_Bridge_seen_from_Sanchong_City_20071122.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/A-mei_Tea_House.jpg/500px-A-mei_Tea_House.jpg",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Taipei_Taiwan_Taipei-101-Tower-01.jpg/500px-Taipei_Taiwan_Taipei-101-Tower-01.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Taipei_Taiwan_Taipei-Bridge-01.jpg/500px-Taipei_Taiwan_Taipei-Bridge-01.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/1_taipei_sunrise_panorama_dxr_edit_pangen_141215_1.jpg/500px-1_taipei_sunrise_panorama_dxr_edit_pangen_141215_1.jpg",
     ],
     政治: [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Taipei_Taiwan_Presidential-Office-Building-01.jpg/500px-Taipei_Taiwan_Presidential-Office-Building-01.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg/500px-2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Taipei_Taiwan_Presidential-Office-Building-03.jpg/500px-Taipei_Taiwan_Presidential-Office-Building-03.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Taipei_Taiwan_Sun-Yat-sen-Memorial-Hall-02.jpg/500px-Taipei_Taiwan_Sun-Yat-sen-Memorial-Hall-02.jpg",
     ],
     科技: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/TSMC_Global_R%EF%BC%86D_Center_at_night.jpg/500px-TSMC_Global_R%EF%BC%86D_Center_at_night.jpg",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Micro-chips_wafer_%2869536%29.jpg/500px-Micro-chips_wafer_%2869536%29.jpg",
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Wafer_scale_integrated_circuit_on_300_mm_wafer.webp/500px-Wafer_scale_integrated_circuit_on_300_mm_wafer.webp",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Wafer-scale_integrated_circuit.png/500px-Wafer-scale_integrated_circuit.png",
+    ],
+    經濟: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg/500px-Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/TWTC_ITB%2C_TICC%2C_Taipei_101_and_Aurora_Plaza_at_night_%2811049432333%29.jpg/500px-TWTC_ITB%2C_TICC%2C_Taipei_101_and_Aurora_Plaza_at_night_%2811049432333%29.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Cityscape_of_Kaohsiung%2C_Taiwan_202303.jpg/500px-Cityscape_of_Kaohsiung%2C_Taiwan_202303.jpg",
+    ],
+    金融: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg/500px-Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Taipei_101_from_Xiangshan_20240729.jpg/500px-Taipei_101_from_Xiangshan_20240729.jpg",
+    ],
+    司法: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Judicial_Yuan_Building_central_20230503.jpg/500px-Judicial_Yuan_Building_central_20230503.jpg",
+    ],
+    國防: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/ROCN_cheng_kung_class_PFG2-1105_and_PFG2-1101_20050624.jpg/500px-ROCN_cheng_kung_class_PFG2-1105_and_PFG2-1101_20050624.jpg",
+    ],
+    交通: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/THSR_700T_TR17_20130907.jpg/500px-THSR_700T_TR17_20130907.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Exterior_of_Terminal_1%2C_Taoyuan_Airport_20141230.jpg/500px-Exterior_of_Terminal_1%2C_Taoyuan_Airport_20141230.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Taipei_main_station_exterior_2018.png/500px-Taipei_main_station_exterior_2018.png",
+    ],
+    醫療: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Taipei%2C_Taiwan_%2851900244972%29_%28cropped%29.jpg/500px-Taipei%2C_Taiwan_%2851900244972%29_%28cropped%29.jpg",
+    ],
+    教育: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/NTU_main_gate_20201212.jpg/500px-NTU_main_gate_20201212.jpg",
+    ],
+    環境: [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/A_corner_of_Dapo_Pond.jpg/500px-A_corner_of_Dapo_Pond.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Taichung_Thermal_Power_Plant.JPG/500px-Taichung_Thermal_Power_Plant.JPG",
     ],
     國際: [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg/500px-Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg",
@@ -63,29 +93,33 @@
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Shore_of_the_East_River_with_Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231005_1131_2224.jpg/500px-Shore_of_the_East_River_with_Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231005_1131_2224.jpg",
     ],
     焦點: [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Taipei_101_2009_amk.jpg/500px-Taipei_101_2009_amk.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Taipei_101_2009_amk-EditMylius.jpg/500px-Taipei_101_2009_amk-EditMylius.jpg",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Chiang_Kai-shek_memorial_amk.jpg/500px-Chiang_Kai-shek_memorial_amk.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Taipei_101_from_Xiangshan_20240729.jpg/500px-Taipei_101_from_Xiangshan_20240729.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg/500px-2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/A-mei_Tea_House.jpg/500px-A-mei_Tea_House.jpg",
     ],
   };
 
-  const FREQUENT_COVER_PRESET_KEY = "toner_frequent_cover_presets_v1";
+  const FREQUENT_COVER_PRESET_KEY = "toner_frequent_cover_presets_v2";
   const COVER_CACHE_STORAGE_NAME = "toner-cover-cache-v1";
 
-  // 高頻新聞主題常用開源圖本地快取清單（優先命中免去搜尋請求，自動降採樣 330px 壓縮版預載）
+  // 高頻新聞主題常用開源圖本地快取清單：改以各國代表性地標、帶國旗建築及分類實景取代純平面國旗
+  // tier: 1=具體機構/核心人物, 2=國家+主題細分類, 3=國家代表性地標, 4=國內主題分類代表風景
   const FREQUENT_COVER_PRESETS = [
     {
       id: "trump",
       label: "川普",
+      tier: 1,
       re: /川普|特朗普|Donald\s+Trump/i,
       titleOnly: false,
       urls: [
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/500px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Second_cabinet_of_Donald_Trump_in_August_2025.jpg/500px-Second_cabinet_of_Donald_Trump_in_August_2025.jpg",
       ],
     },
     {
       id: "tsmc",
       label: "台積電",
+      tier: 1,
       re: /台積電|臺積電|\bTSMC\b|晶圓代工|先進製程/i,
       titleOnly: false,
       urls: [
@@ -96,6 +130,7 @@
     {
       id: "presidential_office",
       label: "總統府",
+      tier: 1,
       re: /總統府/,
       titleOnly: false,
       urls: [
@@ -106,6 +141,7 @@
     {
       id: "executive_yuan",
       label: "行政院",
+      tier: 1,
       re: /行政院|內閣閣揆|政院/,
       titleOnly: false,
       urls: [
@@ -115,7 +151,8 @@
     {
       id: "legislative_yuan",
       label: "立法院",
-      re: /立法院|國會|院會|立院/,
+      tier: 1,
+      re: /立法院|立院|院會/,
       titleOnly: false,
       urls: [
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Legislative_Yuan_Building_20240626.jpg/500px-Legislative_Yuan_Building_20240626.jpg",
@@ -125,55 +162,286 @@
     {
       id: "judicial_court",
       label: "法院",
+      tier: 1,
       re: /司法院|憲法法庭|大法官|最高法院|高等法院|地方法院|法院|檢察署|北檢|地檢/,
       titleOnly: false,
       urls: [
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Judicial_Yuan_Building_central_20230503.jpg/500px-Judicial_Yuan_Building_central_20230503.jpg",
       ],
     },
+    // 日本：依漁業海防／經濟通勤／國會政治／富士山與和風老街區分
     {
-      id: "flag_tw",
-      label: "中華民國國旗",
-      re: /中華民國|國旗|國慶|邦交|友邦|台美|台日|台韓|台灣外交|臺灣外交|台灣駐|臺灣駐/,
-      titleOnly: true,
+      id: "jp_maritime",
+      label: "日本海防海權",
+      tier: 2,
+      countryRe: /日本|日方|東京|沖繩|釣魚台|北海道|日本海|台日/,
+      topicRe: /漁業|漁船|海權|海防|海域|領海|海保|海上保安|自衛隊|護衛艦|巡視船|海洋|捕魚|核廢水|排海|軍演|防衛/,
+      titleOnly: false,
       urls: [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_the_Republic_of_China.svg/500px-Flag_of_the_Republic_of_China.svg.png",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/JMSDF_01G_PHOTOEX.jpg/500px-JMSDF_01G_PHOTOEX.jpg",
       ],
     },
     {
-      id: "flag_us",
-      label: "美國國旗",
+      id: "jp_econ_commute",
+      label: "日本經濟就業交通",
+      tier: 2,
+      countryRe: /日本|日方|東京|大阪|名古屋|橫濱|日銀|日圓/,
+      topicRe: /經濟|就業|薪資|春鬥|職場|通膨|物價|交通|電車|通勤|鐵路|新幹線|JR|山手線|勞動|股市|日經/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Standing_on_the_Yellow_Platform_Line.jpg/500px-Standing_on_the_Yellow_Platform_Line.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/JRE_Shinjuku-STA_South.jpg/500px-JRE_Shinjuku-STA_South.jpg",
+      ],
+    },
+    {
+      id: "jp_politics",
+      label: "日本政治國會",
+      tier: 2,
+      countryRe: /日本|日方|東京|日相|日本政府/,
+      topicRe: /政治|首相|選舉|內閣|自民黨|國會|眾議院|參議院|執政|外交|政策|法案/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/National_Diet_Building_02.jpg/500px-National_Diet_Building_02.jpg",
+      ],
+    },
+    {
+      id: "jp_landmark",
+      label: "日本富士山與和風老街",
+      tier: 3,
+      re: /日本|日方|東京|大阪|京都|北海道|台日|日韓|日本政府|日相/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg/500px-View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Alley_in_Kawagoe.jpg/500px-Alley_in_Kawagoe.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/%E6%B5%85%E8%8D%89%E5%AF%BA%E5%AE%9D%E8%94%B5%E9%96%8020250719-P1070566.jpg/500px-%E6%B5%85%E8%8D%89%E5%AF%BA%E5%AE%9D%E8%94%B5%E9%96%8020250719-P1070566.jpg",
+      ],
+    },
+    // 美國：依科技矽谷／政策白宮五角大廈／金融華爾街／政治行政團隊與國會區分
+    {
+      id: "us_tech",
+      label: "美國矽谷科技",
+      tier: 2,
+      countryRe: /美國|美方|矽谷|加州|華府|白宮|輝達|蘋果|微軟|OpenAI|Google|Meta|特斯拉|亞馬遜|Intel|AMD/i,
+      topicRe: /科技|AI|人工智慧|晶片|半導體|量子|雲端|軟體|矽谷|算力|資料中心|輝達|蘋果|微軟|OpenAI|Google|Meta/i,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Aerial_view_of_Apple_Park_dllu.jpg/500px-Aerial_view_of_Apple_Park_dllu.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Silicon_Valley%2C_facing_southward_towards_Downtown_San_Jose%2C_2014_%28cropped%29.jpg/500px-Silicon_Valley%2C_facing_southward_towards_Downtown_San_Jose%2C_2014_%28cropped%29.jpg",
+      ],
+    },
+    {
+      id: "us_policy_defense",
+      label: "美國白宮五角大廈政策國防",
+      tier: 2,
+      countryRe: /美國|美方|白宮|華府|五角大廈|美軍|美國國務院|美國國防部|台美/,
+      topicRe: /政策|國防|軍事|軍售|軍援|五角大廈|印太|盟友|安全|行政命令|外交|國務院|制裁|出口管制|防衛/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/500px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/500px-White_House_north_and_south_sides.jpg",
+      ],
+    },
+    {
+      id: "us_finance",
+      label: "美國華爾街金融",
+      tier: 2,
+      countryRe: /美國|美方|華爾街|聯準會|Fed|紐約|美股|道瓊|納斯達克|台美|美中/i,
+      topicRe: /金融|經濟|股市|美股|美債|利率|通膨|降息|升息|關稅|貿易|匯率|華爾街|銀行|財政|投資|就職|就業|非農/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/New_York_Stock_Exchange_Facade_2015.jpg/500px-New_York_Stock_Exchange_Facade_2015.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/500px-Wall_Street_%2855314253740%29.jpg",
+      ],
+    },
+    {
+      id: "us_politics",
+      label: "美國白宮行政團隊與國會政治",
+      tier: 2,
+      countryRe: /美國|美方|華府|白宮|美國國會/,
+      topicRe: /政治|總統|行政團隊|內閣|國會|選舉|大選|眾議院|參議院|執政|議員|白宮/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Second_cabinet_of_Donald_Trump_in_August_2025.jpg/500px-Second_cabinet_of_Donald_Trump_in_August_2025.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/US_Capitol_west_side.JPG/500px-US_Capitol_west_side.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/500px-White_House_north_and_south_sides.jpg",
+      ],
+    },
+    {
+      id: "us_landmark",
+      label: "美國白宮與國會代表地標",
+      tier: 3,
       re: /美國|美方|白宮|華府|美中|台美|美日|美國國務院/,
       titleOnly: true,
       urls: [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/500px-Flag_of_the_United_States.svg.png",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/White_House_north_and_south_sides.jpg/500px-White_House_north_and_south_sides.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/US_Capitol_west_side.JPG/500px-US_Capitol_west_side.JPG",
       ],
     },
+    // 韓國：青瓦台政治／釜山首爾經濟／景福宮代表地標
     {
-      id: "flag_jp",
-      label: "日本國旗",
-      re: /日本|日方|東京|台日|日韓|日本政府|日相/,
-      titleOnly: true,
+      id: "kr_politics",
+      label: "韓國政治與青瓦台",
+      tier: 2,
+      countryRe: /南韓|韓國|韓方|首爾/,
+      topicRe: /政治|總統|國會|執政|彈劾|青瓦台|政策|外交|軍事|國防|北韓|朝鮮|戒嚴/,
+      titleOnly: false,
       urls: [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_Japan.svg/500px-Flag_of_Japan.svg.png",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Blue_House%2C_Seoul_%28cropped%29.jpg/500px-Blue_House%2C_Seoul_%28cropped%29.jpg",
       ],
     },
     {
-      id: "flag_kr",
-      label: "韓國國旗",
+      id: "kr_econ",
+      label: "韓國經濟貿易與港市",
+      tier: 2,
+      countryRe: /南韓|韓國|韓方|首爾|釜山|三星|現代/,
+      topicRe: /經濟|金融|科技|半導體|晶片|出口|貿易|股市|韓元|就業|海運|港口/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Busan_City_Haeundae_District_%2801%29.jpg/500px-Busan_City_Haeundae_District_%2801%29.jpg",
+      ],
+    },
+    {
+      id: "kr_landmark",
+      label: "韓國代表性地標景福宮",
+      tier: 3,
       re: /南韓|韓國|韓方|首爾|台韓|日韓/,
       titleOnly: true,
       urls: [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/500px-Flag_of_South_Korea.svg.png",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg/500px-%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Blue_House%2C_Seoul_%28cropped%29.jpg/500px-Blue_House%2C_Seoul_%28cropped%29.jpg",
+      ],
+    },
+    // 中國：人民大會堂（含國旗背景）／海防軍艦／上海金融天際線
+    {
+      id: "cn_military",
+      label: "中國軍事海域與艦艇",
+      tier: 2,
+      countryRe: /中國|中共|北京|解放軍|共軍|兩岸|台海/,
+      topicRe: /解放軍|共軍|軍機|共機|軍艦|共艦|航母|軍演|海警|海域|台海|海防|軍事|國防|南海|東海/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chinese_aircraft_carrier_Shandong_in_2019.jpg/500px-Chinese_aircraft_carrier_Shandong_in_2019.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Aircraft_Carrier_Liaoning_CV-16.jpg/500px-Aircraft_Carrier_Liaoning_CV-16.jpg",
       ],
     },
     {
-      id: "flag_cn",
-      label: "中國國旗",
+      id: "cn_econ",
+      label: "中國上海陸家嘴金融經濟",
+      tier: 2,
+      countryRe: /中國|中共|北京|上海|深圳|陸企|中企|港股|人民幣/,
+      topicRe: /經濟|金融|股市|房市|消費|貿易|出口|關稅|通縮|失業|就業|產業|補貼|製造|金融/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg/500px-Huangpu_Park_20124-Shanghai_%2832208802494%29.jpg",
+      ],
+    },
+    {
+      id: "cn_landmark",
+      label: "北京人民大會堂與天安門地標",
+      tier: 3,
       re: /中國|中共|北京|國台辦|兩岸|美中|中日|解放軍|共軍/,
       titleOnly: true,
       urls: [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/500px-Flag_of_the_People%27s_Republic_of_China.svg.png",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/China_Senate_House.jpg/500px-China_Senate_House.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/20200110_Tiananmen-3.jpg/500px-20200110_Tiananmen-3.jpg",
+      ],
+    },
+    // 台灣外交／雙邊場合（帶國旗外交廳舍與總統府取代純平面國旗）
+    {
+      id: "tw_diplomacy",
+      label: "台灣外交部與代表性地標",
+      tier: 3,
+      re: /中華民國|國慶|邦交|友邦|外交|使館|台美|台日|台韓|台灣外交|臺灣外交|台灣駐|臺灣駐/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Taipei%2C_Taiwan_%2851901216746%29_%28cropped%29.jpg/500px-Taipei%2C_Taiwan_%2851901216746%29_%28cropped%29.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Taipei_Taiwan_Presidential-Office-Building-01.jpg/500px-Taipei_Taiwan_Presidential-Office-Building-01.jpg",
+      ],
+    },
+    // 國內新聞本地代表性刻板印象風景主題
+    {
+      id: "tw_defense",
+      label: "國軍國防艦艇",
+      tier: 4,
+      re: /國防部|國軍|漢光|軍購|海軍|空軍|海巡|演訓|防衛/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/ROCN_cheng_kung_class_PFG2-1105_and_PFG2-1101_20050624.jpg/500px-ROCN_cheng_kung_class_PFG2-1105_and_PFG2-1101_20050624.jpg",
+      ],
+    },
+    {
+      id: "tw_finance",
+      label: "台股金融與商辦天際線",
+      tier: 4,
+      re: /台股|股市|證交所|金管會|金融|銀行|央行|利率|新台幣|ETF|證券|通膨|物價|財政|稅收/i,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg/500px-Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/TWTC_ITB%2C_TICC%2C_Taipei_101_and_Aurora_Plaza_at_night_%2811049432333%29.jpg/500px-TWTC_ITB%2C_TICC%2C_Taipei_101_and_Aurora_Plaza_at_night_%2811049432333%29.jpg",
+      ],
+    },
+    {
+      id: "tw_transport",
+      label: "高鐵捷運與航空交通",
+      tier: 4,
+      re: /高鐵|台鐵|捷運|北捷|桃捷|桃園機場|機場|航空|交通部|通勤|大眾運輸|連假疏運/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/THSR_700T_TR17_20130907.jpg/500px-THSR_700T_TR17_20130907.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Exterior_of_Terminal_1%2C_Taoyuan_Airport_20141230.jpg/500px-Exterior_of_Terminal_1%2C_Taoyuan_Airport_20141230.jpg",
+      ],
+    },
+    {
+      id: "tw_medical",
+      label: "台灣醫療與衛福",
+      tier: 4,
+      re: /健保|衛福部|疾管署|醫療|醫院|急診|護理|食藥署|疫苗|疫情|流感|長照/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Taipei%2C_Taiwan_%2851900244972%29_%28cropped%29.jpg/500px-Taipei%2C_Taiwan_%2851900244972%29_%28cropped%29.jpg",
+      ],
+    },
+    {
+      id: "tw_education",
+      label: "台灣高教與校園",
+      tier: 4,
+      re: /教育部|大學|校園|學測|分科|國中|國小|高中|教師|校事會議|私校|高教/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/NTU_main_gate_20201212.jpg/500px-NTU_main_gate_20201212.jpg",
+      ],
+    },
+    {
+      id: "tw_energy",
+      label: "台電與台灣能源供電",
+      tier: 4,
+      re: /台電|電價|停電|供電|電力|發電|核電|核能|綠電|太陽能|風電|電網/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Taichung_Thermal_Power_Plant.JPG/500px-Taichung_Thermal_Power_Plant.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Taipower_Headquarters_20221127.jpg/500px-Taipower_Headquarters_20221127.jpg",
+      ],
+    },
+    {
+      id: "tw_livelihood",
+      label: "台灣夜市餐飲與物價民生",
+      tier: 4,
+      re: /夜市|餐飲|小吃|美食|商圈|觀光|旅遊|物價|電費|水費|蛋價|菜價|房租/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/East_Entrance_of_Raohe_Street_Night_Market_20170530_night.jpg/500px-East_Entrance_of_Raohe_Street_Night_Market_20170530_night.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/A-mei_Tea_House.jpg/500px-A-mei_Tea_House.jpg",
+      ],
+    },
+    {
+      id: "tw_society_urban",
+      label: "台北都會橋樑與地方街景",
+      tier: 4,
+      re: /通勤|機車|交通違規|行人|市政|新北市|台北市|三重|都會|水情|農村|農業|農田/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Taipei_Bridge_seen_from_Sanchong_City_20071122.jpg/500px-Taipei_Bridge_seen_from_Sanchong_City_20071122.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/A_corner_of_Dapo_Pond.jpg/500px-A_corner_of_Dapo_Pond.jpg",
       ],
     },
   ];
@@ -184,7 +452,7 @@
       for (const entry of FREQUENT_COVER_PRESETS) {
         compact[entry.id] = entry.urls;
       }
-      localStorage.setItem(FREQUENT_COVER_PRESET_KEY, JSON.stringify({ v: 1, presets: compact }));
+      localStorage.setItem(FREQUENT_COVER_PRESET_KEY, JSON.stringify({ v: 2, presets: compact }));
     } catch {}
   }
 
@@ -193,7 +461,7 @@
       const raw = localStorage.getItem(FREQUENT_COVER_PRESET_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      return parsed && parsed.v === 1 && parsed.presets ? parsed.presets : null;
+      return parsed && parsed.v === 2 && parsed.presets ? parsed.presets : null;
     } catch {
       return null;
     }
@@ -1270,23 +1538,46 @@
 
   function matchFrequentPresetUrls(item, tags = []) {
     if (!item || typeof item !== "object") return [];
+    const cat = getCategory ? getCategory(item) : "";
     const title = String(item.issue_title || item.title || "").trim();
     const tagsStr = Array.isArray(tags) ? tags.join(" ") : "";
     const headText = `${title} ${tagsStr}`.trim();
     const bodyText = collectTextSegmentsFromItem(item).map((s) => s.text).join(" ");
+    const combinedText = `${headText} ${cat} ${bodyText}`.trim();
     const storedMap = loadFrequentPresetsOverride();
 
     const hits = [];
     for (const preset of FREQUENT_COVER_PRESETS) {
+      const tier = Number(preset.tier || 3);
+
+      // Tier 2（國家＋主題細分類）：須同時符合國家與該領域分類關鍵字
+      if (preset.countryRe && preset.topicRe) {
+        const cHead = headText ? preset.countryRe.exec(headText) : null;
+        const cMatch = cHead || (!preset.titleOnly && bodyText ? preset.countryRe.exec(bodyText) : null);
+        if (!cMatch) continue;
+        const tHead = headText ? preset.topicRe.exec(headText) : null;
+        const tCat = !tHead && cat ? preset.topicRe.exec(cat) : null;
+        const tMatch = tHead || tCat || (combinedText ? preset.topicRe.exec(combinedText) : null);
+        if (!tMatch) continue;
+        const basePenalty = cHead && (tHead || tCat) ? 0 : 400;
+        hits.push({
+          preset,
+          tier,
+          score: tier * 100000 + basePenalty + (tMatch.index % 5000),
+        });
+        continue;
+      }
+
+      if (!preset.re) continue;
       const headMatch = headText ? preset.re.exec(headText) : null;
       if (headMatch) {
-        hits.push({ preset, score: headMatch.index });
+        hits.push({ preset, tier, score: tier * 100000 + headMatch.index });
         continue;
       }
       if (!preset.titleOnly && bodyText) {
         const bodyMatch = preset.re.exec(bodyText);
         if (bodyMatch) {
-          hits.push({ preset, score: 10000 + bodyMatch.index });
+          hits.push({ preset, tier, score: tier * 100000 + 10000 + bodyMatch.index });
         }
       }
     }
@@ -1294,12 +1585,19 @@
     if (!hits.length) return [];
     hits.sort((a, b) => a.score - b.score);
 
+    const seed = String(item.fp || title || cat);
     const out = [];
     const seen = new Set();
     for (const { preset } of hits) {
-      const urls = (storedMap && Array.isArray(storedMap[preset.id]) && storedMap[preset.id].length)
+      const baseUrls = (storedMap && Array.isArray(storedMap[preset.id]) && storedMap[preset.id].length)
         ? storedMap[preset.id]
         : preset.urls;
+      const urls = baseUrls.length > 1
+        ? (() => {
+            const offset = hashText(`${seed}|${preset.id}`) % baseUrls.length;
+            return [...baseUrls.slice(offset), ...baseUrls.slice(0, offset)];
+          })()
+        : baseUrls;
       for (const u of urls) {
         if (u && !seen.has(u) && !FAILED_URL_SET.has(u)) {
           seen.add(u);
@@ -1324,7 +1622,7 @@
 
     const rawTitle = String(item?.issue_title || item?.title || "").trim();
 
-    // 0. 優先調用本地高頻常用開源圖快取清單（川普、總統府、台積電、行政院、立法院、法院、台美日韓中國旗），零 API 延遲
+    // 0. 優先調用本地高頻常用開源圖快取清單（代表性地標／背景含國旗建築／各國及國內分類實景），零 API 延遲
     const presetUrls = matchFrequentPresetUrls(item, tags);
     if (presetUrls.length) {
       pushUnique(presetUrls);
@@ -1468,6 +1766,7 @@
     const targetUrls = [];
     const seen = new Set();
     for (const preset of FREQUENT_COVER_PRESETS) {
+      if (Number(preset.tier || 3) > 3) continue;
       const primary = preset.urls[0];
       if (!primary) continue;
       const lowUrl = toWikimediaThumbWidth(primary, THUMB_LOW_PX);
@@ -1475,6 +1774,7 @@
         seen.add(lowUrl);
         targetUrls.push(lowUrl);
       }
+      if (targetUrls.length >= 16) break;
     }
 
     let mediaCache = null;
