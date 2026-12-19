@@ -1,4 +1,5 @@
-const CACHE_NAME = "toner-shell-v3";
+const CACHE_NAME = "toner-shell-v4";
+const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -27,13 +28,14 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  const keep = new Set([CACHE_NAME, COVER_CACHE_NAME]);
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => !keep.has(key))
             .map((key) => caches.delete(key))
         )
       )
@@ -46,6 +48,27 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+
+  // 高頻／開源 Wikimedia 縮圖採 Cache-First，已有本地快取直接零延遲回傳
+  if (url.hostname === "thumb.wikimedia.org" || url.hostname === "upload.wikimedia.org") {
+    event.respondWith(
+      caches.open(COVER_CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req)
+            .then((res) => {
+              if (res && res.ok) {
+                cache.put(req, res.clone()).catch(() => {});
+              }
+              return res;
+            })
+            .catch(() => cached);
+        })
+      )
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // 新聞 JSON 與導覽頁面維持網路優先，確保資料即時性；靜態殼層資源採 SWR 快取加速

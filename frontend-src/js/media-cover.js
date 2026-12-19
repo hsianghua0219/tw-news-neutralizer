@@ -68,6 +68,138 @@
     ],
   };
 
+  const FREQUENT_COVER_PRESET_KEY = "toner_frequent_cover_presets_v1";
+  const COVER_CACHE_STORAGE_NAME = "toner-cover-cache-v1";
+
+  // 高頻新聞主題常用開源圖本地快取清單（優先命中免去搜尋請求，自動降採樣 330px 壓縮版預載）
+  const FREQUENT_COVER_PRESETS = [
+    {
+      id: "trump",
+      label: "川普",
+      re: /川普|特朗普|Donald\s+Trump/i,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/500px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+      ],
+    },
+    {
+      id: "tsmc",
+      label: "台積電",
+      re: /台積電|臺積電|\bTSMC\b|晶圓代工|先進製程/i,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/TSMC_Global_R%EF%BC%86D_Center_at_night.jpg/500px-TSMC_Global_R%EF%BC%86D_Center_at_night.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Micro-chips_wafer_%2869536%29.jpg/500px-Micro-chips_wafer_%2869536%29.jpg",
+      ],
+    },
+    {
+      id: "presidential_office",
+      label: "總統府",
+      re: /總統府/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Taipei_Taiwan_Presidential-Office-Building-01.jpg/500px-Taipei_Taiwan_Presidential-Office-Building-01.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Taipei_Taiwan_Presidential-Office-Building-03.jpg/500px-Taipei_Taiwan_Presidential-Office-Building-03.jpg",
+      ],
+    },
+    {
+      id: "executive_yuan",
+      label: "行政院",
+      re: /行政院|內閣閣揆|政院/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/%E8%A1%8C%E6%94%BF%E9%99%A2_%E8%87%BA%E5%8C%97%E5%B8%82_%E5%9C%8B%E5%AE%9A%E5%8F%A4%E8%B9%9F%E8%A1%99%E7%BD%B2_Venation_2.JPG/500px-%E8%A1%8C%E6%94%BF%E9%99%A2_%E8%87%BA%E5%8C%97%E5%B8%82_%E5%9C%8B%E5%AE%9A%E5%8F%A4%E8%B9%9F%E8%A1%99%E7%BD%B2_Venation_2.JPG",
+      ],
+    },
+    {
+      id: "legislative_yuan",
+      label: "立法院",
+      re: /立法院|國會|院會|立院/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Legislative_Yuan_Building_20240626.jpg/500px-Legislative_Yuan_Building_20240626.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Legislative_Yuan_Assembly_Hall_20240626.jpg/500px-Legislative_Yuan_Assembly_Hall_20240626.jpg",
+      ],
+    },
+    {
+      id: "judicial_court",
+      label: "法院",
+      re: /司法院|憲法法庭|大法官|最高法院|高等法院|地方法院|法院|檢察署|北檢|地檢/,
+      titleOnly: false,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Judicial_Yuan_Building_central_20230503.jpg/500px-Judicial_Yuan_Building_central_20230503.jpg",
+      ],
+    },
+    {
+      id: "flag_tw",
+      label: "中華民國國旗",
+      re: /中華民國|國旗|國慶|邦交|友邦|台美|台日|台韓|台灣外交|臺灣外交|台灣駐|臺灣駐/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_the_Republic_of_China.svg/500px-Flag_of_the_Republic_of_China.svg.png",
+      ],
+    },
+    {
+      id: "flag_us",
+      label: "美國國旗",
+      re: /美國|美方|白宮|華府|美中|台美|美日|美國國務院/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/500px-Flag_of_the_United_States.svg.png",
+      ],
+    },
+    {
+      id: "flag_jp",
+      label: "日本國旗",
+      re: /日本|日方|東京|台日|日韓|日本政府|日相/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_Japan.svg/500px-Flag_of_Japan.svg.png",
+      ],
+    },
+    {
+      id: "flag_kr",
+      label: "韓國國旗",
+      re: /南韓|韓國|韓方|首爾|台韓|日韓/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/500px-Flag_of_South_Korea.svg.png",
+      ],
+    },
+    {
+      id: "flag_cn",
+      label: "中國國旗",
+      re: /中國|中共|北京|國台辦|兩岸|美中|中日|解放軍|共軍/,
+      titleOnly: true,
+      urls: [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/500px-Flag_of_the_People%27s_Republic_of_China.svg.png",
+      ],
+    },
+  ];
+
+  function syncFrequentPresetsStorage() {
+    try {
+      const compact = {};
+      for (const entry of FREQUENT_COVER_PRESETS) {
+        compact[entry.id] = entry.urls;
+      }
+      localStorage.setItem(FREQUENT_COVER_PRESET_KEY, JSON.stringify({ v: 1, presets: compact }));
+    } catch {}
+  }
+
+  function loadFrequentPresetsOverride() {
+    try {
+      const raw = localStorage.getItem(FREQUENT_COVER_PRESET_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.v === 1 && parsed.presets ? parsed.presets : null;
+    } catch {
+      return null;
+    }
+  }
+
+  syncFrequentPresetsStorage();
+
   const GENERIC_CATEGORY_SET = new Set([
     "政策", "民生", "社會", "政治", "科技", "國際", "焦點", "未分類",
     "司法", "外交", "市政", "財政", "經濟", "醫療", "國防", "治安", "交通", "教育", "勞動", "環境",
@@ -1129,6 +1261,48 @@
     return queries;
   }
 
+  function matchFrequentPresetUrls(item, tags = []) {
+    if (!item || typeof item !== "object") return [];
+    const title = String(item.issue_title || item.title || "").trim();
+    const tagsStr = Array.isArray(tags) ? tags.join(" ") : "";
+    const headText = `${title} ${tagsStr}`.trim();
+    const bodyText = collectTextSegmentsFromItem(item).map((s) => s.text).join(" ");
+    const storedMap = loadFrequentPresetsOverride();
+
+    const hits = [];
+    for (const preset of FREQUENT_COVER_PRESETS) {
+      const headMatch = headText ? preset.re.exec(headText) : null;
+      if (headMatch) {
+        hits.push({ preset, score: headMatch.index });
+        continue;
+      }
+      if (!preset.titleOnly && bodyText) {
+        const bodyMatch = preset.re.exec(bodyText);
+        if (bodyMatch) {
+          hits.push({ preset, score: 10000 + bodyMatch.index });
+        }
+      }
+    }
+
+    if (!hits.length) return [];
+    hits.sort((a, b) => a.score - b.score);
+
+    const out = [];
+    const seen = new Set();
+    for (const { preset } of hits) {
+      const urls = (storedMap && Array.isArray(storedMap[preset.id]) && storedMap[preset.id].length)
+        ? storedMap[preset.id]
+        : preset.urls;
+      for (const u of urls) {
+        if (u && !seen.has(u) && !FAILED_URL_SET.has(u)) {
+          seen.add(u);
+          out.push(u);
+        }
+      }
+    }
+    return out;
+  }
+
   async function gatherOpenSourcePhotoCandidates(item, cat, tags = [], seed = "") {
     const ordered = [];
     const seen = new Set();
@@ -1142,6 +1316,15 @@
     };
 
     const rawTitle = String(item?.issue_title || item?.title || "").trim();
+
+    // 0. 優先調用本地高頻常用開源圖快取清單（川普、總統府、台積電、行政院、立法院、法院、台美日韓中國旗），零 API 延遲
+    const presetUrls = matchFrequentPresetUrls(item, tags);
+    if (presetUrls.length) {
+      pushUnique(presetUrls);
+      pushUnique(getCuratedPool(cat, seed || rawTitle || cat));
+      pushUnique(getCuratedPool("焦點", seed || rawTitle || cat));
+      return ordered;
+    }
 
     // 1. 僅當新聞內文含有「具體人名 + 單位職務」等可明確辨識之人物時，才允許抓取該名當事人經維基百科雙重核對的本人照片
     const identifiablePersons = extractIdentifiablePersons(item);
@@ -1256,6 +1439,64 @@
     }
 
     return "";
+  }
+
+  // 僅執行搜尋與候選網址預備（存入記憶體與 sessionStorage，不下載圖片檔案）
+  async function prepareCoverCandidates(item, fp = "") {
+    try {
+      return await resolveCoverPhotoCandidates(item, fp);
+    } catch {
+      return [];
+    }
+  }
+
+  let frequentCacheWarmed = false;
+
+  // 閒置時將高頻常用圖之 330px 壓縮版預先存入本地 Cache Storage / 記憶體，相關新聞可即時命中
+  async function warmFrequentCoverCache() {
+    if (frequentCacheWarmed || isLowBandwidthMode()) return;
+    frequentCacheWarmed = true;
+    syncFrequentPresetsStorage();
+
+    const targetUrls = [];
+    const seen = new Set();
+    for (const preset of FREQUENT_COVER_PRESETS) {
+      const primary = preset.urls[0];
+      if (!primary) continue;
+      const lowUrl = toWikimediaThumbWidth(primary, THUMB_LOW_PX);
+      if (lowUrl && !seen.has(lowUrl) && !FAILED_URL_SET.has(lowUrl)) {
+        seen.add(lowUrl);
+        targetUrls.push(lowUrl);
+      }
+    }
+
+    let mediaCache = null;
+    try {
+      if (typeof caches !== "undefined") {
+        mediaCache = await caches.open(COVER_CACHE_STORAGE_NAME);
+      }
+    } catch {}
+
+    for (const url of targetUrls) {
+      if (LOADED_IMG_SET.has(url)) continue;
+      try {
+        if (mediaCache) {
+          const hit = await mediaCache.match(url);
+          if (hit && hit.ok) {
+            LOADED_IMG_SET.add(url);
+            continue;
+          }
+          const res = await fetch(url, { mode: "cors", credentials: "omit" });
+          if (res && res.ok) {
+            await mediaCache.put(url, res.clone()).catch(() => {});
+            LOADED_IMG_SET.add(url);
+          }
+        } else {
+          await preloadImageUrl(url, { priority: "low" });
+        }
+      } catch {}
+      await new Promise((r) => setTimeout(r, 90));
+    }
   }
 
   // 於點開介面前先預載壓縮／低畫質版本開源圖，降低頻寬並讓開頁即刻顯示
@@ -1482,6 +1723,9 @@
     searchWikimediaIllustration,
     resolveCoverPhotoCandidates,
     resolveCoverPhotoUrl,
+    prepareCoverCandidates,
+    warmFrequentCoverCache,
+    matchFrequentPresetUrls,
     preloadCoverForItem,
     preloadImageUrl,
     toWikimediaThumbWidth,

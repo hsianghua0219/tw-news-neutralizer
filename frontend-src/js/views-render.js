@@ -65,6 +65,7 @@
   let cardViewportObserver = null;
   let focusViewportObserver = null;
   const scheduledPreloadFps = new Set();
+  const scheduledPrepareFps = new Set();
 
   function disconnectViewportObservers() {
     if (scrollSentinelObserver) {
@@ -79,12 +80,10 @@
 
   function observeScrollSentinel() {
     const sentinel = document.getElementById("story-scroll-sentinel");
-    if (!sentinel) return;
-    if (typeof IntersectionObserver !== "function") return;
-
+    if (!sentinel || typeof IntersectionObserver !== "function") return;
     scrollSentinelObserver = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         if (scrollSentinelObserver) {
           scrollSentinelObserver.disconnect();
           scrollSentinelObserver = null;
@@ -99,16 +98,20 @@
   function handleScrollSentinelReached() {
     if (state.view === "live") {
       const list = getFilteredArticles();
-      const curLimit = Math.max(18, Number(state.visibleStoryCount) || 18);
-      if (list.length > curLimit) {
-        state.visibleStoryCount = curLimit + 18;
+      const currentLimit = Math.max(18, Number(state.visibleStoryCount) || 18);
+      if (list.length > currentLimit) {
+        state.visibleStoryCount = currentLimit + 18;
         renderStories();
         return;
       }
-      if (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length && typeof window.TonerApp?.loadMoreArchiveEditions === "function") {
+      if (
+        Array.isArray(state.archivePendingPaths) &&
+        state.archivePendingPaths.length &&
+        typeof window.TonerApp?.loadMoreArchiveEditions === "function"
+      ) {
         window.TonerApp.loadMoreArchiveEditions({ batchSize: 4 }).then((added) => {
           if (added > 0) {
-            state.visibleStoryCount = Math.max(curLimit + 18, Number(state.visibleStoryCount) || 18);
+            state.visibleStoryCount = Math.max(currentLimit + 18, Number(state.visibleStoryCount) || 18);
             renderStories();
           }
         });
@@ -118,31 +121,40 @@
 
     if (state.view === "topics") {
       const topics = getLongTermTopics();
-      const curLimit = Math.max(16, Number(state.visibleTopicCount) || 16);
-      if (topics.length > curLimit) {
-        state.visibleTopicCount = curLimit + 16;
+      const currentLimit = Math.max(16, Number(state.visibleTopicCount) || 16);
+      if (topics.length > currentLimit) {
+        state.visibleTopicCount = currentLimit + 16;
         renderStories();
       }
       return;
     }
 
     if (state.view === "timeline") {
-      const curLimit = Math.max(36, Number(state.visibleTimelineCount) || 36);
+      const currentLimit = Math.max(36, Number(state.visibleTimelineCount) || 36);
       const nodes = getTimelineNodes();
       const keepThreshold =
-        state.timelineZoom === "year" ? 55 :
-        state.timelineZoom === "month" ? 36 :
-        state.timelineZoom === "week" ? 18 : 0;
-      const visibleCount = keepThreshold > 0 ? nodes.filter((n) => n.weight >= keepThreshold).length : nodes.length;
-      if (visibleCount > curLimit) {
-        state.visibleTimelineCount = curLimit + 36;
+        state.timelineZoom === "year"
+          ? 55
+          : state.timelineZoom === "month"
+          ? 36
+          : state.timelineZoom === "week"
+          ? 18
+          : 0;
+      const totalVisibleCount =
+        keepThreshold > 0 ? nodes.filter((n) => n.weight >= keepThreshold).length : nodes.length;
+      if (totalVisibleCount > currentLimit) {
+        state.visibleTimelineCount = currentLimit + 36;
         renderStories();
         return;
       }
-      if (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length && typeof window.TonerApp?.loadMoreArchiveEditions === "function") {
+      if (
+        Array.isArray(state.archivePendingPaths) &&
+        state.archivePendingPaths.length &&
+        typeof window.TonerApp?.loadMoreArchiveEditions === "function"
+      ) {
         window.TonerApp.loadMoreArchiveEditions({ batchSize: 6 }).then((added) => {
           if (added > 0) {
-            state.visibleTimelineCount = Math.max(curLimit + 36, Number(state.visibleTimelineCount) || 36);
+            state.visibleTimelineCount = Math.max(currentLimit + 36, Number(state.visibleTimelineCount) || 36);
             renderStories();
           }
         });
@@ -161,6 +173,21 @@
       requestIdleCallback(run, { timeout: 1500 });
     } else {
       setTimeout(run, 180);
+    }
+  }
+
+  function scheduleIdleCoverPrepare(item, fp) {
+    if (!item || !fp || scheduledPrepareFps.has(fp)) return;
+    const prepFn = window.TonerApp?.prepareCoverCandidates || window.TonerApp?.resolveCoverPhotoCandidates;
+    if (typeof prepFn !== "function") return;
+    scheduledPrepareFps.add(fp);
+    const run = () => {
+      prepFn(item, fp);
+    };
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(run, { timeout: 1800 });
+    } else {
+      setTimeout(run, 220);
     }
   }
 
@@ -1462,27 +1489,35 @@
     bindMediaFallbackHandlers(els.storyList);
     observeScrollSentinel();
 
-    // 在使用者滑到文章附近時，於背景預載壓縮版開源示意圖，點開閱讀器即刻呈現
-    if (typeof window.TonerApp?.preloadCoverForItem === "function") {
-      const previewCards = [...els.storyList.querySelectorAll(".edition-preview-card[data-fp]")];
-      if (typeof IntersectionObserver === "function" && previewCards.length) {
-        cardViewportObserver = new IntersectionObserver(
-          (entries, obs) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              obs.unobserve(entry.target);
-              const fp = entry.target.getAttribute("data-fp") || "";
-              const item = itemByFp.get(fp);
-              if (item) scheduleIdleCoverPreload(item, fp);
+    // 長文正刊於視窗附近非同步預載壓縮開源圖；其餘選讀僅先做好搜尋候選圖預備工作，點擊時再載圖
+    const observeCards = [...els.storyList.querySelectorAll(".edition-preview-card[data-fp], .digest-row[data-fp]")];
+    if (typeof IntersectionObserver === "function" && observeCards.length) {
+      cardViewportObserver = new IntersectionObserver(
+        (entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            obs.unobserve(entry.target);
+            const fp = entry.target.getAttribute("data-fp") || "";
+            const item = itemByFp.get(fp);
+            if (!item) continue;
+            if (getContentType(item) === "edition") {
+              scheduleIdleCoverPreload(item, fp);
+            } else {
+              scheduleIdleCoverPrepare(item, fp);
             }
-          },
-          { rootMargin: "160px 0px", threshold: 0 }
-        );
-        for (const card of previewCards) {
-          const fp = card.getAttribute("data-fp") || "";
-          if (fp && !scheduledPreloadFps.has(fp)) {
-            cardViewportObserver.observe(card);
           }
+        },
+        { rootMargin: "160px 0px", threshold: 0 }
+      );
+      let digestObservedCount = 0;
+      for (const card of observeCards) {
+        const fp = card.getAttribute("data-fp") || "";
+        if (!fp) continue;
+        if (card.classList.contains("edition-preview-card")) {
+          if (!scheduledPreloadFps.has(fp)) cardViewportObserver.observe(card);
+        } else if (digestObservedCount < 16 && !scheduledPrepareFps.has(fp)) {
+          digestObservedCount += 1;
+          cardViewportObserver.observe(card);
         }
       }
     }
@@ -1508,12 +1543,20 @@
         });
       }
 
-      // 預載相鄰上一篇／下一篇的開源圖，切換篇目不等待
-      if (typeof window.TonerApp?.preloadCoverForItem === "function") {
-        const prevItem = activeIdx > 0 ? list[activeIdx - 1] : null;
-        const nextItem = activeIdx >= 0 && activeIdx < list.length - 1 ? list[activeIdx + 1] : null;
-        if (nextItem) scheduleIdleCoverPreload(nextItem, String(nextItem.fp || `item-${activeIdx + 1}`));
-        if (prevItem) scheduleIdleCoverPreload(prevItem, String(prevItem.fp || `item-${activeIdx - 1}`));
+      // 長文正刊預載相鄰篇目圖片，其餘僅預備搜尋結果不提前載圖
+      const prevItem = activeIdx > 0 ? list[activeIdx - 1] : null;
+      const nextItem = activeIdx >= 0 && activeIdx < list.length - 1 ? list[activeIdx + 1] : null;
+      for (const [adjItem, adjIdx] of [
+        [nextItem, activeIdx + 1],
+        [prevItem, activeIdx - 1],
+      ]) {
+        if (!adjItem) continue;
+        const adjFp = String(adjItem.fp || `item-${adjIdx}`);
+        if (getContentType(adjItem) === "edition") {
+          scheduleIdleCoverPreload(adjItem, adjFp);
+        } else {
+          scheduleIdleCoverPrepare(adjItem, adjFp);
+        }
       }
     }
   }

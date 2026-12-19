@@ -29,6 +29,8 @@
     loadMoreArchiveEditions,
     loadAllRemainingArchiveEditions,
     preloadCoverForItem,
+    prepareCoverCandidates,
+    warmFrequentCoverCache,
     normalizeSafeArticleFile,
     buildArticleShareUrl,
     parseArticleDeepLink,
@@ -58,6 +60,40 @@
 
   const preloadedDetailFps = new Set();
 
+  function scheduleDeferredWebFonts() {
+    if (document.getElementById("toner-google-fonts-css")) return;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn) {
+      if (conn.saveData) return;
+      const eff = String(conn.effectiveType || "").toLowerCase();
+      if (eff === "slow-2g" || eff === "2g") return;
+    }
+
+    const injectFonts = () => {
+      if (document.getElementById("toner-google-fonts-css")) return;
+      const link = document.createElement("link");
+      link.id = "toner-google-fonts-css";
+      link.rel = "stylesheet";
+      link.href =
+        "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap";
+      document.head.appendChild(link);
+    };
+
+    const queueIdleInject = () => {
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(injectFonts, { timeout: 2200 });
+      } else {
+        setTimeout(injectFonts, 650);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      queueIdleInject();
+    } else {
+      window.addEventListener("load", queueIdleInject, { once: true });
+    }
+  }
+
   function preloadIntentFromElement(targetEl) {
     if (!targetEl || typeof targetEl.closest !== "function") return;
     const topicEl = targetEl.closest("[data-toggle-topic]");
@@ -65,8 +101,8 @@
       const id = topicEl.getAttribute("data-toggle-topic") || "";
       if (!id) return;
       const topic = (state.topics || []).find((t, idx) => String(t?.id || `topic-${idx}`) === id);
-      if (topic && typeof preloadCoverForItem === "function") {
-        preloadCoverForItem(topic, id, { priority: "high", isHero: false });
+      if (topic && typeof prepareCoverCandidates === "function") {
+        prepareCoverCandidates(topic, id);
       }
       return;
     }
@@ -92,18 +128,23 @@
     }
     if (!item) return;
 
-    if (typeof preloadCoverForItem === "function") {
-      preloadCoverForItem(item, fp, { priority: "high", isHero: true });
-    }
-    if (
-      getContentType(item) === "edition" &&
-      !preloadedDetailFps.has(fp) &&
-      !state.detailCache.has(fp) &&
-      !item._fromFirestore &&
-      typeof ensureArticleDetail === "function"
-    ) {
-      preloadedDetailFps.add(fp);
-      ensureArticleDetail(fp).catch(() => {});
+    const isEdition = getContentType(item) === "edition";
+    if (isEdition) {
+      if (typeof preloadCoverForItem === "function") {
+        preloadCoverForItem(item, fp, { priority: "high", isHero: true });
+      }
+      if (
+        !preloadedDetailFps.has(fp) &&
+        !state.detailCache.has(fp) &&
+        !item._fromFirestore &&
+        typeof ensureArticleDetail === "function"
+      ) {
+        preloadedDetailFps.add(fp);
+        ensureArticleDetail(fp).catch(() => {});
+      }
+    } else if (typeof prepareCoverCandidates === "function") {
+      // 其餘選讀僅做好搜尋候選圖預備工作，待點擊展開時才實際載入圖片
+      prepareCoverCandidates(item, fp);
     }
   }
 
@@ -1233,6 +1274,7 @@
     syncNavDockState();
     syncEmergencyTickerTimer();
     updateTabIndicator({ immediate: true });
+    scheduleDeferredWebFonts();
 
     const tryResolvePendingDeepLink = async ({ isFinalAttempt = false } = {}) => {
       if (!pendingDeepLink?.fp) return;
@@ -1322,6 +1364,17 @@
     }
     syncNavDockState();
     updateTabIndicator({ immediate: true });
+
+    if (typeof warmFrequentCoverCache === "function") {
+      const runWarm = () => {
+        warmFrequentCoverCache().catch(() => {});
+      };
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(runWarm, { timeout: 2500 });
+      } else {
+        setTimeout(runWarm, 1200);
+      }
+    }
   }
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {
