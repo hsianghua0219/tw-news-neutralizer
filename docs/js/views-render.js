@@ -996,7 +996,7 @@
     const cls = expanded
       ? "action-btn edition-share-btn edition-share-btn--expanded"
       : "edition-share-btn";
-    const label = expanded ? "分享連結" : "分享";
+    const label = "分享";
     return `
       <button
         type="button"
@@ -1104,15 +1104,18 @@
     }
   }
 
-  function renderReadingNavFooter(fp, prevFp, nextFp) {
+  function renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml = "") {
     return `
-      <div class="story-footer story-footer--reading">
+      <div class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}">
         <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
           <span>← 上一篇</span>
         </button>
-        <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
-          <span>收合</span>
-        </button>
+        <div class="reading-nav-center">
+          <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
+            <span>收合</span>
+          </button>
+          ${shareBtnHtml}
+        </div>
         <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
           <span>下一篇 →</span>
         </button>
@@ -1194,15 +1197,13 @@
 
     const isShareTarget = state.highlightedFp === fp;
 
+    const shareBtnHtml = renderEditionShareButtonHtml(detailSource, fp, { expanded: true });
+
     return `
       <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
         ${coverHtml}
         ${bodySectionHtml}
-        <div class="story-share-bar">
-          <span class="story-share-hint">此連結可直接開啟並定位到此篇報導</span>
-          ${renderEditionShareButtonHtml(detailSource, fp, { expanded: true })}
-        </div>
-        ${renderReadingNavFooter(fp, prevFp, nextFp)}
+        ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}
       </article>
     `;
   }
