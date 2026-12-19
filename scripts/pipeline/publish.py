@@ -24,7 +24,13 @@ from typing import Any
 from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
 from pipeline.topic import merge_perspectives, normalize_perspectives
 from tools.tool_ai import now_taipei, parse_iso_taipei
-from tools.tool_filter import clamp_compact_label
+from tools.tool_filter import (
+    clamp_compact_label,
+    extract_canonical_publisher,
+    get_publisher_display_name,
+    is_known_publisher_id,
+    summarize_canonical_publishers,
+)
 from tools.tool_firestore import (
     FIRESTORE_DOC_SAFE_LIMIT,
     chunk_text_for_firestore,
@@ -137,14 +143,20 @@ def extract_valid_sources(
             is_primary=is_primary,
             is_adopted=(norm_key in adopted_set),
         )
+        pub_id = str(entry.get("publisher_id") or extract_canonical_publisher(entry) or "").strip()
+        raw_src = str(entry.get("source") or entry.get("publisher") or "").strip()
+        if not raw_src:
+            raw_src = get_publisher_display_name(pub_id, fallback="來源") if pub_id else "來源"
         src_obj = {
             "role": role,
             "tag": role,
-            "source": str(entry.get("source") or entry.get("publisher") or "來源").strip(),
+            "source": raw_src,
             "title": str(entry.get("title") or entry.get("headline") or raw_url).strip(),
             "url": raw_url,
             "published_at": str(entry.get("published_at") or "").strip(),
         }
+        if pub_id and is_known_publisher_id(pub_id):
+            src_obj["publisher_id"] = pub_id
         img_url = str(entry.get("image") or entry.get("image_url") or "").strip()
         if img_url.startswith(("http://", "https://")):
             src_obj["image"] = img_url
@@ -191,6 +203,30 @@ def _collect_source_names(valid_sources: list[dict[str, str]], item: dict[str, A
     return names
 
 
+def _collect_publisher_ids(valid_sources: list[dict[str, str]], item: dict[str, Any]) -> list[str]:
+    ids: list[str] = []
+    for src_obj in valid_sources:
+        pid = str(src_obj.get("publisher_id") or extract_canonical_publisher(src_obj) or "").strip()
+        if pid and is_known_publisher_id(pid) and pid not in ids:
+            ids.append(pid)
+    for key in ("publisher_ids", "unique_publishers"):
+        for raw_pid in item.get(key) or []:
+            pid = str(raw_pid or "").strip().lower()
+            if pid and is_known_publisher_id(pid) and pid not in ids:
+                ids.append(pid)
+    return ids
+
+
+def _enrich_primary_source(primary: Any) -> Any:
+    if not isinstance(primary, dict) or not primary:
+        return primary
+    out = dict(primary)
+    pid = str(out.get("publisher_id") or extract_canonical_publisher(out) or "").strip()
+    if pid and is_known_publisher_id(pid):
+        out["publisher_id"] = pid
+    return out
+
+
 def _normalize_side(side_obj: Any, fallback_label: str) -> dict[str, Any]:
     d = side_obj if isinstance(side_obj, dict) else {}
     raw_points = d.get("points") if isinstance(d.get("points"), list) else []
@@ -213,15 +249,13 @@ def compute_article_importance_score(doc: dict[str, Any]) -> float:
     """
     valid_sources = [s for s in (doc.get("sources") or []) if isinstance(s, dict)]
     source_names = [str(x).strip() for x in (doc.get("source_names") or []) if str(x).strip()]
-    if not source_names:
-        seen_names: set[str] = set()
-        for src in valid_sources:
-            name = str(src.get("source") or "").strip()
-            if name and name not in seen_names:
-                seen_names.add(name)
-                source_names.append(name)
-
-    outlet_count = len(source_names)
+    pub_inputs: list[dict[str, Any] | str] = list(valid_sources)
+    if not pub_inputs:
+        pub_inputs.extend(source_names)
+    pub_summary = summarize_canonical_publishers(pub_inputs)
+    outlet_count = int(pub_summary["independent_source_count"])
+    if outlet_count == 0 and (valid_sources or source_names):
+        outlet_count = 1
     outlet_score = min(28, max(0, outlet_count - 1) * 6 + (4 if outlet_count >= 1 else 0))
 
     supp_count = len([s for s in (doc.get("supplemental_refs") or []) if isinstance(s, dict)])
@@ -254,12 +288,13 @@ def _build_digest_canonical(
     art_dt: datetime,
     article_rel_path: str,
 ) -> dict[str, Any]:
-    primary = ev.get("primary") or {}
+    primary = _enrich_primary_source(ev.get("primary") or {})
     title = str(ev.get("title") or primary.get("title") or "未命名摘要").strip()
     digest_text = str(ev.get("digest") or primary.get("summary") or title).strip()
     published_at = str(primary.get("published_at") or art_dt.isoformat()).strip()
     valid_sources = extract_valid_sources(ev)
     source_names = _collect_source_names(valid_sources, ev)
+    publisher_ids = _collect_publisher_ids(valid_sources, ev)
     related_links = [x for x in valid_sources if x.get("role") == "相關新聞"][:4]
     image_url = _resolve_canonical_image(ev, valid_sources=valid_sources)
 
@@ -278,6 +313,7 @@ def _build_digest_canonical(
         "needs_followup": bool(ev.get("to_edition", ev.get("promote_to_edition", False))),
         "sources": valid_sources,
         "source_names": source_names,
+        "publisher_ids": publisher_ids,
         "related_links": related_links,
         "article_file": article_rel_path,
         "primary_source": primary,
@@ -308,7 +344,7 @@ def _build_edition_canonical(
     article_rel_path: str,
 ) -> dict[str, Any]:
     art = item.get("article") if isinstance(item.get("article"), dict) else {}
-    primary = item.get("primary") or item.get("primary_source") or {}
+    primary = _enrich_primary_source(item.get("primary") or item.get("primary_source") or {})
 
     title = str(art.get("title") or item.get("title") or "未命名正刊報導").strip() or "未命名正刊報導"
     published_at = str(
@@ -321,6 +357,7 @@ def _build_edition_canonical(
 
     valid_sources = extract_valid_sources(item, art, adopted_urls=adopted_urls)
     source_names = _collect_source_names(valid_sources, item)
+    publisher_ids = _collect_publisher_ids(valid_sources, item)
     related_links = [x for x in valid_sources if x.get("role") == "相關新聞"]
 
     resolved_category = str(item.get("category") or art.get("category") or "社會").strip()
@@ -343,6 +380,7 @@ def _build_edition_canonical(
         "needs_followup": bool(art.get("needs_followup", False)),
         "sources": valid_sources,
         "source_names": source_names,
+        "publisher_ids": publisher_ids,
         "related_links": related_links,
         "article_file": article_rel_path,
         "primary_source": primary,
@@ -382,6 +420,10 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "needs_followup": bool(canonical.get("needs_followup", False)),
         "sources": canonical.get("sources") or [],
         "source_names": canonical.get("source_names", []),
+        "publisher_ids": canonical.get("publisher_ids") or _collect_publisher_ids(
+            [s for s in (canonical.get("sources") or []) if isinstance(s, dict)],
+            canonical,
+        ),
         "related_links": canonical.get("related_links", []),
         "article_file": str(canonical.get("article_file") or ""),
         "importance_score": canonical.get("importance_score", compute_article_importance_score(canonical)),
@@ -709,6 +751,7 @@ def _apply_edition_append_update(
     updated["sources"] = merged_sources
 
     updated["source_names"] = _collect_source_names(merged_sources, updated)
+    updated["publisher_ids"] = _collect_publisher_ids(merged_sources, {**updated, **item})
     updated["related_links"] = [x for x in merged_sources if x.get("role") == "相關新聞"]
 
     old_supps = [s for s in (updated.get("supplemental_refs") or []) if isinstance(s, dict)]
@@ -1064,6 +1107,7 @@ def publish_run_log(
             "already_published_skipped": int(col.get("already_published_count") or 0),
             "deduped_skipped": int(col.get("deduped_count") or 0),
             "filtered_out_skipped": int(col.get("filtered_out") or 0),
+            "filter_breakdown": col.get("filter_breakdown") or {},
             "candidate_count": len(col.get("candidates") or []),
             "source_stats": fetch_rep.get("source_stats") or [],
             "aggregator_stats": fetch_rep.get("aggregator_stats") or [],
@@ -1071,6 +1115,7 @@ def publish_run_log(
             "google_hot_ranking": col.get("google_hot_ranking") or [],
         },
         "stage1_log": {
+            "strict_filter": s1.get("strict_filter") or {},
             "pre_triage": s1.get("pre_triage") or {},
             "event_count": len(s1.get("events") or []),
             "edition_candidate_count": int(s1.get("edition_candidate_count") or 0),

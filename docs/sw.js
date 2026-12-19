@@ -1,9 +1,10 @@
-const CACHE_NAME = "toner-shell-v4";
+const CACHE_NAME = "toner-shell-v5";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./publishers.json",
   "./assets/tokens-layout.css",
   "./assets/cards-reader.css",
   "./assets/timeline.css",
@@ -73,9 +74,10 @@ self.addEventListener("fetch", (event) => {
 
   // 新聞 JSON 與導覽頁面維持網路優先，確保資料即時性；靜態殼層資源採 SWR 快取加速
   const isNav = req.mode === "navigate";
+  const isRegistryJson = /\/publishers\.json$/i.test(url.pathname);
   const isShellStatic = /\.(?:css|js|png|svg|ico|webmanifest)$/i.test(url.pathname) && !/\/sw\.js$/i.test(url.pathname);
 
-  if (!isNav && !isShellStatic) return;
+  if (!isNav && !isShellStatic && !isRegistryJson) return;
 
   if (isShellStatic) {
     event.respondWith(

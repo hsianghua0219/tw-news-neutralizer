@@ -30,6 +30,9 @@
     getFilteredEmergencyAlerts,
     getIntroFocusItems,
     normalizeSafeArticleFile,
+    getCoreRssPublishers,
+    resolvePublisherInfo,
+    resolvePublisherDisplayName,
   } = window.TonerApp;
 
   const DEFAULT_STORAGE_CAP_MB = 1024;
@@ -41,14 +44,6 @@
     "Cloud Firestore 資料庫",
     "GitHub 歸檔",
     "前端閱讀器",
-  ];
-
-  const MEDIA_RSS_LIST = [
-    { name: "中央通訊社（CNA）", tag: "綜合通訊社", url: "https://www.cna.com.tw/about/rss.aspx" },
-    { name: "公視新聞網（PTS）", tag: "公共媒體", url: "https://news.pts.org.tw/xml/newsfeed.xml" },
-    { name: "環境資訊中心（E-info）", tag: "環境生態", url: "https://e-info.org.tw/rss/eic.xml" },
-    { name: "上下游（News&Market）", tag: "農業食安", url: "https://www.newsmarket.com.tw/feed/" },
-    { name: "中央廣播電臺（Rti）", tag: "公共廣播", url: "https://www.rti.org.tw/rss/" },
   ];
 
   const RESOURCE_CREDITS = [
@@ -297,15 +292,35 @@
 
   function renderExternalLinkHtml(url, publisher) {
     if (!isSafeHttpUrl(url)) return "";
-    const label = `訪問${String(publisher || "原站").trim()}閱讀全文 ↗`;
+    const resolvedPub =
+      typeof resolvePublisherDisplayName === "function"
+        ? resolvePublisherDisplayName(publisher, { fallbackUrl: url, fallback: "原站" })
+        : String(publisher || "原站").trim();
+    const label = `訪問${resolvedPub || "原站"}閱讀全文 ↗`;
     return `<a class="visit-source-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
   }
 
   function renderRelatedReportRow(entry) {
     const href = isSafeHttpUrl(entry.url) ? entry.url : "";
-    const publisher = String(entry.source || "新聞來源").trim();
+    const pubInfo =
+      typeof resolvePublisherInfo === "function"
+        ? resolvePublisherInfo(
+            {
+              publisher_id: entry.publisherId || entry.publisher_id,
+              canonical_publisher: entry.canonical_publisher,
+              source: entry.source,
+              publisher: entry.publisher,
+              title: entry.title,
+              url: entry.url,
+            },
+            entry.url || "",
+            entry.title || ""
+          )
+        : null;
+    const publisher = String(pubInfo?.displayName || entry.source || "新聞來源").trim() || "新聞來源";
     const headline = String(entry.title || href || "查看報導").trim();
-    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(publisher) : "tone-0";
+    const toneSeed = pubInfo?.id || entry.publisherId || publisher;
+    const toneClass = typeof getSoftToneClass === "function" ? getSoftToneClass(toneSeed) : "tone-0";
 
     const innerHtml = `
       <span class="related-report-pub soft-pill ${toneClass}" title="${escapeHtml(publisher)}">${escapeHtml(publisher)}</span>
@@ -573,6 +588,7 @@
       if (!exists) {
         sources = [
           {
+            publisherId: primaryLink.publisherId || "",
             source: primaryLink.publisher || "主要來源",
             title: item.title || "報導原文",
             url: primaryLink.url,
@@ -650,8 +666,11 @@
       `;
     }).join("");
 
-    const rssCardsHtml = MEDIA_RSS_LIST.map(
-      (m) => `
+    const rssList = typeof getCoreRssPublishers === "function" ? getCoreRssPublishers() : [];
+    const rssCardsHtml = rssList.length
+      ? rssList
+          .map(
+            (m) => `
       <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${m.name} — ${m.url}`)}">
         <div class="about-item-main">
           <div class="about-item-head">
@@ -662,7 +681,9 @@
         </div>
         <span class="about-item-arrow" aria-hidden="true">↗</span>
       </a>`
-    ).join("");
+          )
+          .join("")
+      : `<p class="muted">正在載入公開媒體來源註冊表…</p>`;
 
     els.storyList.innerHTML = `
       <div class="about-stack">
@@ -903,12 +924,24 @@
       ? topic.sources.map((s) => String(s || "").trim()).filter(Boolean)
       : [];
 
-    return recentTitles.map((t, i) => ({
-      source: sourceNames[i] || sourceNames[0] || "媒體來源",
-      title: t,
-      url: "",
-      publishedAt: "",
-    }));
+    const pubIds = Array.isArray(topic.publisher_ids)
+      ? topic.publisher_ids.map((id) => String(id || "").trim()).filter(Boolean)
+      : [];
+
+    return recentTitles.map((t, i) => {
+      const rawSrc = pubIds[i] || sourceNames[i] || sourceNames[0] || "";
+      const pubInfo =
+        typeof resolvePublisherInfo === "function"
+          ? resolvePublisherInfo(rawSrc, "", t)
+          : { id: "", displayName: rawSrc || "媒體來源" };
+      return {
+        publisherId: pubInfo.id || pubIds[i] || "",
+        source: pubInfo.displayName || rawSrc || "媒體來源",
+        title: t,
+        url: "",
+        publishedAt: "",
+      };
+    });
   }
 
   function renderTopicPerspectivesList(perspectives, heading = "各方立場與觀點") {
@@ -1101,6 +1134,7 @@
       .slice(0, 4)
       .map((r) =>
         renderRelatedReportRow({
+          publisherId: r.publisherId || r.publisher_id || "",
           source: r.source || "相關媒體",
           title: r.title,
           url: r.url,
@@ -1296,6 +1330,7 @@
       const prependList = [];
       if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
         prependList.push({
+          publisherId: primaryLink.publisherId || "",
           source: primaryLink.publisher || "原始來源",
           title: item.title || "報導原文",
           url: primaryLink.url,

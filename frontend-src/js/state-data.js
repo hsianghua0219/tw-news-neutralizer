@@ -29,6 +29,8 @@
 
   const SNAPSHOT_STORAGE_KEY = "toner_swr_snapshot_v1";
   const SNAPSHOT_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+  const PUBLISHERS_STORAGE_KEY = "toner_publishers_registry_v1";
+  const PUBLISHERS_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
   const els = {
     siteHeader: document.getElementById("site-header"),
@@ -94,6 +96,8 @@
     firestoreResult: null,
     githubRepo: "",
     githubMeta: null,
+    publisherRegistry: null,
+    publisherRegistryLoaded: false,
     editionDateYYMMDD: "",
     articles: [],
     topics: [],
@@ -525,39 +529,358 @@
     return rawUrl;
   }
 
-  function inferPublisherFromTitleOrUrl(title = "", url = "") {
-    const t = String(title || "").trim();
-    const bracketMatch = t.match(/^\[([^\]]{2,20})\]/);
-    if (bracketMatch && bracketMatch[1]) {
-      return bracketMatch[1].trim();
+  let publisherIndexCache = null;
+  let publisherRegistryInflight = null;
+
+  function compactPublisherKey(raw) {
+    return String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/臺/g, "台")
+      .replace(/[^\w\u4e00-\u9fff]+/g, "");
+  }
+
+  function buildPublisherIndex(rawRegistry) {
+    const raw = rawRegistry && typeof rawRegistry === "object" ? rawRegistry : {};
+    const aggregators = Array.isArray(raw.aggregators) ? raw.aggregators : [];
+    const publishers = Array.isArray(raw.publishers) ? raw.publishers : [];
+
+    const byId = new Map();
+    const aliasToId = new Map();
+    const domainToId = [];
+    const aggKeys = new Set();
+    const aggPrefixes = [];
+    const aggDomains = [];
+
+    for (const agg of aggregators) {
+      if (!agg || typeof agg !== "object") continue;
+      const names = [
+        agg.id,
+        agg.display_name,
+        agg.short_name,
+        ...(Array.isArray(agg.aliases) ? agg.aliases : []),
+        ...(Array.isArray(agg.typos) ? agg.typos : []),
+      ];
+      for (const n of names) {
+        const k = compactPublisherKey(n);
+        if (k) aggKeys.add(k);
+      }
+      for (const p of Array.isArray(agg.prefixes) ? agg.prefixes : []) {
+        const pk = compactPublisherKey(p);
+        if (pk) aggPrefixes.push(pk);
+      }
+      for (const d of Array.isArray(agg.domains) ? agg.domains : []) {
+        const dom = String(d || "").trim().toLowerCase().replace(/^\.+/, "");
+        if (dom) aggDomains.push(dom);
+      }
     }
 
-    const dashMatch = t.match(/\s[-–—|]\s*([^–—|-]{2,24})$/);
-    if (dashMatch && dashMatch[1]) {
-      return dashMatch[1].trim();
+    for (const pub of publishers) {
+      if (!pub || typeof pub !== "object") continue;
+      const pubId = String(pub.id || "").trim().toLowerCase();
+      if (!pubId) continue;
+      byId.set(pubId, pub);
+
+      const names = [
+        pubId,
+        pub.display_name,
+        pub.short_name,
+        ...(Array.isArray(pub.aliases) ? pub.aliases : []),
+        ...(Array.isArray(pub.typos) ? pub.typos : []),
+      ];
+      for (const n of names) {
+        const k = compactPublisherKey(n);
+        if (k && !aggKeys.has(k) && !aliasToId.has(k)) {
+          aliasToId.set(k, pubId);
+        }
+      }
+      for (const d of Array.isArray(pub.domains) ? pub.domains : []) {
+        const dom = String(d || "").trim().toLowerCase().replace(/^\.+/, "");
+        if (dom) domainToId.push([dom, pubId]);
+      }
     }
 
-    const effectiveUrl = unwrapRedirectUrl(url);
+    domainToId.sort((a, b) => b[0].length - a[0].length);
+    aggDomains.sort((a, b) => b.length - a.length);
+    aggPrefixes.sort((a, b) => b.length - a.length);
+
+    return {
+      raw,
+      byId,
+      aliasToId,
+      domainToId,
+      aggKeys,
+      aggPrefixes,
+      aggDomains,
+    };
+  }
+
+  function getPublisherIndex() {
+    if (!publisherIndexCache && state.publisherRegistry) {
+      publisherIndexCache = buildPublisherIndex(state.publisherRegistry);
+    }
+    return publisherIndexCache;
+  }
+
+  function hydratePublisherRegistryFromStorage() {
+    try {
+      const raw = localStorage.getItem(PUBLISHERS_STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.data || typeof parsed.data !== "object") return false;
+      if (Date.now() - Number(parsed.ts || 0) > PUBLISHERS_MAX_AGE_MS) return false;
+      state.publisherRegistry = parsed.data;
+      publisherIndexCache = buildPublisherIndex(parsed.data);
+      state.publisherRegistryLoaded = true;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  hydratePublisherRegistryFromStorage();
+
+  async function loadPublisherRegistry({ forceRefresh = false } = {}) {
+    if (!forceRefresh && state.publisherRegistryLoaded && state.publisherRegistry) {
+      return state.publisherRegistry;
+    }
+    if (!forceRefresh && publisherRegistryInflight) {
+      return publisherRegistryInflight;
+    }
+    publisherRegistryInflight = (async () => {
+      try {
+        const syncVer = getSyncVersionToken();
+        const data = await fetchJsonOrNull(
+          "./publishers.json",
+          syncVer ? { version: syncVer, cache: "no-cache" } : { cache: "no-cache" }
+        );
+        if (data && typeof data === "object" && Array.isArray(data.publishers)) {
+          state.publisherRegistry = data;
+          publisherIndexCache = buildPublisherIndex(data);
+          state.publisherRegistryLoaded = true;
+          try {
+            localStorage.setItem(PUBLISHERS_STORAGE_KEY, JSON.stringify({ ts: Date.now(), data }));
+          } catch {}
+        }
+        return state.publisherRegistry;
+      } finally {
+        publisherRegistryInflight = null;
+      }
+    })();
+    return publisherRegistryInflight;
+  }
+
+  function getPublisherRegistry() {
+    return state.publisherRegistry || null;
+  }
+
+  function getPublisherEntry(pubId) {
+    const idx = getPublisherIndex();
+    const key = String(pubId || "").trim().toLowerCase();
+    if (!idx || !key) return null;
+    return idx.byId.get(key) || null;
+  }
+
+  function getCoreRssPublishers() {
+    const list = Array.isArray(state.publisherRegistry?.publishers)
+      ? state.publisherRegistry.publishers
+      : [];
+    return list
+      .filter((pub) => pub && typeof pub === "object" && String(pub.rss_url || "").trim())
+      .map((pub) => ({
+        id: String(pub.id || "").trim(),
+        name: String(pub.display_name || pub.short_name || pub.id || "").trim(),
+        shortName: String(pub.short_name || pub.display_name || pub.id || "").trim(),
+        tag: String(pub.tag || "").trim(),
+        url: String(pub.rss_url || "").trim(),
+      }));
+  }
+
+  function isAggregatorNameOrKey(rawName, idx) {
+    const key = compactPublisherKey(rawName);
+    if (!key || !idx) return false;
+    if (idx.aggKeys.has(key)) return true;
+    return idx.aggPrefixes.some((prefix) => key.startsWith(prefix));
+  }
+
+  function stripTrailingAggFromName(rawName, idx) {
+    let text = String(rawName || "").replace(/\s+/g, " ").trim();
+    if (!text || !idx) return text;
+    const onMatch = text.match(/\s+on\s+([^|/／\-]{2,32})\s*$/i);
+    if (onMatch && isAggregatorNameOrKey(onMatch[1], idx)) {
+      text = text.slice(0, onMatch.index).trim();
+    }
+    for (const sep of [" - ", "／", "｜", "|"]) {
+      if (!text.includes(sep)) continue;
+      const pos = text.lastIndexOf(sep);
+      const left = text.slice(0, pos).trim();
+      const right = text.slice(pos + sep.length).trim();
+      if (left && right && isAggregatorNameOrKey(right, idx)) {
+        text = left;
+      }
+    }
+    return text;
+  }
+
+  function resolveIdFromUrl(rawUrl, idx) {
+    if (!rawUrl || !idx) return "";
+    const effectiveUrl = unwrapRedirectUrl(rawUrl);
     try {
       const host = new URL(effectiveUrl).hostname.replace(/^www\./i, "").toLowerCase();
-      if (host.includes("cna.com.tw")) return "中央通訊社";
-      if (host.includes("rti.org.tw")) return "Rti 中央廣播電臺";
-      if (host.includes("newsmarket.com.tw")) return "上下游";
-      if (host.includes("pts.org.tw")) return "公視新聞網";
-      if (host.includes("e-info.org.tw")) return "環境資訊中心";
-      if (host.includes("money.udn.com")) return "經濟日報";
-      if (host.includes("udn.com")) return "聯合新聞網";
-      if (host.includes("ctee.com.tw")) return "工商時報";
-      if (host.includes("tvbs.com.tw")) return "TVBS新聞";
-      if (host.includes("ltn.com.tw")) return "自由時報";
-      if (host.includes("newtalk.tw")) return "Newtalk新聞";
-      if (host.includes("yahoo.com")) return "Yahoo新聞";
-      if (host.includes("pchome.com.tw")) return "PChome新聞";
-      if (host.includes("news.google.com")) return "Google新聞";
-      return host;
+      if (!host) return "";
+      for (const aggDom of idx.aggDomains) {
+        if (host === aggDom || host.endsWith(`.${aggDom}`)) {
+          return "";
+        }
+      }
+      for (const [dom, pubId] of idx.domainToId) {
+        if (host === dom || host.endsWith(`.${dom}`)) {
+          return pubId;
+        }
+      }
+      return "";
     } catch {
-      return "新聞來源";
+      return "";
     }
+  }
+
+  function resolveIdFromTitleTail(rawTitle, idx) {
+    if (!rawTitle || !idx) return "";
+    let t = stripTrailingAggFromName(String(rawTitle || "").trim(), idx);
+    const bracketMatch = t.match(/^\[([^\]]{2,20})\]/);
+    if (bracketMatch && bracketMatch[1]) {
+      const k = compactPublisherKey(bracketMatch[1]);
+      if (idx.aliasToId.has(k)) return idx.aliasToId.get(k);
+    }
+    for (const sep of [" - ", " – ", " — ", "／", "｜", "|"]) {
+      if (!t.includes(sep)) continue;
+      const pos = t.lastIndexOf(sep);
+      const tail = t.slice(pos + sep.length).trim();
+      if (tail && tail.length <= 28) {
+        const k = compactPublisherKey(tail);
+        if (idx.aliasToId.has(k)) return idx.aliasToId.get(k);
+      }
+    }
+    return "";
+  }
+
+  function resolvePublisherInfo(entryOrName, fallbackUrl = "", fallbackTitle = "") {
+    const idx = getPublisherIndex();
+    const isObj = entryOrName && typeof entryOrName === "object";
+    const obj = isObj ? entryOrName : {};
+    const rawStr = isObj ? "" : String(entryOrName || "").trim();
+
+    const candidateIds = isObj
+      ? [obj.publisher_id, obj.canonical_publisher]
+      : [rawStr];
+    const candidateNames = isObj
+      ? [obj.source, obj.publisher, obj.name]
+      : [rawStr];
+    const candidateUrls = isObj
+      ? [obj.publisher_url, obj.url, obj.link, obj.href, fallbackUrl]
+      : [fallbackUrl];
+    const candidateTitle = isObj
+      ? String(obj.raw_title || obj.title || obj.headline || fallbackTitle || "").trim()
+      : String(fallbackTitle || "").trim();
+
+    let resolvedId = "";
+
+    if (idx) {
+      for (const cid of candidateIds) {
+        const cleanId = String(cid || "").trim().toLowerCase();
+        if (cleanId && idx.byId.has(cleanId)) {
+          resolvedId = cleanId;
+          break;
+        }
+        const k = compactPublisherKey(cid);
+        if (k && idx.aliasToId.has(k)) {
+          resolvedId = idx.aliasToId.get(k);
+          break;
+        }
+      }
+
+      if (!resolvedId) {
+        for (const cname of candidateNames) {
+          const stripped = stripTrailingAggFromName(cname, idx);
+          if (!stripped || isAggregatorNameOrKey(stripped, idx)) continue;
+          const k = compactPublisherKey(stripped);
+          if (k && idx.aliasToId.has(k)) {
+            resolvedId = idx.aliasToId.get(k);
+            break;
+          }
+          const trimmed = k.replace(/(?:新聞網|新聞台|新聞|電子報|報系)$/, "");
+          if (trimmed && idx.aliasToId.has(trimmed)) {
+            resolvedId = idx.aliasToId.get(trimmed);
+            break;
+          }
+        }
+      }
+
+      if (!resolvedId) {
+        for (const cu of candidateUrls) {
+          const fromDom = resolveIdFromUrl(cu, idx);
+          if (fromDom) {
+            resolvedId = fromDom;
+            break;
+          }
+        }
+      }
+
+      if (!resolvedId && candidateTitle) {
+        resolvedId = resolveIdFromTitleTail(candidateTitle, idx);
+      }
+    }
+
+    if (resolvedId && idx && idx.byId.has(resolvedId)) {
+      const entry = idx.byId.get(resolvedId);
+      const displayName = String(entry.display_name || entry.short_name || resolvedId).trim();
+      const shortName = String(entry.short_name || entry.display_name || resolvedId).trim();
+      return {
+        id: resolvedId,
+        displayName,
+        shortName,
+        tag: String(entry.tag || "").trim(),
+        rssUrl: String(entry.rss_url || "").trim(),
+        isKnown: true,
+      };
+    }
+
+    const fallbackRawName = candidateNames.map((n) => String(n || "").trim()).find(Boolean) || "";
+    let cleanFallback = idx ? stripTrailingAggFromName(fallbackRawName, idx) : fallbackRawName;
+    if (!cleanFallback) {
+      const firstUrl = candidateUrls.map((u) => String(u || "").trim()).find(Boolean) || "";
+      if (firstUrl) {
+        try {
+          cleanFallback = new URL(unwrapRedirectUrl(firstUrl)).hostname.replace(/^www\./i, "").toLowerCase();
+        } catch {}
+      }
+    }
+    return {
+      id: String((isObj ? obj.publisher_id || obj.canonical_publisher : "") || "").trim().toLowerCase(),
+      displayName: cleanFallback || "新聞來源",
+      shortName: cleanFallback || "新聞來源",
+      tag: "",
+      rssUrl: "",
+      isKnown: false,
+    };
+  }
+
+  function resolvePublisherDisplayName(entryOrName, options = {}) {
+    const info = resolvePublisherInfo(
+      entryOrName,
+      options?.fallbackUrl || "",
+      options?.fallbackTitle || ""
+    );
+    const chosen = options?.short ? info.shortName : info.displayName;
+    if (chosen && chosen !== "新聞來源") return chosen;
+    return String(options?.fallback || chosen || "新聞來源").trim();
+  }
+
+  function inferPublisherFromTitleOrUrl(title = "", url = "") {
+    return resolvePublisherDisplayName(
+      { title, url },
+      { fallbackUrl: url, fallbackTitle: title, fallback: "新聞來源" }
+    );
   }
 
   function normalizeSources(detail) {
@@ -579,13 +902,12 @@
       seen.add(key);
 
       const title = String(s.title || s.headline || url).trim();
-      const source =
-        String(s.source || s.publisher || s.name || "").trim() ||
-        inferPublisherFromTitleOrUrl(title, url);
+      const pubInfo = resolvePublisherInfo(s, url, title);
       const image = String(s.image || s.image_url || s.thumbnail || "").trim();
 
       out.push({
-        source,
+        publisherId: pubInfo.id || String(s.publisher_id || "").trim(),
+        source: pubInfo.displayName,
         title,
         url,
         publishedAt: String(s.published_at || "").trim(),
@@ -829,12 +1151,17 @@
   }
 
   function getDigestLink(item) {
-    const primary = item?.primary || null;
+    const primary = item?.primary || item?.primary_source || null;
     const firstSrc = normalizeSources(item)[0] || null;
     const url = String(primary?.url || primary?.link || firstSrc?.url || item?.url || "").trim();
     if (!isSafeHttpUrl(url)) return null;
-    const publisher = String(primary?.source || firstSrc?.source || item?.source || "原站").trim();
-    return { url, publisher };
+    const pubInfo = primary
+      ? resolvePublisherInfo(primary, url, item?.title || "")
+      : firstSrc
+        ? resolvePublisherInfo({ publisher_id: firstSrc.publisherId, source: firstSrc.source, url }, url, firstSrc.title)
+        : resolvePublisherInfo(item, url, item?.title || "");
+    const publisher = pubInfo.displayName && pubInfo.displayName !== "新聞來源" ? pubInfo.displayName : "原站";
+    return { url, publisher, publisherId: pubInfo.id || "" };
   }
 
   function getRelatedNewsLinks(item) {
@@ -859,9 +1186,11 @@
       seen.add(key);
       const title = String(r.title || r.headline || r.name || r.source || url).trim();
       if (!title) continue;
+      const pubInfo = resolvePublisherInfo(r, url, title);
       out.push({
         title,
-        source: String(r.source || r.publisher || "").trim(),
+        publisherId: pubInfo.id || String(r.publisher_id || "").trim(),
+        source: pubInfo.displayName,
         url,
       });
     }
@@ -930,12 +1259,27 @@
   }
 
   function getOutletCount(item) {
+    const rawIds = Array.isArray(item?.publisher_ids)
+      ? item.publisher_ids.map((x) => String(x || "").trim().toLowerCase()).filter(Boolean)
+      : [];
+    if (rawIds.length) return new Set(rawIds).size;
+
+    const sources = normalizeSources(item);
+    if (sources.length) {
+      const keys = sources.map((s) => s.publisherId || s.source).filter(Boolean);
+      if (keys.length) return new Set(keys).size;
+    }
+
     const rawNames = Array.isArray(item?.source_names)
-      ? item.source_names.map((x) => String(x || "").trim()).filter(Boolean)
+      ? item.source_names
+          .map((x) => {
+            const info = resolvePublisherInfo(String(x || "").trim());
+            return info.id || info.displayName;
+          })
+          .filter(Boolean)
       : [];
     if (rawNames.length) return new Set(rawNames).size;
-    const sources = normalizeSources(item);
-    return new Set(sources.map((s) => s.source).filter(Boolean)).size;
+    return 0;
   }
 
   function computeIntrinsicImportanceScore(item) {
@@ -1093,8 +1437,10 @@
         published_at: a.published_at,
         tags: a.tags,
         source_names: a.source_names,
+        publisher_ids: a.publisher_ids,
         source: a.source,
         primary: a.primary,
+        primary_source: a.primary_source,
         url: a.url,
         article_file: a.article_file,
         importance_score: a.importance_score,
@@ -2128,5 +2474,11 @@
     parseArticleDeepLink,
     hydrateFromSnapshot,
     saveSnapshot,
+    loadPublisherRegistry,
+    getPublisherRegistry,
+    getPublisherEntry,
+    getCoreRssPublishers,
+    resolvePublisherInfo,
+    resolvePublisherDisplayName,
   };
 })();

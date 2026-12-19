@@ -22,6 +22,13 @@ from urllib.parse import quote, urljoin
 import xml.etree.ElementTree as ET
 import requests
 
+from tools.tool_filter import (
+    is_aggregator_publisher,
+    is_known_publisher_id,
+    normalize_publisher_name,
+    strip_publisher_suffix,
+)
+
 try:
     from curl_cffi import requests as cffi_requests  # type: ignore
 except Exception:
@@ -185,14 +192,27 @@ def _extract_aggregator_meta(entry: ET.Element, raw_title: str) -> dict[str, Any
         publisher = " ".join(_clean_text(src_el.text).split()).strip()
         publisher_url = str(src_el.attrib.get("url") or "").strip()
 
-    clean_title = raw_title
-    if " - " in clean_title:
-        left, right = clean_title.rsplit(" - ", 1)
-        right_clean = right.strip()
-        if right_clean and (not publisher or right_clean == publisher or len(right_clean) <= 24):
-            clean_title = left.strip()
-            if not publisher:
-                publisher = right_clean
+    clean_title = strip_publisher_suffix(raw_title)
+
+    for sep in (" - ", "／", "｜", "|"):
+        if sep in clean_title:
+            left, right = clean_title.rsplit(sep, 1)
+            right_clean = right.strip()
+            if right_clean and len(right_clean) <= 28:
+                if is_aggregator_publisher(right_clean):
+                    clean_title = left.strip()
+                    break
+                norm_right = normalize_publisher_name(right_clean)
+                if (
+                    (norm_right and is_known_publisher_id(norm_right))
+                    or (sep == " - " and len(right_clean) <= 24)
+                    or not publisher
+                    or right_clean == publisher
+                ):
+                    clean_title = left.strip()
+                    if not publisher or is_aggregator_publisher(publisher):
+                        publisher = right_clean
+                    break
 
     raw_desc = _child_text(entry, "description", "{http://www.w3.org/2005/Atom}summary")
     cluster_refs: list[dict[str, str]] = []
@@ -220,6 +240,36 @@ def _extract_aggregator_meta(entry: ET.Element, raw_title: str) -> dict[str, Any
         "publisher_url": publisher_url,
         "cluster_refs": cluster_refs,
     }
+
+
+def _extract_entry_author(entry: ET.Element) -> str:
+    for tag in (
+        "{http://purl.org/dc/elements/1.1/}creator",
+        "author",
+        "{http://www.w3.org/2005/Atom}author/{http://www.w3.org/2005/Atom}name",
+        "{http://www.w3.org/2005/Atom}author",
+    ):
+        elem = entry.find(tag)
+        if elem is not None:
+            raw = " ".join(_clean_text(elem.text).split()).strip()
+            if raw:
+                paren = re.search(r"\(([^()]{1,30})\)\s*$", raw)
+                if paren and "@" in raw:
+                    return paren.group(1).strip()
+                return raw
+    return ""
+
+
+def _extract_entry_categories(entry: ET.Element) -> list[str]:
+    cats: list[str] = []
+    for elem in entry:
+        tag_local = elem.tag.split("}")[-1].lower()
+        if tag_local != "category":
+            continue
+        val = " ".join(_clean_text(elem.text or elem.attrib.get("term") or elem.attrib.get("label") or "").split()).strip()
+        if val and val not in cats:
+            cats.append(val)
+    return cats
 
 
 def _extract_rss_body(entry: ET.Element, max_chars: int = 1200) -> str:
@@ -582,11 +632,15 @@ def fetch_recent_rss(
                         continue
 
                     image_url = _extract_entry_image_url(entry, base_url=link)
+                    author = _extract_entry_author(entry)
+                    rss_categories = _extract_entry_categories(entry)
                     item_record: dict[str, Any] = {
                         "title": raw_title,
                         "summary": " ".join(raw_summary.split())[:240],
                         "rss_text": rss_body,
                         "source": source,
+                        "author": author,
+                        "rss_categories": rss_categories,
                         "feed_priority": feed_priority,
                         "feed_rank": rank_idx,
                         "feed_total": feed_total,
@@ -605,6 +659,15 @@ def fetch_recent_rss(
                         item_record["publisher"] = agg_meta["publisher"]
                         item_record["publisher_url"] = agg_meta["publisher_url"]
                         item_record["cluster_refs"] = agg_meta["cluster_refs"]
+                    else:
+                        src_el = entry.find("source")
+                        if src_el is not None:
+                            pub_txt = " ".join(_clean_text(src_el.text).split()).strip()
+                            pub_u = str(src_el.attrib.get("url") or "").strip()
+                            if pub_txt:
+                                item_record["publisher"] = pub_txt
+                            if pub_u:
+                                item_record["publisher_url"] = pub_u
 
                     if is_aggregator and split_aggregators:
                         aggregator_items.append(item_record)

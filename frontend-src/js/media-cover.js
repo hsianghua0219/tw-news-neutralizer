@@ -1,5 +1,6 @@
 (() => {
-  const { state, escapeHtml, isSafeHttpUrl, getCategory, getTags, getDigestLink } = window.TonerApp || {};
+  const { state, escapeHtml, isSafeHttpUrl, getCategory, getTags, getDigestLink, resolvePublisherDisplayName } =
+    window.TonerApp || {};
 
   const CATEGORY_QUERY_MAP = {
     政策: ["Legislative Yuan building Taipei", "Executive Yuan Taipei building"],
@@ -977,11 +978,16 @@
     if (Array.isArray(item.related_links)) subSources.push(...item.related_links);
     if (Array.isArray(item.supplemental_refs)) subSources.push(...item.supplemental_refs);
 
+    const resolvePubName = (entryOrStr, fallbackUrl = "", fallback = "媒體來源") =>
+      typeof resolvePublisherDisplayName === "function"
+        ? resolvePublisherDisplayName(entryOrStr, { fallbackUrl, fallback })
+        : String((entryOrStr && typeof entryOrStr === "object" ? entryOrStr.source || entryOrStr.publisher : entryOrStr) || fallback).trim();
+
     if (directImage && isSafeHttpUrl && isSafeHttpUrl(directImage)) {
       if (itemImgSrc && isSafeHttpUrl(itemImgLink)) {
         return {
           imageUrl: directImage,
-          publisher: itemImgSrc,
+          publisher: resolvePubName(itemImgSrc, itemImgLink, itemImgSrc),
           articleUrl: itemImgLink,
           isPrimarySource: itemImgLink === String(item.url || item.primary?.url || ""),
         };
@@ -992,8 +998,8 @@
         if (!entry || typeof entry !== "object") continue;
         const entryImg = String(entry.image || entry.image_url || entry.thumbnail || "").trim();
         if (entryImg && entryImg === directImage) {
-          const entryPub = String(entry.source || entry.publisher || entry.name || "").trim();
           const entryUrl = String(entry.url || entry.link || entry.href || "").trim();
+          const entryPub = resolvePubName(entry, entryUrl, "");
           if (entryPub && isSafeHttpUrl(entryUrl)) {
             const primaryUrl = String(item.url || item.primary?.url || "").trim();
             return {
@@ -1007,8 +1013,9 @@
       }
 
       const linkObj = getDigestLink ? getDigestLink(item) : null;
-      const primaryPub = String(item.primary_source?.publisher || item.primary?.source || item.source || linkObj?.publisher || "原站").trim();
       const primaryUrl = String(linkObj?.url || item.url || "").trim();
+      const primaryObj = item.primary_source || item.primary || item;
+      const primaryPub = resolvePubName(primaryObj, primaryUrl, linkObj?.publisher || "原站");
       return {
         imageUrl: directImage,
         publisher: primaryPub,
@@ -1022,8 +1029,8 @@
       if (!entry || typeof entry !== "object") continue;
       const u = String(entry.image || entry.image_url || entry.thumbnail || "").trim();
       if (isSafeHttpUrl && isSafeHttpUrl(u)) {
-        const pub = String(entry.source || entry.publisher || entry.name || "").trim() || "媒體來源";
         const aUrl = String(entry.url || entry.link || entry.href || "").trim();
+        const pub = resolvePubName(entry, aUrl, "媒體來源");
         return {
           imageUrl: u,
           publisher: pub,

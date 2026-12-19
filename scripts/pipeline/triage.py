@@ -38,16 +38,24 @@ from tools.tool_ai import (
 from tools.tool_filter import (
     _informative_ngrams,
     clamp_compact_label,
+    classify_junk_reason,
     compute_title_match_score,
+    compute_url_channel_bonus,
+    extract_canonical_publisher,
+    filter_candidates_by_strict_rules,
+    has_standard_dateline,
     is_junk_item,
+    is_known_publisher_id,
     is_placeholder_fp,
     match_existing_fp,
     match_title_in_pool,
+    normalize_publisher_name,
     normalize_url,
     sanitize_fp,
     slot_similarity,
     split_fp_slots,
     strip_media_title_suffix,
+    summarize_canonical_publishers,
 )
 from tools.tool_rss import fetch_recent_rss, print_run_report
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
@@ -219,25 +227,19 @@ def _score_google_hot_rank(rank: int, total: int) -> float:
 
 
 def _sources_share_outlet(agg_sources: list[str], direct_source: str) -> bool:
-    ds = str(direct_source or "").strip().lower()
-    if not ds:
+    ds_raw = str(direct_source or "").strip().lower()
+    if not ds_raw:
         return False
-    aliases = {
-        "公視": ("公視", "pts"),
-        "中央社": ("中央社", "cna"),
-        "央廣": ("央廣", "中央廣播", "rti"),
-        "環境資訊中心": ("環境資訊中心", "e-info"),
-        "上下游": ("上下游", "news&market", "newsmarket"),
-    }
+    ds_canon = normalize_publisher_name(ds_raw)
     for raw_agg in agg_sources:
-        agg_low = str(raw_agg or "").strip().lower()
-        if not agg_low:
+        agg_raw = str(raw_agg or "").strip().lower()
+        if not agg_raw:
             continue
-        if agg_low in ds or ds in agg_low:
+        agg_canon = normalize_publisher_name(agg_raw)
+        if ds_canon and agg_canon and ds_canon == agg_canon:
             return True
-        for group in aliases.values():
-            if any(k in ds for k in group) and any(k in agg_low for k in group):
-                return True
+        if agg_raw in ds_raw or ds_raw in agg_raw:
+            return True
     return False
 
 
@@ -302,7 +304,9 @@ def _process_google_hot_feed(
         publisher = str(g_item.get("publisher") or "").strip()
         clean_title = strip_media_title_suffix(str(g_item.get("title") or "")) or str(g_item.get("title") or "").strip()
         cluster_refs = [r for r in (g_item.get("cluster_refs") or []) if isinstance(r, dict)]
-        cluster_count = max(1, len(cluster_refs))
+        g_pub_summary = summarize_canonical_publishers([g_item, *cluster_refs])
+        cluster_publishers = g_pub_summary["unique_publishers"]
+        cluster_count = max(1, g_pub_summary["independent_source_count"])
         query_titles = [clean_title] + [str(r.get("title") or "").strip() for r in cluster_refs if r.get("title")]
 
         matched_idxs = _match_google_item_to_direct(g_item, direct_candidates)
@@ -318,6 +322,12 @@ def _process_google_hot_feed(
                 target["google_hot_score"] = max(float(target.get("google_hot_score") or 0.0), hot_score)
                 target["google_hot_matched"] = True
                 target["google_cluster_count"] = max(int(target.get("google_cluster_count") or 1), cluster_count)
+                existing_cpubs = [str(p).strip() for p in (target.get("cluster_publishers") or []) if str(p).strip()]
+                for cpub in cluster_publishers:
+                    if cpub not in existing_cpubs:
+                        existing_cpubs.append(cpub)
+                if existing_cpubs:
+                    target["cluster_publishers"] = existing_cpubs
                 src_name = str(target.get("source") or "").strip()
                 if src_name and src_name not in matched_sources:
                     matched_sources.append(src_name)
@@ -330,6 +340,7 @@ def _process_google_hot_feed(
                 "published_at": str(g_item.get("published_at") or ""),
                 "hot_score": hot_score,
                 "cluster_count": cluster_count,
+                "unique_publishers": cluster_publishers,
                 "resolution": "matched_direct",
                 "matched_sources": matched_sources,
                 "matched_titles": matched_titles,
@@ -352,7 +363,7 @@ def _process_google_hot_feed(
             })
             continue
 
-        if is_junk_item({"title": clean_title, "summary": g_item.get("summary") or ""}):
+        if is_junk_item({**g_item, "title": clean_title}):
             stats["skipped_junk"] += 1
             ranking_log.append({
                 "rank": rank,
@@ -389,6 +400,8 @@ def _process_google_hot_feed(
         fallback_item = dict(g_item)
         fallback_item["title"] = clean_title
         fallback_item["source"] = publisher or str(g_item.get("source") or "Google新聞")
+        fallback_item["canonical_publisher"] = extract_canonical_publisher(fallback_item)
+        fallback_item["cluster_publishers"] = cluster_publishers
         fallback_item["google_fallback"] = True
         fallback_item["google_hot_matched"] = False
         fallback_item["google_hot_rank"] = rank
@@ -405,6 +418,7 @@ def _process_google_hot_feed(
             "published_at": str(g_item.get("published_at") or ""),
             "hot_score": hot_score,
             "cluster_count": cluster_count,
+            "unique_publishers": cluster_publishers,
             "resolution": "fallback_candidate",
         })
 
@@ -419,16 +433,26 @@ def _sort_candidates_by_priority(candidates: list[dict[str, Any]]) -> list[dict[
         hot_score = float(item.get("google_hot_score") or 0.0)
         feed_priority = int(item.get("feed_priority") or 50)
         source_bonus = max(0.0, (70.0 - feed_priority) * 0.15)
+        dateline_bonus = 8.0 if (item.get("has_standard_dateline") if "has_standard_dateline" in item else has_standard_dateline(item)) else 0.0
+        url_bonus = float(
+            item["url_channel_bonus"]
+            if "url_channel_bonus" in item
+            else compute_url_channel_bonus(str(item.get("url") or item.get("link") or ""), str(item.get("publisher_url") or ""))
+        )
+        unresolved_agg = bool(item.get("is_unresolved_aggregator")) if "is_unresolved_aggregator" in item else (
+            is_fallback and not extract_canonical_publisher(item)
+        )
+        agg_penalty = -8.0 if unresolved_agg else 0.0
 
         if not is_fallback and hot_matched:
             tier = 3
-            priority_score = 100.0 + hot_score + source_bonus
+            priority_score = 100.0 + hot_score + source_bonus + dateline_bonus + url_bonus + agg_penalty
         elif not is_fallback:
             tier = 2
-            priority_score = 50.0 + source_bonus
+            priority_score = 50.0 + source_bonus + dateline_bonus + url_bonus + agg_penalty
         else:
             tier = 1
-            priority_score = 20.0 + hot_score
+            priority_score = 20.0 + hot_score + dateline_bonus + url_bonus + agg_penalty
 
         enriched = dict(item)
         enriched["rss_priority_score"] = round(priority_score, 2)
@@ -465,6 +489,7 @@ def collect_candidates(
 
     seen_urls: set[str] = set()
     filtered_out = 0
+    direct_breakdown: dict[str, int] = {}
     deduped_items: list[dict[str, Any]] = []
     direct_candidates: list[dict[str, Any]] = []
     already_published_count = 0
@@ -481,8 +506,10 @@ def collect_candidates(
                 deduped_items.append(item)
                 continue
             seen_urls.add(norm_u)
-        if is_junk_item(item):
+        junk_reason = classify_junk_reason(item)
+        if junk_reason:
             filtered_out += 1
+            direct_breakdown[junk_reason] = direct_breakdown.get(junk_reason, 0) + 1
             continue
         candidate_item = dict(item)
         candidate_item.setdefault("related_links", [])
@@ -496,7 +523,12 @@ def collect_candidates(
         hours=hours,
         minutes=minutes,
     )
-    candidates = _sort_candidates_by_priority([*direct_candidates, *fallback_candidates])
+    strict_candidates, strict_stats = filter_candidates_by_strict_rules([*direct_candidates, *fallback_candidates])
+    combined_breakdown: dict[str, int] = dict(strict_stats.get("breakdown") or {})
+    for rk, rv in direct_breakdown.items():
+        combined_breakdown[rk] = int(combined_breakdown.get(rk) or 0) + int(rv or 0)
+    filtered_out += int(strict_stats.get("dropped_count") or 0)
+    candidates = _sort_candidates_by_priority(strict_candidates)
 
     print_run_report(
         run_report,
@@ -510,6 +542,13 @@ def collect_candidates(
         f"歷史已報略過：{google_hot_stats['already_published']} 筆、"
         f"無源頭補入報導：{google_hot_stats['fallback_added']} 筆"
     )
+    if filtered_out > 0:
+        print(
+            f"[前置嚴格過濾] 攔截 {filtered_out} 筆（"
+            f"部門署名：{combined_breakdown.get('desk_author', 0)}、健康農場：{combined_breakdown.get('health_farm', 0)}、"
+            f"健康/生活/娛樂單源：{combined_breakdown.get('restricted_category_low_source', 0)}、"
+            f"其餘雜訊：{combined_breakdown.get('junk_title', 0) + combined_breakdown.get('lottery_or_promo', 0) + combined_breakdown.get('too_short', 0)}）"
+        )
     fs_note = f"、Firestore 文章：{history.get('firestore_count', 0)} 筆" if is_firestore_configured(require_write=False) else ""
     print(
         f"[源頭歷史過濾] 已排除歷史已發連結：{already_published_count} 筆"
@@ -523,6 +562,7 @@ def collect_candidates(
         "published_fps": history["fps"],
         "published_fp_meta": history["fp_meta"],
         "filtered_out": filtered_out,
+        "filter_breakdown": combined_breakdown,
         "candidates": candidates,
         "google_hot_ranking": google_hot_ranking,
         "google_hot_stats": google_hot_stats,
@@ -534,7 +574,7 @@ def collect_candidates(
 
 def filter_raw_candidates(collected: dict[str, Any]) -> dict[str, Any]:
     """
-    對預先收集的候選字典執行二次正規化網址去重與垃圾標題清洗。
+    對預先收集的候選字典執行二次正規化網址去重、來源正規化與前置嚴格規則過濾。
 
     輸入：
     - collected: 候選包裝字典。
@@ -546,15 +586,17 @@ def filter_raw_candidates(collected: dict[str, Any]) -> dict[str, Any]:
         return collected
     seen_urls: set[str] = set()
     filtered_count = 0
+    combined_breakdown: dict[str, int] = dict(collected.get("filter_breakdown") or {})
 
     def _filter_list(raw_list: Any) -> list[Any]:
         nonlocal filtered_count
         if not isinstance(raw_list, list):
             return []
-        out: list[Any] = []
+        url_unique: list[dict[str, Any]] = []
+        non_dicts: list[Any] = []
         for entry in raw_list:
             if not isinstance(entry, dict):
-                out.append(entry)
+                non_dicts.append(entry)
                 continue
             norm_u = normalize_url(str(entry.get("url") or entry.get("link") or ""))
             if norm_u:
@@ -562,11 +604,13 @@ def filter_raw_candidates(collected: dict[str, Any]) -> dict[str, Any]:
                     filtered_count += 1
                     continue
                 seen_urls.add(norm_u)
-            if is_junk_item(entry):
-                filtered_count += 1
-                continue
-            out.append(entry)
-        return out
+            url_unique.append(entry)
+
+        strict_kept, strict_stats = filter_candidates_by_strict_rules(url_unique)
+        filtered_count += int(strict_stats.get("dropped_count") or 0)
+        for rk, rv in (strict_stats.get("breakdown") or {}).items():
+            combined_breakdown[rk] = int(combined_breakdown.get(rk) or 0) + int(rv or 0)
+        return [*non_dicts, *strict_kept]
 
     updated = dict(collected)
     for key in ("candidates", "items", "articles", "news"):
@@ -575,6 +619,8 @@ def filter_raw_candidates(collected: dict[str, Any]) -> dict[str, Any]:
 
     stats = dict(updated.get("stats") or {}) if isinstance(updated.get("stats"), dict) else {}
     stats["pre_py_filtered"] = int(stats.get("pre_py_filtered") or 0) + filtered_count
+    stats["filter_breakdown"] = combined_breakdown
+    updated["filter_breakdown"] = combined_breakdown
     updated["stats"] = stats
     return updated
 
@@ -820,16 +866,26 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
 
 
 def _item_to_ref(code: str, item: dict[str, Any], role: str = "相關新聞") -> dict[str, Any]:
+    canon_pub = str(item.get("canonical_publisher") or extract_canonical_publisher(item) or "").strip()
     ref: dict[str, Any] = {
         "batch_code": code,
         "id": str(item.get("id") or item.get("url") or ""),
         "source": str(item.get("source") or ""),
+        "canonical_publisher": canon_pub,
         "title": str(item.get("title") or ""),
         "url": str(item.get("url") or ""),
         "published_at": str(item.get("published_at") or ""),
         "summary": str(item.get("summary") or ""),
         "role": role,
     }
+    if canon_pub and is_known_publisher_id(canon_pub):
+        ref["publisher_id"] = canon_pub
+    if item.get("publisher"):
+        ref["publisher"] = str(item["publisher"])
+    if item.get("publisher_url"):
+        ref["publisher_url"] = str(item["publisher_url"])
+    if item.get("cluster_publishers"):
+        ref["cluster_publishers"] = list(item["cluster_publishers"])
     img_url = str(item.get("image") or item.get("image_url") or "").strip()
     if img_url.startswith(("http://", "https://")):
         ref["image"] = img_url
@@ -875,12 +931,18 @@ def _build_multi_source_fields(
         if (url or title) and key not in seen_links:
             seen_links.add(key)
             is_adopted = is_primary or (url in adopted_set) or (ref.get("role") == "整合採納")
-            source_links.append({
+            link_item: dict[str, str] = {
                 "source": src,
                 "title": title,
                 "url": url,
                 "role": "整合採納" if is_adopted else "相關新聞",
-            })
+            }
+            canon_pub = str(ref.get("canonical_publisher") or extract_canonical_publisher(ref) or "").strip()
+            if canon_pub:
+                link_item["canonical_publisher"] = canon_pub
+                if is_known_publisher_id(canon_pub):
+                    link_item["publisher_id"] = canon_pub
+            source_links.append(link_item)
     return sources, source_links
 
 
@@ -900,13 +962,13 @@ def _extract_event_hot_meta(items: list[dict[str, Any]]) -> dict[str, Any]:
 def _compute_event_weight(
     has_public_value: bool,
     dup_count: int,
-    source_count: int,
+    source_count: int | float,
     to_edition: bool,
     google_hot_score: float = 0.0,
 ) -> float:
     if not has_public_value:
         return 0.1
-    multi_source_bonus = max(0, source_count - 1) * 0.5
+    multi_source_bonus = max(0.0, float(source_count or 0.0) - 1.0) * 0.5
     hot_bonus = float(google_hot_score or 0.0) * 0.25
     return round(1.0 + dup_count * 1.0 + multi_source_bonus + (2.0 if to_edition else 0.0) + hot_bonus, 2)
 
@@ -962,6 +1024,9 @@ def _to_related_link_record(search_row: dict[str, str]) -> dict[str, str]:
         "url": str(search_row.get("url") or ""),
         "published_at": str(search_row.get("published_at") or ""),
     }
+    pub_id = extract_canonical_publisher(search_row)
+    if pub_id and is_known_publisher_id(pub_id):
+        item["publisher_id"] = pub_id
     if search_row.get("image"):
         item["image"] = search_row["image"]
     return item
@@ -1782,10 +1847,14 @@ def _merge_event_clusters(primary_ev: dict[str, Any], secondary_ev: dict[str, An
     if merged_from:
         primary_ev["merged_from_fps"] = merged_from
 
+    pub_summary = summarize_canonical_publishers([primary_ev.get("primary") or {}, *(primary_ev.get("supplemental_refs") or [])])
+    primary_ev["unique_publishers"] = pub_summary["unique_publishers"]
+    primary_ev["source_count"] = pub_summary["independent_source_count"]
+    primary_ev["effective_source_count"] = pub_summary["effective_source_count"]
     primary_ev["candidate_weight"] = _compute_event_weight(
         has_public_value=bool(primary_ev.get("has_public_value", True)),
         dup_count=len(primary_ev.get("supplemental_refs") or []),
-        source_count=len(sources),
+        source_count=pub_summary["effective_source_count"],
         to_edition=bool(primary_ev.get("to_edition")),
         google_hot_score=float(primary_ev.get("google_hot_score") or 0.0),
     )
@@ -2040,12 +2109,13 @@ def run_triage(
     - 第一階段完整報告字典（含預篩統計、分流統計、Token 用量、批次細節與供下游使用的 `events`）。
     """
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
-    candidates = collected["candidates"]
+    raw_candidates = collected.get("candidates") or []
+    strict_candidates, strict_filter_stats = filter_candidates_by_strict_rules(raw_candidates)
     system_instruction, prompt_source = load_prompt_text(prompt_file)
     client = create_genai_client(scout_key)
 
     filtered_candidates, pre_triage_report = run_pre_triage_filter(
-        candidates=candidates,
+        candidates=strict_candidates,
         client=client,
         prompt_file=pre_triage_prompt_file,
         max_retries=max_retries,
@@ -2055,7 +2125,7 @@ def run_triage(
     scout_label = str(model or "").strip() or DEFAULT_SCOUT_MODEL
     print(
         f"[Scout 摘要] 模型：{scout_label} | 提示詞：{prompt_source} | "
-        f"預篩後候選：{len(filtered_candidates)}/{len(candidates)} | 批次：{len(batches)}"
+        f"預篩後候選：{len(filtered_candidates)}/{len(raw_candidates)} | 批次：{len(batches)}"
     )
 
     batch_results: list[dict[str, Any]] = []
@@ -2169,10 +2239,14 @@ def run_triage(
                         record["google_hot_score"] = hot_meta["google_hot_score"]
                     record["google_hot_matched"] = hot_meta["google_hot_matched"]
                     record["google_fallback"] = hot_meta["google_fallback"]
+                    pub_summary = summarize_canonical_publishers([record["primary"], *record["supplemental_refs"]])
+                    record["unique_publishers"] = pub_summary["unique_publishers"]
+                    record["source_count"] = pub_summary["independent_source_count"]
+                    record["effective_source_count"] = pub_summary["effective_source_count"]
                     record["candidate_weight"] = _compute_event_weight(
                         has_public_value=record["has_public_value"],
                         dup_count=len(record["supplemental_refs"]),
-                        source_count=len(sources),
+                        source_count=pub_summary["effective_source_count"],
                         to_edition=bool(record.get("to_edition")),
                         google_hot_score=hot_meta["google_hot_score"],
                     )
@@ -2239,6 +2313,7 @@ def run_triage(
                                 rec["digest"] = progress_summary
                         else:
                             sources, source_links = _build_multi_source_fields(primary_ref, supp_refs)
+                            pub_summary = summarize_canonical_publishers([primary_ref, *supp_refs])
                             hot_meta = _extract_event_hot_meta([primary_ref, *supp_refs])
                             if not keywords:
                                 keywords = [re.sub(r"^\d{4}_?", "", matched_fp).replace("_", " ").strip()]
@@ -2262,10 +2337,13 @@ def run_triage(
                                 "google_hot_score": hot_meta["google_hot_score"],
                                 "google_hot_matched": hot_meta["google_hot_matched"],
                                 "google_fallback": hot_meta["google_fallback"],
+                                "unique_publishers": pub_summary["unique_publishers"],
+                                "source_count": pub_summary["independent_source_count"],
+                                "effective_source_count": pub_summary["effective_source_count"],
                                 "candidate_weight": _compute_event_weight(
                                     has_public_value=True,
                                     dup_count=len(supp_refs),
-                                    source_count=len(sources),
+                                    source_count=pub_summary["effective_source_count"],
                                     to_edition=True,
                                     google_hot_score=hot_meta["google_hot_score"],
                                 ),
@@ -2296,6 +2374,7 @@ def run_triage(
                             _append_unique_ref(supp_refs, _item_to_ref(code, id_map[code], role="相關新聞"))
                     primary_ref = _item_to_ref(p_code, p_item, role="整合採納")
                     sources, source_links = _build_multi_source_fields(primary_ref, supp_refs)
+                    pub_summary = summarize_canonical_publishers([primary_ref, *supp_refs])
                     hot_meta = _extract_event_hot_meta([primary_ref, *supp_refs])
                     title = entry.get("title") or primary_ref["title"]
                     digest_text = entry.get("digest") or progress_summary or primary_ref["summary"] or title
@@ -2321,10 +2400,13 @@ def run_triage(
                         "google_hot_score": hot_meta["google_hot_score"],
                         "google_hot_matched": hot_meta["google_hot_matched"],
                         "google_fallback": hot_meta["google_fallback"],
+                        "unique_publishers": pub_summary["unique_publishers"],
+                        "source_count": pub_summary["independent_source_count"],
+                        "effective_source_count": pub_summary["effective_source_count"],
                         "candidate_weight": _compute_event_weight(
                             has_public_value=has_public_value,
                             dup_count=len(supp_refs),
-                            source_count=len(sources),
+                            source_count=pub_summary["effective_source_count"],
                             to_edition=True,
                             google_hot_score=hot_meta["google_hot_score"],
                         ),
@@ -2372,6 +2454,7 @@ def run_triage(
 
                 primary_ref = _item_to_ref(p_code, primary_item, role="整合採納")
                 sources, source_links = _build_multi_source_fields(primary_ref, supp_refs)
+                pub_summary = summarize_canonical_publishers([primary_ref, *supp_refs])
                 hot_meta = _extract_event_hot_meta([primary_ref, *supp_refs])
                 title = entry.get("title") or primary_ref["title"]
                 digest_text = entry.get("digest") or primary_ref["summary"] or title
@@ -2395,10 +2478,13 @@ def run_triage(
                     "google_hot_score": hot_meta["google_hot_score"],
                     "google_hot_matched": hot_meta["google_hot_matched"],
                     "google_fallback": hot_meta["google_fallback"],
+                    "unique_publishers": pub_summary["unique_publishers"],
+                    "source_count": pub_summary["independent_source_count"],
+                    "effective_source_count": pub_summary["effective_source_count"],
                     "candidate_weight": _compute_event_weight(
                         has_public_value=has_public_value,
                         dup_count=len(supp_refs),
-                        source_count=len(sources),
+                        source_count=pub_summary["effective_source_count"],
                         to_edition=to_edition,
                         google_hot_score=hot_meta["google_hot_score"],
                     ),
@@ -2475,18 +2561,20 @@ def run_triage(
         "hours": hours,
         "minutes": int(minutes) if (minutes is not None and minutes > 0) else max(1, int(hours * 60)),
         "threshold": threshold,
-        "raw_count": len(collected["raw_items"]),
+        "raw_count": len(collected.get("raw_items") or []),
         "already_published_count": collected.get("already_published_count", 0),
         "inherited_fp_count": len(inherited_fps),
-        "filtered_out": collected["filtered_out"],
-        "deduped_count": collected["deduped_count"],
+        "filtered_out": int(collected.get("filtered_out") or 0) + int(strict_filter_stats.get("dropped_count") or 0),
+        "strict_filter": strict_filter_stats,
+        "deduped_count": collected.get("deduped_count", 0),
         "advertorial_skipped": total_ad_skipped,
         "skipped_digest_hits": skipped_digest_hits,
         "skipped_edition_no_progress": skipped_edition_no_progress,
         "invalid_match_dropped": invalid_match_dropped,
         "append_update_count": len(update_keys),
         "secondary_dedup": secondary_dedup_report,
-        "candidate_count": len(candidates),
+        "candidate_count": len(raw_candidates),
+        "strict_kept_count": len(strict_candidates),
         "pre_triage_kept_count": len(filtered_candidates),
         "pre_triage": pre_triage_report,
         "processed_batch_count": len(batch_results),
@@ -2544,6 +2632,9 @@ def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "role": role,
                     "tag": role,
                 }
+                pub_id = str(ref.get("publisher_id") or extract_canonical_publisher(ref) or "").strip()
+                if pub_id and is_known_publisher_id(pub_id):
+                    link_obj["publisher_id"] = pub_id
                 if img.startswith(("http://", "https://")):
                     link_obj["image"] = img
                 source_links.append(link_obj)
@@ -2576,6 +2667,20 @@ def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
         item["sources"] = sources
         item["source_links"] = source_links
 
+        pub_refs: list[dict[str, Any] | str] = []
+        if primary:
+            pub_refs.append(primary)
+        pub_refs.extend(d for d in dups if isinstance(d, dict))
+        pub_refs.extend(rl for rl in related_links if isinstance(rl, dict))
+        if not pub_refs and (item.get("source") or item.get("sources")):
+            pub_refs.append(item)
+            for s_name in sources:
+                pub_refs.append(s_name)
+        pub_summary = summarize_canonical_publishers(pub_refs)
+        item["unique_publishers"] = pub_summary["unique_publishers"]
+        item["source_count"] = pub_summary["independent_source_count"]
+        item["effective_source_count"] = pub_summary["effective_source_count"]
+
         dup_count = len([d for d in dups if isinstance(d, dict)])
         event_action = str(item.get("event_action") or "new").strip().lower()
         promoted = bool(item.get("to_edition", item.get("promote_to_edition")))
@@ -2591,7 +2696,9 @@ def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if "to_edition" not in item:
                 item["to_edition"] = promoted
         if "is_topic_candidate" not in item:
-            item["is_topic_candidate"] = has_public_value and (promoted or dup_count >= 1 or len(sources) >= 2)
+            item["is_topic_candidate"] = has_public_value and (
+                promoted or dup_count >= 1 or pub_summary["independent_source_count"] >= 2
+            )
 
         hot_meta = _extract_event_hot_meta([item, primary, *dups])
         if hot_meta["google_hot_rank"] and not item.get("google_hot_rank"):
@@ -2602,7 +2709,7 @@ def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
         weight = _compute_event_weight(
             has_public_value=has_public_value,
             dup_count=dup_count,
-            source_count=len(sources),
+            source_count=pub_summary["effective_source_count"],
             to_edition=promoted,
             google_hot_score=hot_score,
         )

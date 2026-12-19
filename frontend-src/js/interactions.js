@@ -9,6 +9,7 @@
     fetchJsonOrNull,
     ensureArticleDetail,
     loadFeedsAndTopics,
+    loadPublisherRegistry,
     loadNcdrActiveAlerts,
     loadOpenMeteoTaiwan7Day,
     loadIntroDashboardData,
@@ -1313,6 +1314,15 @@
 
     const githubPromise = fetchGitHubRepoInfo().catch(() => null);
     const statusPromise = loadSystemStatus().catch(() => null);
+    const pubRegistryPromise =
+      typeof loadPublisherRegistry === "function"
+        ? loadPublisherRegistry()
+            .then(() => {
+              renderStories();
+              renderIntroDashboard();
+            })
+            .catch(() => null)
+        : Promise.resolve(null);
 
     await statusPromise;
     renderDashboard();
@@ -1344,6 +1354,7 @@
     });
 
     await Promise.all([
+      pubRegistryPromise,
       introSummaryPromise,
       feedsPromise,
       githubPromise,

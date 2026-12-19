@@ -27,7 +27,12 @@ from tools.tool_ai import (
     resolve_api_key,
 )
 from pipeline.topic import normalize_perspectives
-from tools.tool_filter import clamp_compact_label
+from tools.tool_filter import (
+    clamp_compact_label,
+    extract_canonical_publisher,
+    get_publisher_display_name,
+    is_known_publisher_id,
+)
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import load_json_dict, resolve_path
 
@@ -90,7 +95,10 @@ def _collect_source_meta(
             ordered_entries.append((ref_id, ref, False))
 
     for ref_id, ref, is_primary in ordered_entries:
+        pub_id = str(ref.get("publisher_id") or extract_canonical_publisher(ref) or "").strip()
         src = " ".join(str(ref.get("source") or "").split()).strip()
+        if not src and pub_id:
+            src = get_publisher_display_name(pub_id)
         title = " ".join(str(ref.get("title") or fallback_ev.get("title") or "").split()).strip()
         url = str(ref.get("url") or ref.get("link") or "").strip()
         if src and src not in sources:
@@ -105,6 +113,8 @@ def _collect_source_meta(
                 "url": url,
                 "role": "整合採納" if is_adopted else "相關新聞",
             }
+            if pub_id and is_known_publisher_id(pub_id):
+                entry_out["publisher_id"] = pub_id
             img = str(ref.get("image") or ref.get("image_url") or "").strip()
             if img.startswith(("http://", "https://")):
                 entry_out["image"] = img
