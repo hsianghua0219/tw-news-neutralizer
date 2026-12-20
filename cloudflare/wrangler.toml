@@ -14,7 +14,7 @@ id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
 
 [vars]
 # 僅允許這些前端網域跨來源呼叫（正式部署請務必設定；多個網域以逗號分隔）
-ALLOWED_ORIGINS = "https://hsianghua0219.github.io", "https://toner.anim.dev"
+ALLOWED_ORIGINS = "https://hsianghua0219.github.io, https://toner.anim.dev"
 # 短快取：焦點（system_status）與目錄（manifest），預設瀏覽器 10 分鐘、Cloudflare 15 分鐘
 SHORT_BROWSER_TTL_SEC = "600"
 SHORT_EDGE_TTL_SEC = "900"
