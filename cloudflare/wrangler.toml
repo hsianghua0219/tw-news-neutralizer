@@ -1,0 +1,15 @@
+name = "toner-firestore-cache"
+main = "worker.js"
+compatibility_date = "2026-04-01"
+
+[vars]
+# 僅允許這些前端網域跨來源呼叫（正式部署請務必設定；多個網域以逗號分隔）
+ALLOWED_ORIGINS = "https://hsianghua0219.github.io"
+SYNC_META_TTL_SEC = "120"
+VERSIONED_DATA_TTL_SEC = "3600"
+UNVERSIONED_DATA_TTL_SEC = "120"
+
+# 請透過 `wrangler secret put` 設定以下機密變數（切勿明碼寫入此檔）：
+# - FIREBASE_SERVICE_ACCOUNT_JSON : Google Cloud Service Account JSON 內容
+# - FIREBASE_PROJECT_ID           : Firebase Project ID（可選，預設讀 Service Account 內 project_id）
+# - FIREBASE_DATABASE_ID          : Cloud Firestore 具名資料庫 ID

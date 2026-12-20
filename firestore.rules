@@ -3,48 +3,29 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Global Safety Net (Default Deny)
+    // Global Safety Net (Zero-Trust Default Deny)
+    // All reads and writes occur exclusively server-side via Service Account OAuth2
+    // (GitHub Actions Python pipeline & Cloudflare Worker edge cache proxy).
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Reusable Path ID Hardening Primitive
-    function isValidId(id) {
-      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
-    }
-
-    // Public Reader Collections (All writes strictly server-side via Service Account)
     match /articles/{articleId} {
-      allow get: if isValidId(articleId)
-        && resource.data.fp is string
-        && resource.data.title is string;
-      allow list: if request.query.limit != null && request.query.limit <= 300;
-      allow create, update, delete: if false;
+      allow read, write: if false;
     }
 
     match /topics/{topicId} {
-      allow get: if isValidId(topicId)
-        && resource.data.id is string
-        && resource.data.issue_title is string;
-      allow list: if request.query.limit != null && request.query.limit <= 200;
-      allow create, update, delete: if false;
+      allow read, write: if false;
     }
 
     match /system_status/{statusKey} {
-      allow get: if isValidId(statusKey)
-        && statusKey == 'main'
-        && (resource == null || resource.data.updated_at is string);
-      allow list, create, update, delete: if false;
+      allow read, write: if false;
     }
 
     match /sync_meta/{metaKey} {
-      allow get: if isValidId(metaKey)
-        && resource.data.key is string;
-      allow list: if request.query.limit != null && request.query.limit <= 100;
-      allow create, update, delete: if false;
+      allow read, write: if false;
     }
 
-    // Internal Pipeline Collections (Strictly server-only; client access forbidden)
     match /topic_pool/{itemId} {
       allow read, write: if false;
     }
@@ -55,12 +36,6 @@ service cloud.firestore {
 
     match /stage_cache/{cacheKey} {
       allow read, write: if false;
-    }
-
-    // Startup Connectivity Check Probe (test/connection only)
-    match /test/{docId} {
-      allow get: if docId == 'connection';
-      allow list, create, update, delete: if false;
     }
   }
 }

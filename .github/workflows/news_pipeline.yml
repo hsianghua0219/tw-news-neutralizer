@@ -137,8 +137,6 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
-          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         run: |
           mkdir -p docs/articles docs/editions output
 
@@ -176,8 +174,6 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
-          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         run: |
           EXTRA_ARGS=""
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force_github_sync }}" = "true" ]; then
@@ -185,13 +181,9 @@ jobs:
           fi
           python scripts/pipeline/sync_github.py --prepare $EXTRA_ARGS --github-output "$GITHUB_OUTPUT"
 
-      - name: Generate frontend firebase-config.json (public Web config only)
+      - name: Generate frontend firebase-config.json (Cloudflare cache proxy endpoint only)
         working-directory: main-repo
         env:
-          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
           FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
         run: |
           python3 - <<'PY'
@@ -200,75 +192,35 @@ jobs:
           from pathlib import Path
           from typing import Any
 
-          PUBLIC_KEYS = (
-              "projectId",
-              "appId",
-              "apiKey",
-              "authDomain",
-              "firestoreDatabaseId",
-              "storageBucket",
-              "messagingSenderId",
-              "measurementId",
-              "firestoreCacheBaseUrl",
-              "firestoreCacheBucketSec",
-          )
-
-          base_cfg: dict[str, Any] = {}
-          for rel in ("firebase-applet-config.json", "docs/firebase-config.json"):
-              p = Path(rel)
-              if p.is_file():
-                  try:
-                      loaded = json.loads(p.read_text(encoding="utf-8"))
-                      if isinstance(loaded, dict):
-                          for k in PUBLIC_KEYS:
-                              val = loaded.get(k)
-                              if k == "firestoreCacheBucketSec" and isinstance(val, (int, float)):
-                                  base_cfg[k] = int(val)
-                              elif isinstance(val, str) and val.strip():
-                                  base_cfg[k] = val.strip()
-                  except Exception:
-                      pass
-
-          raw_web_json = str(os.environ.get("FIREBASE_WEB_CONFIG_JSON") or "").strip()
-          if raw_web_json:
+          base_cfg: dict[str, Any] = {
+              "firestoreCacheBaseUrl": "",
+              "firestoreCacheBucketSec": 120,
+          }
+          cfg_path = Path("docs/firebase-config.json")
+          if cfg_path.is_file():
               try:
-                  parsed = json.loads(raw_web_json)
-                  if isinstance(parsed, dict) and not parsed.get("private_key"):
-                      for k in PUBLIC_KEYS:
-                          val = parsed.get(k)
-                          if k == "firestoreCacheBucketSec" and isinstance(val, (int, float)):
-                              base_cfg[k] = int(val)
-                          elif isinstance(val, str) and val.strip():
-                              base_cfg[k] = val.strip()
+                  loaded = json.loads(cfg_path.read_text(encoding="utf-8"))
+                  if isinstance(loaded, dict):
+                      raw_url = str(loaded.get("firestoreCacheBaseUrl") or "").strip()
+                      if raw_url:
+                          base_cfg["firestoreCacheBaseUrl"] = raw_url
+                      raw_sec = loaded.get("firestoreCacheBucketSec")
+                      if isinstance(raw_sec, (int, float)) and raw_sec >= 0:
+                          base_cfg["firestoreCacheBucketSec"] = int(raw_sec)
               except Exception:
                   pass
 
-          env_project = str(os.environ.get("FIREBASE_PROJECT_ID") or "").strip()
-          env_db = str(os.environ.get("FIREBASE_DATABASE_ID") or "").strip()
-          env_key = str(os.environ.get("FIREBASE_WEB_API_KEY") or "").strip()
-          env_cache_base = str(os.environ.get("FIREBASE_CACHE_BASE_URL") or "").strip()
-
-          if env_project:
-              base_cfg["projectId"] = env_project
-          if env_db:
-              base_cfg["firestoreDatabaseId"] = env_db
-          if env_key and not env_key.startswith("{") and "PRIVATE KEY" not in env_key:
-              base_cfg["apiKey"] = env_key
+          env_cache_base = str(os.environ.get("FIREBASE_CACHE_BASE_URL") or "").strip().rstrip("/")
           if env_cache_base:
               base_cfg["firestoreCacheBaseUrl"] = env_cache_base
-          base_cfg.setdefault("firestoreCacheBaseUrl", "")
-          base_cfg.setdefault("firestoreCacheBucketSec", 120)
 
-          cfg_path = Path("docs/firebase-config.json")
           cfg_path.write_text(
               json.dumps(base_cfg, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
           print(
-              f"已寫入前端公開 Firebase 設定：{cfg_path}"
-              f"（projectId={base_cfg.get('projectId') or '未設定'}, "
-              f"firestoreDatabaseId={base_cfg.get('firestoreDatabaseId') or '未設定'}, "
-              f"cacheBase={base_cfg.get('firestoreCacheBaseUrl') or '預設直連SDK'}）"
+              f"已寫入前端快取代理設定（無任何 Firebase 金鑰）：{cfg_path}"
+              f"（cacheBase={base_cfg.get('firestoreCacheBaseUrl') or '未設定（純讀 GitHub 靜態歸檔）'}）"
           )
           PY
 
@@ -412,8 +364,6 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
-          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         run: python scripts/pipeline/sync_github.py --finalize
 
       - name: Release sync lock if GitHub push failed
@@ -424,6 +374,4 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_WEB_CONFIG_JSON: ${{ secrets.FIREBASE_WEB_CONFIG_JSON }}
-          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         run: python scripts/pipeline/sync_github.py --abort

@@ -1,8 +1,9 @@
 /**
  * Security Rules Verification Suite ("Dirty Dozen" Payloads)
  * Intended for @firebase/rules-unit-testing against Firestore Emulator.
+ * All client-side reads and writes MUST be denied (server-side Service Account only).
  */
-import { assertFails, assertSucceeds, initializeTestEnvironment, RulesTestEnvironment } from '@firebase/rules-unit-testing';
+import { assertFails, initializeTestEnvironment, RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, limit } from 'firebase/firestore';
 import * as fs from 'node:fs';
 
@@ -75,41 +76,38 @@ async function runDirtyDozenChecks() {
     email_verified: true,
   }).firestore();
 
-  // Valid public read checks
-  await assertSucceeds(getDoc(doc(anonDb, 'articles', 'id_sample1')));
-  await assertSucceeds(getDocs(query(collection(anonDb, 'articles'), limit(20))));
-  await assertSucceeds(getDoc(doc(anonDb, 'topics', 'iss_20261216_1')));
-  await assertSucceeds(getDoc(doc(anonDb, 'system_status', 'main')));
-  await assertSucceeds(getDoc(doc(anonDb, 'sync_meta', 'last_github_sync_at')));
-  await assertSucceeds(getDoc(doc(anonDb, 'test', 'connection')));
-
-  // Dirty Dozen 1-12: MUST FAIL with PERMISSION_DENIED
-  // 1. Unauthenticated article injection
+  // Dirty Dozen 1-12: ALL client reads and writes MUST FAIL with PERMISSION_DENIED
+  // 1. Unauthenticated article read
+  await assertFails(getDoc(doc(anonDb, 'articles', 'id_sample1')));
+  await assertFails(getDocs(query(collection(anonDb, 'articles'), limit(20))));
+  // 2. Authenticated client article read
+  await assertFails(getDoc(doc(authedDb, 'articles', 'id_sample1')));
+  await assertFails(getDocs(query(collection(authedDb, 'articles'), limit(20))));
+  // 3. Unauthenticated article injection
   await assertFails(setDoc(doc(anonDb, 'articles', 'fake_1'), { fp: 'fake_1', title: 'injected' }));
-  // 2. Authenticated client article forgery
+  // 4. Authenticated client article forgery
   await assertFails(setDoc(doc(authedDb, 'articles', 'fake_2'), { fp: 'fake_2', title: 'forged' }));
-  // 3. Sync lock tampering
+  // 5. Sync lock read & tampering
+  await assertFails(getDoc(doc(anonDb, 'sync_meta', 'last_github_sync_at')));
   await assertFails(updateDoc(doc(authedDb, 'sync_meta', 'last_github_sync_at'), { value: '1999-01-01' }));
-  // 4. System status metric spoofing
+  // 6. System status read & metric spoofing
+  await assertFails(getDoc(doc(anonDb, 'system_status', 'main')));
   await assertFails(updateDoc(doc(authedDb, 'system_status', 'main'), { edition_total_count: 99999 }));
-  // 5. Topic dossier injection
+  // 7. Topic dossier read & injection
+  await assertFails(getDoc(doc(anonDb, 'topics', 'iss_20261216_1')));
   await assertFails(setDoc(doc(authedDb, 'topics', 'iss_fake'), { id: 'iss_fake', issue_title: 'hijack' }));
-  // 6. Article deletion
+  // 8. Article deletion
   await assertFails(deleteDoc(doc(authedDb, 'articles', 'id_sample1')));
-  // 7. Internal topic_pool scrape
+  // 9. Internal topic_pool scrape
   await assertFails(getDoc(doc(authedDb, 'topic_pool', 'pool_1')));
   await assertFails(getDocs(query(collection(authedDb, 'topic_pool'), limit(5))));
-  // 8. Internal run_logs scrape
+  // 10. Internal run_logs scrape
   await assertFails(getDoc(doc(authedDb, 'run_logs', '261216_run_0800')));
   await assertFails(getDocs(query(collection(authedDb, 'run_logs'), limit(5))));
-  // 9. Internal stage_cache scrape
+  // 11. Internal stage_cache scrape
   await assertFails(getDoc(doc(authedDb, 'stage_cache', 'digest_preview_meta')));
-  // 10. Path variable poisoning (1.5KB junk ID)
-  await assertFails(getDoc(doc(anonDb, 'articles', 'a'.repeat(1500))));
-  // 11. Arbitrary test collection probe
-  await assertFails(getDoc(doc(anonDb, 'test', 'other_doc')));
-  await assertFails(getDocs(collection(anonDb, 'test')));
-  // 12. Unlisted / shadow subcollection access
+  // 12. Unlisted / shadow subcollection & test probe access
+  await assertFails(getDoc(doc(anonDb, 'test', 'connection')));
   await assertFails(getDoc(doc(authedDb, 'articles', 'id_sample1', 'comments', 'c1')));
   await assertFails(setDoc(doc(authedDb, 'admin', 'config'), { admin: true }));
 }
