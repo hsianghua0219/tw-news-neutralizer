@@ -192,11 +192,16 @@ async function fetchCacheableJson(url, { forceRefresh = false } = {}) {
     cache: forceRefresh ? "reload" : "default",
     headers: { Accept: "application/json" },
   });
-  if (res.status === 404) return null;
+  // Cloudflare KV 未快取或已隨時限失效回傳 404/204 時直接靜默略過，不重試、不回查 Firestore
+  if (res.status === 404 || res.status === 204) return null;
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} for ${url}`);
   }
-  return res.json();
+  try {
+    return await res.json();
+  } catch {
+    return null;
+  }
 }
 
 async function mapWithConcurrency(items, limit, workerFn) {
@@ -311,9 +316,10 @@ async function fetchManifest(cfg, { forceRefresh = false } = {}) {
 }
 
 /**
- * 雙層快取代理讀取路徑（無 Firebase SDK、無公開 API Key）：
- * 1. 短快取（10–15 分鐘）讀取 /api/manifest（取得目錄與 24h 焦點）
- * 2. 比對 localStorage + HTTP 24h+ 長快取，僅對版本號 v 有變動的文章與議題個別抓取 /api/article/:id?v=...、/api/topic/:id?v=...
+ * Cloudflare Workers KV 純推送補充快取路徑（不連線 Firestore、無公開 API Key）：
+ * 1. GitHub 每日兩次靜態歸檔（11:45 / 19:15）為主力；此層僅補充兩次歸檔間隔內的新文章／議題與 24h 焦點。
+ * 2. 短快取（10–15 分鐘）讀取 /api/manifest，長快取（24h+）依版本號 v 個別讀取 /api/article/:id?v=...、/api/topic/:id?v=...。
+ * 3. 若任何項目在 Cloudflare KV 遺漏（404），直接靜默隱藏不顯示，待每日兩次 GitHub 靜態歸檔補齊。
  */
 async function fetchViaCloudflareCache(cfg, { forceRefresh = false } = {}) {
   const base = cfg.firestoreCacheBaseUrl;

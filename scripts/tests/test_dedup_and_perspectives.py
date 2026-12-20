@@ -46,7 +46,7 @@ from pipeline.publish import (
     compute_article_importance_score,
     publish_triage_preview,
 )
-from pipeline.sync_github import finalize_github_archive, prepare_github_archive
+from pipeline.sync_github import check_should_sync, finalize_github_archive, prepare_github_archive
 from pipeline.topic import merge_perspectives, normalize_perspectives
 from pipeline.triage import (
     DEDUP_STATE_DOC_ID,
@@ -761,6 +761,49 @@ class TestPublishAndArchiveProtection(unittest.TestCase):
                 mf_data = json.loads(fake_client.collections["stage_cache"]["public_manifest"]["value"])
                 self.assertEqual([x["fp"] for x in mf_data["articles"]], ["fp_digest_recent"])
                 self.assertNotIn("stale_chunk", fake_client.collections["stage_cache"])
+
+    def test_twice_daily_sync_slots_1145_and_1915(self):
+        # 1) 11:27 時最近已到時段為前一日 19:15：若前一日 19:15 已歸過則略過
+        meta_after_prev_evening = {
+            "last_github_sync_at": "2026-12-19T19:27:00+08:00",
+        }
+        ok, reason = check_should_sync(meta_after_prev_evening, datetime(2026, 12, 20, 11, 27, tzinfo=TAIPEI_TZ))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "already_synced_slot_2026-12-19_1915")
+
+        # 2) 若前一日 19:15 漏掉未歸（上次僅停在 12-19 11:48），隔日 00:07 的 RSS 排程會自動補歸
+        meta_missed_evening = {
+            "last_github_sync_at": "2026-12-19T11:48:00+08:00",
+        }
+        ok, reason = check_should_sync(meta_missed_evening, datetime(2026, 12, 20, 0, 7, tzinfo=TAIPEI_TZ))
+        self.assertTrue(ok)
+        self.assertEqual(reason, "due_slot_2026-12-19_1915")
+
+        # 3) 11:47 到達 11:45 歸檔時段且尚未歸過 -> 觸發歸檔
+        ok, reason = check_should_sync(meta_after_prev_evening, datetime(2026, 12, 20, 11, 47, tzinfo=TAIPEI_TZ))
+        self.assertTrue(ok)
+        self.assertEqual(reason, "due_slot_2026-12-20_1145")
+
+        # 4) 11:48 已歸過後，15:07 略過
+        meta_after_morning = {
+            "last_github_sync_at": "2026-12-20T11:48:00+08:00",
+        }
+        ok, reason = check_should_sync(meta_after_morning, datetime(2026, 12, 20, 15, 7, tzinfo=TAIPEI_TZ))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "already_synced_slot_2026-12-20_1145")
+
+        # 5) 19:27（無須卡死 19:15 準點）到達 19:15 時段且尚未歸過 -> 觸發歸檔
+        ok, reason = check_should_sync(meta_after_morning, datetime(2026, 12, 20, 19, 27, tzinfo=TAIPEI_TZ))
+        self.assertTrue(ok)
+        self.assertEqual(reason, "due_slot_2026-12-20_1915")
+
+        # 6) 19:28 已歸過後，21:07 略過
+        meta_after_evening = {
+            "last_github_sync_at": "2026-12-20T19:28:00+08:00",
+        }
+        ok, reason = check_should_sync(meta_after_evening, datetime(2026, 12, 20, 21, 7, tzinfo=TAIPEI_TZ))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "already_synced_slot_2026-12-20_1915")
 
 
 if __name__ == "__main__":

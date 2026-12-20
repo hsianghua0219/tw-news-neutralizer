@@ -5,17 +5,26 @@ compatibility_date = "2026-04-01"
 [cache]
 enabled = true
 
+# Cloudflare Workers KV：僅存放工作流主動推送之暫存補位快取（Worker 不連線 Firestore、不持有任何 Firebase 憑證）
+# 建立指令：npx wrangler kv namespace create TONER_CACHE
+# 建立後請將回傳的 id 填入下方：
+[[kv_namespaces]]
+binding = "TONER_CACHE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
 [vars]
 # 僅允許這些前端網域跨來源呼叫（正式部署請務必設定；多個網域以逗號分隔）
 ALLOWED_ORIGINS = "https://hsianghua0219.github.io"
-# 短快取：焦點（system_status）與目錄（manifest / sync-meta），預設瀏覽器 10 分鐘、Cloudflare 15 分鐘
+# 短快取：焦點（system_status）與目錄（manifest），預設瀏覽器 10 分鐘、Cloudflare 15 分鐘
 SHORT_BROWSER_TTL_SEC = "600"
 SHORT_EDGE_TTL_SEC = "900"
 # 長快取：單篇選讀 / 正刊 / 單一議題（依版本號 ?v= 不可變快取），預設瀏覽器 24 小時、Cloudflare 7 天
 ITEM_BROWSER_TTL_SEC = "86400"
 ITEM_EDGE_TTL_SEC = "604800"
+# KV 儲存逾期時間（秒）：作為雙排程之間的暫存保險，避免未清理舊暫存永久殘留
+KV_MANIFEST_TTL_SEC = "86400"
+KV_ARTICLE_TTL_SEC = "172800"
+KV_TOPIC_TTL_SEC = "604800"
 
-# 請透過 `wrangler secret put` 設定以下機密變數（切勿明碼寫入此檔）：
-# - FIREBASE_SERVICE_ACCOUNT_JSON : Google Cloud Service Account JSON 內容
-# - FIREBASE_PROJECT_ID           : Firebase Project ID（可選，預設讀 Service Account 內 project_id）
-# - FIREBASE_DATABASE_ID          : Cloud Firestore 具名資料庫 ID
+# 請透過 `wrangler secret put` 設定以下唯一機密變數（切勿明碼寫入此檔）：
+# - CLOUDFLARE_PUSH_TOKEN : 供 GitHub Actions 工作流推送快取用的高強度 Bearer Token

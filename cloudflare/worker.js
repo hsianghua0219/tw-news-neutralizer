@@ -1,28 +1,29 @@
 /**
- * T.O.N.E.R. Cloudflare Worker — 雙層快取代理（短快取目錄與焦點 + 長快取單篇與單議題）
+ * T.O.N.E.R. Cloudflare Worker — 純推送快取層（Workers KV + 兩層長短 Edge Cache）
  *
- * 設計目標：
- * 1. 前端與 GitHub 完全不保存 Firebase API Key、Project ID 或 Database ID。
- * 2. 短快取（10–15 分鐘）：`/api/manifest`（含 syncMeta、焦點/系統狀態 systemStatus、
- *    未歸檔文章版本目錄 articlesIndex、議題版本目錄 topicsIndex）。
- * 3. 長快取（瀏覽器 24 小時 / Cloudflare 7 天 immutable）：`/api/article/:id?v=...` 與 `/api/topic/:id?v=...`。
- *    只有後端個別改寫內容導致該筆 `v` 變動時才會向 Firestore 重抓該筆，其餘未異動內容全吃長快取。
+ * 架構分工：
+ * 1. GitHub Pages 靜態歸檔（每日約 11:45 / 19:15 拉回）為前端主力資料來源。
+ * 2. 此 Worker 僅作為兩次歸檔間隔之間的前端補充，完全不連線 Cloud Firestore，亦不持有任何 Firebase 憑證或 Service Account。
+ * 3. 資料僅由 GitHub Actions 工作流透過 `POST /internal/push`（Bearer Token 驗證）寫入 `TONER_CACHE` KV。
+ * 4. 若 KV 遺漏或未快取到任何項目，直接回傳 404（不額外檢查、不回頭查 Firestore），由前端靜默略過並交由每日兩次 GitHub 歸檔補齊顯示。
  */
 
-const FIRESTORE_SCOPE = "https://www.googleapis.com/auth/datastore";
-const DEFAULT_TOKEN_URI = "https://oauth2.googleapis.com/token";
-const DEFAULT_SHORT_BROWSER_TTL_SEC = 600;   // 10 分鐘
+const DEFAULT_SHORT_BROWSER_TTL_SEC = 600;   // 10 分鐘（目錄與 24h 焦點）
 const DEFAULT_SHORT_EDGE_TTL_SEC = 900;      // 15 分鐘
-const DEFAULT_ITEM_BROWSER_TTL_SEC = 86400;  // 24 小時
+const DEFAULT_ITEM_BROWSER_TTL_SEC = 86400;  // 24 小時（單篇 / 單議題長快取）
 const DEFAULT_ITEM_EDGE_TTL_SEC = 604800;    // 7 天
+const DEFAULT_KV_MANIFEST_TTL_SEC = 86400;   // 24 小時
+const DEFAULT_KV_ARTICLE_TTL_SEC = 172800;   // 48 小時
+const DEFAULT_KV_TOPIC_TTL_SEC = 604800;     // 7 天
+const MAX_PUSH_BODY_BYTES = 10 * 1024 * 1024; // 10 MiB 單次推送上限
 const VALID_DOC_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
 
-let cachedAccessToken = "";
-let cachedAccessTokenExpMs = 0;
-let cachedTokenKeyId = "";
-let cachedSigningKeyPromise = null;
-let cachedSigningPem = "";
-const MEMORY_CACHE_MAX_ENTRIES = 128;
+const KV_KEY_MANIFEST = "manifest";
+const KV_KEY_VERSIONS = "index:versions";
+const KV_PREFIX_ARTICLE = "article:";
+const KV_PREFIX_TOPIC = "topic:";
+
+const MEMORY_CACHE_MAX_ENTRIES = 160;
 const memoryCache = new Map();
 
 function getMemoryCache(cachePath) {
@@ -46,474 +47,8 @@ function setMemoryCache(cachePath, body, ttlSec) {
   });
 }
 
-function base64UrlEncodeBytes(bytes) {
-  let binary = "";
-  const chunkSize = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-  }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-function base64UrlEncodeJson(obj) {
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  return base64UrlEncodeBytes(bytes);
-}
-
-function decodeBase64ToBytes(b64) {
-  const clean = String(b64 || "").replace(/\s+/g, "");
-  const binary = atob(clean);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-function parseServiceAccount(rawSecret) {
-  const text = String(rawSecret || "").trim();
-  if (!text) {
-    throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON secret");
-  }
-
-  const candidates = [text];
-  if (!text.startsWith("{")) {
-    try {
-      const bytes = decodeBase64ToBytes(text);
-      const decoded = new TextDecoder().decode(bytes).trim();
-      if (decoded.startsWith("{")) {
-        candidates.push(decoded);
-      }
-    } catch {
-      // ignore non-base64 input
-    }
-  }
-
-  for (const cand of candidates) {
-    try {
-      const parsed = JSON.parse(cand);
-      if (parsed && typeof parsed === "object" && parsed.client_email && parsed.private_key) {
-        return parsed;
-      }
-    } catch {
-      // try next candidate
-    }
-  }
-
-  throw new Error("Invalid FIREBASE_SERVICE_ACCOUNT_JSON secret format");
-}
-
-async function importPkcs8PrivateKey(pemRaw) {
-  const pem = String(pemRaw || "").replace(/\\n/g, "\n").trim();
-  if (cachedSigningKeyPromise && cachedSigningPem === pem) {
-    return cachedSigningKeyPromise;
-  }
-
-  const body = pem
-    .replace(/-----BEGIN PRIVATE KEY-----/g, "")
-    .replace(/-----END PRIVATE KEY-----/g, "")
-    .replace(/\s+/g, "");
-
-  if (!body) {
-    throw new Error("Service account private_key is empty or not PKCS#8");
-  }
-
-  const keyBytes = decodeBase64ToBytes(body);
-  cachedSigningPem = pem;
-  cachedSigningKeyPromise = crypto.subtle.importKey(
-    "pkcs8",
-    keyBytes.buffer,
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  return cachedSigningKeyPromise;
-}
-
-async function getGoogleAccessToken(sa) {
-  const nowMs = Date.now();
-  const saKeyId = `${sa.client_email}:${sa.private_key_id || ""}`;
-  if (cachedAccessToken && cachedTokenKeyId === saKeyId && nowMs < cachedAccessTokenExpMs - 300_000) {
-    return cachedAccessToken;
-  }
-
-  const nowSec = Math.floor(nowMs / 1000);
-  const tokenUri = String(sa.token_uri || DEFAULT_TOKEN_URI).trim() || DEFAULT_TOKEN_URI;
-  const header = {
-    alg: "RS256",
-    typ: "JWT",
-    ...(sa.private_key_id ? { kid: String(sa.private_key_id) } : {}),
-  };
-  const payload = {
-    iss: String(sa.client_email),
-    scope: FIRESTORE_SCOPE,
-    aud: tokenUri,
-    iat: nowSec,
-    exp: nowSec + 3600,
-  };
-
-  const signingInput = `${base64UrlEncodeJson(header)}.${base64UrlEncodeJson(payload)}`;
-  const cryptoKey = await importPkcs8PrivateKey(sa.private_key);
-  const sigBuffer = await crypto.subtle.sign(
-    "RSASSA-PKCS1-v1_5",
-    cryptoKey,
-    new TextEncoder().encode(signingInput)
-  );
-  const assertion = `${signingInput}.${base64UrlEncodeBytes(new Uint8Array(sigBuffer))}`;
-
-  const tokenRes = await fetch(tokenUri, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion,
-    }),
-  });
-
-  if (!tokenRes.ok) {
-    const errText = await tokenRes.text().catch(() => "");
-    throw new Error(`OAuth2 token exchange failed (${tokenRes.status}): ${errText.slice(0, 200)}`);
-  }
-
-  const tokenData = await tokenRes.json();
-  if (!tokenData?.access_token) {
-    throw new Error("OAuth2 response missing access_token");
-  }
-
-  const expiresInSec = Number(tokenData.expires_in) || 3600;
-  cachedAccessToken = String(tokenData.access_token);
-  cachedAccessTokenExpMs = nowMs + expiresInSec * 1000;
-  cachedTokenKeyId = saKeyId;
-  return cachedAccessToken;
-}
-
-function decodeFirestoreValue(fv) {
-  if (fv === null || fv === undefined || typeof fv !== "object") return fv;
-  if ("stringValue" in fv) return String(fv.stringValue ?? "");
-  if ("integerValue" in fv) {
-    const n = Number(fv.integerValue);
-    return Number.isFinite(n) ? n : 0;
-  }
-  if ("doubleValue" in fv) {
-    const n = Number(fv.doubleValue);
-    return Number.isFinite(n) ? n : 0;
-  }
-  if ("booleanValue" in fv) return Boolean(fv.booleanValue);
-  if ("nullValue" in fv) return null;
-  if ("timestampValue" in fv) return String(fv.timestampValue ?? "");
-  if ("arrayValue" in fv) {
-    const vals = fv.arrayValue?.values;
-    return Array.isArray(vals) ? vals.map((item) => decodeFirestoreValue(item)) : [];
-  }
-  if ("mapValue" in fv) {
-    const fields = fv.mapValue?.fields || {};
-    const out = {};
-    for (const [k, v] of Object.entries(fields)) {
-      out[k] = decodeFirestoreValue(v);
-    }
-    return out;
-  }
-  return null;
-}
-
-function decodeFirestoreDocument(rawDoc) {
-  if (!rawDoc || typeof rawDoc !== "object" || !rawDoc.fields) return null;
-  const out = {};
-  for (const [k, v] of Object.entries(rawDoc.fields)) {
-    out[k] = decodeFirestoreValue(v);
-  }
-  if (typeof rawDoc.name === "string" && rawDoc.name.includes("/")) {
-    out._doc_id = rawDoc.name.split("/").pop();
-  }
-  return out;
-}
-
-function toCacheVersionToken(raw) {
-  const s = String(raw || "").trim();
-  if (!s) return "";
-  const digits = s.replace(/\D+/g, "");
-  if (digits.length >= 8) return digits.slice(0, 14);
-  return s.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24);
-}
-
-function parseIsoMs(raw) {
-  const ms = Date.parse(String(raw || "").trim());
-  return Number.isFinite(ms) ? ms : NaN;
-}
-
-function resolveFirestoreBase(env, sa) {
-  const projectId = String(env.FIREBASE_PROJECT_ID || sa.project_id || "").trim();
-  const databaseId = String(env.FIREBASE_DATABASE_ID || "(default)").trim() || "(default)";
-  if (!projectId) {
-    throw new Error("Missing FIREBASE_PROJECT_ID or service account project_id");
-  }
-  return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/${encodeURIComponent(databaseId)}/documents`;
-}
-
-async function getFirestoreAuthContext(env) {
-  const sa = parseServiceAccount(env.FIREBASE_SERVICE_ACCOUNT_JSON);
-  const token = await getGoogleAccessToken(sa);
-  const docsBase = resolveFirestoreBase(env, sa);
-  return { token, docsBase };
-}
-
-async function fetchFirestoreJson(url, accessToken, init = {}) {
-  const res = await fetch(url, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      Accept: "application/json",
-      ...(init.headers || {}),
-    },
-  });
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`Firestore API ${res.status}: ${detail.slice(0, 200)}`);
-  }
-  return res.json();
-}
-
-async function listFirestoreCollection(docsBase, accessToken, colName, pageSize, maxPages = 5) {
-  const allDocs = [];
-  let pageToken = "";
-  for (let page = 0; page < maxPages; page += 1) {
-    const qs = new URLSearchParams({ pageSize: String(pageSize) });
-    if (pageToken) qs.set("pageToken", pageToken);
-    const payload = await fetchFirestoreJson(`${docsBase}/${colName}?${qs.toString()}`, accessToken);
-    if (!payload) break;
-    const docs = Array.isArray(payload.documents) ? payload.documents : [];
-    for (const rawDoc of docs) {
-      const decoded = decodeFirestoreDocument(rawDoc);
-      if (decoded) allDocs.push(decoded);
-    }
-    pageToken = typeof payload.nextPageToken === "string" ? payload.nextPageToken.trim() : "";
-    if (!pageToken) break;
-  }
-  return allDocs;
-}
-
-async function runFirestoreQuery(docsBase, accessToken, structuredQuery) {
-  const payload = await fetchFirestoreJson(`${docsBase}:runQuery`, accessToken, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ structuredQuery }),
-  });
-  if (!Array.isArray(payload)) return [];
-  const docs = [];
-  for (const row of payload) {
-    if (row && row.document) {
-      const decoded = decodeFirestoreDocument(row.document);
-      if (decoded) docs.push(decoded);
-    }
-  }
-  return docs;
-}
-
-async function fetchSyncMetaFromFirestore(env) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const rows = await listFirestoreCollection(docsBase, token, "sync_meta", 50, 2);
-  const syncMeta = {};
-  for (const row of rows) {
-    const k = String(row.key || row._doc_id || "").trim();
-    if (k) syncMeta[k] = String(row.value ?? "");
-  }
-  return { syncMeta };
-}
-
-async function fetchSystemStatusFromFirestore(env) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const raw = await fetchFirestoreJson(`${docsBase}/system_status/main`, token);
-  if (!raw) return null;
-  const decoded = decodeFirestoreDocument(raw);
-  if (!decoded) return null;
-  delete decoded._doc_id;
-  return decoded;
-}
-
-function isStoredManifestFresh(manifestDoc, syncMeta) {
-  if (!manifestDoc || typeof manifestDoc.value !== "string") return false;
-  const mfMs = parseIsoMs(manifestDoc.updated_at);
-  if (!Number.isFinite(mfMs)) return false;
-  for (const tsKey of ["last_pipeline_run_at", "topics_updated_at", "last_github_sync_at"]) {
-    const refMs = parseIsoMs(syncMeta[tsKey]);
-    if (Number.isFinite(refMs) && mfMs < refMs) {
-      return false;
-    }
-  }
-  return true;
-}
-
-async function fetchManifestFromFirestore(env) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const [metaRows, rawStatus, rawManifestDoc] = await Promise.all([
-    listFirestoreCollection(docsBase, token, "sync_meta", 50, 2),
-    fetchFirestoreJson(`${docsBase}/system_status/main`, token).catch(() => null),
-    fetchFirestoreJson(`${docsBase}/stage_cache/public_manifest`, token).catch(() => null),
-  ]);
-
-  const syncMeta = {};
-  for (const row of metaRows) {
-    const k = String(row.key || row._doc_id || "").trim();
-    if (k) syncMeta[k] = String(row.value ?? "");
-  }
-
-  let systemStatus = null;
-  if (rawStatus) {
-    const decodedStatus = decodeFirestoreDocument(rawStatus);
-    if (decodedStatus) {
-      delete decodedStatus._doc_id;
-      systemStatus = decodedStatus;
-      if (syncMeta.last_github_sync_at && !systemStatus.last_github_sync_at) {
-        systemStatus.last_github_sync_at = syncMeta.last_github_sync_at;
-      }
-    }
-  }
-
-  let articlesIndex = null;
-  let topicsIndex = null;
-  const manifestDoc = rawManifestDoc ? decodeFirestoreDocument(rawManifestDoc) : null;
-  if (isStoredManifestFresh(manifestDoc, syncMeta)) {
-    try {
-      const parsed = JSON.parse(manifestDoc.value);
-      if (parsed && Array.isArray(parsed.articles) && Array.isArray(parsed.topics)) {
-        articlesIndex = parsed.articles
-          .filter((x) => x && VALID_DOC_ID_RE.test(String(x.id || "")) && x.fp)
-          .map((x) => ({ id: String(x.id), fp: String(x.fp), v: String(x.v || "1") }));
-        topicsIndex = parsed.topics
-          .filter((x) => x && VALID_DOC_ID_RE.test(String(x.id || "")))
-          .map((x) => ({ id: String(x.id), v: String(x.v || "1") }));
-      }
-    } catch {
-      articlesIndex = null;
-      topicsIndex = null;
-    }
-  }
-
-  // Fallback：若尚無預建 public_manifest 或過期，改用欄位投影 runQuery 只取 id 與版本號
-  if (!articlesIndex || !topicsIndex) {
-    const [artRows, topicRows] = await Promise.all([
-      runFirestoreQuery(docsBase, token, {
-        select: {
-          fields: [
-            { fieldPath: "fp" },
-            { fieldPath: "updated_at" },
-            { fieldPath: "generated_at" },
-            { fieldPath: "published_at" },
-          ],
-        },
-        from: [{ collectionId: "articles" }],
-        where: {
-          fieldFilter: {
-            field: { fieldPath: "synced_to_github" },
-            op: "EQUAL",
-            value: { stringValue: "0" },
-          },
-        },
-        limit: 200,
-      }),
-      runFirestoreQuery(docsBase, token, {
-        select: {
-          fields: [{ fieldPath: "id" }, { fieldPath: "updated_at" }, { fieldPath: "created_at" }],
-        },
-        from: [{ collectionId: "topics" }],
-        orderBy: [{ field: { fieldPath: "updated_at" }, direction: "DESCENDING" }],
-        limit: 100,
-      }),
-    ]);
-
-    articlesIndex = [];
-    for (const row of artRows) {
-      const id = String(row._doc_id || "").trim();
-      const fp = String(row.fp || "").trim();
-      if (!fp || !VALID_DOC_ID_RE.test(id)) continue;
-      const v = toCacheVersionToken(row.updated_at || row.generated_at || row.published_at || "") || "1";
-      articlesIndex.push({ id, fp, v });
-    }
-
-    topicsIndex = [];
-    for (const row of topicRows) {
-      const id = String(row._doc_id || "").trim();
-      if (!VALID_DOC_ID_RE.test(id)) continue;
-      const v = toCacheVersionToken(row.updated_at || row.created_at || "") || "1";
-      topicsIndex.push({ id, v });
-    }
-  }
-
-  return {
-    syncMeta,
-    systemStatus,
-    articlesIndex,
-    topicsIndex,
-  };
-}
-
-async function fetchSingleArticleFromFirestore(env, docId) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const raw = await fetchFirestoreJson(`${docsBase}/articles/${encodeURIComponent(docId)}`, token);
-  if (!raw) return null;
-  const decoded = decodeFirestoreDocument(raw);
-  if (!decoded || !String(decoded.fp || "").trim()) return null;
-  delete decoded.synced_to_github;
-  delete decoded._doc_id;
-  decoded._fromFirestore = true;
-  return decoded;
-}
-
-async function fetchSingleTopicFromFirestore(env, docId) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const raw = await fetchFirestoreJson(`${docsBase}/topics/${encodeURIComponent(docId)}`, token);
-  if (!raw) return null;
-  const decoded = decodeFirestoreDocument(raw);
-  if (!decoded || (!decoded.id && !decoded.issue_title)) return null;
-  delete decoded._doc_id;
-  return decoded;
-}
-
-async function fetchArticlesFromFirestore(env) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const rawRows = await runFirestoreQuery(docsBase, token, {
-    from: [{ collectionId: "articles" }],
-    where: {
-      fieldFilter: {
-        field: { fieldPath: "synced_to_github" },
-        op: "EQUAL",
-        value: { stringValue: "0" },
-      },
-    },
-    limit: 200,
-  });
-
-  const articles = [];
-  for (const row of rawRows) {
-    const fp = String(row.fp || "").trim();
-    if (!fp) continue;
-    if (String(row.synced_to_github || "").trim() === "1") continue;
-    const clean = { ...row };
-    delete clean.synced_to_github;
-    delete clean._doc_id;
-    clean._fromFirestore = true;
-    articles.push(clean);
-  }
-  return { documents: articles };
-}
-
-async function fetchTopicsFromFirestore(env) {
-  const { token, docsBase } = await getFirestoreAuthContext(env);
-  const rawRows = await runFirestoreQuery(docsBase, token, {
-    from: [{ collectionId: "topics" }],
-    orderBy: [{ field: { fieldPath: "updated_at" }, direction: "DESCENDING" }],
-    limit: 100,
-  });
-
-  const topics = [];
-  for (const row of rawRows) {
-    if (!row.id && !row.issue_title) continue;
-    const clean = { ...row };
-    delete clean._doc_id;
-    topics.push(clean);
-  }
-  return { documents: topics };
+function clearMemoryCache() {
+  memoryCache.clear();
 }
 
 function parseAllowedOrigins(env) {
@@ -592,13 +127,19 @@ function buildCacheControl(browserTtlSec, edgeTtlSec, { immutable = false } = {}
   return parts.join(", ");
 }
 
-function jsonResponse(data, { status = 200, browserTtlSec = 0, edgeTtlSec = 0, immutable = false, corsHeaders = {} } = {}) {
+function jsonResponse(
+  data,
+  { status = 200, browserTtlSec = 0, edgeTtlSec = 0, immutable = false, corsHeaders = {}, extraHeaders = {} } = {}
+) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": buildCacheControl(browserTtlSec, edgeTtlSec, { immutable }),
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
       ...corsHeaders,
+      ...extraHeaders,
     },
   });
 }
@@ -608,12 +149,46 @@ function sanitizeVersionToken(raw) {
   return /^[a-zA-Z0-9_-]{1,32}$/.test(s) ? s : "";
 }
 
-async function handleWithEdgeCache(
+async function sha256Bytes(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text || "")));
+  return new Uint8Array(buf);
+}
+
+async function verifyBearerToken(request, env) {
+  const expected = String(env.CLOUDFLARE_PUSH_TOKEN || "").trim();
+  if (!expected) return { ok: false, status: 503, error: "Push token not configured" };
+
+  const authHeader = String(request.headers.get("Authorization") || "").trim();
+  if (!authHeader.toLowerCase().startsWith("bearer ")) {
+    return { ok: false, status: 401, error: "Missing bearer token" };
+  }
+  const provided = authHeader.slice(7).trim();
+  if (!provided) {
+    return { ok: false, status: 401, error: "Empty bearer token" };
+  }
+
+  const [expectedHash, providedHash] = await Promise.all([
+    sha256Bytes(expected),
+    sha256Bytes(provided),
+  ]);
+  const valid = crypto.subtle.timingSafeEqual(expectedHash, providedHash);
+  return valid ? { ok: true } : { ok: false, status: 403, error: "Invalid push token" };
+}
+
+function ensureKvBinding(env) {
+  if (!env.TONER_CACHE || typeof env.TONER_CACHE.get !== "function" || typeof env.TONER_CACHE.put !== "function") {
+    throw new Error("Missing TONER_CACHE KV namespace binding");
+  }
+  return env.TONER_CACHE;
+}
+
+async function serveKvTextWithEdgeCache(
   ctx,
   corsHeaders,
   cachePath,
-  { browserTtlSec, edgeTtlSec, immutable = false },
-  loader
+  kv,
+  kvKey,
+  { browserTtlSec, edgeTtlSec, immutable = false }
 ) {
   const cacheHeaders = {
     "Content-Type": "application/json; charset=utf-8",
@@ -650,33 +225,272 @@ async function handleWithEdgeCache(
     });
   }
 
-  const data = await loader();
-  if (data === null) {
-    return jsonResponse({ error: "Not found" }, { status: 404, browserTtlSec: 30, edgeTtlSec: 60, corsHeaders });
+  // 純粹從 KV 讀取：未命中即直接 404，不額外檢查也不連線 Firestore
+  const kvText = await kv.get(kvKey, "text");
+  if (!kvText) {
+    return jsonResponse(
+      { error: "Not cached" },
+      { status: 404, browserTtlSec: 60, edgeTtlSec: 60, corsHeaders, extraHeaders: { "X-Edge-Cache": "MISS-KV" } }
+    );
   }
 
-  const bodyText = JSON.stringify(data);
-  setMemoryCache(cachePath, bodyText, edgeTtlSec);
-
-  const cacheableRes = new Response(bodyText, {
-    status: 200,
-    headers: cacheHeaders,
-  });
-
+  setMemoryCache(cachePath, kvText, edgeTtlSec);
+  const cacheableRes = new Response(kvText, { status: 200, headers: cacheHeaders });
   ctx.waitUntil(cache.put(cacheKey, cacheableRes.clone()));
 
-  return new Response(bodyText, {
+  return new Response(kvText, {
     status: 200,
     headers: {
       ...cacheHeaders,
       ...corsHeaders,
-      "X-Edge-Cache": "MISS",
+      "X-Edge-Cache": "HIT-KV",
     },
   });
 }
 
+
+function normalizeVersionsSnapshot(raw) {
+  const nowMs = Date.now();
+  const minRemainingMs = 6 * 3600 * 1000; // 若距離 KV 逾期不足 6 小時，視為需要重推續期
+  const out = { articles: {}, topics: {}, lastPushedAt: "" };
+  if (!raw || typeof raw !== "object") return out;
+
+  if (typeof raw.lastPushedAt === "string") {
+    out.lastPushedAt = raw.lastPushedAt;
+  }
+
+  for (const bucketName of ["articles", "topics"]) {
+    const src = raw[bucketName];
+    if (!src || typeof src !== "object") continue;
+    for (const [id, meta] of Object.entries(src)) {
+      if (!VALID_DOC_ID_RE.test(id)) continue;
+      if (typeof meta === "string") {
+        const ver = sanitizeVersionToken(meta);
+        if (ver) out[bucketName][id] = ver;
+      } else if (meta && typeof meta === "object") {
+        const ver = sanitizeVersionToken(meta.v);
+        const expMs = Number(meta.expMs || 0);
+        if (ver && (!expMs || expMs - nowMs > minRemainingMs)) {
+          out[bucketName][id] = ver;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+async function handleInternalVersions(env) {
+  const kv = ensureKvBinding(env);
+  const raw = await kv.get(KV_KEY_VERSIONS, "json");
+  return jsonResponse(normalizeVersionsSnapshot(raw), {
+    status: 200,
+    browserTtlSec: 0,
+    edgeTtlSec: 0,
+  });
+}
+
+async function handleInternalPush(request, env) {
+  const kv = ensureKvBinding(env);
+
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > MAX_PUSH_BODY_BYTES) {
+    return jsonResponse({ error: "Payload too large" }, { status: 413 });
+  }
+
+  const rawText = await request.text();
+  if (rawText.length > MAX_PUSH_BODY_BYTES) {
+    return jsonResponse({ error: "Payload too large" }, { status: 413 });
+  }
+
+  let body;
+  try {
+    body = JSON.parse(rawText);
+  } catch {
+    return jsonResponse({ error: "Invalid JSON payload" }, { status: 400 });
+  }
+
+  if (!body || typeof body !== "object") {
+    return jsonResponse({ error: "Payload must be a JSON object" }, { status: 400 });
+  }
+
+  const kvManifestTtl = Math.max(3600, Number(env.KV_MANIFEST_TTL_SEC) || DEFAULT_KV_MANIFEST_TTL_SEC);
+  const kvArticleTtl = Math.max(3600, Number(env.KV_ARTICLE_TTL_SEC) || DEFAULT_KV_ARTICLE_TTL_SEC);
+  const kvTopicTtl = Math.max(3600, Number(env.KV_TOPIC_TTL_SEC) || DEFAULT_KV_TOPIC_TTL_SEC);
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+
+  const existingVersionsRaw = await kv.get(KV_KEY_VERSIONS, "json").catch(() => null);
+  const nextVersions = {
+    articles: {},
+    topics: {},
+    lastPushedAt: nowIso,
+  };
+  if (existingVersionsRaw && typeof existingVersionsRaw === "object") {
+    if (existingVersionsRaw.articles && typeof existingVersionsRaw.articles === "object") {
+      nextVersions.articles = { ...existingVersionsRaw.articles };
+    }
+    if (existingVersionsRaw.topics && typeof existingVersionsRaw.topics === "object") {
+      nextVersions.topics = { ...existingVersionsRaw.topics };
+    }
+  }
+
+  const writePromises = [];
+  let wroteArticles = 0;
+  let wroteTopics = 0;
+
+  // 1. 寫入有異動／新增之單篇新聞或正刊
+  const articles = Array.isArray(body.articles) ? body.articles : [];
+  for (const item of articles) {
+    const id = String(item?.id || "").trim();
+    const ver = sanitizeVersionToken(item?.v) || "1";
+    const data = item?.data;
+    if (!VALID_DOC_ID_RE.test(id) || !data || typeof data !== "object") continue;
+
+    const clean = { ...data };
+    delete clean.synced_to_github;
+    delete clean._doc_id;
+    clean._fromFirestore = true;
+
+    writePromises.push(
+      kv.put(`${KV_PREFIX_ARTICLE}${id}`, JSON.stringify(clean), { expirationTtl: kvArticleTtl })
+    );
+    nextVersions.articles[id] = { v: ver, expMs: nowMs + kvArticleTtl * 1000 };
+    wroteArticles += 1;
+  }
+
+  // 2. 寫入有異動／新增之單一議題
+  const topics = Array.isArray(body.topics) ? body.topics : [];
+  for (const item of topics) {
+    const id = String(item?.id || "").trim();
+    const ver = sanitizeVersionToken(item?.v) || "1";
+    const data = item?.data;
+    if (!VALID_DOC_ID_RE.test(id) || !data || typeof data !== "object") continue;
+
+    const clean = { ...data };
+    delete clean._doc_id;
+
+    writePromises.push(
+      kv.put(`${KV_PREFIX_TOPIC}${id}`, JSON.stringify(clean), { expirationTtl: kvTopicTtl })
+    );
+    nextVersions.topics[id] = { v: ver, expMs: nowMs + kvTopicTtl * 1000 };
+    wroteTopics += 1;
+  }
+
+  // 3. 驗證並更新 manifest（目錄 + 24h 焦點 + syncMeta）
+  let validArticleIds = null;
+  let validTopicIds = null;
+  if (body.manifest && typeof body.manifest === "object") {
+    const rawSyncMeta = body.manifest.syncMeta && typeof body.manifest.syncMeta === "object" ? body.manifest.syncMeta : {};
+    const syncMeta = {};
+    for (const [k, v] of Object.entries(rawSyncMeta)) {
+      const cleanKey = String(k || "").trim();
+      if (cleanKey) syncMeta[cleanKey] = String(v ?? "");
+    }
+
+    let systemStatus = null;
+    if (body.manifest.systemStatus && typeof body.manifest.systemStatus === "object") {
+      systemStatus = { ...body.manifest.systemStatus };
+      delete systemStatus._doc_id;
+    }
+
+    const rawArtIdx = Array.isArray(body.manifest.articlesIndex) ? body.manifest.articlesIndex : [];
+    const articlesIndex = [];
+    validArticleIds = new Set();
+    for (const row of rawArtIdx) {
+      const id = String(row?.id || "").trim();
+      const fp = String(row?.fp || "").trim();
+      const v = sanitizeVersionToken(row?.v) || "1";
+      if (!VALID_DOC_ID_RE.test(id) || !fp) continue;
+      articlesIndex.push({ id, fp, v });
+      validArticleIds.add(id);
+    }
+
+    const rawTopicIdx = Array.isArray(body.manifest.topicsIndex) ? body.manifest.topicsIndex : [];
+    const topicsIndex = [];
+    validTopicIds = new Set();
+    for (const row of rawTopicIdx) {
+      const id = String(row?.id || "").trim();
+      const v = sanitizeVersionToken(row?.v) || "1";
+      if (!VALID_DOC_ID_RE.test(id)) continue;
+      topicsIndex.push({ id, v });
+      validTopicIds.add(id);
+    }
+
+    const manifestPayload = {
+      syncMeta,
+      systemStatus,
+      articlesIndex,
+      topicsIndex,
+      pushedAt: nowIso,
+    };
+    writePromises.push(
+      kv.put(KV_KEY_MANIFEST, JSON.stringify(manifestPayload), { expirationTtl: kvManifestTtl })
+    );
+  }
+
+  // 4. 不主動呼叫 kv.list / kv.delete 刪除舊快取鍵，讓單篇／單議題依 KV expirationTtl 自然失效；
+  //    僅於 index:versions JSON 內移除已過期或已移出 manifest 目錄的索引紀錄以保持索引精簡。
+  for (const [id, meta] of Object.entries(nextVersions.articles)) {
+    const expMs = Number(meta?.expMs || 0);
+    if ((expMs && expMs <= nowMs) || (validArticleIds !== null && !validArticleIds.has(id))) {
+      delete nextVersions.articles[id];
+    }
+  }
+  for (const [id, meta] of Object.entries(nextVersions.topics)) {
+    const expMs = Number(meta?.expMs || 0);
+    if ((expMs && expMs <= nowMs) || (validTopicIds !== null && validTopicIds.size > 0 && !validTopicIds.has(id))) {
+      delete nextVersions.topics[id];
+    }
+  }
+
+  writePromises.push(
+    kv.put(KV_KEY_VERSIONS, JSON.stringify(nextVersions), {
+      expirationTtl: Math.max(kvArticleTtl, kvTopicTtl),
+    })
+  );
+
+  await Promise.all(writePromises);
+  clearMemoryCache();
+
+  return jsonResponse(
+    {
+      ok: true,
+      pushedAt: nowIso,
+      wroteArticles,
+      wroteTopics,
+    },
+    { status: 200, browserTtlSec: 0, edgeTtlSec: 0 }
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const pathname = url.pathname.replace(/\/+$/, "") || "/";
+
+    // 工作流內部寫入端點（不開放瀏覽器 CORS，須驗證 Bearer Token）
+    if (pathname.startsWith("/internal/")) {
+      if (request.headers.has("Origin")) {
+        return jsonResponse({ error: "Browser origin not allowed on internal route" }, { status: 403 });
+      }
+      const auth = await verifyBearerToken(request, env);
+      if (!auth.ok) {
+        return jsonResponse({ error: auth.error }, { status: auth.status });
+      }
+      try {
+        if (pathname === "/internal/versions" && request.method === "GET") {
+          return await handleInternalVersions(env);
+        }
+        if (pathname === "/internal/push" && request.method === "POST") {
+          return await handleInternalPush(request, env);
+        }
+        return jsonResponse({ error: "Internal endpoint not found" }, { status: 404 });
+      } catch (err) {
+        console.error("[TonerWorker:Internal] Error:", err instanceof Error ? err.message : String(err));
+        return jsonResponse({ error: "Internal cache push failed" }, { status: 500 });
+      }
+    }
+
     const cors = resolveCorsHeaders(request, env);
     if (request.method === "OPTIONS") {
       if (cors.forbidden) {
@@ -693,10 +507,7 @@ export default {
       return jsonResponse({ error: "Method not allowed" }, { status: 405, corsHeaders: cors.headers });
     }
 
-    const url = new URL(request.url);
-    const pathname = url.pathname.replace(/\/+$/, "") || "/";
     const ver = sanitizeVersionToken(url.searchParams.get("v"));
-
     const shortBrowserTtl = Math.max(60, Number(env.SHORT_BROWSER_TTL_SEC) || DEFAULT_SHORT_BROWSER_TTL_SEC);
     const shortEdgeTtl = Math.max(60, Number(env.SHORT_EDGE_TTL_SEC) || DEFAULT_SHORT_EDGE_TTL_SEC);
     const itemBrowserTtl = Math.max(3600, Number(env.ITEM_BROWSER_TTL_SEC) || DEFAULT_ITEM_BROWSER_TTL_SEC);
@@ -705,105 +516,82 @@ export default {
     try {
       if (pathname === "/health" || pathname === "/") {
         return jsonResponse(
-          { ok: true, mode: "cloudflare-two-tier-cache" },
+          { ok: true, mode: "cloudflare-kv-push-cache" },
           { status: 200, browserTtlSec: 60, edgeTtlSec: 60, corsHeaders: cors.headers }
         );
       }
 
-      // 短快取（10-15 分鐘）：目錄 + 24h 焦點 + 系統狀態
+      const kv = ensureKvBinding(env);
+
+      // 短快取（10–15 分鐘）：目錄 + 24h 焦點 + 系統狀態
       if (pathname === "/api/manifest") {
         const bucket = Math.floor(Date.now() / (shortEdgeTtl * 1000));
-        return await handleWithEdgeCache(
+        return await serveKvTextWithEdgeCache(
           ctx,
           cors.headers,
           `/api/manifest?b=${bucket}`,
-          { browserTtlSec: shortBrowserTtl, edgeTtlSec: shortEdgeTtl },
-          () => fetchManifestFromFirestore(env)
+          kv,
+          KV_KEY_MANIFEST,
+          { browserTtlSec: shortBrowserTtl, edgeTtlSec: shortEdgeTtl }
         );
       }
 
-      if (pathname === "/api/sync-meta") {
-        const bucket = Math.floor(Date.now() / (shortEdgeTtl * 1000));
-        return await handleWithEdgeCache(
-          ctx,
-          cors.headers,
-          `/api/sync-meta?b=${bucket}`,
-          { browserTtlSec: shortBrowserTtl, edgeTtlSec: shortEdgeTtl },
-          () => fetchSyncMetaFromFirestore(env)
-        );
+      if (pathname === "/api/sync-meta" || pathname === "/api/system-status") {
+        const mf = await kv.get(KV_KEY_MANIFEST, "json");
+        if (!mf || typeof mf !== "object") {
+          return jsonResponse({ error: "Not cached" }, { status: 404, browserTtlSec: 60, edgeTtlSec: 60, corsHeaders: cors.headers });
+        }
+        const payload = pathname === "/api/sync-meta" ? { syncMeta: mf.syncMeta || {} } : mf.systemStatus || null;
+        if (payload === null) {
+          return jsonResponse({ error: "Not cached" }, { status: 404, browserTtlSec: 60, edgeTtlSec: 60, corsHeaders: cors.headers });
+        }
+        return jsonResponse(payload, {
+          status: 200,
+          browserTtlSec: shortBrowserTtl,
+          edgeTtlSec: shortEdgeTtl,
+          corsHeaders: cors.headers,
+        });
       }
 
-      if (pathname === "/api/system-status") {
-        const key = ver ? `/api/system-status?v=${ver}` : `/api/system-status?b=${Math.floor(Date.now() / (shortEdgeTtl * 1000))}`;
-        return await handleWithEdgeCache(
-          ctx,
-          cors.headers,
-          key,
-          { browserTtlSec: shortBrowserTtl, edgeTtlSec: shortEdgeTtl },
-          () => fetchSystemStatusFromFirestore(env)
-        );
-      }
-
-      // 長快取（24 小時瀏覽器 / 7 天 Cloudflare）：單篇選讀與正刊
+      // 長快取（24 小時瀏覽器 / 7 天 Cloudflare）：單篇選讀與正刊（純讀 KV，漏失直接 404）
       if (pathname.startsWith("/api/article/")) {
         const docId = decodeURIComponent(pathname.slice("/api/article/".length));
         if (!VALID_DOC_ID_RE.test(docId)) {
           return jsonResponse({ error: "Invalid article id" }, { status: 400, corsHeaders: cors.headers });
         }
         const cacheKey = ver ? `/api/article/${docId}?v=${ver}` : `/api/article/${docId}`;
-        return await handleWithEdgeCache(
+        return await serveKvTextWithEdgeCache(
           ctx,
           cors.headers,
           cacheKey,
+          kv,
+          `${KV_PREFIX_ARTICLE}${docId}`,
           {
             browserTtlSec: ver ? itemBrowserTtl : shortBrowserTtl,
             edgeTtlSec: ver ? itemEdgeTtl : shortEdgeTtl,
             immutable: Boolean(ver),
-          },
-          () => fetchSingleArticleFromFirestore(env, docId)
+          }
         );
       }
 
-      // 長快取（24 小時瀏覽器 / 7 天 Cloudflare）：單一議題
+      // 長快取（24 小時瀏覽器 / 7 天 Cloudflare）：單一議題（純讀 KV，漏失直接 404）
       if (pathname.startsWith("/api/topic/")) {
         const docId = decodeURIComponent(pathname.slice("/api/topic/".length));
         if (!VALID_DOC_ID_RE.test(docId)) {
           return jsonResponse({ error: "Invalid topic id" }, { status: 400, corsHeaders: cors.headers });
         }
         const cacheKey = ver ? `/api/topic/${docId}?v=${ver}` : `/api/topic/${docId}`;
-        return await handleWithEdgeCache(
+        return await serveKvTextWithEdgeCache(
           ctx,
           cors.headers,
           cacheKey,
+          kv,
+          `${KV_PREFIX_TOPIC}${docId}`,
           {
             browserTtlSec: ver ? itemBrowserTtl : shortBrowserTtl,
             edgeTtlSec: ver ? itemEdgeTtl : shortEdgeTtl,
             immutable: Boolean(ver),
-          },
-          () => fetchSingleTopicFromFirestore(env, docId)
-        );
-      }
-
-      // 舊集合整包端點（相容保留）
-      if (pathname === "/api/articles") {
-        const cacheKey = ver ? `/api/articles?v=${ver}` : `/api/articles?b=${Math.floor(Date.now() / (shortEdgeTtl * 1000))}`;
-        return await handleWithEdgeCache(
-          ctx,
-          cors.headers,
-          cacheKey,
-          { browserTtlSec: ver ? 3600 : shortBrowserTtl, edgeTtlSec: ver ? itemBrowserTtl : shortEdgeTtl },
-          () => fetchArticlesFromFirestore(env)
-        );
-      }
-
-      if (pathname === "/api/topics") {
-        const cacheKey = ver ? `/api/topics?v=${ver}` : `/api/topics?b=${Math.floor(Date.now() / (shortEdgeTtl * 1000))}`;
-        return await handleWithEdgeCache(
-          ctx,
-          cors.headers,
-          cacheKey,
-          { browserTtlSec: ver ? 3600 : shortBrowserTtl, edgeTtlSec: ver ? itemBrowserTtl : shortEdgeTtl },
-          () => fetchTopicsFromFirestore(env)
+          }
         );
       }
 
@@ -811,7 +599,7 @@ export default {
     } catch (err) {
       console.error("[TonerWorker] Error:", err instanceof Error ? err.message : String(err));
       return jsonResponse(
-        { error: "Upstream cache service unavailable" },
+        { error: "Cache service unavailable" },
         { status: 502, corsHeaders: cors.headers }
       );
     }

@@ -7,7 +7,7 @@ on:
     paths:
       - "docs/**"
   schedule:
-    # GitHub Actions cron 為 UTC；每小時 07、27、47 分執行（每 20 分鐘一次，避開整點尖峰；常態僅寫入 Cloud Firestore 臨時資料庫，每日一次依日期寫回 pages_publisher 歸檔）
+    # GitHub Actions cron 為 UTC；維持每 20 分鐘抓取 RSS 並比對上次歸檔時間，超過 11:45 / 19:15 且該時段尚未歸檔即自動寫回 GitHub（不綁死單一觸發分鐘）
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
     inputs:
@@ -17,12 +17,12 @@ on:
         default: false
         type: boolean
       force_github_sync:
-        description: "強制本次執行後立即寫回 GitHub 歸檔並同步前端設定（忽略每日一次限制）"
+        description: "強制本次執行後立即寫回 GitHub 歸檔並同步前端設定（忽略每日兩次時段限制）"
         required: false
         default: false
         type: boolean
       mode:
-        description: "執行模式 (full / digest / neutralize / summary / dry-run)"
+        description: "執行模式 (full / digest / neutralize / summary / dry-run / push-cache)"
         required: true
         default: "full"
         type: choice
@@ -32,6 +32,7 @@ on:
           - neutralize
           - summary
           - dry-run
+          - push-cache
       minutes:
         description: "RSS 時間窗（分鐘，預設 25）"
         required: false
@@ -127,7 +128,7 @@ jobs:
         run: python scripts/pipeline/main.py --reset
 
       - name: Run news pipeline (write to Cloud Firestore temp DB)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'push-cache'
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
@@ -165,9 +166,26 @@ jobs:
               ;;
           esac
 
-      - name: Check & prepare daily GitHub archive sync
+      - name: Push supplement cache to Cloudflare KV (pre-sync)
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        working-directory: main-repo
+        env:
+          TZ: Asia/Taipei
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
+          CLOUDFLARE_PUSH_TOKEN: ${{ secrets.CLOUDFLARE_PUSH_TOKEN }}
+        run: |
+          PUSH_ARGS=""
+          if [ "${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'push-cache' || inputs.force_github_sync) }}" = "true" ]; then
+            PUSH_ARGS="--force"
+          fi
+          python scripts/pipeline/push_cloudflare.py $PUSH_ARGS
+
+      - name: Check & prepare twice-daily GitHub archive sync (11:45 / 19:15)
         id: prep_sync
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
@@ -179,7 +197,7 @@ jobs:
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force_github_sync }}" = "true" ]; then
             EXTRA_ARGS="--force"
           fi
-          python scripts/pipeline/sync_github.py --prepare $EXTRA_ARGS --github-output "$GITHUB_OUTPUT"
+          python scripts/pipeline/sync_github.py --prepare --sync-slots "11:45,19:15" $EXTRA_ARGS --github-output "$GITHUB_OUTPUT"
 
       - name: Generate frontend firebase-config.json (Cloudflare cache proxy endpoint only)
         working-directory: main-repo
@@ -365,6 +383,18 @@ jobs:
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
         run: python scripts/pipeline/sync_github.py --finalize
+
+      - name: Refresh Cloudflare KV manifest after GitHub archive sync
+        if: steps.prep_sync.outputs.should_sync == 'true' && success()
+        working-directory: main-repo
+        env:
+          TZ: Asia/Taipei
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
+          FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
+          CLOUDFLARE_PUSH_TOKEN: ${{ secrets.CLOUDFLARE_PUSH_TOKEN }}
+        run: python scripts/pipeline/push_cloudflare.py --post-sync
 
       - name: Release sync lock if GitHub push failed
         if: steps.prep_sync.outputs.should_sync == 'true' && failure()

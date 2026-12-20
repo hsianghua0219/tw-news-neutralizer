@@ -102,15 +102,90 @@ def _is_lock_active(state_val: str, started_at_raw: str, stale_minutes: int, now
     return elapsed < stale_minutes
 
 
+DEFAULT_SYNC_SLOTS: tuple[str, ...] = ("11:45", "19:15")
+
+
+def _parse_sync_slots(raw_slots: str | tuple[str, ...] | list[str] | None) -> list[tuple[int, int, str]]:
+    if raw_slots is None:
+        items = list(DEFAULT_SYNC_SLOTS)
+    elif isinstance(raw_slots, str):
+        items = [s.strip() for s in raw_slots.split(",") if s.strip()]
+    else:
+        items = [str(s).strip() for s in raw_slots if str(s).strip()]
+
+    parsed: list[tuple[int, int, str]] = []
+    for item in items:
+        m = re.fullmatch(r"(\d{1,2}):(\d{2})", item)
+        if not m:
+            continue
+        hh, mm = int(m.group(1)), int(m.group(2))
+        if 0 <= hh <= 23 and 0 <= mm <= 59:
+            parsed.append((hh, mm, f"{hh:02d}{mm:02d}"))
+    parsed.sort(key=lambda x: (x[0], x[1]))
+    return parsed or [(11, 45, "1145"), (19, 15, "1915")]
+
+
+def resolve_due_sync_checkpoint(
+    base_dt: datetime,
+    sync_slots: str | tuple[str, ...] | list[str] | None = None,
+) -> tuple[datetime, str]:
+    """
+    依 `base_dt`（台北時間）回傳「最近一個已到達之歸檔時間點 `(checkpoint_dt, slot_code)`」，
+    會同時檢查前一日與當日所有時段（例如 11:45、19:15），確保漏掉的時段也能在下一次工作流自動補歸檔。
+    """
+    local_dt = base_dt.astimezone(TAIPEI_TZ)
+    slots = _parse_sync_slots(sync_slots)
+    candidates: list[tuple[datetime, str]] = []
+    for day_offset in (-1, 0):
+        d = local_dt.date() + timedelta(days=day_offset)
+        for hh, mm, code in slots:
+            cp_dt = datetime(d.year, d.month, d.day, hh, mm, 0, tzinfo=TAIPEI_TZ)
+            if cp_dt <= local_dt:
+                candidates.append((cp_dt, f"{d.strftime('%Y-%m-%d')}_{code}"))
+    candidates.sort(key=lambda x: x[0])
+    return candidates[-1]
+
+
+def resolve_due_sync_slot(
+    base_dt: datetime,
+    sync_slots: str | tuple[str, ...] | list[str] | None = None,
+) -> str:
+    """回傳截至 `base_dt`（台北時間）最近一個已到達的歸檔槽位代碼（例如 `2026-12-20_1145`）。"""
+    _, slot_code = resolve_due_sync_checkpoint(base_dt, sync_slots=sync_slots)
+    return slot_code
+
+
+def _resolve_last_sync_datetime(meta: dict[str, str], sync_slots: str | tuple[str, ...] | list[str] | None = None) -> tuple[datetime | None, str]:
+    last_at_dt = parse_iso_taipei(meta.get("last_github_sync_at"))
+    explicit_slot = str(meta.get("last_github_sync_slot") or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}_\d{4}", explicit_slot):
+        explicit_slot = resolve_due_sync_slot(last_at_dt, sync_slots=sync_slots) if last_at_dt is not None else ""
+
+    if last_at_dt is None:
+        last_date = str(meta.get("last_github_sync_date") or "").strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", last_date):
+            slots = _parse_sync_slots(sync_slots)
+            hh, mm, code = slots[0]
+            y, m, d = (int(x) for x in last_date.split("-"))
+            last_at_dt = datetime(y, m, d, hh, mm, 0, tzinfo=TAIPEI_TZ)
+            if not explicit_slot:
+                explicit_slot = f"{last_date}_{code}"
+
+    return last_at_dt, explicit_slot
+
+
 def check_should_sync(
     meta: dict[str, str],
     now_dt: datetime | None = None,
     *,
     force: bool = False,
     sync_hour: int = 0,
+    sync_slots: str | tuple[str, ...] | list[str] | None = None,
 ) -> tuple[bool, str]:
     """
-    依 `sync_meta` 的寫入鎖狀態與 `last_github_sync_at` / `last_github_sync_date` 判斷是否應觸發每日 GitHub 同步。
+    依 `sync_meta` 的上次歸檔時間 (`last_github_sync_at`) 比對最近已到的歸檔時段（預設 11:45 / 19:15）：
+    - 已到達時段且上次歸檔時間早於該時段（尚未歸過）-> 觸發歸檔
+    - 上次歸檔時間已大於等於該時段（已歸過）-> 略過
     """
     base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
 
@@ -139,16 +214,15 @@ def check_should_sync(
     if base_dt.hour < safe_hour:
         return False, f"before_sync_hour_{safe_hour:02d}"
 
-    today_str = base_dt.strftime("%Y-%m-%d")
-    last_date = str(meta.get("last_github_sync_date") or "").strip()
-    if last_date and last_date >= today_str:
-        return False, "already_synced_today"
+    checkpoint_dt, target_slot = resolve_due_sync_checkpoint(base_dt, sync_slots=sync_slots)
+    last_sync_dt, last_slot = _resolve_last_sync_datetime(meta, sync_slots=sync_slots)
 
-    last_at_dt = parse_iso_taipei(meta.get("last_github_sync_at"))
-    if last_at_dt is not None and last_at_dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d") >= today_str:
-        return False, "already_synced_today"
+    if last_sync_dt is not None and last_sync_dt >= checkpoint_dt:
+        return False, f"already_synced_slot_{target_slot}"
+    if last_sync_dt is None and last_slot and last_slot >= target_slot:
+        return False, f"already_synced_slot_{target_slot}"
 
-    return True, "due_daily_sync"
+    return True, f"due_slot_{target_slot}"
 
 
 def prepare_github_archive(
@@ -160,9 +234,10 @@ def prepare_github_archive(
     now_dt: datetime | None = None,
     force: bool = False,
     sync_hour: int = 0,
+    sync_slots: str | tuple[str, ...] | list[str] | None = None,
 ) -> dict[str, Any]:
     """
-    第一階段：檢查鎖與最後同步時間，若符合條件則將 Firestore 資料依嚴格日期輸出至本地歸檔目錄。
+    第一階段：檢查鎖與尖峰歸檔時段（11:45 / 19:15），若符合條件則將 Firestore 資料依嚴格日期輸出至本地歸檔目錄。
     """
     if not is_firestore_configured(require_write=True):
         return {"should_sync": False, "reason": "firestore_not_configured"}
@@ -173,14 +248,21 @@ def prepare_github_archive(
 
     client = get_firestore_client(require_write=True)
     meta = client.get_sync_meta()
-    should_sync, reason = check_should_sync(meta, now_dt=base_dt, force=force, sync_hour=sync_hour)
+    should_sync, reason = check_should_sync(
+        meta,
+        now_dt=base_dt,
+        force=force,
+        sync_hour=sync_hour,
+        sync_slots=sync_slots,
+    )
     if not should_sync:
-        print(f"[每日同步略過] 原因：{reason}（最後同步：{meta.get('last_github_sync_at') or '尚未'}）")
+        print(f"[歸檔同步略過] 原因：{reason}（最後同步：{meta.get('last_github_sync_at') or '尚未'}）")
         return {
             "should_sync": False,
             "reason": reason,
             "last_github_sync_at": meta.get("last_github_sync_at") or "",
         }
+    target_slot = resolve_due_sync_slot(base_dt, sync_slots=sync_slots)
 
     client.set_sync_meta({"sync_state": "syncing", "sync_started_at": now_iso}, updated_at=now_iso)
     recheck_meta = client.get_sync_meta()
@@ -316,6 +398,7 @@ def prepare_github_archive(
     manifest = {
         "sync_at": now_iso,
         "sync_date": today_str,
+        "sync_slot": target_slot,
         "reason": reason,
         "articles_exported": articles_exported,
         "skipped_digest_articles": skipped_digest_articles,
@@ -482,35 +565,42 @@ def finalize_github_archive(
         clean_status["last_github_sync_at"] = sync_at
         client.upsert_documents("system_status", [("main", clean_status)])
 
+    sync_slot = str(manifest.get("sync_slot") or resolve_due_sync_slot(base_dt) or "").strip()
+
+    sync_meta_updates = {
+        "last_github_sync_at": sync_at,
+        "last_github_sync_date": sync_date,
+        "sync_state": "idle",
+        "last_github_sync_summary": json.dumps(
+            {
+                "articles_exported": manifest.get("articles_exported", 0),
+                "skipped_digest_articles": manifest.get("skipped_digest_articles", 0),
+                "logs_exported": manifest.get("logs_exported", 0),
+                "pruned_articles": pruned_articles,
+                "pruned_digests": pruned_digests,
+                "pruned_logs": pruned_logs,
+                "pruned_stage_cache": pruned_stage_cache,
+            },
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ),
+    }
+    if sync_slot:
+        sync_meta_updates["last_github_sync_slot"] = sync_slot
+
     client.set_sync_meta(
-        {
-            "last_github_sync_at": sync_at,
-            "last_github_sync_date": sync_date,
-            "sync_state": "idle",
-            "last_github_sync_summary": json.dumps(
-                {
-                    "articles_exported": manifest.get("articles_exported", 0),
-                    "skipped_digest_articles": manifest.get("skipped_digest_articles", 0),
-                    "logs_exported": manifest.get("logs_exported", 0),
-                    "pruned_articles": pruned_articles,
-                    "pruned_digests": pruned_digests,
-                    "pruned_logs": pruned_logs,
-                    "pruned_stage_cache": pruned_stage_cache,
-                },
-                ensure_ascii=False,
-                separators=(",", ":"),
-            ),
-        },
+        sync_meta_updates,
         updated_at=base_dt.isoformat(timespec="seconds"),
     )
     print(
-        f"[每日同步完成] last_github_sync_at={sync_at}｜"
+        f"[歸檔同步完成] last_github_sync_at={sync_at}（slot={sync_slot or 'manual'}）｜"
         f"清理逾期待留長文正刊 {pruned_articles} 筆、選讀 {pruned_digests} 筆、日誌 {pruned_logs} 筆、階段暫存 {pruned_stage_cache} 筆"
     )
     return {
         "finalized": True,
         "last_github_sync_at": sync_at,
         "last_github_sync_date": sync_date,
+        "last_github_sync_slot": sync_slot,
         "pruned_articles": pruned_articles,
         "pruned_digests": pruned_digests,
         "pruned_logs": pruned_logs,
@@ -530,13 +620,19 @@ def abort_github_sync(now_dt: datetime | None = None) -> dict[str, Any]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Cloud Firestore -> GitHub 每日一次歸檔同步工具")
+    parser = argparse.ArgumentParser(description="Cloud Firestore -> GitHub 每日兩次尖峰歸檔同步工具（預設 11:45 / 19:15）")
     parser.add_argument("--check", action="store_true", help="僅檢查目前是否應觸發同步")
     parser.add_argument("--prepare", action="store_true", help="執行同步第一階段：輸出 Firestore 資料至本地歸檔")
     parser.add_argument("--finalize", action="store_true", help="執行同步第二階段：標記已同步與寫入最後同步時間")
     parser.add_argument("--abort", action="store_true", help="釋放 sync_state 鎖定（不更新同步時間）")
-    parser.add_argument("--force", action="store_true", help="忽略每日一次限制強制同步（仍受寫入鎖保護）")
+    parser.add_argument("--force", action="store_true", help="忽略每日兩次時段限制強制同步（仍受寫入鎖保護）")
     parser.add_argument("--sync-hour", type=int, default=0, help="每日允許同步之最小台北小時（0-23，預設 0）")
+    parser.add_argument(
+        "--sync-slots",
+        type=str,
+        default=",".join(DEFAULT_SYNC_SLOTS),
+        help="每日允許歸檔的台北時間槽位（逗號分隔 HH:MM，預設 11:45,19:15）",
+    )
     parser.add_argument("--docs-dir", type=str, default="docs", help="前端根目錄")
     parser.add_argument("--log-dir", type=str, default="output", help="日誌輸出根目錄")
     parser.add_argument("--pool-file", type=str, default="output/topic_candidate_pool.json", help="候選權重池檔案路徑")
@@ -550,7 +646,12 @@ def main() -> None:
     if args.check:
         if is_firestore_configured(require_write=False):
             meta = get_firestore_client(require_write=False).get_sync_meta()
-            ok, reason = check_should_sync(meta, force=args.force, sync_hour=args.sync_hour)
+            ok, reason = check_should_sync(
+                meta,
+                force=args.force,
+                sync_hour=args.sync_hour,
+                sync_slots=args.sync_slots,
+            )
             result = {"should_sync": ok, "reason": reason, "last_github_sync_at": meta.get("last_github_sync_at", "")}
         else:
             result = {"should_sync": False, "reason": "firestore_not_configured"}
@@ -562,6 +663,7 @@ def main() -> None:
             manifest_file=args.manifest,
             force=args.force,
             sync_hour=args.sync_hour,
+            sync_slots=args.sync_slots,
         )
     elif args.finalize:
         result = finalize_github_archive(
