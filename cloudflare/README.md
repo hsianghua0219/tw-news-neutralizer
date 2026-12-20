@@ -1,9 +1,10 @@
-# Cloudflare Worker 快取代理部署指南（零公開 API Key 架構）
+# Cloudflare Worker 快取代理部署指南（兩層長短快取・零公開 API Key）
 
-此 Worker 作為前端與 Cloud Firestore 之間的唯一邊緣代理與快取層：
+此 Worker 作為前端與 Cloud Firestore 之間的唯一邊緣代理與雙層快取層：
 - 使用 **Service Account OAuth2 JWT**（Web Crypto `RS256`）向 Firestore 讀取資料。
-- 前端只呼叫此 Worker（`/api/sync-meta`、`/api/system-status`、`/api/articles`、`/api/topics`），完全不載入 Firebase SDK、不帶任何 `apiKey`、也不直連 `firestore.googleapis.com`。
-- `firestore.rules` 可維持全部鎖死（`allow read, write: if false;`）。
+- **短快取（10–15 分鐘）**：`/api/manifest`（目錄索引 + 24 小時焦點 + 系統狀態）。
+- **長快取（瀏覽器 24 小時 / Cloudflare 7 天 `immutable`）**：`/api/article/:id?v=...`、`/api/topic/:id?v=...`；只有後端個別改寫內容導致該筆 `v` 變動時，才會向 Firestore 重抓該筆。
+- 前端完全不載入 Firebase SDK、不帶任何 `apiKey`、也不直連 `firestore.googleapis.com`，`firestore.rules` 可維持全部鎖死。
 
 ## 部署步驟
 

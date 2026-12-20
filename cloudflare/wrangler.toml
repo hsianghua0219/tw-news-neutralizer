@@ -2,12 +2,18 @@ name = "toner-firestore-cache"
 main = "worker.js"
 compatibility_date = "2026-04-01"
 
+[cache]
+enabled = true
+
 [vars]
 # 僅允許這些前端網域跨來源呼叫（正式部署請務必設定；多個網域以逗號分隔）
 ALLOWED_ORIGINS = "https://hsianghua0219.github.io"
-SYNC_META_TTL_SEC = "120"
-VERSIONED_DATA_TTL_SEC = "3600"
-UNVERSIONED_DATA_TTL_SEC = "120"
+# 短快取：焦點（system_status）與目錄（manifest / sync-meta），預設瀏覽器 10 分鐘、Cloudflare 15 分鐘
+SHORT_BROWSER_TTL_SEC = "600"
+SHORT_EDGE_TTL_SEC = "900"
+# 長快取：單篇選讀 / 正刊 / 單一議題（依版本號 ?v= 不可變快取），預設瀏覽器 24 小時、Cloudflare 7 天
+ITEM_BROWSER_TTL_SEC = "86400"
+ITEM_EDGE_TTL_SEC = "604800"
 
 # 請透過 `wrangler secret put` 設定以下機密變數（切勿明碼寫入此檔）：
 # - FIREBASE_SERVICE_ACCOUNT_JSON : Google Cloud Service Account JSON 內容

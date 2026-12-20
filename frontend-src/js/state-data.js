@@ -1501,7 +1501,10 @@
           }
         }
         const isMutable = !artYYMMDD || artYYMMDD === todayYYMMDD || (lastSyncYYMMDD && artYYMMDD === lastSyncYYMMDD);
-        const fetchOpts = isMutable && syncVer ? { version: syncVer, cache: "default" } : { cache: "default" };
+        const itemVer = toStaticVersionToken(baseItem.updated_at || baseItem.generated_at || "");
+        const fetchOpts = isMutable && (itemVer || syncVer)
+          ? { version: itemVer || syncVer, cache: "default" }
+          : { cache: "default" };
 
         let fullObj = baseItem.article_file ? await fetchJsonOrNull(baseItem.article_file, fetchOpts) : null;
         if (!fullObj && artYYMMDD) {
@@ -1536,7 +1539,7 @@
 
   async function loadSystemStatus() {
     const fsPromise = fetchFirestoreData();
-    const localPromise = fetchJsonOrNull("./system_status.json", { cache: "no-cache" });
+    const localPromise = fetchJsonOrNull("./system_status.json", { cache: "default" });
 
     const [fsData, initialLocal] = await Promise.all([fsPromise, localPromise]);
     const fsStatus = fsData?.systemStatus && typeof fsData.systemStatus === "object" ? fsData.systemStatus : null;

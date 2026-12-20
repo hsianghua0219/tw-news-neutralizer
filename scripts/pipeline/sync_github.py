@@ -463,7 +463,7 @@ def finalize_github_archive(
             if not isinstance(raw_stage, dict):
                 continue
             sid = str(raw_stage.get("_doc_id") or raw_stage.get("chunk_key") or "").strip()
-            if not sid or sid == DEDUP_STATE_DOC_ID:
+            if not sid or sid in {DEDUP_STATE_DOC_ID, "public_manifest"}:
                 continue
             st_dt = parse_iso_taipei(raw_stage.get("updated_at"))
             if st_dt is None or st_dt.date() < stage_cutoff.date():
@@ -471,6 +471,11 @@ def finalize_github_archive(
         if stale_stage_ids:
             client.delete_documents("stage_cache", stale_stage_ids)
             pruned_stage_cache = len(stale_stage_ids)
+
+    try:
+        client.rebuild_public_manifest(updated_at=sync_at)
+    except Exception as mf_exc:
+        print(f"[警告] 每日歸檔後更新 public_manifest 失敗：{mf_exc}")
 
     clean_status = {k: v for k, v in status_doc.items() if k != "_doc_id"}
     if clean_status:

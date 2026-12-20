@@ -485,6 +485,74 @@ class FirestoreClient:
             ))
         return self.upsert_documents("sync_meta", items)
 
+    def rebuild_public_manifest(
+        self,
+        *,
+        article_docs: list[dict[str, Any]] | None = None,
+        topic_docs: list[dict[str, Any]] | None = None,
+        updated_at: str = "",
+    ) -> dict[str, Any]:
+        """建立單一精簡公開目錄文件 (`stage_cache/public_manifest`) 供 Cloudflare Worker 短快取索引使用。"""
+        ts = updated_at or datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
+        raw_articles = article_docs if article_docs is not None else self.list_collection_docs("articles")
+        raw_topics = topic_docs if topic_docs is not None else self.list_collection_docs("topics")
+
+        articles_idx: list[dict[str, str]] = []
+        for doc in raw_articles:
+            if not isinstance(doc, dict):
+                continue
+            fp = str(doc.get("fp") or "").strip()
+            if not fp or str(doc.get("synced_to_github") or "").strip() == "1":
+                continue
+            doc_id = str(doc.get("_doc_id") or to_firestore_doc_id(fp)).strip()
+            ver = to_cache_version_token(
+                doc.get("updated_at") or doc.get("generated_at") or doc.get("published_at") or ""
+            ) or "1"
+            articles_idx.append({"id": doc_id, "fp": fp, "v": ver})
+
+        topics_idx: list[dict[str, str]] = []
+        for doc in raw_topics:
+            if not isinstance(doc, dict):
+                continue
+            tid = str(doc.get("id") or "").strip()
+            if not tid and not doc.get("issue_title"):
+                continue
+            doc_id = str(doc.get("_doc_id") or to_firestore_doc_id(tid)).strip()
+            ver = to_cache_version_token(doc.get("updated_at") or doc.get("created_at") or "") or "1"
+            topics_idx.append({"id": doc_id, "v": ver})
+
+        manifest_obj = {
+            "updated_at": ts,
+            "articles": articles_idx,
+            "topics": topics_idx,
+        }
+        if self.can_write:
+            self.upsert_documents(
+                "stage_cache",
+                [
+                    (
+                        "public_manifest",
+                        {
+                            "chunk_key": "public_manifest",
+                            "value": json.dumps(manifest_obj, ensure_ascii=False, separators=(",", ":")),
+                            "updated_at": ts,
+                        },
+                    )
+                ],
+            )
+        return manifest_obj
+
+
+def to_cache_version_token(raw: Any) -> str:
+    """將時間戳記或識別字串正規化為單一版本 token（與前端 toCacheVersionToken 一致）。"""
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    digits = re.sub(r"\D+", "", s)
+    if len(digits) >= 8:
+        return digits[:14]
+    return re.sub(r"[^a-zA-Z0-9_-]", "", s)[:24]
+
 
 _client_lock = threading.Lock()
 _cached_client: tuple[tuple[str, str, str, str], FirestoreClient] | None = None

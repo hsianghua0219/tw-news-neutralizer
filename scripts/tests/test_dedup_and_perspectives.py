@@ -106,6 +106,36 @@ class _FakeFirestoreClient:
                 removed.append(doc_id)
         self.deleted.append((collection, removed))
 
+    def rebuild_public_manifest(
+        self,
+        *,
+        article_docs: list[dict] | None = None,
+        topic_docs: list[dict] | None = None,
+        updated_at: str = "",
+    ) -> dict:
+        raw_articles = article_docs if article_docs is not None else self.list_collection_docs("articles")
+        raw_topics = topic_docs if topic_docs is not None else self.list_collection_docs("topics")
+        articles_idx = [
+            {
+                "id": str(doc.get("_doc_id") or doc.get("fp") or ""),
+                "fp": str(doc.get("fp") or ""),
+                "v": str(doc.get("updated_at") or "1"),
+            }
+            for doc in raw_articles
+            if doc.get("fp") and str(doc.get("synced_to_github") or "") != "1"
+        ]
+        topics_idx = [
+            {"id": str(doc.get("_doc_id") or doc.get("id") or ""), "v": str(doc.get("updated_at") or "1")}
+            for doc in raw_topics
+            if doc.get("id") or doc.get("issue_title")
+        ]
+        manifest_obj = {"updated_at": updated_at, "articles": articles_idx, "topics": topics_idx}
+        self.upsert_documents(
+            "stage_cache",
+            [("public_manifest", {"chunk_key": "public_manifest", "value": json.dumps(manifest_obj), "updated_at": updated_at})],
+        )
+        return manifest_obj
+
 
 def _make_event(
     fp: str,
@@ -727,6 +757,9 @@ class TestPublishAndArchiveProtection(unittest.TestCase):
                 self.assertNotIn("fp_digest_old", fake_client.collections["articles"])
                 self.assertNotIn("fp_merged", fake_client.collections["articles"])
                 self.assertIn(DEDUP_STATE_DOC_ID, fake_client.collections["stage_cache"])
+                self.assertIn("public_manifest", fake_client.collections["stage_cache"])
+                mf_data = json.loads(fake_client.collections["stage_cache"]["public_manifest"]["value"])
+                self.assertEqual([x["fp"] for x in mf_data["articles"]], ["fp_digest_recent"])
                 self.assertNotIn("stale_chunk", fake_client.collections["stage_cache"])
 
 

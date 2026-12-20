@@ -7,7 +7,12 @@ export const OperationType = {
   WRITE: "write",
 };
 
-const SYNC_META_STORAGE_KEY = "toner_cf_sync_meta_v2";
+const MANIFEST_STORAGE_KEY = "toner_cf_manifest_v1";
+const ITEM_CACHE_STORAGE_KEY = "toner_cf_item_cache_v1";
+const ITEM_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 天長快取（> 24 小時），僅隨個別項目版本號 v 變更失效
+const MAX_CACHED_ARTICLES = 160;
+const MAX_CACHED_TOPICS = 120;
+const FETCH_CONCURRENCY = 6;
 
 export function handleFirestoreError(error, operationType, path) {
   const errInfo = {
@@ -56,7 +61,7 @@ export async function loadFirebaseConfig() {
   );
   const rawBucket = Number(fileCfg.firestoreCacheBucketSec);
   const firestoreCacheBucketSec =
-    Number.isFinite(rawBucket) && rawBucket >= 0 ? Math.floor(rawBucket) : 120;
+    Number.isFinite(rawBucket) && rawBucket >= 0 ? Math.floor(rawBucket) : 600;
 
   cachedConfig = {
     firestoreCacheBaseUrl,
@@ -82,7 +87,7 @@ export function toCacheVersionToken(raw) {
 
 /**
  * 判斷是否需要讀取歸檔前 Firestore 快取的「文章 / 系統狀態」：
- * 選讀（digest）不推進 GitHub 歸檔、僅保留於 Firestore 待留期間內，故維持向快取代理讀取未歸檔文件。
+ * 選讀（digest）不推進 GitHub 歸檔、僅保留於 Firestore 待留期間內，故維持向快取代理檢查目錄並只重抓有變更的單篇。
  */
 export function shouldFetchUnarchivedFromFirestore() {
   return true;
@@ -90,7 +95,7 @@ export function shouldFetchUnarchivedFromFirestore() {
 
 /**
  * 判斷是否需要從快取代理讀取「議題」：
- * 僅當議題最後更新時間晚於最後 GitHub 同步時間（或尚未有 GitHub 同步紀錄且存在議題更新時間）時才向代理請求；
+ * 僅當議題最後更新時間晚於最後 GitHub 同步時間（或尚未有 GitHub 同步紀錄且存在議題更新時間）時才向代理同步；
  * 否則議題沒有新異動，一律走 GitHub 靜態 topics.json。
  */
 export function shouldFetchTopicsFromFirestore(syncMeta = {}) {
@@ -102,14 +107,13 @@ export function shouldFetchTopicsFromFirestore(syncMeta = {}) {
 }
 
 export async function testConnection() {
-  // 前端不再直連 Firebase，連線驗證由 Cloudflare Worker 負責
   return true;
 }
 
-function loadSessionSyncMeta(bucketSec) {
+function loadSessionManifest(bucketSec) {
   if (!bucketSec || bucketSec <= 0) return null;
   try {
-    const raw = sessionStorage.getItem(SYNC_META_STORAGE_KEY);
+    const raw = sessionStorage.getItem(MANIFEST_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && Date.now() - Number(parsed.ts || 0) < bucketSec * 1000 && parsed.data) {
@@ -119,10 +123,67 @@ function loadSessionSyncMeta(bucketSec) {
   return null;
 }
 
-function saveSessionSyncMeta(data) {
+function saveSessionManifest(data) {
   try {
-    sessionStorage.setItem(SYNC_META_STORAGE_KEY, JSON.stringify({ ts: Date.now(), data }));
+    sessionStorage.setItem(MANIFEST_STORAGE_KEY, JSON.stringify({ ts: Date.now(), data }));
   } catch {}
+}
+
+function loadItemCache() {
+  try {
+    const raw = localStorage.getItem(ITEM_CACHE_STORAGE_KEY);
+    if (!raw) return { articles: {}, topics: {} };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return { articles: {}, topics: {} };
+    return {
+      articles: parsed.articles && typeof parsed.articles === "object" ? parsed.articles : {},
+      topics: parsed.topics && typeof parsed.topics === "object" ? parsed.topics : {},
+    };
+  } catch {
+    return { articles: {}, topics: {} };
+  }
+}
+
+function pruneBucket(bucket, activeIds, maxEntries, nowMs) {
+  const entries = Object.entries(bucket || {}).filter(([, val]) => {
+    if (!val || typeof val !== "object" || !val.data) return false;
+    return nowMs - Number(val.ts || 0) < ITEM_CACHE_TTL_MS;
+  });
+
+  // 優先保留仍在最新目錄中的項目，其次保留最近存取者
+  entries.sort((a, b) => {
+    const aActive = activeIds ? (activeIds.has(a[0]) ? 1 : 0) : 0;
+    const bActive = activeIds ? (activeIds.has(b[0]) ? 1 : 0) : 0;
+    if (aActive !== bActive) return bActive - aActive;
+    return Number(b[1]?.ts || 0) - Number(a[1]?.ts || 0);
+  });
+
+  const out = {};
+  for (const [k, v] of entries.slice(0, maxEntries)) {
+    out[k] = v;
+  }
+  return out;
+}
+
+function saveItemCache(cacheObj, activeArticleIds = null, activeTopicIds = null) {
+  const nowMs = Date.now();
+  const payload = {
+    articles: pruneBucket(cacheObj.articles, activeArticleIds, MAX_CACHED_ARTICLES, nowMs),
+    topics: pruneBucket(cacheObj.topics, activeTopicIds, MAX_CACHED_TOPICS, nowMs),
+  };
+
+  try {
+    localStorage.setItem(ITEM_CACHE_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // 若 localStorage 空間接近上限，減半保留筆數重試寫入
+    try {
+      const reduced = {
+        articles: pruneBucket(payload.articles, activeArticleIds, Math.floor(MAX_CACHED_ARTICLES / 3), nowMs),
+        topics: pruneBucket(payload.topics, activeTopicIds, Math.floor(MAX_CACHED_TOPICS / 2), nowMs),
+      };
+      localStorage.setItem(ITEM_CACHE_STORAGE_KEY, JSON.stringify(reduced));
+    } catch {}
+  }
 }
 
 async function fetchCacheableJson(url, { forceRefresh = false } = {}) {
@@ -138,131 +199,193 @@ async function fetchCacheableJson(url, { forceRefresh = false } = {}) {
   return res.json();
 }
 
-function normalizeCollectionDocs(payload) {
-  if (!payload) return [];
-  if (Array.isArray(payload)) return payload.filter((d) => d && typeof d === "object");
-  if (Array.isArray(payload.documents)) {
-    return payload.documents.filter((d) => d && typeof d === "object");
-  }
-  return [];
+async function mapWithConcurrency(items, limit, workerFn) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  const runWorker = async () => {
+    while (cursor < items.length) {
+      const idx = cursor;
+      cursor += 1;
+      results[idx] = await workerFn(items[idx], idx);
+    }
+  };
+  const workers = Array.from({ length: Math.min(limit, items.length) }, () => runWorker());
+  await Promise.all(workers);
+  return results;
 }
 
-function normalizeArticlesList(rawDocs) {
-  const articles = [];
-  for (const raw of rawDocs) {
-    if (!raw || typeof raw !== "object") continue;
-    const fp = String(raw.fp || "").trim();
-    if (!fp) continue;
-    if (String(raw.synced_to_github || "").trim() === "1") continue;
-    const clean = { ...raw };
-    delete clean.synced_to_github;
-    delete clean._doc_id;
-    clean._fromFirestore = true;
-    articles.push(clean);
-  }
-  return articles;
+function normalizeArticleDoc(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const fp = String(raw.fp || "").trim();
+  if (!fp) return null;
+  if (String(raw.synced_to_github || "").trim() === "1") return null;
+  const clean = { ...raw };
+  delete clean.synced_to_github;
+  delete clean._doc_id;
+  clean._fromFirestore = true;
+  return clean;
 }
 
-function normalizeTopicsList(rawDocs) {
-  const topics = [];
-  for (const raw of rawDocs) {
-    if (!raw || typeof raw !== "object") continue;
-    if (!raw.id && !raw.issue_title) continue;
-    const clean = { ...raw };
-    delete clean._doc_id;
-    topics.push(clean);
-  }
-  topics.sort((a, b) =>
+function normalizeTopicDoc(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  if (!raw.id && !raw.issue_title) return null;
+  const clean = { ...raw };
+  delete clean._doc_id;
+  return clean;
+}
+
+function sortTopicsList(topics) {
+  return [...topics].sort((a, b) =>
     String(b.updated_at || b.created_at || "").localeCompare(String(a.updated_at || a.created_at || ""))
   );
-  return topics;
 }
 
-function parseSyncMetaPayload(payload) {
-  if (payload && typeof payload === "object" && payload.syncMeta && typeof payload.syncMeta === "object") {
-    const out = {};
-    for (const [k, v] of Object.entries(payload.syncMeta)) {
-      const key = String(k || "").trim();
-      if (key) out[key] = String(v ?? "");
+async function resolveItemsWithLongCache(entries, cacheBucket, fetchPathPrefix, base, normalizer) {
+  const nowMs = Date.now();
+  const resolved = new Array(entries.length).fill(null);
+  const missingJobs = [];
+  let cacheMutated = false;
+
+  entries.forEach((entry, idx) => {
+    const id = String(entry?.id || "").trim();
+    const ver = String(entry?.v || "1").trim();
+    if (!id) return;
+
+    const hit = cacheBucket[id];
+    if (
+      hit &&
+      hit.v === ver &&
+      hit.data &&
+      nowMs - Number(hit.ts || 0) < ITEM_CACHE_TTL_MS
+    ) {
+      const normalized = normalizer(hit.data);
+      if (normalized) {
+        resolved[idx] = normalized;
+        return;
+      }
     }
-    return out;
+    missingJobs.push({ idx, id, ver });
+  });
+
+  if (missingJobs.length > 0) {
+    await mapWithConcurrency(missingJobs, FETCH_CONCURRENCY, async ({ idx, id, ver }) => {
+      const qs = ver ? `?v=${encodeURIComponent(ver)}` : "";
+      const url = `${base}${fetchPathPrefix}/${encodeURIComponent(id)}${qs}`;
+      try {
+        // 單篇／單議題帶版本號為不可變資源，瀏覽器直接吃 24h HTTP 快取，僅在 v 變動時抓新檔
+        const doc = await fetchCacheableJson(url, { forceRefresh: false });
+        const normalized = normalizer(doc);
+        if (normalized) {
+          resolved[idx] = normalized;
+          cacheBucket[id] = { v: ver, ts: nowMs, data: normalized };
+          cacheMutated = true;
+        }
+      } catch (err) {
+        console.warn(`[TonerCache] 讀取項目失敗 (${url}):`, err);
+      }
+    });
   }
-  const out = {};
-  for (const item of normalizeCollectionDocs(payload)) {
-    const key = String(item.key || item._doc_id || "").trim();
-    if (key) out[key] = String(item.value ?? "");
+
+  return {
+    items: resolved.filter(Boolean),
+    cacheMutated,
+    fetchedCount: missingJobs.length,
+    cachedCount: entries.length - missingJobs.length,
+  };
+}
+
+async function fetchManifest(cfg, { forceRefresh = false } = {}) {
+  const base = cfg.firestoreCacheBaseUrl;
+  if (!base) return null;
+
+  if (!forceRefresh) {
+    const sessionHit = loadSessionManifest(cfg.firestoreCacheBucketSec);
+    if (sessionHit) return sessionHit;
   }
-  return out;
+
+  const manifest = await fetchCacheableJson(`${base}/api/manifest`, { forceRefresh });
+  if (manifest && typeof manifest === "object") {
+    saveSessionManifest(manifest);
+  }
+  return manifest;
 }
 
 /**
- * Cloudflare Worker 唯讀快取代理路徑（無 Firebase SDK、無公開 API Key）：
- * 1. 先查 /api/sync-meta（可配合 sessionStorage 短 TTL 快取）
- * 2. 再依 version token（?v=...）向 Worker 取得可邊緣快取的 system-status / articles / topics
+ * 雙層快取代理讀取路徑（無 Firebase SDK、無公開 API Key）：
+ * 1. 短快取（10–15 分鐘）讀取 /api/manifest（取得目錄與 24h 焦點）
+ * 2. 比對 localStorage + HTTP 24h+ 長快取，僅對版本號 v 有變動的文章與議題個別抓取 /api/article/:id?v=...、/api/topic/:id?v=...
  */
 async function fetchViaCloudflareCache(cfg, { forceRefresh = false } = {}) {
   const base = cfg.firestoreCacheBaseUrl;
   if (!base) return null;
 
-  let syncMeta = !forceRefresh ? loadSessionSyncMeta(cfg.firestoreCacheBucketSec) : null;
-  if (!syncMeta) {
-    const metaPayload = await fetchCacheableJson(`${base}/api/sync-meta`, { forceRefresh });
-    syncMeta = parseSyncMetaPayload(metaPayload);
-    saveSessionSyncMeta(syncMeta);
+  const manifest = await fetchManifest(cfg, { forceRefresh });
+  if (!manifest || typeof manifest !== "object") return null;
+
+  const rawSyncMeta = manifest.syncMeta && typeof manifest.syncMeta === "object" ? manifest.syncMeta : {};
+  const syncMeta = {};
+  for (const [k, v] of Object.entries(rawSyncMeta)) {
+    const key = String(k || "").trim();
+    if (key) syncMeta[key] = String(v ?? "");
   }
 
-  const needPipeline = shouldFetchUnarchivedFromFirestore(syncMeta);
-  const needTopics = shouldFetchTopicsFromFirestore(syncMeta);
-
-  const pipelineVer =
-    [
-      toCacheVersionToken(syncMeta.last_pipeline_run_at || ""),
-      toCacheVersionToken(syncMeta.last_github_sync_at || ""),
-    ]
-      .filter(Boolean)
-      .join("_") || "live";
-  const topicsVer = toCacheVersionToken(syncMeta.topics_updated_at || syncMeta.last_github_sync_at || "live");
-  const statusVer = toCacheVersionToken(
-    syncMeta.ai_summary_updated_at || syncMeta.last_pipeline_run_at || syncMeta.last_github_sync_at || "live"
-  );
-
-  const statusUrl = statusVer
-    ? `${base}/api/system-status?v=${encodeURIComponent(statusVer)}`
-    : `${base}/api/system-status`;
-  const articlesUrl = pipelineVer
-    ? `${base}/api/articles?v=${encodeURIComponent(pipelineVer)}`
-    : `${base}/api/articles`;
-  const topicsUrl = topicsVer
-    ? `${base}/api/topics?v=${encodeURIComponent(topicsVer)}`
-    : `${base}/api/topics`;
-
-  const [statusPayload, rawArticlePayload, rawTopicPayload] = await Promise.all([
-    fetchCacheableJson(statusUrl, { forceRefresh }).catch(() => null),
-    needPipeline ? fetchCacheableJson(articlesUrl, { forceRefresh }) : Promise.resolve(null),
-    needTopics ? fetchCacheableJson(topicsUrl, { forceRefresh }) : Promise.resolve(null),
-  ]);
-
   let systemStatus = null;
-  if (statusPayload && typeof statusPayload === "object") {
-    systemStatus = { ...statusPayload };
+  if (manifest.systemStatus && typeof manifest.systemStatus === "object") {
+    systemStatus = { ...manifest.systemStatus };
     delete systemStatus._doc_id;
     if (syncMeta.last_github_sync_at && !systemStatus.last_github_sync_at) {
       systemStatus.last_github_sync_at = syncMeta.last_github_sync_at;
     }
   }
 
-  const articles = needPipeline ? normalizeArticlesList(normalizeCollectionDocs(rawArticlePayload)) : [];
-  const topics = needTopics ? normalizeTopicsList(normalizeCollectionDocs(rawTopicPayload)) : [];
+  const needPipeline = shouldFetchUnarchivedFromFirestore(syncMeta);
+  const needTopics = shouldFetchTopicsFromFirestore(syncMeta);
+
+  const articlesIndex = Array.isArray(manifest.articlesIndex) ? manifest.articlesIndex : [];
+  const topicsIndex = Array.isArray(manifest.topicsIndex) ? manifest.topicsIndex : [];
+
+  const itemCache = loadItemCache();
+
+  const [articlesRes, topicsRes] = await Promise.all([
+    needPipeline
+      ? resolveItemsWithLongCache(
+          articlesIndex,
+          itemCache.articles,
+          "/api/article",
+          base,
+          normalizeArticleDoc
+        )
+      : Promise.resolve({ items: [], cacheMutated: false, fetchedCount: 0, cachedCount: 0 }),
+    needTopics
+      ? resolveItemsWithLongCache(
+          topicsIndex,
+          itemCache.topics,
+          "/api/topic",
+          base,
+          normalizeTopicDoc
+        )
+      : Promise.resolve({ items: [], cacheMutated: false, fetchedCount: 0, cachedCount: 0 }),
+  ]);
+
+  const activeArticleIds = new Set(articlesIndex.map((x) => String(x?.id || "")).filter(Boolean));
+  const activeTopicIds = new Set(topicsIndex.map((x) => String(x?.id || "")).filter(Boolean));
+  if (articlesRes.cacheMutated || topicsRes.cacheMutated) {
+    saveItemCache(itemCache, activeArticleIds, activeTopicIds);
+  }
 
   return {
     syncMeta,
     systemStatus,
-    articles,
-    topics,
+    articles: articlesRes.items,
+    topics: sortTopicsList(topicsRes.items),
     routing: {
-      mode: "cloudflare-worker-cache",
+      mode: "cloudflare-two-tier-cache",
       fetchedPipelineFromFirestore: needPipeline,
       fetchedTopicsFromFirestore: needTopics,
+      articlesCacheHits: articlesRes.cachedCount,
+      articlesNetworkFetches: articlesRes.fetchedCount,
+      topicsCacheHits: topicsRes.cachedCount,
+      topicsNetworkFetches: topicsRes.fetchedCount,
     },
   };
 }
@@ -271,8 +394,26 @@ export async function fetchTopicsFallback() {
   const cfg = await loadFirebaseConfig();
   if (!cfg.firestoreCacheBaseUrl) return [];
   try {
-    const payload = await fetchCacheableJson(`${cfg.firestoreCacheBaseUrl}/api/topics`);
-    return normalizeTopicsList(normalizeCollectionDocs(payload));
+    const manifest = await fetchManifest(cfg, { forceRefresh: false });
+    const topicsIndex = Array.isArray(manifest?.topicsIndex) ? manifest.topicsIndex : [];
+    if (!topicsIndex.length) return [];
+
+    const itemCache = loadItemCache();
+    const res = await resolveItemsWithLongCache(
+      topicsIndex,
+      itemCache.topics,
+      "/api/topic",
+      cfg.firestoreCacheBaseUrl,
+      normalizeTopicDoc
+    );
+    if (res.cacheMutated) {
+      saveItemCache(
+        itemCache,
+        null,
+        new Set(topicsIndex.map((x) => String(x?.id || "")).filter(Boolean))
+      );
+    }
+    return sortTopicsList(res.items);
   } catch (error) {
     console.warn("[TonerCache] 議題快取代理讀取失敗：", error);
     return [];

@@ -194,7 +194,7 @@ jobs:
 
           base_cfg: dict[str, Any] = {
               "firestoreCacheBaseUrl": "",
-              "firestoreCacheBucketSec": 120,
+              "firestoreCacheBucketSec": 600,
           }
           cfg_path = Path("docs/firebase-config.json")
           if cfg_path.is_file():
