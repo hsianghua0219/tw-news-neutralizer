@@ -41,6 +41,7 @@ from pipeline.triage import (
     apply_post_routing,
     collect_candidates,
     filter_raw_candidates,
+    resolve_rss_window_minutes,
     run_triage,
 )
 from tools.tool_ai import now_taipei, parse_iso_taipei
@@ -60,7 +61,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--force-topic", action="store_true", help="忽略每日一次限制，強制執行議題追蹤")
     parser.add_argument("--enable-fulltext", action="store_true", help="對搜尋連結啟用 trafilatura 正文擷取與壓縮")
     parser.add_argument("--slot", type=str, default="", help="執行批次標籤（留空自動以時間戳記命名）")
-    parser.add_argument("--minutes", type=int, default=25, help="時間窗（分鐘，預設 25；未指定 --hours 時生效）")
+    parser.add_argument("--minutes", type=int, default=0, help="時間窗（分鐘；0 為自動依時間差+5分鐘，上限60分鐘）")
     parser.add_argument("--hours", type=int, default=None, help="時間窗（小時，選填；有指定時會覆寫 --minutes）")
     parser.add_argument("--threshold", type=float, default=0.42, help="關聯建圖門檻")
     parser.add_argument("--max-integrate", type=int, default=2, help="第一階段最多處理幾個批次（0 為全數，預設 2）")
@@ -114,10 +115,13 @@ def main() -> None:
 
     if args.hours is not None and args.hours > 0:
         effective_minutes = int(args.hours * 60)
-        effective_hours = int(args.hours)
     else:
-        effective_minutes = max(1, int(args.minutes or 25))
-        effective_hours = max(1, (effective_minutes + 59) // 60)
+        effective_minutes = resolve_rss_window_minutes(
+            explicit_minutes=args.minutes,
+            docs_dir=args.docs_dir,
+            now_dt=run_dt,
+        )
+    effective_hours = max(1, (effective_minutes + 59) // 60)
 
     collected: dict[str, Any] | None = None
     if args.dry_run or (not run_stage1 and not run_stage2) or run_stage1:

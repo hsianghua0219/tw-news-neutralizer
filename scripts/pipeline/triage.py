@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 import json
+from pathlib import Path
 import re
 from typing import Any
 
@@ -510,6 +511,37 @@ def _sort_candidates_by_priority(candidates: list[dict[str, Any]]) -> list[dict[
 
     scored.sort(key=lambda row: (row[0], row[1], row[2]), reverse=True)
     return [row[3] for row in scored]
+
+
+def find_last_pipeline_run_time(docs_dir: str | Path = "docs") -> datetime | None:
+    """從 system_status.json 或 meta.json 取得上次執行時間戳記。"""
+    p = Path(docs_dir) if not isinstance(docs_dir, Path) else docs_dir
+    for path in (p / "system_status.json", p / "data" / "meta.json", Path("today-repo/data/system_status.json")):
+        if path.is_file():
+            data = load_json_dict(path)
+            dt = parse_iso_taipei(data.get("updated_at"))
+            if dt:
+                return dt
+    return None
+
+
+def resolve_rss_window_minutes(
+    explicit_minutes: int | None = None,
+    docs_dir: str | Path = "docs",
+    now_dt: datetime | None = None,
+) -> int:
+    """本次時間減去上次時間 + 5 分鐘，最多 60 分鐘上限；未指定時自動計算。"""
+    if explicit_minutes and int(explicit_minutes) > 0:
+        return int(explicit_minutes)
+
+    last_dt = find_last_pipeline_run_time(docs_dir=docs_dir)
+    if not last_dt:
+        return 60
+
+    current_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    diff_minutes = max(0, int((current_dt - last_dt).total_seconds() // 60))
+    # 本次時間減去上次時間 + 5 分鐘，上限 1 小時 (60 分鐘)
+    return min(60, diff_minutes + 5)
 
 
 def collect_candidates(
