@@ -1,7 +1,7 @@
 {
   "date": "26/12/21",
-  "slot": "run_2135",
-  "generated_at": "2026-12-21T21:35:53+08:00",
+  "slot": "run_0545",
+  "generated_at": "2026-12-22T05:45:46+08:00",
   "count": 3,
   "digest_count": 0,
   "edition_count": 3,
@@ -14,7 +14,7 @@
       "category": "政治",
       "tag": "內閣人事",
       "published_at": "2026-12-21T19:03:56+08:00",
-      "background": "隨著地方首長任期將屆，政壇陸續傳出未來的人事布局動向。其中，雲林縣長張麗善遭外界與地方人士點名，可能卸任後轉赴新北市政府擔任副市長；台東縣長饒慶鈴則傳出獲得桃園市長張善政的全力勸進，被鎖定為桃園市第三副市長人選。相關跨縣市的人才延攬與內閣人事傳聞，已引發政壇高度關注。針對外界傳聞，張麗善對此未正面否認，僅表示「卸任再說」或待明朗後再對外報告；地方政壇與民意代表則指出，相關動向早在地方上有所耳聞。另一方面，桃園市長張善政近期也啟動連任後的小內閣人事調整，除跨縣市延攬專業人才外，相關局處與首長異動也牽動地方與未來的大選布局，各界正密切觀察後續的實際人事發布與首長動向。",
+      "background": "隨著地方首長任期將屆，政壇陸續傳出未來的人事布局動向。其中，雲林縣長張麗善遭外界與地方人士點名，可能卸任後轉赴新北市政府擔任副市長；台東縣長饒慶鈴則傳出獲得桃園市長張善政的全力勸進，被鎖定為桃園市第三副市長人選。相關跨縣市的人才延攬與內閣人事傳聞，已引發政壇高度關注。針對外界傳聞，張麗善對此未正面否認，僅表示「卸任再說」或待明朗後再對外報告；地方政壇與民意代表則指出，相關動向早在地方上有所耳聞。另一方面，桃園市長張善政近期也啟動連任後的小內閣人事調整，除跨縣市延攬專業人才外，相關局處與首長異動也牽動地方與未來的大選布局，各界正密切觀察後續的實際人事發布與首長動向。\n\n【後續進展｜12/22 05:45】因應桃園市組織自治條例修正，副市長將由2名增至3名，傳出市長張善政鎖定即將卸任的台東縣長饒慶鈴擔任第3位副市長並積極勸進。對此，饒慶鈴本人低調未正面證實，透過隨扈回應或表示不知情；桃園市政府則表示不評論個別人事傳聞，確定後將適時對外說明。",
       "perspectives": [
         {
           "actor": "張麗善",
@@ -26,6 +26,18 @@
           "actor": "李宇翔",
           "points": [
             "指出地方上早有張麗善將入閣新北市府的相關風聲，引發政壇議論。"
+          ]
+        },
+        {
+          "actor": "饒慶鈴",
+          "points": [
+            "面對將轉任桃園市副市長的傳言保持低調，未正面證實，僅透過隨扈回應表示不知情。"
+          ]
+        },
+        {
+          "actor": "桃園市政府",
+          "points": [
+            "針對外傳鎖定台東縣長饒慶鈴出任第3位副市長一事，低調表示不評論個別人事傳聞，確定後將適時對外說明。"
           ]
         }
       ],
@@ -97,6 +109,53 @@
           "published_at": "Fri, 18 Dec 2026 21:38:00 GMT",
           "publisher_id": "rti",
           "image": "http://www.bing.com/th?id=ONUT.tafvDbzeKnevoRO0ATxgOw&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "UDN",
+          "title": "饒慶鈴任期屆滿傳接桃園副市長？本人低調未回應、政壇看好| 九合一選後焦點| 要聞",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA0anl0S19qN24xaHFjUE5BemJHeTVpaVlFTmFTZ2JSMUt5dXF4dEJ1VHV5T1hVeUYwNURCQWN5b3Jobm9rMjN3NTJsdFlpUVFvSlI0?oc=5",
+          "published_at": "2026-12-21T21:50:27+08:00",
+          "publisher_id": "udn"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "張善政小內閣洗牌！饒慶鈴傳卸任後將接桃園副市長 本人回應了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299e3d2c9f49b387648dda3eeef997&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BC%25B5%25E5%2596%2584%25E6%2594%25BF%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A3%25E6%25B4%2597%25E7%2589%258C-%25E9%25A5%2592%25E6%2585%25B6%25E9%2588%25B4%25E5%2582%25B3%25E5%258D%25B8%25E4%25BB%25BB%25E5%25BE%258C%25E5%25B0%2587%25E6%258E%25A5%25E6%25A1%2583%25E5%259C%2592%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7-%25E6%259C%25AC%25E4%25BA%25BA%25E5%259B%259E%25E6%2587%2589%25E4%25BA%2586-205600267.html&c=17250247105229289567&mkt=zh-tw",
+          "published_at": "Mon, 21 Dec 2026 12:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.WkFrE9UEoiqsad8Q5WWppQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "饒慶鈴任期屆滿傳接桃園副市長？本人低調未回應、政壇看好",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299e3d2c9f49b387648dda3eeef997&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9954065&c=13001093580071217744&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 23:50:00 GMT",
+          "publisher_id": "udn",
+          "image": "http://www.bing.com/th?id=ONUT.-ymaU5WJ5d01SsrpvqjiTg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中時新聞網 on MSN",
+          "title": "傳張善政鎖定饒慶鈴出任第3位副市長 曾當面勸：桃園是好地方",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299e3d2c9f49b387648dda3eeef997&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%2582%25B3%25E5%25BC%25B5%25E5%2596%2584%25E6%2594%25BF%25E9%258E%2596%25E5%25AE%259A%25E9%25A5%2592%25E6%2585%25B6%25E9%2588%25B4%25E5%2587%25BA%25E4%25BB%25BB%25E7%25AC%25AC3%25E4%25BD%258D%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7-%25E6%259B%25BE%25E7%2595%25B6%25E9%259D%25A2%25E5%258B%25B8-%25E6%25A1%2583%25E5%259C%2592%25E6%2598%25AF%25E5%25A5%25BD%25E5%259C%25B0%25E6%2596%25B9%2far-AA2k3mLc&c=876888432349035380&mkt=zh-tw",
+          "published_at": "Mon, 21 Dec 2026 06:14:34 GMT",
+          "publisher_id": "chinatimes",
+          "image": "http://www.bing.com/th?id=ONUT.6FTua_saiPqZoF7BJaQN0g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞",
+          "title": "傳張善政「全力勸進」饒慶鈴來當副市長 桃園市府回應了 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5PUE1vWUd3TkdVbXd1REVwWmNOQ19iNHFubnN0UmptMFQyVy1SVGd4eWgwRlVfelNoaWxkMW9INTJBSFplUlRncdIBTEFVX3lxTE1wZXp4ME96RVpqSklYaWtvM0NfTC1HWHhUaDZ6UmhacjdmM1gydDF6N1dGSGZCcVl6WUZkOWw5WENQV19IU1VBdkFrdFM?oc=5",
+          "published_at": "Mon, 21 Dec 2026 12:41:00 GMT",
+          "publisher_id": "setn"
         }
       ],
       "source_names": [
@@ -105,12 +164,17 @@
         "ETtoday新聞雲 on MSN",
         "知新聞",
         "Yahoo奇摩新聞",
-        "中央廣播電臺"
+        "中央廣播電臺",
+        "UDN",
+        "中時新聞網 on MSN",
+        "三立新聞"
       ],
       "publisher_ids": [
         "udn",
         "ettoday",
-        "rti"
+        "rti",
+        "chinatimes",
+        "setn"
       ],
       "related_links": [
         {
@@ -160,14 +224,60 @@
           "published_at": "Fri, 18 Dec 2026 21:38:00 GMT",
           "publisher_id": "rti",
           "image": "http://www.bing.com/th?id=ONUT.tafvDbzeKnevoRO0ATxgOw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "張善政小內閣洗牌！饒慶鈴傳卸任後將接桃園副市長 本人回應了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299e3d2c9f49b387648dda3eeef997&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BC%25B5%25E5%2596%2584%25E6%2594%25BF%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A3%25E6%25B4%2597%25E7%2589%258C-%25E9%25A5%2592%25E6%2585%25B6%25E9%2588%25B4%25E5%2582%25B3%25E5%258D%25B8%25E4%25BB%25BB%25E5%25BE%258C%25E5%25B0%2587%25E6%258E%25A5%25E6%25A1%2583%25E5%259C%2592%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7-%25E6%259C%25AC%25E4%25BA%25BA%25E5%259B%259E%25E6%2587%2589%25E4%25BA%2586-205600267.html&c=17250247105229289567&mkt=zh-tw",
+          "published_at": "Mon, 21 Dec 2026 12:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.WkFrE9UEoiqsad8Q5WWppQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "饒慶鈴任期屆滿傳接桃園副市長？本人低調未回應、政壇看好",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299e3d2c9f49b387648dda3eeef997&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9954065&c=13001093580071217744&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 23:50:00 GMT",
+          "publisher_id": "udn",
+          "image": "http://www.bing.com/th?id=ONUT.-ymaU5WJ5d01SsrpvqjiTg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中時新聞網 on MSN",
+          "title": "傳張善政鎖定饒慶鈴出任第3位副市長 曾當面勸：桃園是好地方",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299e3d2c9f49b387648dda3eeef997&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%2582%25B3%25E5%25BC%25B5%25E5%2596%2584%25E6%2594%25BF%25E9%258E%2596%25E5%25AE%259A%25E9%25A5%2592%25E6%2585%25B6%25E9%2588%25B4%25E5%2587%25BA%25E4%25BB%25BB%25E7%25AC%25AC3%25E4%25BD%258D%25E5%2589%25AF%25E5%25B8%2582%25E9%2595%25B7-%25E6%259B%25BE%25E7%2595%25B6%25E9%259D%25A2%25E5%258B%25B8-%25E6%25A1%2583%25E5%259C%2592%25E6%2598%25AF%25E5%25A5%25BD%25E5%259C%25B0%25E6%2596%25B9%2far-AA2k3mLc&c=876888432349035380&mkt=zh-tw",
+          "published_at": "Mon, 21 Dec 2026 06:14:34 GMT",
+          "publisher_id": "chinatimes",
+          "image": "http://www.bing.com/th?id=ONUT.6FTua_saiPqZoF7BJaQN0g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞",
+          "title": "傳張善政「全力勸進」饒慶鈴來當副市長 桃園市府回應了 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5PUE1vWUd3TkdVbXd1REVwWmNOQ19iNHFubnN0UmptMFQyVy1SVGd4eWgwRlVfelNoaWxkMW9INTJBSFplUlRncdIBTEFVX3lxTE1wZXp4ME96RVpqSklYaWtvM0NfTC1HWHhUaDZ6UmhacjdmM1gydDF6N1dGSGZCcVl6WUZkOWw5WENQV19IU1VBdkFrdFM?oc=5",
+          "published_at": "Mon, 21 Dec 2026 12:41:00 GMT",
+          "publisher_id": "setn"
         }
       ],
       "article_file": "./articles/26/12/21/1221_地方首長_內閣傳聞.json",
-      "importance_score": 54.8,
+      "importance_score": 76.8,
       "inline_detail": true,
       "image": "http://www.bing.com/th?id=ONUT.2WE7VWZNzyO4XYkiBUW7Lg&pid=News",
       "google_hot_rank": 7,
-      "google_hot_score": 15.49
+      "google_hot_score": 15.49,
+      "updates": [
+        {
+          "slot": "run_0545",
+          "updated_at": "2026-12-22T05:45:46+08:00",
+          "note": "因應桃園市組織自治條例修正，副市長將由2名增至3名，傳出市長張善政鎖定即將卸任的台東縣長饒慶鈴擔任第3位副市長並積極勸進。對此，饒慶鈴本人低調未正面證實，透過隨扈回應或表示不知情；桃園市政府則表示不評論個別人事傳聞，確定後將適時對外說明。"
+        }
+      ],
+      "updated_at": "2026-12-22T05:45:46+08:00"
     },
     {
       "fp": "1221_移工懷孕_長照困境",
