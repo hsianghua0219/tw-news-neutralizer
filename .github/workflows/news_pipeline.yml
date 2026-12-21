@@ -1,4 +1,4 @@
-name: Balanced News Pipeline
+name: Balanced News Pipeline & Pages Deploy
 
 on:
   push:
@@ -7,22 +7,22 @@ on:
     paths:
       - "docs/**"
   schedule:
-    # GitHub Actions cron 為 UTC；維持每 20 分鐘抓取 RSS 並比對上次歸檔時間，超過 11:45 / 19:15 且該時段尚未歸檔即自動寫回 GitHub（不綁死單一觸發分鐘）
+    # GitHub Actions cron 為 UTC；維持每 20 分鐘執行，換日後首次自動歸檔至 archive_data 並以無父提交重置 pages_publisher
     - cron: "7,27,47 * * * *"
   workflow_dispatch:
     inputs:
       clean_test_env:
-        description: "乾淨測試環境（執行前僅刪除 pages_publisher 分支上的舊 .json，其他一律不動）"
+        description: "乾淨測試環境（執行前僅清除本地暫存 .json，不動 archive_data）"
         required: false
         default: false
         type: boolean
-      force_github_sync:
-        description: "強制本次執行後立即寫回 GitHub 歸檔並同步前端設定（忽略每日兩次時段限制）"
+      force_rollover:
+        description: "強制立即執行換日歸檔（合併精簡至 archive_data 並無父重置 pages_publisher）"
         required: false
         default: false
         type: boolean
       mode:
-        description: "執行模式 (full / digest / neutralize / summary / dry-run / push-cache)"
+        description: "執行模式 (full / digest / neutralize / summary / dry-run)"
         required: true
         default: "full"
         type: choice
@@ -32,7 +32,6 @@ on:
           - neutralize
           - summary
           - dry-run
-          - push-cache
       minutes:
         description: "RSS 時間窗（分鐘，預設 25）"
         required: false
@@ -56,38 +55,57 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages-publisher-branch
   cancel-in-progress: false
 
 jobs:
-  run-pipeline:
+  pipeline-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout main (code, prompts & frontend source)
+      - name: Checkout main (code, prompts & frontend shell)
         uses: actions/checkout@v4
         with:
           ref: main
           path: main-repo
 
-      - name: Checkout pages_publisher (archived data & logs)
+      - name: Checkout pages_publisher (today-only JSON branch)
+        id: checkout_today
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           ref: pages_publisher
-          path: pages-repo
-          fetch-depth: 0
+          path: today-repo
+          fetch-depth: 1
+
+      - name: Checkout archive_data (per-day single-file archive branch)
+        id: checkout_archive
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: archive_data
+          path: archive-repo
+          fetch-depth: 1
+
+      - name: Ensure local branch directories exist
+        run: |
+          mkdir -p today-repo archive-repo
 
       - name: Set up Python
-        if: github.event_name != 'push'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
           cache-dependency-path: main-repo/requirements.txt
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         if: github.event_name != 'push'
         working-directory: main-repo
         run: |
@@ -98,46 +116,49 @@ jobs:
             pip install google-genai requests google-auth
           fi
 
-      - name: Seed read-only historical archive from pages_publisher into workspace
-        if: github.event_name != 'push'
+      - name: Check & restore Firestore push-failure recovery spool (1-read check)
+        id: recovery
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        continue-on-error: true
+        env:
+          TZ: Asia/Taipei
+          STORAGE_MODE: git_branches
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
         run: |
-          python3 - <<'PY'
-          import shutil
-          from pathlib import Path
+          python main-repo/scripts/pipeline/branch_sync.py recover-check \
+            --today-dir today-repo \
+            --archive-dir archive-repo \
+            --github-output "$GITHUB_OUTPUT"
 
-          main_root = Path("main-repo").resolve()
-          pages_root = Path("pages-repo").resolve()
-
-          for rel_dir in ("docs/articles", "docs/editions"):
-              src = pages_root / rel_dir
-              dst = main_root / rel_dir
-              if src.is_dir():
-                  shutil.copytree(src, dst, dirs_exist_ok=True, copy_function=shutil.copy2)
-
-          for rel_file in ("docs/topics.json", "docs/system_status.json"):
-              src = pages_root / rel_file
-              dst = main_root / rel_file
-              if src.is_file():
-                  dst.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(src, dst)
-          PY
+      - name: Seed workspace from archive_data and pages_publisher
+        id: seed
+        if: github.event_name != 'push'
+        env:
+          TZ: Asia/Taipei
+        run: |
+          python main-repo/scripts/pipeline/branch_sync.py seed \
+            --today-dir today-repo \
+            --archive-dir archive-repo \
+            --work-docs main-repo/docs \
+            --work-logs main-repo/output \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: Clean test JSON environment
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_test_env }}
         working-directory: main-repo
         run: python scripts/pipeline/main.py --reset
 
-      - name: Run news pipeline (write to Cloud Firestore temp DB)
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'push-cache'
+      - name: Run news pipeline (git_branches mode — zero routine Firestore writes)
+        if: github.event_name != 'push'
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
+          STORAGE_MODE: git_branches
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
           GEMINI_KEY_WRITER: ${{ secrets.GEMINI_KEY_WRITER }}
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
         run: |
           mkdir -p docs/articles docs/editions output
 
@@ -166,242 +187,211 @@ jobs:
               ;;
           esac
 
-      - name: Push supplement cache to Cloudflare KV (pre-sync)
+      - name: Detect Taipei midnight rollover & consolidate past days into archive_data
+        id: rollover
         if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
-        working-directory: main-repo
         env:
           TZ: Asia/Taipei
+        run: |
+          FORCE_FLAG=""
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force_rollover }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python main-repo/scripts/pipeline/branch_sync.py prepare-rollover \
+            --today-dir today-repo \
+            --archive-dir archive-repo \
+            $FORCE_FLAG \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Export current run into today-repo (propagate past-day append_update to archive-repo)
+        id: export_today
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        env:
+          TZ: Asia/Taipei
+        run: |
+          python main-repo/scripts/pipeline/branch_sync.py export-today \
+            --work-docs main-repo/docs \
+            --work-logs main-repo/output \
+            --today-dir today-repo \
+            --archive-dir archive-repo \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Push archive_data & pages_publisher with orphan rollover and Firestore recovery spool
+        id: git_push
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        env:
+          TZ: Asia/Taipei
+          STORAGE_MODE: git_branches
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPO: ${{ github.repository }}
+          HAS_RECOVERY: ${{ steps.recovery.outputs.has_recovery || 'false' }}
+          REC_NEEDS_ARCHIVE: ${{ steps.recovery.outputs.recovery_needs_archive || 'false' }}
+          REC_NEEDS_TODAY: ${{ steps.recovery.outputs.recovery_needs_today || 'false' }}
+          REC_NEEDS_ORPHAN: ${{ steps.recovery.outputs.recovery_needs_orphan || 'false' }}
+          NEEDS_ARCHIVE_PUSH: ${{ steps.rollover.outputs.needs_archive_push || 'false' }}
+          NEEDS_ORPHAN_RESET: ${{ steps.rollover.outputs.needs_orphan_reset || 'false' }}
+          ARCHIVE_APPENDED: ${{ steps.export_today.outputs.archive_updated_by_append || 'false' }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
-          CLOUDFLARE_PUSH_TOKEN: ${{ secrets.CLOUDFLARE_PUSH_TOKEN }}
         run: |
-          PUSH_ARGS=""
-          if [ "${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'push-cache' || inputs.force_github_sync) }}" = "true" ]; then
-            PUSH_ARGS="--force"
-          fi
-          python scripts/pipeline/push_cloudflare.py $PUSH_ARGS
-
-      - name: Check & prepare twice-daily GitHub archive sync (11:45 / 19:15)
-        id: prep_sync
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
-        working-directory: main-repo
-        env:
-          TZ: Asia/Taipei
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-        run: |
-          EXTRA_ARGS=""
-          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force_github_sync }}" = "true" ]; then
-            EXTRA_ARGS="--force"
-          fi
-          python scripts/pipeline/sync_github.py --prepare --sync-slots "11:45,19:15" $EXTRA_ARGS --github-output "$GITHUB_OUTPUT"
-
-      - name: Generate frontend firebase-config.json (Cloudflare cache proxy endpoint only)
-        working-directory: main-repo
-        env:
-          FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-          from typing import Any
-
-          base_cfg: dict[str, Any] = {
-              "firestoreCacheBaseUrl": "",
-              "firestoreCacheBucketSec": 600,
-          }
-          cfg_path = Path("docs/firebase-config.json")
-          if cfg_path.is_file():
-              try:
-                  loaded = json.loads(cfg_path.read_text(encoding="utf-8"))
-                  if isinstance(loaded, dict):
-                      raw_url = str(loaded.get("firestoreCacheBaseUrl") or "").strip()
-                      if raw_url:
-                          base_cfg["firestoreCacheBaseUrl"] = raw_url
-                      raw_sec = loaded.get("firestoreCacheBucketSec")
-                      if isinstance(raw_sec, (int, float)) and raw_sec >= 0:
-                          base_cfg["firestoreCacheBucketSec"] = int(raw_sec)
-              except Exception:
-                  pass
-
-          env_cache_base = str(os.environ.get("FIREBASE_CACHE_BASE_URL") or "").strip().rstrip("/")
-          if env_cache_base:
-              base_cfg["firestoreCacheBaseUrl"] = env_cache_base
-
-          cfg_path.write_text(
-              json.dumps(base_cfg, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8",
-          )
-          print(
-              f"已寫入前端快取代理設定（無任何 Firebase 金鑰）：{cfg_path}"
-              f"（cacheBase={base_cfg.get('firestoreCacheBaseUrl') or '未設定（純讀 GitHub 靜態歸檔）'}）"
-          )
-          PY
-
-      - name: Merge frontend updates & (if due) daily archive into pages_publisher
-        env:
-          SHOULD_SYNC: ${{ steps.prep_sync.outputs.should_sync || 'false' }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import shutil
-          from pathlib import Path
-
-          main_root = Path("main-repo").resolve()
-          pages_root = Path("pages-repo").resolve()
-          should_sync = os.environ.get("SHOULD_SYNC") == "true"
-
-          # 1. 確保 pages_publisher 分支只保留前端 (docs/) 與執行日誌歸檔 (output/)
-          keep_top_level = {".git", "docs", "output"}
-          for entry in list(pages_root.iterdir()):
-              if entry.name in keep_top_level:
-                  continue
-              if entry.is_dir() and not entry.is_symlink():
-                  shutil.rmtree(entry)
-              else:
-                  entry.unlink()
-
-          # 2. 僅在每日歸檔觸發時，依日期路徑合併同步文章、每日匯總與日誌（保留歷史舊日期目錄不誤刪）
-          if should_sync:
-              for rel_dir in ("docs/articles", "docs/editions"):
-                  src_dir = main_root / rel_dir
-                  dst_dir = pages_root / rel_dir
-                  if src_dir.is_dir():
-                      shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True, copy_function=shutil.copy2)
-
-              src_output = main_root / "output"
-              dst_output = pages_root / "output"
-              if src_output.is_dir():
-                  shutil.copytree(
-                      src_output,
-                      dst_output,
-                      dirs_exist_ok=True,
-                      ignore=shutil.ignore_patterns(".sync_manifest.json", "digest_preview.json"),
-                      copy_function=shutil.copy2,
-                  )
-
-              for rel_file in ("docs/topics.json", "docs/system_status.json"):
-                  src_file = main_root / rel_file
-                  dst_file = pages_root / rel_file
-                  if src_file.is_file():
-                      dst_file.parent.mkdir(parents=True, exist_ok=True)
-                      shutil.copy2(src_file, dst_file)
-
-          # 3. 不綁定每日節流，隨時即時同步主線前端 HTML/CSS/JS 及公開設定檔至 pages_publisher
-          main_docs = main_root / "docs"
-          pages_docs = pages_root / "docs"
-          pages_docs.mkdir(parents=True, exist_ok=True)
-
-          runtime_dirs = {"articles", "editions"}
-          runtime_files = {"topics.json", "system_status.json"}
-          preserve_branch_files = {"CNAME", ".nojekyll"}
-
-          main_frontend_rels: set[Path] = set()
-          updated_frontend: list[str] = []
-          removed_frontend: list[str] = []
-
-          for root, dirs, files in os.walk(main_docs):
-              root_path = Path(root)
-              rel_dir = root_path.relative_to(main_docs)
-              if rel_dir == Path("."):
-                  dirs[:] = [d for d in dirs if d not in runtime_dirs]
-              for fname in files:
-                  rel_path = rel_dir / fname if rel_dir != Path(".") else Path(fname)
-                  if rel_dir == Path(".") and fname in runtime_files:
-                      continue
-                  main_frontend_rels.add(rel_path)
-                  src = main_docs / rel_path
-                  dst = pages_docs / rel_path
-                  if not dst.is_file() or src.read_bytes() != dst.read_bytes():
-                      dst.parent.mkdir(parents=True, exist_ok=True)
-                      shutil.copy2(src, dst)
-                      updated_frontend.append(rel_path.as_posix())
-
-          for root, dirs, files in os.walk(pages_docs, topdown=False):
-              root_path = Path(root)
-              rel_dir = root_path.relative_to(pages_docs)
-              if rel_dir != Path(".") and rel_dir.parts[0] in runtime_dirs:
-                  continue
-              for fname in files:
-                  rel_path = rel_dir / fname if rel_dir != Path(".") else Path(fname)
-                  if rel_dir == Path(".") and (fname in runtime_files or fname in preserve_branch_files):
-                      continue
-                  if rel_path not in main_frontend_rels:
-                      (pages_docs / rel_path).unlink()
-                      removed_frontend.append(rel_path.as_posix())
-              for dname in dirs:
-                  rel_sub = rel_dir / dname if rel_dir != Path(".") else Path(dname)
-                  if rel_sub.parts[0] in runtime_dirs:
-                      continue
-                  sub_path = pages_docs / rel_sub
-                  if sub_path.is_dir() and not any(sub_path.iterdir()):
-                      sub_path.rmdir()
-
-          if updated_frontend or removed_frontend:
-              print(f"前端檔案已同步覆蓋：新增/更新 {updated_frontend}｜移除 {removed_frontend}")
-          else:
-              print("主線前端檔案與分支一致，無需覆蓋。")
-          PY
-
-      - name: Commit and push updates to pages_publisher
-        working-directory: pages-repo
-        env:
-          TZ: Asia/Taipei
-          SHOULD_SYNC: ${{ steps.prep_sync.outputs.should_sync || 'false' }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add -A
-          git status --short
-
-          if git diff --cached --quiet; then
-            echo "沒有新的每日歸檔或前端變更，略過 commit 與 push。"
-            exit 0
-          fi
-
+          set -u
           STAMP="$(date '+%Y-%m-%d %H:%M')"
-          if [ "$SHOULD_SYNC" = "true" ]; then
-            COMMIT_MSG="chore(daily-sync): archive firestore snapshot & frontend (${STAMP})"
-          else
-            COMMIT_MSG="chore(frontend-sync): sync frontend updates from main (${STAMP})"
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git"
+
+          SHOULD_PUSH_ARCHIVE="false"
+          if [ "$NEEDS_ARCHIVE_PUSH" = "true" ] || [ "$REC_NEEDS_ARCHIVE" = "true" ] || [ "$ARCHIVE_APPENDED" = "true" ]; then
+            SHOULD_PUSH_ARCHIVE="true"
           fi
-          git commit -m "$COMMIT_MSG"
-          git pull --rebase --autostash origin pages_publisher
-          git push origin HEAD:pages_publisher
 
-      - name: Finalize daily sync metadata in Cloud Firestore
-        if: steps.prep_sync.outputs.should_sync == 'true' && success()
-        working-directory: main-repo
+          SHOULD_ORPHAN_RESET="false"
+          if [ "$NEEDS_ORPHAN_RESET" = "true" ] || [ "$REC_NEEDS_ORPHAN" = "true" ]; then
+            SHOULD_ORPHAN_RESET="true"
+          fi
+
+          ARCHIVE_PUSH_OK="true"
+          TODAY_PUSH_OK="true"
+          FAILED_TARGETS=""
+          ERROR_MSG=""
+
+          configure_git_identity() {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          }
+
+          # 1. 先推送歸檔分支 archive_data（未成功前絕不對今日分支做無父清空重置）
+          if [ "$SHOULD_PUSH_ARCHIVE" = "true" ]; then
+            if (
+              cd archive-repo
+              if [ ! -d .git ]; then
+                git init -b archive_data
+                git remote add origin "$REMOTE_URL"
+              fi
+              configure_git_identity
+              git add -A
+              if ! git diff --cached --quiet; then
+                git commit -m "chore(archive): consolidate daily single-file archive (${STAMP})"
+                if ! git push origin HEAD:archive_data; then
+                  git pull --rebase --autostash origin archive_data || true
+                  git push origin HEAD:archive_data
+                fi
+              else
+                echo "archive_data 無新變更，略過推送。"
+              fi
+            ); then
+              ARCHIVE_PUSH_OK="true"
+              echo "archive_data 推送完成。"
+            else
+              ARCHIVE_PUSH_OK="false"
+              FAILED_TARGETS="archive_data"
+              ERROR_MSG="archive_data git push failed at ${STAMP}"
+              echo "::warning::archive_data 推送失敗，已保留今日分支內容並將待補推資料暫存至 Firestore。"
+            fi
+          fi
+
+          # 2. 若需換日無父重置且歸檔已安全落地，先精簡重置 today-repo 再強制推送孤立根提交
+          if [ "$SHOULD_ORPHAN_RESET" = "true" ] && [ "$ARCHIVE_PUSH_OK" = "true" ]; then
+            python main-repo/scripts/pipeline/branch_sync.py export-today \
+              --work-docs main-repo/docs \
+              --work-logs main-repo/output \
+              --today-dir today-repo \
+              --archive-dir archive-repo \
+              --rollover-reset
+            if (
+              cd today-repo
+              if [ ! -d .git ]; then
+                git init -b pages_publisher
+                git remote add origin "$REMOTE_URL"
+              fi
+              configure_git_identity
+              git checkout --orphan tmp_today_reset
+              git add -A
+              git commit -m "chore(rollover): start clean daily data branch (${STAMP})"
+              git push --force origin HEAD:pages_publisher
+            ); then
+              TODAY_PUSH_OK="true"
+              echo "pages_publisher 換日無父重置推送完成。"
+            else
+              TODAY_PUSH_OK="false"
+              if [ -n "$FAILED_TARGETS" ]; then
+                FAILED_TARGETS="${FAILED_TARGETS},pages_publisher"
+              else
+                FAILED_TARGETS="pages_publisher"
+              fi
+              ERROR_MSG="${ERROR_MSG}; pages_publisher orphan push failed at ${STAMP}"
+              echo "::warning::pages_publisher 無父重置推送失敗，將暫存至 Firestore 待下次補推。"
+            fi
+          else
+            # 一般當日增量推送（或歸檔失敗時的保護性保留推送）
+            if (
+              cd today-repo
+              if [ ! -d .git ]; then
+                git init -b pages_publisher
+                git remote add origin "$REMOTE_URL"
+              fi
+              configure_git_identity
+              git add -A
+              if ! git diff --cached --quiet; then
+                git commit -m "chore(today): update daily workflow json (${STAMP})"
+                if ! git push origin HEAD:pages_publisher; then
+                  git pull --rebase --autostash origin pages_publisher || true
+                  git push origin HEAD:pages_publisher
+                fi
+              else
+                echo "pages_publisher 無新變更，略過推送。"
+              fi
+            ); then
+              TODAY_PUSH_OK="true"
+              echo "pages_publisher 一般推送完成。"
+            else
+              TODAY_PUSH_OK="false"
+              if [ -n "$FAILED_TARGETS" ]; then
+                FAILED_TARGETS="${FAILED_TARGETS},pages_publisher"
+              else
+                FAILED_TARGETS="pages_publisher"
+              fi
+              ERROR_MSG="${ERROR_MSG}; pages_publisher push failed at ${STAMP}"
+              echo "::warning::pages_publisher 推送失敗，將暫存至 Firestore 待下次補推。"
+            fi
+          fi
+
+          # 3. 任一推送失敗 -> 壓縮寫入 Firestore stage_cache 救援暫存；全部成功且有舊暫存 -> 清除暫存
+          if [ "$ARCHIVE_PUSH_OK" != "true" ] || [ "$TODAY_PUSH_OK" != "true" ]; then
+            REC_FLAGS=""
+            if [ "$SHOULD_PUSH_ARCHIVE" = "true" ] && [ "$ARCHIVE_PUSH_OK" != "true" ]; then
+              REC_FLAGS="$REC_FLAGS --needs-archive-push"
+            fi
+            if [ "$TODAY_PUSH_OK" != "true" ]; then
+              REC_FLAGS="$REC_FLAGS --needs-today-push"
+            fi
+            if [ "$SHOULD_ORPHAN_RESET" = "true" ]; then
+              REC_FLAGS="$REC_FLAGS --needs-orphan-reset"
+            fi
+            python main-repo/scripts/pipeline/branch_sync.py save-recovery \
+              --today-dir today-repo \
+              --archive-dir archive-repo \
+              $REC_FLAGS \
+              --failed-targets "$FAILED_TARGETS" \
+              --error-message "$ERROR_MSG" || echo "::warning::Firestore 救援暫存寫入亦失敗，請確認 FIREBASE_SERVICE_ACCOUNT_JSON 設定。"
+          elif [ "$HAS_RECOVERY" = "true" ]; then
+            python main-repo/scripts/pipeline/branch_sync.py clear-recovery || echo "::warning::清除 Firestore 救援暫存失敗。"
+          fi
+
+      - name: Assemble unified GitHub Pages site (_site/)
         env:
           TZ: Asia/Taipei
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-        run: python scripts/pipeline/sync_github.py --finalize
+        run: |
+          python main-repo/scripts/pipeline/branch_sync.py assemble-site \
+            --main-docs main-repo/docs \
+            --archive-dir archive-repo \
+            --today-dir today-repo \
+            --site-dir _site
 
-      - name: Refresh Cloudflare KV manifest after GitHub archive sync
-        if: steps.prep_sync.outputs.should_sync == 'true' && success()
-        working-directory: main-repo
-        env:
-          TZ: Asia/Taipei
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-          FIREBASE_CACHE_BASE_URL: ${{ secrets.FIREBASE_CACHE_BASE_URL }}
-          CLOUDFLARE_PUSH_TOKEN: ${{ secrets.CLOUDFLARE_PUSH_TOKEN }}
-        run: python scripts/pipeline/push_cloudflare.py --post-sync
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
-      - name: Release sync lock if GitHub push failed
-        if: steps.prep_sync.outputs.should_sync == 'true' && failure()
-        working-directory: main-repo
-        env:
-          TZ: Asia/Taipei
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_DATABASE_ID: ${{ secrets.FIREBASE_DATABASE_ID }}
-        run: python scripts/pipeline/sync_github.py --abort
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

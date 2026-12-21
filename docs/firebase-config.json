@@ -1,4 +1,5 @@
 {
   "firestoreCacheBaseUrl": "",
-  "firestoreCacheBucketSec": 600
+  "firestoreCacheBucketSec": 0,
+  "mode": "github-pages-static"
 }

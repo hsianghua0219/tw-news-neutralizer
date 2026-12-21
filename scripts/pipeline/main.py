@@ -94,7 +94,11 @@ def main() -> None:
 
     if args.summary and not (args.digest or args.neutralize or args.full):
         from pipeline.summary_24h import run_summary_24h_pipeline
-        summary_res = run_summary_24h_pipeline(dry_run=args.dry_run, target_dt=now_taipei())
+        summary_res = run_summary_24h_pipeline(
+            dry_run=args.dry_run,
+            target_dt=now_taipei(),
+            docs_dir=args.docs_dir,
+        )
         if summary_res is None:
             sys.exit(1)
         return
@@ -227,7 +231,11 @@ def main() -> None:
         if (args.summary or args.full) and not args.dry_run:
             try:
                 from pipeline.summary_24h import run_summary_24h_pipeline
-                summary_res = run_summary_24h_pipeline(dry_run=args.dry_run, target_dt=run_dt)
+                summary_res = run_summary_24h_pipeline(
+                    dry_run=args.dry_run,
+                    target_dt=run_dt,
+                    docs_dir=args.docs_dir,
+                )
                 if summary_res is None:
                     print("[警告] 24 小時新聞摘要產出未完成（回傳空結果，不影響正刊發布）")
             except Exception as sum_exc:

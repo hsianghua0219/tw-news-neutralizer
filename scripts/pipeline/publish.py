@@ -35,6 +35,7 @@ from tools.tool_firestore import (
     FIRESTORE_DOC_SAFE_LIMIT,
     chunk_text_for_firestore,
     get_firestore_client,
+    get_storage_mode,
     is_firestore_configured,
 )
 from tools.tool_storage import (
@@ -427,6 +428,10 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         "related_links": canonical.get("related_links", []),
         "article_file": str(canonical.get("article_file") or ""),
         "importance_score": canonical.get("importance_score", compute_article_importance_score(canonical)),
+        "inline_detail": bool(
+            str(canonical.get("background") or "").strip()
+            or (isinstance(canonical.get("perspectives"), list) and len(canonical["perspectives"]) > 0)
+        ),
     }
     if canonical.get("image"):
         card["image"] = canonical["image"]
@@ -866,6 +871,7 @@ def publish_outputs(
     run_label = sanitize_slot_name(slot)
     docs_root = resolve_path(docs_dir)
     use_firestore = is_firestore_configured(require_write=True)
+    use_git_branches = (not use_firestore) and (get_storage_mode() == "git_branches")
 
     edition_by_fp: dict[str, dict[str, Any]] = {}
     append_updates_by_fp: dict[str, dict[str, Any]] = {}
@@ -909,7 +915,7 @@ def publish_outputs(
         canonical = _build_digest_canonical(ev, fp, run_label, base_dt, art_dt, single_rel)
         if use_firestore:
             firestore_docs_to_upsert.append((fp, article_to_firestore_doc(canonical, synced_to_github="0")))
-        else:
+        elif not use_git_branches:
             write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         new_cards.append(_to_frontend_card(canonical))
@@ -931,7 +937,7 @@ def publish_outputs(
         canonical = _build_edition_canonical(item, fp, run_label, base_dt, art_dt, single_rel)
         if use_firestore:
             firestore_docs_to_upsert.append((fp, article_to_firestore_doc(canonical, synced_to_github="0")))
-        else:
+        elif not use_git_branches:
             write_json_file(single_file, canonical)
         saved_article_files.append(single_rel)
         item["article_file"] = single_rel
@@ -950,6 +956,15 @@ def publish_outputs(
             existing_doc = firestore_articles_cache.get(fp) or {}
         if not existing_doc and target_file != Path():
             existing_doc = load_json_dict(target_file)
+        if not existing_doc and (docs_root / "editions").is_dir():
+            for ef in sorted((docs_root / "editions").rglob("latest.json"), reverse=True):
+                payload = load_json_dict(ef)
+                for art_entry in (payload.get("articles") or []) if isinstance(payload, dict) else []:
+                    if isinstance(art_entry, dict) and str(art_entry.get("fp") or "").strip() == fp:
+                        existing_doc = art_entry
+                        break
+                if existing_doc:
+                    break
         if not existing_doc:
             continue
 
@@ -963,7 +978,7 @@ def publish_outputs(
 
         if use_firestore:
             firestore_docs_to_upsert.append((fp, article_to_firestore_doc(updated_doc, synced_to_github="0")))
-        else:
+        elif not use_git_branches:
             if target_file == Path():
                 target_file = docs_root / rel_path.lstrip("./")
             write_json_file(target_file, updated_doc)
@@ -979,7 +994,7 @@ def publish_outputs(
             orig_yymmdd = orig_dt.strftime("%y/%m/%d")
             if orig_yymmdd != yymmdd:
                 orig_feed_file = docs_root / "editions" / orig_yymmdd / "latest.json"
-                if orig_feed_file.is_file():
+                if orig_feed_file.is_file() or use_git_branches:
                     _merge_daily_feed(orig_feed_file, orig_yymmdd, run_label, base_dt, [updated_card])
 
         edition_updated += 1

@@ -133,14 +133,33 @@ def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None, st
     return project_id, database_id, sa_info, web_api_key
 
 
-def is_firestore_configured(require_write: bool = True) -> bool:
-    """檢查目前環境是否已完成 Cloud Firestore 資料庫設定。"""
+def get_storage_mode() -> str:
+    """回傳目前儲存模式：`git_branches`（預設純 Git 三分支）或 `firestore`（舊版全雲端資料庫後備模式）。"""
+    raw = str(os.environ.get("STORAGE_MODE") or "git_branches").strip().lower()
+    if raw in {"firestore", "firebase", "db"}:
+        return "firestore"
+    return "git_branches"
+
+
+def is_firestore_credentials_present(require_write: bool = True) -> bool:
+    """檢查目前環境是否具備 Cloud Firestore 連線憑證（忽略 STORAGE_MODE，供推送失敗救援暫存使用）。"""
     project_id, database_id, sa_info, web_api_key = resolve_firestore_credentials()
     if not project_id or not database_id:
         return False
     if require_write:
         return sa_info is not None
     return sa_info is not None or bool(web_api_key)
+
+
+def is_firestore_configured(require_write: bool = True, *, ignore_storage_mode: bool = False) -> bool:
+    """
+    檢查是否應走 Cloud Firestore 主資料路徑。
+    - 預設 `STORAGE_MODE=git_branches` 時回傳 False，確保常態管線完全不消耗 Firestore 讀寫。
+    - 若設定 `STORAGE_MODE=firestore`（後備切換）或明確傳入 `ignore_storage_mode=True`（救援暫存），才回傳真實憑證狀態。
+    """
+    if not ignore_storage_mode and get_storage_mode() != "firestore":
+        return False
+    return is_firestore_credentials_present(require_write=require_write)
 
 
 def to_firestore_doc_id(raw_id: str) -> str:

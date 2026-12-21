@@ -361,11 +361,32 @@ def persist_summary_to_firestore(summary_obj: dict[str, Any]) -> bool:
     return True
 
 
+def persist_summary_to_local_status(summary_obj: dict[str, Any], docs_dir: str = "docs") -> bool:
+    """
+    將最新 24 小時摘要寫入本地 `<docs_dir>/system_status.json` 的 `ai_summary_24h` 欄位。
+    供純 Git 三分支模式（`STORAGE_MODE=git_branches`）直接打包至 Pages 靜態站使用。
+    """
+    from tools.tool_storage import load_json_dict, resolve_path, write_json_file
+
+    status_path = resolve_path(f"{docs_dir.rstrip('/')}/system_status.json")
+    now_iso = summary_obj.get("updated_at") or _now_taipei().isoformat(timespec="seconds")
+    current_status = load_json_dict(status_path)
+    if not isinstance(current_status, dict):
+        current_status = {}
+    current_status["ai_summary_24h"] = summary_obj
+    current_status["updated_at"] = now_iso
+    current_status.setdefault("edition_total_count", 0)
+    write_json_file(status_path, current_status)
+    print(f"[成功] 24 小時新聞摘要已寫入 {status_path} (時戳: {now_iso})。")
+    return True
+
+
 def run_summary_24h_pipeline(
     dry_run: bool = False,
     output_path: Path | None = None,
     client: Any = None,
     target_dt: datetime | None = None,
+    docs_dir: str = "docs",
 ) -> dict[str, Any] | None:
     """
     執行 24 小時新聞摘要自動產出全流程。
@@ -454,24 +475,33 @@ def run_summary_24h_pipeline(
         print(f"[本地除錯] 已寫入測試檔案：{output_path}")
 
     if not dry_run:
-        ok = persist_summary_to_firestore(final_summary_dict)
-        if not ok:
-            print("[錯誤] 寫入 Firestore 失敗，請檢查 Firebase 憑證設定。")
-            return None
+        from tools.tool_firestore import get_storage_mode, is_firestore_configured
+
+        if get_storage_mode() == "firestore" or is_firestore_configured(require_write=True):
+            ok = persist_summary_to_firestore(final_summary_dict)
+            if not ok:
+                print("[錯誤] 寫入 Firestore 失敗，請檢查 Firebase 憑證設定。")
+                return None
+        else:
+            ok = persist_summary_to_local_status(final_summary_dict, docs_dir=docs_dir)
+            if not ok:
+                print("[錯誤] 寫入本地 system_status.json 失敗。")
+                return None
     else:
-        print("[Dry Run] 略過寫入 Firestore。")
+        print("[Dry Run] 略過寫入 24 小時摘要。")
 
     return final_summary_dict
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="24 小時新聞摘要懶人包自動化產出管線")
-    parser.add_argument("--dry-run", action="store_true", help="僅執行搜尋與模型運算，不寫入 Firestore")
+    parser.add_argument("--dry-run", action="store_true", help="僅執行搜尋與模型運算，不寫入儲存層")
     parser.add_argument("--output", type=str, default="", help="本地除錯輸出檔案路徑（不應納入 Git）")
+    parser.add_argument("--docs-dir", type=str, default="docs", help="前端目錄（git_branches 模式寫入 system_status.json）")
     args = parser.parse_args()
 
     out_p = Path(args.output).resolve() if args.output else None
-    res = run_summary_24h_pipeline(dry_run=args.dry_run, output_path=out_p)
+    res = run_summary_24h_pipeline(dry_run=args.dry_run, output_path=out_p, docs_dir=args.docs_dir)
     if res is None:
         sys.exit(1)
 

@@ -106,6 +106,7 @@ def _extract_record_history(
     articles_root: Any,
     from_firestore: bool = False,
     override: bool = False,
+    store_canonical: bool = False,
 ) -> None:
     art = record.get("article") if isinstance(record.get("article"), dict) else {}
     fp = str(
@@ -147,7 +148,7 @@ def _extract_record_history(
             "file_path": str(file_path) if file_path is not None else "",
             "from_firestore": from_firestore,
         }
-        if from_firestore:
+        if from_firestore or store_canonical:
             meta["canonical_doc"] = record
         prev = fp_meta.get(fp)
         if prev is None:
@@ -201,6 +202,29 @@ def load_published_history(
             from_firestore=False,
             override=False,
         )
+
+    editions_root = root.parent / "editions"
+    if editions_root.is_dir():
+        edition_files = sorted(editions_root.rglob("latest.json"), reverse=True)[:120]
+        for ef in edition_files:
+            payload = load_json_dict(ef)
+            articles = payload.get("articles") if isinstance(payload, dict) else None
+            if not isinstance(articles, list):
+                continue
+            for art in articles:
+                if not isinstance(art, dict):
+                    continue
+                _extract_record_history(
+                    art,
+                    published_urls=published_urls,
+                    published_fps=published_fps,
+                    fp_meta=fp_meta,
+                    file_path=None,
+                    articles_root=root,
+                    from_firestore=False,
+                    override=False,
+                    store_canonical=True,
+                )
 
     firestore_count = 0
     if is_firestore_configured(require_write=False):

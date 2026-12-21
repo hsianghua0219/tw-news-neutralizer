@@ -1476,7 +1476,15 @@
 
     const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
     if (!baseItem) return null;
-    if (baseItem._fromFirestore) {
+    const hasInlineDetail = Boolean(
+      baseItem._fromFirestore ||
+      baseItem.inline_detail === true ||
+      (String(baseItem.background || "").trim().length > 0 &&
+        Array.isArray(baseItem.perspectives) &&
+        baseItem.perspectives.length > 0) ||
+      (baseItem.content_type === "digest" && String(baseItem.background || "").trim().length > 0)
+    );
+    if (hasInlineDetail) {
       state.detailCache.set(fp, baseItem);
       return baseItem;
     }

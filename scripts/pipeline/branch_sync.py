@@ -1,0 +1,1219 @@
+"""
+純 GitHub 三分支（主程式 / 今日資料 / 按日歸檔）、Pages 統一組裝與 Firestore 推送失敗救援模組。
+
+職責分工：
+- 主程式分支 (`main`): 存放管線程式、提示詞與純前端 HTML/CSS/JS 資源。
+- 今日資料分支 (`pages_publisher`): 不含前端碼，僅保存台北當日每次工作流的精簡 JSON 與延續狀態
+  (`data/editions/YY/MM/DD/latest.json`, `data/system_status.json`, `data/topics.json`,
+   `data/dedup_state.json`, `data/topic_candidate_pool.json`, `data/meta.json`)。
+  每日台北換日後第一次執行且前一日歸檔成功推送後，由工作流以 `--orphan` 無父提交方式重置為乾淨新一天。
+- 歸檔分支 (`archive_data`): 僅於換日結算時寫入，將過往單日合併精簡成按日單一自足 JSON 檔
+  (`editions/YY/MM/DD/latest.json`) 並維護 `manifest.json`、`topics.json`、`system_status.json`。
+- Firestore 救援暫存 (`stage_cache/git_push_recovery_*`): 平時零寫入；僅當 Git 推送失敗時將待歸檔與
+  今日未落地資料以 gzip+base64 分塊暫存，下一輪啟動自動合併還原並補推，成功後即刻清空。
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+from datetime import datetime
+import gzip
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+from typing import Any
+
+from zoneinfo import ZoneInfo
+
+SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from tools.tool_storage import load_json_dict, write_json_file
+
+TAIPEI_TZ = ZoneInfo("Asia/Taipei")
+
+
+def now_taipei() -> datetime:
+    return datetime.now(TAIPEI_TZ)
+
+
+def parse_iso_taipei(raw: Any) -> datetime | None:
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=TAIPEI_TZ)
+    return dt.astimezone(TAIPEI_TZ)
+
+
+def _chunk_text(text: str, chunk_size: int) -> list[str]:
+    if not text:
+        return [""]
+    size = max(1, int(chunk_size))
+    return [text[i : i + size] for i in range(0, len(text), size)]
+
+
+RECOVERY_META_DOC_ID = "git_push_recovery_meta"
+RECOVERY_CHUNK_PREFIX = "git_push_recovery_"
+RECOVERY_CHUNK_SIZE = 420_000
+MAX_ARCHIVED_TOPICS = 150
+MAX_RECENT_EDITIONS = 36
+_DATE_DIR_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{2})$")
+_INTERNAL_CARD_STRIP_KEYS = {"_doc_id", "synced_to_github", "_fromFirestore"}
+
+
+def _yymmdd_to_iso_date(yymmdd: str) -> str:
+    m = _DATE_DIR_RE.fullmatch(str(yymmdd or "").strip())
+    if not m:
+        return ""
+    yy, mm, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{2000 + yy:04d}-{mm:02d}-{dd:02d}"
+
+
+def _iso_date_to_yymmdd(iso_date: str) -> str:
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(iso_date or "").strip())
+    if not m:
+        return ""
+    return f"{int(m.group(1)) % 100:02d}/{int(m.group(2)):02d}/{int(m.group(3)):02d}"
+
+
+def _clean_article_for_bundle(raw: dict[str, Any], *, keep_digest: bool = True) -> dict[str, Any] | None:
+    if not isinstance(raw, dict):
+        return None
+    fp = str(raw.get("fp") or "").strip()
+    if not fp:
+        return None
+    content_type = str(raw.get("content_type") or "digest").strip().lower()
+    if not keep_digest and content_type != "edition":
+        return None
+
+    card = {k: v for k, v in raw.items() if k not in _INTERNAL_CARD_STRIP_KEYS}
+    card["fp"] = fp
+    card["content_type"] = content_type
+    card["inline_detail"] = bool(
+        str(card.get("background") or "").strip()
+        or (isinstance(card.get("perspectives"), list) and len(card["perspectives"]) > 0)
+    )
+    return card
+
+
+def _article_freshness_key(card: dict[str, Any]) -> tuple[int, str, int]:
+    is_edition = 1 if str(card.get("content_type") or "").strip().lower() == "edition" else 0
+    ts = str(card.get("updated_at") or card.get("generated_at") or card.get("published_at") or "")
+    upd_len = len(card.get("updates")) if isinstance(card.get("updates"), list) else 0
+    return (is_edition, ts, upd_len)
+
+
+def merge_edition_payloads(
+    base_payload: dict[str, Any] | None,
+    overlay_payload: dict[str, Any] | None,
+    *,
+    yymmdd: str,
+    keep_digest: bool = True,
+    merged_fps: set[str] | None = None,
+) -> dict[str, Any]:
+    """依 `fp` 合併兩份單日 JSON（優先保留 edition 與較新 updated_at），並過濾已合併舊指紋。"""
+    excluded = merged_fps or set()
+    by_fp: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+
+    for src in (base_payload or {}, overlay_payload or {}):
+        raw_articles = src.get("articles") if isinstance(src.get("articles"), list) else []
+        for item in raw_articles:
+            cleaned = _clean_article_for_bundle(item, keep_digest=keep_digest)
+            if not cleaned:
+                continue
+            fp = cleaned["fp"]
+            if fp in excluded:
+                continue
+            prev = by_fp.get(fp)
+            if prev is None:
+                by_fp[fp] = cleaned
+                order.append(fp)
+            else:
+                if _article_freshness_key(cleaned) >= _article_freshness_key(prev):
+                    by_fp[fp] = cleaned
+
+    articles = [by_fp[fp] for fp in order if fp in by_fp]
+    articles.sort(key=lambda x: str(x.get("published_at") or x.get("updated_at") or ""), reverse=True)
+
+    meta_src = overlay_payload if isinstance(overlay_payload, dict) and overlay_payload else (base_payload or {})
+    return {
+        "date": yymmdd,
+        "slot": str(meta_src.get("slot") or (base_payload or {}).get("slot") or "archive"),
+        "generated_at": str(meta_src.get("generated_at") or (base_payload or {}).get("generated_at") or ""),
+        "count": len(articles),
+        "digest_count": sum(1 for x in articles if x.get("content_type") == "digest"),
+        "edition_count": sum(1 for x in articles if x.get("content_type") == "edition"),
+        "inline_bundle": True,
+        "articles": articles,
+    }
+
+
+def merge_system_status(base_status: dict[str, Any] | None, overlay_status: dict[str, Any] | None) -> dict[str, Any]:
+    base = base_status if isinstance(base_status, dict) else {}
+    over = overlay_status if isinstance(overlay_status, dict) else {}
+    if not base:
+        return dict(over)
+    if not over:
+        return dict(base)
+
+    base_ts = str(base.get("updated_at") or "")
+    over_ts = str(over.get("updated_at") or "")
+    older, newer = (base, over) if over_ts >= base_ts else (over, base)
+    merged = {**older, **newer}
+
+    # 合併 recent_editions（以 date + edition_file + generated_at 去重，依日期新到舊）
+    seen: set[tuple[str, str]] = set()
+    recent_all: list[dict[str, Any]] = []
+    for src in (newer.get("recent_editions") or [], older.get("recent_editions") or []):
+        if not isinstance(src, list):
+            continue
+        for entry in src:
+            if not isinstance(entry, dict):
+                continue
+            d = str(entry.get("date") or "").strip()
+            ef = str(entry.get("edition_file") or f"./editions/{d}/latest.json").strip()
+            key = (d, ef)
+            if not d or key in seen:
+                continue
+            seen.add(key)
+            recent_all.append(entry)
+    recent_all.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
+    if recent_all:
+        merged["recent_editions"] = recent_all[:MAX_RECENT_EDITIONS]
+
+    # 保留 ai_summary_24h（取 updated_at 較新者）
+    s_new = newer.get("ai_summary_24h") if isinstance(newer.get("ai_summary_24h"), dict) else None
+    s_old = older.get("ai_summary_24h") if isinstance(older.get("ai_summary_24h"), dict) else None
+    if s_new and s_old:
+        merged["ai_summary_24h"] = (
+            s_new if str(s_new.get("updated_at") or "") >= str(s_old.get("updated_at") or "") else s_old
+        )
+    elif s_new or s_old:
+        merged["ai_summary_24h"] = s_new or s_old
+
+    # edition_total_count 取較大值避免重置後倒退
+    merged["edition_total_count"] = max(
+        int(base.get("edition_total_count") or 0),
+        int(over.get("edition_total_count") or 0),
+    )
+    return merged
+
+
+def _pick_newer_topics(base_topics: dict[str, Any] | None, overlay_topics: dict[str, Any] | None) -> dict[str, Any]:
+    base = base_topics if isinstance(base_topics, dict) else {}
+    over = overlay_topics if isinstance(overlay_topics, dict) else {}
+    b_list = base.get("topics") if isinstance(base.get("topics"), list) else []
+    o_list = over.get("topics") if isinstance(over.get("topics"), list) else []
+    if not b_list and not o_list:
+        return {}
+    if not b_list:
+        return dict(over)
+    if not o_list:
+        return dict(base)
+    return dict(over) if str(over.get("updated_at") or "") >= str(base.get("updated_at") or "") else dict(base)
+
+
+def _merge_dedup_states(base_state: dict[str, Any] | None, overlay_state: dict[str, Any] | None) -> dict[str, Any]:
+    base = base_state if isinstance(base_state, dict) else {}
+    over = overlay_state if isinstance(overlay_state, dict) else {}
+    reviewed = {
+        **(base.get("reviewed_pairs") if isinstance(base.get("reviewed_pairs"), dict) else {}),
+        **(over.get("reviewed_pairs") if isinstance(over.get("reviewed_pairs"), dict) else {}),
+    }
+    merged_fps = {
+        **(base.get("merged_fps") if isinstance(base.get("merged_fps"), dict) else {}),
+        **(over.get("merged_fps") if isinstance(over.get("merged_fps"), dict) else {}),
+    }
+    return {
+        "reviewed_pairs": reviewed,
+        "merged_fps": merged_fps,
+        "updated_at": max(str(base.get("updated_at") or ""), str(over.get("updated_at") or "")),
+    }
+
+
+def _merge_topic_pools(base_pool: dict[str, Any] | None, overlay_pool: dict[str, Any] | None) -> dict[str, Any]:
+    base = base_pool if isinstance(base_pool, dict) else {}
+    over = overlay_pool if isinstance(overlay_pool, dict) else {}
+    b_items = base.get("items") if isinstance(base.get("items"), dict) else {}
+    o_items = over.get("items") if isinstance(over.get("items"), dict) else {}
+    merged_items = dict(b_items)
+    for k, v in o_items.items():
+        if not isinstance(v, dict):
+            continue
+        prev = merged_items.get(k)
+        if not isinstance(prev, dict) or str(v.get("updated_at") or "") >= str(prev.get("updated_at") or ""):
+            merged_items[k] = v
+    sorted_items = dict(
+        sorted(merged_items.items(), key=lambda kv: float((kv[1] or {}).get("weight") or 0.0), reverse=True)[:150]
+    )
+    return {
+        "updated_at": max(str(base.get("updated_at") or ""), str(over.get("updated_at") or "")),
+        "count": len(sorted_items),
+        "items": sorted_items,
+    }
+
+
+def _iter_edition_files(editions_root: Path) -> list[tuple[str, Path]]:
+    results: list[tuple[str, Path]] = []
+    if not editions_root.is_dir():
+        return results
+    for latest_file in sorted(editions_root.rglob("latest.json")):
+        rel = latest_file.relative_to(editions_root).as_posix()
+        parts = rel.split("/")
+        if len(parts) == 4 and parts[3] == "latest.json":
+            yymmdd = f"{parts[0]}/{parts[1]}/{parts[2]}"
+            if _DATE_DIR_RE.fullmatch(yymmdd):
+                results.append((yymmdd, latest_file))
+    return results
+
+
+def _read_legacy_articles_by_date(articles_root: Path) -> dict[str, list[dict[str, Any]]]:
+    by_date: dict[str, list[dict[str, Any]]] = {}
+    if not articles_root.is_dir():
+        return by_date
+    for jf in sorted(articles_root.rglob("*.json")):
+        rel = jf.relative_to(articles_root).as_posix()
+        parts = rel.split("/")
+        if len(parts) != 4:
+            continue
+        yymmdd = f"{parts[0]}/{parts[1]}/{parts[2]}"
+        if not _DATE_DIR_RE.fullmatch(yymmdd):
+            continue
+        data = load_json_dict(jf)
+        if data and data.get("fp"):
+            by_date.setdefault(yymmdd, []).append(data)
+    return by_date
+
+
+def _today_data_root(today_dir: Path) -> Path:
+    data_dir = today_dir / "data"
+    if data_dir.is_dir():
+        return data_dir
+    legacy_docs = today_dir / "docs"
+    if legacy_docs.is_dir():
+        return legacy_docs
+    return data_dir
+
+
+def _collect_merged_fps_from_dir(today_dir: Path) -> set[str]:
+    data_root = _today_data_root(today_dir)
+    dedup = load_json_dict(data_root / "dedup_state.json")
+    raw_merged = dedup.get("merged_fps") if isinstance(dedup.get("merged_fps"), dict) else {}
+    return {str(k).strip() for k in raw_merged.keys() if str(k).strip()}
+
+
+def detect_rollover(today_dir: Path, now_dt: datetime | None = None) -> dict[str, Any]:
+    """判斷今日資料分支是否已跨過台北時間午夜 `00:00` 需要結算歸檔並無父重置。"""
+    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    today_iso = local_dt.strftime("%Y-%m-%d")
+    today_yymmdd = local_dt.strftime("%y/%m/%d")
+
+    meta_path = today_dir / "data" / "meta.json"
+    meta = load_json_dict(meta_path)
+    active_date = str(meta.get("active_date") or "").strip()
+
+    # 若尚未遷移至新目錄格式（舊版 pages_publisher 含 docs/index.html 或 docs/editions），偵測舊日期以觸發整理
+    has_legacy_layout = (today_dir / "docs" / "editions").is_dir() or (today_dir / "docs" / "articles").is_dir()
+    data_root = _today_data_root(today_dir)
+
+    past_dates: list[str] = []
+    for yymmdd, _ in _iter_edition_files(data_root / "editions"):
+        iso = _yymmdd_to_iso_date(yymmdd)
+        if iso and iso < today_iso:
+            past_dates.append(yymmdd)
+    for yymmdd in _read_legacy_articles_by_date(data_root / "articles").keys():
+        iso = _yymmdd_to_iso_date(yymmdd)
+        if iso and iso < today_iso and yymmdd not in past_dates:
+            past_dates.append(yymmdd)
+    past_dates.sort()
+
+    needs_rollover = bool(
+        (active_date and active_date < today_iso)
+        or (not active_date and past_dates)
+        or has_legacy_layout
+    )
+    return {
+        "today_iso": today_iso,
+        "today_yymmdd": today_yymmdd,
+        "active_date": active_date,
+        "past_dates": past_dates,
+        "has_legacy_layout": has_legacy_layout,
+        "needs_rollover": needs_rollover,
+    }
+
+
+def consolidate_past_days_to_archive(
+    today_dir: Path,
+    archive_dir: Path,
+    *,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    將今日資料分支中所有「早於台北當日」的資料合併精簡成按日單一檔案寫入 `archive_dir`。
+    同時支援首次從舊版 `docs/articles` 與 `docs/editions` 結構平滑遷移。
+    """
+    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    today_iso = local_dt.strftime("%Y-%m-%d")
+    now_iso = local_dt.isoformat(timespec="seconds")
+
+    data_root = _today_data_root(today_dir)
+    scan_roots = [data_root]
+    legacy_docs = today_dir / "docs"
+    if legacy_docs.is_dir() and legacy_docs != data_root:
+        scan_roots.append(legacy_docs)
+
+    merged_fps = _collect_merged_fps_from_dir(today_dir)
+    legacy_by_date: dict[str, list[dict[str, Any]]] = {}
+    candidates_by_date: dict[str, dict[str, Any]] = {}
+
+    for root in scan_roots:
+        for yymmdd, fpath in _iter_edition_files(root / "editions"):
+            iso = _yymmdd_to_iso_date(yymmdd)
+            if iso and iso < today_iso:
+                candidates_by_date[yymmdd] = merge_edition_payloads(
+                    candidates_by_date.get(yymmdd),
+                    load_json_dict(fpath),
+                    yymmdd=yymmdd,
+                    keep_digest=False,
+                    merged_fps=merged_fps,
+                )
+        for yymmdd, items in _read_legacy_articles_by_date(root / "articles").items():
+            legacy_by_date.setdefault(yymmdd, []).extend(items)
+
+    for yymmdd, legacy_items in legacy_by_date.items():
+        iso = _yymmdd_to_iso_date(yymmdd)
+        if not iso or iso >= today_iso:
+            continue
+        existing = candidates_by_date.get(yymmdd)
+        candidates_by_date[yymmdd] = merge_edition_payloads(
+            existing,
+            {"date": yymmdd, "slot": "legacy_migration", "generated_at": now_iso, "articles": legacy_items},
+            yymmdd=yymmdd,
+            keep_digest=False,
+            merged_fps=merged_fps,
+        )
+
+    archived_dates: list[str] = []
+    archived_articles = 0
+    for yymmdd, payload in sorted(candidates_by_date.items()):
+        arch_file = archive_dir / "editions" / yymmdd / "latest.json"
+        existing_arch = load_json_dict(arch_file)
+        merged_day = merge_edition_payloads(
+            existing_arch,
+            payload,
+            yymmdd=yymmdd,
+            keep_digest=False,
+            merged_fps=merged_fps,
+        )
+        if merged_day["articles"] or existing_arch:
+            write_json_file(arch_file, merged_day)
+            archived_dates.append(yymmdd)
+            archived_articles += len(merged_day["articles"])
+
+    # 同步最新議題與系統狀態進歸檔分支
+    today_topics = load_json_dict(data_root / "topics.json")
+    arch_topics = load_json_dict(archive_dir / "topics.json")
+    chosen_topics = _pick_newer_topics(arch_topics, today_topics)
+    if chosen_topics:
+        items = chosen_topics.get("topics") if isinstance(chosen_topics.get("topics"), list) else []
+        chosen_topics["topics"] = items[:MAX_ARCHIVED_TOPICS]
+        chosen_topics["count"] = len(chosen_topics["topics"])
+        write_json_file(archive_dir / "topics.json", chosen_topics)
+
+    today_status = load_json_dict(data_root / "system_status.json")
+    arch_status = load_json_dict(archive_dir / "system_status.json")
+    merged_status = merge_system_status(arch_status, today_status)
+    if merged_status:
+        merged_status["last_github_sync_at"] = now_iso
+        write_json_file(archive_dir / "system_status.json", merged_status)
+
+    all_dates = sorted((d for d, _ in _iter_edition_files(archive_dir / "editions")), reverse=True)
+    manifest = {
+        "updated_at": now_iso,
+        "last_archived_date": all_dates[0] if all_dates else "",
+        "archived_count": len(all_dates),
+        "archived_dates": all_dates,
+    }
+    write_json_file(archive_dir / "manifest.json", manifest)
+
+    return {
+        "archived_dates": archived_dates,
+        "archived_articles": archived_articles,
+        "total_archive_days": len(all_dates),
+        "updated_at": now_iso,
+    }
+
+
+def seed_workspace_from_branches(
+    today_dir: Path,
+    archive_dir: Path,
+    work_docs_dir: Path,
+    work_log_dir: Path,
+    *,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    工作流起始時將「歸檔分支歷史單日檔」與「今日資料分支當日狀態」合併還原至本機工作目錄，
+    確保管線起始的網址／指紋去重、二次合併、話題池與 24h 焦點完整銜接。
+    """
+    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    today_yymmdd = local_dt.strftime("%y/%m/%d")
+    data_root = _today_data_root(today_dir)
+
+    work_docs_dir.mkdir(parents=True, exist_ok=True)
+    work_log_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. 複製歸檔分支單日檔案（與舊版 articles/ 相容）
+    arch_editions = 0
+    for yymmdd, fpath in _iter_edition_files(archive_dir / "editions"):
+        dst = work_docs_dir / "editions" / yymmdd / "latest.json"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(fpath, dst)
+        arch_editions += 1
+
+    if (archive_dir / "articles").is_dir():
+        shutil.copytree(archive_dir / "articles", work_docs_dir / "articles", dirs_exist_ok=True)
+
+    # 2. 合併今日資料分支的單日檔案（覆蓋或補充同日）
+    today_editions = 0
+    for yymmdd, fpath in _iter_edition_files(data_root / "editions"):
+        dst = work_docs_dir / "editions" / yymmdd / "latest.json"
+        merged_day = merge_edition_payloads(
+            load_json_dict(dst),
+            load_json_dict(fpath),
+            yymmdd=yymmdd,
+            keep_digest=True,
+        )
+        write_json_file(dst, merged_day)
+        today_editions += 1
+
+    # 3. 若有舊版 articles 目錄也納入本輪去重種子
+    if (data_root / "articles").is_dir():
+        shutil.copytree(data_root / "articles", work_docs_dir / "articles", dirs_exist_ok=True)
+
+    # 4. 合併 topics.json / system_status.json / dedup_state.json / topic_candidate_pool.json
+    chosen_topics = _pick_newer_topics(
+        load_json_dict(archive_dir / "topics.json"),
+        load_json_dict(data_root / "topics.json"),
+    )
+    if chosen_topics:
+        write_json_file(work_docs_dir / "topics.json", chosen_topics)
+
+    merged_status = merge_system_status(
+        load_json_dict(archive_dir / "system_status.json"),
+        load_json_dict(data_root / "system_status.json"),
+    )
+    if merged_status:
+        write_json_file(work_docs_dir / "system_status.json", merged_status)
+
+    dedup_data = load_json_dict(data_root / "dedup_state.json")
+    if dedup_data:
+        write_json_file(work_log_dir / "dedup_state.json", dedup_data)
+
+    pool_data = load_json_dict(data_root / "topic_candidate_pool.json")
+    if pool_data:
+        write_json_file(work_log_dir / "topic_candidate_pool.json", pool_data)
+
+    # 保留當日執行日誌
+    today_log_src = today_dir / "output" / today_yymmdd
+    if today_log_src.is_dir():
+        shutil.copytree(today_log_src, work_log_dir / today_yymmdd, dirs_exist_ok=True)
+
+    return {
+        "seeded_archive_editions": arch_editions,
+        "seeded_today_editions": today_editions,
+        "has_topics": bool(chosen_topics),
+        "has_status": bool(merged_status),
+        "has_dedup": bool(dedup_data),
+        "has_pool": bool(pool_data),
+    }
+
+
+def export_workspace_to_today_dir(
+    work_docs_dir: Path,
+    work_log_dir: Path,
+    today_dir: Path,
+    archive_dir: Path | None = None,
+    *,
+    now_dt: datetime | None = None,
+    rollover_reset: bool = False,
+) -> dict[str, Any]:
+    """
+    將本輪執行後的新資料寫入純資料結構之 `today_dir/data/`（不含任何前端 HTML/CSS/JS）。
+    - `rollover_reset=True` 時，會先清空 `today_dir` 僅保留新的一天乾淨種子（並保留跨日去重與議題／狀態）。
+    - 若本輪有 `append_update` 改寫了早於今日的舊日期單日檔，會一併同步回 `archive_dir/editions/...` 避免更新遺失。
+    """
+    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    today_iso = local_dt.strftime("%Y-%m-%d")
+    today_yymmdd = local_dt.strftime("%y/%m/%d")
+    now_iso = local_dt.isoformat(timespec="seconds")
+
+    if rollover_reset and today_dir.exists():
+        for entry in list(today_dir.iterdir()):
+            if entry.name == ".git":
+                continue
+            if entry.is_dir() and not entry.is_symlink():
+                shutil.rmtree(entry)
+            else:
+                entry.unlink()
+
+    data_out = today_dir / "data"
+    data_out.mkdir(parents=True, exist_ok=True)
+
+    # 確保舊版前端碼不殘留在今日資料分支
+    if (today_dir / "docs").exists():
+        shutil.rmtree(today_dir / "docs")
+
+    merged_fps_set: set[str] = set()
+    dedup_src = load_json_dict(work_log_dir / "dedup_state.json")
+    if isinstance(dedup_src.get("merged_fps"), dict):
+        merged_fps_set = {str(k).strip() for k in dedup_src["merged_fps"].keys() if str(k).strip()}
+
+    # 1. 今日單日檔（保留 digest 與 edition 完整內文欄位）
+    today_feed_src = work_docs_dir / "editions" / today_yymmdd / "latest.json"
+    today_feed_dst = data_out / "editions" / today_yymmdd / "latest.json"
+    today_article_count = 0
+    if today_feed_src.is_file():
+        merged_today = merge_edition_payloads(
+            load_json_dict(today_feed_dst) if not rollover_reset else None,
+            load_json_dict(today_feed_src),
+            yymmdd=today_yymmdd,
+            keep_digest=True,
+            merged_fps=merged_fps_set,
+        )
+        write_json_file(today_feed_dst, merged_today)
+        today_article_count = len(merged_today["articles"])
+
+    # 2. 若本輪有 append_update 改動過去日期的 edition，同步回 archive_dir
+    updated_archive_dates: list[str] = []
+    if archive_dir is not None and archive_dir.exists():
+        for yymmdd, fpath in _iter_edition_files(work_docs_dir / "editions"):
+            iso = _yymmdd_to_iso_date(yymmdd)
+            if not iso or iso >= today_iso:
+                continue
+            arch_file = archive_dir / "editions" / yymmdd / "latest.json"
+            existing_arch = load_json_dict(arch_file)
+            candidate_arch = merge_edition_payloads(
+                existing_arch,
+                load_json_dict(fpath),
+                yymmdd=yymmdd,
+                keep_digest=False,
+                merged_fps=merged_fps_set,
+            )
+            if candidate_arch.get("articles") != existing_arch.get("articles"):
+                write_json_file(arch_file, candidate_arch)
+                updated_archive_dates.append(yymmdd)
+
+    # 3. 寫入共用狀態檔
+    topics_src = load_json_dict(work_docs_dir / "topics.json")
+    if topics_src:
+        write_json_file(data_out / "topics.json", topics_src)
+
+    status_src = load_json_dict(work_docs_dir / "system_status.json")
+    if status_src:
+        status_src["active_date"] = today_iso
+        write_json_file(data_out / "system_status.json", status_src)
+
+    if dedup_src:
+        write_json_file(data_out / "dedup_state.json", dedup_src)
+
+    pool_src = load_json_dict(work_log_dir / "topic_candidate_pool.json")
+    if pool_src:
+        write_json_file(data_out / "topic_candidate_pool.json", pool_src)
+
+    meta_prev = load_json_dict(data_out / "meta.json")
+    write_json_file(
+        data_out / "meta.json",
+        {
+            "active_date": today_iso,
+            "updated_at": now_iso,
+            "last_rollover_date": today_iso if rollover_reset else str(meta_prev.get("last_rollover_date") or ""),
+            "today_article_count": today_article_count,
+        },
+    )
+
+    # 僅保留當日日誌
+    today_log_src = work_log_dir / today_yymmdd
+    if today_log_src.is_dir():
+        shutil.copytree(today_log_src, today_dir / "output" / today_yymmdd, dirs_exist_ok=True)
+
+    return {
+        "active_date": today_iso,
+        "today_article_count": today_article_count,
+        "updated_archive_dates": updated_archive_dates,
+        "rollover_reset": rollover_reset,
+    }
+
+
+def assemble_pages_site(
+    main_docs_dir: Path,
+    archive_dir: Path,
+    today_dir: Path,
+    site_dir: Path,
+    *,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    將 [主程式前端碼] + [歸檔分支按日單檔] + [今日分支當日 JSON] 整合成同源 GitHub Pages 發布目錄 `_site/`。
+    """
+    if site_dir.exists():
+        shutil.rmtree(site_dir)
+    site_dir.mkdir(parents=True, exist_ok=True)
+
+    runtime_dirs = {"articles", "editions"}
+    runtime_files = {"topics.json", "system_status.json", "intro_dashboard.json"}
+
+    # 1. 複製主程式純前端資源
+    if main_docs_dir.is_dir():
+        for entry in main_docs_dir.iterdir():
+            if entry.name in runtime_dirs or entry.name in runtime_files:
+                continue
+            dst = site_dir / entry.name
+            if entry.is_dir():
+                shutil.copytree(entry, dst, dirs_exist_ok=True)
+            else:
+                shutil.copy2(entry, dst)
+
+    # 強制寫入空的公開代理設定（純同源靜態讀取，不含任何外部網域或金鑰）
+    write_json_file(
+        site_dir / "firebase-config.json",
+        {"firestoreCacheBaseUrl": "", "firestoreCacheBucketSec": 0, "mode": "github-pages-static"},
+    )
+
+    # 2. 複製歸檔分支每日單檔（及舊版 articles/ 若存在）
+    total_days: set[str] = set()
+    for yymmdd, fpath in _iter_edition_files(archive_dir / "editions"):
+        dst = site_dir / "editions" / yymmdd / "latest.json"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(fpath, dst)
+        total_days.add(yymmdd)
+
+    if (archive_dir / "articles").is_dir():
+        shutil.copytree(archive_dir / "articles", site_dir / "articles", dirs_exist_ok=True)
+
+    # 3. 疊加今日資料分支（若同日同時有歸檔與今日檔，依 fp 合併）
+    data_root = _today_data_root(today_dir)
+    for yymmdd, fpath in _iter_edition_files(data_root / "editions"):
+        dst = site_dir / "editions" / yymmdd / "latest.json"
+        merged_day = merge_edition_payloads(
+            load_json_dict(dst),
+            load_json_dict(fpath),
+            yymmdd=yymmdd,
+            keep_digest=True,
+        )
+        write_json_file(dst, merged_day)
+        total_days.add(yymmdd)
+
+    if (data_root / "articles").is_dir():
+        shutil.copytree(data_root / "articles", site_dir / "articles", dirs_exist_ok=True)
+
+    # 4. 合併 topics.json 與 system_status.json（保留 ai_summary_24h 與完整 recent_editions）
+    chosen_topics = _pick_newer_topics(
+        load_json_dict(archive_dir / "topics.json"),
+        load_json_dict(data_root / "topics.json"),
+    )
+    if chosen_topics:
+        write_json_file(site_dir / "topics.json", chosen_topics)
+    else:
+        write_json_file(site_dir / "topics.json", {"updated_at": "", "count": 0, "topics": []})
+
+    merged_status = merge_system_status(
+        load_json_dict(archive_dir / "system_status.json"),
+        load_json_dict(data_root / "system_status.json"),
+    )
+    sorted_days = sorted(total_days, reverse=True)
+    if sorted_days:
+        existing_recent = merged_status.get("recent_editions") if isinstance(merged_status.get("recent_editions"), list) else []
+        by_date = {str(x.get("date")): x for x in existing_recent if isinstance(x, dict) and x.get("date")}
+        rebuilt_recent: list[dict[str, Any]] = []
+        for d in sorted_days[:MAX_RECENT_EDITIONS]:
+            if d in by_date:
+                rebuilt_recent.append(by_date[d])
+            else:
+                day_json = load_json_dict(site_dir / "editions" / d / "latest.json")
+                rebuilt_recent.append({
+                    "date": d,
+                    "edition_file": f"./editions/{d}/latest.json",
+                    "count": int(day_json.get("count") or len(day_json.get("articles") or [])),
+                    "digest_count": int(day_json.get("digest_count") or 0),
+                    "edition_count": int(day_json.get("edition_count") or 0),
+                    "generated_at": str(day_json.get("generated_at") or ""),
+                })
+        merged_status["recent_editions"] = rebuilt_recent
+        if not merged_status.get("latest_edition"):
+            merged_status["latest_edition"] = rebuilt_recent[0]
+    merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds"))
+    write_json_file(site_dir / "system_status.json", merged_status)
+
+    (site_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+    return {
+        "site_dir": site_dir.as_posix(),
+        "total_edition_days": len(sorted_days),
+        "latest_date": sorted_days[0] if sorted_days else "",
+    }
+
+
+def _pack_recovery_payload(bundle: dict[str, Any]) -> list[str]:
+    raw_bytes = json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    compressed = gzip.compress(raw_bytes, compresslevel=9)
+    b64 = base64.b64encode(compressed).decode("ascii")
+    return _chunk_text(b64, RECOVERY_CHUNK_SIZE)
+
+
+def _unpack_recovery_payload(chunks: list[str]) -> dict[str, Any]:
+    b64 = "".join(chunks)
+    if not b64:
+        return {}
+    raw_bytes = gzip.decompress(base64.b64decode(b64))
+    parsed = json.loads(raw_bytes.decode("utf-8"))
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def build_recovery_bundle_from_dirs(
+    today_dir: Path,
+    archive_dir: Path,
+    *,
+    needs_archive_push: bool,
+    needs_today_push: bool,
+    needs_orphan_reset: bool,
+    failed_targets: list[str] | None = None,
+    error_message: str = "",
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """收集尚未成功推送至 GitHub 的歸檔單日檔與今日完整狀態，組成精簡救援包。"""
+    now_iso = (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds")
+    data_root = _today_data_root(today_dir)
+
+    today_editions: dict[str, dict[str, Any]] = {}
+    for yymmdd, fpath in _iter_edition_files(data_root / "editions"):
+        today_editions[yymmdd] = load_json_dict(fpath)
+
+    archive_editions: dict[str, dict[str, Any]] = {}
+    if needs_archive_push or needs_orphan_reset:
+        for yymmdd, fpath in _iter_edition_files(archive_dir / "editions"):
+            archive_editions[yymmdd] = load_json_dict(fpath)
+
+    return {
+        "schemaVersion": 1,
+        "saved_at": now_iso,
+        "needs_archive_push": bool(needs_archive_push),
+        "needs_today_push": bool(needs_today_push),
+        "needs_orphan_reset": bool(needs_orphan_reset),
+        "failed_targets": list(failed_targets or []),
+        "error": str(error_message or "")[:400],
+        "today": {
+            "meta": load_json_dict(data_root / "meta.json"),
+            "system_status": load_json_dict(data_root / "system_status.json"),
+            "topics": load_json_dict(data_root / "topics.json"),
+            "dedup_state": load_json_dict(data_root / "dedup_state.json"),
+            "topic_candidate_pool": load_json_dict(data_root / "topic_candidate_pool.json"),
+            "editions": today_editions,
+        },
+        "archive": {
+            "manifest": load_json_dict(archive_dir / "manifest.json"),
+            "system_status": load_json_dict(archive_dir / "system_status.json"),
+            "topics": load_json_dict(archive_dir / "topics.json"),
+            "editions": archive_editions,
+        },
+    }
+
+
+def save_recovery_bundle(
+    today_dir: Path,
+    archive_dir: Path,
+    *,
+    needs_archive_push: bool,
+    needs_today_push: bool,
+    needs_orphan_reset: bool,
+    failed_targets: list[str] | None = None,
+    error_message: str = "",
+    client: Any | None = None,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """Git 推送失敗時將未落地資料以 gzip+base64 分塊暫存至 Firestore `stage_cache`。"""
+    if client is None:
+        from tools.tool_firestore import get_firestore_client, is_firestore_credentials_present
+
+        if not is_firestore_credentials_present(require_write=True):
+            return {"saved": False, "reason": "firestore_not_configured"}
+        client = get_firestore_client(require_write=True)
+
+    bundle = build_recovery_bundle_from_dirs(
+        today_dir,
+        archive_dir,
+        needs_archive_push=needs_archive_push,
+        needs_today_push=needs_today_push,
+        needs_orphan_reset=needs_orphan_reset,
+        failed_targets=failed_targets,
+        error_message=error_message,
+        now_dt=now_dt,
+    )
+    chunks = _pack_recovery_payload(bundle)
+    now_iso = bundle["saved_at"]
+
+    docs_to_save: list[tuple[str, dict[str, Any]]] = [
+        (
+            f"{RECOVERY_CHUNK_PREFIX}{idx:03d}",
+            {
+                "chunk_key": f"{RECOVERY_CHUNK_PREFIX}{idx:03d}",
+                "value": chunk,
+                "updated_at": now_iso,
+            },
+        )
+        for idx, chunk in enumerate(chunks)
+    ]
+    meta_obj = {
+        "status": "pending",
+        "chunk_count": len(chunks),
+        "needs_archive_push": bundle["needs_archive_push"],
+        "needs_today_push": bundle["needs_today_push"],
+        "needs_orphan_reset": bundle["needs_orphan_reset"],
+        "failed_targets": bundle["failed_targets"],
+        "error": bundle["error"],
+        "saved_at": now_iso,
+    }
+    docs_to_save.append(
+        (
+            RECOVERY_META_DOC_ID,
+            {
+                "chunk_key": RECOVERY_META_DOC_ID,
+                "value": json.dumps(meta_obj, ensure_ascii=False, separators=(",", ":")),
+                "updated_at": now_iso,
+            },
+        )
+    )
+
+    new_ids = {k for k, _ in docs_to_save}
+    existing_docs = client.list_collection_docs("stage_cache") or []
+    stale_ids = [
+        str(d.get("_doc_id") or d.get("chunk_key") or "").strip()
+        for d in existing_docs
+        if str(d.get("_doc_id") or d.get("chunk_key") or "").startswith(RECOVERY_CHUNK_PREFIX)
+        and str(d.get("_doc_id") or d.get("chunk_key") or "") not in new_ids
+    ]
+
+    client.upsert_documents("stage_cache", docs_to_save)
+    if stale_ids:
+        client.delete_documents("stage_cache", stale_ids)
+
+    return {"saved": True, "chunk_count": len(chunks), **meta_obj}
+
+
+def load_and_apply_recovery_bundle(
+    today_dir: Path,
+    archive_dir: Path,
+    *,
+    client: Any | None = None,
+) -> dict[str, Any]:
+    """
+    工作流起始時僅做 1 次輕量檢查 `stage_cache/git_push_recovery_meta`：
+    - 若無待救援暫存：立即回傳 `has_recovery=False`，零額外讀取。
+    - 若存在待救援暫存：讀取分塊並合併進 `today_dir` 與 `archive_dir`，確保下一次一併補推。
+    """
+    if client is None:
+        from tools.tool_firestore import get_firestore_client, is_firestore_credentials_present
+
+        if not is_firestore_credentials_present(require_write=True):
+            return {"has_recovery": False, "reason": "firestore_not_configured"}
+        client = get_firestore_client(require_write=True)
+
+    meta_doc = client.get_document("stage_cache", RECOVERY_META_DOC_ID)
+    if not isinstance(meta_doc, dict) or not meta_doc.get("value"):
+        return {"has_recovery": False}
+
+    try:
+        meta = json.loads(str(meta_doc["value"]))
+    except Exception:
+        return {"has_recovery": False}
+
+    if not isinstance(meta, dict) or meta.get("status") != "pending":
+        return {"has_recovery": False}
+
+    chunk_count = int(meta.get("chunk_count") or 0)
+    chunks: list[str] = []
+    for idx in range(chunk_count):
+        doc = client.get_document("stage_cache", f"{RECOVERY_CHUNK_PREFIX}{idx:03d}")
+        if not isinstance(doc, dict) or "value" not in doc:
+            return {"has_recovery": False, "error": f"missing_recovery_chunk_{idx:03d}"}
+        chunks.append(str(doc.get("value") or ""))
+
+    bundle = _unpack_recovery_payload(chunks)
+    if not bundle:
+        return {"has_recovery": False, "error": "empty_recovery_bundle"}
+
+    merged_fps = _collect_merged_fps_from_dir(today_dir)
+    today_bundle = bundle.get("today") if isinstance(bundle.get("today"), dict) else {}
+    rec_dedup = today_bundle.get("dedup_state") if isinstance(today_bundle.get("dedup_state"), dict) else {}
+    if isinstance(rec_dedup.get("merged_fps"), dict):
+        merged_fps |= {str(k).strip() for k in rec_dedup["merged_fps"].keys() if str(k).strip()}
+
+    # 1. 合併還原 archive_dir
+    arch_bundle = bundle.get("archive") if isinstance(bundle.get("archive"), dict) else {}
+    arch_editions = arch_bundle.get("editions") if isinstance(arch_bundle.get("editions"), dict) else {}
+    restored_archive_dates: list[str] = []
+    for yymmdd, payload in arch_editions.items():
+        if not _DATE_DIR_RE.fullmatch(str(yymmdd)):
+            continue
+        arch_file = archive_dir / "editions" / yymmdd / "latest.json"
+        merged_day = merge_edition_payloads(
+            load_json_dict(arch_file),
+            payload,
+            yymmdd=yymmdd,
+            keep_digest=False,
+            merged_fps=merged_fps,
+        )
+        write_json_file(arch_file, merged_day)
+        restored_archive_dates.append(yymmdd)
+
+    arch_topics = _pick_newer_topics(
+        load_json_dict(archive_dir / "topics.json"),
+        arch_bundle.get("topics") if isinstance(arch_bundle.get("topics"), dict) else None,
+    )
+    if arch_topics:
+        write_json_file(archive_dir / "topics.json", arch_topics)
+
+    arch_status = merge_system_status(
+        load_json_dict(archive_dir / "system_status.json"),
+        arch_bundle.get("system_status") if isinstance(arch_bundle.get("system_status"), dict) else None,
+    )
+    if arch_status:
+        write_json_file(archive_dir / "system_status.json", arch_status)
+
+    # 2. 合併還原 today_dir/data
+    data_out = today_dir / "data"
+    data_out.mkdir(parents=True, exist_ok=True)
+    today_editions = today_bundle.get("editions") if isinstance(today_bundle.get("editions"), dict) else {}
+    restored_today_dates: list[str] = []
+    for yymmdd, payload in today_editions.items():
+        if not _DATE_DIR_RE.fullmatch(str(yymmdd)):
+            continue
+        today_file = data_out / "editions" / yymmdd / "latest.json"
+        merged_day = merge_edition_payloads(
+            load_json_dict(today_file),
+            payload,
+            yymmdd=yymmdd,
+            keep_digest=True,
+            merged_fps=merged_fps,
+        )
+        write_json_file(today_file, merged_day)
+        restored_today_dates.append(yymmdd)
+
+    chosen_topics = _pick_newer_topics(
+        load_json_dict(data_out / "topics.json"),
+        today_bundle.get("topics") if isinstance(today_bundle.get("topics"), dict) else None,
+    )
+    if chosen_topics:
+        write_json_file(data_out / "topics.json", chosen_topics)
+
+    merged_status = merge_system_status(
+        load_json_dict(data_out / "system_status.json"),
+        today_bundle.get("system_status") if isinstance(today_bundle.get("system_status"), dict) else None,
+    )
+    if merged_status:
+        write_json_file(data_out / "system_status.json", merged_status)
+
+    merged_dedup = _merge_dedup_states(load_json_dict(data_out / "dedup_state.json"), rec_dedup)
+    if merged_dedup.get("reviewed_pairs") or merged_dedup.get("merged_fps"):
+        write_json_file(data_out / "dedup_state.json", merged_dedup)
+
+    merged_pool = _merge_topic_pools(
+        load_json_dict(data_out / "topic_candidate_pool.json"),
+        today_bundle.get("topic_candidate_pool") if isinstance(today_bundle.get("topic_candidate_pool"), dict) else None,
+    )
+    if merged_pool.get("items"):
+        write_json_file(data_out / "topic_candidate_pool.json", merged_pool)
+
+    rec_meta = today_bundle.get("meta") if isinstance(today_bundle.get("meta"), dict) else {}
+    cur_meta = load_json_dict(data_out / "meta.json")
+    if rec_meta and str(rec_meta.get("updated_at") or "") >= str(cur_meta.get("updated_at") or ""):
+        write_json_file(data_out / "meta.json", rec_meta)
+
+    return {
+        "has_recovery": True,
+        "needs_archive_push": bool(bundle.get("needs_archive_push")),
+        "needs_today_push": bool(bundle.get("needs_today_push")),
+        "needs_orphan_reset": bool(bundle.get("needs_orphan_reset")),
+        "restored_archive_dates": restored_archive_dates,
+        "restored_today_dates": restored_today_dates,
+        "saved_at": bundle.get("saved_at", ""),
+    }
+
+
+def clear_recovery_bundle(*, client: Any | None = None) -> dict[str, Any]:
+    """待補推資料成功落地至 GitHub 後，清空 Firestore 救援暫存分塊與旗標。"""
+    if client is None:
+        from tools.tool_firestore import get_firestore_client, is_firestore_credentials_present
+
+        if not is_firestore_credentials_present(require_write=True):
+            return {"cleared": False, "reason": "firestore_not_configured"}
+        client = get_firestore_client(require_write=True)
+
+    existing_docs = client.list_collection_docs("stage_cache") or []
+    remove_ids = [
+        str(d.get("_doc_id") or d.get("chunk_key") or "").strip()
+        for d in existing_docs
+        if str(d.get("_doc_id") or d.get("chunk_key") or "").startswith(RECOVERY_CHUNK_PREFIX)
+    ]
+    if remove_ids:
+        client.delete_documents("stage_cache", remove_ids)
+    return {"cleared": True, "deleted_docs": len(remove_ids)}
+
+
+def _write_gh_outputs(path_str: str, kv: dict[str, Any]) -> None:
+    if not path_str:
+        return
+    with open(path_str, "a", encoding="utf-8") as fh:
+        for k, v in kv.items():
+            if isinstance(v, bool):
+                val = "true" if v else "false"
+            else:
+                val = str(v)
+            fh.write(f"{k}={val}\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="GitHub 三分支滾動歸檔、Pages 整合與 Firestore 推送失敗救援工具")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_recover = sub.add_parser("recover-check", help="檢查並合併還原 Firestore 中上次失敗的暫存救援包")
+    p_recover.add_argument("--today-dir", required=True)
+    p_recover.add_argument("--archive-dir", required=True)
+    p_recover.add_argument("--github-output", default="")
+
+    p_seed = sub.add_parser("seed", help="從歸檔分支與今日分支還原工作目錄供去重與管線續接")
+    p_seed.add_argument("--today-dir", required=True)
+    p_seed.add_argument("--archive-dir", required=True)
+    p_seed.add_argument("--work-docs", default="docs")
+    p_seed.add_argument("--work-logs", default="output")
+    p_seed.add_argument("--github-output", default="")
+
+    p_rollover = sub.add_parser("prepare-rollover", help="檢查台北換日並合併精簡前一日資料進歸檔分支")
+    p_rollover.add_argument("--today-dir", required=True)
+    p_rollover.add_argument("--archive-dir", required=True)
+    p_rollover.add_argument("--force", action="store_true")
+    p_rollover.add_argument("--github-output", default="")
+
+    p_export = sub.add_parser("export-today", help="輸出本輪最新資料至純資料結構之今日分支目錄")
+    p_export.add_argument("--work-docs", default="docs")
+    p_export.add_argument("--work-logs", default="output")
+    p_export.add_argument("--today-dir", required=True)
+    p_export.add_argument("--archive-dir", default="")
+    p_export.add_argument("--rollover-reset", action="store_true")
+    p_export.add_argument("--github-output", default="")
+
+    p_site = sub.add_parser("assemble-site", help="整合主程式前端碼＋歸檔分支＋今日分支成 _site/")
+    p_site.add_argument("--main-docs", default="docs")
+    p_site.add_argument("--archive-dir", required=True)
+    p_site.add_argument("--today-dir", required=True)
+    p_site.add_argument("--site-dir", required=True)
+
+    p_save_rec = sub.add_parser("save-recovery", help="Git 推送失敗時將待落地資料暫存進 Firestore")
+    p_save_rec.add_argument("--today-dir", required=True)
+    p_save_rec.add_argument("--archive-dir", required=True)
+    p_save_rec.add_argument("--needs-archive-push", action="store_true")
+    p_save_rec.add_argument("--needs-today-push", action="store_true")
+    p_save_rec.add_argument("--needs-orphan-reset", action="store_true")
+    p_save_rec.add_argument("--failed-targets", default="")
+    p_save_rec.add_argument("--error-message", default="")
+
+    sub.add_parser("clear-recovery", help="確認推送全部成功後清空 Firestore 救援暫存")
+
+    args = parser.parse_args()
+    out: dict[str, Any] = {}
+
+    if args.cmd == "recover-check":
+        out = load_and_apply_recovery_bundle(Path(args.today_dir), Path(args.archive_dir))
+        _write_gh_outputs(
+            args.github_output,
+            {
+                "has_recovery": bool(out.get("has_recovery")),
+                "recovery_needs_archive": bool(out.get("needs_archive_push")),
+                "recovery_needs_today": bool(out.get("needs_today_push")),
+                "recovery_needs_orphan": bool(out.get("needs_orphan_reset")),
+            },
+        )
+    elif args.cmd == "seed":
+        roll = detect_rollover(Path(args.today_dir))
+        out = seed_workspace_from_branches(
+            Path(args.today_dir),
+            Path(args.archive_dir),
+            Path(args.work_docs),
+            Path(args.work_logs),
+        )
+        out["rollover"] = roll
+        _write_gh_outputs(
+            args.github_output,
+            {
+                "needs_rollover": bool(roll.get("needs_rollover")),
+                "active_date": roll.get("active_date", ""),
+                "today_iso": roll.get("today_iso", ""),
+            },
+        )
+    elif args.cmd == "prepare-rollover":
+        roll = detect_rollover(Path(args.today_dir))
+        do_rollover = bool(args.force or roll.get("needs_rollover"))
+        if do_rollover:
+            res = consolidate_past_days_to_archive(Path(args.today_dir), Path(args.archive_dir))
+            out = {"did_consolidate": True, "rollover": roll, **res}
+        else:
+            out = {"did_consolidate": False, "rollover": roll}
+        _write_gh_outputs(
+            args.github_output,
+            {
+                "needs_archive_push": do_rollover,
+                "needs_orphan_reset": do_rollover,
+            },
+        )
+    elif args.cmd == "export-today":
+        arch_path = Path(args.archive_dir) if args.archive_dir else None
+        out = export_workspace_to_today_dir(
+            Path(args.work_docs),
+            Path(args.work_logs),
+            Path(args.today_dir),
+            archive_dir=arch_path,
+            rollover_reset=bool(args.rollover_reset),
+        )
+        _write_gh_outputs(
+            args.github_output,
+            {
+                "archive_updated_by_append": bool(out.get("updated_archive_dates")),
+            },
+        )
+    elif args.cmd == "assemble-site":
+        out = assemble_pages_site(
+            Path(args.main_docs),
+            Path(args.archive_dir),
+            Path(args.today_dir),
+            Path(args.site_dir),
+        )
+    elif args.cmd == "save-recovery":
+        targets = [x.strip() for x in args.failed_targets.split(",") if x.strip()]
+        out = save_recovery_bundle(
+            Path(args.today_dir),
+            Path(args.archive_dir),
+            needs_archive_push=bool(args.needs_archive_push),
+            needs_today_push=bool(args.needs_today_push),
+            needs_orphan_reset=bool(args.needs_orphan_reset),
+            failed_targets=targets,
+            error_message=args.error_message,
+        )
+    elif args.cmd == "clear-recovery":
+        out = clear_recovery_bundle()
+
+    print(json.dumps(out, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -404,7 +404,7 @@
     },
     "StageCache": {
       "title": "StageCache",
-      "description": "Internal stage1->stage2 JSON chunk cache and secondary dedup state (dedup_state: reviewed_pairs & merged_fps) (server-only).",
+      "description": "Internal stage1->stage2 JSON chunk cache, secondary dedup state (dedup_state), and Git push-failure recovery spool (git_push_recovery_meta & git_push_recovery_NNN gzip+base64 chunks) (server-only).",
       "type": "object",
       "properties": {
         "chunk_key": {
