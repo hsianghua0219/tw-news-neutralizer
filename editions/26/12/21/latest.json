@@ -1,0 +1,487 @@
+{
+  "date": "26/12/21",
+  "slot": "run_2135",
+  "generated_at": "2026-12-21T21:35:53+08:00",
+  "count": 3,
+  "digest_count": 0,
+  "edition_count": 3,
+  "inline_bundle": true,
+  "articles": [
+    {
+      "fp": "1221_地方首長_內閣傳聞",
+      "content_type": "edition",
+      "title": "地方首長卸任動向受矚 傳張麗善饒慶鈴將入閣新北桃園",
+      "category": "政治",
+      "tag": "內閣人事",
+      "published_at": "2026-12-21T19:03:56+08:00",
+      "background": "隨著地方首長任期將屆，政壇陸續傳出未來的人事布局動向。其中，雲林縣長張麗善遭外界與地方人士點名，可能卸任後轉赴新北市政府擔任副市長；台東縣長饒慶鈴則傳出獲得桃園市長張善政的全力勸進，被鎖定為桃園市第三副市長人選。相關跨縣市的人才延攬與內閣人事傳聞，已引發政壇高度關注。針對外界傳聞，張麗善對此未正面否認，僅表示「卸任再說」或待明朗後再對外報告；地方政壇與民意代表則指出，相關動向早在地方上有所耳聞。另一方面，桃園市長張善政近期也啟動連任後的小內閣人事調整，除跨縣市延攬專業人才外，相關局處與首長異動也牽動地方與未來的大選布局，各界正密切觀察後續的實際人事發布與首長動向。",
+      "perspectives": [
+        {
+          "actor": "張麗善",
+          "points": [
+            "面對將接任新北市副市長的傳聞，未予否認，表示待卸任或明朗後再行報告。"
+          ]
+        },
+        {
+          "actor": "李宇翔",
+          "points": [
+            "指出地方上早有張麗善將入閣新北市府的相關風聲，引發政壇議論。"
+          ]
+        }
+      ],
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "udn",
+          "title": "張麗善傳將任新北副市長？李宇翔爆早有風聲：去年電梯廣告就看到",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9wVGhQRjZtVXNUVmJRWjRPZFNDQndkcVlZNnFTLTBfc2k5MFRpTm41YW1EOC1rdHdKZHdVeEtxVkJPR2FoMGJwZ3ExRi0yNWNXdm800gFYQVVfeXFMTWVRaUxwYzdVYXJiY1YzNlczd185YWRHamFOeEdOQTcxVDRtXzNOV2NXTnF0MHNMRVlDZ0ZSYmxNTmRXVElNb05WREZIZmtBakRaTVE2M2Z5Qg?oc=5",
+          "published_at": "2026-12-21T19:03:56+08:00",
+          "publisher_id": "udn"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "udn",
+          "title": "張善政第三副市長人選受矚目 鎖定將卸任的饒慶鈴「全力勸進中」",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjU25NS2Y5bHBxRG9HUUhGRWxjOFJsSEhYWVFBc0FlTkZYeFlkM0xHOUZnb2pQY0lZMS13SldIa1ZOYU9iTUNPRFd0MnlFUm1OaWhF0gFYQVVfeXFMT0Fqb3NjVUQwc0FjM0hTZDJ2WVl1cktxZzM5aXVRMnc4VDZQTHRSWWxTZmhvWktlbmFzQzAxUkZvMlRwNUxXM01QLXRKREd6dXh6azJZRkJyQw?oc=5",
+          "published_at": "2026-12-21T18:55:46+08:00",
+          "publisher_id": "udn"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "張善政小內閣換將 人事新布局牽動2028",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b58d94a4e71bc1593ec719399f3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9953134&c=6234874100599836675&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 15:54:00 GMT",
+          "publisher_id": "udn",
+          "image": "http://www.bing.com/th?id=ONUT.2WE7VWZNzyO4XYkiBUW7Lg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "基隆小內閣新人事！「孩想陪你長大聯盟」徐妮妮接任兒少處長",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b58d94a4e71bc1593ec719399f3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259F%25BA%25E9%259A%2586%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A3%25E6%2596%25B0%25E4%25BA%25BA%25E4%25BA%258B-%25E5%25AD%25A9%25E6%2583%25B3%25E9%2599%25AA%25E4%25BD%25A0%25E9%2595%25B7%25E5%25A4%25A7%25E8%2581%25AF%25E7%259B%259F-%25E5%25BE%2590%25E5%25A6%25AE%25E5%25A6%25AE%25E6%258E%25A5%25E4%25BB%25BB%25E5%2585%2592%25E5%25B0%2591%25E8%2599%2595%25E9%2595%25B7%2far-AA2k2exU&c=5074725270982406761&mkt=zh-tw",
+          "published_at": "Mon, 21 Dec 2026 01:28:00 GMT",
+          "publisher_id": "ettoday",
+          "image": "http://www.bing.com/th?id=ONUT.8VTS36NyXt_uTOfLbM758g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "張善政連任小內閣人事出爐 李利貞掌桃園青年局！6局處大換將一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b58d94a4e71bc1593ec719399f3&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2fBED2E4934903C954A30D1AD2B6538FAB&c=6203445877320013506&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 17:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "立法院宛如地方首長搖籃！民進黨4新科縣市長離情依依發表「臨別感言」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b5986244e1ca6eed4453bbb4862&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E6%25B3%2595%25E9%2599%25A2%25E5%25AE%259B%25E5%25A6%2582%25E5%259C%25B0%25E6%2596%25B9%25E9%25A6%2596%25E9%2595%25B7%25E6%2590%2596%25E7%25B1%2583-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A84%25E6%2596%25B0%25E7%25A7%2591%25E7%25B8%25A3%25E5%25B8%2582%25E9%2595%25B7%25E9%259B%25A2%25E6%2583%2585%25E4%25BE%259D%25E4%25BE%259D%25E7%2599%25BC%25E8%25A1%25A8-%25E8%2587%25A8%25E5%2588%25A5%25E6%2584%259F%25E8%25A8%2580-063530052.html&c=6080170997479608009&mkt=zh-tw",
+          "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.QsvveLvNfwWnCJc-vQ2MJA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央廣播電臺",
+          "title": "賴清德親送絕版簽名書 勉勵10位新科地方首長「視民如親」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b5986244e1ca6eed4453bbb4862&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058496&c=7195325719706871933&mkt=zh-tw",
+          "published_at": "Fri, 18 Dec 2026 21:38:00 GMT",
+          "publisher_id": "rti",
+          "image": "http://www.bing.com/th?id=ONUT.tafvDbzeKnevoRO0ATxgOw&pid=News"
+        }
+      ],
+      "source_names": [
+        "udn",
+        "聯合新聞網",
+        "ETtoday新聞雲 on MSN",
+        "知新聞",
+        "Yahoo奇摩新聞",
+        "中央廣播電臺"
+      ],
+      "publisher_ids": [
+        "udn",
+        "ettoday",
+        "rti"
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "張善政小內閣換將 人事新布局牽動2028",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b58d94a4e71bc1593ec719399f3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9953134&c=6234874100599836675&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 15:54:00 GMT",
+          "publisher_id": "udn",
+          "image": "http://www.bing.com/th?id=ONUT.2WE7VWZNzyO4XYkiBUW7Lg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "基隆小內閣新人事！「孩想陪你長大聯盟」徐妮妮接任兒少處長",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b58d94a4e71bc1593ec719399f3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259F%25BA%25E9%259A%2586%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A3%25E6%2596%25B0%25E4%25BA%25BA%25E4%25BA%258B-%25E5%25AD%25A9%25E6%2583%25B3%25E9%2599%25AA%25E4%25BD%25A0%25E9%2595%25B7%25E5%25A4%25A7%25E8%2581%25AF%25E7%259B%259F-%25E5%25BE%2590%25E5%25A6%25AE%25E5%25A6%25AE%25E6%258E%25A5%25E4%25BB%25BB%25E5%2585%2592%25E5%25B0%2591%25E8%2599%2595%25E9%2595%25B7%2far-AA2k2exU&c=5074725270982406761&mkt=zh-tw",
+          "published_at": "Mon, 21 Dec 2026 01:28:00 GMT",
+          "publisher_id": "ettoday",
+          "image": "http://www.bing.com/th?id=ONUT.8VTS36NyXt_uTOfLbM758g&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "知新聞",
+          "title": "張善政連任小內閣人事出爐 李利貞掌桃園青年局！6局處大換將一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b58d94a4e71bc1593ec719399f3&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2fBED2E4934903C954A30D1AD2B6538FAB&c=6203445877320013506&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 17:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "立法院宛如地方首長搖籃！民進黨4新科縣市長離情依依發表「臨別感言」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b5986244e1ca6eed4453bbb4862&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E6%25B3%2595%25E9%2599%25A2%25E5%25AE%259B%25E5%25A6%2582%25E5%259C%25B0%25E6%2596%25B9%25E9%25A6%2596%25E9%2595%25B7%25E6%2590%2596%25E7%25B1%2583-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A84%25E6%2596%25B0%25E7%25A7%2591%25E7%25B8%25A3%25E5%25B8%2582%25E9%2595%25B7%25E9%259B%25A2%25E6%2583%2585%25E4%25BE%259D%25E4%25BE%259D%25E7%2599%25BC%25E8%25A1%25A8-%25E8%2587%25A8%25E5%2588%25A5%25E6%2584%259F%25E8%25A8%2580-063530052.html&c=6080170997479608009&mkt=zh-tw",
+          "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.QsvveLvNfwWnCJc-vQ2MJA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中央廣播電臺",
+          "title": "賴清德親送絕版簽名書 勉勵10位新科地方首長「視民如親」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b292b5986244e1ca6eed4453bbb4862&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058496&c=7195325719706871933&mkt=zh-tw",
+          "published_at": "Fri, 18 Dec 2026 21:38:00 GMT",
+          "publisher_id": "rti",
+          "image": "http://www.bing.com/th?id=ONUT.tafvDbzeKnevoRO0ATxgOw&pid=News"
+        }
+      ],
+      "article_file": "./articles/26/12/21/1221_地方首長_內閣傳聞.json",
+      "importance_score": 54.8,
+      "inline_detail": true,
+      "image": "http://www.bing.com/th?id=ONUT.2WE7VWZNzyO4XYkiBUW7Lg&pid=News",
+      "google_hot_rank": 7,
+      "google_hot_score": 15.49
+    },
+    {
+      "fp": "1221_移工懷孕_長照困境",
+      "content_type": "edition",
+      "title": "外籍看護懷孕掀長照隱憂 衛福部研擬配套縮短空窗期",
+      "category": "民生",
+      "tag": "勞工權益",
+      "published_at": "2026-12-21T16:47:00+08:00",
+      "background": "台灣引進外籍家庭看護工超過20萬人，長期支撐無數長照家庭的需求。然而，外籍看護懷孕等突發狀況，往往導致家庭照顧陷入短暫空窗期，引發雇主對於照護成本與負擔的焦慮，甚至浮現「弱弱相殘」的輿論爭議與檢討聲浪。面對家庭照顧需求與移工權益的拉鋸，相關團體紛紛表達不同立場，凸顯出長照體系在人力調度與制度設計上的沉重壓力。針對照顧空窗期的實質解方，相關主管機關與衛福部正積極研議配套措施，試圖填補長照缺口並縮短銜接流程。勞動部此前亦針對家庭看護工薪資及整體勞動條件調整進行跨部會評估，期盼在保障移工基本權益的同時，也能實質減輕國內失能家庭的沉重負擔，尋求制度上的平衡點。",
+      "perspectives": [
+        {
+          "actor": "家庭看護雇主團體",
+          "points": [
+            "憂心外籍看護懷孕或請假衍生的照顧空窗期，導致家庭照護負擔全數由雇主承擔。",
+            "訴求主管機關落實照護零空窗政策，並正視家庭照顧者的沉重經濟與精神壓力。"
+          ]
+        },
+        {
+          "actor": "移工團體",
+          "points": [
+            "爭取移工應有的勞動權益與合理薪資待遇，改善長期凍漲的薪資結構。",
+            "強調移工為台灣長照體系的重要支柱，應享有符合人權與勞動尊嚴的保障。"
+          ]
+        },
+        {
+          "actor": "衛福部與勞動部",
+          "points": [
+            "正研議相關配套措施以填補外籍看護請假或懷孕產生的照顧缺口。",
+            "規劃縮短銜接流程與免除部分等候限制，協助符合條件的家庭更快銜接下名看護。"
+          ]
+        }
+      ],
+      "notice": "請持續關注後續勞動部與衛福部針對長照空窗期及移工權益的具體修法進展，並留意相關家庭照顧支持服務資源。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxQRjg4cnJHWDBjVmdfQXRobGRhVW5HOGwzOWNGTDJYdlpaQUxDRmtveFE3RmdVX2R0Nld6b3dhcDkxS1lqRDNCZC0tTUpicS1aSVhpaXRYNDNucl82NHhNOTJxUEVWMEdPc0tkYzVqMEU2SktZeVE5aUE0WmNHeVItZG5McHpRcmxmTE5oT3lseTAwYmFFQUZpUzZpV3puM3NPOWJZS3VkempVSTFpZVhLWGdzTDdwalY3ZUFRSDhHV2p4YV9jNmEwcE5aMlpJa0EzdzEyX3gxMmxyRVd2V2dheHJ2RXpTa0RCeThZOG1sVU5uTDBacU1oQmNWMUlFNzFxZVJMOFV6Z3hwR0pybG9zMHNjN3dvV0dVNFlLTDFYbXY0VDNRMzBHa3lkcGkxZ0J4MzA2X2NHSXJuUmxnYkZZWV9JNU03ZGhUbGpLalM4N01yOGV4QlNhWXdWYjk4aU9CbmlublFjbzVKUEZlOHU2elM2YTFBTGtSNndvZHdMcE5Nd25MdHFpYkRZX2VSXzVsSUQyRm1QdUpPUmJBY3ZROWx2c0xCeXhyaVhndC0ydllyRFlm?oc=5",
+          "title": "外籍看護懷孕誰買單？愛莉莎莎表態「就遣返」仲介付錢 台雇主哽咽控訴：全部都叫我們吞",
+          "published_at": "2026-12-21T16:47:00+08:00",
+          "source": "Yahoo新聞",
+          "tag": "整合採納",
+          "role": "整合採納"
+        },
+        {
+          "published_at": "Sun, 20 Dec 2026 19:39:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289d69424d239cdb9bdb11f2bb1e&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135478&c=11233351223155630151&mkt=zh-tw",
+          "role": "相關新聞",
+          "source": "遠見雜誌",
+          "publisher_id": "gvm",
+          "title": "移工痛訴「我們不是照護機器」爭勞權、雇主爭照護權！政府怎解？",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.T8yPVdqa0cax0-6H3IYq5g&pid=News"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+          "published_at": "Sun, 20 Dec 2026 22:17:00 GMT",
+          "title": "家事移工月薪2萬元 回顧歷年2次調薪背景",
+          "tag": "相關新聞",
+          "source": "華視新聞網",
+          "publisher_id": "cts",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289d69424d239cdb9bdb11f2bb1e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612213114397.html&c=10375038634466731234&mkt=zh-tw"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "published_at": "Mon, 21 Dec 2026 00:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.OkV6GrXLRzEgjuSoKsJWUQ&pid=News",
+          "title": "營造業移工增額2.5萬人 最快明年上半年上路",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289d69424d239cdb9bdb11f2bb1e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2587%259F%25E9%2580%25A0%25E6%25A5%25AD%25E7%25A7%25BB%25E5%25B7%25A5%25E5%25A2%259E%25E9%25A1%258D2-5%25E8%2590%25AC%25E4%25BA%25BA-%25E6%259C%2580%25E5%25BF%25AB%25E6%2598%258E%25E5%25B9%25B4%25E4%25B8%258A%25E5%258D%258A%25E5%25B9%25B4%25E4%25B8%258A%25E8%25B7%25AF-084644902.html&c=15080316018704914365&mkt=zh-tw",
+          "source": "Yahoo奇摩新聞"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "publisher_id": "ctee",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289eab06436c9b79bf98c317bcda&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261221701307-431205&c=9762061913302616119&mkt=zh-tw",
+          "published_at": "Sun, 20 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jJHYaoJ08A2AQFltHnK11w&pid=News",
+          "source": "工商時報",
+          "title": "米蘭花墅正式開幕 實踐自己也想住的長照園區"
+        },
+        {
+          "source": "經濟日報",
+          "publisher_id": "edn",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289eab06436c9b79bf98c317bcda&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5635%2f9952781&c=5853654058271086090&mkt=zh-tw",
+          "title": "長照3.0推動居家無障礙改善 羅豪偉談工程專業如何銜接照護需求",
+          "image": "http://www.bing.com/th?id=ONUT.49H5McbJeHSoTIkSQc3zsQ&pid=News",
+          "tag": "相關新聞",
+          "published_at": "Sun, 20 Dec 2026 18:02:00 GMT",
+          "role": "相關新聞"
+        }
+      ],
+      "source_names": [
+        "Yahoo新聞",
+        "遠見雜誌",
+        "華視新聞網",
+        "Yahoo奇摩新聞",
+        "工商時報",
+        "經濟日報"
+      ],
+      "publisher_ids": [
+        "gvm",
+        "cts",
+        "ctee",
+        "edn"
+      ],
+      "related_links": [
+        {
+          "publisher_id": "gvm",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.T8yPVdqa0cax0-6H3IYq5g&pid=News",
+          "role": "相關新聞",
+          "title": "移工痛訴「我們不是照護機器」爭勞權、雇主爭照護權！政府怎解？",
+          "published_at": "Sun, 20 Dec 2026 19:39:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289d69424d239cdb9bdb11f2bb1e&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135478&c=11233351223155630151&mkt=zh-tw",
+          "source": "遠見雜誌"
+        },
+        {
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289d69424d239cdb9bdb11f2bb1e&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612213114397.html&c=10375038634466731234&mkt=zh-tw",
+          "title": "家事移工月薪2萬元 回顧歷年2次調薪背景",
+          "published_at": "Sun, 20 Dec 2026 22:17:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+          "publisher_id": "cts",
+          "source": "華視新聞網",
+          "tag": "相關新聞",
+          "role": "相關新聞"
+        },
+        {
+          "published_at": "Mon, 21 Dec 2026 00:46:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289d69424d239cdb9bdb11f2bb1e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2587%259F%25E9%2580%25A0%25E6%25A5%25AD%25E7%25A7%25BB%25E5%25B7%25A5%25E5%25A2%259E%25E9%25A1%258D2-5%25E8%2590%25AC%25E4%25BA%25BA-%25E6%259C%2580%25E5%25BF%25AB%25E6%2598%258E%25E5%25B9%25B4%25E4%25B8%258A%25E5%258D%258A%25E5%25B9%25B4%25E4%25B8%258A%25E8%25B7%25AF-084644902.html&c=15080316018704914365&mkt=zh-tw",
+          "source": "Yahoo奇摩新聞",
+          "title": "營造業移工增額2.5萬人 最快明年上半年上路",
+          "image": "http://www.bing.com/th?id=ONUT.OkV6GrXLRzEgjuSoKsJWUQ&pid=News",
+          "role": "相關新聞",
+          "tag": "相關新聞"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.jJHYaoJ08A2AQFltHnK11w&pid=News",
+          "published_at": "Sun, 20 Dec 2026 16:00:00 GMT",
+          "title": "米蘭花墅正式開幕 實踐自己也想住的長照園區",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289eab06436c9b79bf98c317bcda&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261221701307-431205&c=9762061913302616119&mkt=zh-tw",
+          "source": "工商時報",
+          "publisher_id": "ctee"
+        },
+        {
+          "role": "相關新聞",
+          "source": "經濟日報",
+          "tag": "相關新聞",
+          "published_at": "Sun, 20 Dec 2026 18:02:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29289eab06436c9b79bf98c317bcda&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5635%2f9952781&c=5853654058271086090&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.49H5McbJeHSoTIkSQc3zsQ&pid=News",
+          "publisher_id": "edn",
+          "title": "長照3.0推動居家無障礙改善 羅豪偉談工程專業如何銜接照護需求"
+        }
+      ],
+      "article_file": "./articles/26/12/21/1221_移工懷孕_長照困境.json",
+      "importance_score": 52.4,
+      "image": "http://www.bing.com/th?id=ONUT.T8yPVdqa0cax0-6H3IYq5g&pid=News",
+      "google_hot_rank": 6,
+      "google_hot_score": 16.22,
+      "updated_at": "2026-12-21T21:22:34+08:00",
+      "inline_detail": true
+    },
+    {
+      "fp": "1221_美國晶片管制_參院法案",
+      "content_type": "edition",
+      "title": "美參院通過三項晶片出口管制法案 眾院預計21日表決防堵技術外流",
+      "category": "國際",
+      "tag": "晶片管制",
+      "published_at": "2026-12-21T01:30:03+08:00",
+      "background": "美國參議院於20日通過三項旨在加強晶片出口管制的法案，預計眾議院將於12月21日進行表決。此項立法行動緊隨輝達（Nvidia）先進人工智慧（AI）晶片遭指控經由第三方轉運至中國的爭議之後，反映出美國國會對於現行出口管制漏洞的關注，並可能進一步加劇美中貿易緊張關係。配合立法進程，美國商務部工業與安全局（BIS）已於19日發布公告，將全球47家外國企業納入出口管制「實體清單」（Entity List）。受限制對象涵蓋中國、巴西、法國、印尼、新加坡及台灣等多個國家與地區。美方認定這些實體存在將先進運算品項轉供中國的「不可接受風險」，未來相關產品的出口、再出口或境內移轉均須事先取得許可，且原則上不予核准。在本次清單中，曾被指控協助轉運輝達晶片的新加坡企業Megaspeed及其印尼分公司名列其中。台灣方面則有「華運國際物流」、「飛虎智能」等10家企業及2名個人入列。此舉引發台灣科技產業鏈的高度關注，特別是伺服器製造商在供應鏈管理上面臨更嚴格的合規要求。針對市場傳聞，台灣科技大廠華碩（ASUS）已發布重大訊息澄清，否認有關暫停出貨的報導，強調其伺服器生產與出貨均嚴格遵守相關法規，目前營運維持正常。然而，產業分析指出，隨著美國出口管制範圍擴大，台灣廠商若要同時遵循美國嚴厲的AI晶片管制規定，恐面臨美中法律體系夾殺的複雜挑戰。",
+      "perspectives": [
+        {
+          "actor": "美國政府與國會",
+          "points": [
+            "主張透過立法與行政手段防堵先進技術流向中國，維護國家安全。",
+            "商務部將47家涉及轉運風險的實體列入黑名單，原則上不予核准相關出口許可。"
+          ]
+        },
+        {
+          "actor": "台灣科技企業（如華碩）",
+          "points": [
+            "強調營運合規，否認因管制而暫停出貨的傳聞。",
+            "維持伺服器業務成長目標，並表示將持續按照法規進行生產與出貨。"
+          ]
+        },
+        {
+          "actor": "產業分析與法律專家",
+          "points": [
+            "警示台灣廠商在美中貿易戰升溫下，需應對兩國法律體系衝突的合規風險。",
+            "指出出口管制清單擴大將推升供應鏈管理的複雜度與成本。"
+          ]
+        }
+      ],
+      "notice": "相關企業應密切關注美國商務部工業與安全局（BIS）發布之實體清單更新，以確保供應鏈合規並規避法律風險。",
+      "needs_followup": false,
+      "sources": [
+        {
+          "publisher_id": "cna",
+          "role": "整合採納",
+          "source": "中央通訊社",
+          "tag": "整合採納",
+          "title": "美參院通過晶片出口管制法案 眾院料於21日表決",
+          "published_at": "2026-12-21T01:30:03+08:00",
+          "url": "https://www.cna.com.tw/news/aopl/202612210002.aspx"
+        },
+        {
+          "role": "相關新聞",
+          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+          "source": "Yahoo奇摩新聞",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News",
+          "title": "輝達AI晶片管制升級！美國祭新一波47家企業黑名單 台企也遭列出口管制",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4e178146e3b3aacb6fcaad6ba9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2587%25E7%25B4%259A-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0-%25E6%25B3%25A247%25E5%25AE%25B6%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E4%25BC%2581%25E4%25B9%259F%25E9%2581%25AD%25E5%2588%2597%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-020700318.html&c=16571011087935498043&mkt=zh-tw"
+        },
+        {
+          "published_at": "Sat, 19 Dec 2026 16:00:00 GMT",
+          "title": "美國AI晶片管制風暴直逼台灣！華碩強調伺服器出貨正常 全球分散客戶布局 2027年仍力拚三位數成長",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4e178146e3b3aacb6fcaad6ba9&url=https%3a%2f%2fwww.fountmedia.io%2farticle%2f456368&c=12518973852125399604&mkt=zh-tw",
+          "image": "http://www.bing.com/th?id=ONUT.NvFkYe7m-Phk2aqsyIvtQA&pid=News",
+          "tag": "相關新聞",
+          "source": "放言Fount Media",
+          "role": "相關新聞"
+        },
+        {
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4e178146e3b3aacb6fcaad6ba9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E5%25AE%25A3%25E5%25B8%2583ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-10%25E5%25AE%25B6%25E5%258F%25B0%25E7%2581%25A3%25E4%25BC%2581%25E6%25A5%25AD-2%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597-041511602.html&c=17789022425610181228&mkt=zh-tw",
+          "role": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "published_at": "Fri, 18 Dec 2026 20:15:00 GMT",
+          "tag": "相關新聞",
+          "title": "美國宣布AI晶片管制黑名單 10家台灣企業、2個人入列",
+          "image": "http://www.bing.com/th?id=ONUT.r08BWL5J-4O9JYZuhpN-EQ&pid=News"
+        },
+        {
+          "published_at": "Sun, 20 Dec 2026 09:30:00 GMT",
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "title": "美參院通過晶片出口管制法案 眾院料於21日表決",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4ffda44169ab4b748eb324a1d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%258F%2583%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E6%25B3%2595%25E6%25A1%2588-%25E7%259C%25BE%25E9%2599%25A2%25E6%2596%2599%25E6%2596%25BC21%25E6%2597%25A5%25E8%25A1%25A8%25E6%25B1%25BA-173003626.html&c=8188271831873448224&mkt=zh-tw",
+          "source": "Yahoo奇摩新聞"
+        },
+        {
+          "published_at": "Sat, 19 Dec 2026 14:26:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4ffda44169ab4b748eb324a1d4&url=https%3a%2f%2fwww.epochtimes.com%2fb5%2f26%2f12%2f19%2fn14910530.htm&c=13513083910217563181&mkt=zh-tw",
+          "source": "大紀元新聞網",
+          "role": "相關新聞",
+          "title": "美參院做最後努力 試圖通過三項芯片法案",
+          "tag": "相關新聞",
+          "image": "http://www.bing.com/th?id=ONUT.jFLbcQjvD4iVnlvUMUg4wg&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Yahoo奇摩新聞",
+        "放言Fount Media",
+        "大紀元新聞網"
+      ],
+      "publisher_ids": [
+        "cna"
+      ],
+      "related_links": [
+        {
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4e178146e3b3aacb6fcaad6ba9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2587%25E7%25B4%259A-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0-%25E6%25B3%25A247%25E5%25AE%25B6%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E4%25BC%2581%25E4%25B9%259F%25E9%2581%25AD%25E5%2588%2597%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-020700318.html&c=16571011087935498043&mkt=zh-tw",
+          "role": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "tag": "相關新聞",
+          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+          "title": "輝達AI晶片管制升級！美國祭新一波47家企業黑名單 台企也遭列出口管制",
+          "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "放言Fount Media",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4e178146e3b3aacb6fcaad6ba9&url=https%3a%2f%2fwww.fountmedia.io%2farticle%2f456368&c=12518973852125399604&mkt=zh-tw",
+          "published_at": "Sat, 19 Dec 2026 16:00:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NvFkYe7m-Phk2aqsyIvtQA&pid=News",
+          "title": "美國AI晶片管制風暴直逼台灣！華碩強調伺服器出貨正常 全球分散客戶布局 2027年仍力拚三位數成長"
+        },
+        {
+          "image": "http://www.bing.com/th?id=ONUT.r08BWL5J-4O9JYZuhpN-EQ&pid=News",
+          "source": "Yahoo奇摩新聞",
+          "title": "美國宣布AI晶片管制黑名單 10家台灣企業、2個人入列",
+          "tag": "相關新聞",
+          "role": "相關新聞",
+          "published_at": "Fri, 18 Dec 2026 20:15:00 GMT",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4e178146e3b3aacb6fcaad6ba9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E5%25AE%25A3%25E5%25B8%2583ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-10%25E5%25AE%25B6%25E5%258F%25B0%25E7%2581%25A3%25E4%25BC%2581%25E6%25A5%25AD-2%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597-041511602.html&c=17789022425610181228&mkt=zh-tw"
+        },
+        {
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "published_at": "Sun, 20 Dec 2026 09:30:00 GMT",
+          "title": "美參院通過晶片出口管制法案 眾院料於21日表決",
+          "role": "相關新聞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4ffda44169ab4b748eb324a1d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%258F%2583%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E6%25B3%2595%25E6%25A1%2588-%25E7%259C%25BE%25E9%2599%25A2%25E6%2596%2599%25E6%2596%25BC21%25E6%2597%25A5%25E8%25A1%25A8%25E6%25B1%25BA-173003626.html&c=8188271831873448224&mkt=zh-tw"
+        },
+        {
+          "title": "美參院做最後努力 試圖通過三項芯片法案",
+          "source": "大紀元新聞網",
+          "image": "http://www.bing.com/th?id=ONUT.jFLbcQjvD4iVnlvUMUg4wg&pid=News",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b4ffda44169ab4b748eb324a1d4&url=https%3a%2f%2fwww.epochtimes.com%2fb5%2f26%2f12%2f19%2fn14910530.htm&c=13513083910217563181&mkt=zh-tw",
+          "tag": "相關新聞",
+          "published_at": "Sat, 19 Dec 2026 14:26:00 GMT",
+          "role": "相關新聞"
+        }
+      ],
+      "article_file": "./articles/26/12/21/1221_美國晶片管制_參院法案.json",
+      "importance_score": 38.0,
+      "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News",
+      "updated_at": "2026-12-21T03:22:28+08:00",
+      "inline_detail": true
+    }
+  ]
+}
