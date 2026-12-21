@@ -1,0 +1,785 @@
+{
+  "date": "26/12/11",
+  "slot": "legacy_migration",
+  "generated_at": "2026-12-21T21:36:56+08:00",
+  "count": 7,
+  "digest_count": 0,
+  "edition_count": 7,
+  "inline_bundle": true,
+  "articles": [
+    {
+      "fp": "1211_藥品差額負擔制度_製藥公會",
+      "content_type": "edition",
+      "slot": "run_0458",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "衛福部研議藥品差額負擔制度 製藥公會籲避免一刀切影響公平競爭",
+      "category": "民生",
+      "tag": "健保改革",
+      "published_at": "2026-12-11T19:50:06+08:00",
+      "background": "衛生福利部近期研議推動「藥品差額負擔」制度，引發國內製藥產業關注。針對政策方向，產業團體指出，健保藥品差額負擔不應採取「一刀切」的做法，若針對已逾專利期的藥品再度開放差額負擔，恐實質上給予原廠藥「二次專利保護」，進而壓縮國產學名藥的生存空間，並對市場的公平競爭環境造成不利影響。此一制度變革涉及健保資源分配、民眾用藥權益以及國內製藥產業的永續發展。如何在減輕健保財務負擔、滿足病人多元醫療需求與維護國產學名藥產業發展之間取得平衡，為當前公共討論的核心議題。",
+      "perspectives": {
+        "side_a": {
+          "label": "製藥產業團體",
+          "points": [
+            "反對藥品差額負擔制度採取「一刀切」方式推動。",
+            "認為逾專利期藥品若開放差額負擔，形同給予二次專利保護。",
+            "強調相關政策將不利於國產學名藥的公平競爭環境。"
+          ]
+        },
+        "side_b": {
+          "label": "衛生主管機關",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "反對藥品差額負擔「一刀切」 製藥公會：不利公平競爭",
+          "url": "https://www.cna.com.tw/news/ahel/202612110253.aspx",
+          "published_at": "2026-12-11T19:50:06+08:00"
+        }
+      ],
+      "source_names": [
+        "中央通訊社"
+      ],
+      "article_file": "./articles/26/12/11/1211_藥品差額負擔制度_製藥公會.json",
+      "primary_source": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/ahel/202612110253.aspx",
+        "source": "中央通訊社",
+        "title": "反對藥品差額負擔「一刀切」 製藥公會：不利公平競爭",
+        "url": "https://www.cna.com.tw/news/ahel/202612110253.aspx",
+        "published_at": "2026-12-11T19:50:06+08:00",
+        "summary": "（中央社記者沈佩瑤台北11日電）衛福部研議推「藥品差額負擔」制度，國產製藥產業團體表示，健保藥品差額負擔不應「一刀切」，逾專利期藥品若再開放差額負擔，等同給予「二次專利保護」，不利國產學名藥公平競爭。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [],
+      "inline_detail": true
+    },
+    {
+      "fp": "1211_台灣碳交易試行平台_淨零轉型",
+      "content_type": "edition",
+      "slot": "run_0458",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "台灣碳交易試行平台啟動 盼助淨零轉型具競爭力",
+      "category": "民生",
+      "tag": "碳交易平",
+      "published_at": "2026-12-11T19:18:50+08:00",
+      "background": "環境部長彭啓明出席「台灣碳交易試行平台啟動典禮」時表示，推動碳交易與減碳機制的初衷，在於將企業過去視為負擔的減碳成本，轉化為實質的發展機會。隨著全球淨零轉型趨勢加速，台灣透過試行平台的啟動，旨在建立相應的減碳制度與市場機制，期盼引導產業投入綠色轉型，並讓台灣在國際供應鏈與淨零浪潮中維持產業競爭力。",
+      "perspectives": {
+        "side_a": {
+          "label": "環境部",
+          "points": [
+            "希望將減碳從成本轉化為機會",
+            "使台灣的淨零轉型走出一條具競爭力的道路"
+          ]
+        },
+        "side_b": {
+          "label": "",
+          "points": []
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "彭啓明：減碳從成本變機會 提升淨零競爭力",
+          "url": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+          "published_at": "2026-12-11T19:18:50+08:00"
+        }
+      ],
+      "source_names": [
+        "中央通訊社"
+      ],
+      "article_file": "./articles/26/12/11/1211_台灣碳交易試行平台_淨零轉型.json",
+      "primary_source": {
+        "batch_code": "N17",
+        "id": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+        "source": "中央通訊社",
+        "title": "彭啓明：減碳從成本變機會 提升淨零競爭力",
+        "url": "https://www.cna.com.tw/news/ahel/202612110246.aspx",
+        "published_at": "2026-12-11T19:18:50+08:00",
+        "summary": "（中央社記者汪淑芬台北11日電）環境部長彭啓明今天出席「台灣碳交易試行平台啟動典禮」，他說，希望將減碳從成本變成機會，讓台灣的淨零轉型，走成一條有競爭力的路。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [],
+      "inline_detail": true
+    },
+    {
+      "fp": "1211_花蓮縣長選舉_重新計票",
+      "content_type": "edition",
+      "slot": "run_0445",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "花蓮縣長選舉完成重新計票張峻陣營將提選舉無效之訴",
+      "category": "政策",
+      "tag": "選舉訴訟",
+      "published_at": "2026-12-11T18:32:24+08:00",
+      "background": "花蓮縣長選舉於11日完成重新計票作業。針對重新計票結果，張峻委任律師團表示，雖然票數追近百票且未翻轉選舉結果，但選務工作在過程中出現多項違法與缺失，情況相當反常。基於選務過程中所發現的各項爭議與程序問題，張峻陣營表示將於法定期間內，正式向法院提起選舉無效之訴，以釐清選務程序之適法性。\n\n【後續進展｜12/13 20:11】無黨籍候選人張峻於13日進一步透過臉書公開具體時程，宣布將於12月19日的法定期限前提起選舉無效之訴，並針對驗票過程點名4大選務違失，同時呼籲檢調機關介入徹查。\n\n【後續進展｜12/15 04:45】花蓮地方法院14日正式公布重新計票結果，國民黨候選人游淑貞獲6萬2786票，無黨籍候選人張峻獲6萬2548票，雙方差距由357票縮減至238票，維持原當選結果。游淑貞表示司法驗票已確認當選，將於12月25日宣誓就職並呼籲團結；張峻陣營則表示最晚將於18日提起選舉無效之訴。",
+      "perspectives": {
+        "side_a": {
+          "label": "張峻陣營",
+          "points": [
+            "指出重新計票後票數雖未翻轉，但選務工作出現多項違法與缺失，情況反常。",
+            "將於法定期間內正式提起選舉無效之訴。",
+            "具體宣布將於12月19日法定期限前提起選舉無效之訴。",
+            "公開指出驗票過程存有4大選務違失，並呼籲檢調介入徹查。",
+            "律師團表示最晚於12月18日提起選舉無效之訴。"
+          ]
+        },
+        "side_b": {
+          "label": "選務機關",
+          "points": [
+            "游淑貞表示司法驗票已確認當選結果，將於12月25日依法宣誓就職，並呼籲團結為鄉親謀福祉。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "花蓮縣長選舉重新計票作業完成 張峻陣營將提選舉無效訴訟",
+          "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+          "published_at": "2026-12-11T18:32:24+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "張峻指花蓮縣長選務4大違失 12/19前提選舉無效之訴",
+          "url": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+          "published_at": "2026-12-13T15:31:53+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒",
+          "title": "花蓮縣長驗票357票差距會翻盤？張峻列4大選務違失，將提選舉無效之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190462&c=5067235576958397061&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 19:15:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中時新聞網 on MSN",
+          "title": "花蓮縣長驗票結果最快明公布 張峻陣營預告12／19前提選舉無效",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E6%259C%2580%25E5%25BF%25AB%25E6%2598%258E%25E5%2585%25AC%25E5%25B8%2583-%25E5%25BC%25B5%25E5%25B3%25BB%25E9%2599%25A3%25E7%2587%259F%25E9%25A0%2590%25E5%2591%258A12-19%25E5%2589%258D%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%2far-AA2jrAuV&c=5227175096768876188&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:20:42 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6EHkSfV90GZveoigM3skyQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長驗票完成！張峻追近逾百票 揭八大選務疑點宣布提｢選舉無效｣之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E5%25AE%258C%25E6%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE%25E7%2599%25BE%25E7%25A5%25A8-%25E6%258F%25AD%25E5%2585%25AB%25E5%25A4%25A7%25E9%2581%25B8%25E5%258B%2599%25E7%2596%2591%25E9%25BB%259E%25E5%25AE%25A3%25E5%25B8%2583%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588-%25E4%25B9%258B%25E8%25A8%25B4-135657545.html&c=9615427939830213479&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 05:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.TeGvnWWBypFWeiwt0imzWA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞 on MSN",
+          "title": "花蓮驗票追逾120票! 張峻揭選務4違失 提選舉無效之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E8%25BF%25BD%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E6%258F%25AD%25E9%2581%25B8%25E5%258B%25994%25E9%2581%2595%25E5%25A4%25B1-%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4%2far-AA2jsdyQ&c=11153017741288250288&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 02:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bWuC_gGoX4fFYACgZZdjNQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "驗票6天揪出4大問題 張峻稱追近逾120票：將提選舉無效之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%2597%25E7%25A5%25A86%25E5%25A4%25A9%25E6%258F%25AA%25E5%2587%25BA4%25E5%25A4%25A7%25E5%2595%258F%25E9%25A1%258C-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A8%25B1%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25B0%2587%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-081200828.html&c=4807829749999602635&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:12:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3skzWCxMeJONouXBdWVV8A&pid=News"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央社 CNA",
+          "title": "花蓮地院公布重新計票結果 游淑貞勝張峻238票",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1qT1ZiM2NLZnZLekJvRG9uRWNqX0h1SXNuSE1qeFNzTEZlemtzTkZrVEp6c3VUZkc4LWVwSkFoa0Y1d1Y4U2NqUGFZLVFIc0lmRWFFWnpnaUZjOThLMHhR?oc=5",
+          "published_at": "2026-12-14T17:46:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長選舉驗票結果公告 仍以238票敗給游淑貞！張峻祝聖誕快樂",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205595791f4acab1a4ad4fa0340c35&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2585%25AC%25E5%2591%258A-%25E4%25BB%258D%25E4%25BB%25A5238%25E7%25A5%25A8%25E6%2595%2597%25E7%25B5%25A6%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A5%259D%25E8%2581%2596%25E8%25AA%2595%25E5%25BF%25AB%25E6%25A8%2582-125624862.html&c=4254452060198695830&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 04:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.xL9ZzMJKJEB9HUrzaf9zsQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長選戰驗票結果出爐！張峻翻盤失敗 游淑貞仍勝238票「將如期就職」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205595791f4acab1a4ad4fa0340c35&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E6%2588%25B0%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2587%25BA%25E7%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25BF%25BB%25E7%259B%25A4%25E5%25A4%25B1%25E6%2595%2597-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E4%25BB%258D%25E5%258B%259D238%25E7%25A5%25A8-%25E5%25B0%2587%25E5%25A6%2582%25E6%259C%259F%25E5%25B0%25B1%25E8%2581%25B7-105200564.html&c=9281971515368440055&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 02:52:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.21Z51B-BNlwqZ4-Nl3JhcQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "花蓮縣長驗票差距縮至238票 游淑貞喊話團結：為鄉親謀求最大福祉",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205595791f4acab1a4ad4fa0340c35&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9939849&c=12698335332372643734&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 12:30:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bElMhBKIA8tQLmwVgw6E-Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "驗票出爐! 與游淑貞票差縮至238票 張峻將提選舉無效",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205596a6574e3389390e1a6256a205&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%2597%25E7%25A5%25A8%25E5%2587%25BA%25E7%2588%2590-%25E8%2588%2587%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E7%25A5%25A8%25E5%25B7%25AE%25E7%25B8%25AE%25E8%2587%25B3238%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E5%25B0%2587%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588-103102593.html&c=11101203375028536338&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 03:28:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.w0C0m4rPuEyc5u2X34cj8A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長驗票 法院公布重新計票結果 游淑貞勝張峻238票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205596a6574e3389390e1a6256a205&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8-%25E6%25B3%2595%25E9%2599%25A2%25E5%2585%25AC%25E5%25B8%2583%25E9%2587%258D%25E6%2596%25B0%25E8%25A8%2588%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E5%258B%259D%25E5%25BC%25B5%25E5%25B3%25BB238%25E7%25A5%25A8-094614271.html&c=9195129271951602433&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NR1YbHrC8eQxADUBZ-Fk6w&pid=News"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "風傳媒",
+        "中時新聞網 on MSN",
+        "Yahoo奇摩新聞",
+        "東森新聞 on MSN",
+        "中央社 CNA",
+        "聯合新聞網"
+      ],
+      "article_file": "./articles/26/12/11/1211_花蓮縣長選舉_重新計票.json",
+      "primary_source": {
+        "batch_code": "N4",
+        "id": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+        "source": "中央通訊社",
+        "title": "花蓮縣長選舉重新計票作業完成 張峻陣營將提選舉無效訴訟",
+        "url": "https://www.cna.com.tw/news/aipl/202612110234.aspx",
+        "published_at": "2026-12-11T18:32:24+08:00",
+        "summary": "（中央社記者張祈花蓮縣11日電）花蓮縣長選舉今天完成重新計票作業，張峻委任律師團表示，票數追近百票，雖不到翻轉結果，但選務工作違法缺失多，非常反常，將於在法定期間內，提起選舉無效之訴。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N3",
+          "id": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+          "source": "中央通訊社",
+          "title": "張峻指花蓮縣長選務4大違失 12/19前提選舉無效之訴",
+          "url": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+          "published_at": "2026-12-13T15:31:53+08:00",
+          "summary": "（中央社記者李先鳳花蓮縣13日電）花蓮縣長選舉驗票落幕，無黨籍候選人張峻今天在臉書貼文，批評驗票過程揭露4大選務違失，宣布將在12月19日法定期限前提起選舉無效之訴，並呼籲檢調介入徹查。",
+          "role": "整合採納"
+        },
+        {
+          "batch_code": "N8",
+          "id": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1qT1ZiM2NLZnZLekJvRG9uRWNqX0h1SXNuSE1qeFNzTEZlemtzTkZrVEp6c3VUZkc4LWVwSkFoa0Y1d1Y4U2NqUGFZLVFIc0lmRWFFWnpnaUZjOThLMHhR?oc=5",
+          "source": "中央社 CNA",
+          "title": "花蓮地院公布重新計票結果 游淑貞勝張峻238票",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1qT1ZiM2NLZnZLekJvRG9uRWNqX0h1SXNuSE1qeFNzTEZlemtzTkZrVEp6c3VUZkc4LWVwSkFoa0Y1d1Y4U2NqUGFZLVFIc0lmRWFFWnpnaUZjOThLMHhR?oc=5",
+          "published_at": "2026-12-14T17:46:00+08:00",
+          "summary": "花蓮地院公布重新計票結果 游淑貞勝張峻238票 中央社 CNA 花蓮縣長驗票差距縮至238票 游淑貞喊話團結：為鄉親謀求最大福祉 UDN 花蓮縣長驗票結果正式公布 張峻、游淑貞差距縮小至238票未翻盤 公視新聞 花蓮縣長驗票結果公告 張峻、游淑貞差距357票縮至238票 自由時報 雲林、花蓮縣長驗票出爐：差距縮小未翻盤，張峻仍要告選舉無效 端傳媒Initium Media",
+          "role": "整合採納",
+          "google_hot_rank": 4,
+          "google_hot_score": 17.71,
+          "google_fallback": true
+        }
+      ],
+      "related_coverage": [],
+      "updates": [
+        {
+          "slot": "run_2011",
+          "updated_at": "2026-12-13T20:11:37+08:00",
+          "note": "無黨籍候選人張峻於13日進一步透過臉書公開具體時程，宣布將於12月19日的法定期限前提起選舉無效之訴，並針對驗票過程點名4大選務違失，同時呼籲檢調機關介入徹查。"
+        },
+        {
+          "slot": "run_0445",
+          "updated_at": "2026-12-15T04:45:27+08:00",
+          "note": "花蓮地方法院14日正式公布重新計票結果，國民黨候選人游淑貞獲6萬2786票，無黨籍候選人張峻獲6萬2548票，雙方差距由357票縮減至238票，維持原當選結果。游淑貞表示司法驗票已確認當選，將於12月25日宣誓就職並呼籲團結；張峻陣營則表示最晚將於18日提起選舉無效之訴。"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "風傳媒",
+          "title": "花蓮縣長驗票357票差距會翻盤？張峻列4大選務違失，將提選舉無效之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11190462&c=5067235576958397061&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 19:15:00 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "中時新聞網 on MSN",
+          "title": "花蓮縣長驗票結果最快明公布 張峻陣營預告12／19前提選舉無效",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E6%259C%2580%25E5%25BF%25AB%25E6%2598%258E%25E5%2585%25AC%25E5%25B8%2583-%25E5%25BC%25B5%25E5%25B3%25BB%25E9%2599%25A3%25E7%2587%259F%25E9%25A0%2590%25E5%2591%258A12-19%25E5%2589%258D%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%2far-AA2jrAuV&c=5227175096768876188&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 21:20:42 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.6EHkSfV90GZveoigM3skyQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長驗票完成！張峻追近逾百票 揭八大選務疑點宣布提｢選舉無效｣之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba2bdaa4d67b98d39c6a771e9eb&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E5%25AE%258C%25E6%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE%25E7%2599%25BE%25E7%25A5%25A8-%25E6%258F%25AD%25E5%2585%25AB%25E5%25A4%25A7%25E9%2581%25B8%25E5%258B%2599%25E7%2596%2591%25E9%25BB%259E%25E5%25AE%25A3%25E5%25B8%2583%25E6%258F%2590-%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588-%25E4%25B9%258B%25E8%25A8%25B4-135657545.html&c=9615427939830213479&mkt=zh-tw",
+          "published_at": "Fri, 11 Dec 2026 05:56:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.TeGvnWWBypFWeiwt0imzWA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "東森新聞 on MSN",
+          "title": "花蓮驗票追逾120票! 張峻揭選務4違失 提選舉無效之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%258A%25B1%25E8%2593%25AE%25E9%25A9%2597%25E7%25A5%25A8%25E8%25BF%25BD%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E6%258F%25AD%25E9%2581%25B8%25E5%258B%25994%25E9%2581%2595%25E5%25A4%25B1-%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4%2far-AA2jsdyQ&c=11153017741288250288&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 02:05:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bWuC_gGoX4fFYACgZZdjNQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "驗票6天揪出4大問題 張峻稱追近逾120票：將提選舉無效之訴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1e8ba253f245a884f610fd21b65c70&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%2597%25E7%25A5%25A86%25E5%25A4%25A9%25E6%258F%25AA%25E5%2587%25BA4%25E5%25A4%25A7%25E5%2595%258F%25E9%25A1%258C-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A8%25B1%25E8%25BF%25BD%25E8%25BF%2591%25E9%2580%25BE120%25E7%25A5%25A8-%25E5%25B0%2587%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588%25E4%25B9%258B%25E8%25A8%25B4-081200828.html&c=4807829749999602635&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 00:12:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.3skzWCxMeJONouXBdWVV8A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長選舉驗票結果公告 仍以238票敗給游淑貞！張峻祝聖誕快樂",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205595791f4acab1a4ad4fa0340c35&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2585%25AC%25E5%2591%258A-%25E4%25BB%258D%25E4%25BB%25A5238%25E7%25A5%25A8%25E6%2595%2597%25E7%25B5%25A6%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A5%259D%25E8%2581%2596%25E8%25AA%2595%25E5%25BF%25AB%25E6%25A8%2582-125624862.html&c=4254452060198695830&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 04:55:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.xL9ZzMJKJEB9HUrzaf9zsQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長選戰驗票結果出爐！張峻翻盤失敗 游淑貞仍勝238票「將如期就職」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205595791f4acab1a4ad4fa0340c35&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E6%2588%25B0%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2587%25BA%25E7%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25BF%25BB%25E7%259B%25A4%25E5%25A4%25B1%25E6%2595%2597-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E4%25BB%258D%25E5%258B%259D238%25E7%25A5%25A8-%25E5%25B0%2587%25E5%25A6%2582%25E6%259C%259F%25E5%25B0%25B1%25E8%2581%25B7-105200564.html&c=9281971515368440055&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 02:52:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.21Z51B-BNlwqZ4-Nl3JhcQ&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "聯合新聞網",
+          "title": "花蓮縣長驗票差距縮至238票 游淑貞喊話團結：為鄉親謀求最大福祉",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205595791f4acab1a4ad4fa0340c35&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9939849&c=12698335332372643734&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 12:30:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.bElMhBKIA8tQLmwVgw6E-Q&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "驗票出爐! 與游淑貞票差縮至238票 張峻將提選舉無效",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205596a6574e3389390e1a6256a205&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%2597%25E7%25A5%25A8%25E5%2587%25BA%25E7%2588%2590-%25E8%2588%2587%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E7%25A5%25A8%25E5%25B7%25AE%25E7%25B8%25AE%25E8%2587%25B3238%25E7%25A5%25A8-%25E5%25BC%25B5%25E5%25B3%25BB%25E5%25B0%2587%25E6%258F%2590%25E9%2581%25B8%25E8%2588%2589%25E7%2584%25A1%25E6%2595%2588-103102593.html&c=11101203375028536338&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 03:28:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.w0C0m4rPuEyc5u2X34cj8A&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長驗票 法院公布重新計票結果 游淑貞勝張峻238票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b205596a6574e3389390e1a6256a205&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8-%25E6%25B3%2595%25E9%2599%25A2%25E5%2585%25AC%25E5%25B8%2583%25E9%2587%258D%25E6%2596%25B0%25E8%25A8%2588%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E5%258B%259D%25E5%25BC%25B5%25E5%25B3%25BB238%25E7%25A5%25A8-094614271.html&c=9195129271951602433&mkt=zh-tw",
+          "published_at": "Mon, 14 Dec 2026 01:46:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.NR1YbHrC8eQxADUBZ-Fk6w&pid=News"
+        }
+      ],
+      "image": "http://www.bing.com/th?id=ONUT.6EHkSfV90GZveoigM3skyQ&pid=News",
+      "updated_at": "2026-12-15T04:45:27+08:00",
+      "google_hot_rank": 4,
+      "google_hot_score": 17.71,
+      "importance_score": 81.4,
+      "inline_detail": true
+    },
+    {
+      "fp": "1211_美製車進口監管_交通部",
+      "content_type": "edition",
+      "slot": "run_0458",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "美製車進口監管議題 交通部：須建置國內檢測能量",
+      "category": "民生",
+      "tag": "美製車檢",
+      "published_at": "2026-12-11T15:46:43+08:00",
+      "background": "針對立委關切台美對等貿易協定尚未生效，交通部明年度編列建置美製車監管檢測機制預算之執行方式，交通部長陳世凱表示，雖然目前無法評估未來進入台灣的美製車數量，但美製車未來一定會進口台灣。交通部指出，若台美貿易協定正式生效，國內若尚未具備相應的檢測量能，初期恐須委託國外機構進行檢測；因此相關預算的編列與計畫核心，即在於未來使國內能夠具備自主的美製車監管與檢測能量。",
+      "perspectives": {
+        "side_a": {
+          "label": "交通部",
+          "points": [
+            "美製車未來確定會進口台灣，須預先因應。",
+            "若協定生效時國內尚無檢測量能，初期須委託國外辦理。",
+            "編列預算旨在逐步建置國內專屬的美製車監管與檢測能量。"
+          ]
+        },
+        "side_b": {
+          "label": "民意代表",
+          "points": [
+            "質疑台美對等貿易協定尚未生效前，相關監管檢測機制預算應如何執行。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "陳世凱：美製車一定會進台灣 須建置監管檢測能量",
+          "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+          "published_at": "2026-12-11T15:46:43+08:00"
+        }
+      ],
+      "source_names": [
+        "中央通訊社"
+      ],
+      "article_file": "./articles/26/12/11/1211_美製車進口監管_交通部.json",
+      "primary_source": {
+        "batch_code": "N13",
+        "id": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+        "source": "中央通訊社",
+        "title": "陳世凱：美製車一定會進台灣 須建置監管檢測能量",
+        "url": "https://www.cna.com.tw/news/aipl/202612110160.aspx",
+        "published_at": "2026-12-11T15:46:43+08:00",
+        "summary": "（中央社記者王承中台北11日電）國民黨立委邱若華今天質疑，台美對等貿易協定尚未生效，交通部明年度編列建置美製車監管檢測機制預算如何執行。交通部長陳世凱說，現在無法評估多少美製車會進入台灣，但美製車一定會進來；如果協定生效，國內還沒有檢測量能，就必須委託國外，計畫是未來國內要有自己的檢測能量。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [],
+      "inline_detail": true
+    },
+    {
+      "fp": "1211_非核家園修法_核能政策",
+      "content_type": "edition",
+      "slot": "run_0458",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "廢除非核家園修法引發爭議 民團籲撤回草案並提完整評估",
+      "category": "政策",
+      "tag": "能源政策",
+      "published_at": "2026-12-11T15:06:11+08:00",
+      "background": "針對廢除非核家園公投通過後，行政院規劃將核安3原則納入法案，引發社會各界對能源政策走向的討論與關注。全國廢核行動平台針對修法方向提出質疑與訴求，要求行政院撤回目前的修正草案，並針對核能政策進行全面且完整的評估，同時呼籲政府必須完善核廢料最終處置及核能損害賠償等相關法制，確保社會與環境安全。",
+      "perspectives": {
+        "side_a": {
+          "label": "公民團體",
+          "points": [
+            "要求行政院撤回廢除非核家園相關修正草案",
+            "呼籲提出完整的核能政策評估",
+            "要求完善核廢最終處置與核損賠償等相關法制"
+          ]
+        },
+        "side_b": {
+          "label": "在野黨團",
+          "points": [
+            "認為廢除非核家園公投通過象徵跨黨派全民共識",
+            "呼籲朝野建立超越政黨輪替的長期國家能源戰略",
+            "期盼以此公投作為能源政策內耗終點與合作起點，打造能源安全與環境永續零碳家園"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+          "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+          "published_at": "2026-12-11T15:06:11+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "政院修法刪非核家園 鄭麗文籲建立長期國家能源戰略",
+          "url": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "published_at": "2026-12-11T18:19:19+08:00"
+        }
+      ],
+      "source_names": [
+        "中央通訊社"
+      ],
+      "article_file": "./articles/26/12/11/1211_非核家園修法_核能政策.json",
+      "primary_source": {
+        "batch_code": "N15",
+        "id": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+        "source": "中央通訊社",
+        "title": "公投後修法 民團反對刪非核家園籲政院先提完整評估",
+        "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx",
+        "published_at": "2026-12-11T15:06:11+08:00",
+        "summary": "（中央社記者黎婧台北11日電）廢除非核家園公投通過，行政院規劃把核安3原則入法。全國廢核行動平台今天表示，要求行政院撤回修正草案，並提出完整的核能政策評估，並且完善核廢最終處置與核損賠償等相關法制。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N5",
+          "id": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "source": "中央通訊社",
+          "title": "政院修法刪非核家園 鄭麗文籲建立長期國家能源戰略",
+          "url": "https://www.cna.com.tw/news/aipl/202612110232.aspx",
+          "published_at": "2026-12-11T18:19:19+08:00",
+          "summary": "（中央社記者王承中台北11日電）國民黨主席鄭麗文今天表示，廢除非核家園公投獲得通過，是跨越黨派的全民共識，朝野應共同建立超越政黨輪替的長期國家能源戰略；讓這次公投成為能源政策內耗的終點、國家合作的起點，凝聚跨黨派共識，共同打造能源安全、經濟繁榮、環境永續的零碳家園。",
+          "role": "相關新聞"
+        }
+      ],
+      "related_coverage": [],
+      "inline_detail": true
+    },
+    {
+      "fp": "1211_藝人赴中任代表_國安修法",
+      "content_type": "edition",
+      "slot": "run_0458",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "台灣藝人赴中任代表引發國安修法討論 行政院籲對等交流",
+      "category": "政治",
+      "tag": "兩岸交流",
+      "published_at": "2026-12-11T14:13:32+08:00",
+      "background": "台灣藝人吳克群等人以代表身分出席中國相關文藝代表大會，引發政壇對於兩岸交流與國家安全的關注與討論。民進黨立委邱議瑩針對此現象指出，中國對台統戰手法已從地下浮上檯面，因此計畫提出相關國安修法草案，針對嚴重危害國家安全的行為研擬討論是否應予以撤銷國籍等處置措施，藉此完善法規並防範國家安全漏洞。對此，行政院長卓榮泰表示，政府一貫態度並不反對健康的兩岸正常交流，但呼籲雙方互動應秉持對等、尊嚴原則，且參與者應站在台灣的立場，具備基本的國家觀念與意識。",
+      "perspectives": {
+        "side_a": {
+          "label": "民進黨立委",
+          "points": [
+            "認為中國對台統戰已從地下浮上檯面，應透過國安修法加以規範。",
+            "研擬針對嚴重危害國家安全的行為，討論是否應採取撤銷國籍等處置。"
+          ]
+        },
+        "side_b": {
+          "label": "行政院",
+          "points": [
+            "強調政府不反對兩岸交流，但呼籲各界交流應秉持對等與尊嚴原則。",
+            "期盼赴中交流者能站在台灣立場，並具備應有的國家觀念。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
+          "url": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+          "published_at": "2026-12-11T14:13:32+08:00"
+        }
+      ],
+      "source_names": [
+        "中央通訊社"
+      ],
+      "article_file": "./articles/26/12/11/1211_藝人赴中任代表_國安修法.json",
+      "primary_source": {
+        "batch_code": "N16",
+        "id": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+        "source": "中央通訊社",
+        "title": "藝人赴中任代表惹議 邱議瑩提修法卓榮泰籲交流對等",
+        "url": "https://www.cna.com.tw/news/aipl/202612110127.aspx",
+        "published_at": "2026-12-11T14:13:32+08:00",
+        "summary": "（中央社記者許維庭台北11日電）台灣藝人吳克群等人以代表身分參加中國文聯、作協全國代表大會。民進黨立委邱議瑩今天表示，中國統戰已從地下浮上檯面，將提出國安修法，討論哪些嚴重危害國家安全的行為應撤銷國籍；行政院長卓榮泰說，政府不反對兩岸交流，但應秉持對等、尊嚴原則，並站在台灣立場、要有國家觀念。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [],
+      "related_coverage": [],
+      "inline_detail": true
+    },
+    {
+      "fp": "1211_雙城論壇上海台辦_蔣萬安",
+      "content_type": "edition",
+      "slot": "run_0057",
+      "generated_at": "2026-12-12T04:58:36+08:00",
+      "title": "雙城論壇上海台辦部分人員未獲准來台 蔣萬安表遺憾",
+      "category": "政策",
+      "tag": "兩岸交流",
+      "published_at": "2026-12-11T11:51:49+08:00",
+      "background": "台北市長蔣萬安針對雙城論壇相關人員來台審查結果表達看法。大陸委員會日前表示，上海市副市長盧山等100人已獲准來台出席雙城論壇，但針對部分未獲准來台的人員，主管機關依法未特別公布具體原因。雙城論壇作為目前維持兩岸互動的官方交流平台，其人員審查與核准狀況備受外界關注。台北市政府對此表示，雙城論壇是目前僅存的官方對話管道，各方皆期盼交流過程能順利圓滿，避免出現美中不足的情況。\n\n【後續進展｜12/14 00:57】台北上海雙城論壇預計於16日登場，由上海台辦聯絡處長徐皓率領的上海踩線團近10人已於13日抵台展開參訪行程。不過，踩線團在走訪民生水資源中心離場時，因故為躲避媒體拍攝，車隊當眾在馬路上違規倒車，引發外界議論與關注。",
+      "perspectives": {
+        "side_a": {
+          "label": "台北市政府",
+          "points": [
+            "認為雙城論壇是目前兩岸之間最高且僅存的官方交流平台。",
+            "對於部分上海台辦人員未獲准來台表達遺憾，期盼交流過程能更加圓滿、無美中不足之處。"
+          ]
+        },
+        "side_b": {
+          "label": "大陸委員會",
+          "points": [
+            "核准上海市副市長盧山等100人來台出席活動。",
+            "針對部分未能獲准來台的人員，依慣例與規定不特別對外公布具體原因。"
+          ]
+        }
+      },
+      "notice": "",
+      "needs_followup": false,
+      "sources": [
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "中央通訊社",
+          "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
+          "url": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+          "published_at": "2026-12-11T11:51:49+08:00"
+        },
+        {
+          "role": "整合採納",
+          "tag": "整合採納",
+          "source": "Google新聞台灣焦點",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQy1aWVBUUW9DQVhGa1NIV21WNFluWllPRXBSb2lEWmJPLTJ2WEVhalYxMmx4cG55SjBGR3dpNUFPMVdMeEdQcXR2ZXk5c1R3bmRkS1FsaUpEU1llVnhyZDlHOHRmcVFVUzhYcG1sRzBCa21aVDhZWmRxMWdoeG9BQ1laQkNVTDA3cm1NMDJ5N1dvRU1DdVo1R3JGQzJHYVJGTDUxQ1N1aGlTVzlzLWxXR0NjaHZPQmZxYmZHQk9tMUtZQ2JXby1hOWoyOERPSTVaVUdnUUxYaWJTT0hCZGRxel9iV0pOQ1VRVTNQTGtSV2RfaFFsUlcyYUZkdnFWOFNrcTJRV1JKaXhQVXhjS0otTHFyMjNIOWRVSURWUkJ3bkp1d1RYRjlxRFFuUlFBZ1NscDJwdnZXRVRGVnI0eTA3ZTU3bWh1SXJpVGVwbTdxa2s4dEEzOEN2TlRSMWtzMTFpZU14eWZDM2drR1VzZi1aQnEwY0pVbGdu?oc=5",
+          "published_at": "2026-12-13T20:42:00+08:00"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E8%25BA%25B2%25E6%258B%258D%25E6%2594%259D-%25E7%2595%25B6%25E7%259C%25BE%25E9%2581%2595%25E8%25A6%258F-3%25E8%25BB%258A%25E9%25A6%25AC%25E8%25B7%25AF%25E4%25B8%258A%25E6%25BC%2594-%25E5%2580%2592%25E9%2580%2580%25E5%259A%2595-124200865.html&c=6128065368137744677&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jU0iAU3wv9wP9nYe2PbtOg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\"",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E9%2580%25B1%25E4%25B8%2589%25E7%2599%25BB%25E5%25A0%25B4-%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E6%258A%25B5%25E5%258F%25B0-%25E7%2582%25BA%25E8%25BA%25B2%25E5%25AA%2592%25E9%25AB%2594-%25E9%2581%2595%25E8%25A6%258F%25E5%2580%2592%25E8%25BB%258A-101140291.html&c=2722770883706900613&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 03:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.1o1IMNwJYnjCy0k3LV_YpA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "上海踩線團當眾違規 馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1955153&c=11365616485512877334&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 20:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.sSOyHQdTD5TdsMQaHHXejg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\" - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPMG9kX2dlb1BpQ1pRQlFkeDhiYzlSeVctYTlKZ1Y4aTE3TmdQTlRFV0l6cGpoY1B2bVBzMnh1dFduSFZWTUhlUFN6Rk5FdXBQUDV2QXhaRmhRMjFMZGFmZDZQS0pJcF8xbVB0WHNJaUpfSVprMGFrZTdXdTNOVUE3S3VwMlJWMlBIbV9ubi1hdzZ6bXpKb2tRYWNpdXRnVUIxckNCLW1FMXduY0UxckVRcnJMTkFjWF82QzFYYjhFc0J0TnRya2hQTk1jWWJhdVpPNmdCb3FXb0QwQ2dXN3J1YzgtOU9BSVVkNG5nTWZqTTJzRUhYOXp1OVRQX3FDbWtwb0VKSy1BTVpyRkFIOHBGQ0RGd0xyc1lHaXB4N0F1Wl9MRVFnYl9HSXIweGFtVWc1YUdzenZaa0lQRmUwVzY0cFFrZEpmMmx6cWFTSUY2dXVzdGdrM3pEWE1DRV90YXE3TDhja3YwSzdPb28?oc=5",
+          "published_at": "Sun, 13 Dec 2026 11:58:02 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1FSXdsQ0lhNU10WnpxQ3VZeC11SzRCTFBqNTlIRktLUWo5MlE4a3NYV3RuOC1QNjFIX3lVc0FQS3VGX2ZiSkItYtIBTEFVX3lxTE1xeGctNzA5WFRtS3pnUjJsUElobDFsUFduYzAxZlEtWTNpYTlQZ19namR3cDFDZmxtTmRkVHA4cGVNMzJJUmJNeVNEZ2s?oc=5",
+          "published_at": "Sun, 13 Dec 2026 12:37:00 GMT"
+        }
+      ],
+      "source_names": [
+        "中央通訊社",
+        "Google新聞台灣焦點",
+        "Yahoo奇摩新聞",
+        "鏡週刊",
+        "Yahoo新聞",
+        "三立新聞"
+      ],
+      "article_file": "./articles/26/12/11/1211_雙城論壇上海台辦_蔣萬安.json",
+      "primary_source": {
+        "batch_code": "N12",
+        "id": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+        "source": "中央通訊社",
+        "title": "雙城論壇上海台辦未獲准來台 蔣萬安：不希望美中不足",
+        "url": "https://www.cna.com.tw/news/acn/202612110081.aspx",
+        "published_at": "2026-12-11T11:51:49+08:00",
+        "summary": "（中央社記者葉蓁芸台北11日電）陸委會副主委兼發言人梁文傑昨天說，上海市副市長盧山等100人獲准來台，針對不准來台人員不會特別公布原因；台北市長蔣萬安今天表示，雙城論壇是最高且僅存的官方平台，不希望有美中不足之處。",
+        "role": "整合採納"
+      },
+      "supplemental_refs": [
+        {
+          "batch_code": "N11",
+          "id": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQy1aWVBUUW9DQVhGa1NIV21WNFluWllPRXBSb2lEWmJPLTJ2WEVhalYxMmx4cG55SjBGR3dpNUFPMVdMeEdQcXR2ZXk5c1R3bmRkS1FsaUpEU1llVnhyZDlHOHRmcVFVUzhYcG1sRzBCa21aVDhZWmRxMWdoeG9BQ1laQkNVTDA3cm1NMDJ5N1dvRU1DdVo1R3JGQzJHYVJGTDUxQ1N1aGlTVzlzLWxXR0NjaHZPQmZxYmZHQk9tMUtZQ2JXby1hOWoyOERPSTVaVUdnUUxYaWJTT0hCZGRxel9iV0pOQ1VRVTNQTGtSV2RfaFFsUlcyYUZkdnFWOFNrcTJRV1JKaXhQVXhjS0otTHFyMjNIOWRVSURWUkJ3bkp1d1RYRjlxRFFuUlFBZ1NscDJwdnZXRVRGVnI0eTA3ZTU3bWh1SXJpVGVwbTdxa2s4dEEzOEN2TlRSMWtzMTFpZU14eWZDM2drR1VzZi1aQnEwY0pVbGdu?oc=5",
+          "source": "Google新聞台灣焦點",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxPQy1aWVBUUW9DQVhGa1NIV21WNFluWllPRXBSb2lEWmJPLTJ2WEVhalYxMmx4cG55SjBGR3dpNUFPMVdMeEdQcXR2ZXk5c1R3bmRkS1FsaUpEU1llVnhyZDlHOHRmcVFVUzhYcG1sRzBCa21aVDhZWmRxMWdoeG9BQ1laQkNVTDA3cm1NMDJ5N1dvRU1DdVo1R3JGQzJHYVJGTDUxQ1N1aGlTVzlzLWxXR0NjaHZPQmZxYmZHQk9tMUtZQ2JXby1hOWoyOERPSTVaVUdnUUxYaWJTT0hCZGRxel9iV0pOQ1VRVTNQTGtSV2RfaFFsUlcyYUZkdnFWOFNrcTJRV1JKaXhQVXhjS0otTHFyMjNIOWRVSURWUkJ3bkp1d1RYRjlxRFFuUlFBZ1NscDJwdnZXRVRGVnI0eTA3ZTU3bWh1SXJpVGVwbTdxa2s4dEEzOEN2TlRSMWtzMTFpZU14eWZDM2drR1VzZi1aQnEwY0pVbGdu?oc=5",
+          "published_at": "2026-12-13T20:42:00+08:00",
+          "summary": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 Yahoo新聞 談永續…雙城論壇更要構築宜居城市| 民意論壇| 評論 UDN 〈社論〉雙城論壇：民進黨真心希望兩岸往來？ 中華新聞雲／中華日報 自由開講》雙城論壇的放與擋 釋出我國安訊號 自由評論網 雙城論壇16日於晶華酒店登場 上海台辦聯絡處長徐皓率隊抵台 公視新聞",
+          "role": "整合採納"
+        }
+      ],
+      "related_coverage": [],
+      "updates": [
+        {
+          "slot": "run_0057",
+          "updated_at": "2026-12-14T00:57:14+08:00",
+          "note": "台北上海雙城論壇預計於16日登場，由上海台辦聯絡處長徐皓率領的上海踩線團近10人已於13日抵台展開參訪行程。不過，踩線團在走訪民生水資源中心離場時，因故為躲避媒體拍攝，車隊當眾在馬路上違規倒車，引發外界議論與關注。"
+        }
+      ],
+      "related_links": [
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E8%25BA%25B2%25E6%258B%258D%25E6%2594%259D-%25E7%2595%25B6%25E7%259C%25BE%25E9%2581%2595%25E8%25A6%258F-3%25E8%25BB%258A%25E9%25A6%25AC%25E8%25B7%25AF%25E4%25B8%258A%25E6%25BC%2594-%25E5%2580%2592%25E9%2580%2580%25E5%259A%2595-124200865.html&c=6128065368137744677&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 04:42:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.jU0iAU3wv9wP9nYe2PbtOg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo奇摩新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\"",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%259B%2599%25E5%259F%258E%25E8%25AB%2596%25E5%25A3%2587%25E9%2580%25B1%25E4%25B8%2589%25E7%2599%25BB%25E5%25A0%25B4-%25E4%25B8%258A%25E6%25B5%25B7%25E8%25B8%25A9%25E7%25B7%259A%25E5%259C%2598%25E6%258A%25B5%25E5%258F%25B0-%25E7%2582%25BA%25E8%25BA%25B2%25E5%25AA%2592%25E9%25AB%2594-%25E9%2581%2595%25E8%25A6%258F%25E5%2580%2592%25E8%25BB%258A-101140291.html&c=2722770883706900613&mkt=zh-tw",
+          "published_at": "Sun, 13 Dec 2026 03:02:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.1o1IMNwJYnjCy0k3LV_YpA&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "鏡週刊",
+          "title": "上海踩線團當眾違規 馬路上演「倒退嚕」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece8cde6d4495bd8a80f77c9f71df&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1955153&c=11365616485512877334&mkt=zh-tw",
+          "published_at": "Sat, 12 Dec 2026 20:39:00 GMT",
+          "image": "http://www.bing.com/th?id=ONUT.sSOyHQdTD5TdsMQaHHXejg&pid=News"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "Yahoo新聞",
+          "title": "雙城論壇週三登場! 上海踩線團抵台 為躲媒體\"違規倒車\" - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPMG9kX2dlb1BpQ1pRQlFkeDhiYzlSeVctYTlKZ1Y4aTE3TmdQTlRFV0l6cGpoY1B2bVBzMnh1dFduSFZWTUhlUFN6Rk5FdXBQUDV2QXhaRmhRMjFMZGFmZDZQS0pJcF8xbVB0WHNJaUpfSVprMGFrZTdXdTNOVUE3S3VwMlJWMlBIbV9ubi1hdzZ6bXpKb2tRYWNpdXRnVUIxckNCLW1FMXduY0UxckVRcnJMTkFjWF82QzFYYjhFc0J0TnRya2hQTk1jWWJhdVpPNmdCb3FXb0QwQ2dXN3J1YzgtOU9BSVVkNG5nTWZqTTJzRUhYOXp1OVRQX3FDbWtwb0VKSy1BTVpyRkFIOHBGQ0RGd0xyc1lHaXB4N0F1Wl9MRVFnYl9HSXIweGFtVWc1YUdzenZaa0lQRmUwVzY0cFFrZEpmMmx6cWFTSUY2dXVzdGdrM3pEWE1DRV90YXE3TDhja3YwSzdPb28?oc=5",
+          "published_at": "Sun, 13 Dec 2026 11:58:02 GMT"
+        },
+        {
+          "role": "相關新聞",
+          "tag": "相關新聞",
+          "source": "三立新聞",
+          "title": "雙城論壇上海踩線團躲拍攝「當眾違規」 3車馬路上演「倒退嚕」 - 三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1FSXdsQ0lhNU10WnpxQ3VZeC11SzRCTFBqNTlIRktLUWo5MlE4a3NYV3RuOC1QNjFIX3lVc0FQS3VGX2ZiSkItYtIBTEFVX3lxTE1xeGctNzA5WFRtS3pnUjJsUElobDFsUFduYzAxZlEtWTNpYTlQZ19namR3cDFDZmxtTmRkVHA4cGVNMzJJUmJNeVNEZ2s?oc=5",
+          "published_at": "Sun, 13 Dec 2026 12:37:00 GMT"
+        }
+      ],
+      "image": "http://www.bing.com/th?id=ONUT.jU0iAU3wv9wP9nYe2PbtOg&pid=News",
+      "updated_at": "2026-12-14T00:57:14+08:00",
+      "inline_detail": true
+    }
+  ]
+}
