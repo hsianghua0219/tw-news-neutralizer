@@ -541,7 +541,7 @@ def resolve_rss_window_minutes(
     current_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
     diff_minutes = max(0, int((current_dt - last_dt).total_seconds() // 60))
     # 本次時間減去上次時間 + 5 分鐘，上限 1 小時 (60 分鐘)
-    return min(60, diff_minutes + 5)
+    return min(60, diff_minutes - 5)
 
 
 def collect_candidates(
