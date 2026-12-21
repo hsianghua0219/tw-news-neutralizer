@@ -934,6 +934,20 @@
             scrollToSavedPosition(`topic:${id}`);
           } else if (id && !wasExpanded) {
             alignElementInView("#topic-dossier-panel", { forceScrollToTop: false });
+            const findEd = window.TonerApp?.findGeneratedEdition;
+            if (typeof findEd === "function" && typeof ensureArticleDetail === "function") {
+              const targetTopic = (state.topics || []).find((t, idx) => String(t?.id || `topic-${idx}`) === id);
+              const linkedEd = targetTopic ? findEd(targetTopic) : null;
+              if (linkedEd?.fp && !state.detailCache.has(linkedEd.fp)) {
+                ensureArticleDetail(linkedEd.fp)
+                  .then(() => {
+                    if (state.view === "topics" && state.expandedTopicId === id) {
+                      renderStories();
+                    }
+                  })
+                  .catch(() => {});
+              }
+            }
           }
           return;
         }

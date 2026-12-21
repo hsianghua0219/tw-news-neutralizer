@@ -67,8 +67,39 @@ RECOVERY_CHUNK_PREFIX = "git_push_recovery_"
 RECOVERY_CHUNK_SIZE = 420_000
 MAX_ARCHIVED_TOPICS = 150
 MAX_RECENT_EDITIONS = 36
+ARCHIVE_SCHEMA_VERSION = 2
 _DATE_DIR_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{2})$")
-_INTERNAL_CARD_STRIP_KEYS = {"_doc_id", "synced_to_github", "_fromFirestore"}
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_KNOWN_PUB_IDS_CACHE: set[str] | None = None
+_EDITION_ALLOWED_KEYS = {
+    "fp", "title", "category", "tag", "published_at", "updated_at",
+    "background", "perspectives", "notice", "needs_followup", "image",
+    "importance_score", "google_hot_rank", "google_hot_score",
+    "google_hot_matched", "google_fallback", "previous_edition",
+    "updates", "merged_from_fps",
+}
+_DIGEST_ALLOWED_KEYS = {
+    "fp", "title", "category", "tag", "published_at",
+    "background", "image", "importance_score",
+    "google_hot_rank", "google_hot_score", "google_hot_matched",
+    "google_fallback", "merged_from_fps",
+}
+
+
+def _load_known_publisher_ids() -> set[str]:
+    global _KNOWN_PUB_IDS_CACHE
+    if _KNOWN_PUB_IDS_CACHE is not None:
+        return _KNOWN_PUB_IDS_CACHE
+    ids: set[str] = set()
+    reg_path = _REPO_ROOT / "docs" / "publishers.json"
+    if reg_path.is_file():
+        data = load_json_dict(reg_path)
+        for group_key in ("publishers", "aggregators"):
+            for entry in data.get(group_key) or []:
+                if isinstance(entry, dict) and entry.get("id"):
+                    ids.add(str(entry["id"]).strip().lower())
+    _KNOWN_PUB_IDS_CACHE = ids
+    return ids
 
 
 def _yymmdd_to_iso_date(yymmdd: str) -> str:
@@ -86,29 +117,278 @@ def _iso_date_to_yymmdd(iso_date: str) -> str:
     return f"{int(m.group(1)) % 100:02d}/{int(m.group(2)):02d}/{int(m.group(3)):02d}"
 
 
-def _clean_article_for_bundle(raw: dict[str, Any], *, keep_digest: bool = True) -> dict[str, Any] | None:
+def _compact_source_entry(entry: dict[str, Any], *, known_pids: set[str]) -> dict[str, str] | None:
+    raw_url = str(entry.get("url") or entry.get("link") or entry.get("href") or "").strip()
+    if not raw_url.startswith(("http://", "https://")):
+        return None
+    out: dict[str, str] = {}
+    pid = str(entry.get("pid") or entry.get("publisher_id") or "").strip().lower()
+    raw_src = str(entry.get("source") or entry.get("publisher") or "").strip()
+    if pid and pid in known_pids:
+        out["pid"] = pid
+    elif raw_src:
+        out["source"] = raw_src
+    elif pid:
+        out["pid"] = pid
+    title = str(entry.get("title") or entry.get("headline") or "").strip()
+    if title and title != raw_url:
+        out["title"] = title
+    out["url"] = raw_url
+    pub_at = str(entry.get("published_at") or "").strip()
+    if pub_at:
+        out["published_at"] = pub_at
+    img = str(entry.get("image") or entry.get("image_url") or entry.get("thumbnail") or "").strip()
+    if img.startswith(("http://", "https://")):
+        out["image"] = img
+    return out
+
+
+def compact_sources_grouped(raw: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
+    """將各類重複來源欄位收斂成結構區分的 `{"adopted": [...], "related": [...]}`。"""
+    known_pids = _load_known_publisher_ids()
+    raw_sources = raw.get("sources")
+    adopted: list[dict[str, str]] = []
+    related: list[dict[str, str]] = []
+    seen_adopted: set[str] = set()
+    seen_related: set[str] = set()
+
+    def _add(bucket: str, entry: Any) -> None:
+        if not isinstance(entry, dict):
+            return
+        comp = _compact_source_entry(entry, known_pids=known_pids)
+        if not comp:
+            return
+        key = comp["url"].rstrip("/").lower()
+        if bucket == "adopted":
+            if key in seen_adopted:
+                # 若新條目含有較完整欄位（例如 known pid 取代純字串 source、補齊 title/published_at/image），就地升級
+                for idx, prev in enumerate(adopted):
+                    if prev["url"].rstrip("/").lower() == key:
+                        merged_entry = dict(prev)
+                        if "pid" in comp and "pid" not in merged_entry:
+                            merged_entry["pid"] = comp["pid"]
+                            merged_entry.pop("source", None)
+                        for fld in ("title", "published_at", "image"):
+                            if comp.get(fld) and not merged_entry.get(fld):
+                                merged_entry[fld] = comp[fld]
+                        adopted[idx] = merged_entry
+                        break
+                return
+            seen_adopted.add(key)
+            # 若同一連結曾先被放進 related，升級移至 adopted
+            if key in seen_related:
+                seen_related.discard(key)
+                related[:] = [r for r in related if r["url"].rstrip("/").lower() != key]
+            adopted.append(comp)
+        else:
+            if key in seen_adopted or key in seen_related:
+                return
+            seen_related.add(key)
+            related.append(comp)
+
+    if isinstance(raw_sources, dict):
+        for entry in raw_sources.get("adopted") or []:
+            _add("adopted", entry)
+        for entry in raw_sources.get("related") or []:
+            _add("related", entry)
+    else:
+        primary = raw.get("primary") or raw.get("primary_source")
+        primary_url_key = ""
+        if isinstance(primary, dict):
+            pu = str(primary.get("url") or primary.get("link") or primary.get("href") or "").strip()
+            if pu.startswith(("http://", "https://")):
+                primary_url_key = pu.rstrip("/").lower()
+            _add("adopted", primary)
+        if isinstance(raw_sources, list):
+            for entry in raw_sources:
+                if not isinstance(entry, dict):
+                    continue
+                role = str(entry.get("role") or entry.get("tag") or "").strip()
+                bucket = "adopted" if role == "整合採納" else "related"
+                _add(bucket, entry)
+        for list_key in ("supplemental_refs", "related_links", "related_coverage"):
+            arr = raw.get(list_key)
+            if isinstance(arr, list):
+                for entry in arr:
+                    _add("related", entry)
+        if primary_url_key and len(adopted) > 1:
+            for idx, entry in enumerate(adopted):
+                if entry["url"].rstrip("/").lower() == primary_url_key:
+                    if idx > 0:
+                        adopted.insert(0, adopted.pop(idx))
+                    break
+
+    grouped: dict[str, list[dict[str, str]]] = {}
+    if adopted:
+        grouped["adopted"] = adopted
+    if related:
+        grouped["related"] = related
+    return grouped
+
+
+def _compact_perspectives(raw_persp: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_persp, list):
+        return []
+    out: list[dict[str, Any]] = []
+    for entry in raw_persp:
+        if not isinstance(entry, dict):
+            continue
+        actor = str(entry.get("actor") or entry.get("label") or "").strip()
+        pts_raw = entry.get("points") if isinstance(entry.get("points"), list) else []
+        pts = [str(p).strip() for p in pts_raw if str(p or "").strip()]
+        if not actor and not pts:
+            continue
+        item: dict[str, Any] = {}
+        if actor:
+            item["actor"] = actor
+        if pts:
+            item["points"] = pts
+        out.append(item)
+    return out
+
+
+def _compact_updates(raw_updates: Any) -> list[dict[str, str]]:
+    if not isinstance(raw_updates, list):
+        return []
+    out: list[dict[str, str]] = []
+    for u in raw_updates:
+        if not isinstance(u, dict):
+            continue
+        note = str(u.get("note") or "").strip()
+        ts = str(u.get("updated_at") or u.get("at") or "").strip()
+        if not note:
+            continue
+        row: dict[str, str] = {"note": note}
+        if ts:
+            row["at"] = ts
+        out.append(row)
+    return out
+
+
+def _compact_previous_edition(raw_prev: Any) -> dict[str, str] | None:
+    if not isinstance(raw_prev, dict):
+        return None
+    fp = str(raw_prev.get("fp") or "").strip()
+    if not fp:
+        return None
+    out: dict[str, str] = {"fp": fp}
+    title = str(raw_prev.get("title") or "").strip()
+    if title:
+        out["title"] = title
+    pub_at = str(raw_prev.get("published_at") or "").strip()
+    if pub_at:
+        out["published_at"] = pub_at
+    return out
+
+
+def _compact_article_for_archive(
+    raw: dict[str, Any],
+    *,
+    default_type: str = "digest",
+    keep_digest: bool = True,
+) -> tuple[str, dict[str, Any]] | None:
     if not isinstance(raw, dict):
         return None
     fp = str(raw.get("fp") or "").strip()
     if not fp:
         return None
-    content_type = str(raw.get("content_type") or "digest").strip().lower()
+    content_type = str(raw.get("content_type") or default_type).strip().lower()
+    if content_type not in {"edition", "digest"}:
+        content_type = default_type
     if not keep_digest and content_type != "edition":
         return None
 
-    card = {k: v for k, v in raw.items() if k not in _INTERNAL_CARD_STRIP_KEYS}
-    card["fp"] = fp
-    card["content_type"] = content_type
-    card["inline_detail"] = bool(
-        str(card.get("background") or "").strip()
-        or (isinstance(card.get("perspectives"), list) and len(card["perspectives"]) > 0)
-    )
-    return card
+    allowed = _EDITION_ALLOWED_KEYS if content_type == "edition" else _DIGEST_ALLOWED_KEYS
+    card: dict[str, Any] = {"fp": fp}
+
+    for k in ("title", "category", "tag", "published_at", "updated_at", "background", "notice", "image"):
+        if k not in allowed:
+            continue
+        val = str(raw.get(k) or "").strip()
+        if not val:
+            continue
+        if k == "updated_at" and val == str(raw.get("published_at") or "").strip():
+            continue
+        card[k] = val
+
+    if "perspectives" in allowed:
+        persp = _compact_perspectives(raw.get("perspectives"))
+        if persp:
+            card["perspectives"] = persp
+
+    if "needs_followup" in allowed and bool(raw.get("needs_followup")):
+        card["needs_followup"] = True
+
+    if "google_hot_matched" in allowed and bool(raw.get("google_hot_matched")):
+        card["google_hot_matched"] = True
+
+    if "google_fallback" in allowed and bool(raw.get("google_fallback")):
+        card["google_fallback"] = True
+
+    for int_key in ("google_hot_rank",):
+        if int_key in allowed:
+            iv = int(raw.get(int_key) or 0)
+            if iv > 0:
+                card[int_key] = iv
+
+    for float_key in ("importance_score", "google_hot_score"):
+        if float_key in allowed:
+            try:
+                fv = float(raw.get(float_key) or 0.0)
+            except (TypeError, ValueError):
+                fv = 0.0
+            if fv > 0:
+                card[float_key] = round(fv, 1 if float_key == "importance_score" else 2)
+
+    if "previous_edition" in allowed:
+        prev_ed = _compact_previous_edition(raw.get("previous_edition"))
+        if prev_ed:
+            card["previous_edition"] = prev_ed
+
+    if "updates" in allowed:
+        updates = _compact_updates(raw.get("updates"))
+        if updates:
+            card["updates"] = updates
+
+    if "merged_from_fps" in allowed and isinstance(raw.get("merged_from_fps"), list):
+        mf = list(dict.fromkeys(str(x).strip() for x in raw["merged_from_fps"] if str(x or "").strip()))
+        if mf:
+            card["merged_from_fps"] = mf
+
+    grouped_sources = compact_sources_grouped(raw)
+    if grouped_sources:
+        card["sources"] = grouped_sources
+
+    return content_type, card
 
 
-def _article_freshness_key(card: dict[str, Any]) -> tuple[int, str, int]:
-    is_edition = 1 if str(card.get("content_type") or "").strip().lower() == "edition" else 0
-    ts = str(card.get("updated_at") or card.get("generated_at") or card.get("published_at") or "")
+def unpack_edition_payload(payload: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """相容解包 Schema v2（`editions` / `digests`）與舊版 v1（`articles`）單日檔為統一文章字典清單。"""
+    if not isinstance(payload, dict):
+        return []
+    items: list[dict[str, Any]] = []
+    for raw in payload.get("editions") or []:
+        if isinstance(raw, dict):
+            item = dict(raw)
+            item.setdefault("content_type", "edition")
+            items.append(item)
+    for raw in payload.get("digests") or []:
+        if isinstance(raw, dict):
+            item = dict(raw)
+            item.setdefault("content_type", "digest")
+            items.append(item)
+    for raw in payload.get("articles") or []:
+        if isinstance(raw, dict):
+            item = dict(raw)
+            ct = "edition" if str(item.get("content_type") or "").strip().lower() == "edition" else "digest"
+            item["content_type"] = ct
+            items.append(item)
+    return items
+
+
+def _article_freshness_key(content_type: str, card: dict[str, Any]) -> tuple[int, str, int]:
+    is_edition = 1 if content_type == "edition" else 0
+    ts = str(card.get("updated_at") or card.get("published_at") or "")
     upd_len = len(card.get("updates")) if isinstance(card.get("updates"), list) else 0
     return (is_edition, ts, upd_len)
 
@@ -121,59 +401,200 @@ def merge_edition_payloads(
     keep_digest: bool = True,
     merged_fps: set[str] | None = None,
 ) -> dict[str, Any]:
-    """依 `fp` 合併兩份單日 JSON（優先保留 edition 與較新 updated_at），並過濾已合併舊指紋。"""
+    """依 `fp` 合併兩份單日 JSON，輸出 Schema v2 精簡結構（`editions` / `digests` 分層 + `sources` 分組）。"""
     excluded = merged_fps or set()
-    by_fp: dict[str, dict[str, Any]] = {}
-    order: list[str] = []
+    by_fp: dict[str, tuple[str, dict[str, Any]]] = {}
 
     for src in (base_payload or {}, overlay_payload or {}):
-        raw_articles = src.get("articles") if isinstance(src.get("articles"), list) else []
-        for item in raw_articles:
-            cleaned = _clean_article_for_bundle(item, keep_digest=keep_digest)
-            if not cleaned:
+        for raw_item in unpack_edition_payload(src):
+            default_type = str(raw_item.get("content_type") or "digest")
+            packed = _compact_article_for_archive(
+                raw_item,
+                default_type=default_type,
+                keep_digest=keep_digest,
+            )
+            if not packed:
                 continue
+            ctype, cleaned = packed
             fp = cleaned["fp"]
             if fp in excluded:
                 continue
             prev = by_fp.get(fp)
-            if prev is None:
-                by_fp[fp] = cleaned
-                order.append(fp)
-            else:
-                if _article_freshness_key(cleaned) >= _article_freshness_key(prev):
-                    by_fp[fp] = cleaned
+            if prev is None or _article_freshness_key(ctype, cleaned) >= _article_freshness_key(prev[0], prev[1]):
+                by_fp[fp] = (ctype, cleaned)
 
-    articles = [by_fp[fp] for fp in order if fp in by_fp]
-    articles.sort(key=lambda x: str(x.get("published_at") or x.get("updated_at") or ""), reverse=True)
+    editions = [card for ctype, card in by_fp.values() if ctype == "edition"]
+    digests = [card for ctype, card in by_fp.values() if ctype == "digest"]
+    sort_key = lambda x: str(x.get("published_at") or x.get("updated_at") or "")
+    editions.sort(key=sort_key, reverse=True)
+    digests.sort(key=sort_key, reverse=True)
 
     meta_src = overlay_payload if isinstance(overlay_payload, dict) and overlay_payload else (base_payload or {})
-    return {
+    updated_at = str(
+        meta_src.get("updated_at")
+        or meta_src.get("generated_at")
+        or (base_payload or {}).get("updated_at")
+        or (base_payload or {}).get("generated_at")
+        or ""
+    ).strip()
+
+    out: dict[str, Any] = {
+        "v": ARCHIVE_SCHEMA_VERSION,
         "date": yymmdd,
-        "slot": str(meta_src.get("slot") or (base_payload or {}).get("slot") or "archive"),
-        "generated_at": str(meta_src.get("generated_at") or (base_payload or {}).get("generated_at") or ""),
-        "count": len(articles),
-        "digest_count": sum(1 for x in articles if x.get("content_type") == "digest"),
-        "edition_count": sum(1 for x in articles if x.get("content_type") == "edition"),
-        "inline_bundle": True,
-        "articles": articles,
     }
+    if updated_at:
+        out["updated_at"] = updated_at
+    if editions:
+        out["editions"] = editions
+    if keep_digest and digests:
+        out["digests"] = digests
+    return out
+
+
+def compact_topics_payload(topics_data: dict[str, Any] | None, *, max_items: int = MAX_ARCHIVED_TOPICS) -> dict[str, Any]:
+    """精簡 `topics.json`（移除與 `external_links` 完全重複的 `related_links`，已知媒體以 `pid` 替代）。"""
+    src = topics_data if isinstance(topics_data, dict) else {}
+    known_pids = _load_known_publisher_ids()
+    raw_topics = src.get("topics") if isinstance(src.get("topics"), list) else []
+    compact_list: list[dict[str, Any]] = []
+
+    for raw in raw_topics[:max_items]:
+        if not isinstance(raw, dict):
+            continue
+        item: dict[str, Any] = {}
+        for k in ("id", "category", "tag", "issue_title", "summary", "created_at", "updated_at", "edition_fp"):
+            val = str(raw.get(k) or "").strip()
+            if val:
+                item[k] = val
+        if not item.get("id") and not item.get("issue_title"):
+            continue
+        rc = int(raw.get("report_count") or raw.get("hit_count") or 0)
+        if rc > 0:
+            item["report_count"] = rc
+        persp = _compact_perspectives(raw.get("perspectives"))
+        if persp:
+            item["perspectives"] = persp
+        refl = [str(x).strip() for x in (raw.get("reflection") or []) if str(x or "").strip()]
+        if refl:
+            item["reflection"] = refl
+        fps = list(dict.fromkeys(str(x).strip() for x in (raw.get("source_fps") or []) if str(x or "").strip()))
+        if fps:
+            item["source_fps"] = fps
+
+        ext_links: list[dict[str, str]] = []
+        seen_urls: set[str] = set()
+        for entry in (raw.get("external_links") or raw.get("related_links") or []):
+            if not isinstance(entry, dict):
+                continue
+            comp = _compact_source_entry(entry, known_pids=known_pids)
+            if not comp:
+                continue
+            uk = comp["url"].rstrip("/").lower()
+            if uk in seen_urls:
+                continue
+            seen_urls.add(uk)
+            ext_links.append(comp)
+        if ext_links:
+            item["external_links"] = ext_links
+        else:
+            # 僅於缺乏連結明細時保留文字來源與標題備援
+            sources_txt = [str(x).strip() for x in (raw.get("sources") or []) if str(x or "").strip()]
+            recent_titles = [str(x).strip() for x in (raw.get("recent_titles") or []) if str(x or "").strip()]
+            if sources_txt:
+                item["sources"] = sources_txt
+            if recent_titles:
+                item["recent_titles"] = recent_titles
+        compact_list.append(item)
+
+    out: dict[str, Any] = {"v": ARCHIVE_SCHEMA_VERSION}
+    updated_at = str(src.get("updated_at") or "").strip()
+    if updated_at:
+        out["updated_at"] = updated_at
+    if compact_list:
+        out["topics"] = compact_list
+    return out
+
+
+def _compact_recent_edition_entry(entry: dict[str, Any]) -> dict[str, Any] | None:
+    d = str(entry.get("date") or "").strip()
+    if not d:
+        return None
+    out: dict[str, Any] = {"date": d}
+    cycle_date = str(entry.get("cycle_date") or "").strip()
+    if cycle_date and cycle_date != d:
+        out["cycle_date"] = cycle_date
+    ed_cnt = int(entry.get("edition_count") or 0)
+    dg_cnt = int(entry.get("digest_count") or 0)
+    tok = int(entry.get("total_tokens") or 0)
+    if ed_cnt > 0:
+        out["edition_count"] = ed_cnt
+    if dg_cnt > 0:
+        out["digest_count"] = dg_cnt
+    if tok > 0:
+        out["total_tokens"] = tok
+    gen_at = str(entry.get("generated_at") or "").strip()
+    if gen_at:
+        out["generated_at"] = gen_at
+    return out
+
+
+def compact_system_status(status: dict[str, Any] | None) -> dict[str, Any]:
+    """精簡 `system_status.json`（保留前端統計看板、快取版號與 24h 摘要所需之非重複欄位）。"""
+    src = status if isinstance(status, dict) else {}
+    if not src:
+        return {}
+    out: dict[str, Any] = {"v": ARCHIVE_SCHEMA_VERSION}
+    for k in ("updated_at", "last_github_sync_at", "active_date", "github_repo", "quota_status", "retention_policy"):
+        val = str(src.get(k) or "").strip()
+        if val:
+            out[k] = val
+    reset_hr = int(src.get("daily_reset_hour") or 0)
+    if reset_hr > 0:
+        out["daily_reset_hour"] = reset_hr
+    ed_total = int(src.get("edition_total_count") or 0)
+    if ed_total >= 0:
+        out["edition_total_count"] = ed_total
+    tu = src.get("total_usage") if isinstance(src.get("total_usage"), dict) else {}
+    if int(tu.get("total_tokens") or 0) > 0:
+        out["total_usage"] = {"total_tokens": int(tu["total_tokens"])}
+    mu = src.get("monthly_usage") if isinstance(src.get("monthly_usage"), dict) else {}
+    clean_mu = {str(k): int(v) for k, v in mu.items() if str(k).strip() and int(v or 0) > 0}
+    if clean_mu:
+        out["monthly_usage"] = clean_mu
+    if isinstance(src.get("ai_summary_24h"), dict) and src["ai_summary_24h"]:
+        out["ai_summary_24h"] = src["ai_summary_24h"]
+    if isinstance(src.get("focus_override"), list) and src["focus_override"]:
+        out["focus_override"] = src["focus_override"]
+    if isinstance(src.get("latest_edition"), dict):
+        le = _compact_recent_edition_entry(src["latest_edition"])
+        if le:
+            out["latest_edition"] = le
+    recent_clean: list[dict[str, Any]] = []
+    for entry in src.get("recent_editions") or []:
+        if not isinstance(entry, dict):
+            continue
+        ce = _compact_recent_edition_entry(entry)
+        if ce:
+            recent_clean.append(ce)
+    if recent_clean:
+        out["recent_editions"] = recent_clean[:MAX_RECENT_EDITIONS]
+    return out
 
 
 def merge_system_status(base_status: dict[str, Any] | None, overlay_status: dict[str, Any] | None) -> dict[str, Any]:
     base = base_status if isinstance(base_status, dict) else {}
     over = overlay_status if isinstance(overlay_status, dict) else {}
     if not base:
-        return dict(over)
+        return compact_system_status(over)
     if not over:
-        return dict(base)
+        return compact_system_status(base)
 
     base_ts = str(base.get("updated_at") or "")
     over_ts = str(over.get("updated_at") or "")
     older, newer = (base, over) if over_ts >= base_ts else (over, base)
     merged = {**older, **newer}
 
-    # 合併 recent_editions（以 date + edition_file + generated_at 去重，依日期新到舊）
-    seen: set[tuple[str, str]] = set()
+    seen: set[str] = set()
     recent_all: list[dict[str, Any]] = []
     for src in (newer.get("recent_editions") or [], older.get("recent_editions") or []):
         if not isinstance(src, list):
@@ -181,18 +602,15 @@ def merge_system_status(base_status: dict[str, Any] | None, overlay_status: dict
         for entry in src:
             if not isinstance(entry, dict):
                 continue
-            d = str(entry.get("date") or "").strip()
-            ef = str(entry.get("edition_file") or f"./editions/{d}/latest.json").strip()
-            key = (d, ef)
-            if not d or key in seen:
+            ce = _compact_recent_edition_entry(entry)
+            if not ce or ce["date"] in seen:
                 continue
-            seen.add(key)
-            recent_all.append(entry)
+            seen.add(ce["date"])
+            recent_all.append(ce)
     recent_all.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
     if recent_all:
         merged["recent_editions"] = recent_all[:MAX_RECENT_EDITIONS]
 
-    # 保留 ai_summary_24h（取 updated_at 較新者）
     s_new = newer.get("ai_summary_24h") if isinstance(newer.get("ai_summary_24h"), dict) else None
     s_old = older.get("ai_summary_24h") if isinstance(older.get("ai_summary_24h"), dict) else None
     if s_new and s_old:
@@ -202,12 +620,11 @@ def merge_system_status(base_status: dict[str, Any] | None, overlay_status: dict
     elif s_new or s_old:
         merged["ai_summary_24h"] = s_new or s_old
 
-    # edition_total_count 取較大值避免重置後倒退
     merged["edition_total_count"] = max(
         int(base.get("edition_total_count") or 0),
         int(over.get("edition_total_count") or 0),
     )
-    return merged
+    return compact_system_status(merged)
 
 
 def _pick_newer_topics(base_topics: dict[str, Any] | None, overlay_topics: dict[str, Any] | None) -> dict[str, Any]:
@@ -218,10 +635,11 @@ def _pick_newer_topics(base_topics: dict[str, Any] | None, overlay_topics: dict[
     if not b_list and not o_list:
         return {}
     if not b_list:
-        return dict(over)
+        return compact_topics_payload(over)
     if not o_list:
-        return dict(base)
-    return dict(over) if str(over.get("updated_at") or "") >= str(base.get("updated_at") or "") else dict(base)
+        return compact_topics_payload(base)
+    chosen = over if str(over.get("updated_at") or "") >= str(base.get("updated_at") or "") else base
+    return compact_topics_payload(chosen)
 
 
 def _merge_dedup_states(base_state: dict[str, Any] | None, overlay_state: dict[str, Any] | None) -> dict[str, Any]:
@@ -416,10 +834,10 @@ def consolidate_past_days_to_archive(
             keep_digest=False,
             merged_fps=merged_fps,
         )
-        if merged_day["articles"] or existing_arch:
+        if merged_day.get("editions") or merged_day.get("digests") or existing_arch:
             write_json_file(arch_file, merged_day)
             archived_dates.append(yymmdd)
-            archived_articles += len(merged_day["articles"])
+            archived_articles += len(merged_day.get("editions") or [])
 
     # 同步最新議題與系統狀態進歸檔分支
     today_topics = load_json_dict(data_root / "topics.json")
@@ -427,8 +845,10 @@ def consolidate_past_days_to_archive(
     chosen_topics = _pick_newer_topics(arch_topics, today_topics)
     if chosen_topics:
         items = chosen_topics.get("topics") if isinstance(chosen_topics.get("topics"), list) else []
-        chosen_topics["topics"] = items[:MAX_ARCHIVED_TOPICS]
-        chosen_topics["count"] = len(chosen_topics["topics"])
+        chosen_topics = compact_topics_payload({
+            "updated_at": chosen_topics.get("updated_at") or "",
+            "topics": items[:MAX_ARCHIVED_TOPICS],
+        })
         write_json_file(archive_dir / "topics.json", chosen_topics)
 
     today_status = load_json_dict(data_root / "system_status.json")
@@ -436,13 +856,12 @@ def consolidate_past_days_to_archive(
     merged_status = merge_system_status(arch_status, today_status)
     if merged_status:
         merged_status["last_github_sync_at"] = now_iso
-        write_json_file(archive_dir / "system_status.json", merged_status)
+        write_json_file(archive_dir / "system_status.json", compact_system_status(merged_status))
 
     all_dates = sorted((d for d, _ in _iter_edition_files(archive_dir / "editions")), reverse=True)
     manifest = {
+        "v": ARCHIVE_SCHEMA_VERSION,
         "updated_at": now_iso,
-        "last_archived_date": all_dates[0] if all_dates else "",
-        "archived_count": len(all_dates),
         "archived_dates": all_dates,
     }
     write_json_file(archive_dir / "manifest.json", manifest)
@@ -580,7 +999,7 @@ def export_workspace_to_today_dir(
     if isinstance(dedup_src.get("merged_fps"), dict):
         merged_fps_set = {str(k).strip() for k in dedup_src["merged_fps"].keys() if str(k).strip()}
 
-    # 1. 今日單日檔（保留 digest 與 edition 完整內文欄位）
+    # 1. 今日單日檔（保留 digest 與 edition 結構分區與完整內文欄位）
     today_feed_src = work_docs_dir / "editions" / today_yymmdd / "latest.json"
     today_feed_dst = data_out / "editions" / today_yymmdd / "latest.json"
     today_article_count = 0
@@ -593,7 +1012,7 @@ def export_workspace_to_today_dir(
             merged_fps=merged_fps_set,
         )
         write_json_file(today_feed_dst, merged_today)
-        today_article_count = len(merged_today["articles"])
+        today_article_count = len(merged_today.get("editions") or []) + len(merged_today.get("digests") or [])
 
     # 2. 若本輪有 append_update 改動過去日期的 edition，同步回 archive_dir
     updated_archive_dates: list[str] = []
@@ -611,19 +1030,27 @@ def export_workspace_to_today_dir(
                 keep_digest=False,
                 merged_fps=merged_fps_set,
             )
-            if candidate_arch.get("articles") != existing_arch.get("articles"):
-                write_json_file(arch_file, candidate_arch)
-                updated_archive_dates.append(yymmdd)
+            existing_norm = (
+                existing_arch
+                if int(existing_arch.get("v") or 0) == ARCHIVE_SCHEMA_VERSION
+                else merge_edition_payloads(None, existing_arch, yymmdd=yymmdd, keep_digest=False, merged_fps=merged_fps_set)
+            )
+            if (candidate_arch.get("editions") or []) != (existing_norm.get("editions") or []) or (
+                not existing_arch and candidate_arch.get("editions")
+            ):
+                if candidate_arch.get("editions") or existing_arch:
+                    write_json_file(arch_file, candidate_arch)
+                    updated_archive_dates.append(yymmdd)
 
-    # 3. 寫入共用狀態檔
+    # 3. 寫入共用狀態檔（精簡 v2 結構）
     topics_src = load_json_dict(work_docs_dir / "topics.json")
     if topics_src:
-        write_json_file(data_out / "topics.json", topics_src)
+        write_json_file(data_out / "topics.json", compact_topics_payload(topics_src))
 
     status_src = load_json_dict(work_docs_dir / "system_status.json")
     if status_src:
         status_src["active_date"] = today_iso
-        write_json_file(data_out / "system_status.json", status_src)
+        write_json_file(data_out / "system_status.json", compact_system_status(status_src))
 
     if dedup_src:
         write_json_file(data_out / "dedup_state.json", dedup_src)
@@ -685,12 +1112,16 @@ def assemble_pages_site(
             else:
                 shutil.copy2(entry, dst)
 
-    # 2. 複製歸檔分支每日單檔（及舊版 articles/ 若存在）
+    # 2. 複製歸檔分支每日單檔（確保輸出一致為精簡 v2，相容舊版 articles/ 若存在）
     total_days: set[str] = set()
     for yymmdd, fpath in _iter_edition_files(archive_dir / "editions"):
         dst = site_dir / "editions" / yymmdd / "latest.json"
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(fpath, dst)
+        raw_arch = load_json_dict(fpath)
+        if int(raw_arch.get("v") or 0) == ARCHIVE_SCHEMA_VERSION:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(fpath, dst)
+        else:
+            write_json_file(dst, merge_edition_payloads(None, raw_arch, yymmdd=yymmdd, keep_digest=False))
         total_days.add(yymmdd)
 
     if (archive_dir / "articles").is_dir():
@@ -712,7 +1143,7 @@ def assemble_pages_site(
     if (data_root / "articles").is_dir():
         shutil.copytree(data_root / "articles", site_dir / "articles", dirs_exist_ok=True)
 
-    # 4. 合併 topics.json 與 system_status.json（保留 ai_summary_24h 與完整 recent_editions）
+    # 4. 合併 topics.json 與 system_status.json（精簡 v2，保留 ai_summary_24h 與完整 recent_editions）
     chosen_topics = _pick_newer_topics(
         load_json_dict(archive_dir / "topics.json"),
         load_json_dict(data_root / "topics.json"),
@@ -720,7 +1151,7 @@ def assemble_pages_site(
     if chosen_topics:
         write_json_file(site_dir / "topics.json", chosen_topics)
     else:
-        write_json_file(site_dir / "topics.json", {"updated_at": "", "count": 0, "topics": []})
+        write_json_file(site_dir / "topics.json", {"v": ARCHIVE_SCHEMA_VERSION, "updated_at": ""})
 
     merged_status = merge_system_status(
         load_json_dict(archive_dir / "system_status.json"),
@@ -733,22 +1164,26 @@ def assemble_pages_site(
         rebuilt_recent: list[dict[str, Any]] = []
         for d in sorted_days[:MAX_RECENT_EDITIONS]:
             if d in by_date:
-                rebuilt_recent.append(by_date[d])
+                rebuilt_recent.append(_compact_recent_edition_entry(by_date[d]))
             else:
                 day_json = load_json_dict(site_dir / "editions" / d / "latest.json")
-                rebuilt_recent.append({
-                    "date": d,
-                    "edition_file": f"./editions/{d}/latest.json",
-                    "count": int(day_json.get("count") or len(day_json.get("articles") or [])),
-                    "digest_count": int(day_json.get("digest_count") or 0),
-                    "edition_count": int(day_json.get("edition_count") or 0),
-                    "generated_at": str(day_json.get("generated_at") or ""),
-                })
+                unpacked = unpack_edition_payload(day_json)
+                ed_cnt = sum(1 for x in unpacked if x.get("content_type") == "edition")
+                dg_cnt = sum(1 for x in unpacked if x.get("content_type") == "digest")
+                entry: dict[str, Any] = {"date": d}
+                if ed_cnt:
+                    entry["edition_count"] = ed_cnt
+                if dg_cnt:
+                    entry["digest_count"] = dg_cnt
+                upd_ts = str(day_json.get("updated_at") or day_json.get("generated_at") or "").strip()
+                if upd_ts:
+                    entry["generated_at"] = upd_ts
+                rebuilt_recent.append(entry)
         merged_status["recent_editions"] = rebuilt_recent
         if not merged_status.get("latest_edition"):
             merged_status["latest_edition"] = rebuilt_recent[0]
     merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds"))
-    write_json_file(site_dir / "system_status.json", merged_status)
+    write_json_file(site_dir / "system_status.json", compact_system_status(merged_status))
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 

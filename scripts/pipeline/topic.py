@@ -39,9 +39,9 @@ from tools.tool_storage import load_json_dict, resolve_path, write_json_file
 from tools.tool_web import fetch_dual_news_evidence
 
 TOPIC_FALLBACK_MODELS: tuple[str, ...] = (
-    "gemini-4-hydrogen",
-    "gemini-3.8-flash",
     "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
 )
 DEFAULT_PHENOMENON_MODEL = TOPIC_FALLBACK_MODELS[0]
 DEFAULT_PHENOMENON_PROMPT_FILE = "prompts/topic.md"
@@ -113,15 +113,15 @@ def _save_topics_store(store_path: Path, items: list[dict[str, Any]], updated_at
     for it in items:
         if not isinstance(it, dict):
             continue
-        entry = dict(it)
+        entry = {k: v for k, v in it.items() if k != "related_links"}
         entry["perspectives"] = _normalize_perspectives(it.get("perspectives"))
         normalized_items.append(entry)
 
     return write_json_file(
         store_path,
         {
+            "v": 2,
             "updated_at": updated_at,
-            "count": len(normalized_items),
             "topics": normalized_items,
         },
     )
@@ -906,11 +906,11 @@ def run_topic_tracker(
     google_angles = list(ev_bundle.get("google_angles") or [])
 
     combined_candidates: list[dict[str, Any]] = list(top_candidates)
-    for note in bing_notes[:3]:
+    for note in bing_notes[:2]:
         combined_candidates.append({
             "kind": "bing_evidence",
-            "title": compact_text(note, max_chars=70),
-            "summary": compact_text(f"Bing 對照線索：{note}", max_chars=150),
+            "title": compact_text(note, max_chars=50),
+            "summary": compact_text(note, max_chars=90),
             "sources": ["Bing新聞"],
             "url": "",
             "category": "",
@@ -918,16 +918,12 @@ def run_topic_tracker(
             "fp": "",
             "weight": 0.0,
         })
-    for ext in external_evidence[:6]:
-        kw = str(ext.get("keyword") or "").strip()
-        ext_title = compact_text(str(ext.get("title") or ""), max_chars=80)
+    for ext in external_evidence[:4]:
+        ext_title = compact_text(str(ext.get("title") or ""), max_chars=60)
         combined_candidates.append({
             "kind": "external_search",
             "title": ext_title,
-            "summary": compact_text(
-                f"關鍵字「{kw}」外部預查線索：{ext_title}" if kw else ext_title,
-                max_chars=140,
-            ),
+            "summary": ext_title,
             "sources": [str(ext.get("source") or "").strip()] if ext.get("source") else [],
             "url": str(ext.get("url") or "").strip(),
             "category": "",
@@ -938,43 +934,41 @@ def run_topic_tracker(
 
     api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
 
+    # 僅保留研判與各方議論所需之精簡欄位，不把 URL、分類標籤、權重與冗長舊摘要重複送入模型
     compact_existing = [
         {
             "id": str(it.get("id") or ""),
-            "category": str(it.get("category") or ""),
-            "tag": str(it.get("tag") or ""),
-            "issue_title": compact_text(str(it.get("issue_title") or ""), max_chars=30),
-            "summary": compact_text(str(it.get("summary") or ""), max_chars=140),
-            "report_count": int(it.get("report_count") or 1),
+            "t": compact_text(str(it.get("issue_title") or ""), max_chars=26),
+            "s": compact_text(str(it.get("summary") or ""), max_chars=50),
         }
-        for it in existing_items[:20]
+        for it in existing_items[:12]
     ]
 
     compact_candidates = [
         {
             "idx": i,
-            "title": compact_text(str(c.get("title") or ""), max_chars=60),
-            "summary": compact_text(str(c.get("summary") or ""), max_chars=130),
-            "weight": c.get("weight", 0.0),
-            "sources": c.get("sources", []),
-            "url": c.get("url", ""),
-            "category": c.get("category", ""),
-            "tag": c.get("tag", ""),
+            "t": compact_text(str(c.get("title") or ""), max_chars=50),
+            "s": compact_text(str(c.get("summary") or ""), max_chars=80),
+            "src": [str(s) for s in (c.get("sources") or [])[:3] if str(s).strip()],
         }
         for i, c in enumerate(combined_candidates)
     ]
 
+    compact_angles = [compact_text(str(a), max_chars=60) for a in google_angles[:4] if str(a).strip()]
     user_prompt = (
-        "以下為累積權重最高的候選報導與外部預查線索（單日最多產出 1 個議題，未入選高分候選會留待隔日排隊）：\n\n"
-        "高權重候選清單：\n"
+        "候選線索（單日最多聚焦1議題；新聞全文由前端拼接正刊，請專注各方議論與延伸思考；t=標題、s=摘要、src=來源）：\n"
         + json.dumps(compact_candidates, ensure_ascii=False, separators=(",", ":"))
-        + ("\n\nGoogle 新聞交叉視角：\n" + "\n".join(f"- {a}" for a in google_angles) if google_angles else "")
-        + "\n\n既有議題清單（勿重新生成 category 或 tag）：\n"
+        + ("\n交叉視角：\n" + "\n".join(f"- {a}" for a in compact_angles) if compact_angles else "")
+        + "\n既有議題（id/t/s，勿輸出 category 或 tag）：\n"
         + json.dumps(compact_existing, ensure_ascii=False, separators=(",", ":"))
     )
 
     client = create_genai_client(api_key)
-    config = build_json_generation_config(system_instruction=system_instruction, temperature=0.15)
+    config = build_json_generation_config(
+        system_instruction=system_instruction,
+        temperature=0.15,
+        thinking_level="LOW",
+    )
 
     primary_topic_model = str(model or "").strip() or DEFAULT_PHENOMENON_MODEL
     if primary_topic_model in TOPIC_FALLBACK_MODELS:

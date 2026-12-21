@@ -21,6 +21,7 @@ from pathlib import Path
 import re
 from typing import Any
 
+from pipeline.branch_sync import merge_edition_payloads, unpack_edition_payload
 from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
 from pipeline.topic import merge_perspectives, normalize_perspectives
 from tools.tool_ai import now_taipei, parse_iso_taipei
@@ -125,6 +126,15 @@ def extract_valid_sources(
             if isinstance(arr, list):
                 for entry in arr:
                     candidates.append((default_role, entry, False))
+            elif key == "sources" and isinstance(arr, dict):
+                adopted_grp = arr.get("adopted")
+                if isinstance(adopted_grp, list):
+                    for idx, entry in enumerate(adopted_grp):
+                        candidates.append(("整合採納", entry, idx == 0 and not primary))
+                related_grp = arr.get("related")
+                if isinstance(related_grp, list):
+                    for entry in related_grp:
+                        candidates.append(("相關新聞", entry, False))
 
     seen_urls: set[str] = set()
     valid: list[dict[str, str]] = []
@@ -144,7 +154,7 @@ def extract_valid_sources(
             is_primary=is_primary,
             is_adopted=(norm_key in adopted_set),
         )
-        pub_id = str(entry.get("publisher_id") or extract_canonical_publisher(entry) or "").strip()
+        pub_id = str(entry.get("publisher_id") or entry.get("pid") or extract_canonical_publisher(entry) or "").strip()
         raw_src = str(entry.get("source") or entry.get("publisher") or "").strip()
         if not raw_src:
             raw_src = get_publisher_display_name(pub_id, fallback="來源") if pub_id else "來源"
@@ -196,11 +206,13 @@ def _collect_source_names(valid_sources: list[dict[str, str]], item: dict[str, A
         s = " ".join(str(src_obj.get("source") or "").split()).strip()
         if s and s not in names:
             names.append(s)
-    for raw_s in item.get("sources") or []:
-        if isinstance(raw_s, str):
-            s = " ".join(raw_s.split()).strip()
-            if s and s not in names:
-                names.append(s)
+    raw_sources = item.get("sources")
+    if isinstance(raw_sources, list):
+        for raw_s in raw_sources:
+            if isinstance(raw_s, str):
+                s = " ".join(raw_s.split()).strip()
+                if s and s not in names:
+                    names.append(s)
     return names
 
 
@@ -248,7 +260,18 @@ def compute_article_importance_score(doc: dict[str, Any]) -> float:
     輸出：
     - 綜合媒體來源廣度、聚類報導熱度、跨輪追蹤延續性與多方視角深度的分數。
     """
-    valid_sources = [s for s in (doc.get("sources") or []) if isinstance(s, dict)]
+    raw_sources = doc.get("sources")
+    grouped_related_count = 0
+    if isinstance(raw_sources, dict):
+        valid_sources = [
+            s
+            for grp in (raw_sources.get("adopted") or [], raw_sources.get("related") or [])
+            for s in grp
+            if isinstance(s, dict)
+        ]
+        grouped_related_count = len([s for s in (raw_sources.get("related") or []) if isinstance(s, dict)])
+    else:
+        valid_sources = [s for s in (raw_sources or []) if isinstance(s, dict)]
     source_names = [str(x).strip() for x in (doc.get("source_names") or []) if str(x).strip()]
     pub_inputs: list[dict[str, Any] | str] = list(valid_sources)
     if not pub_inputs:
@@ -259,7 +282,8 @@ def compute_article_importance_score(doc: dict[str, Any]) -> float:
         outlet_count = 1
     outlet_score = min(28, max(0, outlet_count - 1) * 6 + (4 if outlet_count >= 1 else 0))
 
-    supp_count = len([s for s in (doc.get("supplemental_refs") or []) if isinstance(s, dict)])
+    raw_supps = [s for s in (doc.get("supplemental_refs") or []) if isinstance(s, dict)]
+    supp_count = len(raw_supps) if raw_supps else grouped_related_count
     link_count = len(valid_sources)
     corroboration_score = min(20, supp_count * 4 + max(0, link_count - 1) * 2)
 
@@ -458,37 +482,18 @@ def _merge_daily_feed(
     new_cards: list[dict[str, Any]],
 ) -> int:
     loaded = load_json_dict(feed_path)
-    raw_existing = loaded.get("articles")
-    existing_articles = raw_existing if isinstance(raw_existing, list) else []
-
-    by_fp: dict[str, dict[str, Any]] = {}
-    order: list[str] = []
-    for old in existing_articles:
-        if isinstance(old, dict) and old.get("fp"):
-            fp = str(old["fp"])
-            by_fp[fp] = old
-            order.append(fp)
-
-    fresh_fps: list[str] = []
-    for card in new_cards:
-        fp = str(card["fp"])
-        by_fp[fp] = card
-        if fp not in order:
-            fresh_fps.append(fp)
-    order = [*fresh_fps, *order]
-
-    merged_list = [by_fp[fp] for fp in order if fp in by_fp]
-    payload = {
-        "date": yymmdd,
-        "slot": run_label,
-        "generated_at": base_dt.isoformat(timespec="seconds"),
-        "count": len(merged_list),
-        "digest_count": sum(1 for x in merged_list if x.get("content_type") == "digest"),
-        "edition_count": sum(1 for x in merged_list if x.get("content_type") == "edition"),
-        "articles": merged_list,
-    }
-    write_json_file(feed_path, payload)
-    return len(merged_list)
+    merged = merge_edition_payloads(
+        loaded,
+        {
+            "date": yymmdd,
+            "updated_at": base_dt.isoformat(timespec="seconds"),
+            "articles": new_cards,
+        },
+        yymmdd=yymmdd,
+        keep_digest=True,
+    )
+    write_json_file(feed_path, merged)
+    return len(merged.get("editions") or []) + len(merged.get("digests") or [])
 
 
 def _trim_dict_for_firestore(payload: dict[str, Any], max_bytes: int = FIRESTORE_DOC_SAFE_LIMIT) -> dict[str, Any]:
@@ -742,7 +747,10 @@ def _apply_edition_append_update(
         if isinstance(src_link, dict) and src_link.get("role") == "整合採納" and src_link.get("url"):
             adopted_urls.add(str(src_link["url"]).strip())
 
-    old_sources = [s for s in (updated.get("sources") or []) if isinstance(s, dict)]
+    if isinstance(updated.get("sources"), dict):
+        old_sources = extract_valid_sources(updated)
+    else:
+        old_sources = [s for s in (updated.get("sources") or []) if isinstance(s, dict)]
     new_sources = extract_valid_sources(item, adopted_urls=adopted_urls)
     seen_urls = {str(s.get("url") or "").strip().rstrip("/").lower() for s in old_sources if s.get("url")}
     merged_sources = list(old_sources)
@@ -957,8 +965,8 @@ def publish_outputs(
         if not existing_doc and (docs_root / "editions").is_dir():
             for ef in sorted((docs_root / "editions").rglob("latest.json"), reverse=True):
                 payload = load_json_dict(ef)
-                for art_entry in (payload.get("articles") or []) if isinstance(payload, dict) else []:
-                    if isinstance(art_entry, dict) and str(art_entry.get("fp") or "").strip() == fp:
+                for art_entry in unpack_edition_payload(payload):
+                    if str(art_entry.get("fp") or "").strip() == fp:
                         existing_doc = art_entry
                         break
                 if existing_doc:

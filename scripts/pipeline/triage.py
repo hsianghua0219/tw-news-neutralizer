@@ -17,6 +17,7 @@ import json
 import re
 from typing import Any
 
+from pipeline.branch_sync import unpack_edition_payload
 from tools.tool_ai import (
     DEFAULT_MODEL,
     GEMMA_SEMANTIC_MODELS,
@@ -162,12 +163,23 @@ def _extract_record_history(
         ):
             fp_meta[fp] = meta
 
-    primary = record.get("primary") or record.get("primary_source") or {}
+    raw_sources = record.get("sources")
+    source_refs: list[Any] = []
+    if isinstance(raw_sources, dict):
+        adopted_list = raw_sources.get("adopted") if isinstance(raw_sources.get("adopted"), list) else []
+        related_list = raw_sources.get("related") if isinstance(raw_sources.get("related"), list) else []
+        source_refs.extend(adopted_list)
+        source_refs.extend(related_list)
+        primary = record.get("primary") or record.get("primary_source") or (adopted_list[0] if adopted_list else {})
+    else:
+        source_refs.extend(raw_sources or [])
+        primary = record.get("primary") or record.get("primary_source") or {}
+
     refs = [
         primary,
         *(record.get("supplemental_refs") or []),
         *(record.get("related_coverage") or []),
-        *(record.get("sources") or []),
+        *source_refs,
         *(record.get("valid_sources") or []),
     ]
     for ref in refs:
@@ -208,8 +220,8 @@ def load_published_history(
         edition_files = sorted(editions_root.rglob("latest.json"), reverse=True)[:120]
         for ef in edition_files:
             payload = load_json_dict(ef)
-            articles = payload.get("articles") if isinstance(payload, dict) else None
-            if not isinstance(articles, list):
+            articles = unpack_edition_payload(payload)
+            if not articles:
                 continue
             for art in articles:
                 if not isinstance(art, dict):

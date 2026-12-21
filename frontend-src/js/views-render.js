@@ -1061,17 +1061,40 @@
       const reportCount = Number(selectedTopic.report_count ?? selectedTopic.hit_count ?? 1);
       const generatedEdition = findGeneratedEdition(selectedTopic);
       const sourceEntries = buildTopicExternalSourceEntries(selectedTopic);
-      const rawTopicPersp = selectedTopic.perspectives ?? selectedTopic.stances ?? selectedTopic.viewpoints ?? null;
-      let perspectives = parseTopicPerspectives(rawTopicPersp);
-      if (!perspectives.length && generatedEdition?.fp) {
-        const linkedArt =
-          state.detailCache.get(generatedEdition.fp) ||
+      const linkedArt = generatedEdition?.fp
+        ? state.detailCache.get(generatedEdition.fp) ||
           (state.articles || []).find((a) => String(a?.fp || "") === generatedEdition.fp) ||
-          null;
-        if (linkedArt?.perspectives) {
-          perspectives = normalizeStructuredPerspectives(linkedArt.perspectives);
+          null
+        : null;
+      const rawTopicPersp = selectedTopic.perspectives ?? selectedTopic.stances ?? selectedTopic.viewpoints ?? null;
+      const topicPerspectives = parseTopicPerspectives(rawTopicPersp);
+      const linkedPerspectives = linkedArt?.perspectives
+        ? normalizeStructuredPerspectives(linkedArt.perspectives)
+        : [];
+      const perspectives = [];
+      const perspByActor = new Map();
+      for (const entry of [...topicPerspectives, ...linkedPerspectives]) {
+        const actor = String(entry?.actor || "").trim();
+        const pts = Array.isArray(entry?.points)
+          ? entry.points.map((pt) => String(pt || "").trim()).filter(Boolean)
+          : [];
+        if (!actor && !pts.length) continue;
+        if (actor && perspByActor.has(actor)) {
+          const target = perspByActor.get(actor);
+          for (const pt of pts) {
+            if (!target.points.includes(pt)) target.points.push(pt);
+          }
+        } else {
+          const mergedEntry = { actor, points: [...new Set(pts)] };
+          perspectives.push(mergedEntry);
+          if (actor) perspByActor.set(actor, mergedEntry);
         }
       }
+      const linkedBgText = String(linkedArt?.background || "").trim();
+      const linkedBgHtml = linkedBgText ? formatParagraphsHtml(linkedBgText, "story-paragraph") : "";
+      const linkedUpdatesHtml = linkedArt?.updates
+        ? renderStageUpdatesBlock(linkedArt.updates, linkedBgText)
+        : "";
       const reflection = Array.isArray(selectedTopic.reflection) ? selectedTopic.reflection : [];
 
       const sourceItemsHtml = sourceEntries.length
@@ -1092,7 +1115,8 @@
           ${contextText ? `<div class="story-background">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
           ${renderTopicGeneratedEditionLink(generatedEdition)}
           <div class="story-expanded-body topic-expanded-body">
-            ${renderTopicPerspectivesList(perspectives)}
+            ${linkedBgHtml ? `<div class="topic-linked-edition-body"><h4 class="detail-subheading">事件脈絡（來自正刊報導）</h4><div class="story-background">${linkedBgHtml}</div>${linkedUpdatesHtml}</div>` : ""}
+            ${renderTopicPerspectivesList(perspectives, "各方立場與議論")}
             ${renderTopicReflectionBlock(reflection)}
             <div class="sources-panel">
               <span class="sources-heading">相關報導（${sourceEntries.length}）</span>

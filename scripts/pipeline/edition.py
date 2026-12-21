@@ -38,8 +38,8 @@ from tools.tool_storage import load_json_dict, resolve_path
 
 WRITER_ROTATION_MODELS: tuple[str, ...] = (
     "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
     "gemini-3-flash-preview",
+    "gemini-3.6-flash",
 )
 DEFAULT_WRITER_MODEL = WRITER_ROTATION_MODELS[0]
 DEFAULT_EDITION_PROMPT_FILE = "prompts/editor.md"
@@ -393,13 +393,8 @@ def run_edition(
 
         registry, ordered_supps = _build_ref_registry(ev)
 
-        # 三模型輪替（3.5 Flash Lite -> 3.6 Flash -> 3 Flash）；保留 503 退避重試，404/429 或其他報錯直接轉入備援
-        current_writer_model = (
-            WRITER_ROTATION_MODELS[idx % len(WRITER_ROTATION_MODELS)]
-            if use_rotation
-            else custom_writer
-        )
-        writer_chain = [current_writer_model]
+        # 輕／舊模型優先、新模型後用（3.5 Flash Lite -> 3 Flash -> 3.6 Flash）；失敗依序降級至總備援
+        writer_chain = list(WRITER_ROTATION_MODELS) if use_rotation else [custom_writer]
 
         if event_action == "append_update":
             existing_doc, existing_file_path = _load_existing_edition_doc(ev.get("existing_article_meta"))
@@ -412,6 +407,7 @@ def run_edition(
                         user_prompt,
                         config,
                         max_retries=max_retries,
+                        primary_max_retries=1,
                     )
                     raw_text = (getattr(response, "text", "") or "").strip()
                     usage = extract_usage(response)
@@ -539,6 +535,7 @@ def run_edition(
                 user_prompt,
                 config,
                 max_retries=max_retries,
+                primary_max_retries=1,
             )
             raw_text = (getattr(response, "text", "") or "").strip()
             usage = extract_usage(response)

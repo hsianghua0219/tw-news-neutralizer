@@ -30,7 +30,7 @@ from tools.tool_storage import resolve_path
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 GLOBAL_FALLBACK_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
-GEMMA_SEMANTIC_MODELS: tuple[str, ...] = ("gemma-4-31b-it", "gemma-4-26b-a4b-it")
+GEMMA_SEMANTIC_MODELS: tuple[str, ...] = ("gemma-4-26b-a4b-it", "gemma-4-31b-it")
 _gemma_rotation_lock = threading.Lock()
 _gemma_rotation_cursor = 0
 
@@ -354,14 +354,10 @@ def call_with_fallback_chain(
 
 
 def _next_gemma_semantic_chain(rotation_index: int | None = None) -> list[str]:
-    """取得本次短語句語意判斷的 Gemma 4 輪替順序（31B / 26B 交替，降級換另一顆）。"""
-    global _gemma_rotation_cursor
+    """取得短語句語意判斷的 Gemma 4 呼叫順序（預設 26B 優先、31B 次之；有指定 rotation_index 時依序輪替）。"""
     if rotation_index is None:
-        with _gemma_rotation_lock:
-            idx = _gemma_rotation_cursor % len(GEMMA_SEMANTIC_MODELS)
-            _gemma_rotation_cursor += 1
-    else:
-        idx = int(rotation_index) % len(GEMMA_SEMANTIC_MODELS)
+        return list(GEMMA_SEMANTIC_MODELS)
+    idx = int(rotation_index) % len(GEMMA_SEMANTIC_MODELS)
     return [
         GEMMA_SEMANTIC_MODELS[(idx + offset) % len(GEMMA_SEMANTIC_MODELS)]
         for offset in range(len(GEMMA_SEMANTIC_MODELS))
@@ -384,7 +380,7 @@ def call_gemma_semantic_judge(
     預留給短語句語意判斷的 Gemma 4 共用接口（支援純文字與 JSON 回傳）。
 
     調度規則：
-    - 於 `gemma-4-31b-it` 與 `gemma-4-26b-a4b-it` 之間自動輪替（無 30 秒等待間隔）。
+    - 預設優先呼叫 `gemma-4-26b-a4b-it`，失敗再降級 `gemma-4-31b-it`（無 30 秒等待間隔）。
     - 預設套用 `thinking_level="MINIMAL"` 嚴格壓抑發散思考 Token。
     - 同一模型報錯不重試不等待，直接降級切換另一顆 Gemma 4；兩者皆失敗才走總備援。
 

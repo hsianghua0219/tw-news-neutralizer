@@ -30,7 +30,7 @@ for _p in (str(SCRIPTS_DIR), str(REPO_ROOT)):
         sys.path.insert(0, _p)
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
-DEFAULT_GEMMA_MODELS: tuple[str, ...] = ("gemma-4-31b-it", "gemma-4-26b-a4b-it")
+DEFAULT_GEMMA_MODELS: tuple[str, ...] = ("gemma-4-26b-a4b-it", "gemma-4-31b-it")
 
 ROUND1_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round1.md"
 ROUND2_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round2.md"

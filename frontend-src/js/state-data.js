@@ -726,7 +726,7 @@
     const rawStr = isObj ? "" : String(entryOrName || "").trim();
 
     const candidateIds = isObj
-      ? [obj.publisher_id, obj.canonical_publisher]
+      ? [obj.pid, obj.publisher_id, obj.canonical_publisher]
       : [rawStr];
     const candidateNames = isObj
       ? [obj.source, obj.publisher, obj.name]
@@ -811,7 +811,7 @@
       }
     }
     return {
-      id: String((isObj ? obj.publisher_id || obj.canonical_publisher : "") || "").trim().toLowerCase(),
+      id: String((isObj ? obj.pid || obj.publisher_id || obj.canonical_publisher : "") || "").trim().toLowerCase(),
       displayName: cleanFallback || "新聞來源",
       shortName: cleanFallback || "新聞來源",
       tag: "",
@@ -841,7 +841,12 @@
   function normalizeSources(detail) {
     const rawList = [];
     if (Array.isArray(detail?.external_links)) rawList.push(...detail.external_links);
-    if (Array.isArray(detail?.sources)) rawList.push(...detail.sources);
+    if (Array.isArray(detail?.sources)) {
+      rawList.push(...detail.sources);
+    } else if (detail?.sources && typeof detail.sources === "object") {
+      if (Array.isArray(detail.sources.adopted)) rawList.push(...detail.sources.adopted);
+      if (Array.isArray(detail.sources.related)) rawList.push(...detail.sources.related);
+    }
     if (Array.isArray(detail?.recent_links)) rawList.push(...detail.recent_links);
     if (Array.isArray(detail?.supplemental_refs)) rawList.push(...detail.supplemental_refs);
     if (Array.isArray(detail?.related_links)) rawList.push(...detail.related_links);
@@ -1349,7 +1354,7 @@
         state.editionDateYYMMDD = snap.editionDateYYMMDD;
       }
       if (Array.isArray(snap.articles) && snap.articles.length) {
-        state.articles = snap.articles;
+        state.articles = snap.articles.map((a) => hydrateArchiveItem(a, a?.content_type || "edition"));
         state.feedsLoaded = true;
       }
       if (Array.isArray(snap.topics) && snap.topics.length) {
@@ -1383,30 +1388,48 @@
 
   function saveSnapshot() {
     try {
-      const compactArticles = (state.articles || []).slice(0, 36).map((a) => ({
-        fp: a.fp,
-        title: a.title,
-        category: a.category,
-        main_category: a.main_category,
-        content_type: a.content_type,
-        published_at: a.published_at,
-        tags: a.tags,
-        source_names: a.source_names,
-        publisher_ids: a.publisher_ids,
-        source: a.source,
-        primary: a.primary,
-        primary_source: a.primary_source,
-        url: a.url,
-        article_file: a.article_file,
-        importance_score: a.importance_score,
-        background: typeof a.background === "string" ? a.background.slice(0, 320) : "",
-        digest: typeof a.digest === "string" ? a.digest.slice(0, 320) : "",
-        summary: typeof a.summary === "string" ? a.summary.slice(0, 320) : "",
-        external_links: Array.isArray(a.external_links) ? a.external_links.slice(0, 4) : undefined,
-        related_links: Array.isArray(a.related_links) ? a.related_links.slice(0, 4) : undefined,
-        previous_edition: a.previous_edition && typeof a.previous_edition === "object" ? a.previous_edition : undefined,
-        updates: Array.isArray(a.updates) && a.updates.length ? a.updates.slice(-5) : undefined,
-      }));
+      const compactArticles = (state.articles || []).slice(0, 36).map((a) => {
+        const flatSources = Array.isArray(a.sources) ? a.sources : [];
+        const adopted = flatSources
+          .filter((s) => s && typeof s === "object" && (s.role === "整合採納" || s.tag === "整合採納"))
+          .slice(0, 3)
+          .map((s) => {
+            const o = { url: s.url, title: s.title };
+            if (s.pid || s.publisher_id) o.pid = s.pid || s.publisher_id;
+            else if (s.source) o.source = s.source;
+            if (s.published_at) o.published_at = s.published_at;
+            if (s.image) o.image = s.image;
+            return o;
+          });
+        const related = flatSources
+          .filter((s) => s && typeof s === "object" && s.role !== "整合採納" && s.tag !== "整合採納")
+          .slice(0, 2)
+          .map((s) => {
+            const o = { url: s.url, title: s.title };
+            if (s.pid || s.publisher_id) o.pid = s.pid || s.publisher_id;
+            else if (s.source) o.source = s.source;
+            if (s.published_at) o.published_at = s.published_at;
+            return o;
+          });
+        const sourcesGroup = {};
+        if (adopted.length) sourcesGroup.adopted = adopted;
+        if (related.length) sourcesGroup.related = related;
+        const entry = {
+          fp: a.fp,
+          title: a.title,
+          category: a.category,
+          content_type: a.content_type,
+          published_at: a.published_at,
+          importance_score: a.importance_score,
+          background: typeof a.background === "string" ? a.background.slice(0, 320) : "",
+        };
+        if (a.tag) entry.tag = a.tag;
+        if (a.image) entry.image = a.image;
+        if (adopted.length || related.length) entry.sources = sourcesGroup;
+        if (a.previous_edition && typeof a.previous_edition === "object") entry.previous_edition = a.previous_edition;
+        if (Array.isArray(a.updates) && a.updates.length) entry.updates = a.updates.slice(-5);
+        return entry;
+      });
       const payload = {
         ts: Date.now(),
         editionDateYYMMDD: state.editionDateYYMMDD,
@@ -1527,6 +1550,79 @@
     return added;
   }
 
+  function hydrateSourceEntry(raw, roleLabel) {
+    if (!raw || typeof raw !== "object") return null;
+    const url = String(raw.url || raw.link || raw.href || "").trim();
+    if (!url) return null;
+    const title = String(raw.title || raw.headline || url).trim();
+    const pubId = String(raw.pid || raw.publisher_id || "").trim();
+    const pubInfo = resolvePublisherInfo(raw, url, title);
+    const out = {
+      role: roleLabel,
+      tag: roleLabel,
+      source: String(raw.source || "").trim() || pubInfo.displayName || "新聞來源",
+      title,
+      url,
+      published_at: String(raw.published_at || "").trim(),
+    };
+    const resolvedPid = pubInfo.id || pubId;
+    if (resolvedPid) out.publisher_id = resolvedPid;
+    const img = String(raw.image || raw.image_url || "").trim();
+    if (isSafeHttpUrl(img)) out.image = img;
+    return out;
+  }
+
+  function hydrateArchiveItem(raw, defaultType = "edition", fileUpdatedAt = "") {
+    if (!raw || typeof raw !== "object") return raw;
+    const ctype = String(raw.content_type || defaultType || "edition").trim();
+    const out = { ...raw, content_type: ctype };
+    if (!out.updated_at && fileUpdatedAt) out.updated_at = fileUpdatedAt;
+
+    if (raw.sources && !Array.isArray(raw.sources) && typeof raw.sources === "object") {
+      const adopted = (Array.isArray(raw.sources.adopted) ? raw.sources.adopted : [])
+        .map((s) => hydrateSourceEntry(s, "整合採納"))
+        .filter(Boolean);
+      const related = (Array.isArray(raw.sources.related) ? raw.sources.related : [])
+        .map((s) => hydrateSourceEntry(s, "相關新聞"))
+        .filter(Boolean);
+      out.sources = [...adopted, ...related];
+      if (!out.primary_source && !out.primary && adopted.length) out.primary_source = adopted[0];
+      if (!Array.isArray(out.related_links) && related.length) out.related_links = related;
+    }
+
+    const hasInline = Boolean(
+      out.inline_detail === true ||
+      String(out.background || "").trim().length > 0 ||
+      (Array.isArray(out.perspectives) && out.perspectives.length > 0)
+    );
+    out.inline_detail = hasInline;
+    return out;
+  }
+
+  function extractEditionPayloadItems(ed) {
+    if (!ed || typeof ed !== "object") return [];
+    const fileUpdatedAt = String(ed.updated_at || ed.generated_at || "").trim();
+    const items = [];
+    if (Array.isArray(ed.editions)) {
+      for (const raw of ed.editions) {
+        if (raw && typeof raw === "object") items.push(hydrateArchiveItem(raw, "edition", fileUpdatedAt));
+      }
+    }
+    if (Array.isArray(ed.digests)) {
+      for (const raw of ed.digests) {
+        if (raw && typeof raw === "object") items.push(hydrateArchiveItem(raw, "digest", fileUpdatedAt));
+      }
+    }
+    if (!items.length && Array.isArray(ed.articles)) {
+      for (const raw of ed.articles) {
+        if (raw && typeof raw === "object") {
+          items.push(hydrateArchiveItem(raw, raw.content_type || "edition", fileUpdatedAt));
+        }
+      }
+    }
+    return items;
+  }
+
   async function loadMoreArchiveEditions({ batchSize = 4, onUpdate = null, silentIfExpanded = false } = {}) {
     if (!archiveSession || !Array.isArray(state.archivePendingPaths) || !state.archivePendingPaths.length) {
       return 0;
@@ -1545,8 +1641,9 @@
         const results = await Promise.all(chunk.map(archiveSession.fetchEditionEntry));
         let added = 0;
         for (const ed of results) {
-          if (ed && Array.isArray(ed.articles)) {
-            added += mergeArticlesSorted(ed.articles, archiveSession.seen);
+          const items = extractEditionPayloadItems(ed);
+          if (items.length) {
+            added += mergeArticlesSorted(items, archiveSession.seen);
           }
         }
         if (added > 0) {
@@ -1653,7 +1750,8 @@
     ]);
 
     for (const ed of priorityResults) {
-      if (ed && Array.isArray(ed.articles)) mergeArticleList(ed.articles);
+      const items = extractEditionPayloadItems(ed);
+      if (items.length) mergeArticleList(items);
     }
     if (!state.articles.length && merged.length) {
       state.articles = [...merged];

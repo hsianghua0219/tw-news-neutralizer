@@ -707,7 +707,8 @@ class TestPublishAndArchiveProtection(unittest.TestCase):
                 self.assertFalse((tmp_path / "docs/articles/26/12/15/fp_merged.json").exists())
 
                 feed = json.loads((tmp_path / "docs/editions/26/12/18/latest.json").read_text(encoding="utf-8"))
-                feed_fps = [it["fp"] for it in feed["articles"]]
+                feed_items = feed.get("editions") or feed.get("articles") or []
+                feed_fps = [it["fp"] for it in feed_items]
                 self.assertEqual(feed_fps, ["fp_keep"])
 
                 # finalize 清理逾期 stage_cache 時，dedup_state 與 git_push_recovery_* 仍須保留；
