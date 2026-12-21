@@ -1,21 +1,22 @@
 # Firestore Security Specification (`tw-news-neutralizer`)
 
 ## Architecture & Trust Boundary
-- **Pure Git Three-Branch Primary + Firestore Failure-Recovery Spool**:
+- **Workflow-Only Service Account Access**:
   - Primary data lives exclusively inside GitHub branches assembled into a single same-origin GitHub Pages site (`_site/`):
     - `main`: Pipeline code, prompts, tests, and frontend shell (`docs/`).
     - `pages_publisher`: Today-only workflow JSON data (no frontend code). Reset via orphan commit after each midnight rollover once `archive_data` push succeeds.
     - `archive_data`: Consolidated single-file-per-day JSON archives (`editions/YY/MM/DD/latest.json`).
   - **Normal workflow runs (`STORAGE_MODE=git_branches`) make zero Firestore writes**. Firestore is only contacted with a lightweight single-document read on `stage_cache/git_push_recovery_meta` at run start, and only writes gzip+base64 recovery chunks (`stage_cache/git_push_recovery_NNN`) when a Git push (`archive_data` or `pages_publisher`) fails.
   - Legacy full-Firestore pipeline mode remains available behind `STORAGE_MODE=firestore`.
-- **Zero-Trust Server-Only Access**: ALL reads and writes to Firestore occur exclusively inside the GitHub Actions Python pipeline (`scripts/pipeline/*`) using Google Cloud Service Account OAuth2 (`datastore` scope), which bypasses client Security Rules.
-- **No Direct Client Access**: The public web reader (`docs/` -> `_site/`) contains NO Firebase SDK, NO Cloudflare Worker proxy, NO Firebase `apiKey` / `projectId` / `databaseId`, and NEVER connects to `firestore.googleapis.com`.
+- **Service Account OAuth2 Only (Zero Web API Key)**:
+  - `scripts/tools/tool_firestore.py` strictly requires Google Cloud Service Account OAuth2 (`FIREBASE_SERVICE_ACCOUNT_JSON` with `datastore` scope) for all reads and writes. All Web API Key (`AIza...`) code paths have been removed.
+  - The public web reader (`docs/` -> `_site/`) contains NO Firebase SDK, NO `firebase-client.js`, NO `firebase-config.json`, NO Cloudflare proxy, NO Firebase credentials, and NEVER connects to `firestore.googleapis.com`.
 - Therefore, **ALL client-side reads AND writes (`read`, `write`) across ALL collections MUST be unconditionally denied (`if false`)**.
 
 ## 1. Data Invariants
-1. No client SDK (unauthenticated or authenticated) may ever read (`get`, `list`) or write (`create`, `update`, `delete`) any document in any collection.
+1. No client SDK, unauthenticated request, Firebase Auth user, or Web API Key may ever read (`get`, `list`) or write (`create`, `update`, `delete`) any document in any collection.
 2. Recovery spool chunks (`stage_cache/git_push_recovery_meta`, `stage_cache/git_push_recovery_NNN`) contain only server-managed JSON bundles and are deleted once the deferred Git pushes succeed.
-3. Internal operational collections (`topic_pool`, `run_logs`, `stage_cache`) remain strictly confined to server-side service account access.
+3. Internal operational collections (`topic_pool`, `run_logs`, `stage_cache`) remain strictly confined to workflow Service Account access.
 4. Any unlisted collection path falls through to the leading catch-all `match /{document=**} { allow read, write: if false; }`.
 
 ## 2. The "Dirty Dozen" Payloads & Adversarial Vectors

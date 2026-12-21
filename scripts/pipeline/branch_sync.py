@@ -685,12 +685,6 @@ def assemble_pages_site(
             else:
                 shutil.copy2(entry, dst)
 
-    # 強制寫入空的公開代理設定（純同源靜態讀取，不含任何外部網域或金鑰）
-    write_json_file(
-        site_dir / "firebase-config.json",
-        {"firestoreCacheBaseUrl": "", "firestoreCacheBucketSec": 0, "mode": "github-pages-static"},
-    )
-
     # 2. 複製歸檔分支每日單檔（及舊版 articles/ 若存在）
     total_days: set[str] = set()
     for yymmdd, fpath in _iter_edition_files(archive_dir / "editions"):

@@ -106,36 +106,6 @@ class _FakeFirestoreClient:
                 removed.append(doc_id)
         self.deleted.append((collection, removed))
 
-    def rebuild_public_manifest(
-        self,
-        *,
-        article_docs: list[dict] | None = None,
-        topic_docs: list[dict] | None = None,
-        updated_at: str = "",
-    ) -> dict:
-        raw_articles = article_docs if article_docs is not None else self.list_collection_docs("articles")
-        raw_topics = topic_docs if topic_docs is not None else self.list_collection_docs("topics")
-        articles_idx = [
-            {
-                "id": str(doc.get("_doc_id") or doc.get("fp") or ""),
-                "fp": str(doc.get("fp") or ""),
-                "v": str(doc.get("updated_at") or "1"),
-            }
-            for doc in raw_articles
-            if doc.get("fp") and str(doc.get("synced_to_github") or "") != "1"
-        ]
-        topics_idx = [
-            {"id": str(doc.get("_doc_id") or doc.get("id") or ""), "v": str(doc.get("updated_at") or "1")}
-            for doc in raw_topics
-            if doc.get("id") or doc.get("issue_title")
-        ]
-        manifest_obj = {"updated_at": updated_at, "articles": articles_idx, "topics": topics_idx}
-        self.upsert_documents(
-            "stage_cache",
-            [("public_manifest", {"chunk_key": "public_manifest", "value": json.dumps(manifest_obj), "updated_at": updated_at})],
-        )
-        return manifest_obj
-
 
 def _make_event(
     fp: str,
@@ -740,11 +710,21 @@ class TestPublishAndArchiveProtection(unittest.TestCase):
                 feed_fps = [it["fp"] for it in feed["articles"]]
                 self.assertEqual(feed_fps, ["fp_keep"])
 
-                # finalize 清理逾期 stage_cache 時，dedup_state 仍須保留；
+                # finalize 清理逾期 stage_cache 時，dedup_state 與 git_push_recovery_* 仍須保留；
                 # 近期選讀保留且維持 synced_to_github="0"，逾期選讀與逾期已合併正刊應直接刪除
                 fake_client.collections["stage_cache"]["stale_chunk"] = {
                     "chunk_key": "stale_chunk",
                     "value": "{}",
+                    "updated_at": old_ts,
+                }
+                fake_client.collections["stage_cache"]["git_push_recovery_meta"] = {
+                    "chunk_key": "git_push_recovery_meta",
+                    "value": "{}",
+                    "updated_at": old_ts,
+                }
+                fake_client.collections["stage_cache"]["git_push_recovery_000"] = {
+                    "chunk_key": "git_push_recovery_000",
+                    "value": "abc",
                     "updated_at": old_ts,
                 }
                 fin = finalize_github_archive(manifest_file=str(manifest_path), now_dt=now_dt)
@@ -757,9 +737,8 @@ class TestPublishAndArchiveProtection(unittest.TestCase):
                 self.assertNotIn("fp_digest_old", fake_client.collections["articles"])
                 self.assertNotIn("fp_merged", fake_client.collections["articles"])
                 self.assertIn(DEDUP_STATE_DOC_ID, fake_client.collections["stage_cache"])
-                self.assertIn("public_manifest", fake_client.collections["stage_cache"])
-                mf_data = json.loads(fake_client.collections["stage_cache"]["public_manifest"]["value"])
-                self.assertEqual([x["fp"] for x in mf_data["articles"]], ["fp_digest_recent"])
+                self.assertIn("git_push_recovery_meta", fake_client.collections["stage_cache"])
+                self.assertIn("git_push_recovery_000", fake_client.collections["stage_cache"])
                 self.assertNotIn("stale_chunk", fake_client.collections["stage_cache"])
 
     def test_twice_daily_sync_slots_1145_and_1915(self):
@@ -804,6 +783,48 @@ class TestPublishAndArchiveProtection(unittest.TestCase):
         ok, reason = check_should_sync(meta_after_evening, datetime(2026, 12, 20, 21, 7, tzinfo=TAIPEI_TZ))
         self.assertFalse(ok)
         self.assertEqual(reason, "already_synced_slot_2026-12-20_1915")
+
+    def test_firestore_requires_service_account_and_ignores_web_api_key(self):
+        import os
+        from tools import tool_firestore
+
+        fake_env_web_only = {
+            "FIREBASE_PROJECT_ID": "proj-1",
+            "FIREBASE_DATABASE_ID": "db-1",
+            "FIREBASE_WEB_API_KEY": "AIzaSyFakeWebKey",
+            "FIREBASE_API_KEY": "AIzaSyFakeKey",
+        }
+        with patch.dict(os.environ, fake_env_web_only, clear=True):
+            proj, db_id, sa_info = tool_firestore.resolve_firestore_credentials()
+            self.assertEqual(proj, "proj-1")
+            self.assertEqual(db_id, "db-1")
+            self.assertIsNone(sa_info)
+            self.assertFalse(tool_firestore.is_firestore_credentials_present(require_write=False))
+            self.assertFalse(tool_firestore.is_firestore_credentials_present(require_write=True))
+            with self.assertRaises(RuntimeError):
+                tool_firestore.get_firestore_client(require_write=False)
+
+        fake_sa = {
+            "client_email": "wf@proj-1.iam.gserviceaccount.com",
+            "private_key": "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n",
+            "project_id": "proj-1",
+        }
+        with patch.dict(
+            os.environ,
+            {
+                "FIREBASE_PROJECT_ID": "proj-1",
+                "FIREBASE_DATABASE_ID": "db-1",
+                "FIREBASE_SERVICE_ACCOUNT_JSON": json.dumps(fake_sa),
+            },
+            clear=True,
+        ):
+            proj, db_id, sa_info = tool_firestore.resolve_firestore_credentials()
+            self.assertEqual(proj, "proj-1")
+            self.assertEqual(db_id, "db-1")
+            self.assertIsInstance(sa_info, dict)
+            self.assertEqual(sa_info["client_email"], "wf@proj-1.iam.gserviceaccount.com")
+            self.assertTrue(tool_firestore.is_firestore_credentials_present(require_write=False))
+            self.assertTrue(tool_firestore.is_firestore_credentials_present(require_write=True))
 
 
 if __name__ == "__main__":

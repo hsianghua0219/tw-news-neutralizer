@@ -257,10 +257,6 @@ def main() -> None:
             try:
                 finished_iso = now_taipei().isoformat(timespec="seconds")
                 fs_client = get_firestore_client(require_write=True)
-                try:
-                    fs_client.rebuild_public_manifest(updated_at=finished_iso)
-                except Exception as mf_exc:
-                    print(f"[警告] 更新公開快取目錄（public_manifest）失敗：{mf_exc}")
                 fs_client.set_sync_meta(
                     {
                         "pipeline_write_state": "idle",

@@ -1,4 +1,4 @@
-const CACHE_NAME = "toner-shell-v9";
+const CACHE_NAME = "toner-shell-v10";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
@@ -8,7 +8,6 @@ const SHELL_ASSETS = [
   "./assets/tokens-layout.css",
   "./assets/cards-reader.css",
   "./assets/timeline.css",
-  "./js/firebase-client.js",
   "./js/state-data.js",
   "./js/media-cover.js",
   "./js/views-render.js",

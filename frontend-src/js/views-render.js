@@ -41,16 +41,16 @@
     "RSS / Bing 檢索",
     "篩選去重",
     "AI 整理",
-    "Cloud Firestore 資料庫",
-    "GitHub 歸檔",
+    "三分支即時與歸檔",
+    "GitHub Pages 整合",
     "前端閱讀器",
   ];
 
   const RESOURCE_CREDITS = [
-    { name: "Bing API", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
+    { name: "Bing / Google News RSS", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
     { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
-    { name: "Firebase Cloud Firestore", role: "即時資料庫與狀態暫存", url: "https://firebase.google.com/docs/firestore", anchorTarget: "" },
-    { name: "GitHub Actions / Pages", role: "定期歸檔同步與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
+    { name: "GitHub Actions / Pages", role: "三分支自動歸檔與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
+    { name: "Open-Meteo · NCDR", role: "全臺七日氣象與公共災防示警", url: "https://open-meteo.com/", anchorTarget: "" },
     { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
     { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
   ];
@@ -532,7 +532,7 @@
 
       const updatedTs = st?.updated_at || st?.latest_edition?.generated_at || gh?.pushedAt || gh?.updatedAt;
       const updatedStr = updatedTs ? formatTime(updatedTs) : "—";
-      const syncTs = state.syncMeta?.last_github_sync_at || st?.last_github_sync_at || gh?.pushedAt || "";
+      const syncTs = st?.last_github_sync_at || gh?.pushedAt || "";
       const syncStr = syncTs ? formatTime(syncTs) : "待每日同步";
       const retentionStr = String(stStorage.retention_policy || st?.retention_policy || "滾動歸檔").trim();
       const quotaStatusStr = String(st?.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();

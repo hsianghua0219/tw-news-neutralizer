@@ -90,10 +90,6 @@
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
     textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
     systemStatus: null,
-    syncMeta: null,
-    firebaseConfig: null,
-    firestoreDataPromise: null,
-    firestoreResult: null,
     githubRepo: "",
     githubMeta: null,
     publisherRegistry: null,
@@ -364,7 +360,7 @@
   }
 
   function getLastSyncYYMMDD() {
-    const raw = String(state.syncMeta?.last_github_sync_at || state.systemStatus?.last_github_sync_at || "").trim();
+    const raw = String(state.systemStatus?.last_github_sync_at || state.systemStatus?.updated_at || "").trim();
     if (!raw) return "";
     const d = new Date(raw);
     if (Number.isNaN(d.getTime())) return "";
@@ -380,7 +376,7 @@
 
   function getSyncVersionToken() {
     return toStaticVersionToken(
-      state.syncMeta?.last_github_sync_at || state.systemStatus?.last_github_sync_at || ""
+      state.systemStatus?.last_github_sync_at || state.systemStatus?.updated_at || ""
     );
   }
 
@@ -400,47 +396,6 @@
     } catch {
       return null;
     }
-  }
-
-  async function loadFirebaseConfig() {
-    if (state.firebaseConfig) return state.firebaseConfig;
-    try {
-      const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
-      state.firebaseConfig = await fbMod.loadFirebaseConfig();
-      return state.firebaseConfig;
-    } catch {
-      return null;
-    }
-  }
-
-  async function fetchFirestoreData(forceRefresh = false) {
-    if (!forceRefresh && state.firestoreResult) return state.firestoreResult;
-    if (!forceRefresh && state.firestoreDataPromise) return state.firestoreDataPromise;
-
-    state.firestoreDataPromise = (async () => {
-      try {
-        const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
-        state.firebaseConfig = await fbMod.loadFirebaseConfig();
-        const result = await fbMod.fetchFirestoreData({ forceRefresh });
-        if (!result) return null;
-
-        for (const doc of result.articles || []) {
-          if (doc && doc.fp) {
-            doc._fromFirestore = true;
-            state.detailCache.set(String(doc.fp), doc);
-          }
-        }
-
-        state.syncMeta = result.syncMeta || {};
-        state.firestoreResult = result;
-        return result;
-      } catch (err) {
-        console.warn("[TonerApp] Cloud Firestore 讀取失敗，改讀 GitHub 歸檔：", err);
-        return null;
-      }
-    })();
-
-    return state.firestoreDataPromise;
   }
 
   function resolveGitHubRepoSlug() {
@@ -1477,7 +1432,6 @@
     const baseItem = (state.articles || []).find((x) => String(x.fp) === fp);
     if (!baseItem) return null;
     const hasInlineDetail = Boolean(
-      baseItem._fromFirestore ||
       baseItem.inline_detail === true ||
       (String(baseItem.background || "").trim().length > 0 &&
         Array.isArray(baseItem.perspectives) &&
@@ -1546,47 +1500,9 @@
   }
 
   async function loadSystemStatus() {
-    const fsPromise = fetchFirestoreData();
-    const localPromise = fetchJsonOrNull("./system_status.json", { cache: "default" });
-
-    const [fsData, initialLocal] = await Promise.all([fsPromise, localPromise]);
-    const fsStatus = fsData?.systemStatus && typeof fsData.systemStatus === "object" ? fsData.systemStatus : null;
-    const fetchedPipelineFromFs = Boolean(fsData?.routing?.fetchedPipelineFromFirestore);
-    const fsHasArchiveMeta = Boolean(
-      fsStatus && Array.isArray(fsStatus.recent_editions) && fsStatus.recent_editions.length && fsStatus.latest_edition
-    );
-
-    let localStatus = initialLocal;
-    if (!localStatus && (!fetchedPipelineFromFs || !fsHasArchiveMeta)) {
-      const syncVer = toStaticVersionToken(fsData?.syncMeta?.last_github_sync_at || "");
-      if (syncVer) {
-        localStatus = await fetchJsonOrNull("./system_status.json", { version: syncVer, cache: "default" });
-      }
-    }
-
-    let mergedStatus = null;
-    if (localStatus && fsStatus) {
-      mergedStatus = { ...localStatus };
-      for (const [k, v] of Object.entries(fsStatus)) {
-        if (v !== undefined && v !== null) {
-          mergedStatus[k] = v;
-        }
-      }
-      if (!Array.isArray(fsStatus.recent_editions) || !fsStatus.recent_editions.length) {
-        if (Array.isArray(localStatus.recent_editions)) mergedStatus.recent_editions = localStatus.recent_editions;
-      }
-      if (!fsStatus.latest_edition && localStatus.latest_edition) {
-        mergedStatus.latest_edition = localStatus.latest_edition;
-      }
-    } else {
-      mergedStatus = fsStatus || localStatus || null;
-    }
-
-    if (mergedStatus && fsData?.syncMeta?.last_github_sync_at && !mergedStatus.last_github_sync_at) {
-      mergedStatus.last_github_sync_at = fsData.syncMeta.last_github_sync_at;
-    }
-    state.systemStatus = mergedStatus;
-    return mergedStatus;
+    const localStatus = await fetchJsonOrNull("./system_status.json", { cache: "no-cache" });
+    state.systemStatus = localStatus || null;
+    return state.systemStatus;
   }
 
   let archiveSession = null;
@@ -1660,7 +1576,6 @@
   }
 
   async function loadFeedsAndTopics(onAfterRender) {
-    const fsData = await fetchFirestoreData();
     const latest = state.systemStatus?.latest_edition || {};
     const todayYYMMDD = getTaipeiTodayYYMMDD();
     const lastSyncYYMMDD = getLastSyncYYMMDD();
@@ -1689,10 +1604,7 @@
       return added;
     };
 
-    // 1. 歸檔前資料走 Firestore
-    mergeArticleList(fsData?.articles || []);
-
-    // 2. 收集已歸檔靜態 JSON 路徑，首屏僅載入最新 3 份，其餘依捲動位置階段性補齊（滑到哪載到哪）
+    // 1. 收集已發布與歸檔之靜態 JSON 路徑，首屏僅載入最新 3 份，其餘依捲動位置階段性補齊（滑到哪載到哪）
     const recent = Array.isArray(state.systemStatus?.recent_editions) ? state.systemStatus.recent_editions : [];
     const candidateDatesByPath = new Map();
     const addCandidatePath = (pathStr, dateStr = "") => {
@@ -1727,24 +1639,11 @@
     state.archiveTotalCount = allPaths.length;
 
     const topicsPromise = (async () => {
-      if (fsData?.routing?.fetchedTopicsFromFirestore && Array.isArray(fsData.topics) && fsData.topics.length) {
-        state.topics = fsData.topics;
-        return;
-      }
       const topicsData = await fetchJsonOrNull(
         "./topics.json",
         syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
       );
-      if (topicsData && Array.isArray(topicsData.topics)) {
-        state.topics = topicsData.topics;
-      } else {
-        try {
-          const fbMod = window.TonerFirebase || (await import("./firebase-client.js"));
-          state.topics = typeof fbMod?.fetchTopicsFallback === "function" ? await fbMod.fetchTopicsFallback() : [];
-        } catch {
-          state.topics = [];
-        }
-      }
+      state.topics = topicsData && Array.isArray(topicsData.topics) ? topicsData.topics : [];
     })();
 
     // 第一階段：優先載入最新 3 份 + 議題，立即繪製畫面
@@ -2210,25 +2109,8 @@
   }
 
   async function loadIntroDashboardData(onAfterUpdate) {
-    let fsData = state.firestoreResult;
-    if (!fsData && typeof fetchFirestoreData === "function") {
-      try {
-        fsData = await fetchFirestoreData();
-      } catch {}
-    }
-
-    const syncVer = getSyncVersionToken();
-    const jsonData = await fetchJsonOrNull(
-      "./intro_dashboard.json",
-      syncVer ? { version: syncVer, cache: "default" } : { cache: "no-cache" }
-    );
-    const sourceObj = fsData?.systemStatus || state.systemStatus || jsonData || {};
-
-    const rawSummary =
-      sourceObj?.ai_summary_24h ||
-      sourceObj?.intro_dashboard?.ai_summary_24h ||
-      jsonData?.ai_summary_24h ||
-      null;
+    const sourceObj = state.systemStatus || {};
+    const rawSummary = sourceObj?.ai_summary_24h || null;
 
     const hasContent =
       rawSummary &&
@@ -2251,9 +2133,7 @@
 
     state.introFocusOverride = Array.isArray(sourceObj?.focus_override)
       ? sourceObj.focus_override
-      : Array.isArray(jsonData?.focus_override)
-        ? jsonData.focus_override
-        : [];
+      : [];
 
     if (!state.introWeather && sourceObj?.weather_7d?.days?.length) {
       state.introWeather = sourceObj.weather_7d;
@@ -2454,8 +2334,6 @@
     getResetAnchorInfo,
     fetchJsonOrNull,
     loadSystemStatus,
-    loadFirebaseConfig,
-    fetchFirestoreData,
     fetchGitHubRepoInfo,
     normalizeSources,
     normalizeStructuredPerspectives,

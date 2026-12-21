@@ -1,15 +1,16 @@
 """
-Cloud Firestore REST API v1 無狀態讀寫與臨時資料庫封裝模組。
+Cloud Firestore REST API v1 無狀態讀寫與救援／備援封裝模組（僅限工作流 Service Account OAuth2）。
 
 職責：
-- 解析環境變數與本地 `firebase-applet-config.json`（含 `projectId`、`firestoreDatabaseId`、`apiKey`）
-  以及寫入用 Service Account 憑證（`FIREBASE_SERVICE_ACCOUNT_JSON` / `GOOGLE_APPLICATION_CREDENTIALS`）。
+- 解析環境變數（`FIREBASE_SERVICE_ACCOUNT_JSON` / `FIREBASE_CREDENTIALS_JSON` / `GOOGLE_APPLICATION_CREDENTIALS`、
+  `FIREBASE_PROJECT_ID`、`FIREBASE_DATABASE_ID`）與僅作為專案／資料庫識別碼後備之 `firebase-applet-config.json`。
+- 嚴格強制使用 Service Account OAuth2（`datastore` scope），全面停用公開 Web API Key 讀寫。
 - 嚴格傳入具名資料庫 `firestoreDatabaseId`（絕不硬寫 `(default)`）。
 - 提供 Python 原生結構 <-> Firestore Typed Value（`mapValue` / `arrayValue` / 數值 / 布林 / 字串）編解碼。
 - 提供文件級 Upsert、分批 `:commit`（自動切分 <= 400 寫入與安全位元組上限）、整組集合同步與指數退避重試。
 
 邊界條件：
-- Firebase Web API Key 僅支援受 `firestore.rules` 允許之公開唯讀請求；寫入與內部集合讀寫必須具備 Service Account OAuth2 憑證。
+- 未提供 Service Account 憑證時一律拒絕任何 Firestore 讀寫請求。
 - Firestore 單文件上限為 1 MiB；文件 ID 會自動正規化為 `[a-zA-Z0-9_-]{1,128}` 以符合安全規則路徑檢核。
 """
 from __future__ import annotations
@@ -66,29 +67,27 @@ def _parse_service_account_dict(raw: str | None) -> dict[str, Any] | None:
     return None
 
 
-def _load_local_firebase_config() -> dict[str, Any]:
-    for rel in ("firebase-applet-config.json", "docs/firebase-config.json"):
-        p = REPO_ROOT / rel
-        if p.is_file():
-            try:
-                data = json.loads(p.read_text(encoding="utf-8"))
-                if isinstance(data, dict) and data.get("projectId"):
-                    return data
-            except Exception:
-                continue
+def _load_local_firebase_identifiers() -> dict[str, str]:
+    p = REPO_ROOT / "firebase-applet-config.json"
+    if p.is_file():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("projectId"):
+                return {
+                    "projectId": str(data.get("projectId") or "").strip(),
+                    "firestoreDatabaseId": str(data.get("firestoreDatabaseId") or "").strip(),
+                }
+        except Exception:
+            pass
     return {}
 
 
-def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None, str]:
+def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None]:
     """
-    解析 Firestore 連線設定：
-    回傳 `(project_id, database_id, service_account_info, web_api_key)`。
+    解析工作流專用 Firestore 連線設定（僅允許 Service Account OAuth2，不讀取任何 Web API Key）：
+    回傳 `(project_id, database_id, service_account_info)`。
     """
-    web_cfg = _parse_json_dict(
-        os.environ.get("FIREBASE_WEB_CONFIG_JSON") or os.environ.get("FIREBASE_CONFIG_JSON")
-    )
-    local_cfg = _load_local_firebase_config()
-    merged_cfg = {**local_cfg, **(web_cfg or {})}
+    local_ids = _load_local_firebase_identifiers()
 
     sa_info = _parse_service_account_dict(os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON"))
     if sa_info is None:
@@ -100,25 +99,10 @@ def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None, st
             if p.is_file():
                 sa_info = _parse_service_account_dict(p.read_text(encoding="utf-8"))
 
-    raw_api_key = str(
-        os.environ.get("FIREBASE_WEB_API_KEY")
-        or os.environ.get("FIREBASE_API_KEY")
-        or merged_cfg.get("apiKey")
-        or ""
-    ).strip()
-    web_api_key = ""
-    if raw_api_key:
-        maybe_sa = _parse_service_account_dict(raw_api_key)
-        if maybe_sa is not None:
-            if sa_info is None:
-                sa_info = maybe_sa
-        else:
-            web_api_key = raw_api_key
-
     project_id = str(
         os.environ.get("FIREBASE_PROJECT_ID")
-        or merged_cfg.get("projectId")
         or (sa_info or {}).get("project_id")
+        or local_ids.get("projectId")
         or ""
     ).strip()
     if project_id == "remixed-project-id":
@@ -126,11 +110,11 @@ def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None, st
 
     database_id = str(
         os.environ.get("FIREBASE_DATABASE_ID")
-        or merged_cfg.get("firestoreDatabaseId")
+        or local_ids.get("firestoreDatabaseId")
         or "(default)"
     ).strip() or "(default)"
 
-    return project_id, database_id, sa_info, web_api_key
+    return project_id, database_id, sa_info
 
 
 def get_storage_mode() -> str:
@@ -142,13 +126,10 @@ def get_storage_mode() -> str:
 
 
 def is_firestore_credentials_present(require_write: bool = True) -> bool:
-    """檢查目前環境是否具備 Cloud Firestore 連線憑證（忽略 STORAGE_MODE，供推送失敗救援暫存使用）。"""
-    project_id, database_id, sa_info, web_api_key = resolve_firestore_credentials()
-    if not project_id or not database_id:
-        return False
-    if require_write:
-        return sa_info is not None
-    return sa_info is not None or bool(web_api_key)
+    """檢查目前工作流環境是否具備 Service Account 憑證（讀寫一律要求 Service Account，不接受 API Key）。"""
+    del require_write
+    project_id, database_id, sa_info = resolve_firestore_credentials()
+    return bool(project_id and database_id and sa_info is not None)
 
 
 def is_firestore_configured(require_write: bool = True, *, ignore_storage_mode: bool = False) -> bool:
@@ -258,12 +239,10 @@ class FirestoreClient:
         project_id: str,
         database_id: str = "(default)",
         service_account_info: dict[str, Any] | None = None,
-        web_api_key: str = "",
     ) -> None:
         self.project_id = project_id
         self.database_id = database_id or "(default)"
         self.service_account_info = service_account_info
-        self.web_api_key = web_api_key
         self._credentials: Any = None
         self._token_lock = threading.Lock()
 
@@ -327,11 +306,9 @@ class FirestoreClient:
             if self.service_account_info is not None:
                 token = self._get_access_token(force_refresh=False)
                 headers["Authorization"] = f"Bearer {token}"
-            elif not require_auth and self.web_api_key:
-                req_params["key"] = self.web_api_key
             else:
                 raise RuntimeError(
-                    "缺少 Firestore API 憑證（寫入需設定 `FIREBASE_SERVICE_ACCOUNT_JSON`，唯讀需設定 Web API Key）"
+                    "Firestore 僅限透過工作流 Service Account OAuth2 存取，請設定 `FIREBASE_SERVICE_ACCOUNT_JSON`"
                 )
 
             try:
@@ -474,10 +451,6 @@ class FirestoreClient:
             self.delete_documents(collection_name, stale_ids)
         return count
 
-    def ensure_connection_probe(self) -> None:
-        if self.can_write:
-            self.upsert_documents("test", [("connection", {"ok": True})])
-
     def get_sync_meta(self) -> dict[str, str]:
         docs = self.list_collection_docs("sync_meta")
         meta: dict[str, str] = {}
@@ -504,92 +477,22 @@ class FirestoreClient:
             ))
         return self.upsert_documents("sync_meta", items)
 
-    def rebuild_public_manifest(
-        self,
-        *,
-        article_docs: list[dict[str, Any]] | None = None,
-        topic_docs: list[dict[str, Any]] | None = None,
-        updated_at: str = "",
-    ) -> dict[str, Any]:
-        """建立單一精簡公開目錄文件 (`stage_cache/public_manifest`) 供 Cloudflare Worker 短快取索引使用。"""
-        ts = updated_at or datetime.now(TAIPEI_TZ).isoformat(timespec="seconds")
-        raw_articles = article_docs if article_docs is not None else self.list_collection_docs("articles")
-        raw_topics = topic_docs if topic_docs is not None else self.list_collection_docs("topics")
-
-        articles_idx: list[dict[str, str]] = []
-        for doc in raw_articles:
-            if not isinstance(doc, dict):
-                continue
-            fp = str(doc.get("fp") or "").strip()
-            if not fp or str(doc.get("synced_to_github") or "").strip() == "1":
-                continue
-            doc_id = str(doc.get("_doc_id") or to_firestore_doc_id(fp)).strip()
-            ver = to_cache_version_token(
-                doc.get("updated_at") or doc.get("generated_at") or doc.get("published_at") or ""
-            ) or "1"
-            articles_idx.append({"id": doc_id, "fp": fp, "v": ver})
-
-        topics_idx: list[dict[str, str]] = []
-        for doc in raw_topics:
-            if not isinstance(doc, dict):
-                continue
-            tid = str(doc.get("id") or "").strip()
-            if not tid and not doc.get("issue_title"):
-                continue
-            doc_id = str(doc.get("_doc_id") or to_firestore_doc_id(tid)).strip()
-            ver = to_cache_version_token(doc.get("updated_at") or doc.get("created_at") or "") or "1"
-            topics_idx.append({"id": doc_id, "v": ver})
-
-        manifest_obj = {
-            "updated_at": ts,
-            "articles": articles_idx,
-            "topics": topics_idx,
-        }
-        if self.can_write:
-            self.upsert_documents(
-                "stage_cache",
-                [
-                    (
-                        "public_manifest",
-                        {
-                            "chunk_key": "public_manifest",
-                            "value": json.dumps(manifest_obj, ensure_ascii=False, separators=(",", ":")),
-                            "updated_at": ts,
-                        },
-                    )
-                ],
-            )
-        return manifest_obj
-
-
-def to_cache_version_token(raw: Any) -> str:
-    """將時間戳記或識別字串正規化為單一版本 token（與前端 toCacheVersionToken 一致）。"""
-    s = str(raw or "").strip()
-    if not s:
-        return ""
-    digits = re.sub(r"\D+", "", s)
-    if len(digits) >= 8:
-        return digits[:14]
-    return re.sub(r"[^a-zA-Z0-9_-]", "", s)[:24]
-
-
 _client_lock = threading.Lock()
-_cached_client: tuple[tuple[str, str, str, str], FirestoreClient] | None = None
+_cached_client: tuple[tuple[str, str, str], FirestoreClient] | None = None
 
 
 def get_firestore_client(require_write: bool = True) -> FirestoreClient:
-    """取得快取的 FirestoreClient 實例；未設定時拋出 RuntimeError。"""
+    """取得快取的工作流專用 FirestoreClient 實例（強制 Service Account OAuth2）；未設定時拋出 RuntimeError。"""
+    del require_write
     global _cached_client
-    project_id, database_id, sa_info, web_api_key = resolve_firestore_credentials()
+    project_id, database_id, sa_info = resolve_firestore_credentials()
     if not project_id:
         raise RuntimeError("未設定 `FIREBASE_PROJECT_ID`（或 `firebase-applet-config.json`）")
-    if require_write and sa_info is None:
-        raise RuntimeError("寫入 Firestore 需要設定 `FIREBASE_SERVICE_ACCOUNT_JSON`")
-    if not require_write and sa_info is None and not web_api_key:
-        raise RuntimeError("讀取 Firestore 需要設定 `FIREBASE_SERVICE_ACCOUNT_JSON` 或 Web API Key")
+    if sa_info is None:
+        raise RuntimeError("Firestore 僅限透過工作流 Service Account OAuth2 存取，請設定 `FIREBASE_SERVICE_ACCOUNT_JSON`")
 
-    sa_sig = str((sa_info or {}).get("private_key_id") or (sa_info or {}).get("client_email") or "")
-    cache_key = (project_id, database_id, sa_sig, web_api_key)
+    sa_sig = str(sa_info.get("private_key_id") or sa_info.get("client_email") or "")
+    cache_key = (project_id, database_id, sa_sig)
     with _client_lock:
         if _cached_client is not None and _cached_client[0] == cache_key:
             return _cached_client[1]
@@ -597,7 +500,6 @@ def get_firestore_client(require_write: bool = True) -> FirestoreClient:
             project_id=project_id,
             database_id=database_id,
             service_account_info=sa_info,
-            web_api_key=web_api_key,
         )
         _cached_client = (cache_key, client)
         return client

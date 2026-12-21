@@ -348,10 +348,10 @@ def prepare_github_archive(
             {"updated_at": topics_updated_at, "count": len(topics_list), "topics": topics_list},
         )
 
-    # 3. 寫回 docs/system_status.json（含本次同步時間；嚴格排除不寫回 GitHub 的 ai_summary_24h 與 intro_dashboard）
+    # 3. 寫回 docs/system_status.json（含本次同步時間；排除不寫回 GitHub 的 ai_summary_24h）
     status_payload = {
         k: v for k, v in status_doc.items()
-        if k not in ("_doc_id", "ai_summary_24h", "intro_dashboard")
+        if k not in ("_doc_id", "ai_summary_24h")
     }
     if status_payload:
         status_payload["last_github_sync_at"] = now_iso
@@ -537,7 +537,7 @@ def finalize_github_archive(
     if logs_to_delete:
         client.delete_documents("run_logs", logs_to_delete)
 
-    # 清理逾期待留的 stage_cache（寫入閒置時清理超過 1 天之暫存分塊，但永久保留 dedup_state）
+    # 清理逾期待留的 stage_cache（寫入閒置時清理超過 1 天之暫存分塊，但永久保留 dedup_state 與推送救援暫存）
     pruned_stage_cache = 0
     if str(meta_now.get("pipeline_write_state") or "").strip().lower() != "writing" and stage_docs:
         stage_cutoff = base_dt - timedelta(days=1)
@@ -546,7 +546,7 @@ def finalize_github_archive(
             if not isinstance(raw_stage, dict):
                 continue
             sid = str(raw_stage.get("_doc_id") or raw_stage.get("chunk_key") or "").strip()
-            if not sid or sid in {DEDUP_STATE_DOC_ID, "public_manifest"}:
+            if not sid or sid in {DEDUP_STATE_DOC_ID, "git_push_recovery_meta"} or sid.startswith("git_push_recovery_"):
                 continue
             st_dt = parse_iso_taipei(raw_stage.get("updated_at"))
             if st_dt is None or st_dt.date() < stage_cutoff.date():
@@ -554,11 +554,6 @@ def finalize_github_archive(
         if stale_stage_ids:
             client.delete_documents("stage_cache", stale_stage_ids)
             pruned_stage_cache = len(stale_stage_ids)
-
-    try:
-        client.rebuild_public_manifest(updated_at=sync_at)
-    except Exception as mf_exc:
-        print(f"[警告] 每日歸檔後更新 public_manifest 失敗：{mf_exc}")
 
     clean_status = {k: v for k, v in status_doc.items() if k != "_doc_id"}
     if clean_status:

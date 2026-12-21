@@ -323,11 +323,7 @@
         },
         "ai_summary_24h": {
           "type": "object",
-          "description": "24-hour AI news digest summary (lead_summary, highlights, full_sections, updated_at, window_label); stored exclusively in Firestore and excluded from GitHub sync."
-        },
-        "intro_dashboard": {
-          "type": "object",
-          "description": "Optional intro dashboard override payload stored in Firestore only."
+          "description": "24-hour AI news digest summary (lead_summary, highlights, full_sections, updated_at, window_label); stored in system_status/main in legacy firestore mode or system_status.json in git_branches mode."
         }
       },
       "required": ["updated_at", "edition_total_count"]
@@ -441,35 +437,31 @@
   "firestore": {
     "/sync_meta/{metaKey}": {
       "schema": { "$ref": "#/entities/SyncMeta" },
-      "description": "Pipeline lock and daily GitHub archive sync timestamps (public read, server-only write)."
+      "description": "Pipeline lock and daily archive sync timestamps in legacy firestore mode (strictly workflow Service Account only; all client access denied)."
     },
     "/articles/{articleId}": {
       "schema": { "$ref": "#/entities/Article" },
-      "description": "Recent digest and edition articles (public read, server-only write)."
+      "description": "Staging digest and edition articles in legacy firestore mode (strictly workflow Service Account only; all client access denied)."
     },
     "/topics/{topicId}": {
       "schema": { "$ref": "#/entities/Topic" },
-      "description": "Long-term tracked public issues (public read, server-only write)."
+      "description": "Long-term tracked public issues in legacy firestore mode (strictly workflow Service Account only; all client access denied)."
     },
     "/system_status/{statusKey}": {
       "schema": { "$ref": "#/entities/SystemStatus" },
-      "description": "Single main status document for metrics dashboard (public single-doc get, server-only write)."
+      "description": "System status document in legacy firestore mode (strictly workflow Service Account only; all client access denied)."
     },
     "/topic_pool/{itemId}": {
       "schema": { "$ref": "#/entities/TopicPoolItem" },
-      "description": "Internal weighted candidate pool (strictly server-only; client access denied)."
+      "description": "Internal weighted candidate pool (strictly workflow Service Account only; all client access denied)."
     },
     "/run_logs/{logId}": {
       "schema": { "$ref": "#/entities/RunLog" },
-      "description": "Internal run diagnostics (strictly server-only; client access denied)."
+      "description": "Internal run diagnostics (strictly workflow Service Account only; all client access denied)."
     },
     "/stage_cache/{cacheKey}": {
       "schema": { "$ref": "#/entities/StageCache" },
-      "description": "Internal stage1-to-stage2 cache and dedup_state (strictly server-only; client access denied)."
-    },
-    "/test/{docId}": {
-      "schema": { "$ref": "#/entities/ConnectionProbe" },
-      "description": "Startup getDocFromServer connectivity check path (test/connection only)."
+      "description": "Internal stage1-to-stage2 cache, dedup_state, and Git push-failure recovery spool (strictly workflow Service Account only; all client access denied)."
     }
   }
 }

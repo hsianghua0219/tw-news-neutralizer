@@ -16,7 +16,6 @@ const CSS_FILES = [
 ];
 
 const JS_FILES = [
-  { rel: "js/firebase-client.js", format: "esm" },
   { rel: "js/state-data.js", format: "iife" },
   { rel: "js/media-cover.js", format: "iife" },
   { rel: "js/views-render.js", format: "iife" },

@@ -96,35 +96,36 @@
 
 ## 系統架構
 
-採用**雙分支**與**雙層儲存**架構，將自動化處理、即時閱讀與歷史歸檔分離管理。
+採用**三分支滾動歸檔**與 **GitHub Pages 整合發布**架構，將主程式、當日即時資料與歷史按日單檔分離管理，並以 Cloud Firestore 作為僅限工作流存取的推送失敗暫存救援備援。
 
 ```mermaid
 flowchart LR
     A["新聞 RSS / 搜尋來源"] --> B["Python 自動化管線"]
     B <--> C["Gemini / Gemma AI"]
-    B --> D["Cloud Firestore"]
-    D --> E["即時閱讀器"]
-    D --> F["每日歸檔同步"]
-    F --> G["GitHub 歷史資料"]
-    E --> H["GitHub Pages / PWA"]
-    G --> H
+    B --> D["pages_publisher（當日資料）"]
+    B -. 換日 / 推送失敗暫存救援 .-> F["Cloud Firestore（僅限工作流 OAuth2）"]
+    D -->|跨日無父重置| E["archive_data（按日單檔歸檔）"]
+    M["main（主程式與純前端）"] --> P["靜態整合 _site"]
+    D --> P
+    E --> P
+    P --> H["GitHub Pages / PWA"]
 ```
 
-- **`main` 分支**：程式碼、提示詞、安全規則與前端原始碼。
-- **`pages_publisher` 分支**：網站發布、長文正刊與歷史歸檔。
-- **運作節奏**：後端管線預設每 20 分鐘（非整點 `:07`／`:27`／`:47`）自動執行一次，單次抓取近 25 分鐘 RSS；長文正刊及歷史資料每日歸檔同步。
+- **`main` 分支**：後端管線程式碼、提示詞、安全規則與純前端靜態資源。
+- **`pages_publisher` 分支**：僅存放當日即時資料（導讀、正刊、議題、狀態），跨日時將前日正刊精簡整合進歸檔分支並以無父提交重置。
+- **`archive_data` 分支**：按日整合為單一檔案（`editions/YY/MM/DD/latest.json`）與長期議題追蹤庫。
+- **運作節奏**：後端管線預設每 20 分鐘自動執行一次，並整合三分支成純靜態站點部署至 GitHub Pages；前端全程僅同源讀取 JSON，不連接任何資料庫端點。
 
 ### 技術選型與分工
 
 | 類別 | 技術／來源 | 主要用途 |
 | :--- | :--- | :--- |
-| **後端** | Python 3.11 | 新聞收集、篩選、去重、編寫與發布 |
+| **後端** | Python 3.11 | 新聞收集、篩選、去重、編寫與三分支整合 |
 | **AI** | Google Gemini / Gemma | 事件判讀、語意分析及內容整理 |
-| **自動化** | GitHub Actions | 定時排程執行與雙分支自動發布 |
-| **資料庫** | Cloud Firestore | 即時新聞、焦點摘要、議題與系統狀態 |
-| **前端** | HTML5 / CSS3 / Vanilla JS | 原生 ES Modules 閱讀器與 PWA，免框架與打包工具 |
+| **自動化** | GitHub Actions | 定時排程、三分支推送與 GitHub Pages 部署 |
+| **推送救援備援** | Cloud Firestore（僅工作流） | Git 推送失敗時暫存待補推套件，由工作流 Service Account OAuth2 專責存取 |
+| **前端** | HTML5 / CSS3 / Vanilla JS | 純同源靜態閱讀器與 PWA |
 | **託管** | GitHub Pages | 靜態網站發布與歷史資料展示 |
-| **快取** | Cloudflare Workers（選用） | Firestore CDN 邊緣快取代理 |
 | **氣象／災防** | Open-Meteo API · NCDR 公開資料 | 全臺七日預報與急難示警資訊 |
 | **新聞來源** | PTS、CNA、Rti、E-info、上下游、Google News | 公開 RSS 訂閱與熱度對照 |
 
@@ -132,10 +133,8 @@ flowchart LR
 
 ## 資料安全與隱私
 
-- **唯讀公開存取**：前端僅能讀取明確開放的集合與欄位。
-- **禁止客戶端寫入**：新增、修改及刪除一律由後端服務執行。
-- **Default Deny**：未明確授權的資料路徑一律拒絕存取。
-- **查詢與鍵值限制**：限制公開查詢筆數及文件識別碼格式。
+- **零客戶端資料庫連線**：Cloud Firestore 安全規則一律 `allow read, write: if false;`，前端不包含任何 Firebase SDK、Web API Key 或設定檔。
+- **工作流最小權限存取**：Firestore 僅允許 GitHub Actions 透過 `FIREBASE_SERVICE_ACCOUNT_JSON`（Google OAuth2 服務帳號權杖）於推送失敗救援或相容備援模式存取。
 - **無會員機制**：不設帳號註冊、登入或追蹤分析。
 - **本機偏好設定**：閱讀主題、字體與字級僅保存在使用者瀏覽器。
 

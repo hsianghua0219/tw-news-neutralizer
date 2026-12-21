@@ -137,7 +137,6 @@
       if (
         !preloadedDetailFps.has(fp) &&
         !state.detailCache.has(fp) &&
-        !item._fromFirestore &&
         typeof ensureArticleDetail === "function"
       ) {
         preloadedDetailFps.add(fp);
@@ -564,7 +563,7 @@
     const targetItem = list.find((it, i) => String(it.fp || `item-${i}`) === fp) || null;
     const isEdition = targetItem ? getContentType(targetItem) === "edition" : true;
     const needsDetailLoad =
-      isEdition && !state.detailCache.has(fp) && !(targetItem && targetItem._fromFirestore);
+      isEdition && !state.detailCache.has(fp) && !(targetItem && targetItem.inline_detail === true);
 
     if (!forceScrollToTop) {
       titleScrollByFp.set(fp, Math.max(0, window.scrollY || window.pageYOffset || 0));

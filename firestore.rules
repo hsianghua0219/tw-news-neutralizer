@@ -4,8 +4,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // Global Safety Net (Zero-Trust Default Deny)
-    // All reads and writes occur exclusively server-side via Service Account OAuth2
-    // (GitHub Actions Python pipeline & Cloudflare Worker edge cache proxy).
+    // All reads and writes occur exclusively inside GitHub Actions workflows via Service Account OAuth2
+    // (push-failure recovery spool & optional legacy storage mode). All client/API-key traffic is denied.
     match /{document=**} {
       allow read, write: if false;
     }
