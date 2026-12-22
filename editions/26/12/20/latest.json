@@ -1,20 +1,17 @@
 {
+  "v": 2,
   "date": "26/12/20",
-  "slot": "daily_sync",
-  "generated_at": "2026-12-21T21:28:24+08:00",
-  "count": 3,
-  "digest_count": 0,
-  "edition_count": 3,
-  "inline_bundle": true,
-  "articles": [
+  "updated_at": "2026-12-22T22:00:45+08:00",
+  "editions": [
     {
       "fp": "1221_國民黨總統提名_黨內討論",
-      "content_type": "edition",
       "title": "國民黨2028總統提名時程引議 黨內呼籲守制度與凝聚共識",
       "category": "政治",
       "tag": "總統大選",
       "published_at": "2026-12-20T23:53:18+08:00",
+      "updated_at": "2026-12-21T07:57:21+08:00",
       "background": "隨著2026年九合一選舉落幕，政壇焦點逐漸轉向2028年總統大選布局，國民黨內部對於提名機制與藍白合作方向也出現不同討論與聲音。針對未來總統大選提名時程與機制，黨內多方意見頻傳。前立委沈富雄針對黨內潛在人選表達擔憂與看法；同時，黨內也出現強調須遵守既定制度、不宜由單一人選或黑箱決定的呼聲。此外，立法院黨團與黨中央之間的互動及政策倡議，亦伴隨地方選舉後的政壇動態受到關注，引發各界對黨內民主程序與決策系統的討論。在在野整合與藍白互動方面，黨內與民眾黨對於合作模式持續探求共識，部分政治人物認為應把握合作契機，避免在能合作時對抗。然而，不同派系與地方首長對主論述及整合步調仍有各自考量，如何在兼顧黨內制度與擴大在野凝聚力的前提下推進大選布局，成為國民黨當前的重要課題。",
+      "image": "http://www.bing.com/th?id=ONUT.7gMUESCeEghsy1zYSb3s4g&pid=News",
       "perspectives": [
         {
           "actor": "沈富雄",
@@ -41,160 +38,75 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "source": "中時新聞網",
-          "title": "2028藍軍誰來戰大位？沈富雄：很擔心她不選後面就沒人了- 政治",
-          "tag": "整合採納",
-          "publisher_id": "chinatimes",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wUDRzNkd0bHJEZW9TRDh3cWpuYndRVFl5YU0yQ29qTXZadzFoZmJyRC1SYllHSnZFTklOWGtvaGJ6OVdQeDRYOFFwYUI4T2JWd1lsU2NWYnlTQjlNT1k0eDlWV1FMSXNXZGdDbDhB?oc=5",
-          "role": "整合採納",
-          "published_at": "2026-12-20T23:53:18+08:00"
-        },
-        {
-          "source": "三立新聞",
-          "title": "藍黨團聲明逼宮？秦慧珠點名「花蓮王傅崐萁江山岌岌可危」：不先檢討嗎",
-          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBLYjR6dDFxRFlYd1EzNFdnallVWUs1ZFhFRkRsQmRReUpFN0JtYnlwc3Rnb1M0ZEExTnFCWWotRWpSVmV6cklidtIBTEFVX3lxTE1FRkw5VC0wUGY2N2pIU3c5NnRCNTItLW9teWxpeGl6WkdORHBGRGdpVExtZTFzcEdIX1VSQlZfS3htZXN6NXRRVDdjTnc?oc=5",
-          "role": "整合採納",
-          "publisher_id": "setn",
-          "tag": "整合採納",
-          "published_at": "2026-12-20T11:52:00+08:00"
-        },
-        {
-          "tag": "相關新聞",
-          "source": "鏡週刊",
-          "published_at": "Sun, 20 Dec 2026 14:09:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1958997&c=8635321907686620709&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.7gMUESCeEghsy1zYSb3s4g&pid=News",
-          "role": "相關新聞",
-          "title": "16名當選人就職日還在看守所 過半國民黨",
-          "publisher_id": "mirrormedia"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587%25E7%25A8%25B1%25E6%2598%258E%25E5%25B9%25B4%25E9%2581%25B8%25E8%2588%2589%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259B%259E%25E6%25AD%25B8%25E5%2588%25B6%25E5%25BA%25A6-2028%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BA%25BA%25E8%25AA%25AA%25E4%25BA%2586%25E7%25AE%2597-065300916.html&c=9406153415669302972&mkt=zh-tw",
-          "title": "鄭麗文稱明年選舉國民黨回歸制度：2028不是一人說了算",
-          "image": "http://www.bing.com/th?id=ONUT.0Ksx2Rrx9P18LMxMSZeQ3Q&pid=News",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 22:53:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "role": "相關新聞"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8%25E8%2597%258D%25E7%25B6%25A0%25E7%2599%25BD%25E8%25AA%25B0%25E5%2587%25BA%25E7%25B7%259A-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8-%25E9%2580%2599%25E4%25BA%25BA-%25E6%259C%2580%25E8%25A2%25AB%25E7%259C%258B%25E5%25A5%25BD-%25E8%25A1%2597%25E8%25A8%25AA%25E9%25A9%259A%25E4%25BA%25BA%25E9%25A0%2590%25E6%25B8%25AC%25E6%259B%259D-020700088.html&c=14007663201288748968&mkt=zh-tw",
-          "title": "2028總統大選藍綠白誰出線？國民黨「這人」最被看好 街訪驚人預測曝",
-          "image": "http://www.bing.com/th?id=ONUT.43PNCAcWUNA7EfpoYUSAiw&pid=News",
-          "published_at": "Sat, 19 Dec 2026 18:07:00 GMT",
-          "role": "相關新聞",
-          "tag": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "publisher_id": "newtalk",
-          "source": "Newtalk新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9ebb0446b89a23384c97629822&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-20%2f1077906&c=7181898310404692084&mkt=zh-tw",
-          "published_at": "Sun, 20 Dec 2026 06:56:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.40hF5nzg-LeQSbuKR7tzxA&pid=News",
-          "title": "國民黨團催明年3月前提總統人選促交不分區提名權 鄭麗文：不是1人說了算"
-        },
-        {
-          "published_at": "Sun, 20 Dec 2026 05:00:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9ebb0446b89a23384c97629822&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AF%2586%25E6%259C%2583%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E8%25AB%2587%25E8%25A9%25B1%25E6%259B%259D%25E5%2585%2589-%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587%25E9%2587%258D%25E7%2594%25B3-2028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%259D%259E%25E4%25B8%2580%25E4%25BA%25BA%25E8%25AA%25AA%25E4%25BA%2586%25E7%25AE%2597%2far-AA2jXWAm&c=12458207883917859478&mkt=zh-tw",
-          "title": "密會盧秀燕談話曝光！鄭麗文重申：2028總統提名非一人說了算",
-          "publisher_id": "tvbs",
-          "image": "http://www.bing.com/th?id=ONUT.JeQl5lriDaSu3GyxIwtFxA&pid=News",
-          "source": "TVBS新聞網 on MSN",
-          "tag": "相關新聞",
-          "role": "相關新聞"
-        }
-      ],
-      "source_names": [
-        "中時新聞網",
-        "三立新聞",
-        "鏡週刊",
-        "Yahoo奇摩新聞",
-        "Newtalk新聞",
-        "TVBS新聞網 on MSN"
-      ],
-      "publisher_ids": [
-        "chinatimes",
-        "setn",
-        "mirrormedia",
-        "newtalk",
-        "tvbs"
-      ],
-      "related_links": [
-        {
-          "image": "http://www.bing.com/th?id=ONUT.7gMUESCeEghsy1zYSb3s4g&pid=News",
-          "source": "鏡週刊",
-          "publisher_id": "mirrormedia",
-          "title": "16名當選人就職日還在看守所 過半國民黨",
-          "tag": "相關新聞",
-          "published_at": "Sun, 20 Dec 2026 14:09:00 GMT",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1958997&c=8635321907686620709&mkt=zh-tw"
-        },
-        {
-          "published_at": "Sat, 19 Dec 2026 22:53:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587%25E7%25A8%25B1%25E6%2598%258E%25E5%25B9%25B4%25E9%2581%25B8%25E8%2588%2589%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259B%259E%25E6%25AD%25B8%25E5%2588%25B6%25E5%25BA%25A6-2028%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BA%25BA%25E8%25AA%25AA%25E4%25BA%2586%25E7%25AE%2597-065300916.html&c=9406153415669302972&mkt=zh-tw",
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "title": "鄭麗文稱明年選舉國民黨回歸制度：2028不是一人說了算",
-          "image": "http://www.bing.com/th?id=ONUT.0Ksx2Rrx9P18LMxMSZeQ3Q&pid=News"
-        },
-        {
-          "title": "2028總統大選藍綠白誰出線？國民黨「這人」最被看好 街訪驚人預測曝",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8%25E8%2597%258D%25E7%25B6%25A0%25E7%2599%25BD%25E8%25AA%25B0%25E5%2587%25BA%25E7%25B7%259A-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8-%25E9%2580%2599%25E4%25BA%25BA-%25E6%259C%2580%25E8%25A2%25AB%25E7%259C%258B%25E5%25A5%25BD-%25E8%25A1%2597%25E8%25A8%25AA%25E9%25A9%259A%25E4%25BA%25BA%25E9%25A0%2590%25E6%25B8%25AC%25E6%259B%259D-020700088.html&c=14007663201288748968&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.43PNCAcWUNA7EfpoYUSAiw&pid=News",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Sat, 19 Dec 2026 18:07:00 GMT",
-          "tag": "相關新聞"
-        },
-        {
-          "source": "Newtalk新聞",
-          "title": "國民黨團催明年3月前提總統人選促交不分區提名權 鄭麗文：不是1人說了算",
-          "publisher_id": "newtalk",
-          "image": "http://www.bing.com/th?id=ONUT.40hF5nzg-LeQSbuKR7tzxA&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9ebb0446b89a23384c97629822&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-20%2f1077906&c=7181898310404692084&mkt=zh-tw",
-          "role": "相關新聞",
-          "published_at": "Sun, 20 Dec 2026 06:56:00 GMT",
-          "tag": "相關新聞"
-        },
-        {
-          "source": "TVBS新聞網 on MSN",
-          "image": "http://www.bing.com/th?id=ONUT.JeQl5lriDaSu3GyxIwtFxA&pid=News",
-          "title": "密會盧秀燕談話曝光！鄭麗文重申：2028總統提名非一人說了算",
-          "tag": "相關新聞",
-          "publisher_id": "tvbs",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9ebb0446b89a23384c97629822&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AF%2586%25E6%259C%2583%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E8%25AB%2587%25E8%25A9%25B1%25E6%259B%259D%25E5%2585%2589-%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587%25E9%2587%258D%25E7%2594%25B3-2028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%259D%259E%25E4%25B8%2580%25E4%25BA%25BA%25E8%25AA%25AA%25E4%25BA%2586%25E7%25AE%2597%2far-AA2jXWAm&c=12458207883917859478&mkt=zh-tw",
-          "role": "相關新聞",
-          "published_at": "Sun, 20 Dec 2026 05:00:00 GMT"
-        }
-      ],
-      "article_file": "./articles/26/12/20/1221_國民黨總統提名_黨內討論.json",
+      "google_hot_rank": 9,
       "importance_score": 62.8,
-      "image": "http://www.bing.com/th?id=ONUT.7gMUESCeEghsy1zYSb3s4g&pid=News",
+      "google_hot_score": 14.06,
       "merged_from_fps": [
         "1220_國民黨_黨內紛爭"
       ],
-      "google_hot_rank": 9,
-      "google_hot_score": 14.06,
-      "updated_at": "2026-12-21T07:57:21+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "pid": "chinatimes",
+            "title": "2028藍軍誰來戰大位？沈富雄：很擔心她不選後面就沒人了- 政治",
+            "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wUDRzNkd0bHJEZW9TRDh3cWpuYndRVFl5YU0yQ29qTXZadzFoZmJyRC1SYllHSnZFTklOWGtvaGJ6OVdQeDRYOFFwYUI4T2JWd1lsU2NWYnlTQjlNT1k0eDlWV1FMSXNXZGdDbDhB?oc=5",
+            "published_at": "2026-12-20T23:53:18+08:00"
+          },
+          {
+            "pid": "setn",
+            "title": "藍黨團聲明逼宮？秦慧珠點名「花蓮王傅崐萁江山岌岌可危」：不先檢討嗎",
+            "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBLYjR6dDFxRFlYd1EzNFdnallVWUs1ZFhFRkRsQmRReUpFN0JtYnlwc3Rnb1M0ZEExTnFCWWotRWpSVmV6cklidtIBTEFVX3lxTE1FRkw5VC0wUGY2N2pIU3c5NnRCNTItLW9teWxpeGl6WkdORHBGRGdpVExtZTFzcEdIX1VSQlZfS3htZXN6NXRRVDdjTnc?oc=5",
+            "published_at": "2026-12-20T11:52:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "mirrormedia",
+            "title": "16名當選人就職日還在看守所 過半國民黨",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1958997&c=8635321907686620709&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 14:09:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.7gMUESCeEghsy1zYSb3s4g&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "鄭麗文稱明年選舉國民黨回歸制度：2028不是一人說了算",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587%25E7%25A8%25B1%25E6%2598%258E%25E5%25B9%25B4%25E9%2581%25B8%25E8%2588%2589%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259B%259E%25E6%25AD%25B8%25E5%2588%25B6%25E5%25BA%25A6-2028%25E4%25B8%258D%25E6%2598%25AF-%25E4%25BA%25BA%25E8%25AA%25AA%25E4%25BA%2586%25E7%25AE%2597-065300916.html&c=9406153415669302972&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 22:53:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.0Ksx2Rrx9P18LMxMSZeQ3Q&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2028總統大選藍綠白誰出線？國民黨「這人」最被看好 街訪驚人預測曝",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9d82164f5ca7160931d49d2f63&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8%25E8%2597%258D%25E7%25B6%25A0%25E7%2599%25BD%25E8%25AA%25B0%25E5%2587%25BA%25E7%25B7%259A-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8-%25E9%2580%2599%25E4%25BA%25BA-%25E6%259C%2580%25E8%25A2%25AB%25E7%259C%258B%25E5%25A5%25BD-%25E8%25A1%2597%25E8%25A8%25AA%25E9%25A9%259A%25E4%25BA%25BA%25E9%25A0%2590%25E6%25B8%25AC%25E6%259B%259D-020700088.html&c=14007663201288748968&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 18:07:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.43PNCAcWUNA7EfpoYUSAiw&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "國民黨團催明年3月前提總統人選促交不分區提名權 鄭麗文：不是1人說了算",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9ebb0446b89a23384c97629822&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-20%2f1077906&c=7181898310404692084&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 06:56:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.40hF5nzg-LeQSbuKR7tzxA&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "密會盧秀燕談話曝光！鄭麗文重申：2028總統提名非一人說了算",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b286b9ebb0446b89a23384c97629822&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AF%2586%25E6%259C%2583%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E8%25AB%2587%25E8%25A9%25B1%25E6%259B%259D%25E5%2585%2589-%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587%25E9%2587%258D%25E7%2594%25B3-2028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E9%259D%259E%25E4%25B8%2580%25E4%25BA%25BA%25E8%25AA%25AA%25E4%25BA%2586%25E7%25AE%2597%2far-AA2jXWAm&c=12458207883917859478&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 05:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JeQl5lriDaSu3GyxIwtFxA&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1220_美國國防授權法案_卡關",
-      "content_type": "edition",
       "title": "美1.15兆美元國防授權法案闖關失敗 恐創65年首例",
       "category": "國際",
       "tag": "國防法案",
       "published_at": "2026-12-20T22:00:03+08:00",
+      "updated_at": "2026-12-21T01:42:34+08:00",
       "background": "美國聯邦參議院日前針對規模高達1.15兆美元（約新台幣38兆元）的年度「國防授權法案」（NDAA）進行投票，最終以56票贊成、42票反對的結果，未能達到60票的必要門檻，導致推進該法案的動議遭到擋下。由於國會交接在即，共和黨原本力拚在明年1月3日民主黨接掌參議院前完成立法，如今在黨派分歧與時限壓力下，法案恐無法於今年底前完成立法，打破過去65年來每年均順利通過的紀錄。本次法案卡關的核心爭端，主要在於國防開支額度以及是否限制對伊朗的軍事行動等議題引發兩黨分歧。此外，總統當選人川普先前也表態，若法案中納入相關限制條款，他不排除動用否決權。隨著法案審議受阻，原定法案中的多項重要措施，包括軍人加薪5%至6%、近400億美元的彈藥補充，以及針對晶片與人工智慧（AI）的出口管制等，未來可能被迫改走獨立立法途徑尋求通過。目前參議院對於年底前是否會再度提出表決，仍未有明確定論。",
+      "image": "http://www.bing.com/th?id=ONUT.6g1W3Myuda5_5bAjkbCgVA&pid=News",
       "perspectives": [
         {
           "actor": "美國聯邦參議院共和黨領袖",
@@ -210,147 +122,66 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "source": "鉅亨網",
-          "title": "美國1.15兆美元國防授權法案闖關失敗！今年恐無法通過、打破65年紀錄",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ROWxvWmRQOFdyV01mMWhXRk80U1UwYS1ZdnQ2MDNkcmR0RVpyZ0FQMmtmMVZqOGFfNjllUW1SX1ItXzZ3QjVOcGlLQm1GaVk?oc=5",
-          "published_at": "2026-12-20T22:00:03+08:00",
-          "publisher_id": "cnyes",
-          "tag": "整合採納",
-          "role": "整合採納"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "published_at": "Sun, 20 Dec 2026 00:00:00 GMT",
-          "source": "Anue鉅亨",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6699798&c=10445447201896386888&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.6g1W3Myuda5_5bAjkbCgVA&pid=News",
-          "title": "美國1.15兆美元國防授權法案闖關失敗！今年恐無法通過、打破65年紀錄",
-          "publisher_id": "cnyes"
-        },
-        {
-          "publisher_id": "ettoday",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f65%25E5%25B9%25B4%25E7%25B4%2580%25E9%258C%2584%25E6%2581%2590%25E4%25B8%25AD%25E6%2596%25B7-%25E7%25BE%258E38%25E5%2585%2586%25E5%259C%258B%25E9%2598%25B2%25E6%258E%2588%25E6%25AC%258A%25E6%25B3%2595%25E6%25A1%2588%25E9%2581%25AD%25E6%2593%258B%2far-AA2jZPk5&c=6188507721527059852&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "published_at": "Sun, 20 Dec 2026 07:59:00 GMT",
-          "title": "65年紀錄恐中斷! 美38兆國防授權法案遭擋",
-          "image": "http://www.bing.com/th?id=ONUT.GlphWo_qOHKZe4faS-tdcg&pid=News",
-          "source": "ETtoday新聞雲 on MSN"
-        },
-        {
-          "published_at": "Sun, 20 Dec 2026 00:16:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612203114035.html&c=17955375323221102648&mkt=zh-tw",
-          "title": "美國防授權法案參院受阻 恐65年來首度無法過關",
-          "publisher_id": "cts",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-          "tag": "相關新聞",
-          "source": "華視新聞網",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28140762fe4759a23151b565410af1&url=https%3a%2f%2fwww.fountmedia.io%2farticle%2f455731&c=2058964994403603901&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.Tz4pevCsu-9NIhZtx-BWpw&pid=News",
-          "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
-          "source": "放言Fount Media",
-          "title": "劉建國告別17年國會生涯！歷經3位總統、4位立法院長、10位行政院長 當場報出手機號碼，請昔日同僚別忘了他"
-        },
-        {
-          "published_at": "Wed, 22 Apr 2026 19:26:00 GMT",
-          "title": "英國國會立法打造「無菸世代」，2009年後出生者終身不得買菸，石崇良：研議是否引入台灣",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28140762fe4759a23151b565410af1&url=https%3a%2f%2fwww.thenewslens.com%2farticle%2f266908&c=11384620003026177276&mkt=zh-tw",
-          "source": "The News Lens 關鍵評論網",
-          "publisher_id": "thenewslens",
-          "tag": "相關新聞",
-          "role": "相關新聞"
-        }
-      ],
-      "source_names": [
-        "鉅亨網",
-        "Anue鉅亨",
-        "ETtoday新聞雲 on MSN",
-        "華視新聞網",
-        "放言Fount Media",
-        "The News Lens 關鍵評論網"
-      ],
-      "publisher_ids": [
-        "cnyes",
-        "ettoday",
-        "cts",
-        "thenewslens"
-      ],
-      "related_links": [
-        {
-          "published_at": "Sun, 20 Dec 2026 00:00:00 GMT",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.6g1W3Myuda5_5bAjkbCgVA&pid=News",
-          "role": "相關新聞",
-          "title": "美國1.15兆美元國防授權法案闖關失敗！今年恐無法通過、打破65年紀錄",
-          "publisher_id": "cnyes",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6699798&c=10445447201896386888&mkt=zh-tw",
-          "source": "Anue鉅亨"
-        },
-        {
-          "published_at": "Sun, 20 Dec 2026 07:59:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f65%25E5%25B9%25B4%25E7%25B4%2580%25E9%258C%2584%25E6%2581%2590%25E4%25B8%25AD%25E6%2596%25B7-%25E7%25BE%258E38%25E5%2585%2586%25E5%259C%258B%25E9%2598%25B2%25E6%258E%2588%25E6%25AC%258A%25E6%25B3%2595%25E6%25A1%2588%25E9%2581%25AD%25E6%2593%258B%2far-AA2jZPk5&c=6188507721527059852&mkt=zh-tw",
-          "role": "相關新聞",
-          "publisher_id": "ettoday",
-          "title": "65年紀錄恐中斷! 美38兆國防授權法案遭擋",
-          "image": "http://www.bing.com/th?id=ONUT.GlphWo_qOHKZe4faS-tdcg&pid=News",
-          "tag": "相關新聞",
-          "source": "ETtoday新聞雲 on MSN"
-        },
-        {
-          "title": "美國防授權法案參院受阻 恐65年來首度無法過關",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612203114035.html&c=17955375323221102648&mkt=zh-tw",
-          "publisher_id": "cts",
-          "source": "華視新聞網",
-          "published_at": "Sun, 20 Dec 2026 00:16:00 GMT",
-          "tag": "相關新聞",
-          "role": "相關新聞"
-        },
-        {
-          "source": "放言Fount Media",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.Tz4pevCsu-9NIhZtx-BWpw&pid=News",
-          "tag": "相關新聞",
-          "title": "劉建國告別17年國會生涯！歷經3位總統、4位立法院長、10位行政院長 當場報出手機號碼，請昔日同僚別忘了他",
-          "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28140762fe4759a23151b565410af1&url=https%3a%2f%2fwww.fountmedia.io%2farticle%2f455731&c=2058964994403603901&mkt=zh-tw"
-        },
-        {
-          "published_at": "Wed, 22 Apr 2026 19:26:00 GMT",
-          "source": "The News Lens 關鍵評論網",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28140762fe4759a23151b565410af1&url=https%3a%2f%2fwww.thenewslens.com%2farticle%2f266908&c=11384620003026177276&mkt=zh-tw",
-          "title": "英國國會立法打造「無菸世代」，2009年後出生者終身不得買菸，石崇良：研議是否引入台灣",
-          "role": "相關新聞",
-          "publisher_id": "thenewslens",
-          "tag": "相關新聞"
-        }
-      ],
-      "article_file": "./articles/26/12/20/1220_美國國防授權法案_卡關.json",
-      "importance_score": 55.4,
-      "image": "http://www.bing.com/th?id=ONUT.6g1W3Myuda5_5bAjkbCgVA&pid=News",
       "google_hot_rank": 6,
+      "importance_score": 55.4,
       "google_hot_score": 16.22,
-      "updated_at": "2026-12-21T01:42:34+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cnyes",
+            "title": "美國1.15兆美元國防授權法案闖關失敗！今年恐無法通過、打破65年紀錄",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ROWxvWmRQOFdyV01mMWhXRk80U1UwYS1ZdnQ2MDNkcmR0RVpyZ0FQMmtmMVZqOGFfNjllUW1SX1ItXzZ3QjVOcGlLQm1GaVk?oc=5",
+            "published_at": "2026-12-20T22:00:03+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cnyes",
+            "title": "美國1.15兆美元國防授權法案闖關失敗！今年恐無法通過、打破65年紀錄",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fnews.cnyes.com%2fnews%2fid%2f6699798&c=10445447201896386888&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 00:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6g1W3Myuda5_5bAjkbCgVA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "65年紀錄恐中斷! 美38兆國防授權法案遭擋",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f65%25E5%25B9%25B4%25E7%25B4%2580%25E9%258C%2584%25E6%2581%2590%25E4%25B8%25AD%25E6%2596%25B7-%25E7%25BE%258E38%25E5%2585%2586%25E5%259C%258B%25E9%2598%25B2%25E6%258E%2588%25E6%25AC%258A%25E6%25B3%2595%25E6%25A1%2588%25E9%2581%25AD%25E6%2593%258B%2far-AA2jZPk5&c=6188507721527059852&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 07:59:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GlphWo_qOHKZe4faS-tdcg&pid=News"
+          },
+          {
+            "pid": "cts",
+            "title": "美國防授權法案參院受阻 恐65年來首度無法過關",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2814068ceb493eb4cbc40fddd89b85&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612203114035.html&c=17955375323221102648&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 00:16:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "source": "放言Fount Media",
+            "title": "劉建國告別17年國會生涯！歷經3位總統、4位立法院長、10位行政院長 當場報出手機號碼，請昔日同僚別忘了他",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28140762fe4759a23151b565410af1&url=https%3a%2f%2fwww.fountmedia.io%2farticle%2f455731&c=2058964994403603901&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Tz4pevCsu-9NIhZtx-BWpw&pid=News"
+          },
+          {
+            "pid": "thenewslens",
+            "title": "英國國會立法打造「無菸世代」，2009年後出生者終身不得買菸，石崇良：研議是否引入台灣",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28140762fe4759a23151b565410af1&url=https%3a%2f%2fwww.thenewslens.com%2farticle%2f266908&c=11384620003026177276&mkt=zh-tw",
+            "published_at": "Wed, 22 Apr 2026 19:26:00 GMT"
+          }
+        ]
+      }
     },
     {
       "fp": "1221_移工勞權_長照爭議",
-      "content_type": "edition",
       "title": "家事移工遊行訴求納勞基法與調薪 勞動部擬推出長照改革方案",
       "category": "民生",
       "tag": "勞動權益",
       "published_at": "2026-12-20T16:48:30+08:00",
-      "background": "台灣目前約有83萬人面臨長照需求，外籍家事看護已成為眾多家庭的核心照顧人力。然而，家事移工勞動權益與雇主照護負擔之間的平衡爭議持續擴大。移工團體「台灣照顧勞動產業工會」於台北車站發起遊行，提出五大訴求，包括將家事移工納入《勞動基準法》保障、訂定明確工時上限與休息時間、保障休假權並嚴懲阻撓者、給予合理公平薪資，以及將移工照顧者納入長照體系並提供喘息替代人力。移工團體指出，現行制度下家事移工未納入《勞動基準法》，導致工時與薪資缺乏規範，若無替代人力支援，移工休假可能造成家庭照護人力中斷，反映長照體系過度依賴外籍看護的結構性問題。對此，台灣雇主協會及相關聲援團體則表達反對立場，認為多數家庭已給付合理薪資與休假，若在缺乏配套下片面提高薪資或限制工時，將急劇增加重症家庭的經濟與照顧壓力，呼籲政府應兼顧家庭雇主的負擔能力。面對勞雇雙方訴求與長照人力需求，勞動部回應已揭示四項改革方向，期盼平衡移工權益與雇主負擔，並預計於明年初提出修正草案，試圖透過制度調整建立穩定的照顧人力庫，減少社會對立。",
+      "updated_at": "2026-12-22T22:00:45+08:00",
+      "background": "台灣目前約有83萬人面臨長照需求，外籍家事看護已成為眾多家庭的核心照顧人力。然而，家事移工勞動權益與雇主照護負擔之間的平衡爭議持續擴大。移工團體「台灣照顧勞動產業工會」於台北車站發起遊行，提出五大訴求，包括將家事移工納入《勞動基準法》保障、訂定明確工時上限與休息時間、保障休假權並嚴懲阻撓者、給予合理公平薪資，以及將移工照顧者納入長照體系並提供喘息替代人力。移工團體指出，現行制度下家事移工未納入《勞動基準法》，導致工時與薪資缺乏規範，若無替代人力支援，移工休假可能造成家庭照護人力中斷，反映長照體系過度依賴外籍看護的結構性問題。對此，台灣雇主協會及相關聲援團體則表達反對立場，認為多數家庭已給付合理薪資與休假，若在缺乏配套下片面提高薪資或限制工時，將急劇增加重症家庭的經濟與照顧壓力，呼籲政府應兼顧家庭雇主的負擔能力。面對勞雇雙方訴求與長照人力需求，勞動部回應已揭示四項改革方向，期盼平衡移工權益與雇主負擔，並預計於明年初提出修正草案，試圖透過制度調整建立穩定的照顧人力庫，減少社會對立。\n\n【後續進展｜12/22 22:00】針對外籍看護薪資與家庭照顧負擔問題，勞動部與衛福部跨部會研議配套措施，預計於明年1月共同公布試辦方案，研擬由長照培訓機構提供照顧服務，並規劃免除家庭雇主1個月的照護空窗期，優先滿足重度失能家庭需求。",
+      "notice": "民眾或長照家庭如有照護人力或喘息服務需求，可撥打衛福部長照專線1966洽詢相關支援管道。",
+      "image": "http://www.bing.com/th?id=ONUT.kF1_-2tHQA-NAmDWRe1K4Q&pid=News",
       "perspectives": [
         {
           "actor": "台灣照顧勞動產業工會（SBIPT）",
@@ -373,134 +204,117 @@
             "提出四項改革方向，致力於平衡移工權益與雇主照顧負擔。",
             "預計於明年初提出相關修正案，建立穩定的照顧人力庫。"
           ]
+        },
+        {
+          "actor": "衛福部",
+          "points": [
+            "與勞動部跨部會研議，預計明年一月共同公布試辦方案，由培訓機構提供照顧服務。",
+            "優先滿足長照需要等級第7、8級之重度失能家庭需求，並規劃免除1個月照護空窗期。"
+          ]
+        },
+        {
+          "actor": "中華民國就業服務商業同業公會全國聯合會",
+          "points": [
+            "指出家庭看護移工月薪2萬元僅為起點，資深看護開價已達3萬元，重症家庭甚至面臨開價4萬元仍難以留人之困境。"
+          ]
         }
       ],
-      "notice": "民眾或長照家庭如有照護人力或喘息服務需求，可撥打衛福部長照專線1966洽詢相關支援管道。",
-      "needs_followup": false,
-      "sources": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE84NGVQTUluTVhicEZIMTBNbmpKcjQ1My1vd0pWVFBXM082a1FrekhqNm9iZmRLVGdnYmFpU3BSQ180UmtRQVpzMkRHWU5uSzM4OWVqR2dJZzVPSFVSZFJz0gFkQVVfeXFMTTVuOHNvYVBqMTZ6SXJEeHVmUXRReWtRcm00b1RMelFCaGd2T18zTl8zY2trbTRIYl9GNkZrSGZrdlFnS1Rnd2tNUGNHLWNoS005aFAwcFRNY0YxQ1R4c0lsZnRSZA?oc=5",
-          "source": "自由財經",
-          "published_at": "2026-12-20T16:48:30+08:00",
-          "title": "台灣移工議題吵翻！網批刻意製造對立 質疑「為引進中國移工鋪路？」",
-          "tag": "整合採納",
-          "publisher_id": "ltn",
-          "role": "整合採納"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.kF1_-2tHQA-NAmDWRe1K4Q&pid=News",
-          "title": "家事移工遊行爭勞權 要求合理薪資、保障休假、納入《勞基法》",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 19:08:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%25B6%25E4%25BA%258B%25E7%25A7%25BB%25E5%25B7%25A5%25E9%2581%258A%25E8%25A1%258C%25E7%2588%25AD%25E5%258B%259E%25E6%25AC%258A-%25E8%25A6%2581%25E6%25B1%2582%25E5%2590%2588%25E7%2590%2586%25E8%2596%25AA%25E8%25B3%2587-%25E4%25BF%259D%25E9%259A%259C%25E4%25BC%2591%25E5%2581%2587-%25E7%25B4%258D%25E5%2585%25A5-%25E5%258B%259E%25E5%259F%25BA%25E6%25B3%2595-030922736.html&c=15783650199952682945&mkt=zh-tw"
-        },
-        {
-          "tag": "相關新聞",
-          "published_at": "Sun, 20 Dec 2026 04:54:00 GMT",
-          "role": "相關新聞",
-          "publisher_id": "udn",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125096%2f9951359&c=14188214943655498311&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.m5ACV_hyG_5wDkl-MfsPgg&pid=News",
-          "source": "聯合新聞網",
-          "title": "影／家事移工北車遊行爭勞權 要求調漲合理薪資"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 20:38:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A7%25BB%25E5%25B7%25A5%25E4%25B8%258A%25E8%25A1%2597%25E7%2588%25AD%25E5%258B%259E%25E6%25AC%258A-%25E5%2591%25A8%25E5%2580%25AA%25E5%25AE%2589%25E5%2597%2586-%25E4%25BD%25A0%25E5%2580%2591%25E6%25B2%2592%25E6%259C%2589%25E4%25BB%25BB%25E4%25BD%2595%25E7%259A%2584%25E6%259C%25AC%25E4%25BA%258B-%25E8%25A6%2581%25E9%25AC%25A7%25E4%25BA%258B%25E5%25B0%25B1%25E8%25AB%258B%25E5%25BF%25AB%25E6%25BB%25BE-043750315.html&c=1739176079069707294&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.oCJGPZrB2bkP4raUNaEXpA&pid=News",
-          "title": "移工上街爭勞權 周倪安嗆「你們沒有任何的本事」：要鬧事就請快滾"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 15:00:00 GMT",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.p4SRqX9KQOOpkKBUAHmBAg&pid=News",
-          "title": "教育部鼓勵私立技專設「長照機構」 教團有疑慮",
-          "publisher_id": "udn",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b51a2f14ec59ccc36a4738f8715&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6929%2f9949469&c=7853649589900663984&mkt=zh-tw",
-          "source": "聯合新聞網"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "title": "金門長照推動3.0協調資源整合打造服務品質 讓長者安心在地安老",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b51a2f14ec59ccc36a4738f8715&url=https%3a%2f%2f886.news%2farchives%2f379079&c=9597642165006087044&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.LDqP3aRSNmExqgR9MQjG4w&pid=News",
-          "role": "相關新聞",
-          "source": "台灣新聞雲",
-          "tag": "相關新聞"
-        }
-      ],
-      "source_names": [
-        "自由財經",
-        "Yahoo奇摩新聞",
-        "聯合新聞網",
-        "台灣新聞雲"
-      ],
-      "publisher_ids": [
-        "ltn",
-        "udn"
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "image": "http://www.bing.com/th?id=ONUT.kF1_-2tHQA-NAmDWRe1K4Q&pid=News",
-          "title": "家事移工遊行爭勞權 要求合理薪資、保障休假、納入《勞基法》",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%25B6%25E4%25BA%258B%25E7%25A7%25BB%25E5%25B7%25A5%25E9%2581%258A%25E8%25A1%258C%25E7%2588%25AD%25E5%258B%259E%25E6%25AC%258A-%25E8%25A6%2581%25E6%25B1%2582%25E5%2590%2588%25E7%2590%2586%25E8%2596%25AA%25E8%25B3%2587-%25E4%25BF%259D%25E9%259A%259C%25E4%25BC%2591%25E5%2581%2587-%25E7%25B4%258D%25E5%2585%25A5-%25E5%258B%259E%25E5%259F%25BA%25E6%25B3%2595-030922736.html&c=15783650199952682945&mkt=zh-tw",
-          "published_at": "Sat, 19 Dec 2026 19:08:00 GMT"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125096%2f9951359&c=14188214943655498311&mkt=zh-tw",
-          "title": "影／家事移工北車遊行爭勞權 要求調漲合理薪資",
-          "image": "http://www.bing.com/th?id=ONUT.m5ACV_hyG_5wDkl-MfsPgg&pid=News",
-          "publisher_id": "udn",
-          "source": "聯合新聞網",
-          "published_at": "Sun, 20 Dec 2026 04:54:00 GMT",
-          "tag": "相關新聞",
-          "role": "相關新聞"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Sat, 19 Dec 2026 20:38:00 GMT",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.oCJGPZrB2bkP4raUNaEXpA&pid=News",
-          "role": "相關新聞",
-          "title": "移工上街爭勞權 周倪安嗆「你們沒有任何的本事」：要鬧事就請快滾",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A7%25BB%25E5%25B7%25A5%25E4%25B8%258A%25E8%25A1%2597%25E7%2588%25AD%25E5%258B%259E%25E6%25AC%258A-%25E5%2591%25A8%25E5%2580%25AA%25E5%25AE%2589%25E5%2597%2586-%25E4%25BD%25A0%25E5%2580%2591%25E6%25B2%2592%25E6%259C%2589%25E4%25BB%25BB%25E4%25BD%2595%25E7%259A%2584%25E6%259C%25AC%25E4%25BA%258B-%25E8%25A6%2581%25E9%25AC%25A7%25E4%25BA%258B%25E5%25B0%25B1%25E8%25AB%258B%25E5%25BF%25AB%25E6%25BB%25BE-043750315.html&c=1739176079069707294&mkt=zh-tw"
-        },
-        {
-          "source": "聯合新聞網",
-          "title": "教育部鼓勵私立技專設「長照機構」 教團有疑慮",
-          "image": "http://www.bing.com/th?id=ONUT.p4SRqX9KQOOpkKBUAHmBAg&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b51a2f14ec59ccc36a4738f8715&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6929%2f9949469&c=7853649589900663984&mkt=zh-tw",
-          "publisher_id": "udn",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 15:00:00 GMT"
-        },
-        {
-          "role": "相關新聞",
-          "source": "台灣新聞雲",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.LDqP3aRSNmExqgR9MQjG4w&pid=News",
-          "title": "金門長照推動3.0協調資源整合打造服務品質 讓長者安心在地安老",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b51a2f14ec59ccc36a4738f8715&url=https%3a%2f%2f886.news%2farchives%2f379079&c=9597642165006087044&mkt=zh-tw"
-        }
-      ],
-      "article_file": "./articles/26/12/20/1221_移工勞權_長照爭議.json",
-      "importance_score": 47.4,
-      "image": "http://www.bing.com/th?id=ONUT.kF1_-2tHQA-NAmDWRe1K4Q&pid=News",
       "google_hot_rank": 10,
+      "importance_score": 75.4,
       "google_hot_score": 13.36,
-      "updated_at": "2026-12-21T03:22:28+08:00",
-      "inline_detail": true
+      "updates": [
+        {
+          "note": "針對外籍看護薪資與家庭照顧負擔問題，勞動部與衛福部跨部會研議配套措施，預計於明年1月共同公布試辦方案，研擬由長照培訓機構提供照顧服務，並規劃免除家庭雇主1個月的照護空窗期，優先滿足重度失能家庭需求。",
+          "at": "2026-12-22T22:00:45+08:00"
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "台灣移工議題吵翻！網批刻意製造對立 質疑「為引進中國移工鋪路？」",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE84NGVQTUluTVhicEZIMTBNbmpKcjQ1My1vd0pWVFBXM082a1FrekhqNm9iZmRLVGdnYmFpU3BSQ180UmtRQVpzMkRHWU5uSzM4OWVqR2dJZzVPSFVSZFJz0gFkQVVfeXFMTTVuOHNvYVBqMTZ6SXJEeHVmUXRReWtRcm00b1RMelFCaGd2T18zTl8zY2trbTRIYl9GNkZrSGZrdlFnS1Rnd2tNUGNHLWNoS005aFAwcFRNY0YxQ1R4c0lsZnRSZA?oc=5",
+            "published_at": "2026-12-20T16:48:30+08:00"
+          },
+          {
+            "source": "Yahoo股市",
+            "title": "雙薪月入10萬也撐不住！請外籍看護一年噴近50萬 雇主嘆：還沒算醫藥費【移工薪資2】⁠",
+            "url": "https://news.google.com/rss/articles/CBMikwRBVV95cUxPWU8zMDVyVHU3UWxNTk1rSDhld2FfYTNlYnRqU25kbUNINV9XdF9RMXRZMVlGZlRaOFRMV1RKclZ6ZlRVQTdmcjlYbno1QjJFMUxhZ0F3ZmpBODMyaFZXYXFOYTRfUUtncXJmeXNyZ0w5QXNYb2xDdjQ5WWwyQ2ZjT3VmdWhTMkMyVTlCT1FhZTZPN01kY3VEY1AtOHFOdW5nLXNGMnE4cjlhVEVvUGZSNFlfWGZMSlV4WUdQTmRRbVFDZy1ldGhFcUlqa3daQnlmME45ZjJ4TzRzUlIzWThxTnJzZnBHWVExVi04MWF5UThYYVVtVmVhQmtiRS1LTVhBV0J6VUtCcUlWd3FIWXduc1Q4V2pTNlZId2xrdmdIZUV6M2VSMl9mX2NCLWZPMEN1TXhHMm5yb3o2bFYtUDNCcFh4Nk40N3h4b1EzUDllcVVDc2tWUzBVT0w2NEUwUHlzYmJ0eUNMTnFoV1paOU44Zl9tcGViTXdzYTVLZmFwNFR6NjlmOUNYMmRxaVpHbjA4TW9HT0xmUV9PLUhiWDh3TDBsWlJvMGtrVnpLNHFMVFdhNVpvVDlDOE01RzllejhMQUpTUjUzVVM1bU12dEFjb1c3ZVJrbHRPTFZBcDBtSEdhWU5NQXNpdFhjM1ZfRUFObl9HNEFDcnNQbk9jdm0yZzNPeHFTQ2Nva0l2Mlo4X1dDdVU?oc=5",
+            "published_at": "2026-12-22T14:08:13+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "家事移工遊行爭勞權 要求合理薪資、保障休假、納入《勞基法》",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25AE%25B6%25E4%25BA%258B%25E7%25A7%25BB%25E5%25B7%25A5%25E9%2581%258A%25E8%25A1%258C%25E7%2588%25AD%25E5%258B%259E%25E6%25AC%258A-%25E8%25A6%2581%25E6%25B1%2582%25E5%2590%2588%25E7%2590%2586%25E8%2596%25AA%25E8%25B3%2587-%25E4%25BF%259D%25E9%259A%259C%25E4%25BC%2591%25E5%2581%2587-%25E7%25B4%258D%25E5%2585%25A5-%25E5%258B%259E%25E5%259F%25BA%25E6%25B3%2595-030922736.html&c=15783650199952682945&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 19:08:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kF1_-2tHQA-NAmDWRe1K4Q&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "影／家事移工北車遊行爭勞權 要求調漲合理薪資",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125096%2f9951359&c=14188214943655498311&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 04:54:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.m5ACV_hyG_5wDkl-MfsPgg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "移工上街爭勞權 周倪安嗆「你們沒有任何的本事」：要鬧事就請快滾",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b503e88480eb9102ef15fc134d4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A7%25BB%25E5%25B7%25A5%25E4%25B8%258A%25E8%25A1%2597%25E7%2588%25AD%25E5%258B%259E%25E6%25AC%258A-%25E5%2591%25A8%25E5%2580%25AA%25E5%25AE%2589%25E5%2597%2586-%25E4%25BD%25A0%25E5%2580%2591%25E6%25B2%2592%25E6%259C%2589%25E4%25BB%25BB%25E4%25BD%2595%25E7%259A%2584%25E6%259C%25AC%25E4%25BA%258B-%25E8%25A6%2581%25E9%25AC%25A7%25E4%25BA%258B%25E5%25B0%25B1%25E8%25AB%258B%25E5%25BF%25AB%25E6%25BB%25BE-043750315.html&c=1739176079069707294&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 20:38:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.oCJGPZrB2bkP4raUNaEXpA&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "教育部鼓勵私立技專設「長照機構」 教團有疑慮",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b51a2f14ec59ccc36a4738f8715&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6929%2f9949469&c=7853649589900663984&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 15:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.p4SRqX9KQOOpkKBUAHmBAg&pid=News"
+          },
+          {
+            "source": "台灣新聞雲",
+            "title": "金門長照推動3.0協調資源整合打造服務品質 讓長者安心在地安老",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b282b51a2f14ec59ccc36a4738f8715&url=https%3a%2f%2f886.news%2farchives%2f379079&c=9597642165006087044&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LDqP3aRSNmExqgR9MQjG4w&pid=News"
+          },
+          {
+            "source": "tw.stock",
+            "title": "家裡有人倒下卻請不起？外籍看護搶人大戰 資深喊價3萬、重症4萬難留人【移工薪資1】⁠",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a82cf0ad243d7b3e8ed6e594d7524&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E5%25AE%25B6%25E8%25A3%25A1%25E6%259C%2589%25E4%25BA%25BA%25E5%2580%2592%25E4%25B8%258B%25E5%258D%25BB%25E8%25AB%258B%25E4%25B8%258D%25E8%25B5%25B7%25EF%25BC%259F%25E5%25A4%2596%25E7%25B1%258D%25E7%259C%258B%25E8%25AD%25B7%25E6%2590%25B6%25E4%25BA%25BA%25E5%25A4%25A7%25E6%2588%25B0-%25E8%25B3%2587%25E6%25B7%25B1%25E5%2596%258A%25E5%2583%25B93%25E8%2590%25AC%25E3%2580%2581%25E9%2587%258D%25E7%2597%25874%25E8%2590%25AC%25E9%259B%25A3%25E7%2595%2599%25E4%25BA%25BA%25E3%2580%2590%25E7%25A7%25BB%25E5%25B7%25A5%25E8%2596%25AA%25E8%25B3%25871%25E3%2580%2591-060406277.html&c=4900293891459552289&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 22:04:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.MtwVVqwad5x_E2_c8fEnew&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "台灣外籍看護月薪2萬休假難！香港、日本、新加坡怎做？制度一次看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a82cf0ad243d7b3e8ed6e594d7524&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4068354&c=14278663948875981365&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 05:53:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.AG-K1fLlO1dsx21zhLHdrg&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "外籍看護照護空窗期人力解方 衛福部、勞動部下月推新試辦方案",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a82cf0ad243d7b3e8ed6e594d7524&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125096%2f9951751&c=8136349155379642224&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 10:37:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GMty9_KSXVJx0eI-vZWVBA&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "雇主團體指移工制度失衡長照3.0配套不足 石崇良：持續擴增預算",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a82d0ee20416dbdb704e24dccf898&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%259B%2587%25E4%25B8%25BB%25E5%259C%2598%25E9%25AB%2594%25E6%258C%2587%25E7%25A7%25BB%25E5%25B7%25A5%25E5%2588%25B6%25E5%25BA%25A6%25E5%25A4%25B1%25E8%25A1%25A1%25E9%2595%25B7%25E7%2585%25A73-0%25E9%2585%258D%25E5%25A5%2597%25E4%25B8%258D%25E8%25B6%25B3-%25E7%259F%25B3%25E5%25B4%2587%25E8%2589%25AF-%25E6%258C%2581%25E7%25BA%258C%25E6%2593%25B4%25E5%25A2%259E%25E9%25A0%2590%25E7%25AE%2597%2far-AA2k7Jpz&c=10850951101677152899&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 19:22:20 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.9O6EcHBApAlROwrxshXzvg&pid=News"
+          },
+          {
+            "pid": "cna",
+            "title": "居家醫療家庭醫師開意見書即可銜接長照 有望明年首季試辦",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a82d0ee20416dbdb704e24dccf898&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2fahel%2f202612220296.aspx&c=2026422183443150971&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 23:16:00 GMT"
+          }
+        ]
+      }
     }
   ]
 }
