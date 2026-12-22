@@ -81,5 +81,47 @@ class TestDynamicWindow(unittest.TestCase):
             self.assertEqual(last_dt.isoformat(), "2026-12-21T09:25:00+08:00")
 
 
+from pipeline.branch_sync import check_schedule_fallback
+
+    def test_schedule_fallback_skip_when_within_one_hour(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            today_dir = Path(tmp) / "today"
+            data_dir = today_dir / "data"
+            data_dir.mkdir(parents=True)
+
+            # 25 分鐘前剛執行過
+            write_json_file(
+                data_dir / "system_status.json",
+                {"updated_at": "2026-12-21T10:00:00+08:00"},
+            )
+            now_dt = datetime(2026, 12, 21, 10, 25, 0, tzinfo=TAIPEI_TZ)
+
+            res = check_schedule_fallback(today_dir, max_age_minutes=60, now_dt=now_dt)
+            self.assertTrue(res["skip_schedule"])
+            self.assertEqual(res["elapsed_minutes"], 25.0)
+
+    def test_schedule_fallback_run_when_over_one_hour_or_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            today_dir = Path(tmp) / "today"
+            data_dir = today_dir / "data"
+            data_dir.mkdir(parents=True)
+
+            # 1. 超過 1 小時（75 分鐘前執行） -> 備援需執行
+            write_json_file(
+                data_dir / "meta.json",
+                {"updated_at": "2026-12-21T09:00:00+08:00"},
+            )
+            now_dt = datetime(2026, 12, 21, 10, 15, 0, tzinfo=TAIPEI_TZ)
+            res = check_schedule_fallback(today_dir, max_age_minutes=60, now_dt=now_dt)
+            self.assertFalse(res["skip_schedule"])
+            self.assertEqual(res["elapsed_minutes"], 75.0)
+
+            # 2. 無任何歷史紀錄 -> 備援需執行
+            empty_today = Path(tmp) / "empty_today"
+            empty_today.mkdir()
+            res_empty = check_schedule_fallback(empty_today, max_age_minutes=60, now_dt=now_dt)
+            self.assertFalse(res_empty["skip_schedule"])
+
+
 if __name__ == "__main__":
     unittest.main()

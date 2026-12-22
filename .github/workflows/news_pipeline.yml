@@ -107,8 +107,19 @@ jobs:
           cache: "pip"
           cache-dependency-path: main-repo/requirements.txt
 
+      - name: Check schedule fallback (exit 0 if ran within 1 hour)
+        id: fallback_check
+        if: github.event_name == 'schedule'
+        env:
+          TZ: Asia/Taipei
+        run: |
+          python main-repo/scripts/pipeline/branch_sync.py check-schedule-fallback \
+            --today-dir today-repo \
+            --max-age-minutes 60 \
+            --github-output "$GITHUB_OUTPUT"
+
       - name: Install Python dependencies
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.fallback_check.outputs.skip_schedule != 'true'
         working-directory: main-repo
         run: |
           python -m pip install --upgrade pip
@@ -120,7 +131,7 @@ jobs:
 
       - name: Check & restore Firestore push-failure recovery spool (1-read check)
         id: recovery
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
         continue-on-error: true
         env:
           TZ: Asia/Taipei
@@ -136,7 +147,7 @@ jobs:
 
       - name: Seed workspace from archive_data and pages_publisher
         id: seed
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.fallback_check.outputs.skip_schedule != 'true'
         env:
           TZ: Asia/Taipei
         run: |
@@ -153,7 +164,7 @@ jobs:
         run: python scripts/pipeline/main.py --reset
 
       - name: Run news pipeline (git_branches mode — zero routine Firestore writes)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.fallback_check.outputs.skip_schedule != 'true'
         working-directory: main-repo
         env:
           TZ: Asia/Taipei
@@ -191,7 +202,7 @@ jobs:
 
       - name: Detect Taipei midnight rollover & consolidate past days into archive_data
         id: rollover
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
         env:
           TZ: Asia/Taipei
         run: |
@@ -207,7 +218,7 @@ jobs:
 
       - name: Export current run into today-repo (propagate past-day append_update to archive-repo)
         id: export_today
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
         env:
           TZ: Asia/Taipei
         run: |
@@ -220,7 +231,7 @@ jobs:
 
       - name: Push archive_data & pages_publisher with orphan rollover and Firestore recovery spool
         id: git_push
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
         env:
           TZ: Asia/Taipei
           STORAGE_MODE: git_branches
@@ -380,6 +391,7 @@ jobs:
           fi
 
       - name: Assemble unified GitHub Pages site (_site/)
+        if: steps.fallback_check.outputs.skip_schedule != 'true'
         env:
           TZ: Asia/Taipei
         run: |
@@ -390,10 +402,12 @@ jobs:
             --site-dir _site
 
       - name: Upload GitHub Pages artifact
+        if: steps.fallback_check.outputs.skip_schedule != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
+        if: steps.fallback_check.outputs.skip_schedule != 'true'
         id: deployment
         uses: actions/deploy-pages@v4

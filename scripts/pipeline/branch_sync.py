@@ -771,6 +771,48 @@ def detect_rollover(today_dir: Path, now_dt: datetime | None = None) -> dict[str
     }
 
 
+def check_schedule_fallback(
+    today_dir: Path,
+    max_age_minutes: int = 60,
+    *,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    檢查今日分支中前次執行時間戳記是否在指定時間（預設 60 分鐘）內。
+    若一小時內已有執行紀錄，回傳 skip_schedule=True，使 GitHub 排程作為備援略過執行。
+    """
+    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    data_root = _today_data_root(today_dir)
+
+    last_dt: datetime | None = None
+    for p in (data_root / "system_status.json", data_root / "meta.json"):
+        if p.is_file():
+            d = load_json_dict(p)
+            dt = _parse_iso_dt(d.get("updated_at"))
+            if dt:
+                last_dt = dt
+                break
+
+    if not last_dt:
+        return {"skip_schedule": False, "reason": "no_prior_record"}
+
+    diff_minutes = (local_dt - last_dt).total_seconds() / 60
+    if 0 <= diff_minutes < max_age_minutes:
+        print(f"[備援排程] 過去 {diff_minutes:.1f} 分鐘前已有執行紀錄（小於 {max_age_minutes} 分鐘），外部呼叫正常，備援排程退出 (exit 0)。")
+        return {
+            "skip_schedule": True,
+            "elapsed_minutes": round(diff_minutes, 1),
+            "last_run_at": last_dt.isoformat(timespec="seconds"),
+        }
+
+    print(f"[備援排程] 距前次執行已 {diff_minutes:.1f} 分鐘（超過 {max_age_minutes} 分鐘），觸發備援補跑機制。")
+    return {
+        "skip_schedule": False,
+        "elapsed_minutes": round(diff_minutes, 1),
+        "last_run_at": last_dt.isoformat(timespec="seconds"),
+    }
+
+
 def consolidate_past_days_to_archive(
     today_dir: Path,
     archive_dir: Path,
@@ -1559,6 +1601,11 @@ def main() -> None:
 
     sub.add_parser("clear-recovery", help="確認推送全部成功後清空 Firestore 救援暫存")
 
+    p_check = sub.add_parser("check-schedule-fallback", help="檢查前次執行是否在一小時內以決定備援排程是否略過")
+    p_check.add_argument("--today-dir", required=True)
+    p_check.add_argument("--max-age-minutes", type=int, default=60)
+    p_check.add_argument("--github-output", default="")
+
     args = parser.parse_args()
     out: dict[str, Any] = {}
 
@@ -1640,6 +1687,18 @@ def main() -> None:
         )
     elif args.cmd == "clear-recovery":
         out = clear_recovery_bundle()
+    elif args.cmd == "check-schedule-fallback":
+        out = check_schedule_fallback(
+            Path(args.today_dir),
+            max_age_minutes=int(args.max_age_minutes or 60),
+        )
+        _write_gh_outputs(
+            args.github_output,
+            {
+                "skip_schedule": bool(out.get("skip_schedule")),
+                "elapsed_minutes": out.get("elapsed_minutes", 0),
+            },
+        )
 
     print(json.dumps(out, ensure_ascii=False))
 

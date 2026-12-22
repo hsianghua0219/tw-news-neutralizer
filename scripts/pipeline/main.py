@@ -41,11 +41,13 @@ from pipeline.triage import (
     apply_post_routing,
     collect_candidates,
     filter_raw_candidates,
+    find_last_pipeline_run_time,
     resolve_rss_window_minutes,
     run_triage,
 )
 from tools.tool_ai import now_taipei, parse_iso_taipei
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
+import os
 
 
 def parse_args() -> argparse.Namespace:
@@ -57,6 +59,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--neutralize", action="store_true", help="僅執行第二階段正刊長文生成")
     parser.add_argument("--full", action="store_true", help="完整執行摘要 ＋ 正刊長文 ＋ 議題追蹤")
     parser.add_argument("--summary", action="store_true", help="執行 24 小時新聞摘要懶人包管線（存入 Firestore，不寫回 GitHub）")
+    parser.add_argument("--fallback-check", action="store_true", help="若一小時內已有執行紀錄則 exit 0（備援排程模式）")
     parser.add_argument("--skip-topic", action="store_true", help="略過議題追蹤")
     parser.add_argument("--force-topic", action="store_true", help="忽略每日一次限制，強制執行議題追蹤")
     parser.add_argument("--enable-fulltext", action="store_true", help="對搜尋連結啟用 trafilatura 正文擷取與壓縮")
@@ -105,6 +108,16 @@ def main() -> None:
         return
 
     run_dt = now_taipei()
+
+    # 備援排程檢查：若開啟 --fallback-check 或 GITHUB_EVENT_NAME 為 schedule，且一小時內已有執行紀錄，直接 exit 0
+    if args.fallback_check or os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        last_dt = find_last_pipeline_run_time(docs_dir=args.docs_dir)
+        if last_dt:
+            diff_minutes = (run_dt - last_dt).total_seconds() / 60
+            if 0 <= diff_minutes < 60:
+                print(f"[備援排程] 過去一小時內已有執行紀錄（距今 {diff_minutes:.1f} 分鐘），外部呼叫正常，退出執行 (exit 0)。")
+                return
+
     run_label = sanitize_slot_name(args.slot or run_dt.strftime("run_%H%M"))
     articles_dir = (Path(args.docs_dir) / "articles").as_posix()
     topics_file = (Path(args.docs_dir) / "topics.json").as_posix()
