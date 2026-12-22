@@ -1,134 +1,98 @@
 {
-  "updated_at": "2026-12-21T21:35:53+08:00",
-  "monthly_usage": {
-    "26/12": 1611188
-  },
-  "edition_total_count": 126,
-  "daily_reset_hour": 0,
-  "last_github_sync_at": "2026-12-22T05:32:45+08:00",
-  "digest_count": 8,
-  "writer_model": "gemini-3.5-flash-lite / gemini-3.6-flash / gemini-3-flash-preview",
-  "recent_editions": [
-    {
-      "date": "26/12/21",
-      "cycle_date": "26/12/21",
-      "slot": "run_2135",
-      "generated_at": "2026-12-21T21:35:53+08:00",
-      "article_count": 9,
-      "digest_count": 8,
-      "edition_count": 1,
-      "total_tokens": 20720,
-      "edition_file": "./editions/26/12/21/latest.json"
-    },
-    {
-      "date": "26/12/20",
-      "cycle_date": "26/12/20",
-      "slot": "run_2054",
-      "generated_at": "2026-12-20T20:54:45+08:00",
-      "article_count": 5,
-      "digest_count": 5,
-      "edition_count": 0,
-      "total_tokens": 18796,
-      "edition_file": "./editions/26/12/20/latest.json"
-    },
-    {
-      "date": "26/12/19",
-      "cycle_date": "26/12/19",
-      "slot": "run_2331",
-      "generated_at": "2026-12-19T23:31:24+08:00",
-      "article_count": 2,
-      "digest_count": 2,
-      "edition_count": 0,
-      "total_tokens": 19259,
-      "edition_file": "./editions/26/12/19/latest.json"
-    },
-    {
-      "date": "26/12/18",
-      "cycle_date": "26/12/18",
-      "slot": "run_1827",
-      "generated_at": "2026-12-18T18:27:05+08:00",
-      "article_count": 21,
-      "digest_count": 18,
-      "edition_count": 3,
-      "total_tokens": 43484,
-      "edition_file": "./editions/26/12/18/latest.json"
-    },
-    {
-      "date": "26/12/17",
-      "cycle_date": "26/12/17",
-      "slot": "run_2210",
-      "generated_at": "2026-12-17T22:10:59+08:00",
-      "article_count": 7,
-      "digest_count": 4,
-      "edition_count": 3,
-      "total_tokens": 22198,
-      "edition_file": "./editions/26/12/17/latest.json"
-    },
-    {
-      "date": "26/12/16",
-      "cycle_date": "26/12/16",
-      "slot": "run_2305",
-      "generated_at": "2026-12-16T23:05:07+08:00",
-      "article_count": 38,
-      "digest_count": 35,
-      "edition_count": 3,
-      "total_tokens": 44726,
-      "edition_file": "./editions/26/12/16/latest.json"
-    }
-  ],
-  "latest_edition": {
-    "date": "26/12/21",
-    "cycle_date": "26/12/21",
-    "slot": "run_2135",
-    "generated_at": "2026-12-21T21:35:53+08:00",
-    "article_count": 9,
-    "digest_count": 8,
-    "edition_count": 1,
-    "total_tokens": 20720,
-    "edition_file": "./editions/26/12/21/latest.json"
-  },
-  "latest_article_count": 9,
-  "edition_count": 1,
+  "v": 2,
+  "updated_at": "2026-12-22T23:30:47+08:00",
+  "last_github_sync_at": "2026-12-23T04:57:02+08:00",
+  "active_date": "2026-12-22",
+  "edition_total_count": 139,
   "total_usage": {
-    "prompt_tokens": 18132,
-    "candidates_tokens": 2588,
-    "total_tokens": 20720
+    "total_tokens": 13945
+  },
+  "monthly_usage": {
+    "26/12": 2135475
   },
   "ai_summary_24h": {
-    "updated_at": "2026-12-21T21:35:53+08:00",
-    "window_label": "2026年12月21日 重點摘要",
-    "lead_summary": "今日台灣社會焦點集中於數位資訊安全與地緣政治議題。中共機器人帳號與假帳號操弄短影音之現象引發高度關注，相關政治人物指出其對台灣社會對立的影響，並預期未來將針對移工議題進行攻防。產業方面，AI技術持續帶動台股大市值龍頭企業的估值回歸基本面，金融業如國票金亦公布年度盈餘數據。此外，藏台關係因達賴喇嘛轉世議題持續受到國際與國會關注，展現台灣在捍衛自主權與面對中國干預時的立場。",
+    "updated_at": "2026-12-22T23:30:47+08:00",
+    "window_label": "2026年12月22日 重點摘要",
+    "lead_summary": "今日台灣社會呈現數位趨勢回顧與產業結構轉型交織的景象。一方面，Google 年度搜尋趨勢揭示了 AI 工具與特定流行文化對大眾資訊獲取模式的深遠影響；另一方面，台灣移動經濟正迎來關鍵轉折，租車產業在數位平台與跨界結盟的驅動下，正經歷激烈的商業洗牌。隨著 iRent 與 WeMo 結盟，以及 GoShare 的競爭，傳統租車模式正加速向智慧化、共享化的移動服務轉型，反映出全球百億美元移動經濟對在地市場的衝擊與重塑。",
     "highlights": [
       {
-        "category": "政策",
-        "text": "針對中共機器人帳號操弄台灣輿論及假帳號激化對立之現象，外交部與政治人士關注其對社會穩定之影響。"
-      },
-      {
-        "category": "民生",
-        "text": "桃園機場推動自行車組裝服務，旨在提升旅客環島旅遊的便利性與交通接駁效率。"
-      },
-      {
         "category": "產業",
-        "text": "AI浪潮引領台股進入大市值新時代，市場焦點轉向龍頭企業基本面與估值回歸。"
+        "text": "台灣租車市場面臨數位轉型洗牌，iRent 透過結盟 WeMo 強化生態系，與 GoShare 展開激烈競爭。"
+      },
+      {
+        "category": "數位趨勢",
+        "text": "2026年度 Google 搜尋趨勢顯示，AI 工具與特定流行語已成為大眾資訊檢索的核心驅動力。"
+      },
+      {
+        "category": "經濟",
+        "text": "和運前三季營收突破 227 億元，顯示移動經濟在數位化轉型過程中仍保有強勁的成長動能。"
       }
     ],
     "full_sections": [
       {
-        "category": "數位安全與政治",
-        "headline": "假帳號操弄短影音與中共機器人帳號激化對立",
-        "summary": "今日多項報導指出，數位資訊戰威脅台灣社會穩定。杜奕瑾揭露九合一選舉前假帳號影片暴增至五千餘支，且社群平台反應有限；同時，吳釗燮指出中共機器人帳號正積極激化台灣內部對立，並預警選後將針對移工議題展開新一輪的輿論攻防，顯示數位操弄已成為影響台灣政治生態的重要變數。"
+        "category": "產業",
+        "headline": "台灣租車市場大洗牌：數位平台與跨界結盟重塑移動經濟",
+        "summary": "隨著全球移動經濟規模邁向千億美元，台灣租車產業正經歷結構性變革。和運前三季營收表現強勁，達 227 億元，顯示市場需求穩定。然而，競爭態勢已從傳統租車轉向數位平台對決，iRent 透過與 WeMo 結盟強化智慧移動生態系，試圖與 GoShare 等數位原生平台抗衡。此一趨勢反映出消費者對於共享、即時與智慧化移動服務的需求日益增加，傳統業者必須加速數位轉型以應對市場洗牌。"
       },
       {
-        "category": "產業與金融",
-        "headline": "AI驅動台股結構轉型與金融業盈餘表現",
-        "summary": "受AI技術發展影響，台股市場呈現大市值龍頭企業主導的新格局，投資者趨向重視企業基本面。在金融領域，國票金公布1至11月稅後盈餘為37.7億元，EPS達1.03元，反映金融業穩健的獲利能力。此外，國際大宗商品與馬股異動亦為今日市場關注的延伸動態。"
-      },
-      {
-        "category": "地緣政治",
-        "headline": "藏台關係與達賴喇嘛轉世議題之國際角力",
-        "summary": "藏台連線成立十週年之際，面對中國企圖干預達賴喇嘛轉世之爭議，台灣國會強調捍衛自主權之立場。同時，因達賴喇嘛相關因素導致《沙丘3》在中國上映受阻，學者分析此現象反映出中國在處理敏感宗教與政治議題時的強烈反應機制。"
+        "category": "數位趨勢",
+        "headline": "2026 Google 年度搜尋趨勢：AI 工具與流行文化主導資訊流",
+        "summary": "根據 Google 年度搜尋趨勢回顧，2026 年的資訊檢索行為展現出明顯的技術導向。AI 工具的普及不僅改變了使用者提問的方式，更深刻影響了資訊分發的邏輯。此外，特定流行語與人物的搜尋熱度，反映出數位社群對文化議題的快速反應力。這項趨勢顯示，數位時代的資訊傳播已從單向檢索，轉向由 AI 驅動與社群文化高度結合的複雜互動模式。"
       }
     ]
   },
-  "active_date": "2026-12-21"
+  "latest_edition": {
+    "date": "26/12/22",
+    "digest_count": 5,
+    "total_tokens": 13945,
+    "generated_at": "2026-12-22T23:30:47+08:00"
+  },
+  "recent_editions": [
+    {
+      "date": "26/12/22",
+      "digest_count": 5,
+      "total_tokens": 13945,
+      "generated_at": "2026-12-22T23:30:47+08:00"
+    },
+    {
+      "date": "26/12/21",
+      "edition_count": 1,
+      "digest_count": 8,
+      "total_tokens": 20720,
+      "generated_at": "2026-12-21T21:35:53+08:00"
+    },
+    {
+      "date": "26/12/20",
+      "digest_count": 5,
+      "total_tokens": 18796,
+      "generated_at": "2026-12-20T20:54:45+08:00"
+    },
+    {
+      "date": "26/12/19",
+      "digest_count": 2,
+      "total_tokens": 19259,
+      "generated_at": "2026-12-19T23:31:24+08:00"
+    },
+    {
+      "date": "26/12/18",
+      "edition_count": 3,
+      "digest_count": 18,
+      "total_tokens": 43484,
+      "generated_at": "2026-12-18T18:27:05+08:00"
+    },
+    {
+      "date": "26/12/17",
+      "edition_count": 3,
+      "digest_count": 4,
+      "total_tokens": 22198,
+      "generated_at": "2026-12-17T22:10:59+08:00"
+    },
+    {
+      "date": "26/12/16",
+      "edition_count": 3,
+      "digest_count": 35,
+      "total_tokens": 44726,
+      "generated_at": "2026-12-16T23:05:07+08:00"
+    }
+  ]
 }
