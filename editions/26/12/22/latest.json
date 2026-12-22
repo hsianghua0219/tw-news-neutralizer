@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/22",
-  "updated_at": "2026-12-23T04:51:48+08:00",
+  "updated_at": "2026-12-23T07:00:39+08:00",
   "editions": [
     {
       "fp": "1222_川習會_外交爭議",
@@ -781,8 +781,8 @@
       "category": "科技",
       "tag": "晶片管制",
       "published_at": "2026-12-22T06:31:51+08:00",
-      "updated_at": "2026-12-22T23:00:44+08:00",
-      "background": "美國聯邦眾議院於21日以331票對0票的一致表決結果，通過《2026年出口管制現代化法案》等重大法案，旨在加強對人工智慧（AI）技術至關重要的半導體晶片與設備出口管制，防堵先進晶片流向中國、俄羅斯等競爭對手國家。這項立法被視為美國國會多年來遏止先進晶片外流的最重大舉措之一，內容除進一步限制輝達（NVIDIA）等美企對中國市場的銷售設限外，也要求美國政府更積極尋求盟友協助，針對半導體製造設備（如ASML、TEL、Nikon等設備商）的銷售與維修加強管制，甚至連台積電等晶代工廠的產能分配與應用也受到高度關注與規範。隨著法案在眾議院全票通過，接下來將正式送交總統川普簽署。然而，外界關注川普過去曾對此類嚴格限制措施表達反對立場，未來是否可能動用否決權仍具變數。此外，歐盟對此表達遺憾，強調反對任何損害歐盟及成員國利益的措施，並呼籲美國應基於相互尊重進行對話。此法案的落實預計將對全球半導體供應鏈、設備商營運及美中貿易動態帶來實質衝擊。\n\n【後續進展｜12/22 15:30】針對美國國會通過晶片出口管制法案並討論強制AI晶片內建GPS追蹤等機制，我國經濟部回應表示，台灣企業依客戶設計與需求進行生產且不直接參與後續銷售，高階AI晶片追蹤功能原則由美系IC設計業者主導，將待法案正式拍板後適時提供法遵諮詢與協助。\n\n【後續進展｜12/22 23:00】美國國會通過AI晶片出口管制法案後，引發市場對全球供應鏈及科技產業衝擊的恐慌情緒，導致那斯達克期貨重挫，台指期夜盤隨之狂瀉逾800點，台積電ADR與輝達盤前股價亦同步下跌超過5%。",
+      "updated_at": "2026-12-23T07:00:39+08:00",
+      "background": "美國聯邦眾議院於21日以331票對0票的一致表決結果，通過《2026年出口管制現代化法案》等重大法案，旨在加強對人工智慧（AI）技術至關重要的半導體晶片與設備出口管制，防堵先進晶片流向中國、俄羅斯等競爭對手國家。這項立法被視為美國國會多年來遏止先進晶片外流的最重大舉措之一，內容除進一步限制輝達（NVIDIA）等美企對中國市場的銷售設限外，也要求美國政府更積極尋求盟友協助，針對半導體製造設備（如ASML、TEL、Nikon等設備商）的銷售與維修加強管制，甚至連台積電等晶代工廠的產能分配與應用也受到高度關注與規範。隨著法案在眾議院全票通過，接下來將正式送交總統川普簽署。然而，外界關注川普過去曾對此類嚴格限制措施表達反對立場，未來是否可能動用否決權仍具變數。此外，歐盟對此表達遺憾，強調反對任何損害歐盟及成員國利益的措施，並呼籲美國應基於相互尊重進行對話。此法案的落實預計將對全球半導體供應鏈、設備商營運及美中貿易動態帶來實質衝擊。\n\n【後續進展｜12/22 15:30】針對美國國會通過晶片出口管制法案並討論強制AI晶片內建GPS追蹤等機制，我國經濟部回應表示，台灣企業依客戶設計與需求進行生產且不直接參與後續銷售，高階AI晶片追蹤功能原則由美系IC設計業者主導，將待法案正式拍板後適時提供法遵諮詢與協助。\n\n【後續進展｜12/22 23:00】美國國會通過AI晶片出口管制法案後，引發市場對全球供應鏈及科技產業衝擊的恐慌情緒，導致那斯達克期貨重挫，台指期夜盤隨之狂瀉逾800點，台積電ADR與輝達盤前股價亦同步下跌超過5%。\n\n【後續進展｜12/23 07:00】受美國國會通過晶片出口管制法案衝擊，輝達（NVIDIA）股價下跌4%、AMD重挫7%，拖累美股四大指數全面收黑，費城半導體指數更大跌4.57%，台積電ADR亦跌逾3%。此市場效應隨之波及亞股與台股，導致台指期一度大跌873點，市場高度關注後續AI供應鏈表現及指數支撐力道。",
       "notice": "法案尚待美國總統簽署，實際執行細節與追蹤技術落實方式仍有待美方進一步釐清。",
       "image": "http://www.bing.com/th?id=ONUT.QVusoXCLq_taTAGRC57eIg&pid=News",
       "perspectives": [
@@ -807,10 +807,16 @@
             "指出高階AI晶片追蹤功能原則上由美系IC設計業者主導開發",
             "將待美方法案拍板與細節明朗後，適時提供相關業者法遵諮詢與協助"
           ]
+        },
+        {
+          "actor": "台股法人與市場分析",
+          "points": [
+            "指出美國晶片管制法案對AI相關個股與供應鏈營運帶來實質衝擊，牽動美股四大指數與費半指數走弱，進而引發台股盤中大幅震盪與期指重挫，後續市況仍需密切觀察企業獲利表現與指數支撐力道。"
+          ]
         }
       ],
       "google_hot_rank": 1,
-      "importance_score": 86.0,
+      "importance_score": 92.0,
       "google_hot_score": 20.0,
       "updates": [
         {
@@ -820,10 +826,15 @@
         {
           "note": "美國國會通過AI晶片出口管制法案後，引發市場對全球供應鏈及科技產業衝擊的恐慌情緒，導致那斯達克期貨重挫，台指期夜盤隨之狂瀉逾800點，台積電ADR與輝達盤前股價亦同步下跌超過5%。",
           "at": "2026-12-22T23:00:44+08:00"
+        },
+        {
+          "note": "受美國國會通過晶片出口管制法案衝擊，輝達（NVIDIA）股價下跌4%、AMD重挫7%，拖累美股四大指數全面收黑，費城半導體指數更大跌4.57%，台積電ADR亦跌逾3%。此市場效應隨之波及亞股與台股，導致台指期一度大跌873點，市場高度關注後續AI供應鏈表現及指數支撐力道。",
+          "at": "2026-12-23T07:00:39+08:00"
         }
       ],
       "merged_from_fps": [
-        "1222_美晶片管制_眾院法案"
+        "1222_美晶片管制_眾院法案",
+        "1223_台股震盪_AI晶片管制"
       ],
       "sources": {
         "adopted": [
@@ -844,6 +855,12 @@
             "title": "台股挫咧等 晶片管制法案恐慌 那指期貨重挫 台指期狂瀉逾800點",
             "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50b2wxSkQyQUZsNWFBZnJ1Z3ZaS21UOWVwVDREZkI3MWg0RklodFd4TXU0NWI3eUJWSE1kSkc2R3hoUDJscnJJeUZCNjhUbnB6d2xWSlpXeFJldnM5dnhV0gFkQVVfeXFMTnVyVW8xMFFVSmpHUnRhc251THdFX3c0WG5VTjVfRmpzSXc4TllCRGVXRVktSEN2ZFh0T2hpMi1XelBMelZ4OURKampfbzU3dm5OLTJTQy04RXN4UkJpdUx6d2N5Qg?oc=5",
             "published_at": "2026-12-22T21:11:00+08:00"
+          },
+          {
+            "pid": "ltn",
+            "title": "輝達跌4％AMD重挫7％ 台指期一度狂瀉873點 台股週三拚力守38000點",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA4MzBlakw5QWxfUjNRcE1uSXR4ZzNQbTdDTWw0YkN5T1ZtcGRudGpGVFRoOEloUTdzd3BYM09MMno0WHJ0ZUw5ZHFBcS1yOHBHRi0yTnlpU0NrdUE0MGVB0gFkQVVfeXFMTi02MTlmMlJtM3B1Q1p0eTc5WXNyQUY5RmFKS1RMVnBERm56dUpiUVRDMldBUGRON1hYN2RBa1lwSzJTTXZHNkQ1ZkNTNTJJbGdjSlBtdVZ2UHBWMU5tUTNocUVJTQ?oc=5",
+            "published_at": "2026-12-23T01:05:59+08:00"
           }
         ],
         "related": [
@@ -951,6 +968,41 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a90ac6f1c4fdb95eccb6b2e1b935c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261222700851-430201&c=4866013815118225121&mkt=zh-tw",
             "published_at": "Mon, 21 Dec 2026 16:00:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+          },
+          {
+            "source": "MoneyDJ理財網",
+            "title": "美晶片管制案331比0過關 台股聖誕前叩關4萬點?",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b014768c541c181aa8f39f3b5878b&url=https%3a%2f%2fwww.moneydj.com%2fkmdj%2fnews%2fNewsHome.aspx&c=5877978662793488430&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.TKYivG8u9kgvoPm048E23g&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "AI晶片出口管制法案衝擊！美股早盤費半全線崩 台指期挫600點",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b014768c541c181aa8f39f3b5878b&url=https%3a%2f%2fwww.nownews.com%2fcat%2ffinance%2f&c=2106475646412538848&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 10:37:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.vTMsiMHSuj9FZD32VbwW_w&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "AI行情還沒結束！投顧估台股明年高點上看5萬5 8大族群成焦點",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b014768c541c181aa8f39f3b5878b&url=https%3a%2f%2fnews.tvbs.com.tw%2fmoney%2f4068967&c=7689806001767504482&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 08:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.pUBJ1uv3y9AGrPy7Eqk1dg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美眾院331比0通過AI晶片出口管制法案！郭明錤：川普政府面臨究責壓力，示警2027年半導體三大風險",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b0148eb874be18eca5dd405e37bb5&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E7%259C%25BE%25E9%2599%25A2331%25E6%25AF%25940%25E9%2580%259A%25E9%2581%258Eai%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E6%25B3%2595%25E6%25A1%2588-%25E9%2583%25AD%25E6%2598%258E%25E9%258C%25A4-%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25BF%25E5%25BA%259C%25E9%259D%25A2%25E8%2587%25A8%25E7%25A9%25B6%25E8%25B2%25AC%25E5%25A3%2593%25E5%258A%259B-%25E7%25A4%25BA%25E8%25AD%25A62027%25E5%25B9%25B4%25E5%258D%258A%25E5%25B0%258E%25E9%25AB%2594%25E4%25B8%2589%25E5%25A4%25A7%25E9%25A2%25A8%25E9%259A%25AA-194159987.html&c=8569996119809787037&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 11:41:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.OmmFFtCJf51HrHhhYEGShQ&pid=News"
+          },
+          {
+            "source": "優分析 UAnalyze",
+            "title": "AI晶片出口管制法案送交白宮 川普未承諾簽署",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b0148eb874be18eca5dd405e37bb5&url=https%3a%2f%2fuanalyze.com.tw%2farticles%2f4307364762&c=3956163364777257497&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 08:23:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.QADDK_CWdpJwwp-bY_U24Q&pid=News"
           }
         ]
       }
