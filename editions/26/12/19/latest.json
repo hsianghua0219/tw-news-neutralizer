@@ -1,20 +1,18 @@
 {
+  "v": 2,
   "date": "26/12/19",
-  "slot": "daily_sync",
-  "generated_at": "2026-12-21T13:20:47+08:00",
-  "count": 10,
-  "digest_count": 0,
-  "edition_count": 10,
-  "inline_bundle": true,
-  "articles": [
+  "updated_at": "2026-12-23T07:30:44+08:00",
+  "editions": [
     {
       "fp": "1219_民眾黨主席_黃國昌連任",
-      "content_type": "edition",
       "title": "黃國昌獲6141票連任民眾黨主席 宣示備戰2028並落實藍白地方合作",
       "category": "政治",
       "tag": "民眾黨",
       "published_at": "2026-12-19T19:17:48+08:00",
+      "updated_at": "2026-12-19T22:52:17+08:00",
       "background": "台灣民眾黨於19日舉行第三屆黨主席暨第四屆黨員代表選舉，現任黨主席黃國昌在無競爭對手的情況下，以同額競選方式獲得6,141票，順利連任。本次選舉採取黨員線上直選方式進行，黃國昌於選後表示，此次選舉結果是民眾黨迎向2028年大選、開創新局的「集結號角」，並強調將持續延續創黨主席柯文哲的理念與精神，帶領團隊向光前行。根據開票數據顯示，黃國昌本次得票數為6,141票，相較於去年2月黨主席補選時取得的8,903票，減少了2,762票。外界分析指出，得票數下滑可能與同額競選缺乏競爭激勵，以及黨內投票率波動有關。儘管票數有所減少，黃國昌仍對黨員的支持表達感謝，並宣示「真正的挑戰才剛開始」，未來將致力於帶領團隊備戰2028年大選。在政黨合作與地方布局方面，民眾黨近期展現出與國民黨「聯合治理」的趨勢。隨著雙北小內閣人事調整，民眾黨秘書長周榆修獲推薦出任新北市副市長，台北市議會黨團成員劉瀛仁則出任台北市公訓處處長。據了解，此項人事安排由黃國昌分別向新北市長當選人李四川及台北市長蔣萬安推薦，旨在落實藍白地方合作。政治評論員單厚之認為，這類人事借將與合作模式，有助於增加民眾黨在政壇的籌碼與實質影響力。然而，民眾黨的發展仍面臨外部挑戰與質疑。民進黨立委林楚茵針對民眾黨近期擬查核相關研究案的立場提出批評，質疑其標準不一，並以過去言論對照現今作為。此外，針對民眾黨在立法院的索資要求，民進黨相關人士亦提出應比照辦理的訴求。面對政敵攻勢，黃國昌則維持強硬立場，強調黨團運作將持續監督政府，並在柯文哲奠定的基礎上擴大社會支持。",
+      "notice": "政黨內部選舉得票數受投票率、競爭程度及黨員基數變動影響，解讀數據時應併同考量同額競選之背景。",
+      "image": "http://www.bing.com/th?id=ONUT.ZrU66ihErzLeDBfxH2-tRQ&pid=News",
       "perspectives": [
         {
           "actor": "黃國昌（民眾黨主席）",
@@ -46,148 +44,67 @@
           ]
         }
       ],
-      "notice": "政黨內部選舉得票數受投票率、競爭程度及黨員基數變動影響，解讀數據時應併同考量同額競選之背景。",
-      "needs_followup": false,
-      "sources": [
-        {
-          "title": "黃國昌連任民眾黨主席 較上屆對決蔡壁如大減2762票",
-          "published_at": "2026-12-19T19:17:48+08:00",
-          "role": "整合採納",
-          "tag": "整合採納",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5EZjZPZGVqYTVhcFg4Rm1IU0N1SFNMRkk4NWl4dEZHOGR3emI4WlpWLVRKbHFiTWxmR1I0TlVfbjNOMVk2aDNOTEpNR1NEYWxMRG5UR19uTGtpR092RUpaejBIRGlyUkNKNWfSAW9BVV95cUxNQ2t5cWhKWDdCbFFGbFI4Vnd0WEZXRjljUGRqZ1B5MXJ0WHZVdy1NRlo3aXdsT2lrRnJnbXJ2dUNGS0ZEeHRkSVRQT1NDRi0wZFZKajZoU0p5MzM3eGVJUi0tSlB0RWVTRVJ4cWdycnM?oc=5",
-          "publisher_id": "ltn",
-          "source": "自由時報"
-        },
-        {
-          "publisher_id": "udn",
-          "source": "聯合新聞網",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9950670&c=319533886446502181&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.ZrU66ihErzLeDBfxH2-tRQ&pid=News",
-          "title": "幕後／雙北小內閣納民眾黨人馬 黃國昌割愛落實藍白聯合治理",
-          "published_at": "Fri, 18 Dec 2026 23:05:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "source": "東森新聞",
-          "published_at": "Fri, 18 Dec 2026 22:39:00 GMT",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.hi7RvLIDs1ip5x3Homh3Qw&pid=News",
-          "title": "黃國昌連任民眾黨主席 本人喊：真正挑戰才開始",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fpolitics%2f586506&c=7407266981836844753&mkt=zh-tw",
-          "tag": "相關新聞",
-          "publisher_id": "ebc"
-        },
-        {
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Sat, 19 Dec 2026 03:49:00 GMT",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C6141%25E7%25A5%25A8%25E9%2580%25A3%25E4%25BB%25BB%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25B8%25AD-%25E5%2596%258A%25E8%25A9%25B1%25E8%25BF%258E%25E5%2590%25912028-%25E6%258C%2591%25E6%2588%25B0%25E7%258F%25BE%25E5%259C%25A8%25E6%2589%258D%25E9%2596%258B%25E5%25A7%258B-114900712.html&c=15508253679326674462&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.uJa7IMxPOKyWeALfxKKFWQ&pid=News",
-          "title": "黃國昌6141票連任民眾黨主席 喊話迎向2028：挑戰現在才開始"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 22:39:00 GMT",
-          "publisher_id": "ebc",
-          "source": "東森新聞",
-          "role": "相關新聞",
-          "title": "黃國昌連任民眾黨主席 本人喊：真正挑戰才開始",
-          "image": "http://www.bing.com/th?id=ONUT.hi7RvLIDs1ip5x3Homh3Qw&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a466a5848b789afa24895a587ed&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fpolitics%2f586506&c=7407266981836844753&mkt=zh-tw",
-          "tag": "相關新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a466a5848b789afa24895a587ed&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2580%25A3%25E4%25BB%25BB%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25B8%25AD-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C-%25E5%2590%25B9%25E9%259F%25BF%25E8%25BF%258E%25E5%2590%25912028%25E9%259B%2586%25E7%25B5%2590%25E8%2599%259F%25E8%25A7%2592%2far-AA2jVXP3&c=2814428146978331585&mkt=zh-tw",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 04:11:57 GMT",
-          "source": "中央社 on MSN",
-          "publisher_id": "cna",
-          "image": "http://www.bing.com/th?id=ONUT.JkobQlTw_e6agEkSWafsiQ&pid=News",
-          "title": "連任民眾黨主席 黃國昌：吹響迎向2028集結號角"
-        }
-      ],
-      "source_names": [
-        "自由時報",
-        "聯合新聞網",
-        "東森新聞",
-        "Yahoo奇摩新聞",
-        "中央社 on MSN"
-      ],
-      "publisher_ids": [
-        "ltn",
-        "udn",
-        "ebc",
-        "cna"
-      ],
-      "related_links": [
-        {
-          "image": "http://www.bing.com/th?id=ONUT.ZrU66ihErzLeDBfxH2-tRQ&pid=News",
-          "title": "幕後／雙北小內閣納民眾黨人馬 黃國昌割愛落實藍白聯合治理",
-          "published_at": "Fri, 18 Dec 2026 23:05:00 GMT",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9950670&c=319533886446502181&mkt=zh-tw",
-          "source": "聯合新聞網",
-          "publisher_id": "udn",
-          "role": "相關新聞"
-        },
-        {
-          "source": "東森新聞",
-          "published_at": "Fri, 18 Dec 2026 22:39:00 GMT",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fpolitics%2f586506&c=7407266981836844753&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.hi7RvLIDs1ip5x3Homh3Qw&pid=News",
-          "title": "黃國昌連任民眾黨主席 本人喊：真正挑戰才開始",
-          "publisher_id": "ebc",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C6141%25E7%25A5%25A8%25E9%2580%25A3%25E4%25BB%25BB%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25B8%25AD-%25E5%2596%258A%25E8%25A9%25B1%25E8%25BF%258E%25E5%2590%25912028-%25E6%258C%2591%25E6%2588%25B0%25E7%258F%25BE%25E5%259C%25A8%25E6%2589%258D%25E9%2596%258B%25E5%25A7%258B-114900712.html&c=15508253679326674462&mkt=zh-tw",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Sat, 19 Dec 2026 03:49:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.uJa7IMxPOKyWeALfxKKFWQ&pid=News",
-          "title": "黃國昌6141票連任民眾黨主席 喊話迎向2028：挑戰現在才開始"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 22:39:00 GMT",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a466a5848b789afa24895a587ed&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fpolitics%2f586506&c=7407266981836844753&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "東森新聞",
-          "publisher_id": "ebc",
-          "image": "http://www.bing.com/th?id=ONUT.hi7RvLIDs1ip5x3Homh3Qw&pid=News",
-          "title": "黃國昌連任民眾黨主席 本人喊：真正挑戰才開始"
-        },
-        {
-          "publisher_id": "cna",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a466a5848b789afa24895a587ed&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2580%25A3%25E4%25BB%25BB%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25B8%25AD-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C-%25E5%2590%25B9%25E9%259F%25BF%25E8%25BF%258E%25E5%2590%25912028%25E9%259B%2586%25E7%25B5%2590%25E8%2599%259F%25E8%25A7%2592%2far-AA2jVXP3&c=2814428146978331585&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "中央社 on MSN",
-          "image": "http://www.bing.com/th?id=ONUT.JkobQlTw_e6agEkSWafsiQ&pid=News",
-          "title": "連任民眾黨主席 黃國昌：吹響迎向2028集結號角",
-          "published_at": "Sat, 19 Dec 2026 04:11:57 GMT",
-          "role": "相關新聞"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_民眾黨主席_黃國昌連任.json",
-      "importance_score": 54.8,
-      "image": "http://www.bing.com/th?id=ONUT.ZrU66ihErzLeDBfxH2-tRQ&pid=News",
       "google_hot_rank": 7,
+      "importance_score": 54.8,
       "google_hot_score": 15.49,
-      "updated_at": "2026-12-19T22:52:17+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "黃國昌連任民眾黨主席 較上屆對決蔡壁如大減2762票",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5EZjZPZGVqYTVhcFg4Rm1IU0N1SFNMRkk4NWl4dEZHOGR3emI4WlpWLVRKbHFiTWxmR1I0TlVfbjNOMVk2aDNOTEpNR1NEYWxMRG5UR19uTGtpR092RUpaejBIRGlyUkNKNWfSAW9BVV95cUxNQ2t5cWhKWDdCbFFGbFI4Vnd0WEZXRjljUGRqZ1B5MXJ0WHZVdy1NRlo3aXdsT2lrRnJnbXJ2dUNGS0ZEeHRkSVRQT1NDRi0wZFZKajZoU0p5MzM3eGVJUi0tSlB0RWVTRVJ4cWdycnM?oc=5",
+            "published_at": "2026-12-19T19:17:48+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "幕後／雙北小內閣納民眾黨人馬 黃國昌割愛落實藍白聯合治理",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9950670&c=319533886446502181&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 23:05:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ZrU66ihErzLeDBfxH2-tRQ&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "黃國昌連任民眾黨主席 本人喊：真正挑戰才開始",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fpolitics%2f586506&c=7407266981836844753&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 22:39:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hi7RvLIDs1ip5x3Homh3Qw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "黃國昌6141票連任民眾黨主席 喊話迎向2028：挑戰現在才開始",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a453225405da14e20257f8cda86&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C6141%25E7%25A5%25A8%25E9%2580%25A3%25E4%25BB%25BB%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25B8%25AD-%25E5%2596%258A%25E8%25A9%25B1%25E8%25BF%258E%25E5%2590%25912028-%25E6%258C%2591%25E6%2588%25B0%25E7%258F%25BE%25E5%259C%25A8%25E6%2589%258D%25E9%2596%258B%25E5%25A7%258B-114900712.html&c=15508253679326674462&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 03:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.uJa7IMxPOKyWeALfxKKFWQ&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "黃國昌連任民眾黨主席 本人喊：真正挑戰才開始",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a466a5848b789afa24895a587ed&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fpolitics%2f586506&c=7407266981836844753&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 22:39:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hi7RvLIDs1ip5x3Homh3Qw&pid=News"
+          },
+          {
+            "pid": "cna",
+            "title": "連任民眾黨主席 黃國昌：吹響迎向2028集結號角",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a466a5848b789afa24895a587ed&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2580%25A3%25E4%25BB%25BB%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25B8%25AD-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C-%25E5%2590%25B9%25E9%259F%25BF%25E8%25BF%258E%25E5%2590%25912028%25E9%259B%2586%25E7%25B5%2590%25E8%2599%259F%25E8%25A7%2592%2far-AA2jVXP3&c=2814428146978331585&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 04:11:57 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JkobQlTw_e6agEkSWafsiQ&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_智邦科技_出口管制澄清",
-      "content_type": "edition",
       "title": "美出口管制清單同名風波 智邦發重訊澄清非列管實體並停用華運物流",
       "category": "科技",
       "tag": "出口管制",
       "published_at": "2026-12-19T18:42:00+08:00",
+      "updated_at": "2026-12-19T22:52:17+08:00",
       "background": "美國商務部工業與安全局（BIS）近期擴大出口管制實體清單（Entity List），在將台灣華運國際物流（Fortune Global Logistics Co.）列入管制對象的同時，清單資料中出現與網通大廠智邦科技相同的英文公司名稱，引發市場關注與疑慮。智邦科技隨即發布重大訊息澄清，強調公司絕非遭美方列管之實體，整體營運不受影響。智邦科技指出，智邦為獨立運作的台灣上市公司，與華運國際物流雙方無任何股權投資、所有權、經營管理或實質控制關係，亦非華運國際物流的別名（Alias）、子公司或關係企業。雙方過往僅限於一般商業往來，涉及倉庫租賃、報關及運輸承攬等合約項目。為防範法規遵循風險與確保供應鏈秩序，智邦已採取預防性措施並啟動營運隔離機制，全面暫停與華運物流相關的所有業務作業。此外，智邦也著手委由美國專業法律顧問向美方工業與安全局提出正式澄清與更正申請，以釐清相關資訊並維護公司法規合規性與商業聲譽。",
+      "notice": "涉及國際貿易出口管制實體清單及法規異動，具體列管範圍與更正進展應以相關主管機關及權責機構官方公告為準。",
+      "image": "http://www.bing.com/th?id=ONUT.8REQFwfSWkzNbbCCbBDXcg&pid=News",
       "perspectives": [
         {
           "actor": "智邦科技",
@@ -198,146 +115,67 @@
           ]
         }
       ],
-      "notice": "涉及國際貿易出口管制實體清單及法規異動，具體列管範圍與更正進展應以相關主管機關及權責機構官方公告為準。",
-      "needs_followup": false,
-      "sources": [
-        {
-          "source": "工商時報",
-          "role": "整合採納",
-          "publisher_id": "ctee",
-          "published_at": "2026-12-19T18:42:00+08:00",
-          "tag": "整合採納",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBVFgtN3EwSV81RC10VkNCUzdqWUJ2TE5fdmphOHd0Y1U2T01MVHVudGMyazZaTFFTcnlFRE9fdkpmR2ZHZWJESUExM25COHNaZXlkYUQwNmp2bDNzV2kw?oc=5",
-          "title": "智邦澄清非美出口管制列管實體全面暫停涉及華運作業- 產業"
-        },
-        {
-          "title": "躺著也中槍？智邦驚現美管制黑名單 智邦：只是租倉庫",
-          "image": "http://www.bing.com/th?id=ONUT.8REQFwfSWkzNbbCCbBDXcg&pid=News",
-          "published_at": "Sat, 19 Dec 2026 02:54:00 GMT",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BA%25BA%25E8%2591%2597%25E4%25B9%259F%25E4%25B8%25AD%25E6%25A7%258D-%25E6%2599%25BA%25E9%2582%25A6%25E9%25A9%259A%25E7%258F%25BE%25E7%25BE%258E%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E6%2599%25BA%25E9%2582%25A6-%25E5%258F%25AA%25E6%2598%25AF%25E7%25A7%259F%25E5%2580%2589%25E5%25BA%25AB-105437536.html&c=6886128166498936088&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "Yahoo奇摩新聞"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 03:08:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE%25E9%25A9%259A%25E8%25A6%258B%25E6%2599%25BA%25E9%2582%25A6-%25E5%2585%25AC%25E5%258F%25B8%25E6%2580%25A5%25E6%25BE%2584%25E6%25B8%2585-%25E8%2588%2587%25E8%258F%25AF%25E9%2581%258B%25E7%2584%25A1%25E9%2597%259C-%25E5%2585%25A8%25E9%259D%25A2%25E6%259A%25AB%25E5%2581%259C%25E7%259B%25B8%25E9%2597%259C%25E5%25BE%2580%25E4%25BE%2586-110800092.html&c=749195822220150500&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.iNV9zQ5Zgs7dxQbzwnGxvg&pid=News",
-          "title": "美出口管制黑名單驚見智邦！公司急澄清：與華運無關 全面暫停相關往來"
-        },
-        {
-          "source": "華視新聞網",
-          "publisher_id": "cts",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fmoney%2f202612%2f202612193113819.html&c=466195328308518113&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "智邦：非屬美列管實體 與華運無股權關係將申請BIS更正",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 21:15:00 GMT"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 19:40:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.4i_kMPW6GdaQCq_m_OjM_g&pid=News",
-          "title": "被美國列出口管制黑名單 台廠德晉發重訊喊冤",
-          "source": "三立新聞網",
-          "tag": "相關新聞",
-          "publisher_id": "setn",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a49b3e24adaac6fd152a6019d2f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958428&c=1208667020029072943&mkt=zh-tw"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a49b3e24adaac6fd152a6019d2f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9950364&c=7809307163183821453&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 06:45:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.VYeObjQf345QJ3Sqzz5N1w&pid=News",
-          "source": "聯合新聞網",
-          "title": "美國出口管制名單新增47個實體！台灣12個實體入列 經濟部啟動調查",
-          "role": "相關新聞",
-          "publisher_id": "udn"
-        }
-      ],
-      "source_names": [
-        "工商時報",
-        "Yahoo奇摩新聞",
-        "華視新聞網",
-        "三立新聞網",
-        "聯合新聞網"
-      ],
-      "publisher_ids": [
-        "ctee",
-        "cts",
-        "setn",
-        "udn"
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 02:54:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BA%25BA%25E8%2591%2597%25E4%25B9%259F%25E4%25B8%25AD%25E6%25A7%258D-%25E6%2599%25BA%25E9%2582%25A6%25E9%25A9%259A%25E7%258F%25BE%25E7%25BE%258E%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E6%2599%25BA%25E9%2582%25A6-%25E5%258F%25AA%25E6%2598%25AF%25E7%25A7%259F%25E5%2580%2589%25E5%25BA%25AB-105437536.html&c=6886128166498936088&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.8REQFwfSWkzNbbCCbBDXcg&pid=News",
-          "title": "躺著也中槍？智邦驚現美管制黑名單 智邦：只是租倉庫"
-        },
-        {
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.iNV9zQ5Zgs7dxQbzwnGxvg&pid=News",
-          "title": "美出口管制黑名單驚見智邦！公司急澄清：與華運無關 全面暫停相關往來",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE%25E9%25A9%259A%25E8%25A6%258B%25E6%2599%25BA%25E9%2582%25A6-%25E5%2585%25AC%25E5%258F%25B8%25E6%2580%25A5%25E6%25BE%2584%25E6%25B8%2585-%25E8%2588%2587%25E8%258F%25AF%25E9%2581%258B%25E7%2584%25A1%25E9%2597%259C-%25E5%2585%25A8%25E9%259D%25A2%25E6%259A%25AB%25E5%2581%259C%25E7%259B%25B8%25E9%2597%259C%25E5%25BE%2580%25E4%25BE%2586-110800092.html&c=749195822220150500&mkt=zh-tw",
-          "published_at": "Sat, 19 Dec 2026 03:08:00 GMT",
-          "source": "Yahoo奇摩新聞"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 21:15:00 GMT",
-          "role": "相關新聞",
-          "source": "華視新聞網",
-          "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
-          "title": "智邦：非屬美列管實體 與華運無股權關係將申請BIS更正",
-          "publisher_id": "cts",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fmoney%2f202612%2f202612193113819.html&c=466195328308518113&mkt=zh-tw",
-          "tag": "相關新聞"
-        },
-        {
-          "publisher_id": "setn",
-          "image": "http://www.bing.com/th?id=ONUT.4i_kMPW6GdaQCq_m_OjM_g&pid=News",
-          "title": "被美國列出口管制黑名單 台廠德晉發重訊喊冤",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a49b3e24adaac6fd152a6019d2f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958428&c=1208667020029072943&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 19:40:00 GMT",
-          "role": "相關新聞",
-          "source": "三立新聞網"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 06:45:00 GMT",
-          "source": "聯合新聞網",
-          "publisher_id": "udn",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a49b3e24adaac6fd152a6019d2f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9950364&c=7809307163183821453&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "美國出口管制名單新增47個實體！台灣12個實體入列 經濟部啟動調查",
-          "image": "http://www.bing.com/th?id=ONUT.VYeObjQf345QJ3Sqzz5N1w&pid=News"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_智邦科技_出口管制澄清.json",
-      "importance_score": 39.0,
-      "image": "http://www.bing.com/th?id=ONUT.8REQFwfSWkzNbbCCbBDXcg&pid=News",
       "google_hot_rank": 15,
+      "importance_score": 39.0,
       "google_hot_score": 10.02,
-      "updated_at": "2026-12-19T22:52:17+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ctee",
+            "title": "智邦澄清非美出口管制列管實體全面暫停涉及華運作業- 產業",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBVFgtN3EwSV81RC10VkNCUzdqWUJ2TE5fdmphOHd0Y1U2T01MVHVudGMyazZaTFFTcnlFRE9fdkpmR2ZHZWJESUExM25COHNaZXlkYUQwNmp2bDNzV2kw?oc=5",
+            "published_at": "2026-12-19T18:42:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "躺著也中槍？智邦驚現美管制黑名單 智邦：只是租倉庫",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BA%25BA%25E8%2591%2597%25E4%25B9%259F%25E4%25B8%25AD%25E6%25A7%258D-%25E6%2599%25BA%25E9%2582%25A6%25E9%25A9%259A%25E7%258F%25BE%25E7%25BE%258E%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E6%2599%25BA%25E9%2582%25A6-%25E5%258F%25AA%25E6%2598%25AF%25E7%25A7%259F%25E5%2580%2589%25E5%25BA%25AB-105437536.html&c=6886128166498936088&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 02:54:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8REQFwfSWkzNbbCCbBDXcg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美出口管制黑名單驚見智邦！公司急澄清：與華運無關 全面暫停相關往來",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE%25E9%25A9%259A%25E8%25A6%258B%25E6%2599%25BA%25E9%2582%25A6-%25E5%2585%25AC%25E5%258F%25B8%25E6%2580%25A5%25E6%25BE%2584%25E6%25B8%2585-%25E8%2588%2587%25E8%258F%25AF%25E9%2581%258B%25E7%2584%25A1%25E9%2597%259C-%25E5%2585%25A8%25E9%259D%25A2%25E6%259A%25AB%25E5%2581%259C%25E7%259B%25B8%25E9%2597%259C%25E5%25BE%2580%25E4%25BE%2586-110800092.html&c=749195822220150500&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 03:08:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.iNV9zQ5Zgs7dxQbzwnGxvg&pid=News"
+          },
+          {
+            "pid": "cts",
+            "title": "智邦：非屬美列管實體 與華運無股權關係將申請BIS更正",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4867334ffbba7b33eff0388927&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2fmoney%2f202612%2f202612193113819.html&c=466195328308518113&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 21:15:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "被美國列出口管制黑名單 台廠德晉發重訊喊冤",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a49b3e24adaac6fd152a6019d2f&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958428&c=1208667020029072943&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 19:40:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.4i_kMPW6GdaQCq_m_OjM_g&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "美國出口管制名單新增47個實體！台灣12個實體入列 經濟部啟動調查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a49b3e24adaac6fd152a6019d2f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7238%2f9950364&c=7809307163183821453&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 06:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.VYeObjQf345QJ3Sqzz5N1w&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_輝達晶片_華府遊說",
-      "content_type": "edition",
       "title": "紐時揭輝達遊說華府內幕 出口管制引發營收隱憂",
       "category": "科技",
       "tag": "輝達管制",
       "published_at": "2026-12-19T17:55:00+08:00",
-      "background": "外媒報導指出，人工智慧晶片大廠輝達（NVIDIA）執行長黃仁勳在美國前總統拜登執政時期，曾針對美國對中晶片出口管制措施表達強烈不滿。知情人士透露，黃仁勳不僅曾批評相關新規，更在白宮相關視訊會議中與官員交涉，探討如何兼顧國家安全與企業營收。面對日益嚴格的出口禁令與地緣政治挑戰，市場與分析師也持續關注輝達在商業模式上的應變策略，包括探討「只租不賣」等營運轉型方案，以應對潛在的市場變局與供應鏈風險。隨著美國持續緊縮高科技晶片出口管制，相關政策牽動全球半導體供應鏈與雲端運算產業。除了華府的政策壓力，美國商務部與國會對晶片流向的監管力道也持續加大，部分台灣企業與相關供應鏈亦被納入美方調查或實體清單中。面對地緣政治與出口限制帶來的營運挑戰，輝達在維持全球市場布局與遵循法規之間尋求平衡，相關發展將持續影響全球AI算力市場的走向。",
+      "updated_at": "2026-12-23T07:30:44+08:00",
+      "background": "外媒報導指出，人工智慧晶片大廠輝達（NVIDIA）執行長黃仁勳在美國前總統拜登執政時期，曾針對美國對中晶片出口管制措施表達強烈不滿。知情人士透露，黃仁勳不僅曾批評相關新規，更在白宮相關視訊會議中與官員交涉，探討如何兼顧國家安全與企業營收。面對日益嚴格的出口禁令與地緣政治挑戰，市場與分析師也持續關注輝達在商業模式上的應變策略，包括探討「只租不賣」等營運轉型方案，以應對潛在的市場變局與供應鏈風險。隨著美國持續緊縮高科技晶片出口管制，相關政策牽動全球半導體供應鏈與雲端運算產業。除了華府的政策壓力，美國商務部與國會對晶片流向的監管力道也持續加大，部分台灣企業與相關供應鏈亦被納入美方調查或實體清單中。面對地緣政治與出口限制帶來的營運挑戰，輝達在維持全球市場布局與遵循法規之間尋求平衡，相關發展將持續影響全球AI算力市場的走向。\n\n【後續進展｜12/23 07:30】輝達執行長黃仁勳於復職後首度受訪，承諾將嚴格防範晶片走私並首度延攬美國情報界人士加入團隊，以強化出口管制與供應鏈安全。同時，國際信用評級機構標普全球評級宣布將輝達長期信用評等由AA下調至AA-，並維持負面展望。",
+      "notice": "相關出口管制政策與企業遊說細節仍以官方公告與財報揭露為準，投資人宜留意市場動態與地緣政治風險。\n\n標普調降信用評等與晶片走私爭議相關發展，恐對半導體市場及企業融資成本造成後續影響，建議持續關注資本市場反應。",
+      "image": "http://www.bing.com/th?id=ONUT.Ry29Pp6yT8Rt2YSxTjc-Lw&pid=News",
       "perspectives": [
         {
           "actor": "輝達董事會與管理層",
@@ -352,157 +190,134 @@
             "評估晶片出口管制與轉型「包租公」模式對輝達獲利結構及重資產風險的影響。",
             "關注美國新一屆政府與國會聽證會對半導體出口政策及高層人事動向的後續效應。"
           ]
+        },
+        {
+          "actor": "輝達管理層與執行長黃仁勳",
+          "points": [
+            "承諾將嚴格防範晶片走私，並首度延攬美國情報界人士加入團隊，以強化出口管制與供應鏈安全防線。"
+          ]
+        },
+        {
+          "actor": "標普全球評級",
+          "points": [
+            "因應晶片涉嫌走私、出口管制爭議及相關管理層風波，宣布將輝達長期信用評等由AA下調1級至AA-，並維持負面展望。"
+          ]
         }
       ],
-      "notice": "相關出口管制政策與企業遊說細節仍以官方公告與財報揭露為準，投資人宜留意市場動態與地緣政治風險。",
-      "needs_followup": false,
-      "sources": [
-        {
-          "published_at": "2026-12-19T17:55:00+08:00",
-          "role": "整合採納",
-          "url": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxOTFFSRGF5MUNlM3d2RWFVdnJVZG1kNzEtUUpqc2lNeHViTFlSNTdna0FscmY1TzRpeEFRaEQ2aUQ3d08wUUdra3V1Q1FaX2JBRVpUWG5tdVR3QW14T2RnSVc2Z2laVUh1S1Awa29sYVVIdHh0MnNLTXAtdE9aeDc1bDgyM0hJZGVLckJPeFZKeUE4VW84MHlfTjNCOUtvbXptbXN4TzF4RHBRVkMwYUItVjJyNVVLSUN6cUdQSm82WkdUWlpTVUlhd1JGYU5CaXNIYWJzSmh2bzNaeXRwTG5XVld0LVNwbkdCelZUMXphT0xXQVlURnp6QXRaejgzdTRZZDlmeXdYWGoyZGNuSnhscFJGUXoyWXNiWEU2MlpiNVZ0aFkteVpNSGZ6c3pUN3VWWWFpRUZZQlBqeGJlLWdWYnNhcnl6TFhzWHpCTTdnRkxYbHFqZ3VMcW5nODFpRkpEVjgyaGN6bEg?oc=5",
-          "tag": "整合採納",
-          "title": "紐時揭黃仁勳「華府操盤手」真面目！昔斥拜登新規「瘋狂」 應優先考量輝達營收",
-          "source": "Yahoo股市"
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjQWdFYnc4SzRTYklVMml6cnJETGdWb3FtYzV3TVhYeWxHRHRDMEJUY0RuX1hqMzgzV3ZDQnBHemQ5QVdDRW9yY1FySVdYNmtr?oc=5",
-          "title": "輝達晶片「只租不賣」更好賺？ 分析師揭獲利盤算| 全球財經| 全球",
-          "tag": "整合採納",
-          "publisher_id": "udn",
-          "published_at": "2026-12-19T21:31:59+08:00",
-          "source": "UDN",
-          "role": "整合採納"
-        },
-        {
-          "title": "輝達股價反彈 麻煩卻愈來愈多！黃仁勳去留未卜、GPU 恐供過於求",
-          "image": "http://www.bing.com/th?id=ONUT.Ry29Pp6yT8Rt2YSxTjc-Lw&pid=News",
-          "published_at": "Thu, 17 Dec 2026 01:01:00 GMT",
-          "role": "相關新聞",
-          "source": "經濟日報",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f123398%2f9945209&c=5009201698280583933&mkt=zh-tw",
-          "publisher_id": "edn"
-        },
-        {
-          "role": "相關新聞",
-          "publisher_id": "ltn",
-          "source": "自由時報電子報",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fnews.ltn.com.tw%2ftopic%2f%25E8%25BC%259D%25E9%2581%2594&c=16717473945785202844&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "首頁 >關鍵字> 輝達",
-          "image": "http://www.bing.com/th?id=ONUT.kRAD-_p4YOJR1t3cLauZpA&pid=News",
-          "published_at": "Thu, 17 Dec 2026 08:50:00 GMT"
-        },
-        {
-          "source": "東森新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586433&c=12201230422104984220&mkt=zh-tw",
-          "tag": "相關新聞",
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 06:10:00 GMT",
-          "publisher_id": "ebc",
-          "title": "黃仁勳請辭12天就復職！輝達董事會認：找不到合適接班人選",
-          "image": "http://www.bing.com/th?id=ONUT.QjAJxwrV7rlEglXDy0RkBQ&pid=News"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.x6wo_iOcICDT9ESpfQQ56g&pid=News",
-          "title": "輝達營收比國安重要？紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
-          "published_at": "Sat, 19 Dec 2026 09:41:00 GMT",
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93e3882435fb153af8a4b49968c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594%25E7%2587%259F%25E6%2594%25B6%25E6%25AF%2594%25E5%259C%258B%25E5%25AE%2589%25E9%2587%258D%25E8%25A6%2581-%25E7%25B4%2590%25E6%2599%2582%25E6%258F%25AD-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E6%2596%25BD%25E5%25A3%2593%25E6%258B%259C%25E7%2599%25BB%25E6%2594%25BF%25E5%25BA%259C-%25E6%2593%258B%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-174123089.html&c=159638228430719739&mkt=zh-tw"
-        },
-        {
-          "title": "美擴大晶片出口管制「黑名單」 台灣上榜占逾1/4",
-          "image": "http://www.bing.com/th?id=ONUT.3D3mdp1wVJZ_RYv8Zg_u8g&pid=News",
-          "published_at": "Sat, 19 Dec 2026 02:23:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93e3882435fb153af8a4b49968c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E6%2593%25B4%25E5%25A4%25A7%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E7%2581%25A3%25E4%25B8%258A%25E6%25A6%259C%25E5%258D%25A0%25E9%2580%25BE1-4-102300728.html&c=1856203098365565198&mkt=zh-tw",
-          "tag": "相關新聞",
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞"
-        }
-      ],
-      "source_names": [
-        "Yahoo股市",
-        "UDN",
-        "經濟日報",
-        "自由時報電子報",
-        "東森新聞",
-        "Yahoo奇摩新聞"
-      ],
-      "publisher_ids": [
-        "udn",
-        "edn",
-        "ltn",
-        "ebc"
-      ],
-      "related_links": [
-        {
-          "published_at": "Thu, 17 Dec 2026 01:01:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f123398%2f9945209&c=5009201698280583933&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "經濟日報",
-          "publisher_id": "edn",
-          "title": "輝達股價反彈 麻煩卻愈來愈多！黃仁勳去留未卜、GPU 恐供過於求",
-          "image": "http://www.bing.com/th?id=ONUT.Ry29Pp6yT8Rt2YSxTjc-Lw&pid=News",
-          "role": "相關新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fnews.ltn.com.tw%2ftopic%2f%25E8%25BC%259D%25E9%2581%2594&c=16717473945785202844&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.kRAD-_p4YOJR1t3cLauZpA&pid=News",
-          "title": "首頁 >關鍵字> 輝達",
-          "published_at": "Thu, 17 Dec 2026 08:50:00 GMT",
-          "publisher_id": "ltn",
-          "source": "自由時報電子報",
-          "role": "相關新聞"
-        },
-        {
-          "source": "東森新聞",
-          "published_at": "Sat, 19 Dec 2026 06:10:00 GMT",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586433&c=12201230422104984220&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.QjAJxwrV7rlEglXDy0RkBQ&pid=News",
-          "title": "黃仁勳請辭12天就復職！輝達董事會認：找不到合適接班人選",
-          "role": "相關新聞",
-          "publisher_id": "ebc"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 09:41:00 GMT",
-          "title": "輝達營收比國安重要？紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
-          "image": "http://www.bing.com/th?id=ONUT.x6wo_iOcICDT9ESpfQQ56g&pid=News",
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93e3882435fb153af8a4b49968c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594%25E7%2587%259F%25E6%2594%25B6%25E6%25AF%2594%25E5%259C%258B%25E5%25AE%2589%25E9%2587%258D%25E8%25A6%2581-%25E7%25B4%2590%25E6%2599%2582%25E6%258F%25AD-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E6%2596%25BD%25E5%25A3%2593%25E6%258B%259C%25E7%2599%25BB%25E6%2594%25BF%25E5%25BA%259C-%25E6%2593%258B%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-174123089.html&c=159638228430719739&mkt=zh-tw"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "role": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93e3882435fb153af8a4b49968c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E6%2593%25B4%25E5%25A4%25A7%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E7%2581%25A3%25E4%25B8%258A%25E6%25A6%259C%25E5%258D%25A0%25E9%2580%25BE1-4-102300728.html&c=1856203098365565198&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 02:23:00 GMT",
-          "title": "美擴大晶片出口管制「黑名單」 台灣上榜占逾1/4",
-          "image": "http://www.bing.com/th?id=ONUT.3D3mdp1wVJZ_RYv8Zg_u8g&pid=News"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_輝達晶片_華府遊說.json",
-      "importance_score": 61.9,
-      "image": "http://www.bing.com/th?id=ONUT.Ry29Pp6yT8Rt2YSxTjc-Lw&pid=News",
       "google_hot_rank": 11,
+      "importance_score": 74.9,
       "google_hot_score": 12.67,
-      "updated_at": "2026-12-20T03:20:43+08:00",
-      "inline_detail": true
+      "updates": [
+        {
+          "note": "輝達執行長黃仁勳於復職後首度受訪，承諾將嚴格防範晶片走私並首度延攬美國情報界人士加入團隊，以強化出口管制與供應鏈安全。同時，國際信用評級機構標普全球評級宣布將輝達長期信用評等由AA下調至AA-，並維持負面展望。",
+          "at": "2026-12-23T07:30:44+08:00"
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo股市",
+            "title": "紐時揭黃仁勳「華府操盤手」真面目！昔斥拜登新規「瘋狂」 應優先考量輝達營收",
+            "url": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxOTFFSRGF5MUNlM3d2RWFVdnJVZG1kNzEtUUpqc2lNeHViTFlSNTdna0FscmY1TzRpeEFRaEQ2aUQ3d08wUUdra3V1Q1FaX2JBRVpUWG5tdVR3QW14T2RnSVc2Z2laVUh1S1Awa29sYVVIdHh0MnNLTXAtdE9aeDc1bDgyM0hJZGVLckJPeFZKeUE4VW84MHlfTjNCOUtvbXptbXN4TzF4RHBRVkMwYUItVjJyNVVLSUN6cUdQSm82WkdUWlpTVUlhd1JGYU5CaXNIYWJzSmh2bzNaeXRwTG5XVld0LVNwbkdCelZUMXphT0xXQVlURnp6QXRaejgzdTRZZDlmeXdYWGoyZGNuSnhscFJGUXoyWXNiWEU2MlpiNVZ0aFkteVpNSGZ6c3pUN3VWWWFpRUZZQlBqeGJlLWdWYnNhcnl6TFhzWHpCTTdnRkxYbHFqZ3VMcW5nODFpRkpEVjgyaGN6bEg?oc=5",
+            "published_at": "2026-12-19T17:55:00+08:00"
+          },
+          {
+            "pid": "udn",
+            "title": "輝達晶片「只租不賣」更好賺？ 分析師揭獲利盤算| 全球財經| 全球",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjQWdFYnc4SzRTYklVMml6cnJETGdWb3FtYzV3TVhYeWxHRHRDMEJUY0RuX1hqMzgzV3ZDQnBHemQ5QVdDRW9yY1FySVdYNmtr?oc=5",
+            "published_at": "2026-12-19T21:31:59+08:00"
+          },
+          {
+            "pid": "cnyes",
+            "title": "黃仁勳復職後首度受訪！喊「100%回歸」 承諾嚴防晶片走私",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBhR29MT281LXdFdVpGVmJYTHRxZ0ZJMXROcnhVUS1YdWctZmwwSjRsOExHdnZvdWR0eGpiaEVsSDNoWDRRUEtRN1R3TkhmeFE?oc=5",
+            "published_at": "2026-12-22T20:35:13+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "edn",
+            "title": "輝達股價反彈 麻煩卻愈來愈多！黃仁勳去留未卜、GPU 恐供過於求",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f123398%2f9945209&c=5009201698280583933&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 01:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ry29Pp6yT8Rt2YSxTjc-Lw&pid=News"
+          },
+          {
+            "pid": "ltn",
+            "title": "首頁 >關鍵字> 輝達",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fnews.ltn.com.tw%2ftopic%2f%25E8%25BC%259D%25E9%2581%2594&c=16717473945785202844&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 08:50:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kRAD-_p4YOJR1t3cLauZpA&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "黃仁勳請辭12天就復職！輝達董事會認：找不到合適接班人選",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93d6d164580bade6046a1c3f6b2&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586433&c=12201230422104984220&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 06:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.QjAJxwrV7rlEglXDy0RkBQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "輝達營收比國安重要？紐時揭「黃仁勳施壓拜登政府」擋晶片出口管制",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93e3882435fb153af8a4b49968c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594%25E7%2587%259F%25E6%2594%25B6%25E6%25AF%2594%25E5%259C%258B%25E5%25AE%2589%25E9%2587%258D%25E8%25A6%2581-%25E7%25B4%2590%25E6%2599%2582%25E6%258F%25AD-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E6%2596%25BD%25E5%25A3%2593%25E6%258B%259C%25E7%2599%25BB%25E6%2594%25BF%25E5%25BA%259C-%25E6%2593%258B%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-174123089.html&c=159638228430719739&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 09:41:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.x6wo_iOcICDT9ESpfQQ56g&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美擴大晶片出口管制「黑名單」 台灣上榜占逾1/4",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d93e3882435fb153af8a4b49968c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E6%2593%25B4%25E5%25A4%25A7%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E7%2581%25A3%25E4%25B8%258A%25E6%25A6%259C%25E5%258D%25A0%25E9%2580%25BE1-4-102300728.html&c=1856203098365565198&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 02:23:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.3D3mdp1wVJZ_RYv8Zg_u8g&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "黃仁勳發年終員工信 提輝達2027「從地球一路延伸到太空」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b083ff840436aa4b3d5dae5246a13&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9956572&c=9255026203776631841&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 03:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.5HH23L6fFx-qY_OHqkHn5A&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "重擊輝達! 標普下調信評至AA- 點名黃仁勳風波",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b083ff840436aa4b3d5dae5246a13&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2587%258D%25E6%2593%258A%25E8%25BC%259D%25E9%2581%2594-%25E6%25A8%2599%25E6%2599%25AE%25E4%25B8%258B%25E8%25AA%25BF%25E4%25BF%25A1%25E8%25A9%2595%25E8%2587%25B3aa-%25E9%25BB%259E%25E5%2590%258D%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E9%25A2%25A8%25E6%25B3%25A2%2far-AA2k8It3&c=7078271512122425191&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 13:26:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.57kYZZJKGiy3v91nUqk00A&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "美股晶片股再遭血洗！輝達遭降信用評等重挫4% 費半慘跌4.57%",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b083ff840436aa4b3d5dae5246a13&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902942&c=12299599415432912093&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 08:33:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.bFcHcHwIq2hoEUWLJcsyBw&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "美股｜晶片管制法重擊 三大指數連4紅止步 費半崩4.6％ 台積電ADR跌逾3％",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b084010a841798a6d4f8b24d40ee6&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261223700403-430702&c=3610379041576654906&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 01:59:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.jMg2Om7cTeZ-4qjfbDC6_g&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "川普說「再看看」！不動用否決權就能封殺美晶片出口管制法案？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b084010a841798a6d4f8b24d40ee6&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6813%2f9956799&c=14004451972234170222&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 09:19:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.vSSQ11ItC6PWlWKN8ZkDSw&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_美國麻疹疫情_公衛危機",
-      "content_type": "edition",
       "title": "美國麻疹累計逾九千例喪失消除國地位 台灣提升赴美旅遊警示",
       "category": "國際",
       "tag": "公衛防疫",
       "published_at": "2026-12-19T14:08:00+08:00",
+      "updated_at": "2026-12-19T22:52:17+08:00",
       "background": "美國爆發近35年來最嚴重的麻疹疫情。根據美國疾病管制與預防中心截至12月中旬的統計，全美47個管轄區累計確診病例已超過9,200例，並造成至少22起死亡個案，創下數十年來新高紀錄。泛美衛生組織（PAHO）於12月17日正式宣布，美國與墨西哥、玻利維亞等國正式失去「麻疹消除國」地位，終結美國自2000年起維持長達26年的公衛里程碑。公衛專家分析，本次疫情急速升溫主要受到疫苗覆蓋率下滑、境外移入個案引發社區傳播影響，且聯邦衛生高層的應對態度亦引發輿論關注。因應美方疫情惡化，我國衛生福利部疾病管制署已同步調整防疫戒備，將全美旅遊疫情建議等級提升至第二級「警示」（Alert），呼籲赴美國人注意個人防護與疫苗接種狀態。",
+      "notice": "民眾赴麻疹流行地區前應確認完成MMR疫苗接種；孕婦與未滿1歲嬰兒應評估延後前往。",
+      "image": "http://www.bing.com/th?id=ONUT.iPi502gDV6DibFikAWDXXg&pid=News",
       "perspectives": [
         {
           "actor": "泛美衛生組織（PAHO）",
@@ -518,137 +333,64 @@
           ]
         }
       ],
-      "notice": "民眾赴麻疹流行地區前應確認完成MMR疫苗接種；孕婦與未滿1歲嬰兒應評估延後前往。",
-      "needs_followup": false,
-      "sources": [
-        {
-          "published_at": "2026-12-19T14:08:00+08:00",
-          "title": "美國麻疹病例逼近1萬例、20人死亡，聯邦衛生高層卻保持沉默",
-          "role": "整合採納",
-          "tag": "整合採納",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9LQWFYeF9ySTBKVWh4eWlzSUxxWHZ3dGd3T3EtSW9yUWl5czNYZ18wWjk4clRibjlPLURoenRZUzRGOGFsTEwzN1NxajdPSlVLR19tYzc0S0w2MHI5SG9r?oc=5",
-          "source": "BigGo 財經"
-        },
-        {
-          "source": "life",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2flife.tw%2farticle%2f%25E7%25BE%258E%25E5%259C%258B%25E9%25BA%25BB%25E7%2596%25B9%25E7%2596%25AB%25E6%2583%2585%25E5%2591%258A%25E6%2580%25A5-%25E7%25B4%25AF%25E8%25A8%258822%25E6%25AD%25BB%25E5%2589%25B5%25E6%2595%25B8%25E5%258D%2581%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-3272792&c=16419378509589760787&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.iPi502gDV6DibFikAWDXXg&pid=News",
-          "title": "美國麻疹疫情告急 累計22死創數十年新高",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "publisher_id": "pts",
-          "source": "公視新聞網 PNN",
-          "published_at": "Wed, 18 Nov 2026 01:20:00 GMT",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f836218&c=12694814021390271396&mkt=zh-tw",
-          "title": "美國「麻疹消除國」地位撤銷 我疾管署：旅遊疫情升至第2級"
-        },
-        {
-          "title": "美國麻疹疫情創35年最慘 累計22死、97%未打疫苗",
-          "image": "http://www.bing.com/th?id=ONUT.jJNZr0ja21br0AwlQgCEcA&pid=News",
-          "source": "life",
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2flife.tw%2farticle%2f%25E7%25BE%258E%25E5%259C%258B%25E9%25BA%25BB%25E7%2596%25B9%25E7%2596%25AB%25E6%2583%2585%25E5%2589%25B535%25E5%25B9%25B4%25E6%259C%2580%25E6%2585%2598-%25E7%25B4%25AF%25E8%25A8%258822%25E6%25AD%25BB-97%25E6%259C%25AA%25E6%2589%2593%25E7%2596%25AB%25E8%258B%2597-3272801&c=5918793858394382790&mkt=zh-tw"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4e1b444606a94fbd00bac055ea&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2587%258D%25E5%25A4%25A7%25E5%2585%25AC%25E8%25A1%259B%25E5%258D%25B1%25E6%25A9%259F-2035%25E5%25B9%25B4%25E5%259D%2587%25E5%2591%25BD%25E6%2581%2590%25E7%25B8%25AE%25E7%259F%25AD1-8%25E5%25B9%25B4-%25E9%2586%25AB-%25E4%25BD%25BF%25E7%2594%25A8%25E6%258A%2597%25E7%2594%259F%25E7%25B4%25A0%25E6%2587%2589%25E9%2581%25B5%25E5%25AE%2588-072744589.html&c=7466686331673939301&mkt=zh-tw",
-          "title": "重大公衛危機！2035年均命恐縮短1.8年 醫：使用抗生素應遵守「四不一要」",
-          "role": "相關新聞",
-          "published_at": "Tue, 22 Oct 2024 00:28:00 GMT"
-        },
-        {
-          "published_at": "Sat, 12 Dec 2026 07:48:00 GMT",
-          "tag": "相關新聞",
-          "source": "Newtalk新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4e1b444606a94fbd00bac055ea&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw",
-          "title": "台灣公共衛生體系韌性的轉型與建議",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
-          "publisher_id": "newtalk"
-        }
-      ],
-      "source_names": [
-        "BigGo 財經",
-        "life",
-        "公視新聞網 PNN",
-        "Yahoo奇摩新聞",
-        "Newtalk新聞"
-      ],
-      "publisher_ids": [
-        "pts",
-        "newtalk"
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.iPi502gDV6DibFikAWDXXg&pid=News",
-          "source": "life",
-          "title": "美國麻疹疫情告急 累計22死創數十年新高",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2flife.tw%2farticle%2f%25E7%25BE%258E%25E5%259C%258B%25E9%25BA%25BB%25E7%2596%25B9%25E7%2596%25AB%25E6%2583%2585%25E5%2591%258A%25E6%2580%25A5-%25E7%25B4%25AF%25E8%25A8%258822%25E6%25AD%25BB%25E5%2589%25B5%25E6%2595%25B8%25E5%258D%2581%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-3272792&c=16419378509589760787&mkt=zh-tw"
-        },
-        {
-          "title": "美國「麻疹消除國」地位撤銷 我疾管署：旅遊疫情升至第2級",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f836218&c=12694814021390271396&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "公視新聞網 PNN",
-          "publisher_id": "pts",
-          "published_at": "Wed, 18 Nov 2026 01:20:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.jJNZr0ja21br0AwlQgCEcA&pid=News",
-          "title": "美國麻疹疫情創35年最慘 累計22死、97%未打疫苗",
-          "source": "life",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2flife.tw%2farticle%2f%25E7%25BE%258E%25E5%259C%258B%25E9%25BA%25BB%25E7%2596%25B9%25E7%2596%25AB%25E6%2583%2585%25E5%2589%25B535%25E5%25B9%25B4%25E6%259C%2580%25E6%2585%2598-%25E7%25B4%25AF%25E8%25A8%258822%25E6%25AD%25BB-97%25E6%259C%25AA%25E6%2589%2593%25E7%2596%25AB%25E8%258B%2597-3272801&c=5918793858394382790&mkt=zh-tw",
-          "tag": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4e1b444606a94fbd00bac055ea&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2587%258D%25E5%25A4%25A7%25E5%2585%25AC%25E8%25A1%259B%25E5%258D%25B1%25E6%25A9%259F-2035%25E5%25B9%25B4%25E5%259D%2587%25E5%2591%25BD%25E6%2581%2590%25E7%25B8%25AE%25E7%259F%25AD1-8%25E5%25B9%25B4-%25E9%2586%25AB-%25E4%25BD%25BF%25E7%2594%25A8%25E6%258A%2597%25E7%2594%259F%25E7%25B4%25A0%25E6%2587%2589%25E9%2581%25B5%25E5%25AE%2588-072744589.html&c=7466686331673939301&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Tue, 22 Oct 2024 00:28:00 GMT",
-          "title": "重大公衛危機！2035年均命恐縮短1.8年 醫：使用抗生素應遵守「四不一要」"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Sat, 12 Dec 2026 07:48:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News",
-          "title": "台灣公共衛生體系韌性的轉型與建議",
-          "publisher_id": "newtalk",
-          "source": "Newtalk新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4e1b444606a94fbd00bac055ea&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw",
-          "tag": "相關新聞"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_美國麻疹疫情_公衛危機.json",
-      "importance_score": 38.7,
-      "image": "http://www.bing.com/th?id=ONUT.iPi502gDV6DibFikAWDXXg&pid=News",
       "google_hot_rank": 34,
+      "importance_score": 38.7,
       "google_hot_score": 1.0,
-      "updated_at": "2026-12-19T22:52:17+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "source": "BigGo 財經",
+            "title": "美國麻疹病例逼近1萬例、20人死亡，聯邦衛生高層卻保持沉默",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9LQWFYeF9ySTBKVWh4eWlzSUxxWHZ3dGd3T3EtSW9yUWl5czNYZ18wWjk4clRibjlPLURoenRZUzRGOGFsTEwzN1NxajdPSlVLR19tYzc0S0w2MHI5SG9r?oc=5",
+            "published_at": "2026-12-19T14:08:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "life",
+            "title": "美國麻疹疫情告急 累計22死創數十年新高",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2flife.tw%2farticle%2f%25E7%25BE%258E%25E5%259C%258B%25E9%25BA%25BB%25E7%2596%25B9%25E7%2596%25AB%25E6%2583%2585%25E5%2591%258A%25E6%2580%25A5-%25E7%25B4%25AF%25E8%25A8%258822%25E6%25AD%25BB%25E5%2589%25B5%25E6%2595%25B8%25E5%258D%2581%25E5%25B9%25B4%25E6%2596%25B0%25E9%25AB%2598-3272792&c=16419378509589760787&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.iPi502gDV6DibFikAWDXXg&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "美國「麻疹消除國」地位撤銷 我疾管署：旅遊疫情升至第2級",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f836218&c=12694814021390271396&mkt=zh-tw",
+            "published_at": "Wed, 18 Nov 2026 01:20:00 GMT"
+          },
+          {
+            "source": "life",
+            "title": "美國麻疹疫情創35年最慘 累計22死、97%未打疫苗",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4da5644562b645f6583e482385&url=https%3a%2f%2flife.tw%2farticle%2f%25E7%25BE%258E%25E5%259C%258B%25E9%25BA%25BB%25E7%2596%25B9%25E7%2596%25AB%25E6%2583%2585%25E5%2589%25B535%25E5%25B9%25B4%25E6%259C%2580%25E6%2585%2598-%25E7%25B4%25AF%25E8%25A8%258822%25E6%25AD%25BB-97%25E6%259C%25AA%25E6%2589%2593%25E7%2596%25AB%25E8%258B%2597-3272801&c=5918793858394382790&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.jJNZr0ja21br0AwlQgCEcA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "重大公衛危機！2035年均命恐縮短1.8年 醫：使用抗生素應遵守「四不一要」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4e1b444606a94fbd00bac055ea&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2587%258D%25E5%25A4%25A7%25E5%2585%25AC%25E8%25A1%259B%25E5%258D%25B1%25E6%25A9%259F-2035%25E5%25B9%25B4%25E5%259D%2587%25E5%2591%25BD%25E6%2581%2590%25E7%25B8%25AE%25E7%259F%25AD1-8%25E5%25B9%25B4-%25E9%2586%25AB-%25E4%25BD%25BF%25E7%2594%25A8%25E6%258A%2597%25E7%2594%259F%25E7%25B4%25A0%25E6%2587%2589%25E9%2581%25B5%25E5%25AE%2588-072744589.html&c=7466686331673939301&mkt=zh-tw",
+            "published_at": "Tue, 22 Oct 2024 00:28:00 GMT"
+          },
+          {
+            "pid": "newtalk",
+            "title": "台灣公共衛生體系韌性的轉型與建議",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4e1b444606a94fbd00bac055ea&url=https%3a%2f%2fnewtalk.tw%2fcitizen%2fview%2f75420&c=12403908228545979961&mkt=zh-tw",
+            "published_at": "Sat, 12 Dec 2026 07:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.oCk_-RJ_P_RObeljvXwIBA&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_立委補選_賴清德指示",
-      "content_type": "edition",
       "title": "賴清德策勵地方首長 籲立委補選避免徵召現任議員",
       "category": "政治",
       "tag": "立委補選",
       "published_at": "2026-12-19T14:01:53+08:00",
+      "updated_at": "2026-12-19T22:52:17+08:00",
       "background": "2026九合一選戰落幕後，全台即將迎來8個縣市的立委補選，牽動國會版圖消長。兼任民進黨主席的總統賴清德於19日召集黨內10位新科縣市長當選人舉辦策勵營，除針對城市治理與中央地方合作進行交流外，也觸及即將到來的立委補選布局。據了解，民進黨立委補選徵召提名協調小組將於下週23日午後召開首次會議。賴清德在會中向相關成員表達，針對立委補選的人選徵召，建議盡量避免徵召現任議員參選，以維持地方議會運作的穩定，並可朝社會賢達的方向尋覓優秀人才。在此次策勵營中，賴清德也提出五大施政原則，包括清廉勤政、視民如親、傳承創新、除弊興利及用人唯才，期盼新科首長展現同理心解決地方問題，深化中央與地方合作，並致贈個人著作勉勵全體當選人落實政策承諾。",
+      "image": "http://www.bing.com/th?id=ONUT.GHSfyrZE-ZAeh6WmxkdEwQ&pid=News",
       "perspectives": [
         {
           "actor": "賴清德",
@@ -658,149 +400,66 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5TkdoRUpoRmNPSGRTQXZUdnk3YWx2VEdaaDc4WG01eVhkYS1xU2UtcmV0eFE5ZXl6TG90WnlhUE5hLXh5V0prbndLQVNvWkRadWhZ0gFYQVVfeXFMTzh1c1lUSmRzRHNsX2YzdUdsTmRISUpmV2U1ZElfeV9GdXJvMmYyUC1fMG1MMkRSbXl2RVVHdEhSTDY5SkZsbjJSclpCMlJibElfVTFxLWRrYQ?oc=5",
-          "tag": "整合採納",
-          "source": "UDN",
-          "publisher_id": "udn",
-          "role": "整合採納",
-          "title": "賴總統策勵會談立委補選：盡量不要由現任議員參選",
-          "published_at": "2026-12-19T14:01:53+08:00"
-        },
-        {
-          "role": "相關新聞",
-          "publisher_id": "setn",
-          "title": "引黃信介「政治家要比醫生更仁慈」 賴清德提「5原則」勉勵新科縣市長",
-          "source": "三立新聞網",
-          "image": "http://www.bing.com/th?id=ONUT.GHSfyrZE-ZAeh6WmxkdEwQ&pid=News",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958298&c=8293332473677565147&mkt=zh-tw",
-          "published_at": "Sat, 19 Dec 2026 04:25:00 GMT"
-        },
-        {
-          "source": "TVBS新聞網",
-          "publisher_id": "tvbs",
-          "image": "http://www.bing.com/th?id=ONUT.7XFtqU5P6S8CxK1Rwifikg&pid=News",
-          "role": "相關新聞",
-          "title": "賴清德策勵營授新科首長5大心法 告誡「不能關說、不能有弊案」",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fnews.tvbs.com.tw%2fpolitics%2f4067565&c=16228126309065378235&mkt=zh-tw",
-          "published_at": "Sat, 19 Dec 2026 06:04:00 GMT"
-        },
-        {
-          "source": "聯合新聞網",
-          "published_at": "Sat, 19 Dec 2026 05:01:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9950197&c=3299660678220795271&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "贈書「賴清德的新政實踐」 賴總統提點10綠諸侯：政治家要比醫師仁慈",
-          "image": "http://www.bing.com/th?id=ONUT.PPWN55dvwHXZOzVk6sT-jA&pid=News",
-          "role": "相關新聞",
-          "publisher_id": "udn"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a474eef436093af5f60fb59d36a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%2599%25E6%2588%25B08%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E7%25B6%25A0%25E6%258F%2590%25E5%2590%258D%25E5%25B0%258F%25E7%25B5%258423%25E6%2597%25A5%25E9%25A6%2596%25E6%25AC%25A1%25E9%2596%258B%25E6%259C%2583-%25E6%258B%259A%25E5%2585%2583%25E6%2597%25A6%25E5%2589%258D%25E5%25AE%258C%25E6%2588%2590%25E6%258F%2590%25E5%2590%258D%2far-AA2jUUsV&c=4915391058953110733&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ORMS.9334d7bec719795f5693879cae14a82a&pid=News",
-          "title": "備戰8立委補選！綠提名小組23日首次開會 拚元旦前完成提名",
-          "publisher_id": "ettoday",
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 03:31:00 GMT",
-          "source": "ETtoday新聞雲 on MSN"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Sat, 19 Dec 2026 04:08:00 GMT",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.y4tzx7e7Eiy9c5sU9AROvw&pid=News",
-          "title": "彰化立委補選民進黨3議員出局？陳素月表態了",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a474eef436093af5f60fb59d36a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A83%25E8%25AD%25B0%25E5%2593%25A1%25E5%2587%25BA%25E5%25B1%2580-%25E9%2599%25B3%25E7%25B4%25A0%25E6%259C%2588%25E8%25A1%25A8%25E6%2585%258B%25E4%25BA%2586-120852411.html&c=15907235058175561131&mkt=zh-tw"
-        }
-      ],
-      "source_names": [
-        "UDN",
-        "三立新聞網",
-        "TVBS新聞網",
-        "聯合新聞網",
-        "ETtoday新聞雲 on MSN",
-        "Yahoo奇摩新聞"
-      ],
-      "publisher_ids": [
-        "udn",
-        "setn",
-        "tvbs",
-        "ettoday"
-      ],
-      "related_links": [
-        {
-          "published_at": "Sat, 19 Dec 2026 04:25:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958298&c=8293332473677565147&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "引黃信介「政治家要比醫生更仁慈」 賴清德提「5原則」勉勵新科縣市長",
-          "image": "http://www.bing.com/th?id=ONUT.GHSfyrZE-ZAeh6WmxkdEwQ&pid=News",
-          "source": "三立新聞網",
-          "publisher_id": "setn",
-          "role": "相關新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fnews.tvbs.com.tw%2fpolitics%2f4067565&c=16228126309065378235&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.7XFtqU5P6S8CxK1Rwifikg&pid=News",
-          "title": "賴清德策勵營授新科首長5大心法 告誡「不能關說、不能有弊案」",
-          "published_at": "Sat, 19 Dec 2026 06:04:00 GMT",
-          "source": "TVBS新聞網",
-          "role": "相關新聞",
-          "publisher_id": "tvbs"
-        },
-        {
-          "title": "贈書「賴清德的新政實踐」 賴總統提點10綠諸侯：政治家要比醫師仁慈",
-          "image": "http://www.bing.com/th?id=ONUT.PPWN55dvwHXZOzVk6sT-jA&pid=News",
-          "publisher_id": "udn",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9950197&c=3299660678220795271&mkt=zh-tw",
-          "published_at": "Sat, 19 Dec 2026 05:01:00 GMT",
-          "source": "聯合新聞網"
-        },
-        {
-          "publisher_id": "ettoday",
-          "published_at": "Sat, 19 Dec 2026 03:31:00 GMT",
-          "role": "相關新聞",
-          "source": "ETtoday新聞雲 on MSN",
-          "title": "備戰8立委補選！綠提名小組23日首次開會 拚元旦前完成提名",
-          "image": "http://www.bing.com/th?id=ORMS.9334d7bec719795f5693879cae14a82a&pid=News",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a474eef436093af5f60fb59d36a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%2599%25E6%2588%25B08%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E7%25B6%25A0%25E6%258F%2590%25E5%2590%258D%25E5%25B0%258F%25E7%25B5%258423%25E6%2597%25A5%25E9%25A6%2596%25E6%25AC%25A1%25E9%2596%258B%25E6%259C%2583-%25E6%258B%259A%25E5%2585%2583%25E6%2597%25A6%25E5%2589%258D%25E5%25AE%258C%25E6%2588%2590%25E6%258F%2590%25E5%2590%258D%2far-AA2jUUsV&c=4915391058953110733&mkt=zh-tw"
-        },
-        {
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "image": "http://www.bing.com/th?id=ONUT.y4tzx7e7Eiy9c5sU9AROvw&pid=News",
-          "title": "彰化立委補選民進黨3議員出局？陳素月表態了",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a474eef436093af5f60fb59d36a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A83%25E8%25AD%25B0%25E5%2593%25A1%25E5%2587%25BA%25E5%25B1%2580-%25E9%2599%25B3%25E7%25B4%25A0%25E6%259C%2588%25E8%25A1%25A8%25E6%2585%258B%25E4%25BA%2586-120852411.html&c=15907235058175561131&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 04:08:00 GMT"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_立委補選_賴清德指示.json",
-      "importance_score": 42.3,
-      "image": "http://www.bing.com/th?id=ONUT.GHSfyrZE-ZAeh6WmxkdEwQ&pid=News",
       "google_hot_rank": 8,
+      "importance_score": 42.3,
       "google_hot_score": 14.77,
-      "updated_at": "2026-12-19T22:52:17+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "賴總統策勵會談立委補選：盡量不要由現任議員參選",
+            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5TkdoRUpoRmNPSGRTQXZUdnk3YWx2VEdaaDc4WG01eVhkYS1xU2UtcmV0eFE5ZXl6TG90WnlhUE5hLXh5V0prbndLQVNvWkRadWhZ0gFYQVVfeXFMTzh1c1lUSmRzRHNsX2YzdUdsTmRISUpmV2U1ZElfeV9GdXJvMmYyUC1fMG1MMkRSbXl2RVVHdEhSTDY5SkZsbjJSclpCMlJibElfVTFxLWRrYQ?oc=5",
+            "published_at": "2026-12-19T14:01:53+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "setn",
+            "title": "引黃信介「政治家要比醫生更仁慈」 賴清德提「5原則」勉勵新科縣市長",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958298&c=8293332473677565147&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 04:25:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GHSfyrZE-ZAeh6WmxkdEwQ&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "賴清德策勵營授新科首長5大心法 告誡「不能關說、不能有弊案」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fnews.tvbs.com.tw%2fpolitics%2f4067565&c=16228126309065378235&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 06:04:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.7XFtqU5P6S8CxK1Rwifikg&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "贈書「賴清德的新政實踐」 賴總統提點10綠諸侯：政治家要比醫師仁慈",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a467eea4a47bdfe4f097074adc2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9950197&c=3299660678220795271&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 05:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.PPWN55dvwHXZOzVk6sT-jA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "備戰8立委補選！綠提名小組23日首次開會 拚元旦前完成提名",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a474eef436093af5f60fb59d36a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2582%2599%25E6%2588%25B08%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-%25E7%25B6%25A0%25E6%258F%2590%25E5%2590%258D%25E5%25B0%258F%25E7%25B5%258423%25E6%2597%25A5%25E9%25A6%2596%25E6%25AC%25A1%25E9%2596%258B%25E6%259C%2583-%25E6%258B%259A%25E5%2585%2583%25E6%2597%25A6%25E5%2589%258D%25E5%25AE%258C%25E6%2588%2590%25E6%258F%2590%25E5%2590%258D%2far-AA2jUUsV&c=4915391058953110733&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 03:31:00 GMT",
+            "image": "http://www.bing.com/th?id=ORMS.9334d7bec719795f5693879cae14a82a&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "彰化立委補選民進黨3議員出局？陳素月表態了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a474eef436093af5f60fb59d36a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A83%25E8%25AD%25B0%25E5%2593%25A1%25E5%2587%25BA%25E5%25B1%2580-%25E9%2599%25B3%25E7%25B4%25A0%25E6%259C%2588%25E8%25A1%25A8%25E6%2585%258B%25E4%25BA%2586-120852411.html&c=15907235058175561131&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 04:08:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.y4tzx7e7Eiy9c5sU9AROvw&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_美晶片管制_聽證會進展",
-      "content_type": "edition",
       "title": "美聽證會聚焦晶片流向 官員稱化解分歧並擴大出口管制",
       "category": "國際",
       "tag": "晶片管制",
       "published_at": "2026-12-19T13:20:03+08:00",
+      "updated_at": "2026-12-19T22:52:17+08:00",
       "background": "美國針對對中晶片出口管制近期持續推進，相關聽證會與黑名單調整備受國際關注。川普政府官員貝森特與盧特尼克對外表示，雙方先前因輝達風波產生的政策分歧已獲得化解。美國商務部工業與安全局（BIS）進一步收緊先進晶片出口管制，宣布將47家外國企業納入出口管制「實體清單」，其中包括多家涉及將先進運算品項轉供中國風險的企業與個人。在出口管制與黑名單擴大之際，相關供應鏈與代工廠面臨出貨遞延等潛在衝擊。另一方面，在美中經貿互動方面，市場也關注雙方在關稅與科技供應鏈政策上的後續協商與落實進展，為全球科技與貿易格局帶來變數。",
+      "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News",
       "perspectives": [
         {
           "actor": "川普政府官員（貝森特與盧特尼克）",
@@ -817,142 +476,66 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "published_at": "2026-12-19T13:20:03+08:00",
-          "role": "整合採納",
-          "title": "貝森特、盧特尼克大和解？川普：雙方已化解對中晶片出口分歧",
-          "source": "鉅亨網",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9GN0ZBSGNROXVDWHJBYXJvaWtIUXVpYlZxaTEwYTZfZU5mQWdLS1dhUDVoNlZhMU9wQV85djJGLUh5UmV3b25mNHNTRjJwS1U?oc=5",
-          "tag": "整合採納",
-          "publisher_id": "cnyes"
-        },
-        {
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "tag": "相關新聞",
-          "title": "輝達AI晶片管制升級！美國祭新一波47家企業黑名單 台企也遭列出口管制",
-          "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2587%25E7%25B4%259A-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0-%25E6%25B3%25A247%25E5%25AE%25B6%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E4%25BC%2581%25E4%25B9%259F%25E9%2581%25AD%25E5%2588%2597%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-020700318.html&c=16571011087935498043&mkt=zh-tw"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25B4%2590%25E6%2599%2582-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E6%259B%25BE%25E6%2596%25BD%25E5%25A3%2593%25E6%258B%259C%25E7%2599%25BB%25E6%2594%25BF%25E5%25BA%259C-%25E8%25A6%2581%25E6%25B1%2582%25E6%2594%25BE%25E5%25AF%25AC%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%2far-AA2jW1ac&c=12694754939506492641&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
-          "image": "http://www.bing.com/th?id=ONUT.Bi6dZ9m81U3vX9cLeTKpHw&pid=News",
-          "source": "中央社 on MSN",
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 06:12:03 GMT",
-          "publisher_id": "cna"
-        },
-        {
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞",
-          "title": "美國宣布AI晶片管制黑名單 10家台灣企業、2個人入列",
-          "image": "http://www.bing.com/th?id=ONUT.r08BWL5J-4O9JYZuhpN-EQ&pid=News",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E5%25AE%25A3%25E5%25B8%2583ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-10%25E5%25AE%25B6%25E5%258F%25B0%25E7%2581%25A3%25E4%25BC%2581%25E6%25A5%25AD-2%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597-041511602.html&c=17789022425610181228&mkt=zh-tw",
-          "tag": "相關新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4b5ddc4185a09b9e528d419517&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E4%25B8%25AD%25E8%25B2%25BF%25E6%2598%2593%25E4%25BC%2591%25E6%2588%25B0%25E5%25B0%2587%25E5%2586%258D%25E5%25BB%25B6-%25E5%258C%2597%25E4%25BA%25AC%25E6%259C%25AA%25E6%258F%2590%25E6%2596%25B0%25E6%259C%259F%25E9%2599%2590-133000046.html&c=6275715561237882620&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.HpxyHa697wW3fX4sPs_EuQ&pid=News",
-          "title": "美中貿易休戰將再延 北京未提新期限",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Fri, 18 Dec 2026 05:30:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.kkotYawOY8ovIKeHN8zGDQ&pid=News",
-          "title": "加了附帶條件？川普：只要達成適當協議，就會延長美中貿易休戰期",
-          "published_at": "Fri, 18 Dec 2026 00:55:00 GMT",
-          "role": "相關新聞",
-          "source": "經濟日報",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4b5ddc4185a09b9e528d419517&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5603%2f9947654&c=5699200476298005523&mkt=zh-tw",
-          "publisher_id": "edn"
-        }
-      ],
-      "source_names": [
-        "鉅亨網",
-        "Yahoo奇摩新聞",
-        "中央社 on MSN",
-        "經濟日報"
-      ],
-      "publisher_ids": [
-        "cnyes",
-        "cna",
-        "edn"
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News",
-          "title": "輝達AI晶片管制升級！美國祭新一波47家企業黑名單 台企也遭列出口管制",
-          "source": "Yahoo奇摩新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2587%25E7%25B4%259A-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0-%25E6%25B3%25A247%25E5%25AE%25B6%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E4%25BC%2581%25E4%25B9%259F%25E9%2581%25AD%25E5%2588%2597%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-020700318.html&c=16571011087935498043&mkt=zh-tw",
-          "tag": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 06:12:03 GMT",
-          "publisher_id": "cna",
-          "source": "中央社 on MSN",
-          "tag": "相關新聞",
-          "title": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
-          "image": "http://www.bing.com/th?id=ONUT.Bi6dZ9m81U3vX9cLeTKpHw&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25B4%2590%25E6%2599%2582-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E6%259B%25BE%25E6%2596%25BD%25E5%25A3%2593%25E6%258B%259C%25E7%2599%25BB%25E6%2594%25BF%25E5%25BA%259C-%25E8%25A6%2581%25E6%25B1%2582%25E6%2594%25BE%25E5%25AF%25AC%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%2far-AA2jW1ac&c=12694754939506492641&mkt=zh-tw"
-        },
-        {
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.r08BWL5J-4O9JYZuhpN-EQ&pid=News",
-          "title": "美國宣布AI晶片管制黑名單 10家台灣企業、2個人入列",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E5%25AE%25A3%25E5%25B8%2583ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-10%25E5%25AE%25B6%25E5%258F%25B0%25E7%2581%25A3%25E4%25BC%2581%25E6%25A5%25AD-2%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597-041511602.html&c=17789022425610181228&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "source": "Yahoo奇摩新聞"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.HpxyHa697wW3fX4sPs_EuQ&pid=News",
-          "title": "美中貿易休戰將再延 北京未提新期限",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4b5ddc4185a09b9e528d419517&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E4%25B8%25AD%25E8%25B2%25BF%25E6%2598%2593%25E4%25BC%2591%25E6%2588%25B0%25E5%25B0%2587%25E5%2586%258D%25E5%25BB%25B6-%25E5%258C%2597%25E4%25BA%25AC%25E6%259C%25AA%25E6%258F%2590%25E6%2596%25B0%25E6%259C%259F%25E9%2599%2590-133000046.html&c=6275715561237882620&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 05:30:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 00:55:00 GMT",
-          "title": "加了附帶條件？川普：只要達成適當協議，就會延長美中貿易休戰期",
-          "image": "http://www.bing.com/th?id=ONUT.kkotYawOY8ovIKeHN8zGDQ&pid=News",
-          "source": "經濟日報",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4b5ddc4185a09b9e528d419517&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5603%2f9947654&c=5699200476298005523&mkt=zh-tw",
-          "publisher_id": "edn"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_美晶片管制_聽證會進展.json",
-      "importance_score": 41.1,
-      "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News",
       "google_hot_rank": 17,
+      "importance_score": 41.1,
       "google_hot_score": 8.76,
-      "updated_at": "2026-12-19T22:52:17+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cnyes",
+            "title": "貝森特、盧特尼克大和解？川普：雙方已化解對中晶片出口分歧",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9GN0ZBSGNROXVDWHJBYXJvaWtIUXVpYlZxaTEwYTZfZU5mQWdLS1dhUDVoNlZhMU9wQV85djJGLUh5UmV3b25mNHNTRjJwS1U?oc=5",
+            "published_at": "2026-12-19T13:20:03+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "輝達AI晶片管制升級！美國祭新一波47家企業黑名單 台企也遭列出口管制",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25BC%259D%25E9%2581%2594ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E5%258D%2587%25E7%25B4%259A-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0-%25E6%25B3%25A247%25E5%25AE%25B6%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E4%25BC%2581%25E4%25B9%259F%25E9%2581%25AD%25E5%2588%2597%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-020700318.html&c=16571011087935498043&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hzTzggvGegTeeNVTqNUgaw&pid=News"
+          },
+          {
+            "pid": "cna",
+            "title": "紐時：黃仁勳曾施壓拜登政府 要求放寬晶片出口管制",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25B4%2590%25E6%2599%2582-%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3%25E6%259B%25BE%25E6%2596%25BD%25E5%25A3%2593%25E6%258B%259C%25E7%2599%25BB%25E6%2594%25BF%25E5%25BA%259C-%25E8%25A6%2581%25E6%25B1%2582%25E6%2594%25BE%25E5%25AF%25AC%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%2far-AA2jW1ac&c=12694754939506492641&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 06:12:03 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Bi6dZ9m81U3vX9cLeTKpHw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美國宣布AI晶片管制黑名單 10家台灣企業、2個人入列",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4aaf7746459d2fa6742ff22328&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%259C%258B%25E5%25AE%25A3%25E5%25B8%2583ai%25E6%2599%25B6%25E7%2589%2587%25E7%25AE%25A1%25E5%2588%25B6%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-10%25E5%25AE%25B6%25E5%258F%25B0%25E7%2581%25A3%25E4%25BC%2581%25E6%25A5%25AD-2%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597-041511602.html&c=17789022425610181228&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.r08BWL5J-4O9JYZuhpN-EQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美中貿易休戰將再延 北京未提新期限",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4b5ddc4185a09b9e528d419517&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E4%25B8%25AD%25E8%25B2%25BF%25E6%2598%2593%25E4%25BC%2591%25E6%2588%25B0%25E5%25B0%2587%25E5%2586%258D%25E5%25BB%25B6-%25E5%258C%2597%25E4%25BA%25AC%25E6%259C%25AA%25E6%258F%2590%25E6%2596%25B0%25E6%259C%259F%25E9%2599%2590-133000046.html&c=6275715561237882620&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 05:30:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.HpxyHa697wW3fX4sPs_EuQ&pid=News"
+          },
+          {
+            "pid": "edn",
+            "title": "加了附帶條件？川普：只要達成適當協議，就會延長美中貿易休戰期",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b269a4b5ddc4185a09b9e528d419517&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5603%2f9947654&c=5699200476298005523&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 00:55:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kkotYawOY8ovIKeHN8zGDQ&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_川普言論_台灣晶片",
-      "content_type": "edition",
       "title": "川普稱台灣晶片為中國製造 外交部嚴正澄清",
       "category": "國際",
       "tag": "美台關係",
       "published_at": "2026-12-19T09:59:00+08:00",
+      "updated_at": "2026-12-19T18:13:50+08:00",
       "background": "美國總統川普日前在佛州接待南韓總統李在明時，將先進半導體晶片主要生產地台灣稱作「中國製造」，引發國際與國內輿論關注。外媒與彭博社等分析指出，此番言論形同將台灣與中國混為一談，質疑現行出口管制政策，並引發外界對美中台半導體角力與供應鏈敏感議題的討論。對此，我國外交部嚴正重申「Taiwan is Taiwan」，強調兩國互不隸屬，並指出美方對台政策與半導體合作架構並未改變。學者專家則對此發表不同解讀，淡江大學戰略所助理教授馬準威認為，這可能是川普個人風格的「策略性口惠」，旨在向北京釋出善意，而非官方實質立場的轉變；國安會前副秘書長楊永明則分析，在「美國優先」與戰略收縮的大框架下，這反映出其對台海兩岸界線的模糊態度。",
+      "image": "http://www.bing.com/th?id=ONUT.8YMA9T5GSO40fkRKtQEcLw&pid=News",
       "perspectives": [
         {
           "actor": "中華民國外交部",
@@ -969,148 +552,72 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "published_at": "2026-12-19T09:59:00+08:00",
-          "role": "整合採納",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XM1M1dGx5emNZZHNBQTk3aXFuNnBISzNuZ0ZlSGtWalBLeVZ3UjJjYXNqYzkxcmdQX0ZfR1BOcXJPRVBoMFdkX2tCS0dlNGhCWGFLbWJ6R1ludllqVDVZ?oc=5",
-          "tag": "整合採納",
-          "source": "中央社 CNA",
-          "title": "川普稱晶片中國製造美方澄清：對台政策、半導體政策沒有改變"
-        },
-        {
-          "title": "川普真對習近平說「不支持賴清德」？旅美學者揭「答案在這事」：若沒有台灣就該擔心了",
-          "url": "https://news.google.com/rss/articles/CBMi8ANBVV95cUxPNUVtdXQ5MnV6dFEzVXdqSnF6N2VDeFRfdDZxeDBBRS01VGxHRXFfcHVkSEtzT3lOVjhxcHVyX3hrbmZJdWVsTVVkTmdGN2hBcDNSeEd3T0piUi02Vl9kUG8ySjRpcGw5YmgyS21EUGVhc3lfZ0VTV25tQ3ZMQjBvTUpjcUtrNDlzMU9fTEo1QmhMZWprUzRtOWxpVTFhTFRuNEsxYTlDekw2VzUwTEQ1RkM4UWZJRTY0NWkzOGhhNlBrVUlIbkxndkh1Wko5LUZDM0h3VkNGcTVTd2JQZUF5ekVReWxkME5HWWloaXdxMThmVWQ1QklEaTJpSmlSV0s1enN3ZUdlWHJvWXB5RjdvdjV0QlVadU83ZXJvcXhFZVN1NWIzN0hFN2tZX1lGWll0MkV4VUpJNGkySlFGN19rTWV0RUtlRlpUczJ6bEcyM3kxdnZvZWZjdV80cUlCUUZxRmpHM0trVHBMZGMtajBSX3ZDVkYwSXIxRkdsUGJaOVBTcDNnaUtiMWg2R2tsX2FRM2pIQ183RUF4WVQ1WEtVM3JCM25nX1VHdXowR0djcTNiX3NzWGVLXzdPZDZHV3ZqVUpxeEJRZWdxS2hDQUFJRV9PV01JVTh5c3NsQmlDVllQTHl6bXg4MEk4WHh5M2hM?oc=5",
-          "tag": "整合採納",
-          "source": "Yahoo新聞",
-          "published_at": "2026-12-19T12:15:46+08:00",
-          "role": "整合採納"
-        },
-        {
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2582%2584%25E6%2582%2584%25E5%2588%2587%25E5%2589%25B2-%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25B9%25E5%258F%25A3-%25E9%2580%258F%25E9%2581%258E%25E4%25BB%25A3%25E8%25A1%25A8-%25E8%2581%25AF%25E7%25B9%25AB%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3-083739952.html&c=17520659459583148795&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.8YMA9T5GSO40fkRKtQEcLw&pid=News",
-          "title": "悄悄切割？川普改口「透過代表」聯繫黃仁勳",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Sat, 19 Dec 2026 00:38:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "source": "聯合新聞網",
-          "published_at": "Fri, 18 Dec 2026 18:24:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9950475&c=154173979360279958&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "川普稱台製晶片「中國製造」 學者：策略性口惠、兩岸區別弱化",
-          "image": "http://www.bing.com/th?id=ONUT.4Vm_voJ27iLFVy2zS85qzA&pid=News"
-        },
-        {
-          "source": "自由時報電子報",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fworld%2fbreakingnews%2f5677939&c=14479367055285191304&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.wPv0o_3QB2rAU9KDyoGQvw&pid=News",
-          "role": "相關新聞",
-          "title": "川普預告明年安排會晤金正恩 盼南北韓展開對話",
-          "published_at": "Fri, 18 Dec 2026 19:07:00 GMT"
-        },
-        {
-          "title": "川普把台灣晶片稱為「中國製造」！無視女記者糾正 彭博：形同輕視台灣",
-          "image": "http://www.bing.com/th?id=ONUT.EXCBOP57Gq3h-qDHxBMvOw&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a742433436e95a256960a893786&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E5%25B7%259D%25E6%2599%25AE%25E6%258A%258A%25E5%258F%25B0%25E7%2581%25A3%25E6%2599%25B6%25E7%2589%2587%25E7%25A8%25B1%25E7%2582%25BA-%25E4%25B8%25AD%25E5%259C%258B%25E8%25A3%25BD%25E9%2580%25A0-%25E7%2584%25A1%25E8%25A6%2596%25E5%25A5%25B3%25E8%25A8%2598%25E8%2580%2585%25E7%25B3%25BE%25E6%25AD%25A3-%25E5%25BD%25AD%25E5%258D%259A-%25E5%25BD%25A2%25E5%2590%258C%25E8%25BC%2595%25E8%25A6%2596%25E5%258F%25B0%25E7%2581%25A3%2far-AA2jU5hb&c=10235319715802011641&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 00:58:00 GMT",
-          "source": "SETN三立新聞網 on MSN",
-          "role": "相關新聞"
-        },
-        {
-          "title": "輝達晶片走私風波！美國祭新一波企業黑名單 12家台企與個人入列",
-          "image": "http://www.bing.com/th?id=ONUT.Cl9upsOwj3rMyTrEhHYtuw&pid=News",
-          "source": "SETN三立新聞網 on MSN",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a742433436e95a256960a893786&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2ftechandscience%2f%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E8%25B5%25B0%25E7%25A7%2581%25E9%25A2%25A8%25E6%25B3%25A2-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0%25E4%25B8%2580%25E6%25B3%25A2%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-12%25E5%25AE%25B6%25E5%258F%25B0%25E4%25BC%2581%25E8%2588%2587%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597%2far-AA2jTGjj&c=17592659242265322833&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 23:55:00 GMT",
-          "tag": "相關新聞",
-          "role": "相關新聞"
-        }
-      ],
-      "source_names": [
-        "中央社 CNA",
-        "Yahoo新聞",
-        "Yahoo奇摩新聞",
-        "聯合新聞網",
-        "自由時報電子報",
-        "SETN三立新聞網 on MSN"
-      ],
-      "publisher_ids": [
-        "cna",
-        "udn",
-        "ltn",
-        "setn"
-      ],
-      "related_links": [
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2582%2584%25E6%2582%2584%25E5%2588%2587%25E5%2589%25B2-%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25B9%25E5%258F%25A3-%25E9%2580%258F%25E9%2581%258E%25E4%25BB%25A3%25E8%25A1%25A8-%25E8%2581%25AF%25E7%25B9%25AB%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3-083739952.html&c=17520659459583148795&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "悄悄切割？川普改口「透過代表」聯繫黃仁勳",
-          "image": "http://www.bing.com/th?id=ONUT.8YMA9T5GSO40fkRKtQEcLw&pid=News",
-          "role": "相關新聞",
-          "published_at": "Sat, 19 Dec 2026 00:38:00 GMT",
-          "source": "Yahoo奇摩新聞"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 18:24:00 GMT",
-          "source": "聯合新聞網",
-          "image": "http://www.bing.com/th?id=ONUT.4Vm_voJ27iLFVy2zS85qzA&pid=News",
-          "title": "川普稱台製晶片「中國製造」 學者：策略性口惠、兩岸區別弱化",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9950475&c=154173979360279958&mkt=zh-tw"
-        },
-        {
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fworld%2fbreakingnews%2f5677939&c=14479367055285191304&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 19:07:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.wPv0o_3QB2rAU9KDyoGQvw&pid=News",
-          "title": "川普預告明年安排會晤金正恩 盼南北韓展開對話",
-          "role": "相關新聞",
-          "source": "自由時報電子報"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a742433436e95a256960a893786&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E5%25B7%259D%25E6%2599%25AE%25E6%258A%258A%25E5%258F%25B0%25E7%2581%25A3%25E6%2599%25B6%25E7%2589%2587%25E7%25A8%25B1%25E7%2582%25BA-%25E4%25B8%25AD%25E5%259C%258B%25E8%25A3%25BD%25E9%2580%25A0-%25E7%2584%25A1%25E8%25A6%2596%25E5%25A5%25B3%25E8%25A8%2598%25E8%2580%2585%25E7%25B3%25BE%25E6%25AD%25A3-%25E5%25BD%25AD%25E5%258D%259A-%25E5%25BD%25A2%25E5%2590%258C%25E8%25BC%2595%25E8%25A6%2596%25E5%258F%25B0%25E7%2581%25A3%2far-AA2jU5hb&c=10235319715802011641&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.EXCBOP57Gq3h-qDHxBMvOw&pid=News",
-          "title": "川普把台灣晶片稱為「中國製造」！無視女記者糾正 彭博：形同輕視台灣",
-          "role": "相關新聞",
-          "source": "SETN三立新聞網 on MSN",
-          "published_at": "Sat, 19 Dec 2026 00:58:00 GMT"
-        },
-        {
-          "title": "輝達晶片走私風波！美國祭新一波企業黑名單 12家台企與個人入列",
-          "image": "http://www.bing.com/th?id=ONUT.Cl9upsOwj3rMyTrEhHYtuw&pid=News",
-          "published_at": "Fri, 18 Dec 2026 23:55:00 GMT",
-          "role": "相關新聞",
-          "source": "SETN三立新聞網 on MSN",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a742433436e95a256960a893786&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2ftechandscience%2f%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E8%25B5%25B0%25E7%25A7%2581%25E9%25A2%25A8%25E6%25B3%25A2-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0%25E4%25B8%2580%25E6%25B3%25A2%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-12%25E5%25AE%25B6%25E5%258F%25B0%25E4%25BC%2581%25E8%2588%2587%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597%2far-AA2jTGjj&c=17592659242265322833&mkt=zh-tw"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_川普言論_台灣晶片.json",
-      "importance_score": 66.5,
-      "image": "http://www.bing.com/th?id=ONUT.8YMA9T5GSO40fkRKtQEcLw&pid=News",
       "google_hot_rank": 2,
+      "importance_score": 66.5,
       "google_hot_score": 19.23,
-      "updated_at": "2026-12-19T18:13:50+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "source": "中央社 CNA",
+            "title": "川普稱晶片中國製造美方澄清：對台政策、半導體政策沒有改變",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XM1M1dGx5emNZZHNBQTk3aXFuNnBISzNuZ0ZlSGtWalBLeVZ3UjJjYXNqYzkxcmdQX0ZfR1BOcXJPRVBoMFdkX2tCS0dlNGhCWGFLbWJ6R1ludllqVDVZ?oc=5",
+            "published_at": "2026-12-19T09:59:00+08:00"
+          },
+          {
+            "source": "Yahoo新聞",
+            "title": "川普真對習近平說「不支持賴清德」？旅美學者揭「答案在這事」：若沒有台灣就該擔心了",
+            "url": "https://news.google.com/rss/articles/CBMi8ANBVV95cUxPNUVtdXQ5MnV6dFEzVXdqSnF6N2VDeFRfdDZxeDBBRS01VGxHRXFfcHVkSEtzT3lOVjhxcHVyX3hrbmZJdWVsTVVkTmdGN2hBcDNSeEd3T0piUi02Vl9kUG8ySjRpcGw5YmgyS21EUGVhc3lfZ0VTV25tQ3ZMQjBvTUpjcUtrNDlzMU9fTEo1QmhMZWprUzRtOWxpVTFhTFRuNEsxYTlDekw2VzUwTEQ1RkM4UWZJRTY0NWkzOGhhNlBrVUlIbkxndkh1Wko5LUZDM0h3VkNGcTVTd2JQZUF5ekVReWxkME5HWWloaXdxMThmVWQ1QklEaTJpSmlSV0s1enN3ZUdlWHJvWXB5RjdvdjV0QlVadU83ZXJvcXhFZVN1NWIzN0hFN2tZX1lGWll0MkV4VUpJNGkySlFGN19rTWV0RUtlRlpUczJ6bEcyM3kxdnZvZWZjdV80cUlCUUZxRmpHM0trVHBMZGMtajBSX3ZDVkYwSXIxRkdsUGJaOVBTcDNnaUtiMWg2R2tsX2FRM2pIQ183RUF4WVQ1WEtVM3JCM25nX1VHdXowR0djcTNiX3NzWGVLXzdPZDZHV3ZqVUpxeEJRZWdxS2hDQUFJRV9PV01JVTh5c3NsQmlDVllQTHl6bXg4MEk4WHh5M2hM?oc=5",
+            "published_at": "2026-12-19T12:15:46+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "悄悄切割？川普改口「透過代表」聯繫黃仁勳",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2582%2584%25E6%2582%2584%25E5%2588%2587%25E5%2589%25B2-%25E5%25B7%259D%25E6%2599%25AE%25E6%2594%25B9%25E5%258F%25A3-%25E9%2580%258F%25E9%2581%258E%25E4%25BB%25A3%25E8%25A1%25A8-%25E8%2581%25AF%25E7%25B9%25AB%25E9%25BB%2583%25E4%25BB%2581%25E5%258B%25B3-083739952.html&c=17520659459583148795&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 00:38:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8YMA9T5GSO40fkRKtQEcLw&pid=News"
+          },
+          {
+            "source": "聯合新聞網",
+            "title": "川普稱台製晶片「中國製造」 學者：策略性口惠、兩岸區別弱化",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9950475&c=154173979360279958&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 18:24:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.4Vm_voJ27iLFVy2zS85qzA&pid=News"
+          },
+          {
+            "source": "自由時報電子報",
+            "title": "川普預告明年安排會晤金正恩 盼南北韓展開對話",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a7370224c7084157051278d5014&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fworld%2fbreakingnews%2f5677939&c=14479367055285191304&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 19:07:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.wPv0o_3QB2rAU9KDyoGQvw&pid=News"
+          },
+          {
+            "source": "SETN三立新聞網 on MSN",
+            "title": "川普把台灣晶片稱為「中國製造」！無視女記者糾正 彭博：形同輕視台灣",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a742433436e95a256960a893786&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E5%25B7%259D%25E6%2599%25AE%25E6%258A%258A%25E5%258F%25B0%25E7%2581%25A3%25E6%2599%25B6%25E7%2589%2587%25E7%25A8%25B1%25E7%2582%25BA-%25E4%25B8%25AD%25E5%259C%258B%25E8%25A3%25BD%25E9%2580%25A0-%25E7%2584%25A1%25E8%25A6%2596%25E5%25A5%25B3%25E8%25A8%2598%25E8%2580%2585%25E7%25B3%25BE%25E6%25AD%25A3-%25E5%25BD%25AD%25E5%258D%259A-%25E5%25BD%25A2%25E5%2590%258C%25E8%25BC%2595%25E8%25A6%2596%25E5%258F%25B0%25E7%2581%25A3%2far-AA2jU5hb&c=10235319715802011641&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 00:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.EXCBOP57Gq3h-qDHxBMvOw&pid=News"
+          },
+          {
+            "source": "SETN三立新聞網 on MSN",
+            "title": "輝達晶片走私風波！美國祭新一波企業黑名單 12家台企與個人入列",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b265a742433436e95a256960a893786&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2ftechandscience%2f%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E8%25B5%25B0%25E7%25A7%2581%25E9%25A2%25A8%25E6%25B3%25A2-%25E7%25BE%258E%25E5%259C%258B%25E7%25A5%25AD%25E6%2596%25B0%25E4%25B8%2580%25E6%25B3%25A2%25E4%25BC%2581%25E6%25A5%25AD%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-12%25E5%25AE%25B6%25E5%258F%25B0%25E4%25BC%2581%25E8%2588%2587%25E5%2580%258B%25E4%25BA%25BA%25E5%2585%25A5%25E5%2588%2597%2far-AA2jTGjj&c=17592659242265322833&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 23:55:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Cl9upsOwj3rMyTrEhHYtuw&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_川賴通話_破局內幕",
-      "content_type": "edition",
       "title": "日媒揭川賴通話破局內幕 傳日方憂北京陷阱出手勸阻",
       "category": "國際",
       "tag": "台美關係",
       "published_at": "2026-12-19T08:37:28+08:00",
+      "updated_at": "2026-12-19T12:22:56+08:00",
       "background": "美國總統川普今年5月訪問中國後，曾兩度表態願與總統賴清德對話，一度引發外界關注台美領袖直接通話的可能性。然而，《日本經濟新聞》在社論中披露外交內幕指出，原定的「川賴通話」最終破局，主因是日本政府擔憂此舉可能落入北京的外交陷阱。日方當時向美方及相關管道表達憂慮，認為川普剛結束與中國國家主席習近平的會面，若在電話中觸及敏感議題或要求台灣做出讓步，台北恐難以拒絕，因此出面勸阻。面對複雜的國際外交角力與日方勸阻，台灣方面經重新評估後，最終放棄直接通話的構想，改以遞送極機密親筆信的方式與川普團隊溝通。該封密函向美方明確表達台灣致力於維持台海現狀，以及持續對美投資的立場。近年台美雙方在經貿與半導體供應鏈等領域交流緊密，例如台積電赴美投資計畫持續推進，也展現雙方長期的實質合作夥伴關係。針對相關涉台外交傳言與中方先前宣稱川普表達「不支持台灣領導人」等說法，我國外交部已多次嚴正批駁，強調其扭曲事實，並重申台美關係在各層面上均穩定推進。",
+      "image": "http://www.bing.com/th?id=ONUT.82N3kSl838G8AZN9vkiYAQ&pid=News",
       "perspectives": [
         {
           "actor": "日本政府（透過日媒社論披露）",
@@ -1127,140 +634,67 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "title": "日經揭「川賴通話」破局內幕！日本出手勸阻 台灣另送密函給川普",
-          "tag": "整合採納",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04YkhHZUx0dG9oTVZPTVZJM3YyUzRKUlFhSFJmaC1rRW5PVV9CNWNXYXc1R0JIQ1puQjNhWXQ0WXJfbzAwSXZMRTd6cmticmJC0gFWQVVfeXFMT2xtYXQxeVlsaUJxMGl3cW43QVVpUzVlc1YyWC1jbHVHVEkxV3hCdURqSklxb3FvQ3pPNHREZzRkek1wcHlYQkhCbDBJTTB0Wjl6eXdMYkE?oc=5",
-          "published_at": "2026-12-19T08:37:28+08:00",
-          "source": "UDN",
-          "role": "整合採納"
-        },
-        {
-          "title": "「川賴通話」破局內幕! 日本出手勸阻 台灣另送密函給川普",
-          "image": "http://www.bing.com/th?id=ONUT.82N3kSl838G8AZN9vkiYAQ&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E8%25B3%25B4%25E9%2580%259A%25E8%25A9%25B1-%25E7%25A0%25B4%25E5%25B1%2580%25E5%2585%25A7%25E5%25B9%2595-%25E6%2597%25A5%25E6%259C%25AC%25E5%2587%25BA%25E6%2589%258B%25E5%258B%25B8%25E9%2598%25BB-%25E5%258F%25B0%25E7%2581%25A3%25E5%258F%25A6%25E9%2580%2581%25E5%25AF%2586%25E5%2587%25BD%25E7%25B5%25A6%25E5%25B7%259D%25E6%2599%25AE%2far-AA2jTYc8&c=8696506148999593749&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "中時新聞網 on MSN",
-          "published_at": "Fri, 18 Dec 2026 19:16:51 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "source": "news.nextapple",
-          "published_at": "Fri, 18 Dec 2026 14:06:00 GMT",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.kTuonYqAWl6_WR-LIbtZ2w&pid=News",
-          "title": "「川賴通話」為何告吹？傳日本急勸：是陷阱！內幕曝光",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fnews.nextapple.com%2finternational%2f20261219%2fE13A316749B975FE497BF4C1A5BB2289&c=3534952696427113113&mkt=zh-tw"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 20:26:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2f89xpXEqgxe&c=4134985249036594451&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "中天新聞網",
-          "image": "http://www.bing.com/th?id=ONUT.htp9R9zTNvvIwpANsS_lPA&pid=News",
-          "title": "日媒揭「川賴通話」破局內幕！日方出手勸阻 台另送密函給川普"
-        },
-        {
-          "published_at": "Thu, 17 Dec 2026 04:07:00 GMT",
-          "source": "Yahoo奇摩新聞",
-          "role": "相關新聞",
-          "title": "台積電砸226億美元進軍德州 美國務院樂見：彰顯台美經貿關係",
-          "image": "http://www.bing.com/th?id=ONUT.tIuxUg6Jje53divJUZdnvA&pid=News",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075b5a45480ebfc11d9f59fbb0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E7%25A0%25B8226%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E9%2580%25B2%25E8%25BB%258D%25E5%25BE%25B7%25E5%25B7%259E-%25E7%25BE%258E%25E5%259C%258B%25E5%258B%2599%25E9%2599%25A2%25E6%25A8%2582%25E8%25A6%258B-%25E5%25BD%25B0%25E9%25A1%25AF%25E5%258F%25B0%25E7%25BE%258E%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582-033400444.html&c=12903892993795770871&mkt=zh-tw"
-        },
-        {
-          "title": "台美關係 外交部：攜手維護台海和平穩定",
-          "image": "http://www.bing.com/th?id=ONUT.kZJQfB23UVuDox5gmggG1g&pid=News",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075b5a45480ebfc11d9f59fbb0a4&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057349&c=12972881160970793583&mkt=zh-tw",
-          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
-          "source": "中央廣播電臺",
-          "role": "相關新聞"
-        }
-      ],
-      "source_names": [
-        "UDN",
-        "中時新聞網 on MSN",
-        "news.nextapple",
-        "中天新聞網",
-        "Yahoo奇摩新聞",
-        "中央廣播電臺"
-      ],
-      "publisher_ids": [
-        "udn",
-        "chinatimes",
-        "ctinews",
-        "rti"
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "source": "中時新聞網 on MSN",
-          "published_at": "Fri, 18 Dec 2026 19:16:51 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E8%25B3%25B4%25E9%2580%259A%25E8%25A9%25B1-%25E7%25A0%25B4%25E5%25B1%2580%25E5%2585%25A7%25E5%25B9%2595-%25E6%2597%25A5%25E6%259C%25AC%25E5%2587%25BA%25E6%2589%258B%25E5%258B%25B8%25E9%2598%25BB-%25E5%258F%25B0%25E7%2581%25A3%25E5%258F%25A6%25E9%2580%2581%25E5%25AF%2586%25E5%2587%25BD%25E7%25B5%25A6%25E5%25B7%259D%25E6%2599%25AE%2far-AA2jTYc8&c=8696506148999593749&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.82N3kSl838G8AZN9vkiYAQ&pid=News",
-          "title": "「川賴通話」破局內幕! 日本出手勸阻 台灣另送密函給川普"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.kTuonYqAWl6_WR-LIbtZ2w&pid=News",
-          "title": "「川賴通話」為何告吹？傳日本急勸：是陷阱！內幕曝光",
-          "source": "news.nextapple",
-          "published_at": "Fri, 18 Dec 2026 14:06:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fnews.nextapple.com%2finternational%2f20261219%2fE13A316749B975FE497BF4C1A5BB2289&c=3534952696427113113&mkt=zh-tw",
-          "tag": "相關新聞",
-          "role": "相關新聞"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.htp9R9zTNvvIwpANsS_lPA&pid=News",
-          "title": "日媒揭「川賴通話」破局內幕！日方出手勸阻 台另送密函給川普",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2f89xpXEqgxe&c=4134985249036594451&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 20:26:00 GMT",
-          "tag": "相關新聞",
-          "source": "中天新聞網",
-          "role": "相關新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075b5a45480ebfc11d9f59fbb0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E7%25A0%25B8226%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E9%2580%25B2%25E8%25BB%258D%25E5%25BE%25B7%25E5%25B7%259E-%25E7%25BE%258E%25E5%259C%258B%25E5%258B%2599%25E9%2599%25A2%25E6%25A8%2582%25E8%25A6%258B-%25E5%25BD%25B0%25E9%25A1%25AF%25E5%258F%25B0%25E7%25BE%258E%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582-033400444.html&c=12903892993795770871&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "台積電砸226億美元進軍德州 美國務院樂見：彰顯台美經貿關係",
-          "image": "http://www.bing.com/th?id=ONUT.tIuxUg6Jje53divJUZdnvA&pid=News",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Thu, 17 Dec 2026 04:07:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075b5a45480ebfc11d9f59fbb0a4&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057349&c=12972881160970793583&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
-          "source": "中央廣播電臺",
-          "role": "相關新聞",
-          "title": "台美關係 外交部：攜手維護台海和平穩定",
-          "image": "http://www.bing.com/th?id=ONUT.kZJQfB23UVuDox5gmggG1g&pid=News"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_川賴通話_破局內幕.json",
-      "importance_score": 59.9,
-      "image": "http://www.bing.com/th?id=ONUT.82N3kSl838G8AZN9vkiYAQ&pid=News",
       "google_hot_rank": 3,
+      "importance_score": 59.9,
       "google_hot_score": 18.46,
-      "updated_at": "2026-12-19T12:22:56+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "source": "UDN",
+            "title": "日經揭「川賴通話」破局內幕！日本出手勸阻 台灣另送密函給川普",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE04YkhHZUx0dG9oTVZPTVZJM3YyUzRKUlFhSFJmaC1rRW5PVV9CNWNXYXc1R0JIQ1puQjNhWXQ0WXJfbzAwSXZMRTd6cmticmJC0gFWQVVfeXFMT2xtYXQxeVlsaUJxMGl3cW43QVVpUzVlc1YyWC1jbHVHVEkxV3hCdURqSklxb3FvQ3pPNHREZzRkek1wcHlYQkhCbDBJTTB0Wjl6eXdMYkE?oc=5",
+            "published_at": "2026-12-19T08:37:28+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "中時新聞網 on MSN",
+            "title": "「川賴通話」破局內幕! 日本出手勸阻 台灣另送密函給川普",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25B7%259D%25E8%25B3%25B4%25E9%2580%259A%25E8%25A9%25B1-%25E7%25A0%25B4%25E5%25B1%2580%25E5%2585%25A7%25E5%25B9%2595-%25E6%2597%25A5%25E6%259C%25AC%25E5%2587%25BA%25E6%2589%258B%25E5%258B%25B8%25E9%2598%25BB-%25E5%258F%25B0%25E7%2581%25A3%25E5%258F%25A6%25E9%2580%2581%25E5%25AF%2586%25E5%2587%25BD%25E7%25B5%25A6%25E5%25B7%259D%25E6%2599%25AE%2far-AA2jTYc8&c=8696506148999593749&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 19:16:51 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.82N3kSl838G8AZN9vkiYAQ&pid=News"
+          },
+          {
+            "source": "news.nextapple",
+            "title": "「川賴通話」為何告吹？傳日本急勸：是陷阱！內幕曝光",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fnews.nextapple.com%2finternational%2f20261219%2fE13A316749B975FE497BF4C1A5BB2289&c=3534952696427113113&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 14:06:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kTuonYqAWl6_WR-LIbtZ2w&pid=News"
+          },
+          {
+            "source": "中天新聞網",
+            "title": "日媒揭「川賴通話」破局內幕！日方出手勸阻 台另送密函給川普",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075a98f24cc7a760ff79fc8dfd77&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2f89xpXEqgxe&c=4134985249036594451&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 20:26:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.htp9R9zTNvvIwpANsS_lPA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "台積電砸226億美元進軍德州 美國務院樂見：彰顯台美經貿關係",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075b5a45480ebfc11d9f59fbb0a4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E7%25A0%25B8226%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E9%2580%25B2%25E8%25BB%258D%25E5%25BE%25B7%25E5%25B7%259E-%25E7%25BE%258E%25E5%259C%258B%25E5%258B%2599%25E9%2599%25A2%25E6%25A8%2582%25E8%25A6%258B-%25E5%25BD%25B0%25E9%25A1%25AF%25E5%258F%25B0%25E7%25BE%258E%25E7%25B6%2593%25E8%25B2%25BF%25E9%2597%259C%25E4%25BF%2582-033400444.html&c=12903892993795770871&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 04:07:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.tIuxUg6Jje53divJUZdnvA&pid=News"
+          },
+          {
+            "source": "中央廣播電臺",
+            "title": "台美關係 外交部：攜手維護台海和平穩定",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26075b5a45480ebfc11d9f59fbb0a4&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1057349&c=12972881160970793583&mkt=zh-tw",
+            "published_at": "Sun, 13 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kZJQfB23UVuDox5gmggG1g&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_川普外交_美韓關係",
-      "content_type": "edition",
       "title": "川普會晤李在明要求增擔軍費與弭平順差 並預告明年將見金正恩",
       "category": "國際",
       "tag": "美韓外交",
       "published_at": "2026-12-19T08:26:09+08:00",
+      "updated_at": "2026-12-19T09:00:33+08:00",
       "background": "美國總統川普於當地時間18日在佛羅里達州海湖莊園（Mar-a-Lago）接待南韓總統李在明。雙邊會談聚焦於駐韓美軍軍費分攤、貿易逆差及朝鮮半島局勢。川普在會前與會期間對南韓展現強硬立場，明確要求首爾當局必須支付更多駐軍費用，並採取實質行動消除對美貿易順差，否則將考慮撤出駐韓美軍。川普強調，南韓作為受益於美國軍事保護的盟友，應承擔更公平的財政責任。他指出，目前的貿易失衡狀況不可持續，必須透過政策調整來弭平順差。此番言論被視為對南韓政府施加高度壓力，旨在於即將展開的防衛費分擔特別協定（SMA）談判中取得更有利的條件。這項威脅也引發外界對美韓同盟穩定性的高度關注。在對北韓政策方面，川普釋出關鍵訊息，表示他與北韓領導人金正恩維持良好關係，並預計於明年某個時間點再次舉行會晤。這項預告引發國際社會對區域安全架構變動的關注。部分分析指出，川普可能傾向透過直接的首腦外交來處理核議題，而非傳統的多邊框架，這對美韓日三邊合作及南韓的國防安全感將產生深遠影響。與此同時，南韓內部正針對軍事指揮權進行調整研究。南韓國防部證實，正研議成立聯合作戰司令部，未來可能取代現有的韓美聯合司令部（CFC），以因應戰時作戰指揮權移交的長期規劃。在美韓關係面臨軍費與貿易雙重壓力的背景下，兩國防長亦針對指揮權移交事宜進行磋商，顯示南韓正加速推動國防自主化進程。此外，川普在談話中提及全球半導體產業鏈，將中國視為頂尖製造國，並提及台灣晶片製造的敏感議題。雖然此部分並非美韓峰會主軸，但反映出川普政府將經貿、科技與軍事同盟高度掛鉤的戰略邏輯，使南韓在半導體出口與地緣政治平衡上面臨更嚴峻的挑戰。",
+      "notice": "駐韓美軍規模與分擔比例涉及《防衛費分擔特別協定》（SMA），相關談判進展將直接影響東北亞戰略佈局與區域安全穩定。",
+      "image": "http://www.bing.com/th?id=ONUT.x6nbjvE2Jrgn0FDRRbC7Nw&pid=News",
       "perspectives": [
         {
           "actor": "川普（美國總統）",
@@ -1277,146 +711,70 @@
           ]
         }
       ],
-      "notice": "駐韓美軍規模與分擔比例涉及《防衛費分擔特別協定》（SMA），相關談判進展將直接影響東北亞戰略佈局與區域安全穩定。",
-      "needs_followup": false,
-      "sources": [
-        {
-          "title": "川普揚言撤駐韓美軍 要求首爾多付軍費弭平順差",
-          "published_at": "2026-12-19T08:26:09+08:00",
-          "role": "整合採納",
-          "url": "https://www.cna.com.tw/news/aopl/202612190011.aspx",
-          "source": "中央通訊社",
-          "tag": "整合採納"
-        },
-        {
-          "role": "整合採納",
-          "source": "中央通訊社",
-          "published_at": "2026-12-19T06:09:58+08:00",
-          "url": "https://www.cna.com.tw/news/aopl/202612190008.aspx",
-          "tag": "整合採納",
-          "title": "川普稱與金正恩關係良好 預計明年會面"
-        },
-        {
-          "source": "聯合新聞網",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9949778&c=13226245635266576825&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 10:45:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.x6nbjvE2Jrgn0FDRRbC7Nw&pid=News",
-          "title": "川普揚言撤駐韓美軍 要求首爾多付軍費弭平順差",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "title": "逼南韓給錢 消2.98兆貿易逆差！川普威脅撤駐韓美軍還要會金正恩 李在明回應了",
-          "image": "http://www.bing.com/th?id=ONUT.yV6K-mi2za8N-79m7h5qPg&pid=News",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261219000931-260408&c=9789251752728152930&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "中時新聞網"
-        },
-        {
-          "title": "川普稱台灣晶片「中國製造」！外媒質疑混淆兩岸定位",
-          "image": "http://www.bing.com/th?id=ONUT.LOmzhgwIQ-AkJmZufNUgVA&pid=News",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902054&c=1168799264103299898&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 10:33:00 GMT",
-          "role": "相關新聞",
-          "source": "NOWnews今日新聞"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.ZXA6i7YnMIMfuPDsUqIPBw&pid=News",
-          "title": "韓國擬設新司令部 美韓戰時或各自指揮",
-          "published_at": "Wed, 16 Dec 2026 04:59:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8aa589b4f9b84bf18bcd8d1ccdf&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1216%2f2471169.html&c=11122866804950654954&mkt=zh-tw",
-          "tag": "相關新聞",
-          "role": "相關新聞",
-          "source": "tw.aboluowang"
-        },
-        {
-          "title": "G20訪美前夕整頓國安陣容 揭韓美互信與半島新變局",
-          "image": "http://www.bing.com/th?id=ONUT.rM98lQOEa51kJuyc0FgKDA&pid=News",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8aa589b4f9b84bf18bcd8d1ccdf&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2fg20%25E8%25A8%25AA%25E7%25BE%258E%25E5%2589%258D%25E5%25A4%2595%25E6%2595%25B4%25E9%25A0%2593%25E5%259C%258B%25E5%25AE%2589%25E9%2599%25A3%25E5%25AE%25B9-%25E6%258F%25AD%25E9%259F%2593%25E7%25BE%258E%25E4%25BA%2592%25E4%25BF%25A1%25E8%2588%2587%25E5%258D%258A%25E5%25B3%25B6%25E6%2596%25B0%25E8%25AE%258A%25E5%25B1%2580%2far-AA2jnZRM&c=17282669832427079786&mkt=zh-tw",
-          "source": "中時新聞網 on MSN",
-          "published_at": "Fri, 11 Dec 2026 19:13:36 GMT",
-          "role": "相關新聞"
-        }
-      ],
-      "source_names": [
-        "中央通訊社",
-        "聯合新聞網",
-        "中時新聞網",
-        "NOWnews今日新聞",
-        "tw.aboluowang",
-        "中時新聞網 on MSN"
-      ],
-      "publisher_ids": [
-        "cna",
-        "udn",
-        "chinatimes",
-        "nownews"
-      ],
-      "related_links": [
-        {
-          "role": "相關新聞",
-          "title": "川普揚言撤駐韓美軍 要求首爾多付軍費弭平順差",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9949778&c=13226245635266576825&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.x6nbjvE2Jrgn0FDRRbC7Nw&pid=News",
-          "published_at": "Fri, 18 Dec 2026 10:45:00 GMT",
-          "source": "聯合新聞網"
-        },
-        {
-          "source": "中時新聞網",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261219000931-260408&c=9789251752728152930&mkt=zh-tw",
-          "tag": "相關新聞",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.yV6K-mi2za8N-79m7h5qPg&pid=News",
-          "title": "逼南韓給錢 消2.98兆貿易逆差！川普威脅撤駐韓美軍還要會金正恩 李在明回應了",
-          "published_at": "Fri, 18 Dec 2026 16:00:00 GMT"
-        },
-        {
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 10:33:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902054&c=1168799264103299898&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "NOWnews今日新聞",
-          "title": "川普稱台灣晶片「中國製造」！外媒質疑混淆兩岸定位",
-          "image": "http://www.bing.com/th?id=ONUT.LOmzhgwIQ-AkJmZufNUgVA&pid=News"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.ZXA6i7YnMIMfuPDsUqIPBw&pid=News",
-          "title": "韓國擬設新司令部 美韓戰時或各自指揮",
-          "source": "tw.aboluowang",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8aa589b4f9b84bf18bcd8d1ccdf&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1216%2f2471169.html&c=11122866804950654954&mkt=zh-tw",
-          "role": "相關新聞",
-          "published_at": "Wed, 16 Dec 2026 04:59:00 GMT"
-        },
-        {
-          "published_at": "Fri, 11 Dec 2026 19:13:36 GMT",
-          "source": "中時新聞網 on MSN",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8aa589b4f9b84bf18bcd8d1ccdf&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2fg20%25E8%25A8%25AA%25E7%25BE%258E%25E5%2589%258D%25E5%25A4%2595%25E6%2595%25B4%25E9%25A0%2593%25E5%259C%258B%25E5%25AE%2589%25E9%2599%25A3%25E5%25AE%25B9-%25E6%258F%25AD%25E9%259F%2593%25E7%25BE%258E%25E4%25BA%2592%25E4%25BF%25A1%25E8%2588%2587%25E5%258D%258A%25E5%25B3%25B6%25E6%2596%25B0%25E8%25AE%258A%25E5%25B1%2580%2far-AA2jnZRM&c=17282669832427079786&mkt=zh-tw",
-          "title": "G20訪美前夕整頓國安陣容 揭韓美互信與半島新變局",
-          "image": "http://www.bing.com/th?id=ONUT.rM98lQOEa51kJuyc0FgKDA&pid=News"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_川普外交_美韓關係.json",
       "importance_score": 56.0,
-      "image": "http://www.bing.com/th?id=ONUT.x6nbjvE2Jrgn0FDRRbC7Nw&pid=News",
-      "updated_at": "2026-12-19T09:00:33+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "source": "中央通訊社",
+            "title": "川普揚言撤駐韓美軍 要求首爾多付軍費弭平順差",
+            "url": "https://www.cna.com.tw/news/aopl/202612190011.aspx",
+            "published_at": "2026-12-19T08:26:09+08:00"
+          },
+          {
+            "source": "中央通訊社",
+            "title": "川普稱與金正恩關係良好 預計明年會面",
+            "url": "https://www.cna.com.tw/news/aopl/202612190008.aspx",
+            "published_at": "2026-12-19T06:09:58+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "聯合新聞網",
+            "title": "川普揚言撤駐韓美軍 要求首爾多付軍費弭平順差",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9949778&c=13226245635266576825&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 10:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.x6nbjvE2Jrgn0FDRRbC7Nw&pid=News"
+          },
+          {
+            "source": "中時新聞網",
+            "title": "逼南韓給錢 消2.98兆貿易逆差！川普威脅撤駐韓美軍還要會金正恩 李在明回應了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261219000931-260408&c=9789251752728152930&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.yV6K-mi2za8N-79m7h5qPg&pid=News"
+          },
+          {
+            "source": "NOWnews今日新聞",
+            "title": "川普稱台灣晶片「中國製造」！外媒質疑混淆兩岸定位",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8a9868a49a8b82df2f443647a67&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902054&c=1168799264103299898&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 10:33:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LOmzhgwIQ-AkJmZufNUgVA&pid=News"
+          },
+          {
+            "source": "tw.aboluowang",
+            "title": "韓國擬設新司令部 美韓戰時或各自指揮",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8aa589b4f9b84bf18bcd8d1ccdf&url=https%3a%2f%2ftw.aboluowang.com%2f2026%2f1216%2f2471169.html&c=11122866804950654954&mkt=zh-tw",
+            "published_at": "Wed, 16 Dec 2026 04:59:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ZXA6i7YnMIMfuPDsUqIPBw&pid=News"
+          },
+          {
+            "source": "中時新聞網 on MSN",
+            "title": "G20訪美前夕整頓國安陣容 揭韓美互信與半島新變局",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25d8aa589b4f9b84bf18bcd8d1ccdf&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2fg20%25E8%25A8%25AA%25E7%25BE%258E%25E5%2589%258D%25E5%25A4%2595%25E6%2595%25B4%25E9%25A0%2593%25E5%259C%258B%25E5%25AE%2589%25E9%2599%25A3%25E5%25AE%25B9-%25E6%258F%25AD%25E9%259F%2593%25E7%25BE%258E%25E4%25BA%2592%25E4%25BF%25A1%25E8%2588%2587%25E5%258D%258A%25E5%25B3%25B6%25E6%2596%25B0%25E8%25AE%258A%25E5%25B1%2580%2far-AA2jnZRM&c=17282669832427079786&mkt=zh-tw",
+            "published_at": "Fri, 11 Dec 2026 19:13:36 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.rM98lQOEa51kJuyc0FgKDA&pid=News"
+          }
+        ]
+      }
     },
     {
       "fp": "1219_國民黨總統提名_傅崐萁",
-      "content_type": "edition",
       "title": "國民黨2028總統提名時程引議 黨團籲加速辦法",
       "category": "政治",
       "tag": "總統提名",
       "published_at": "2026-12-19T05:50:00+08:00",
+      "updated_at": "2026-12-19T06:38:18+08:00",
       "background": "國民黨內針對2028年總統大選提名時程與布局逐漸升溫。立法院黨團日前舉行黨團大會並提出共同聲明，總召傅崐萁公開呼籲黨中央應儘速研擬並提出總統提名辦法，並鼓勵有意參選者及早表態，以利後續選戰規劃與政黨合作保留充裕時間。根據黨團相關說法指出，依據相關民意調查顯示，有相當比例的民眾希望國民黨能儘早確定總統候選人。針對黨團建議於3月中旬前完成提名等時程規畫，黨內與外界亦針對相關程序及是否符合黨章規範展開討論。對此，黨團書記長許宇甄回應表示，相關主張屬於黨團自主決議，旨在提供黨中央作為選戰布局與時程推進的參考。另一方面，隨著2028總統大選布局發展，各政黨動向備受關注。民眾黨方面亦針對提名規則與人選合作構想進行討論，藍營內部的提名進程與時程安排，不僅牽動黨內人選布局與團結，也成為政壇關注焦點。",
+      "image": "http://www.bing.com/th?id=ONUT.X2zdUqNQ40ALuWcFQvxGJA&pid=News",
       "perspectives": [
         {
           "actor": "國民黨立法院黨團（傅崐萁、許宇甄）",
@@ -1427,126 +785,56 @@
           ]
         }
       ],
-      "notice": "",
-      "needs_followup": false,
-      "sources": [
-        {
-          "source": "自由時報",
-          "role": "整合採納",
-          "title": "國民黨團+盧秀燕對抗鄭麗文1人 沈富雄：藍委命快沒了",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9LbUdpSm4yMFNZaV82QlJLNWNxNlRCWms4RlZTV08xT3lxQXVBempVbnZxZjNuSHBYbkZvbnE5a1RBcHNGdEpPTE9VajRvQ3ltSTN1ZURBNVY5S2lUVUkwWmtJYy1UanRPYUHSAW9BVV95cUxNMVBiazZISE9EVGdQaEhSUmZISy1oR29aODZfOEF6NXRoSE9sRXNIQUI1U0lCTDFqRmRJVjM0bWluTU9KdEtWaG1KNDA2VGJxbXBuZFJVQnMyWlFqc2VGZFRtSEpoczB0VDhRX2NGM0U?oc=5",
-          "tag": "整合採納",
-          "published_at": "2026-12-19T05:50:00+08:00"
-        },
-        {
-          "image": "http://www.bing.com/th?id=ONUT.X2zdUqNQ40ALuWcFQvxGJA&pid=News",
-          "title": "國民黨團催2028總統提名明年3月完成 許宇甄舉侯友宜前例：時間一定來得及",
-          "source": "Yahoo奇摩新聞",
-          "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
-          "role": "相關新聞",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E5%2582%25AC2028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E6%2598%258E%25E5%25B9%25B43%25E6%259C%2588%25E5%25AE%258C%25E6%2588%2590-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E8%2588%2589%25E4%25BE%25AF%25E5%258F%258B%25E5%25AE%259C%25E5%2589%258D%25E4%25BE%258B-%25E6%2599%2582%25E9%2596%2593-%25E5%25AE%259A%25E4%25BE%2586%25E5%25BE%2597%25E5%258F%258A-034448773.html&c=825200172725593272&mkt=zh-tw"
-        },
-        {
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2ftw.news.yahoo.com%2fnews-story%2f4ef938b9-04ac-4e12-b8b7-d11976cd0aad&c=1786745127478497831&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 10:41:00 GMT",
-          "image": "http://www.bing.com/th?id=ONUT.cIC3J-DXx2W3Dowc2Wt9jA&pid=News",
-          "title": "民眾黨捐出2028總統提名",
-          "source": "Yahoo奇摩新聞",
-          "role": "相關新聞"
-        },
-        {
-          "role": "相關新聞",
-          "title": "總統參選人參與不分區立委提名 許宇甄指是慣例：朱立倫也如此",
-          "image": "http://www.bing.com/th?id=ONUT.w9FNTbPmW0F7Pwn6BKz9MA&pid=News",
-          "source": "聯合新聞網",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948146&c=4789658078019871125&mkt=zh-tw",
-          "published_at": "Fri, 18 Dec 2026 03:59:00 GMT"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 03:59:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b6061d3c488bb6a6843f29273922&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948145&c=1894895509149497179&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "批老農津貼與普發2萬不副署 傅崐萁轟：台灣淪賴清德帝國",
-          "image": "http://www.bing.com/th?id=ONUT.PZ9OUE1_HvTLNHloDNO__Q&pid=News",
-          "role": "相關新聞",
-          "source": "聯合新聞網"
-        },
-        {
-          "source": "聯合新聞網",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b6061d3c488bb6a6843f29273922&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948143&c=5100795638096407200&mkt=zh-tw",
-          "image": "http://www.bing.com/th?id=ONUT.YRdZ9wIx4zEAXfNNf0HL0A&pid=News",
-          "title": "傅崐萁催2028總統提名訂規則 點名侯盧韓鄭江管等大咖快表態",
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 03:57:00 GMT"
-        }
-      ],
-      "source_names": [
-        "自由時報",
-        "Yahoo奇摩新聞",
-        "聯合新聞網"
-      ],
-      "publisher_ids": [
-        "ltn",
-        "udn"
-      ],
-      "related_links": [
-        {
-          "image": "http://www.bing.com/th?id=ONUT.X2zdUqNQ40ALuWcFQvxGJA&pid=News",
-          "title": "國民黨團催2028總統提名明年3月完成 許宇甄舉侯友宜前例：時間一定來得及",
-          "source": "Yahoo奇摩新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E5%2582%25AC2028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E6%2598%258E%25E5%25B9%25B43%25E6%259C%2588%25E5%25AE%258C%25E6%2588%2590-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E8%2588%2589%25E4%25BE%25AF%25E5%258F%258B%25E5%25AE%259C%25E5%2589%258D%25E4%25BE%258B-%25E6%2599%2582%25E9%2596%2593-%25E5%25AE%259A%25E4%25BE%2586%25E5%25BE%2597%25E5%258F%258A-034448773.html&c=825200172725593272&mkt=zh-tw",
-          "tag": "相關新聞",
-          "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "published_at": "Fri, 18 Dec 2026 10:41:00 GMT",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2ftw.news.yahoo.com%2fnews-story%2f4ef938b9-04ac-4e12-b8b7-d11976cd0aad&c=1786745127478497831&mkt=zh-tw",
-          "tag": "相關新聞",
-          "title": "民眾黨捐出2028總統提名",
-          "image": "http://www.bing.com/th?id=ONUT.cIC3J-DXx2W3Dowc2Wt9jA&pid=News",
-          "role": "相關新聞",
-          "source": "Yahoo奇摩新聞"
-        },
-        {
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948146&c=4789658078019871125&mkt=zh-tw",
-          "tag": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.w9FNTbPmW0F7Pwn6BKz9MA&pid=News",
-          "title": "總統參選人參與不分區立委提名 許宇甄指是慣例：朱立倫也如此",
-          "source": "聯合新聞網",
-          "role": "相關新聞",
-          "published_at": "Fri, 18 Dec 2026 03:59:00 GMT"
-        },
-        {
-          "title": "批老農津貼與普發2萬不副署 傅崐萁轟：台灣淪賴清德帝國",
-          "image": "http://www.bing.com/th?id=ONUT.PZ9OUE1_HvTLNHloDNO__Q&pid=News",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b6061d3c488bb6a6843f29273922&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948145&c=1894895509149497179&mkt=zh-tw",
-          "tag": "相關新聞",
-          "source": "聯合新聞網",
-          "published_at": "Fri, 18 Dec 2026 03:59:00 GMT",
-          "role": "相關新聞"
-        },
-        {
-          "source": "聯合新聞網",
-          "published_at": "Fri, 18 Dec 2026 03:57:00 GMT",
-          "role": "相關新聞",
-          "image": "http://www.bing.com/th?id=ONUT.YRdZ9wIx4zEAXfNNf0HL0A&pid=News",
-          "title": "傅崐萁催2028總統提名訂規則 點名侯盧韓鄭江管等大咖快表態",
-          "tag": "相關新聞",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b6061d3c488bb6a6843f29273922&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948143&c=5100795638096407200&mkt=zh-tw"
-        }
-      ],
-      "article_file": "./articles/26/12/19/1219_國民黨總統提名_傅崐萁.json",
-      "importance_score": 35.8,
-      "image": "http://www.bing.com/th?id=ONUT.X2zdUqNQ40ALuWcFQvxGJA&pid=News",
       "google_hot_rank": 9,
+      "importance_score": 35.8,
       "google_hot_score": 14.06,
-      "updated_at": "2026-12-19T06:38:18+08:00",
-      "inline_detail": true
+      "sources": {
+        "adopted": [
+          {
+            "source": "自由時報",
+            "title": "國民黨團+盧秀燕對抗鄭麗文1人 沈富雄：藍委命快沒了",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9LbUdpSm4yMFNZaV82QlJLNWNxNlRCWms4RlZTV08xT3lxQXVBempVbnZxZjNuSHBYbkZvbnE5a1RBcHNGdEpPTE9VajRvQ3ltSTN1ZURBNVY5S2lUVUkwWmtJYy1UanRPYUHSAW9BVV95cUxNMVBiazZISE9EVGdQaEhSUmZISy1oR29aODZfOEF6NXRoSE9sRXNIQUI1U0lCTDFqRmRJVjM0bWluTU9KdEtWaG1KNDA2VGJxbXBuZFJVQnMyWlFqc2VGZFRtSEpoczB0VDhRX2NGM0U?oc=5",
+            "published_at": "2026-12-19T05:50:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "國民黨團催2028總統提名明年3月完成 許宇甄舉侯友宜前例：時間一定來得及",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%259C%2598%25E5%2582%25AC2028%25E7%25B8%25BD%25E7%25B5%25B1%25E6%258F%2590%25E5%2590%258D%25E6%2598%258E%25E5%25B9%25B43%25E6%259C%2588%25E5%25AE%258C%25E6%2588%2590-%25E8%25A8%25B1%25E5%25AE%2587%25E7%2594%2584%25E8%2588%2589%25E4%25BE%25AF%25E5%258F%258B%25E5%25AE%259C%25E5%2589%258D%25E4%25BE%258B-%25E6%2599%2582%25E9%2596%2593-%25E5%25AE%259A%25E4%25BE%2586%25E5%25BE%2597%25E5%258F%258A-034448773.html&c=825200172725593272&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.X2zdUqNQ40ALuWcFQvxGJA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "民眾黨捐出2028總統提名",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2ftw.news.yahoo.com%2fnews-story%2f4ef938b9-04ac-4e12-b8b7-d11976cd0aad&c=1786745127478497831&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 10:41:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.cIC3J-DXx2W3Dowc2Wt9jA&pid=News"
+          },
+          {
+            "source": "聯合新聞網",
+            "title": "總統參選人參與不分區立委提名 許宇甄指是慣例：朱立倫也如此",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b605ed5e414b83eb5e250842d685&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948146&c=4789658078019871125&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 03:59:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.w9FNTbPmW0F7Pwn6BKz9MA&pid=News"
+          },
+          {
+            "source": "聯合新聞網",
+            "title": "批老農津貼與普發2萬不副署 傅崐萁轟：台灣淪賴清德帝國",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b6061d3c488bb6a6843f29273922&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948145&c=1894895509149497179&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 03:59:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.PZ9OUE1_HvTLNHloDNO__Q&pid=News"
+          },
+          {
+            "source": "聯合新聞網",
+            "title": "傅崐萁催2028總統提名訂規則 點名侯盧韓鄭江管等大咖快表態",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25b6061d3c488bb6a6843f29273922&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9948143&c=5100795638096407200&mkt=zh-tw",
+            "published_at": "Fri, 18 Dec 2026 03:57:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.YRdZ9wIx4zEAXfNNf0HL0A&pid=News"
+          }
+        ]
+      }
     }
   ]
 }
