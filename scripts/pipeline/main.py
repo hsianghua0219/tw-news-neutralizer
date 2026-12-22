@@ -70,7 +70,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-integrate", type=int, default=2, help="第一階段最多處理幾個批次（0 為全數，預設 2）")
     parser.add_argument("--batch-size", type=int, default=12, help="第一階段每批候選筆數（預設 12）")
     parser.add_argument("--summary-max-chars", type=int, default=120, help="第一階段輸入摘要最大字元數")
-    parser.add_argument("--max-editions", type=int, default=1, help="單輪最多生成的正刊長文篇數（分散配額，預設 1）")
+    parser.add_argument("--max-editions", type=int, default=0, help="單輪新正刊手動安全上限（預設 0＝不限制，由統一標準與動態單日比例控管；不影響 append_update）")
     parser.add_argument("--model", type=str, default=None, help="第一階段與議題追蹤共用覆寫模型（未指定時各自採用階段預設模型）")
     parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段正刊模型")
     parser.add_argument("--prompt-file", type=str, default=DEFAULT_SCOUT_PROMPT_FILE, help="第一階段提示詞路徑")
@@ -177,6 +177,8 @@ def main() -> None:
             max_retries=args.max_retries,
             enable_external_search=True,
             enable_fulltext=args.enable_fulltext,
+            docs_dir=args.docs_dir,
+            run_dt=run_dt,
         )
         stage1_report["slot"] = run_label
         stage1_report["generated_at"] = run_dt.isoformat(timespec="seconds")

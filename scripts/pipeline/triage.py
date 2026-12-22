@@ -19,6 +19,16 @@ import re
 from typing import Any
 
 from pipeline.branch_sync import unpack_edition_payload
+from pipeline.edition_policy import (
+    EDITION_CRITICAL_SCORE,
+    EDITION_STANDARD_SCORE,
+    apply_daily_edition_budget,
+    classify_edition_tier,
+    compute_edition_rubric_score,
+    evaluate_edition_source_eligibility,
+    get_event_independent_source_count,
+    load_daily_content_counts,
+)
 from tools.tool_ai import (
     DEFAULT_MODEL,
     GEMMA_SEMANTIC_MODELS,
@@ -36,6 +46,7 @@ from tools.tool_ai import (
     parse_json_dict,
     parse_json_list,
     resolve_api_key,
+    strip_markdown_fences,
 )
 from tools.tool_filter import (
     _informative_ngrams,
@@ -110,6 +121,25 @@ _TAIWAN_GATE_SYSTEM_INSTRUCTION = (
     "4. 外國企業純財報、股價、產品發表、裁員或併購（未直接涉及在台營運或關鍵台廠供應鏈）。\n"
     "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件："
     '{"results":[{"idx":0,"taiwan_relevant":true,"reason":"15字內具體依據"}]}'
+)
+_EDITION_GATE_SYSTEM_INSTRUCTION = (
+    "你是台灣新聞正刊（edition）統一資格與價值審查器。請嚴格對每一則編號候選新聞進行審查。\n"
+    "一、硬性台灣關聯判定（taiwan_relevant，必須先判）：\n"
+    "- 僅符合下列任一條件才為 true：①主體直接發生於台灣，或由台灣政府／國會／司法／國內機構主導或直接承受後果；"
+    "②雖在海外但直接具體衝擊台灣（明確點名台灣或台廠之關稅、出口管制、軍售、台海安全、邦交協議、國人重大死傷受困撤僑或外交處置）。\n"
+    "- 以下一律為 false：純他國內政選舉政爭罷工治安司法災難；僅含弱關聯套語（外媒轉譯、外交部例行關注慰問無台人傷亡、網友熱議、泛論牽動全球）；外企純財報股價產品裁員併購。\n"
+    "二、四維度質化評分（rubric，每項 0-25 整數，總分 0-100；僅 new / new_stage 需嚴格區分高低）：\n"
+    "- impact（公共影響範圍 0-25）：全國性法規政策、預算財稅、民生權益、公眾安全、重大司法或系統性風險。\n"
+    "- controversy（爭議與多元視角 0-25）：朝野／主管機關／民間／產學等多方實質立場可交叉呈現。\n"
+    "- significance（事件轉折與延續性 0-25）：拍板定案、跨階段重大轉折（new_stage）、關鍵數據或裁決，非例行喊話或舊聞重述。\n"
+    "- evidence（佐證與報導厚度 0-25）：目前資訊是否足以支撐客觀平衡的長文報導，避免空洞擴寫。\n"
+    "三、單源例外與特重大標記：\n"
+    "- official_primary (bool)：是否屬官方／司法／主管機關第一手公告、裁決、法案草案或權威統計發布（如政院、立院、司法院、金管會、食藥署、疾管署、主計總處等）。\n"
+    "- major_exclusive (bool)：若為單一媒體獨家，是否屬高度公共利益之重大獨家調查或突發。\n"
+    "- critical_eligible (bool)：是否屬全國性特重大事件（如重大災難傷亡、國家級政策或預算拍板、重大國安／台海／對台關稅衝擊、重大食安／金融／公安危機或指標判決）。\n"
+    "四、append_update 模式只需嚴格審查 taiwan_relevant（其餘評分照填合理值但不影響更新放行）。\n"
+    "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件：\n"
+    '{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"18字內具體依據"}]}'
 )
 
 
@@ -2437,7 +2467,7 @@ def resolve_secondary_dedup(
     return remaining_new_fps, updated_keys, stats
 
 
-def _parse_taiwan_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int, dict[str, Any]]:
+def _parse_edition_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int, dict[str, Any]]:
     obj: Any = raw_data
     for _ in range(2):
         if isinstance(obj, str):
@@ -2475,26 +2505,40 @@ def _parse_taiwan_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int, 
             continue
         if "taiwan_relevant" not in row:
             continue
+        parsed_rubric = compute_edition_rubric_score(row.get("rubric") or row.get("scores"))
+        rubric_dict = parsed_rubric[0] if parsed_rubric is not None else None
+        total_score = parsed_rubric[1] if parsed_rubric is not None else None
+        if total_score is None and row.get("edition_score") is not None:
+            try:
+                total_score = max(0, min(100, int(round(float(row.get("edition_score"))))))
+            except (TypeError, ValueError):
+                total_score = None
         verdicts[idx] = {
             "taiwan_relevant": _parse_bool_flag(row.get("taiwan_relevant"), default=False),
-            "reason": compact_text(str(row.get("reason") or "").strip(), max_chars=24),
+            "rubric": rubric_dict,
+            "total_score": total_score,
+            "official_primary": _parse_bool_flag(row.get("official_primary"), default=False),
+            "major_exclusive": _parse_bool_flag(row.get("major_exclusive"), default=False),
+            "critical_eligible": _parse_bool_flag(row.get("critical_eligible"), default=True),
+            "reason": compact_text(str(row.get("reason") or "").strip(), max_chars=28),
         }
     return verdicts
 
 
-def verify_edition_taiwan_relevance(
+def verify_edition_eligibility(
     events: list[dict[str, Any]],
     client: Any = None,
     max_retries: int = 3,
     enabled: bool = True,
+    *,
+    taiwan_only: bool = False,
 ) -> dict[str, Any]:
     """
-    對所有待升格正刊（`to_edition=True`）的事件執行批次 Gemma 4 台灣關聯硬閘門。
-
-    規則：
-    - 若判為 `taiwan_relevant=false`，強制降級為 `to_edition=False`、`promote_to_edition=False`
-      （`new`/`new_stage` 保留為導讀 `digest`，`append_update` 標記不寫入）。
-    - 若模型呼叫失敗或回應缺漏，對 `category == "國際"` 採 fail-closed（攔截降級），其餘保留避免因暫時故障漏發國內新聞。
+    統一正刊資格與價值驗證閘門（單次批次 Gemma 4 呼叫）：
+    - `append_update`：僅嚴格驗證 `taiwan_relevant`（不評分攔截、不限次、不佔新正刊配額）。
+    - `new` / `new_stage`：依序執行台灣實質關聯硬閘門、公共價值、四維度質化評分（0–100）、
+      多源佐證或單源例外（官方第一手公告／重大獨家）與三級分級（`critical` / `standard` / `digest_only`）。
+    - 若模型異常或遺漏：國際分類採 fail-closed 降級；國內候選採保守 fallback（不誤授 `critical`）。
     """
     empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
     candidates = [
@@ -2504,11 +2548,21 @@ def verify_edition_taiwan_relevance(
     if not enabled or not candidates:
         return {
             "status": "skipped",
+            "mode": "taiwan_only" if taiwan_only else "unified",
             "checked_count": 0,
             "passed_count": 0,
+            "passed_standard_count": 0,
+            "passed_critical_count": 0,
+            "passed_append_count": 0,
+            "single_source_exception_count": 0,
             "blocked_count": 0,
+            "blocked_taiwan_count": 0,
+            "blocked_score_count": 0,
+            "blocked_single_source_count": 0,
+            "blocked_public_value_count": 0,
             "error_count": 0,
             "blocked_fps": [],
+            "taiwan_blocked_fps": [],
             "models_used": [],
             "usage": empty_usage,
         }
@@ -2516,15 +2570,29 @@ def verify_edition_taiwan_relevance(
     total_usage = dict(empty_usage)
     models_used: list[str] = []
     passed_count = 0
+    passed_standard = 0
+    passed_critical = 0
+    passed_append = 0
+    single_source_exceptions = 0
     blocked_fps: list[str] = []
+    taiwan_blocked_fps: list[str] = []
+    blocked_score_count = 0
+    blocked_single_source_count = 0
+    blocked_public_value_count = 0
     error_count = 0
 
-    def _downgrade(ev: dict[str, Any], reason: str) -> None:
-        ev["taiwan_relevant"] = False
-        ev["taiwan_link"] = ""
+    def _downgrade(ev: dict[str, Any], reason_code: str, reason_text: str = "", *, taiwan_block: bool = False) -> None:
+        nonlocal blocked_score_count, blocked_single_source_count, blocked_public_value_count
+        if taiwan_block:
+            ev["taiwan_relevant"] = False
+            ev["taiwan_link"] = ""
         ev["to_edition"] = False
         ev["promote_to_edition"] = False
-        ev["edition_blocked_reason"] = reason
+        ev["edition_tier"] = "digest_only"
+        ev["edition_breakthrough"] = False
+        ev["edition_blocked_reason"] = reason_code
+        if reason_text:
+            ev["edition_reason"] = reason_text
         if str(ev.get("event_action") or "new").strip().lower() != "append_update":
             ev["content_type"] = "digest"
             ev["to_digest"] = True
@@ -2540,29 +2608,52 @@ def verify_edition_taiwan_relevance(
         fp = str(ev.get("fp") or "").strip()
         if fp:
             blocked_fps.append(fp)
+            if taiwan_block:
+                taiwan_blocked_fps.append(fp)
+        if reason_code.startswith("below_standard_score"):
+            blocked_score_count += 1
+        elif "single_source" in reason_code:
+            blocked_single_source_count += 1
+        elif "no_public_value" in reason_code:
+            blocked_public_value_count += 1
 
+    sys_inst = _TAIWAN_GATE_SYSTEM_INSTRUCTION if taiwan_only else _EDITION_GATE_SYSTEM_INSTRUCTION
     for start in range(0, len(candidates), _TAIWAN_GATE_BATCH_SIZE):
         chunk = candidates[start : start + _TAIWAN_GATE_BATCH_SIZE]
         prompt_lines: list[str] = []
         for idx, ev in enumerate(chunk):
             primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
             cat = str(ev.get("category") or "社會").strip()
+            action = str(ev.get("event_action") or "new").strip().lower()
             title = compact_text(str(ev.get("title") or primary.get("title") or ""), max_chars=70)
             digest = compact_text(str(ev.get("digest") or ev.get("progress_summary") or primary.get("summary") or ""), max_chars=140)
             src_title = compact_text(str(primary.get("title") or ""), max_chars=60)
             tw_hint = compact_text(str(ev.get("taiwan_link") or ""), max_chars=24)
-            parts = [f"idx={idx}", f"分類:{cat}", f"標題:{title}", f"摘要:{digest}"]
+            src_cnt = get_event_independent_source_count(ev)
+            hot_rank = int(ev.get("google_hot_rank") or 0)
+            parts = [
+                f"idx={idx}",
+                f"類型:{action}",
+                f"分類:{cat}",
+                f"獨立來源:{src_cnt}",
+            ]
+            if hot_rank > 0:
+                parts.append(f"熱榜:#{hot_rank}")
+            parts.extend([f"標題:{title}", f"摘要:{digest}"])
             if src_title and src_title != title:
                 parts.append(f"原標:{src_title}")
             if tw_hint:
                 parts.append(f"上游關聯:{tw_hint}")
             prompt_lines.append(" | ".join(parts))
 
-        user_prompt = "請逐則審查下列正刊候選是否具實質台灣關聯：\n" + "\n".join(prompt_lines)
+        user_prompt = (
+            ("請逐則審查下列正刊候選是否具實質台灣關聯：\n" if taiwan_only else "請逐則執行統一正刊資格、四維度評分與單源例外審查：\n")
+            + "\n".join(prompt_lines)
+        )
         try:
             res = call_gemma_semantic_judge(
                 prompt=user_prompt,
-                system_instruction=_TAIWAN_GATE_SYSTEM_INSTRUCTION,
+                system_instruction=sys_inst,
                 expect_json=True,
                 temperature=0.0,
                 thinking_level="MINIMAL",
@@ -2575,55 +2666,178 @@ def verify_edition_taiwan_relevance(
             u = res.get("usage") or {}
             for k in total_usage:
                 total_usage[k] += int(u.get(k) or 0)
-            verdicts = _parse_taiwan_gate_verdicts(res.get("data"), str(res.get("text") or ""))
+            verdicts = _parse_edition_gate_verdicts(res.get("data"), str(res.get("text") or ""))
             if not verdicts:
-                raise ValueError(f"台灣關聯閘門回應無有效結果（model={used_m or 'unknown'}）")
+                raise ValueError(f"正刊統一閘門回應無有效結果（model={used_m or 'unknown'}）")
         except Exception as exc:
             error_count += 1
-            print(f"[警告] 正刊台灣關聯閘門失敗（國際分類採 fail-closed 攔截）：{exc}")
+            print(f"[警告] 正刊統一閘門失敗（國際分類採 fail-closed 攔截）：{exc}")
             for ev in chunk:
-                if str(ev.get("category") or "").strip() == "國際":
-                    _downgrade(ev, "taiwan_gate:judge_error_intl_fail_closed")
-                    print(f"[台灣關聯閘門｜失敗保守攔截] {ev.get('fp')} | {ev.get('title')}")
-                else:
+                cat = str(ev.get("category") or "").strip()
+                action = str(ev.get("event_action") or "new").strip().lower()
+                if cat == "國際":
+                    _downgrade(ev, "taiwan_gate:judge_error_intl_fail_closed", "閘門異常國際保守攔截", taiwan_block=True)
+                    print(f"[正刊統一閘門｜失敗保守攔截] {ev.get('fp')} | {ev.get('title')}")
+                elif action == "append_update":
+                    ev["edition_tier"] = "append_update"
+                    passed_append += 1
                     passed_count += 1
+                else:
+                    # 國內保守放行（絕不誤授 critical 突破資格）
+                    src_cnt = get_event_independent_source_count(ev)
+                    if taiwan_only or (bool(ev.get("has_public_value", True)) and (src_cnt >= 2 or bool(ev.get("google_hot_matched")))):
+                        ev["edition_tier"] = "standard"
+                        if "edition_score" not in ev and not taiwan_only:
+                            ev["edition_score"] = EDITION_STANDARD_SCORE
+                        ev["edition_reason"] = "閘門異常保守常規放行"
+                        passed_standard += 1
+                        passed_count += 1
+                    else:
+                        _downgrade(ev, "edition_gate:judge_error_single_source_blocked", "閘門異常單源保守降級")
             continue
 
         for idx, ev in enumerate(chunk):
+            cat = str(ev.get("category") or "").strip()
+            action = str(ev.get("event_action") or "new").strip().lower()
             v = verdicts.get(idx)
             if v is None:
-                if str(ev.get("category") or "").strip() == "國際":
-                    _downgrade(ev, "taiwan_gate:missing_verdict_intl_fail_closed")
-                    print(f"[台灣關聯閘門｜缺漏保守攔截] {ev.get('fp')} | {ev.get('title')}")
+                if cat == "國際":
+                    _downgrade(ev, "taiwan_gate:missing_verdict_intl_fail_closed", "閘門缺漏國際保守攔截", taiwan_block=True)
+                    print(f"[正刊統一閘門｜缺漏保守攔截] {ev.get('fp')} | {ev.get('title')}")
+                elif action == "append_update":
+                    ev["edition_tier"] = "append_update"
+                    passed_append += 1
+                    passed_count += 1
                 else:
+                    ev["edition_tier"] = "standard"
+                    if "edition_score" not in ev and not taiwan_only:
+                        ev["edition_score"] = EDITION_STANDARD_SCORE
+                    ev["edition_reason"] = "閘門缺漏保守常規放行"
+                    passed_standard += 1
                     passed_count += 1
                 continue
 
             if not v["taiwan_relevant"]:
                 reason = v.get("reason") or "無實質台灣關聯"
-                _downgrade(ev, f"taiwan_gate:{reason}")
-                print(f"[台灣關聯閘門｜攔截降級] {ev.get('fp')}（{ev.get('category')}）| {ev.get('title')}｜依據：{reason}")
-            else:
-                ev["taiwan_relevant"] = True
-                if v.get("reason") and not ev.get("taiwan_link"):
-                    ev["taiwan_link"] = v["reason"]
+                _downgrade(ev, f"taiwan_gate:{reason}", reason, taiwan_block=True)
+                print(f"[正刊統一閘門｜台灣關聯攔截] {ev.get('fp')}（{cat}）| {ev.get('title')}｜依據：{reason}")
+                continue
+
+            ev["taiwan_relevant"] = True
+            if v.get("reason") and not ev.get("taiwan_link"):
+                ev["taiwan_link"] = v["reason"]
+
+            if action == "append_update":
+                ev["edition_tier"] = "append_update"
+                ev["edition_reason"] = v.get("reason") or "既有正刊後續實質進展"
+                ev["edition_blocked_reason"] = ""
+                passed_append += 1
                 passed_count += 1
+                continue
+
+            if taiwan_only:
+                ev["edition_tier"] = str(ev.get("edition_tier") or "standard")
+                passed_standard += 1
+                passed_count += 1
+                continue
+
+            rubric = v.get("rubric")
+            total_score = v.get("total_score")
+            if total_score is None:
+                # 若回應缺少四維分數：保守視為標準分數門檻且不授予 critical 突破
+                total_score = EDITION_STANDARD_SCORE if bool(ev.get("has_public_value", True)) else 0
+                impact_score = 16
+                critical_eligible = False
+            else:
+                impact_score = int((rubric or {}).get("impact") or (total_score // 4))
+                critical_eligible = bool(v.get("critical_eligible", total_score >= EDITION_CRITICAL_SCORE))
+
+            if rubric is not None:
+                ev["edition_rubric"] = rubric
+            ev["edition_score"] = int(total_score)
+            ev["edition_reason"] = v.get("reason") or ""
+
+            src_eligible, is_single_exc, src_reason = evaluate_edition_source_eligibility(
+                ev,
+                total_score=int(total_score),
+                impact_score=impact_score,
+                official_primary=bool(v.get("official_primary")),
+                major_exclusive=bool(v.get("major_exclusive")),
+            )
+            ev["single_source_exception"] = is_single_exc
+            ev["edition_source_reason"] = src_reason
+
+            tier, block_code = classify_edition_tier(
+                taiwan_relevant=True,
+                has_public_value=bool(ev.get("has_public_value", True)),
+                total_score=int(total_score),
+                source_eligible=src_eligible,
+                source_reason=src_reason,
+                critical_eligible=critical_eligible,
+            )
+            if tier == "digest_only":
+                _downgrade(ev, block_code, v.get("reason") or block_code, taiwan_block=False)
+                print(
+                    f"[正刊統一閘門｜未達標降級] {ev.get('fp')} | 分數:{total_score} | 原因:{block_code} | {ev.get('title')}"
+                )
+                continue
+
+            ev["edition_tier"] = tier
+            ev["edition_blocked_reason"] = ""
+            if is_single_exc:
+                single_source_exceptions += 1
+            if tier == "critical":
+                passed_critical += 1
+            else:
+                passed_standard += 1
+            passed_count += 1
 
     print(
-        f"[台灣關聯閘門] 送審：{len(candidates)} -> 通過：{passed_count}｜"
-        f"攔截：{len(blocked_fps)}（模型：{' / '.join(models_used) or 'none'}，"
-        f"Tokens：{total_usage['total_tokens']}）"
+        f"[正刊統一閘門] 送審：{len(candidates)} -> 通過：{passed_count}"
+        f"（特重大：{passed_critical}、常規：{passed_standard}、後續追加：{passed_append}、單源例外：{single_source_exceptions}）｜"
+        f"攔截：{len(blocked_fps)}（台灣關聯：{len(taiwan_blocked_fps)}、分數不足：{blocked_score_count}、單源：{blocked_single_source_count}）｜"
+        f"模型：{' / '.join(models_used) or 'none'}，Tokens：{total_usage['total_tokens']}"
     )
     return {
         "status": "ok" if error_count == 0 else "partial_error",
+        "mode": "taiwan_only" if taiwan_only else "unified",
         "checked_count": len(candidates),
         "passed_count": passed_count,
+        "passed_standard_count": passed_standard,
+        "passed_critical_count": passed_critical,
+        "passed_append_count": passed_append,
+        "single_source_exception_count": single_source_exceptions,
         "blocked_count": len(blocked_fps),
+        "blocked_taiwan_count": len(taiwan_blocked_fps),
+        "blocked_score_count": blocked_score_count,
+        "blocked_single_source_count": blocked_single_source_count,
+        "blocked_public_value_count": blocked_public_value_count,
         "error_count": error_count,
         "blocked_fps": blocked_fps,
+        "taiwan_blocked_fps": taiwan_blocked_fps,
         "models_used": models_used,
         "usage": total_usage,
     }
+
+
+def _parse_taiwan_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int, dict[str, Any]]:
+    return _parse_edition_gate_verdicts(raw_data, raw_text)
+
+
+def verify_edition_taiwan_relevance(
+    events: list[dict[str, Any]],
+    client: Any = None,
+    max_retries: int = 3,
+    enabled: bool = True,
+) -> dict[str, Any]:
+    """向下相容包裝：僅執行台灣實質關聯硬閘門（完整統一正刊審查請改用 `verify_edition_eligibility`）。"""
+    return verify_edition_eligibility(
+        events,
+        client=client,
+        max_retries=max_retries,
+        enabled=enabled,
+        taiwan_only=True,
+    )
 
 
 def run_triage(
@@ -2641,6 +2855,9 @@ def run_triage(
     enable_pre_triage: bool = True,
     pre_triage_prompt_file: str = DEFAULT_PRE_TRIAGE_PROMPT_FILE,
     minutes: int | None = None,
+    docs_dir: str = "docs",
+    run_dt: datetime | None = None,
+    apply_daily_budget: bool = True,
 ) -> dict[str, Any]:
     """
     執行第一階段 Gemma 標題預篩、初篩分流、既有指紋比對、三路決策與外部線索擴充。
@@ -3097,15 +3314,50 @@ def run_triage(
     skipped_digest_hits += int(secondary_dedup_report.get("skipped_duplicate_digest") or 0)
 
     events_before_gate = [event_records[k] for k in new_fps + update_keys]
-    taiwan_gate_report = verify_edition_taiwan_relevance(
+    edition_gate_report = verify_edition_eligibility(
         events_before_gate,
         client=client,
         max_retries=max_retries,
         enabled=True,
+        taiwan_only=False,
     )
-    tg_usage = taiwan_gate_report.get("usage") or {}
+    tg_usage = edition_gate_report.get("usage") or {}
     for k in total_usage:
         total_usage[k] += int(tg_usage.get(k) or 0)
+
+    # 向下相容 taiwan_gate 統計視圖
+    taiwan_gate_report = {
+        "status": edition_gate_report.get("status", "ok"),
+        "checked_count": edition_gate_report.get("checked_count", 0),
+        "passed_count": edition_gate_report.get("passed_count", 0),
+        "blocked_count": edition_gate_report.get("blocked_taiwan_count", edition_gate_report.get("blocked_count", 0)),
+        "error_count": edition_gate_report.get("error_count", 0),
+        "blocked_fps": list(edition_gate_report.get("taiwan_blocked_fps") or []),
+        "models_used": list(edition_gate_report.get("models_used") or []),
+        "usage": dict(tg_usage),
+    }
+
+    if apply_daily_budget:
+        daily_counts = load_daily_content_counts(docs_dir=docs_dir, target_dt=run_dt or now_taipei())
+        _, daily_budget_report = apply_daily_edition_budget(
+            events_before_gate,
+            existing_digest_count=int(daily_counts.get("digest_count") or 0),
+            existing_edition_count=int(daily_counts.get("edition_count") or 0),
+            target_date=str(daily_counts.get("date") or ""),
+            count_source=str(daily_counts.get("source") or "local_json"),
+        )
+        print(
+            f"[動態單日上限] 日期：{daily_budget_report['date']}｜"
+            f"導讀 D：{daily_budget_report['existing_digest_count']}→{daily_budget_report['final_digest_count']}｜"
+            f"正刊 E：{daily_budget_report['existing_edition_count']}→{daily_budget_report['final_edition_count']}"
+            f"（1/3 參考：{daily_budget_report['soft_target']}、1/2 上限：{daily_budget_report['hard_cap']}、"
+            f"區間：{daily_budget_report['current_zone']}）｜"
+            f"錄取：特重大 {daily_budget_report['selected_critical_count']}（突破 {daily_budget_report['critical_breakthrough_count']}）、"
+            f"常規 {daily_budget_report['selected_standard_count']}、後續追加不限次 {daily_budget_report['append_update_unlimited_count']}｜"
+            f"配額降級：{daily_budget_report['selective_downgraded_count'] + daily_budget_report['cap_downgraded_count']}"
+        )
+    else:
+        daily_budget_report = {"status": "skipped"}
 
     events_for_downstream = [
         event_records[k]
@@ -3137,7 +3389,8 @@ def run_triage(
     print(
         f"=== Scout 摘要完成｜成功批次：{ok_batches}/{len(batches)}｜"
         f"本輪新事件：{len(new_fps)}（正刊候選：{edition_candidates_count - active_update_count}、僅摘要：{digest_new_count}）｜"
-        f"舊正刊追加：{active_update_count}｜台灣關聯攔截：{taiwan_gate_report.get('blocked_count', 0)}｜"
+        f"舊正刊追加：{active_update_count}｜統一閘門攔截：{edition_gate_report.get('blocked_count', 0)}"
+        f"（台灣關聯：{edition_gate_report.get('blocked_taiwan_count', 0)}）｜"
         f"導讀略過：{skipped_digest_hits}｜無進展正刊略過：{skipped_edition_no_progress}｜"
         f"二次去重：同批合併 {secondary_dedup_report.get('merged_intra', 0)}、轉追加 {secondary_dedup_report.get('converted_append_update', 0)}、"
         f"導讀升級 {secondary_dedup_report.get('upgraded_digest', 0)}｜"
@@ -3164,6 +3417,8 @@ def run_triage(
         "append_update_count": active_update_count,
         "secondary_dedup": secondary_dedup_report,
         "taiwan_gate": taiwan_gate_report,
+        "edition_gate": edition_gate_report,
+        "daily_budget": daily_budget_report,
         "candidate_count": len(raw_candidates),
         "strict_kept_count": len(strict_candidates),
         "pre_triage_kept_count": len(filtered_candidates),

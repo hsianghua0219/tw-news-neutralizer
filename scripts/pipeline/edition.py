@@ -48,6 +48,12 @@ MAX_ARTICLE_CHARS = 750
 
 
 def _select_edition_candidates(events: list[dict[str, Any]], max_editions: int) -> list[dict[str, Any]]:
+    """
+    篩選待進入編輯室的正刊候選：
+    - `append_update`：完全不受單輪 `max_editions` 手動上限影響，只要通過台灣實質關聯即放行。
+    - `new` / `new_stage`：`max_editions <= 0` 時全數放行（交由統一標準與動態單日上限控管）；
+      手動指定正整數時依 `(特重大優先, edition_score, google_hot_score)` 排序截斷。
+    """
     promoted = [
         ev
         for ev in events
@@ -55,7 +61,20 @@ def _select_edition_candidates(events: list[dict[str, Any]], max_editions: int) 
         and ev.get("taiwan_relevant") is not False
         and bool(ev.get("to_edition", ev.get("promote_to_edition")))
     ]
-    return promoted[:max_editions] if max_editions > 0 else promoted
+    append_updates = [ev for ev in promoted if str(ev.get("event_action") or "new").strip().lower() == "append_update"]
+    fresh_editions = [ev for ev in promoted if str(ev.get("event_action") or "new").strip().lower() != "append_update"]
+    fresh_editions.sort(
+        key=lambda ev: (
+            1 if str(ev.get("edition_tier") or "").strip().lower() == "critical" else 0,
+            int(ev.get("edition_score") or 0),
+            float(ev.get("google_hot_score") or 0.0),
+            float(ev.get("candidate_weight") or 0.0),
+        ),
+        reverse=True,
+    )
+    if max_editions > 0:
+        fresh_editions = fresh_editions[:max_editions]
+    return [*fresh_editions, *append_updates]
 
 
 def _build_ref_registry(ev: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
@@ -336,7 +355,7 @@ def _parse_writer_article(
 
 def run_edition(
     events: list[dict[str, Any]],
-    max_editions_per_run: int = 3,
+    max_editions_per_run: int = 0,
     writer_model: str = DEFAULT_WRITER_MODEL,
     edition_prompt_file: str = DEFAULT_EDITION_PROMPT_FILE,
     max_retries: int = 3,
@@ -346,7 +365,7 @@ def run_edition(
 
     輸入：
     - events: 經下游路由的正刊候選事件串列。
-    - max_editions_per_run: 單輪正刊生成筆數上限。
+    - max_editions_per_run: 選填手動安全截斷上限（預設 0＝不限制單輪篇數，完全由統一標準與動態單日上限決定；不影響 append_update）。
     - writer_model, edition_prompt_file, max_retries: 編輯模型設定與重試次數。
 
     輸出：
@@ -598,6 +617,9 @@ def run_edition(
                 "article": article_obj,
                 "usage": usage,
             }
+            for _meta_key in ("edition_tier", "edition_score", "edition_rubric", "edition_reason", "single_source_exception", "edition_breakthrough", "edition_budget_zone"):
+                if _meta_key in ev:
+                    out_record[_meta_key] = ev[_meta_key]
             if ev.get("merged_from_fps"):
                 out_record["merged_from_fps"] = list(dict.fromkeys(str(x).strip() for x in ev["merged_from_fps"] if str(x).strip()))
             if event_action == "new_stage" and prev_edition_meta:

@@ -28,7 +28,7 @@ FIELDS（new / new_stage 必填）:
 - `digest`: <=160字客觀摘要
 - `taiwan_relevant` (bool，必填先判): 僅以下為 `true`：①主體直接發生於台灣，或由台灣政府／國會／司法／國內機構主導或直接承受後果；②雖發生於海外，但**直接且具體**衝擊台灣（明確點名台灣或台廠之關稅／出口管制／軍售、台海安全、邦交與雙邊協議、國人重大傷亡受困撤僑或外交處置）。其餘一律 `false`：純他國內政選舉／政爭／外交衝突／罷工示威／治安司法／災難事故／海外財報產品裁員併購，及弱關聯套語（外媒轉譯、台灣媒體報導、外交部或代表處例行「關注／慰問／密切注意／無台人傷亡」、網友熱議、泛論「牽動全球／亞洲／各國」）。
 - `taiwan_link` (string): `taiwan_relevant=true` 時填 <=16字具體台灣關聯（如 `"政院軍購預算"`、`"美對台半導體關稅"`）；`false` 時必填 `""`。
-- `promote_to_edition` (bool): 若 `taiwan_relevant=false` **強制為 `false`**（無例外，含重大國際事件與 `new_stage`）；僅當 `taiwan_relevant=true` 且屬重大政策／多方爭議／系統性公益衝擊／需多源長文時設 `true`；餘 `false`。
+- `promote_to_edition` (bool): 若 `taiwan_relevant=false` **強制為 `false`**（無例外，含重大國際事件與 `new_stage`）；僅當 `taiwan_relevant=true` 且具明確公共價值（符合下列任一初篩線索：重大政策法規／預算財稅／民生安全／司法重大案件、具多方實質爭議需長文脈絡、跨階段重大轉折 `new_stage`、官方／主管機關第一手重要公告或重大獨家調查）時設 `true`（**不限單輪篇數，勿因同批已有多則大事而自行降級；亦勿硬湊平淡新聞**）；其餘設 `false`。
 - `search_keywords`: `promote_to_edition=true` 填 1-3 繁中精準詞組，否則 `[]`
 
 OUTPUT PATTERN (無結果回 []):

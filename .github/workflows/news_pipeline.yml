@@ -50,9 +50,9 @@ on:
         default: "2"
         type: string
       max_editions:
-        description: "單輪最多產出幾篇正刊長文（預設 1）"
+        description: "單輪新正刊手動安全上限（預設 0＝自動依統一標準與單日導讀比例動態調整；不影響 append_update）"
         required: false
-        default: "1"
+        default: "0"
         type: string
 
 permissions:
@@ -194,7 +194,7 @@ jobs:
           MINUTES="${{ github.event.inputs.minutes || '0' }}"
           BATCH_SIZE="${{ github.event.inputs.batch_size || '12' }}"
           MAX_INTEGRATE="${{ github.event.inputs.max_integrate || '2' }}"
-          MAX_EDITIONS="${{ github.event.inputs.max_editions || '1' }}"
+          MAX_EDITIONS="${{ github.event.inputs.max_editions || '0' }}"
           RUN_LABEL="run_$(date +%H%M)"
 
           case "$MODE" in

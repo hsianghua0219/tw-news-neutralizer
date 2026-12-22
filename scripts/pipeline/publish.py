@@ -356,6 +356,9 @@ def _build_digest_canonical(
         canonical["google_hot_matched"] = True
     if ev.get("google_fallback"):
         canonical["google_fallback"] = True
+    for _mk in ("edition_tier", "edition_score", "single_source_exception", "edition_blocked_reason", "edition_budget_zone"):
+        if _mk in ev and ev[_mk] not in (None, ""):
+            canonical[_mk] = ev[_mk]
     canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
@@ -427,6 +430,9 @@ def _build_edition_canonical(
         canonical["google_hot_matched"] = True
     if item.get("google_fallback"):
         canonical["google_fallback"] = True
+    for _mk in ("edition_tier", "edition_score", "edition_rubric", "edition_reason", "single_source_exception", "edition_breakthrough", "edition_budget_zone"):
+        if _mk in item and item[_mk] not in (None, ""):
+            canonical[_mk] = item[_mk]
     canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
@@ -1144,6 +1150,9 @@ def publish_run_log(
             "invalid_match_dropped": int(s1.get("invalid_match_dropped") or 0),
             "append_update_count": int(s1.get("append_update_count") or 0),
             "secondary_dedup": s1.get("secondary_dedup") or {},
+            "taiwan_gate": s1.get("taiwan_gate") or {},
+            "edition_gate": s1.get("edition_gate") or {},
+            "daily_budget": s1.get("daily_budget") or {},
             "usage": s1_usage,
         },
         "stage2_log": {
