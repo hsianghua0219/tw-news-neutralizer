@@ -51,7 +51,9 @@ def _select_edition_candidates(events: list[dict[str, Any]], max_editions: int) 
     promoted = [
         ev
         for ev in events
-        if isinstance(ev, dict) and bool(ev.get("to_edition", ev.get("promote_to_edition")))
+        if isinstance(ev, dict)
+        and ev.get("taiwan_relevant") is not False
+        and bool(ev.get("to_edition", ev.get("promote_to_edition")))
     ]
     return promoted[:max_editions] if max_editions > 0 else promoted
 

@@ -97,6 +97,20 @@ _DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION = (
     "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件："
     '{"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}]}'
 )
+_TAIWAN_GATE_BATCH_SIZE = 15
+_TAIWAN_GATE_SYSTEM_INSTRUCTION = (
+    "你是台灣新聞正刊（edition）資格審查器。請嚴格判斷每一則編號候選新聞是否具「實質台灣關聯」。\n"
+    "僅符合以下任一條件才給 taiwan_relevant=true：\n"
+    "1. 事件主體直接發生於台灣，或由台灣中央／地方政府、國會、司法機關或國內機構主導或直接承受後果；\n"
+    "2. 雖發生於海外，但直接且具體對台灣產生實質衝擊（如明確點名台灣或台廠之關稅、出口管制、軍售、台海安全、邦交雙邊協議、國人／台籍人士重大死傷受困啟動撤僑或外交處置）。\n"
+    "以下一律給 taiwan_relevant=false：\n"
+    "1. 純他國內政、選舉、政爭、罷工示威、外交衝突、治安犯罪、司法判決、天災或交通意外（即使規模重大或受全球關注）；\n"
+    "2. 僅含弱關聯套語（台灣媒體編譯轉述、外交部或代表處例行表達關注／慰問／密切注意／目前無台人傷亡、網友熱議、學者泛論可能牽動全球局勢）；\n"
+    "3. 僅泛稱全球、亞洲、美中、歐盟或各國，未具體指涉台灣或台廠；\n"
+    "4. 外國企業純財報、股價、產品發表、裁員或併購（未直接涉及在台營運或關鍵台廠供應鏈）。\n"
+    "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件："
+    '{"results":[{"idx":0,"taiwan_relevant":true,"reason":"15字內具體依據"}]}'
+)
 
 
 def _extract_record_history(
@@ -841,6 +855,8 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                     "title": "",
                     "digest": "",
                     "has_public_value": True,
+                    "taiwan_relevant": None,
+                    "taiwan_link": "",
                     "to_digest": True,
                     "to_edition": False,
                     "is_topic_candidate": False,
@@ -906,18 +922,34 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 or ""
             ).strip()
 
+            category = _normalize_category(elem.get("category"))
+            raw_tw = elem.get("taiwan_relevant")
+            taiwan_relevant: bool | None = _parse_bool_flag(raw_tw, default=False) if raw_tw is not None else None
+            raw_tw_link = str(elem.get("taiwan_link") or elem.get("taiwan_relevance_reason") or "").strip()
+            taiwan_link = compact_text(raw_tw_link, max_chars=24) if taiwan_relevant is not False else ""
+
             raw_promote = elem.get("promote_to_edition")
             if raw_promote is None:
-                raw_promote = elem.get("needs_edition") or elem.get("needs_online_search")
+                raw_promote = elem.get("needs_edition")
 
-            promote = _parse_bool_flag(raw_promote, default=(action in {"append_update", "new_stage"}))
+            default_promote = (
+                action in {"append_update", "new_stage"}
+                and taiwan_relevant is not False
+                and category != "國際"
+            )
+            promote = _parse_bool_flag(raw_promote, default=default_promote)
             has_public_value = _parse_bool_flag(elem.get("has_public_value"), default=True)
             to_digest = _parse_bool_flag(elem.get("to_digest"), default=(action != "append_update"))
-            to_edition = (
-                _parse_bool_flag(elem.get("to_edition"), default=promote)
-                or promote
-                or action in {"append_update", "new_stage"}
-            )
+            raw_to_edition = elem.get("to_edition")
+            if raw_to_edition is not None:
+                to_edition = _parse_bool_flag(raw_to_edition, default=promote) or promote
+            else:
+                to_edition = promote
+
+            if taiwan_relevant is False:
+                to_edition = False
+                taiwan_link = ""
+
             is_topic_candidate = _parse_bool_flag(
                 elem.get("is_topic_candidate"),
                 default=(has_public_value and (to_edition or len(dup_ids) >= 1)),
@@ -933,11 +965,13 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
                 "progress_summary": progress_summary,
                 "primary_id": primary_id,
                 "duplicate_ids": list(dict.fromkeys(dup_ids)),
-                "category": _normalize_category(elem.get("category")),
+                "category": category,
                 "tag": clamp_compact_label(elem.get("tag"), max_chars=4),
                 "title": str(elem.get("title") or "").strip(),
                 "digest": str(elem.get("digest") or elem.get("summary") or progress_summary).strip(),
                 "has_public_value": has_public_value,
+                "taiwan_relevant": taiwan_relevant,
+                "taiwan_link": taiwan_link,
                 "to_digest": to_digest,
                 "to_edition": to_edition,
                 "is_topic_candidate": is_topic_candidate,
@@ -2045,9 +2079,26 @@ def _merge_event_clusters(primary_ev: dict[str, Any], secondary_ev: dict[str, An
     primary_ev["sources"] = sources
     primary_ev["source_links"] = source_links
 
-    if secondary_ev.get("to_edition") or secondary_ev.get("promote_to_edition"):
+    p_tw = primary_ev.get("taiwan_relevant")
+    s_tw = secondary_ev.get("taiwan_relevant")
+    if s_tw is True and p_tw is not True:
+        primary_ev["taiwan_relevant"] = True
+        if not primary_ev.get("taiwan_link") and secondary_ev.get("taiwan_link"):
+            primary_ev["taiwan_link"] = str(secondary_ev.get("taiwan_link") or "").strip()
+    elif p_tw is None and s_tw is False:
+        primary_ev["taiwan_relevant"] = False
+        primary_ev["taiwan_link"] = ""
+
+    if (
+        (secondary_ev.get("to_edition") or secondary_ev.get("promote_to_edition"))
+        and primary_ev.get("taiwan_relevant") is not False
+        and secondary_ev.get("taiwan_relevant") is not False
+    ):
         primary_ev["to_edition"] = True
         primary_ev["promote_to_edition"] = True
+    elif primary_ev.get("taiwan_relevant") is False:
+        primary_ev["to_edition"] = False
+        primary_ev["promote_to_edition"] = False
     primary_ev["is_topic_candidate"] = bool(
         primary_ev.get("is_topic_candidate") or secondary_ev.get("is_topic_candidate")
     )
@@ -2298,6 +2349,17 @@ def resolve_secondary_dedup(
         # kind == "cross"
         prev_type = str(rec_b.get("content_type") or "digest").strip().lower()
         if prev_type == "edition":
+            allow_append_edition = (
+                rec_a.get("taiwan_relevant") is not False
+                and not (rec_b.get("category") == "國際" and rec_a.get("taiwan_relevant") is not True)
+            )
+            if not allow_append_edition:
+                dropped_new_fps.add(fp_a)
+                merged_fps[fp_a] = {"into": fp_b, "at": now_iso}
+                state_dirty = True
+                stats["skipped_duplicate_digest"] += 1
+                print(f"[二次去重｜非台關聯略過 append_update] {fp_a} -> {fp_b}（既有國際舊刊無實質台灣關聯）")
+                continue
             update_key = f"{fp_b}__update"
             if update_key in event_records:
                 _merge_event_clusters(event_records[update_key], rec_a)
@@ -2312,6 +2374,8 @@ def resolve_secondary_dedup(
                 converted["tag"] = rec_b.get("tag") or rec_a.get("tag") or ""
                 converted["title"] = rec_b.get("title") or rec_a.get("title") or ""
                 converted["progress_summary"] = str(rec_a.get("digest") or "").strip()
+                converted["taiwan_relevant"] = rec_a.get("taiwan_relevant")
+                converted["taiwan_link"] = str(rec_a.get("taiwan_link") or "").strip()
                 converted["to_digest"] = False
                 converted["to_edition"] = True
                 converted["promote_to_edition"] = True
@@ -2371,6 +2435,195 @@ def resolve_secondary_dedup(
     remaining_new_fps = [fp for fp in new_fps if fp not in dropped_new_fps]
     stats["usage"] = total_usage
     return remaining_new_fps, updated_keys, stats
+
+
+def _parse_taiwan_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int, dict[str, Any]]:
+    obj: Any = raw_data
+    for _ in range(2):
+        if isinstance(obj, str):
+            try:
+                obj = json.loads(strip_markdown_fences(obj))
+            except Exception:
+                break
+    if obj is None and raw_text:
+        try:
+            obj = parse_json_dict(raw_text, extract_brace_fallback=True)
+        except Exception:
+            try:
+                obj = parse_json_list(raw_text)
+            except Exception:
+                obj = None
+
+    rows: list[Any] = []
+    if isinstance(obj, dict):
+        for key in ("results", "items", "verdicts", "data"):
+            val = obj.get(key)
+            if isinstance(val, list):
+                rows = val
+                break
+    elif isinstance(obj, list):
+        rows = obj
+
+    verdicts: dict[int, dict[str, Any]] = {}
+    for pos, row in enumerate(rows):
+        if not isinstance(row, dict):
+            continue
+        raw_idx = row.get("idx", row.get("id", pos))
+        try:
+            idx = int(str(raw_idx).strip())
+        except (TypeError, ValueError):
+            continue
+        if "taiwan_relevant" not in row:
+            continue
+        verdicts[idx] = {
+            "taiwan_relevant": _parse_bool_flag(row.get("taiwan_relevant"), default=False),
+            "reason": compact_text(str(row.get("reason") or "").strip(), max_chars=24),
+        }
+    return verdicts
+
+
+def verify_edition_taiwan_relevance(
+    events: list[dict[str, Any]],
+    client: Any = None,
+    max_retries: int = 3,
+    enabled: bool = True,
+) -> dict[str, Any]:
+    """
+    對所有待升格正刊（`to_edition=True`）的事件執行批次 Gemma 4 台灣關聯硬閘門。
+
+    規則：
+    - 若判為 `taiwan_relevant=false`，強制降級為 `to_edition=False`、`promote_to_edition=False`
+      （`new`/`new_stage` 保留為導讀 `digest`，`append_update` 標記不寫入）。
+    - 若模型呼叫失敗或回應缺漏，對 `category == "國際"` 採 fail-closed（攔截降級），其餘保留避免因暫時故障漏發國內新聞。
+    """
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    candidates = [
+        ev for ev in (events or [])
+        if isinstance(ev, dict) and bool(ev.get("to_edition", ev.get("promote_to_edition")))
+    ]
+    if not enabled or not candidates:
+        return {
+            "status": "skipped",
+            "checked_count": 0,
+            "passed_count": 0,
+            "blocked_count": 0,
+            "error_count": 0,
+            "blocked_fps": [],
+            "models_used": [],
+            "usage": empty_usage,
+        }
+
+    total_usage = dict(empty_usage)
+    models_used: list[str] = []
+    passed_count = 0
+    blocked_fps: list[str] = []
+    error_count = 0
+
+    def _downgrade(ev: dict[str, Any], reason: str) -> None:
+        ev["taiwan_relevant"] = False
+        ev["taiwan_link"] = ""
+        ev["to_edition"] = False
+        ev["promote_to_edition"] = False
+        ev["edition_blocked_reason"] = reason
+        if str(ev.get("event_action") or "new").strip().lower() != "append_update":
+            ev["content_type"] = "digest"
+            ev["to_digest"] = True
+        supps = ev.get("supplemental_refs") or ev.get("duplicates") or []
+        eff_src = float(ev.get("effective_source_count") or ev.get("source_count") or 1.0)
+        ev["candidate_weight"] = _compute_event_weight(
+            has_public_value=bool(ev.get("has_public_value", True)),
+            dup_count=len(supps) if isinstance(supps, list) else 0,
+            source_count=eff_src,
+            to_edition=False,
+            google_hot_score=float(ev.get("google_hot_score") or 0.0),
+        )
+        fp = str(ev.get("fp") or "").strip()
+        if fp:
+            blocked_fps.append(fp)
+
+    for start in range(0, len(candidates), _TAIWAN_GATE_BATCH_SIZE):
+        chunk = candidates[start : start + _TAIWAN_GATE_BATCH_SIZE]
+        prompt_lines: list[str] = []
+        for idx, ev in enumerate(chunk):
+            primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+            cat = str(ev.get("category") or "社會").strip()
+            title = compact_text(str(ev.get("title") or primary.get("title") or ""), max_chars=70)
+            digest = compact_text(str(ev.get("digest") or ev.get("progress_summary") or primary.get("summary") or ""), max_chars=140)
+            src_title = compact_text(str(primary.get("title") or ""), max_chars=60)
+            tw_hint = compact_text(str(ev.get("taiwan_link") or ""), max_chars=24)
+            parts = [f"idx={idx}", f"分類:{cat}", f"標題:{title}", f"摘要:{digest}"]
+            if src_title and src_title != title:
+                parts.append(f"原標:{src_title}")
+            if tw_hint:
+                parts.append(f"上游關聯:{tw_hint}")
+            prompt_lines.append(" | ".join(parts))
+
+        user_prompt = "請逐則審查下列正刊候選是否具實質台灣關聯：\n" + "\n".join(prompt_lines)
+        try:
+            res = call_gemma_semantic_judge(
+                prompt=user_prompt,
+                system_instruction=_TAIWAN_GATE_SYSTEM_INSTRUCTION,
+                expect_json=True,
+                temperature=0.0,
+                thinking_level="MINIMAL",
+                client=client,
+                max_retries=max_retries,
+            )
+            used_m = str(res.get("model") or "").strip()
+            if used_m and used_m not in models_used:
+                models_used.append(used_m)
+            u = res.get("usage") or {}
+            for k in total_usage:
+                total_usage[k] += int(u.get(k) or 0)
+            verdicts = _parse_taiwan_gate_verdicts(res.get("data"), str(res.get("text") or ""))
+            if not verdicts:
+                raise ValueError(f"台灣關聯閘門回應無有效結果（model={used_m or 'unknown'}）")
+        except Exception as exc:
+            error_count += 1
+            print(f"[警告] 正刊台灣關聯閘門失敗（國際分類採 fail-closed 攔截）：{exc}")
+            for ev in chunk:
+                if str(ev.get("category") or "").strip() == "國際":
+                    _downgrade(ev, "taiwan_gate:judge_error_intl_fail_closed")
+                    print(f"[台灣關聯閘門｜失敗保守攔截] {ev.get('fp')} | {ev.get('title')}")
+                else:
+                    passed_count += 1
+            continue
+
+        for idx, ev in enumerate(chunk):
+            v = verdicts.get(idx)
+            if v is None:
+                if str(ev.get("category") or "").strip() == "國際":
+                    _downgrade(ev, "taiwan_gate:missing_verdict_intl_fail_closed")
+                    print(f"[台灣關聯閘門｜缺漏保守攔截] {ev.get('fp')} | {ev.get('title')}")
+                else:
+                    passed_count += 1
+                continue
+
+            if not v["taiwan_relevant"]:
+                reason = v.get("reason") or "無實質台灣關聯"
+                _downgrade(ev, f"taiwan_gate:{reason}")
+                print(f"[台灣關聯閘門｜攔截降級] {ev.get('fp')}（{ev.get('category')}）| {ev.get('title')}｜依據：{reason}")
+            else:
+                ev["taiwan_relevant"] = True
+                if v.get("reason") and not ev.get("taiwan_link"):
+                    ev["taiwan_link"] = v["reason"]
+                passed_count += 1
+
+    print(
+        f"[台灣關聯閘門] 送審：{len(candidates)} -> 通過：{passed_count}｜"
+        f"攔截：{len(blocked_fps)}（模型：{' / '.join(models_used) or 'none'}，"
+        f"Tokens：{total_usage['total_tokens']}）"
+    )
+    return {
+        "status": "ok" if error_count == 0 else "partial_error",
+        "checked_count": len(candidates),
+        "passed_count": passed_count,
+        "blocked_count": len(blocked_fps),
+        "error_count": error_count,
+        "blocked_fps": blocked_fps,
+        "models_used": models_used,
+        "usage": total_usage,
+    }
 
 
 def run_triage(
@@ -2487,7 +2740,9 @@ def run_triage(
 
                 primary_code = entry.get("primary_id", "")
                 dup_codes = entry.get("duplicate_ids", [])
-                to_edition = bool(entry.get("to_edition", entry.get("promote_to_edition", False)))
+                taiwan_relevant = entry.get("taiwan_relevant")
+                taiwan_link = str(entry.get("taiwan_link") or "").strip()
+                to_edition = bool(entry.get("to_edition", entry.get("promote_to_edition", False))) and (taiwan_relevant is not False)
                 has_public_value = bool(entry.get("has_public_value", True))
                 to_digest = bool(entry.get("to_digest", True))
                 is_topic_candidate = bool(entry.get("is_topic_candidate", has_public_value and (to_edition or bool(dup_codes))))
@@ -2511,7 +2766,14 @@ def run_triage(
                         record["tag"] = entry["tag"]
                     if len(entry.get("digest") or "") > len(record.get("digest") or ""):
                         record["digest"] = entry["digest"]
-                    if to_edition:
+                    if taiwan_relevant is True and record.get("taiwan_relevant") is not True:
+                        record["taiwan_relevant"] = True
+                        if taiwan_link and not record.get("taiwan_link"):
+                            record["taiwan_link"] = taiwan_link
+                    elif record.get("taiwan_relevant") is None and taiwan_relevant is False:
+                        record["taiwan_relevant"] = False
+                        record["taiwan_link"] = ""
+                    if to_edition and record.get("taiwan_relevant") is not False and taiwan_relevant is not False:
                         record["promote_to_edition"] = True
                         record["to_edition"] = True
                         for kw in keywords:
@@ -2581,6 +2843,10 @@ def run_triage(
                     if action == "append_update" and (
                         prev_meta.get("file_path") or prev_meta.get("canonical_doc") or prev_meta.get("from_firestore")
                     ):
+                        if taiwan_relevant is False or (prev_meta.get("category") == "國際" and not to_edition and taiwan_relevant is not True):
+                            skipped_edition_no_progress += 1
+                            print(f"[正刊台灣關聯攔截｜略過 append_update] {matched_fp}（舊刊屬國際或無實質台灣關聯）")
+                            continue
                         update_key = f"{matched_fp}__update"
                         supp_refs: list[dict[str, Any]] = []
                         for code in rem_dups:
@@ -2623,6 +2889,8 @@ def run_triage(
                                 "digest": progress_summary or entry.get("digest") or primary_ref["summary"] or primary_ref["title"],
                                 "progress_summary": progress_summary or entry.get("digest") or primary_ref["summary"],
                                 "has_public_value": True,
+                                "taiwan_relevant": taiwan_relevant,
+                                "taiwan_link": taiwan_link,
                                 "to_digest": False,
                                 "to_edition": True,
                                 "is_topic_candidate": True,
@@ -2675,21 +2943,24 @@ def run_triage(
                     if not keywords:
                         keywords = [re.sub(r"^\d{4}_?", "", new_stage_fp).replace("_", " ").strip()]
 
+                    stage_to_edition = bool(to_edition and taiwan_relevant is not False)
                     event_records[new_stage_fp] = {
                         "fp": new_stage_fp,
                         "event_action": "new_stage",
                         "previous_fp": matched_fp,
                         "previous_edition_meta": prev_meta,
-                        "content_type": "edition",
+                        "content_type": "edition" if stage_to_edition else "digest",
                         "category": entry.get("category") or prev_meta.get("category") or "社會",
                         "tag": entry.get("tag") or prev_meta.get("tag") or "",
                         "title": title,
                         "digest": digest_text,
                         "has_public_value": has_public_value,
+                        "taiwan_relevant": taiwan_relevant,
+                        "taiwan_link": taiwan_link,
                         "to_digest": True,
-                        "to_edition": True,
-                        "is_topic_candidate": True,
-                        "promote_to_edition": True,
+                        "to_edition": stage_to_edition,
+                        "is_topic_candidate": is_topic_candidate if not stage_to_edition else True,
+                        "promote_to_edition": stage_to_edition,
                         "google_hot_rank": hot_meta["google_hot_rank"],
                         "google_hot_score": hot_meta["google_hot_score"],
                         "google_hot_matched": hot_meta["google_hot_matched"],
@@ -2701,7 +2972,7 @@ def run_triage(
                             has_public_value=has_public_value,
                             dup_count=len(supp_refs),
                             source_count=pub_summary["effective_source_count"],
-                            to_edition=True,
+                            to_edition=stage_to_edition,
                             google_hot_score=hot_meta["google_hot_score"],
                         ),
                         "search_keywords": keywords,
@@ -2717,7 +2988,7 @@ def run_triage(
                     }
                     known_fp_meta[new_stage_fp] = {
                         "fp": new_stage_fp,
-                        "content_type": "edition",
+                        "content_type": "edition" if stage_to_edition else "digest",
                         "title": title,
                     }
                     continue
@@ -2764,6 +3035,8 @@ def run_triage(
                     "title": title,
                     "digest": digest_text,
                     "has_public_value": has_public_value,
+                    "taiwan_relevant": taiwan_relevant,
+                    "taiwan_link": taiwan_link,
                     "to_digest": to_digest,
                     "to_edition": to_edition,
                     "is_topic_candidate": is_topic_candidate,
@@ -2823,7 +3096,22 @@ def run_triage(
         total_usage[k] += int(sd_usage.get(k) or 0)
     skipped_digest_hits += int(secondary_dedup_report.get("skipped_duplicate_digest") or 0)
 
-    events_for_downstream = [event_records[k] for k in new_fps + update_keys]
+    events_before_gate = [event_records[k] for k in new_fps + update_keys]
+    taiwan_gate_report = verify_edition_taiwan_relevance(
+        events_before_gate,
+        client=client,
+        max_retries=max_retries,
+        enabled=True,
+    )
+    tg_usage = taiwan_gate_report.get("usage") or {}
+    for k in total_usage:
+        total_usage[k] += int(tg_usage.get(k) or 0)
+
+    events_for_downstream = [
+        event_records[k]
+        for k in new_fps + update_keys
+        if k in new_fps or bool(event_records[k].get("to_edition", event_records[k].get("promote_to_edition")))
+    ]
     for ev in events_for_downstream:
         is_ed = bool(ev.get("to_edition", ev.get("promote_to_edition")))
         is_dg = bool(ev.get("to_digest", True))
@@ -2836,13 +3124,21 @@ def run_triage(
             )
 
     ok_batches = sum(1 for b in batch_results if b.get("status") == "ok")
-    edition_candidates_count = sum(1 for ev in events_for_downstream if ev.get("to_edition", ev.get("promote_to_edition")))
-    digest_new_count = sum(1 for k in new_fps if not event_records[k].get("to_edition", event_records[k].get("promote_to_edition")))
+    active_update_count = sum(
+        1 for k in update_keys if bool(event_records[k].get("to_edition", event_records[k].get("promote_to_edition")))
+    )
+    edition_candidates_count = sum(
+        1 for ev in events_for_downstream if ev.get("to_edition", ev.get("promote_to_edition"))
+    )
+    digest_new_count = sum(
+        1 for k in new_fps if not event_records[k].get("to_edition", event_records[k].get("promote_to_edition"))
+    )
 
     print(
         f"=== Scout 摘要完成｜成功批次：{ok_batches}/{len(batches)}｜"
-        f"本輪新事件：{len(new_fps)}（正刊候選：{edition_candidates_count - len(update_keys)}、僅摘要：{digest_new_count}）｜"
-        f"舊正刊追加：{len(update_keys)}｜導讀略過：{skipped_digest_hits}｜無進展正刊略過：{skipped_edition_no_progress}｜"
+        f"本輪新事件：{len(new_fps)}（正刊候選：{edition_candidates_count - active_update_count}、僅摘要：{digest_new_count}）｜"
+        f"舊正刊追加：{active_update_count}｜台灣關聯攔截：{taiwan_gate_report.get('blocked_count', 0)}｜"
+        f"導讀略過：{skipped_digest_hits}｜無進展正刊略過：{skipped_edition_no_progress}｜"
         f"二次去重：同批合併 {secondary_dedup_report.get('merged_intra', 0)}、轉追加 {secondary_dedup_report.get('converted_append_update', 0)}、"
         f"導讀升級 {secondary_dedup_report.get('upgraded_digest', 0)}｜"
         f"無效比對剔除：{invalid_match_dropped}｜業配剔除：{total_ad_skipped}｜Tokens：{total_usage['total_tokens']} ==="
@@ -2865,8 +3161,9 @@ def run_triage(
         "skipped_digest_hits": skipped_digest_hits,
         "skipped_edition_no_progress": skipped_edition_no_progress,
         "invalid_match_dropped": invalid_match_dropped,
-        "append_update_count": len(update_keys),
+        "append_update_count": active_update_count,
         "secondary_dedup": secondary_dedup_report,
+        "taiwan_gate": taiwan_gate_report,
         "candidate_count": len(raw_candidates),
         "strict_kept_count": len(strict_candidates),
         "pre_triage_kept_count": len(filtered_candidates),
@@ -2977,13 +3274,21 @@ def apply_post_routing(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
         dup_count = len([d for d in dups if isinstance(d, dict)])
         event_action = str(item.get("event_action") or "new").strip().lower()
+        tw_rel = item.get("taiwan_relevant")
         promoted = bool(item.get("to_edition", item.get("promote_to_edition")))
         has_public_value = bool(item.get("has_public_value", True))
 
-        if event_action == "append_update":
+        if tw_rel is False:
+            promoted = False
+            item["to_edition"] = False
+            item["promote_to_edition"] = False
+            if "to_digest" not in item:
+                item["to_digest"] = event_action != "append_update"
+        elif event_action == "append_update":
             item["to_digest"] = False
             item["to_edition"] = True
             item["promote_to_edition"] = True
+            promoted = True
         else:
             if "to_digest" not in item:
                 item["to_digest"] = True
