@@ -569,6 +569,240 @@ class TestBranchSync(unittest.TestCase):
             self.assertTrue(cleared["cleared"])
             self.assertEqual(fake.store["stage_cache"], {})
 
+    def test_rollover_reset_preserves_existing_same_day_articles(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            work_docs = Path(tmp) / "work_docs"
+            work_logs = Path(tmp) / "work_logs"
+            today_dir = Path(tmp) / "today"
+            archive_dir = Path(tmp) / "archive"
+
+            # 模擬 today-repo 已有當日稍早的 2 篇文章與昨日的舊檔
+            write_json_file(
+                today_dir / "data" / "editions" / "26" / "12" / "22" / "latest.json",
+                {
+                    "v": ARCHIVE_SCHEMA_VERSION,
+                    "date": "26/12/22",
+                    "digests": [
+                        {"fp": "fp_am_1", "title": "早報一", "published_at": "2026-12-22T08:00:00+08:00", "background": "早一"},
+                        {"fp": "fp_am_2", "title": "早報二", "published_at": "2026-12-22T09:00:00+08:00", "background": "早二"},
+                    ],
+                },
+            )
+            write_json_file(
+                today_dir / "data" / "editions" / "26" / "12" / "21" / "latest.json",
+                {
+                    "v": ARCHIVE_SCHEMA_VERSION,
+                    "date": "26/12/21",
+                    "editions": [{"fp": "fp_yday", "title": "昨日正刊", "published_at": "2026-12-21T18:00:00+08:00"}],
+                },
+            )
+            # 模擬 work_docs 只剩下本輪新產出的 2 篇（例如 clean_test_env=true）
+            write_json_file(
+                work_docs / "editions" / "26" / "12" / "22" / "latest.json",
+                {
+                    "v": ARCHIVE_SCHEMA_VERSION,
+                    "date": "26/12/22",
+                    "digests": [
+                        {"fp": "fp_pm_1", "title": "午報一", "published_at": "2026-12-22T14:00:00+08:00", "background": "午一"},
+                        {"fp": "fp_pm_2", "title": "午報二", "published_at": "2026-12-22T14:02:00+08:00", "background": "午二"},
+                    ],
+                },
+            )
+
+            res = export_workspace_to_today_dir(
+                work_docs,
+                work_logs,
+                today_dir,
+                archive_dir=archive_dir,
+                rollover_reset=True,
+                now_dt=datetime(2026, 12, 22, 14, 5, tzinfo=TAIPEI_TZ),
+            )
+            self.assertEqual(res["today_article_count"], 4)
+            self.assertFalse((today_dir / "data" / "editions" / "26" / "12" / "21").exists())
+            merged_today = load_json_dict(today_dir / "data" / "editions" / "26" / "12" / "22" / "latest.json")
+            self.assertEqual(
+                {x["fp"] for x in merged_today["digests"]},
+                {"fp_am_1", "fp_am_2", "fp_pm_1", "fp_pm_2"},
+            )
+
+    def test_assemble_pages_site_updates_stale_latest_edition_and_reports_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            main_docs = Path(tmp) / "main_docs"
+            archive_dir = Path(tmp) / "archive"
+            today_dir = Path(tmp) / "today"
+            site_dir = Path(tmp) / "site"
+            main_docs.mkdir(parents=True, exist_ok=True)
+            (main_docs / "index.html").write_text("<html>ok</html>", encoding="utf-8")
+            write_json_file(
+                archive_dir / "editions" / "26" / "12" / "21" / "latest.json",
+                {"v": ARCHIVE_SCHEMA_VERSION, "date": "26/12/21", "editions": [{"fp": "fp_old", "published_at": "2026-12-21T10:00:00+08:00"}]},
+            )
+            write_json_file(
+                today_dir / "data" / "editions" / "26" / "12" / "22" / "latest.json",
+                {"v": ARCHIVE_SCHEMA_VERSION, "date": "26/12/22", "digests": [{"fp": "fp_new", "published_at": "2026-12-22T10:00:00+08:00"}]},
+            )
+            write_json_file(
+                today_dir / "data" / "system_status.json",
+                {"updated_at": "2026-12-22T10:00:00+08:00", "latest_edition": {"date": "26/12/21"}},
+            )
+            res = assemble_pages_site(
+                main_docs,
+                archive_dir,
+                today_dir,
+                site_dir,
+                now_dt=datetime(2026, 12, 22, 10, 5, tzinfo=TAIPEI_TZ),
+            )
+            self.assertEqual(res["latest_date"], "26/12/22")
+            self.assertEqual(res["days_summary"]["26/12/21"], {"editions": 1, "digests": 0})
+            self.assertEqual(res["days_summary"]["26/12/22"], {"editions": 0, "digests": 1})
+            status = load_json_dict(site_dir / "system_status.json")
+            self.assertEqual(status["latest_edition"]["date"], "26/12/22")
+
+    def test_detect_rollover_false_on_same_day_even_with_legacy_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            today_dir = Path(tmp) / "today"
+            write_json_file(today_dir / "data" / "meta.json", {"active_date": "2026-12-22"})
+            write_json_file(
+                today_dir / "docs" / "editions" / "26" / "12" / "22" / "latest.json",
+                {"v": ARCHIVE_SCHEMA_VERSION, "date": "26/12/22", "digests": [{"fp": "fp_s1"}]},
+            )
+            res = detect_rollover(today_dir, now_dt=datetime(2026, 12, 22, 14, 0, tzinfo=TAIPEI_TZ))
+            self.assertFalse(res["needs_rollover"])
+            self.assertEqual(res["rollover_reason"], "same_day")
+            self.assertTrue(res["has_legacy_layout"])
+
+    def test_export_today_normal_preserves_legacy_same_day_articles_before_cleanup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            work_docs = Path(tmp) / "work_docs"
+            work_logs = Path(tmp) / "work_logs"
+            today_dir = Path(tmp) / "today"
+
+            write_json_file(
+                today_dir / "docs" / "editions" / "26" / "12" / "22" / "latest.json",
+                {
+                    "v": ARCHIVE_SCHEMA_VERSION,
+                    "date": "26/12/22",
+                    "digests": [{"fp": "fp_legacy_today", "title": "同日舊版目錄文章", "published_at": "2026-12-22T08:00:00+08:00"}],
+                },
+            )
+            write_json_file(
+                work_docs / "editions" / "26" / "12" / "22" / "latest.json",
+                {
+                    "v": ARCHIVE_SCHEMA_VERSION,
+                    "date": "26/12/22",
+                    "digests": [{"fp": "fp_new_today", "title": "本輪新文章", "published_at": "2026-12-22T14:00:00+08:00"}],
+                },
+            )
+
+            res = export_workspace_to_today_dir(
+                work_docs,
+                work_logs,
+                today_dir,
+                rollover_reset=False,
+                now_dt=datetime(2026, 12, 22, 14, 5, tzinfo=TAIPEI_TZ),
+            )
+            self.assertFalse((today_dir / "docs").exists())
+            self.assertEqual(res["before_today_count"], 1)
+            self.assertEqual(res["src_today_count"], 1)
+            self.assertEqual(res["today_article_count"], 2)
+            merged = load_json_dict(today_dir / "data" / "editions" / "26" / "12" / "22" / "latest.json")
+            self.assertEqual({x["fp"] for x in merged["digests"]}, {"fp_legacy_today", "fp_new_today"})
+
+    def test_recovery_downgrades_stale_orphan_and_preserves_newer_active_date(self) -> None:
+        fake = _FakeFirestoreClient()
+        with tempfile.TemporaryDirectory() as tmp:
+            old_today = Path(tmp) / "old_today"
+            old_archive = Path(tmp) / "old_archive"
+            write_json_file(
+                old_today / "data" / "meta.json",
+                {"active_date": "2026-12-21", "updated_at": "2026-12-21T23:55:00+08:00"},
+            )
+            write_json_file(
+                old_today / "data" / "editions" / "26" / "12" / "22" / "latest.json",
+                {"v": ARCHIVE_SCHEMA_VERSION, "date": "26/12/22", "digests": [{"fp": "fp_rec", "published_at": "2026-12-22T01:00:00+08:00"}]},
+            )
+            save_recovery_bundle(
+                old_today,
+                old_archive,
+                needs_archive_push=False,
+                needs_today_push=False,
+                needs_orphan_reset=True,
+                failed_targets=["pages_publisher"],
+                error_message="stale orphan flag",
+                client=fake,
+                now_dt=datetime(2026, 12, 22, 0, 20, tzinfo=TAIPEI_TZ),
+            )
+
+            cur_today = Path(tmp) / "cur_today"
+            cur_archive = Path(tmp) / "cur_archive"
+            write_json_file(
+                cur_today / "data" / "meta.json",
+                {"active_date": "2026-12-22", "updated_at": "2026-12-22T12:00:00+08:00"},
+            )
+            write_json_file(
+                cur_today / "data" / "editions" / "26" / "12" / "22" / "latest.json",
+                {"v": ARCHIVE_SCHEMA_VERSION, "date": "26/12/22", "digests": [{"fp": "fp_cur", "published_at": "2026-12-22T12:00:00+08:00"}]},
+            )
+
+            restored = load_and_apply_recovery_bundle(
+                cur_today,
+                cur_archive,
+                client=fake,
+                now_dt=datetime(2026, 12, 22, 14, 0, tzinfo=TAIPEI_TZ),
+            )
+            self.assertTrue(restored["has_recovery"])
+            self.assertFalse(restored["needs_orphan_reset"])
+            self.assertTrue(restored["orphan_downgraded"])
+            self.assertTrue(restored["needs_today_push"])
+            meta_after = load_json_dict(cur_today / "data" / "meta.json")
+            self.assertEqual(meta_after["active_date"], "2026-12-22")
+            merged = load_json_dict(cur_today / "data" / "editions" / "26" / "12" / "22" / "latest.json")
+            self.assertEqual({x["fp"] for x in merged["digests"]}, {"fp_rec", "fp_cur"})
+
+    def test_prepare_rollover_force_on_same_day_never_requests_orphan_reset(self) -> None:
+        import os
+        import subprocess
+        from pipeline.branch_sync import now_taipei
+
+        today_iso = now_taipei().astimezone(TAIPEI_TZ).strftime("%Y-%m-%d")
+        today_yymmdd = now_taipei().astimezone(TAIPEI_TZ).strftime("%y/%m/%d")
+        with tempfile.TemporaryDirectory() as tmp:
+            today_dir = Path(tmp) / "today"
+            archive_dir = Path(tmp) / "archive"
+            gh_out = Path(tmp) / "gh_output.txt"
+            write_json_file(today_dir / "data" / "meta.json", {"active_date": today_iso})
+            write_json_file(
+                today_dir / "data" / "editions" / today_yymmdd / "latest.json",
+                {"v": ARCHIVE_SCHEMA_VERSION, "date": today_yymmdd, "digests": [{"fp": "fp_today"}]},
+            )
+            env = {**os.environ, "TZ": "Asia/Taipei"}
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "pipeline" / "branch_sync.py"),
+                    "prepare-rollover",
+                    "--today-dir",
+                    str(today_dir),
+                    "--archive-dir",
+                    str(archive_dir),
+                    "--force",
+                    "--github-output",
+                    str(gh_out),
+                ],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            payload = json.loads(proc.stdout.strip())
+            self.assertTrue(payload["did_consolidate"])
+            self.assertFalse(payload["orphan_reset_allowed"])
+            outputs = dict(
+                line.split("=", 1) for line in gh_out.read_text(encoding="utf-8").splitlines() if "=" in line
+            )
+            self.assertEqual(outputs["needs_archive_push"], "true")
+            self.assertEqual(outputs["needs_orphan_reset"], "false")
+
 
 if __name__ == "__main__":
     unittest.main()

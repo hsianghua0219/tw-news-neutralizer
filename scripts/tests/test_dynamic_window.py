@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from pipeline.branch_sync import check_schedule_fallback
 from pipeline.triage import find_last_pipeline_run_time, resolve_rss_window_minutes
 from tools.tool_ai import TAIPEI_TZ
 from tools.tool_storage import write_json_file
@@ -80,8 +81,6 @@ class TestDynamicWindow(unittest.TestCase):
             self.assertIsNotNone(last_dt)
             self.assertEqual(last_dt.isoformat(), "2026-12-21T09:25:00+08:00")
 
-
-from pipeline.branch_sync import check_schedule_fallback
 
     def test_schedule_fallback_skip_when_within_one_hour(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

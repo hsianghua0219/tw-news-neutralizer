@@ -19,7 +19,7 @@ on:
         default: false
         type: boolean
       force_rollover:
-        description: "強制立即執行換日歸檔（合併精簡至 archive_data 並無父重置 pages_publisher）"
+        description: "強制執行舊日期歸檔至 archive_data（僅實際換日時才無父重置 pages_publisher）"
         required: false
         default: false
         type: boolean
@@ -59,6 +59,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages-publisher-branch
@@ -68,9 +69,8 @@ jobs:
   pipeline-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      skip_schedule: ${{ steps.fallback_check.outputs.skip_schedule || 'false' }}
     steps:
       - name: Checkout main (code, prompts & frontend shell)
         uses: actions/checkout@v4
@@ -96,9 +96,24 @@ jobs:
           path: archive-repo
           fetch-depth: 1
 
-      - name: Ensure local branch directories exist
+      - name: Verify data branch checkouts & ensure directories exist
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPO: ${{ github.repository }}
         run: |
-          mkdir -p today-repo archive-repo
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git"
+          for pair in "pages_publisher:today-repo" "archive_data:archive-repo"; do
+            BR="${pair%%:*}"
+            DIR="${pair#*:}"
+            if [ ! -d "${DIR}/.git" ]; then
+              if git ls-remote --exit-code --heads "$REMOTE_URL" "$BR" >/dev/null 2>&1; then
+                echo "::error::遠端分支 ${BR} 存在但 checkout 失敗，已中止以免覆蓋既有新聞資料。"
+                exit 1
+              fi
+              echo "遠端分支 ${BR} 尚未建立，建立空目錄 ${DIR}。"
+              mkdir -p "$DIR"
+            fi
+          done
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -258,9 +273,38 @@ jobs:
           fi
 
           SHOULD_ORPHAN_RESET="false"
-          if [ "$NEEDS_ORPHAN_RESET" = "true" ] || [ "$REC_NEEDS_ORPHAN" = "true" ]; then
+          if [ "$NEEDS_ORPHAN_RESET" = "true" ]; then
             SHOULD_ORPHAN_RESET="true"
+            echo "推送模式：換日無父重置推送 (pages_publisher)"
+          else
+            if [ "$REC_NEEDS_ORPHAN" = "true" ]; then
+              echo "::warning::救援暫存含有 needs_orphan_reset，但目前未換日，已降級為一般增量推送以避免無父覆蓋。"
+            fi
+            echo "推送模式：一般增量推送（未換日，pages_publisher）"
           fi
+
+          # 記錄推送前 today-repo 各日期篇數，便於稽核
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("today-repo/data/editions")
+          if root.is_dir():
+              files = sorted(root.rglob("latest.json"))
+              if not files:
+                  print("[稽核] today-repo/data/editions 內無 latest.json")
+              for p in files:
+                  try:
+                      data = json.loads(p.read_text(encoding="utf-8"))
+                  except Exception:
+                      data = {}
+                  ed = len(data.get("editions") or [])
+                  dg = len(data.get("digests") or [])
+                  ar = len(data.get("articles") or [])
+                  print(f"[稽核] {p.relative_to('today-repo')} -> editions={ed}, digests={dg}, legacy_articles={ar}")
+          else:
+              print("[稽核] today-repo/data/editions 目錄不存在")
+          PY
 
           ARCHIVE_PUSH_OK="true"
           TODAY_PUSH_OK="true"
@@ -285,7 +329,11 @@ jobs:
               if ! git diff --cached --quiet; then
                 git commit -m "chore(archive): consolidate daily single-file archive (${STAMP})"
                 if ! git push origin HEAD:archive_data; then
-                  git pull --rebase --autostash origin archive_data || true
+                  if git fetch origin archive_data; then
+                    git rebase --autostash FETCH_HEAD || { git rebase --abort >/dev/null 2>&1 || true; exit 1; }
+                  else
+                    exit 1
+                  fi
                   git push origin HEAD:archive_data
                 fi
               else
@@ -347,7 +395,11 @@ jobs:
               if ! git diff --cached --quiet; then
                 git commit -m "chore(today): update daily workflow json (${STAMP})"
                 if ! git push origin HEAD:pages_publisher; then
-                  git pull --rebase --autostash origin pages_publisher || true
+                  if git fetch origin pages_publisher; then
+                    git rebase --autostash FETCH_HEAD || { git rebase --abort >/dev/null 2>&1 || true; exit 1; }
+                  else
+                    exit 1
+                  fi
                   git push origin HEAD:pages_publisher
                 fi
               else
@@ -400,14 +452,34 @@ jobs:
             --archive-dir archive-repo \
             --today-dir today-repo \
             --site-dir _site
+          if [ ! -s _site/index.html ]; then
+            echo "::error::_site/index.html 不存在或為空，中止部署。"
+            exit 1
+          fi
+          ls -la _site/
 
       - name: Upload GitHub Pages artifact
         if: steps.fallback_check.outputs.skip_schedule != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: _site
 
+  deploy:
+    needs: pipeline-and-deploy
+    if: needs.pipeline-and-deploy.outputs.skip_schedule != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        if: steps.fallback_check.outputs.skip_schedule != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages

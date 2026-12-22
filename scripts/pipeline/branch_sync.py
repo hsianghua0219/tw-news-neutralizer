@@ -756,11 +756,18 @@ def detect_rollover(today_dir: Path, now_dt: datetime | None = None) -> dict[str
             past_dates.append(yymmdd)
     past_dates.sort()
 
-    needs_rollover = bool(
-        (active_date and active_date < today_iso)
-        or (not active_date and past_dates)
-        or has_legacy_layout
-    )
+    if active_date and active_date < today_iso:
+        needs_rollover = True
+        rollover_reason = f"active_date_past({active_date}<{today_iso})"
+    elif not active_date and past_dates:
+        needs_rollover = True
+        rollover_reason = f"past_dates({','.join(past_dates)})"
+    elif not active_date and has_legacy_layout:
+        needs_rollover = True
+        rollover_reason = "legacy_layout_without_active_date"
+    else:
+        needs_rollover = False
+        rollover_reason = "same_day"
     return {
         "today_iso": today_iso,
         "today_yymmdd": today_yymmdd,
@@ -768,6 +775,7 @@ def detect_rollover(today_dir: Path, now_dt: datetime | None = None) -> dict[str
         "past_dates": past_dates,
         "has_legacy_layout": has_legacy_layout,
         "needs_rollover": needs_rollover,
+        "rollover_reason": rollover_reason,
     }
 
 
@@ -788,7 +796,7 @@ def check_schedule_fallback(
     for p in (data_root / "system_status.json", data_root / "meta.json"):
         if p.is_file():
             d = load_json_dict(p)
-            dt = _parse_iso_dt(d.get("updated_at"))
+            dt = parse_iso_taipei(d.get("updated_at"))
             if dt:
                 last_dt = dt
                 break
@@ -1020,6 +1028,23 @@ def export_workspace_to_today_dir(
     today_yymmdd = local_dt.strftime("%y/%m/%d")
     now_iso = local_dt.isoformat(timespec="seconds")
 
+    # 先保留當日既有單日檔快照（含 data/ 與舊版 docs/），避免移除舊目錄或換日重置時遺失當日既有文章
+    preserved_today_payload: dict[str, Any] = {}
+    before_today_count = 0
+    if today_dir.exists():
+        for candidate_root in (today_dir / "data", today_dir / "docs"):
+            candidate_file = candidate_root / "editions" / today_yymmdd / "latest.json"
+            if candidate_file.is_file():
+                preserved_today_payload = merge_edition_payloads(
+                    preserved_today_payload or None,
+                    load_json_dict(candidate_file),
+                    yymmdd=today_yymmdd,
+                    keep_digest=True,
+                )
+        if preserved_today_payload:
+            before_today_count = len(preserved_today_payload.get("editions") or []) + len(
+                preserved_today_payload.get("digests") or []
+            )
     if rollover_reset and today_dir.exists():
         for entry in list(today_dir.iterdir()):
             if entry.name == ".git":
@@ -1044,17 +1069,24 @@ def export_workspace_to_today_dir(
     # 1. 今日單日檔（保留 digest 與 edition 結構分區與完整內文欄位）
     today_feed_src = work_docs_dir / "editions" / today_yymmdd / "latest.json"
     today_feed_dst = data_out / "editions" / today_yymmdd / "latest.json"
+    today_src_payload = load_json_dict(today_feed_src) if today_feed_src.is_file() else {}
+    src_today_count = len(unpack_edition_payload(today_src_payload)) if today_src_payload else 0
     today_article_count = 0
-    if today_feed_src.is_file():
+    base_today_payload = preserved_today_payload or load_json_dict(today_feed_dst)
+    if today_src_payload or base_today_payload:
         merged_today = merge_edition_payloads(
-            load_json_dict(today_feed_dst) if not rollover_reset else None,
-            load_json_dict(today_feed_src),
+            base_today_payload or None,
+            today_src_payload or None,
             yymmdd=today_yymmdd,
             keep_digest=True,
             merged_fps=merged_fps_set,
         )
         write_json_file(today_feed_dst, merged_today)
         today_article_count = len(merged_today.get("editions") or []) + len(merged_today.get("digests") or [])
+        if today_article_count < before_today_count:
+            print(
+                f"[警告] 今日 {today_yymmdd} 篇數由 {before_today_count} 降至 {today_article_count}（請檢查 merged_fps 或來源資料）。"
+            )
 
     # 2. 若本輪有 append_update 改動過去日期的 edition，同步回 archive_dir
     updated_archive_dates: list[str] = []
@@ -1119,6 +1151,8 @@ def export_workspace_to_today_dir(
 
     return {
         "active_date": today_iso,
+        "before_today_count": before_today_count,
+        "src_today_count": src_today_count,
         "today_article_count": today_article_count,
         "updated_archive_dates": updated_archive_dates,
         "rollover_reset": rollover_reset,
@@ -1222,17 +1256,28 @@ def assemble_pages_site(
                     entry["generated_at"] = upd_ts
                 rebuilt_recent.append(entry)
         merged_status["recent_editions"] = rebuilt_recent
-        if not merged_status.get("latest_edition"):
+        cur_latest = merged_status.get("latest_edition") if isinstance(merged_status.get("latest_edition"), dict) else {}
+        if not cur_latest or str(rebuilt_recent[0].get("date") or "") > str(cur_latest.get("date") or ""):
             merged_status["latest_edition"] = rebuilt_recent[0]
     merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds"))
     write_json_file(site_dir / "system_status.json", compact_system_status(merged_status))
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 
+    days_summary: dict[str, dict[str, int]] = {}
+    for d in sorted_days:
+        day_json = load_json_dict(site_dir / "editions" / d / "latest.json")
+        unpacked = unpack_edition_payload(day_json)
+        days_summary[d] = {
+            "editions": sum(1 for x in unpacked if x.get("content_type") == "edition"),
+            "digests": sum(1 for x in unpacked if x.get("content_type") == "digest"),
+        }
+
     return {
         "site_dir": site_dir.as_posix(),
         "total_edition_days": len(sorted_days),
         "latest_date": sorted_days[0] if sorted_days else "",
+        "days_summary": days_summary,
     }
 
 
@@ -1387,6 +1432,7 @@ def load_and_apply_recovery_bundle(
     archive_dir: Path,
     *,
     client: Any | None = None,
+    now_dt: datetime | None = None,
 ) -> dict[str, Any]:
     """
     工作流起始時僅做 1 次輕量檢查 `stage_cache/git_push_recovery_meta`：
@@ -1508,14 +1554,23 @@ def load_and_apply_recovery_bundle(
 
     rec_meta = today_bundle.get("meta") if isinstance(today_bundle.get("meta"), dict) else {}
     cur_meta = load_json_dict(data_out / "meta.json")
-    if rec_meta and str(rec_meta.get("updated_at") or "") >= str(cur_meta.get("updated_at") or ""):
+    rec_key = (str(rec_meta.get("active_date") or ""), str(rec_meta.get("updated_at") or ""))
+    cur_key = (str(cur_meta.get("active_date") or ""), str(cur_meta.get("updated_at") or ""))
+    if rec_meta and rec_key >= cur_key:
         write_json_file(data_out / "meta.json", rec_meta)
+
+    roll_after_restore = detect_rollover(today_dir, now_dt=now_dt)
+    raw_needs_orphan = bool(bundle.get("needs_orphan_reset"))
+    effective_needs_orphan = raw_needs_orphan and bool(roll_after_restore.get("needs_rollover"))
+    orphan_downgraded = bool(raw_needs_orphan and not effective_needs_orphan)
+    effective_needs_today = bool(bundle.get("needs_today_push")) or orphan_downgraded
 
     return {
         "has_recovery": True,
         "needs_archive_push": bool(bundle.get("needs_archive_push")),
-        "needs_today_push": bool(bundle.get("needs_today_push")),
-        "needs_orphan_reset": bool(bundle.get("needs_orphan_reset")),
+        "needs_today_push": effective_needs_today,
+        "needs_orphan_reset": effective_needs_orphan,
+        "orphan_downgraded": orphan_downgraded,
         "restored_archive_dates": restored_archive_dates,
         "restored_today_dates": restored_today_dates,
         "saved_at": bundle.get("saved_at", ""),
@@ -1639,17 +1694,18 @@ def main() -> None:
         )
     elif args.cmd == "prepare-rollover":
         roll = detect_rollover(Path(args.today_dir))
-        do_rollover = bool(args.force or roll.get("needs_rollover"))
-        if do_rollover:
+        do_consolidate = bool(args.force or roll.get("needs_rollover"))
+        do_orphan_reset = bool(roll.get("needs_rollover"))
+        if do_consolidate:
             res = consolidate_past_days_to_archive(Path(args.today_dir), Path(args.archive_dir))
-            out = {"did_consolidate": True, "rollover": roll, **res}
+            out = {"did_consolidate": True, "orphan_reset_allowed": do_orphan_reset, "rollover": roll, **res}
         else:
-            out = {"did_consolidate": False, "rollover": roll}
+            out = {"did_consolidate": False, "orphan_reset_allowed": False, "rollover": roll}
         _write_gh_outputs(
             args.github_output,
             {
-                "needs_archive_push": do_rollover,
-                "needs_orphan_reset": do_rollover,
+                "needs_archive_push": do_consolidate,
+                "needs_orphan_reset": do_orphan_reset,
             },
         )
     elif args.cmd == "export-today":
