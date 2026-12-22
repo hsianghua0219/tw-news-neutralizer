@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/18",
-  "updated_at": "2026-12-22T11:00:43+08:00",
+  "updated_at": "2026-12-22T14:00:51+08:00",
   "editions": [
     {
       "fp": "1218_宜陽軍艦_火警殉職",
@@ -897,8 +897,8 @@
       "category": "社會",
       "tag": "司法判決",
       "published_at": "2026-12-18T09:40:15+08:00",
-      "updated_at": "2026-12-22T11:00:43+08:00",
-      "background": "震驚全台的台南明德外役監逃犯林信吾殺警奪槍案，2022年8月造成員警凃明誠、曹瑞傑殉職。一審台南地方法院依強盜殺人等罪判處死刑，全案上訴二審後，台南高分院於18日宣判，撤銷原死刑判決，改判無期徒刑，全案仍可上訴。此案審理期間，雖經相關專家鑑定與監所評估，指出被告林信吾的教化可能性僅約3成、暴力再犯風險高，但二審合議庭仍做出改判無期徒刑的決定。判決結果出爐後，再度引發社會高度關注，關於司法裁量與教化可能性的界線，以及死刑適用標準等議題，也重新成為公眾討論焦點。\n\n【後續進展｜12/22 11:00】針對台南殺警案二審改判無期徒刑，台南高分檢於21日正式提起第三審上訴，針對被告是否具備「可教化」可能性以及「重度酒精使用障礙症」是否構成免死依據提出質疑。行政院、總統府與立法院民進黨團皆表示支持檢方上訴，並強調司法判決應回應社會期待與正義。",
+      "updated_at": "2026-12-22T14:00:51+08:00",
+      "background": "震驚全台的台南明德外役監逃犯林信吾殺警奪槍案，2022年8月造成員警凃明誠、曹瑞傑殉職。一審台南地方法院依強盜殺人等罪判處死刑，全案上訴二審後，台南高分院於18日宣判，撤銷原死刑判決，改判無期徒刑，全案仍可上訴。此案審理期間，雖經相關專家鑑定與監所評估，指出被告林信吾的教化可能性僅約3成、暴力再犯風險高，但二審合議庭仍做出改判無期徒刑的決定。判決結果出爐後，再度引發社會高度關注，關於司法裁量與教化可能性的界線，以及死刑適用標準等議題，也重新成為公眾討論焦點。\n\n【後續進展｜12/22 11:00】針對台南殺警案二審改判無期徒刑，台南高分檢於21日正式提起第三審上訴，針對被告是否具備「可教化」可能性以及「重度酒精使用障礙症」是否構成免死依據提出質疑。行政院、總統府與立法院民進黨團皆表示支持檢方上訴，並強調司法判決應回應社會期待與正義。\n\n【後續進展｜12/22 14:00】針對台南殺警案二審改判無期徒刑，在檢方提起三審上訴後，在野黨立委與政黨領袖進一步針對憲法法庭死刑判決門檻提出質疑。國民黨立委羅智強批評憲判第8號判決提高死刑門檻，民眾黨主席黃國昌則預告下會期將推動立法推翻憲判8，並加速推動無期徒刑不得假釋之修法；民進黨團對此表態朝野可進行討論。",
       "image": "http://www.bing.com/th?id=ONUT.x0GXBoSbJGWYqrn4ze4qEQ&pid=News",
       "perspectives": [
         {
@@ -937,27 +937,44 @@
           "points": [
             "表態支持檢方提起三審上訴，認為司法判決應回應社會期待。"
           ]
+        },
+        {
+          "actor": "國民黨（羅智強）",
+          "points": [
+            "批評憲判第8號判決實質提高死刑門檻，對二審改判結果表達質疑。"
+          ]
+        },
+        {
+          "actor": "台灣民眾黨（黃國昌）",
+          "points": [
+            "預告將於立法院下會期推動立法推翻憲判第8號判決。",
+            "主張加速推動無期徒刑不得假釋之相關修法。"
+          ]
         }
       ],
       "google_hot_rank": 1,
-      "importance_score": 77.0,
+      "importance_score": 86.0,
       "google_hot_score": 20.0,
       "updates": [
         {
           "note": "針對台南殺警案二審改判無期徒刑，台南高分檢於21日正式提起第三審上訴，針對被告是否具備「可教化」可能性以及「重度酒精使用障礙症」是否構成免死依據提出質疑。行政院、總統府與立法院民進黨團皆表示支持檢方上訴，並強調司法判決應回應社會期待與正義。",
           "at": "2026-12-22T11:00:43+08:00"
+        },
+        {
+          "note": "針對台南殺警案二審改判無期徒刑，在檢方提起三審上訴後，在野黨立委與政黨領袖進一步針對憲法法庭死刑判決門檻提出質疑。國民黨立委羅智強批評憲判第8號判決提高死刑門檻，民眾黨主席黃國昌則預告下會期將推動立法推翻憲判8，並加速推動無期徒刑不得假釋之修法；民進黨團對此表態朝野可進行討論。",
+          "at": "2026-12-22T14:00:51+08:00"
         }
       ],
       "sources": {
         "adopted": [
           {
-            "source": "中央通訊社",
+            "pid": "cna",
             "title": "林信吾殺警奪槍 台南高分院改判無期徒刑",
             "url": "https://www.cna.com.tw/news/asoc/202612180038.aspx",
             "published_at": "2026-12-18T09:40:15+08:00"
           },
           {
-            "source": "中央通訊社",
+            "pid": "cna",
             "title": "林信吾殺2警改判無期 受害家屬難接受當場昏倒",
             "url": "https://www.cna.com.tw/news/asoc/202612180071.aspx",
             "published_at": "2026-12-18T11:34:27+08:00"
@@ -967,6 +984,12 @@
             "title": "林信吾殺警案二審改判無期 事件始末與判決理由一次看",
             "url": "https://news.pts.org.tw/article/840923",
             "published_at": "2026-12-22T10:41:12+08:00"
+          },
+          {
+            "pid": "pts",
+            "title": "台南殺警案二審改判無期 黃國昌預告下會期推翻憲判8",
+            "url": "https://news.pts.org.tw/article/841053",
+            "published_at": "2026-12-22T13:26:43+08:00"
           }
         ],
         "related": [
@@ -985,7 +1008,7 @@
             "image": "http://www.bing.com/th?id=ONUT.8WsfBF1x3-YILUtKyxPnhw&pid=News"
           },
           {
-            "source": "中央社 on MSN",
+            "pid": "cna",
             "title": "林信吾殺2警改判無期 受害家屬難接受當場昏倒",
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afcd6ae24c9f961445a0f6aaec91&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%259E%2597%25E4%25BF%25A1%25E5%2590%25BE%25E6%25AE%25BA2%25E8%25AD%25A6%25E6%2594%25B9%25E5%2588%25A4%25E7%2584%25A1%25E6%259C%259F-%25E5%258F%2597%25E5%25AE%25B3%25E5%25AE%25B6%25E5%25B1%25AC%25E9%259B%25A3%25E6%258E%25A5%25E5%258F%2597%25E7%2595%25B6%25E5%25A0%25B4%25E6%2598%258F%25E5%2580%2592%2far-AA2jPAWT&c=11419219321849890034&mkt=zh-tw",
             "published_at": "Thu, 17 Dec 2026 19:47:59 GMT",
@@ -999,7 +1022,7 @@
             "image": "http://www.bing.com/th?id=ONUT.x0GXBoSbJGWYqrn4ze4qEQ&pid=News"
           },
           {
-            "source": "中時新聞網",
+            "pid": "chinatimes",
             "title": "台南殺2警兇手改判無期 藍委轟法院要給社會交代 網也炸鍋",
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b24afcdc9cf475eb64ca5c558c435bd&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261218002288-260407&c=6325430401490698746&mkt=zh-tw",
             "published_at": "Thu, 17 Dec 2026 16:00:00 GMT",
@@ -1039,6 +1062,41 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b29e830a39b426e8af22a5ff828fd6c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E5%258D%2597%25E6%25AE%25BA%25E8%25AD%25A6%25E6%25A1%2588%25E4%25BA%258C%25E5%25AF%25A9%25E6%2594%25B9%25E5%2588%25A4%25E7%2584%25A1%25E6%259C%259F-%25E5%258D%2593%25E6%258F%2586-%25E8%25A1%258C%25E6%2594%25BF%25E9%2599%25A2%25E5%25A0%2585%25E6%25B1%25BA%25E6%2594%25AF%25E6%258C%2581%25E4%25B8%258A%25E8%25A8%25B4-023543563.html&c=7795611691558114948&mkt=zh-tw",
             "published_at": "Mon, 21 Dec 2026 16:00:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.Zw9rWGDI9npY6op0gybZEg&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "台南殺警案二審改判無期 黃國昌預告下會期推翻憲判8",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a1238491b401c823e013e6eec9020&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841053&c=3257224465895319990&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 15:26:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.EgKV31RL2gmwmoraGeWeaw&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "林信吾殺警逃死 侯友宜：殺警應從重量刑、讓正義得伸張",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a1238491b401c823e013e6eec9020&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9955072&c=14753018288694514215&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 13:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.BjlxiM_h0i9_Hr2ihwVw-w&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "台南殺警案逃死！卓榮泰稱理解國人憤怒：制度有重新檢討必要",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a1238491b401c823e013e6eec9020&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902732&c=9307936129922681645&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 13:19:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.4hKHS1zBTcNM5OmYmAYDCA&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "死刑釋憲",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a12392ee84acfbb92980c6a7f940f&url=https%3a%2f%2fnews.pts.org.tw%2ftag%2f36338%2f&c=15725736521844439008&mkt=zh-tw",
+            "published_at": "Fri, 20 Sep 2024 05:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.oAkIKI2nKBwFwrPpfXz1rA&pid=News"
+          },
+          {
+            "pid": "nexttv",
+            "title": "殺警案藍綠白推修法補破網 死刑是否執行？再掀攻防",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a12392ee84acfbb92980c6a7f940f&url=https%3a%2f%2fwww.nexttv.com.tw%2fNextTV%2fNews%2fHome%2fPolitics%2f2026-12-22%2f2563028.html&c=609399090270659823&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 15:04:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.9W9whG3sEl91-WiDNiyXTw&pid=News"
           }
         ]
       }
