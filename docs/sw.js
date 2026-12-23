@@ -1,4 +1,4 @@
-const CACHE_NAME = "toner-shell-v13";
+const CACHE_NAME = "toner-shell-v14";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
@@ -37,6 +37,12 @@ self.addEventListener("activate", (event) => {
         )
       )
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: "window", includeUncontrolled: true }))
+      .then((clients) => {
+        for (const client of clients) {
+          client.postMessage({ type: "TONER_SW_UPDATED", version: CACHE_NAME });
+        }
+      })
   );
 });
 

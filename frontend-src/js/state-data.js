@@ -429,8 +429,17 @@
       const rawHash = String(window.location.hash || "").trim();
       if (!fp && rawHash) {
         const cleanedHash = rawHash.replace(/^#/, "");
-        if (cleanedHash.startsWith("edition-")) {
-          const [fpPart, queryPart] = cleanedHash.slice("edition-".length).split("?");
+        if (
+          cleanedHash.startsWith("edition-") ||
+          cleanedHash.startsWith("article-") ||
+          cleanedHash.startsWith("story-")
+        ) {
+          const prefix = cleanedHash.startsWith("edition-")
+            ? "edition-"
+            : cleanedHash.startsWith("article-")
+            ? "article-"
+            : "story-";
+          const [fpPart, queryPart] = cleanedHash.slice(prefix.length).split("?");
           try {
             fp = decodeURIComponent(fpPart || "").trim();
           } catch {

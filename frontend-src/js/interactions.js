@@ -578,6 +578,9 @@
 
     state.highlightedFp = "";
     state.activeItemFp = fp;
+    try {
+      window.history.replaceState(null, "", `#article-${encodeURIComponent(fp)}`);
+    } catch {}
     state.editionDetailExpanded = true;
     state.detailLoadingFp = needsDetailLoad ? fp : "";
 
@@ -618,6 +621,12 @@
     state.editionDetailExpanded = false;
     state.detailLoadingFp = "";
     state.activeItemFp = "";
+    document.body.classList.remove("is-focus-reading-mode");
+    try {
+      if (window.location.hash.startsWith("#article-") || window.location.hash.startsWith("#edition-")) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch {}
     syncNavUI();
     renderStories();
     if (
@@ -719,6 +728,30 @@
       updateTabIndicator({ immediate: true });
     });
     return true;
+  }
+
+  async function forceClearCacheAndReload() {
+    try {
+      showToast("正在清除瀏覽器快取並重新載入...");
+      if ("serviceWorker" in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        for (const reg of registrations) {
+          await reg.unregister();
+        }
+      }
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        for (const key of keys) {
+          await caches.delete(key);
+        }
+      }
+      try {
+        localStorage.removeItem("toner_snapshot_v2");
+      } catch {}
+    } catch {}
+    setTimeout(() => {
+      window.location.reload(true);
+    }, 280);
   }
 
   function bindEvents() {
@@ -969,8 +1002,35 @@
           state.detailLoadingFp = "";
           state.highlightedFp = "";
           state.editionDetailExpanded = false;
+          document.body.classList.remove("is-focus-reading-mode");
+          try {
+            const cleanUrl = window.location.pathname + window.location.search.replace(/[?&]article=[^&]*/, "");
+            window.history.replaceState(null, "", cleanUrl || "./");
+          } catch {}
           renderStories();
           restoreAfterCollapse(fp);
+          return;
+        }
+
+        const readerToggleBtn = e.target.closest("[data-toggle-reader-mode]");
+        if (readerToggleBtn) {
+          e.preventDefault();
+          const isFocus = document.body.classList.toggle("is-focus-reading-mode");
+          const labelSpan = readerToggleBtn.querySelector("span");
+          if (labelSpan) labelSpan.textContent = isFocus ? "退出閱讀" : "閱讀模式";
+          if (isFocus) {
+            const activeCard = document.querySelector(".story-card.list-active-card");
+            if (activeCard) {
+              activeCard.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+          return;
+        }
+
+        const clearCacheBtn = e.target.closest("#clear-cache-reload-btn, [data-clear-cache-reload]");
+        if (clearCacheBtn) {
+          e.preventDefault();
+          await forceClearCacheAndReload();
           return;
         }
 
@@ -1277,6 +1337,11 @@
     ) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        if (event.data?.type === "TONER_SW_UPDATED") {
+          showToast("已更新至最新版本 (v14)");
+        }
       });
     }
   }

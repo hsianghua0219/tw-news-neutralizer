@@ -648,10 +648,10 @@
         : "";
 
     return `
-      <div class="story-expanded-body is-hydrating-in">
+      <div class="story-expanded-body is-hydrating-in" itemprop="articleBody">
         ${tagsHtml}
         ${prevStageHtml}
-        ${bgHtml ? `<div class="story-background" itemprop="articleBody">${bgHtml}</div>` : ""}
+        ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
         ${updatesHtml}
         ${perspHtml}
         ${noticeHtml ? `<aside class="notice-card" aria-label="判讀提醒"><span class="notice-title">判讀提醒</span>${noticeHtml}</aside>` : ""}
@@ -1154,7 +1154,7 @@
             <span class="meta-sep" aria-hidden="true">·</span>
             <time class="story-time"${topicIso ? ` datetime="${escapeHtml(topicIso)}"` : ""} itemprop="datePublished">${escapeHtml(formatTime(selectedTopic.updated_at || selectedTopic.created_at))}</time>
           </div>
-          <h2 class="story-title topic-dossier-title" itemprop="headline">${escapeHtml(title)}</h2>
+          <h1 class="story-title topic-dossier-title" itemprop="headline">${escapeHtml(title)}</h1>
           ${renderTopicKeywords(tags)}
           ${contextText ? `<div class="story-background" itemprop="articleBody">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
           ${renderTopicGeneratedEditionLink(generatedEdition)}
@@ -1375,6 +1375,9 @@
           <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
             <span>收合</span>
           </button>
+          <button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="切換純淨閱讀排版">
+            <span>閱讀模式</span>
+          </button>
           ${shareBtnHtml}
         </div>
         <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
@@ -1403,7 +1406,7 @@
       const isoStr = toSafeIsoDateTime(item.published_at);
       const extraMeta = `<time class="story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""} itemprop="datePublished">${escapeHtml(timeStr)}</time>`;
       const coverHtml = typeof renderCoverSlot === "function"
-        ? renderCoverSlot(item, fp, "選讀", extraMeta, { headingTag: "h2", itemprop: "headline" })
+        ? renderCoverSlot(item, fp, "選讀", extraMeta, { headingTag: "h1", itemprop: "headline" })
         : "";
 
       const prependList = [];
@@ -1448,7 +1451,7 @@
     const isoStr = toSafeIsoDateTime(detailSource.published_at);
     const extraMeta = `<time class="story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""} itemprop="datePublished">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
     const coverHtml = typeof renderCoverSlot === "function"
-      ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta, { headingTag: "h2", itemprop: "headline" })
+      ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta, { headingTag: "h1", itemprop: "headline" })
       : "";
 
     let bodySectionHtml = "";

@@ -1,0 +1,8 @@
+{
+  "name": "臺灣觀聞摘錄 — T.O.N.E.R.",
+  "description": "依可追溯來源整理的即時焦點新聞與平衡報導公共記憶庫，支援冷通知與純淨閱讀器模式。",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
