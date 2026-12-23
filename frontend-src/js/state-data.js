@@ -8,7 +8,93 @@
   };
   const WEEKDAY_LABELS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
   const PREF_STORAGE_KEY = "toner_reader_prefs_v4";
-  const TAIPEI_OFFSET_MS = 8 * 60 * 60 * 1000;
+  const SITE_CONFIG_PATH = "./site.config.json";
+
+  const DEFAULT_SITE_CONFIG = {
+    version: 1,
+    brand: {
+      name: "臺灣觀聞摘錄",
+      short_name: "觀聞摘錄",
+      english_name: "T.O.N.E.R.",
+      tagline: "TW-ObjNews-Extractor-and-Rewriter",
+      description: "T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。",
+      kicker: "T.O.N.E.R.・據事直書・兼聽則明",
+      share_suffix: "臺灣觀聞摘錄",
+      show_mascot_logo: true,
+      pipeline_steps: [
+        "RSS / Bing 檢索",
+        "篩選去重",
+        "AI 整理",
+        "三分支即時與歸檔",
+        "GitHub Pages 整合",
+        "前端閱讀器",
+      ],
+      credits: [
+        { name: "Bing / Google News RSS", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
+        { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
+        { name: "GitHub Actions / Pages", role: "三分支自動歸檔與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
+        { name: "Open-Meteo · NCDR", role: "全臺七日氣象與公共災防示警", url: "https://open-meteo.com/", anchorTarget: "" },
+        { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
+        { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
+      ],
+    },
+    region: {
+      id: "tw",
+      name: "台灣",
+      short_name: "台",
+      timezone: "Asia/Taipei",
+      locale: "zh-TW",
+    },
+    sources: {
+      feeds: [],
+      publishers: [],
+      aggregators: [],
+    },
+    frontend: {
+      github_repo: "",
+      weather: {
+        enabled: true,
+        region_label: "全臺綜合",
+        source_label: "Open-Meteo",
+        empty_message: "暫時無法取得全臺七日氣象資料。",
+        cache_key: "toner_open_meteo_tw_7d_v1",
+        locations: [
+          { name: "台北", lat: 25.0330, lon: 121.5654 },
+          { name: "台中", lat: 24.1477, lon: 120.6736 },
+          { name: "高雄", lat: 22.6273, lon: 120.3014 },
+          { name: "花蓮", lat: 23.9872, lon: 121.6015 },
+        ],
+      },
+      alerts: {
+        enabled: true,
+        title: "急難快報",
+        source_name: "NCDR",
+        csv_url: "",
+        error_hint: "請確認網路連線、跨網域 CORS 限制或試算表發布狀態。",
+      },
+      covers: {
+        replace_default_presets: false,
+      },
+    },
+  };
+
+  function isPlainObject(val) {
+    return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+  }
+
+  function deepMergeSiteConfig(base, override) {
+    const out = isPlainObject(base) ? { ...base } : {};
+    if (!isPlainObject(override)) return out;
+    for (const [key, val] of Object.entries(override)) {
+      if (val === undefined) continue;
+      if (isPlainObject(val) && isPlainObject(out[key])) {
+        out[key] = deepMergeSiteConfig(out[key], val);
+      } else {
+        out[key] = val;
+      }
+    }
+    return out;
+  }
 
   function loadStoredPrefs() {
     try {
@@ -36,6 +122,7 @@
     siteHeader: document.getElementById("site-header"),
     introDashboard: document.getElementById("intro-dashboard"),
     introEmergencyBlock: document.getElementById("intro-emergency-block"),
+    introEmergencyHeading: document.getElementById("intro-emergency-heading"),
     introEmergencyMeta: document.getElementById("intro-emergency-meta"),
     introEmergencyToggle: document.getElementById("intro-emergency-toggle"),
     introEmergencyControls: document.getElementById("intro-emergency-controls"),
@@ -43,6 +130,8 @@
     introEmergencySearch: document.getElementById("intro-emergency-search"),
     introEmergencyExpiredToggle: document.getElementById("intro-emergency-expired-toggle"),
     introEmergencyList: document.getElementById("intro-emergency-list"),
+    introWeatherBlock: document.getElementById("intro-weather-block"),
+    introWeatherHeading: document.getElementById("intro-weather-heading"),
     introWeatherMeta: document.getElementById("intro-weather-meta"),
     introWeatherNote: document.getElementById("intro-weather-note"),
     introWeatherGrid: document.getElementById("intro-weather-grid"),
@@ -89,6 +178,8 @@
     theme: storedPrefs?.theme || document.documentElement.getAttribute("data-theme") || "light",
     font: storedPrefs?.font || document.documentElement.getAttribute("data-font") || "classic",
     textSize: storedPrefs?.textSize || document.documentElement.getAttribute("data-text-size") || "standard",
+    siteConfig: DEFAULT_SITE_CONFIG,
+    siteConfigLoaded: false,
     systemStatus: null,
     githubRepo: "",
     githubMeta: null,
@@ -131,6 +222,123 @@
     archiveTotalCount: 0,
     initialized: false,
   };
+
+  let validatedTimezoneCache = { raw: "", valid: "Asia/Taipei" };
+
+  function getSiteConfig() {
+    return state.siteConfig || DEFAULT_SITE_CONFIG;
+  }
+
+  function getSiteBrand() {
+    return getSiteConfig().brand || DEFAULT_SITE_CONFIG.brand;
+  }
+
+  function getSiteTimezone() {
+    const raw = String(getSiteConfig()?.region?.timezone || "Asia/Taipei").trim() || "Asia/Taipei";
+    if (validatedTimezoneCache.raw === raw) return validatedTimezoneCache.valid;
+    try {
+      new Intl.DateTimeFormat("en-CA", { timeZone: raw }).format(new Date());
+      validatedTimezoneCache = { raw, valid: raw };
+    } catch {
+      validatedTimezoneCache = { raw, valid: "Asia/Taipei" };
+    }
+    return validatedTimezoneCache.valid;
+  }
+
+  function getSiteLocale() {
+    return String(getSiteConfig()?.region?.locale || "zh-TW").trim() || "zh-TW";
+  }
+
+  function applySiteConfigToDom() {
+    const cfg = getSiteConfig();
+    const brand = cfg.brand || DEFAULT_SITE_CONFIG.brand;
+    const frontendCfg = cfg.frontend || {};
+    const alertsCfg = frontendCfg.alerts || {};
+    const weatherCfg = frontendCfg.weather || {};
+
+    const brandName = String(brand.name || DEFAULT_SITE_CONFIG.brand.name).trim();
+    const shortName = String(brand.short_name || brandName).trim();
+    const englishName = String(brand.english_name || "").trim();
+    const tagline = String(brand.tagline || "").trim();
+    const kickerText = String(brand.kicker || "").trim();
+    const descText = String(brand.description || "").trim();
+
+    if (brandName) {
+      document.title = brandName;
+    }
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta && descText) {
+      descMeta.setAttribute("content", descText);
+    }
+    const appleTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appleTitleMeta && shortName) {
+      appleTitleMeta.setAttribute("content", shortName);
+    }
+
+    const brandLockup = document.querySelector(".brand-lockup");
+    if (brandLockup) {
+      if (brandName) brandLockup.setAttribute("aria-label", `${brandName}首頁`);
+      const kickerEl = brandLockup.querySelector(".kicker");
+      if (kickerEl && kickerText) kickerEl.textContent = kickerText;
+      const h1El = brandLockup.querySelector("h1");
+      if (h1El && brandName) h1El.textContent = brandName;
+      const catLogoEl = brandLockup.querySelector(".brand-cat-logo");
+      if (catLogoEl) {
+        catLogoEl.hidden = brand.show_mascot_logo === false;
+      }
+    }
+
+    const footerBrand = document.querySelector(".footer-brand-line");
+    if (footerBrand && (englishName || tagline || brandName)) {
+      footerBrand.textContent = [englishName || brandName, tagline].filter(Boolean).join(" — ");
+    }
+
+    if (els.introEmergencyBlock) {
+      els.introEmergencyBlock.hidden = alertsCfg.enabled === false;
+    }
+    if (els.introEmergencyHeading && alertsCfg.title) {
+      els.introEmergencyHeading.textContent = String(alertsCfg.title).trim();
+    }
+
+    const hasWeatherLocs = Array.isArray(weatherCfg.locations) && weatherCfg.locations.length > 0;
+    if (els.introWeatherBlock) {
+      els.introWeatherBlock.hidden = weatherCfg.enabled === false || !hasWeatherLocs;
+    }
+    if (els.introWeatherHeading) {
+      const regionLabel = String(weatherCfg.region_label || "全臺綜合").trim();
+      const customHeading = String(weatherCfg.heading || "").trim();
+      els.introWeatherHeading.textContent =
+        customHeading || (regionLabel === "全臺綜合" ? "全臺七日天氣概況" : `${regionLabel}七日天氣概況`);
+    }
+  }
+
+  let siteConfigInflight = null;
+
+  async function loadSiteConfig({ forceRefresh = false } = {}) {
+    if (!forceRefresh && state.siteConfigLoaded) {
+      return state.siteConfig;
+    }
+    if (!forceRefresh && siteConfigInflight) {
+      return siteConfigInflight;
+    }
+    siteConfigInflight = (async () => {
+      try {
+        const fetched = await fetchJsonOrNull(SITE_CONFIG_PATH, { cache: "no-cache" });
+        if (fetched && typeof fetched === "object") {
+          state.siteConfig = deepMergeSiteConfig(DEFAULT_SITE_CONFIG, fetched);
+          validatedTimezoneCache = { raw: "", valid: "Asia/Taipei" };
+          if (state.publisherRegistry) {
+            publisherIndexCache = buildPublisherIndex(mergePublisherRegistryWithSiteConfig(state.publisherRegistry));
+          }
+        }
+        state.siteConfigLoaded = true;
+        return state.siteConfig;
+      } finally {
+        siteConfigInflight = null;
+      }
+    })();
+    return siteConfigInflight;
+  }
 
   function isCategoryEnabled(cat) {
     const clean = String(cat || "").trim() || "未分類";
@@ -304,8 +512,8 @@
     if (!isoStr) return "";
     const d = new Date(isoStr);
     if (Number.isNaN(d.getTime())) return String(isoStr);
-    return d.toLocaleString("zh-TW", {
-      timeZone: "Asia/Taipei",
+    return d.toLocaleString(getSiteLocale(), {
+      timeZone: getSiteTimezone(),
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
@@ -327,23 +535,41 @@
     return String(yymmddStr || "");
   }
 
-  function getTaipeiTodayYYMMDD() {
+  function getTaipeiTodayYYMMDD(dateObj = new Date()) {
     const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Taipei",
+      timeZone: getSiteTimezone(),
       year: "2-digit",
       month: "2-digit",
       day: "2-digit",
     });
-    const parts = Object.fromEntries(fmt.formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const parts = Object.fromEntries(fmt.formatToParts(dateObj).map((p) => [p.type, p.value]));
     return `${parts.year}/${parts.month}/${parts.day}`;
   }
 
   function getResetAnchorInfo(nowMs = Date.now(), resetHourRaw = 0) {
     const resetHour = Math.min(23, Math.max(0, Number(resetHourRaw) || 0));
-    const shifted = new Date(nowMs + TAIPEI_OFFSET_MS - resetHour * 3600000);
-    const yy = String(shifted.getUTCFullYear()).slice(-2);
-    const mm = String(shifted.getUTCMonth() + 1).padStart(2, "0");
-    const dd = String(shifted.getUTCDate()).padStart(2, "0");
+    const fmt = new Intl.DateTimeFormat("en-CA", {
+      timeZone: getSiteTimezone(),
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      hourCycle: "h23",
+    });
+    const parts = Object.fromEntries(fmt.formatToParts(new Date(nowMs)).map((p) => [p.type, p.value]));
+    let y = Number(parts.year);
+    let m = Number(parts.month);
+    let d = Number(parts.day);
+    const curHour = Number(parts.hour) % 24;
+    if (Number.isFinite(curHour) && curHour < resetHour) {
+      const prev = new Date(Date.UTC(y, m - 1, d - 1));
+      y = prev.getUTCFullYear();
+      m = prev.getUTCMonth() + 1;
+      d = prev.getUTCDate();
+    }
+    const yy = String(y).slice(-2);
+    const mm = String(m).padStart(2, "0");
+    const dd = String(d).padStart(2, "0");
     return {
       cycleYYMMDD: `${yy}/${mm}/${dd}`,
       cycleYM: `${yy}/${mm}`,
@@ -364,14 +590,7 @@
     if (!raw) return "";
     const d = new Date(raw);
     if (Number.isNaN(d.getTime())) return "";
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Taipei",
-      year: "2-digit",
-      month: "2-digit",
-      day: "2-digit",
-    });
-    const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-    return `${parts.year}/${parts.month}/${parts.day}`;
+    return getTaipeiTodayYYMMDD(d);
   }
 
   function getSyncVersionToken() {
@@ -406,6 +625,13 @@
 
     const fromStatus = String(state.systemStatus?.github_repo || "").trim();
     if (/^[^/\s]+\/[^/\s]+$/.test(fromStatus)) return fromStatus;
+
+    const fromSiteConfig = state.siteConfig?.frontend?.github_repo;
+    if (typeof fromSiteConfig === "string") {
+      const trimmed = fromSiteConfig.trim();
+      if (/^[^/\s]+\/[^/\s]+$/.test(trimmed)) return trimmed;
+      if (state.siteConfigLoaded && trimmed === "") return "";
+    }
 
     const host = String(window.location.hostname || "").toLowerCase();
     const pathParts = String(window.location.pathname || "")
@@ -570,9 +796,60 @@
     };
   }
 
+  function mergePublisherRegistryWithSiteConfig(baseRegistry) {
+    const base = baseRegistry && typeof baseRegistry === "object" ? baseRegistry : {};
+    const pubList = Array.isArray(base.publishers) ? base.publishers.map((p) => ({ ...p })) : [];
+    const aggList = Array.isArray(base.aggregators) ? base.aggregators.map((a) => ({ ...a })) : [];
+    const srcCfg = getSiteConfig()?.sources || {};
+    const pubOverrides = Array.isArray(srcCfg.publishers) ? srcCfg.publishers : [];
+    const aggOverrides = Array.isArray(srcCfg.aggregators) ? srcCfg.aggregators : [];
+
+    const pubById = new Map();
+    pubList.forEach((p, idx) => {
+      const id = String(p?.id || "").trim().toLowerCase();
+      if (id) pubById.set(id, idx);
+    });
+    for (const ov of pubOverrides) {
+      if (!ov || typeof ov !== "object") continue;
+      const id = String(ov.id || "").trim().toLowerCase();
+      if (!id) continue;
+      if (pubById.has(id)) {
+        const i = pubById.get(id);
+        pubList[i] = { ...pubList[i], ...ov, id };
+      } else {
+        pubById.set(id, pubList.length);
+        pubList.push({ ...ov, id });
+      }
+    }
+
+    const aggById = new Map();
+    aggList.forEach((a, idx) => {
+      const id = String(a?.id || "").trim().toLowerCase();
+      if (id) aggById.set(id, idx);
+    });
+    for (const ov of aggOverrides) {
+      if (!ov || typeof ov !== "object") continue;
+      const id = String(ov.id || "").trim().toLowerCase();
+      if (!id) continue;
+      if (aggById.has(id)) {
+        const i = aggById.get(id);
+        aggList[i] = { ...aggList[i], ...ov, id };
+      } else {
+        aggById.set(id, aggList.length);
+        aggList.push({ ...ov, id });
+      }
+    }
+
+    return {
+      ...base,
+      publishers: pubList,
+      aggregators: aggList,
+    };
+  }
+
   function getPublisherIndex() {
     if (!publisherIndexCache && state.publisherRegistry) {
-      publisherIndexCache = buildPublisherIndex(state.publisherRegistry);
+      publisherIndexCache = buildPublisherIndex(mergePublisherRegistryWithSiteConfig(state.publisherRegistry));
     }
     return publisherIndexCache;
   }
@@ -585,7 +862,7 @@
       if (!parsed || !parsed.data || typeof parsed.data !== "object") return false;
       if (Date.now() - Number(parsed.ts || 0) > PUBLISHERS_MAX_AGE_MS) return false;
       state.publisherRegistry = parsed.data;
-      publisherIndexCache = buildPublisherIndex(parsed.data);
+      publisherIndexCache = buildPublisherIndex(mergePublisherRegistryWithSiteConfig(parsed.data));
       state.publisherRegistryLoaded = true;
       return true;
     } catch {
@@ -596,7 +873,7 @@
   hydratePublisherRegistryFromStorage();
 
   async function loadPublisherRegistry({ forceRefresh = false } = {}) {
-    if (!forceRefresh && state.publisherRegistryLoaded && state.publisherRegistry) {
+    if (!forceRefresh && state.publisherRegistryLoaded && state.publisherRegistry && publisherIndexCache) {
       return state.publisherRegistry;
     }
     if (!forceRefresh && publisherRegistryInflight) {
@@ -611,11 +888,15 @@
         );
         if (data && typeof data === "object" && Array.isArray(data.publishers)) {
           state.publisherRegistry = data;
-          publisherIndexCache = buildPublisherIndex(data);
+          publisherIndexCache = buildPublisherIndex(mergePublisherRegistryWithSiteConfig(data));
           state.publisherRegistryLoaded = true;
           try {
             localStorage.setItem(PUBLISHERS_STORAGE_KEY, JSON.stringify({ ts: Date.now(), data }));
           } catch {}
+        } else if (Array.isArray(getSiteConfig()?.sources?.publishers) && getSiteConfig().sources.publishers.length) {
+          state.publisherRegistry = { publishers: [], aggregators: [] };
+          publisherIndexCache = buildPublisherIndex(mergePublisherRegistryWithSiteConfig(state.publisherRegistry));
+          state.publisherRegistryLoaded = true;
         }
         return state.publisherRegistry;
       } finally {
@@ -626,7 +907,7 @@
   }
 
   function getPublisherRegistry() {
-    return state.publisherRegistry || null;
+    return getPublisherIndex()?.raw || state.publisherRegistry || null;
   }
 
   function getPublisherEntry(pubId) {
@@ -637,9 +918,35 @@
   }
 
   function getCoreRssPublishers() {
-    const list = Array.isArray(state.publisherRegistry?.publishers)
-      ? state.publisherRegistry.publishers
-      : [];
+    const srcCfg = getSiteConfig()?.sources || {};
+    const cfgFeeds = Array.isArray(srcCfg.feeds) ? srcCfg.feeds : [];
+    const cfgPubOverrides = Array.isArray(srcCfg.publishers) ? srcCfg.publishers : [];
+
+    if (cfgPubOverrides.length > 0 && cfgFeeds.length > 0) {
+      const feedOut = [];
+      for (const feed of cfgFeeds) {
+        if (!feed || typeof feed !== "object" || feed.is_aggregator) continue;
+        const primaryUrl = String(feed.url || (Array.isArray(feed.urls) ? feed.urls[0] : "") || "").trim();
+        if (!primaryUrl) continue;
+        const pubInfo = resolvePublisherInfo(feed.source || "", primaryUrl, "");
+        const pubEntry = pubInfo?.id ? getPublisherEntry(pubInfo.id) : null;
+        feedOut.push({
+          id: pubInfo?.id || String(feed.source || "").trim(),
+          name: String(feed.source || pubInfo?.displayName || "").trim(),
+          shortName: String(pubInfo?.shortName || feed.source || "").trim(),
+          tag: String(pubEntry?.tag || pubInfo?.tag || "").trim(),
+          url: primaryUrl,
+        });
+      }
+      if (feedOut.length > 0) return feedOut;
+    }
+
+    const idx = getPublisherIndex();
+    const list = Array.isArray(idx?.raw?.publishers)
+      ? idx.raw.publishers
+      : Array.isArray(state.publisherRegistry?.publishers)
+        ? state.publisherRegistry.publishers
+        : [];
     return list
       .filter((pub) => pub && typeof pub === "object" && String(pub.rss_url || "").trim())
       .map((pub) => ({
@@ -1475,14 +1782,7 @@
         if (baseItem.published_at) {
           const d = new Date(baseItem.published_at);
           if (!Number.isNaN(d.getTime())) {
-            const fmt = new Intl.DateTimeFormat("en-CA", {
-              timeZone: "Asia/Taipei",
-              year: "2-digit",
-              month: "2-digit",
-              day: "2-digit",
-            });
-            const parts = Object.fromEntries(fmt.formatToParts(d).map((p) => [p.type, p.value]));
-            artYYMMDD = `${parts.year}/${parts.month}/${parts.day}`;
+            artYYMMDD = getTaipeiTodayYYMMDD(d);
           }
         }
         const isMutable = !artYYMMDD || artYYMMDD === todayYYMMDD || (lastSyncYYMMDD && artYYMMDD === lastSyncYYMMDD);
@@ -2051,7 +2351,22 @@
   }
 
   async function loadNcdrActiveAlerts(onAfterUpdate) {
-    const csvUrl = String(state.systemStatus?.ncdr_csv_url || ALERTS_CSV_URL).trim();
+    const alertsCfg = getSiteConfig()?.frontend?.alerts || {};
+    if (alertsCfg.enabled === false) {
+      state.introEmergencyLoaded = true;
+      state.introEmergencyTickerIdx = 0;
+      state.introEmergencyAllAlerts = [];
+      state.introEmergencyAlerts = [];
+      state.introEmergencyUpdatedAt = "";
+      state.introEmergencyError = null;
+      if (typeof onAfterUpdate === "function") onAfterUpdate();
+      return [];
+    }
+
+    const cfgCsvUrl = String(alertsCfg.csv_url ?? "").trim();
+    const csvUrl = String(
+      state.systemStatus?.ncdr_csv_url || (alertsCfg.csv_url !== undefined && cfgCsvUrl ? cfgCsvUrl : ALERTS_CSV_URL)
+    ).trim();
     let res = { ok: false, text: "", error: "" };
 
     if (isSafeHttpUrl(csvUrl)) {
@@ -2071,16 +2386,19 @@
       state.introEmergencyError = null;
     } else {
       const nowIso = new Date().toISOString();
+      const srcName = String(alertsCfg.source_name || "NCDR").trim();
+      const hint = String(alertsCfg.error_hint || "請檢視網路連線、跨網域 CORS 限制或試算表發布狀態。").trim();
       state.introEmergencyAllAlerts = [];
       state.introEmergencyAlerts = [];
       state.introEmergencyUpdatedAt = "";
       state.introEmergencyError = {
         url: csvUrl,
-        message: "急難快報來源 CSV 讀取失敗（請檢視網路連線、跨網域 CORS 限制或試算表發布狀態）。",
+        sourceName: srcName,
+        message: `${srcName} 示警來源讀取失敗（${hint}）`,
         detail: res.error || "Fetch returned empty CSV",
         timestamp: nowIso,
       };
-      console.error("[TonerApp][NCDR CSV] 急難快報來源抓取失敗：", state.introEmergencyError);
+      console.error("[TonerApp][Alerts CSV] 急難快報來源抓取失敗：", state.introEmergencyError);
     }
 
     if (typeof onAfterUpdate === "function") onAfterUpdate();
@@ -2095,7 +2413,7 @@
     if (code === 45 || code === 48) return { label: "有霧", icon: "fog", severity: 4 };
     if ((code >= 51 && code <= 57) || code === 80) return { label: "局部短暫雨", icon: "rain", severity: 5 };
     if ((code >= 61 && code <= 67) || code === 81 || code === 82) return { label: "陣雨", icon: "rain", severity: 6 };
-    if (code >= 71 && code <= 77 || code === 85 || code === 86) return { label: "高山降雪", icon: "cloud", severity: 6 };
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { label: "高山降雪", icon: "cloud", severity: 6 };
     if (code >= 95) return { label: "雷陣雨", icon: "storm", severity: 7 };
     return { label: "多雲", icon: "cloud", severity: 3 };
   }
@@ -2111,18 +2429,19 @@
     return { weekday, dateLabel };
   }
 
-  function buildTaiwanWeatherSummaryNote(days) {
+  function buildRegionWeatherSummaryNote(days, regionLabel = "全臺綜合") {
     if (!Array.isArray(days) || !days.length) return "";
+    const scopeName = regionLabel === "全臺綜合" ? "全臺" : regionLabel;
     const minT = Math.min(...days.map((d) => Number(d.tempLow)).filter(Number.isFinite));
     const maxT = Math.max(...days.map((d) => Number(d.tempHigh)).filter(Number.isFinite));
     const rainyDays = days.filter((d) => Number(d.popMax) >= 50).map((d) => d.weekday);
-    const tempPart = Number.isFinite(minT) && Number.isFinite(maxT) ? `未來一週全臺氣溫約 ${minT}°–${maxT}°C` : "未來一週全臺綜合預報";
+    const tempPart = Number.isFinite(minT) && Number.isFinite(maxT) ? `未來一週${scopeName}氣溫約 ${minT}°–${maxT}°C` : `未來一週${scopeName}預報`;
     if (rainyDays.length >= 4) return `${tempPart}，多數時段降雨機率較高，外出建議攜帶雨具。`;
     if (rainyDays.length > 0) return `${tempPart}，${rainyDays.slice(0, 3).join("、")}局部降雨機率較高。`;
     return `${tempPart}，整體天氣型態相對穩定。`;
   }
 
-  function aggregateOpenMeteoPayload(raw) {
+  function aggregateOpenMeteoPayload(raw, { regionLabel = "全臺綜合", sourceLabel = "Open-Meteo" } = {}) {
     const locations = Array.isArray(raw) ? raw : raw && typeof raw === "object" ? [raw] : [];
     const baseDaily = locations[0]?.daily;
     if (!baseDaily || !Array.isArray(baseDaily.time) || !baseDaily.time.length) return null;
@@ -2170,17 +2489,39 @@
     });
 
     return {
-      source: "Open-Meteo",
-      regionLabel: "全臺綜合",
+      source: sourceLabel,
+      regionLabel,
       updatedAt: new Date().toISOString(),
-      summaryNote: buildTaiwanWeatherSummaryNote(days),
+      summaryNote: buildRegionWeatherSummaryNote(days, regionLabel),
       days,
     };
   }
 
   async function loadOpenMeteoTaiwan7Day(onAfterUpdate) {
+    const weatherCfg = getSiteConfig()?.frontend?.weather || {};
+    const locations = Array.isArray(weatherCfg.locations) ? weatherCfg.locations : [];
+    if (weatherCfg.enabled === false || !locations.length) {
+      state.introWeather = null;
+      state.introWeatherLoaded = true;
+      if (typeof onAfterUpdate === "function") onAfterUpdate();
+      return null;
+    }
+
+    const validLocs = locations.filter((l) => Number.isFinite(Number(l?.lat)) && Number.isFinite(Number(l?.lon)));
+    if (!validLocs.length) {
+      state.introWeather = null;
+      state.introWeatherLoaded = true;
+      if (typeof onAfterUpdate === "function") onAfterUpdate();
+      return null;
+    }
+
+    const cacheKey = String(weatherCfg.cache_key || WEATHER_CACHE_KEY).trim() || WEATHER_CACHE_KEY;
+    const regionLabel = String(weatherCfg.region_label || "全臺綜合").trim() || "全臺綜合";
+    const sourceLabel = String(weatherCfg.source_label || "Open-Meteo").trim() || "Open-Meteo";
+    const tz = getSiteTimezone();
+
     try {
-      const cachedRaw = localStorage.getItem(WEATHER_CACHE_KEY) || sessionStorage.getItem(WEATHER_CACHE_KEY);
+      const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem(cacheKey);
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw);
         if (cached && Date.now() - Number(cached.ts || 0) < WEATHER_CACHE_TTL_MS && cached.data?.days?.length) {
@@ -2192,12 +2533,19 @@
       }
     } catch {}
 
-    const raw = await fetchJsonWithTimeout(OPEN_METEO_TW_URL, 6500);
-    const aggregated = aggregateOpenMeteoPayload(raw);
+    const lats = validLocs.map((l) => Number(l.lat)).join(",");
+    const lons = validLocs.map((l) => Number(l.lon)).join(",");
+    const weatherUrl =
+      validLocs.length > 0
+        ? `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=${encodeURIComponent(tz)}&forecast_days=7`
+        : OPEN_METEO_TW_URL;
+
+    const raw = await fetchJsonWithTimeout(weatherUrl, 6500);
+    const aggregated = aggregateOpenMeteoPayload(raw, { regionLabel, sourceLabel });
     if (aggregated) {
       state.introWeather = aggregated;
       try {
-        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: aggregated }));
+        localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: aggregated }));
       } catch {}
     }
     state.introWeatherLoaded = true;
@@ -2461,6 +2809,12 @@
     parseArticleDeepLink,
     hydrateFromSnapshot,
     saveSnapshot,
+    loadSiteConfig,
+    applySiteConfigToDom,
+    getSiteConfig,
+    getSiteBrand,
+    getSiteTimezone,
+    getSiteLocale,
     loadPublisherRegistry,
     getPublisherRegistry,
     getPublisherEntry,

@@ -31,13 +31,21 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from tools.tool_config import export_public_site_config, get_timezone
 from tools.tool_storage import load_json_dict, write_json_file
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 
 
+def _get_tz() -> ZoneInfo:
+    try:
+        return get_timezone()
+    except Exception:
+        return TAIPEI_TZ
+
+
 def now_taipei() -> datetime:
-    return datetime.now(TAIPEI_TZ)
+    return datetime.now(_get_tz())
 
 
 def parse_iso_taipei(raw: Any) -> datetime | None:
@@ -50,9 +58,10 @@ def parse_iso_taipei(raw: Any) -> datetime | None:
         dt = datetime.fromisoformat(text)
     except ValueError:
         return None
+    tz = _get_tz()
     if dt.tzinfo is None:
-        return dt.replace(tzinfo=TAIPEI_TZ)
-    return dt.astimezone(TAIPEI_TZ)
+        return dt.replace(tzinfo=tz)
+    return dt.astimezone(tz)
 
 
 def _chunk_text(text: str, chunk_size: int) -> list[str]:
@@ -923,7 +932,7 @@ def _collect_merged_fps_from_dir(today_dir: Path) -> set[str]:
 
 def detect_rollover(today_dir: Path, now_dt: datetime | None = None) -> dict[str, Any]:
     """判斷今日資料分支是否已跨過台北時間午夜 `00:00` 需要結算歸檔並無父重置。"""
-    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    local_dt = (now_dt or now_taipei()).astimezone(_get_tz())
     today_iso = local_dt.strftime("%Y-%m-%d")
     today_yymmdd = local_dt.strftime("%y/%m/%d")
 
@@ -979,7 +988,7 @@ def check_schedule_fallback(
     檢查今日分支中前次執行時間戳記是否在指定時間（預設 60 分鐘）內。
     若一小時內已有執行紀錄，回傳 skip_schedule=True，使 GitHub 排程作為備援略過執行。
     """
-    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    local_dt = (now_dt or now_taipei()).astimezone(_get_tz())
     data_root = _today_data_root(today_dir)
 
     last_dt: datetime | None = None
@@ -1021,7 +1030,7 @@ def consolidate_past_days_to_archive(
     將今日資料分支中所有「早於台北當日」的資料合併精簡成按日單一檔案寫入 `archive_dir`。
     同時支援首次從舊版 `docs/articles` 與 `docs/editions` 結構平滑遷移。
     """
-    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    local_dt = (now_dt or now_taipei()).astimezone(_get_tz())
     today_iso = local_dt.strftime("%Y-%m-%d")
     now_iso = local_dt.isoformat(timespec="seconds")
 
@@ -1126,7 +1135,7 @@ def seed_workspace_from_branches(
     工作流起始時將「歸檔分支歷史單日檔」與「今日資料分支當日狀態」合併還原至本機工作目錄，
     確保管線起始的網址／指紋去重、二次合併、話題池與 24h 焦點完整銜接。
     """
-    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    local_dt = (now_dt or now_taipei()).astimezone(_get_tz())
     today_yymmdd = local_dt.strftime("%y/%m/%d")
     data_root = _today_data_root(today_dir)
 
@@ -1213,7 +1222,7 @@ def export_workspace_to_today_dir(
     - `rollover_reset=True` 時，會先清空 `today_dir` 僅保留新的一天乾淨種子（並保留跨日去重與議題／狀態）。
     - 若本輪有 `append_update` 改寫了早於今日的舊日期單日檔，會一併同步回 `archive_dir/editions/...` 避免更新遺失。
     """
-    local_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    local_dt = (now_dt or now_taipei()).astimezone(_get_tz())
     today_iso = local_dt.strftime("%Y-%m-%d")
     today_yymmdd = local_dt.strftime("%y/%m/%d")
     now_iso = local_dt.isoformat(timespec="seconds")
@@ -1458,8 +1467,11 @@ def assemble_pages_site(
         cur_latest = merged_status.get("latest_edition") if isinstance(merged_status.get("latest_edition"), dict) else {}
         if not cur_latest or str(rebuilt_recent[0].get("date") or "") > str(cur_latest.get("date") or ""):
             merged_status["latest_edition"] = rebuilt_recent[0]
-    merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds"))
+    merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(_get_tz()).isoformat(timespec="seconds"))
     write_json_file(site_dir / "system_status.json", compact_system_status(merged_status))
+
+    if not (site_dir / "site.config.json").is_file() or os.environ.get("SITE_CONFIG"):
+        export_public_site_config(site_dir)
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -1508,7 +1520,7 @@ def build_recovery_bundle_from_dirs(
     now_dt: datetime | None = None,
 ) -> dict[str, Any]:
     """收集尚未成功推送至 GitHub 的歸檔單日檔與今日完整狀態，組成精簡救援包。"""
-    now_iso = (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds")
+    now_iso = (now_dt or now_taipei()).astimezone(_get_tz()).isoformat(timespec="seconds")
     data_root = _today_data_root(today_dir)
 
     today_editions: dict[str, dict[str, Any]] = {}

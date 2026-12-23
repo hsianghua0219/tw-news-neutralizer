@@ -729,6 +729,12 @@ def _update_system_status(
         "slot_usage": slot_usage,
         "recent_editions": history_runs,
     }
+    if isinstance(existing.get("storage"), dict) and existing["storage"]:
+        status_payload["storage"] = dict(existing["storage"])
+    else:
+        status_payload["storage"] = {
+            "mode": "firestore" if use_firestore else get_storage_mode(),
+        }
     if existing.get("last_github_sync_at"):
         status_payload["last_github_sync_at"] = existing["last_github_sync_at"]
     if existing.get("ai_summary_24h"):
@@ -839,6 +845,9 @@ def record_supplemental_usage(
             ):
                 item["total_tokens"] = int(item.get("total_tokens") or 0) + add_total
                 break
+
+    if not isinstance(existing.get("storage"), dict) or not existing.get("storage"):
+        existing["storage"] = {"mode": "firestore" if use_firestore else get_storage_mode()}
 
     if use_firestore:
         client = get_firestore_client(require_write=True)

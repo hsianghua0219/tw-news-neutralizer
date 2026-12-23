@@ -31,7 +31,7 @@ from pipeline.publish import (
     sanitize_slot_name,
 )
 from pipeline.triage import DEDUP_STATE_DOC_ID, load_dedup_state
-from tools.tool_ai import TAIPEI_TZ, now_taipei, parse_iso_taipei
+from tools.tool_ai import TAIPEI_TZ, get_site_tz, now_taipei, parse_iso_taipei
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import resolve_path, write_json_file
 
@@ -48,7 +48,7 @@ def _parse_yymmdd_date(raw: Any) -> datetime | None:
         return None
     yy, mm, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
     try:
-        return datetime(2000 + yy, mm, dd, tzinfo=TAIPEI_TZ)
+        return datetime(2000 + yy, mm, dd, tzinfo=get_site_tz())
     except ValueError:
         return None
 
@@ -133,13 +133,13 @@ def resolve_due_sync_checkpoint(
     依 `base_dt`（台北時間）回傳「最近一個已到達之歸檔時間點 `(checkpoint_dt, slot_code)`」，
     會同時檢查前一日與當日所有時段（例如 11:45、19:15），確保漏掉的時段也能在下一次工作流自動補歸檔。
     """
-    local_dt = base_dt.astimezone(TAIPEI_TZ)
+    local_dt = base_dt.astimezone(get_site_tz())
     slots = _parse_sync_slots(sync_slots)
     candidates: list[tuple[datetime, str]] = []
     for day_offset in (-1, 0):
         d = local_dt.date() + timedelta(days=day_offset)
         for hh, mm, code in slots:
-            cp_dt = datetime(d.year, d.month, d.day, hh, mm, 0, tzinfo=TAIPEI_TZ)
+            cp_dt = datetime(d.year, d.month, d.day, hh, mm, 0, tzinfo=get_site_tz())
             if cp_dt <= local_dt:
                 candidates.append((cp_dt, f"{d.strftime('%Y-%m-%d')}_{code}"))
     candidates.sort(key=lambda x: x[0])
@@ -167,7 +167,7 @@ def _resolve_last_sync_datetime(meta: dict[str, str], sync_slots: str | tuple[st
             slots = _parse_sync_slots(sync_slots)
             hh, mm, code = slots[0]
             y, m, d = (int(x) for x in last_date.split("-"))
-            last_at_dt = datetime(y, m, d, hh, mm, 0, tzinfo=TAIPEI_TZ)
+            last_at_dt = datetime(y, m, d, hh, mm, 0, tzinfo=get_site_tz())
             if not explicit_slot:
                 explicit_slot = f"{last_date}_{code}"
 
@@ -187,7 +187,7 @@ def check_should_sync(
     - 已到達時段且上次歸檔時間早於該時段（尚未歸過）-> 觸發歸檔
     - 上次歸檔時間已大於等於該時段（已歸過）-> 略過
     """
-    base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    base_dt = (now_dt or now_taipei()).astimezone(get_site_tz())
 
     write_state = str(meta.get("pipeline_write_state") or "").strip().lower()
     if write_state == "writing" and _is_lock_active(
@@ -242,7 +242,7 @@ def prepare_github_archive(
     if not is_firestore_configured(require_write=True):
         return {"should_sync": False, "reason": "firestore_not_configured"}
 
-    base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    base_dt = (now_dt or now_taipei()).astimezone(get_site_tz())
     now_iso = base_dt.isoformat(timespec="seconds")
     today_str = base_dt.strftime("%Y-%m-%d")
 
@@ -441,7 +441,7 @@ def finalize_github_archive(
         return {"finalized": False, "reason": "manifest_not_found"}
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    base_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    base_dt = (now_dt or now_taipei()).astimezone(get_site_tz())
     sync_at = str(manifest.get("sync_at") or base_dt.isoformat(timespec="seconds"))
     sync_date = str(manifest.get("sync_date") or base_dt.strftime("%Y-%m-%d"))
     exported_fps = {str(x).strip() for x in (manifest.get("exported_fps") or []) if str(x).strip()}
@@ -607,7 +607,7 @@ def abort_github_sync(now_dt: datetime | None = None) -> dict[str, Any]:
     """GitHub 推送失敗時釋放 `sync_state` 鎖定，保留原同步時間讓下次排程重試。"""
     if not is_firestore_configured(require_write=True):
         return {"aborted": False}
-    now_iso = (now_dt or now_taipei()).astimezone(TAIPEI_TZ).isoformat(timespec="seconds")
+    now_iso = (now_dt or now_taipei()).astimezone(get_site_tz()).isoformat(timespec="seconds")
     client = get_firestore_client(require_write=True)
     client.set_sync_meta({"sync_state": "idle"}, updated_at=now_iso)
     print(f"[每日同步中止] 已重設 sync_state=idle（{now_iso}），下次排程可重試。")

@@ -46,6 +46,7 @@ from pipeline.triage import (
     run_triage,
 )
 from tools.tool_ai import now_taipei, parse_iso_taipei
+from tools.tool_config import export_public_site_config, load_local_env, reload_site_config
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 import os
 
@@ -78,6 +79,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--topic-prompt-file", type=str, default=DEFAULT_PHENOMENON_PROMPT_FILE, help="議題追蹤提示詞路徑")
     parser.add_argument("--max-retries", type=int, default=3, help="503 最大退避重試次數")
     parser.add_argument("--docs-dir", type=str, default="docs", help="前端目錄")
+    parser.add_argument("--config", type=str, default="", help="自訂站點設定檔路徑（例：examples/site.config.hk.json）")
     parser.add_argument("--log-dir", type=str, default="output", help="運行診斷日誌目錄")
     parser.add_argument("--digest-output", type=str, default="output/digest_preview.json", help="第一階段暫存檔路徑")
     return parser.parse_args()
@@ -91,10 +93,20 @@ def main() -> None:
                 stream.reconfigure(line_buffering=True)
             except Exception:
                 pass
+    load_local_env()
     args = parse_args()
+    if str(getattr(args, "config", "") or "").strip():
+        os.environ["SITE_CONFIG"] = str(args.config).strip()
+        reload_site_config(args.config)
+
     if args.reset:
         clean_test_json(dry_run=args.dry_run)
         return
+
+    try:
+        export_public_site_config(args.docs_dir)
+    except Exception as cfg_exc:
+        print(f"[警告] 匯出前端 site.config.json 失敗（不中斷主流程）：{cfg_exc}")
 
     if args.summary and not (args.digest or args.neutralize or args.full):
         from pipeline.summary_24h import run_summary_24h_pipeline

@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "香江觀聞摘錄",
+    "short_name": "香江摘錄",
+    "english_name": "H.K.O.N.E.R.",
+    "tagline": "HK-ObjNews-Extractor-and-Rewriter",
+    "description": "香港公共時事無情緒化改寫與多方觀點平權新聞摘錄",
+    "kicker": "香港視角 · 客觀摘要 · 多源對照",
+    "share_suffix": "香江觀聞摘錄",
+    "show_mascot_logo": false,
+    "pipeline_steps": [
+      "RSS / Bing 檢索",
+      "篩選去重",
+      "AI 整理",
+      "本地 JSON 歸檔",
+      "靜態預覽閱讀器"
+    ],
+    "credits": [
+      {
+        "name": "Bing / Google News RSS",
+        "role": "香港與國際新聞線索檢索",
+        "url": "https://www.bing.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Gemini API",
+        "role": "摘要與多方立場整理",
+        "url": "https://ai.google.dev/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Open-Meteo",
+        "role": "香港分區七日氣象預報",
+        "url": "https://open-meteo.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Noto Fonts",
+        "role": "繁體中文襯線與無襯線排版",
+        "url": "https://fonts.google.com/noto",
+        "anchorTarget": ""
+      },
+      {
+        "name": "各公開新聞媒體",
+        "role": "跳轉至下方香港媒體 RSS 清單",
+        "url": "#about-media-rss-section",
+        "anchorTarget": "about-media-rss-section"
+      }
+    ]
+  },
+  "region": {
+    "id": "hk",
+    "name": "香港",
+    "short_name": "港",
+    "timezone": "Asia/Hong_Kong",
+    "locale": "zh-HK",
+    "language": "繁體中文",
+    "public_interest_scope": "具公共影響之香港時事（特區施政、立法會條例審議、司法判決、民生房屋運輸醫療、金融創科、衛生署／醫管局公告、影響香港之重大國際或區域議題）",
+    "institution_examples": "特區政府、立法會、金管局、醫管局、衛生署、港鐵、廉政公署",
+    "external_impact_examples": "點名香港或港企關稅／出口管制、粵港澳大灣區跨境政策、港元聯繫匯率與金融監管衝擊、港人重大境外意外外交協助",
+    "non_relevant_examples": "純他國內政選舉政爭罷工治安司法災難意外；弱關聯套語（外媒轉譯、例行評論無涉香港、網友熱議、泛論全球）；純海外企業財報股價產品裁員併購",
+    "hard_news_keywords": [
+      "特區政府",
+      "立法會",
+      "政務司",
+      "財政司",
+      "金管局",
+      "醫管局",
+      "衛生署",
+      "港鐵",
+      "機管局",
+      "八號風球",
+      "黑色暴雨",
+      "公屋",
+      "簡約公屋"
+    ],
+    "dedup_stop_words": [
+      "香港",
+      "本港",
+      "港府",
+      "九龍",
+      "新界",
+      "目前",
+      "相關",
+      "宣布",
+      "強調",
+      "討論",
+      "問題",
+      "方案",
+      "調查",
+      "影響",
+      "時間",
+      "消息",
+      "原因",
+      "內容",
+      "中心",
+      "小時",
+      "上午",
+      "下午",
+      "晚間",
+      "清晨",
+      "可能",
+      "引發",
+      "關注",
+      "進行",
+      "提出",
+      "認為",
+      "要求",
+      "呼籲",
+      "預計",
+      "正式",
+      "持續",
+      "擴大"
+    ],
+    "search": {
+      "bing_mkt": "zh-HK",
+      "bing_setlang": "zh-Hant",
+      "google_hl": "zh-HK",
+      "google_gl": "HK",
+      "google_ceid": "HK:zh-Hant",
+      "accept_language": "zh-HK,zh-Hant;q=0.9,zh;q=0.8,en-US;q=0.7",
+      "fallback_bing_source": "Bing新聞",
+      "fallback_google_source": "Google新聞"
+    },
+    "summary_24h": {
+      "round1_queries": [
+        "{region_name} 今日新聞 要聞 {date_label}",
+        "{region_name} 熱門議題 公共政策",
+        "LIHKG 香港 今日熱話"
+      ],
+      "fallback_queries": [
+        "{region_name} 重點新聞 今日焦點",
+        "特區政府 立法會 民生 今日"
+      ],
+      "incremental_queries": [
+        "{region_name} 最新焦點新聞 {date_label}",
+        "{region_name} 政策 民生 財經"
+      ]
+    }
+  },
+  "sources": {
+    "publishers_file": "docs/publishers.json",
+    "health_specialty_ids": [],
+    "feeds": [
+      {
+        "source": "香港電台 RTHK 本地新聞",
+        "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml",
+        "priority": 10,
+        "max_kept": 25
+      },
+      {
+        "source": "香港電台 RTHK 財經新聞",
+        "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml",
+        "priority": 20,
+        "max_kept": 15
+      },
+      {
+        "source": "香港電台 RTHK 國際新聞",
+        "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml",
+        "priority": 25,
+        "max_kept": 12
+      },
+      {
+        "source": "明報即時新聞",
+        "url": "https://news.mingpao.com/rss/ins/s00001.xml",
+        "channel": "reader",
+        "priority": 30,
+        "max_kept": 20,
+        "fallback_urls": [
+          "google_news_site:news.mingpao.com"
+        ]
+      },
+      {
+        "source": "HKFP",
+        "url": "https://hongkongfp.com/feed/",
+        "channel": "reader",
+        "priority": 35,
+        "max_kept": 15,
+        "fallback_urls": [
+          "google_news_site:hongkongfp.com"
+        ]
+      },
+      {
+        "source": "Google新聞香港焦點",
+        "url": "https://news.google.com/rss?hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+        "priority": 60,
+        "is_aggregator": true,
+        "full_feed": true
+      }
+    ],
+    "publishers": [
+      {
+        "id": "rthk",
+        "display_name": "香港電台",
+        "short_name": "港台",
+        "is_core_rss": true,
+        "tag": "公共媒體",
+        "home_url": "https://news.rthk.hk/",
+        "domains": ["rthk.hk", "news.rthk.hk"],
+        "aliases": ["香港電台", "RTHK", "香港電台 RTHK 本地新聞", "香港電台 RTHK 財經新聞", "香港電台 RTHK 國際新聞"]
+      },
+      {
+        "id": "mingpao",
+        "display_name": "明報",
+        "short_name": "明報",
+        "is_core_rss": true,
+        "tag": "綜合",
+        "home_url": "https://news.mingpao.com/",
+        "domains": ["mingpao.com", "news.mingpao.com"],
+        "aliases": ["明報", "明報新聞網", "明報即時新聞", "Ming Pao"]
+      },
+      {
+        "id": "hkfp",
+        "display_name": "Hong Kong Free Press",
+        "short_name": "HKFP",
+        "is_core_rss": true,
+        "tag": "獨立網媒",
+        "home_url": "https://hongkongfp.com/",
+        "domains": ["hongkongfp.com"],
+        "aliases": ["HKFP", "Hong Kong Free Press"]
+      },
+      {
+        "id": "scmp",
+        "display_name": "南華早報",
+        "short_name": "SCMP",
+        "is_core_rss": false,
+        "tag": "英文綜合",
+        "home_url": "https://www.scmp.com/",
+        "domains": ["scmp.com"],
+        "aliases": ["南華早報", "SCMP", "South China Morning Post"]
+      },
+      {
+        "id": "hk01",
+        "display_name": "香港01",
+        "short_name": "香港01",
+        "is_core_rss": false,
+        "tag": "網媒",
+        "home_url": "https://www.hk01.com/",
+        "domains": ["hk01.com"],
+        "aliases": ["香港01", "HK01"]
+      },
+      {
+        "id": "stheadline",
+        "display_name": "星島頭條",
+        "short_name": "星島",
+        "is_core_rss": false,
+        "tag": "綜合",
+        "home_url": "https://www.stheadline.com/",
+        "domains": ["stheadline.com", "std.stheadline.com"],
+        "aliases": ["星島頭條", "星島日報", "Sing Tao"]
+      },
+      {
+        "id": "hkej",
+        "display_name": "信報財經新聞",
+        "short_name": "信報",
+        "is_core_rss": false,
+        "tag": "財經",
+        "home_url": "https://www2.hkej.com/",
+        "domains": ["hkej.com", "www2.hkej.com"],
+        "aliases": ["信報", "信報財經新聞", "HKEJ"]
+      },
+      {
+        "id": "nownews_hk",
+        "display_name": "Now 新聞",
+        "short_name": "Now新聞",
+        "is_core_rss": false,
+        "tag": "電視新聞",
+        "home_url": "https://news.now.com/",
+        "domains": ["news.now.com", "now.com"],
+        "aliases": ["Now新聞", "Now 新聞", "Now News"]
+      }
+    ],
+    "aggregators": []
+  },
+  "frontend": {
+    "github_repo": "",
+    "weather": {
+      "enabled": true,
+      "region_label": "香港多區",
+      "source_label": "Open-Meteo",
+      "empty_message": "暫時無法取得香港七日氣象資料。",
+      "cache_key": "toner_open_meteo_hk_7d_v1",
+      "locations": [
+        { "name": "尖沙咀", "lat": 22.3019, "lon": 114.1742 },
+        { "name": "中環", "lat": 22.2819, "lon": 114.1583 },
+        { "name": "沙田", "lat": 22.3820, "lon": 114.1950 },
+        { "name": "赤鱲角", "lat": 22.3080, "lon": 113.9185 }
+      ]
+    },
+    "alerts": {
+      "enabled": false,
+      "title": "即時示警",
+      "source_name": "",
+      "csv_url": "",
+      "error_hint": ""
+    },
+    "covers": {
+      "replace_default_presets": true,
+      "keep_global_preset_prefixes": ["trump", "jp_", "us_", "kr_", "cn_"],
+      "category_queries": {
+        "政策": ["Central Government Complex Tamar Hong Kong", "Legislative Council Complex Hong Kong"],
+        "民生": ["MTR Hong Kong train", "Hong Kong street tramway"],
+        "社會": ["Victoria Harbour Hong Kong skyline", "Mong Kok Hong Kong street"],
+        "政治": ["Central Government Complex Tamar Hong Kong", "Court of Final Appeal Hong Kong"],
+        "科技": ["Hong Kong Science Park", "silicon microchip"],
+        "國際": ["United Nations headquarters building", "Kwai Tsing Container Terminals Hong Kong"],
+        "焦點": ["Victoria Harbour Hong Kong skyline", "Central Hong Kong skyline"]
+      },
+      "curated_fallbacks": {
+        "政策": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Central_Government_Complex_and_Legislative_Council_Complex_2012.jpg/500px-Central_Government_Complex_and_Legislative_Council_Complex_2012.jpg"
+        ],
+        "民生": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/MTR_Admiralty_Station_201701.jpg/500px-MTR_Admiralty_Station_201701.jpg"
+        ],
+        "社會": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/500px-Hong_Kong_Harbour_Night_2019-06-11.jpg"
+        ],
+        "政治": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Central_Government_Complex_and_Legislative_Council_Complex_2012.jpg/500px-Central_Government_Complex_and_Legislative_Council_Complex_2012.jpg"
+        ],
+        "科技": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Micro-chips_wafer_%2869536%29.jpg/500px-Micro-chips_wafer_%2869536%29.jpg"
+        ],
+        "國際": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg/500px-Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg"
+        ],
+        "焦點": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/500px-Hong_Kong_Harbour_Night_2019-06-11.jpg"
+        ]
+      },
+      "frequent_presets": [
+        {
+          "id": "hk_gov_legco",
+          "label": "香港政府總部與立法會",
+          "tier": 1,
+          "pattern": "特區政府|政府總部|添馬|立法會|特首|行政長官|政務司|財政司",
+          "titleOnly": false,
+          "urls": [
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Central_Government_Complex_and_Legislative_Council_Complex_2012.jpg/500px-Central_Government_Complex_and_Legislative_Council_Complex_2012.jpg"
+          ]
+        },
+        {
+          "id": "hk_transport",
+          "label": "港鐵與香港交通",
+          "tier": 4,
+          "pattern": "港鐵|MTR|東鐵|荃灣線|港島線|巴士|電車|高鐵西九龍|香港國際機場|赤鱲角",
+          "titleOnly": false,
+          "urls": [
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/MTR_Admiralty_Station_201701.jpg/500px-MTR_Admiralty_Station_201701.jpg"
+          ]
+        },
+        {
+          "id": "hk_finance",
+          "label": "港股與中環金融中心",
+          "tier": 4,
+          "pattern": "港股|恒指|恒生指數|港交所|金管局|證監會|港元|中環|IFC|維多利亞港",
+          "titleOnly": false,
+          "urls": [
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Hong_Kong_Harbour_Night_2019-06-11.jpg/500px-Hong_Kong_Harbour_Night_2019-06-11.jpg"
+          ]
+        }
+      ],
+      "topic_query_rules": [
+        { "pattern": "立法會|政府總部|施政報告|財政預算案", "queries": ["Central Government Complex Tamar Hong Kong", "Legislative Council Complex Hong Kong"] },
+        { "pattern": "終審法院|高等法院|司法|裁判法院|廉政公署", "queries": ["Court of Final Appeal Hong Kong"] },
+        { "pattern": "港鐵|MTR|東鐵|西九龍|屯馬線", "queries": ["MTR Hong Kong train"] },
+        { "pattern": "香港國際機場|赤鱲角|國泰|航空", "queries": ["Hong Kong International Airport terminal"] },
+        { "pattern": "港股|恒生指數|港交所|金管局|金融", "queries": ["Victoria Harbour Hong Kong skyline", "Central Hong Kong skyline"] }
+      ]
+    }
+  }
+}

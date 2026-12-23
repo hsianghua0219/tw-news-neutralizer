@@ -19,6 +19,12 @@ import re
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
+from tools.tool_config import (
+    get_publisher_overrides,
+    get_region_context,
+    resolve_site_config_path,
+)
+
 _MAX_FP_LEN = 24
 _TRACKING_QUERY_PREFIXES = ("utm_", "fbclid", "gclid", "mc_", "spm", "ref")
 _PUBLISHERS_JSON_PATH = Path(__file__).resolve().parents[2] / "docs" / "publishers.json"
@@ -122,16 +128,50 @@ def _compact_pub_key(raw: str) -> str:
     return re.sub(r"[\s\-_·・|｜/／!！&＆.。]+", "", text)
 
 
-@lru_cache(maxsize=1)
-def _load_publisher_index() -> dict[str, Any]:
+@lru_cache(maxsize=4)
+def _load_publisher_index_for(config_key: str, pub_path_str: str, pub_mtime_ns: int) -> dict[str, Any]:
     raw_data: dict[str, Any] = {"version": 1, "aggregators": [], "publishers": []}
-    if _PUBLISHERS_JSON_PATH.is_file():
+    pub_path = Path(pub_path_str)
+    if pub_path.is_file():
         try:
-            loaded = json.loads(_PUBLISHERS_JSON_PATH.read_text(encoding="utf-8"))
+            loaded = json.loads(pub_path.read_text(encoding="utf-8"))
             if isinstance(loaded, dict):
-                raw_data = loaded
+                raw_data = {
+                    "version": loaded.get("version", 1),
+                    "aggregators": list(loaded.get("aggregators") or []),
+                    "publishers": list(loaded.get("publishers") or []),
+                }
         except Exception:
             pass
+
+    try:
+        overrides = get_publisher_overrides()
+    except Exception:
+        overrides = {"publishers": [], "aggregators": []}
+
+    if overrides.get("aggregators"):
+        agg_map = {
+            str(e.get("id") or "").strip(): dict(e)
+            for e in raw_data["aggregators"]
+            if isinstance(e, dict) and e.get("id")
+        }
+        for e in overrides["aggregators"]:
+            eid = str(e.get("id") or "").strip()
+            if eid:
+                agg_map[eid] = dict(e)
+        raw_data["aggregators"] = list(agg_map.values())
+
+    if overrides.get("publishers"):
+        pub_map = {
+            str(e.get("id") or "").strip().lower(): dict(e)
+            for e in raw_data["publishers"]
+            if isinstance(e, dict) and e.get("id")
+        }
+        for e in overrides["publishers"]:
+            pid = str(e.get("id") or "").strip().lower()
+            if pid:
+                pub_map[pid] = dict(e)
+        raw_data["publishers"] = list(pub_map.values())
 
     agg_keys: set[str] = set()
     agg_prefixes: list[str] = []
@@ -213,9 +253,21 @@ def _load_publisher_index() -> dict[str, Any]:
     }
 
 
+def _load_publisher_index() -> dict[str, Any]:
+    try:
+        cfg_path = resolve_site_config_path()
+        cfg_mtime = cfg_path.stat().st_mtime_ns if cfg_path.is_file() else -1
+        config_key = f"{cfg_path}:{cfg_mtime}"
+    except Exception:
+        config_key = "default"
+    pub_path = Path(_PUBLISHERS_JSON_PATH)
+    pub_mtime = pub_path.stat().st_mtime_ns if pub_path.is_file() else -1
+    return _load_publisher_index_for(config_key, str(pub_path), pub_mtime)
+
+
 def reload_publisher_registry() -> dict[str, Any]:
-    """清除快取並重新載入 `/docs/publishers.json` 公開媒體註冊表。"""
-    _load_publisher_index.cache_clear()
+    """清除快取並重新載入公開媒體註冊表與設定覆寫。"""
+    _load_publisher_index_for.cache_clear()
     return _load_publisher_index()["raw"]
 
 
@@ -552,6 +604,26 @@ def compute_url_channel_bonus(url: str, publisher_url: str = "") -> float:
     return -2.0 if saw_ent else 0.0
 
 
+def _matches_civic_hard_news(text: str) -> bool:
+    if not text:
+        return False
+    if _CIVIC_HARD_NEWS_RE.search(text):
+        return True
+    try:
+        extra_kws = get_region_context().get("hard_news_keywords") or []
+    except Exception:
+        extra_kws = []
+    return any(kw in text for kw in extra_kws if kw)
+
+
+def _get_health_specialty_ids() -> set[str]:
+    try:
+        custom = get_publisher_overrides().get("health_specialty_ids") or set()
+    except Exception:
+        custom = set()
+    return set(_HEALTH_SPECIALTY_IDS) | set(custom)
+
+
 def detect_prefilter_category(item: dict[str, Any]) -> str:
     """
     前置分類嚴格化偵測：識別是否屬於 `健康`、`生活`、`娛樂` 類別，否則回傳空字串。
@@ -573,11 +645,12 @@ def detect_prefilter_category(item: dict[str, Any]) -> str:
         return "娛樂"
     if re.search(r"(?:健康|醫療|養生|保健)", rss_cat_blob):
         return "健康"
-    if re.search(r"(?:生活|美食|旅遊|星座|時尚)", rss_cat_blob) and not _CIVIC_HARD_NEWS_RE.search(title):
+    if re.search(r"(?:生活|美食|旅遊|星座|時尚)", rss_cat_blob) and not _matches_civic_hard_news(title):
         return "生活"
 
     raw_url = str(item.get("url") or item.get("link") or "").strip()
     pub_url = str(item.get("publisher_url") or "").strip()
+    health_ids = _get_health_specialty_ids()
     for u in (raw_url, pub_url):
         if not u:
             continue
@@ -589,18 +662,18 @@ def detect_prefilter_category(item: dict[str, Any]) -> str:
             continue
         if host.startswith("star.") or _URL_ENTERTAINMENT_PATH_RE.search(path):
             return "娛樂"
-        if host.startswith("health.") or _URL_HEALTH_PATH_RE.search(path) or _canonical_from_domain(u) in _HEALTH_SPECIALTY_IDS:
+        if host.startswith("health.") or _URL_HEALTH_PATH_RE.search(path) or _canonical_from_domain(u) in health_ids:
             return "健康"
-        if _URL_LIFE_PATH_RE.search(path) and not _CIVIC_HARD_NEWS_RE.search(title):
+        if _URL_LIFE_PATH_RE.search(path) and not _matches_civic_hard_news(title):
             return "生活"
 
     if _ENTERTAINMENT_HINT_RE.search(title):
         return "娛樂"
     if _HEALTH_HINT_RE.search(title):
         return "健康"
-    if _LIFE_HINT_RE.search(title) and not _CIVIC_HARD_NEWS_RE.search(title):
+    if _LIFE_HINT_RE.search(title) and not _matches_civic_hard_news(title):
         return "生活"
-    if "/ahel/" in raw_url.lower() and not _CIVIC_HARD_NEWS_RE.search(blob):
+    if "/ahel/" in raw_url.lower() and not _matches_civic_hard_news(blob):
         if _HEALTH_ADVISORY_HINT_RE.search(blob):
             return "健康"
         return "生活"
@@ -627,7 +700,7 @@ def is_health_or_lifestyle_farm(item: dict[str, Any]) -> bool:
 
     blob = f"{title} {summary}"
     if cat == "健康" or (cat == "生活" and _HEALTH_ADVISORY_HINT_RE.search(title)):
-        if not _CONCRETE_HEALTH_NEWS_VERBS_RE.search(blob) and not _CIVIC_HARD_NEWS_RE.search(title):
+        if not _CONCRETE_HEALTH_NEWS_VERBS_RE.search(blob) and not _matches_civic_hard_news(title):
             if _HEALTH_ADVISORY_HINT_RE.search(blob) or has_farm_trigger:
                 return True
     return False

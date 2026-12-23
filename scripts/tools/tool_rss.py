@@ -22,6 +22,14 @@ from urllib.parse import quote, urljoin
 import xml.etree.ElementTree as ET
 import requests
 
+from zoneinfo import ZoneInfo
+
+from tools.tool_config import (
+    build_google_news_site_rss,
+    get_region_context,
+    get_rss_feeds,
+    get_timezone,
+)
 from tools.tool_filter import (
     is_aggregator_publisher,
     is_known_publisher_id,
@@ -53,9 +61,15 @@ READER_HEADERS = {
 }
 
 
+def _get_active_tz() -> ZoneInfo | timezone:
+    try:
+        return get_timezone()
+    except Exception:
+        return TZ_TAIPEI
+
+
 def _google_news_site_rss(domain: str) -> str:
-    query = quote(f"site:{domain}")
-    return f"https://news.google.com/rss/search?q={query}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    return build_google_news_site_rss(domain)
 
 
 DEFAULT_FEEDS = [
@@ -161,6 +175,7 @@ def _parse_dt(raw_dt: str | None) -> datetime | None:
     if not text:
         return None
 
+    tz = _get_active_tz()
     for parser in (
         lambda s: parsedate_to_datetime(s),
         lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")),
@@ -168,7 +183,7 @@ def _parse_dt(raw_dt: str | None) -> datetime | None:
     ):
         try:
             dt = parser(text)
-            return (dt.replace(tzinfo=TZ_TAIPEI) if dt.tzinfo is None else dt).astimezone(TZ_TAIPEI)
+            return (dt.replace(tzinfo=tz) if dt.tzinfo is None else dt).astimezone(tz)
         except Exception:
             continue
     return None
@@ -363,6 +378,12 @@ def _extract_entry_image_url(entry: ET.Element, base_url: str = "") -> str:
 
 def _build_headers(channel: str = "browser", referer: str = "") -> dict[str, str]:
     base = dict(READER_HEADERS if channel == "reader" else BROWSER_HEADERS)
+    try:
+        accept_lang = get_region_context().get("accept_language")
+        if accept_lang:
+            base["Accept-Language"] = accept_lang
+    except Exception:
+        pass
     if referer:
         base["Referer"] = referer
     return base
@@ -430,7 +451,7 @@ def _fetch_reader_xml(
                 headers={
                     "User-Agent": BROWSER_HEADERS["User-Agent"] if cffi_requests else READER_HEADERS["User-Agent"],
                     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                    "Accept-Language": READER_HEADERS["Accept-Language"],
+                    "Accept-Language": _build_headers(channel="reader")["Accept-Language"],
                 },
                 session=session,
                 cffi_session=cffi_session,
@@ -536,10 +557,10 @@ def fetch_recent_rss(
     邊界條件：
     - 缺標題、缺連結或早於時間窗者自動略過；單一來源錯誤不中斷其餘抓取。
     """
-    raw_feeds = feeds or DEFAULT_FEEDS
+    raw_feeds = feeds if feeds is not None else (get_rss_feeds() or DEFAULT_FEEDS)
     ordered_feeds = _order_feeds_by_priority(raw_feeds, prioritize_sources=prioritize_sources)
 
-    now_tw = datetime.now(TZ_TAIPEI)
+    now_tw = datetime.now(_get_active_tz())
     window_minutes = int(minutes) if (minutes is not None and minutes > 0) else max(1, int(hours * 60))
     window_hours_equiv = window_minutes / 60.0
     cutoff = now_tw - timedelta(minutes=window_minutes)

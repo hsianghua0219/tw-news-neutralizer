@@ -10,3 +10,10 @@ phenomena.json
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# 本地部署環境變數金鑰（僅追蹤 .env.example）
+.env
+.env.local
+.env.*.local
+!.env.example
+

@@ -25,6 +25,11 @@ from zoneinfo import ZoneInfo
 from google import genai
 from google.genai import errors, types
 
+from tools.tool_config import (
+    get_timezone,
+    load_local_env,
+    render_prompt_template,
+)
 from tools.tool_storage import resolve_path
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
@@ -35,33 +40,42 @@ _gemma_rotation_lock = threading.Lock()
 _gemma_rotation_cursor = 0
 
 
+def get_site_tz() -> ZoneInfo:
+    """回傳目前站點設定檔所指定之時區（預設 Asia/Taipei）。"""
+    try:
+        return get_timezone()
+    except Exception:
+        return TAIPEI_TZ
+
+
 def now_taipei() -> datetime:
-    """回傳目前台北時區（Asia/Taipei）時間。"""
-    return datetime.now(TAIPEI_TZ)
+    """回傳目前站點設定時區時間（預設為台北時區 Asia/Taipei）。"""
+    return datetime.now(get_site_tz())
 
 
 def parse_iso_taipei(raw: Any) -> datetime | None:
     """
-    將 ISO 時間字串解析為台北時區 datetime。
+    將 ISO 時間字串解析為站點設定時區 datetime。
 
     輸入：
     - raw: ISO 時間字串（支援 `Z` 結尾）。
 
     輸出：
-    - 帶台北時區的 datetime；無效或空字串回傳 None。
+    - 帶站點設定時區的 datetime；無效或空字串回傳 None。
     """
     if not isinstance(raw, str) or not raw.strip():
         return None
+    tz = get_site_tz()
     try:
         dt = datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
-        return dt.astimezone(TAIPEI_TZ) if dt.tzinfo else dt.replace(tzinfo=TAIPEI_TZ)
+        return dt.astimezone(tz) if dt.tzinfo else dt.replace(tzinfo=tz)
     except ValueError:
         return None
 
 
 def resolve_api_key(*env_names: str) -> str:
     """
-    依序檢查環境變數並回傳第一個非空的 API Key。
+    依序檢查環境變數（自動載入本地 `.env`）並回傳第一個非空的 API Key。
 
     輸入：
     - env_names: 優先順序排列的環境變數名稱。
@@ -69,6 +83,7 @@ def resolve_api_key(*env_names: str) -> str:
     輸出：
     - 非空 API Key 字串；全部缺失時拋出 RuntimeError。
     """
+    load_local_env()
     for name in env_names:
         if name:
             val = (os.environ.get(name) or "").strip()

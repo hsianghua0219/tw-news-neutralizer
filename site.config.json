@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "臺灣觀聞摘錄",
+    "short_name": "觀聞摘錄",
+    "english_name": "T.O.N.E.R.",
+    "tagline": "TW-ObjNews-Extractor-and-Rewriter",
+    "description": "無情緒化改寫與多方觀點平權新聞摘錄",
+    "kicker": "客觀摘要 · 多源對照 · 雙邊立場",
+    "share_suffix": "臺灣觀聞摘錄",
+    "show_mascot_logo": true,
+    "pipeline_steps": [
+      "RSS / Bing 檢索",
+      "篩選去重",
+      "AI 整理",
+      "三分支即時與歸檔",
+      "GitHub Pages 整合",
+      "前端閱讀器"
+    ],
+    "credits": [
+      {
+        "name": "Bing / Google News RSS",
+        "role": "新聞線索檢索",
+        "url": "https://www.bing.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Gemini API",
+        "role": "摘要與觀點整理",
+        "url": "https://ai.google.dev/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "GitHub Actions / Pages",
+        "role": "三分支自動歸檔與靜態託管",
+        "url": "https://docs.github.com/pages",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Open-Meteo · NCDR",
+        "role": "全臺七日氣象與公共災防示警",
+        "url": "https://open-meteo.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Noto Fonts",
+        "role": "繁體中文襯線與無襯線排版",
+        "url": "https://fonts.google.com/noto",
+        "anchorTarget": ""
+      },
+      {
+        "name": "各公開新聞媒體",
+        "role": "跳轉至下方原始媒體 RSS 清單",
+        "url": "#about-media-rss-section",
+        "anchorTarget": "about-media-rss-section"
+      }
+    ]
+  },
+  "region": {
+    "id": "tw",
+    "name": "台灣",
+    "short_name": "台",
+    "timezone": "Asia/Taipei",
+    "locale": "zh-TW",
+    "language": "繁體中文",
+    "public_interest_scope": "具公共影響之台灣時事（政經法規、政策預算、公安司法、民生權益、科技產業、具體研究發表／食藥署／健保／疾管署公告、重大國際或跨圈層議題）",
+    "institution_examples": "食藥署、健保、疾管署、衛福部、立法院、行政院、國健署",
+    "external_impact_examples": "點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置",
+    "non_relevant_examples": "純他國內政選舉政爭罷工治安司法災難意外；弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）；外企純財報股價產品裁員併購",
+    "hard_news_keywords": [
+      "台鐵",
+      "高鐵",
+      "捷運",
+      "桃機",
+      "衛福部",
+      "食藥署",
+      "疾管署",
+      "健保署",
+      "國健署"
+    ],
+    "dedup_stop_words": [
+      "台灣",
+      "臺灣",
+      "台北",
+      "新北",
+      "目前",
+      "相關",
+      "宣布",
+      "強調",
+      "討論",
+      "問題",
+      "方案",
+      "調查",
+      "影響",
+      "時間",
+      "消息",
+      "原因",
+      "內容",
+      "中心",
+      "小時",
+      "上午",
+      "下午",
+      "晚間",
+      "清晨",
+      "可能",
+      "引發",
+      "關注",
+      "進行",
+      "提出",
+      "認為",
+      "要求",
+      "呼籲",
+      "預計",
+      "正式",
+      "持續",
+      "擴大"
+    ],
+    "search": {
+      "bing_mkt": "zh-TW",
+      "bing_setlang": "zh-Hant",
+      "google_hl": "zh-TW",
+      "google_gl": "TW",
+      "google_ceid": "TW:zh-Hant",
+      "accept_language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+      "fallback_bing_source": "Bing新聞",
+      "fallback_google_source": "Google新聞"
+    },
+    "summary_24h": {
+      "round1_queries": [
+        "{region_name} 今日新聞 熱門話題 {date_label}",
+        "{region_name} 網路輿論風向 熱門議題",
+        "PTT Threads 熱門討論"
+      ],
+      "fallback_queries": [
+        "{region_name} 重點新聞 今日焦點",
+        "立法院 行政院 民生 今日"
+      ],
+      "incremental_queries": [
+        "{region_name} 最新焦點新聞 {date_label}",
+        "{region_name} 重大政策 民生"
+      ]
+    }
+  },
+  "sources": {
+    "publishers_file": "docs/publishers.json",
+    "health_specialty_ids": [
+      "edh",
+      "heho",
+      "top1health",
+      "careonline",
+      "uho",
+      "commonhealth"
+    ],
+    "feeds": [
+      {
+        "source": "公視新聞網",
+        "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+        "priority": 10,
+        "max_kept": 25
+      },
+      {
+        "source": "環境資訊中心",
+        "url": "https://e-info.org.tw/rss/eic.xml",
+        "priority": 20,
+        "max_kept": 15
+      },
+      {
+        "source": "上下游 News&Market",
+        "url": "https://www.newsmarket.com.tw/feed/",
+        "channel": "reader",
+        "referer": "https://www.newsmarket.com.tw/",
+        "priority": 25,
+        "max_kept": 15,
+        "fallback_urls": [
+          "https://www.newsmarket.com.tw/feed/atom/",
+          "google_news_site:newsmarket.com.tw"
+        ]
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "url": "https://www.rti.org.tw/rss",
+        "channel": "reader",
+        "referer": "https://www.rti.org.tw/",
+        "priority": 30,
+        "max_kept": 15,
+        "fallback_urls": [
+          "https://www.rti.org.tw/rss/news",
+          "google_news_site:rti.org.tw"
+        ]
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "max_kept": 28,
+        "max_items_per_url": 8,
+        "urls": [
+          "https://feeds.feedburner.com/rsscna/politics",
+          "https://feeds.feedburner.com/rsscna/intworld",
+          "https://feeds.feedburner.com/rsscna/mainland",
+          "https://feeds.feedburner.com/rsscna/lifehealth",
+          "https://feeds.feedburner.com/rsscna/social",
+          "https://feeds.feedburner.com/rsscna/local",
+          "https://feeds.feedburner.com/rsscna/culture"
+        ]
+      },
+      {
+        "source": "Google新聞台灣焦點",
+        "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        "priority": 60,
+        "is_aggregator": true,
+        "full_feed": true
+      }
+    ],
+    "publishers": [],
+    "aggregators": []
+  },
+  "frontend": {
+    "github_repo": "yuhow00/TW-ObjNews-Extractor-and-Rewriter",
+    "weather": {
+      "enabled": true,
+      "region_label": "全臺綜合",
+      "source_label": "Open-Meteo",
+      "empty_message": "暫時無法取得全臺七日氣象資料。",
+      "cache_key": "toner_open_meteo_tw_7d_v1",
+      "locations": [
+        { "name": "台北", "lat": 25.0330, "lon": 121.5654 },
+        { "name": "台中", "lat": 24.1477, "lon": 120.6736 },
+        { "name": "高雄", "lat": 22.6273, "lon": 120.3014 },
+        { "name": "花蓮", "lat": 23.9872, "lon": 121.6016 }
+      ]
+    },
+    "alerts": {
+      "enabled": true,
+      "title": "急難快報",
+      "source_name": "NCDR",
+      "csv_url": "https://alerts.ncdr.nat.gov.tw/DownLoadActiveAlertCSV.ashx",
+      "error_hint": "請確認網路連線或 NCDR 伺服器允許跨來源讀取（CORS）。"
+    },
+    "covers": {
+      "replace_default_presets": false
+    }
+  }
+}

@@ -1,0 +1,206 @@
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from urllib.request import urlopen
+
+SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
+for _p in (str(SCRIPTS_DIR), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import local_run  # noqa: E402
+from pipeline import summary_24h, triage  # noqa: E402
+from tools import tool_config, tool_filter, tool_firestore  # noqa: E402
+
+
+class TestModularConfig(unittest.TestCase):
+    def setUp(self) -> None:
+        self._orig_env = {
+            k: os.environ.get(k)
+            for k in (
+                "SITE_CONFIG",
+                "STORAGE_MODE",
+                "GEMINI_API_KEY",
+                "GEMINI_KEY_SCOUT",
+                "GEMINI_KEY_WRITER",
+                "TEST_DOTENV_KEY",
+                "TEST_DOTENV_KEEP",
+            )
+        }
+        os.environ.pop("SITE_CONFIG", None)
+        tool_config.reload_site_config()
+
+    def tearDown(self) -> None:
+        for k, v in self._orig_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        tool_config.reload_site_config()
+
+    def test_load_local_env_parses_quotes_and_preserves_existing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            env_path = Path(tmpdir) / ".env"
+            env_path.write_text(
+                '\n'.join(
+                    [
+                        "# comment line",
+                        'TEST_DOTENV_KEY="hello-world"',
+                        "export TEST_DOTENV_KEEP='from-file'",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            os.environ["TEST_DOTENV_KEEP"] = "already-set"
+            os.environ.pop("TEST_DOTENV_KEY", None)
+
+            parsed = tool_config.load_local_env(env_path)
+            self.assertEqual(parsed["TEST_DOTENV_KEY"], "hello-world")
+            self.assertEqual(os.environ.get("TEST_DOTENV_KEY"), "hello-world")
+            self.assertEqual(os.environ.get("TEST_DOTENV_KEEP"), "already-set")
+
+            missing = tool_config.load_local_env(Path(tmpdir) / ".env.missing")
+            self.assertEqual(missing, {})
+
+    def test_default_site_config_preserves_taiwan_defaults(self) -> None:
+        cfg = tool_config.get_site_config()
+        self.assertEqual(cfg["brand"]["name"], "臺灣觀聞摘錄")
+        self.assertEqual(cfg["brand"]["english_name"], "T.O.N.E.R.")
+        self.assertEqual(tool_config.get_timezone_name(cfg), "Asia/Taipei")
+
+        feeds = tool_config.get_rss_feeds(cfg)
+        feed_names = [f["source"] for f in feeds]
+        self.assertIn("公視新聞網", feed_names)
+        self.assertIn("中央通訊社", feed_names)
+
+        ctx = tool_config.get_region_context(cfg)
+        self.assertEqual(ctx["region_name"], "台灣")
+        self.assertEqual(ctx["bing_mkt"], "zh-TW")
+        self.assertEqual(ctx["google_gl"], "TW")
+
+    def test_hk_example_config_switches_region_feeds_publishers_and_prompts(self) -> None:
+        hk_path = REPO_ROOT / "examples" / "site.config.hk.json"
+        os.environ["SITE_CONFIG"] = str(hk_path)
+        cfg = tool_config.reload_site_config(hk_path)
+
+        self.assertEqual(cfg["brand"]["name"], "香江觀聞摘錄")
+        self.assertEqual(tool_config.get_timezone_name(cfg), "Asia/Hong_Kong")
+
+        ctx = tool_config.get_region_context(cfg)
+        self.assertEqual(ctx["region_name"], "香港")
+        self.assertEqual(ctx["bing_mkt"], "zh-HK")
+        self.assertEqual(ctx["google_gl"], "HK")
+        self.assertIn("立法會", ctx["hard_news_keywords"])
+        self.assertIn("港府", ctx["dedup_stop_words"])
+
+        feeds = tool_config.get_rss_feeds(cfg)
+        feed_names = [f["source"] for f in feeds]
+        self.assertIn("香港電台 RTHK 本地新聞", feed_names)
+        self.assertIn("明報即時新聞", feed_names)
+        mingpao_feed = next(f for f in feeds if f["source"] == "明報即時新聞")
+        self.assertTrue(
+            any("hl=zh-HK" in u and "gl=HK" in u for u in mingpao_feed.get("fallback_urls", []))
+        )
+
+        # HK publisher registry overlay dynamically resolves RTHK & Ming Pao
+        pub_id = tool_filter.extract_canonical_publisher(
+            {"source": "RTHK", "url": "https://news.rthk.hk/rthk/ch/component/k2/123.htm"}
+        )
+        self.assertEqual(pub_id, "rthk")
+        self.assertEqual(tool_filter.get_publisher_display_name(pub_id), "香港電台")
+
+        # Hard-news civic trigger adapts to HK keywords
+        self.assertTrue(tool_filter._matches_civic_hard_news("立法會三讀通過新交通條例"))
+
+        # Prompt templating substitutes region without breaking legacy JSON field keys
+        pre_triage_tpl = (REPO_ROOT / "prompts" / "pre_triage.md").read_text(encoding="utf-8")
+        rendered_pre = tool_config.render_prompt_template(pre_triage_tpl, cfg=cfg)
+        self.assertIn("香港", rendered_pre)
+        self.assertNotIn("{{REGION_NAME}}", rendered_pre)
+
+        scout_tpl = (REPO_ROOT / "prompts" / "scout.md").read_text(encoding="utf-8")
+        rendered_scout = tool_config.render_prompt_template(scout_tpl, cfg=cfg)
+        self.assertIn("香港", rendered_scout)
+        self.assertIn('"taiwan_relevant"', rendered_scout)
+        self.assertNotIn("{{REGION_NAME}}", rendered_scout)
+
+        # Triage stop bigrams & gate prompt adapt dynamically
+        self.assertIn("港府", triage._get_dedup_stop_bigrams())
+        self.assertIn("香港", triage._build_region_gate_instruction())
+
+        # Summary 24h queries adapt dynamically
+        qmap = tool_config.get_summary_24h_queries("2026-12-23")
+        self.assertTrue(any("香港" in q for q in qmap["round1"]))
+
+    def test_export_public_site_config_strips_secrets_and_supports_local_json_mode(self) -> None:
+        os.environ["GEMINI_API_KEY"] = "secret-test-key-should-never-export"
+        os.environ["STORAGE_MODE"] = "local_json"
+        self.assertEqual(tool_firestore.get_storage_mode(), "local_json")
+        self.assertFalse(tool_firestore.is_firestore_configured())
+
+        hk_path = REPO_ROOT / "examples" / "site.config.hk.json"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = tool_config.export_public_site_config(tmpdir, config_path=hk_path)
+            raw_text = out_path.read_text(encoding="utf-8")
+            self.assertNotIn("secret-test-key-should-never-export", raw_text)
+            self.assertNotIn("GEMINI_API_KEY", raw_text)
+            exported = json.loads(raw_text)
+            self.assertEqual(exported["brand"]["name"], "香江觀聞摘錄")
+            self.assertEqual(exported["region"]["timezone"], "Asia/Hong_Kong")
+            self.assertEqual(exported["frontend"]["alerts"]["enabled"], False)
+            self.assertTrue(exported["sources"]["publishers"])
+            self.assertTrue(exported["sources"]["feeds"])
+
+    def test_local_run_cli_validation_and_static_preview_server(self) -> None:
+        parser = local_run.build_arg_parser()
+        args = parser.parse_args(["--config", "examples/site.config.hk.json", "--once", "--dry-run", "--port", "9090"])
+        self.assertEqual(args.config, "examples/site.config.hk.json")
+        self.assertTrue(args.once)
+        self.assertTrue(args.dry_run)
+        self.assertEqual(args.port, 9090)
+
+        # Missing keys must fail when running live pipeline, pass in dry-run / serve-only
+        os.environ.pop("GEMINI_API_KEY", None)
+        os.environ.pop("GEMINI_KEY_SCOUT", None)
+        os.environ.pop("GEMINI_KEY_WRITER", None)
+
+        live_args = parser.parse_args(["--once"])
+        with self.assertRaises(SystemExit) as ctx:
+            local_run.ensure_api_key_ready(live_args)
+        self.assertEqual(ctx.exception.code, 1)
+
+        local_run.ensure_api_key_ready(parser.parse_args(["--dry-run", "--once"]))
+        local_run.ensure_api_key_ready(parser.parse_args(["--serve-only"]))
+
+        # Ephemeral static preview server serves index.html & site.config.json with no-store on JSON
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_docs = Path(tmpdir)
+            (tmp_docs / "index.html").write_text("<html><body>OK</body></html>", encoding="utf-8")
+            tool_config.export_public_site_config(tmp_docs)
+
+            server, _thread, bound_port = local_run.start_preview_server(
+                tmp_docs, bind="127.0.0.1", port=0, quiet=True
+            )
+            try:
+                with urlopen(f"http://127.0.0.1:{bound_port}/index.html", timeout=3) as resp_html:
+                    self.assertEqual(resp_html.status, 200)
+                    self.assertIn("OK", resp_html.read().decode("utf-8"))
+
+                with urlopen(f"http://127.0.0.1:{bound_port}/site.config.json", timeout=3) as resp_json:
+                    self.assertEqual(resp_json.status, 200)
+                    cache_ctrl = resp_json.headers.get("Cache-Control", "")
+                    self.assertIn("no-store", cache_ctrl)
+                    data = json.loads(resp_json.read().decode("utf-8"))
+                    self.assertEqual(data["brand"]["name"], "臺灣觀聞摘錄")
+            finally:
+                server.shutdown()
+                server.server_close()
+
+
+if __name__ == "__main__":
+    unittest.main()

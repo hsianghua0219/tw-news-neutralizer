@@ -40,6 +40,7 @@ from tools.tool_ai import (
     compact_text,
     create_genai_client,
     extract_usage,
+    get_site_tz,
     load_prompt_text,
     now_taipei,
     parse_iso_taipei,
@@ -48,6 +49,7 @@ from tools.tool_ai import (
     resolve_api_key,
     strip_markdown_fences,
 )
+from tools.tool_config import get_region_context, render_prompt_template
 from tools.tool_filter import (
     _informative_ngrams,
     clamp_compact_label,
@@ -88,12 +90,24 @@ DEDUP_STATE_MAX_ENTRIES = 500
 DEDUP_WINDOW_HOURS = 24
 DEDUP_MAX_PAIRS_PER_RUN = 8
 DEDUP_BATCH_SIZE = 8
-_DEDUP_EXTRA_STOP_BIGRAMS = {
-    "台灣", "臺灣", "台北", "新北", "目前", "相關", "宣布", "強調", "討論",
+_BASE_DEDUP_EXTRA_STOP_BIGRAMS = {
+    "目前", "相關", "宣布", "強調", "討論",
     "問題", "方案", "調查", "影響", "時間", "消息", "原因", "內容", "中心",
     "小時", "上午", "下午", "晚間", "清晨", "可能", "引發", "關注", "進行",
     "提出", "認為", "要求", "呼籲", "預計", "正式", "持續", "擴大",
 }
+_DEDUP_EXTRA_STOP_BIGRAMS = _BASE_DEDUP_EXTRA_STOP_BIGRAMS | {"台灣", "臺灣", "台北", "新北"}
+
+
+def _get_dedup_stop_bigrams() -> set[str]:
+    try:
+        ctx = get_region_context()
+        cfg_stops = set(ctx.get("dedup_stop_words") or set())
+    except Exception:
+        cfg_stops = set()
+    return _BASE_DEDUP_EXTRA_STOP_BIGRAMS | cfg_stops
+
+
 _DEDUP_JUDGE_SYSTEM_INSTRUCTION = (
     "你是新聞事件二次去重裁決器。判斷 A 與 B 是否屬「同一新聞事件」（含同日不同切角、裁決與回應、說明與質詢）；"
     "若屬不同日期新階段、不同事件或僅背景相關，判 keep_separate。"
@@ -105,22 +119,40 @@ _DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION = (
     '僅輸出單一 JSON 物件（不需 reason）：{"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null"}]}'
 )
 _TAIWAN_GATE_BATCH_SIZE = 15
-_TAIWAN_GATE_SYSTEM_INSTRUCTION = (
-    "你是台灣新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質台灣關聯」：\n"
-    "- true：①主體發生於台灣，或由台灣政府／國會／司法／國內機構主導或直接承受後果；"
-    "②雖在海外但直接具體衝擊台灣（點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置）。\n"
-    "- false：純他國內政選舉政爭罷工治安司法災難意外；弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）；外企純財報股價產品裁員併購。\n"
-    '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"reason":"12字內依據"}]}'
-)
-_EDITION_GATE_SYSTEM_INSTRUCTION = (
-    "你是台灣新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
-    "一、taiwan_relevant（先判）：true 僅限①主體發生於台灣或由台灣機構主導／承受後果②海外但直接具體衝擊台灣（點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置）。"
-    "純他國內政選舉罷工治安司法災難、弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）、外企純財報裁員併購皆 false。\n"
-    "二、rubric（僅 new/new_stage 填，每項 0-25 整數）：impact（公共影響）、controversy（爭議多元視角）、significance（轉折延續性）、evidence（佐證厚度）。\n"
-    "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全國性特重大事件）。\n"
-    "四、標記「僅審tw」之項目（append_update）只需輸出 {\"idx\":i,\"taiwan_relevant\":bool}，免填 rubric 與其他欄位。\n"
-    '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
-)
+
+
+def _build_region_gate_instruction() -> str:
+    ctx = get_region_context()
+    rname = ctx["region_name"]
+    ext = ctx["external_impact_examples"]
+    non_rel = ctx["non_relevant_examples"]
+    return (
+        f"你是{rname}新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質{rname}關聯」：\n"
+        f"- true：①主體發生於{rname}，或由{rname}政府／議會／司法／國內機構主導或直接承受後果；"
+        f"②雖在海外但直接具體衝擊{rname}（{ext}）。\n"
+        f"- false：{non_rel}。\n"
+        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"reason":"12字內依據"}]}'
+    )
+
+
+def _build_edition_gate_instruction() -> str:
+    ctx = get_region_context()
+    rname = ctx["region_name"]
+    ext = ctx["external_impact_examples"]
+    non_rel = ctx["non_relevant_examples"]
+    return (
+        f"你是{rname}新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
+        f"一、taiwan_relevant（先判，JSON 鍵名固定）：true 僅限①主體發生於{rname}或由{rname}機構主導／承受後果②海外但直接具體衝擊{rname}（{ext}）。"
+        f"{non_rel}皆 false。\n"
+        "二、rubric（僅 new/new_stage 填，每項 0-25 整數）：impact（公共影響）、controversy（爭議多元視角）、significance（轉折延續性）、evidence（佐證厚度）。\n"
+        "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全境重大事件）。\n"
+        "四、標記「僅審tw」之項目（append_update）只需輸出 {\"idx\":i,\"taiwan_relevant\":bool}，免填 rubric 與其他欄位。\n"
+        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
+    )
+
+
+_TAIWAN_GATE_SYSTEM_INSTRUCTION = _build_region_gate_instruction()
+_EDITION_GATE_SYSTEM_INSTRUCTION = _build_edition_gate_instruction()
 
 
 def _extract_record_history(
@@ -562,7 +594,7 @@ def resolve_rss_window_minutes(
     if not last_dt:
         return 60
 
-    current_dt = (now_dt or now_taipei()).astimezone(TAIPEI_TZ)
+    current_dt = (now_dt or now_taipei()).astimezone(get_site_tz())
     diff_minutes = max(0, int((current_dt - last_dt).total_seconds() // 60))
     # 本次時間減去上次時間 + 5 分鐘，上限 1 小時 (60 分鐘)
     return min(60, diff_minutes + 5)
@@ -753,7 +785,8 @@ def _resolve_batch_mmdd(batch_items: list[dict[str, Any]]) -> str:
             continue
         try:
             dt = datetime.fromisoformat(raw_dt)
-            dt = dt.replace(tzinfo=TAIPEI_TZ) if dt.tzinfo is None else dt.astimezone(TAIPEI_TZ)
+            tz = get_site_tz()
+            dt = dt.replace(tzinfo=tz) if dt.tzinfo is None else dt.astimezone(tz)
             return dt.strftime("%m%d")
         except Exception:
             continue
@@ -1328,7 +1361,8 @@ def run_pre_triage_filter(
         }
 
     try:
-        system_instruction, prompt_source = load_prompt_text(prompt_file)
+        raw_instruction, prompt_source = load_prompt_text(prompt_file)
+        system_instruction = render_prompt_template(raw_instruction)
     except Exception as exc:
         print(f"[警告] 載入預篩提示詞失敗，改由 Scout 直接保底：{exc}")
         return list(candidates), {
@@ -1711,6 +1745,7 @@ def _extract_record_dt(record: dict[str, Any]) -> datetime | None:
 
 
 def _extract_core_tokens(record: dict[str, Any]) -> set[str]:
+    stop_bigrams = _get_dedup_stop_bigrams()
     title = strip_media_title_suffix(str(record.get("title") or ""))
     digest = compact_text(
         str(record.get("digest") or record.get("background") or record.get("summary") or ""),
@@ -1719,33 +1754,34 @@ def _extract_core_tokens(record: dict[str, Any]) -> set[str]:
     _, fp_target, fp_anchor = split_fp_slots(str(record.get("fp") or ""))
     tokens = set(_informative_ngrams(title, 2))
     tokens |= set(_informative_ngrams(digest, 2))
-    tokens -= _DEDUP_EXTRA_STOP_BIGRAMS
+    tokens -= stop_bigrams
     for part in (fp_target, fp_anchor):
         clean_part = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(part or "").lower())
-        if len(clean_part) >= 2 and clean_part not in _DEDUP_EXTRA_STOP_BIGRAMS:
+        if len(clean_part) >= 2 and clean_part not in stop_bigrams:
             tokens.add(clean_part)
-            tokens |= (_informative_ngrams(clean_part, 2) - _DEDUP_EXTRA_STOP_BIGRAMS)
+            tokens |= (_informative_ngrams(clean_part, 2) - stop_bigrams)
     for kw in [*(record.get("search_keywords") or []), *(record.get("keywords") or [])]:
         clean_kw = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(kw or "").lower())
-        if len(clean_kw) >= 2 and clean_kw not in _DEDUP_EXTRA_STOP_BIGRAMS:
+        if len(clean_kw) >= 2 and clean_kw not in stop_bigrams:
             tokens.add(clean_kw)
     return tokens
 
 
 def _extract_strong_anchor_tokens(record: dict[str, Any]) -> set[str]:
     """抽取標題 3-gram、指紋目標/錨點槽位與關鍵詞等高識別度實體特徵，避免僅憑摘要常見 2 字詞誤配。"""
+    stop_bigrams = _get_dedup_stop_bigrams()
     title = strip_media_title_suffix(str(record.get("title") or ""))
     strong = set(_informative_ngrams(title, 3))
     _, fp_target, fp_anchor = split_fp_slots(str(record.get("fp") or ""))
     for part in (fp_target, fp_anchor):
         clean_part = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(part or "").lower())
-        if len(clean_part) >= 2 and clean_part not in _DEDUP_EXTRA_STOP_BIGRAMS:
+        if len(clean_part) >= 2 and clean_part not in stop_bigrams:
             strong.add(clean_part)
             if len(clean_part) >= 3:
                 strong |= _informative_ngrams(clean_part, 3)
     for kw in [*(record.get("search_keywords") or []), *(record.get("keywords") or [])]:
         clean_kw = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(kw or "").lower())
-        if len(clean_kw) >= 2 and clean_kw not in _DEDUP_EXTRA_STOP_BIGRAMS:
+        if len(clean_kw) >= 2 and clean_kw not in stop_bigrams:
             strong.add(clean_kw)
     return strong
 
@@ -2521,7 +2557,7 @@ def _parse_edition_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int,
             idx = int(str(raw_idx).strip())
         except (TypeError, ValueError):
             continue
-        if "taiwan_relevant" not in row:
+        if "taiwan_relevant" not in row and "region_relevant" not in row:
             continue
         parsed_rubric = compute_edition_rubric_score(row.get("rubric") or row.get("scores"))
         rubric_dict = parsed_rubric[0] if parsed_rubric is not None else None
@@ -2531,8 +2567,9 @@ def _parse_edition_gate_verdicts(raw_data: Any, raw_text: str = "") -> dict[int,
                 total_score = max(0, min(100, int(round(float(row.get("edition_score"))))))
             except (TypeError, ValueError):
                 total_score = None
+        rel_val = row.get("taiwan_relevant") if "taiwan_relevant" in row else row.get("region_relevant")
         verdicts[idx] = {
-            "taiwan_relevant": _parse_bool_flag(row.get("taiwan_relevant"), default=False),
+            "taiwan_relevant": _parse_bool_flag(rel_val, default=False),
             "rubric": rubric_dict,
             "total_score": total_score,
             "official_primary": _parse_bool_flag(row.get("official_primary"), default=False),
@@ -2638,7 +2675,7 @@ def verify_edition_eligibility(
     for start in range(0, len(candidates), _TAIWAN_GATE_BATCH_SIZE):
         chunk = candidates[start : start + _TAIWAN_GATE_BATCH_SIZE]
         all_append = all(str(ev.get("event_action") or "new").strip().lower() == "append_update" for ev in chunk)
-        sys_inst = _TAIWAN_GATE_SYSTEM_INSTRUCTION if (taiwan_only or all_append) else _EDITION_GATE_SYSTEM_INSTRUCTION
+        sys_inst = _build_region_gate_instruction() if (taiwan_only or all_append) else _build_edition_gate_instruction()
         prompt_lines: list[str] = []
         for idx, ev in enumerate(chunk):
             primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
@@ -2885,7 +2922,8 @@ def run_triage(
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     raw_candidates = collected.get("candidates") or []
     strict_candidates, strict_filter_stats = filter_candidates_by_strict_rules(raw_candidates)
-    system_instruction, prompt_source = load_prompt_text(prompt_file)
+    raw_system_instruction, prompt_source = load_prompt_text(prompt_file)
+    system_instruction = render_prompt_template(raw_system_instruction)
     client = create_genai_client(scout_key)
 
     filtered_candidates, pre_triage_report = run_pre_triage_filter(

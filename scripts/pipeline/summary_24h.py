@@ -37,17 +37,25 @@ ROUND2_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round2.md"
 INCREMENTAL_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_incremental.md"
 
 
+def _get_tz() -> ZoneInfo:
+    try:
+        from tools.tool_config import get_timezone
+        return get_timezone()
+    except Exception:
+        return TAIPEI_TZ
+
+
 def _now_taipei() -> datetime:
     try:
         from tools.tool_ai import now_taipei
         return now_taipei()
     except Exception:
-        return datetime.now(TAIPEI_TZ)
+        return datetime.now(_get_tz())
 
 
 def format_taipei_date_label(dt: datetime) -> str:
-    """產出如 '2026年12月17日' 之標準台北當日標籤。"""
-    local = dt.astimezone(TAIPEI_TZ)
+    """產出如 '2026年12月17日' 之標準站點當日標籤。"""
+    local = dt.astimezone(_get_tz())
     return f"{local.year}年{local.month:02d}月{local.day:02d}日"
 
 
@@ -73,7 +81,7 @@ def parse_rfc822_datetime(raw_str: str) -> datetime | None:
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M"):
         try:
             dt = datetime.strptime(s, fmt)
-            return dt.replace(tzinfo=TAIPEI_TZ)
+            return dt.replace(tzinfo=_get_tz())
         except Exception:
             continue
     return None
@@ -100,7 +108,7 @@ def filter_same_day_news(
     """
     嚴格過濾新聞清單：僅保留發布時間符合台北當日日期之有效報導。
     """
-    target_date = target_dt.astimezone(TAIPEI_TZ).date()
+    target_date = target_dt.astimezone(_get_tz()).date()
     valid_items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
 
@@ -117,7 +125,7 @@ def filter_same_day_news(
         if pub_dt is None:
             continue
 
-        pub_taipei = pub_dt.astimezone(TAIPEI_TZ)
+        pub_taipei = pub_dt.astimezone(_get_tz())
         if pub_taipei.date() != target_date:
             continue
 
@@ -160,7 +168,7 @@ def format_news_items_for_prompt(items: list[dict[str, Any]], max_items: int = 3
 
 def _load_existing_summary(docs_dir: str, target_dt: datetime, *, dry_run: bool = False) -> dict[str, Any] | None:
     """讀取同日既有 `ai_summary_24h`，供增量繼承微調使用。"""
-    target_date = target_dt.astimezone(TAIPEI_TZ).date()
+    target_date = target_dt.astimezone(_get_tz()).date()
     status_obj: dict[str, Any] = {}
     if not dry_run:
         try:
@@ -187,8 +195,9 @@ def _load_existing_summary(docs_dir: str, target_dt: datetime, *, dry_run: bool 
     if not raw_ts:
         return None
     try:
+        tz = _get_tz()
         ts_dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
-        ts_dt = ts_dt.replace(tzinfo=TAIPEI_TZ) if ts_dt.tzinfo is None else ts_dt.astimezone(TAIPEI_TZ)
+        ts_dt = ts_dt.replace(tzinfo=tz) if ts_dt.tzinfo is None else ts_dt.astimezone(tz)
     except ValueError:
         return None
     if ts_dt.date() != target_date:
@@ -206,7 +215,8 @@ def _load_local_same_day_news(
     """自當日已去情緒化的 `editions/YY/MM/DD/latest.json` 抽出精簡條目（可指定只取 `since_iso` 之後的新進展）。"""
     from tools.tool_storage import load_json_dict, resolve_path
 
-    yymmdd = target_dt.astimezone(TAIPEI_TZ).strftime("%y/%m/%d")
+    tz = _get_tz()
+    yymmdd = target_dt.astimezone(tz).strftime("%y/%m/%d")
     day_path = resolve_path(f"{docs_dir.rstrip('/')}/editions/{yymmdd}/latest.json")
     payload = load_json_dict(day_path)
     if not isinstance(payload, dict):
@@ -224,7 +234,7 @@ def _load_local_same_day_news(
     if since_iso:
         try:
             since_dt = datetime.fromisoformat(since_iso.replace("Z", "+00:00"))
-            since_dt = since_dt.replace(tzinfo=TAIPEI_TZ) if since_dt.tzinfo is None else since_dt.astimezone(TAIPEI_TZ)
+            since_dt = since_dt.replace(tzinfo=tz) if since_dt.tzinfo is None else since_dt.astimezone(tz)
         except ValueError:
             since_dt = None
 
@@ -239,7 +249,7 @@ def _load_local_same_day_news(
         if raw_ts:
             try:
                 art_dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
-                art_dt = art_dt.replace(tzinfo=TAIPEI_TZ) if art_dt.tzinfo is None else art_dt.astimezone(TAIPEI_TZ)
+                art_dt = art_dt.replace(tzinfo=tz) if art_dt.tzinfo is None else art_dt.astimezone(tz)
                 if since_dt is not None and art_dt <= since_dt:
                     continue
                 hm = art_dt.strftime("%H:%M")
@@ -361,7 +371,9 @@ def run_summary_round1(
     if not ROUND1_PROMPT_PATH.is_file():
         raise FileNotFoundError(f"找不到第一棒提示詞文件：{ROUND1_PROMPT_PATH}")
 
-    prompt_template = ROUND1_PROMPT_PATH.read_text(encoding="utf-8")
+    from tools.tool_config import render_prompt_template
+
+    prompt_template = render_prompt_template(ROUND1_PROMPT_PATH.read_text(encoding="utf-8"))
     formatted_news = format_news_items_for_prompt(news_items, max_items=40)
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
@@ -385,7 +397,9 @@ def run_summary_round2(
     if not ROUND2_PROMPT_PATH.is_file():
         raise FileNotFoundError(f"找不到第二棒提示詞文件：{ROUND2_PROMPT_PATH}")
 
-    prompt_template = ROUND2_PROMPT_PATH.read_text(encoding="utf-8")
+    from tools.tool_config import render_prompt_template
+
+    prompt_template = render_prompt_template(ROUND2_PROMPT_PATH.read_text(encoding="utf-8"))
     formatted_news = format_news_items_for_prompt(round2_news_items, max_items=30)
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
@@ -410,6 +424,8 @@ def run_summary_incremental(
     if not INCREMENTAL_PROMPT_PATH.is_file():
         raise FileNotFoundError(f"找不到增量摘要提示詞文件：{INCREMENTAL_PROMPT_PATH}")
 
+    from tools.tool_config import render_prompt_template
+
     compact_prev = {
         "lead": str(prev_summary.get("lead_summary") or "").strip()[:220],
         "highlights": [
@@ -427,7 +443,7 @@ def run_summary_incremental(
             if isinstance(s, dict) and (s.get("headline") or s.get("summary"))
         ],
     }
-    prompt_template = INCREMENTAL_PROMPT_PATH.read_text(encoding="utf-8")
+    prompt_template = render_prompt_template(INCREMENTAL_PROMPT_PATH.read_text(encoding="utf-8"))
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
         .replace("{{PREV_SUMMARY}}", json.dumps(compact_prev, ensure_ascii=False, separators=(",", ":")))
@@ -480,7 +496,7 @@ def validate_and_normalize_summary(
     if not lead and not cleaned_highlights:
         return None
 
-    now_iso = now_dt.astimezone(TAIPEI_TZ).isoformat(timespec="seconds")
+    now_iso = now_dt.astimezone(_get_tz()).isoformat(timespec="seconds")
     window_label = str(inner.get("window_label") or f"{date_label} 重點摘要").strip()
 
     return {
@@ -562,7 +578,11 @@ def run_summary_24h_pipeline(
         usage_out.setdefault("total_tokens", 0)
     run_dt = target_dt or _now_taipei()
     date_label = format_taipei_date_label(run_dt)
-    print(f"=== 開始執行 24 小時新聞摘要管線｜目標台北日期：{date_label} ===")
+    from tools.tool_config import get_region_context, get_summary_24h_queries
+
+    region_ctx = get_region_context()
+    query_sets = get_summary_24h_queries(date_label)
+    print(f"=== 開始執行 24 小時新聞摘要管線｜目標日期（{region_ctx['region_name']}）：{date_label} ===")
 
     try:
         from tools.tool_ai import GEMMA_SEMANTIC_MODELS
@@ -578,7 +598,7 @@ def run_summary_24h_pipeline(
     if use_incremental and not force_full and inherited_summary:
         since_iso = str(inherited_summary.get("updated_at") or "").strip()
         delta_items = _load_local_same_day_news(docs_dir, run_dt, since_iso=since_iso, max_items=15)
-        inc_queries = [f"台灣 最新焦點新聞 {date_label}", "台灣 重大政策 民生"]
+        inc_queries = query_sets["incremental"]
         bing_delta = fetch_bing_news_queries(inc_queries, run_dt, allow_google_fallback=False)
         seen_titles = {str(x.get("title") or "").strip() for x in delta_items if x.get("title")}
         for b_it in bing_delta:
@@ -616,12 +636,8 @@ def run_summary_24h_pipeline(
         return updated_summary
 
     local_items = _load_local_same_day_news(docs_dir, run_dt, max_items=20) if not dry_run else []
-    round1_queries = [
-        f"台灣 今日新聞 熱門話題 {date_label}",
-        "台灣 網路輿論風向 熱門議題",
-        "PTT Threads 熱門討論",
-    ]
-    print("[第 1 輪] 向 Bing 搜尋 3 組關鍵字並過濾非當日條目...")
+    round1_queries = query_sets["round1"]
+    print(f"[第 1 輪] 向 Bing 搜尋 {len(round1_queries)} 組關鍵字並過濾非當日條目...")
     bing_items = fetch_bing_news_queries(round1_queries, run_dt, allow_google_fallback=(len(local_items) < 8))
     round1_items: list[dict[str, Any]] = list(local_items)
     seen_r1 = {str(x.get("title") or "").strip() for x in round1_items if x.get("title")}
@@ -633,8 +649,8 @@ def run_summary_24h_pipeline(
     print(f"[第 1 輪] 合併本地 {len(local_items)} 筆 + 檢索 {len(bing_items)} 筆 -> 共 {len(round1_items)} 篇今日有效報導。")
 
     if not round1_items:
-        print("[警告] 第一輪未檢索到當日報導，改以台灣焦點補充關鍵字重試...")
-        fallback_queries = ["台灣 重點新聞 今日焦點", "立法院 行政院 民生 今日"]
+        print(f"[警告] 第一輪未檢索到當日報導，改以{region_ctx['region_name']}焦點補充關鍵字重試...")
+        fallback_queries = query_sets["fallback"]
         round1_items = fetch_bing_news_queries(fallback_queries, run_dt)
         print(f"[第 1 輪補充] 過濾後取得 {len(round1_items)} 篇當日有效報導。")
 

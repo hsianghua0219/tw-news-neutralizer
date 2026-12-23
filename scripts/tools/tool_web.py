@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 from tools.tool_ai import compact_text
+from tools.tool_config import get_region_context
 from tools.tool_rss import normalize_external_image_url
 
 try:
@@ -27,13 +28,25 @@ try:
 except Exception:
     trafilatura = None
 
+_BASE_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
 _HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": _BASE_USER_AGENT,
     "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
 }
+
+
+def _build_request_headers() -> dict[str, str]:
+    try:
+        accept_lang = get_region_context().get("accept_language") or _HEADERS["Accept-Language"]
+    except Exception:
+        accept_lang = _HEADERS["Accept-Language"]
+    return {
+        "User-Agent": _BASE_USER_AGENT,
+        "Accept-Language": accept_lang,
+    }
 
 _OG_IMAGE_PATTERNS = (
     re.compile(r'<meta[^>]+(?:property|name)\s*=\s*["\']og:image(?::url)?["\'][^>]+content\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE),
@@ -86,7 +99,7 @@ def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
     target = _unwrap_news_redirect_url(url)
     if not _is_valid_http_url(target) or "news.google.com" in target.lower():
         return ""
-    req = Request(target, headers=_HEADERS)
+    req = Request(target, headers=_build_request_headers())
     try:
         with urlopen(req, timeout=timeout_sec) as resp:
             ctype = str(resp.headers.get("Content-Type") or "").lower()
@@ -105,7 +118,7 @@ def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
 
 
 def _fetch_xml_root(url: str, timeout_sec: float = 6.0) -> ET.Element | None:
-    req = Request(url, headers=_HEADERS)
+    req = Request(url, headers=_build_request_headers())
     try:
         with urlopen(req, timeout=timeout_sec) as resp:
             raw = resp.read()
@@ -133,7 +146,11 @@ def search_bing_news_rss(
     kw = " ".join(str(keyword or "").split()).strip()
     if not kw:
         return []
-    url = f"https://www.bing.com/news/search?q={quote(kw)}&format=rss&setlang=zh-Hant&mkt=zh-TW"
+    ctx = get_region_context()
+    url = (
+        f"https://www.bing.com/news/search?q={quote(kw)}&format=rss"
+        f"&setlang={quote(ctx['bing_setlang'])}&mkt={quote(ctx['bing_mkt'])}"
+    )
     root = _fetch_xml_root(url, timeout_sec=timeout_sec)
     if root is None:
         return []
@@ -165,7 +182,7 @@ def search_bing_news_rss(
             "keyword": kw,
             "engine": "bing",
             "title": title,
-            "source": source or "Bing新聞",
+            "source": source or ctx["fallback_bing_source"],
             "url": link,
             "image": image_url,
             "published_at": pub_date,
@@ -195,7 +212,11 @@ def search_google_news_rss(
     kw = " ".join(str(keyword or "").split()).strip()
     if not kw:
         return []
-    url = f"https://news.google.com/rss/search?q={quote(kw)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    ctx = get_region_context()
+    url = (
+        f"https://news.google.com/rss/search?q={quote(kw)}"
+        f"&hl={quote(ctx['google_hl'])}&gl={quote(ctx['google_gl'])}&ceid={ctx['google_ceid']}"
+    )
     root = _fetch_xml_root(url, timeout_sec=timeout_sec)
     if root is None:
         return []
@@ -224,7 +245,7 @@ def search_google_news_rss(
             "keyword": kw,
             "engine": "google",
             "title": title,
-            "source": source or "Google新聞",
+            "source": source or ctx["fallback_google_source"],
             "url": link,
             "published_at": pub_date,
             "snippet": snippet,

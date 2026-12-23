@@ -30,6 +30,9 @@
     getFilteredEmergencyAlerts,
     getIntroFocusItems,
     normalizeSafeArticleFile,
+    getSiteConfig,
+    getSiteBrand,
+    getSiteTimezone,
     getCoreRssPublishers,
     resolvePublisherInfo,
     resolvePublisherDisplayName,
@@ -518,6 +521,8 @@
 
     if (storageUi) {
       const stStorage = st?.storage || {};
+      const storageMode = String(stStorage.mode || "").trim().toLowerCase();
+      const isLocalJson = storageMode === "local_json";
       const gh = state.githubMeta;
       const capMb = Number(
         stStorage.quota_mb ?? stStorage.total_mb ?? st?.repo_quota_mb ?? DEFAULT_STORAGE_CAP_MB
@@ -534,13 +539,23 @@
         const remainingMb = Math.max(0, safeCap - clampedUsed);
         const pct = Math.min(100, Math.max(0, (clampedUsed / safeCap) * 100));
 
-        storageUi.sourceEl.textContent = gh?.fullName ? `GitHub · ${gh.fullName}` : "系統紀錄";
+        storageUi.sourceEl.textContent = gh?.fullName
+          ? `GitHub · ${gh.fullName}`
+          : isLocalJson
+            ? "本地 JSON"
+            : "系統紀錄";
         storageUi.figuresEl.textContent = `已使用 ${formatMb(clampedUsed)}（${pct.toFixed(1)}%）／ 剩餘 ${formatMb(remainingMb)}（基準 ${formatMb(safeCap)}）`;
         storageUi.fillEl.style.width = `${pct.toFixed(1)}%`;
         storageUi.trackEl.setAttribute("aria-valuenow", pct.toFixed(1));
       } else {
-        storageUi.sourceEl.textContent = state.githubRepo ? `GitHub · ${state.githubRepo}` : "GitHub";
-        storageUi.figuresEl.textContent = `已使用 — ／ 剩餘 —（基準 ${formatMb(safeCap)}）`;
+        storageUi.sourceEl.textContent = state.githubRepo
+          ? `GitHub · ${state.githubRepo}`
+          : isLocalJson
+            ? "本地 JSON"
+            : "本地靜態檔案";
+        storageUi.figuresEl.textContent = isLocalJson
+          ? `本地檔案模式 · 基準 ${formatMb(safeCap)}`
+          : `已使用 — ／ 剩餘 —（基準 ${formatMb(safeCap)}）`;
         storageUi.fillEl.style.width = "0%";
         storageUi.trackEl.setAttribute("aria-valuenow", "0");
       }
@@ -551,7 +566,11 @@
       const syncStr = syncTs ? formatTime(syncTs) : "待每日同步";
       const retentionStr = String(stStorage.retention_policy || st?.retention_policy || "滾動歸檔").trim();
       const quotaStatusStr = String(st?.quota_status || "正常 · 達上限時停更並保留既有歸檔").trim();
-      storageUi.metaEl.textContent = `最近更新：${updatedStr} · GitHub 日同步：${syncStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
+      if (isLocalJson || (!state.githubRepo && !gh && !st?.last_github_sync_at)) {
+        storageUi.metaEl.textContent = `最近更新：${updatedStr} · 儲存模式：本地 JSON · 保留：${retentionStr}`;
+      } else {
+        storageUi.metaEl.textContent = `最近更新：${updatedStr} · GitHub 日同步：${syncStr} · 保留：${retentionStr} · 配額：${quotaStatusStr}`;
+      }
     }
   }
 
@@ -651,14 +670,24 @@
   function renderAboutPage() {
     if (!els.storyList) return;
 
-    const pipelineHtml = TECH_PIPELINE_STEPS.map(
+    const brandCfg = typeof getSiteBrand === "function" ? getSiteBrand() : state.siteConfig?.brand || {};
+    const pipelineSteps =
+      Array.isArray(brandCfg.pipeline_steps) && brandCfg.pipeline_steps.length
+        ? brandCfg.pipeline_steps
+        : TECH_PIPELINE_STEPS;
+    const credits =
+      Array.isArray(brandCfg.credits) && brandCfg.credits.length
+        ? brandCfg.credits
+        : RESOURCE_CREDITS;
+
+    const pipelineHtml = pipelineSteps.map(
       (step, idx) =>
         `<span class="pipeline-step">${escapeHtml(step)}</span>${
-          idx < TECH_PIPELINE_STEPS.length - 1 ? `<span class="pipeline-arrow" aria-hidden="true">→</span>` : ""
+          idx < pipelineSteps.length - 1 ? `<span class="pipeline-arrow" aria-hidden="true">→</span>` : ""
         }`
     ).join("");
 
-    const creditCardsHtml = RESOURCE_CREDITS.map((c) => {
+    const creditCardsHtml = credits.map((c) => {
       if (c.anchorTarget) {
         return `
           <button type="button" class="about-item-card about-item-card--btn" data-scroll-anchor="${escapeHtml(c.anchorTarget)}">
@@ -787,8 +816,9 @@
       const fallback = state.editionDateYYMMDD || getTaipeiTodayYYMMDD();
       return { key: fallback, label: fallback, level: "day" };
     }
+    const tz = typeof getSiteTimezone === "function" ? getSiteTimezone() : "Asia/Taipei";
     const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Taipei",
+      timeZone: tz,
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
@@ -871,9 +901,10 @@
       (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length > 0);
 
     const oldest = nodes[total - 1];
+    const tz = typeof getSiteTimezone === "function" ? getSiteTimezone() : "Asia/Taipei";
     const originStamp = oldest?.timestamp
       ? formatFullEditionDate(
-          new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "2-digit", month: "2-digit", day: "2-digit" })
+          new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "2-digit", month: "2-digit", day: "2-digit" })
             .format(new Date(oldest.timestamp))
             .replace(/-/g, "/")
         )
@@ -1671,7 +1702,13 @@
     const expiredBtn = els.introEmergencyExpiredToggle;
     if (!block || !listEl) return;
 
+    const alertsCfg = (typeof getSiteConfig === "function" ? getSiteConfig() : state.siteConfig)?.frontend?.alerts || {};
+    if (alertsCfg.enabled === false) {
+      block.hidden = true;
+      return;
+    }
     block.hidden = false;
+    const srcName = String(alertsCfg.source_name || "NCDR").trim();
 
     if (!state.introEmergencyLoaded) {
       block.classList.add("is-collapsed");
@@ -1703,7 +1740,7 @@
       listEl.innerHTML = `
         <div class="intro-emergency-error-log" role="alert">
           <div class="intro-emergency-error-title">無法取得急難快報來源資料</div>
-          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || "NCDR CSV 讀取失敗。")}</p>
+          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || `${srcName || "示警"} CSV 讀取失敗。`)}</p>
           <pre class="intro-emergency-error-detail">${escapeHtml(
             `[ERROR LOG] ${errInfo.timestamp || ""}\nURL: ${errInfo.url || ""}\nDetail: ${errInfo.detail || "Unknown error"}`
           )}</pre>
@@ -1784,8 +1821,9 @@
 
     const updatedStr = state.introEmergencyUpdatedAt ? formatTime(state.introEmergencyUpdatedAt) : "";
     if (metaEl) {
+      const prefix = srcName ? `${srcName} ` : "";
       const baseMeta = activeAlerts.length
-        ? `NCDR 生效中 ${activeAlerts.length} 則`
+        ? `${prefix}生效中 ${activeAlerts.length} 則`
         : "目前無有效示警";
       metaEl.textContent = updatedStr ? `${baseMeta} · 更新 ${updatedStr}` : baseMeta;
     }
@@ -1879,14 +1917,27 @@
   }
 
   function renderIntroWeatherBlock() {
+    const weatherBlock = els.introWeatherBlock || document.getElementById("intro-weather-block");
     const gridEl = els.introWeatherGrid;
     const metaEl = els.introWeatherMeta;
     const noteEl = els.introWeatherNote;
     if (!gridEl) return;
 
+    const weatherCfg = (typeof getSiteConfig === "function" ? getSiteConfig() : state.siteConfig)?.frontend?.weather || {};
+    const hasLocations = Array.isArray(weatherCfg.locations) && weatherCfg.locations.length > 0;
+    if (weatherCfg.enabled === false || !hasLocations) {
+      if (weatherBlock) weatherBlock.hidden = true;
+      return;
+    }
+    if (weatherBlock) weatherBlock.hidden = false;
+
+    const regionLabel = String(weatherCfg.region_label || "全臺綜合").trim() || "全臺綜合";
+    const sourceLabel = String(weatherCfg.source_label || "Open-Meteo").trim() || "Open-Meteo";
+    const emptyMsg = String(weatherCfg.empty_message || `暫時無法取得${regionLabel}七日氣象資料。`).trim();
+
     const w = state.introWeather;
     if (!w || !Array.isArray(w.days) || !w.days.length) {
-      if (metaEl) metaEl.textContent = "Open-Meteo · 全臺綜合";
+      if (metaEl) metaEl.textContent = `${sourceLabel} · ${regionLabel}`;
       if (noteEl) {
         noteEl.hidden = true;
         noteEl.textContent = "";
@@ -1903,12 +1954,12 @@
         `).join("");
         return;
       }
-      gridEl.innerHTML = `<div class="intro-weather-empty">暫時無法取得全臺七日氣象資料。</div>`;
+      gridEl.innerHTML = `<div class="intro-weather-empty">${escapeHtml(emptyMsg)}</div>`;
       return;
     }
 
     if (metaEl) {
-      metaEl.textContent = `${w.regionLabel || "全臺綜合"} · ${w.source || "Open-Meteo"}`;
+      metaEl.textContent = `${w.regionLabel || regionLabel} · ${w.source || sourceLabel}`;
     }
     if (noteEl) {
       if (w.summaryNote) {

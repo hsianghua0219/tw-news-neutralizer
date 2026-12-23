@@ -118,10 +118,12 @@ def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None]:
 
 
 def get_storage_mode() -> str:
-    """回傳目前儲存模式：`git_branches`（預設純 Git 三分支）或 `firestore`（舊版全雲端資料庫後備模式）。"""
+    """回傳目前儲存模式：`git_branches`（預設純 Git 三分支）、`local_json`（本地靜態 JSON）或 `firestore`。"""
     raw = str(os.environ.get("STORAGE_MODE") or "git_branches").strip().lower()
     if raw in {"firestore", "firebase", "db"}:
         return "firestore"
+    if raw in {"local_json", "local", "json"}:
+        return "local_json"
     return "git_branches"
 
 

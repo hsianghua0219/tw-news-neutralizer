@@ -446,10 +446,88 @@
     },
   ];
 
-  function syncFrequentPresetsStorage() {
+  let activePresetsCache = { ref: null, list: FREQUENT_COVER_PRESETS };
+  let activeTopicRulesCache = { ref: null, list: NON_PERSON_TOPIC_QUERY_RULES };
+
+  function getCoversConfig() {
+    return (typeof window !== "undefined" && window.TonerApp?.state?.siteConfig?.frontend?.covers) || {};
+  }
+
+  function compileConfigRegex(pattern, flags = "") {
+    const clean = String(pattern || "").trim();
+    if (!clean) return null;
+    try {
+      return new RegExp(clean, String(flags || ""));
+    } catch {
+      return null;
+    }
+  }
+
+  function getActiveCategoryQueries() {
+    const overrides = getCoversConfig()?.category_queries;
+    if (!overrides || typeof overrides !== "object") return CATEGORY_QUERY_MAP;
+    return { ...CATEGORY_QUERY_MAP, ...overrides };
+  }
+
+  function getActiveCuratedFallbacks() {
+    const overrides = getCoversConfig()?.curated_fallbacks;
+    if (!overrides || typeof overrides !== "object") return CURATED_OPEN_SOURCE_FALLBACKS;
+    return { ...CURATED_OPEN_SOURCE_FALLBACKS, ...overrides };
+  }
+
+  function getActiveFrequentPresets() {
+    const coversCfg = getCoversConfig();
+    if (activePresetsCache.ref === coversCfg) return activePresetsCache.list;
+
+    const rawCustoms = Array.isArray(coversCfg?.frequent_presets) ? coversCfg.frequent_presets : [];
+    const customPresets = [];
+    for (const item of rawCustoms) {
+      if (!item || typeof item !== "object") continue;
+      const urls = Array.isArray(item.urls) ? item.urls.map((u) => String(u || "").trim()).filter(Boolean) : [];
+      if (!urls.length) continue;
+      const flags = String(item.flags || "");
+      const re = item.pattern ? compileConfigRegex(item.pattern, flags) : null;
+      const countryRe = item.country_pattern ? compileConfigRegex(item.country_pattern, flags) : null;
+      const topicRe = item.topic_pattern ? compileConfigRegex(item.topic_pattern, flags) : null;
+      if (!re && !(countryRe && topicRe)) continue;
+      customPresets.push({
+        id: String(item.id || `custom_${customPresets.length}`).trim(),
+        label: String(item.label || "").trim(),
+        tier: Number(item.tier || 3),
+        re,
+        countryRe,
+        topicRe,
+        titleOnly: Boolean(item.titleOnly),
+        urls,
+        _fromConfig: true,
+      });
+    }
+
+    let merged = [];
+    if (coversCfg?.replace_default_presets === true) {
+      const prefixes = Array.isArray(coversCfg.keep_global_preset_prefixes)
+        ? coversCfg.keep_global_preset_prefixes.map((p) => String(p || "").trim()).filter(Boolean)
+        : [];
+      const keptDefaults = prefixes.length
+        ? FREQUENT_COVER_PRESETS.filter((p) => prefixes.some((px) => p.id.startsWith(px)))
+        : [];
+      const customIds = new Set(customPresets.map((p) => p.id));
+      merged = [...customPresets, ...keptDefaults.filter((p) => !customIds.has(p.id))];
+    } else if (customPresets.length) {
+      const customIds = new Set(customPresets.map((p) => p.id));
+      merged = [...customPresets, ...FREQUENT_COVER_PRESETS.filter((p) => !customIds.has(p.id))];
+    } else {
+      merged = FREQUENT_COVER_PRESETS;
+    }
+
+    activePresetsCache = { ref: coversCfg, list: merged };
+    return merged;
+  }
+
+  function syncFrequentPresetsStorage(presetList = FREQUENT_COVER_PRESETS) {
     try {
       const compact = {};
-      for (const entry of FREQUENT_COVER_PRESETS) {
+      for (const entry of presetList) {
         compact[entry.id] = entry.urls;
       }
       localStorage.setItem(FREQUENT_COVER_PRESET_KEY, JSON.stringify({ v: 2, presets: compact }));
@@ -854,13 +932,15 @@
   }
 
   function getCuratedPhotoUrl(cat = "焦點", seedKey = "") {
-    const pool = CURATED_OPEN_SOURCE_FALLBACKS[cat] || CURATED_OPEN_SOURCE_FALLBACKS["焦點"];
+    const fallbacks = getActiveCuratedFallbacks();
+    const pool = fallbacks[cat] || fallbacks["焦點"] || CURATED_OPEN_SOURCE_FALLBACKS["焦點"];
     const idx = hashText(seedKey || cat) % pool.length;
     return pool[idx] || pool[0];
   }
 
   function getCuratedPool(cat = "焦點", seedKey = "") {
-    const pool = CURATED_OPEN_SOURCE_FALLBACKS[cat] || CURATED_OPEN_SOURCE_FALLBACKS["焦點"];
+    const fallbacks = getActiveCuratedFallbacks();
+    const pool = fallbacks[cat] || fallbacks["焦點"] || CURATED_OPEN_SOURCE_FALLBACKS["焦點"];
     const offset = hashText(seedKey || cat) % pool.length;
     return [...pool.slice(offset), ...pool.slice(0, offset)];
   }
@@ -1521,11 +1601,36 @@
     return list[idx] || list[0] || "";
   }
 
+  function getActiveNonPersonTopicRules() {
+    const coversCfg = getCoversConfig();
+    if (activeTopicRulesCache.ref === coversCfg) return activeTopicRulesCache.list;
+
+    const rawRules = Array.isArray(coversCfg?.topic_query_rules) ? coversCfg.topic_query_rules : [];
+    const customRules = [];
+    for (const r of rawRules) {
+      if (!r || typeof r !== "object") continue;
+      const re = compileConfigRegex(r.pattern, r.flags || "");
+      const queries = Array.isArray(r.queries) ? r.queries.map((q) => String(q || "").trim()).filter(Boolean) : [];
+      if (re && queries.length) customRules.push({ re, queries });
+    }
+
+    let merged;
+    if (coversCfg?.replace_default_presets === true && Array.isArray(coversCfg?.topic_query_rules)) {
+      merged = customRules;
+    } else if (customRules.length) {
+      merged = [...customRules, ...NON_PERSON_TOPIC_QUERY_RULES];
+    } else {
+      merged = NON_PERSON_TOPIC_QUERY_RULES;
+    }
+    activeTopicRulesCache = { ref: coversCfg, list: merged };
+    return merged;
+  }
+
   function extractSafeNonPersonTopicQueries(item, tags = []) {
     const segments = collectTextSegmentsFromItem(item).map((s) => s.text).join(" ");
     const combinedText = `${segments} ${tags.join(" ")}`;
     const queries = [];
-    for (const rule of NON_PERSON_TOPIC_QUERY_RULES) {
+    for (const rule of getActiveNonPersonTopicRules()) {
       if (rule.re.test(combinedText)) {
         for (const q of rule.queries) {
           if (!queries.includes(q)) queries.push(q);
@@ -1544,10 +1649,11 @@
     const headText = `${title} ${tagsStr}`.trim();
     const bodyText = collectTextSegmentsFromItem(item).map((s) => s.text).join(" ");
     const combinedText = `${headText} ${cat} ${bodyText}`.trim();
-    const storedMap = loadFrequentPresetsOverride();
+    const activePresets = getActiveFrequentPresets();
+    const storedMap = getCoversConfig()?.frequent_presets ? null : loadFrequentPresetsOverride();
 
     const hits = [];
-    for (const preset of FREQUENT_COVER_PRESETS) {
+    for (const preset of activePresets) {
       const tier = Number(preset.tier || 3);
 
       // Tier 2（國家＋主題細分類）：須同時符合國家與該領域分類關鍵字
@@ -1589,7 +1695,7 @@
     const out = [];
     const seen = new Set();
     for (const { preset } of hits) {
-      const baseUrls = (storedMap && Array.isArray(storedMap[preset.id]) && storedMap[preset.id].length)
+      const baseUrls = (!preset._fromConfig && storedMap && Array.isArray(storedMap[preset.id]) && storedMap[preset.id].length)
         ? storedMap[preset.id]
         : preset.urls;
       const urls = baseUrls.length > 1
@@ -1669,7 +1775,8 @@
 
     // 4. 分類 Wikimedia Commons 非人物開源建築與景觀搜尋
     if (ordered.length < 2) {
-      const queries = CATEGORY_QUERY_MAP[cat] || CATEGORY_QUERY_MAP["焦點"];
+      const activeCatQueries = getActiveCategoryQueries();
+      const queries = activeCatQueries[cat] || activeCatQueries["焦點"] || CATEGORY_QUERY_MAP["焦點"];
       const queryList = Array.isArray(queries) ? queries : [queries];
       for (const q of queryList) {
         const commonsUrls = await searchWikimediaCandidates(q);
@@ -1761,11 +1868,12 @@
   async function warmFrequentCoverCache() {
     if (frequentCacheWarmed || isLowBandwidthMode()) return;
     frequentCacheWarmed = true;
-    syncFrequentPresetsStorage();
+    const activePresets = getActiveFrequentPresets();
+    syncFrequentPresetsStorage(activePresets);
 
     const targetUrls = [];
     const seen = new Set();
-    for (const preset of FREQUENT_COVER_PRESETS) {
+    for (const preset of activePresets) {
       if (Number(preset.tier || 3) > 3) continue;
       const primary = preset.urls[0];
       if (!primary) continue;

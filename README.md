@@ -44,7 +44,7 @@
 
 新聞資訊往往分散於不同媒體，報導角度、標題措辭與脈絡完整度各有差異。**臺灣觀聞摘錄**透過自動化管線，將分散的線索整理成具備事件脈絡、來源依據與多方觀點的閱讀內容。
 
-本專案以減少主觀選題干預為設計方向，但不宣稱 AI 能完全消除偏見或保證絕對客觀。目前仍處於自洽運作的獨立站點階段，尚未公版化。
+本專案以減少主觀選題干預為設計方向，但不宣稱 AI 能完全消除偏見或保證絕對客觀。專案現已支援透過單一設定檔（`site.config.json`）與 `.env` 進行本地公版化部署，同時完整保留「臺灣觀聞摘錄 T.O.N.E.R.」線上版本與品牌識別。
 
 ### 核心理念
 
@@ -139,6 +139,53 @@ flowchart LR
 - **本機偏好設定**：閱讀主題、字體與字級僅保存在使用者瀏覽器。
 
 完整安全規格見 [security_spec.md](./security_spec.md)。
+
+---
+
+## 本地自建與公版化部署（Bring Your Own Key）
+
+除了官方「臺灣觀聞摘錄（T.O.N.E.R.）」線上版之外，本專案支援以**單一 JSON 設定檔 ＋ `.env` 金鑰檔**方式快速移作其他地區或主題的新聞蒐集與閱讀站台（無需修改主程式或連結雲端資料庫）：
+
+### 1. 設定 Gemini API 金鑰
+
+```bash
+cp .env.example .env
+```
+
+編輯 `.env`，填入自己的 Gemini API 金鑰（可共用單一 `GEMINI_API_KEY`，亦可依階段拆分 `GEMINI_KEY_SCOUT` 與 `GEMINI_KEY_WRITER`）：
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+STORAGE_MODE=local_json
+```
+
+### 2. 調整站點與地區設定檔
+
+- 預設設定檔為根目錄 [`site.config.json`](./site.config.json)（臺灣觀聞摘錄）。
+- 參考範例 [`examples/site.config.hk.json`](./examples/site.config.hk.json)（香港版「香江觀聞摘錄」），可透過單一 JSON 調整以下項目：
+  - `brand`：網站名稱、副標、社群分享字尾、頁首吉祥物顯示與「關於」頁流程／致謝清單。
+  - `region`：目標地區名稱、IANA 時區（如 `Asia/Hong_Kong`）、Bing／Google News 語系參數、硬新聞關鍵字與去重停用詞。
+  - `sources`：自訂 RSS 訂閱清單、新聞來源識別（`publishers`）與聚合平台清單。
+  - `frontend`：各區氣象座標（Open-Meteo）、災防示警（可關閉或更換來源）與 Wikimedia 開源封面圖關鍵字規則。
+
+### 3. 一鍵收集與本地預覽
+
+```bash
+# 啟動預設設定（台灣版）執行一輪收集並開啟本地預覽 http://127.0.0.1:8080/
+python3 local_run.py
+
+# 套用香港設定檔執行一輪測試抓取（不消耗 AI 額度）
+python3 local_run.py --config examples/site.config.hk.json --dry-run --once
+
+# 套用香港設定檔執行完整收集並啟動本地預覽伺服器
+python3 local_run.py --config examples/site.config.hk.json
+
+# 每 60 分鐘自動收集並持續提供本地預覽
+python3 local_run.py --config examples/site.config.hk.json --loop 60
+
+# 僅啟動靜態閱讀器預覽（不執行後端收集）
+python3 local_run.py --serve-only --port 8080
+```
 
 ---
 

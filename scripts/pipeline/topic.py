@@ -27,6 +27,7 @@ from tools.tool_ai import (
     compact_text,
     create_genai_client,
     extract_usage,
+    get_site_tz,
     load_prompt_text,
     now_taipei,
     parse_iso_taipei,
@@ -833,7 +834,7 @@ def run_topic_tracker(
     """
     base_dt = run_dt or now_taipei()
     now_iso = base_dt.isoformat(timespec="seconds")
-    today_str = base_dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d")
+    today_str = base_dt.astimezone(get_site_tz()).strftime("%Y-%m-%d")
 
     store_path = resolve_path(topics_file)
     pool_path = resolve_path(pool_file)

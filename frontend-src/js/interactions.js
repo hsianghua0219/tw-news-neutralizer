@@ -35,6 +35,10 @@
     normalizeSafeArticleFile,
     buildArticleShareUrl,
     parseArticleDeepLink,
+    loadSiteConfig,
+    applySiteConfigToDom,
+    getSiteBrand,
+    escapeHtml,
   } = window.TonerApp;
 
   const titleScrollByFp = new Map();
@@ -230,7 +234,10 @@
     const shareUrl =
       typeof buildArticleShareUrl === "function" ? buildArticleShareUrl(mergedItem, fp) : window.location.href;
     if (!shareUrl) return;
-    const title = String(mergedItem.title || "臺灣觀聞摘錄報導").trim();
+    const brand = typeof getSiteBrand === "function" ? getSiteBrand() : {};
+    const brandName = String(brand?.name || "臺灣觀聞摘錄").trim();
+    const shareSuffix = String(brand?.share_suffix || brandName).trim();
+    const title = String(mergedItem.title || `${brandName}報導`).trim();
 
     const isCoarsePointer =
       typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
@@ -239,7 +246,7 @@
       try {
         await navigator.share({
           title,
-          text: `${title}｜臺灣觀聞摘錄`,
+          text: `${title}｜${shareSuffix}`,
           url: shareUrl,
         });
         return;
@@ -1148,35 +1155,39 @@
       `;
     }
 
+    const brand = typeof getSiteBrand === "function" ? getSiteBrand() : {};
+    const brandName = escapeHtml(String(brand?.name || "臺灣觀聞摘錄").trim());
+    const shortName = escapeHtml(String(brand?.short_name || brand?.name || "觀聞摘錄").trim());
+
     if (isIOS) {
       return `
-        <p class="site-dialog-lead">將「臺灣觀聞摘錄」加入 iPhone／iPad 主畫面，開啟更像原生閱讀器：</p>
+        <p class="site-dialog-lead">將「${brandName}」加入 iPhone／iPad 主畫面，開啟更像原生閱讀器：</p>
         <ol class="site-dialog-steps">
           <li>點擊 Safari 工具列上的<strong>「分享」</strong>圖示
             <svg class="inline-guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg>。
           </li>
           <li>往下滑動選單，選擇<strong>「加入主畫面」</strong>。</li>
-          <li>確認名稱「觀聞摘錄」後點擊右上角<strong>「新增」</strong>。</li>
+          <li>確認名稱「${shortName}」後點擊右上角<strong>「新增」</strong>。</li>
         </ol>
       `;
     }
 
     if (isAndroid) {
       return `
-        <p class="site-dialog-lead">將「臺灣觀聞摘錄」安裝至手機主畫面，方便隨時閱讀即時焦點新聞：</p>
+        <p class="site-dialog-lead">將「${brandName}」安裝至手機主畫面，方便隨時閱讀即時焦點新聞：</p>
         <ol class="site-dialog-steps">
           <li>點擊瀏覽器右上角的<strong>「⋮」選單</strong>。</li>
           <li>選擇<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong>。</li>
-          <li>依照畫面確認即可在桌面看到「觀聞摘錄」圖示。</li>
+          <li>依照畫面確認即可在桌面看到「${shortName}」圖示。</li>
         </ol>
       `;
     }
 
     return `
-      <p class="site-dialog-lead">將「臺灣觀聞摘錄」加入主畫面或桌面捷徑：</p>
+      <p class="site-dialog-lead">將「${brandName}」加入主畫面或桌面捷徑：</p>
       <ol class="site-dialog-steps">
         <li>點擊瀏覽器網址列右側的<strong>「安裝」圖示</strong>，或開啟瀏覽器選單。</li>
-        <li>選擇<strong>「安裝臺灣觀聞摘錄」</strong>或<strong>「加入主畫面」</strong>即可快速啟動。</li>
+        <li>選擇<strong>「安裝${brandName}」</strong>或<strong>「加入主畫面」</strong>即可快速啟動。</li>
       </ol>
     `;
   }
@@ -1307,6 +1318,19 @@
     if (pendingDeepLink?.fp) {
       await tryResolvePendingDeepLink({ isFinalAttempt: false });
     }
+
+    if (typeof loadSiteConfig === "function") {
+      await loadSiteConfig().catch(() => null);
+    }
+    if (typeof applySiteConfigToDom === "function") {
+      applySiteConfigToDom();
+    }
+    renderIntroDashboard();
+    if (state.view === "about") {
+      renderStories();
+    }
+    syncEmergencyTickerTimer();
+    requestAnimationFrame(syncNavDockState);
 
     const ncdrPromise = loadNcdrActiveAlerts(() => {
       renderIntroEmergencyBlock();
