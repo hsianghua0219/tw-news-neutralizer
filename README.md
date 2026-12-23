@@ -143,7 +143,7 @@ flowchart LR
 ---
 
 ## 本地自建與公版異地部署（Bring Your Own Key）
-
+（老實說只做了框架出來，部署/復刻能不能跑通我沒測）
 除了官方「臺灣觀聞摘錄（T.O.N.E.R.）」線上版之外，整個專案（主程式、公版提示詞 [`prompts/`](./prompts/) 與純靜態閱讀器 [`docs/`](./docs/)）已全面公版化，地區設定皆透過 [`profiles/`](./profiles/) 獨立封裝：
 
 - [`profiles/zh-tw/`](./profiles/zh-tw/)：臺灣線上版專屬套件（含 `site.config.json`、臺灣媒體註冊表、臺灣專屬提示詞及品牌前端覆寫與 PWA 圖示）。
