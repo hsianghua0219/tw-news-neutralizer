@@ -153,10 +153,16 @@ def filter_same_day_news(
         )
         source = str(item.get("source") or item.get("publisher") or "").strip()
 
+        try:
+            from tools.tool_config import get_prompt_profile
+            _is_tw = get_prompt_profile() == "taiwan"
+        except Exception:
+            _is_tw = True
+
         valid_items.append({
             "title": title,
             "url": link,
-            "source": source or "新聞媒體",
+            "source": source or ("新聞媒體" if _is_tw else "News Media"),
             "pub_date_taipei": pub_taipei.strftime("%Y-%m-%d %H:%M"),
             "description": desc,
         })
@@ -166,11 +172,16 @@ def filter_same_day_news(
 
 def format_news_items_for_prompt(items: list[dict[str, Any]], max_items: int = 35) -> str:
     """將已過濾為同日的新聞項目格式化為精簡純文字清單（省去重複日期與媒體名）。"""
+    try:
+        from tools.tool_config import get_prompt_profile
+        _is_tw = get_prompt_profile() == "taiwan"
+    except Exception:
+        _is_tw = True
     if not items:
-        return "（無新報導）"
+        return "（無新報導）" if _is_tw else "(No new reports)"
     lines = []
     for idx, it in enumerate(items[:max_items], 1):
-        title = str(it.get("title") or "無標題").strip()
+        title = str(it.get("title") or ("無標題" if _is_tw else "Untitled")).strip()
         desc = str(it.get("description") or "").strip()
         raw_pub = str(it.get("pub_date_taipei") or "").strip()
         hm = raw_pub[-5:] if len(raw_pub) >= 5 and ":" in raw_pub[-5:] else ""
@@ -420,10 +431,15 @@ def run_summary_round2(
 
     prompt_template = render_prompt_template(prompt_path.read_text(encoding="utf-8"))
     formatted_news = format_news_items_for_prompt(round2_news_items, max_items=30)
+    try:
+        from tools.tool_config import get_prompt_profile
+        no_ctx_label = "(No prior round context)" if get_prompt_profile() != "taiwan" else "（無第一輪上下文）"
+    except Exception:
+        no_ctx_label = "（無第一輪上下文）"
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
         .replace("{{CURRENT_DATE_LOCAL}}", date_label)
-        .replace("{{INTERIM_CONTEXT}}", interim_context.strip() or "（無第一輪上下文）")
+        .replace("{{INTERIM_CONTEXT}}", interim_context.strip() or no_ctx_label)
         .replace("{{ROUND2_NEWS_INPUT}}", formatted_news)
     )
 

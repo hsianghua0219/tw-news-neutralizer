@@ -118,7 +118,37 @@ _DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION = (
     "不同日期新階段、不同事件或僅背景相關判 keep_separate。"
     '僅輸出單一 JSON 物件（不需 reason）：{"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null"}]}'
 )
+_DEDUP_JUDGE_SYSTEM_INSTRUCTION_EN = (
+    "You are a secondary event-deduplication adjudicator. Determine whether A and B belong to the SAME news event "
+    "(including different angles, official responses, or rulings on the same day). Return keep_separate if they are "
+    "different stages on different dates, distinct events, or only background-related. "
+    'Output ONLY a single JSON object: {"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"concise reason"}'
+)
+_DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION_EN = (
+    "You are a batch secondary event-deduplication adjudicator. For each indexed pair A and B, determine whether they "
+    "belong to the SAME news event (including different angles or official responses on the same day); return keep_separate "
+    "for distinct dates/stages, different events, or mere background overlap. "
+    'Output ONLY a single JSON object (no reason needed): {"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null"}]}'
+)
 _TAIWAN_GATE_BATCH_SIZE = 15
+
+
+def _build_dedup_judge_instruction() -> str:
+    try:
+        if get_region_context().get("prompt_profile") != "taiwan":
+            return _DEDUP_JUDGE_SYSTEM_INSTRUCTION_EN
+    except Exception:
+        pass
+    return _DEDUP_JUDGE_SYSTEM_INSTRUCTION
+
+
+def _build_dedup_batch_judge_instruction() -> str:
+    try:
+        if get_region_context().get("prompt_profile") != "taiwan":
+            return _DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION_EN
+    except Exception:
+        pass
+    return _DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION
 
 
 def _build_region_gate_instruction() -> str:
@@ -139,17 +169,17 @@ def _build_region_gate_instruction() -> str:
     non_rel = ctx["non_relevant_examples"]
     if ctx.get("relevance_required", True):
         return (
-            f"你是{rname}新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質{rname}關聯」：\n"
-            f"- true：①主體發生於{rname}，或由{rname}政府／議會／司法／本地機構主導或直接承受後果；"
-            f"②雖在海外但直接具體衝擊{rname}（{ext}）。\n"
-            f"- false：{non_rel}。\n"
-            '僅輸出單一 JSON 物件：{"results":[{"idx":0,"region_relevant":true,"reason":"12字內依據"}]}'
+            f"You are a news edition relevance gatekeeper for {rname}. Strictly determine whether each numbered news item has concrete relevance to {rname}:\n"
+            f"- true: (1) occurs in {rname} or is led/borne by {rname} government, legislature, courts, or local institutions; "
+            f"OR (2) an overseas event with direct concrete impact on {rname} ({ext}).\n"
+            f"- false: {non_rel}.\n"
+            'Output ONLY a single JSON object: {"results":[{"idx":0,"region_relevant":true,"reason":"concise reason"}]}'
         )
     return (
-        "你是跨區域公共新聞正刊資格審查器。判斷每則編號新聞是否具公共報導價值（不設單一地區限制）：\n"
-        "- true：具實質公共影響、政策法規、民生經濟、科技產業、科學研究或重大國際事件。\n"
-        f"- false：{non_rel}。\n"
-        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"region_relevant":true,"reason":"12字內依據"}]}'
+        "You are a cross-regional public-interest news edition gatekeeper (no single-country restriction):\n"
+        "- true: substantive public impact, policy/regulation, economy/livelihood, technology/industry, science, or major international developments.\n"
+        f"- false: {non_rel}.\n"
+        'Output ONLY a single JSON object: {"results":[{"idx":0,"region_relevant":true,"reason":"concise reason"}]}'
     )
 
 
@@ -173,23 +203,23 @@ def _build_edition_gate_instruction() -> str:
     non_rel = ctx["non_relevant_examples"]
     if ctx.get("relevance_required", True):
         rel_rule = (
-            f"一、region_relevant（先判）：true 僅限①主體發生於{rname}或由{rname}機構主導／承受後果"
-            f"②海外但直接具體衝擊{rname}（{ext}）。{non_rel}皆 false。\n"
+            f"1. region_relevant (evaluate first): true ONLY if (a) it occurs in {rname} or is led/borne by {rname} institutions, "
+            f"OR (b) an overseas event with direct concrete impact on {rname} ({ext}). False for {non_rel}.\n"
         )
         scope_title = rname
     else:
         rel_rule = (
-            "一、region_relevant（先判，本站採跨區域導向、不設單一地區限制）："
-            f"凡具明確公共價值、政策產業影響或重大國際事件皆 true；僅純無公共意義娛樂花邊或{non_rel}皆 false。\n"
+            "1. region_relevant (evaluate first; global/topic mode with no single-country restriction): "
+            f"true for events with clear public value, policy/industry impact, or major international significance; false for {non_rel}.\n"
         )
-        scope_title = "公共"
+        scope_title = "public-interest"
     return (
-        f"你是{scope_title}新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
+        f"You are the unified edition qualification and quality gatekeeper for {scope_title} news. Strictly review each numbered item:\n"
         f"{rel_rule}"
-        "二、rubric（僅 new/new_stage 填，每項 0-25 整數）：impact（公共影響）、controversy（爭議多元視角）、significance（轉折延續性）、evidence（佐證厚度）。\n"
-        "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全域重大事件）。\n"
-        "四、標記「僅審關聯」之項目（append_update）只需輸出 {\"idx\":i,\"region_relevant\":bool}，免填 rubric 與其他欄位。\n"
-        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"region_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
+        "2. rubric (for new/new_stage only; integers 0-25 each): impact (public impact), controversy (multi-party debate), significance (turning point/continuity), evidence (source depth).\n"
+        "3. flags (for new/new_stage only): official_primary (first-hand government/court/regulator announcement, ruling, bill, or data), major_exclusive (high-impact single-source breaking scoop), critical_eligible (major systemic event).\n"
+        "4. Items tagged region_only (append_update) ONLY need {\"idx\":i,\"region_relevant\":bool}; omit rubric and other fields.\n"
+        'Output ONLY a single JSON object: {"results":[{"idx":0,"region_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"concise reason"}]}'
     )
 
 
@@ -849,9 +879,32 @@ def _parse_bool_flag(val: Any, default: bool = False) -> bool:
     return default
 
 
+_ENGLISH_CATEGORY_MAP: dict[str, str] = {
+    "politics": "政治",
+    "political": "政治",
+    "policy": "政策",
+    "public policy": "政策",
+    "livelihood": "民生",
+    "economy": "民生",
+    "business": "民生",
+    "finance": "民生",
+    "society": "社會",
+    "social": "社會",
+    "technology": "科技",
+    "tech": "科技",
+    "science": "科技",
+    "world": "國際",
+    "international": "國際",
+    "global": "國際",
+}
+
+
 def _normalize_category(raw: Any) -> str:
     cat = str(raw or "").strip()
-    return cat if cat in _ALLOWED_CATEGORIES else "社會"
+    if cat in _ALLOWED_CATEGORIES:
+        return cat
+    mapped = _ENGLISH_CATEGORY_MAP.get(cat.lower())
+    return mapped if mapped in _ALLOWED_CATEGORIES else "社會"
 
 
 def _normalize_keywords(raw: Any) -> list[str]:
@@ -2035,7 +2088,7 @@ def judge_cluster_pair(
     try:
         res = call_gemma_semantic_judge(
             prompt=user_prompt,
-            system_instruction=_DEDUP_JUDGE_SYSTEM_INSTRUCTION,
+            system_instruction=_build_dedup_judge_instruction(),
             expect_json=True,
             temperature=0.0,
             thinking_level="MINIMAL",
@@ -2127,7 +2180,7 @@ def judge_cluster_pairs_batch(
     try:
         res = call_gemma_semantic_judge(
             prompt=user_prompt,
-            system_instruction=_DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION,
+            system_instruction=_build_dedup_batch_judge_instruction(),
             expect_json=True,
             temperature=0.0,
             thinking_level="MINIMAL",
@@ -2730,8 +2783,8 @@ def verify_edition_eligibility(
         region_ctx = {"region_name": "台灣", "prompt_profile": "taiwan", "relevance_required": True}
     rel_required = bool(region_ctx.get("relevance_required", True))
     is_taiwan_profile = str(region_ctx.get("prompt_profile") or "taiwan") == "taiwan"
-    append_tag = "僅審tw" if is_taiwan_profile else "僅審關聯"
-    rname = str(region_ctx.get("region_name") or "目標地區")
+    append_tag = "僅審tw" if is_taiwan_profile else "region_only"
+    rname = str(region_ctx.get("region_name") or "target region")
 
     for start in range(0, len(candidates), _TAIWAN_GATE_BATCH_SIZE):
         chunk = candidates[start : start + _TAIWAN_GATE_BATCH_SIZE]

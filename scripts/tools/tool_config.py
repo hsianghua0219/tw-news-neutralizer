@@ -152,14 +152,31 @@ _PROMPT_FILENAMES: dict[str, str] = {
 _GENERIC_DEFAULTS: dict[str, Any] = {
     "profile": "generic",
     "dir": "prompts/generic",
-    "public_interest_scope": "具公共影響之時事（政經法規、政策預算、公安司法、民生權益、科技產業、科學研究、官方公告、重大國際與跨領域議題）",
-    "institution_examples": "政府主管機關、立法與議會機構、司法法院、監管機構、公共衛生與交通部門",
-    "external_impact_examples": "涉及本地企業與民生之關稅／貿易制裁／供應鏈衝擊、跨境安全或外交協議、涉及本地公民或利益之重大海外事件",
-    "non_relevant_examples": "純屬與本站目標區域無關之地方瑣事、未經查證傳聞、弱關聯套語（僅泛泛轉譯或例行表態）、純企業行銷與財報公告",
-    "social_forum_examples": "改寫社群論壇熱議、網搜拼湊、匿名爆料",
-    "editorial_standards": "國際公共媒體編輯準則與建設性新聞原則（Constructive Journalism）",
-    "hard_news_keywords": ["政府", "議會", "國會", "法院", "央行", "財政", "衛生部門", "交通部門", "機場", "地鐵"],
+    "public_interest_scope": (
+        "public-interest affairs (government policy, budgets, legislation, public safety, justice, "
+        "economy and livelihood, technology and industry, scientific research, official agency notices, "
+        "and major international or cross-domain developments)"
+    ),
+    "institution_examples": "ministries, legislature or parliament, courts, central bank, regulators, public health and transit authorities",
+    "external_impact_examples": (
+        "tariffs, export controls, or supply-chain shocks affecting local firms or residents, "
+        "cross-border agreements, or major overseas incidents impacting local nationals"
+    ),
+    "non_relevant_examples": (
+        "unrelated foreign domestic trivia, unverified social rumors, weak generic commentary, "
+        "or routine corporate PR and earnings promos"
+    ),
+    "social_forum_examples": "rewritten social-forum chatter, crowd-sourced rumors, or unverified viral posts",
+    "editorial_standards": (
+        "international public-broadcasting editorial standards and Constructive Journalism principles "
+        "(public interest, accuracy, balance, and factual context)"
+    ),
+    "hard_news_keywords": [
+        "government", "parliament", "congress", "court", "central bank", "ministry", "regulator",
+        "政府", "議會", "國會", "法院", "央行", "財政", "衛生部門", "交通部門", "機場", "地鐵",
+    ],
     "dedup_stop_words": [
+        "the", "and", "for", "with", "that", "this", "from", "said", "says", "after", "over", "into",
         "目前", "相關", "宣布", "強調", "討論", "問題", "方案", "調查", "影響",
         "時間", "消息", "原因", "內容", "中心", "小時", "上午", "下午", "晚間",
         "清晨", "可能", "引發", "關注", "進行", "提出", "認為", "要求", "呼籲",
@@ -167,25 +184,25 @@ _GENERIC_DEFAULTS: dict[str, Any] = {
     ],
     "summary_24h": {
         "round1_queries": [
-            "{region_name} 今日新聞 焦點 {date_label}",
-            "{region_name} 公共政策 民生 熱門議題",
-            "{region_name} 經濟 科技 重點新聞",
+            "{region_name} top news today {date_label}",
+            "{region_name} public policy economy news",
+            "{region_name} major developments",
         ],
         "fallback_queries": [
-            "{region_name} 重點新聞 今日焦點",
-            "{region_name} 政策 社會 民生 今日",
+            "{region_name} breaking news headlines",
+            "{region_name} policy society today",
         ],
         "incremental_queries": [
-            "{region_name} 最新焦點新聞 {date_label}",
-            "{region_name} 重大政策 民生",
+            "{region_name} latest news updates {date_label}",
+            "{region_name} policy economy updates",
         ],
     },
     "scout_sample_json": (
-        '[{"match_existing":false,"action":"new","fp":"1211_公共交通預算_擴建",'
-        '"primary_id":"N1","duplicate_ids":["N2"],"category":"政策","tag":"交通預算",'
-        '"title":"交通部門提捷運與巴士路網擴建預算案 議會審查營運與財源",'
-        '"digest":"交通主管機關提出年度公共交通建設預算草案並送交議會審議，議員與民間團體就工程進度與財政負擔展開討論。",'
-        '"region_relevant":true,"region_link":"本地公共交通預算案","promote_to_edition":false,"search_keywords":[]}]'
+        '[{"match_existing":false,"action":"new","fp":"1211_public_transit_budget",'
+        '"primary_id":"N1","duplicate_ids":["N2"],"category":"Policy","tag":"Transit",'
+        '"title":"Transport Authority Submits Rail Expansion Budget for Legislative Review",'
+        '"digest":"The transport ministry submitted an annual rail and bus network budget bill for parliamentary review, prompting debate over funding and timelines.",'
+        '"region_relevant":true,"region_link":"Public transit budget bill","promote_to_edition":false,"search_keywords":[]}]'
     ),
 }
 
@@ -572,19 +589,35 @@ def get_summary_24h_queries(date_label: str, cfg: dict[str, Any] | None = None) 
 def get_prompt_template_vars(cfg: dict[str, Any] | None = None) -> dict[str, str]:
     """回傳系統提示詞模板替換所需的地區語境與公版變數。"""
     ctx = get_region_context(cfg)
-    if ctx["relevance_required"]:
-        region_relevance_rule = (
-            f"僅①主體發生於{ctx['region_name']}或由{ctx['region_name']}機構主導／承受後果"
-            f"②海外但直接具體衝擊{ctx['region_name']}（{ctx['external_impact_examples']}）為 true；"
-            f"其餘（{ctx['non_relevant_examples']}）皆 false。"
-        )
-        scope_label = ctx["region_name"]
+    if ctx.get("prompt_profile") == "taiwan":
+        if ctx["relevance_required"]:
+            region_relevance_rule = (
+                f"僅①主體發生於{ctx['region_name']}或由{ctx['region_name']}機構主導／承受後果"
+                f"②海外但直接具體衝擊{ctx['region_name']}（{ctx['external_impact_examples']}）為 true；"
+                f"其餘（{ctx['non_relevant_examples']}）皆 false。"
+            )
+            scope_label = ctx["region_name"]
+        else:
+            region_relevance_rule = (
+                "本站採跨區域／公共議題導向，不設單一地區限制：凡具明確公共價值、政策產業影響或重大國際事件皆設 true；"
+                f"僅純無公共意義娛樂花邊或{ctx['non_relevant_examples']}設 false。"
+            )
+            scope_label = ctx["region_name"] if ctx["region_id"] not in {"global", "world", "template"} else "跨區域"
     else:
-        region_relevance_rule = (
-            "本站採跨區域／公共議題導向，不設單一地區限制：凡具明確公共價值、政策產業影響或重大國際事件皆設 true；"
-            f"僅純無公共意義娛樂花邊或{ctx['non_relevant_examples']}設 false。"
-        )
-        scope_label = ctx["region_name"] if ctx["region_id"] not in {"global", "world", "template"} else "跨區域"
+        if ctx["relevance_required"]:
+            region_relevance_rule = (
+                f"true ONLY if (1) the event occurs in {ctx['region_name']} or is led/borne by {ctx['region_name']} institutions, "
+                f"OR (2) an overseas event with direct concrete impact on {ctx['region_name']} ({ctx['external_impact_examples']}); "
+                f"false for {ctx['non_relevant_examples']}."
+            )
+            scope_label = ctx["region_name"]
+        else:
+            region_relevance_rule = (
+                "Global/topic mode (no single-country restriction): true for events with clear public impact, "
+                "policy/economic/tech significance, or major international developments; "
+                f"false ONLY for trivial gossip or {ctx['non_relevant_examples']}."
+            )
+            scope_label = ctx["region_name"] if ctx["region_id"] not in {"global", "world", "template"} else "Global"
 
     return {
         "REGION_NAME": ctx["region_name"],

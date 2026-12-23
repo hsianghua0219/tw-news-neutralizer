@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -223,7 +224,7 @@ class TestModularConfig(unittest.TestCase):
         self.assertIn('"taiwan_relevant"', tw_scout)
         self.assertIn('"taiwan_relevant"', triage._build_edition_gate_instruction())
 
-        # 2. 公版全球範本（examples/site.config.template.json）切換至 prompts/generic/* 且完全不含台灣限制字眼
+        # 2. 公版全球範本（examples/site.config.template.json）切換至 prompts/generic/* 且全英文、零中文／零台灣字眼
         tpl_path = REPO_ROOT / "examples" / "site.config.template.json"
         os.environ["SITE_CONFIG"] = str(tpl_path)
         cfg_tpl = tool_config.reload_site_config(tpl_path)
@@ -234,6 +235,7 @@ class TestModularConfig(unittest.TestCase):
             "台灣", "臺灣", "公視", "立法院", "行政院", "食藥署", "健保",
             "軍購", "Dcard", "PTT", "taiwan_relevant", "taiwan_link", "繁中", "僅審tw",
         )
+        cjk_re = re.compile(r"[\u4e00-\u9fff]")
         for role in (
             "pre_triage", "scout", "editor", "topic",
             "summary_round1", "summary_round2", "summary_incremental",
@@ -241,6 +243,7 @@ class TestModularConfig(unittest.TestCase):
             rel = tool_config.get_prompt_file(role, cfg_tpl)
             self.assertTrue(rel.startswith("prompts/generic/"), f"role={role} got {rel}")
             raw_tpl = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            self.assertIsNone(cjk_re.search(raw_tpl), f"unexpected CJK character in raw generic template {rel}")
             rendered = tool_config.render_prompt_template(
                 raw_tpl,
                 extra_vars={
@@ -250,21 +253,29 @@ class TestModularConfig(unittest.TestCase):
                 cfg=cfg_tpl,
             )
             self.assertNotIn("{{REGION_", rendered, f"unresolved REGION placeholder in {rel}")
+            self.assertIsNone(cjk_re.search(rendered), f"unexpected CJK character in rendered template {rel}")
             for tok in taiwan_bias_tokens:
                 self.assertNotIn(tok, rendered, f"unexpected Taiwan-specific token {tok!r} in {rel}")
 
         global_gate = triage._build_edition_gate_instruction()
         self.assertIn("region_relevant", global_gate)
-        self.assertIn("不設單一地區限制", global_gate)
-        for tok in taiwan_bias_tokens:
-            self.assertNotIn(tok, global_gate)
+        self.assertIn("no single-country restriction", global_gate)
+        for instr_name, instr_text in (
+            ("edition_gate", global_gate),
+            ("region_gate", triage._build_region_gate_instruction()),
+            ("dedup_judge", triage._build_dedup_judge_instruction()),
+            ("dedup_batch_judge", triage._build_dedup_batch_judge_instruction()),
+        ):
+            self.assertIsNone(cjk_re.search(instr_text), f"unexpected CJK in generic {instr_name}")
+            for tok in taiwan_bias_tokens:
+                self.assertNotIn(tok, instr_text, f"unexpected Taiwan token {tok!r} in {instr_name}")
 
-        # 3. 僅覆寫極簡地區欄位（未指定 prompts）也應自動切至公版提示詞，不洩漏台灣範例詞
+        # 3. 僅覆寫極簡地區欄位（未指定 prompts）也應自動切至全英文公版提示詞，並帶入地區與輸出語言
         with tempfile.TemporaryDirectory() as tmpdir:
             min_cfg_path = Path(tmpdir) / "site.config.sg.json"
             min_cfg_path.write_text(
                 json.dumps(
-                    {"region": {"id": "sg", "name": "新加坡", "language": "English"}},
+                    {"region": {"id": "sg", "name": "Singapore", "language": "English"}},
                     ensure_ascii=False,
                 ),
                 encoding="utf-8",
@@ -277,33 +288,57 @@ class TestModularConfig(unittest.TestCase):
                 (REPO_ROOT / "prompts" / "generic" / "scout.md").read_text(encoding="utf-8"),
                 cfg=cfg_sg,
             )
-            self.assertIn("新加坡", rendered_sg)
+            self.assertIn("Singapore", rendered_sg)
             self.assertIn("English", rendered_sg)
+            self.assertIsNone(cjk_re.search(rendered_sg))
             for tok in taiwan_bias_tokens:
                 self.assertNotIn(tok, rendered_sg)
 
-        # 4. _parse_scout_entries 能相容讀取公版輸出的 region_relevant / region_link
+        # 4. 香港範本可透過英文公版提示詞指定輸出語言為繁體中文並帶入香港語境
+        hk_path = REPO_ROOT / "examples" / "site.config.hk.json"
+        os.environ["SITE_CONFIG"] = str(hk_path)
+        cfg_hk = tool_config.reload_site_config(hk_path)
+        self.assertEqual(tool_config.get_prompt_profile(cfg_hk), "generic")
+        rendered_hk = tool_config.render_prompt_template(
+            (REPO_ROOT / "prompts" / "generic" / "scout.md").read_text(encoding="utf-8"),
+            cfg=cfg_hk,
+        )
+        self.assertIn("OUTPUT LANGUAGE", rendered_hk)
+        self.assertIn("繁體中文", rendered_hk)
+        self.assertIn("香港", rendered_hk)
+
+        # 5. _normalize_category 支援英文公版分類正規化回標準六大分類
+        self.assertEqual(triage._normalize_category("Politics"), "政治")
+        self.assertEqual(triage._normalize_category("Policy"), "政策")
+        self.assertEqual(triage._normalize_category("Livelihood"), "民生")
+        self.assertEqual(triage._normalize_category("Economy"), "民生")
+        self.assertEqual(triage._normalize_category("Society"), "社會")
+        self.assertEqual(triage._normalize_category("Technology"), "科技")
+        self.assertEqual(triage._normalize_category("World"), "國際")
+
+        # 6. _parse_scout_entries 能相容讀取英文公版輸出的 region_relevant / region_link 與英文分類
         normalized, adv_skipped = triage._parse_scout_entries(json.dumps([
             {
                 "match_existing": False,
                 "action": "new",
-                "fp": "1223_MRT_預算",
+                "fp": "1223_MRT_Budget",
                 "primary_id": "N1",
                 "duplicate_ids": [],
-                "category": "政策",
-                "tag": "交通",
-                "title": "新加坡檢討地鐵延長線預算與票價機制",
-                "digest": "交通部向國會提交地鐵新線預算報告，討論補貼與票價調整。",
+                "category": "Policy",
+                "tag": "Transit",
+                "title": "Singapore reviews rail extension budget and fare structure",
+                "digest": "Transport Ministry submits new rail budget report to parliament.",
                 "region_relevant": True,
-                "region_link": "新加坡交通政策",
+                "region_link": "SG transit policy",
                 "promote_to_edition": True,
                 "search_keywords": ["Singapore MRT budget"],
             }
         ], ensure_ascii=False))
         self.assertEqual(adv_skipped, 0)
         self.assertEqual(len(normalized), 1)
+        self.assertEqual(normalized[0]["category"], "政策")
         self.assertTrue(normalized[0]["taiwan_relevant"])
-        self.assertEqual(normalized[0]["taiwan_link"], "新加坡交通政策")
+        self.assertEqual(normalized[0]["taiwan_link"], "SG transit policy")
 
 
 if __name__ == "__main__":
