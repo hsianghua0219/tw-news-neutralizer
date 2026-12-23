@@ -2401,8 +2401,8 @@ body[data-nav-phase="bottom"] .site-toast {
 }
 
 .notif-window-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -2415,10 +2415,15 @@ body[data-nav-phase="bottom"] .site-toast {
   font-size: 0.78rem;
   font-weight: 600;
   min-height: 38px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  flex: 1 1 calc(50% - 8px);
+}
+
+.notif-chip--subtle {
+  border-style: dashed;
 }
 
 .notif-chip[aria-pressed="true"] {
@@ -2428,12 +2433,31 @@ body[data-nav-phase="bottom"] .site-toast {
   box-shadow: var(--shadow-sm);
 }
 
+.notif-freq-control,
 .notif-cap-control {
   width: 100%;
 }
 
+.notif-freq-control .segment,
 .notif-cap-control .segment {
   flex: 1 1 0;
+  font-size: 0.78rem;
+}
+
+.notif-calc-hint {
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  background: var(--surface-subtle);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.notif-calc-hint strong {
+  color: var(--primary);
+  font-weight: 700;
 }
 
 .notif-note {

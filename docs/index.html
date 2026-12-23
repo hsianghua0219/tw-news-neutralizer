@@ -309,24 +309,33 @@
             </label>
             <label class="notif-check-item notif-check-item--sub">
               <input id="notif-emergency-anytime" type="checkbox" checked>
-              <span>急難示警可略過用餐時段（仍受每日上限控制）</span>
+              <span>急難示警日間可隨時提醒（夜間睡眠 23:00–08:00 靜音不打擾）</span>
             </label>
           </div>
         </div>
 
         <div class="notif-section">
-          <span class="notif-label">提醒時段與每日上限</span>
+          <span class="notif-label">提醒時段</span>
           <div class="notif-window-row" role="group" aria-label="提醒時段">
+            <button type="button" class="notif-chip" data-notif-window="morning" aria-pressed="true">晨間 08:00–08:30</button>
             <button type="button" class="notif-chip" data-notif-window="lunch" aria-pressed="true">午間 12:00–13:30</button>
             <button type="button" class="notif-chip" data-notif-window="dinner" aria-pressed="true">晚間 18:00–19:30</button>
-          </div>
-          <div class="segmented-control notif-cap-control" role="group" aria-label="每日上限">
-            <button type="button" class="segment" data-notif-cap="2" aria-pressed="true">每日最多 2 則</button>
-            <button type="button" class="segment" data-notif-cap="3" aria-pressed="false">每日最多 3 則</button>
+            <button type="button" class="notif-chip notif-chip--subtle" data-notif-window="other_day" aria-pressed="false">其餘非夜間 (08:30–23:00)</button>
+            <button type="button" class="notif-chip notif-chip--subtle" data-notif-window="night" aria-pressed="false">夜間時段 (23:00–08:00)</button>
           </div>
         </div>
 
-        <p id="notif-tz-note" class="notif-note">時段依站台時區計算，偏好僅保存於本機瀏覽器。若發現新版畫面未變更，可點擊下方清除快取重整。</p>
+        <div class="notif-section">
+          <span class="notif-label">頻率頻次與動態上限</span>
+          <div class="segmented-control notif-freq-control" role="group" aria-label="通知頻率">
+            <button type="button" class="segment" data-notif-freq="window" aria-pressed="false">每時段 1 則</button>
+            <button type="button" class="segment" data-notif-freq="hourly" aria-pressed="true">每小時一次</button>
+            <button type="button" class="segment" data-notif-freq="half_hourly" aria-pressed="false">每半小時一次</button>
+          </div>
+          <p id="notif-cap-calc-hint" class="notif-calc-hint">依選取時段與「每小時一次」動態計算：每日上限 <strong>4</strong> 則（檢查不佔額度）</p>
+        </div>
+
+        <p id="notif-tz-note" class="notif-note">時段依站台時區計算，偏好僅保存於本機瀏覽器。手動「立即檢查」動作不佔用每日上限。</p>
       </div>
       <div class="site-dialog-foot notif-dialog-foot">
         <button id="clear-cache-reload-btn" type="button" class="notif-secondary-btn" title="清除瀏覽器快取並重新載入最新版本">清除快取重載</button>
