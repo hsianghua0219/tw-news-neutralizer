@@ -934,32 +934,48 @@ def run_topic_tracker(
 
     api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
 
-    # 僅保留研判與各方議論所需之精簡欄位，不把 URL、分類標籤、權重與冗長舊摘要重複送入模型
-    compact_existing = [
-        {
-            "id": str(it.get("id") or ""),
+    # 僅保留研判與各方議論所需之精簡欄位：移除未使用的媒體名、重複標題/摘要，既有議題改用短代號反查
+    existing_alias_map: dict[str, str] = {}
+    compact_existing: list[dict[str, str]] = []
+    for e_idx, it in enumerate(existing_items[:12]):
+        real_id = str(it.get("id") or "").strip()
+        if not real_id:
+            continue
+        alias = f"e{e_idx}"
+        existing_alias_map[alias] = real_id
+        entry: dict[str, str] = {
+            "id": alias,
             "t": compact_text(str(it.get("issue_title") or ""), max_chars=26),
-            "s": compact_text(str(it.get("summary") or ""), max_chars=50),
         }
-        for it in existing_items[:12]
-    ]
+        s_txt = compact_text(str(it.get("summary") or ""), max_chars=50)
+        if s_txt and s_txt != entry["t"]:
+            entry["s"] = s_txt
+        compact_existing.append(entry)
 
-    compact_candidates = [
-        {
-            "idx": i,
-            "t": compact_text(str(c.get("title") or ""), max_chars=50),
-            "s": compact_text(str(c.get("summary") or ""), max_chars=80),
-            "src": [str(s) for s in (c.get("sources") or [])[:3] if str(s).strip()],
-        }
-        for i, c in enumerate(combined_candidates)
-    ]
+    compact_candidates: list[dict[str, Any]] = []
+    for i, c in enumerate(combined_candidates):
+        kind = str(c.get("kind") or "").strip()
+        t_txt = compact_text(str(c.get("title") or ""), max_chars=50)
+        s_txt = compact_text(str(c.get("summary") or ""), max_chars=80)
+        row: dict[str, Any] = {"idx": i}
+        if kind == "bing_evidence" and s_txt:
+            row["s"] = s_txt
+        elif kind == "external_search":
+            row["t"] = t_txt
+            if s_txt and s_txt != t_txt:
+                row["s"] = s_txt
+        else:
+            row["t"] = t_txt
+            if s_txt and s_txt != t_txt:
+                row["s"] = s_txt
+        compact_candidates.append(row)
 
     compact_angles = [compact_text(str(a), max_chars=60) for a in google_angles[:4] if str(a).strip()]
     user_prompt = (
-        "候選線索（單日最多聚焦1議題；新聞全文由前端拼接正刊，請專注各方議論與延伸思考；t=標題、s=摘要、src=來源）：\n"
+        "候選線索（t=標題,s=摘要）：\n"
         + json.dumps(compact_candidates, ensure_ascii=False, separators=(",", ":"))
         + ("\n交叉視角：\n" + "\n".join(f"- {a}" for a in compact_angles) if compact_angles else "")
-        + "\n既有議題（id/t/s，勿輸出 category 或 tag）：\n"
+        + "\n既有議題（id/t/s）：\n"
         + json.dumps(compact_existing, ensure_ascii=False, separators=(",", ":"))
     )
 
@@ -989,6 +1005,9 @@ def run_topic_tracker(
         raw_text = (getattr(response, "text", "") or "").strip()
         usage = extract_usage(response)
         parsed = _parse_issue_response(raw_text, len(combined_candidates))
+        raw_matched_id = str(parsed.get("matched_existing_id") or "").strip()
+        if raw_matched_id in existing_alias_map:
+            parsed["matched_existing_id"] = existing_alias_map[raw_matched_id]
         print(f"[議題追蹤] 採用模型：{used_model}")
     except Exception as exc:
         _save_pool(pool_path, pool, now_iso, base_dt)

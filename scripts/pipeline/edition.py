@@ -181,6 +181,26 @@ def _load_existing_edition_doc(meta: dict[str, Any] | None) -> tuple[dict[str, A
     return {}, ""
 
 
+def _select_editor_system_prompt(raw_prompt: str, mode: str) -> str:
+    """依寫作模式動態保留共用原則與當下模式規則，避免把無關模式的 Schema 一起送入模型。"""
+    text = str(raw_prompt or "")
+    std_start, std_end = "<!-- MODE:STANDARD -->", "<!-- /MODE:STANDARD -->"
+    app_start, app_end = "<!-- MODE:APPEND -->", "<!-- /MODE:APPEND -->"
+    if std_start not in text or app_start not in text:
+        return text
+    if mode == "append_update":
+        drop_s, drop_e = std_start, std_end
+        keep_s, keep_e = app_start, app_end
+    else:
+        drop_s, drop_e = app_start, app_end
+        keep_s, keep_e = std_start, std_end
+    if drop_s in text and drop_e in text:
+        head, rest = text.split(drop_s, 1)
+        _, tail = rest.split(drop_e, 1)
+        text = f"{head.rstrip()}\n\n{tail.lstrip()}"
+    return text.replace(keep_s, "").replace(keep_e, "").strip()
+
+
 def _format_refs_block(
     ev: dict[str, Any],
     ordered_supps: list[tuple[str, dict[str, Any]]],
@@ -190,29 +210,29 @@ def _format_refs_block(
     lines: list[str] = []
     if primary:
         lines.append(
-            f"[ID: main] 來源：{primary.get('source') or '未知'}｜{compact_text(str(primary.get('title') or ''), max_chars=90)}｜{primary.get('url') or ''}"
+            f"[main] {primary.get('source') or '未知'}｜{compact_text(str(primary.get('title') or ''), max_chars=90)}"
         )
         p_sum = compact_text(str(primary.get("summary") or ""), max_chars=summary_max_chars)
         if p_sum:
-            lines.append(f"[ID: main] 來源摘要：{p_sum}")
+            lines.append(f"摘要：{p_sum}")
     else:
         lines.append("主來源：無")
 
     for ref_id, ref in ordered_supps:
         r_sum = compact_text(str(ref.get("summary") or ""), max_chars=160)
         lines.append(
-            f"[ID: {ref_id}] 來源：{ref.get('source') or '未知'}｜{compact_text(str(ref.get('title') or ''), max_chars=90)}｜{ref.get('url') or ''}"
+            f"[{ref_id}] {ref.get('source') or '未知'}｜{compact_text(str(ref.get('title') or ''), max_chars=90)}"
             + (f"｜{r_sum}" if r_sum else "")
         )
 
     bing_notes = [compact_text(str(n), max_chars=180) for n in (ev.get("search_comparison_notes") or []) if str(n).strip()]
     if bing_notes:
-        lines.append("Bing 搜尋對照線索（僅供脈絡與細節核對，勿擅自擴編無依據事實）：")
+        lines.append("Bing對照：")
         lines.extend(f"- {n}" for n in bing_notes[:4])
 
     google_angles = [compact_text(str(a), max_chars=90) for a in (ev.get("google_cross_angles") or []) if str(a).strip()]
     if google_angles:
-        lines.append("Google 新聞交叉視角（供多方切入點比對）：")
+        lines.append("交叉視角：")
         lines.extend(f"- {a}" for a in google_angles[:5])
     return lines
 
@@ -225,32 +245,24 @@ def _format_event_for_writer(
 ) -> str:
     primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
     length_hint = str(ev.get("length_hint") or "").strip()
+    lines: list[str] = []
 
-    lines = [
-        f"指紋：{ev.get('fp') or ''}",
-        f"上游分類：{ev.get('category') or '社會'}",
-        f"上游標籤：{clamp_compact_label(ev.get('tag'), max_chars=4)}",
-        f"初擬標題：{compact_text(str(ev.get('title') or primary.get('title') or ''), max_chars=100)}",
-        f"初擬摘要：{compact_text(str(ev.get('digest') or ''), max_chars=300)}",
-    ]
+    # 僅在主來源無摘要時補送上游初擬摘要，避免與 [main] 重複
+    draft_digest = compact_text(str(ev.get("digest") or ""), max_chars=260)
+    if draft_digest and not str(primary.get("summary") or "").strip():
+        lines.append(f"事件摘要：{draft_digest}")
     if length_hint:
-        lines.append(f"篇幅評估建議：{length_hint}（全篇嚴格控制在 {MAX_ARTICLE_CHARS} 字以內，勿無限延伸發散）")
+        lines.append(f"篇幅建議：{length_hint}（<={MAX_ARTICLE_CHARS}字）")
 
     if prev_edition_doc:
         prev_title = str(prev_edition_doc.get("title") or "").strip()
         prev_bg = compact_text(str(prev_edition_doc.get("background") or ""), max_chars=320)
-        prev_fp = str(ev.get("previous_fp") or prev_edition_doc.get("fp") or "").strip()
         lines.append(
-            f"前情與舊文脈絡（new_stage｜前篇指紋：{prev_fp}｜前篇標題：{prev_title}）：\n"
-            f"{prev_bg}\n"
-            "請在本文 background 開頭簡潔交代前情並自然銜接新階段發展，寫成獨立完整之平衡正刊報導。"
+            f"前情（new_stage｜{prev_title}）：\n{prev_bg}\n"
+            "請於 background 開頭簡潔銜接前情與新階段。"
         )
 
     lines.extend(_format_refs_block(ev, ordered_supps, summary_max_chars=summary_max_chars))
-    lines.append(
-        "請在 JSON 中回傳 used_ref_ids（字串陣列，僅填入實際融入報導且有效之來源 ID，例如 [\"main\", \"supp_1\"]；"
-        "若某補充來源無關、錯誤或未採用，請勿放入 used_ref_ids，也勿在閱讀提醒中提及剔除或錯誤引用）。"
-    )
     return "\n".join(lines)
 
 
@@ -261,8 +273,8 @@ def _format_append_update_prompt(
     summary_max_chars: int = 240,
 ) -> str:
     existing_title = str(existing_doc.get("title") or ev.get("title") or "").strip()
-    existing_bg = compact_text(str(existing_doc.get("background") or ""), max_chars=520)
-    existing_persp = normalize_perspectives(existing_doc.get("perspectives"), max_items=8, max_point_chars=240)
+    existing_bg = compact_text(str(existing_doc.get("background") or ""), max_chars=480)
+    existing_persp = normalize_perspectives(existing_doc.get("perspectives"), max_items=8, max_point_chars=200)
     existing_pts: list[str] = []
     for entry in existing_persp:
         lbl = str(entry.get("actor") or "").strip()
@@ -271,24 +283,17 @@ def _format_append_update_prompt(
             existing_pts.append(f"{lbl}：{'；'.join(pts[:3])}" if lbl else "；".join(pts[:3]))
 
     lines = [
-        "【任務模式：同事件後續進展補充（append_update）】",
-        f"既有正刊指紋：{ev.get('fp') or ''}",
-        f"既有正刊標題：{existing_title}",
-        f"既有正刊內文：{existing_bg}",
+        f"既有標題：{existing_title}",
+        f"既有內文：{existing_bg}",
     ]
     if existing_pts:
-        lines.append("既有觀點整理：" + " ｜ ".join(existing_pts))
-    progress_hint = compact_text(str(ev.get("progress_summary") or ev.get("digest") or ""), max_chars=240)
+        lines.append("既有觀點：" + " ｜ ".join(existing_pts))
+    progress_hint = compact_text(str(ev.get("progress_summary") or ""), max_chars=180)
     if progress_hint:
-        lines.append(f"上游初判新進展：{progress_hint}")
+        lines.append(f"上游新進展線索：{progress_hint}")
 
-    lines.append("\n本次新收錄來源：")
+    lines.append("\n新收錄來源：")
     lines.extend(_format_refs_block(ev, ordered_supps, summary_max_chars=summary_max_chars))
-    lines.append(
-        "\n請嚴格比對新來源與既有正刊內文：\n"
-        "1. 若僅重複既有事實、單純換標題或無新數據／新裁決／新回應，請回傳 {\"has_new_progress\": false, \"update_note\": \"\", \"new_perspectives\": [], \"notice\": \"\", \"used_ref_ids\": []}。\n"
-        "2. 若確有實質新進展，請回傳 has_new_progress=true，並以 1-3 句客觀補充說明（update_note，<=200字，不重複舊文背景）、new_perspectives（格式 [{\"actor\": \"立場主體或單位\", \"points\": [\"新增論點\"]}]）及 used_ref_ids。"
-    )
     return "\n".join(lines)
 
 
@@ -394,7 +399,14 @@ def run_edition(
     print(f"[Editor 正刊] 模型：{writer_label} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
 
     client = create_genai_client(writer_key)
-    config = build_json_generation_config(system_instruction=system_instruction, temperature=0.2)
+    standard_config = build_json_generation_config(
+        system_instruction=_select_editor_system_prompt(system_instruction, "standard"),
+        temperature=0.2,
+    )
+    append_config = build_json_generation_config(
+        system_instruction=_select_editor_system_prompt(system_instruction, "append_update"),
+        temperature=0.2,
+    )
 
     articles_out: list[dict[str, Any]] = []
     total_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
@@ -426,7 +438,7 @@ def run_edition(
                         client,
                         writer_chain,
                         user_prompt,
-                        config,
+                        append_config,
                         max_retries=max_retries,
                         primary_max_retries=1,
                     )
@@ -544,17 +556,14 @@ def run_edition(
             loaded_prev, _ = _load_existing_edition_doc(prev_edition_meta)
             prev_edition_doc = loaded_prev or prev_edition_meta
 
-        user_prompt = (
-            "請依據以下事件資料撰寫平衡正刊 JSON（分類與標籤已由上游決定，無需另行分類）：\n\n"
-            + _format_event_for_writer(ev, ordered_supps, prev_edition_doc=prev_edition_doc)
-        )
+        user_prompt = _format_event_for_writer(ev, ordered_supps, prev_edition_doc=prev_edition_doc)
 
         try:
             response, used_m = call_with_fallback_chain(
                 client,
                 writer_chain,
                 user_prompt,
-                config,
+                standard_config,
                 max_retries=max_retries,
                 primary_max_retries=1,
             )

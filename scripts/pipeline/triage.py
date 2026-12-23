@@ -95,51 +95,31 @@ _DEDUP_EXTRA_STOP_BIGRAMS = {
     "提出", "認為", "要求", "呼籲", "預計", "正式", "持續", "擴大",
 }
 _DEDUP_JUDGE_SYSTEM_INSTRUCTION = (
-    "你是新聞事件二次去重裁決器。請判斷兩則新聞叢集 A 與 B 是否屬於「同一新聞事件」"
-    "（包含同日不同切角、機構裁決與當事人回應、行政說明與質詢等）；"
-    "若屬於不同日期的新進展階段、不同事件或僅背景相關，請判定 keep_separate。"
-    "嚴禁輸出任何解釋文字、markdown 或陣列包裹，僅輸出單一 JSON 物件："
-    '{"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}'
+    "你是新聞事件二次去重裁決器。判斷 A 與 B 是否屬「同一新聞事件」（含同日不同切角、裁決與回應、說明與質詢）；"
+    "若屬不同日期新階段、不同事件或僅背景相關，判 keep_separate。"
+    '僅輸出單一 JSON 物件：{"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"15字內依據"}'
 )
 _DEDUP_BATCH_JUDGE_SYSTEM_INSTRUCTION = (
-    "你是新聞事件二次去重批次裁決器。我會提供多組編號配對（idx=0,1,...），"
-    "請逐組判斷叢集 A 與 B 是否屬於「同一新聞事件」（包含同日不同切角、機構裁決與當事人回應、行政說明與質詢）；"
-    "若屬於不同日期新進展階段、不同事件或僅背景相關，請判定 keep_separate。"
-    "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件："
-    '{"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null","reason":"20字以內依據"}]}'
+    "你是新聞事件二次去重批次裁決器。逐組判斷 idx 配對之 A 與 B 是否屬「同一新聞事件」（含同日不同切角、裁決與回應、說明與質詢）；"
+    "不同日期新階段、不同事件或僅背景相關判 keep_separate。"
+    '僅輸出單一 JSON 物件（不需 reason）：{"results":[{"idx":0,"decision":"merge|keep_separate","keep_primary":"A|B|null"}]}'
 )
 _TAIWAN_GATE_BATCH_SIZE = 15
 _TAIWAN_GATE_SYSTEM_INSTRUCTION = (
-    "你是台灣新聞正刊（edition）資格審查器。請嚴格判斷每一則編號候選新聞是否具「實質台灣關聯」。\n"
-    "僅符合以下任一條件才給 taiwan_relevant=true：\n"
-    "1. 事件主體直接發生於台灣，或由台灣中央／地方政府、國會、司法機關或國內機構主導或直接承受後果；\n"
-    "2. 雖發生於海外，但直接且具體對台灣產生實質衝擊（如明確點名台灣或台廠之關稅、出口管制、軍售、台海安全、邦交雙邊協議、國人／台籍人士重大死傷受困啟動撤僑或外交處置）。\n"
-    "以下一律給 taiwan_relevant=false：\n"
-    "1. 純他國內政、選舉、政爭、罷工示威、外交衝突、治安犯罪、司法判決、天災或交通意外（即使規模重大或受全球關注）；\n"
-    "2. 僅含弱關聯套語（台灣媒體編譯轉述、外交部或代表處例行表達關注／慰問／密切注意／目前無台人傷亡、網友熱議、學者泛論可能牽動全球局勢）；\n"
-    "3. 僅泛稱全球、亞洲、美中、歐盟或各國，未具體指涉台灣或台廠；\n"
-    "4. 外國企業純財報、股價、產品發表、裁員或併購（未直接涉及在台營運或關鍵台廠供應鏈）。\n"
-    "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件："
-    '{"results":[{"idx":0,"taiwan_relevant":true,"reason":"15字內具體依據"}]}'
+    "你是台灣新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質台灣關聯」：\n"
+    "- true：①主體發生於台灣，或由台灣政府／國會／司法／國內機構主導或直接承受後果；"
+    "②雖在海外但直接具體衝擊台灣（點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置）。\n"
+    "- false：純他國內政選舉政爭罷工治安司法災難意外；弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）；外企純財報股價產品裁員併購。\n"
+    '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"reason":"12字內依據"}]}'
 )
 _EDITION_GATE_SYSTEM_INSTRUCTION = (
-    "你是台灣新聞正刊（edition）統一資格與價值審查器。請嚴格對每一則編號候選新聞進行審查。\n"
-    "一、硬性台灣關聯判定（taiwan_relevant，必須先判）：\n"
-    "- 僅符合下列任一條件才為 true：①主體直接發生於台灣，或由台灣政府／國會／司法／國內機構主導或直接承受後果；"
-    "②雖在海外但直接具體衝擊台灣（明確點名台灣或台廠之關稅、出口管制、軍售、台海安全、邦交協議、國人重大死傷受困撤僑或外交處置）。\n"
-    "- 以下一律為 false：純他國內政選舉政爭罷工治安司法災難；僅含弱關聯套語（外媒轉譯、外交部例行關注慰問無台人傷亡、網友熱議、泛論牽動全球）；外企純財報股價產品裁員併購。\n"
-    "二、四維度質化評分（rubric，每項 0-25 整數，總分 0-100；僅 new / new_stage 需嚴格區分高低）：\n"
-    "- impact（公共影響範圍 0-25）：全國性法規政策、預算財稅、民生權益、公眾安全、重大司法或系統性風險。\n"
-    "- controversy（爭議與多元視角 0-25）：朝野／主管機關／民間／產學等多方實質立場可交叉呈現。\n"
-    "- significance（事件轉折與延續性 0-25）：拍板定案、跨階段重大轉折（new_stage）、關鍵數據或裁決，非例行喊話或舊聞重述。\n"
-    "- evidence（佐證與報導厚度 0-25）：目前資訊是否足以支撐客觀平衡的長文報導，避免空洞擴寫。\n"
-    "三、單源例外與特重大標記：\n"
-    "- official_primary (bool)：是否屬官方／司法／主管機關第一手公告、裁決、法案草案或權威統計發布（如政院、立院、司法院、金管會、食藥署、疾管署、主計總處等）。\n"
-    "- major_exclusive (bool)：若為單一媒體獨家，是否屬高度公共利益之重大獨家調查或突發。\n"
-    "- critical_eligible (bool)：是否屬全國性特重大事件（如重大災難傷亡、國家級政策或預算拍板、重大國安／台海／對台關稅衝擊、重大食安／金融／公安危機或指標判決）。\n"
-    "四、append_update 模式只需嚴格審查 taiwan_relevant（其餘評分照填合理值但不影響更新放行）。\n"
-    "嚴禁輸出解釋文字或 markdown，僅輸出單一 JSON 物件：\n"
-    '{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"18字內具體依據"}]}'
+    "你是台灣新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
+    "一、taiwan_relevant（先判）：true 僅限①主體發生於台灣或由台灣機構主導／承受後果②海外但直接具體衝擊台灣（點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置）。"
+    "純他國內政選舉罷工治安司法災難、弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）、外企純財報裁員併購皆 false。\n"
+    "二、rubric（僅 new/new_stage 填，每項 0-25 整數）：impact（公共影響）、controversy（爭議多元視角）、significance（轉折延續性）、evidence（佐證厚度）。\n"
+    "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全國性特重大事件）。\n"
+    "四、標記「僅審tw」之項目（append_update）只需輸出 {\"idx\":i,\"taiwan_relevant\":bool}，免填 rubric 與其他欄位。\n"
+    '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
 )
 
 
@@ -1261,6 +1241,12 @@ def _parse_pre_triage_decisions(raw_data: Any) -> dict[str, int]:
     decisions: dict[str, int] = {}
     rows: Any = raw_data
     if isinstance(raw_data, dict):
+        if isinstance(raw_data.get("drop"), list):
+            for raw_id in raw_data["drop"]:
+                nid = _normalize_pre_triage_id(raw_id)
+                if nid:
+                    decisions[nid] = 0
+            return decisions
         if any(k in raw_data for k in ("items", "results", "decisions", "data")) and isinstance(
             raw_data.get("items") or raw_data.get("results") or raw_data.get("decisions") or raw_data.get("data"),
             list,
@@ -1420,10 +1406,16 @@ def run_pre_triage_filter(
 def _format_existing_fps_for_prompt(
     existing_fps: list[str],
     existing_fp_meta: dict[str, dict[str, Any]] | None = None,
-    limit: int = 120,
+    limit: int = 70,
     batch_items: list[dict[str, Any]] | None = None,
     priority_fps: set[str] | None = None,
-) -> list[str]:
+) -> tuple[list[str], dict[str, str]]:
+    """
+    精簡送入 Scout 的既有事件清單：
+    - 正刊（edition）與優先 FP 最多保留 40 筆（供 append_update / new_stage 銜接）；
+    - 導讀（digest）僅保留與本批標題具字詞重疊者（rel >= 0.15，最多 30 筆），零重疊者源頭省略；
+    - 以短代號 `E1..` / `D1..` 取代長字串 fp，回傳 `(prompt_lines, alias_to_fp)` 由程式反查還原。
+    """
     meta_map = existing_fp_meta or {}
     batch_titles = [
         str(it.get("title") or "").strip()
@@ -1433,7 +1425,8 @@ def _format_existing_fps_for_prompt(
     prio_set = priority_fps or set()
 
     seen: set[str] = set()
-    entries: list[tuple[int, float, int, str]] = []
+    ed_rows: list[tuple[int, float, int, str, str]] = []
+    dg_rows: list[tuple[float, int, str, str]] = []
     for idx, fp in enumerate(existing_fps):
         clean_fp = str(fp or "").strip()
         if not clean_fp or is_placeholder_fp(clean_fp) or clean_fp in seen:
@@ -1441,25 +1434,44 @@ def _format_existing_fps_for_prompt(
         seen.add(clean_fp)
         meta = meta_map.get(clean_fp) or {}
         is_edition = str(meta.get("content_type") or "").strip().lower() == "edition"
-        type_code = "e" if is_edition else "d"
-        title = compact_text(str(meta.get("title") or ""), max_chars=32)
-        line = f"{clean_fp}|{type_code}|{title}"
+        title = compact_text(str(meta.get("title") or ""), max_chars=30)
 
         if clean_fp in prio_set:
-            tier, rel = 3, 1.0
+            if is_edition:
+                ed_rows.append((3, 1.0, -idx, clean_fp, title))
+            else:
+                dg_rows.append((1.0, -idx, clean_fp, title))
         elif is_edition:
-            tier, rel = 2, 1.0
-        else:
             rel = (
                 max((compute_title_match_score(title, bt) for bt in batch_titles), default=0.0)
                 if (batch_titles and title)
                 else 0.0
             )
-            tier = 1 if rel >= 0.15 else 0
-        entries.append((tier, rel, -idx, line))
+            ed_rows.append((2, rel, -idx, clean_fp, title))
+        else:
+            if not batch_titles or not title:
+                continue
+            rel = max((compute_title_match_score(title, bt) for bt in batch_titles), default=0.0)
+            if rel >= 0.15:
+                dg_rows.append((rel, -idx, clean_fp, title))
 
-    entries.sort(key=lambda row: (row[0], row[1], row[2]), reverse=True)
-    return [row[3] for row in entries[: max(1, limit)]]
+    ed_rows.sort(key=lambda r: (r[0], r[1], r[2]), reverse=True)
+    dg_rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+
+    ed_cap = min(40, max(1, limit))
+    dg_cap = max(0, min(30, limit - min(len(ed_rows), ed_cap)))
+
+    lines: list[str] = []
+    alias_to_fp: dict[str, str] = {}
+    for e_i, (_, _, _, real_fp, title) in enumerate(ed_rows[:ed_cap], start=1):
+        alias = f"E{e_i}"
+        alias_to_fp[alias] = real_fp
+        lines.append(f"{alias}|{title}")
+    for d_i, (_, _, real_fp, title) in enumerate(dg_rows[:dg_cap], start=1):
+        alias = f"D{d_i}"
+        alias_to_fp[alias] = real_fp
+        lines.append(f"{alias}|{title}")
+    return lines, alias_to_fp
 
 
 def _run_scout_batch(
@@ -1476,7 +1488,7 @@ def _run_scout_batch(
 ) -> dict[str, Any]:
     lines = [_format_compact_line(f"N{idx}", item, summary_max_chars) for idx, item in enumerate(batch_items, start=1)]
     batch_mmdd = _resolve_batch_mmdd(batch_items)
-    existing_prompt_lines = _format_existing_fps_for_prompt(
+    existing_prompt_lines, alias_to_fp = _format_existing_fps_for_prompt(
         existing_fps,
         existing_fp_meta,
         batch_items=batch_items,
@@ -1484,10 +1496,9 @@ def _run_scout_batch(
     )
     existing_block = "\n".join(existing_prompt_lines) if existing_prompt_lines else "(無)"
     prompt = (
-        f"日期提示: {batch_mmdd}\n"
-        "existing_fps（逐行 fp|e/d|title，命中時逐字複製 fp 至 matched_fp，禁合併不同事件或佔位字）:\n"
-        f"{existing_block}\n"
-        "候選清單:\n"
+        f"日期:{batch_mmdd}\n"
+        f"existing:\n{existing_block}\n"
+        "candidates:\n"
         + "\n".join(lines)
     )
     config = build_json_generation_config(system_instruction=system_instruction, temperature=0.1)
@@ -1508,6 +1519,7 @@ def _run_scout_batch(
             "advertorial_skipped": 0,
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
             "raw_text": "",
+            "alias_to_fp": alias_to_fp,
         }
 
     raw_text = (getattr(response, "text", "") or "").strip()
@@ -1529,6 +1541,7 @@ def _run_scout_batch(
         "advertorial_skipped": ad_skipped,
         "usage": usage,
         "raw_text": raw_text,
+        "alias_to_fp": alias_to_fp,
     }
 
 
@@ -1916,16 +1929,21 @@ def judge_cluster_pair(
 ) -> dict[str, Any]:
     """呼叫輕量 Gemma 4 模型判定兩叢集是否屬於同一新聞事件。失敗時回傳 decision='error' 以便安全降級。"""
     empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
-    summary_a = compact_text(str(rec_a.get("digest") or rec_a.get("background") or ""), max_chars=180)
-    summary_b = compact_text(str(rec_b.get("digest") or rec_b.get("background") or ""), max_chars=180)
+    def _short_ts(raw: Any) -> str:
+        txt = str(raw or "").strip()
+        if len(txt) >= 16 and txt[4:5] == "-" and "T" in txt:
+            return txt[5:16].replace("T", " ")
+        return txt[:16]
+
+    ts_a = _short_ts(rec_a.get("published_at") or (rec_a.get("primary") or {}).get("published_at"))
+    ts_b = _short_ts(rec_b.get("published_at") or (rec_b.get("primary") or {}).get("published_at"))
+    summary_a = compact_text(str(rec_a.get("digest") or rec_a.get("background") or ""), max_chars=160)
+    summary_b = compact_text(str(rec_b.get("digest") or rec_b.get("background") or ""), max_chars=160)
     user_prompt = (
-        f"分類：{rec_a.get('category') or rec_b.get('category') or '社會'}\n"
-        f"[A] fp={rec_a.get('fp') or ''}｜時間={rec_a.get('published_at') or (rec_a.get('primary') or {}).get('published_at') or ''}\n"
-        f"標題：{compact_text(str(rec_a.get('title') or ''), max_chars=80)}\n"
-        f"摘要：{summary_a}\n\n"
-        f"[B] fp={rec_b.get('fp') or ''}｜時間={rec_b.get('published_at') or (rec_b.get('primary') or {}).get('published_at') or ''}\n"
-        f"標題：{compact_text(str(rec_b.get('title') or ''), max_chars=80)}\n"
-        f"摘要：{summary_b}"
+        f"[A]{f' {ts_a}' if ts_a else ''} {compact_text(str(rec_a.get('title') or ''), max_chars=80)}"
+        + (f"\n{summary_a}" if summary_a else "")
+        + f"\n[B]{f' {ts_b}' if ts_b else ''} {compact_text(str(rec_b.get('title') or ''), max_chars=80)}"
+        + (f"\n{summary_b}" if summary_b else "")
     )
     try:
         res = call_gemma_semantic_judge(
@@ -2010,14 +2028,14 @@ def judge_cluster_pairs_batch(
 
     blocks: list[str] = []
     for idx, (rec_a, rec_b) in enumerate(pair_items):
-        sum_a = compact_text(str(rec_a.get("digest") or rec_a.get("background") or rec_a.get("summary") or ""), max_chars=120)
-        sum_b = compact_text(str(rec_b.get("digest") or rec_b.get("background") or rec_b.get("summary") or ""), max_chars=120)
+        sum_a = compact_text(str(rec_a.get("digest") or rec_a.get("background") or rec_a.get("summary") or ""), max_chars=110)
+        sum_b = compact_text(str(rec_b.get("digest") or rec_b.get("background") or rec_b.get("summary") or ""), max_chars=110)
         blocks.append(
-            f"[{idx}] 分類={rec_a.get('category') or rec_b.get('category') or '社會'}\n"
-            f"  A({rec_a.get('fp') or ''}): {compact_text(str(rec_a.get('title') or ''), max_chars=70)}｜{sum_a}\n"
-            f"  B({rec_b.get('fp') or ''}): {compact_text(str(rec_b.get('title') or ''), max_chars=70)}｜{sum_b}"
+            f"[{idx}]\n"
+            f"A: {compact_text(str(rec_a.get('title') or ''), max_chars=70)}" + (f"｜{sum_a}" if sum_a else "") + "\n"
+            f"B: {compact_text(str(rec_b.get('title') or ''), max_chars=70)}" + (f"｜{sum_b}" if sum_b else "")
         )
-    user_prompt = "請裁決以下配對是否屬於同一新聞事件：\n\n" + "\n\n".join(blocks)
+    user_prompt = "\n\n".join(blocks)
 
     try:
         res = call_gemma_semantic_judge(
@@ -2617,39 +2635,31 @@ def verify_edition_eligibility(
         elif "no_public_value" in reason_code:
             blocked_public_value_count += 1
 
-    sys_inst = _TAIWAN_GATE_SYSTEM_INSTRUCTION if taiwan_only else _EDITION_GATE_SYSTEM_INSTRUCTION
     for start in range(0, len(candidates), _TAIWAN_GATE_BATCH_SIZE):
         chunk = candidates[start : start + _TAIWAN_GATE_BATCH_SIZE]
+        all_append = all(str(ev.get("event_action") or "new").strip().lower() == "append_update" for ev in chunk)
+        sys_inst = _TAIWAN_GATE_SYSTEM_INSTRUCTION if (taiwan_only or all_append) else _EDITION_GATE_SYSTEM_INSTRUCTION
         prompt_lines: list[str] = []
         for idx, ev in enumerate(chunk):
             primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
             cat = str(ev.get("category") or "社會").strip()
             action = str(ev.get("event_action") or "new").strip().lower()
             title = compact_text(str(ev.get("title") or primary.get("title") or ""), max_chars=70)
-            digest = compact_text(str(ev.get("digest") or ev.get("progress_summary") or primary.get("summary") or ""), max_chars=140)
+            digest = compact_text(str(ev.get("digest") or ev.get("progress_summary") or primary.get("summary") or ""), max_chars=130)
             src_title = compact_text(str(primary.get("title") or ""), max_chars=60)
-            tw_hint = compact_text(str(ev.get("taiwan_link") or ""), max_chars=24)
-            src_cnt = get_event_independent_source_count(ev)
-            hot_rank = int(ev.get("google_hot_rank") or 0)
-            parts = [
-                f"idx={idx}",
-                f"類型:{action}",
-                f"分類:{cat}",
-                f"獨立來源:{src_cnt}",
-            ]
-            if hot_rank > 0:
-                parts.append(f"熱榜:#{hot_rank}")
-            parts.extend([f"標題:{title}", f"摘要:{digest}"])
-            if src_title and src_title != title:
+            parts = [f"idx={idx}"]
+            if not taiwan_only and not all_append:
+                parts.append("僅審tw" if action == "append_update" else action)
+            parts.append(cat)
+            parts.append(f"標題:{title}")
+            if digest and digest != title:
+                parts.append(f"摘要:{digest}")
+            # 僅當原標與初擬標題差異大時才附帶，避免同義重複
+            if src_title and src_title != title and compute_title_match_score(title, src_title) < 0.65:
                 parts.append(f"原標:{src_title}")
-            if tw_hint:
-                parts.append(f"上游關聯:{tw_hint}")
-            prompt_lines.append(" | ".join(parts))
+            prompt_lines.append("|".join(parts))
 
-        user_prompt = (
-            ("請逐則審查下列正刊候選是否具實質台灣關聯：\n" if taiwan_only else "請逐則執行統一正刊資格、四維度評分與單源例外審查：\n")
-            + "\n".join(prompt_lines)
-        )
+        user_prompt = "\n".join(prompt_lines)
         try:
             res = call_gemma_semantic_judge(
                 prompt=user_prompt,
@@ -2967,7 +2977,9 @@ def run_triage(
                 is_topic_candidate = bool(entry.get("is_topic_candidate", has_public_value and (to_edition or bool(dup_codes))))
                 keywords = list(entry.get("search_keywords") or [])
 
-                lookup_fp = matched_fp_raw or raw_fp
+                batch_alias_map = res.get("alias_to_fp") if isinstance(res.get("alias_to_fp"), dict) else {}
+                resolved_raw = batch_alias_map.get(matched_fp_raw) or batch_alias_map.get(matched_fp_raw.upper()) or matched_fp_raw
+                lookup_fp = resolved_raw or raw_fp
                 matched_fp = match_existing_fp(lookup_fp, known_fps)
 
                 if match_existing or action in {"pass", "append_update", "new_stage"}:

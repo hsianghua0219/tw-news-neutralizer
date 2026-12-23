@@ -34,6 +34,7 @@ DEFAULT_GEMMA_MODELS: tuple[str, ...] = ("gemma-4-26b-a4b-it", "gemma-4-31b-it")
 
 ROUND1_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round1.md"
 ROUND2_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round2.md"
+INCREMENTAL_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_incremental.md"
 
 
 def _now_taipei() -> datetime:
@@ -140,19 +141,122 @@ def filter_same_day_news(
 
 
 def format_news_items_for_prompt(items: list[dict[str, Any]], max_items: int = 35) -> str:
-    """將過濾後的新聞項目格式化為適合送入 LLM 之純文字清單。"""
+    """將已過濾為同日的新聞項目格式化為精簡純文字清單（省去重複日期與媒體名）。"""
     if not items:
-        return "（無當日報導）"
+        return "（無新報導）"
     lines = []
     for idx, it in enumerate(items[:max_items], 1):
-        title = it.get("title") or "無標題"
-        source = it.get("source") or "未知來源"
-        pub = it.get("pub_date_taipei") or ""
-        desc = it.get("description") or ""
-        lines.append(f"{idx}. [{source}] {title} ({pub})")
-        if desc:
-            lines.append(f"   摘要：{desc[:180]}")
+        title = str(it.get("title") or "無標題").strip()
+        desc = str(it.get("description") or "").strip()
+        raw_pub = str(it.get("pub_date_taipei") or "").strip()
+        hm = raw_pub[-5:] if len(raw_pub) >= 5 and ":" in raw_pub[-5:] else ""
+        head = f"{idx}. {title}" + (f" ({hm})" if hm else "")
+        if desc and desc != title:
+            lines.append(f"{head}｜{desc[:140]}")
+        else:
+            lines.append(head)
     return "\n".join(lines)
+
+
+def _load_existing_summary(docs_dir: str, target_dt: datetime, *, dry_run: bool = False) -> dict[str, Any] | None:
+    """讀取同日既有 `ai_summary_24h`，供增量繼承微調使用。"""
+    target_date = target_dt.astimezone(TAIPEI_TZ).date()
+    status_obj: dict[str, Any] = {}
+    if not dry_run:
+        try:
+            from tools.tool_firestore import get_firestore_client, get_storage_mode, is_firestore_configured
+            if get_storage_mode() == "firestore" or is_firestore_configured(require_write=True):
+                doc = get_firestore_client(require_write=False).get_document("system_status", "main")
+                if isinstance(doc, dict):
+                    status_obj = doc
+        except Exception:
+            status_obj = {}
+    if not status_obj:
+        from tools.tool_storage import load_json_dict, resolve_path
+        status_path = resolve_path(f"{docs_dir.rstrip('/')}/system_status.json")
+        loaded = load_json_dict(status_path)
+        if isinstance(loaded, dict):
+            status_obj = loaded
+
+    prev = status_obj.get("ai_summary_24h")
+    if not isinstance(prev, dict) or not prev:
+        return None
+    if not prev.get("lead_summary") and not prev.get("highlights"):
+        return None
+    raw_ts = str(prev.get("updated_at") or "").strip()
+    if not raw_ts:
+        return None
+    try:
+        ts_dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+        ts_dt = ts_dt.replace(tzinfo=TAIPEI_TZ) if ts_dt.tzinfo is None else ts_dt.astimezone(TAIPEI_TZ)
+    except ValueError:
+        return None
+    if ts_dt.date() != target_date:
+        return None
+    return prev
+
+
+def _load_local_same_day_news(
+    docs_dir: str,
+    target_dt: datetime,
+    *,
+    since_iso: str = "",
+    max_items: int = 20,
+) -> list[dict[str, Any]]:
+    """自當日已去情緒化的 `editions/YY/MM/DD/latest.json` 抽出精簡條目（可指定只取 `since_iso` 之後的新進展）。"""
+    from tools.tool_storage import load_json_dict, resolve_path
+
+    yymmdd = target_dt.astimezone(TAIPEI_TZ).strftime("%y/%m/%d")
+    day_path = resolve_path(f"{docs_dir.rstrip('/')}/editions/{yymmdd}/latest.json")
+    payload = load_json_dict(day_path)
+    if not isinstance(payload, dict):
+        return []
+
+    raw_items: list[dict[str, Any]] = []
+    for key in ("editions", "digests", "articles"):
+        arr = payload.get(key)
+        if isinstance(arr, list):
+            raw_items.extend(x for x in arr if isinstance(x, dict))
+    if not raw_items:
+        return []
+
+    since_dt: datetime | None = None
+    if since_iso:
+        try:
+            since_dt = datetime.fromisoformat(since_iso.replace("Z", "+00:00"))
+            since_dt = since_dt.replace(tzinfo=TAIPEI_TZ) if since_dt.tzinfo is None else since_dt.astimezone(TAIPEI_TZ)
+        except ValueError:
+            since_dt = None
+
+    items: list[dict[str, Any]] = []
+    seen_titles: set[str] = set()
+    for art in raw_items:
+        title = str(art.get("title") or "").strip()
+        if not title or title in seen_titles:
+            continue
+        raw_ts = str(art.get("updated_at") or art.get("published_at") or "").strip()
+        hm = ""
+        if raw_ts:
+            try:
+                art_dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+                art_dt = art_dt.replace(tzinfo=TAIPEI_TZ) if art_dt.tzinfo is None else art_dt.astimezone(TAIPEI_TZ)
+                if since_dt is not None and art_dt <= since_dt:
+                    continue
+                hm = art_dt.strftime("%H:%M")
+            except ValueError:
+                pass
+        seen_titles.add(title)
+        desc = clean_html_text(str(art.get("digest") or art.get("background") or ""))
+        items.append({
+            "title": title,
+            "url": "",
+            "source": "",
+            "pub_date_taipei": hm,
+            "description": desc[:140],
+        })
+        if len(items) >= max_items:
+            break
+    return items
 
 
 def fetch_bing_news_queries(
@@ -293,6 +397,46 @@ def run_summary_round2(
     return _call_summary_model(client, chain, prompt_text, usage_acc=usage_acc)
 
 
+def run_summary_incremental(
+    client: Any,
+    prev_summary: dict[str, Any],
+    new_news_items: list[dict[str, Any]],
+    date_label: str,
+    model_name: str,
+    *,
+    usage_acc: dict[str, int] | None = None,
+) -> dict[str, Any] | None:
+    """執行增量微調：繼承同日前次摘要重點，僅針對新增條目決定維持或局部更新。"""
+    if not INCREMENTAL_PROMPT_PATH.is_file():
+        raise FileNotFoundError(f"找不到增量摘要提示詞文件：{INCREMENTAL_PROMPT_PATH}")
+
+    compact_prev = {
+        "lead": str(prev_summary.get("lead_summary") or "").strip()[:220],
+        "highlights": [
+            {"c": str(h.get("category") or "").strip(), "t": str(h.get("text") or "").strip()[:80]}
+            for h in (prev_summary.get("highlights") or [])[:5]
+            if isinstance(h, dict) and str(h.get("text") or "").strip()
+        ],
+        "sections": [
+            {
+                "c": str(s.get("category") or "").strip(),
+                "h": str(s.get("headline") or "").strip()[:40],
+                "s": str(s.get("summary") or "").strip()[:120],
+            }
+            for s in (prev_summary.get("full_sections") or [])[:4]
+            if isinstance(s, dict) and (s.get("headline") or s.get("summary"))
+        ],
+    }
+    prompt_template = INCREMENTAL_PROMPT_PATH.read_text(encoding="utf-8")
+    prompt_text = (
+        prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
+        .replace("{{PREV_SUMMARY}}", json.dumps(compact_prev, ensure_ascii=False, separators=(",", ":")))
+        .replace("{{NEW_NEWS_INPUT}}", format_news_items_for_prompt(new_news_items, max_items=20))
+    )
+    chain = [model_name] + [m for m in DEFAULT_GEMMA_MODELS if m != model_name]
+    return _call_summary_model(client, chain, prompt_text, usage_acc=usage_acc)
+
+
 def validate_and_normalize_summary(
     raw_summary: dict[str, Any] | None,
     date_label: str,
@@ -405,9 +549,12 @@ def run_summary_24h_pipeline(
     target_dt: datetime | None = None,
     docs_dir: str = "docs",
     usage_out: dict[str, int] | None = None,
+    prev_summary: dict[str, Any] | None = None,
+    force_full: bool = False,
+    use_incremental: bool = True,
 ) -> dict[str, Any] | None:
     """
-    執行 24 小時新聞摘要自動產出全流程。
+    執行 24 小時新聞摘要自動產出全流程（同日已有前次摘要時自動採增量繼承微調，大幅節省 Tokens）。
     """
     if usage_out is not None:
         usage_out.setdefault("prompt_tokens", 0)
@@ -417,14 +564,73 @@ def run_summary_24h_pipeline(
     date_label = format_taipei_date_label(run_dt)
     print(f"=== 開始執行 24 小時新聞摘要管線｜目標台北日期：{date_label} ===")
 
+    try:
+        from tools.tool_ai import GEMMA_SEMANTIC_MODELS
+    except Exception:
+        GEMMA_SEMANTIC_MODELS = DEFAULT_GEMMA_MODELS
+    model_a = GEMMA_SEMANTIC_MODELS[0]
+    model_b = GEMMA_SEMANTIC_MODELS[1] if len(GEMMA_SEMANTIC_MODELS) > 1 else GEMMA_SEMANTIC_MODELS[0]
+
+    # ── 增量繼承模式：若同日已有有效前次摘要，僅取新增條目與 1-2 組精準搜尋做微調 ──
+    inherited_summary = prev_summary if isinstance(prev_summary, dict) else (
+        _load_existing_summary(docs_dir, run_dt, dry_run=dry_run) if (use_incremental and not force_full and not dry_run) else None
+    )
+    if use_incremental and not force_full and inherited_summary:
+        since_iso = str(inherited_summary.get("updated_at") or "").strip()
+        delta_items = _load_local_same_day_news(docs_dir, run_dt, since_iso=since_iso, max_items=15)
+        inc_queries = [f"台灣 最新焦點新聞 {date_label}", "台灣 重大政策 民生"]
+        bing_delta = fetch_bing_news_queries(inc_queries, run_dt, allow_google_fallback=False)
+        seen_titles = {str(x.get("title") or "").strip() for x in delta_items if x.get("title")}
+        for b_it in bing_delta:
+            bt = str(b_it.get("title") or "").strip()
+            if bt and bt not in seen_titles:
+                seen_titles.add(bt)
+                delta_items.append(b_it)
+            if len(delta_items) >= 20:
+                break
+
+        if not delta_items:
+            print("[增量摘要] 無新增報導，直接沿用同日前次摘要（0 tokens）。")
+            return inherited_summary
+
+        if client is None:
+            from tools.tool_ai import create_genai_client, resolve_api_key
+            api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY", "GEMINI_KEY_WRITER")
+            client = create_genai_client(api_key)
+
+        print(f"[增量摘要] 繼承同日前次摘要，僅以 {len(delta_items)} 筆新增報導進行微調...")
+        inc_res = run_summary_incremental(client, inherited_summary, delta_items, date_label, model_a, usage_acc=usage_out)
+        if isinstance(inc_res, dict) and inc_res.get("unchanged") is True:
+            print("[增量摘要] 模型判定今日焦點格局未變，沿用前次摘要。")
+            return inherited_summary
+        updated_summary = validate_and_normalize_summary(inc_res, date_label, run_dt)
+        if not updated_summary:
+            print("[增量摘要] 微調輸出無效，保守沿用前次摘要。")
+            return inherited_summary
+        if not dry_run:
+            from tools.tool_firestore import get_storage_mode, is_firestore_configured
+            if get_storage_mode() == "firestore" or is_firestore_configured(require_write=True):
+                persist_summary_to_firestore(updated_summary)
+            else:
+                persist_summary_to_local_status(updated_summary, docs_dir=docs_dir)
+        return updated_summary
+
+    local_items = _load_local_same_day_news(docs_dir, run_dt, max_items=20) if not dry_run else []
     round1_queries = [
         f"台灣 今日新聞 熱門話題 {date_label}",
         "台灣 網路輿論風向 熱門議題",
         "PTT Threads 熱門討論",
     ]
     print("[第 1 輪] 向 Bing 搜尋 3 組關鍵字並過濾非當日條目...")
-    round1_items = fetch_bing_news_queries(round1_queries, run_dt)
-    print(f"[第 1 輪] 過濾後取得 {len(round1_items)} 篇今日有效報導。")
+    bing_items = fetch_bing_news_queries(round1_queries, run_dt, allow_google_fallback=(len(local_items) < 8))
+    round1_items: list[dict[str, Any]] = list(local_items)
+    seen_r1 = {str(x.get("title") or "").strip() for x in round1_items if x.get("title")}
+    for b_it in bing_items:
+        bt = str(b_it.get("title") or "").strip()
+        if bt and bt not in seen_r1:
+            seen_r1.add(bt)
+            round1_items.append(b_it)
+    print(f"[第 1 輪] 合併本地 {len(local_items)} 筆 + 檢索 {len(bing_items)} 筆 -> 共 {len(round1_items)} 篇今日有效報導。")
 
     if not round1_items:
         print("[警告] 第一輪未檢索到當日報導，改以台灣焦點補充關鍵字重試...")
@@ -440,14 +646,6 @@ def run_summary_24h_pipeline(
         from tools.tool_ai import create_genai_client, resolve_api_key
         api_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY", "GEMINI_KEY_WRITER")
         client = create_genai_client(api_key)
-
-    try:
-        from tools.tool_ai import GEMMA_SEMANTIC_MODELS
-    except Exception:
-        GEMMA_SEMANTIC_MODELS = DEFAULT_GEMMA_MODELS
-
-    model_a = GEMMA_SEMANTIC_MODELS[0]
-    model_b = GEMMA_SEMANTIC_MODELS[1] if len(GEMMA_SEMANTIC_MODELS) > 1 else GEMMA_SEMANTIC_MODELS[0]
 
     print(f"[第 1 棒] 呼叫 Gemma Model A ({model_a}) 進行今日新聞初審...")
     r1_result = run_summary_round1(client, round1_items, date_label, model_a, usage_acc=usage_out)
