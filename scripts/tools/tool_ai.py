@@ -210,22 +210,31 @@ def _resolve_model_config(
 
 def extract_usage(response: Any) -> dict[str, int]:
     """
-    從模型回應物件抽取 Token 用量統計。
+    從模型回應物件抽取 Token 用量統計（含 thinking/thoughts tokens 安全校驗）。
 
     輸入：
     - response: GenAI 回應物件。
 
     輸出：
-    - 含 `prompt_tokens`、`candidates_tokens`、`total_tokens` 整數欄位的字典。
+    - 含 `prompt_tokens`、`candidates_tokens`、`total_tokens` 整數欄位的字典；
+      若回應帶 `thoughts_token_count` 且大於 0，同步附上 `thoughts_tokens`。
     """
     usage = getattr(response, "usage_metadata", None)
     if not usage:
         return {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
-    return {
-        "prompt_tokens": int(getattr(usage, "prompt_token_count", 0) or 0),
-        "candidates_tokens": int(getattr(usage, "candidates_token_count", 0) or 0),
-        "total_tokens": int(getattr(usage, "total_tokens", getattr(usage, "total_token_count", 0)) or 0),
+    prompt_tokens = int(getattr(usage, "prompt_token_count", 0) or 0)
+    candidates_tokens = int(getattr(usage, "candidates_token_count", 0) or 0)
+    thoughts_tokens = int(getattr(usage, "thoughts_token_count", 0) or 0)
+    raw_total = int(getattr(usage, "total_tokens", getattr(usage, "total_token_count", 0)) or 0)
+    total_tokens = max(raw_total, prompt_tokens + candidates_tokens + thoughts_tokens)
+    out: dict[str, int] = {
+        "prompt_tokens": prompt_tokens,
+        "candidates_tokens": candidates_tokens,
+        "total_tokens": total_tokens,
     }
+    if thoughts_tokens > 0:
+        out["thoughts_tokens"] = thoughts_tokens
+    return out
 
 
 def _extract_error_code(exc: Exception) -> int | None:

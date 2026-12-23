@@ -615,6 +615,15 @@ def _update_system_status(
         "edition_file": edition_rel_path,
     }
 
+    raw_slot_usage = existing.get("slot_usage") if isinstance(existing.get("slot_usage"), dict) else {}
+    slot_usage: dict[str, dict[str, int]] = {}
+    for d_k, s_map in raw_slot_usage.items():
+        dk = str(d_k or "").strip()
+        if dk and isinstance(s_map, dict):
+            cleaned_slots = {str(sk): int(sv or 0) for sk, sv in s_map.items() if str(sk).strip() and int(sv or 0) > 0}
+            if cleaned_slots:
+                slot_usage[dk] = cleaned_slots
+
     prev_same_run = next(
         (
             x
@@ -626,8 +635,14 @@ def _update_system_status(
         None,
     )
     prev_run_edition_count = int((prev_same_run or {}).get("edition_count") or 0)
-    prev_run_tokens = int((prev_same_run or {}).get("total_tokens") or 0)
-    prev_run_ym = str((prev_same_run or {}).get("cycle_date") or (prev_same_run or {}).get("date") or "")[:5]
+    prev_slot_tokens = int((slot_usage.get(cycle_yymmdd) or {}).get(run_label) or 0)
+    prev_run_tokens = prev_slot_tokens if prev_slot_tokens > 0 else int((prev_same_run or {}).get("total_tokens") or 0)
+    prev_run_cycle_date = (
+        cycle_yymmdd
+        if prev_slot_tokens > 0
+        else str((prev_same_run or {}).get("cycle_date") or (prev_same_run or {}).get("date") or "").strip()
+    )
+    prev_run_ym = prev_run_cycle_date[:5]
 
     cleaned_runs: list[dict[str, Any]] = []
     for raw_item in existing.get("recent_editions") or []:
@@ -665,8 +680,39 @@ def _update_system_status(
     }
     if prev_run_ym and prev_run_ym in monthly_usage:
         monthly_usage[prev_run_ym] = max(0, monthly_usage[prev_run_ym] - prev_run_tokens)
-
     monthly_usage[cycle_ym] = int(monthly_usage.get(cycle_ym) or 0) + run_tokens
+
+    daily_usage: dict[str, int] = {
+        str(k): int(v or 0)
+        for k, v in (existing.get("daily_usage") or {}).items()
+        if str(k).strip() and int(v or 0) > 0
+    }
+    if not daily_usage:
+        for raw_item in existing.get("recent_editions") or []:
+            if not isinstance(raw_item, dict):
+                continue
+            item_cd = str(raw_item.get("cycle_date") or raw_item.get("date") or "").strip()
+            item_tok = int(raw_item.get("total_tokens") or 0)
+            if item_cd and item_tok > 0:
+                daily_usage[item_cd] = int(daily_usage.get(item_cd) or 0) + item_tok
+    if prev_run_cycle_date and prev_run_cycle_date in daily_usage:
+        daily_usage[prev_run_cycle_date] = max(0, daily_usage[prev_run_cycle_date] - prev_run_tokens)
+    daily_usage[cycle_yymmdd] = int(daily_usage.get(cycle_yymmdd) or 0) + run_tokens
+    daily_usage = {
+        k: daily_usage[k]
+        for k in sorted(daily_usage.keys(), reverse=True)[:45]
+        if int(daily_usage[k] or 0) > 0
+    }
+
+    if run_tokens > 0:
+        slot_usage.setdefault(cycle_yymmdd, {})[run_label] = run_tokens
+    elif cycle_yymmdd in slot_usage and run_label in slot_usage[cycle_yymmdd]:
+        slot_usage[cycle_yymmdd].pop(run_label, None)
+    slot_usage = {
+        k: slot_usage[k]
+        for k in sorted(slot_usage.keys(), reverse=True)[:2]
+        if slot_usage[k]
+    }
 
     status_payload: dict[str, Any] = {
         "updated_at": now_iso,
@@ -678,7 +724,9 @@ def _update_system_status(
         "digest_count": digest_count,
         "edition_count": edition_count,
         "total_usage": total_usage or {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+        "daily_usage": daily_usage,
         "monthly_usage": monthly_usage,
+        "slot_usage": slot_usage,
         "recent_editions": history_runs,
     }
     if existing.get("last_github_sync_at"):
@@ -693,6 +741,116 @@ def _update_system_status(
 
     write_json_file(status_path, status_payload)
     return f"./{status_path.relative_to(docs_root.parent).as_posix()}"
+
+
+def record_supplemental_usage(
+    docs_dir: str,
+    slot: str,
+    run_dt: datetime,
+    extra_usage: dict[str, int] | None,
+    daily_reset_hour: int = 0,
+) -> dict[str, int]:
+    """
+    在 `publish_outputs()` 完成之後補記議題追蹤（topic）與 24 小時摘要（summary_24h）之 Token 用量，
+    確保 `total_usage`、`daily_usage`、`monthly_usage`、`slot_usage` 與對應批次紀錄皆涵蓋完整消耗。
+    """
+    u = extra_usage if isinstance(extra_usage, dict) else {}
+    add_prompt = max(0, int(u.get("prompt_tokens") or 0))
+    add_cand = max(0, int(u.get("candidates_tokens") or 0))
+    add_thoughts = max(0, int(u.get("thoughts_tokens") or 0))
+    add_total = max(int(u.get("total_tokens") or 0), add_prompt + add_cand + add_thoughts)
+    if add_total <= 0:
+        return {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+
+    use_firestore = get_storage_mode() == "firestore" or is_firestore_configured(require_write=True)
+    docs_root = resolve_path(docs_dir)
+    status_path = docs_root / "system_status.json"
+    existing = _load_existing_system_status(docs_root)
+    if not isinstance(existing, dict):
+        existing = {}
+
+    yymmdd = run_dt.strftime("%y/%m/%d")
+    run_label = sanitize_slot_name(slot)
+    reset_hour = min(23, max(0, int(daily_reset_hour or existing.get("daily_reset_hour") or 0)))
+    shifted_dt = run_dt
+    if shifted_dt.hour < reset_hour:
+        shifted_dt = shifted_dt - timedelta(days=1)
+    cycle_yymmdd = shifted_dt.strftime("%y/%m/%d")
+    cycle_ym = shifted_dt.strftime("%y/%m")
+
+    tu = dict(existing.get("total_usage") or {}) if isinstance(existing.get("total_usage"), dict) else {}
+    tu["prompt_tokens"] = int(tu.get("prompt_tokens") or 0) + add_prompt
+    tu["candidates_tokens"] = int(tu.get("candidates_tokens") or 0) + add_cand
+    if add_thoughts > 0 or int(tu.get("thoughts_tokens") or 0) > 0:
+        tu["thoughts_tokens"] = int(tu.get("thoughts_tokens") or 0) + add_thoughts
+    tu["total_tokens"] = int(tu.get("total_tokens") or 0) + add_total
+    existing["total_usage"] = tu
+
+    daily_usage = {
+        str(k): int(v or 0)
+        for k, v in (existing.get("daily_usage") or {}).items()
+        if str(k).strip() and int(v or 0) > 0
+    }
+    daily_usage[cycle_yymmdd] = int(daily_usage.get(cycle_yymmdd) or 0) + add_total
+    existing["daily_usage"] = {
+        k: daily_usage[k]
+        for k in sorted(daily_usage.keys(), reverse=True)[:45]
+        if int(daily_usage[k] or 0) > 0
+    }
+
+    monthly_usage = {
+        str(k): int(v or 0)
+        for k, v in (existing.get("monthly_usage") or {}).items()
+        if str(k).strip() and int(v or 0) > 0
+    }
+    monthly_usage[cycle_ym] = int(monthly_usage.get(cycle_ym) or 0) + add_total
+    existing["monthly_usage"] = monthly_usage
+
+    slot_usage: dict[str, dict[str, int]] = {}
+    raw_su = existing.get("slot_usage") if isinstance(existing.get("slot_usage"), dict) else {}
+    for dk, smap in raw_su.items():
+        d_key = str(dk or "").strip()
+        if d_key and isinstance(smap, dict):
+            cs = {str(sk): int(sv or 0) for sk, sv in smap.items() if str(sk).strip() and int(sv or 0) > 0}
+            if cs:
+                slot_usage[d_key] = cs
+    slot_usage.setdefault(cycle_yymmdd, {})[run_label] = int(slot_usage.get(cycle_yymmdd, {}).get(run_label) or 0) + add_total
+    existing["slot_usage"] = {
+        k: slot_usage[k]
+        for k in sorted(slot_usage.keys(), reverse=True)[:2]
+        if slot_usage[k]
+    }
+
+    le = existing.get("latest_edition")
+    if (
+        isinstance(le, dict)
+        and str(le.get("date") or "").strip() == yymmdd
+        and str(le.get("slot") or "").strip() == run_label
+    ):
+        le["total_tokens"] = int(le.get("total_tokens") or 0) + add_total
+
+    recent = existing.get("recent_editions")
+    if isinstance(recent, list):
+        for item in recent:
+            if (
+                isinstance(item, dict)
+                and str(item.get("date") or "").strip() == yymmdd
+                and str(item.get("slot") or "").strip() == run_label
+            ):
+                item["total_tokens"] = int(item.get("total_tokens") or 0) + add_total
+                break
+
+    if use_firestore:
+        client = get_firestore_client(require_write=True)
+        client.upsert_documents("system_status", [("main", existing)])
+    else:
+        write_json_file(status_path, existing)
+
+    return {
+        "prompt_tokens": add_prompt,
+        "candidates_tokens": add_cand,
+        "total_tokens": add_total,
+    }
 
 
 def _apply_edition_append_update(
@@ -1070,6 +1228,7 @@ def publish_run_log(
     stage1_report: dict[str, Any] | None,
     stage2_report: dict[str, Any] | None,
     phenomenon_report: dict[str, Any] | None = None,
+    summary_report: dict[str, Any] | None = None,
     log_dir: str = "output",
 ) -> str:
     """
@@ -1117,10 +1276,12 @@ def publish_run_log(
     s1_usage = s1.get("total_usage") or {}
     s2_usage = s2.get("total_usage") or {}
     ph_usage = ph.get("usage") or {}
+    sum_usage = (summary_report or {}).get("usage") or {}
     combined_tokens = (
         int(s1_usage.get("total_tokens") or 0)
         + int(s2_usage.get("total_tokens") or 0)
         + int(ph_usage.get("total_tokens") or 0)
+        + int(sum_usage.get("total_tokens") or 0)
     )
 
     log_payload = {
@@ -1177,6 +1338,7 @@ def publish_run_log(
             "stage1_tokens": int(s1_usage.get("total_tokens") or 0),
             "stage2_tokens": int(s2_usage.get("total_tokens") or 0),
             "phenomenon_tokens": int(ph_usage.get("total_tokens") or 0),
+            "summary_24h_tokens": int(sum_usage.get("total_tokens") or 0),
             "total_tokens": combined_tokens,
         },
         "errors": errors,

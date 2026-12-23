@@ -195,15 +195,27 @@ def fetch_bing_news_queries(
     return filtered
 
 
+def _add_usage_dict(acc: dict[str, int] | None, usage: dict[str, int] | None) -> None:
+    if acc is None or not isinstance(usage, dict):
+        return
+    for key in ("prompt_tokens", "candidates_tokens", "thoughts_tokens", "total_tokens"):
+        val = int(usage.get(key) or 0)
+        if val > 0:
+            acc[key] = int(acc.get(key) or 0) + val
+
+
 def _call_summary_model(
     client: Any,
     model_chain: list[str],
     prompt_text: str,
+    *,
+    usage_acc: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
-    """呼叫 Gemma / Gemini 模型鏈並安全解析 JSON 結果。"""
+    """呼叫 Gemma / Gemini 模型鏈並安全解析 JSON 結果，並累計 Token 用量。"""
     from tools.tool_ai import (
         build_json_generation_config,
         call_with_fallback_chain,
+        extract_usage,
         parse_json_dict,
     )
 
@@ -220,6 +232,7 @@ def _call_summary_model(
         max_retries=2,
         primary_max_retries=0,
     )
+    _add_usage_dict(usage_acc, extract_usage(response))
     print(f"  -> 實際採納模型：{used_model}")
     raw_text = (getattr(response, "text", "") or "").strip()
     if not raw_text:
@@ -237,6 +250,8 @@ def run_summary_round1(
     news_items: list[dict[str, Any]],
     date_label: str,
     model_name: str,
+    *,
+    usage_acc: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """執行第一棒：Gemma Model A 評估充足度或產出終稿。"""
     if not ROUND1_PROMPT_PATH.is_file():
@@ -250,7 +265,7 @@ def run_summary_round1(
     )
 
     chain = [model_name] + [m for m in DEFAULT_GEMMA_MODELS if m != model_name]
-    return _call_summary_model(client, chain, prompt_text)
+    return _call_summary_model(client, chain, prompt_text, usage_acc=usage_acc)
 
 
 def run_summary_round2(
@@ -259,6 +274,8 @@ def run_summary_round2(
     round2_news_items: list[dict[str, Any]],
     date_label: str,
     model_name: str,
+    *,
+    usage_acc: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """執行第二棒：Gemma Model B 結合上下文與補搜結果強制收斂終稿。"""
     if not ROUND2_PROMPT_PATH.is_file():
@@ -273,7 +290,7 @@ def run_summary_round2(
     )
 
     chain = [model_name] + [m for m in DEFAULT_GEMMA_MODELS if m != model_name]
-    return _call_summary_model(client, chain, prompt_text)
+    return _call_summary_model(client, chain, prompt_text, usage_acc=usage_acc)
 
 
 def validate_and_normalize_summary(
@@ -387,10 +404,15 @@ def run_summary_24h_pipeline(
     client: Any = None,
     target_dt: datetime | None = None,
     docs_dir: str = "docs",
+    usage_out: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """
     執行 24 小時新聞摘要自動產出全流程。
     """
+    if usage_out is not None:
+        usage_out.setdefault("prompt_tokens", 0)
+        usage_out.setdefault("candidates_tokens", 0)
+        usage_out.setdefault("total_tokens", 0)
     run_dt = target_dt or _now_taipei()
     date_label = format_taipei_date_label(run_dt)
     print(f"=== 開始執行 24 小時新聞摘要管線｜目標台北日期：{date_label} ===")
@@ -428,7 +450,7 @@ def run_summary_24h_pipeline(
     model_b = GEMMA_SEMANTIC_MODELS[1] if len(GEMMA_SEMANTIC_MODELS) > 1 else GEMMA_SEMANTIC_MODELS[0]
 
     print(f"[第 1 棒] 呼叫 Gemma Model A ({model_a}) 進行今日新聞初審...")
-    r1_result = run_summary_round1(client, round1_items, date_label, model_a)
+    r1_result = run_summary_round1(client, round1_items, date_label, model_a, usage_acc=usage_out)
 
     final_summary_dict: dict[str, Any] | None = None
 
@@ -453,7 +475,7 @@ def run_summary_24h_pipeline(
             round2_items = []
 
         print(f"[第 2 棒] 呼叫 Gemma Model B ({model_b}) 結合上下文與補搜報導強制終審定稿...")
-        r2_result = run_summary_round2(client, interim, round2_items, date_label, model_b)
+        r2_result = run_summary_round2(client, interim, round2_items, date_label, model_b, usage_acc=usage_out)
         final_summary_dict = validate_and_normalize_summary(r2_result, date_label, run_dt)
     else:
         final_summary_dict = validate_and_normalize_summary(r1_result, date_label, run_dt)

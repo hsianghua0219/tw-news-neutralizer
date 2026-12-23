@@ -470,20 +470,35 @@
         }
 
         const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
-        const cycleEntries = recent.filter((e) => e && e.date === anchor.cycleYYMMDD);
-        const dailyTokens = cycleEntries.length
-          ? cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0)
-          : st.latest_edition?.date && st.latest_edition.date !== anchor.cycleYYMMDD
-            ? 0
-            : Number(st.total_usage?.total_tokens || 0);
+        const entryCycleDate = (e) => String(e?.cycle_date || e?.date || "").trim();
+        const latestCycleDate = entryCycleDate(st.latest_edition);
+        const cycleEntries = recent.filter((e) => e && entryCycleDate(e) === anchor.cycleYYMMDD);
+        const recentDailySum = cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0);
+        const rawDailyMapVal =
+          st.daily_usage && typeof st.daily_usage === "object"
+            ? st.daily_usage[anchor.cycleYYMMDD]
+            : undefined;
+        const dailyTokens =
+          rawDailyMapVal !== undefined && Number.isFinite(Number(rawDailyMapVal))
+            ? Math.max(Number(rawDailyMapVal), recentDailySum)
+            : cycleEntries.length
+              ? recentDailySum
+              : latestCycleDate && latestCycleDate !== anchor.cycleYYMMDD
+                ? 0
+                : Number(st.total_usage?.total_tokens || 0);
 
-        const monthEntries = recent.filter((e) => e && String(e.date || "").startsWith(`${anchor.cycleYM}/`));
+        const monthEntries = recent.filter((e) => e && entryCycleDate(e).startsWith(`${anchor.cycleYM}/`));
+        const recentMonthSum = monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0);
+        const rawMonthlyMapVal =
+          st.monthly_usage && typeof st.monthly_usage === "object"
+            ? st.monthly_usage[anchor.cycleYM]
+            : undefined;
         const monthlyTokens =
-          st.monthly_usage && typeof st.monthly_usage === "object" && Number.isFinite(Number(st.monthly_usage[anchor.cycleYM]))
-            ? Number(st.monthly_usage[anchor.cycleYM])
+          rawMonthlyMapVal !== undefined && Number.isFinite(Number(rawMonthlyMapVal))
+            ? Math.max(Number(rawMonthlyMapVal), recentMonthSum)
             : monthEntries.length
-              ? monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0)
-              : st.latest_edition?.date && !String(st.latest_edition.date).startsWith(`${anchor.cycleYM}/`)
+              ? recentMonthSum
+              : latestCycleDate && !latestCycleDate.startsWith(`${anchor.cycleYM}/`)
                 ? 0
                 : Number(st.total_usage?.total_tokens || 0);
 

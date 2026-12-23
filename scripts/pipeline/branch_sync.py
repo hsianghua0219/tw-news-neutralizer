@@ -67,6 +67,8 @@ RECOVERY_CHUNK_PREFIX = "git_push_recovery_"
 RECOVERY_CHUNK_SIZE = 420_000
 MAX_ARCHIVED_TOPICS = 150
 MAX_RECENT_EDITIONS = 36
+MAX_DAILY_USAGE_DAYS = 45
+MAX_SLOT_USAGE_DAYS = 2
 ARCHIVE_SCHEMA_VERSION = 2
 _DATE_DIR_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{2})$")
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -515,6 +517,125 @@ def compact_topics_payload(topics_data: dict[str, Any] | None, *, max_items: int
     return out
 
 
+def _clean_int_map(raw: Any, *, max_keys: int = 0) -> dict[str, int]:
+    if not isinstance(raw, dict):
+        return {}
+    cleaned = {
+        str(k).strip(): int(v or 0)
+        for k, v in raw.items()
+        if str(k).strip() and int(v or 0) > 0
+    }
+    if max_keys > 0 and len(cleaned) > max_keys:
+        keep_keys = sorted(cleaned.keys(), reverse=True)[:max_keys]
+        return {k: cleaned[k] for k in keep_keys}
+    return cleaned
+
+
+def _clean_slot_usage(raw: Any, *, max_days: int = MAX_SLOT_USAGE_DAYS) -> dict[str, dict[str, int]]:
+    if not isinstance(raw, dict):
+        return {}
+    cleaned: dict[str, dict[str, int]] = {}
+    for d_raw, slots_raw in raw.items():
+        d_key = str(d_raw or "").strip()
+        if not d_key or not isinstance(slots_raw, dict):
+            continue
+        slots = _clean_int_map(slots_raw)
+        if slots:
+            cleaned[d_key] = slots
+    if max_days > 0 and len(cleaned) > max_days:
+        keep_days = sorted(cleaned.keys(), reverse=True)[:max_days]
+        return {d: cleaned[d] for d in keep_days}
+    return cleaned
+
+
+def _rollup_recent_editions(
+    entries: list[Any],
+    *,
+    daily_usage: dict[str, int] | None = None,
+    slot_usage: dict[str, dict[str, int]] | None = None,
+) -> list[dict[str, Any]]:
+    """
+    將同日多筆執行紀錄精簡合併為「每日 1 筆」，同時確保：
+    - 前端 `state-data.js` 仍可透過 `recent_editions` 取得最多 36 個不同歸檔日期；
+    - 單日 `total_tokens` 優先採用權威 `daily_usage[cycle_date]`，不會因壓縮掉 `slot` 而只剩單次執行量或重跑雙算。
+    """
+    du_map = daily_usage if isinstance(daily_usage, dict) else {}
+    by_date: dict[str, list[dict[str, Any]]] = {}
+    for raw_entry in entries or []:
+        if not isinstance(raw_entry, dict):
+            continue
+        d = str(raw_entry.get("date") or "").strip()
+        if not d:
+            continue
+        by_date.setdefault(d, []).append(raw_entry)
+
+    rolled: list[dict[str, Any]] = []
+    for d in sorted(by_date.keys(), reverse=True)[:MAX_RECENT_EDITIONS]:
+        group = by_date[d]
+        cycle_date = ""
+        latest_gen = ""
+        ed_cnt = 0
+        dg_cnt = 0
+        slot_tokens_by_id: dict[str, int] = {}
+        slotless_tokens = 0
+        slotless_ed = 0
+        slotless_dg = 0
+        slotless_gen = ""
+
+        for raw_entry in group:
+            c = str(raw_entry.get("cycle_date") or "").strip()
+            if c and c != d:
+                cycle_date = c
+            gen_at = str(raw_entry.get("generated_at") or "").strip()
+            if gen_at and gen_at > latest_gen:
+                latest_gen = gen_at
+            slot = str(raw_entry.get("slot") or "").strip()
+            e_cnt = int(raw_entry.get("edition_count") or 0)
+            g_cnt = int(raw_entry.get("digest_count") or 0)
+            tok = int(raw_entry.get("total_tokens") or 0)
+            if slot:
+                if slot not in slot_tokens_by_id:
+                    slot_tokens_by_id[slot] = tok
+                    ed_cnt += e_cnt
+                    dg_cnt += g_cnt
+                else:
+                    slot_tokens_by_id[slot] = max(slot_tokens_by_id[slot], tok)
+            else:
+                if gen_at > slotless_gen or (gen_at == slotless_gen and tok > slotless_tokens):
+                    slotless_gen = gen_at
+                    slotless_tokens = max(slotless_tokens, tok)
+                    slotless_ed = max(slotless_ed, e_cnt)
+                    slotless_dg = max(slotless_dg, g_cnt)
+                else:
+                    slotless_tokens = max(slotless_tokens, tok)
+                    slotless_ed = max(slotless_ed, e_cnt)
+                    slotless_dg = max(slotless_dg, g_cnt)
+
+        lookup_key = cycle_date or d
+        if lookup_key in du_map and int(du_map[lookup_key] or 0) > 0:
+            day_tokens = int(du_map[lookup_key])
+        elif slot_usage and lookup_key in slot_usage:
+            day_tokens = sum(int(v or 0) for v in slot_usage[lookup_key].values())
+        else:
+            day_tokens = slotless_tokens + sum(slot_tokens_by_id.values())
+
+        out: dict[str, Any] = {"date": d}
+        if cycle_date and cycle_date != d:
+            out["cycle_date"] = cycle_date
+        total_ed = slotless_ed + ed_cnt
+        total_dg = slotless_dg + dg_cnt
+        if total_ed > 0:
+            out["edition_count"] = total_ed
+        if total_dg > 0:
+            out["digest_count"] = total_dg
+        if day_tokens > 0:
+            out["total_tokens"] = day_tokens
+        if latest_gen:
+            out["generated_at"] = latest_gen
+        rolled.append(out)
+    return rolled
+
+
 def _compact_recent_edition_entry(entry: dict[str, Any]) -> dict[str, Any] | None:
     d = str(entry.get("date") or "").strip()
     if not d:
@@ -539,7 +660,7 @@ def _compact_recent_edition_entry(entry: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def compact_system_status(status: dict[str, Any] | None) -> dict[str, Any]:
-    """精簡 `system_status.json`（保留前端統計看板、快取版號與 24h 摘要所需之非重複欄位）。"""
+    """精簡 `system_status.json`（保留前端統計看板、快取版號、精確日/月用量與 24h 摘要所需之非重複欄位）。"""
     src = status if isinstance(status, dict) else {}
     if not src:
         return {}
@@ -557,10 +678,54 @@ def compact_system_status(status: dict[str, Any] | None) -> dict[str, Any]:
     tu = src.get("total_usage") if isinstance(src.get("total_usage"), dict) else {}
     if int(tu.get("total_tokens") or 0) > 0:
         out["total_usage"] = {"total_tokens": int(tu["total_tokens"])}
-    mu = src.get("monthly_usage") if isinstance(src.get("monthly_usage"), dict) else {}
-    clean_mu = {str(k): int(v) for k, v in mu.items() if str(k).strip() and int(v or 0) > 0}
+
+    clean_mu = _clean_int_map(src.get("monthly_usage"))
+    clean_du = _clean_int_map(src.get("daily_usage"), max_keys=MAX_DAILY_USAGE_DAYS)
+    clean_su = _clean_slot_usage(src.get("slot_usage"), max_days=MAX_SLOT_USAGE_DAYS)
+
+    raw_recent = src.get("recent_editions") if isinstance(src.get("recent_editions"), list) else []
+    # 若舊格式未帶 daily_usage / slot_usage，由原始 recent_editions 自動補齊
+    inferred_slots: dict[str, dict[str, int]] = {}
+    inferred_daily: dict[str, int] = {}
+    for entry in raw_recent:
+        if not isinstance(entry, dict):
+            continue
+        d = str(entry.get("date") or "").strip()
+        if not d:
+            continue
+        c_key = str(entry.get("cycle_date") or d).strip() or d
+        slot = str(entry.get("slot") or "").strip()
+        tok = int(entry.get("total_tokens") or 0)
+        if tok <= 0:
+            continue
+        if slot:
+            prev_s = inferred_slots.setdefault(c_key, {}).get(slot, 0)
+            inferred_slots[c_key][slot] = max(prev_s, tok)
+        else:
+            inferred_daily[c_key] = max(inferred_daily.get(c_key, 0), tok)
+
+    for c_key, slots_map in inferred_slots.items():
+        if c_key not in clean_su:
+            clean_su[c_key] = dict(slots_map)
+        else:
+            for sk, sv in slots_map.items():
+                clean_su[c_key].setdefault(sk, sv)
+        if c_key not in clean_du:
+            clean_du[c_key] = inferred_daily.get(c_key, 0) + sum(slots_map.values())
+    for c_key, tok in inferred_daily.items():
+        if c_key not in clean_du:
+            clean_du[c_key] = tok
+
+    clean_du = _clean_int_map(clean_du, max_keys=MAX_DAILY_USAGE_DAYS)
+    clean_su = _clean_slot_usage(clean_su, max_days=MAX_SLOT_USAGE_DAYS)
+
     if clean_mu:
         out["monthly_usage"] = clean_mu
+    if clean_du:
+        out["daily_usage"] = clean_du
+    if clean_su:
+        out["slot_usage"] = clean_su
+
     if isinstance(src.get("ai_summary_24h"), dict) and src["ai_summary_24h"]:
         out["ai_summary_24h"] = src["ai_summary_24h"]
     if isinstance(src.get("focus_override"), list) and src["focus_override"]:
@@ -569,13 +734,7 @@ def compact_system_status(status: dict[str, Any] | None) -> dict[str, Any]:
         le = _compact_recent_edition_entry(src["latest_edition"])
         if le:
             out["latest_edition"] = le
-    recent_clean: list[dict[str, Any]] = []
-    for entry in src.get("recent_editions") or []:
-        if not isinstance(entry, dict):
-            continue
-        ce = _compact_recent_edition_entry(entry)
-        if ce:
-            recent_clean.append(ce)
+    recent_clean = _rollup_recent_editions(raw_recent, daily_usage=clean_du, slot_usage=clean_su)
     if recent_clean:
         out["recent_editions"] = recent_clean[:MAX_RECENT_EDITIONS]
     return out
@@ -594,20 +753,51 @@ def merge_system_status(base_status: dict[str, Any] | None, overlay_status: dict
     older, newer = (base, over) if over_ts >= base_ts else (over, base)
     merged = {**older, **newer}
 
-    seen: set[str] = set()
-    recent_all: list[dict[str, Any]] = []
+    older_mu = _clean_int_map(older.get("monthly_usage"))
+    newer_mu = _clean_int_map(newer.get("monthly_usage"))
+    merged_mu = {
+        k: max(older_mu.get(k, 0), newer_mu.get(k, 0))
+        for k in set(older_mu) | set(newer_mu)
+    }
+    if merged_mu:
+        merged["monthly_usage"] = merged_mu
+
+    older_su = _clean_slot_usage(older.get("slot_usage"), max_days=0)
+    newer_su = _clean_slot_usage(newer.get("slot_usage"), max_days=0)
+    merged_su: dict[str, dict[str, int]] = {}
+    for d in set(older_su) | set(newer_su):
+        o_slots = older_su.get(d) or {}
+        n_slots = newer_su.get(d) or {}
+        combined_slots = {**o_slots, **n_slots}
+        if combined_slots:
+            merged_su[d] = combined_slots
+    if merged_su:
+        merged["slot_usage"] = _clean_slot_usage(merged_su, max_days=MAX_SLOT_USAGE_DAYS)
+
+    older_du = _clean_int_map(older.get("daily_usage"), max_keys=0)
+    newer_du = _clean_int_map(newer.get("daily_usage"), max_keys=0)
+    merged_du: dict[str, int] = {}
+    for d in set(older_du) | set(newer_du) | set(merged_su):
+        o_val = older_du.get(d, 0)
+        n_val = newer_du.get(d, 0)
+        s_val = sum((merged_su.get(d) or {}).values())
+        extra_slots_from_older = bool(set(older_su.get(d) or {}) - set(newer_su.get(d) or {}))
+        if d in newer_du and d in newer_su and not extra_slots_from_older:
+            merged_du[d] = max(n_val, s_val)
+        else:
+            merged_du[d] = max(o_val, n_val, s_val)
+    if merged_du:
+        merged["daily_usage"] = _clean_int_map(merged_du, max_keys=MAX_DAILY_USAGE_DAYS)
+
+    raw_recent_all: list[Any] = []
     for src in (newer.get("recent_editions") or [], older.get("recent_editions") or []):
-        if not isinstance(src, list):
-            continue
-        for entry in src:
-            if not isinstance(entry, dict):
-                continue
-            ce = _compact_recent_edition_entry(entry)
-            if not ce or ce["date"] in seen:
-                continue
-            seen.add(ce["date"])
-            recent_all.append(ce)
-    recent_all.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
+        if isinstance(src, list):
+            raw_recent_all.extend(src)
+    recent_all = _rollup_recent_editions(
+        raw_recent_all,
+        daily_usage=merged.get("daily_usage"),
+        slot_usage=merged.get("slot_usage"),
+    )
     if recent_all:
         merged["recent_editions"] = recent_all[:MAX_RECENT_EDITIONS]
 
@@ -1235,22 +1425,31 @@ def assemble_pages_site(
     )
     sorted_days = sorted(total_days, reverse=True)
     if sorted_days:
+        daily_usage_map = _clean_int_map(merged_status.get("daily_usage"), max_keys=MAX_DAILY_USAGE_DAYS)
         existing_recent = merged_status.get("recent_editions") if isinstance(merged_status.get("recent_editions"), list) else []
         by_date = {str(x.get("date")): x for x in existing_recent if isinstance(x, dict) and x.get("date")}
         rebuilt_recent: list[dict[str, Any]] = []
         for d in sorted_days[:MAX_RECENT_EDITIONS]:
             if d in by_date:
-                rebuilt_recent.append(_compact_recent_edition_entry(by_date[d]))
+                entry = _compact_recent_edition_entry(by_date[d]) or {"date": d}
+                c_key = str(entry.get("cycle_date") or d).strip() or d
+                du_tok = int(daily_usage_map.get(c_key) or 0)
+                if du_tok > 0:
+                    entry["total_tokens"] = max(int(entry.get("total_tokens") or 0), du_tok)
+                rebuilt_recent.append(entry)
             else:
                 day_json = load_json_dict(site_dir / "editions" / d / "latest.json")
                 unpacked = unpack_edition_payload(day_json)
                 ed_cnt = sum(1 for x in unpacked if x.get("content_type") == "edition")
                 dg_cnt = sum(1 for x in unpacked if x.get("content_type") == "digest")
-                entry: dict[str, Any] = {"date": d}
+                entry = {"date": d}
                 if ed_cnt:
                     entry["edition_count"] = ed_cnt
                 if dg_cnt:
                     entry["digest_count"] = dg_cnt
+                du_tok = int(daily_usage_map.get(d) or 0)
+                if du_tok > 0:
+                    entry["total_tokens"] = du_tok
                 upd_ts = str(day_json.get("updated_at") or day_json.get("generated_at") or "").strip()
                 if upd_ts:
                     entry["generated_at"] = upd_ts

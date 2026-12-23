@@ -2942,10 +2942,12 @@ def run_triage(
         appended_updates = 0
         new_stage_events = 0
 
+        batch_usage = res.get("usage") or {}
+        for k in total_usage:
+            total_usage[k] += int(batch_usage.get(k) or 0)
+
         batch_claimed_codes: set[str] = set()
         if res.get("status") == "ok":
-            for k in total_usage:
-                total_usage[k] += res["usage"].get(k, 0)
 
             for entry in res.get("entries", []):
                 raw_fp = entry["fp"]

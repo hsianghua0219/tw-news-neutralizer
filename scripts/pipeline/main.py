@@ -247,6 +247,8 @@ def main() -> None:
                 enable_fulltext=args.enable_fulltext,
             )
 
+        summary_usage: dict[str, int] = {}
+        summary_report: dict[str, Any] | None = None
         if (args.summary or args.full) and not args.dry_run:
             try:
                 from pipeline.summary_24h import run_summary_24h_pipeline
@@ -254,12 +256,34 @@ def main() -> None:
                     dry_run=args.dry_run,
                     target_dt=run_dt,
                     docs_dir=args.docs_dir,
+                    usage_out=summary_usage,
                 )
+                summary_report = {
+                    "status": "ok" if summary_res is not None else "empty",
+                    "usage": dict(summary_usage),
+                }
                 if summary_res is None:
                     print("[警告] 24 小時新聞摘要產出未完成（回傳空結果，不影響正刊發布）")
             except Exception as sum_exc:
+                summary_report = {"status": "error", "error": str(sum_exc), "usage": dict(summary_usage)}
                 print(f"[警告] 24 小時新聞摘要產出失敗（不影響正刊發布）：{sum_exc}")
                 traceback.print_exc()
+
+        tp_usage = (topic_report or {}).get("usage") or {}
+        extra_usage = {
+            "prompt_tokens": int(tp_usage.get("prompt_tokens") or 0) + int(summary_usage.get("prompt_tokens") or 0),
+            "candidates_tokens": int(tp_usage.get("candidates_tokens") or 0) + int(summary_usage.get("candidates_tokens") or 0),
+            "thoughts_tokens": int(tp_usage.get("thoughts_tokens") or 0) + int(summary_usage.get("thoughts_tokens") or 0),
+            "total_tokens": int(tp_usage.get("total_tokens") or 0) + int(summary_usage.get("total_tokens") or 0),
+        }
+        if extra_usage["total_tokens"] > 0 and not args.dry_run:
+            from pipeline.publish import record_supplemental_usage
+            record_supplemental_usage(
+                docs_dir=args.docs_dir,
+                slot=run_label,
+                run_dt=run_dt,
+                extra_usage=extra_usage,
+            )
 
         log_file = publish_run_log(
             run_dt=run_dt,
@@ -269,6 +293,7 @@ def main() -> None:
             stage1_report=stage1_report,
             stage2_report=stage2_report,
             phenomenon_report=topic_report,
+            summary_report=summary_report,
             log_dir=args.log_dir,
         )
     finally:
@@ -290,13 +315,14 @@ def main() -> None:
     s1_tokens = int((((stage1_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
     s2_tokens = int((((stage2_report or {}).get("total_usage") or {}).get("total_tokens")) or 0)
     tp_tokens = int((((topic_report or {}).get("usage") or {}).get("total_tokens")) or 0)
+    sum_tokens = int(summary_usage.get("total_tokens") or 0)
     updated_file = persisted.get("edition_file") or persisted.get("digest_file") or ""
     print(
         f"=== 完成｜更新檔案：{updated_file}｜"
         f"摘要：{persisted.get('digest_saved_count', 0)} 篇｜正刊：{persisted.get('edition_saved_count', 0)} 篇｜"
         f"更新舊文：{persisted.get('edition_updated_count', 0)} 篇｜"
         f"議題狀態：{(topic_report or {}).get('status', 'skipped')}｜"
-        f"日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens + tp_tokens} ==="
+        f"日誌：{log_file}｜Tokens：{s1_tokens + s2_tokens + tp_tokens + sum_tokens} ==="
     )
 
 
