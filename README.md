@@ -1,12 +1,12 @@
 <div align="center">
 
-# 臺灣觀聞摘錄 T.O.N.E.R.
+# 觀聞摘錄 O.N.E.R.
 
-**Taiwan Observe News Excerpt Record**
+**Observe News Excerpt Record**
 
 *據事直書・兼聽則明・循跡溯源*
 
-一套以 AI 驅動的臺灣新聞多源彙整與去情緒化閱讀系統。<br/>
+一套以 AI 驅動的新聞多源彙整與去情緒化閱讀系統。<br/>
 透過自動化篩選、跨媒體事件聚類、語意去重與多方觀點整理，降低資訊重複與情緒渲染，建立可追溯的公共新聞紀錄。
 
 <sub>Automated Taiwan News Aggregation · Multi-source Perspectives · Traceable Archive</sub>
