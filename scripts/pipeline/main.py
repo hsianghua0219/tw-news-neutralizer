@@ -79,7 +79,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--topic-prompt-file", type=str, default=None, help="議題追蹤提示詞路徑（未指定時依站點設定自動選擇）")
     parser.add_argument("--max-retries", type=int, default=3, help="503 最大退避重試次數")
     parser.add_argument("--docs-dir", type=str, default="docs", help="前端目錄")
-    parser.add_argument("--config", type=str, default="", help="自訂站點設定檔路徑（例：examples/site.config.hk.json）")
+    parser.add_argument("--profile", type=str, default="", help="站點設定套件名稱（例如 zh-tw、zh-hk、en-us、global）")
+    parser.add_argument("--config", type=str, default="", help="自訂站點設定檔路徑（例：profiles/zh-hk/site.config.json）")
     parser.add_argument("--log-dir", type=str, default="output", help="運行診斷日誌目錄")
     parser.add_argument("--digest-output", type=str, default="output/digest_preview.json", help="第一階段暫存檔路徑")
     return parser.parse_args()
@@ -95,6 +96,10 @@ def main() -> None:
                 pass
     load_local_env()
     args = parse_args()
+    if str(getattr(args, "profile", "") or "").strip():
+        os.environ["SITE_PROFILE"] = str(args.profile).strip()
+        os.environ.pop("SITE_CONFIG", None)
+        reload_site_config()
     if str(getattr(args, "config", "") or "").strip():
         os.environ["SITE_CONFIG"] = str(args.config).strip()
         reload_site_config(args.config)

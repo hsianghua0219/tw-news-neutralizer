@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "U.S. News Excerpt Observer",
+    "short_name": "US Observer",
+    "english_name": "O.N.E.R.",
+    "tagline": "Open-ObjNews-Extractor-and-Rewriter",
+    "description": "Multi-source, neutral, and verifiable U.S. public-interest news digest.",
+    "kicker": "Factual Context · Multi-Source Perspectives · Open Archive",
+    "share_suffix": "U.S. News Excerpt Observer",
+    "show_mascot_logo": false,
+    "pipeline_steps": [
+      "RSS / Search Ingestion",
+      "Deduplication & Routing",
+      "AI Neutralization",
+      "Local / Branch Archive",
+      "Static Reader"
+    ],
+    "credits": [
+      {
+        "name": "Bing / Google News RSS",
+        "role": "Public news discovery",
+        "url": "https://www.bing.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Gemini API",
+        "role": "Neutral summarization & perspectives",
+        "url": "https://ai.google.dev/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Open-Meteo",
+        "role": "U.S. 7-day weather overview",
+        "url": "https://open-meteo.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Public Newsrooms",
+        "role": "Jump to configured RSS sources",
+        "url": "#about-media-rss-section",
+        "anchorTarget": "about-media-rss-section"
+      }
+    ]
+  },
+  "region": {
+    "id": "en-us",
+    "name": "United States",
+    "short_name": "U.S.",
+    "timezone": "America/New_York",
+    "locale": "en-US",
+    "language": "English",
+    "relevance_required": true,
+    "public_interest_scope": "public-interest U.S. affairs (federal/state legislation, budget and fiscal policy, Supreme Court/federal courts, public safety, healthcare, infrastructure, economy and labor, technology/AI regulation, and international events directly affecting the United States)",
+    "institution_examples": "White House, U.S. Congress, Supreme Court, Federal Reserve, FDA, CDC, SEC, EPA",
+    "external_impact_examples": "U.S. tariffs, export controls, sanctions, defense treaties, cross-border supply-chain disruptions, or major events affecting U.S. citizens abroad",
+    "non_relevant_examples": "purely foreign domestic elections/strikes/incidents with no U.S. nexus, pure corporate earnings/stock noise, celebrity gossip, or unverified viral rumors",
+    "social_forum_examples": "rewritten Reddit, X/Twitter, TikTok, or forum rumors without primary sourcing",
+    "editorial_standards": "NPR, AP, and Constructive Journalism editorial standards (accuracy, impartiality, multi-stakeholder attribution, and factual context)",
+    "hard_news_keywords": [
+      "Congress",
+      "Senate",
+      "House",
+      "White House",
+      "Supreme Court",
+      "Federal Reserve",
+      "FDA",
+      "CDC",
+      "SEC",
+      "FCC"
+    ],
+    "dedup_stop_words": [
+      "the",
+      "and",
+      "for",
+      "with",
+      "that",
+      "this",
+      "from",
+      "said",
+      "says",
+      "after",
+      "over",
+      "into",
+      "united",
+      "states",
+      "american"
+    ],
+    "search": {
+      "bing_mkt": "en-US",
+      "bing_setlang": "en",
+      "google_hl": "en-US",
+      "google_gl": "US",
+      "google_ceid": "US:en",
+      "accept_language": "en-US,en;q=0.9",
+      "fallback_bing_source": "Bing News",
+      "fallback_google_source": "Google News"
+    },
+    "summary_24h": {
+      "round1_queries": [
+        "US top news today {date_label}",
+        "United States policy economy headlines",
+        "US Congress White House Supreme Court today"
+      ],
+      "fallback_queries": [
+        "United States breaking news today",
+        "US economy technology policy news"
+      ],
+      "incremental_queries": [
+        "US latest news updates {date_label}",
+        "United States major policy economy news"
+      ]
+    }
+  },
+  "prompts": {
+    "profile": "generic",
+    "dir": "prompts"
+  },
+  "sources": {
+    "publishers_file": "",
+    "health_specialty_ids": [],
+    "feeds": [
+      {
+        "source": "NPR News",
+        "url": "https://feeds.npr.org/1001/rss.xml",
+        "priority": 10,
+        "max_kept": 25
+      },
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+        "priority": 20,
+        "max_kept": 20
+      },
+      {
+        "source": "BBC US & Canada",
+        "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+        "priority": 25,
+        "max_kept": 15
+      },
+      {
+        "source": "Google News US",
+        "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+        "priority": 60,
+        "is_aggregator": true,
+        "full_feed": true
+      }
+    ],
+    "publishers": [
+      {
+        "id": "npr",
+        "display_name": "NPR",
+        "short_name": "NPR",
+        "is_core_rss": true,
+        "tag": "Public Media",
+        "home_url": "https://www.npr.org/",
+        "domains": ["npr.org", "feeds.npr.org"],
+        "aliases": ["NPR", "NPR News", "National Public Radio"]
+      },
+      {
+        "id": "pbs",
+        "display_name": "PBS NewsHour",
+        "short_name": "PBS",
+        "is_core_rss": true,
+        "tag": "Public Media",
+        "home_url": "https://www.pbs.org/newshour/",
+        "domains": ["pbs.org"],
+        "aliases": ["PBS", "PBS NewsHour"]
+      },
+      {
+        "id": "bbc_us",
+        "display_name": "BBC News",
+        "short_name": "BBC",
+        "is_core_rss": true,
+        "tag": "International",
+        "home_url": "https://www.bbc.com/news/us-canada",
+        "domains": ["bbc.com", "bbc.co.uk", "feeds.bbci.co.uk"],
+        "aliases": ["BBC", "BBC News", "BBC US & Canada"]
+      }
+    ],
+    "aggregators": [
+      {
+        "id": "agg_google_news_us",
+        "display_name": "Google News",
+        "short_name": "Google News",
+        "domains": ["news.google.com"],
+        "aliases": ["Google News", "Google News US"]
+      }
+    ]
+  },
+  "frontend": {
+    "github_repo": "",
+    "weather": {
+      "enabled": true,
+      "region_label": "Major U.S. Cities",
+      "source_label": "Open-Meteo",
+      "empty_message": "Unable to load 7-day U.S. weather forecast right now.",
+      "cache_key": "oner_open_meteo_us_7d_v1",
+      "locations": [
+        { "name": "Washington, D.C.", "lat": 38.9072, "lon": -77.0369 },
+        { "name": "New York", "lat": 40.7128, "lon": -74.0060 },
+        { "name": "Chicago", "lat": 41.8781, "lon": -87.6298 },
+        { "name": "San Francisco", "lat": 37.7749, "lon": -122.4194 }
+      ]
+    },
+    "alerts": {
+      "enabled": false,
+      "title": "Public Alerts",
+      "source_name": "",
+      "csv_url": "",
+      "error_hint": ""
+    },
+    "covers": {
+      "replace_default_presets": true,
+      "keep_global_preset_prefixes": ["trump", "jp_", "us_", "kr_", "cn_"],
+      "category_queries": {
+        "政策": ["United States Capitol building Washington", "Federal Reserve Eccles Building Washington"],
+        "民生": ["Washington Metro station train", "New York City subway street"],
+        "社會": ["American city skyline public square", "university campus USA"],
+        "政治": ["White House Washington DC", "United States Supreme Court building"],
+        "科技": ["silicon microchip wafer", "data center server room"],
+        "國際": ["United Nations headquarters building", "international container port"],
+        "焦點": ["Washington DC National Mall", "New York City Manhattan skyline"]
+      },
+      "curated_fallbacks": {
+        "政策": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/US_Capitol_west_side.JPG/500px-US_Capitol_west_side.JPG"
+        ],
+        "政治": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/White_House_north_and_south_sides.jpg/500px-White_House_north_and_south_sides.jpg"
+        ],
+        "科技": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Micro-chips_wafer_%2869536%29.jpg/500px-Micro-chips_wafer_%2869536%29.jpg"
+        ],
+        "國際": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg/500px-Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg"
+        ]
+      }
+    }
+  }
+}

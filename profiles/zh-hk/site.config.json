@@ -56,6 +56,7 @@
     "timezone": "Asia/Hong_Kong",
     "locale": "zh-HK",
     "language": "繁體中文",
+    "relevance_required": true,
     "public_interest_scope": "具公共影響之香港時事（特區施政、立法會條例審議、司法判決、民生房屋運輸醫療、金融創科、衛生署／醫管局公告、影響香港之重大國際或區域議題）",
     "institution_examples": "特區政府、立法會、金管局、醫管局、衛生署、港鐵、廉政公署",
     "external_impact_examples": "點名香港或港企關稅／出口管制、粵港澳大灣區跨境政策、港元聯繫匯率與金融監管衝擊、港人重大境外意外外交協助",
@@ -142,10 +143,10 @@
   },
   "prompts": {
     "profile": "generic",
-    "dir": "prompts/generic"
+    "dir": "prompts"
   },
   "sources": {
-    "publishers_file": "docs/publishers.json",
+    "publishers_file": "",
     "health_specialty_ids": [],
     "feeds": [
       {
@@ -202,8 +203,17 @@
         "is_core_rss": true,
         "tag": "公共媒體",
         "home_url": "https://news.rthk.hk/",
-        "domains": ["rthk.hk", "news.rthk.hk"],
-        "aliases": ["香港電台", "RTHK", "香港電台 RTHK 本地新聞", "香港電台 RTHK 財經新聞", "香港電台 RTHK 國際新聞"]
+        "domains": [
+          "rthk.hk",
+          "news.rthk.hk"
+        ],
+        "aliases": [
+          "香港電台",
+          "RTHK",
+          "香港電台 RTHK 本地新聞",
+          "香港電台 RTHK 財經新聞",
+          "香港電台 RTHK 國際新聞"
+        ]
       },
       {
         "id": "mingpao",
@@ -212,8 +222,16 @@
         "is_core_rss": true,
         "tag": "綜合",
         "home_url": "https://news.mingpao.com/",
-        "domains": ["mingpao.com", "news.mingpao.com"],
-        "aliases": ["明報", "明報新聞網", "明報即時新聞", "Ming Pao"]
+        "domains": [
+          "mingpao.com",
+          "news.mingpao.com"
+        ],
+        "aliases": [
+          "明報",
+          "明報新聞網",
+          "明報即時新聞",
+          "Ming Pao"
+        ]
       },
       {
         "id": "hkfp",
@@ -222,8 +240,13 @@
         "is_core_rss": true,
         "tag": "獨立網媒",
         "home_url": "https://hongkongfp.com/",
-        "domains": ["hongkongfp.com"],
-        "aliases": ["HKFP", "Hong Kong Free Press"]
+        "domains": [
+          "hongkongfp.com"
+        ],
+        "aliases": [
+          "HKFP",
+          "Hong Kong Free Press"
+        ]
       },
       {
         "id": "scmp",
@@ -232,8 +255,14 @@
         "is_core_rss": false,
         "tag": "英文綜合",
         "home_url": "https://www.scmp.com/",
-        "domains": ["scmp.com"],
-        "aliases": ["南華早報", "SCMP", "South China Morning Post"]
+        "domains": [
+          "scmp.com"
+        ],
+        "aliases": [
+          "南華早報",
+          "SCMP",
+          "South China Morning Post"
+        ]
       },
       {
         "id": "hk01",
@@ -242,8 +271,13 @@
         "is_core_rss": false,
         "tag": "網媒",
         "home_url": "https://www.hk01.com/",
-        "domains": ["hk01.com"],
-        "aliases": ["香港01", "HK01"]
+        "domains": [
+          "hk01.com"
+        ],
+        "aliases": [
+          "香港01",
+          "HK01"
+        ]
       },
       {
         "id": "stheadline",
@@ -252,8 +286,15 @@
         "is_core_rss": false,
         "tag": "綜合",
         "home_url": "https://www.stheadline.com/",
-        "domains": ["stheadline.com", "std.stheadline.com"],
-        "aliases": ["星島頭條", "星島日報", "Sing Tao"]
+        "domains": [
+          "stheadline.com",
+          "std.stheadline.com"
+        ],
+        "aliases": [
+          "星島頭條",
+          "星島日報",
+          "Sing Tao"
+        ]
       },
       {
         "id": "hkej",
@@ -262,8 +303,15 @@
         "is_core_rss": false,
         "tag": "財經",
         "home_url": "https://www2.hkej.com/",
-        "domains": ["hkej.com", "www2.hkej.com"],
-        "aliases": ["信報", "信報財經新聞", "HKEJ"]
+        "domains": [
+          "hkej.com",
+          "www2.hkej.com"
+        ],
+        "aliases": [
+          "信報",
+          "信報財經新聞",
+          "HKEJ"
+        ]
       },
       {
         "id": "nownews_hk",
@@ -272,8 +320,15 @@
         "is_core_rss": false,
         "tag": "電視新聞",
         "home_url": "https://news.now.com/",
-        "domains": ["news.now.com", "now.com"],
-        "aliases": ["Now新聞", "Now 新聞", "Now News"]
+        "domains": [
+          "news.now.com",
+          "now.com"
+        ],
+        "aliases": [
+          "Now新聞",
+          "Now 新聞",
+          "Now News"
+        ]
       }
     ],
     "aggregators": []
@@ -287,10 +342,26 @@
       "empty_message": "暫時無法取得香港七日氣象資料。",
       "cache_key": "toner_open_meteo_hk_7d_v1",
       "locations": [
-        { "name": "尖沙咀", "lat": 22.3019, "lon": 114.1742 },
-        { "name": "中環", "lat": 22.2819, "lon": 114.1583 },
-        { "name": "沙田", "lat": 22.3820, "lon": 114.1950 },
-        { "name": "赤鱲角", "lat": 22.3080, "lon": 113.9185 }
+        {
+          "name": "尖沙咀",
+          "lat": 22.3019,
+          "lon": 114.1742
+        },
+        {
+          "name": "中環",
+          "lat": 22.2819,
+          "lon": 114.1583
+        },
+        {
+          "name": "沙田",
+          "lat": 22.382,
+          "lon": 114.195
+        },
+        {
+          "name": "赤鱲角",
+          "lat": 22.308,
+          "lon": 113.9185
+        }
       ]
     },
     "alerts": {
@@ -302,15 +373,42 @@
     },
     "covers": {
       "replace_default_presets": true,
-      "keep_global_preset_prefixes": ["trump", "jp_", "us_", "kr_", "cn_"],
+      "keep_global_preset_prefixes": [
+        "trump",
+        "jp_",
+        "us_",
+        "kr_",
+        "cn_"
+      ],
       "category_queries": {
-        "政策": ["Central Government Complex Tamar Hong Kong", "Legislative Council Complex Hong Kong"],
-        "民生": ["MTR Hong Kong train", "Hong Kong street tramway"],
-        "社會": ["Victoria Harbour Hong Kong skyline", "Mong Kok Hong Kong street"],
-        "政治": ["Central Government Complex Tamar Hong Kong", "Court of Final Appeal Hong Kong"],
-        "科技": ["Hong Kong Science Park", "silicon microchip"],
-        "國際": ["United Nations headquarters building", "Kwai Tsing Container Terminals Hong Kong"],
-        "焦點": ["Victoria Harbour Hong Kong skyline", "Central Hong Kong skyline"]
+        "政策": [
+          "Central Government Complex Tamar Hong Kong",
+          "Legislative Council Complex Hong Kong"
+        ],
+        "民生": [
+          "MTR Hong Kong train",
+          "Hong Kong street tramway"
+        ],
+        "社會": [
+          "Victoria Harbour Hong Kong skyline",
+          "Mong Kok Hong Kong street"
+        ],
+        "政治": [
+          "Central Government Complex Tamar Hong Kong",
+          "Court of Final Appeal Hong Kong"
+        ],
+        "科技": [
+          "Hong Kong Science Park",
+          "silicon microchip"
+        ],
+        "國際": [
+          "United Nations headquarters building",
+          "Kwai Tsing Container Terminals Hong Kong"
+        ],
+        "焦點": [
+          "Victoria Harbour Hong Kong skyline",
+          "Central Hong Kong skyline"
+        ]
       },
       "curated_fallbacks": {
         "政策": [
@@ -368,11 +466,38 @@
         }
       ],
       "topic_query_rules": [
-        { "pattern": "立法會|政府總部|施政報告|財政預算案", "queries": ["Central Government Complex Tamar Hong Kong", "Legislative Council Complex Hong Kong"] },
-        { "pattern": "終審法院|高等法院|司法|裁判法院|廉政公署", "queries": ["Court of Final Appeal Hong Kong"] },
-        { "pattern": "港鐵|MTR|東鐵|西九龍|屯馬線", "queries": ["MTR Hong Kong train"] },
-        { "pattern": "香港國際機場|赤鱲角|國泰|航空", "queries": ["Hong Kong International Airport terminal"] },
-        { "pattern": "港股|恒生指數|港交所|金管局|金融", "queries": ["Victoria Harbour Hong Kong skyline", "Central Hong Kong skyline"] }
+        {
+          "pattern": "立法會|政府總部|施政報告|財政預算案",
+          "queries": [
+            "Central Government Complex Tamar Hong Kong",
+            "Legislative Council Complex Hong Kong"
+          ]
+        },
+        {
+          "pattern": "終審法院|高等法院|司法|裁判法院|廉政公署",
+          "queries": [
+            "Court of Final Appeal Hong Kong"
+          ]
+        },
+        {
+          "pattern": "港鐵|MTR|東鐵|西九龍|屯馬線",
+          "queries": [
+            "MTR Hong Kong train"
+          ]
+        },
+        {
+          "pattern": "香港國際機場|赤鱲角|國泰|航空",
+          "queries": [
+            "Hong Kong International Airport terminal"
+          ]
+        },
+        {
+          "pattern": "港股|恒生指數|港交所|金管局|金融",
+          "queries": [
+            "Victoria Harbour Hong Kong skyline",
+            "Central Hong Kong skyline"
+          ]
+        }
       ]
     }
   }

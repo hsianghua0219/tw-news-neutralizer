@@ -44,7 +44,7 @@
 
 新聞資訊往往分散於不同媒體，報導角度、標題措辭與脈絡完整度各有差異。**臺灣觀聞摘錄**透過自動化管線，將分散的線索整理成具備事件脈絡、來源依據與多方觀點的閱讀內容。
 
-本專案以減少主觀選題干預為設計方向，但不宣稱 AI 能完全消除偏見或保證絕對客觀。專案現已支援透過單一設定檔（`site.config.json`）與 `.env` 進行本地公版化部署，同時完整保留「臺灣觀聞摘錄 T.O.N.E.R.」線上版本與品牌識別。
+本專案以減少主觀選題干預為設計方向，但不宣稱 AI 能完全消除偏見或保證絕對客觀。專案現已將公版系統核心與各地區套件（`profiles/zh-tw`、`profiles/zh-hk`、`profiles/en-us`、`profiles/global`）完全分離，同時完整保留「臺灣觀聞摘錄 T.O.N.E.R.」線上版本與品牌識別。
 
 ### 核心理念
 
@@ -142,51 +142,50 @@ flowchart LR
 
 ---
 
-## 本地自建與公版化部署（Bring Your Own Key）
+## 本地自建與公版異地部署（Bring Your Own Key）
 
-除了官方「臺灣觀聞摘錄（T.O.N.E.R.）」線上版之外，本專案支援以**單一 JSON 設定檔 ＋ `.env` 金鑰檔**方式快速移作其他地區或主題的新聞蒐集與閱讀站台（無需修改主程式或連結雲端資料庫）：
+除了官方「臺灣觀聞摘錄（T.O.N.E.R.）」線上版之外，整個專案（主程式、公版提示詞 [`prompts/`](./prompts/) 與純靜態閱讀器 [`docs/`](./docs/)）已全面公版化，地區設定皆透過 [`profiles/`](./profiles/) 獨立封裝：
 
-### 1. 設定 Gemini API 金鑰
+- [`profiles/zh-tw/`](./profiles/zh-tw/)：臺灣線上版專屬套件（含 `site.config.json`、臺灣媒體註冊表、臺灣專屬提示詞及品牌前端覆寫與 PWA 圖示）。
+- [`profiles/zh-hk/`](./profiles/zh-hk/)：香港版範例套件（「香江觀聞摘錄」，使用公版提示詞與香港 RSS／氣象／封面設定）。
+- [`profiles/en-us/`](./profiles/en-us/)：美國全英文範例套件（`U.S. News Excerpt Observer`，使用全英文提示詞、美國公共媒體 RSS 與時區）。
+- [`profiles/global/`](./profiles/global/)：跨區域無國別限制全英文公版範本。
 
-```bash
-cp .env.example .env
-```
-
-編輯 `.env`，填入自己的 Gemini API 金鑰（可共用單一 `GEMINI_API_KEY`，亦可依階段拆分 `GEMINI_KEY_SCOUT` 與 `GEMINI_KEY_WRITER`）：
-
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-STORAGE_MODE=local_json
-```
-
-### 2. 調整站點與地區設定檔
-
-- 預設設定檔為根目錄 [`site.config.json`](./site.config.json)（臺灣觀聞摘錄，搭配 [`prompts/`](./prompts/) 臺灣專屬提示詞）。
-- 公版／跨地區部署可直接使用 [`examples/site.config.template.json`](./examples/site.config.template.json)（無地域限制公版範本）或參考 [`examples/site.config.hk.json`](./examples/site.config.hk.json)（香港版「香江觀聞摘錄」），皆會自動採用 [`prompts/generic/`](./prompts/generic/) 公版提示詞：
-  - `brand`：網站名稱、副標、社群分享字尾、頁首吉祥物顯示與「關於」頁流程／致謝清單。
-  - `region`：目標地區名稱、`relevance_required`（跨區域／主題站可設 `false` 解除單一地區關聯閘門）、IANA 時區、語系參數、語言、社群與編輯準則用語、硬新聞關鍵字與去重停用詞。
-  - `prompts`：`profile`（`taiwan` / `generic`）與 `dir`（預設 `prompts` 或 `prompts/generic`，亦可指定自訂提示詞目錄）。
-  - `sources`：自訂 RSS 訂閱清單、新聞來源識別（`publishers`）與聚合平台清單。
-  - `frontend`：各區氣象座標（Open-Meteo）、災防示警（可關閉或更換來源）與 Wikimedia 開源封面圖關鍵字規則。
-
-### 3. 一鍵收集與本地預覽
+### 1. 本地一鍵初始化與啟動（不影響主線 `docs/`）
 
 ```bash
-# 啟動預設設定（台灣版）執行一輪收集並開啟本地預覽 http://127.0.0.1:8080/
+# 一鍵建立 .env 並選擇要使用的地區套件（例如 zh-tw / zh-hk / en-us / global）
+python3 local_run.py --init --profile en-us
+```
+
+或手動複製 `.env.example` 為 `.env`，填入 `GEMINI_API_KEY` 與 `SITE_PROFILE`（本地執行預設輸出至 `.local_site/`，不會污染 Git 追蹤的 `docs/`）：
+
+```bash
+# 啟動預設設定（臺灣線上版套件）執行一輪收集並開啟本地預覽 http://127.0.0.1:8080/
 python3 local_run.py
 
-# 套用香港設定檔執行一輪測試抓取（不消耗 AI 額度）
-python3 local_run.py --config examples/site.config.hk.json --dry-run --once
+# 套用香港或美國英文套件執行測試抓取（不消耗 AI 額度）
+python3 local_run.py --profile zh-hk --dry-run --once
+python3 local_run.py --profile en-us --dry-run --once
 
-# 套用香港設定檔執行完整收集並啟動本地預覽伺服器
-python3 local_run.py --config examples/site.config.hk.json
+# 套用指定套件執行完整收集並啟動本地預覽伺服器
+python3 local_run.py --profile zh-hk
 
 # 每 60 分鐘自動收集並持續提供本地預覽
-python3 local_run.py --config examples/site.config.hk.json --loop 60
+python3 local_run.py --profile en-us --loop 60
 
 # 僅啟動靜態閱讀器預覽（不執行後端收集）
-python3 local_run.py --serve-only --port 8080
+python3 local_run.py --profile zh-tw --serve-only --port 8080
 ```
+
+### 2. 異地復刻一鍵雲端部署（GitHub Actions + Pages）
+
+Fork 或套用本儲存庫後無需修改任何程式碼或工作流 YAML：
+
+1. 至 **Settings → Pages** 將來源設為 **GitHub Actions**。
+2. 至 **Settings → Secrets and variables → Actions** 新增 Secret：`GEMINI_API_KEY`。
+3. 如需切換地區版本，新增 Repository Variable：`SITE_PROFILE`（例如 `zh-hk`、`en-us` 或 `global`；留空則預設 `zh-tw`）或 `SITE_CONFIG`。
+4. 至 **Actions → Balanced News Pipeline & Pages Deploy** 手動執行一次（首次可選 `init-branches` 或直接 `full`），工作流會自動初始化 `pages_publisher` 與 `archive_data` 兩個資料分支並發布至 GitHub Pages。
 
 ---
 

@@ -109,10 +109,10 @@
   },
   "prompts": {
     "profile": "generic",
-    "dir": "prompts/generic"
+    "dir": "prompts"
   },
   "sources": {
-    "publishers_file": "docs/publishers.json",
+    "publishers_file": "",
     "health_specialty_ids": [],
     "feeds": [
       {
@@ -148,8 +148,17 @@
         "is_core_rss": true,
         "tag": "國際公共媒體",
         "home_url": "https://www.bbc.com/news",
-        "domains": ["bbc.com", "bbc.co.uk", "feeds.bbci.co.uk"],
-        "aliases": ["BBC", "BBC News", "BBC Business", "BBC Technology"]
+        "domains": [
+          "bbc.com",
+          "bbc.co.uk",
+          "feeds.bbci.co.uk"
+        ],
+        "aliases": [
+          "BBC",
+          "BBC News",
+          "BBC Business",
+          "BBC Technology"
+        ]
       },
       {
         "id": "un_news",
@@ -158,8 +167,13 @@
         "is_core_rss": true,
         "tag": "國際組織",
         "home_url": "https://news.un.org/",
-        "domains": ["news.un.org"],
-        "aliases": ["UN News", "聯合國新聞"]
+        "domains": [
+          "news.un.org"
+        ],
+        "aliases": [
+          "UN News",
+          "聯合國新聞"
+        ]
       }
     ],
     "aggregators": []
@@ -173,10 +187,26 @@
       "empty_message": "暫時無法取得氣象資料。",
       "cache_key": "toner_open_meteo_global_7d_v1",
       "locations": [
-        { "name": "東京", "lat": 35.6762, "lon": 139.6503 },
-        { "name": "新加坡", "lat": 1.3521, "lon": 103.8198 },
-        { "name": "倫敦", "lat": 51.5072, "lon": -0.1276 },
-        { "name": "紐約", "lat": 40.7128, "lon": -74.0060 }
+        {
+          "name": "東京",
+          "lat": 35.6762,
+          "lon": 139.6503
+        },
+        {
+          "name": "新加坡",
+          "lat": 1.3521,
+          "lon": 103.8198
+        },
+        {
+          "name": "倫敦",
+          "lat": 51.5072,
+          "lon": -0.1276
+        },
+        {
+          "name": "紐約",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
       ]
     },
     "alerts": {
@@ -188,15 +218,42 @@
     },
     "covers": {
       "replace_default_presets": true,
-      "keep_global_preset_prefixes": ["trump", "jp_", "us_", "kr_", "cn_"],
+      "keep_global_preset_prefixes": [
+        "trump",
+        "jp_",
+        "us_",
+        "kr_",
+        "cn_"
+      ],
       "category_queries": {
-        "政策": ["parliament chamber government building", "central bank headquarters"],
-        "民生": ["city metro transit station", "urban housing street"],
-        "社會": ["city skyline public square", "university campus library"],
-        "政治": ["national parliament building", "international summit hall"],
-        "科技": ["silicon microchip wafer", "data center server room"],
-        "國際": ["United Nations headquarters building", "container ship port"],
-        "焦點": ["world globe map", "newspaper archive"]
+        "政策": [
+          "parliament chamber government building",
+          "central bank headquarters"
+        ],
+        "民生": [
+          "city metro transit station",
+          "urban housing street"
+        ],
+        "社會": [
+          "city skyline public square",
+          "university campus library"
+        ],
+        "政治": [
+          "national parliament building",
+          "international summit hall"
+        ],
+        "科技": [
+          "silicon microchip wafer",
+          "data center server room"
+        ],
+        "國際": [
+          "United Nations headquarters building",
+          "container ship port"
+        ],
+        "焦點": [
+          "world globe map",
+          "newspaper archive"
+        ]
       },
       "curated_fallbacks": {
         "科技": [

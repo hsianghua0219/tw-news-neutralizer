@@ -27,7 +27,9 @@ from tools.tool_config import (
 
 _MAX_FP_LEN = 24
 _TRACKING_QUERY_PREFIXES = ("utm_", "fbclid", "gclid", "mc_", "spm", "ref")
-_PUBLISHERS_JSON_PATH = Path(__file__).resolve().parents[2] / "docs" / "publishers.json"
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_DEFAULT_PUBLISHERS_PATH = _REPO_ROOT / "profiles" / "zh-tw" / "publishers.json"
+_PUBLISHERS_JSON_PATH: Path | None = None
 
 _JUNK_TITLE_PATTERNS = (
     re.compile(r"(限時特賣|免運|折扣碼|團購|抽獎|點此領取|免費領|贈品|業配|贊助廣告)", re.IGNORECASE),
@@ -260,9 +262,26 @@ def _load_publisher_index() -> dict[str, Any]:
         config_key = f"{cfg_path}:{cfg_mtime}"
     except Exception:
         config_key = "default"
-    pub_path = Path(_PUBLISHERS_JSON_PATH)
-    pub_mtime = pub_path.stat().st_mtime_ns if pub_path.is_file() else -1
-    return _load_publisher_index_for(config_key, str(pub_path), pub_mtime)
+
+    pub_path_str = ""
+    if _PUBLISHERS_JSON_PATH is not None:
+        pub_path = Path(_PUBLISHERS_JSON_PATH)
+        pub_path_str = str(pub_path)
+        pub_mtime = pub_path.stat().st_mtime_ns if pub_path.is_file() else -1
+    else:
+        try:
+            rel_pub = str(get_publisher_overrides().get("publishers_file") or "").strip()
+        except Exception:
+            rel_pub = ""
+        if rel_pub:
+            cand = Path(rel_pub)
+            pub_path = cand if cand.is_absolute() else (_REPO_ROOT / cand).resolve()
+            pub_path_str = str(pub_path)
+            pub_mtime = pub_path.stat().st_mtime_ns if pub_path.is_file() else -1
+        else:
+            pub_mtime = -1
+
+    return _load_publisher_index_for(config_key, pub_path_str, pub_mtime)
 
 
 def reload_publisher_registry() -> dict[str, Any]:

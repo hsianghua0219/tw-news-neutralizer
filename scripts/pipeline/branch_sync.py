@@ -32,7 +32,15 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from tools.tool_config import export_public_site_config, get_timezone
+from tools.tool_config import (
+    export_public_site_config,
+    get_frontend_shell_dir,
+    get_publisher_overrides,
+    get_region_context,
+    get_timezone,
+    get_timezone_name,
+    resolve_site_config_path,
+)
 from tools.tool_storage import load_json_dict, write_json_file
 
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
@@ -82,7 +90,7 @@ MAX_SLOT_USAGE_DAYS = 2
 ARCHIVE_SCHEMA_VERSION = 2
 _DATE_DIR_RE = re.compile(r"^(\d{2})/(\d{2})/(\d{2})$")
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_KNOWN_PUB_IDS_CACHE: set[str] | None = None
+_KNOWN_PUB_IDS_CACHE: tuple[str, set[str]] | None = None
 _EDITION_ALLOWED_KEYS = {
     "fp", "title", "category", "tag", "published_at", "updated_at",
     "background", "perspectives", "notice", "needs_followup", "image",
@@ -100,17 +108,32 @@ _DIGEST_ALLOWED_KEYS = {
 
 def _load_known_publisher_ids() -> set[str]:
     global _KNOWN_PUB_IDS_CACHE
-    if _KNOWN_PUB_IDS_CACHE is not None:
-        return _KNOWN_PUB_IDS_CACHE
+    try:
+        cfg_key = str(resolve_site_config_path())
+    except Exception:
+        cfg_key = "default"
+    if _KNOWN_PUB_IDS_CACHE is not None and _KNOWN_PUB_IDS_CACHE[0] == cfg_key:
+        return _KNOWN_PUB_IDS_CACHE[1]
     ids: set[str] = set()
-    reg_path = _REPO_ROOT / "docs" / "publishers.json"
-    if reg_path.is_file():
-        data = load_json_dict(reg_path)
-        for group_key in ("publishers", "aggregators"):
-            for entry in data.get(group_key) or []:
-                if isinstance(entry, dict) and entry.get("id"):
-                    ids.add(str(entry["id"]).strip().lower())
-    _KNOWN_PUB_IDS_CACHE = ids
+    try:
+        overrides = get_publisher_overrides()
+    except Exception:
+        overrides = {"publishers_file": "", "publishers": [], "aggregators": []}
+    pub_rel = str(overrides.get("publishers_file") or "").strip()
+    if pub_rel:
+        cand = Path(pub_rel)
+        reg_path = cand if cand.is_absolute() else (_REPO_ROOT / cand).resolve()
+        if reg_path.is_file():
+            data = load_json_dict(reg_path)
+            for group_key in ("publishers", "aggregators"):
+                for entry in data.get(group_key) or []:
+                    if isinstance(entry, dict) and entry.get("id"):
+                        ids.add(str(entry["id"]).strip().lower())
+    for group_key in ("publishers", "aggregators"):
+        for entry in overrides.get(group_key) or []:
+            if isinstance(entry, dict) and entry.get("id"):
+                ids.add(str(entry["id"]).strip().lower())
+    _KNOWN_PUB_IDS_CACHE = (cfg_key, ids)
     return ids
 
 
@@ -1375,11 +1398,23 @@ def assemble_pages_site(
     site_dir.mkdir(parents=True, exist_ok=True)
 
     runtime_dirs = {"articles", "editions"}
-    runtime_files = {"topics.json", "system_status.json", "intro_dashboard.json"}
+    runtime_files = {"topics.json", "system_status.json", "intro_dashboard.json", "site.config.json", "publishers.json"}
 
-    # 1. 複製主程式純前端資源
+    # 1. 複製公版純前端資源
     if main_docs_dir.is_dir():
         for entry in main_docs_dir.iterdir():
+            if entry.name in runtime_dirs or entry.name in runtime_files:
+                continue
+            dst = site_dir / entry.name
+            if entry.is_dir():
+                shutil.copytree(entry, dst, dirs_exist_ok=True)
+            else:
+                shutil.copy2(entry, dst)
+
+    # 1b. 若啟用中的設定套件提供專屬前端覆寫（如 profiles/zh-tw/frontend），疊加覆寫
+    shell_dir = get_frontend_shell_dir()
+    if shell_dir is not None and shell_dir.is_dir():
+        for entry in shell_dir.iterdir():
             if entry.name in runtime_dirs or entry.name in runtime_files:
                 continue
             dst = site_dir / entry.name
@@ -1471,8 +1506,7 @@ def assemble_pages_site(
     merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(_get_tz()).isoformat(timespec="seconds"))
     write_json_file(site_dir / "system_status.json", compact_system_status(merged_status))
 
-    if not (site_dir / "site.config.json").is_file() or (os.environ.get("SITE_CONFIG") or "").strip():
-        export_public_site_config(site_dir.resolve())
+    export_public_site_config(site_dir.resolve())
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -1490,6 +1524,78 @@ def assemble_pages_site(
         "total_edition_days": len(sorted_days),
         "latest_date": sorted_days[0] if sorted_days else "",
         "days_summary": days_summary,
+    }
+
+
+def init_data_branches(
+    today_dir: Path,
+    archive_dir: Path,
+    *,
+    now_dt: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    以冪等方式初始化空白的 `pages_publisher`（today_dir）與 `archive_data`（archive_dir）結構。
+    僅於對應檔案不存在時寫入初始骨架，絕不覆蓋既有新聞歸檔或當日紀錄。
+    """
+    dt = (now_dt or now_taipei()).astimezone(_get_tz())
+    today_iso = dt.date().isoformat()
+    now_iso = dt.isoformat(timespec="seconds")
+
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    today_dir.mkdir(parents=True, exist_ok=True)
+
+    archive_created: list[str] = []
+    if not (archive_dir / "manifest.json").is_file():
+        write_json_file(archive_dir / "manifest.json", {"v": ARCHIVE_SCHEMA_VERSION, "days": {}, "updated_at": now_iso})
+        archive_created.append("manifest.json")
+    if not (archive_dir / "topics.json").is_file():
+        write_json_file(archive_dir / "topics.json", {"v": ARCHIVE_SCHEMA_VERSION, "updated_at": now_iso})
+        archive_created.append("topics.json")
+    if not (archive_dir / "system_status.json").is_file():
+        write_json_file(
+            archive_dir / "system_status.json",
+            {"v": ARCHIVE_SCHEMA_VERSION, "updated_at": now_iso, "recent_editions": []},
+        )
+        archive_created.append("system_status.json")
+    ed_keep = archive_dir / "editions" / ".gitkeep"
+    if not (archive_dir / "editions").is_dir():
+        ed_keep.parent.mkdir(parents=True, exist_ok=True)
+        ed_keep.write_text("", encoding="utf-8")
+        archive_created.append("editions/.gitkeep")
+
+    data_root = today_dir / "data"
+    data_root.mkdir(parents=True, exist_ok=True)
+    today_created: list[str] = []
+    if not (data_root / "meta.json").is_file():
+        write_json_file(
+            data_root / "meta.json",
+            {
+                "active_date": today_iso,
+                "updated_at": now_iso,
+                "last_rollover_date": "",
+                "today_article_count": 0,
+            },
+        )
+        today_created.append("data/meta.json")
+    if not (data_root / "topics.json").is_file():
+        write_json_file(data_root / "topics.json", {"v": ARCHIVE_SCHEMA_VERSION, "updated_at": now_iso})
+        today_created.append("data/topics.json")
+    if not (data_root / "system_status.json").is_file():
+        write_json_file(
+            data_root / "system_status.json",
+            {"v": ARCHIVE_SCHEMA_VERSION, "active_date": today_iso, "updated_at": now_iso},
+        )
+        today_created.append("data/system_status.json")
+    td_keep = data_root / "editions" / ".gitkeep"
+    if not (data_root / "editions").is_dir():
+        td_keep.parent.mkdir(parents=True, exist_ok=True)
+        td_keep.write_text("", encoding="utf-8")
+        today_created.append("data/editions/.gitkeep")
+
+    return {
+        "active_date": today_iso,
+        "archive_created": archive_created,
+        "today_created": today_created,
     }
 
 
@@ -1873,6 +1979,15 @@ def main() -> None:
     p_check.add_argument("--max-age-minutes", type=int, default=60)
     p_check.add_argument("--github-output", default="")
 
+    p_init = sub.add_parser("init-branches", help="初始化空白的 pages_publisher 與 archive_data 目錄結構（不覆寫既有資料）")
+    p_init.add_argument("--today-dir", required=True)
+    p_init.add_argument("--archive-dir", required=True)
+    p_init.add_argument("--github-output", default="")
+
+    p_prof = sub.add_parser("resolve-profile-env", help="讀取生效站點設定並輸出 TZ 與 Profile 資訊給工作流")
+    p_prof.add_argument("--github-output", default="")
+    p_prof.add_argument("--github-env", default="")
+
     args = parser.parse_args()
     out: dict[str, Any] = {}
 
@@ -1967,6 +2082,26 @@ def main() -> None:
                 "elapsed_minutes": out.get("elapsed_minutes", 0),
             },
         )
+    elif args.cmd == "init-branches":
+        out = init_data_branches(Path(args.today_dir), Path(args.archive_dir))
+        _write_gh_outputs(
+            args.github_output,
+            {
+                "archive_initialized": bool(out.get("archive_created")),
+                "today_initialized": bool(out.get("today_created")),
+            },
+        )
+    elif args.cmd == "resolve-profile-env":
+        ctx = get_region_context()
+        tz_name = get_timezone_name()
+        out = {
+            "timezone": tz_name,
+            "region_id": ctx.get("region_id", ""),
+            "prompt_profile": ctx.get("prompt_profile", "generic"),
+            "config_path": str(resolve_site_config_path()),
+        }
+        _write_gh_outputs(args.github_output, out)
+        _write_gh_outputs(args.github_env, {"TZ": tz_name})
 
     print(json.dumps(out, ensure_ascii=False))
 

@@ -24,6 +24,7 @@ class TestModularConfig(unittest.TestCase):
             k: os.environ.get(k)
             for k in (
                 "SITE_CONFIG",
+                "SITE_PROFILE",
                 "STORAGE_MODE",
                 "GEMINI_API_KEY",
                 "GEMINI_KEY_SCOUT",
@@ -33,6 +34,7 @@ class TestModularConfig(unittest.TestCase):
             )
         }
         os.environ.pop("SITE_CONFIG", None)
+        os.environ.pop("SITE_PROFILE", None)
         tool_config.reload_site_config()
 
     def tearDown(self) -> None:
@@ -85,9 +87,10 @@ class TestModularConfig(unittest.TestCase):
         self.assertEqual(ctx["google_gl"], "TW")
 
     def test_hk_example_config_switches_region_feeds_publishers_and_prompts(self) -> None:
-        hk_path = REPO_ROOT / "examples" / "site.config.hk.json"
-        os.environ["SITE_CONFIG"] = str(hk_path)
-        cfg = tool_config.reload_site_config(hk_path)
+        hk_path = REPO_ROOT / "profiles" / "zh-hk" / "site.config.json"
+        os.environ["SITE_PROFILE"] = "zh-hk"
+        cfg = tool_config.reload_site_config()
+        self.assertEqual(tool_config.resolve_site_config_path(), hk_path.resolve())
 
         self.assertEqual(cfg["brand"]["name"], "香江觀聞摘錄")
         self.assertEqual(tool_config.get_timezone_name(cfg), "Asia/Hong_Kong")
@@ -103,28 +106,32 @@ class TestModularConfig(unittest.TestCase):
         feed_names = [f["source"] for f in feeds]
         self.assertIn("香港電台 RTHK 本地新聞", feed_names)
         self.assertIn("明報即時新聞", feed_names)
+        self.assertNotIn("公視新聞網", feed_names)
+        self.assertNotIn("中央通訊社", feed_names)
         mingpao_feed = next(f for f in feeds if f["source"] == "明報即時新聞")
         self.assertTrue(
             any("hl=zh-HK" in u and "gl=HK" in u for u in mingpao_feed.get("fallback_urls", []))
         )
 
-        # HK publisher registry overlay dynamically resolves RTHK & Ming Pao
+        # HK publisher registry overlay dynamically resolves RTHK & does not leak Taiwan publishers
         pub_id = tool_filter.extract_canonical_publisher(
             {"source": "RTHK", "url": "https://news.rthk.hk/rthk/ch/component/k2/123.htm"}
         )
         self.assertEqual(pub_id, "rthk")
         self.assertEqual(tool_filter.get_publisher_display_name(pub_id), "香港電台")
+        self.assertFalse(tool_filter.is_known_publisher_id("cna"))
+        self.assertFalse(tool_filter.is_known_publisher_id("setn"))
 
         # Hard-news civic trigger adapts to HK keywords
         self.assertTrue(tool_filter._matches_civic_hard_news("立法會三讀通過新交通條例"))
 
         # Prompt templating substitutes region without breaking legacy JSON field keys
-        pre_triage_tpl = (REPO_ROOT / "prompts" / "pre_triage.md").read_text(encoding="utf-8")
+        pre_triage_tpl = (REPO_ROOT / "profiles" / "zh-tw" / "prompts" / "pre_triage.md").read_text(encoding="utf-8")
         rendered_pre = tool_config.render_prompt_template(pre_triage_tpl, cfg=cfg)
         self.assertIn("香港", rendered_pre)
         self.assertNotIn("{{REGION_NAME}}", rendered_pre)
 
-        scout_tpl = (REPO_ROOT / "prompts" / "scout.md").read_text(encoding="utf-8")
+        scout_tpl = (REPO_ROOT / "profiles" / "zh-tw" / "prompts" / "scout.md").read_text(encoding="utf-8")
         rendered_scout = tool_config.render_prompt_template(scout_tpl, cfg=cfg)
         self.assertIn("香港", rendered_scout)
         self.assertIn('"taiwan_relevant"', rendered_scout)
@@ -144,7 +151,7 @@ class TestModularConfig(unittest.TestCase):
         self.assertEqual(tool_firestore.get_storage_mode(), "local_json")
         self.assertFalse(tool_firestore.is_firestore_configured())
 
-        hk_path = REPO_ROOT / "examples" / "site.config.hk.json"
+        hk_path = REPO_ROOT / "profiles" / "zh-hk" / "site.config.json"
         with tempfile.TemporaryDirectory() as tmpdir:
             out_path = tool_config.export_public_site_config(tmpdir, config_path=hk_path)
             raw_text = out_path.read_text(encoding="utf-8")
@@ -157,13 +164,24 @@ class TestModularConfig(unittest.TestCase):
             self.assertTrue(exported["sources"]["publishers"])
             self.assertTrue(exported["sources"]["feeds"])
 
+            pub_out = Path(tmpdir) / "publishers.json"
+            self.assertTrue(pub_out.is_file())
+            pub_ids = {p["id"] for p in json.loads(pub_out.read_text(encoding="utf-8")).get("publishers") or []}
+            self.assertIn("rthk", pub_ids)
+            self.assertNotIn("cna", pub_ids)
+
     def test_local_run_cli_validation_and_static_preview_server(self) -> None:
         parser = local_run.build_arg_parser()
-        args = parser.parse_args(["--config", "examples/site.config.hk.json", "--once", "--dry-run", "--port", "9090"])
-        self.assertEqual(args.config, "examples/site.config.hk.json")
+        args = parser.parse_args(["--profile", "en-us", "--once", "--dry-run", "--port", "9090"])
+        self.assertEqual(args.profile, "en-us")
+        self.assertEqual(args.docs_dir, ".local_site")
         self.assertTrue(args.once)
         self.assertTrue(args.dry_run)
         self.assertEqual(args.port, 9090)
+
+        args_cfg = parser.parse_args(["--config", "profiles/zh-hk/site.config.json", "--init"])
+        self.assertEqual(args_cfg.config, "profiles/zh-hk/site.config.json")
+        self.assertTrue(args_cfg.init)
 
         # Missing keys must fail when running live pipeline, pass in dry-run / serve-only
         os.environ.pop("GEMINI_API_KEY", None)
@@ -203,33 +221,37 @@ class TestModularConfig(unittest.TestCase):
                 server.server_close()
 
     def test_taiwan_prompts_preserved_and_generic_prompts_eliminate_taiwan_bias(self) -> None:
-        # 1. 預設台灣設定維持使用 prompts/* 與原台灣提示詞設計
+        # 1. 預設台灣設定（profiles/zh-tw）維持使用 profiles/zh-tw/prompts/* 與原台灣提示詞設計
         cfg_tw = tool_config.get_site_config()
         self.assertEqual(tool_config.get_prompt_profile(cfg_tw), "taiwan")
         for role, fname in (
-            ("pre_triage", "prompts/pre_triage.md"),
-            ("scout", "prompts/scout.md"),
-            ("editor", "prompts/editor.md"),
-            ("topic", "prompts/topic.md"),
-            ("summary_round1", "prompts/summary_round1.md"),
-            ("summary_round2", "prompts/summary_round2.md"),
-            ("summary_incremental", "prompts/summary_incremental.md"),
+            ("pre_triage", "profiles/zh-tw/prompts/pre_triage.md"),
+            ("scout", "profiles/zh-tw/prompts/scout.md"),
+            ("editor", "profiles/zh-tw/prompts/editor.md"),
+            ("topic", "profiles/zh-tw/prompts/topic.md"),
+            ("summary_round1", "profiles/zh-tw/prompts/summary_round1.md"),
+            ("summary_round2", "profiles/zh-tw/prompts/summary_round2.md"),
+            ("summary_incremental", "profiles/zh-tw/prompts/summary_incremental.md"),
         ):
             self.assertEqual(tool_config.get_prompt_file(role, cfg_tw), fname)
 
-        tw_editor = (REPO_ROOT / "prompts" / "editor.md").read_text(encoding="utf-8")
-        tw_scout = (REPO_ROOT / "prompts" / "scout.md").read_text(encoding="utf-8")
+        tw_editor = (REPO_ROOT / "profiles" / "zh-tw" / "prompts" / "editor.md").read_text(encoding="utf-8")
+        tw_scout = (REPO_ROOT / "profiles" / "zh-tw" / "prompts" / "scout.md").read_text(encoding="utf-8")
         self.assertIn("公視", tw_editor)
         self.assertIn("軍購特別預算", tw_scout)
         self.assertIn('"taiwan_relevant"', tw_scout)
         self.assertIn('"taiwan_relevant"', triage._build_edition_gate_instruction())
 
-        # 2. 公版全球範本（examples/site.config.template.json）切換至 prompts/generic/* 且全英文、零中文／零台灣字眼
-        tpl_path = REPO_ROOT / "examples" / "site.config.template.json"
+        # 2. 公版全球範本（profiles/global/site.config.json）切換至根目錄 prompts/* 且全英文、零中文／零台灣字眼
+        tpl_path = REPO_ROOT / "profiles" / "global" / "site.config.json"
         os.environ["SITE_CONFIG"] = str(tpl_path)
         cfg_tpl = tool_config.reload_site_config(tpl_path)
         self.assertEqual(tool_config.get_prompt_profile(cfg_tpl), "generic")
         self.assertFalse(tool_config.get_region_context(cfg_tpl)["relevance_required"])
+        tpl_pub_ids = {p["id"] for p in tool_filter.get_publisher_registry()["publishers"]}
+        self.assertIn("bbc", tpl_pub_ids)
+        self.assertNotIn("cna", tpl_pub_ids)
+        self.assertNotIn("setn", tpl_pub_ids)
 
         taiwan_bias_tokens = (
             "台灣", "臺灣", "公視", "立法院", "行政院", "食藥署", "健保",
@@ -241,7 +263,7 @@ class TestModularConfig(unittest.TestCase):
             "summary_round1", "summary_round2", "summary_incremental",
         ):
             rel = tool_config.get_prompt_file(role, cfg_tpl)
-            self.assertTrue(rel.startswith("prompts/generic/"), f"role={role} got {rel}")
+            self.assertTrue(rel.startswith("prompts/") and not rel.startswith("prompts/generic/"), f"role={role} got {rel}")
             raw_tpl = (REPO_ROOT / rel).read_text(encoding="utf-8")
             self.assertIsNone(cjk_re.search(raw_tpl), f"unexpected CJK character in raw generic template {rel}")
             rendered = tool_config.render_prompt_template(
@@ -270,7 +292,7 @@ class TestModularConfig(unittest.TestCase):
             for tok in taiwan_bias_tokens:
                 self.assertNotIn(tok, instr_text, f"unexpected Taiwan token {tok!r} in {instr_name}")
 
-        # 3. 僅覆寫極簡地區欄位（未指定 prompts）也應自動切至全英文公版提示詞，並帶入地區與輸出語言
+        # 3. 僅覆寫極簡地區欄位（未指定 prompts / sources / weather）也應自動切至全英文公版提示詞且不混入台灣設定
         with tempfile.TemporaryDirectory() as tmpdir:
             min_cfg_path = Path(tmpdir) / "site.config.sg.json"
             min_cfg_path.write_text(
@@ -283,9 +305,13 @@ class TestModularConfig(unittest.TestCase):
             os.environ["SITE_CONFIG"] = str(min_cfg_path)
             cfg_sg = tool_config.reload_site_config(min_cfg_path)
             self.assertEqual(tool_config.get_prompt_profile(cfg_sg), "generic")
-            self.assertEqual(tool_config.get_prompt_file("scout", cfg_sg), "prompts/generic/scout.md")
+            self.assertEqual(tool_config.get_prompt_file("scout", cfg_sg), "prompts/scout.md")
+            self.assertEqual(tool_config.get_rss_feeds(cfg_sg), [])
+            self.assertFalse(cfg_sg["frontend"]["weather"]["enabled"])
+            self.assertFalse(cfg_sg["frontend"]["alerts"]["enabled"])
+            self.assertEqual(tool_filter.get_publisher_registry()["publishers"], [])
             rendered_sg = tool_config.render_prompt_template(
-                (REPO_ROOT / "prompts" / "generic" / "scout.md").read_text(encoding="utf-8"),
+                (REPO_ROOT / "prompts" / "scout.md").read_text(encoding="utf-8"),
                 cfg=cfg_sg,
             )
             self.assertIn("Singapore", rendered_sg)
@@ -295,12 +321,12 @@ class TestModularConfig(unittest.TestCase):
                 self.assertNotIn(tok, rendered_sg)
 
         # 4. 香港範本可透過英文公版提示詞指定輸出語言為繁體中文並帶入香港語境
-        hk_path = REPO_ROOT / "examples" / "site.config.hk.json"
+        hk_path = REPO_ROOT / "profiles" / "zh-hk" / "site.config.json"
         os.environ["SITE_CONFIG"] = str(hk_path)
         cfg_hk = tool_config.reload_site_config(hk_path)
         self.assertEqual(tool_config.get_prompt_profile(cfg_hk), "generic")
         rendered_hk = tool_config.render_prompt_template(
-            (REPO_ROOT / "prompts" / "generic" / "scout.md").read_text(encoding="utf-8"),
+            (REPO_ROOT / "prompts" / "scout.md").read_text(encoding="utf-8"),
             cfg=cfg_hk,
         )
         self.assertIn("OUTPUT LANGUAGE", rendered_hk)
@@ -376,6 +402,84 @@ class TestModularConfig(unittest.TestCase):
                 self.assertEqual(exported["brand"]["name"], "臺灣觀聞摘錄")
             finally:
                 os.chdir(orig_cwd)
+
+    def test_profiles_en_us_isolation_frontend_overlay_and_branch_init(self) -> None:
+        from pipeline import branch_sync
+
+        self.assertEqual(tool_config.list_available_profiles(), ["en-us", "global", "zh-hk", "zh-tw"])
+
+        # en-us profile must stay pure English with zero Taiwan leakage
+        os.environ["SITE_PROFILE"] = "en-us"
+        cfg_us = tool_config.reload_site_config()
+        self.assertEqual(cfg_us["brand"]["name"], "U.S. News Excerpt Observer")
+        self.assertEqual(tool_config.get_timezone_name(cfg_us), "America/New_York")
+        self.assertIsNone(tool_config.get_frontend_shell_dir(cfg_us))
+        self.assertEqual(tool_filter.get_publisher_registry()["publishers"][0]["id"], "npr")
+        self.assertFalse(tool_filter.is_known_publisher_id("cna"))
+        self.assertNotIn("公視新聞網", [f["source"] for f in tool_config.get_rss_feeds(cfg_us)])
+
+        # Frontend overlay & branch initialization
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ws = Path(tmpdir)
+            today_dir = ws / "today_repo"
+            archive_dir = ws / "archive_repo"
+            init_res = branch_sync.init_data_branches(today_dir, archive_dir)
+            self.assertIn("manifest.json", init_res["archive_created"])
+            self.assertIn("data/meta.json", init_res["today_created"])
+
+            # Idempotent: existing archive/today files must not be overwritten
+            sentinel = {"v": 2, "days": {"2026-12-22": {"count": 7}}}
+            (archive_dir / "manifest.json").write_text(json.dumps(sentinel), encoding="utf-8")
+            init_res2 = branch_sync.init_data_branches(today_dir, archive_dir)
+            self.assertEqual(init_res2["archive_created"], [])
+            self.assertEqual(init_res2["today_created"], [])
+            self.assertEqual(json.loads((archive_dir / "manifest.json").read_text(encoding="utf-8")), sentinel)
+
+            # assemble-site for en-us keeps generic docs/index.html (no cat mascot SVG)
+            us_site = ws / "site_us"
+            branch_sync.assemble_pages_site(REPO_ROOT / "docs", archive_dir, today_dir, us_site)
+            us_html = (us_site / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("brand-cat-logo", us_html)
+            us_cfg = json.loads((us_site / "site.config.json").read_text(encoding="utf-8"))
+            self.assertEqual(us_cfg["brand"]["name"], "U.S. News Excerpt Observer")
+            us_pubs = {p["id"] for p in json.loads((us_site / "publishers.json").read_text(encoding="utf-8")).get("publishers") or []}
+            self.assertIn("npr", us_pubs)
+            self.assertNotIn("cna", us_pubs)
+
+            # assemble-site for default zh-tw overlays profiles/zh-tw/frontend (mascot + PWA icons)
+            os.environ.pop("SITE_PROFILE", None)
+            tool_config.reload_site_config()
+            tw_site = ws / "site_tw"
+            branch_sync.assemble_pages_site(REPO_ROOT / "docs", archive_dir, today_dir, tw_site)
+            tw_html = (tw_site / "index.html").read_text(encoding="utf-8")
+            self.assertIn("brand-cat-logo", tw_html)
+            self.assertTrue((tw_site / "pwa-192x192.png").is_file())
+            tw_cfg = json.loads((tw_site / "site.config.json").read_text(encoding="utf-8"))
+            self.assertEqual(tw_cfg["brand"]["name"], "臺灣觀聞摘錄")
+            tw_pubs = {p["id"] for p in json.loads((tw_site / "publishers.json").read_text(encoding="utf-8")).get("publishers") or []}
+            self.assertIn("cna", tw_pubs)
+
+            # prepare_local_site_dir syncs isolated preview dir without touching repo docs/
+            os.environ["SITE_PROFILE"] = "en-us"
+            tool_config.reload_site_config()
+            local_ws = ws / "local_preview"
+            out_dir = local_run.prepare_local_site_dir(local_ws)
+            self.assertEqual(out_dir, local_ws.resolve())
+            self.assertTrue((local_ws / "index.html").is_file())
+            self.assertNotIn("brand-cat-logo", (local_ws / "index.html").read_text(encoding="utf-8"))
+            self.assertEqual(
+                json.loads((local_ws / "site.config.json").read_text(encoding="utf-8"))["brand"]["name"],
+                "U.S. News Excerpt Observer",
+            )
+            self.assertFalse((REPO_ROOT / "docs" / "site.config.json").exists())
+            self.assertFalse((REPO_ROOT / "docs" / "publishers.json").exists())
+
+    def test_local_run_upsert_env_lines(self) -> None:
+        raw = "# GEMINI_API_KEY=\nSITE_PROFILE=zh-tw\nSTORAGE_MODE=local_json\n"
+        updated = local_run._upsert_env_lines(raw, {"SITE_PROFILE": "en-us", "GEMINI_API_KEY": "abc"})
+        self.assertIn("SITE_PROFILE=en-us", updated)
+        self.assertIn("GEMINI_API_KEY=abc", updated)
+        self.assertIn("STORAGE_MODE=local_json", updated)
 
 
 if __name__ == "__main__":

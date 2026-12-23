@@ -6,13 +6,22 @@ on:
       - main
     paths:
       - "docs/**"
+      - "profiles/**"
   schedule:
-    # GitHub Actions cron 為 UTC（比台灣 UTC+8 慢 8 小時）；避開正點設定為每小時的 18 分執行
-    # 避開台灣午夜至早上六點（00:00～06:00）
-    # 執行時段為台灣時間 06:18～23:18
+    # GitHub Actions cron 為 UTC（預設臺灣時間 06:18～23:18 避開午夜至清晨 00:00～06:00）
     - cron: "18 0-15,22-23 * * *"
   workflow_dispatch:
     inputs:
+      profile:
+        description: "站點設定套件覆寫（留空則讀取 Repository Variable SITE_PROFILE 或預設 zh-tw；例如 zh-tw / zh-hk / en-us / global）"
+        required: false
+        default: ""
+        type: string
+      init_branches:
+        description: "強制檢查並補建空白的 pages_publisher 與 archive_data 分支結構"
+        required: false
+        default: false
+        type: boolean
       clean_test_env:
         description: "乾淨測試環境（執行前僅清除本地暫存 .json，不動 archive_data）"
         required: false
@@ -24,7 +33,7 @@ on:
         default: false
         type: boolean
       mode:
-        description: "執行模式 (full / digest / neutralize / summary / dry-run)"
+        description: "執行模式 (full / digest / neutralize / summary / dry-run / init-branches)"
         required: true
         default: "full"
         type: choice
@@ -34,6 +43,7 @@ on:
           - neutralize
           - summary
           - dry-run
+          - init-branches
       minutes:
         description: "RSS 時間窗（分鐘數；預設 0 為自動依時差+5分鐘，上限60分鐘）"
         required: false
@@ -72,7 +82,7 @@ jobs:
     outputs:
       skip_schedule: ${{ steps.fallback_check.outputs.skip_schedule || 'false' }}
     steps:
-      - name: Checkout main (code, prompts & frontend shell)
+      - name: Checkout main (code, prompts, profiles & generic frontend shell)
         uses: actions/checkout@v4
         with:
           ref: main
@@ -96,12 +106,42 @@ jobs:
           path: archive-repo
           fetch-depth: 1
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: main-repo/requirements.txt
+
+      - name: Resolve active site profile & dynamic timezone
+        id: profile_env
+        env:
+          INPUT_PROFILE: ${{ github.event.inputs.profile || '' }}
+          VAR_PROFILE: ${{ vars.SITE_PROFILE || '' }}
+          VAR_CONFIG: ${{ vars.SITE_CONFIG || '' }}
+        run: |
+          ACTIVE_PROFILE="${INPUT_PROFILE:-$VAR_PROFILE}"
+          if [ -n "$ACTIVE_PROFILE" ]; then
+            echo "SITE_PROFILE=${ACTIVE_PROFILE}" >> "$GITHUB_ENV"
+            export SITE_PROFILE="$ACTIVE_PROFILE"
+          fi
+          if [ -n "$VAR_CONFIG" ]; then
+            echo "SITE_CONFIG=${VAR_CONFIG}" >> "$GITHUB_ENV"
+            export SITE_CONFIG="$VAR_CONFIG"
+          fi
+          python main-repo/scripts/pipeline/branch_sync.py resolve-profile-env \
+            --github-output "$GITHUB_OUTPUT" \
+            --github-env "$GITHUB_ENV"
+
       - name: Verify data branch checkouts & ensure directories exist
+        id: branch_state
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPO: ${{ github.repository }}
         run: |
           REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git"
+          TODAY_MISSING="false"
+          ARCHIVE_MISSING="false"
           for pair in "pages_publisher:today-repo" "archive_data:archive-repo"; do
             BR="${pair%%:*}"
             DIR="${pair#*:}"
@@ -110,23 +150,33 @@ jobs:
                 echo "::error::遠端分支 ${BR} 存在但 checkout 失敗，已中止以免覆蓋既有新聞資料。"
                 exit 1
               fi
-              echo "遠端分支 ${BR} 尚未建立，建立空目錄 ${DIR}。"
+              echo "遠端分支 ${BR} 尚未建立，建立空目錄 ${DIR} 以供初始化。"
               mkdir -p "$DIR"
+              if [ "$BR" = "pages_publisher" ]; then
+                TODAY_MISSING="true"
+              else
+                ARCHIVE_MISSING="true"
+              fi
             fi
           done
+          echo "today_missing=${TODAY_MISSING}" >> "$GITHUB_OUTPUT"
+          echo "archive_missing=${ARCHIVE_MISSING}" >> "$GITHUB_OUTPUT"
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: "pip"
-          cache-dependency-path: main-repo/requirements.txt
+      - name: Initialize blank data & archive branches if needed
+        id: init_branches
+        if: >-
+          steps.branch_state.outputs.today_missing == 'true' ||
+          steps.branch_state.outputs.archive_missing == 'true' ||
+          (github.event_name == 'workflow_dispatch' && (inputs.init_branches || inputs.mode == 'init-branches'))
+        run: |
+          python main-repo/scripts/pipeline/branch_sync.py init-branches \
+            --today-dir today-repo \
+            --archive-dir archive-repo \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: Check schedule fallback (exit 0 if ran within 1 hour)
         id: fallback_check
         if: github.event_name == 'schedule'
-        env:
-          TZ: Asia/Taipei
         run: |
           python main-repo/scripts/pipeline/branch_sync.py check-schedule-fallback \
             --today-dir today-repo \
@@ -134,7 +184,7 @@ jobs:
             --github-output "$GITHUB_OUTPUT"
 
       - name: Install Python dependencies
-        if: github.event_name != 'push' && steps.fallback_check.outputs.skip_schedule != 'true'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'init-branches' && steps.fallback_check.outputs.skip_schedule != 'true'
         working-directory: main-repo
         run: |
           python -m pip install --upgrade pip
@@ -146,10 +196,9 @@ jobs:
 
       - name: Check & restore Firestore push-failure recovery spool (1-read check)
         id: recovery
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && (github.event.inputs.mode || 'full') != 'init-branches' && steps.fallback_check.outputs.skip_schedule != 'true'
         continue-on-error: true
         env:
-          TZ: Asia/Taipei
           STORAGE_MODE: git_branches
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
@@ -162,9 +211,7 @@ jobs:
 
       - name: Seed workspace from archive_data and pages_publisher
         id: seed
-        if: github.event_name != 'push' && steps.fallback_check.outputs.skip_schedule != 'true'
-        env:
-          TZ: Asia/Taipei
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'init-branches' && steps.fallback_check.outputs.skip_schedule != 'true'
         run: |
           python main-repo/scripts/pipeline/branch_sync.py seed \
             --today-dir today-repo \
@@ -179,10 +226,9 @@ jobs:
         run: python scripts/pipeline/main.py --reset
 
       - name: Run news pipeline (git_branches mode — zero routine Firestore writes)
-        if: github.event_name != 'push' && steps.fallback_check.outputs.skip_schedule != 'true'
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'init-branches' && steps.fallback_check.outputs.skip_schedule != 'true'
         working-directory: main-repo
         env:
-          TZ: Asia/Taipei
           STORAGE_MODE: git_branches
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
@@ -215,11 +261,9 @@ jobs:
               ;;
           esac
 
-      - name: Detect Taipei midnight rollover & consolidate past days into archive_data
+      - name: Detect midnight rollover & consolidate past days into archive_data
         id: rollover
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
-        env:
-          TZ: Asia/Taipei
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && (github.event.inputs.mode || 'full') != 'init-branches' && steps.fallback_check.outputs.skip_schedule != 'true'
         run: |
           FORCE_FLAG=""
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.force_rollover }}" = "true" ]; then
@@ -233,9 +277,7 @@ jobs:
 
       - name: Export current run into today-repo (propagate past-day append_update to archive-repo)
         id: export_today
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
-        env:
-          TZ: Asia/Taipei
+        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && (github.event.inputs.mode || 'full') != 'init-branches' && steps.fallback_check.outputs.skip_schedule != 'true'
         run: |
           python main-repo/scripts/pipeline/branch_sync.py export-today \
             --work-docs main-repo/docs \
@@ -244,14 +286,17 @@ jobs:
             --archive-dir archive-repo \
             --github-output "$GITHUB_OUTPUT"
 
-      - name: Push archive_data & pages_publisher with orphan rollover and Firestore recovery spool
+      - name: Push archive_data & pages_publisher with orphan rollover, branch init & Firestore recovery spool
         id: git_push
-        if: github.event_name != 'push' && (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true'
+        if: (github.event.inputs.mode || 'full') != 'dry-run' && steps.fallback_check.outputs.skip_schedule != 'true' && (github.event_name != 'push' || steps.branch_state.outputs.today_missing == 'true' || steps.branch_state.outputs.archive_missing == 'true')
         env:
-          TZ: Asia/Taipei
           STORAGE_MODE: git_branches
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPO: ${{ github.repository }}
+          TODAY_MISSING: ${{ steps.branch_state.outputs.today_missing || 'false' }}
+          ARCHIVE_MISSING: ${{ steps.branch_state.outputs.archive_missing || 'false' }}
+          ARCHIVE_INIT: ${{ steps.init_branches.outputs.archive_initialized || 'false' }}
+          TODAY_INIT: ${{ steps.init_branches.outputs.today_initialized || 'false' }}
           HAS_RECOVERY: ${{ steps.recovery.outputs.has_recovery || 'false' }}
           REC_NEEDS_ARCHIVE: ${{ steps.recovery.outputs.recovery_needs_archive || 'false' }}
           REC_NEEDS_TODAY: ${{ steps.recovery.outputs.recovery_needs_today || 'false' }}
@@ -268,7 +313,7 @@ jobs:
           REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git"
 
           SHOULD_PUSH_ARCHIVE="false"
-          if [ "$NEEDS_ARCHIVE_PUSH" = "true" ] || [ "$REC_NEEDS_ARCHIVE" = "true" ] || [ "$ARCHIVE_APPENDED" = "true" ]; then
+          if [ "$NEEDS_ARCHIVE_PUSH" = "true" ] || [ "$REC_NEEDS_ARCHIVE" = "true" ] || [ "$ARCHIVE_APPENDED" = "true" ] || [ "$ARCHIVE_MISSING" = "true" ] || [ "$ARCHIVE_INIT" = "true" ]; then
             SHOULD_PUSH_ARCHIVE="true"
           fi
 
@@ -280,10 +325,9 @@ jobs:
             if [ "$REC_NEEDS_ORPHAN" = "true" ]; then
               echo "::warning::救援暫存含有 needs_orphan_reset，但目前未換日，已降級為一般增量推送以避免無父覆蓋。"
             fi
-            echo "推送模式：一般增量推送（未換日，pages_publisher）"
+            echo "推送模式：一般增量／初始化推送 (pages_publisher)"
           fi
 
-          # 記錄推送前 today-repo 各日期篇數，便於稽核
           python - <<'PY'
           import json
           from pathlib import Path
@@ -383,7 +427,6 @@ jobs:
               echo "::warning::pages_publisher 無父重置推送失敗，將暫存至 Firestore 待下次補推。"
             fi
           else
-            # 一般當日增量推送（或歸檔失敗時的保護性保留推送）
             if (
               cd today-repo
               if [ ! -d .git ]; then
@@ -407,7 +450,7 @@ jobs:
               fi
             ); then
               TODAY_PUSH_OK="true"
-              echo "pages_publisher 一般推送完成。"
+              echo "pages_publisher 推送完成。"
             else
               TODAY_PUSH_OK="false"
               if [ -n "$FAILED_TARGETS" ]; then
@@ -444,8 +487,6 @@ jobs:
 
       - name: Assemble unified GitHub Pages site (_site/)
         if: steps.fallback_check.outputs.skip_schedule != 'true'
-        env:
-          TZ: Asia/Taipei
         run: |
           python main-repo/scripts/pipeline/branch_sync.py assemble-site \
             --main-docs main-repo/docs \

@@ -12,10 +12,6 @@ const SHELL_ASSETS = [
   "./js/media-cover.js",
   "./js/views-render.js",
   "./js/interactions.js",
-  "./apple-touch-icon.png",
-  "./pwa-192x192.png",
-  "./pwa-512x512.png",
-  "./pwa-maskable-512x512.png",
 ];
 
 self.addEventListener("install", (event) => {

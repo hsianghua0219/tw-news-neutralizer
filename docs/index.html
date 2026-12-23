@@ -1,18 +1,15 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="light" data-font="classic" data-text-size="standard">
+<html lang="en" data-theme="light" data-font="classic" data-text-size="standard">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。">
-  <title>臺灣觀聞摘錄</title>
+  <meta name="description" content="Multi-source, neutral, and traceable public-interest news excerpt reader.">
+  <title>Public News Excerpt Reader</title>
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
-  <link rel="preconnect" href="https://doc-10-90-sheets.googleusercontent.com" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://commons.wikimedia.org">
-  <link rel="dns-prefetch" href="https://zh.wikipedia.org">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="./assets/tokens-layout.css">
   <link rel="stylesheet" href="./assets/cards-reader.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="./assets/timeline.css" media="print" onload="this.media='all'">
@@ -24,11 +21,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="觀聞摘錄">
+  <meta name="apple-mobile-web-app-title" content="News Reader">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
-  <!-- iPhone / iPad 加入主畫面圖示 -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <script defer src="./js/state-data.js"></script>
   <script defer src="./js/media-cover.js"></script>
   <script defer src="./js/views-render.js"></script>
@@ -38,46 +32,10 @@
   <header id="site-header" class="masthead">
     <div class="masthead-inner">
       <div class="masthead-brand">
-        <a href="./index.html" aria-label="臺灣觀聞摘錄首頁" class="brand-lockup">
-          <span class="kicker">T.O.N.E.R.・據事直書・兼聽則明</span>
+        <a href="./index.html" aria-label="Home" class="brand-lockup">
+          <span class="kicker">Factual Context · Multi-Source Perspectives · Open Archive</span>
           <span class="brand-title-row">
-            <h1>臺灣觀聞摘錄</h1>
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewBox="17 22 70 64"
-                 class="brand-cat-logo"
-                 aria-hidden="true">
-              <g fill="none" stroke="#2D3142" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-                <!-- 1. [底層] 尾巴後段：從身體伸出，往右繞進麥克風握把「後面」 -->
-                <path d="M55 77 C65 77 77 71 75 61 C74 56 68 54 64 56" />
-                <!-- 2. Q版小貓身體與小腳 -->
-                <path d="M27 67 C24 80 30 85 37 83 C40 82 44 82 47 83 C54 85 60 80 57 67" fill="#FFFFFF" />
-                <path d="M31 73 C31 77 35 77 36 74" />
-                <path d="M48 74 C49 77 53 77 53 73" />
-                <!-- 3. Q版小貓頭部與耳朵 -->
-                <path d="M21 44 L23 23 L37 33 C40 32 44 32 47 33 L61 23 L63 44 C66 56 59 70 42 70 C25 70 18 56 21 44 Z" fill="#FFFFFF" />
-                <path d="M25.5 38 L26.5 29 L33 34 Z" fill="#FFCAD4" stroke="none" />
-                <path d="M58.5 38 L57.5 29 L51 34 Z" fill="#FFCAD4" stroke="none" />
-                <circle cx="33" cy="50" r="3.6" fill="#2D3142" stroke="none" />
-                <circle cx="31.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
-                <circle cx="51" cy="50" r="3.6" fill="#2D3142" stroke="none" />
-                <circle cx="49.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
-                <ellipse cx="26.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
-                <ellipse cx="57.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
-                <path d="M37 56 Q39.5 60 42 56 Q44.5 60 47 56" stroke-width="2.8" />
-                <circle cx="42" cy="54.2" r="1.4" fill="#2D3142" stroke="none" />
-                <!-- 4. [中層] 右側麥克風：微傾順時針 22 度 -->
-                <g transform="translate(76, 48) rotate(22)">
-                  <path d="M-4.5 2 L4.5 2 L3.2 22 C3.2 24 -3.2 24 -3.2 22 Z" fill="#FFD166" />
-                  <circle cx="0" cy="11" r="1.4" fill="#2D3142" stroke="none" />
-                  <circle cx="0" cy="-6" r="10.5" fill="#F4F5F7" />
-                  <path d="M-10.2 -6 L10.2 -6" stroke-width="3" />
-                  <path d="M-8.5 -10.5 L8.5 -10.5" stroke-width="2.4" />
-                  <path d="M-8.5 -1.5 L8.5 -1.5" stroke-width="2.4" />
-                </g>
-                <!-- 5. [頂層] 尾巴前段 -->
-                <path d="M64 56 C61 61 67 65 76 62 C82 60 85 55 83 51" />
-              </g>
-            </svg>
+            <h1>Public News Excerpt Reader</h1>
           </span>
         </a>
       </div>
@@ -105,10 +63,10 @@
 
   <section id="intro-dashboard" class="intro-dashboard" aria-label="進站首頁看板">
     <div class="intro-dashboard-inner">
-      <section id="intro-emergency-block" class="intro-block intro-emergency-block" aria-labelledby="intro-emergency-heading">
+      <section id="intro-emergency-block" class="intro-block intro-emergency-block" aria-labelledby="intro-emergency-heading" hidden>
         <div class="intro-block-head">
           <div class="intro-block-title-wrap">
-            <h2 id="intro-emergency-heading" class="intro-block-title">急難快報</h2>
+            <h2 id="intro-emergency-heading" class="intro-block-title">即時示警</h2>
             <span id="intro-emergency-meta" class="intro-block-meta"></span>
           </div>
           <button id="intro-emergency-toggle" type="button" class="intro-toggle-btn" aria-expanded="false" hidden>收合快報</button>
@@ -123,10 +81,10 @@
         <div id="intro-emergency-list" class="intro-emergency-list"></div>
       </section>
 
-      <section id="intro-weather-block" class="intro-block intro-weather-block" aria-labelledby="intro-weather-heading">
+      <section id="intro-weather-block" class="intro-block intro-weather-block" aria-labelledby="intro-weather-heading" hidden>
         <div class="intro-block-head">
           <div class="intro-block-title-wrap">
-            <h2 id="intro-weather-heading" class="intro-block-title">全臺七日天氣概況</h2>
+            <h2 id="intro-weather-heading" class="intro-block-title">七日天氣概況</h2>
             <span id="intro-weather-meta" class="intro-block-meta"></span>
           </div>
         </div>
@@ -253,9 +211,9 @@
 
   <footer>
     <hr>
-    <p class="footer-ai-note"><strong>AI 整理提醒：</strong>本站即時焦點、摘要與多源彙整皆由自動化管線及 AI 協助整理，內容可能存在簡化、誤差或遺漏。司法裁決、官署公告、急難資訊與各家原文概以原始來源為準。</p>
+    <p class="footer-ai-note"><strong>AI 整理提醒：</strong>本站即時焦點、摘要與多源彙整皆由自動化管線及 AI 協助整理，內容可能存在簡化、誤差或遺漏。官方公告與各家原文概以原始來源為準。</p>
     <div class="footer-actions">
-      <p class="muted footer-brand-line">T.O.N.E.R. — Taiwan Observe News Excerpt Record</p>
+      <p class="muted footer-brand-line">O.N.E.R. — Open-ObjNews-Extractor-and-Rewriter</p>
       <div class="footer-action-links">
         <button type="button" class="footer-util-btn" data-ai-notice-open aria-haspopup="dialog" aria-controls="ai-notice-dialog">AI 整理聲明</button>
         <button type="button" class="footer-util-btn footer-install-btn" data-pwa-install>
@@ -277,7 +235,7 @@
         <ul class="site-dialog-list">
           <li><strong>AI 整理範圍：</strong>即時焦點新聞、摘要提要、議題歸納、正反觀點對照與中立化報導草稿。</li>
           <li><strong>可能誤差提醒：</strong>AI 生成內容仍可能出現語意簡化、脈絡偏差或時效落差，請勿作為唯一決策依據。</li>
-          <li><strong>核實原始來源：</strong>司法裁決、政府公告、急難快報與各媒體細節，請務必點擊各篇「前往原始來源」核對原檔。</li>
+          <li><strong>核實原始來源：</strong>司法裁決、政府公告與各媒體細節，請務必點擊各篇「前往原始來源」核對原檔。</li>
         </ul>
       </div>
       <div class="site-dialog-foot">

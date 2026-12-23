@@ -235,7 +235,7 @@
       typeof buildArticleShareUrl === "function" ? buildArticleShareUrl(mergedItem, fp) : window.location.href;
     if (!shareUrl) return;
     const brand = typeof getSiteBrand === "function" ? getSiteBrand() : {};
-    const brandName = String(brand?.name || "臺灣觀聞摘錄").trim();
+    const brandName = String(brand?.name || "Public News Excerpt Reader").trim();
     const shareSuffix = String(brand?.share_suffix || brandName).trim();
     const title = String(mergedItem.title || `${brandName}報導`).trim();
 
@@ -1156,8 +1156,8 @@
     }
 
     const brand = typeof getSiteBrand === "function" ? getSiteBrand() : {};
-    const brandName = escapeHtml(String(brand?.name || "臺灣觀聞摘錄").trim());
-    const shortName = escapeHtml(String(brand?.short_name || brand?.name || "觀聞摘錄").trim());
+    const brandName = escapeHtml(String(brand?.name || "Public News Excerpt Reader").trim());
+    const shortName = escapeHtml(String(brand?.short_name || brand?.name || "News Reader").trim());
 
     if (isIOS) {
       return `

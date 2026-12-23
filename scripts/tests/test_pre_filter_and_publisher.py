@@ -388,7 +388,7 @@ class TestHealthFarmAndMultiSourceGate(unittest.TestCase):
 class TestPublisherRegistryAndRationalityFixes(unittest.TestCase):
     def test_publishers_json_integrity_and_aliases(self):
         repo_root = Path(__file__).resolve().parents[2]
-        reg_path = repo_root / "docs" / "publishers.json"
+        reg_path = repo_root / "profiles" / "zh-tw" / "publishers.json"
         raw = json.loads(reg_path.read_text(encoding="utf-8"))
         self.assertIn("aggregators", raw)
         self.assertIn("publishers", raw)

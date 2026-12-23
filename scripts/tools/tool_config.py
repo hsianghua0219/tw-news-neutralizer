@@ -3,9 +3,9 @@
 
 職責：
 - 載入本地 `.env`（不依賴第三方套件、不覆寫既有系統環境變數）。
-- 讀取預設 `site.config.json` 並依 `SITE_CONFIG` 或 `--config` 深層合併自訂地區設定。
+- 內建純淨無地區偏見的公版基底設定，依 `SITE_CONFIG` / `SITE_PROFILE` / 預設 Profile 載入對應地區套件。
 - 提供後端各模組一致存取時區、地區語境、RSS 來源、搜尋地區碼、24 小時摘要關鍵字與媒體註冊表覆寫的介面。
-- 以嚴格白名單匯出安全無密鑰的 `docs/site.config.json` 供前端靜態閱讀器動態讀取。
+- 以嚴格白名單匯出安全無密鑰的 `site.config.json` 與 `publishers.json` 供前端靜態閱讀器動態讀取。
 """
 from __future__ import annotations
 
@@ -13,128 +13,134 @@ from copy import deepcopy
 import json
 import os
 from pathlib import Path
+import shutil
 import threading
 from typing import Any
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+PROFILES_DIR = REPO_ROOT / "profiles"
+DEFAULT_PROFILE_NAME = "zh-tw"
 DEFAULT_SITE_CONFIG_PATH = REPO_ROOT / "site.config.json"
-DEFAULT_TIMEZONE_NAME = "Asia/Taipei"
+DEFAULT_TIMEZONE_NAME = "UTC"
 
 _BUILTIN_DEFAULT_CONFIG: dict[str, Any] = {
     "version": 1,
     "brand": {
-        "name": "臺灣觀聞摘錄",
-        "short_name": "觀聞摘錄",
-        "english_name": "T.O.N.E.R.",
-        "tagline": "TW-ObjNews-Extractor-and-Rewriter",
-        "description": "無情緒化改寫與多方觀點平權新聞摘錄",
-        "kicker": "客觀摘要 · 多源對照 · 雙邊立場",
-        "share_suffix": "臺灣觀聞摘錄",
-        "show_mascot_logo": True,
+        "name": "Public News Excerpt Reader",
+        "short_name": "News Reader",
+        "english_name": "O.N.E.R.",
+        "tagline": "Open-ObjNews-Extractor-and-Rewriter",
+        "description": "Multi-source, neutral, and traceable public-interest news digest.",
+        "kicker": "Factual Context · Multi-Source Perspectives · Open Archive",
+        "share_suffix": "Public News Excerpt Reader",
+        "show_mascot_logo": False,
         "pipeline_steps": [
-            "RSS / Bing 檢索",
-            "篩選去重",
-            "AI 整理",
-            "三分支即時與歸檔",
-            "GitHub Pages 整合",
-            "前端閱讀器",
+            "RSS / Search Ingestion",
+            "Deduplication & Routing",
+            "AI Neutralization",
+            "Branch / Local Archive",
+            "Static Reader",
         ],
         "credits": [
-            {"name": "Bing / Google News RSS", "role": "新聞線索檢索", "url": "https://www.bing.com/", "anchorTarget": ""},
-            {"name": "Gemini API", "role": "摘要與觀點整理", "url": "https://ai.google.dev/", "anchorTarget": ""},
-            {"name": "GitHub Actions / Pages", "role": "三分支自動歸檔與靜態託管", "url": "https://docs.github.com/pages", "anchorTarget": ""},
-            {"name": "Open-Meteo · NCDR", "role": "全臺七日氣象與公共災防示警", "url": "https://open-meteo.com/", "anchorTarget": ""},
-            {"name": "Noto Fonts", "role": "繁體中文襯線與無襯線排版", "url": "https://fonts.google.com/noto", "anchorTarget": ""},
-            {"name": "各公開新聞媒體", "role": "跳轉至下方原始媒體 RSS 清單", "url": "#about-media-rss-section", "anchorTarget": "about-media-rss-section"},
+            {"name": "Bing / Google News RSS", "role": "Public news discovery", "url": "https://www.bing.com/", "anchorTarget": ""},
+            {"name": "Gemini API", "role": "Neutral summarization & perspectives", "url": "https://ai.google.dev/", "anchorTarget": ""},
+            {"name": "Open-Meteo", "role": "Optional regional weather forecast", "url": "https://open-meteo.com/", "anchorTarget": ""},
+            {"name": "Public Newsrooms", "role": "Jump to configured RSS sources", "url": "#about-media-rss-section", "anchorTarget": "about-media-rss-section"},
         ],
     },
     "region": {
-        "id": "tw",
-        "name": "台灣",
-        "short_name": "台",
+        "id": "global",
+        "name": "Global",
+        "short_name": "GLB",
         "timezone": DEFAULT_TIMEZONE_NAME,
-        "locale": "zh-TW",
-        "language": "繁體中文",
-        "relevance_required": True,
-        "public_interest_scope": "具公共影響之台灣時事（政經法規、政策預算、公安司法、民生權益、科技產業、具體研究發表／食藥署／健保／疾管署公告、重大國際或跨圈層議題）",
-        "institution_examples": "食藥署、健保、疾管署、衛福部、立法院、行政院、國健署",
-        "external_impact_examples": "點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置",
-        "non_relevant_examples": "純他國內政選舉政爭罷工治安司法災難意外；弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）；外企純財報股價產品裁員併購",
-        "social_forum_examples": "改寫微博／小紅書／Dcard／PTT／Threads 熱議、網搜爆料",
-        "editorial_standards": "BBC／公視／Constructive Journalism 原則",
+        "locale": "en",
+        "language": "English",
+        "relevance_required": False,
+        "public_interest_scope": (
+            "public-interest affairs (government policy, budgets, legislation, public safety, justice, "
+            "economy and livelihood, technology and industry, scientific research, official agency notices, "
+            "and major international or cross-domain developments)"
+        ),
+        "institution_examples": "ministries, legislature or parliament, courts, central bank, regulators, public health and transit authorities",
+        "external_impact_examples": (
+            "tariffs, export controls, or supply-chain shocks affecting local firms or residents, "
+            "cross-border agreements, or major overseas incidents impacting local nationals"
+        ),
+        "non_relevant_examples": (
+            "unrelated foreign domestic trivia, unverified social rumors, weak generic commentary, "
+            "or routine corporate PR and earnings promos"
+        ),
+        "social_forum_examples": "rewritten social-forum chatter, crowd-sourced rumors, or unverified viral posts",
+        "editorial_standards": (
+            "international public-broadcasting editorial standards and Constructive Journalism principles "
+            "(public interest, accuracy, balance, and factual context)"
+        ),
         "hard_news_keywords": [
-            "台鐵", "高鐵", "捷運", "桃機", "衛福部", "食藥署", "疾管署", "健保署", "國健署",
+            "government", "parliament", "congress", "court", "central bank", "ministry", "regulator", "safety",
         ],
         "dedup_stop_words": [
-            "台灣", "臺灣", "台北", "新北", "目前", "相關", "宣布", "強調", "討論",
-            "問題", "方案", "調查", "影響", "時間", "消息", "原因", "內容", "中心",
-            "小時", "上午", "下午", "晚間", "清晨", "可能", "引發", "關注", "進行",
-            "提出", "認為", "要求", "呼籲", "預計", "正式", "持續", "擴大",
+            "the", "and", "for", "with", "that", "this", "from", "said", "says", "after", "over", "into",
         ],
         "search": {
-            "bing_mkt": "zh-TW",
-            "bing_setlang": "zh-Hant",
-            "google_hl": "zh-TW",
-            "google_gl": "TW",
-            "google_ceid": "TW:zh-Hant",
-            "accept_language": "zh-TW,zh;q=0.9,en-US;q=0.8",
-            "fallback_bing_source": "Bing新聞",
-            "fallback_google_source": "Google新聞",
+            "bing_mkt": "en-US",
+            "bing_setlang": "en",
+            "google_hl": "en-US",
+            "google_gl": "US",
+            "google_ceid": "US:en",
+            "accept_language": "en-US,en;q=0.9",
+            "fallback_bing_source": "Bing News",
+            "fallback_google_source": "Google News",
         },
         "summary_24h": {
             "round1_queries": [
-                "{region_name} 今日新聞 熱門話題 {date_label}",
-                "{region_name} 網路輿論風向 熱門議題",
-                "PTT Threads 熱門討論",
+                "{region_name} top news today {date_label}",
+                "{region_name} public policy economy news",
+                "{region_name} major developments",
             ],
             "fallback_queries": [
-                "{region_name} 重點新聞 今日焦點",
-                "立法院 行政院 民生 今日",
+                "{region_name} breaking news headlines",
+                "{region_name} policy society today",
             ],
             "incremental_queries": [
-                "{region_name} 最新焦點新聞 {date_label}",
-                "{region_name} 重大政策 民生",
+                "{region_name} latest news updates {date_label}",
+                "{region_name} policy economy updates",
             ],
         },
     },
     "prompts": {
-        "profile": "taiwan",
+        "profile": "generic",
         "dir": "prompts",
         "files": {},
     },
     "sources": {
-        "publishers_file": "docs/publishers.json",
-        "health_specialty_ids": ["edh", "heho", "top1health", "careonline", "uho", "commonhealth"],
+        "publishers_file": "",
+        "health_specialty_ids": [],
         "feeds": [],
         "publishers": [],
         "aggregators": [],
     },
     "frontend": {
-        "github_repo": "yuhow00/TW-ObjNews-Extractor-and-Rewriter",
+        "github_repo": "",
+        "shell_dir": "",
         "weather": {
-            "enabled": True,
-            "region_label": "全臺綜合",
+            "enabled": False,
+            "region_label": "",
             "source_label": "Open-Meteo",
-            "empty_message": "暫時無法取得全臺七日氣象資料。",
-            "cache_key": "toner_open_meteo_tw_7d_v1",
-            "locations": [
-                {"name": "台北", "lat": 25.0330, "lon": 121.5654},
-                {"name": "台中", "lat": 24.1477, "lon": 120.6736},
-                {"name": "高雄", "lat": 22.6273, "lon": 120.3014},
-                {"name": "花蓮", "lat": 23.9872, "lon": 121.6016},
-            ],
+            "empty_message": "Weather forecast data is temporarily unavailable.",
+            "cache_key": "oner_open_meteo_7d_v1",
+            "locations": [],
         },
         "alerts": {
-            "enabled": True,
-            "title": "急難快報",
-            "source_name": "NCDR",
-            "csv_url": "https://alerts.ncdr.nat.gov.tw/DownLoadActiveAlertCSV.ashx",
-            "error_hint": "請確認網路連線或 NCDR 伺服器允許跨來源讀取（CORS）。",
+            "enabled": False,
+            "title": "Public Alerts",
+            "source_name": "",
+            "csv_url": "",
+            "error_hint": "",
         },
         "covers": {
-            "replace_default_presets": False,
+            "replace_default_presets": True,
         },
     },
 }
@@ -151,52 +157,16 @@ _PROMPT_FILENAMES: dict[str, str] = {
 
 _GENERIC_DEFAULTS: dict[str, Any] = {
     "profile": "generic",
-    "dir": "prompts/generic",
-    "public_interest_scope": (
-        "public-interest affairs (government policy, budgets, legislation, public safety, justice, "
-        "economy and livelihood, technology and industry, scientific research, official agency notices, "
-        "and major international or cross-domain developments)"
-    ),
-    "institution_examples": "ministries, legislature or parliament, courts, central bank, regulators, public health and transit authorities",
-    "external_impact_examples": (
-        "tariffs, export controls, or supply-chain shocks affecting local firms or residents, "
-        "cross-border agreements, or major overseas incidents impacting local nationals"
-    ),
-    "non_relevant_examples": (
-        "unrelated foreign domestic trivia, unverified social rumors, weak generic commentary, "
-        "or routine corporate PR and earnings promos"
-    ),
-    "social_forum_examples": "rewritten social-forum chatter, crowd-sourced rumors, or unverified viral posts",
-    "editorial_standards": (
-        "international public-broadcasting editorial standards and Constructive Journalism principles "
-        "(public interest, accuracy, balance, and factual context)"
-    ),
-    "hard_news_keywords": [
-        "government", "parliament", "congress", "court", "central bank", "ministry", "regulator",
-        "政府", "議會", "國會", "法院", "央行", "財政", "衛生部門", "交通部門", "機場", "地鐵",
-    ],
-    "dedup_stop_words": [
-        "the", "and", "for", "with", "that", "this", "from", "said", "says", "after", "over", "into",
-        "目前", "相關", "宣布", "強調", "討論", "問題", "方案", "調查", "影響",
-        "時間", "消息", "原因", "內容", "中心", "小時", "上午", "下午", "晚間",
-        "清晨", "可能", "引發", "關注", "進行", "提出", "認為", "要求", "呼籲",
-        "預計", "正式", "持續", "擴大",
-    ],
-    "summary_24h": {
-        "round1_queries": [
-            "{region_name} top news today {date_label}",
-            "{region_name} public policy economy news",
-            "{region_name} major developments",
-        ],
-        "fallback_queries": [
-            "{region_name} breaking news headlines",
-            "{region_name} policy society today",
-        ],
-        "incremental_queries": [
-            "{region_name} latest news updates {date_label}",
-            "{region_name} policy economy updates",
-        ],
-    },
+    "dir": "prompts",
+    "public_interest_scope": _BUILTIN_DEFAULT_CONFIG["region"]["public_interest_scope"],
+    "institution_examples": _BUILTIN_DEFAULT_CONFIG["region"]["institution_examples"],
+    "external_impact_examples": _BUILTIN_DEFAULT_CONFIG["region"]["external_impact_examples"],
+    "non_relevant_examples": _BUILTIN_DEFAULT_CONFIG["region"]["non_relevant_examples"],
+    "social_forum_examples": _BUILTIN_DEFAULT_CONFIG["region"]["social_forum_examples"],
+    "editorial_standards": _BUILTIN_DEFAULT_CONFIG["region"]["editorial_standards"],
+    "hard_news_keywords": list(_BUILTIN_DEFAULT_CONFIG["region"]["hard_news_keywords"]),
+    "dedup_stop_words": list(_BUILTIN_DEFAULT_CONFIG["region"]["dedup_stop_words"]),
+    "summary_24h": deepcopy(_BUILTIN_DEFAULT_CONFIG["region"]["summary_24h"]),
     "scout_sample_json": (
         '[{"match_existing":false,"action":"new","fp":"1211_public_transit_budget",'
         '"primary_id":"N1","duplicate_ids":["N2"],"category":"Policy","tag":"Transit",'
@@ -270,13 +240,84 @@ def load_local_env(dotenv_path: str | Path | None = None, *, override: bool = Fa
     return loaded
 
 
+def list_available_profiles() -> list[str]:
+    """列舉 `profiles/` 下所有包含 `site.config.json` 的設定套件名稱。"""
+    if not PROFILES_DIR.is_dir():
+        return []
+    return sorted(
+        d.name
+        for d in PROFILES_DIR.iterdir()
+        if d.is_dir() and (d / "site.config.json").is_file()
+    )
+
+
+def resolve_profile_config_path(profile_name: str) -> Path:
+    """將套件名稱（如 `zh-tw`、`zh-hk`、`en-us`、`global`）解析為對應 `site.config.json` 路徑。"""
+    clean = str(profile_name or "").strip()
+    if not clean:
+        raise ValueError("Profile 名稱不可為空")
+    cand = (PROFILES_DIR / clean / "site.config.json").resolve()
+    if not cand.is_file():
+        available = ", ".join(list_available_profiles()) or "(none)"
+        raise FileNotFoundError(f"找不到站點設定套件 '{clean}'（可用：{available}）：{cand}")
+    return cand
+
+
+def _resolve_config_or_profile(raw_ref: str | Path) -> Path:
+    raw = str(raw_ref or "").strip()
+    p = Path(raw)
+    if p.is_absolute():
+        return p.resolve()
+    if "/" not in raw and "\\" not in raw and not raw.endswith(".json"):
+        prof_cand = PROFILES_DIR / raw / "site.config.json"
+        if prof_cand.is_file():
+            return prof_cand.resolve()
+    repo_cand = (REPO_ROOT / p).resolve()
+    if repo_cand.is_file():
+        return repo_cand
+    cwd_cand = p.resolve()
+    if cwd_cand.is_file():
+        return cwd_cand
+    return repo_cand
+
+
 def resolve_site_config_path(config_path: str | Path | None = None) -> Path:
-    """解析生效中的站點設定檔路徑（優先參數 -> `SITE_CONFIG` 環境變數 -> 根目錄 `site.config.json`）。"""
+    """
+    解析生效中的站點設定檔路徑。
+    優先順序：
+    1. 明確傳入 `config_path`（支援路徑或 profile 名稱）
+    2. `SITE_CONFIG` 環境變數（支援路徑或 profile 名稱）
+    3. `SITE_PROFILE` 環境變數（對應 `profiles/<name>/site.config.json`）
+    4. 根目錄 `site.config.json`（若存在且非純指標檔；若內容為 `{"profile":"..."}` 則轉指對應套件）
+    5. 預設 `profiles/zh-tw/site.config.json`（完整保留線上臺灣版）
+    """
     load_local_env()
-    raw = str(config_path or os.environ.get("SITE_CONFIG") or "").strip()
-    if raw:
-        p = Path(raw)
-        return p if p.is_absolute() else (REPO_ROOT / p).resolve()
+    explicit = str(config_path or "").strip()
+    if explicit:
+        return _resolve_config_or_profile(explicit)
+
+    env_cfg = str(os.environ.get("SITE_CONFIG") or "").strip()
+    if env_cfg:
+        return _resolve_config_or_profile(env_cfg)
+
+    env_profile = str(os.environ.get("SITE_PROFILE") or "").strip()
+    if env_profile:
+        return resolve_profile_config_path(env_profile)
+
+    if DEFAULT_SITE_CONFIG_PATH.is_file():
+        try:
+            root_data = json.loads(DEFAULT_SITE_CONFIG_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            root_data = {}
+        if isinstance(root_data, dict):
+            ptr_profile = str(root_data.get("profile") or root_data.get("default_profile") or "").strip()
+            if ptr_profile and not any(k in root_data for k in ("brand", "region", "sources")):
+                return resolve_profile_config_path(ptr_profile)
+        return DEFAULT_SITE_CONFIG_PATH.resolve()
+
+    default_profile_path = PROFILES_DIR / DEFAULT_PROFILE_NAME / "site.config.json"
+    if default_profile_path.is_file():
+        return default_profile_path.resolve()
     return DEFAULT_SITE_CONFIG_PATH.resolve()
 
 
@@ -290,10 +331,18 @@ def _read_json_dict(path: Path) -> dict[str, Any]:
 
 
 def get_site_config(config_path: str | Path | None = None) -> dict[str, Any]:
-    """讀取並快取生效中的站點設定（內建預設 -> `site.config.json` -> 自訂覆寫檔）。"""
+    """
+    讀取並快取生效中的站點設定（純淨公版內建基底 -> 指定站點設定檔）。
+    確保自訂或異地設定檔絕不意外混入臺灣專屬 RSS、氣象座標或災防警報。
+    """
     global _cached_key, _cached_config
 
     target = resolve_site_config_path(config_path)
+    explicit_override = bool(
+        str(config_path or "").strip()
+        or str(os.environ.get("SITE_CONFIG") or "").strip()
+        or str(os.environ.get("SITE_PROFILE") or "").strip()
+    )
     mtime_ns = target.stat().st_mtime_ns if target.is_file() else -1
     cache_key = (str(target), mtime_ns)
 
@@ -302,64 +351,39 @@ def get_site_config(config_path: str | Path | None = None) -> dict[str, Any]:
             return deepcopy(_cached_config)
 
         merged = deepcopy(_BUILTIN_DEFAULT_CONFIG)
-        base_json: dict[str, Any] = {}
-        if DEFAULT_SITE_CONFIG_PATH.is_file():
-            base_json = _read_json_dict(DEFAULT_SITE_CONFIG_PATH)
-            merged = _deep_merge(merged, base_json)
+        selected_json: dict[str, Any] = {}
+        if target.is_file():
+            selected_json = _read_json_dict(target)
+            merged = _deep_merge(merged, selected_json)
+        elif explicit_override:
+            raise FileNotFoundError(f"找不到指定的站點設定檔：{target}")
 
-        custom_json: dict[str, Any] = {}
-        if target != DEFAULT_SITE_CONFIG_PATH.resolve():
-            if not target.is_file():
-                raise FileNotFoundError(f"找不到指定的站點設定檔：{target}")
-            custom_json = _read_json_dict(target)
-            merged = _deep_merge(merged, custom_json)
-
-        effective_override = custom_json if custom_json else base_json
-        region_id = str((merged.get("region") or {}).get("id") or "tw").strip().lower()
-        explicit_prompts = (
-            effective_override.get("prompts")
-            if isinstance(effective_override.get("prompts"), dict)
-            else {}
-        )
+        region_id = str((merged.get("region") or {}).get("id") or "global").strip().lower()
         explicit_region = (
-            effective_override.get("region")
-            if isinstance(effective_override.get("region"), dict)
+            selected_json.get("region")
+            if isinstance(selected_json.get("region"), dict)
             else {}
         )
-
-        # 非台灣站點（例如香港或全球公版）若未顯式覆寫 prompts 或台灣例詞欄位，自動切換至公版提示詞與無地域偏見預設
-        if region_id != "tw":
-            merged.setdefault("prompts", {})
-            if not str(explicit_prompts.get("dir") or "").strip():
-                merged["prompts"]["dir"] = _GENERIC_DEFAULTS["dir"]
+        if "relevance_required" not in explicit_region:
+            merged.setdefault("region", {})["relevance_required"] = region_id != "global"
+        explicit_prompts = (
+            selected_json.get("prompts")
+            if isinstance(selected_json.get("prompts"), dict)
+            else {}
+        )
+        if region_id == "tw":
             if not str(explicit_prompts.get("profile") or "").strip():
-                merged["prompts"]["profile"] = _GENERIC_DEFAULTS["profile"]
-
-            merged.setdefault("region", {})
-            for rkey in (
-                "public_interest_scope",
-                "institution_examples",
-                "external_impact_examples",
-                "non_relevant_examples",
-                "social_forum_examples",
-                "editorial_standards",
-                "hard_news_keywords",
-                "dedup_stop_words",
-                "summary_24h",
-            ):
-                if rkey not in explicit_region or not explicit_region.get(rkey):
-                    merged["region"][rkey] = deepcopy(_GENERIC_DEFAULTS[rkey])
+                merged.setdefault("prompts", {})["profile"] = "taiwan"
+            if not str(explicit_prompts.get("dir") or "").strip():
+                tw_prompts = PROFILES_DIR / "zh-tw" / "prompts"
+                merged.setdefault("prompts", {})["dir"] = (
+                    "profiles/zh-tw/prompts" if tw_prompts.is_dir() else "prompts"
+                )
         else:
-            prompts_dir = str((merged.get("prompts") or {}).get("dir") or "prompts").strip()
-            if prompts_dir != "prompts" and not str(explicit_prompts.get("profile") or "").strip():
-                merged.setdefault("prompts", {})["profile"] = _GENERIC_DEFAULTS["profile"]
-
-        active_profile = str((merged.get("prompts") or {}).get("profile") or "").strip().lower()
-        if active_profile == "generic":
-            merged.setdefault("region", {})
-            for rkey in ("social_forum_examples", "editorial_standards"):
-                if rkey not in explicit_region or not explicit_region.get(rkey):
-                    merged["region"][rkey] = _GENERIC_DEFAULTS[rkey]
+            if not str(explicit_prompts.get("profile") or "").strip():
+                merged.setdefault("prompts", {})["profile"] = "generic"
+            if not str(explicit_prompts.get("dir") or "").strip():
+                merged.setdefault("prompts", {})["dir"] = "prompts"
 
         _cached_key = cache_key
         _cached_config = merged
@@ -397,6 +421,7 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     default_region = _BUILTIN_DEFAULT_CONFIG["region"]
     default_search = default_region["search"]
 
+    region_id = str(region.get("id") or default_region["id"]).strip()
     region_name = str(region.get("name") or default_region["name"]).strip()
     region_short = str(region.get("short_name") or region_name[:1] or default_region["short_name"]).strip()
     stop_words = {
@@ -412,32 +437,24 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
 
     prompts_cfg = data.get("prompts") if isinstance(data.get("prompts"), dict) else {}
     prompts_dir = str(prompts_cfg.get("dir") or "prompts").strip()
-    prompt_profile = str(prompts_cfg.get("profile") or ("generic" if prompts_dir != "prompts" else "taiwan")).strip().lower()
+    default_profile = "taiwan" if region_id.lower() == "tw" else "generic"
+    prompt_profile = str(prompts_cfg.get("profile") or default_profile).strip().lower()
     if prompt_profile not in {"taiwan", "generic"}:
-        prompt_profile = "generic" if prompts_dir != "prompts" else "taiwan"
-    relevance_required = bool(region.get("relevance_required", True))
+        prompt_profile = default_profile
+
+    relevance_required = bool(region.get("relevance_required", region_id.lower() != "global"))
     social_forum_examples = str(
-        region.get("social_forum_examples")
-        or (
-            _GENERIC_DEFAULTS["social_forum_examples"]
-            if prompt_profile == "generic"
-            else default_region["social_forum_examples"]
-        )
+        region.get("social_forum_examples") or _GENERIC_DEFAULTS["social_forum_examples"]
     ).strip()
     editorial_standards = str(
-        region.get("editorial_standards")
-        or (
-            _GENERIC_DEFAULTS["editorial_standards"]
-            if prompt_profile == "generic"
-            else default_region["editorial_standards"]
-        )
+        region.get("editorial_standards") or _GENERIC_DEFAULTS["editorial_standards"]
     ).strip()
     scout_sample_json = str(
         region.get("scout_sample_json") or _GENERIC_DEFAULTS["scout_sample_json"]
     ).strip()
 
     return {
-        "region_id": str(region.get("id") or default_region["id"]).strip(),
+        "region_id": region_id,
         "region_name": region_name,
         "region_short": region_short,
         "timezone": get_timezone_name(data),
@@ -480,13 +497,13 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def get_prompt_profile(cfg: dict[str, Any] | None = None) -> str:
     """回傳生效中的提示詞模式（`taiwan` 或 `generic`）。"""
-    return str(get_region_context(cfg).get("prompt_profile") or "taiwan")
+    return str(get_region_context(cfg).get("prompt_profile") or "generic")
 
 
 def get_prompt_file(role: str, cfg: dict[str, Any] | None = None) -> str:
     """
     依角色與生效站點設定解析提示詞檔案路徑（支援 `prompts.files.<role>` 覆寫或 `prompts.dir` 目錄）。
-    預設台灣站點回傳 `prompts/<file>`；公版或其他地區站點回傳 `prompts/generic/<file>`。
+    預設臺灣站點回傳 `profiles/zh-tw/prompts/<file>`；公版與其他地區站點回傳根目錄 `prompts/<file>`。
     """
     data = cfg if isinstance(cfg, dict) else get_site_config()
     prompts_cfg = data.get("prompts") if isinstance(data.get("prompts"), dict) else {}
@@ -498,6 +515,18 @@ def get_prompt_file(role: str, cfg: dict[str, Any] | None = None) -> str:
     prompts_dir = str(prompts_cfg.get("dir") or "prompts").strip().rstrip("/") or "prompts"
     filename = _PROMPT_FILENAMES.get(role_key, f"{role_key}.md")
     return f"{prompts_dir}/{filename}"
+
+
+def get_frontend_shell_dir(cfg: dict[str, Any] | None = None) -> Path | None:
+    """若啟用中的站點設定指定了專屬前端覆寫目錄（例如 `profiles/zh-tw/frontend`），回傳其實體路徑。"""
+    data = cfg if isinstance(cfg, dict) else get_site_config()
+    frontend = data.get("frontend") if isinstance(data.get("frontend"), dict) else {}
+    raw = str(frontend.get("shell_dir") or "").strip()
+    if not raw:
+        return None
+    p = Path(raw)
+    resolved = p if p.is_absolute() else (REPO_ROOT / p).resolve()
+    return resolved if resolved.is_dir() else None
 
 
 def build_google_news_site_rss(domain: str, cfg: dict[str, Any] | None = None) -> str:
@@ -546,7 +575,7 @@ def get_publisher_overrides(cfg: dict[str, Any] | None = None) -> dict[str, Any]
     data = cfg if isinstance(cfg, dict) else get_site_config()
     sources = data.get("sources") if isinstance(data.get("sources"), dict) else {}
     return {
-        "publishers_file": str(sources.get("publishers_file") or "docs/publishers.json").strip(),
+        "publishers_file": str(sources.get("publishers_file") or "").strip(),
         "health_specialty_ids": {
             str(x).strip().lower()
             for x in (sources.get("health_specialty_ids") or [])
@@ -657,7 +686,8 @@ def build_public_site_config(cfg: dict[str, Any] | None = None) -> dict[str, Any
     data = cfg if isinstance(cfg, dict) else get_site_config()
     brand = deepcopy(data.get("brand") or {})
     region = data.get("region") if isinstance(data.get("region"), dict) else {}
-    frontend = deepcopy(data.get("frontend") or {})
+    raw_frontend = data.get("frontend") if isinstance(data.get("frontend"), dict) else {}
+    frontend = {k: deepcopy(v) for k, v in raw_frontend.items() if k != "shell_dir"}
     sources = data.get("sources") if isinstance(data.get("sources"), dict) else {}
 
     public_sources: dict[str, Any] = {}
@@ -671,16 +701,16 @@ def build_public_site_config(cfg: dict[str, Any] | None = None) -> dict[str, Any
             for p in sources["publishers"]
             if isinstance(p, dict) and p.get("id")
         ]
-        if isinstance(sources.get("feeds"), list) and sources.get("feeds"):
-            public_sources["feeds"] = [
-                {
-                    k: v
-                    for k, v in f.items()
-                    if k in {"source", "url", "urls", "is_aggregator"}
-                }
-                for f in sources["feeds"]
-                if isinstance(f, dict) and f.get("enabled") is not False and f.get("source")
-            ]
+    if isinstance(sources.get("feeds"), list) and sources.get("feeds"):
+        public_sources["feeds"] = [
+            {
+                k: v
+                for k, v in f.items()
+                if k in {"source", "url", "urls", "is_aggregator"}
+            }
+            for f in sources["feeds"]
+            if isinstance(f, dict) and f.get("enabled") is not False and f.get("source")
+        ]
     if isinstance(sources.get("aggregators"), list) and sources.get("aggregators"):
         public_sources["aggregators"] = [
             {
@@ -696,12 +726,12 @@ def build_public_site_config(cfg: dict[str, Any] | None = None) -> dict[str, Any
         "version": int(data.get("version") or 1),
         "brand": brand,
         "region": {
-            "id": str(region.get("id") or "tw"),
-            "name": str(region.get("name") or "台灣"),
-            "short_name": str(region.get("short_name") or "台"),
+            "id": str(region.get("id") or "global"),
+            "name": str(region.get("name") or "Global"),
+            "short_name": str(region.get("short_name") or "GLB"),
             "timezone": get_timezone_name(data),
-            "locale": str(region.get("locale") or "zh-TW"),
-            "language": str(region.get("language") or "繁體中文"),
+            "locale": str(region.get("locale") or "en"),
+            "language": str(region.get("language") or "English"),
         },
         "frontend": frontend,
     }
@@ -711,7 +741,7 @@ def build_public_site_config(cfg: dict[str, Any] | None = None) -> dict[str, Any
 
 
 def export_public_site_config(docs_dir: str | Path = "docs", config_path: str | Path | None = None) -> Path:
-    """將安全白名單後的公開站點設定寫入 `<docs_dir>/site.config.json`。"""
+    """將安全白名單後的公開站點設定與對應媒體註冊表寫入 `<docs_dir>/site.config.json` 與 `<docs_dir>/publishers.json`。"""
     cfg = get_site_config(config_path=config_path) if config_path else get_site_config()
     public_payload = build_public_site_config(cfg)
     raw_dir = Path(docs_dir)
@@ -719,4 +749,25 @@ def export_public_site_config(docs_dir: str | Path = "docs", config_path: str | 
     docs_root.mkdir(parents=True, exist_ok=True)
     out_path = docs_root / "site.config.json"
     out_path.write_text(json.dumps(public_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # 同步輸出啟用站點的公開 publishers.json（非臺灣站點不會殘留臺灣媒體清單）
+    pub_out = docs_root / "publishers.json"
+    overrides = get_publisher_overrides(cfg)
+    pub_file_rel = str(overrides.get("publishers_file") or "").strip()
+    copied_pub = False
+    if pub_file_rel:
+        cand = Path(pub_file_rel)
+        pub_src = cand if cand.is_absolute() else (REPO_ROOT / cand).resolve()
+        if pub_src.is_file():
+            if pub_src != pub_out.resolve():
+                shutil.copy2(pub_src, pub_out)
+            copied_pub = True
+    if not copied_pub:
+        pub_payload = {
+            "version": 1,
+            "aggregators": list((public_payload.get("sources") or {}).get("aggregators") or []),
+            "publishers": list((public_payload.get("sources") or {}).get("publishers") or []),
+        }
+        pub_out.write_text(json.dumps(pub_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     return out_path

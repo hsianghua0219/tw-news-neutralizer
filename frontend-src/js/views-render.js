@@ -41,21 +41,18 @@
   const DEFAULT_STORAGE_CAP_MB = 1024;
 
   const TECH_PIPELINE_STEPS = [
-    "RSS / Bing 檢索",
-    "篩選去重",
-    "AI 整理",
-    "三分支即時與歸檔",
-    "GitHub Pages 整合",
-    "前端閱讀器",
+    "RSS / Search Ingestion",
+    "Deduplication & Routing",
+    "AI Neutralization",
+    "Branch / Local Archive",
+    "Static Reader",
   ];
 
   const RESOURCE_CREDITS = [
-    { name: "Bing / Google News RSS", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
-    { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
-    { name: "GitHub Actions / Pages", role: "三分支自動歸檔與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
-    { name: "Open-Meteo · NCDR", role: "全臺七日氣象與公共災防示警", url: "https://open-meteo.com/", anchorTarget: "" },
-    { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
-    { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
+    { name: "Bing / Google News RSS", role: "Public news discovery", url: "https://www.bing.com/", anchorTarget: "" },
+    { name: "Gemini API", role: "Neutral summarization & perspectives", url: "https://ai.google.dev/", anchorTarget: "" },
+    { name: "Open-Meteo", role: "Optional regional weather forecast", url: "https://open-meteo.com/", anchorTarget: "" },
+    { name: "Public Newsrooms", role: "Jump to configured RSS sources", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
   ];
 
   let indicatorEl = null;
@@ -1708,7 +1705,7 @@
       return;
     }
     block.hidden = false;
-    const srcName = String(alertsCfg.source_name || "NCDR").trim();
+    const srcName = String(alertsCfg.source_name || "").trim();
 
     if (!state.introEmergencyLoaded) {
       block.classList.add("is-collapsed");
@@ -1931,7 +1928,7 @@
     }
     if (weatherBlock) weatherBlock.hidden = false;
 
-    const regionLabel = String(weatherCfg.region_label || "全臺綜合").trim() || "全臺綜合";
+    const regionLabel = String(weatherCfg.region_label || (typeof getSiteConfig === "function" ? getSiteConfig() : state.siteConfig)?.region?.name || "").trim() || "區域";
     const sourceLabel = String(weatherCfg.source_label || "Open-Meteo").trim() || "Open-Meteo";
     const emptyMsg = String(weatherCfg.empty_message || `暫時無法取得${regionLabel}七日氣象資料。`).trim();
 

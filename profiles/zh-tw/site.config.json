@@ -63,6 +63,7 @@
     "timezone": "Asia/Taipei",
     "locale": "zh-TW",
     "language": "繁體中文",
+    "relevance_required": true,
     "public_interest_scope": "具公共影響之台灣時事（政經法規、政策預算、公安司法、民生權益、科技產業、具體研究發表／食藥署／健保／疾管署公告、重大國際或跨圈層議題）",
     "institution_examples": "食藥署、健保、疾管署、衛福部、立法院、行政院、國健署",
     "external_impact_examples": "點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置",
@@ -143,10 +144,10 @@
   },
   "prompts": {
     "profile": "taiwan",
-    "dir": "prompts"
+    "dir": "profiles/zh-tw/prompts"
   },
   "sources": {
-    "publishers_file": "docs/publishers.json",
+    "publishers_file": "profiles/zh-tw/publishers.json",
     "health_specialty_ids": [
       "edh",
       "heho",
@@ -219,7 +220,7 @@
     "aggregators": []
   },
   "frontend": {
-    "github_repo": "yuhow00/TW-ObjNews-Extractor-and-Rewriter",
+    "github_repo": "hsianghua0219/tw-news-neutralizer",
     "weather": {
       "enabled": true,
       "region_label": "全臺綜合",
@@ -227,10 +228,26 @@
       "empty_message": "暫時無法取得全臺七日氣象資料。",
       "cache_key": "toner_open_meteo_tw_7d_v1",
       "locations": [
-        { "name": "台北", "lat": 25.0330, "lon": 121.5654 },
-        { "name": "台中", "lat": 24.1477, "lon": 120.6736 },
-        { "name": "高雄", "lat": 22.6273, "lon": 120.3014 },
-        { "name": "花蓮", "lat": 23.9872, "lon": 121.6016 }
+        {
+          "name": "台北",
+          "lat": 25.033,
+          "lon": 121.5654
+        },
+        {
+          "name": "台中",
+          "lat": 24.1477,
+          "lon": 120.6736
+        },
+        {
+          "name": "高雄",
+          "lat": 22.6273,
+          "lon": 120.3014
+        },
+        {
+          "name": "花蓮",
+          "lat": 23.9872,
+          "lon": 121.6016
+        }
       ]
     },
     "alerts": {
@@ -242,6 +259,7 @@
     },
     "covers": {
       "replace_default_presets": false
-    }
+    },
+    "shell_dir": "profiles/zh-tw/frontend"
   }
 }

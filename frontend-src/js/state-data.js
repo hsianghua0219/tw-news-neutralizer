@@ -13,37 +13,34 @@
   const DEFAULT_SITE_CONFIG = {
     version: 1,
     brand: {
-      name: "臺灣觀聞摘錄",
-      short_name: "觀聞摘錄",
-      english_name: "T.O.N.E.R.",
-      tagline: "TW-ObjNews-Extractor-and-Rewriter",
-      description: "T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。",
-      kicker: "T.O.N.E.R.・據事直書・兼聽則明",
-      share_suffix: "臺灣觀聞摘錄",
-      show_mascot_logo: true,
+      name: "Public News Excerpt Reader",
+      short_name: "News Reader",
+      english_name: "O.N.E.R.",
+      tagline: "Open-ObjNews-Extractor-and-Rewriter",
+      description: "Multi-source, neutral, and traceable public-interest news digest.",
+      kicker: "Factual Context · Multi-Source Perspectives · Open Archive",
+      share_suffix: "Public News Excerpt Reader",
+      show_mascot_logo: false,
       pipeline_steps: [
-        "RSS / Bing 檢索",
-        "篩選去重",
-        "AI 整理",
-        "三分支即時與歸檔",
-        "GitHub Pages 整合",
-        "前端閱讀器",
+        "RSS / Search Ingestion",
+        "Deduplication & Routing",
+        "AI Neutralization",
+        "Branch / Local Archive",
+        "Static Reader",
       ],
       credits: [
-        { name: "Bing / Google News RSS", role: "新聞線索檢索", url: "https://www.bing.com/", anchorTarget: "" },
-        { name: "Gemini API", role: "摘要與觀點整理", url: "https://ai.google.dev/", anchorTarget: "" },
-        { name: "GitHub Actions / Pages", role: "三分支自動歸檔與靜態託管", url: "https://docs.github.com/pages", anchorTarget: "" },
-        { name: "Open-Meteo · NCDR", role: "全臺七日氣象與公共災防示警", url: "https://open-meteo.com/", anchorTarget: "" },
-        { name: "Noto Fonts", role: "繁體中文襯線與無襯線排版", url: "https://fonts.google.com/noto", anchorTarget: "" },
-        { name: "各公開新聞媒體", role: "跳轉至下方原始媒體 RSS 清單", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
+        { name: "Bing / Google News RSS", role: "Public news discovery", url: "https://www.bing.com/", anchorTarget: "" },
+        { name: "Gemini API", role: "Neutral summarization & perspectives", url: "https://ai.google.dev/", anchorTarget: "" },
+        { name: "Open-Meteo", role: "Optional regional weather forecast", url: "https://open-meteo.com/", anchorTarget: "" },
+        { name: "Public Newsrooms", role: "Jump to configured RSS sources", url: "#about-media-rss-section", anchorTarget: "about-media-rss-section" },
       ],
     },
     region: {
-      id: "tw",
-      name: "台灣",
-      short_name: "台",
-      timezone: "Asia/Taipei",
-      locale: "zh-TW",
+      id: "global",
+      name: "Global",
+      short_name: "GLB",
+      timezone: "UTC",
+      locale: "en",
     },
     sources: {
       feeds: [],
@@ -53,27 +50,22 @@
     frontend: {
       github_repo: "",
       weather: {
-        enabled: true,
-        region_label: "全臺綜合",
+        enabled: false,
+        region_label: "",
         source_label: "Open-Meteo",
-        empty_message: "暫時無法取得全臺七日氣象資料。",
-        cache_key: "toner_open_meteo_tw_7d_v1",
-        locations: [
-          { name: "台北", lat: 25.0330, lon: 121.5654 },
-          { name: "台中", lat: 24.1477, lon: 120.6736 },
-          { name: "高雄", lat: 22.6273, lon: 120.3014 },
-          { name: "花蓮", lat: 23.9872, lon: 121.6015 },
-        ],
+        empty_message: "Weather forecast data is temporarily unavailable.",
+        cache_key: "oner_open_meteo_7d_v1",
+        locations: [],
       },
       alerts: {
-        enabled: true,
-        title: "急難快報",
-        source_name: "NCDR",
+        enabled: false,
+        title: "Public Alerts",
+        source_name: "",
         csv_url: "",
-        error_hint: "請確認網路連線、跨網域 CORS 限制或試算表發布狀態。",
+        error_hint: "",
       },
       covers: {
-        replace_default_presets: false,
+        replace_default_presets: true,
       },
     },
   };
@@ -263,6 +255,10 @@
     const kickerText = String(brand.kicker || "").trim();
     const descText = String(brand.description || "").trim();
 
+    const locale = String(cfg.region?.locale || DEFAULT_SITE_CONFIG.region.locale || "en").trim();
+    if (locale && document.documentElement) {
+      document.documentElement.lang = locale;
+    }
     if (brandName) {
       document.title = brandName;
     }
@@ -305,10 +301,10 @@
       els.introWeatherBlock.hidden = weatherCfg.enabled === false || !hasWeatherLocs;
     }
     if (els.introWeatherHeading) {
-      const regionLabel = String(weatherCfg.region_label || "全臺綜合").trim();
+      const regionLabel = String(weatherCfg.region_label || cfg.region?.name || "").trim();
       const customHeading = String(weatherCfg.heading || "").trim();
       els.introWeatherHeading.textContent =
-        customHeading || (regionLabel === "全臺綜合" ? "全臺七日天氣概況" : `${regionLabel}七日天氣概況`);
+        customHeading || (regionLabel === "全臺綜合" ? "全臺七日天氣概況" : (regionLabel ? `${regionLabel}七日天氣概況` : "七日天氣概況"));
     }
   }
 
@@ -2386,8 +2382,8 @@
       state.introEmergencyError = null;
     } else {
       const nowIso = new Date().toISOString();
-      const srcName = String(alertsCfg.source_name || "NCDR").trim();
-      const hint = String(alertsCfg.error_hint || "請檢視網路連線、跨網域 CORS 限制或試算表發布狀態。").trim();
+      const srcName = String(alertsCfg.source_name || alertsCfg.title || "Alerts").trim();
+      const hint = String(alertsCfg.error_hint || "請檢視網路連線、跨網域 CORS 限制或資料來源狀態。").trim();
       state.introEmergencyAllAlerts = [];
       state.introEmergencyAlerts = [];
       state.introEmergencyUpdatedAt = "";
@@ -2516,7 +2512,7 @@
     }
 
     const cacheKey = String(weatherCfg.cache_key || WEATHER_CACHE_KEY).trim() || WEATHER_CACHE_KEY;
-    const regionLabel = String(weatherCfg.region_label || "全臺綜合").trim() || "全臺綜合";
+    const regionLabel = String(weatherCfg.region_label || getSiteConfig()?.region?.name || "區域").trim() || "區域";
     const sourceLabel = String(weatherCfg.source_label || "Open-Meteo").trim() || "Open-Meteo";
     const tz = getSiteTimezone();
 
