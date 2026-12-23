@@ -18,3 +18,4 @@ PIPELINE:
 3. Otherwise -> `confirmed=false`, leave other fields empty or `[]`.
 
 SCHEMA: {"confirmed":false,"matched_existing_id":"","issue_title":"","summary":"","perspectives":[{"actor":"","points":[]}],"reflection":[],"related_indices":[]}
+

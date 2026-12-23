@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light" data-font="classic" data-text-size="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。">
+  <title>臺灣觀聞摘錄</title>
+  <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="preconnect" href="https://doc-10-90-sheets.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://commons.wikimedia.org">
+  <link rel="dns-prefetch" href="https://zh.wikipedia.org">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="./assets/tokens-layout.css">
+  <link rel="stylesheet" href="./assets/cards-reader.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./assets/timeline.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="./assets/cards-reader.css">
+    <link rel="stylesheet" href="./assets/timeline.css">
+  </noscript>
+  <meta name="theme-color" content="#f7f5f0" id="theme-color-meta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="觀聞摘錄">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
+  <!-- iPhone / iPad 加入主畫面圖示 -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <script defer src="./js/state-data.js"></script>
+  <script defer src="./js/media-cover.js"></script>
+  <script defer src="./js/views-render.js"></script>
+  <script defer src="./js/interactions.js"></script>
+</head>
+<body>
+  <header id="site-header" class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-brand">
+        <a href="./index.html" aria-label="臺灣觀聞摘錄首頁" class="brand-lockup">
+          <span class="kicker">T.O.N.E.R.・據事直書・兼聽則明</span>
+          <span class="brand-title-row">
+            <h1>臺灣觀聞摘錄</h1>
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="17 22 70 64"
+                 class="brand-cat-logo"
+                 aria-hidden="true">
+              <g fill="none" stroke="#2D3142" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 1. [底層] 尾巴後段：從身體伸出，往右繞進麥克風握把「後面」 -->
+                <path d="M55 77 C65 77 77 71 75 61 C74 56 68 54 64 56" />
+                <!-- 2. Q版小貓身體與小腳 -->
+                <path d="M27 67 C24 80 30 85 37 83 C40 82 44 82 47 83 C54 85 60 80 57 67" fill="#FFFFFF" />
+                <path d="M31 73 C31 77 35 77 36 74" />
+                <path d="M48 74 C49 77 53 77 53 73" />
+                <!-- 3. Q版小貓頭部與耳朵 -->
+                <path d="M21 44 L23 23 L37 33 C40 32 44 32 47 33 L61 23 L63 44 C66 56 59 70 42 70 C25 70 18 56 21 44 Z" fill="#FFFFFF" />
+                <path d="M25.5 38 L26.5 29 L33 34 Z" fill="#FFCAD4" stroke="none" />
+                <path d="M58.5 38 L57.5 29 L51 34 Z" fill="#FFCAD4" stroke="none" />
+                <circle cx="33" cy="50" r="3.6" fill="#2D3142" stroke="none" />
+                <circle cx="31.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
+                <circle cx="51" cy="50" r="3.6" fill="#2D3142" stroke="none" />
+                <circle cx="49.8" cy="48.8" r="1.2" fill="#FFFFFF" stroke="none" />
+                <ellipse cx="26.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
+                <ellipse cx="57.5" cy="56" rx="3.2" ry="1.8" fill="#FFB5A7" stroke="none" opacity="0.85" />
+                <path d="M37 56 Q39.5 60 42 56 Q44.5 60 47 56" stroke-width="2.8" />
+                <circle cx="42" cy="54.2" r="1.4" fill="#2D3142" stroke="none" />
+                <!-- 4. [中層] 右側麥克風：微傾順時針 22 度 -->
+                <g transform="translate(76, 48) rotate(22)">
+                  <path d="M-4.5 2 L4.5 2 L3.2 22 C3.2 24 -3.2 24 -3.2 22 Z" fill="#FFD166" />
+                  <circle cx="0" cy="11" r="1.4" fill="#2D3142" stroke="none" />
+                  <circle cx="0" cy="-6" r="10.5" fill="#F4F5F7" />
+                  <path d="M-10.2 -6 L10.2 -6" stroke-width="3" />
+                  <path d="M-8.5 -10.5 L8.5 -10.5" stroke-width="2.4" />
+                  <path d="M-8.5 -1.5 L8.5 -1.5" stroke-width="2.4" />
+                </g>
+                <!-- 5. [頂層] 尾巴前段 -->
+                <path d="M64 56 C61 61 67 65 76 62 C82 60 85 55 83 51" />
+              </g>
+            </svg>
+          </span>
+        </a>
+      </div>
+      <div class="masthead-actions">
+        <button id="ai-notice-btn" class="masthead-util-btn masthead-ai-btn" type="button" data-ai-notice-open aria-haspopup="dialog" aria-controls="ai-notice-dialog" aria-label="AI 整理聲明與查證提醒" title="AI 整理聲明">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v5.5"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor" stroke="none"/></svg>
+          <span class="masthead-btn-short">AI</span>
+          <span class="masthead-btn-long">AI 整理聲明</span>
+        </button>
+        <button id="pwa-install-btn" class="masthead-util-btn masthead-install-btn" type="button" data-pwa-install aria-label="加入主畫面" title="加入主畫面">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v5M9.5 11h5"/><path d="M10.5 18h3"/></svg>
+          <span class="masthead-btn-long">加入主畫面</span>
+        </button>
+        <div class="theme-switch" role="group" aria-label="色彩主題">
+          <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+          <button class="theme-button preference-button" type="button" data-pref="theme" data-value="dark" aria-label="深色夜讀主題" title="深色模式" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="intro-dashboard" class="intro-dashboard" aria-label="進站首頁看板">
+    <div class="intro-dashboard-inner">
+      <section id="intro-emergency-block" class="intro-block intro-emergency-block" aria-labelledby="intro-emergency-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-emergency-heading" class="intro-block-title">急難快報</h2>
+            <span id="intro-emergency-meta" class="intro-block-meta"></span>
+          </div>
+          <button id="intro-emergency-toggle" type="button" class="intro-toggle-btn" aria-expanded="false" hidden>收合快報</button>
+        </div>
+        <div id="intro-emergency-controls" class="intro-emergency-controls" hidden>
+          <div id="intro-emergency-cats" class="intro-emergency-cats" role="group" aria-label="示警類別篩選"></div>
+          <div class="intro-emergency-search-row">
+            <input id="intro-emergency-search" type="search" class="intro-emergency-search" placeholder="篩選關鍵字（標題、單位、內容）" aria-label="篩選示警關鍵字">
+            <button id="intro-emergency-expired-toggle" type="button" class="intro-toggle-btn intro-emergency-expired-btn" aria-pressed="false" hidden>顯示已過期</button>
+          </div>
+        </div>
+        <div id="intro-emergency-list" class="intro-emergency-list"></div>
+      </section>
+
+      <section id="intro-weather-block" class="intro-block intro-weather-block" aria-labelledby="intro-weather-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-weather-heading" class="intro-block-title">全臺七日天氣概況</h2>
+            <span id="intro-weather-meta" class="intro-block-meta"></span>
+          </div>
+        </div>
+        <p id="intro-weather-note" class="intro-weather-note" hidden></p>
+        <div id="intro-weather-grid" class="intro-weather-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="intro-summary-block" class="intro-block intro-summary-block" aria-labelledby="intro-summary-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-summary-heading" class="intro-block-title">即時焦點新聞</h2>
+            <span id="intro-summary-meta" class="intro-block-meta"></span>
+          </div>
+        </div>
+        <div id="intro-summary-body" class="intro-summary-body"></div>
+        <div id="intro-summary-foot" class="intro-summary-foot" hidden>
+          <button id="intro-summary-toggle" type="button" class="intro-toggle-btn intro-summary-toggle-btn" aria-expanded="false" hidden>展開完整彙整</button>
+        </div>
+      </section>
+
+      <section id="intro-focus-block" class="intro-block intro-focus-block" aria-labelledby="intro-focus-heading">
+        <div class="intro-block-head">
+          <div class="intro-block-title-wrap">
+            <h2 id="intro-focus-heading" class="intro-block-title">重點關注</h2>
+            <span id="intro-focus-meta" class="intro-block-meta"></span>
+          </div>
+        </div>
+        <div id="intro-focus-list" class="intro-focus-list"></div>
+      </section>
+    </div>
+  </section>
+
+  <div id="nav-dock-anchor" class="nav-dock-anchor" aria-hidden="true"></div>
+  <div id="nav-spacer" class="nav-spacer" aria-hidden="true"></div>
+
+  <nav id="slot-nav" class="publication-nav" aria-label="版面分頁切換" data-nav-phase="bottom">
+    <div class="publication-nav-inner">
+      <button id="nav-back-top-btn" class="pub-top-btn" type="button" aria-label="回到首頁看板頂部" title="回到頂部">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+      <div class="publication-tabs-track" id="publication-tabs-track">
+        <button class="pub-tab" type="button" data-view="live" aria-current="page">新聞</button>
+        <button class="pub-tab" type="button" data-view="topics" aria-current="false">議題</button>
+        <button class="pub-tab" type="button" data-view="timeline" aria-current="false">時間軸</button>
+        <button class="pub-tab" type="button" data-view="about" aria-current="false">關於</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="news-section" aria-label="本報內容閱覽">
+      <div class="section-header-row">
+        <div class="section-title-group">
+          <h2 id="edition-heading" class="edition-heading" aria-live="polite">新聞</h2>
+          <span id="edition-date" class="edition-date" aria-live="polite"></span>
+        </div>
+
+        <details class="news-controls-wrap">
+          <summary class="reader-tools-trigger" aria-label="排版與字級設定" title="排版與字級設定">
+            <svg class="icon reader-tools-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h10M9 6v13"/>
+              <path d="M14 12h6M17 12v7"/>
+              <path d="M15.5 19h3"/>
+            </svg>
+            <span class="reader-tools-label">字級排版</span>
+          </summary>
+          <div class="reader-tool-controls" role="dialog" aria-label="閱讀排版設定">
+            <div class="reader-controls-head">
+              <span class="reader-controls-title">閱讀設定</span>
+              <button type="button" class="reader-tools-close" aria-label="關閉閱讀設定">✕</button>
+            </div>
+            <div class="reader-control-group">
+              <span class="reader-control-label">色彩主題</span>
+              <div class="segmented-control" role="group" aria-label="色彩主題">
+                <button class="segment preference-button" type="button" data-pref="theme" data-value="light" aria-pressed="true">明亮紙本</button>
+                <button class="segment preference-button" type="button" data-pref="theme" data-value="dark" aria-pressed="false">深色夜讀</button>
+              </div>
+            </div>
+            <div class="reader-control-group">
+              <span class="reader-control-label">字體風格</span>
+              <div class="segmented-control" role="group" aria-label="字體風格">
+                <button class="segment preference-button" type="button" data-pref="font" data-value="serif" aria-pressed="false">典雅</button>
+                <button class="segment preference-button" type="button" data-pref="font" data-value="classic" aria-pressed="true">混合</button>
+                <button class="segment preference-button" type="button" data-pref="font" data-value="sans" aria-pressed="false">現代</button>
+              </div>
+            </div>
+            <div class="reader-control-group">
+              <span class="reader-control-label">內文字級</span>
+              <div class="segmented-control" role="group" aria-label="內文字級">
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="small" aria-pressed="false">A−</button>
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="standard" aria-pressed="true">A</button>
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="large" aria-pressed="false">A+</button>
+                <button class="segment preference-button" type="button" data-pref="text-size" data-value="xlarge" aria-pressed="false">A++</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <nav class="category-bar" aria-label="門類篩選">
+        <button class="cat-chip cat-chip--all is-active" type="button" data-cat-all="true" aria-pressed="true">全部</button>
+        <button class="cat-chip" type="button" data-cat="政策" aria-pressed="false">政策</button>
+        <button class="cat-chip" type="button" data-cat="民生" aria-pressed="false">民生</button>
+        <button class="cat-chip" type="button" data-cat="社會" aria-pressed="false">社會</button>
+        <button class="cat-chip" type="button" data-cat="政治" aria-pressed="false">政治</button>
+        <button class="cat-chip" type="button" data-cat="科技" aria-pressed="false">科技</button>
+        <button class="cat-chip" type="button" data-cat="國際" aria-pressed="false">國際</button>
+      </nav>
+
+      <div id="timeline-zoom-bar" class="timeline-zoom-bar" hidden aria-label="時間軸級距縮放">
+        <span class="zoom-label">時間軸級距</span>
+        <div class="zoom-buttons" role="group" aria-label="縮放層級">
+          <button type="button" class="zoom-btn" data-zoom="year" aria-pressed="false">年</button>
+          <button type="button" class="zoom-btn" data-zoom="month" aria-pressed="false">月</button>
+          <button type="button" class="zoom-btn" data-zoom="week" aria-pressed="false">週</button>
+          <button type="button" class="zoom-btn" data-zoom="day" aria-pressed="true">日</button>
+        </div>
+        <span id="timeline-zoom-hint" class="zoom-hint"></span>
+      </div>
+
+      <div id="story-list" class="story-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p class="footer-ai-note"><strong>AI 整理提醒：</strong>本站即時焦點、摘要與多源彙整皆由自動化管線及 AI 協助整理，內容可能存在簡化、誤差或遺漏。司法裁決、官署公告、急難資訊與各家原文概以原始來源為準。</p>
+    <div class="footer-actions">
+      <p class="muted footer-brand-line">T.O.N.E.R. — Taiwan Observe News Excerpt Record</p>
+      <div class="footer-action-links">
+        <button type="button" class="footer-util-btn" data-ai-notice-open aria-haspopup="dialog" aria-controls="ai-notice-dialog">AI 整理聲明</button>
+        <button type="button" class="footer-util-btn footer-install-btn" data-pwa-install>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v5M9.5 11h5"/><path d="M10.5 18h3"/></svg>
+          <span>加入手機主畫面</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="ai-notice-dialog" class="site-dialog" aria-labelledby="ai-notice-dialog-title">
+    <div class="site-dialog-inner">
+      <div class="site-dialog-head">
+        <h2 id="ai-notice-dialog-title" class="site-dialog-title">AI 整理聲明與查證提醒</h2>
+        <button type="button" class="site-dialog-close" data-dialog-close aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="site-dialog-body">
+        <p class="site-dialog-lead">為兼顧資訊時效與跨媒體平衡閱讀，本網站部分內容由自動化管線搭配大型語言模型（AI）協助彙整與改寫。</p>
+        <ul class="site-dialog-list">
+          <li><strong>AI 整理範圍：</strong>即時焦點新聞、摘要提要、議題歸納、正反觀點對照與中立化報導草稿。</li>
+          <li><strong>可能誤差提醒：</strong>AI 生成內容仍可能出現語意簡化、脈絡偏差或時效落差，請勿作為唯一決策依據。</li>
+          <li><strong>核實原始來源：</strong>司法裁決、政府公告、急難快報與各媒體細節，請務必點擊各篇「前往原始來源」核對原檔。</li>
+        </ul>
+      </div>
+      <div class="site-dialog-foot">
+        <button type="button" class="site-dialog-confirm" data-dialog-close>了解</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="pwa-install-dialog" class="site-dialog" aria-labelledby="pwa-install-dialog-title">
+    <div class="site-dialog-inner">
+      <div class="site-dialog-head">
+        <h2 id="pwa-install-dialog-title" class="site-dialog-title">加入主畫面</h2>
+        <button type="button" class="site-dialog-close" data-dialog-close aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="pwa-install-dialog-body" class="site-dialog-body"></div>
+      <div class="site-dialog-foot">
+        <button type="button" class="site-dialog-confirm" data-dialog-close>知道了</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="site-toast" class="site-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+</body>
+</html>

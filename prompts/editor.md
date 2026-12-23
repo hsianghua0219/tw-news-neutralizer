@@ -21,3 +21,4 @@ TASK (APPEND_UPDATE):
 - If genuine new progress exists, set `has_new_progress:true`: `update_note` (1-3 objective sentences, <=200 chars/words without repeating old background), `new_perspectives` (only newly added stances), `notice` (new caveat if needed, else `""`).
 SCHEMA: {"has_new_progress":true,"update_note":"","new_perspectives":[],"notice":"","used_ref_ids":["main"]}
 <!-- /MODE:APPEND -->
+
