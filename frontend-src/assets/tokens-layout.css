@@ -2222,12 +2222,18 @@ body[data-nav-phase="bottom"] .site-toast {
 
 .notif-dialog {
   width: min(92vw, 460px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .notif-dialog-body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  overflow-y: auto;
+  max-height: calc(88vh - 130px);
+  padding-right: 4px;
 }
 
 .notif-status-card {

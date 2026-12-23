@@ -309,7 +309,7 @@
             </label>
             <label class="notif-check-item notif-check-item--sub">
               <input id="notif-emergency-anytime" type="checkbox" checked>
-              <span>急難示警日間可隨時提醒（夜間睡眠 23:00–08:00 靜音不打擾）</span>
+              <span>夜間 23:00-8:00 靜音勿擾</span>
             </label>
           </div>
         </div>
@@ -317,10 +317,10 @@
         <div class="notif-section">
           <span class="notif-label">提醒時段</span>
           <div class="notif-window-row" role="group" aria-label="提醒時段">
+            <button type="button" class="notif-chip notif-chip--subtle" data-notif-window="day_all" aria-pressed="false">日間時段 (08:00–23:00)</button>
             <button type="button" class="notif-chip" data-notif-window="morning" aria-pressed="true">晨間 08:00–08:30</button>
             <button type="button" class="notif-chip" data-notif-window="lunch" aria-pressed="true">午間 12:00–13:30</button>
             <button type="button" class="notif-chip" data-notif-window="dinner" aria-pressed="true">晚間 18:00–19:30</button>
-            <button type="button" class="notif-chip notif-chip--subtle" data-notif-window="other_day" aria-pressed="false">其餘非夜間 (08:30–23:00)</button>
             <button type="button" class="notif-chip notif-chip--subtle" data-notif-window="night" aria-pressed="false">夜間時段 (23:00–08:00)</button>
           </div>
         </div>
@@ -328,7 +328,6 @@
         <div class="notif-section">
           <span class="notif-label">頻率頻次與動態上限</span>
           <div class="segmented-control notif-freq-control" role="group" aria-label="通知頻率">
-            <button type="button" class="segment" data-notif-freq="window" aria-pressed="false">每時段 1 則</button>
             <button type="button" class="segment" data-notif-freq="hourly" aria-pressed="true">每小時一次</button>
             <button type="button" class="segment" data-notif-freq="half_hourly" aria-pressed="false">每半小時一次</button>
           </div>

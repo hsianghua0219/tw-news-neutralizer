@@ -8,20 +8,20 @@
     morning: { id: "morning", label: "晨間", startMin: 8 * 60, endMin: 8 * 60 + 30, rangeText: "08:00–08:30" },
     lunch: { id: "lunch", label: "午間", startMin: 12 * 60, endMin: 13 * 60 + 30, rangeText: "12:00–13:30" },
     dinner: { id: "dinner", label: "晚間", startMin: 18 * 60, endMin: 19 * 60 + 30, rangeText: "18:00–19:30" },
-    other_day: { id: "other_day", label: "其餘非夜間", startMin: 8 * 60 + 30, endMin: 23 * 60, rangeText: "08:30–23:00 (其餘日間)" },
+    day_all: { id: "day_all", label: "日間全時段", startMin: 8 * 60, endMin: 23 * 60, rangeText: "08:00–23:00 (日間連動)" },
     night: { id: "night", label: "夜間時段", startMin: 23 * 60, endMin: 8 * 60, rangeText: "23:00–08:00 (夜間睡眠)" },
   };
 
   const DEFAULT_PREFS = {
     enabled: false,
     mode: "cold", // "cold" (靜音冷通知，預設) | "standard" (一般提醒)
-    capFrequency: "hourly", // "window" (每時段 1 則) | "hourly" (每小時一次) | "half_hourly" (每半小時一次)
+    capFrequency: "hourly", // "hourly" (每小時一次) | "half_hourly" (每半小時一次)
     dailyCap: 4, // 根據選取時段與頻率動態計算
     windows: {
       morning: true,
       lunch: true,
       dinner: true,
-      other_day: false,
+      day_all: false,
       night: false,
     },
     types: {
@@ -34,7 +34,7 @@
   const DEFAULT_RUNTIME = {
     dayKey: "",
     sentTodayCount: 0,
-    sentWindows: { morning: false, lunch: false, dinner: false, other_day: false, night: false },
+    sentWindows: { morning: false, lunch: false, dinner: false, day_all: false, night: false },
     lastDigestKind: "",
     notifiedArticleFps: [],
     notifiedTopicIds: [],
@@ -128,20 +128,13 @@
     const activeKeys = Object.keys(WINDOWS).filter((k) => Boolean(windows[k]));
     if (!activeKeys.length) return 1;
 
-    if (freq === "window") {
-      return Math.max(1, activeKeys.length);
-    }
-
     let totalMinutes = 0;
-    if (windows.morning) totalMinutes += 30;
-    if (windows.lunch) totalMinutes += 90;
-    if (windows.dinner) totalMinutes += 90;
-
-    if (windows.other_day) {
-      let otherMin = 14 * 60 + 30; // 08:30 to 23:00 is 870 min
-      if (windows.lunch) otherMin -= 90;
-      if (windows.dinner) otherMin -= 90;
-      totalMinutes += Math.max(0, otherMin);
+    if (windows.day_all) {
+      totalMinutes = 15 * 60; // 08:00 to 23:00 is 900 min
+    } else {
+      if (windows.morning) totalMinutes += 30;
+      if (windows.lunch) totalMinutes += 90;
+      if (windows.dinner) totalMinutes += 90;
     }
 
     if (windows.night) {
@@ -161,13 +154,10 @@
       morning: raw.windows?.morning !== false,
       lunch: raw.windows?.lunch !== false,
       dinner: raw.windows?.dinner !== false,
-      other_day: Boolean(raw.windows?.other_day),
+      day_all: Boolean(raw.windows?.day_all),
       night: Boolean(raw.windows?.night),
     };
-    const freq =
-      raw.capFrequency === "half_hourly" || raw.capFrequency === "window"
-        ? raw.capFrequency
-        : "hourly";
+    const freq = raw.capFrequency === "half_hourly" ? "half_hourly" : "hourly";
 
     const basePrefs = {
       enabled: Boolean(raw.enabled),
@@ -248,10 +238,10 @@
             morning: Boolean(raw.sentWindows?.morning),
             lunch: Boolean(raw.sentWindows?.lunch),
             dinner: Boolean(raw.sentWindows?.dinner),
-            other_day: Boolean(raw.sentWindows?.other_day),
+            day_all: Boolean(raw.sentWindows?.day_all),
             night: Boolean(raw.sentWindows?.night),
           }
-        : { morning: false, lunch: false, dinner: false, other_day: false, night: false },
+        : { morning: false, lunch: false, dinner: false, day_all: false, night: false },
       lastDigestKind: String(raw.lastDigestKind || ""),
       notifiedArticleFps: capList(raw.notifiedArticleFps, 60),
       notifiedTopicIds: capList(raw.notifiedTopicIds, 60),
@@ -297,6 +287,13 @@
   function getActiveWindow(prefs, runtime, nowDate = new Date()) {
     const { minutesOfDay } = getLocalTimeInfo(nowDate);
 
+    // 如果開啟日間全時段 (08:00 - 23:00)
+    if (prefs.windows?.day_all && minutesOfDay >= 8 * 60 && minutesOfDay < 23 * 60) {
+      if (isWindowUsable(runtime, "day_all", prefs, nowDate)) {
+        return WINDOWS.day_all;
+      }
+    }
+
     // 1. 晨間 08:00 - 08:30
     if (prefs.windows?.morning && minutesOfDay >= 8 * 60 && minutesOfDay < 8 * 60 + 30) {
       if (isWindowUsable(runtime, "morning", prefs, nowDate)) {
@@ -318,17 +315,6 @@
       }
     }
 
-    // 4. 其餘非夜間 (08:30 - 23:00 排除上述已選時段)
-    if (prefs.windows?.other_day && minutesOfDay >= 8 * 60 + 30 && minutesOfDay < 23 * 60) {
-      const isLunch = minutesOfDay >= 12 * 60 && minutesOfDay <= 13 * 60 + 30;
-      const isDinner = minutesOfDay >= 18 * 60 && minutesOfDay <= 19 * 60 + 30;
-      if ((!prefs.windows.lunch || !isLunch) && (!prefs.windows.dinner || !isDinner)) {
-        if (isWindowUsable(runtime, "other_day", prefs, nowDate)) {
-          return WINDOWS.other_day;
-        }
-      }
-    }
-
     // 5. 夜間時段 (23:00 - 08:00)
     if (prefs.windows?.night && (minutesOfDay >= 23 * 60 || minutesOfDay < 8 * 60)) {
       if (isWindowUsable(runtime, "night", prefs, nowDate)) {
@@ -340,8 +326,6 @@
   }
 
   function getNextWindowSummary(prefs, runtime, nowDate = new Date()) {
-    const activeWins = Object.values(WINDOWS).filter((w) => prefs.windows?.[w.id]);
-    if (!activeWins.length) return "未選取任何提醒時段";
     const cap = computeDynamicDailyCap(prefs);
     if (runtime.sentTodayCount >= cap) return `今日額度已用盡（${runtime.sentTodayCount}/${cap} 則，明日重置）`;
 
@@ -351,22 +335,33 @@
       return `目前為${current.label}提醒時段（${current.rangeText}）`;
     }
 
-    for (const win of activeWins) {
-      if (win.id === "night" || win.id === "other_day") continue;
-      if (minutesOfDay < win.startMin) {
-        return `今日 ${win.label}（${win.rangeText}）`;
+    // 找出接下來最近的通知時間點
+    const timePoints = [];
+    if (prefs.windows?.day_all) {
+      timePoints.push({ label: "日間時段", startMin: 8 * 60, rangeText: "08:00–23:00" });
+    } else {
+      if (prefs.windows?.morning) timePoints.push(WINDOWS.morning);
+      if (prefs.windows?.lunch) timePoints.push(WINDOWS.lunch);
+      if (prefs.windows?.dinner) timePoints.push(WINDOWS.dinner);
+    }
+    if (prefs.windows?.night) {
+      timePoints.push(WINDOWS.night);
+    }
+
+    if (!timePoints.length) return "未選取任何提醒時段";
+
+    // 依時間排序
+    timePoints.sort((a, b) => a.startMin - b.startMin);
+
+    // 找今天還沒過的時間點
+    for (const tp of timePoints) {
+      if (minutesOfDay < tp.startMin) {
+        return `今日預定：${tp.label}（${tp.rangeText}）`;
       }
     }
 
-    if (prefs.windows?.other_day && minutesOfDay < 23 * 60) {
-      return `今日 日間時段（08:30–23:00）`;
-    }
-
-    if (prefs.windows?.night) {
-      return `今晚 夜間時段（23:00–08:00）`;
-    }
-
-    return `明日 ${activeWins[0].label}（${activeWins[0].rangeText}）`;
+    // 若今天已過完，顯示明天最早的時間點
+    return `明日預定：${timePoints[0].label}（${timePoints[0].rangeText}）`;
   }
 
   function getAlertStableKey(alert) {
@@ -450,8 +445,8 @@
     return {
       kind: "emergency",
       id: key,
-      title: `【${category}】${titleText}`,
-      body: author ? `${author}｜${shortSummary}` : shortSummary,
+      title: titleText,
+      body: shortSummary,
       tag: "toner-emergency-latest",
       url: buildAlertsUrl(),
     };
@@ -502,7 +497,7 @@
           id: key,
           score,
           isFresh,
-          title: `新議題｜${title}`,
+          title: title,
           body: shortSummary,
           tag: "toner-digest-slot",
           url: buildTopicUrl(String(t.id || key)),
@@ -554,8 +549,8 @@
           kind: "edition",
           id: fp,
           score,
-          title: `正刊焦點｜${title}`,
-          body: body.length > 86 ? `${body.slice(0, 86)}…` : body,
+          title: title,
+          body: lead ? (lead.length > 86 ? `${lead.slice(0, 86)}…` : lead) : "點擊閱讀多方觀點。",
           tag: "toner-digest-slot",
           url: buildArticleUrl(srcItem),
         };
@@ -763,7 +758,7 @@
       {
         kind: "test",
         id: "test",
-        title: `${getBrandName()}｜${modeLabel}測試`,
+        title: "系統推播通知測試",
         body: `設定正常：已選時段依「${freqLabel}」動態上限每日 ${prefs.dailyCap} 則，檢查動作不佔用上限。`,
         tag: "toner-notif-test",
         url: getBaseUrl().toString(),
@@ -1015,7 +1010,21 @@
         const key = btn.getAttribute("data-notif-window");
         if (!WINDOWS[key]) return;
         const prefs = loadPrefs();
-        prefs.windows[key] = !prefs.windows[key];
+        const nextVal = !prefs.windows[key];
+        prefs.windows[key] = nextVal;
+
+        // 若開啟日間全時段 (day_all)，連動開啟晨、午、晚三個時段
+        if (key === "day_all" && nextVal) {
+          prefs.windows.morning = true;
+          prefs.windows.lunch = true;
+          prefs.windows.dinner = true;
+        } else if (key === "morning" || key === "lunch" || key === "dinner") {
+          // 若手動關閉其中一個，取消日間全時段勾選
+          if (!nextVal) {
+            prefs.windows.day_all = false;
+          }
+        }
+
         prefs.dailyCap = computeDynamicDailyCap(prefs);
         savePrefs(prefs);
         syncNotificationUI();
