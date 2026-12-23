@@ -446,8 +446,8 @@
     },
   ];
 
-  let activePresetsCache = { ref: null, list: FREQUENT_COVER_PRESETS };
-  let activeTopicRulesCache = { ref: null, list: NON_PERSON_TOPIC_QUERY_RULES };
+  let activePresetsCache = { ref: null, list: null };
+  let activeTopicRulesCache = { ref: null, list: null };
 
   function getCoversConfig() {
     return (typeof window !== "undefined" && window.TonerApp?.state?.siteConfig?.frontend?.covers) || {};

@@ -134,9 +134,12 @@ _BUILTIN_DEFAULT_CONFIG: dict[str, Any] = {
         },
         "alerts": {
             "enabled": False,
+            "mode": "rss",
             "title": "Public Alerts",
             "source_name": "",
             "csv_url": "",
+            "rss_url": "",
+            "max_items": 20,
             "error_hint": "",
         },
         "covers": {
@@ -583,6 +586,41 @@ def get_publisher_overrides(cfg: dict[str, Any] | None = None) -> dict[str, Any]
         },
         "publishers": [dict(x) for x in (sources.get("publishers") or []) if isinstance(x, dict)],
         "aggregators": [dict(x) for x in (sources.get("aggregators") or []) if isinstance(x, dict)],
+    }
+
+
+def get_alerts_config(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+    """回傳正規化後的站點示警（CSV / RSS）設定。"""
+    data = cfg if isinstance(cfg, dict) else get_site_config()
+    frontend = data.get("frontend") if isinstance(data.get("frontend"), dict) else {}
+    raw = frontend.get("alerts") if isinstance(frontend.get("alerts"), dict) else {}
+
+    csv_url = str(raw.get("csv_url") or "").strip()
+    rss_url = str(raw.get("rss_url") or "").strip()
+    raw_mode = str(raw.get("mode") or "").strip().lower()
+    if raw_mode in {"csv", "rss"}:
+        mode = raw_mode
+    elif rss_url and not csv_url:
+        mode = "rss"
+    elif csv_url and not rss_url:
+        mode = "csv"
+    else:
+        mode = "rss"
+
+    try:
+        max_items = max(1, min(100, int(raw.get("max_items") or 20)))
+    except (TypeError, ValueError):
+        max_items = 20
+
+    return {
+        "enabled": bool(raw.get("enabled", False)),
+        "mode": mode,
+        "title": str(raw.get("title") or "Public Alerts").strip() or "Public Alerts",
+        "source_name": str(raw.get("source_name") or "").strip(),
+        "csv_url": csv_url,
+        "rss_url": rss_url,
+        "max_items": max_items,
+        "error_hint": str(raw.get("error_hint") or "").strip(),
     }
 
 

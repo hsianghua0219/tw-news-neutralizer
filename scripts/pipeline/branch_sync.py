@@ -1356,6 +1356,10 @@ def export_workspace_to_today_dir(
     if pool_src:
         write_json_file(data_out / "topic_candidate_pool.json", pool_src)
 
+    alerts_src = work_docs_dir / "alerts.json"
+    if alerts_src.is_file():
+        shutil.copy2(alerts_src, data_out / "alerts.json")
+
     meta_prev = load_json_dict(data_out / "meta.json")
     write_json_file(
         data_out / "meta.json",
@@ -1398,7 +1402,7 @@ def assemble_pages_site(
     site_dir.mkdir(parents=True, exist_ok=True)
 
     runtime_dirs = {"articles", "editions"}
-    runtime_files = {"topics.json", "system_status.json", "intro_dashboard.json", "site.config.json", "publishers.json"}
+    runtime_files = {"topics.json", "system_status.json", "intro_dashboard.json", "site.config.json", "publishers.json", "alerts.json"}
 
     # 1. 複製公版純前端資源
     if main_docs_dir.is_dir():
@@ -1507,6 +1511,10 @@ def assemble_pages_site(
     write_json_file(site_dir / "system_status.json", compact_system_status(merged_status))
 
     export_public_site_config(site_dir.resolve())
+
+    alerts_today_file = data_root / "alerts.json"
+    if alerts_today_file.is_file():
+        shutil.copy2(alerts_today_file, site_dir / "alerts.json")
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 

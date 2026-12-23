@@ -113,6 +113,14 @@ def main() -> None:
     except Exception as cfg_exc:
         print(f"[警告] 匯出前端 site.config.json 失敗（不中斷主流程）：{cfg_exc}")
 
+    try:
+        from tools.tool_rss import export_rss_alerts
+        alerts_out = export_rss_alerts(args.docs_dir)
+        if alerts_out is not None:
+            print(f"[示警] 已依 site.config.json RSS 來源更新：{alerts_out}")
+    except Exception as alert_exc:
+        print(f"[警告] 匯出 RSS 示警 alerts.json 失敗（不中斷主流程）：{alert_exc}")
+
     if args.summary and not (args.digest or args.neutralize or args.full):
         from pipeline.summary_24h import run_summary_24h_pipeline
         summary_res = run_summary_24h_pipeline(

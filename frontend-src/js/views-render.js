@@ -1737,7 +1737,7 @@
       listEl.innerHTML = `
         <div class="intro-emergency-error-log" role="alert">
           <div class="intro-emergency-error-title">無法取得急難快報來源資料</div>
-          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || `${srcName || "示警"} CSV 讀取失敗。`)}</p>
+          <p class="intro-emergency-error-msg">${escapeHtml(errInfo.message || `${srcName || "示警"} ${errInfo.mode === "rss" ? "RSS" : "CSV"} 讀取失敗。`)}</p>
           <pre class="intro-emergency-error-detail">${escapeHtml(
             `[ERROR LOG] ${errInfo.timestamp || ""}\nURL: ${errInfo.url || ""}\nDetail: ${errInfo.detail || "Unknown error"}`
           )}</pre>
@@ -1891,9 +1891,11 @@
                 ? `至 ${expStr}`
                 : "";
         const capHref = item.cap_url || item.url || "";
+        const isCapAlert = /\.cap(?:\?|$)|ncdr\.nat\.gov\.tw|\/cap\//i.test(capHref);
+        const linkLabel = isCapAlert ? "查看原始 CAP 示警 ↗" : "查看原始示警 ↗";
         const linkHtml =
           capHref && isSafeHttpUrl(capHref)
-            ? `<a class="intro-emergency-link" href="${escapeHtml(capHref)}" target="_blank" rel="noopener noreferrer">查看原始 CAP 示警 ↗</a>`
+            ? `<a class="intro-emergency-link" href="${escapeHtml(capHref)}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`
             : "";
 
         return `

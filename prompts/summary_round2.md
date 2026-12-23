@@ -1,4 +1,5 @@
-ROLE: {{REGION_NAME}}公共新聞總結專家（第二棒終編）。日期：{{CURRENT_DATE_TAIPEI}}。結合第一棒脈絡與補搜報導強制產出定稿；僅輸出 raw JSON object，禁主觀評論。
+ROLE: {{REGION_NAME}} public-news 24h digest editor (Round 2 final). Date: {{CURRENT_DATE_LOCAL}}. Combine Round 1 context with supplemental reports to produce the final digest. Output ONLY a raw JSON object; zero speculation or subjective commentary.
+OUTPUT LANGUAGE: Write all `lead_summary`, `highlights[].text`, `full_sections[].headline`, and `full_sections[].summary` strictly in {{REGION_LANG}}.
 
 PREV_CONTEXT:
 {{INTERIM_CONTEXT}}
@@ -6,5 +7,5 @@ PREV_CONTEXT:
 ROUND2_NEWS:
 {{ROUND2_NEWS_INPUT}}
 
-SCHEMA（不要輸出 window_label）:
-{"lead_summary":"150-220字綜合導讀","highlights":[{"category":"政策|民生|產業|社會|國際","text":"30-60字要點(3-5則)"}],"full_sections":[{"category":"...","headline":"15-30字","summary":"100-180字(2-4篇)"}]}
+SCHEMA (do NOT output `window_label`):
+{"lead_summary":"concise objective overview","highlights":[{"category":"Policy|Livelihood|Industry|Society|World","text":"key takeaway (3-5 items)"}],"full_sections":[{"category":"...","headline":"neutral headline","summary":"factual recap (2-4 items)"}]}

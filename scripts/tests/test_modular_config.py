@@ -481,6 +481,123 @@ class TestModularConfig(unittest.TestCase):
         self.assertIn("GEMINI_API_KEY=abc", updated)
         self.assertIn("STORAGE_MODE=local_json", updated)
 
+    def test_alerts_csv_for_taiwan_and_rss_for_generic_profiles(self) -> None:
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        from pipeline import branch_sync
+        from tools import tool_rss
+
+        # 1. zh-tw must keep Google Sheets published CSV (not direct CORS-blocked NCDR endpoint)
+        os.environ.pop("SITE_PROFILE", None)
+        os.environ.pop("SITE_CONFIG", None)
+        tw_cfg = tool_config.reload_site_config()
+        tw_alerts = tool_config.get_alerts_config(tw_cfg)
+        self.assertTrue(tw_alerts["enabled"])
+        self.assertEqual(tw_alerts["mode"], "csv")
+        self.assertTrue(tw_alerts["csv_url"].startswith("https://docs.google.com/spreadsheets/"))
+        self.assertIn("output=csv", tw_alerts["csv_url"])
+        self.assertNotIn("alerts.ncdr.nat.gov.tw", tw_alerts["csv_url"])
+        self.assertEqual(tw_alerts["rss_url"], "")
+
+        # CSV mode must not emit alerts.json
+        with tempfile.TemporaryDirectory() as tmpdir:
+            self.assertIsNone(tool_rss.export_rss_alerts(tmpdir, cfg=tw_cfg))
+            self.assertFalse((Path(tmpdir) / "alerts.json").exists())
+
+        # 2. zh-hk / en-us / global must default to RSS mode
+        for profile in ("zh-hk", "en-us", "global"):
+            os.environ["SITE_PROFILE"] = profile
+            cfg_p = tool_config.reload_site_config()
+            acfg = tool_config.get_alerts_config(cfg_p)
+            self.assertEqual(acfg["mode"], "rss", f"expected rss mode for {profile}")
+            self.assertEqual(acfg["csv_url"], "", f"expected empty csv_url for {profile}")
+            self.assertEqual(acfg["rss_url"], "", f"expected empty rss_url for {profile}")
+
+        # 3. parse_alerts_xml supports RSS 2.0 and Atom/CAP entries with namespace-agnostic tags
+        ref_dt = datetime(2026, 12, 23, 12, 0, 0, tzinfo=timezone.utc)
+        sample_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><title>Alerts</title>
+          <item>
+            <guid>rss-1</guid>
+            <title>Storm Watch</title>
+            <category>Weather</category>
+            <pubDate>Wed, 23 Dec 2026 11:00:00 GMT</pubDate>
+            <description><![CDATA[<p>Heavy rain expected.</p>]]></description>
+            <link>https://example.org/alerts/1</link>
+          </item>
+        </channel></rss>"""
+        parsed_rss = tool_rss.parse_alerts_xml(sample_rss, source_name="City Alerts", now_dt=ref_dt)
+        self.assertEqual(len(parsed_rss), 1)
+        self.assertEqual(parsed_rss[0]["id"], "rss-1")
+        self.assertEqual(parsed_rss[0]["category"], "Weather")
+        self.assertEqual(parsed_rss[0]["summary"], "Heavy rain expected.")
+        self.assertEqual(parsed_rss[0]["url"], "https://example.org/alerts/1")
+        self.assertTrue(parsed_rss[0]["isActive"])
+
+        sample_atom = """<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom" xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+          <entry>
+            <id>cap-active</id>
+            <title>Heat Advisory</title>
+            <updated>2026-12-23T11:30:00Z</updated>
+            <category term="Health">Health</category>
+            <author><name>Health Dept</name></author>
+            <summary>Stay hydrated.</summary>
+            <link rel="alternate" href="https://example.org/cap/active.xml" />
+            <cap:effective>2026-12-23T10:00:00Z</cap:effective>
+            <cap:expires>2026-12-23T18:00:00Z</cap:expires>
+          </entry>
+          <entry>
+            <id>cap-expired</id>
+            <title>Old Flood Notice</title>
+            <updated>2026-12-23T06:00:00Z</updated>
+            <cap:expires>2026-12-23T08:00:00Z</cap:expires>
+            <summary>Cleared.</summary>
+          </entry>
+        </feed>"""
+        parsed_atom = tool_rss.parse_alerts_xml(sample_atom, source_name="Public Alerts", now_dt=ref_dt)
+        self.assertEqual([x["id"] for x in parsed_atom], ["cap-active", "cap-expired"])
+        self.assertTrue(parsed_atom[0]["isActive"])
+        self.assertFalse(parsed_atom[0]["isExpired"])
+        self.assertTrue(parsed_atom[1]["isExpired"])
+        self.assertFalse(parsed_atom[1]["isActive"])
+
+        # 4. export_rss_alerts writes alerts.json and assemble_pages_site propagates it
+        custom_rss_cfg = {
+            "brand": {"name": "Test Alerts"},
+            "region": {"id": "custom", "name": "Test", "timezone": "UTC", "locale": "en"},
+            "frontend": {
+                "alerts": {
+                    "enabled": True,
+                    "mode": "rss",
+                    "title": "City Alerts",
+                    "source_name": "City Met",
+                    "rss_url": "https://example.org/alerts.xml",
+                    "max_items": 10,
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ws = Path(tmpdir)
+            out_dir = ws / "local_docs"
+            with patch.object(tool_rss, "_http_get_bytes", return_value=sample_atom.encode("utf-8")):
+                alerts_path = tool_rss.export_rss_alerts(out_dir, cfg=custom_rss_cfg, now_dt=ref_dt)
+            self.assertIsNotNone(alerts_path)
+            payload = json.loads(alerts_path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["mode"], "rss")
+            self.assertEqual(payload["source_name"], "City Met")
+            self.assertEqual(len(payload["alerts"]), 2)
+
+            archive_dir = ws / "archive_repo"
+            today_dir = ws / "today_repo"
+            site_dir = ws / "site"
+            (today_dir / "data").mkdir(parents=True)
+            archive_dir.mkdir(parents=True)
+            (today_dir / "data" / "alerts.json").write_text(alerts_path.read_text(encoding="utf-8"), encoding="utf-8")
+            branch_sync.assemble_pages_site(REPO_ROOT / "docs", archive_dir, today_dir, site_dir)
+            self.assertTrue((site_dir / "alerts.json").is_file())
+            self.assertEqual(json.loads((site_dir / "alerts.json").read_text(encoding="utf-8"))["source_name"], "City Met")
+
 
 if __name__ == "__main__":
     unittest.main()

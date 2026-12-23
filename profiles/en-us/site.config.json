@@ -205,9 +205,12 @@
     },
     "alerts": {
       "enabled": false,
+      "mode": "rss",
       "title": "Public Alerts",
       "source_name": "",
       "csv_url": "",
+      "rss_url": "",
+      "max_items": 20,
       "error_hint": ""
     },
     "covers": {

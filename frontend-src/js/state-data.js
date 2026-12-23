@@ -59,9 +59,12 @@
       },
       alerts: {
         enabled: false,
+        mode: "rss",
         title: "Public Alerts",
         source_name: "",
         csv_url: "",
+        rss_url: "",
+        max_items: 20,
         error_hint: "",
       },
       covers: {
@@ -2071,15 +2074,13 @@
 
   /* ------------------------------------------------------------------------
      進站首頁看板資料管線：
-     1. NCDR 示警資料（Google 試算表 CSV）解析與生效篩選
-     2. Open-Meteo 全臺七日綜合氣象預報
+     1. 示警資料：支援 Google 試算表 CSV（線上臺灣版）與 JSON 設定 RSS（公版／部署版）
+     2. Open-Meteo 七日綜合氣象預報
      3. 即時焦點新聞 JSON 介面
      4. 高權重多源彙整重點關注自動擷取
      ------------------------------------------------------------------------ */
-  const CSV_BASE =
-    "https[:]//docs[.]google[.]com/spreadsheets/d/e/2PACX-1vRjwuiV2t9gIuSLUbHCIhKU43rb_CUpC5hS2B-U7oZkfSZAieOl5zRNzyP3KCkYU3ldSHO5d8z3rLjJ/pub";
-  const CSV_QUERY = "?gid=1286526689&single=true&output=csv";
-  const ALERTS_CSV_URL = (CSV_BASE + CSV_QUERY).replaceAll("[:]", ":").replaceAll("[.]", ".");
+  const ALERTS_CSV_URL = "";
+  const ALERTS_JSON_PATH = "./alerts.json";
 
   const OPEN_METEO_TW_URL =
     "https://api.open-meteo.com/v1/forecast?latitude=25.0330,24.1477,22.6273,23.9872&longitude=121.5654,120.6736,120.3014,121.6015&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7";
@@ -2304,13 +2305,131 @@
     }
   }
 
-  async function fetchTextWithDiagnostics(url, timeoutMs = 8000) {
+  function normalizeAlertRecord(raw, nowMs = Date.now(), fallbackSource = "Alert") {
+    const rec = raw && typeof raw === "object" ? raw : {};
+    const id = stripHtmlClean(rec.id || "");
+    const title = stripHtmlClean(rec.title || "");
+    const updated = String(rec.updated || rec.updatedAt || "").trim();
+    const author = stripHtmlClean(rec.author || rec.source || "");
+    const category = stripHtmlClean(rec.category || "");
+    const effective = String(rec.effective || rec.effectiveStr || "").trim();
+    const expires = String(rec.expires || rec.expiresStr || "").trim();
+    const summary = stripHtmlClean(rec.summary || "");
+    const rawCapUrl = String(rec.cap_url || rec.url || "").trim();
+    const capUrl = isSafeHttpUrl(rawCapUrl) ? rawCapUrl : "";
+    if (!id && !title && !summary) return null;
+
+    const updatedMs = parseNcdrTimestampMs(updated);
+    const effectiveMs = parseNcdrTimestampMs(effective);
+    const expiresMs = parseNcdrTimestampMs(expires);
+    const isExpired = Number.isFinite(expiresMs) && expiresMs <= nowMs;
+    const isNotYetEffective = Number.isFinite(effectiveMs) && effectiveMs > nowMs;
+    const src = author || fallbackSource;
+
+    return {
+      id,
+      title: title || category || fallbackSource,
+      category: category || "示警",
+      author: src,
+      source: src,
+      updated,
+      updatedAt: updated,
+      updatedMs: Number.isFinite(updatedMs) ? updatedMs : Number.isFinite(effectiveMs) ? effectiveMs : 0,
+      effective,
+      effectiveStr: effective,
+      effectiveMs,
+      expires,
+      expiresStr: expires,
+      expiresMs,
+      summary,
+      cap_url: capUrl,
+      url: capUrl,
+      isExpired,
+      isNotYetEffective,
+      isActive: !isExpired && !isNotYetEffective,
+    };
+  }
+
+  function getXmlChildText(entry, names) {
+    if (!entry) return "";
+    const wanted = new Set(names.map((n) => String(n).toLowerCase()));
+    const nodes = entry.getElementsByTagName("*");
+    for (let i = 0; i < nodes.length; i += 1) {
+      const node = nodes[i];
+      const local = String(node.localName || node.nodeName || "").split(":").pop().toLowerCase();
+      if (!wanted.has(local)) continue;
+      const text = String(node.textContent || "").trim();
+      if (text) return text;
+    }
+    return "";
+  }
+
+  function getXmlEntryLink(entry) {
+    if (!entry) return "";
+    let fallback = "";
+    const children = entry.children || [];
+    for (let i = 0; i < children.length; i += 1) {
+      const el = children[i];
+      const local = String(el.localName || el.nodeName || "").split(":").pop().toLowerCase();
+      if (local !== "link") continue;
+      const href = String(el.getAttribute?.("href") || el.textContent || "").trim();
+      if (!isSafeHttpUrl(href)) continue;
+      const rel = String(el.getAttribute?.("rel") || "").trim().toLowerCase();
+      if (!rel || rel === "alternate" || rel === "related") return href;
+      if (!fallback) fallback = href;
+    }
+    return fallback;
+  }
+
+  function parseRssAlertsXml(xmlText, nowMs = Date.now(), fallbackSource = "Alert Feed") {
+    const raw = String(xmlText ?? "").replace(/^\uFEFF/, "").trim();
+    if (!raw || typeof DOMParser !== "function") return [];
+    const doc = new DOMParser().parseFromString(raw, "application/xml");
+    if (doc.getElementsByTagName("parsererror").length) return [];
+
+    const items = Array.from(doc.getElementsByTagName("*")).filter((el) => {
+      const local = String(el.localName || el.nodeName || "").split(":").pop().toLowerCase();
+      return local === "item" || local === "entry";
+    });
+
+    const alerts = [];
+    for (const entry of items) {
+      const updated = getXmlChildText(entry, ["updated", "pubDate", "date", "sent"]);
+      const rec = normalizeAlertRecord(
+        {
+          id: getXmlChildText(entry, ["id", "guid", "identifier"]),
+          title: getXmlChildText(entry, ["title", "headline"]),
+          category: getXmlChildText(entry, ["category", "event"]),
+          author: getXmlChildText(entry, ["author", "name", "creator", "senderName", "sender"]),
+          updated,
+          effective: getXmlChildText(entry, ["effective", "onset"]) || updated,
+          expires: getXmlChildText(entry, ["expires"]),
+          summary: getXmlChildText(entry, ["summary", "description", "content", "instruction"]),
+          cap_url: getXmlEntryLink(entry),
+        },
+        nowMs,
+        fallbackSource
+      );
+      if (rec) alerts.push(rec);
+    }
+
+    alerts.sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0));
+    return alerts;
+  }
+
+  async function fetchTextWithDiagnostics(url, timeoutMs = 8000, { accept, formatLabel = "CSV", htmlHint } = {}) {
     const controller = typeof AbortController === "function" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
     try {
       const res = await fetch(url, {
         cache: "no-cache",
-        headers: { Accept: "text/csv,text/plain;q=0.9,*/*;q=0.8" },
+        headers: {
+          Accept:
+            accept ||
+            (formatLabel === "RSS"
+              ? "application/rss+xml,application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8"
+              : "text/csv,text/plain;q=0.9,*/*;q=0.8"),
+        },
         signal: controller ? controller.signal : undefined,
       });
       if (!res.ok) {
@@ -2322,14 +2441,18 @@
       }
       const text = await res.text();
       if (!text || !text.trim()) {
-        return { ok: false, text: "", error: "CSV 回應內容為空白" };
+        return { ok: false, text: "", error: `${formatLabel} 回應內容為空白` };
       }
       const trimmedHead = text.trimStart().slice(0, 32).toLowerCase();
       if (trimmedHead.startsWith("<!doctype") || trimmedHead.startsWith("<html")) {
         return {
           ok: false,
           text: "",
-          error: "來源回傳 HTML 頁面而非 CSV（請確認 Google 試算表「發布到網路」CSV 權限設定）",
+          error:
+            htmlHint ||
+            (formatLabel === "RSS"
+              ? "來源回傳 HTML 頁面而非 XML/RSS"
+              : "來源回傳 HTML 頁面而非 CSV（請確認 Google 試算表「發布到網路」CSV 權限設定）"),
         };
       }
       return { ok: true, text, error: "" };
@@ -2359,22 +2482,92 @@
       return [];
     }
 
+    const srcName = String(alertsCfg.source_name || alertsCfg.title || "Alerts").trim();
+    const hint = String(alertsCfg.error_hint || "請檢視網路連線、跨網域 CORS 限制或資料來源狀態。").trim();
+    const maxItems = Math.max(1, Math.min(100, Number(alertsCfg.max_items) || 20));
     const cfgCsvUrl = String(alertsCfg.csv_url ?? "").trim();
-    const csvUrl = String(
-      state.systemStatus?.ncdr_csv_url || (alertsCfg.csv_url !== undefined && cfgCsvUrl ? cfgCsvUrl : ALERTS_CSV_URL)
-    ).trim();
-    let res = { ok: false, text: "", error: "" };
+    const cfgRssUrl = String(alertsCfg.rss_url ?? "").trim();
+    const explicitMode = String(alertsCfg.mode || "").trim().toLowerCase();
+    const mode =
+      explicitMode === "csv" || explicitMode === "rss"
+        ? explicitMode
+        : cfgRssUrl && !cfgCsvUrl
+          ? "rss"
+          : cfgCsvUrl
+            ? "csv"
+            : "rss";
 
-    if (isSafeHttpUrl(csvUrl)) {
-      res = await fetchTextWithDiagnostics(csvUrl, 8000);
-    } else {
-      res = { ok: false, text: "", error: `不合法的 CSV 來源網址：${csvUrl || "(空白)"}` };
+    const nowMs = Date.now();
+    state.introEmergencyTickerIdx = 0;
+
+    if (mode === "rss") {
+      // 優先讀取由後端管線依 site.config.json rss_url 預抓產出的 ./alerts.json（免瀏覽器 CORS 限制）
+      const staticPayload = await fetchJsonWithTimeout(ALERTS_JSON_PATH, 5000);
+      if (staticPayload && typeof staticPayload === "object" && Array.isArray(staticPayload.alerts)) {
+        const normalized = staticPayload.alerts
+          .map((item) => normalizeAlertRecord(item, nowMs, staticPayload.source_name || srcName))
+          .filter(Boolean)
+          .slice(0, maxItems);
+        state.introEmergencyLoaded = true;
+        state.introEmergencyAllAlerts = normalized;
+        state.introEmergencyAlerts = normalized.filter((item) => !item.isExpired);
+        state.introEmergencyUpdatedAt =
+          String(staticPayload.updated_at || "").trim() ||
+          normalized.find((item) => item.updated)?.updated ||
+          "";
+        state.introEmergencyError = null;
+        if (typeof onAfterUpdate === "function") onAfterUpdate();
+        return state.introEmergencyAlerts;
+      }
+
+      if (isSafeHttpUrl(cfgRssUrl)) {
+        const rssRes = await fetchTextWithDiagnostics(cfgRssUrl, 8000, { formatLabel: "RSS" });
+        state.introEmergencyLoaded = true;
+        if (rssRes.ok) {
+          const allAlerts = parseRssAlertsXml(rssRes.text, nowMs, srcName).slice(0, maxItems);
+          state.introEmergencyAllAlerts = allAlerts;
+          state.introEmergencyAlerts = allAlerts.filter((item) => !item.isExpired);
+          state.introEmergencyUpdatedAt = allAlerts.find((item) => item.updated)?.updated || "";
+          state.introEmergencyError = null;
+        } else {
+          state.introEmergencyAllAlerts = [];
+          state.introEmergencyAlerts = [];
+          state.introEmergencyUpdatedAt = "";
+          state.introEmergencyError = {
+            mode: "rss",
+            url: cfgRssUrl,
+            sourceName: srcName,
+            message: `${srcName} 示警 RSS 讀取失敗（${hint}）`,
+            detail: rssRes.error || "Fetch returned empty RSS",
+            timestamp: new Date().toISOString(),
+          };
+          console.error("[TonerApp][Alerts RSS] 示警 RSS 來源抓取失敗：", state.introEmergencyError);
+        }
+      } else {
+        state.introEmergencyLoaded = true;
+        state.introEmergencyAllAlerts = [];
+        state.introEmergencyAlerts = [];
+        state.introEmergencyUpdatedAt = "";
+        state.introEmergencyError = {
+          mode: "rss",
+          url: cfgRssUrl || ALERTS_JSON_PATH,
+          sourceName: srcName,
+          message: `${srcName} 尚未設定有效的示警 RSS 來源（rss_url）或尚未產出 alerts.json。`,
+          detail: "Missing alerts.json and valid frontend.alerts.rss_url",
+          timestamp: new Date().toISOString(),
+        };
+      }
+      if (typeof onAfterUpdate === "function") onAfterUpdate();
+      return state.introEmergencyAlerts;
     }
 
+    const csvUrl = String(state.systemStatus?.ncdr_csv_url || cfgCsvUrl || ALERTS_CSV_URL).trim();
+    const res = isSafeHttpUrl(csvUrl)
+      ? await fetchTextWithDiagnostics(csvUrl, 8000, { formatLabel: "CSV" })
+      : { ok: false, text: "", error: `不合法的 CSV 來源網址：${csvUrl || "(空白)"}` };
+
     state.introEmergencyLoaded = true;
-    state.introEmergencyTickerIdx = 0;
     if (res.ok) {
-      const nowMs = Date.now();
       const allAlerts = parseNcdrCsvAlerts(res.text, nowMs);
       state.introEmergencyAllAlerts = allAlerts;
       state.introEmergencyAlerts = allAlerts.filter((item) => !item.isExpired);
@@ -2382,12 +2575,11 @@
       state.introEmergencyError = null;
     } else {
       const nowIso = new Date().toISOString();
-      const srcName = String(alertsCfg.source_name || alertsCfg.title || "Alerts").trim();
-      const hint = String(alertsCfg.error_hint || "請檢視網路連線、跨網域 CORS 限制或資料來源狀態。").trim();
       state.introEmergencyAllAlerts = [];
       state.introEmergencyAlerts = [];
       state.introEmergencyUpdatedAt = "";
       state.introEmergencyError = {
+        mode: "csv",
         url: csvUrl,
         sourceName: srcName,
         message: `${srcName} 示警來源讀取失敗（${hint}）`,
@@ -2795,6 +2987,7 @@
     parseNcdrTimestampMs,
     parseCsvRows,
     parseNcdrCsvAlerts,
+    parseRssAlertsXml,
     getFilteredEmergencyAlerts,
     loadNcdrActiveAlerts,
     loadOpenMeteoTaiwan7Day,

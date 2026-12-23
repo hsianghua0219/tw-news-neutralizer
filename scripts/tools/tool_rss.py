@@ -16,6 +16,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import html
+import json
+from pathlib import Path
 import re
 from typing import Any
 from urllib.parse import quote, urljoin
@@ -26,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 from tools.tool_config import (
     build_google_news_site_rss,
+    get_alerts_config,
     get_region_context,
     get_rss_feeds,
     get_timezone,
@@ -772,3 +775,163 @@ def print_run_report(
             lines.append(f"  {idx}. [{it['source']}]{rank_tag} {it['title']}")
 
     print("\n".join(lines))
+
+
+def _xml_local_name(tag: str) -> str:
+    clean = str(tag or "")
+    if "}" in clean:
+        clean = clean.rsplit("}", 1)[1]
+    if ":" in clean:
+        clean = clean.rsplit(":", 1)[1]
+    return clean.strip().lower()
+
+
+def _find_alert_text(entry: ET.Element, *local_names: str) -> str:
+    wanted = {name.lower() for name in local_names}
+    for child in entry.iter():
+        if child is entry:
+            continue
+        lname = _xml_local_name(child.tag)
+        if lname not in wanted:
+            continue
+        val = (child.text or "").strip()
+        if not val and lname == "link":
+            val = str(child.attrib.get("href") or "").strip()
+        if val:
+            return val
+    return ""
+
+
+def _find_alert_link(entry: ET.Element) -> str:
+    preferred = ""
+    fallback = ""
+    for child in entry:
+        if _xml_local_name(child.tag) != "link":
+            continue
+        href = str(child.attrib.get("href") or child.text or "").strip()
+        if not href.startswith(("http://", "https://")):
+            continue
+        rel = str(child.attrib.get("rel") or "").strip().lower()
+        if rel in {"", "alternate", "related"} and not preferred:
+            preferred = href
+        elif not fallback:
+            fallback = href
+    return preferred or fallback
+
+
+def parse_alerts_xml(
+    xml_data: bytes | str,
+    *,
+    source_name: str = "",
+    max_items: int = 20,
+    now_dt: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """
+    解析 RSS 2.0 或 Atom/CAP 示警 XML 為前端通用示警結構。
+    """
+    raw_bytes = xml_data.encode("utf-8") if isinstance(xml_data, str) else bytes(xml_data)
+    root = _parse_xml_bytes(raw_bytes)
+    entries = [el for el in root.iter() if _xml_local_name(el.tag) in {"item", "entry"}]
+
+    fallback_source = str(source_name or "").strip() or "Alert Feed"
+    ref_dt = now_dt if now_dt is not None else datetime.now(_get_active_tz())
+    now_ts = ref_dt.timestamp()
+
+    alerts: list[dict[str, Any]] = []
+    for entry in entries:
+        entry_id = " ".join(_clean_text(_find_alert_text(entry, "id", "guid", "identifier")).split())
+        title = " ".join(_clean_text(_find_alert_text(entry, "title", "headline")).split())
+        category = " ".join(_clean_text(_find_alert_text(entry, "category", "event")).split())
+        author = " ".join(_clean_text(_find_alert_text(entry, "author", "name", "creator", "sendername", "sender")).split())
+        updated_raw = _find_alert_text(entry, "updated", "pubdate", "date", "sent")
+        effective_raw = _find_alert_text(entry, "effective", "onset") or updated_raw
+        expires_raw = _find_alert_text(entry, "expires")
+        summary = " ".join(_clean_text(_find_alert_text(entry, "summary", "description", "content", "instruction")).split())
+        link = _find_alert_link(entry)
+
+        if not entry_id and not title and not summary:
+            continue
+
+        updated_dt = _parse_dt(updated_raw)
+        effective_dt = _parse_dt(effective_raw)
+        expires_dt = _parse_dt(expires_raw)
+        updated_iso = updated_dt.isoformat() if updated_dt else updated_raw
+        effective_iso = effective_dt.isoformat() if effective_dt else effective_raw
+        expires_iso = expires_dt.isoformat() if expires_dt else expires_raw
+
+        is_expired = bool(expires_dt and expires_dt.timestamp() <= now_ts)
+        is_not_yet_effective = bool(effective_dt and effective_dt.timestamp() > now_ts)
+
+        src = author or fallback_source
+        alerts.append(
+            {
+                "id": entry_id,
+                "title": title or category or fallback_source,
+                "category": category or "Alert",
+                "author": src,
+                "source": src,
+                "updated": updated_iso,
+                "effective": effective_iso,
+                "expires": expires_iso,
+                "summary": summary,
+                "cap_url": link,
+                "url": link,
+                "isExpired": is_expired,
+                "isNotYetEffective": is_not_yet_effective,
+                "isActive": (not is_expired) and (not is_not_yet_effective),
+            }
+        )
+
+    def _sort_key(item: dict[str, Any]) -> float:
+        dt = _parse_dt(item.get("updated") or item.get("effective") or "")
+        return dt.timestamp() if dt else 0.0
+
+    alerts.sort(key=_sort_key, reverse=True)
+    return alerts[: max(1, int(max_items or 20))]
+
+
+def export_rss_alerts(
+    docs_dir: str | Path = "docs",
+    *,
+    cfg: dict[str, Any] | None = None,
+    timeout: int = 12,
+    now_dt: datetime | None = None,
+) -> Path | None:
+    """
+    依 `site.config.json` 的 `frontend.alerts` 設定抓取示警 RSS 並輸出 `<docs_dir>/alerts.json`。
+    - 若為 `mode: "csv"`（例如臺灣線上版 Google 試算表 CSV）或未啟用／未填 `rss_url`，則略過並回傳 None。
+    """
+    alerts_cfg = get_alerts_config(cfg)
+    if not alerts_cfg["enabled"] or alerts_cfg["mode"] != "rss" or not alerts_cfg["rss_url"]:
+        return None
+
+    rss_url = alerts_cfg["rss_url"]
+    if not rss_url.startswith(("http://", "https://")):
+        return None
+
+    raw_bytes = _http_get_bytes(
+        rss_url,
+        timeout=timeout,
+        headers=_build_headers(channel="reader", referer=urljoin(rss_url, "/")),
+    )
+    ref_dt = now_dt if now_dt is not None else datetime.now(_get_active_tz())
+    alerts = parse_alerts_xml(
+        raw_bytes,
+        source_name=alerts_cfg["source_name"] or alerts_cfg["title"],
+        max_items=alerts_cfg["max_items"],
+        now_dt=ref_dt,
+    )
+    payload = {
+        "v": 1,
+        "mode": "rss",
+        "source_name": alerts_cfg["source_name"] or alerts_cfg["title"],
+        "source_url": rss_url,
+        "updated_at": ref_dt.isoformat(timespec="seconds"),
+        "alerts": alerts,
+    }
+    raw_dir = Path(docs_dir)
+    docs_root = raw_dir if raw_dir.is_absolute() else (Path(__file__).resolve().parents[2] / raw_dir)
+    docs_root.mkdir(parents=True, exist_ok=True)
+    out_path = docs_root / "alerts.json"
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return out_path

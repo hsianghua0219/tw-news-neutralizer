@@ -205,6 +205,7 @@ def prepare_local_site_dir(docs_dir: str | Path) -> Path:
         "intro_dashboard.json",
         "site.config.json",
         "publishers.json",
+        "alerts.json",
     }
 
     if target_dir != base_docs and base_docs.is_dir():

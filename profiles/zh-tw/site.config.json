@@ -252,10 +252,13 @@
     },
     "alerts": {
       "enabled": true,
+      "mode": "csv",
       "title": "急難快報",
       "source_name": "NCDR",
-      "csv_url": "https://alerts.ncdr.nat.gov.tw/DownLoadActiveAlertCSV.ashx",
-      "error_hint": "請確認網路連線或 NCDR 伺服器允許跨來源讀取（CORS）。"
+      "csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRjwuiV2t9gIuSLUbHCIhKU43rb_CUpC5hS2B-U7oZkfSZAieOl5zRNzyP3KCkYU3ldSHO5d8z3rLjJ/pub?gid=1286526689&single=true&output=csv",
+      "rss_url": "",
+      "max_items": 20,
+      "error_hint": "請確認網路連線、跨網域 CORS 限制或 Google 試算表發布狀態。"
     },
     "covers": {
       "replace_default_presets": false
