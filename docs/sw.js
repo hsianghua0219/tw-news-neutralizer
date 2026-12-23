@@ -1,4 +1,4 @@
-const CACHE_NAME = "toner-shell-v11";
+const CACHE_NAME = "toner-shell-v13";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
@@ -11,6 +11,7 @@ const SHELL_ASSETS = [
   "./js/state-data.js",
   "./js/media-cover.js",
   "./js/views-render.js",
+  "./js/notifications.js",
   "./js/interactions.js",
 ];
 
@@ -108,5 +109,43 @@ self.addEventListener("fetch", (event) => {
           return undefined;
         })
       )
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const rawTarget = event.notification?.data?.url || "./";
+  let targetUrl = new URL("./", self.registration.scope).toString();
+  try {
+    const parsed = new URL(rawTarget, self.registration.scope);
+    if (parsed.origin === self.location.origin) {
+      targetUrl = parsed.toString();
+    }
+  } catch {}
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url.startsWith(self.registration.scope) && "focus" in client) {
+          client.postMessage({ type: "TONER_NAVIGATE", url: targetUrl });
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
+  );
+});
+
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag !== "toner-digest-check") return;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        client.postMessage({ type: "TONER_CHECK_NOTIFICATIONS" });
+      }
+    })
   );
 });

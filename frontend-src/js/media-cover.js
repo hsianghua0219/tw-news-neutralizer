@@ -2069,12 +2069,15 @@
   }
 
   // 4. 漸層底色字卡 HTML（漸變狀態下預設隱藏「示意圖」，圖片成功載入後才渲染出「示意圖」）
-  function renderGradientCoverCardHtml(item, fp = "", badgePrefix = "字卡", extraMetaHtml = "") {
+  function renderGradientCoverCardHtml(item, fp = "", badgePrefix = "字卡", extraMetaHtml = "", options = null) {
     const cat = getCategory ? getCategory(item) : "焦點";
     const tags = getTags ? getTags(item) : [];
     const title = String(item?.issue_title || item?.title || "新聞摘要").trim();
     const [c1, c2, c3] = getCategoryGradient(cat);
     const primaryTag = tags[0] || cat;
+    const rawHeadingTag = String(options?.headingTag || "").toLowerCase();
+    const headingTag = /^(h[1-4]|div)$/.test(rawHeadingTag) ? rawHeadingTag : "div";
+    const itempropAttr = options?.itemprop ? ` itemprop="${escapeHtml(String(options.itemprop))}"` : "";
 
     return `
       <div class="story-gradient-cover" data-gradient-cover-fp="${escapeHtml(fp)}" style="--cover-c1:${c1};--cover-c2:${c2};--cover-c3:${c3};">
@@ -2088,15 +2091,15 @@
             ${extraMetaHtml}
           </div>
         </div>
-        <div class="story-gradient-cover-title">${escapeHtml(title)}</div>
+        <${headingTag} class="story-gradient-cover-title"${itempropAttr}>${escapeHtml(title)}</${headingTag}>
       </div>
     `;
   }
 
-  function renderCoverSlotHtml(item, fp = "", badgePrefix = "示意", extraMetaHtml = "") {
+  function renderCoverSlotHtml(item, fp = "", badgePrefix = "示意", extraMetaHtml = "", options = null) {
     return `
       <div class="story-cover-slot" data-cover-slot-fp="${escapeHtml(fp)}">
-        ${renderGradientCoverCardHtml(item, fp, badgePrefix, extraMetaHtml)}
+        ${renderGradientCoverCardHtml(item, fp, badgePrefix, extraMetaHtml, options)}
       </div>
     `;
   }

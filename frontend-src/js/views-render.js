@@ -651,15 +651,15 @@
       <div class="story-expanded-body is-hydrating-in">
         ${tagsHtml}
         ${prevStageHtml}
-        ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
+        ${bgHtml ? `<div class="story-background" itemprop="articleBody">${bgHtml}</div>` : ""}
         ${updatesHtml}
         ${perspHtml}
-        ${noticeHtml ? `<div class="notice-card"><span class="notice-title">判讀提醒</span>${noticeHtml}</div>` : ""}
+        ${noticeHtml ? `<aside class="notice-card" aria-label="判讀提醒"><span class="notice-title">判讀提醒</span>${noticeHtml}</aside>` : ""}
         ${externalMediaHtml}
-        <div class="sources-panel">
+        <section class="sources-panel" aria-label="相關報導">
           <span class="sources-heading">相關報導（${sources.length}）</span>
           ${sourcesHtml}
-        </div>
+        </section>
       </div>
     `;
   }
@@ -1144,21 +1144,22 @@
         ? `<div class="related-report-list">${sourceEntries.map((entry) => renderRelatedReportRow(entry)).join("")}</div>`
         : `<p class="muted">尚無相關報導。</p>`;
 
+      const topicIso = toSafeIsoDateTime(selectedTopic.updated_at || selectedTopic.created_at);
       expandedPanelHtml = `
-        <article id="topic-dossier-panel" class="story-card topic-dossier-card is-expanded is-hydrating-in" data-topic-panel="${escapeHtml(state.expandedTopicId)}">
+        <article id="topic-dossier-panel" class="story-card topic-dossier-card is-expanded is-hydrating-in" data-topic-panel="${escapeHtml(state.expandedTopicId)}" itemscope itemtype="https://schema.org/NewsArticle">
           <div class="story-meta topic-dossier-meta">
             <span class="topic-dossier-tag">議題檔案</span>
             <span class="meta-sep" aria-hidden="true">·</span>
             <span>整合 ${reportCount} 則報導</span>
             <span class="meta-sep" aria-hidden="true">·</span>
-            <time class="story-time">${escapeHtml(formatTime(selectedTopic.updated_at || selectedTopic.created_at))}</time>
+            <time class="story-time"${topicIso ? ` datetime="${escapeHtml(topicIso)}"` : ""} itemprop="datePublished">${escapeHtml(formatTime(selectedTopic.updated_at || selectedTopic.created_at))}</time>
           </div>
-          <h3 class="story-title topic-dossier-title">${escapeHtml(title)}</h3>
+          <h2 class="story-title topic-dossier-title" itemprop="headline">${escapeHtml(title)}</h2>
           ${renderTopicKeywords(tags)}
-          ${contextText ? `<div class="story-background">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
+          ${contextText ? `<div class="story-background" itemprop="articleBody">${formatParagraphsHtml(contextText, "story-paragraph")}</div>` : ""}
           ${renderTopicGeneratedEditionLink(generatedEdition)}
           <div class="story-expanded-body topic-expanded-body">
-            ${linkedBgHtml ? `<div class="topic-linked-edition-body"><h4 class="detail-subheading">事件脈絡（來自正刊報導）</h4><div class="story-background">${linkedBgHtml}</div>${linkedUpdatesHtml}</div>` : ""}
+            ${linkedBgHtml ? `<section class="topic-linked-edition-body"><h3 class="detail-subheading">事件脈絡（來自正刊報導）</h3><div class="story-background">${linkedBgHtml}</div>${linkedUpdatesHtml}</section>` : ""}
             ${renderTopicPerspectivesList(perspectives, "各方立場與議論")}
             ${renderTopicReflectionBlock(reflection)}
             <div class="sources-panel">
@@ -1264,24 +1265,32 @@
     `;
   }
 
+  function toSafeIsoDateTime(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    const d = new Date(s);
+    return Number.isNaN(d.getTime()) ? "" : d.toISOString();
+  }
+
   function renderTwoLineEditionRow(item, fp) {
     const cat = getCategory(item);
     const srcCount = normalizeSources(item).length;
     const title = item.title || "未命名多源彙整";
     const lead = buildShortLead(item.background);
     const timeStr = formatTime(item.published_at);
+    const isoStr = toSafeIsoDateTime(item.published_at);
 
     return `
-      <article class="list-two-line list-two-line--edition edition-preview-card" data-fp="${escapeHtml(fp)}">
+      <div class="list-two-line list-two-line--edition edition-preview-card" data-fp="${escapeHtml(fp)}">
         <button type="button" class="edition-card-trigger" data-list-open="${escapeHtml(fp)}">
           <div class="edition-card-meta">
             <span class="edition-kicker">多源彙整</span>
             ${renderSoftPill(cat, "edition-cat-pill")}
             ${srcCount > 0 ? `<span class="story-source-count">${srcCount} 則來源</span>` : ""}
-            ${timeStr ? `<time class="edition-card-time story-time">${escapeHtml(timeStr)}</time>` : ""}
+            ${timeStr ? `<time class="edition-card-time story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""}>${escapeHtml(timeStr)}</time>` : ""}
           </div>
-          <h3 class="edition-card-title">${escapeHtml(title)}</h3>
-          ${lead ? `<p class="edition-card-lead">${escapeHtml(lead)}</p>` : ""}
+          <span class="edition-card-title">${escapeHtml(title)}</span>
+          ${lead ? `<span class="edition-card-lead">${escapeHtml(lead)}</span>` : ""}
         </button>
         <div class="edition-card-foot">
           ${renderEditionShareButtonHtml(item, fp, { expanded: false })}
@@ -1290,7 +1299,7 @@
             <span aria-hidden="true">›</span>
           </button>
         </div>
-      </article>
+      </div>
     `;
   }
 
@@ -1358,7 +1367,7 @@
 
   function renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml = "") {
     return `
-      <div class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}">
+      <nav class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}" aria-label="篇目切換導覽">
         <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
           <span>← 上一篇</span>
         </button>
@@ -1371,7 +1380,7 @@
         <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
           <span>下一篇 →</span>
         </button>
-      </div>
+      </nav>
     `;
   }
 
@@ -1391,8 +1400,11 @@
       const tagsHtml = renderTopicKeywords(getTags(item));
 
       const timeStr = formatTime(item.published_at);
-      const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time>`;
-      const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(item, fp, "選讀", extraMeta) : "";
+      const isoStr = toSafeIsoDateTime(item.published_at);
+      const extraMeta = `<time class="story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""} itemprop="datePublished">${escapeHtml(timeStr)}</time>`;
+      const coverHtml = typeof renderCoverSlot === "function"
+        ? renderCoverSlot(item, fp, "選讀", extraMeta, { headingTag: "h2", itemprop: "headline" })
+        : "";
 
       const prependList = [];
       if (mediaInfo && !mediaInfo.isPrimarySource && primaryLink && isSafeHttpUrl(primaryLink.url)) {
@@ -1407,18 +1419,18 @@
       const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
 
       return `
-        <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}">
+        <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
           ${coverHtml}
           ${tagsHtml}
-          ${digestParasHtml ? `<div class="story-lead">${digestParasHtml}</div>` : ""}
+          ${digestParasHtml ? `<div class="story-lead" itemprop="articleBody">${digestParasHtml}</div>` : ""}
           ${
             showStandaloneBtn || externalMediaHtml || relatedHtml
               ? `
-            <div class="story-footer story-footer--digest">
+            <footer class="story-footer story-footer--digest">
               ${showStandaloneBtn ? renderExternalLinkHtml(primaryLink.url, primaryLink.publisher) : ""}
               ${externalMediaHtml}
               ${relatedHtml}
-            </div>
+            </footer>
           `
               : ""
           }
@@ -1433,19 +1445,22 @@
     const srcCount = normalizeSources(detailSource).length;
     const leadText = buildShortLead(detailSource.background);
     const timeStr = formatTime(detailSource.published_at);
-    const extraMeta = `<time class="story-time">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
-    const coverHtml = typeof renderCoverSlot === "function" ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta) : "";
+    const isoStr = toSafeIsoDateTime(detailSource.published_at);
+    const extraMeta = `<time class="story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""} itemprop="datePublished">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
+    const coverHtml = typeof renderCoverSlot === "function"
+      ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta, { headingTag: "h2", itemprop: "headline" })
+      : "";
 
     let bodySectionHtml = "";
     if (isLoadingDetail) {
       bodySectionHtml = `
-        ${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}
+        ${leadText ? `<p class="story-lead" itemprop="articleBody">${escapeHtml(leadText)}</p>` : ""}
         ${renderExpandedBodySkeleton()}
       `;
     } else if (isFull) {
       bodySectionHtml = renderExpandedBody(detailSource);
     } else if (leadText) {
-      bodySectionHtml = `<p class="story-lead">${escapeHtml(leadText)}</p>`;
+      bodySectionHtml = `<p class="story-lead" itemprop="articleBody">${escapeHtml(leadText)}</p>`;
     }
 
     const isShareTarget = state.highlightedFp === fp;
@@ -1453,7 +1468,7 @@
     const shareBtnHtml = renderEditionShareButtonHtml(detailSource, fp, { expanded: true });
 
     return `
-      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}">
+      <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
         ${coverHtml}
         ${bodySectionHtml}
         ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}
@@ -1461,9 +1476,82 @@
     `;
   }
 
+  function setMetaContent(selector, attrName, attrValue, content) {
+    let meta = document.querySelector(selector);
+    if (!meta && content) {
+      meta = document.createElement("meta");
+      meta.setAttribute(attrName, attrValue);
+      document.head.appendChild(meta);
+    }
+    if (meta) {
+      meta.setAttribute("content", String(content || ""));
+    }
+  }
+
+  function syncReaderDocumentMeta() {
+    const brand = typeof getSiteBrand === "function" ? getSiteBrand() : state.siteConfig?.brand || {};
+    const brandName = String(brand?.name || "Public News Excerpt Reader").trim();
+    const defaultDesc = String(brand?.description || "").trim();
+
+    let activeTitle = "";
+    let activeDesc = "";
+    let isArticle = false;
+
+    if (state.view === "live" && state.activeItemFp) {
+      const fp = state.activeItemFp;
+      const item =
+        state.detailCache.get(fp) ||
+        (state.articles || []).find((a, i) => String(a?.fp || `item-${i}`) === fp) ||
+        null;
+      if (item && item.title) {
+        activeTitle = String(item.title).trim();
+        activeDesc = buildShortLead(item.background || item.digest || item.summary || "") || defaultDesc;
+        isArticle = true;
+      }
+    } else if (state.view === "topics" && state.expandedTopicId) {
+      const topic = (state.topics || []).find(
+        (t, idx) => String(t?.id || `topic-${idx}`) === state.expandedTopicId
+      );
+      if (topic) {
+        activeTitle = String(topic.issue_title || topic.title || "").trim();
+        activeDesc = buildShortLead(topic.summary || topic.context || topic.latest_observation || "") || defaultDesc;
+        isArticle = Boolean(activeTitle);
+      }
+    }
+
+    const dashEl = els.introDashboard || document.getElementById("intro-dashboard");
+    const weatherEl = els.introWeatherBlock || document.getElementById("intro-weather-block");
+    const emergencyEl = els.introEmergencyBlock || document.getElementById("intro-emergency-block");
+    if (weatherEl) weatherEl.setAttribute("role", "complementary");
+    if (emergencyEl) emergencyEl.setAttribute("role", "complementary");
+
+    if (isArticle && activeTitle) {
+      document.title = `${activeTitle}｜${brandName}`;
+      document.documentElement.setAttribute("data-reader-article", "true");
+      if (dashEl) dashEl.setAttribute("role", "complementary");
+      setMetaContent('meta[property="og:type"]', "property", "og:type", "article");
+      setMetaContent('meta[property="og:title"]', "property", "og:title", activeTitle);
+      if (activeDesc) {
+        setMetaContent('meta[property="og:description"]', "property", "og:description", activeDesc);
+        setMetaContent('meta[name="description"]', "name", "description", activeDesc);
+      }
+    } else {
+      document.title = brandName;
+      document.documentElement.removeAttribute("data-reader-article");
+      if (dashEl) dashEl.removeAttribute("role");
+      setMetaContent('meta[property="og:type"]', "property", "og:type", "website");
+      setMetaContent('meta[property="og:title"]', "property", "og:title", brandName);
+      if (defaultDesc) {
+        setMetaContent('meta[property="og:description"]', "property", "og:description", defaultDesc);
+        setMetaContent('meta[name="description"]', "name", "description", defaultDesc);
+      }
+    }
+  }
+
   function renderStories() {
     if (!els.storyList) return;
     disconnectViewportObservers();
+    syncReaderDocumentMeta();
 
     if (els.editionHeading) els.editionHeading.textContent = VIEW_LABELS[state.view] || "新聞";
     if (els.editionDate) {
@@ -1899,7 +1987,7 @@
             : "";
 
         return `
-          <article class="intro-emergency-item ${item.isExpired ? "is-expired" : ""}">
+          <div class="intro-emergency-item ${item.isExpired ? "is-expired" : ""}">
             <div class="intro-emergency-meta-row">
               <span class="intro-emergency-cat">${escapeHtml(item.category)}</span>
               ${item.isExpired ? `<span class="intro-emergency-expired-tag">已過期</span>` : ""}
@@ -1909,7 +1997,7 @@
             ${windowStr ? `<p class="intro-emergency-window">有效時段：${escapeHtml(windowStr)}</p>` : ""}
             ${item.summary ? `<p class="intro-emergency-summary">${escapeHtml(item.summary)}</p>` : ""}
             ${linkHtml}
-          </article>
+          </div>
         `;
       })
       .join("");

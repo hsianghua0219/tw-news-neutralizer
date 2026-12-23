@@ -19,6 +19,7 @@ const JS_FILES = [
   { rel: "js/state-data.js", format: "iife" },
   { rel: "js/media-cover.js", format: "iife" },
   { rel: "js/views-render.js", format: "iife" },
+  { rel: "js/notifications.js", format: "iife" },
   { rel: "js/interactions.js", format: "iife" },
 ];
 

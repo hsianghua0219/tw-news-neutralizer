@@ -1287,6 +1287,9 @@
 
     applyPreferences();
     bindEvents();
+    if (typeof window.TonerApp?.initNotifications === "function") {
+      window.TonerApp.initNotifications();
+    }
 
     // 若有本機 12 小時內 SWR 快照，立即水合；否則先繪製骨架避免空白等待
     hydrateFromSnapshot();
@@ -1324,6 +1327,9 @@
     }
     if (typeof applySiteConfigToDom === "function") {
       applySiteConfigToDom();
+    }
+    if (typeof window.TonerApp?.syncNotificationUI === "function") {
+      window.TonerApp.syncNotificationUI();
     }
     renderIntroDashboard();
     if (state.view === "about") {
@@ -1409,9 +1415,15 @@
           ? CSS.escape(deepLinkOpenedFp)
           : String(deepLinkOpenedFp).replace(/["\\]/g, "\\$&");
       alignElementInView(`#story-list [data-fp="${safeEscape}"]`, { forceScrollToTop: true });
+    } else {
+      await handleNotificationTarget(window.location.href, { fromInit: true });
     }
     syncNavDockState();
     updateTabIndicator({ immediate: true });
+
+    if (typeof window.TonerApp?.evaluateAndNotify === "function") {
+      window.TonerApp.evaluateAndNotify({ reason: "load" }).catch(() => {});
+    }
 
     if (typeof warmFrequentCoverCache === "function") {
       const runWarm = () => {
@@ -1425,10 +1437,88 @@
     }
   }
 
+  async function handleNotificationTarget(rawUrl, { fromInit = false } = {}) {
+    if (!rawUrl) return false;
+    let parsed;
+    try {
+      parsed = new URL(rawUrl, window.location.href);
+    } catch {
+      return false;
+    }
+    if (parsed.origin !== window.location.origin) return false;
+
+    const params = parsed.searchParams;
+    const articleFp = String(params.get("article") || params.get("edition") || "").trim();
+    const articleFile = String(params.get("file") || "").trim();
+    const targetView = String(params.get("view") || "").trim().toLowerCase();
+    const topicId = String(params.get("topic") || "").trim();
+    const openAlerts = params.get("alerts") === "1";
+
+    if (openAlerts) {
+      state.introEmergencyExpanded = true;
+      renderIntroEmergencyBlock();
+      syncEmergencyTickerTimer();
+      smoothScrollToY(0, 260);
+      if (!fromInit) {
+        try {
+          window.history.replaceState(null, "", parsed.pathname + parsed.search);
+        } catch {}
+      }
+      return true;
+    }
+
+    if (articleFp && !fromInit) {
+      const opened = await openEditionArticleByFp(articleFp, articleFile, { fromDeepLink: true });
+      if (opened) {
+        try {
+          window.history.replaceState(null, "", parsed.pathname + parsed.search);
+        } catch {}
+      }
+      return opened;
+    }
+
+    if (targetView === "topics" || topicId) {
+      state.view = "topics";
+      state.activeItemFp = "";
+      state.editionDetailExpanded = false;
+      state.highlightedFp = "";
+      if (topicId) {
+        const hit = (state.topics || []).find(
+          (t, idx) =>
+            String(t?.id || `topic-${idx}`) === topicId ||
+            String(t?.issue_title || t?.title || "").trim() === topicId
+        );
+        if (hit) {
+          const hitIdx = (state.topics || []).indexOf(hit);
+          state.expandedTopicId = String(hit.id || `topic-${hitIdx}`);
+        } else {
+          state.expandedTopicId = topicId;
+        }
+      }
+      syncNavUI();
+      renderStories();
+      if (topicId) {
+        alignElementInView("#topic-dossier-panel", { forceScrollToTop: true });
+      } else {
+        scrollToMainContentStart();
+      }
+      if (!fromInit) {
+        try {
+          window.history.replaceState(null, "", parsed.pathname + parsed.search);
+        } catch {}
+      }
+      return true;
+    }
+
+    return false;
+  }
+
   window.TonerApp = Object.assign(window.TonerApp || {}, {
     syncNavDockState,
     measureLayoutMetrics,
     scrollToMainContentStart,
+    showToast,
+    handleNotificationTarget,
   });
 
   document.addEventListener("DOMContentLoaded", init);

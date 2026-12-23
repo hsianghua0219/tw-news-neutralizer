@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="臺灣觀聞摘錄">
+  <meta property="og:description" content="T.O.N.E.R. — Taiwan Observe News Excerpt Record。依可追溯來源整理的平衡報導與公共記憶庫。">
   <title>臺灣觀聞摘錄</title>
   <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
@@ -32,6 +35,7 @@
   <script defer src="./js/state-data.js"></script>
   <script defer src="./js/media-cover.js"></script>
   <script defer src="./js/views-render.js"></script>
+  <script defer src="./js/notifications.js"></script>
   <script defer src="./js/interactions.js"></script>
 </head>
 <body>
@@ -90,6 +94,11 @@
         <button id="pwa-install-btn" class="masthead-util-btn masthead-install-btn" type="button" data-pwa-install aria-label="加入主畫面" title="加入主畫面">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v5M9.5 11h5"/><path d="M10.5 18h3"/></svg>
           <span class="masthead-btn-long">加入主畫面</span>
+        </button>
+        <button id="notif-open-btn" class="masthead-util-btn masthead-notif-btn" type="button" data-notif-open aria-haspopup="dialog" aria-controls="notif-settings-dialog" aria-label="瀏覽器通知設定" title="瀏覽器通知設定">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="masthead-btn-long">通知</span>
+          <span class="notif-active-dot" aria-hidden="true"></span>
         </button>
         <div class="theme-switch" role="group" aria-label="色彩主題">
           <button class="theme-button preference-button" type="button" data-pref="theme" data-value="light" aria-label="明亮紙本主題" title="明亮模式" aria-pressed="true">
@@ -258,6 +267,7 @@
       <p class="muted footer-brand-line">T.O.N.E.R. — Taiwan Observe News Excerpt Record</p>
       <div class="footer-action-links">
         <button type="button" class="footer-util-btn" data-ai-notice-open aria-haspopup="dialog" aria-controls="ai-notice-dialog">AI 整理聲明</button>
+        <button type="button" class="footer-util-btn" data-notif-open aria-haspopup="dialog" aria-controls="notif-settings-dialog">通知設定</button>
         <button type="button" class="footer-util-btn footer-install-btn" data-pwa-install>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v5M9.5 11h5"/><path d="M10.5 18h3"/></svg>
           <span>加入手機主畫面</span>
@@ -295,6 +305,74 @@
       <div id="pwa-install-dialog-body" class="site-dialog-body"></div>
       <div class="site-dialog-foot">
         <button type="button" class="site-dialog-confirm" data-dialog-close>知道了</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="notif-settings-dialog" class="site-dialog notif-dialog" aria-labelledby="notif-dialog-title">
+    <div class="site-dialog-inner">
+      <div class="site-dialog-head">
+        <h2 id="notif-dialog-title" class="site-dialog-title">瀏覽器通知設定</h2>
+        <button type="button" class="site-dialog-close" data-dialog-close aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="site-dialog-body notif-dialog-body">
+        <div class="notif-status-card">
+          <div class="notif-status-row">
+            <span id="notif-status-badge" class="notif-status-badge" data-state="idle">尚未授權</span>
+            <span id="notif-quota-meta" class="notif-quota-meta">今日已發送 0 / 2 則</span>
+          </div>
+          <p id="notif-next-window" class="notif-next-window">啟用後將於設定時段內自動靜音提醒。</p>
+          <div class="notif-master-row">
+            <button id="notif-master-toggle" type="button" class="notif-master-btn" aria-pressed="false">
+              <span class="notif-master-label">開啟通知</span>
+            </button>
+            <button id="notif-check-now-btn" type="button" class="notif-secondary-btn" disabled>立即檢查</button>
+          </div>
+        </div>
+
+        <div class="notif-section">
+          <span class="notif-label">通知強度</span>
+          <div class="segmented-control" role="group" aria-label="通知強度">
+            <button type="button" class="segment" data-notif-mode="cold" aria-pressed="true">冷通知（靜音）</button>
+            <button type="button" class="segment" data-notif-mode="standard" aria-pressed="false">一般提醒</button>
+          </div>
+        </div>
+
+        <div class="notif-section">
+          <span class="notif-label">通知內容</span>
+          <div class="notif-check-list">
+            <label class="notif-check-item">
+              <input id="notif-type-digest" type="checkbox" checked>
+              <span><strong>新議題／正刊熱門（擇一）</strong><small>每個時段僅推播一則最值得關注的未讀內容</small></span>
+            </label>
+            <label class="notif-check-item">
+              <input id="notif-type-emergency" type="checkbox" checked>
+              <span><strong>急難狀況示警</strong><small>偵測到新的有效防災或急難公告時提醒</small></span>
+            </label>
+            <label class="notif-check-item notif-check-item--sub">
+              <input id="notif-emergency-anytime" type="checkbox" checked>
+              <span>急難示警可略過用餐時段（仍受每日上限控制）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="notif-section">
+          <span class="notif-label">提醒時段與每日上限</span>
+          <div class="notif-window-row" role="group" aria-label="提醒時段">
+            <button type="button" class="notif-chip" data-notif-window="lunch" aria-pressed="true">午間 12:00–13:30</button>
+            <button type="button" class="notif-chip" data-notif-window="dinner" aria-pressed="true">晚間 18:00–19:30</button>
+          </div>
+          <div class="segmented-control notif-cap-control" role="group" aria-label="每日上限">
+            <button type="button" class="segment" data-notif-cap="2" aria-pressed="true">每日最多 2 則</button>
+            <button type="button" class="segment" data-notif-cap="3" aria-pressed="false">每日最多 3 則</button>
+          </div>
+        </div>
+
+        <p id="notif-tz-note" class="notif-note">時段依站台時區計算，偏好僅保存於本機瀏覽器，不連接外部追蹤伺服器。</p>
+      </div>
+      <div class="site-dialog-foot notif-dialog-foot">
+        <button id="notif-test-btn" type="button" class="notif-secondary-btn">發送測試通知</button>
+        <button type="button" class="site-dialog-confirm" data-dialog-close>完成</button>
       </div>
     </div>
   </dialog>
