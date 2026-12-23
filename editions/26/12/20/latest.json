@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/20",
-  "updated_at": "2026-12-22T22:00:45+08:00",
+  "updated_at": "2026-12-23T12:01:00+08:00",
   "editions": [
     {
       "fp": "1221_國民黨總統提名_黨內討論",
@@ -178,8 +178,8 @@
       "category": "民生",
       "tag": "勞動權益",
       "published_at": "2026-12-20T16:48:30+08:00",
-      "updated_at": "2026-12-22T22:00:45+08:00",
-      "background": "台灣目前約有83萬人面臨長照需求，外籍家事看護已成為眾多家庭的核心照顧人力。然而，家事移工勞動權益與雇主照護負擔之間的平衡爭議持續擴大。移工團體「台灣照顧勞動產業工會」於台北車站發起遊行，提出五大訴求，包括將家事移工納入《勞動基準法》保障、訂定明確工時上限與休息時間、保障休假權並嚴懲阻撓者、給予合理公平薪資，以及將移工照顧者納入長照體系並提供喘息替代人力。移工團體指出，現行制度下家事移工未納入《勞動基準法》，導致工時與薪資缺乏規範，若無替代人力支援，移工休假可能造成家庭照護人力中斷，反映長照體系過度依賴外籍看護的結構性問題。對此，台灣雇主協會及相關聲援團體則表達反對立場，認為多數家庭已給付合理薪資與休假，若在缺乏配套下片面提高薪資或限制工時，將急劇增加重症家庭的經濟與照顧壓力，呼籲政府應兼顧家庭雇主的負擔能力。面對勞雇雙方訴求與長照人力需求，勞動部回應已揭示四項改革方向，期盼平衡移工權益與雇主負擔，並預計於明年初提出修正草案，試圖透過制度調整建立穩定的照顧人力庫，減少社會對立。\n\n【後續進展｜12/22 22:00】針對外籍看護薪資與家庭照顧負擔問題，勞動部與衛福部跨部會研議配套措施，預計於明年1月共同公布試辦方案，研擬由長照培訓機構提供照顧服務，並規劃免除家庭雇主1個月的照護空窗期，優先滿足重度失能家庭需求。",
+      "updated_at": "2026-12-23T12:01:00+08:00",
+      "background": "台灣目前約有83萬人面臨長照需求，外籍家事看護已成為眾多家庭的核心照顧人力。然而，家事移工勞動權益與雇主照護負擔之間的平衡爭議持續擴大。移工團體「台灣照顧勞動產業工會」於台北車站發起遊行，提出五大訴求，包括將家事移工納入《勞動基準法》保障、訂定明確工時上限與休息時間、保障休假權並嚴懲阻撓者、給予合理公平薪資，以及將移工照顧者納入長照體系並提供喘息替代人力。移工團體指出，現行制度下家事移工未納入《勞動基準法》，導致工時與薪資缺乏規範，若無替代人力支援，移工休假可能造成家庭照護人力中斷，反映長照體系過度依賴外籍看護的結構性問題。對此，台灣雇主協會及相關聲援團體則表達反對立場，認為多數家庭已給付合理薪資與休假，若在缺乏配套下片面提高薪資或限制工時，將急劇增加重症家庭的經濟與照顧壓力，呼籲政府應兼顧家庭雇主的負擔能力。面對勞雇雙方訴求與長照人力需求，勞動部回應已揭示四項改革方向，期盼平衡移工權益與雇主負擔，並預計於明年初提出修正草案，試圖透過制度調整建立穩定的照顧人力庫，減少社會對立。\n\n【後續進展｜12/22 22:00】針對外籍看護薪資與家庭照顧負擔問題，勞動部與衛福部跨部會研議配套措施，預計於明年1月共同公布試辦方案，研擬由長照培訓機構提供照顧服務，並規劃免除家庭雇主1個月的照護空窗期，優先滿足重度失能家庭需求。\n\n【後續進展｜12/23 12:01】勞動部長洪申翰於23日舉行記者會宣布，預計於明年1月提出《就業服務法》修正草案，正式取消家庭雇主聘僱外籍看護工的30天法定遞補等待期，並將結合衛福部長照資源，以解決重症家庭面臨的照顧空窗期問題。",
       "notice": "民眾或長照家庭如有照護人力或喘息服務需求，可撥打衛福部長照專線1966洽詢相關支援管道。",
       "image": "http://www.bing.com/th?id=ONUT.kF1_-2tHQA-NAmDWRe1K4Q&pid=News",
       "perspectives": [
@@ -202,7 +202,9 @@
           "actor": "勞動部",
           "points": [
             "提出四項改革方向，致力於平衡移工權益與雇主照顧負擔。",
-            "預計於明年初提出相關修正案，建立穩定的照顧人力庫。"
+            "預計於明年初提出相關修正案，建立穩定的照顧人力庫。",
+            "預計於明年1月提出《就業服務法》修正草案，取消家庭雇主30天的法定遞補等待期。",
+            "將與衛福部共同推出配套方案，提供長照資源挹注以緩解重症家庭之照顧空窗期。"
           ]
         },
         {
@@ -220,13 +222,20 @@
         }
       ],
       "google_hot_rank": 10,
-      "importance_score": 75.4,
+      "importance_score": 81.4,
       "google_hot_score": 13.36,
       "updates": [
         {
           "note": "針對外籍看護薪資與家庭照顧負擔問題，勞動部與衛福部跨部會研議配套措施，預計於明年1月共同公布試辦方案，研擬由長照培訓機構提供照顧服務，並規劃免除家庭雇主1個月的照護空窗期，優先滿足重度失能家庭需求。",
           "at": "2026-12-22T22:00:45+08:00"
+        },
+        {
+          "note": "勞動部長洪申翰於23日舉行記者會宣布，預計於明年1月提出《就業服務法》修正草案，正式取消家庭雇主聘僱外籍看護工的30天法定遞補等待期，並將結合衛福部長照資源，以解決重症家庭面臨的照顧空窗期問題。",
+          "at": "2026-12-23T12:01:00+08:00"
         }
+      ],
+      "merged_from_fps": [
+        "1223_家庭看護工_遞補等待期"
       ],
       "sources": {
         "adopted": [
@@ -241,6 +250,12 @@
             "title": "雙薪月入10萬也撐不住！請外籍看護一年噴近50萬 雇主嘆：還沒算醫藥費【移工薪資2】⁠",
             "url": "https://news.google.com/rss/articles/CBMikwRBVV95cUxPWU8zMDVyVHU3UWxNTk1rSDhld2FfYTNlYnRqU25kbUNINV9XdF9RMXRZMVlGZlRaOFRMV1RKclZ6ZlRVQTdmcjlYbno1QjJFMUxhZ0F3ZmpBODMyaFZXYXFOYTRfUUtncXJmeXNyZ0w5QXNYb2xDdjQ5WWwyQ2ZjT3VmdWhTMkMyVTlCT1FhZTZPN01kY3VEY1AtOHFOdW5nLXNGMnE4cjlhVEVvUGZSNFlfWGZMSlV4WUdQTmRRbVFDZy1ldGhFcUlqa3daQnlmME45ZjJ4TzRzUlIzWThxTnJzZnBHWVExVi04MWF5UThYYVVtVmVhQmtiRS1LTVhBV0J6VUtCcUlWd3FIWXduc1Q4V2pTNlZId2xrdmdIZUV6M2VSMl9mX2NCLWZPMEN1TXhHMm5yb3o2bFYtUDNCcFh4Nk40N3h4b1EzUDllcVVDc2tWUzBVT0w2NEUwUHlzYmJ0eUNMTnFoV1paOU44Zl9tcGViTXdzYTVLZmFwNFR6NjlmOUNYMmRxaVpHbjA4TW9HT0xmUV9PLUhiWDh3TDBsWlJvMGtrVnpLNHFMVFdhNVpvVDlDOE01RzllejhMQUpTUjUzVVM1bU12dEFjb1c3ZVJrbHRPTFZBcDBtSEdhWU5NQXNpdFhjM1ZfRUFObl9HNEFDcnNQbk9jdm0yZzNPeHFTQ2Nva0l2Mlo4X1dDdVU?oc=5",
             "published_at": "2026-12-22T14:08:13+08:00"
+          },
+          {
+            "pid": "rti",
+            "title": "[財經] 家庭雇主30天遞補等待期將取消 勞動部明年1月提修正草案",
+            "url": "https://www.rti.org.tw/news?uid=3&pid=1059158",
+            "published_at": "2026-12-23T11:27:12+08:00"
           }
         ],
         "related": [
@@ -312,6 +327,41 @@
             "title": "居家醫療家庭醫師開意見書即可銜接長照 有望明年首季試辦",
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2a82d0ee20416dbdb704e24dccf898&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2fahel%2f202612220296.aspx&c=2026422183443150971&mkt=zh-tw",
             "published_at": "Mon, 21 Dec 2026 23:16:00 GMT"
+          },
+          {
+            "source": "tw.stock",
+            "title": "2027勞動新制元旦上路！最低工資30,900元、產假增至14周 7大重點一次看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b47a4109341c1a00dd896b3ae476f&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f2027%25E5%258B%259E%25E5%258B%2595%25E6%2596%25B0%25E5%2588%25B6%25E5%2585%2583%25E6%2597%25A6%25E4%25B8%258A%25E8%25B7%25AF%25EF%25BC%2581%25E6%259C%2580%25E4%25BD%258E%25E5%25B7%25A5%25E8%25B3%258730900%25E5%2585%2583%25E3%2580%2581%25E7%2594%25A2%25E5%2581%2587%25E5%25A2%259E%25E8%2587%25B314%25E5%2591%25A8-7%25E5%25A4%25A7%25E9%2587%258D%25E9%25BB%259E%25E4%25B8%2580%25E6%25AC%25A1%25E7%259C%258B-030704056.html&c=16617771538071756832&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8NP0F-YxTXjJ56nym7ZyUg&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "移工上街籲定期調薪、納勞基法 勞動部預計明年1月提修正案",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b47a4109341c1a00dd896b3ae476f&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840784&c=16563626235488425824&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 11:54:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6bivOScJ1ZSVeaDKYM00PA&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "勞動部：營造業移工分階段增額2.5萬名！失聯率降至3%才全給",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b47a4109341c1a00dd896b3ae476f&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-21%2f1078059&c=15298473740535760871&mkt=zh-tw",
+            "published_at": "Mon, 21 Dec 2026 06:54:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.9iI3NZ8ykHNZ7uTFLeiJ3g&pid=News"
+          },
+          {
+            "pid": "rti",
+            "title": "家庭雇主30天遞補等待期將取消 勞動部明年1月提修正草案",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b47a5dedf4bc38c44b4a2f2d670cd&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1059158&c=15771939973975464636&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 20:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Xv4Ep5INKoNq9tqJ0leqNA&pid=News"
+          },
+          {
+            "source": "知新聞",
+            "title": "看護移工喊「不是來當奴隸」！月薪僅2萬、逾3成整月無休 爭取比照最低工資",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2b47a5dedf4bc38c44b4a2f2d670cd&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f6F474C5E95667CED73651FBD94B2C808&c=12969270727133777173&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 04:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News"
           }
         ]
       }
