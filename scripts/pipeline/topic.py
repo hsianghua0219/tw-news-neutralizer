@@ -34,6 +34,7 @@ from tools.tool_ai import (
     parse_json_dict,
     resolve_api_key,
 )
+from tools.tool_config import get_prompt_file, render_prompt_template
 from tools.tool_filter import clamp_compact_label
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 from tools.tool_storage import load_json_dict, resolve_path, write_json_file
@@ -879,7 +880,12 @@ def run_topic_tracker(
         }
 
     try:
-        raw_prompt, prompt_source = load_prompt_text(prompt_file)
+        resolved_prompt_file = (
+            get_prompt_file("topic")
+            if (not prompt_file or prompt_file == DEFAULT_PHENOMENON_PROMPT_FILE)
+            else prompt_file
+        )
+        raw_prompt, prompt_source = load_prompt_text(resolved_prompt_file)
     except Exception as exc:
         _save_pool(pool_path, pool, now_iso, base_dt)
         print(f"[錯誤] 載入議題提示詞失敗，停止本輪議題追蹤：{exc}")
@@ -891,7 +897,10 @@ def run_topic_tracker(
             "topics_file": store_path.as_posix(),
             "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
         }
-    system_instruction = raw_prompt.replace("{current_time}", base_dt.strftime("%Y-%m-%d %H:%M"))
+    system_instruction = render_prompt_template(
+        raw_prompt,
+        extra_vars={"current_time": base_dt.strftime("%Y-%m-%d %H:%M")},
+    )
 
     keywords = _collect_search_keywords_from_top(top_candidates, max_keywords=4)
     ev_bundle = fetch_dual_news_evidence(

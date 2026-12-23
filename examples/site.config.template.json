@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "公共新聞觀測站",
+    "short_name": "新聞觀測",
+    "english_name": "O.N.E.R.",
+    "tagline": "Open-ObjNews-Extractor-and-Rewriter",
+    "description": "多源交叉查證、無情緒化改寫與多方觀點平衡新聞摘錄",
+    "kicker": "客觀摘要 · 多源對照 · 公版範本",
+    "share_suffix": "公共新聞觀測站",
+    "show_mascot_logo": false,
+    "pipeline_steps": [
+      "RSS / 搜尋檢索",
+      "篩選去重",
+      "AI 語意整理",
+      "本地 JSON 歸檔",
+      "靜態預覽閱讀器"
+    ],
+    "credits": [
+      {
+        "name": "Bing / Google News RSS",
+        "role": "公開新聞線索檢索",
+        "url": "https://www.bing.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Gemini API",
+        "role": "客觀摘要與多方立場整理",
+        "url": "https://ai.google.dev/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "Open-Meteo",
+        "role": "自訂座標七日氣象預報",
+        "url": "https://open-meteo.com/",
+        "anchorTarget": ""
+      },
+      {
+        "name": "各公開新聞媒體",
+        "role": "跳轉至下方自訂 RSS 來源清單",
+        "url": "#about-media-rss-section",
+        "anchorTarget": "about-media-rss-section"
+      }
+    ]
+  },
+  "region": {
+    "id": "global",
+    "name": "全球",
+    "short_name": "全",
+    "timezone": "UTC",
+    "locale": "zh-Hant",
+    "language": "繁體中文",
+    "relevance_required": false,
+    "public_interest_scope": "具公共影響之時事（政經法規、政策預算、公安司法、民生權益、科技產業、科學研究、官方公告、重大國際與跨領域議題）",
+    "institution_examples": "政府主管機關、國會與議會、法院、央行與金融監管機構、國際組織",
+    "external_impact_examples": "跨國政策協議、全球供應鏈與貿易變動、重大國際公共安全與環境氣候事件",
+    "non_relevant_examples": "純企業行銷公關、未經查證社群臆測、八卦娛樂或無公共意義之零星瑣事",
+    "social_forum_examples": "改寫社群論壇熱議、網搜拼湊、匿名爆料",
+    "editorial_standards": "國際公共媒體編輯準則與建設性新聞原則（Constructive Journalism）",
+    "hard_news_keywords": [
+      "政府",
+      "議會",
+      "國會",
+      "法院",
+      "央行",
+      "財政",
+      "監管",
+      "安全"
+    ],
+    "dedup_stop_words": [
+      "目前",
+      "相關",
+      "宣布",
+      "強調",
+      "討論",
+      "問題",
+      "方案",
+      "調查",
+      "影響",
+      "時間",
+      "消息",
+      "原因",
+      "內容",
+      "中心",
+      "小時",
+      "上午",
+      "下午",
+      "晚間",
+      "清晨",
+      "可能",
+      "引發",
+      "關注",
+      "進行",
+      "提出",
+      "認為",
+      "要求",
+      "呼籲",
+      "預計",
+      "正式",
+      "持續",
+      "擴大"
+    ],
+    "search": {
+      "bing_mkt": "zh-TW",
+      "bing_setlang": "zh-Hant",
+      "google_hl": "zh-TW",
+      "google_gl": "US",
+      "google_ceid": "US:zh-Hant",
+      "accept_language": "zh-Hant,zh;q=0.9,en-US;q=0.8",
+      "fallback_bing_source": "Bing新聞",
+      "fallback_google_source": "Google新聞"
+    },
+    "summary_24h": {
+      "round1_queries": [
+        "全球 重點新聞 今日焦點 {date_label}",
+        "國際 政策 經濟 科技 今日新聞",
+        "世界 主要財經與公共議題"
+      ],
+      "fallback_queries": [
+        "全球 頭條新聞 今日焦點",
+        "國際 重大政策 經濟 今日"
+      ],
+      "incremental_queries": [
+        "全球 最新焦點新聞 {date_label}",
+        "國際 政策 科技 財經"
+      ]
+    }
+  },
+  "prompts": {
+    "profile": "generic",
+    "dir": "prompts/generic"
+  },
+  "sources": {
+    "publishers_file": "docs/publishers.json",
+    "health_specialty_ids": [],
+    "feeds": [
+      {
+        "source": "BBC News",
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "priority": 10,
+        "max_kept": 25
+      },
+      {
+        "source": "BBC Business",
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "priority": 20,
+        "max_kept": 15
+      },
+      {
+        "source": "BBC Technology",
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "priority": 25,
+        "max_kept": 15
+      },
+      {
+        "source": "UN News",
+        "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+        "priority": 30,
+        "max_kept": 15
+      }
+    ],
+    "publishers": [
+      {
+        "id": "bbc",
+        "display_name": "BBC News",
+        "short_name": "BBC",
+        "is_core_rss": true,
+        "tag": "國際公共媒體",
+        "home_url": "https://www.bbc.com/news",
+        "domains": ["bbc.com", "bbc.co.uk", "feeds.bbci.co.uk"],
+        "aliases": ["BBC", "BBC News", "BBC Business", "BBC Technology"]
+      },
+      {
+        "id": "un_news",
+        "display_name": "UN News",
+        "short_name": "UN",
+        "is_core_rss": true,
+        "tag": "國際組織",
+        "home_url": "https://news.un.org/",
+        "domains": ["news.un.org"],
+        "aliases": ["UN News", "聯合國新聞"]
+      }
+    ],
+    "aggregators": []
+  },
+  "frontend": {
+    "github_repo": "",
+    "weather": {
+      "enabled": true,
+      "region_label": "主要城市",
+      "source_label": "Open-Meteo",
+      "empty_message": "暫時無法取得氣象資料。",
+      "cache_key": "toner_open_meteo_global_7d_v1",
+      "locations": [
+        { "name": "東京", "lat": 35.6762, "lon": 139.6503 },
+        { "name": "新加坡", "lat": 1.3521, "lon": 103.8198 },
+        { "name": "倫敦", "lat": 51.5072, "lon": -0.1276 },
+        { "name": "紐約", "lat": 40.7128, "lon": -74.0060 }
+      ]
+    },
+    "alerts": {
+      "enabled": false,
+      "title": "即時示警",
+      "source_name": "",
+      "csv_url": "",
+      "error_hint": ""
+    },
+    "covers": {
+      "replace_default_presets": true,
+      "keep_global_preset_prefixes": ["trump", "jp_", "us_", "kr_", "cn_"],
+      "category_queries": {
+        "政策": ["parliament chamber government building", "central bank headquarters"],
+        "民生": ["city metro transit station", "urban housing street"],
+        "社會": ["city skyline public square", "university campus library"],
+        "政治": ["national parliament building", "international summit hall"],
+        "科技": ["silicon microchip wafer", "data center server room"],
+        "國際": ["United Nations headquarters building", "container ship port"],
+        "焦點": ["world globe map", "newspaper archive"]
+      },
+      "curated_fallbacks": {
+        "科技": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Micro-chips_wafer_%2869536%29.jpg/500px-Micro-chips_wafer_%2869536%29.jpg"
+        ],
+        "國際": [
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg/500px-Headquarters_of_the_United_Nations%2C_New_York_City%2C_20231001_1103_1006.jpg"
+        ]
+      }
+    }
+  }
+}

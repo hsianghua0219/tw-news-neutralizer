@@ -46,7 +46,7 @@ from pipeline.triage import (
     run_triage,
 )
 from tools.tool_ai import now_taipei, parse_iso_taipei
-from tools.tool_config import export_public_site_config, load_local_env, reload_site_config
+from tools.tool_config import export_public_site_config, get_prompt_file, load_local_env, reload_site_config
 from tools.tool_firestore import get_firestore_client, is_firestore_configured
 import os
 
@@ -74,9 +74,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-editions", type=int, default=0, help="單輪新正刊手動安全上限（預設 0＝不限制，由統一標準與動態單日比例控管；不影響 append_update）")
     parser.add_argument("--model", type=str, default=None, help="第一階段與議題追蹤共用覆寫模型（未指定時各自採用階段預設模型）")
     parser.add_argument("--writer-model", type=str, default=DEFAULT_WRITER_MODEL, help="第二階段正刊模型")
-    parser.add_argument("--prompt-file", type=str, default=DEFAULT_SCOUT_PROMPT_FILE, help="第一階段提示詞路徑")
-    parser.add_argument("--edition-prompt-file", type=str, default=DEFAULT_EDITION_PROMPT_FILE, help="第二階段正刊提示詞路徑")
-    parser.add_argument("--topic-prompt-file", type=str, default=DEFAULT_PHENOMENON_PROMPT_FILE, help="議題追蹤提示詞路徑")
+    parser.add_argument("--prompt-file", type=str, default=None, help="第一階段提示詞路徑（未指定時依站點設定自動選擇）")
+    parser.add_argument("--edition-prompt-file", type=str, default=None, help="第二階段正刊提示詞路徑（未指定時依站點設定自動選擇）")
+    parser.add_argument("--topic-prompt-file", type=str, default=None, help="議題追蹤提示詞路徑（未指定時依站點設定自動選擇）")
     parser.add_argument("--max-retries", type=int, default=3, help="503 最大退避重試次數")
     parser.add_argument("--docs-dir", type=str, default="docs", help="前端目錄")
     parser.add_argument("--config", type=str, default="", help="自訂站點設定檔路徑（例：examples/site.config.hk.json）")
@@ -185,7 +185,7 @@ def main() -> None:
             max_integrate=args.max_integrate,
             summary_max_chars=args.summary_max_chars,
             model=args.model or DEFAULT_SCOUT_MODEL,
-            prompt_file=args.prompt_file,
+            prompt_file=args.prompt_file or get_prompt_file("scout"),
             max_retries=args.max_retries,
             enable_external_search=True,
             enable_fulltext=args.enable_fulltext,
@@ -213,7 +213,7 @@ def main() -> None:
         stage2_report = run_edition(
             events=edition_events,
             writer_model=args.writer_model,
-            edition_prompt_file=args.edition_prompt_file,
+            edition_prompt_file=args.edition_prompt_file or get_prompt_file("editor"),
             max_retries=args.max_retries,
             max_editions_per_run=args.max_editions,
         )
@@ -252,7 +252,7 @@ def main() -> None:
                 topics_file=topics_file,
                 pool_file=pool_file,
                 model=args.model or DEFAULT_PHENOMENON_MODEL,
-                prompt_file=args.topic_prompt_file,
+                prompt_file=args.topic_prompt_file or get_prompt_file("topic"),
                 run_dt=run_dt,
                 max_retries=args.max_retries,
                 once_per_day=not args.force_topic,

@@ -201,6 +201,110 @@ class TestModularConfig(unittest.TestCase):
                 server.shutdown()
                 server.server_close()
 
+    def test_taiwan_prompts_preserved_and_generic_prompts_eliminate_taiwan_bias(self) -> None:
+        # 1. 預設台灣設定維持使用 prompts/* 與原台灣提示詞設計
+        cfg_tw = tool_config.get_site_config()
+        self.assertEqual(tool_config.get_prompt_profile(cfg_tw), "taiwan")
+        for role, fname in (
+            ("pre_triage", "prompts/pre_triage.md"),
+            ("scout", "prompts/scout.md"),
+            ("editor", "prompts/editor.md"),
+            ("topic", "prompts/topic.md"),
+            ("summary_round1", "prompts/summary_round1.md"),
+            ("summary_round2", "prompts/summary_round2.md"),
+            ("summary_incremental", "prompts/summary_incremental.md"),
+        ):
+            self.assertEqual(tool_config.get_prompt_file(role, cfg_tw), fname)
+
+        tw_editor = (REPO_ROOT / "prompts" / "editor.md").read_text(encoding="utf-8")
+        tw_scout = (REPO_ROOT / "prompts" / "scout.md").read_text(encoding="utf-8")
+        self.assertIn("公視", tw_editor)
+        self.assertIn("軍購特別預算", tw_scout)
+        self.assertIn('"taiwan_relevant"', tw_scout)
+        self.assertIn('"taiwan_relevant"', triage._build_edition_gate_instruction())
+
+        # 2. 公版全球範本（examples/site.config.template.json）切換至 prompts/generic/* 且完全不含台灣限制字眼
+        tpl_path = REPO_ROOT / "examples" / "site.config.template.json"
+        os.environ["SITE_CONFIG"] = str(tpl_path)
+        cfg_tpl = tool_config.reload_site_config(tpl_path)
+        self.assertEqual(tool_config.get_prompt_profile(cfg_tpl), "generic")
+        self.assertFalse(tool_config.get_region_context(cfg_tpl)["relevance_required"])
+
+        taiwan_bias_tokens = (
+            "台灣", "臺灣", "公視", "立法院", "行政院", "食藥署", "健保",
+            "軍購", "Dcard", "PTT", "taiwan_relevant", "taiwan_link", "繁中", "僅審tw",
+        )
+        for role in (
+            "pre_triage", "scout", "editor", "topic",
+            "summary_round1", "summary_round2", "summary_incremental",
+        ):
+            rel = tool_config.get_prompt_file(role, cfg_tpl)
+            self.assertTrue(rel.startswith("prompts/generic/"), f"role={role} got {rel}")
+            raw_tpl = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            rendered = tool_config.render_prompt_template(
+                raw_tpl,
+                extra_vars={
+                    "current_time": "2026-12-23 12:00",
+                    "CURRENT_DATE_LOCAL": "2026-12-23",
+                },
+                cfg=cfg_tpl,
+            )
+            self.assertNotIn("{{REGION_", rendered, f"unresolved REGION placeholder in {rel}")
+            for tok in taiwan_bias_tokens:
+                self.assertNotIn(tok, rendered, f"unexpected Taiwan-specific token {tok!r} in {rel}")
+
+        global_gate = triage._build_edition_gate_instruction()
+        self.assertIn("region_relevant", global_gate)
+        self.assertIn("不設單一地區限制", global_gate)
+        for tok in taiwan_bias_tokens:
+            self.assertNotIn(tok, global_gate)
+
+        # 3. 僅覆寫極簡地區欄位（未指定 prompts）也應自動切至公版提示詞，不洩漏台灣範例詞
+        with tempfile.TemporaryDirectory() as tmpdir:
+            min_cfg_path = Path(tmpdir) / "site.config.sg.json"
+            min_cfg_path.write_text(
+                json.dumps(
+                    {"region": {"id": "sg", "name": "新加坡", "language": "English"}},
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            os.environ["SITE_CONFIG"] = str(min_cfg_path)
+            cfg_sg = tool_config.reload_site_config(min_cfg_path)
+            self.assertEqual(tool_config.get_prompt_profile(cfg_sg), "generic")
+            self.assertEqual(tool_config.get_prompt_file("scout", cfg_sg), "prompts/generic/scout.md")
+            rendered_sg = tool_config.render_prompt_template(
+                (REPO_ROOT / "prompts" / "generic" / "scout.md").read_text(encoding="utf-8"),
+                cfg=cfg_sg,
+            )
+            self.assertIn("新加坡", rendered_sg)
+            self.assertIn("English", rendered_sg)
+            for tok in taiwan_bias_tokens:
+                self.assertNotIn(tok, rendered_sg)
+
+        # 4. _parse_scout_entries 能相容讀取公版輸出的 region_relevant / region_link
+        normalized, adv_skipped = triage._parse_scout_entries(json.dumps([
+            {
+                "match_existing": False,
+                "action": "new",
+                "fp": "1223_MRT_預算",
+                "primary_id": "N1",
+                "duplicate_ids": [],
+                "category": "政策",
+                "tag": "交通",
+                "title": "新加坡檢討地鐵延長線預算與票價機制",
+                "digest": "交通部向國會提交地鐵新線預算報告，討論補貼與票價調整。",
+                "region_relevant": True,
+                "region_link": "新加坡交通政策",
+                "promote_to_edition": True,
+                "search_keywords": ["Singapore MRT budget"],
+            }
+        ], ensure_ascii=False))
+        self.assertEqual(adv_skipped, 0)
+        self.assertEqual(len(normalized), 1)
+        self.assertTrue(normalized[0]["taiwan_relevant"])
+        self.assertEqual(normalized[0]["taiwan_link"], "新加坡交通政策")
+
 
 if __name__ == "__main__":
     unittest.main()

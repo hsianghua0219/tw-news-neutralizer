@@ -32,9 +32,25 @@ for _p in (str(SCRIPTS_DIR), str(REPO_ROOT)):
 TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 DEFAULT_GEMMA_MODELS: tuple[str, ...] = ("gemma-4-26b-a4b-it", "gemma-4-31b-it")
 
-ROUND1_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round1.md"
-ROUND2_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round2.md"
-INCREMENTAL_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_incremental.md"
+_DEFAULT_ROUND1_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round1.md"
+_DEFAULT_ROUND2_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_round2.md"
+_DEFAULT_INCREMENTAL_PROMPT_PATH = REPO_ROOT / "prompts" / "summary_incremental.md"
+
+ROUND1_PROMPT_PATH = _DEFAULT_ROUND1_PROMPT_PATH
+ROUND2_PROMPT_PATH = _DEFAULT_ROUND2_PROMPT_PATH
+INCREMENTAL_PROMPT_PATH = _DEFAULT_INCREMENTAL_PROMPT_PATH
+
+
+def _resolve_summary_prompt_path(role: str, current_path: Path, default_path: Path) -> Path:
+    if current_path != default_path:
+        return current_path
+    try:
+        from tools.tool_config import get_prompt_file
+        rel = get_prompt_file(role)
+        p = Path(rel)
+        return p if p.is_absolute() else (REPO_ROOT / p)
+    except Exception:
+        return current_path
 
 
 def _get_tz() -> ZoneInfo:
@@ -368,15 +384,17 @@ def run_summary_round1(
     usage_acc: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """執行第一棒：Gemma Model A 評估充足度或產出終稿。"""
-    if not ROUND1_PROMPT_PATH.is_file():
-        raise FileNotFoundError(f"找不到第一棒提示詞文件：{ROUND1_PROMPT_PATH}")
+    prompt_path = _resolve_summary_prompt_path("summary_round1", ROUND1_PROMPT_PATH, _DEFAULT_ROUND1_PROMPT_PATH)
+    if not prompt_path.is_file():
+        raise FileNotFoundError(f"找不到第一棒提示詞文件：{prompt_path}")
 
     from tools.tool_config import render_prompt_template
 
-    prompt_template = render_prompt_template(ROUND1_PROMPT_PATH.read_text(encoding="utf-8"))
+    prompt_template = render_prompt_template(prompt_path.read_text(encoding="utf-8"))
     formatted_news = format_news_items_for_prompt(news_items, max_items=40)
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
+        .replace("{{CURRENT_DATE_LOCAL}}", date_label)
         .replace("{{NEWS_INPUT}}", formatted_news)
     )
 
@@ -394,15 +412,17 @@ def run_summary_round2(
     usage_acc: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """執行第二棒：Gemma Model B 結合上下文與補搜結果強制收斂終稿。"""
-    if not ROUND2_PROMPT_PATH.is_file():
-        raise FileNotFoundError(f"找不到第二棒提示詞文件：{ROUND2_PROMPT_PATH}")
+    prompt_path = _resolve_summary_prompt_path("summary_round2", ROUND2_PROMPT_PATH, _DEFAULT_ROUND2_PROMPT_PATH)
+    if not prompt_path.is_file():
+        raise FileNotFoundError(f"找不到第二棒提示詞文件：{prompt_path}")
 
     from tools.tool_config import render_prompt_template
 
-    prompt_template = render_prompt_template(ROUND2_PROMPT_PATH.read_text(encoding="utf-8"))
+    prompt_template = render_prompt_template(prompt_path.read_text(encoding="utf-8"))
     formatted_news = format_news_items_for_prompt(round2_news_items, max_items=30)
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
+        .replace("{{CURRENT_DATE_LOCAL}}", date_label)
         .replace("{{INTERIM_CONTEXT}}", interim_context.strip() or "（無第一輪上下文）")
         .replace("{{ROUND2_NEWS_INPUT}}", formatted_news)
     )
@@ -421,8 +441,9 @@ def run_summary_incremental(
     usage_acc: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """執行增量微調：繼承同日前次摘要重點，僅針對新增條目決定維持或局部更新。"""
-    if not INCREMENTAL_PROMPT_PATH.is_file():
-        raise FileNotFoundError(f"找不到增量摘要提示詞文件：{INCREMENTAL_PROMPT_PATH}")
+    prompt_path = _resolve_summary_prompt_path("summary_incremental", INCREMENTAL_PROMPT_PATH, _DEFAULT_INCREMENTAL_PROMPT_PATH)
+    if not prompt_path.is_file():
+        raise FileNotFoundError(f"找不到增量摘要提示詞文件：{prompt_path}")
 
     from tools.tool_config import render_prompt_template
 
@@ -443,9 +464,10 @@ def run_summary_incremental(
             if isinstance(s, dict) and (s.get("headline") or s.get("summary"))
         ],
     }
-    prompt_template = render_prompt_template(INCREMENTAL_PROMPT_PATH.read_text(encoding="utf-8"))
+    prompt_template = render_prompt_template(prompt_path.read_text(encoding="utf-8"))
     prompt_text = (
         prompt_template.replace("{{CURRENT_DATE_TAIPEI}}", date_label)
+        .replace("{{CURRENT_DATE_LOCAL}}", date_label)
         .replace("{{PREV_SUMMARY}}", json.dumps(compact_prev, ensure_ascii=False, separators=(",", ":")))
         .replace("{{NEW_NEWS_INPUT}}", format_news_items_for_prompt(new_news_items, max_items=20))
     )

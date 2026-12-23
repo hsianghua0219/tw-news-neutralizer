@@ -57,10 +57,13 @@ _BUILTIN_DEFAULT_CONFIG: dict[str, Any] = {
         "timezone": DEFAULT_TIMEZONE_NAME,
         "locale": "zh-TW",
         "language": "繁體中文",
+        "relevance_required": True,
         "public_interest_scope": "具公共影響之台灣時事（政經法規、政策預算、公安司法、民生權益、科技產業、具體研究發表／食藥署／健保／疾管署公告、重大國際或跨圈層議題）",
         "institution_examples": "食藥署、健保、疾管署、衛福部、立法院、行政院、國健署",
         "external_impact_examples": "點名台灣或台廠關稅／出口管制／軍售、台海安全、邦交協議、國人重大死傷撤僑外交處置",
         "non_relevant_examples": "純他國內政選舉政爭罷工治安司法災難意外；弱關聯套語（外媒轉譯、例行關注慰問無台人傷亡、網友熱議、泛論全球）；外企純財報股價產品裁員併購",
+        "social_forum_examples": "改寫微博／小紅書／Dcard／PTT／Threads 熱議、網搜爆料",
+        "editorial_standards": "BBC／公視／Constructive Journalism 原則",
         "hard_news_keywords": [
             "台鐵", "高鐵", "捷運", "桃機", "衛福部", "食藥署", "疾管署", "健保署", "國健署",
         ],
@@ -96,6 +99,11 @@ _BUILTIN_DEFAULT_CONFIG: dict[str, Any] = {
             ],
         },
     },
+    "prompts": {
+        "profile": "taiwan",
+        "dir": "prompts",
+        "files": {},
+    },
     "sources": {
         "publishers_file": "docs/publishers.json",
         "health_specialty_ids": ["edh", "heho", "top1health", "careonline", "uho", "commonhealth"],
@@ -129,6 +137,56 @@ _BUILTIN_DEFAULT_CONFIG: dict[str, Any] = {
             "replace_default_presets": False,
         },
     },
+}
+
+_PROMPT_FILENAMES: dict[str, str] = {
+    "pre_triage": "pre_triage.md",
+    "scout": "scout.md",
+    "editor": "editor.md",
+    "topic": "topic.md",
+    "summary_round1": "summary_round1.md",
+    "summary_round2": "summary_round2.md",
+    "summary_incremental": "summary_incremental.md",
+}
+
+_GENERIC_DEFAULTS: dict[str, Any] = {
+    "profile": "generic",
+    "dir": "prompts/generic",
+    "public_interest_scope": "具公共影響之時事（政經法規、政策預算、公安司法、民生權益、科技產業、科學研究、官方公告、重大國際與跨領域議題）",
+    "institution_examples": "政府主管機關、立法與議會機構、司法法院、監管機構、公共衛生與交通部門",
+    "external_impact_examples": "涉及本地企業與民生之關稅／貿易制裁／供應鏈衝擊、跨境安全或外交協議、涉及本地公民或利益之重大海外事件",
+    "non_relevant_examples": "純屬與本站目標區域無關之地方瑣事、未經查證傳聞、弱關聯套語（僅泛泛轉譯或例行表態）、純企業行銷與財報公告",
+    "social_forum_examples": "改寫社群論壇熱議、網搜拼湊、匿名爆料",
+    "editorial_standards": "國際公共媒體編輯準則與建設性新聞原則（Constructive Journalism）",
+    "hard_news_keywords": ["政府", "議會", "國會", "法院", "央行", "財政", "衛生部門", "交通部門", "機場", "地鐵"],
+    "dedup_stop_words": [
+        "目前", "相關", "宣布", "強調", "討論", "問題", "方案", "調查", "影響",
+        "時間", "消息", "原因", "內容", "中心", "小時", "上午", "下午", "晚間",
+        "清晨", "可能", "引發", "關注", "進行", "提出", "認為", "要求", "呼籲",
+        "預計", "正式", "持續", "擴大",
+    ],
+    "summary_24h": {
+        "round1_queries": [
+            "{region_name} 今日新聞 焦點 {date_label}",
+            "{region_name} 公共政策 民生 熱門議題",
+            "{region_name} 經濟 科技 重點新聞",
+        ],
+        "fallback_queries": [
+            "{region_name} 重點新聞 今日焦點",
+            "{region_name} 政策 社會 民生 今日",
+        ],
+        "incremental_queries": [
+            "{region_name} 最新焦點新聞 {date_label}",
+            "{region_name} 重大政策 民生",
+        ],
+    },
+    "scout_sample_json": (
+        '[{"match_existing":false,"action":"new","fp":"1211_公共交通預算_擴建",'
+        '"primary_id":"N1","duplicate_ids":["N2"],"category":"政策","tag":"交通預算",'
+        '"title":"交通部門提捷運與巴士路網擴建預算案 議會審查營運與財源",'
+        '"digest":"交通主管機關提出年度公共交通建設預算草案並送交議會審議，議員與民間團體就工程進度與財政負擔展開討論。",'
+        '"region_relevant":true,"region_link":"本地公共交通預算案","promote_to_edition":false,"search_keywords":[]}]'
+    ),
 }
 
 _config_lock = threading.Lock()
@@ -227,15 +285,64 @@ def get_site_config(config_path: str | Path | None = None) -> dict[str, Any]:
             return deepcopy(_cached_config)
 
         merged = deepcopy(_BUILTIN_DEFAULT_CONFIG)
+        base_json: dict[str, Any] = {}
         if DEFAULT_SITE_CONFIG_PATH.is_file():
             base_json = _read_json_dict(DEFAULT_SITE_CONFIG_PATH)
             merged = _deep_merge(merged, base_json)
 
+        custom_json: dict[str, Any] = {}
         if target != DEFAULT_SITE_CONFIG_PATH.resolve():
             if not target.is_file():
                 raise FileNotFoundError(f"找不到指定的站點設定檔：{target}")
             custom_json = _read_json_dict(target)
             merged = _deep_merge(merged, custom_json)
+
+        effective_override = custom_json if custom_json else base_json
+        region_id = str((merged.get("region") or {}).get("id") or "tw").strip().lower()
+        explicit_prompts = (
+            effective_override.get("prompts")
+            if isinstance(effective_override.get("prompts"), dict)
+            else {}
+        )
+        explicit_region = (
+            effective_override.get("region")
+            if isinstance(effective_override.get("region"), dict)
+            else {}
+        )
+
+        # 非台灣站點（例如香港或全球公版）若未顯式覆寫 prompts 或台灣例詞欄位，自動切換至公版提示詞與無地域偏見預設
+        if region_id != "tw":
+            merged.setdefault("prompts", {})
+            if not str(explicit_prompts.get("dir") or "").strip():
+                merged["prompts"]["dir"] = _GENERIC_DEFAULTS["dir"]
+            if not str(explicit_prompts.get("profile") or "").strip():
+                merged["prompts"]["profile"] = _GENERIC_DEFAULTS["profile"]
+
+            merged.setdefault("region", {})
+            for rkey in (
+                "public_interest_scope",
+                "institution_examples",
+                "external_impact_examples",
+                "non_relevant_examples",
+                "social_forum_examples",
+                "editorial_standards",
+                "hard_news_keywords",
+                "dedup_stop_words",
+                "summary_24h",
+            ):
+                if rkey not in explicit_region or not explicit_region.get(rkey):
+                    merged["region"][rkey] = deepcopy(_GENERIC_DEFAULTS[rkey])
+        else:
+            prompts_dir = str((merged.get("prompts") or {}).get("dir") or "prompts").strip()
+            if prompts_dir != "prompts" and not str(explicit_prompts.get("profile") or "").strip():
+                merged.setdefault("prompts", {})["profile"] = _GENERIC_DEFAULTS["profile"]
+
+        active_profile = str((merged.get("prompts") or {}).get("profile") or "").strip().lower()
+        if active_profile == "generic":
+            merged.setdefault("region", {})
+            for rkey in ("social_forum_examples", "editorial_standards"):
+                if rkey not in explicit_region or not explicit_region.get(rkey):
+                    merged["region"][rkey] = _GENERIC_DEFAULTS[rkey]
 
         _cached_key = cache_key
         _cached_config = merged
@@ -286,6 +393,32 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         if str(kw).strip()
     ]
 
+    prompts_cfg = data.get("prompts") if isinstance(data.get("prompts"), dict) else {}
+    prompts_dir = str(prompts_cfg.get("dir") or "prompts").strip()
+    prompt_profile = str(prompts_cfg.get("profile") or ("generic" if prompts_dir != "prompts" else "taiwan")).strip().lower()
+    if prompt_profile not in {"taiwan", "generic"}:
+        prompt_profile = "generic" if prompts_dir != "prompts" else "taiwan"
+    relevance_required = bool(region.get("relevance_required", True))
+    social_forum_examples = str(
+        region.get("social_forum_examples")
+        or (
+            _GENERIC_DEFAULTS["social_forum_examples"]
+            if prompt_profile == "generic"
+            else default_region["social_forum_examples"]
+        )
+    ).strip()
+    editorial_standards = str(
+        region.get("editorial_standards")
+        or (
+            _GENERIC_DEFAULTS["editorial_standards"]
+            if prompt_profile == "generic"
+            else default_region["editorial_standards"]
+        )
+    ).strip()
+    scout_sample_json = str(
+        region.get("scout_sample_json") or _GENERIC_DEFAULTS["scout_sample_json"]
+    ).strip()
+
     return {
         "region_id": str(region.get("id") or default_region["id"]).strip(),
         "region_name": region_name,
@@ -293,6 +426,9 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         "timezone": get_timezone_name(data),
         "locale": str(region.get("locale") or default_region["locale"]).strip(),
         "language": str(region.get("language") or default_region["language"]).strip(),
+        "relevance_required": relevance_required,
+        "prompt_profile": prompt_profile,
+        "prompts_dir": prompts_dir,
         "public_interest_scope": str(
             region.get("public_interest_scope") or default_region["public_interest_scope"]
         ).strip(),
@@ -305,6 +441,9 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         "non_relevant_examples": str(
             region.get("non_relevant_examples") or default_region["non_relevant_examples"]
         ).strip(),
+        "social_forum_examples": social_forum_examples,
+        "editorial_standards": editorial_standards,
+        "scout_sample_json": scout_sample_json,
         "hard_news_keywords": hard_news_keywords,
         "dedup_stop_words": stop_words,
         "bing_mkt": str(search.get("bing_mkt") or default_search["bing_mkt"]).strip(),
@@ -320,6 +459,28 @@ def get_region_context(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
             search.get("fallback_google_source") or default_search["fallback_google_source"]
         ).strip(),
     }
+
+
+def get_prompt_profile(cfg: dict[str, Any] | None = None) -> str:
+    """回傳生效中的提示詞模式（`taiwan` 或 `generic`）。"""
+    return str(get_region_context(cfg).get("prompt_profile") or "taiwan")
+
+
+def get_prompt_file(role: str, cfg: dict[str, Any] | None = None) -> str:
+    """
+    依角色與生效站點設定解析提示詞檔案路徑（支援 `prompts.files.<role>` 覆寫或 `prompts.dir` 目錄）。
+    預設台灣站點回傳 `prompts/<file>`；公版或其他地區站點回傳 `prompts/generic/<file>`。
+    """
+    data = cfg if isinstance(cfg, dict) else get_site_config()
+    prompts_cfg = data.get("prompts") if isinstance(data.get("prompts"), dict) else {}
+    files_map = prompts_cfg.get("files") if isinstance(prompts_cfg.get("files"), dict) else {}
+    role_key = str(role or "").strip()
+    custom_path = str(files_map.get(role_key) or "").strip()
+    if custom_path:
+        return custom_path
+    prompts_dir = str(prompts_cfg.get("dir") or "prompts").strip().rstrip("/") or "prompts"
+    filename = _PROMPT_FILENAMES.get(role_key, f"{role_key}.md")
+    return f"{prompts_dir}/{filename}"
 
 
 def build_google_news_site_rss(domain: str, cfg: dict[str, Any] | None = None) -> str:
@@ -409,17 +570,36 @@ def get_summary_24h_queries(date_label: str, cfg: dict[str, Any] | None = None) 
 
 
 def get_prompt_template_vars(cfg: dict[str, Any] | None = None) -> dict[str, str]:
-    """回傳系統提示詞模板替換所需的地區語境變數。"""
+    """回傳系統提示詞模板替換所需的地區語境與公版變數。"""
     ctx = get_region_context(cfg)
+    if ctx["relevance_required"]:
+        region_relevance_rule = (
+            f"僅①主體發生於{ctx['region_name']}或由{ctx['region_name']}機構主導／承受後果"
+            f"②海外但直接具體衝擊{ctx['region_name']}（{ctx['external_impact_examples']}）為 true；"
+            f"其餘（{ctx['non_relevant_examples']}）皆 false。"
+        )
+        scope_label = ctx["region_name"]
+    else:
+        region_relevance_rule = (
+            "本站採跨區域／公共議題導向，不設單一地區限制：凡具明確公共價值、政策產業影響或重大國際事件皆設 true；"
+            f"僅純無公共意義娛樂花邊或{ctx['non_relevant_examples']}設 false。"
+        )
+        scope_label = ctx["region_name"] if ctx["region_id"] not in {"global", "world", "template"} else "跨區域"
+
     return {
         "REGION_NAME": ctx["region_name"],
         "REGION_SHORT": ctx["region_short"],
         "REGION_LOCALE": ctx["locale"],
         "REGION_LANG": ctx["language"],
+        "REGION_SCOPE_LABEL": scope_label,
         "REGION_PUBLIC_SCOPE": ctx["public_interest_scope"],
         "REGION_INSTITUTION_EXAMPLES": ctx["institution_examples"],
         "REGION_EXTERNAL_IMPACT_EXAMPLES": ctx["external_impact_examples"],
         "REGION_NON_RELEVANT_EXAMPLES": ctx["non_relevant_examples"],
+        "REGION_SOCIAL_FORUM_EXAMPLES": ctx["social_forum_examples"],
+        "REGION_EDITORIAL_STANDARDS": ctx["editorial_standards"],
+        "REGION_RELEVANCE_RULE": region_relevance_rule,
+        "REGION_SCOUT_SAMPLE_JSON": ctx["scout_sample_json"],
     }
 
 

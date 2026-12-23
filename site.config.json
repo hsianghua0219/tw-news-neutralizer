@@ -141,6 +141,10 @@
       ]
     }
   },
+  "prompts": {
+    "profile": "taiwan",
+    "dir": "prompts"
+  },
   "sources": {
     "publishers_file": "docs/publishers.json",
     "health_specialty_ids": [

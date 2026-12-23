@@ -161,10 +161,11 @@ STORAGE_MODE=local_json
 
 ### 2. 調整站點與地區設定檔
 
-- 預設設定檔為根目錄 [`site.config.json`](./site.config.json)（臺灣觀聞摘錄）。
-- 參考範例 [`examples/site.config.hk.json`](./examples/site.config.hk.json)（香港版「香江觀聞摘錄」），可透過單一 JSON 調整以下項目：
+- 預設設定檔為根目錄 [`site.config.json`](./site.config.json)（臺灣觀聞摘錄，搭配 [`prompts/`](./prompts/) 臺灣專屬提示詞）。
+- 公版／跨地區部署可直接使用 [`examples/site.config.template.json`](./examples/site.config.template.json)（無地域限制公版範本）或參考 [`examples/site.config.hk.json`](./examples/site.config.hk.json)（香港版「香江觀聞摘錄」），皆會自動採用 [`prompts/generic/`](./prompts/generic/) 公版提示詞：
   - `brand`：網站名稱、副標、社群分享字尾、頁首吉祥物顯示與「關於」頁流程／致謝清單。
-  - `region`：目標地區名稱、IANA 時區（如 `Asia/Hong_Kong`）、Bing／Google News 語系參數、硬新聞關鍵字與去重停用詞。
+  - `region`：目標地區名稱、`relevance_required`（跨區域／主題站可設 `false` 解除單一地區關聯閘門）、IANA 時區、語系參數、語言、社群與編輯準則用語、硬新聞關鍵字與去重停用詞。
+  - `prompts`：`profile`（`taiwan` / `generic`）與 `dir`（預設 `prompts` 或 `prompts/generic`，亦可指定自訂提示詞目錄）。
   - `sources`：自訂 RSS 訂閱清單、新聞來源識別（`publishers`）與聚合平台清單。
   - `frontend`：各區氣象座標（Open-Meteo）、災防示警（可關閉或更換來源）與 Wikimedia 開源封面圖關鍵字規則。
 

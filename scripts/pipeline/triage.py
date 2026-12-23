@@ -49,7 +49,7 @@ from tools.tool_ai import (
     resolve_api_key,
     strip_markdown_fences,
 )
-from tools.tool_config import get_region_context, render_prompt_template
+from tools.tool_config import get_prompt_file, get_region_context, render_prompt_template
 from tools.tool_filter import (
     _informative_ngrams,
     clamp_compact_label,
@@ -123,31 +123,73 @@ _TAIWAN_GATE_BATCH_SIZE = 15
 
 def _build_region_gate_instruction() -> str:
     ctx = get_region_context()
+    if ctx.get("prompt_profile") == "taiwan":
+        rname = ctx["region_name"]
+        ext = ctx["external_impact_examples"]
+        non_rel = ctx["non_relevant_examples"]
+        return (
+            f"你是{rname}新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質{rname}關聯」：\n"
+            f"- true：①主體發生於{rname}，或由{rname}政府／議會／司法／國內機構主導或直接承受後果；"
+            f"②雖在海外但直接具體衝擊{rname}（{ext}）。\n"
+            f"- false：{non_rel}。\n"
+            '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"reason":"12字內依據"}]}'
+        )
     rname = ctx["region_name"]
     ext = ctx["external_impact_examples"]
     non_rel = ctx["non_relevant_examples"]
+    if ctx.get("relevance_required", True):
+        return (
+            f"你是{rname}新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質{rname}關聯」：\n"
+            f"- true：①主體發生於{rname}，或由{rname}政府／議會／司法／本地機構主導或直接承受後果；"
+            f"②雖在海外但直接具體衝擊{rname}（{ext}）。\n"
+            f"- false：{non_rel}。\n"
+            '僅輸出單一 JSON 物件：{"results":[{"idx":0,"region_relevant":true,"reason":"12字內依據"}]}'
+        )
     return (
-        f"你是{rname}新聞正刊資格審查器。嚴格判斷每則編號新聞是否具「實質{rname}關聯」：\n"
-        f"- true：①主體發生於{rname}，或由{rname}政府／議會／司法／國內機構主導或直接承受後果；"
-        f"②雖在海外但直接具體衝擊{rname}（{ext}）。\n"
+        "你是跨區域公共新聞正刊資格審查器。判斷每則編號新聞是否具公共報導價值（不設單一地區限制）：\n"
+        "- true：具實質公共影響、政策法規、民生經濟、科技產業、科學研究或重大國際事件。\n"
         f"- false：{non_rel}。\n"
-        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"reason":"12字內依據"}]}'
+        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"region_relevant":true,"reason":"12字內依據"}]}'
     )
 
 
 def _build_edition_gate_instruction() -> str:
     ctx = get_region_context()
+    if ctx.get("prompt_profile") == "taiwan":
+        rname = ctx["region_name"]
+        ext = ctx["external_impact_examples"]
+        non_rel = ctx["non_relevant_examples"]
+        return (
+            f"你是{rname}新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
+            f"一、taiwan_relevant（先判，JSON 鍵名固定）：true 僅限①主體發生於{rname}或由{rname}機構主導／承受後果②海外但直接具體衝擊{rname}（{ext}）。"
+            f"{non_rel}皆 false。\n"
+            "二、rubric（僅 new/new_stage 填，每項 0-25 整數）：impact（公共影響）、controversy（爭議多元視角）、significance（轉折延續性）、evidence（佐證厚度）。\n"
+            "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全境重大事件）。\n"
+            "四、標記「僅審tw」之項目（append_update）只需輸出 {\"idx\":i,\"taiwan_relevant\":bool}，免填 rubric 與其他欄位。\n"
+            '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
+        )
     rname = ctx["region_name"]
     ext = ctx["external_impact_examples"]
     non_rel = ctx["non_relevant_examples"]
+    if ctx.get("relevance_required", True):
+        rel_rule = (
+            f"一、region_relevant（先判）：true 僅限①主體發生於{rname}或由{rname}機構主導／承受後果"
+            f"②海外但直接具體衝擊{rname}（{ext}）。{non_rel}皆 false。\n"
+        )
+        scope_title = rname
+    else:
+        rel_rule = (
+            "一、region_relevant（先判，本站採跨區域導向、不設單一地區限制）："
+            f"凡具明確公共價值、政策產業影響或重大國際事件皆 true；僅純無公共意義娛樂花邊或{non_rel}皆 false。\n"
+        )
+        scope_title = "公共"
     return (
-        f"你是{rname}新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
-        f"一、taiwan_relevant（先判，JSON 鍵名固定）：true 僅限①主體發生於{rname}或由{rname}機構主導／承受後果②海外但直接具體衝擊{rname}（{ext}）。"
-        f"{non_rel}皆 false。\n"
+        f"你是{scope_title}新聞正刊統一資格與價值審查器。嚴格審查每則編號新聞：\n"
+        f"{rel_rule}"
         "二、rubric（僅 new/new_stage 填，每項 0-25 整數）：impact（公共影響）、controversy（爭議多元視角）、significance（轉折延續性）、evidence（佐證厚度）。\n"
-        "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全境重大事件）。\n"
-        "四、標記「僅審tw」之項目（append_update）只需輸出 {\"idx\":i,\"taiwan_relevant\":bool}，免填 rubric 與其他欄位。\n"
-        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"taiwan_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
+        "三、標記（僅 new/new_stage 填）：official_primary（官方／司法／主管機關第一手公告裁決法案統計）、major_exclusive（單源重大公共利益獨家或突發）、critical_eligible（全域重大事件）。\n"
+        "四、標記「僅審關聯」之項目（append_update）只需輸出 {\"idx\":i,\"region_relevant\":bool}，免填 rubric 與其他欄位。\n"
+        '僅輸出單一 JSON 物件：{"results":[{"idx":0,"region_relevant":true,"rubric":{"impact":20,"controversy":18,"significance":20,"evidence":18},"official_primary":false,"major_exclusive":false,"critical_eligible":false,"reason":"15字內依據"}]}'
     )
 
 
@@ -967,8 +1009,16 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
 
             category = _normalize_category(elem.get("category"))
             raw_tw = elem.get("taiwan_relevant")
+            if raw_tw is None:
+                raw_tw = elem.get("region_relevant")
             taiwan_relevant: bool | None = _parse_bool_flag(raw_tw, default=False) if raw_tw is not None else None
-            raw_tw_link = str(elem.get("taiwan_link") or elem.get("taiwan_relevance_reason") or "").strip()
+            raw_tw_link = str(
+                elem.get("taiwan_link")
+                or elem.get("region_link")
+                or elem.get("taiwan_relevance_reason")
+                or elem.get("region_relevance_reason")
+                or ""
+            ).strip()
             taiwan_link = compact_text(raw_tw_link, max_chars=24) if taiwan_relevant is not False else ""
 
             raw_promote = elem.get("promote_to_edition")
@@ -1329,7 +1379,7 @@ def _parse_pre_triage_decisions(raw_data: Any) -> dict[str, int]:
 def run_pre_triage_filter(
     candidates: list[dict[str, Any]],
     client: Any = None,
-    prompt_file: str = DEFAULT_PRE_TRIAGE_PROMPT_FILE,
+    prompt_file: str | None = None,
     batch_size: int = PRE_TRIAGE_BATCH_SIZE,
     max_retries: int = 3,
     enabled: bool = True,
@@ -1361,7 +1411,8 @@ def run_pre_triage_filter(
         }
 
     try:
-        raw_instruction, prompt_source = load_prompt_text(prompt_file)
+        resolved_pre_prompt = prompt_file or get_prompt_file("pre_triage")
+        raw_instruction, prompt_source = load_prompt_text(resolved_pre_prompt)
         system_instruction = render_prompt_template(raw_instruction)
     except Exception as exc:
         print(f"[警告] 載入預篩提示詞失敗，改由 Scout 直接保底：{exc}")
@@ -2433,9 +2484,10 @@ def resolve_secondary_dedup(
         # kind == "cross"
         prev_type = str(rec_b.get("content_type") or "digest").strip().lower()
         if prev_type == "edition":
+            rel_required = bool(get_region_context().get("relevance_required", True))
             allow_append_edition = (
                 rec_a.get("taiwan_relevant") is not False
-                and not (rec_b.get("category") == "國際" and rec_a.get("taiwan_relevant") is not True)
+                and not (rel_required and rec_b.get("category") == "國際" and rec_a.get("taiwan_relevant") is not True)
             )
             if not allow_append_edition:
                 dropped_new_fps.add(fp_a)
@@ -2672,6 +2724,15 @@ def verify_edition_eligibility(
         elif "no_public_value" in reason_code:
             blocked_public_value_count += 1
 
+    try:
+        region_ctx = get_region_context()
+    except Exception:
+        region_ctx = {"region_name": "台灣", "prompt_profile": "taiwan", "relevance_required": True}
+    rel_required = bool(region_ctx.get("relevance_required", True))
+    is_taiwan_profile = str(region_ctx.get("prompt_profile") or "taiwan") == "taiwan"
+    append_tag = "僅審tw" if is_taiwan_profile else "僅審關聯"
+    rname = str(region_ctx.get("region_name") or "目標地區")
+
     for start in range(0, len(candidates), _TAIWAN_GATE_BATCH_SIZE):
         chunk = candidates[start : start + _TAIWAN_GATE_BATCH_SIZE]
         all_append = all(str(ev.get("event_action") or "new").strip().lower() == "append_update" for ev in chunk)
@@ -2686,7 +2747,7 @@ def verify_edition_eligibility(
             src_title = compact_text(str(primary.get("title") or ""), max_chars=60)
             parts = [f"idx={idx}"]
             if not taiwan_only and not all_append:
-                parts.append("僅審tw" if action == "append_update" else action)
+                parts.append(append_tag if action == "append_update" else action)
             parts.append(cat)
             parts.append(f"標題:{title}")
             if digest and digest != title:
@@ -2722,7 +2783,7 @@ def verify_edition_eligibility(
             for ev in chunk:
                 cat = str(ev.get("category") or "").strip()
                 action = str(ev.get("event_action") or "new").strip().lower()
-                if cat == "國際":
+                if rel_required and cat == "國際":
                     _downgrade(ev, "taiwan_gate:judge_error_intl_fail_closed", "閘門異常國際保守攔截", taiwan_block=True)
                     print(f"[正刊統一閘門｜失敗保守攔截] {ev.get('fp')} | {ev.get('title')}")
                 elif action == "append_update":
@@ -2748,7 +2809,7 @@ def verify_edition_eligibility(
             action = str(ev.get("event_action") or "new").strip().lower()
             v = verdicts.get(idx)
             if v is None:
-                if cat == "國際":
+                if rel_required and cat == "國際":
                     _downgrade(ev, "taiwan_gate:missing_verdict_intl_fail_closed", "閘門缺漏國際保守攔截", taiwan_block=True)
                     print(f"[正刊統一閘門｜缺漏保守攔截] {ev.get('fp')} | {ev.get('title')}")
                 elif action == "append_update":
@@ -2765,9 +2826,10 @@ def verify_edition_eligibility(
                 continue
 
             if not v["taiwan_relevant"]:
-                reason = v.get("reason") or "無實質台灣關聯"
+                default_reason = f"無實質{rname}關聯" if rel_required else "不符公共報導基準"
+                reason = v.get("reason") or default_reason
                 _downgrade(ev, f"taiwan_gate:{reason}", reason, taiwan_block=True)
-                print(f"[正刊統一閘門｜台灣關聯攔截] {ev.get('fp')}（{cat}）| {ev.get('title')}｜依據：{reason}")
+                print(f"[正刊統一閘門｜地區關聯攔截] {ev.get('fp')}（{cat}）| {ev.get('title')}｜依據：{reason}")
                 continue
 
             ev["taiwan_relevant"] = True
@@ -2895,12 +2957,12 @@ def run_triage(
     max_integrate: int,
     summary_max_chars: int,
     model: str = DEFAULT_SCOUT_MODEL,
-    prompt_file: str = DEFAULT_SCOUT_PROMPT_FILE,
+    prompt_file: str | None = None,
     max_retries: int = 3,
     enable_external_search: bool = True,
     enable_fulltext: bool = False,
     enable_pre_triage: bool = True,
-    pre_triage_prompt_file: str = DEFAULT_PRE_TRIAGE_PROMPT_FILE,
+    pre_triage_prompt_file: str | None = None,
     minutes: int | None = None,
     docs_dir: str = "docs",
     run_dt: datetime | None = None,
@@ -2922,14 +2984,16 @@ def run_triage(
     scout_key = resolve_api_key("GEMINI_KEY_SCOUT", "GEMINI_API_KEY")
     raw_candidates = collected.get("candidates") or []
     strict_candidates, strict_filter_stats = filter_candidates_by_strict_rules(raw_candidates)
-    raw_system_instruction, prompt_source = load_prompt_text(prompt_file)
+    resolved_prompt_file = prompt_file or get_prompt_file("scout")
+    resolved_pre_prompt_file = pre_triage_prompt_file or get_prompt_file("pre_triage")
+    raw_system_instruction, prompt_source = load_prompt_text(resolved_prompt_file)
     system_instruction = render_prompt_template(raw_system_instruction)
     client = create_genai_client(scout_key)
 
     filtered_candidates, pre_triage_report = run_pre_triage_filter(
         candidates=strict_candidates,
         client=client,
-        prompt_file=pre_triage_prompt_file,
+        prompt_file=resolved_pre_prompt_file,
         max_retries=max_retries,
         enabled=enable_pre_triage,
     )
@@ -3112,9 +3176,10 @@ def run_triage(
                     if action == "append_update" and (
                         prev_meta.get("file_path") or prev_meta.get("canonical_doc") or prev_meta.get("from_firestore")
                     ):
-                        if taiwan_relevant is False or (prev_meta.get("category") == "國際" and not to_edition and taiwan_relevant is not True):
+                        rel_required = bool(get_region_context().get("relevance_required", True))
+                        if taiwan_relevant is False or (rel_required and prev_meta.get("category") == "國際" and not to_edition and taiwan_relevant is not True):
                             skipped_edition_no_progress += 1
-                            print(f"[正刊台灣關聯攔截｜略過 append_update] {matched_fp}（舊刊屬國際或無實質台灣關聯）")
+                            print(f"[正刊地區關聯攔截｜略過 append_update] {matched_fp}（舊刊屬國際或無實質地區關聯）")
                             continue
                         update_key = f"{matched_fp}__update"
                         supp_refs: list[dict[str, Any]] = []

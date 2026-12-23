@@ -27,6 +27,7 @@ from tools.tool_ai import (
     resolve_api_key,
 )
 from pipeline.topic import normalize_perspectives
+from tools.tool_config import get_prompt_file, render_prompt_template
 from tools.tool_filter import (
     clamp_compact_label,
     extract_canonical_publisher,
@@ -362,7 +363,7 @@ def run_edition(
     events: list[dict[str, Any]],
     max_editions_per_run: int = 0,
     writer_model: str = DEFAULT_WRITER_MODEL,
-    edition_prompt_file: str = DEFAULT_EDITION_PROMPT_FILE,
+    edition_prompt_file: str | None = None,
     max_retries: int = 3,
 ) -> dict[str, Any]:
     """
@@ -395,7 +396,9 @@ def run_edition(
         }
 
     writer_key = resolve_api_key("GEMINI_KEY_WRITER", "GEMINI_API_KEY")
-    system_instruction, prompt_source = load_prompt_text(edition_prompt_file)
+    resolved_prompt_file = edition_prompt_file or get_prompt_file("editor")
+    raw_instruction, prompt_source = load_prompt_text(resolved_prompt_file)
+    system_instruction = render_prompt_template(raw_instruction)
     print(f"[Editor 正刊] 模型：{writer_label} | 提示詞：{prompt_source} | 候選：{len(candidates)}")
 
     client = create_genai_client(writer_key)
