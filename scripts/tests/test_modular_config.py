@@ -340,6 +340,43 @@ class TestModularConfig(unittest.TestCase):
         self.assertTrue(normalized[0]["taiwan_relevant"])
         self.assertEqual(normalized[0]["taiwan_link"], "SG transit policy")
 
+    def test_branch_sync_assemble_site_default_online_mode_without_site_config(self) -> None:
+        from pipeline import branch_sync
+
+        os.environ.pop("SITE_CONFIG", None)
+        tool_config.reload_site_config()
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ws = Path(tmpdir)
+            main_docs = ws / "main_docs"
+            archive_dir = ws / "archive_repo"
+            today_dir = ws / "today_repo"
+            main_docs.mkdir()
+            archive_dir.mkdir()
+            today_dir.mkdir()
+            (main_docs / "index.html").write_text("<html><body>OK</body></html>", encoding="utf-8")
+
+            # Case 1: main_docs already has site.config.json and SITE_CONFIG is unset
+            tool_config.export_public_site_config(main_docs)
+            out_site1 = ws / "site_with_existing_cfg"
+            summary1 = branch_sync.assemble_pages_site(main_docs, archive_dir, today_dir, out_site1)
+            self.assertEqual(summary1["site_dir"], out_site1.as_posix())
+            self.assertTrue((out_site1 / "index.html").is_file())
+            self.assertTrue((out_site1 / "site.config.json").is_file())
+
+            # Case 2: main_docs lacks site.config.json and --site-dir is relative from a parent CWD (CI layout)
+            (main_docs / "site.config.json").unlink()
+            orig_cwd = Path.cwd()
+            try:
+                os.chdir(ws)
+                rel_site = Path("_site_rel")
+                branch_sync.assemble_pages_site(Path("main_docs"), Path("archive_repo"), Path("today_repo"), rel_site)
+                self.assertTrue((ws / "_site_rel" / "site.config.json").is_file())
+                exported = json.loads((ws / "_site_rel" / "site.config.json").read_text(encoding="utf-8"))
+                self.assertEqual(exported["brand"]["name"], "臺灣觀聞摘錄")
+            finally:
+                os.chdir(orig_cwd)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,7 @@ import base64
 from datetime import datetime
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -1470,8 +1471,8 @@ def assemble_pages_site(
     merged_status.setdefault("updated_at", (now_dt or now_taipei()).astimezone(_get_tz()).isoformat(timespec="seconds"))
     write_json_file(site_dir / "system_status.json", compact_system_status(merged_status))
 
-    if not (site_dir / "site.config.json").is_file() or os.environ.get("SITE_CONFIG"):
-        export_public_site_config(site_dir)
+    if not (site_dir / "site.config.json").is_file() or (os.environ.get("SITE_CONFIG") or "").strip():
+        export_public_site_config(site_dir.resolve())
 
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
 
