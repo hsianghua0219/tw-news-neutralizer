@@ -9,7 +9,7 @@
 一套以 AI 驅動的新聞多源彙整與去情緒化閱讀系統。<br/>
 透過自動化篩選、跨媒體事件聚類、語意去重與多方觀點整理，降低資訊重複與情緒渲染，建立可追溯的公共新聞紀錄。
 
-<sub>Automated Taiwan News Aggregation · Multi-source Perspectives · Traceable Archive</sub>
+<sub>Automated News Aggregation · Multi-source Perspectives · Traceable Archive</sub>
 
 <p>
   <a href="https://hsianghua0219.github.io/tw-news-neutralizer/"><strong>閱讀網站 ↗</strong></a>
