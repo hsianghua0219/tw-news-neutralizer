@@ -1359,6 +1359,10 @@
     // 若有本機 12 小時內 SWR 快照，立即水合；否則先繪製骨架避免空白等待
     hydrateFromSnapshot();
     pendingDeepLink = typeof parseArticleDeepLink === "function" ? parseArticleDeepLink() : null;
+    if (pendingDeepLink?.fp) {
+      state.activeItemFp = pendingDeepLink.fp;
+      document.body.classList.add("is-focus-reading-mode");
+    }
     syncNavUI();
     measureLayoutMetrics();
     renderIntroDashboard();

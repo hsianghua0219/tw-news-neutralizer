@@ -606,7 +606,7 @@
     `;
   }
 
-  function renderExpandedBody(item) {
+  function renderExpandedBody(item, shareBtnHtml = "") {
     const mediaInfo = typeof window.TonerApp?.extractRssMediaInfo === "function"
       ? window.TonerApp.extractRssMediaInfo(item)
       : null;
@@ -638,6 +638,17 @@
 
     const tags = getTags(item);
     const tagsHtml = renderTopicKeywords(tags);
+    const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>閱讀模式</span></button>`;
+    const tagActionsHtml = `
+      <div class="story-tag-actions-row">
+        ${tagsHtml}
+        <div class="story-inline-actions">
+          ${readerBtnHtml}
+          ${shareBtnHtml}
+        </div>
+      </div>
+    `;
+
     const prevStageHtml = renderPreviousEditionLink(item.previous_edition);
     const bgHtml = formatParagraphsHtml(item.background, "story-paragraph");
     const updatesHtml = renderStageUpdatesBlock(item.updates, item.background);
@@ -649,7 +660,7 @@
 
     return `
       <div class="story-expanded-body is-hydrating-in" itemprop="articleBody">
-        ${tagsHtml}
+        ${tagActionsHtml}
         ${prevStageHtml}
         ${bgHtml ? `<div class="story-background">${bgHtml}</div>` : ""}
         ${updatesHtml}
@@ -1366,8 +1377,9 @@
   }
 
   function renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml = "") {
+    const isFocus = document.body.classList.contains("is-focus-reading-mode");
     return `
-      <nav class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}" aria-label="篇目切換導覽">
+      <nav class="story-footer story-footer--reading${shareBtnHtml && !isFocus ? " has-share" : ""}" aria-label="篇目切換導覽">
         <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
           <span>← 上一篇</span>
         </button>
@@ -1375,10 +1387,8 @@
           <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
             <span>收合</span>
           </button>
-          <button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="切換純淨閱讀排版">
-            <span>閱讀模式</span>
-          </button>
-          ${shareBtnHtml}
+          ${isFocus ? `<button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="退出純淨閱讀排版"><span>退出閱讀</span></button>` : ""}
+          ${isFocus ? "" : shareBtnHtml}
         </div>
         <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
           <span>下一篇 →</span>
@@ -1391,6 +1401,7 @@
     const ctype = getContentType(item);
     const renderCoverSlot = window.TonerApp?.renderCoverSlotHtml;
     const renderExternalMedia = window.TonerApp?.renderExternalRelatedMediaHtml;
+    const shareBtnHtml = renderEditionShareButtonHtml(item, fp, { expanded: true });
 
     if (ctype === "digest") {
       const digestText = item.background || item.digest || item.summary || "";
@@ -1401,6 +1412,16 @@
       const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
       const tagsHtml = renderTopicKeywords(getTags(item));
+      const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>閱讀模式</span></button>`;
+      const tagActionsHtml = `
+        <div class="story-tag-actions-row">
+          ${tagsHtml}
+          <div class="story-inline-actions">
+            ${readerBtnHtml}
+            ${shareBtnHtml}
+          </div>
+        </div>
+      `;
 
       const timeStr = formatTime(item.published_at);
       const isoStr = toSafeIsoDateTime(item.published_at);
@@ -1421,23 +1442,10 @@
       const relatedHtml = renderDigestRelatedLinks(item, prependList);
       const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
 
-      const topActionsHtml = `
-        <div class="story-top-actions">
-          <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
-            <span>收合</span>
-          </button>
-          <button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="切換純淨閱讀排版">
-            <span>閱讀模式</span>
-          </button>
-          ${shareBtnHtml || ""}
-        </div>
-      `;
-
       return `
         <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
-          ${topActionsHtml}
           ${coverHtml}
-          ${tagsHtml}
+          ${tagActionsHtml}
           ${digestParasHtml ? `<div class="story-lead" itemprop="articleBody">${digestParasHtml}</div>` : ""}
           ${
             showStandaloneBtn || externalMediaHtml || relatedHtml
@@ -1450,7 +1458,7 @@
           `
               : ""
           }
-          ${renderReadingNavFooter(fp, prevFp, nextFp)}
+          ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}
         </article>
       `;
     }
@@ -1474,30 +1482,15 @@
         ${renderExpandedBodySkeleton()}
       `;
     } else if (isFull) {
-      bodySectionHtml = renderExpandedBody(detailSource);
+      bodySectionHtml = renderExpandedBody(detailSource, shareBtnHtml);
     } else if (leadText) {
       bodySectionHtml = `<p class="story-lead" itemprop="articleBody">${escapeHtml(leadText)}</p>`;
     }
 
     const isShareTarget = state.highlightedFp === fp;
 
-    const shareBtnHtml = renderEditionShareButtonHtml(detailSource, fp, { expanded: true });
-
-    const topActionsHtml = `
-      <div class="story-top-actions">
-        <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
-          <span>收合</span>
-        </button>
-        <button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="切換純淨閱讀排版">
-          <span>閱讀模式</span>
-        </button>
-        ${shareBtnHtml}
-      </div>
-    `;
-
     return `
       <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
-        ${topActionsHtml}
         ${coverHtml}
         ${bodySectionHtml}
         ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}

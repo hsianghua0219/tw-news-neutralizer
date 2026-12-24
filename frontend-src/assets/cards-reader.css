@@ -556,14 +556,30 @@
   display: none;
 }
 
-.story-top-actions {
+.story-tag-actions-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.story-tag-actions-row .tag-row {
+  margin-bottom: 0;
+}
+
+.story-inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reader-mode-toggle-btn--sm {
+  font-size: 0.76rem;
+  padding: 3px 10px;
+  min-height: 28px;
+  border-radius: var(--radius-sm);
 }
 
 /* 展開內文主體（68ch 最佳閱讀欄寬） */
