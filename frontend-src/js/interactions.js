@@ -706,6 +706,7 @@
       deepLinkUserScrolled = false;
       deepLinkOpenedFp = cleanFp;
       state.highlightedFp = cleanFp;
+      document.body.classList.add("is-focus-reading-mode");
       if (shareHighlightTimerId !== null) {
         clearTimeout(shareHighlightTimerId);
       }
@@ -1004,9 +1005,14 @@
           state.editionDetailExpanded = false;
           document.body.classList.remove("is-focus-reading-mode");
           try {
-            const cleanUrl = window.location.pathname + window.location.search.replace(/[?&]article=[^&]*/, "");
+            const cleanUrl = window.location.pathname + window.location.search.replace(/[?&]article=[^&]*/, "").replace(/[?&]edition=[^&]*/, "").replace(/[?&]file=[^&]*/, "").replace(/^([^?]*)\?&/, "$1?").replace(/\?$/, "");
             window.history.replaceState(null, "", cleanUrl || "./");
           } catch {}
+          if (typeof state.deferredFeedLoader === "function") {
+            const runLoader = state.deferredFeedLoader;
+            state.deferredFeedLoader = null;
+            runLoader();
+          }
           renderStories();
           restoreAfterCollapse(fp);
           return;
@@ -1016,8 +1022,12 @@
         if (readerToggleBtn) {
           e.preventDefault();
           const isFocus = document.body.classList.toggle("is-focus-reading-mode");
-          const labelSpan = readerToggleBtn.querySelector("span");
-          if (labelSpan) labelSpan.textContent = isFocus ? "退出閱讀" : "閱讀模式";
+          if (!isFocus && typeof state.deferredFeedLoader === "function") {
+            const runLoader = state.deferredFeedLoader;
+            state.deferredFeedLoader = null;
+            runLoader();
+          }
+          renderStories();
           if (isFocus) {
             const activeCard = document.querySelector(".story-card.list-active-card");
             if (activeCard) {
@@ -1407,72 +1417,89 @@
     syncEmergencyTickerTimer();
     requestAnimationFrame(syncNavDockState);
 
-    const ncdrPromise = loadNcdrActiveAlerts(() => {
-      renderIntroEmergencyBlock();
-      syncEmergencyTickerTimer();
-      requestAnimationFrame(syncNavDockState);
-    }).catch(() => {
-      state.introEmergencyLoaded = true;
-      renderIntroEmergencyBlock();
-    });
+    const isDeepLinkFocus = Boolean(pendingDeepLink?.fp);
 
-    const weatherPromise = loadOpenMeteoTaiwan7Day(() => {
-      renderIntroWeatherBlock();
-      requestAnimationFrame(syncNavDockState);
-    }).catch(() => {
-      state.introWeatherLoaded = true;
-      renderIntroWeatherBlock();
-    });
+    const startBackgroundFeedsAndDashboard = async () => {
+      const ncdrPromise = loadNcdrActiveAlerts(() => {
+        renderIntroEmergencyBlock();
+        syncEmergencyTickerTimer();
+        requestAnimationFrame(syncNavDockState);
+      }).catch(() => {
+        state.introEmergencyLoaded = true;
+        renderIntroEmergencyBlock();
+      });
 
-    const githubPromise = fetchGitHubRepoInfo().catch(() => null);
-    const statusPromise = loadSystemStatus().catch(() => null);
-    const pubRegistryPromise =
-      typeof loadPublisherRegistry === "function"
-        ? loadPublisherRegistry()
-            .then(() => {
-              renderStories();
-              renderIntroDashboard();
-            })
-            .catch(() => null)
-        : Promise.resolve(null);
+      const weatherPromise = loadOpenMeteoTaiwan7Day(() => {
+        renderIntroWeatherBlock();
+        requestAnimationFrame(syncNavDockState);
+      }).catch(() => {
+        state.introWeatherLoaded = true;
+        renderIntroWeatherBlock();
+      });
 
-    await statusPromise;
-    renderDashboard();
+      const githubPromise = fetchGitHubRepoInfo().catch(() => null);
+      const statusPromise = loadSystemStatus().catch(() => null);
+      const pubRegistryPromise =
+        typeof loadPublisherRegistry === "function"
+          ? loadPublisherRegistry()
+              .then(() => {
+                renderStories();
+                renderIntroDashboard();
+              })
+              .catch(() => null)
+          : Promise.resolve(null);
 
-    const introSummaryPromise = loadIntroDashboardData(() => {
-      renderIntroSummaryBlock();
-      renderIntroWeatherBlock();
-      renderIntroFocusBlock();
-      requestAnimationFrame(syncNavDockState);
-    }).catch(() => {
-      state.introSummaryLoaded = true;
-      renderIntroSummaryBlock();
-    });
-
-    const feedsPromise = loadFeedsAndTopics(async (info) => {
-      if (!(info?.silentIfExpanded && state.activeItemFp)) {
-        renderStories();
-      }
-      renderIntroFocusBlock();
+      await statusPromise;
       renderDashboard();
-      if (pendingDeepLink?.fp) {
-        await tryResolvePendingDeepLink({ isFinalAttempt: false });
-      }
-      requestAnimationFrame(syncNavDockState);
-    }).catch(() => {
-      state.feedsLoaded = true;
-      renderStories();
-      renderIntroFocusBlock();
-    });
 
-    await Promise.all([
-      pubRegistryPromise,
-      introSummaryPromise,
-      feedsPromise,
-      githubPromise,
-      ncdrPromise,
-      weatherPromise,
-    ]);
+      const introSummaryPromise = loadIntroDashboardData(() => {
+        renderIntroSummaryBlock();
+        renderIntroWeatherBlock();
+        renderIntroFocusBlock();
+        requestAnimationFrame(syncNavDockState);
+      }).catch(() => {
+        state.introSummaryLoaded = true;
+        renderIntroSummaryBlock();
+      });
+
+      const feedsPromise = loadFeedsAndTopics(async (info) => {
+        if (!(info?.silentIfExpanded && state.activeItemFp)) {
+          renderStories();
+        }
+        renderIntroFocusBlock();
+        renderDashboard();
+        if (pendingDeepLink?.fp) {
+          await tryResolvePendingDeepLink({ isFinalAttempt: false });
+        }
+        requestAnimationFrame(syncNavDockState);
+      }).catch(() => {
+        state.feedsLoaded = true;
+        renderStories();
+        renderIntroFocusBlock();
+      });
+
+      await Promise.all([
+        pubRegistryPromise,
+        introSummaryPromise,
+        feedsPromise,
+        githubPromise,
+        ncdrPromise,
+        weatherPromise,
+      ]);
+    };
+
+    if (isDeepLinkFocus && !pendingDeepLink) {
+      // 分享連結已直接取得該篇檔案，預設維持閱讀模式不載入清單；待使用者退出閱讀模式再載入
+      state.deferredFeedLoader = () => {
+        startBackgroundFeedsAndDashboard().catch(() => {});
+      };
+      if (typeof loadPublisherRegistry === "function") {
+        await loadPublisherRegistry().catch(() => null);
+      }
+      renderStories();
+    } else {
+      await startBackgroundFeedsAndDashboard();
+    }
 
     renderDashboard();
     renderIntroDashboard();

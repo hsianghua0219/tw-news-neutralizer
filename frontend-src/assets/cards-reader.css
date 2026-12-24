@@ -567,19 +567,30 @@
 
 .story-tag-actions-row .tag-row {
   margin-bottom: 0;
+  flex: 1 1 auto;
 }
 
 .story-inline-actions {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
-.reader-mode-toggle-btn--sm {
-  font-size: 0.76rem;
-  padding: 3px 10px;
-  min-height: 28px;
+.reader-mode-toggle-btn--sm,
+.story-inline-actions .edition-share-btn--expanded {
+  font-size: 0.74rem;
+  padding: 2px 8px;
+  min-height: 26px;
+  height: 26px;
+  line-height: 1;
   border-radius: var(--radius-sm);
+}
+
+.story-inline-actions .edition-share-btn--expanded .icon {
+  width: 13px;
+  height: 13px;
 }
 
 /* 展開內文主體（68ch 最佳閱讀欄寬） */
@@ -1755,18 +1766,43 @@ a.related-report-item:hover .related-report-title {
   gap: 4px;
 }
 
+/* 底部「退出閱讀」按鈕：外部預設隱藏，閱讀模式下顯示 */
+.story-footer--reading .reader-mode-exit-btn {
+  display: none;
+}
+
+body.is-focus-reading-mode .story-footer--reading .reader-mode-exit-btn {
+  display: inline-flex;
+}
+
+body.is-focus-reading-mode .story-footer--reading .edition-share-btn--expanded {
+  display: none;
+}
+
 /* 純淨專注閱讀排版模式 (In-App Focus Reader Mode) */
 body.is-focus-reading-mode {
   background: var(--bg);
 }
 
+body.is-focus-reading-mode #site-header,
 body.is-focus-reading-mode #masthead,
 body.is-focus-reading-mode #intro-dashboard,
+body.is-focus-reading-mode #nav-dock-anchor,
+body.is-focus-reading-mode #nav-spacer,
+body.is-focus-reading-mode #slot-nav,
 body.is-focus-reading-mode .publication-tabs-dock,
+body.is-focus-reading-mode .section-header-row,
 body.is-focus-reading-mode .category-bar,
+body.is-focus-reading-mode #timeline-zoom-bar,
+body.is-focus-reading-mode .digest-group,
 body.is-focus-reading-mode .list-two-line,
+body.is-focus-reading-mode .story-scroll-sentinel,
 body.is-focus-reading-mode footer {
   display: none !important;
+}
+
+body.is-focus-reading-mode .story-list {
+  gap: 0;
 }
 
 body.is-focus-reading-mode .story-card.list-active-card {
@@ -1780,7 +1816,7 @@ body.is-focus-reading-mode .story-card.list-active-card {
 
 body.is-focus-reading-mode .story-gradient-cover {
   border-radius: var(--radius-md);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 body.is-focus-reading-mode .story-paragraph {
@@ -1793,6 +1829,12 @@ body.is-focus-reading-mode .story-paragraph {
 body.is-focus-reading-mode .reading-nav-prev,
 body.is-focus-reading-mode .reading-nav-next {
   display: none;
+}
+
+body.is-focus-reading-mode .story-footer--reading {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 16px;
 }
 
 body.is-focus-reading-mode .reader-mode-toggle-btn {

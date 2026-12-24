@@ -638,7 +638,7 @@
 
     const tags = getTags(item);
     const tagsHtml = renderTopicKeywords(tags);
-    const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>閱讀模式</span></button>`;
+    const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>${document.body.classList.contains("is-focus-reading-mode") ? "退出閱讀" : "閱讀"}</span></button>`;
     const tagActionsHtml = `
       <div class="story-tag-actions-row">
         ${tagsHtml}
@@ -1377,9 +1377,8 @@
   }
 
   function renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml = "") {
-    const isFocus = document.body.classList.contains("is-focus-reading-mode");
     return `
-      <nav class="story-footer story-footer--reading${shareBtnHtml && !isFocus ? " has-share" : ""}" aria-label="篇目切換導覽">
+      <nav class="story-footer story-footer--reading${shareBtnHtml ? " has-share" : ""}" aria-label="篇目切換導覽">
         <button type="button" class="action-btn reading-nav-prev" data-nav-story-fp="${escapeHtml(prevFp)}" ${prevFp ? "" : "disabled"}>
           <span>← 上一篇</span>
         </button>
@@ -1387,8 +1386,10 @@
           <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
             <span>收合</span>
           </button>
-          ${isFocus ? `<button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="退出純淨閱讀排版"><span>退出閱讀</span></button>` : ""}
-          ${isFocus ? "" : shareBtnHtml}
+          <button type="button" class="action-btn reader-mode-toggle-btn reader-mode-exit-btn" data-toggle-reader-mode title="退出純淨閱讀排版">
+            <span>退出閱讀</span>
+          </button>
+          ${shareBtnHtml}
         </div>
         <button type="button" class="action-btn reading-nav-next" data-nav-story-fp="${escapeHtml(nextFp)}" ${nextFp ? "" : "disabled"}>
           <span>下一篇 →</span>
@@ -1412,7 +1413,7 @@
       const externalMediaHtml = typeof renderExternalMedia === "function" ? renderExternalMedia(item) : "";
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
       const tagsHtml = renderTopicKeywords(getTags(item));
-      const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>閱讀模式</span></button>`;
+      const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>${document.body.classList.contains("is-focus-reading-mode") ? "退出閱讀" : "閱讀"}</span></button>`;
       const tagActionsHtml = `
         <div class="story-tag-actions-row">
           ${tagsHtml}
@@ -1662,6 +1663,7 @@
       list.length > visibleList.length ||
       (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length > 0);
 
+    const isFocusReading = document.body.classList.contains("is-focus-reading-mode");
     const blocks = [];
     let digestBuffer = [];
     const flushDigests = () => {
@@ -1671,29 +1673,44 @@
     };
 
     const itemByFp = new Map();
-    visibleList.forEach((item, idx) => {
-      const fp = String(item.fp || `item-${idx}`);
-      itemByFp.set(fp, item);
-      if (state.activeItemFp === fp) {
-        flushDigests();
-        const prevItem = idx > 0 ? list[idx - 1] : null;
-        const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
-        const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
-        const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
-        blocks.push(renderExpandedActiveCard(item, fp, prevFp, nextFp));
-        return;
-      }
-      if (getContentType(item) === "edition") {
-        flushDigests();
-        blocks.push(renderTwoLineEditionRow(item, fp));
+    if (isFocusReading && activeFp) {
+      const activeIdx = list.findIndex((it, i) => String(it.fp || `item-${i}`) === activeFp);
+      if (activeIdx >= 0) {
+        const activeItem = list[activeIdx];
+        itemByFp.set(activeFp, activeItem);
+        const prevItem = activeIdx > 0 ? list[activeIdx - 1] : null;
+        const nextItem = activeIdx < list.length - 1 ? list[activeIdx + 1] : null;
+        const prevFp = prevItem ? String(prevItem.fp || `item-${activeIdx - 1}`) : "";
+        const nextFp = nextItem ? String(nextItem.fp || `item-${activeIdx + 1}`) : "";
+        blocks.push(renderExpandedActiveCard(activeItem, activeFp, prevFp, nextFp));
       } else {
-        digestBuffer.push(renderTwoLineDigestRow(item, fp));
+        blocks.push(renderStoryListSkeleton(1));
       }
-    });
-    flushDigests();
+    } else {
+      visibleList.forEach((item, idx) => {
+        const fp = String(item.fp || `item-${idx}`);
+        itemByFp.set(fp, item);
+        if (state.activeItemFp === fp) {
+          flushDigests();
+          const prevItem = idx > 0 ? list[idx - 1] : null;
+          const nextItem = idx < list.length - 1 ? list[idx + 1] : null;
+          const prevFp = prevItem ? String(prevItem.fp || `item-${idx - 1}`) : "";
+          const nextFp = nextItem ? String(nextItem.fp || `item-${idx + 1}`) : "";
+          blocks.push(renderExpandedActiveCard(item, fp, prevFp, nextFp));
+          return;
+        }
+        if (getContentType(item) === "edition") {
+          flushDigests();
+          blocks.push(renderTwoLineEditionRow(item, fp));
+        } else {
+          digestBuffer.push(renderTwoLineDigestRow(item, fp));
+        }
+      });
+      flushDigests();
 
-    if (hasMoreStories) {
-      blocks.push(`<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>`);
+      if (hasMoreStories) {
+        blocks.push(`<div id="story-scroll-sentinel" class="story-scroll-sentinel" aria-hidden="true"></div>`);
+      }
     }
 
     els.storyList.innerHTML = blocks.join("");
