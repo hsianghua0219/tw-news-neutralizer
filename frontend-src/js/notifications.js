@@ -1,4 +1,21 @@
 (() => {
+  const isOnline = !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(window.location.hostname || "") && window.location.protocol !== "file:";
+  if (isOnline) {
+    if (typeof document !== "undefined") {
+      const removeNotifUi = () => {
+        for (const el of document.querySelectorAll("[data-notif-open], #notif-settings-dialog")) {
+          if (el) el.remove();
+        }
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", removeNotifUi);
+      } else {
+        removeNotifUi();
+      }
+    }
+    return;
+  }
+
   const NOTIF_PREFS_KEY = "toner_notif_prefs_v1";
   const NOTIF_STATE_KEY = "toner_notif_state_v1";
   const CHECK_INTERVAL_MS = 10 * 60 * 1000;
