@@ -1421,8 +1421,21 @@
       const relatedHtml = renderDigestRelatedLinks(item, prependList);
       const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
 
+      const topActionsHtml = `
+        <div class="story-top-actions">
+          <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
+            <span>收合</span>
+          </button>
+          <button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="切換純淨閱讀排版">
+            <span>閱讀模式</span>
+          </button>
+          ${shareBtnHtml || ""}
+        </div>
+      `;
+
       return `
         <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
+          ${topActionsHtml}
           ${coverHtml}
           ${tagsHtml}
           ${digestParasHtml ? `<div class="story-lead" itemprop="articleBody">${digestParasHtml}</div>` : ""}
@@ -1470,8 +1483,21 @@
 
     const shareBtnHtml = renderEditionShareButtonHtml(detailSource, fp, { expanded: true });
 
+    const topActionsHtml = `
+      <div class="story-top-actions">
+        <button type="button" class="action-btn action-btn--primary reading-nav-collapse" data-list-collapse="${escapeHtml(fp)}" title="收合並返回列表">
+          <span>收合</span>
+        </button>
+        <button type="button" class="action-btn reader-mode-toggle-btn" data-toggle-reader-mode title="切換純淨閱讀排版">
+          <span>閱讀模式</span>
+        </button>
+        ${shareBtnHtml}
+      </div>
+    `;
+
     return `
       <article class="story-card list-active-card ${isFull && !isLoadingDetail ? "is-expanded" : ""} ${isShareTarget ? "is-share-target" : ""} is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
+        ${topActionsHtml}
         ${coverHtml}
         ${bodySectionHtml}
         ${renderReadingNavFooter(fp, prevFp, nextFp, shareBtnHtml)}

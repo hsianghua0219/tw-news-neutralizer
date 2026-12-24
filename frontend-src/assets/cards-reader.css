@@ -556,11 +556,21 @@
   display: none;
 }
 
+.story-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
 /* 展開內文主體（68ch 最佳閱讀欄寬） */
 .story-expanded-body {
   margin-top: 12px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--border);
+  padding-top: 4px;
+  border-top: none;
 }
 
 .story-background {
