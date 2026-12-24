@@ -176,6 +176,11 @@
 
   function savePrefs(prefs) {
     saveJsonStorage(NOTIF_PREFS_KEY, prefs);
+    fetch("/api/notifications/config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(prefs),
+    }).catch(() => {});
   }
 
   function getLocalTimeInfo(dateObj = new Date()) {
@@ -1119,10 +1124,24 @@
     }
   }
 
-  function initNotifications() {
+  async function initNotifications() {
     bindNotificationUI();
     syncNotificationUI();
     startScheduler();
+    try {
+      const res = await fetch("/api/notifications/config");
+      if (res.ok) {
+        const cfg = await res.json();
+        if (cfg && typeof cfg === "object") {
+          const localPrefs = loadPrefs();
+          if (cfg.enabled !== undefined && cfg.enabled !== localPrefs.enabled) {
+            localPrefs.enabled = Boolean(cfg.enabled);
+            saveJsonStorage(NOTIF_PREFS_KEY, localPrefs);
+            syncNotificationUI();
+          }
+        }
+      }
+    } catch {}
   }
 
   window.TonerApp = Object.assign(window.TonerApp || {}, {

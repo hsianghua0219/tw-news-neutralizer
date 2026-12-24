@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "mode": "cold",
+  "capFrequency": "hourly",
+  "dailyCap": 4,
+  "windows": {
+    "morning": true,
+    "lunch": true,
+    "dinner": true,
+    "day_all": false,
+    "night": false
+  },
+  "types": {
+    "topicOrEdition": true,
+    "emergency": true
+  },
+  "emergencyOutsideWindow": true,
+  "isOnlinePreview": false,
+  "sentTodayCount": 0,
+  "dayKey": "",
+  "lastSentAt": ""
+}
