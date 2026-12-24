@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated_at": "2026-12-23T04:51:48+08:00",
+  "updated_at": "2026-12-24T01:16:59+08:00",
   "topics": [
     {
       "id": "iss_20261222_052503_7",
@@ -260,11 +260,17 @@
       "category": "政策",
       "tag": "總預算",
       "issue_title": "立院通過普發一萬動支案 府院籌備農曆年前發放",
-      "summary": "據聯合新聞網與風傳媒報導，明年度總預算尚在立院委員會審查，牽動國防、AI建設、地方補助與2,357億元普發現金。賴清德總統籲加快審查，藍委建議依《預算法》先動支普發現金，財政部與主計總處則指整體通過較佳，凸顯預算審議機制之權衡。；立法院會二讀表決通過藍黨團提出的116年度總預算普發現金1萬元「先予動支案」，涉及金額2,357億餘元。表決中藍營憑人數優勢通過、白營投反對、綠營棄權。總統賴清德指示行政院做好農曆年前發放準備，府方則呼籲立院於明年1月5日前完成總預算整體三讀。",
+      "summary": "據聯合新聞網與風傳媒報導，明年度總預算尚在立院委員會審查，牽動國防、AI建設、地方補助與2,357億元普發現金。賴清德總統籲加快審查，藍委建議依《預算法》先動支普發現金，財政部與主計總處則指整體通過較佳，凸顯預算審議機制之權衡。立法院會二讀表決通過藍黨團提出的116年度總預算普發現金1萬元「先予動支案」，涉及金額2,357億餘元。表決中藍營憑人數優勢通過、白營投反對、綠營棄權。總統賴清德指示行政；行政院拍板明年1月20日起開放登記普發現金一萬元，預計1月26日陸續發放入帳。",
       "created_at": "2026-12-17T04:02:55+08:00",
-      "updated_at": "2026-12-19T01:24:40+08:00",
-      "report_count": 12,
+      "updated_at": "2026-12-24T01:16:59+08:00",
+      "report_count": 13,
       "perspectives": [
+        {
+          "actor": "行政院",
+          "points": [
+            "公佈普發現金一萬元發放時程，規劃於1月20日開放線上登記、1月26日開始發放入帳，期盼於農曆年前完成發放以促進內需消費。"
+          ]
+        },
         {
           "actor": "執政黨與政府（總統府／行政院）",
           "points": [
@@ -300,29 +306,18 @@
         }
       ],
       "reflection": [
-        "預算先予動支機制旨在因應緊急需求，本次將特別給付劃入個案動支，折射出立法權對施政優先順序的干預與預算編列的結構性角力。",
-        "政策在「儘早共享經濟成果」與「恪守財政紀律與完整審查機制」之間面臨權衡，如何確保發放作業順暢且不擠壓其他國政預算實施為關鍵。",
-        "明年1月5日前總預算案是否能如期三讀？相關動支資金撥付流程與系統建置能否在春節前順利完成？"
+        "發放系統的資安防護與分流機制能否因應瞬間流量，並防範詐騙集團藉機行騙。",
+        "特別預算編列發放對國家長期財政結構及通膨壓力可能帶來的衝擊與影響。",
+        "後續需觀察開放登記後的系統運作效率、發放完成率及發放資金對民生消費的實質刺激。"
       ],
       "source_fps": [
         "1217_總預算案_審查進度",
         "1218_立院總預算_普發一萬",
         "1217_總預算案_新階段",
-        "1218_立院總預算_新階段"
+        "1218_立院總預算_新階段",
+        "1223_普發一萬_行政院"
       ],
       "external_links": [
-        {
-          "title": "明年度總預算卡關委員會 賴清德籲加速審查 藍委建請普發現金預算先動支",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85eU5kdHlpbloxUXQxNnRjRDl3NTh3TG9KbEZRbWJGeU9mWFp3Zl9vMjFuYnctVmdrRjA4dVBMYWNQQU0wby1RejBKS3JaWVVCemJ5T0Rkdw?oc=5"
-        },
-        {
-          "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4f501402699744be60cfa50b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw"
-        },
-        {
-          "title": "過年前能領到普發1萬? 藍委提一建議「總預算沒過也能發」財政部長態度曝光",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4f501402699744be60cfa50b7&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%258E%25E5%25B9%25B4%25E5%2589%258D%25E8%2583%25BD%25E9%25A0%2598%25E5%2588%25B0%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC-%25E8%2597%258D%25E5%25A7%2594%25E6%258F%2590%25E4%25B8%2580%25E5%25BB%25BA%25E8%25AD%25B0-%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%25B2%2592%25E9%2581%258E%25E4%25B9%259F%25E8%2583%25BD%25E7%2599%25BC-%25E8%25B2%25A1%25E6%2594%25BF%25E9%2583%25A8%25E9%2595%25B7%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%25E5%2585%2589%2far-AA2jH5Ft&c=1691359783763125855&mkt=zh-tw"
-        },
         {
           "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4f501402699744be60cfa50b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw"
@@ -376,6 +371,40 @@
           "source": "聯合新聞網",
           "title": "台中普發現金5萬「分期付款」？何欣純重申：有盈餘不舉債落實政見",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d72482f46a58afb2467f21caeb9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7325%2f9949588&c=11355595723558342626&mkt=zh-tw"
+        },
+        {
+          "title": "行政院拍板普發一萬現金 預計1月20日開放登記",
+          "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxONjlZRkNRa2Q0YzRlUjZIUnBuMnNjdUlkdnlUSTNCQmRsMkVJQjdSeFg0LWw5WkJtYjg3MmhEa0tIdlpOaFgyOTJ5SFB0MlI1T3o0VjFkNGh3UjQ4ZzAxNVo4a0RaSEhPOHRlQW9KZWRKQ3BaTHpLbFlyVl9iSzhQUm5uSHBqWEZGV0Q2a0ZtWnZVWktJVDdnMTRaQk1iSGh1QTJpOUhJNURlNGlhVXVrci04d3o4aEhPR19kSUttV21zcUFqbnZuWG9xT2tZV1lIbG11bFlhTVRJY2ZJeGRRdzhjaDA0Y0VaTVlLd1hsbWRFNEFOblgycHY1elk1eHBWSm1jUG1fTmZCRW94Rkh3UzFJY2l1UmMxQnM5ZEI3bTdZZHdQSmpyYThJYWNycE1IaG1mc2ZFWTc1cmUwSHZVSmdmV051eVFVcVRucQ?oc=5"
+        },
+        {
+          "source": "今周刊",
+          "title": "天氣／25度倒數2天「低溫再破10度」！強烈大陸冷氣團直逼寒流級、聖誕連假濕冷轉乾冷10日報先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c02354345421c81b3b8d3112f1543&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
+        },
+        {
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "全台暴跌探10℃ 首波挑戰強烈大陸冷氣團！最冷時刻曝",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c02354345421c81b3b8d3112f1543&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2585%25A8%25E5%258F%25B0%25E6%259A%25B4%25E8%25B7%258C%25E6%258E%25A210-%25E9%25A6%2596%25E6%25B3%25A2%25E6%258C%2591%25E6%2588%25B0%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-%25E6%259C%2580%25E5%2586%25B7%25E6%2599%2582%25E5%2588%25BB%25E6%259B%259D%2far-AA2jGN4S&c=1038545405139431771&mkt=zh-tw"
+        },
+        {
+          "source": "三立新聞網",
+          "title": "強烈大陸冷氣團襲！明入夜「快速南侵」 最凍時刻曝光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c02354345421c81b3b8d3112f1543&url=https%3a%2f%2fwww.setn.com%2fnews%2f1957877&c=9178672575044817827&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "聖誕3天連假寒流確定來襲！氣象署：台中以北最低溫8度、非常濕冷",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c023588c94e07a703307cf290a6c6&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903025&c=14115607798794441454&mkt=zh-tw"
+        },
+        {
+          "source": "三立新聞網",
+          "title": "一圖曝台灣成凍番薯 氣象署低溫預測來了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c023588c94e07a703307cf290a6c6&url=https%3a%2f%2fwww.setn.com%2fnews%2f1959644&c=18067437592300077040&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "周五連假起寒流恐報到急凍 先濕冷後乾冷探10度 氣象署揭最冷時段",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c023588c94e07a703307cf290a6c6&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9957213&c=2453522629835835718&mkt=zh-tw"
         }
       ]
     },
