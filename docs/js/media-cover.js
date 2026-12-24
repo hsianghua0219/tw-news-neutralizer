@@ -5,7 +5,7 @@
         <div class="story-gradient-cover-head">
           <div class="story-gradient-head-left">
             <span class="story-gradient-badge" hidden>\u793A\u610F\u5716</span>
-            <span class="story-gradient-tag">${b(i)} \xB7 ${b(p)}</span>
+            <span class="story-gradient-tag">${b(i?`${i} \xB7 ${p}`:p)}</span>
           </div>
           <div class="story-gradient-head-right">
             ${r}

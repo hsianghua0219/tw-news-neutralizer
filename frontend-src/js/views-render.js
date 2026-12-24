@@ -1031,6 +1031,16 @@
     `;
   }
 
+  function formatReflectionItemHtml(raw) {
+    const html = formatParagraphsHtml(raw, "topic-para");
+    if (!html) return "";
+    // 去掉 [小標題] 或 【小標題】 外框括號並加上粗體樣式（formatParagraphsHtml 已先做 escapeHtml）
+    return html.replace(
+      /[\[【]([^\[\]【】\n]{1,48})[\]】]/g,
+      '<strong class="reflection-subheading">$1</strong>'
+    );
+  }
+
   function renderTopicReflectionBlock(reflList) {
     if (!Array.isArray(reflList) || !reflList.length) return "";
     return `
@@ -1038,13 +1048,11 @@
         <h4 class="detail-subheading">延伸思考與觀察</h4>
         <div class="topic-reflection-list">
           ${reflList
-            .map(
-              (r) => `
-            <div class="topic-reflection-item">
-              ${formatParagraphsHtml(r, "topic-para")}
-            </div>
-          `
-            )
+            .map((r) => {
+              const inner = formatReflectionItemHtml(r);
+              return inner ? `<div class="topic-reflection-item">${inner}</div>` : "";
+            })
+            .filter(Boolean)
             .join("")}
         </div>
       </div>
@@ -1295,7 +1303,6 @@
       <div class="list-two-line list-two-line--edition edition-preview-card" data-fp="${escapeHtml(fp)}">
         <button type="button" class="edition-card-trigger" data-list-open="${escapeHtml(fp)}">
           <div class="edition-card-meta">
-            <span class="edition-kicker">多源彙整</span>
             ${renderSoftPill(cat, "edition-cat-pill")}
             ${srcCount > 0 ? `<span class="story-source-count">${srcCount} 則來源</span>` : ""}
             ${timeStr ? `<time class="edition-card-time story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""}>${escapeHtml(timeStr)}</time>` : ""}
@@ -1443,19 +1450,27 @@
       const relatedHtml = renderDigestRelatedLinks(item, prependList);
       const showStandaloneBtn = !externalMediaHtml && primaryLink && isSafeHttpUrl(primaryLink.url);
 
+      const digestHasTags = getTags(item).length > 0;
+      const digestClass = "story-card list-active-card list-active-card--digest is-hydrating-in";
       return `
-        <article class="story-card list-active-card is-hydrating-in" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
+        <article class="${digestClass}" data-fp="${escapeHtml(fp)}" itemscope itemtype="https://schema.org/NewsArticle">
           ${coverHtml}
-          ${tagActionsHtml}
-          ${digestParasHtml ? `<div class="story-lead" itemprop="articleBody">${digestParasHtml}</div>` : ""}
+          <div class="story-tag-actions-row${digestHasTags ? "" : " is-tags-empty"}">
+            ${tagsHtml}
+            <div class="story-inline-actions">
+              ${readerBtnHtml}
+              ${shareBtnHtml}
+            </div>
+          </div>
+          ${digestParasHtml ? `<div class="story-background story-digest-body" itemprop="articleBody">${digestParasHtml}</div>` : ""}
           ${
             showStandaloneBtn || externalMediaHtml || relatedHtml
               ? `
-            <footer class="story-footer story-footer--digest">
+            <div class="story-footer--digest">
               ${showStandaloneBtn ? renderExternalLinkHtml(primaryLink.url, primaryLink.publisher) : ""}
               ${externalMediaHtml}
               ${relatedHtml}
-            </footer>
+            </div>
           `
               : ""
           }
@@ -1473,7 +1488,7 @@
     const isoStr = toSafeIsoDateTime(detailSource.published_at);
     const extraMeta = `<time class="story-time"${isoStr ? ` datetime="${escapeHtml(isoStr)}"` : ""} itemprop="datePublished">${escapeHtml(timeStr)}</time><span class="story-source-count">${srcCount} 則來源</span>`;
     const coverHtml = typeof renderCoverSlot === "function"
-      ? renderCoverSlot(detailSource, fp, "多源彙整", extraMeta, { headingTag: "h1", itemprop: "headline" })
+      ? renderCoverSlot(detailSource, fp, "", extraMeta, { headingTag: "h1", itemprop: "headline" })
       : "";
 
     let bodySectionHtml = "";

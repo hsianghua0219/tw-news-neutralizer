@@ -2085,7 +2085,7 @@
         <div class="story-gradient-cover-head">
           <div class="story-gradient-head-left">
             <span class="story-gradient-badge" hidden>示意圖</span>
-            <span class="story-gradient-tag">${escapeHtml(badgePrefix)} · ${escapeHtml(primaryTag)}</span>
+            <span class="story-gradient-tag">${escapeHtml(badgePrefix ? `${badgePrefix} · ${primaryTag}` : primaryTag)}</span>
           </div>
           <div class="story-gradient-head-right">
             ${extraMetaHtml}
