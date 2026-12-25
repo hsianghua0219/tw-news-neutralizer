@@ -1,7 +1,75 @@
 {
   "v": 2,
-  "updated_at": "2026-12-24T01:16:59+08:00",
+  "updated_at": "2026-12-25T01:44:43+08:00",
   "topics": [
+    {
+      "id": "iss_20261225_014443_8",
+      "category": "民生",
+      "tag": "勞動權益",
+      "issue_title": "家事移工權益與照護空窗爭議 勞動部擬修法",
+      "summary": "家事移工團體訴求納入勞基法與調薪，勞動部預計修訂《就業服務法》取消雇主30天遞補等待期並研擬長照改革。",
+      "created_at": "2026-12-25T01:44:43+08:00",
+      "updated_at": "2026-12-25T01:44:43+08:00",
+      "report_count": 1,
+      "perspectives": [
+        {
+          "actor": "家事移工與勞工團體",
+          "points": [
+            "訴求將家庭看護工全面納入《勞動基準法》保障，享有法定基本工資、合理工時規範與例休假權益，改善長年被邊緣化的勞動條件。"
+          ]
+        },
+        {
+          "actor": "勞動部",
+          "points": [
+            "預計於明年1月提出《就業服務法》修正草案，擬取消家庭雇主申請遞補移工的30天法定等待期，並配合衛福部研擬長照配套改革方案。"
+          ]
+        }
+      ],
+      "reflection": [
+        "檢視家事移工長期排除於《勞基法》外之歷史背景，以及高齡化社會下家庭照護責任高度依賴外籍移工的結構性困境。",
+        "權衡重度失能家庭面臨的照顧空窗壓力與移工勞動權益保障，評估短期替代人力資源與長照體系的銜接可行性。",
+        "後續觀察《就業服務法》修正草案於立院審議進度，以及政府如何提供雇主與移工雙贏的長照政策配套措施。"
+      ],
+      "source_fps": [
+        "1221_移工勞權_長照爭議"
+      ],
+      "external_links": [
+        {
+          "title": "家事移工遊行訴求納勞基法與調薪 勞動部擬推出長照改革方案",
+          "url": "https://news.google.com/rss/articles/CBMikwRBVV95cUxPWU8zMDVyVHU3UWxNTk1rSDhld2FfYTNlYnRqU25kbUNINV9XdF9RMXRZMVlGZlRaOFRMV1RKclZ6ZlRVQTdmcjlYbno1QjJFMUxhZ0F3ZmpBODMyaFZXYXFOYTRfUUtncXJmeXNyZ0w5QXNYb2xDdjQ5WWwyQ2ZjT3VmdWhTMkMyVTlCT1FhZTZPN01kY3VEY1AtOHFOdW5nLXNGMnE4cjlhVEVvUGZSNFlfWGZMSlV4WUdQTmRRbVFDZy1ldGhFcUlqa3daQnlmME45ZjJ4TzRzUlIzWThxTnJzZnBHWVExVi04MWF5UThYYVVtVmVhQmtiRS1LTVhBV0J6VUtCcUlWd3FIWXduc1Q4V2pTNlZId2xrdmdIZUV6M2VSMl9mX2NCLWZPMEN1TXhHMm5yb3o2bFYtUDNCcFh4Nk40N3h4b1EzUDllcVVDc2tWUzBVT0w2NEUwUHlzYmJ0eUNMTnFoV1paOU44Zl9tcGViTXdzYTVLZmFwNFR6NjlmOUNYMmRxaVpHbjA4TW9HT0xmUV9PLUhiWDh3TDBsWlJvMGtrVnpLNHFMVFdhNVpvVDlDOE01RzllejhMQUpTUjUzVVM1bU12dEFjb1c3ZVJrbHRPTFZBcDBtSEdhWU5NQXNpdFhjM1ZfRUFObl9HNEFDcnNQbk9jdm0yZzNPeHFTQ2Nva0l2Mlo4X1dDdVU?oc=5"
+        },
+        {
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "強烈大陸冷氣團週五南下! 金門週末恐跌破10度 還要留意降雨",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a29d25346cdb2be5b9e0c46fcc9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E9%2580%25B1%25E4%25BA%2594%25E5%258D%2597%25E4%25B8%258B-%25E9%2587%2591%25E9%2596%2580%25E9%2580%25B1%25E6%259C%25AB%25E6%2581%2590%25E8%25B7%258C%25E7%25A0%25B410%25E5%25BA%25A6-%25E9%2582%2584%25E8%25A6%2581%25E7%2595%2599%25E6%2584%258F%25E9%2599%258D%25E9%259B%25A8%2far-AA2keFDy&c=13008006725129314127&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "明天天氣回溫至周四 聖誕節強烈大陸冷氣團南下 周末中部以北探10℃",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a29d25346cdb2be5b9e0c46fcc9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2598%258E%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E5%259B%259E%25E6%25BA%25AB%25E8%2587%25B3%25E5%2591%25A8%25E5%259B%259B-%25E8%2581%2596%25E8%25AA%2595%25E7%25AF%2580%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E5%2591%25A8%25E6%259C%25AB%25E4%25B8%25AD%25E9%2583%25A8%25E4%25BB%25A5%25E5%258C%2597%25E6%258E%25A210%25E2%2584%2583-102337730.html&c=13047231584786832487&mkt=zh-tw"
+        },
+        {
+          "source": "中央通訊社 on MSN",
+          "title": "12月25日起強烈大陸冷氣團南下 請農友採取防寒措施及注意保暖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a29d25346cdb2be5b9e0c46fcc9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f12%25E6%259C%258825%25E6%2597%25A5%25E8%25B5%25B7%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E8%25AB%258B%25E8%25BE%25B2%25E5%258F%258B%25E6%258E%25A1%25E5%258F%2596%25E9%2598%25B2%25E5%25AF%2592%25E6%258E%25AA%25E6%2596%25BD%25E5%258F%258A%25E6%25B3%25A8%25E6%2584%258F%25E4%25BF%259D%25E6%259A%2596%2far-AA2kfXn2&c=17226281546072031462&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "天氣／聖誕節雪崩式降溫！氣象署：寒流雨下2天 週末北部跌破8度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903456&c=17316940561158314106&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "18縣市「低溫特報」！氣象署：明寒流跌破6度 台中以北非常寒冷",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903421&c=12052625058969392243&mkt=zh-tw"
+        },
+        {
+          "source": "自由時報電子報",
+          "title": "首波寒流到！週五白天氣溫一路降 先濕後乾「低溫剩8度」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaipei%2fbreakingnews%2f5682984&c=107766465263203503&mkt=zh-tw"
+        }
+      ]
+    },
     {
       "id": "iss_20261222_052503_7",
       "category": "社會",
