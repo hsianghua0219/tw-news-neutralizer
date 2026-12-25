@@ -736,7 +736,7 @@
   color: var(--notice-fg);
 }
 
-/* 網友熱門說法（原文前百字片段與導外省略號） */
+/* 網友熱評（原文前百字片段與導外省略號） */
 .community-comments-panel {
   border-top: 1px dashed var(--border);
   margin-top: 14px;

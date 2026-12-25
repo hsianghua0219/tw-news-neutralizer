@@ -37,14 +37,36 @@ from tools.tool_config import (
 )
 
 MAX_COMMENT_SNIPPET_CHARS = 100
-DEFAULT_MAX_CANDIDATES_PER_PLATFORM = 4
-DEFAULT_MAX_TOTAL_CANDIDATES = 8
-DEFAULT_MAX_KEPT_COMMENTS = 6
+DEFAULT_MAX_CANDIDATES_PER_PLATFORM = 5
+DEFAULT_MAX_TOTAL_CANDIDATES = 5
+DEFAULT_MAX_KEPT_COMMENTS = 5
 DEFAULT_MAX_YT_VIDEOS = 2
 DEFAULT_MAX_PTT_BOARDS = 3
 DEFAULT_MAX_PTT_POSTS_PER_BOARD = 2
+DEFAULT_MAX_BAHAMUT_BOARDS = 2
 DEFAULT_PTT_BOARDS: tuple[str, ...] = ("Gossiping", "Stock", "Tech_Job", "Lifeismoney")
+DEFAULT_BAHAMUT_BOARDS: tuple[int, ...] = (60561, 60030, 60559, 60545)
+_BAHAMUT_BOARD_LABELS: dict[int, str] = {
+    60561: "職場",
+    60030: "電腦應用",
+    60559: "手機",
+    60545: "汽機車",
+}
 DEFAULT_COMMENT_FILTER_PROMPT = "prompts/comment_filter.md"
+
+_SUPPORTED_PLATFORMS: tuple[str, ...] = ("youtube", "ptt", "plurk", "bahamut")
+_PLATFORM_ID_PREFIX: dict[str, str] = {
+    "youtube": "YT",
+    "ptt": "PTT",
+    "plurk": "PLK",
+    "bahamut": "BH",
+}
+_PLATFORM_DEFAULT_LABEL: dict[str, str] = {
+    "youtube": "YouTube",
+    "ptt": "PTT",
+    "plurk": "Plurk 噗浪",
+    "bahamut": "巴哈姆特",
+}
 
 _ALLOWED_YOUTUBE_HOSTS = frozenset({
     "youtube.com",
@@ -56,9 +78,16 @@ _ALLOWED_PTT_HOSTS = frozenset({
     "www.ptt.cc",
     "ptt.cc",
 })
+_ALLOWED_PLURK_HOSTS = frozenset({
+    "www.plurk.com",
+    "plurk.com",
+})
+_ALLOWED_BAHAMUT_HOSTS = frozenset({
+    "forum.gamer.com.tw",
+})
 _SAFE_BOARD_RE = re.compile(r"^[A-Za-z0-9_\-]{2,32}$")
 _SAFE_YT_ID_RE = re.compile(r"^[A-Za-z0-9_\-]{6,20}$")
-_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT)\d{1,3}$")
+_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT|PLK|BH)\d{1,3}$")
 _URL_ONLY_RE = re.compile(r"^(?:https?://\S+\s*)+$", re.IGNORECASE)
 _INVISIBLE_CHARS_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _PTT_TRIVIAL_SET = frozenset({
@@ -161,8 +190,42 @@ def is_safe_ptt_url(url: str) -> bool:
     )
 
 
+def is_safe_plurk_url(url: str) -> bool:
+    """嚴格驗證是否為允許的 Plurk 噗浪 HTTPS 單篇貼文連結。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    return (
+        parsed.scheme == "https"
+        and (parsed.hostname or "").lower() in _ALLOWED_PLURK_HOSTS
+        and bool(re.fullmatch(r"/p/[0-9a-zA-Z]+", parsed.path))
+    )
+
+
+def is_safe_bahamut_url(url: str) -> bool:
+    """嚴格驗證是否為允許的巴哈姆特哈啦區 HTTPS 討論串連結。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _ALLOWED_BAHAMUT_HOSTS:
+        return False
+    if parsed.path != "/C.php":
+        return False
+    qs = parsed.query or ""
+    return bool(re.search(r"(?:^|&)bsn=\d+(?:&|$)", qs) and re.search(r"(?:^|&)snA=\d+(?:&|$)", qs))
+
+
 def _is_safe_comment_external_url(url: str) -> bool:
-    return is_safe_youtube_url(url) or is_safe_ptt_url(url)
+    return (
+        is_safe_youtube_url(url)
+        or is_safe_ptt_url(url)
+        or is_safe_plurk_url(url)
+        or is_safe_bahamut_url(url)
+    )
 
 
 def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -181,6 +244,19 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
     else:
         boards = list(DEFAULT_PTT_BOARDS)
 
+    raw_baha_boards = raw.get("bahamut_boards")
+    baha_boards: list[int] = []
+    if isinstance(raw_baha_boards, list) and raw_baha_boards:
+        for x in raw_baha_boards:
+            try:
+                bid = int(x)
+                if 1 <= bid <= 999999:
+                    baha_boards.append(bid)
+            except (TypeError, ValueError):
+                continue
+    if not baha_boards:
+        baha_boards = list(DEFAULT_BAHAMUT_BOARDS)
+
     def _clamped_int(key: str, default: int, lo: int, hi: int) -> int:
         try:
             return max(lo, min(hi, int(raw.get(key, default))))
@@ -191,7 +267,10 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "enabled": bool(raw.get("enabled", False)),
         "youtube_enabled": bool(raw.get("youtube_enabled", True)),
         "ptt_enabled": bool(raw.get("ptt_enabled", True)),
+        "plurk_enabled": bool(raw.get("plurk_enabled", True)),
+        "bahamut_enabled": bool(raw.get("bahamut_enabled", True)),
         "ptt_boards": boards or list(DEFAULT_PTT_BOARDS),
+        "bahamut_boards": baha_boards,
         "snippet_max_chars": _clamped_int("snippet_max_chars", MAX_COMMENT_SNIPPET_CHARS, 20, MAX_COMMENT_SNIPPET_CHARS),
         "max_candidates_per_platform": _clamped_int(
             "max_candidates_per_platform", DEFAULT_MAX_CANDIDATES_PER_PLATFORM, 1, 10
@@ -201,6 +280,7 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "max_yt_videos": _clamped_int("max_yt_videos", DEFAULT_MAX_YT_VIDEOS, 1, 3),
         "max_ptt_boards": _clamped_int("max_ptt_boards", DEFAULT_MAX_PTT_BOARDS, 1, 6),
         "max_ptt_posts_per_board": _clamped_int("max_ptt_posts_per_board", DEFAULT_MAX_PTT_POSTS_PER_BOARD, 1, 3),
+        "max_bahamut_boards": _clamped_int("max_bahamut_boards", DEFAULT_MAX_BAHAMUT_BOARDS, 1, 4),
         "timeout_sec": _clamped_int("timeout_sec", 20, 5, 45),
     }
 
@@ -651,6 +731,21 @@ def parse_ptt_push_comments(
     return [row for _, row in candidates[:max_per_post]]
 
 
+def _pick_forum_search_term(ev: dict[str, Any], keywords: list[str], tag: str) -> str:
+    """選擇適合台灣論壇／社群搜尋的精簡關鍵字（優先使用短 `tag` 或明確 `search_keywords`）。"""
+    explicit = ev.get("search_keywords")
+    if isinstance(explicit, list):
+        for raw_k in explicit:
+            cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", normalize_comment_text(raw_k))
+            if 2 <= len(cleaned) <= 10 and cleaned not in _STOP_QUERY_TOKENS:
+                return cleaned
+    if 2 <= len(tag) <= 6 and tag not in _STOP_QUERY_TOKENS:
+        return tag
+    if keywords:
+        return keywords[0]
+    return tag
+
+
 def fetch_ptt_hot_comments(
     ev: dict[str, Any],
     *,
@@ -664,7 +759,7 @@ def fetch_ptt_hot_comments(
     """搜尋 PTT 指定看板相關熱門文章並擷取前百字推文候選。"""
     keywords = _extract_event_keywords(ev, max_terms=4)
     tag = normalize_comment_text(ev.get("tag") or "")
-    search_term = keywords[0] if keywords else tag
+    search_term = _pick_forum_search_term(ev, keywords, tag)
     if not search_term or len(search_term) < 2:
         return []
 
@@ -713,6 +808,338 @@ def fetch_ptt_hot_comments(
     return results[:max_comments]
 
 
+def _plurk_id_to_base36(plurk_id: int) -> str:
+    chars = "0123456789abcdefghijklmnopqrstuvwxyz"
+    num = int(plurk_id)
+    if num <= 0:
+        return ""
+    out = ""
+    while num > 0:
+        num, rem = divmod(num, 36)
+        out = chars[rem] + out
+    return out
+
+
+def _clean_plurk_text(raw: Any) -> str:
+    text = normalize_comment_text(raw)
+    text = re.sub(r"\[emo\d+\]", "", text)
+    text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def parse_plurk_search_results(
+    payload: dict[str, Any],
+    *,
+    keywords: list[str] | None = None,
+    tag: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_items: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+) -> list[dict[str, Any]]:
+    """解析 Plurk `Search/search2` JSON 回傳為候選熱評（排除色情標記、純網址與低訊號內容）。"""
+    if not isinstance(payload, dict):
+        return []
+    plurks = payload.get("plurks") if isinstance(payload.get("plurks"), list) else []
+    users = payload.get("users") if isinstance(payload.get("users"), dict) else {}
+    kws = keywords or []
+    scored: list[tuple[int, dict[str, Any]]] = []
+    seen_texts: set[str] = set()
+
+    for p in plurks:
+        if not isinstance(p, dict):
+            continue
+        if p.get("porn"):
+            continue
+        try:
+            pid = int(p.get("plurk_id") or 0)
+        except (TypeError, ValueError):
+            continue
+        b36 = _plurk_id_to_base36(pid)
+        if not b36:
+            continue
+        post_url = f"https://www.plurk.com/p/{b36}"
+        if not is_safe_plurk_url(post_url):
+            continue
+        cleaned = _clean_plurk_text(p.get("content_raw") or "")
+        if _is_low_signal_comment(cleaned, is_ptt=False):
+            continue
+        overlap = _extract_keyword_overlap_score(cleaned, kws, tag=tag) if kws else 1
+        if kws and overlap <= 0:
+            continue
+        excerpt, truncated = slice_comment_excerpt(cleaned, max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+
+        try:
+            fav = max(0, int(p.get("favorite_count") or 0))
+            rp = max(0, int(p.get("replurkers_count") or 0))
+            resp_cnt = max(0, int(p.get("response_count") or 0))
+        except (TypeError, ValueError):
+            fav = rp = resp_cnt = 0
+
+        owner_key = str(p.get("owner_id") or p.get("user_id") or "")
+        user_obj = users.get(owner_key) if isinstance(users.get(owner_key), dict) else {}
+        nick = str(user_obj.get("nick_name") or "").strip()
+        disp = str(user_obj.get("display_name") or "").strip()
+        author = ""
+        if nick.lower() != "anonymous":
+            author = _sanitize_comment_author(disp or nick)
+
+        engagement = fav * 2 + rp * 2 + min(20, resp_cnt)
+        score = overlap * 10 + engagement + (2 if 14 <= len(excerpt) <= 100 else 0)
+        entry: dict[str, Any] = {
+            "platform": "plurk",
+            "source_label": "Plurk 噗浪",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": post_url,
+            "title": excerpt[:40],
+            "likes": max(1, fav + rp + resp_cnt),
+        }
+        if author:
+            entry["author"] = author
+        scored.append((score, entry))
+
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [row for _, row in scored[:max_items]]
+
+
+def fetch_plurk_hot_comments(
+    ev: dict[str, Any],
+    *,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    timeout_sec: int = 10,
+) -> list[dict[str, Any]]:
+    """透過 Plurk 公開 `Search/search2` JSON API 擷取相關台灣社群貼文候選。"""
+    keywords = _extract_event_keywords(ev, max_terms=4)
+    tag = normalize_comment_text(ev.get("tag") or "")
+    search_term = _pick_forum_search_term(ev, keywords, tag)
+    if not search_term or len(search_term) < 2:
+        return []
+
+    form_bytes = f"query={quote(search_term)}&offset=0&sort=top".encode("utf-8")
+    req = Request(
+        "https://www.plurk.com/Search/search2",
+        headers={
+            "User-Agent": _PTT_HEADERS["User-Agent"],
+            "X-Requested-With": "XMLHttpRequest",
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Referer": "https://www.plurk.com/search",
+            "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+        },
+        data=form_bytes,
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            payload = json.loads(resp.read(512_000).decode("utf-8", errors="ignore"))
+    except Exception:
+        return []
+
+    return parse_plurk_search_results(
+        payload,
+        keywords=keywords,
+        tag=tag,
+        snippet_max_chars=snippet_max_chars,
+        max_items=max_comments,
+    )
+
+
+_BAHA_SEARCH_LINK_RE = re.compile(
+    r'<h2[^>]*class="[^"]*search-result_title[^"]*"[^>]*>\s*'
+    r'<a[^>]*href="(https://forum\.gamer\.com\.tw/C\.php\?bsn=\d+&(?:amp;)?snA=\d+)"[^>]*>(.*?)</a>',
+    re.DOTALL | re.IGNORECASE,
+)
+_BAHA_COMMENT_RE = re.compile(
+    r'<a[^>]*class="[^"]*reply-content__user[^"]*"[^>]*>(.*?)</a>\s*'
+    r'<article[^>]*class="[^"]*reply-content__article[^"]*"[^>]*>(.*?)</article>',
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def _fetch_bahamut_html(url: str, timeout_sec: int = 10) -> str:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _ALLOWED_BAHAMUT_HOSTS:
+        return ""
+    req = Request(
+        url,
+        headers={
+            "User-Agent": _PTT_HEADERS["User-Agent"],
+            "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+        },
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "text" not in ctype:
+                return ""
+            return resp.read(512_000).decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+
+def parse_bahamut_search_results(html_text: str, bsn: int) -> list[dict[str, Any]]:
+    """從巴哈姆特哈啦區搜尋頁 HTML 解析討論串清單。"""
+    if not html_text or "兒少保護警示" in html_text[:2000]:
+        return []
+    label = _BAHAMUT_BOARD_LABELS.get(int(bsn), f"板{bsn}")
+    posts: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    for raw_url, raw_title in _BAHA_SEARCH_LINK_RE.findall(html_text):
+        url = html.unescape(raw_url).strip()
+        if not is_safe_bahamut_url(url) or url in seen_urls:
+            continue
+        title = _strip_html(raw_title)
+        if not title:
+            continue
+        seen_urls.add(url)
+        posts.append({
+            "bsn": int(bsn),
+            "board_label": label,
+            "title": title,
+            "url": url,
+        })
+    return posts
+
+
+def parse_bahamut_comments(
+    html_text: str,
+    *,
+    post_url: str,
+    post_title: str,
+    board_label: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_per_post: int = 4,
+) -> list[dict[str, Any]]:
+    """解析巴哈姆特討論串 `C.php` 中的留言（優先採用 HOT 熱門留言）。"""
+    if not html_text or not is_safe_bahamut_url(post_url) or "兒少保護警示" in html_text[:2000]:
+        return []
+    scored: list[tuple[int, dict[str, Any]]] = []
+    seen_texts: set[str] = set()
+    for raw_user, raw_article in _BAHA_COMMENT_RE.findall(html_text):
+        is_hot = "comment_hot-tag" in raw_article
+        m_content = re.search(
+            r'<span[^>]*class="[^"]*comment_content[^"]*"[^>]*>(.*?)</span>',
+            raw_article,
+            re.DOTALL | re.IGNORECASE,
+        )
+        raw_text = _strip_html(m_content.group(1) if m_content else re.sub(r'<span[^>]*class="[^"]*comment_hot-tag[^"]*"[^>]*>.*?</span>', "", raw_article, flags=re.DOTALL | re.IGNORECASE))
+        raw_text = re.sub(r"^(?:#B\d+:\d+#\s*)+", "", raw_text).strip()
+        if _is_low_signal_comment(raw_text, is_ptt=False):
+            continue
+        excerpt, truncated = slice_comment_excerpt(raw_text, max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+        author = _sanitize_comment_author(_strip_html(raw_user))
+        score = (10 if is_hot else 1) + (2 if 14 <= len(excerpt) <= 100 else 0)
+        entry: dict[str, Any] = {
+            "platform": "bahamut",
+            "source_label": f"巴哈姆特 · {board_label}" if board_label else "巴哈姆特",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": post_url,
+            "title": normalize_comment_text(post_title)[:80],
+            "likes": 10 if is_hot else 1,
+        }
+        if author:
+            entry["author"] = author
+        scored.append((score, entry))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [row for _, row in scored[:max_per_post]]
+
+
+def fetch_bahamut_hot_comments(
+    ev: dict[str, Any],
+    *,
+    boards: tuple[int, ...] | list[int] = DEFAULT_BAHAMUT_BOARDS,
+    max_boards: int = DEFAULT_MAX_BAHAMUT_BOARDS,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    timeout_sec: int = 10,
+) -> list[dict[str, Any]]:
+    """搜尋巴哈姆特公開非限制級看板並擷取 HOT 熱門留言候選。"""
+    keywords = _extract_event_keywords(ev, max_terms=4)
+    tag = normalize_comment_text(ev.get("tag") or "")
+    search_term = _pick_forum_search_term(ev, keywords, tag)
+    if not search_term or len(search_term) < 2:
+        return []
+
+    matched_posts: list[tuple[int, dict[str, Any]]] = []
+    for raw_bsn in list(boards)[:max_boards]:
+        try:
+            bsn = int(raw_bsn)
+        except (TypeError, ValueError):
+            continue
+        search_url = f"https://forum.gamer.com.tw/search.php?bsn={bsn}&q={quote(search_term)}"
+        search_html = _fetch_bahamut_html(search_url, timeout_sec=timeout_sec)
+        if not search_html:
+            continue
+        posts = parse_bahamut_search_results(search_html, bsn=bsn)
+        for post in posts:
+            overlap = _extract_keyword_overlap_score(post["title"], keywords, tag=tag)
+            if overlap <= 0:
+                continue
+            matched_posts.append((overlap, post))
+
+    matched_posts.sort(key=lambda row: row[0], reverse=True)
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for _, post in matched_posts[:3]:
+        thread_html = _fetch_bahamut_html(post["url"], timeout_sec=timeout_sec)
+        if not thread_html:
+            continue
+        parsed = parse_bahamut_comments(
+            thread_html,
+            post_url=post["url"],
+            post_title=post["title"],
+            board_label=post["board_label"],
+            snippet_max_chars=snippet_max_chars,
+            max_per_post=max(2, max_comments),
+        )
+        for row in parsed:
+            dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:32]
+            if not dedup_key or dedup_key in seen_texts:
+                continue
+            seen_texts.add(dedup_key)
+            results.append(row)
+            if len(results) >= max_comments:
+                return results
+    return results[:max_comments]
+
+
+def _select_balanced_candidates(
+    platform_buckets: list[list[dict[str, Any]]],
+    *,
+    max_total: int = DEFAULT_MAX_TOTAL_CANDIDATES,
+) -> list[dict[str, Any]]:
+    """
+    交錯挑選多平台候選留言，總數嚴格不超過 `max_total`（預設 5）：
+    - 多個來源皆抓到時輪流取樣以維持來源多樣性。
+    - 僅單一來源抓到時自動由該來源補齊至上限 `max_total`。
+    """
+    limit = max(1, int(max_total or DEFAULT_MAX_TOTAL_CANDIDATES))
+    active = [bucket for bucket in platform_buckets if bucket]
+    if not active:
+        return []
+    selected: list[dict[str, Any]] = []
+    max_len = max(len(bucket) for bucket in active)
+    for idx in range(max_len):
+        for bucket in active:
+            if idx < len(bucket):
+                selected.append(bucket[idx])
+                if len(selected) >= limit:
+                    return selected
+    return selected
+
+
 def build_comment_registry(
     candidates: list[dict[str, Any]],
     *,
@@ -720,12 +1147,12 @@ def build_comment_registry(
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
 ) -> tuple[dict[str, dict[str, Any]], list[str]]:
     """
-    為候選留言指派確定性短 ID（`YT1..N`、`PTT1..N`），並再次強制驗證字數上限。
+    為候選留言指派確定性短 ID（`YT1..N`、`PTT1..N`、`PLK1..N`、`BH1..N`），並再次強制驗證字數上限。
     回傳 `(registry, ordered_ids)`。
     """
     registry: dict[str, dict[str, Any]] = {}
     ordered_ids: list[str] = []
-    counters = {"youtube": 0, "ptt": 0}
+    counters = {p: 0 for p in _SUPPORTED_PLATFORMS}
 
     for item in candidates or []:
         if len(ordered_ids) >= max_total:
@@ -733,7 +1160,7 @@ def build_comment_registry(
         if not isinstance(item, dict):
             continue
         platform = str(item.get("platform") or "").strip().lower()
-        if platform not in ("youtube", "ptt"):
+        if platform not in _PLATFORM_ID_PREFIX:
             continue
         url = str(item.get("url") or "").strip()
         if not _is_safe_comment_external_url(url):
@@ -743,12 +1170,12 @@ def build_comment_registry(
             continue
         truncated = bool(item.get("truncated", False) or re_truncated)
         counters[platform] += 1
-        prefix = "YT" if platform == "youtube" else "PTT"
+        prefix = _PLATFORM_ID_PREFIX[platform]
         cid = f"{prefix}{counters[platform]}"
         reg_entry: dict[str, Any] = {
             "id": cid,
             "platform": platform,
-            "source_label": normalize_comment_text(item.get("source_label") or ("YouTube" if platform == "youtube" else "PTT"))[:28],
+            "source_label": normalize_comment_text(item.get("source_label") or _PLATFORM_DEFAULT_LABEL[platform])[:28],
             "excerpt": excerpt,
             "truncated": truncated,
             "url": url,
@@ -874,7 +1301,7 @@ def sanitize_community_comments(
         if not isinstance(raw, dict):
             continue
         platform = str(raw.get("platform") or "").strip().lower()
-        if platform not in ("youtube", "ptt"):
+        if platform not in _PLATFORM_ID_PREFIX:
             continue
         url = str(raw.get("url") or "").strip()
         if not _is_safe_comment_external_url(url):
@@ -889,13 +1316,13 @@ def sanitize_community_comments(
 
         cid = str(raw.get("id") or "").strip().upper()
         if not _SAFE_COMMENT_ID_RE.fullmatch(cid):
-            cid = f"{'YT' if platform == 'youtube' else 'PTT'}{len(cleaned) + 1}"
+            cid = f"{_PLATFORM_ID_PREFIX[platform]}{len(cleaned) + 1}"
 
         item: dict[str, Any] = {
             "id": cid,
             "platform": platform,
             "source_label": normalize_comment_text(
-                raw.get("source_label") or ("YouTube" if platform == "youtube" else "PTT")
+                raw.get("source_label") or _PLATFORM_DEFAULT_LABEL[platform]
             )[:28],
             "excerpt": excerpt,
             "truncated": bool(raw.get("truncated", False) or re_trunc),
@@ -929,7 +1356,8 @@ def collect_and_filter_community_comments(
     config_override: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """
-    端對端執行：抓取 YouTube（yt-dlp）＋ PTT 熱門留言 → 各自前百字切片 → AI 純 ID 過濾 → 後端整合。
+    端對端執行：抓取 YouTube（yt-dlp）＋ PTT ＋ Plurk 噗浪 ＋ 巴哈姆特熱門留言
+    → 多平台交錯或單一來源補齊至上限（預設 5 筆）→ 各自前百字切片 → AI 純 ID 過濾 → 後端整合。
     任一環節失敗時回傳安全空清單，不中斷正刊生成主流程。
     """
     empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
@@ -938,11 +1366,14 @@ def collect_and_filter_community_comments(
         return [], empty_usage
 
     snippet_max = min(MAX_COMMENT_SNIPPET_CHARS, max(20, int(cfg.get("snippet_max_chars") or MAX_COMMENT_SNIPPET_CHARS)))
-    per_platform = max(1, int(cfg.get("max_candidates_per_platform") or DEFAULT_MAX_CANDIDATES_PER_PLATFORM))
+    max_total = max(1, int(cfg.get("max_total_candidates") or DEFAULT_MAX_TOTAL_CANDIDATES))
+    per_platform = max(1, max(int(cfg.get("max_candidates_per_platform") or DEFAULT_MAX_CANDIDATES_PER_PLATFORM), max_total))
     timeout_sec = max(5, int(cfg.get("timeout_sec") or 20))
 
     yt_comments: list[dict[str, Any]] = []
     ptt_comments: list[dict[str, Any]] = []
+    plurk_comments: list[dict[str, Any]] = []
+    bahamut_comments: list[dict[str, Any]] = []
 
     if cfg.get("youtube_enabled", True):
         try:
@@ -970,23 +1401,43 @@ def collect_and_filter_community_comments(
         except Exception as exc:
             print(f"[警告] PTT 熱門留言擷取略過：{exc}")
 
-    # 交錯合併，確保兩平台在候選池中皆有代表性
-    interleaved: list[dict[str, Any]] = []
-    for i in range(max(len(yt_comments), len(ptt_comments))):
-        if i < len(yt_comments):
-            interleaved.append(yt_comments[i])
-        if i < len(ptt_comments):
-            interleaved.append(ptt_comments[i])
+    if cfg.get("plurk_enabled", True):
+        try:
+            plurk_comments = fetch_plurk_hot_comments(
+                ev,
+                max_comments=per_platform,
+                snippet_max_chars=snippet_max,
+                timeout_sec=min(12, timeout_sec),
+            )
+        except Exception as exc:
+            print(f"[警告] Plurk 熱門貼文擷取略過：{exc}")
 
-    if not interleaved:
+    if cfg.get("bahamut_enabled", True):
+        try:
+            bahamut_comments = fetch_bahamut_hot_comments(
+                ev,
+                boards=cfg.get("bahamut_boards") or DEFAULT_BAHAMUT_BOARDS,
+                max_boards=int(cfg.get("max_bahamut_boards") or DEFAULT_MAX_BAHAMUT_BOARDS),
+                max_comments=per_platform,
+                snippet_max_chars=snippet_max,
+                timeout_sec=min(12, timeout_sec),
+            )
+        except Exception as exc:
+            print(f"[警告] 巴哈姆特熱門留言擷取略過：{exc}")
+
+    selected = _select_balanced_candidates(
+        [yt_comments, ptt_comments, plurk_comments, bahamut_comments],
+        max_total=max_total,
+    )
+    if not selected:
         return [], empty_usage
 
     try:
         kept, usage = filter_comments_with_ai(
             ev,
-            interleaved,
+            selected,
             prompt_file=prompt_file,
-            max_total_candidates=int(cfg.get("max_total_candidates") or DEFAULT_MAX_TOTAL_CANDIDATES),
+            max_total_candidates=max_total,
             max_kept=int(cfg.get("max_kept_comments") or DEFAULT_MAX_KEPT_COMMENTS),
             snippet_max_chars=snippet_max,
             max_retries=max_retries,

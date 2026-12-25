@@ -29,11 +29,19 @@ except ModuleNotFoundError:
 
 from pipeline.branch_sync import merge_edition_payloads
 from tools.tool_comments import (
+    DEFAULT_MAX_TOTAL_CANDIDATES,
     MAX_COMMENT_SNIPPET_CHARS,
+    _select_balanced_candidates,
     build_comment_registry,
+    collect_and_filter_community_comments,
     filter_comments_with_ai,
+    is_safe_bahamut_url,
+    is_safe_plurk_url,
     is_safe_ptt_url,
     is_safe_youtube_url,
+    parse_bahamut_comments,
+    parse_bahamut_search_results,
+    parse_plurk_search_results,
     parse_ptt_push_comments,
     parse_ptt_search_results,
     sanitize_community_comments,
@@ -241,6 +249,142 @@ class CommunityCommentsTest(unittest.TestCase):
         ])
         self.assertEqual(ids, ["YT1"])
         self.assertIn("YT1", reg)
+
+    def test_plurk_and_bahamut_url_validation_and_parsing(self) -> None:
+        self.assertTrue(is_safe_plurk_url("https://www.plurk.com/p/3jjsv7t105"))
+        self.assertFalse(is_safe_plurk_url("http://www.plurk.com/p/3jjsv7t105"))
+        self.assertFalse(is_safe_plurk_url("https://www.plurk.com/user123"))
+        self.assertFalse(is_safe_plurk_url("https://evil.example/p/3jjsv7t105"))
+
+        self.assertTrue(is_safe_bahamut_url("https://forum.gamer.com.tw/C.php?bsn=60561&snA=24000"))
+        self.assertFalse(is_safe_bahamut_url("http://forum.gamer.com.tw/C.php?bsn=60561&snA=24000"))
+        self.assertFalse(is_safe_bahamut_url("https://forum.gamer.com.tw/B.php?bsn=60561"))
+        self.assertFalse(is_safe_bahamut_url("https://evil.example/C.php?bsn=60561&snA=24000"))
+
+        plurk_payload = {
+            "users": {
+                "1": {"nick_name": "civic_tw", "display_name": "關心公共事務"},
+                "2": {"nick_name": "anonymous", "display_name": "ಠ_ಠ"},
+            },
+            "plurks": [
+                {
+                    "plurk_id": 359832714833237,
+                    "owner_id": 1,
+                    "porn": False,
+                    "content_raw": "高鐵增班時段對通勤族很有幫助，希望後續能配合接駁車時刻表。[emo16] https://example.com/news",
+                    "favorite_count": 8,
+                    "replurkers_count": 5,
+                    "response_count": 6,
+                },
+                {
+                    "plurk_id": 359832714833238,
+                    "owner_id": 1,
+                    "porn": False,
+                    "content_raw": "https://example.com/only-link",
+                    "favorite_count": 100,
+                },
+                {
+                    "plurk_id": 359832714833239,
+                    "owner_id": 2,
+                    "porn": True,
+                    "content_raw": "高鐵相關但不應收錄的成人標記內容",
+                    "favorite_count": 50,
+                },
+            ],
+        }
+        plurk_items = parse_plurk_search_results(plurk_payload, keywords=["高鐵"], max_items=5)
+        self.assertEqual(len(plurk_items), 1)
+        self.assertEqual(plurk_items[0]["platform"], "plurk")
+        self.assertEqual(plurk_items[0]["author"], "關心公共事務")
+        self.assertTrue(plurk_items[0]["url"].startswith("https://www.plurk.com/p/"))
+        self.assertNotIn("https://example.com", plurk_items[0]["excerpt"])
+        self.assertNotIn("[emo16]", plurk_items[0]["excerpt"])
+
+        baha_search = """
+        <h2 class="search-result_title">
+          <a target="_blank" href="https://forum.gamer.com.tw/C.php?bsn=60561&amp;snA=27056">【閒聊】高鐵通勤成本與薪資考量討論</a>
+        </h2>
+        """
+        baha_posts = parse_bahamut_search_results(baha_search, bsn=60561)
+        self.assertEqual(len(baha_posts), 1)
+        self.assertEqual(baha_posts[0]["board_label"], "職場")
+
+        baha_thread = """
+        <a class="reply-content__user" href="//home.gamer.com.tw/u1">普通網友</a>
+        <article class="reply-content__article c-article"><span class="comment_content">一般回覆但長度足夠討論薪資與通勤成本問題。</span></article>
+        <a class="reply-content__user" href="//home.gamer.com.tw/u2">熱門留言者</a>
+        <article class="reply-content__article c-article"><span class="comment_hot-tag">HOT</span><span class="comment_content">若定期票補助能涵蓋跨區接駁轉乘，對上班族實質減壓很有感。</span></article>
+        """
+        baha_comments = parse_bahamut_comments(
+            baha_thread,
+            post_url=baha_posts[0]["url"],
+            post_title=baha_posts[0]["title"],
+            board_label="職場",
+            max_per_post=5,
+        )
+        self.assertEqual(len(baha_comments), 2)
+        self.assertEqual(baha_comments[0]["platform"], "bahamut")
+        self.assertEqual(baha_comments[0]["author"], "熱門留言者")
+        self.assertFalse(baha_comments[0]["excerpt"].startswith("HOT"))
+
+        # 兒少保護警示頁一律略過
+        self.assertEqual(parse_bahamut_search_results("<title>兒少保護警示 - 巴哈姆特</title>", bsn=60076), [])
+
+    def test_single_source_backfill_and_five_total_cap(self) -> None:
+        self.assertEqual(DEFAULT_MAX_TOTAL_CANDIDATES, 5)
+        only_plurk = [
+            {
+                "platform": "plurk",
+                "source_label": "Plurk 噗浪",
+                "excerpt": f"第 {i} 則與政策相關的實質社群討論內容。",
+                "url": f"https://www.plurk.com/p/abc{i}",
+                "likes": 10 - i,
+            }
+            for i in range(1, 8)
+        ]
+        single_selected = _select_balanced_candidates([[], [], only_plurk, []], max_total=5)
+        self.assertEqual(len(single_selected), 5)
+        self.assertTrue(all(x["platform"] == "plurk" for x in single_selected))
+
+        yt_items = [{"platform": "youtube", "excerpt": f"YT {i}", "url": f"https://www.youtube.com/watch?v=vid{i}0000"} for i in range(4)]
+        ptt_items = [{"platform": "ptt", "excerpt": f"PTT {i}", "url": f"https://www.ptt.cc/bbs/Gossiping/M.1.{i}.A.html"} for i in range(4)]
+        bh_items = [{"platform": "bahamut", "excerpt": f"BH {i}", "url": f"https://forum.gamer.com.tw/C.php?bsn=60561&snA={i}"} for i in range(4)]
+        multi_selected = _select_balanced_candidates([yt_items, ptt_items, [], bh_items], max_total=5)
+        self.assertEqual(len(multi_selected), 5)
+        self.assertEqual([x["platform"] for x in multi_selected], ["youtube", "ptt", "bahamut", "youtube", "ptt"])
+
+        captured: dict[str, str] = {}
+
+        def fake_judge(**kwargs):
+            captured["prompt"] = kwargs["prompt"]
+            return {
+                "text": "{}",
+                "data": {"kept_ids": ["PLK1", "PLK2", "PLK3", "PLK4", "PLK5"]},
+                "model": "gemma-4-26b-a4b-it",
+                "usage": {"prompt_tokens": 100, "candidates_tokens": 10, "total_tokens": 110},
+            }
+
+        with patch("tools.tool_comments.fetch_youtube_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_ptt_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_plurk_hot_comments", return_value=only_plurk), \
+             patch("tools.tool_comments.fetch_bahamut_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.call_gemma_semantic_judge", side_effect=fake_judge):
+            kept, _ = collect_and_filter_community_comments(
+                {"title": "通勤補助方案討論", "digest": "政府評估擴大通勤補助。"},
+                config_override={
+                    "enabled": True,
+                    "youtube_enabled": True,
+                    "ptt_enabled": True,
+                    "plurk_enabled": True,
+                    "bahamut_enabled": True,
+                    "max_candidates_per_platform": 5,
+                    "max_total_candidates": 5,
+                    "max_kept_comments": 5,
+                },
+            )
+        self.assertEqual([c["id"] for c in kept], ["PLK1", "PLK2", "PLK3", "PLK4", "PLK5"])
+        self.assertIn("[PLK5]", captured["prompt"])
+        self.assertNotIn("[PLK6]", captured["prompt"])
 
 
 if __name__ == "__main__":

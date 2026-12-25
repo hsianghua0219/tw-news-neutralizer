@@ -317,9 +317,25 @@ def _compact_previous_edition(raw_prev: Any) -> dict[str, str] | None:
     return out
 
 
-_ALLOWED_COMMENT_HOSTS = frozenset({"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.ptt.cc", "ptt.cc"})
+_ALLOWED_COMMENT_HOSTS = frozenset({
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "youtu.be",
+    "www.ptt.cc",
+    "ptt.cc",
+    "www.plurk.com",
+    "plurk.com",
+    "forum.gamer.com.tw",
+})
+_COMMENT_PLATFORM_DEFAULTS = {
+    "youtube": ("YT", "YouTube"),
+    "ptt": ("PTT", "PTT"),
+    "plurk": ("PLK", "Plurk 噗浪"),
+    "bahamut": ("BH", "巴哈姆特"),
+}
 _MAX_ARCHIVE_COMMENT_CHARS = 100
-_MAX_ARCHIVE_COMMENTS = 6
+_MAX_ARCHIVE_COMMENTS = 5
 
 
 def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
@@ -331,16 +347,21 @@ def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
         if not isinstance(raw, dict):
             continue
         platform = str(raw.get("platform") or "").strip().lower()
-        if platform not in ("youtube", "ptt"):
+        if platform not in _COMMENT_PLATFORM_DEFAULTS:
             continue
         url = str(raw.get("url") or "").strip()
         try:
             parsed = urlparse(url)
         except Exception:
             continue
-        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _ALLOWED_COMMENT_HOSTS:
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme != "https" or host not in _ALLOWED_COMMENT_HOSTS:
             continue
         if platform == "ptt" and not parsed.path.startswith("/bbs/"):
+            continue
+        if platform == "plurk" and not parsed.path.startswith("/p/"):
+            continue
+        if platform == "bahamut" and (host != "forum.gamer.com.tw" or not parsed.path.startswith("/C.php")):
             continue
         excerpt_raw = re.sub(r"\s+", " ", str(raw.get("excerpt") or "")).strip()
         if not excerpt_raw:
@@ -353,10 +374,11 @@ def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
         if dedup_key in seen:
             continue
         seen.add(dedup_key)
+        prefix, fallback_label = _COMMENT_PLATFORM_DEFAULTS[platform]
         item: dict[str, Any] = {
-            "id": str(raw.get("id") or f"{'YT' if platform == 'youtube' else 'PTT'}{len(out) + 1}").strip().upper()[:10],
+            "id": str(raw.get("id") or f"{prefix}{len(out) + 1}").strip().upper()[:10],
             "platform": platform,
-            "source_label": str(raw.get("source_label") or ("YouTube" if platform == "youtube" else "PTT")).strip()[:28],
+            "source_label": str(raw.get("source_label") or fallback_label).strip()[:28],
             "excerpt": excerpt_raw,
             "truncated": truncated,
             "url": url,

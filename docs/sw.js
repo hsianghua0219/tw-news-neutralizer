@@ -1,19 +1,19 @@
-const BUILD_HASH = "2a47537a";
-const CACHE_NAME = "toner-shell-v19-2a47537a";
+const BUILD_HASH = "c7cd02de";
+const CACHE_NAME = "toner-shell-v19-c7cd02de";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./publishers.json",
-  "./assets/tokens-layout.css?v=2a47537a",
-  "./assets/cards-reader.css?v=2a47537a",
-  "./assets/timeline.css?v=2a47537a",
-  "./js/state-data.js?v=2a47537a",
-  "./js/media-cover.js?v=2a47537a",
-  "./js/views-render.js?v=2a47537a",
-  "./js/notifications.js?v=2a47537a",
-  "./js/interactions.js?v=2a47537a",
+  "./assets/tokens-layout.css?v=c7cd02de",
+  "./assets/cards-reader.css?v=c7cd02de",
+  "./assets/timeline.css?v=c7cd02de",
+  "./js/state-data.js?v=c7cd02de",
+  "./js/media-cover.js?v=c7cd02de",
+  "./js/views-render.js?v=c7cd02de",
+  "./js/notifications.js?v=c7cd02de",
+  "./js/interactions.js?v=c7cd02de",
 ];
 
 self.addEventListener("install", (event) => {

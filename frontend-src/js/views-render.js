@@ -410,6 +410,8 @@
   }
 
   const MAX_COMMUNITY_COMMENT_CHARS = 100;
+  const MAX_COMMUNITY_COMMENT_ITEMS = 5;
+  const ALLOWED_COMMENT_PLATFORMS = new Set(["youtube", "ptt", "plurk", "bahamut"]);
   const ALLOWED_COMMENT_HOSTS = new Set([
     "youtube.com",
     "www.youtube.com",
@@ -417,7 +419,16 @@
     "youtu.be",
     "www.ptt.cc",
     "ptt.cc",
+    "www.plurk.com",
+    "plurk.com",
+    "forum.gamer.com.tw",
   ]);
+  const COMMENT_PLATFORM_META = {
+    youtube: { fallbackLabel: "YouTube", pillClass: "tone-2" },
+    ptt: { fallbackLabel: "PTT", pillClass: "tone-1" },
+    plurk: { fallbackLabel: "Plurk 噗浪", pillClass: "tone-3" },
+    bahamut: { fallbackLabel: "巴哈姆特", pillClass: "tone-4" },
+  };
 
   function isSafeCommunityCommentUrl(rawUrl, platform = "") {
     if (!isSafeHttpUrl(rawUrl)) return false;
@@ -427,6 +438,8 @@
       const host = parsed.hostname.toLowerCase();
       if (!ALLOWED_COMMENT_HOSTS.has(host)) return false;
       if (platform === "ptt" && !parsed.pathname.startsWith("/bbs/")) return false;
+      if (platform === "plurk" && !parsed.pathname.startsWith("/p/")) return false;
+      if (platform === "bahamut" && (host !== "forum.gamer.com.tw" || !parsed.pathname.startsWith("/C.php"))) return false;
       return true;
     } catch {
       return false;
@@ -439,7 +452,7 @@
     for (const c of rawComments) {
       if (!c || typeof c !== "object") continue;
       const platform = String(c.platform || "").trim().toLowerCase();
-      if (platform !== "youtube" && platform !== "ptt") continue;
+      if (!ALLOWED_COMMENT_PLATFORMS.has(platform)) continue;
       const url = String(c.url || "").trim();
       if (!isSafeCommunityCommentUrl(url, platform)) continue;
       let excerpt = String(c.excerpt || "").replace(/\s+/g, " ").trim();
@@ -449,17 +462,17 @@
         excerpt = excerpt.slice(0, MAX_COMMUNITY_COMMENT_CHARS).trimEnd();
         truncated = true;
       }
-      const sourceLabel = String(c.source_label || (platform === "youtube" ? "YouTube" : "PTT")).trim().slice(0, 28);
+      const meta = COMMENT_PLATFORM_META[platform] || { fallbackLabel: "社群", pillClass: "tone-1" };
+      const sourceLabel = String(c.source_label || meta.fallbackLabel).trim().slice(0, 28);
       const author = String(c.author || "").replace(/[\u0000-\u001f\u007f]+/g, "").replace(/\s+/g, " ").trim().replace(/[:：]+$/, "").trim().slice(0, 36);
       const title = String(c.title || "").replace(/\s+/g, " ").trim().slice(0, 80);
-      valid.push({ platform, sourceLabel, author, excerpt, truncated, url, title });
-      if (valid.length >= 6) break;
+      valid.push({ platform, pillClass: meta.pillClass, sourceLabel, author, excerpt, truncated, url, title });
+      if (valid.length >= MAX_COMMUNITY_COMMENT_ITEMS) break;
     }
     if (!valid.length) return "";
 
     const rowsHtml = valid
       .map((c) => {
-        const pillClass = c.platform === "youtube" ? "tone-2" : "tone-1";
         const ellipsisHtml = c.truncated
           ? `<a class="community-comment-ellipsis" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="後續內容未送入 AI 篩選，點擊前往原站查看完整留言" aria-label="後續內容未送入 AI 篩選，前往原站查看">…</a>`
           : "";
@@ -470,7 +483,7 @@
         return `
           <li class="community-comment-item">
             <div class="community-comment-meta">
-              <span class="soft-pill ${pillClass} community-comment-source" title="${escapeHtml(metaTitle)}">${escapeHtml(c.sourceLabel)}</span>
+              <span class="soft-pill ${c.pillClass} community-comment-source" title="${escapeHtml(metaTitle)}">${escapeHtml(c.sourceLabel)}</span>
               <a class="community-comment-origin" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(metaTitle)}">${c.truncated ? "原站全文 ↗" : "前往原串 ↗"}</a>
             </div>
             <p class="community-comment-text">${authorHtml}${escapeHtml(c.excerpt)}${ellipsisHtml}</p>
@@ -480,9 +493,9 @@
       .join("");
 
     return `
-      <section class="community-comments-panel" aria-label="網友熱門說法（原文片段）">
+      <section class="community-comments-panel" aria-label="網友熱評（原文片段）">
         <div class="community-comments-head">
-          <h4 class="detail-subheading community-comments-heading">網友熱門說法（${valid.length}）</h4>
+          <h4 class="detail-subheading community-comments-heading">網友熱評（${valid.length}）</h4>
         </div>
         <ul class="community-comments-list">${rowsHtml}</ul>
       </section>
