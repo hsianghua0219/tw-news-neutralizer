@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T01:45:40+08:00",
+  "updated_at": "2026-12-26T06:00:50+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -1129,6 +1129,31 @@
       ],
       "updated_at": "2026-12-24T18:30:46+08:00"
     },
+    "1226_美國出口管制_半導體": {
+      "key": "1226_美國出口管制_半導體",
+      "fp": "1226_美國出口管制_半導體",
+      "title": "美國出口管制新制衝擊供應鏈 台灣列入A:6組別與智邦誤植事件引發關注",
+      "summary": "美國商務部工業與安全局（BIS）近期更新出口管制分類，將台灣列入 A:6 與 D:3 組別，引發半導體供應鏈高度關注。根據《科技新報》與《自由評論網》分析，此次調整源於美國國會通過的《出口管制現代化法案》，旨在強化對關…",
+      "category": "科技",
+      "tag": "半導體",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LZHB3RktZUmNPcWg0REJkWGxqWXEwbTBiNUx6WE13RWVWa3FDMW5pQjFob2VaOVZPMi05cGM0M0pLZE4wLTk1cXVaNzFsQm5iUmc1cmFaUk5xejQ3dnM0Tlk1WTBEWGNwRGZV?oc=5",
+      "published_at": "2026-12-25T22:03:07+08:00",
+      "weight": 10.75,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "TechNews 科技新報",
+        "經濟日報",
+        "tw.stock",
+        "數位時代",
+        "三立新聞網"
+      ],
+      "keywords": [
+        "半導體",
+        "出口管制"
+      ],
+      "updated_at": "2026-12-26T06:00:50+08:00"
+    },
     "1222_英特爾_中國AI晶片訂單": {
       "key": "1222_英特爾_中國AI晶片訂單",
       "fp": "1222_英特爾_中國AI晶片訂單",
@@ -1571,6 +1596,29 @@
         "台股反彈 外資買超"
       ],
       "updated_at": "2026-12-21T21:35:53+08:00"
+    },
+    "1226_寒流_低溫特報": {
+      "key": "1226_寒流_低溫特報",
+      "fp": "1226_寒流_低溫特報",
+      "title": "寒流襲台全台急凍 18縣市低溫特報防範農損",
+      "summary": "寒流南下影響，全台氣溫驟降，氣象署針對18縣市發布低溫特報，部分地區體感溫度極低，農改場提醒農漁牧業加強防寒措施以減少損失。",
+      "category": "民生",
+      "tag": "寒流",
+      "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNLXNXQWVUZ0FPX2xfYWVHbFBJSkRpWHlUX2puSkV1Q2VZbnF5OWlocUdkS2Y1VDZNeGlhNlZ1NVA3UEtnY0NaVGpsck1JRGFBWUxUZ2M1SUFkTVRXNFhmeTVlVHd5ekNvZTVFWlduX0dRQVNjOGYyb0NrMUM3aTRfMDdLZ3FYNlk2SGw4NDkwbXFKX3ZuMlRld3lPUEhzamp2X1BNUjB0VHZGR3dMd2I2cVBFZWZESFdoTVMyNzlfMHhfakNSd2NjMW5ZZV9aa0tkVTZsclhJQUxGMmRnUkNHZkdLVnRKV0hIZTc0SGo0Zk1QTlpURFo2Y0RjUm1DM2ZYbTJLQ2M2S1lEZ3Rod2U1dFZyaUVpd2FiQV9oei0zMEpFa3NVdlRVWDNCckZFdkdTbThv?oc=5",
+      "published_at": "2026-12-25T22:12:00+08:00",
+      "weight": 8.25,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "聯合新聞網",
+        "NOWnews今日新聞"
+      ],
+      "keywords": [
+        "寒流",
+        "低溫特報"
+      ],
+      "updated_at": "2026-12-26T06:00:50+08:00"
     },
     "1224_好市多_個資外洩": {
       "key": "1224_好市多_個資外洩",
@@ -3812,55 +3860,6 @@
         "防空識別區"
       ],
       "updated_at": "2026-12-22T11:00:43+08:00"
-    },
-    "1223_台肥基隆廠_AI中心": {
-      "key": "1223_台肥基隆廠_AI中心",
-      "fp": "1223_台肥基隆廠_AI中心",
-      "title": "台肥基隆一廠閒置堆土方 市府盼規劃AI資料中心",
-      "summary": "基隆市府針對台肥基隆一廠閒置並堆置土方問題，要求台肥提出發展計畫，台肥副總經理鍾俊銘回應無設置土資場計畫，將儘速提出開發規劃，市府建議朝AI資料中心方向發展。",
-      "category": "政策",
-      "tag": "土地規劃",
-      "url": "https://www.cna.com.tw/news/aloc/202612230166.aspx",
-      "published_at": "2026-12-23T14:39:31+08:00",
-      "weight": 2.5,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "Yahoo奇摩新聞",
-        "聯合新聞網",
-        "udn"
-      ],
-      "keywords": [
-        "台肥",
-        "基隆市府",
-        "AI資料中心"
-      ],
-      "updated_at": "2026-12-23T15:01:00+08:00"
-    },
-    "1224_左營眷村_都更招商": {
-      "key": "1224_左營眷村_都更招商",
-      "fp": "1224_左營眷村_都更招商",
-      "title": "高雄左營海軍眷村公辦都更完成招商 規劃回饋公共設施",
-      "summary": "高雄左營海軍眷村公辦都更案最後一案由達麗建設獲選，未來將進行眷舍修繕與文化景觀維護，並回饋圖書館、幼兒園及托嬰中心等公共設施。",
-      "category": "社會",
-      "tag": "都更招商",
-      "url": "https://www.cna.com.tw/news/aloc/202612240119.aspx",
-      "published_at": "2026-12-24T13:03:18+08:00",
-      "weight": 2.5,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "中央社 on MSN",
-        "地產天下 - 自由電子報",
-        "自由時報"
-      ],
-      "keywords": [
-        "左營眷村",
-        "公辦都更"
-      ],
-      "updated_at": "2026-12-24T13:30:51+08:00"
     }
   }
 }

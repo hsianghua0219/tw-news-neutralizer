@@ -1,8 +1,134 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T01:45:40+08:00",
+  "updated_at": "2026-12-26T06:00:50+08:00",
+  "editions": [
+    {
+      "fp": "1226_美國出口管制_半導體",
+      "title": "美國出口管制新制衝擊供應鏈 台灣列入A:6組別與智邦誤植事件引發關注",
+      "category": "科技",
+      "tag": "半導體",
+      "published_at": "2026-12-25T22:03:07+08:00",
+      "background": "美國商務部工業與安全局（BIS）近期更新出口管制分類，將台灣列入 A:6 與 D:3 組別，引發半導體供應鏈高度關注。根據《科技新報》與《自由評論網》分析，此次調整源於美國國會通過的《出口管制現代化法案》，旨在強化對關鍵技術的監控。在分類中，日、韓被列入 A:5 組別，而台灣則位於 A:6，反映出美國在出口許可審核上對不同盟友的風險評估差異。與此同時，中國被歸類於 D 組，面臨更嚴苛的技術封鎖。在此次清單更新過程中，發生了行政作業誤植事件。網通大廠智邦科技（Accton）一度被列入實體清單，導致其股價劇烈波動，市值大幅蒸發。智邦隨即澄清此為 BIS 誤植，並已向美方申請更正。相較之下，同屬網通產業的中磊則因未受影響，股價表現強勁，形成市場兩極化反應。美商務部長雷蒙多指出，部分清單調整受美中談判進度牽動，如 Megaspeed 列入清單的程序便延宕逾年。出口管制對中國半導體自主化的衝擊已實質顯現。據《經濟日報》與外媒報導，中國半導體設備廠商上海宇量昇科技，因透鏡與影像感測器等關鍵零組件供應受阻，其浸潤式深紫外光（DUV）微影機的全年產量僅 5 台，遠低於原定 12 台的目標。研究機構指出，中國 DUV 技術與荷蘭艾司摩爾（ASML）仍有顯著差距，零組件短缺將進一步限制其產能擴張。面對美方壓力，半導體產業鏈正進行戰略重組。矽晶圓大廠環球晶圓於 12 月 21 日通過私募案，由美光科技（Micron）擔任唯一應募人，認購上限達 5 億美元。此舉被視為台美半導體合作的深化，且溢價幅度高達 58%，顯示美方對穩定上游材料供應的重視。在製造端，台積電憑藉 AI 商機與先進製程優勢，第四季營收成長幅度預計達同業兩倍以上，展現極高的市場集中度。然而，半導體產業的過度擴張也帶來社會性影響。根…",
+      "notice": "投資者應審慎辨別 BIS 清單變動之行政性質，並關注美中貿易談判對供應鏈合規成本的長期影響。",
+      "image": "http://www.bing.com/th?id=ONUT.ON2VAi8zC6e8gGQ6S9oJmQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "智邦科技（Accton）",
+          "points": [
+            "確認美國 BIS 實體清單將公司列入屬於行政誤植，已正式向美方提出更正申請。"
+          ]
+        },
+        {
+          "actor": "美國商務部（BIS）",
+          "points": [
+            "商務部長雷蒙多表示，出口管制清單的調整與執行節奏，部分受到美中外交談判進程的牽動。"
+          ]
+        },
+        {
+          "actor": "Counterpoint Research",
+          "points": [
+            "台積電在 AI 商機帶動下，先進製程與封測需求強勁，營收成長率顯著高於其餘晶圓代工廠。"
+          ]
+        },
+        {
+          "actor": "北京政府",
+          "points": [
+            "針對美國《出口管制現代化法案》，正研擬包括限制關鍵技術或資源出口在內的三項反制手段。"
+          ]
+        }
+      ],
+      "google_hot_rank": 15,
+      "importance_score": 57.0,
+      "google_hot_score": 10.02,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "technews",
+            "title": "台灣列入 A:6 與 D:3 對半導體供應鏈有何實質影響？",
+            "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LZHB3RktZUmNPcWg0REJkWGxqWXEwbTBiNUx6WE13RWVWa3FDMW5pQjFob2VaOVZPMi05cGM0M0pLZE4wLTk1cXVaNzFsQm5iUmc1cmFaUk5xejQ3dnM0Tlk1WTBEWGNwRGZV?oc=5",
+            "published_at": "2026-12-25T22:03:07+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "edn",
+            "title": "美光為何願付溢價58％認購環球晶可轉債？10年長約揭半導體材料新布局",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b7d26f4f38ac6a723bcd052733&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5612%2f9960742&c=9136240782819682226&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ON2VAi8zC6e8gGQ6S9oJmQ&pid=News"
+          },
+          {
+            "source": "tw.stock",
+            "title": "美國出口管制出重拳！這中系半導體設備廠慘了 全年DUV微影機只產5台",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b7d26f4f38ac6a723bcd052733&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25BE%258E%25E5%259C%258B%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E5%2587%25BA%25E9%2587%258D%25E6%258B%25B3-%25E9%2580%2599%25E4%25B8%25AD%25E7%25B3%25BB%25E5%258D%258A%25E5%25B0%258E%25E9%25AB%2594%25E8%25A8%25AD%25E5%2582%2599%25E5%25BB%25A0%25E6%2585%2598%25E4%25BA%2586-%25E5%2585%25A8%25E5%25B9%25B4duv%25E5%25BE%25AE%25E5%25BD%25B1%25E6%25A9%259F%25E5%258F%25AA%25E7%2594%25A25%25E5%258F%25B0-131500356.html&c=584182733054291485&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 05:15:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.i8u3msx2XklsKEHW0LjhRQ&pid=News"
+          },
+          {
+            "pid": "bnext",
+            "title": "台積電有多強？一家營收抵同業加總近3倍！全球半導體製造排名一次看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b7d26f4f38ac6a723bcd052733&url=https%3a%2f%2fwww.bnext.com.tw%2farticle%2f93660%2ftsmc-revenue-global-foundry-ranking&c=5958216440443326904&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.iPbY0y6mtaZLU7NGU9cndw&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "美晶片出口管制 分析：中國DUV製造技術仍遠落後",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b8c64243d2ad4de4381eda5651&url=https%3a%2f%2fwww.setn.com%2fnews%2f1961310&c=6606118530251060794&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UfHhduZFl7LpOZTqWvOnHg&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "川普稱將簽署晶片出口管制法案 強調美中關係良好",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b8c64243d2ad4de4381eda5651&url=https%3a%2f%2fwww.setn.com%2fnews%2f1961363&c=16832865092123733280&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 01:46:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.qQOfjU_NNV2eKngbNlTWTg&pid=News"
+          }
+        ]
+      }
+    }
+  ],
   "digests": [
+    {
+      "fp": "1226_寒流_低溫特報",
+      "title": "寒流襲台全台急凍 18縣市低溫特報防範農損",
+      "category": "民生",
+      "tag": "寒流",
+      "published_at": "2026-12-25T22:12:00+08:00",
+      "background": "寒流南下影響，全台氣溫驟降，氣象署針對18縣市發布低溫特報，部分地區體感溫度極低，農改場提醒農漁牧業加強防寒措施以減少損失。",
+      "image": "http://www.bing.com/th?id=ONUT.D8qvzMgU5Jbget_Spc7LAQ&pid=News",
+      "google_hot_rank": 1,
+      "importance_score": 28.0,
+      "google_hot_score": 20.0,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "下探6度！寒流殺到18縣市低溫特報 雨彈連炸2天",
+            "url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNLXNXQWVUZ0FPX2xfYWVHbFBJSkRpWHlUX2puSkV1Q2VZbnF5OWlocUdkS2Y1VDZNeGlhNlZ1NVA3UEtnY0NaVGpsck1JRGFBWUxUZ2M1SUFkTVRXNFhmeTVlVHd5ekNvZTVFWlduX0dRQVNjOGYyb0NrMUM3aTRfMDdLZ3FYNlk2SGw4NDkwbXFKX3ZuMlRld3lPUEhzamp2X1BNUjB0VHZGR3dMd2I2cVBFZWZESFdoTVMyNzlfMHhfakNSd2NjMW5ZZV9aa0tkVTZsclhJQUxGMmRnUkNHZkdLVnRKV0hIZTc0SGo0Zk1QTlpURFo2Y0RjUm1DM2ZYbTJLQ2M2S1lEZ3Rod2U1dFZyaUVpd2FiQV9oei0zMEpFa3NVdlRVWDNCckZFdkdTbThv?oc=5",
+            "published_at": "2026-12-25T22:12:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "寒流全台急凍 吳德榮：下午由北而南轉乾冷探6度低溫 高山飄雪機率高",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b727e64aaf83f51fb3047c2237&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9962974&c=14557234930037572684&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 07:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.D8qvzMgU5Jbget_Spc7LAQ&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "12/26天氣預報》寒流籠罩全台！北部整天9度 入夜最冷跌破8度",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b727e64aaf83f51fb3047c2237&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903728&c=7115986896031804674&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 06:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SWGrWA10jocQgCITzbW7Uw&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "1225_龔明鑫_台積電擴產",
       "title": "龔明鑫談台積電擴產策略：AI需求強勁，不擔心短期風雨",
@@ -87,6 +213,44 @@
             "title": "反制美晶片管制新法！傳中國擬祭「稀土全面禁運」 鎖定外國製晶片設備 - Yahoo股市",
             "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxPdHIzalJQeGdQLWxHOW9LSHZodjRFZ1V2eXc2NWRBRDhLaXdTVnZzdE9QRjdKRnpwNU9tQzh4LTFKaDlmN3RhQnUzYjd4Q0xYaUgteWxmN1RmTkRlSjFqa1lHYXptVW5kY2JtbTdMb255ZElqMnNxRlJiOTlJZHg1YUNNY1BlOGZ5SVdTZ3ZLWjh5STFKcS1DSUpDRVZuTTl6UV9lWWpfWk4xeklnSW5SU1Fuc2Q3TzlpdVRRMnh6aDZhRm9wOVJvU2pGMzQ1eGJjMnpYYU4wMTdXYnljYndSbW10TkVWaGwtOFpycmMyMk1UNFlaUTA3WFJhYjhDLW1UWEEwRGIxX2p3NHJRZ0kyRHlXQ0QxVGItbEM2cDBCcEJxV1RKSElOeWtuZTl5c0tsUkM2WkR1OWR0NDMyTHk4a0tMYWtaQ3RzeVZmSWRvLXFUbVdtOGlKa2ZaWjNnQm9vWUd3WWx1REVlTHVwWjRlQmRkT0FzM2ZQaHkxdzZpVktISGNLeW9jUDU5WElycWV1dWx1R2tyeVgxalltbjlvamZoblFDZmtrck5oQnpGY2JRaXhQanl0aGpyZw?oc=5",
             "published_at": "Thu, 24 Dec 2026 00:34:32 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_行憲紀念日_國道疏運",
+      "title": "行憲紀念日連假首日 國道疏運與易塞路段提醒",
+      "category": "民生",
+      "tag": "交通",
+      "published_at": "2026-12-25T19:29:15+08:00",
+      "background": "行憲紀念日連假期間，交通部高公局針對國道易塞路段進行疏運監控，提醒用路人留意國5北向等重點路段車流狀況。",
+      "image": "http://www.bing.com/th?id=ONUT.TFSIr8tDn09dmcmxcSr3sA&pid=News",
+      "google_hot_rank": 5,
+      "importance_score": 25.9,
+      "google_hot_score": 16.96,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "行憲紀念日連假首日國道晚間順暢 明留意16地雷路段 國5北向恐塞至深夜｜不斷更新",
+            "url": "https://news.google.com/rss/articles/CBMi_gNBVV95cUxOQ2R6VG54eW9lVWtsQ2tBQ2Vhd3dMVUExSk1qOTMtaTRrdkJRcURTSDJRazladHFGR05KU3ZrTXd4QmhNV3U5WTlXQXk1TGZZVTIzSFA1ODR2VFlCQkU5c2dEUHRwcmE0RlAtY2hiMjhrZldpVk9ya0s1WmlyWlBjdTBXZFZyeWJIOVM5TF8tNGNaZjJ6Zlo3aXpndEhIYjBSeTd1OHNhdF9NVV9FVUptR2cwMWF1c1MxTmZoanJQcE45bFlOR1NDUWo5blNOazVUcVlfNWRRcVpmdE5Md0pVU2VaaDdYekpXS0x3bEZYUkJoY1Z1bjdyOHJTYXA0QkhzVmprckdITk5IT3VSYngyZUc2ZXp0bWVoYlhlUVRIcWRpZ3BjNkx1U2FXMURaUGNvQ2RnS3BjZ2dCTERYS3FGcmRLb0hRQzlUOTZhYURJSVQ3dEVobUZrQWFMNEdRN1c1TlAtWm9Ed0dpcFVEQ3Q5N1NRWnU4Vkhpel9MNjVpWXZGSTMwTHQ2VXNTNWM0VUtRTWx1cDBpVE5QNWlvM29FY2xmZy1zemdkSERnY3IwVm5WQk55LUtNN2syZzFTbm5kSnZub3JrTHYzRkR0MnlqVWxCVFBFRHhROHZGVzJqWFVxSWJjR0JDWlRiaS1qeHdkajNuVnBTR2w1UEdEb0E?oc=5",
+            "published_at": "2026-12-25T19:29:15+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "不斷更新／行憲紀念日連假第2天南北車潮湧現 避開國道16地雷路段",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b9a00a4aabaa207d381c6c41ea&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9962968&c=8932573188249782453&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 07:33:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.TFSIr8tDn09dmcmxcSr3sA&pid=News"
+          },
+          {
+            "source": "台灣新聞雲",
+            "title": "行憲紀念日及元旦連假疏運聯防啟動 尖峰時段高鐵自由座恐久候，善用臺鐵及國道客運更省時",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b9a00a4aabaa207d381c6c41ea&url=https%3a%2f%2f886.news%2farchives%2f379989&c=9347438232709242216&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 05:33:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ntqE2GDtKhMzLZSW0aqtzg&pid=News"
           }
         ]
       }
