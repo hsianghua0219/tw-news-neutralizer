@@ -361,6 +361,10 @@ def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
             "truncated": truncated,
             "url": url,
         }
+        author = re.sub(r"[\x00-\x1f\x7f]+", "", str(raw.get("author") or ""))
+        author = re.sub(r"\s+", " ", author).strip().rstrip(":：").strip()[:36]
+        if author:
+            item["author"] = author
         title = re.sub(r"\s+", " ", str(raw.get("title") or "")).strip()[:80]
         if title:
             item["title"] = title

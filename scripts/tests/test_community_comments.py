@@ -101,6 +101,7 @@ class CommunityCommentsTest(unittest.TestCase):
             board="Gossiping",
         )
         self.assertEqual(len(pushes), 1)
+        self.assertEqual(pushes[0]["author"], "bob")
         self.assertTrue(pushes[0]["truncated"])
         self.assertEqual(len(pushes[0]["excerpt"]), MAX_COMMENT_SNIPPET_CHARS)
         self.assertIn("希望施工期間", pushes[0]["excerpt"])
@@ -111,6 +112,7 @@ class CommunityCommentsTest(unittest.TestCase):
             {
                 "platform": "youtube",
                 "source_label": "YouTube · 公視",
+                "author": "@citizen_tw",
                 "excerpt": "新制度上路後建議公布配套時程表，讓地方政府與民眾都能提早因應。",
                 "truncated": False,
                 "url": "https://www.youtube.com/watch?v=abc123456&lc=c1",
@@ -160,12 +162,14 @@ class CommunityCommentsTest(unittest.TestCase):
             )
 
         self.assertEqual([c["id"] for c in kept], ["YT1", "PTT2"])
+        self.assertEqual(kept[0]["author"], "@citizen_tw")
         self.assertEqual(kept[0]["excerpt"], raw_candidates[0]["excerpt"])
         self.assertEqual(kept[1]["excerpt"], raw_candidates[2]["excerpt"])
         self.assertTrue(kept[1]["truncated"])
         self.assertEqual(usage["total_tokens"], 132)
         self.assertIn("[YT1]", captured_prompt["prompt"])
         self.assertIn("[PTT2]", captured_prompt["prompt"])
+        self.assertNotIn("@citizen_tw", captured_prompt["prompt"])
 
     def test_sanitize_and_archive_merge_preserve_comments_without_full_text(self) -> None:
         raw = [
@@ -173,6 +177,7 @@ class CommunityCommentsTest(unittest.TestCase):
                 "id": "YT1",
                 "platform": "youtube",
                 "source_label": "YouTube",
+                "author": "@news_reader：",
                 "excerpt": "A" * 130,
                 "full_text": "SECRET_UNFILTERED_TAIL",
                 "truncated": False,
@@ -190,6 +195,7 @@ class CommunityCommentsTest(unittest.TestCase):
         ]
         cleaned = sanitize_community_comments(raw)
         self.assertEqual(len(cleaned), 1)
+        self.assertEqual(cleaned[0]["author"], "@news_reader")
         self.assertEqual(len(cleaned[0]["excerpt"]), MAX_COMMENT_SNIPPET_CHARS)
         self.assertTrue(cleaned[0]["truncated"])
         self.assertNotIn("full_text", cleaned[0])
@@ -215,6 +221,7 @@ class CommunityCommentsTest(unittest.TestCase):
         )
         archived_comments = merged["editions"][0]["community_comments"]
         self.assertEqual(len(archived_comments), 1)
+        self.assertEqual(archived_comments[0]["author"], "@news_reader")
         self.assertEqual(len(archived_comments[0]["excerpt"]), MAX_COMMENT_SNIPPET_CHARS)
         self.assertTrue(archived_comments[0]["truncated"])
         self.assertNotIn("full_text", archived_comments[0])

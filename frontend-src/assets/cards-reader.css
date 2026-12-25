@@ -757,12 +757,6 @@
   color: var(--ink-secondary);
 }
 
-.community-comments-note {
-  font-size: 0.74rem;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
 .community-comments-list {
   list-style: none;
   margin: 0;
@@ -820,6 +814,11 @@
   line-height: 1.62;
   color: var(--ink-secondary);
   word-break: break-word;
+}
+
+.community-comment-author {
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .community-comment-ellipsis {

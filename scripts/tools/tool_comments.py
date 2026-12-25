@@ -111,6 +111,15 @@ def normalize_comment_text(raw: Any) -> str:
     return text
 
 
+def _sanitize_comment_author(raw: Any, max_chars: int = 36) -> str:
+    """正規化留言原用戶 ID／名稱：移除控制字元與尾端冒號並限制長度。"""
+    author = normalize_comment_text(raw)
+    author = author.rstrip(":：").strip()
+    if len(author) > max_chars:
+        author = author[:max_chars].rstrip()
+    return author
+
+
 def slice_comment_excerpt(raw: Any, max_chars: int = MAX_COMMENT_SNIPPET_CHARS) -> tuple[str, bool]:
     """
     嚴格擷取留言前 N 字（預設 100 字），不加任何改寫或省略符號。
@@ -457,6 +466,7 @@ def fetch_youtube_hot_comments(
             top_level.append({
                 "text": raw_text,
                 "id": str(c.get("id") or "").strip(),
+                "author": _sanitize_comment_author(c.get("author") or ""),
                 "likes": likes,
             })
 
@@ -472,7 +482,7 @@ def fetch_youtube_hot_comments(
             comment_url = _build_youtube_comment_url(vid, c["id"]) or vurl
             if not is_safe_youtube_url(comment_url):
                 comment_url = vurl
-            results.append({
+            entry: dict[str, Any] = {
                 "platform": "youtube",
                 "source_label": f"YouTube · {channel[:12]}" if channel else "YouTube",
                 "excerpt": excerpt,
@@ -480,7 +490,10 @@ def fetch_youtube_hot_comments(
                 "url": comment_url,
                 "title": video_title[:80],
                 "likes": c["likes"],
-            })
+            }
+            if c.get("author"):
+                entry["author"] = c["author"]
+            results.append(entry)
             if len(results) >= max_comments:
                 return results
 
@@ -620,7 +633,7 @@ def parse_ptt_push_comments(
             + min(3, text_counts.get(dedup_key, 1) - 1)
             + (2 if 14 <= len(excerpt) <= 100 else 0)
         )
-        candidates.append((score, {
+        ptt_entry: dict[str, Any] = {
             "platform": "ptt",
             "source_label": f"PTT {board}",
             "excerpt": excerpt,
@@ -628,7 +641,11 @@ def parse_ptt_push_comments(
             "url": post_url,
             "title": normalize_comment_text(post_title)[:80],
             "likes": max(1, text_counts.get(dedup_key, 1)),
-        }))
+        }
+        author = _sanitize_comment_author(g.get("userid") or "")
+        if author:
+            ptt_entry["author"] = author
+        candidates.append((score, ptt_entry))
 
     candidates.sort(key=lambda pair: pair[0], reverse=True)
     return [row for _, row in candidates[:max_per_post]]
@@ -728,7 +745,7 @@ def build_comment_registry(
         counters[platform] += 1
         prefix = "YT" if platform == "youtube" else "PTT"
         cid = f"{prefix}{counters[platform]}"
-        registry[cid] = {
+        reg_entry: dict[str, Any] = {
             "id": cid,
             "platform": platform,
             "source_label": normalize_comment_text(item.get("source_label") or ("YouTube" if platform == "youtube" else "PTT"))[:28],
@@ -738,6 +755,10 @@ def build_comment_registry(
             "title": normalize_comment_text(item.get("title") or "")[:80],
             "likes": max(0, int(item.get("likes") or 0)),
         }
+        author = _sanitize_comment_author(item.get("author") or "")
+        if author:
+            reg_entry["author"] = author
+        registry[cid] = reg_entry
         ordered_ids.append(cid)
 
     return registry, ordered_ids
@@ -841,7 +862,7 @@ def sanitize_community_comments(
 ) -> list[dict[str, Any]]:
     """
     發布／歸檔／合併階段的防禦性淨化器：
-    - 嚴格只保留白名單欄位（`id`, `platform`, `source_label`, `excerpt`, `truncated`, `url`, `title`, `likes`）。
+    - 嚴格只保留白名單欄位（`id`, `platform`, `source_label`, `author`, `excerpt`, `truncated`, `url`, `title`, `likes`）。
     - 再次截斷 `excerpt` 至 `snippet_max_chars`（100 字），杜絕未審原文外洩。
     - 驗證外連網址必須為 HTTPS YouTube 或 PTT 網域。
     """
@@ -880,6 +901,9 @@ def sanitize_community_comments(
             "truncated": bool(raw.get("truncated", False) or re_trunc),
             "url": url,
         }
+        author = _sanitize_comment_author(raw.get("author") or "")
+        if author:
+            item["author"] = author
         title = normalize_comment_text(raw.get("title") or "")[:80]
         if title:
             item["title"] = title

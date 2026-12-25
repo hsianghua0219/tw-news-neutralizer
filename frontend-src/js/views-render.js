@@ -450,8 +450,9 @@
         truncated = true;
       }
       const sourceLabel = String(c.source_label || (platform === "youtube" ? "YouTube" : "PTT")).trim().slice(0, 28);
+      const author = String(c.author || "").replace(/[\u0000-\u001f\u007f]+/g, "").replace(/\s+/g, " ").trim().replace(/[:：]+$/, "").trim().slice(0, 36);
       const title = String(c.title || "").replace(/\s+/g, " ").trim().slice(0, 80);
-      valid.push({ platform, sourceLabel, excerpt, truncated, url, title });
+      valid.push({ platform, sourceLabel, author, excerpt, truncated, url, title });
       if (valid.length >= 6) break;
     }
     if (!valid.length) return "";
@@ -462,6 +463,9 @@
         const ellipsisHtml = c.truncated
           ? `<a class="community-comment-ellipsis" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="後續內容未送入 AI 篩選，點擊前往原站查看完整留言" aria-label="後續內容未送入 AI 篩選，前往原站查看">…</a>`
           : "";
+        const authorHtml = c.author
+          ? `<strong class="community-comment-author">${escapeHtml(c.author)}：</strong>`
+          : "";
         const metaTitle = c.title ? `${c.sourceLabel}｜${c.title}` : c.sourceLabel;
         return `
           <li class="community-comment-item">
@@ -469,7 +473,7 @@
               <span class="soft-pill ${pillClass} community-comment-source" title="${escapeHtml(metaTitle)}">${escapeHtml(c.sourceLabel)}</span>
               <a class="community-comment-origin" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(metaTitle)}">${c.truncated ? "原站全文 ↗" : "前往原串 ↗"}</a>
             </div>
-            <p class="community-comment-text">${escapeHtml(c.excerpt)}${ellipsisHtml}</p>
+            <p class="community-comment-text">${authorHtml}${escapeHtml(c.excerpt)}${ellipsisHtml}</p>
           </li>
         `;
       })
@@ -479,7 +483,6 @@
       <section class="community-comments-panel" aria-label="網友熱門說法（原文片段）">
         <div class="community-comments-head">
           <h4 class="detail-subheading community-comments-heading">網友熱門說法（${valid.length}）</h4>
-          <span class="community-comments-note">僅呈經篩選之前百字原文；未送審內容以「…」導外至原站。</span>
         </div>
         <ul class="community-comments-list">${rowsHtml}</ul>
       </section>
