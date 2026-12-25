@@ -1483,12 +1483,45 @@
         window.location.hostname === "localhost" ||
         window.location.hostname === "127.0.0.1")
     ) {
+      const hadSwController = Boolean(navigator.serviceWorker.controller);
+      let swRegistration = null;
+      let lastSwUpdateCheckAt = 0;
+
+      const checkSwUpdate = () => {
+        if (!swRegistration) return;
+        const now = Date.now();
+        if (now - lastSwUpdateCheckAt < 60 * 1000) return;
+        lastSwUpdateCheckAt = now;
+        swRegistration.update().catch(() => {});
+      };
+
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+        lastSwUpdateCheckAt = Date.now();
+        navigator.serviceWorker
+          .register("./sw.js", { scope: "./", updateViaCache: "none" })
+          .then((reg) => {
+            swRegistration = reg;
+          })
+          .catch(() => {});
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          checkSwUpdate();
+        }
       });
       navigator.serviceWorker.addEventListener("message", (event) => {
         if (event.data?.type === "TONER_SW_UPDATED") {
-          showToast("已更新至最新版本 (v14)");
+          const nextVersion = String(event.data?.version || "").trim();
+          if (!nextVersion) return;
+          let prevVersion = "";
+          try {
+            prevVersion = localStorage.getItem("toner_sw_version") || "";
+            localStorage.setItem("toner_sw_version", nextVersion);
+          } catch {}
+          if ((hadSwController || prevVersion) && nextVersion !== prevVersion) {
+            const displayVersion = nextVersion.replace(/^toner-shell-/, "") || nextVersion;
+            showToast(`已更新至最新版本 (${displayVersion})`);
+          }
         }
       });
     }

@@ -1,25 +1,37 @@
-const CACHE_NAME = "toner-shell-v18";
+const BUILD_HASH = "2a47537a";
+const CACHE_NAME = "toner-shell-v19-2a47537a";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./publishers.json",
-  "./assets/tokens-layout.css",
-  "./assets/cards-reader.css",
-  "./assets/timeline.css",
-  "./js/state-data.js",
-  "./js/media-cover.js",
-  "./js/views-render.js",
-  "./js/notifications.js",
-  "./js/interactions.js",
+  "./assets/tokens-layout.css?v=2a47537a",
+  "./assets/cards-reader.css?v=2a47537a",
+  "./assets/timeline.css?v=2a47537a",
+  "./js/state-data.js?v=2a47537a",
+  "./js/media-cover.js?v=2a47537a",
+  "./js/views-render.js?v=2a47537a",
+  "./js/notifications.js?v=2a47537a",
+  "./js/interactions.js?v=2a47537a",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL_ASSETS).catch(() => {}))
+      .then((cache) =>
+        Promise.allSettled(
+          SHELL_ASSETS.map((asset) =>
+            fetch(new Request(asset, { cache: "no-cache" })).then((res) => {
+              if (res && res.ok) {
+                return cache.put(asset, res);
+              }
+              return undefined;
+            })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -74,7 +86,7 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // 新聞 JSON 與導覽頁面維持網路優先，確保資料即時性；靜態殼層資源採 SWR 快取加速
+  // 新聞 JSON 與導覽頁面維持網路優先；靜態殼層僅在符合當前建置雜湊時走 Cache-First，其餘一律 Network-First 避免舊版殘留
   const isNav = req.mode === "navigate";
   const isRegistryJson = /\/publishers\.json$/i.test(url.pathname);
   const isShellStatic = /\.(?:css|js|png|svg|ico|webmanifest)$/i.test(url.pathname) && !/\/sw\.js$/i.test(url.pathname);
@@ -82,19 +94,36 @@ self.addEventListener("fetch", (event) => {
   if (!isNav && !isShellStatic && !isRegistryJson) return;
 
   if (isShellStatic) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        const netFetch = fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const clone = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
-            }
-            return res;
+    const reqVer = url.searchParams.get("v") || "";
+    const isExactBuildAsset = Boolean(BUILD_HASH && BUILD_HASH !== "dev" && reqVer === BUILD_HASH);
+
+    if (isExactBuildAsset) {
+      event.respondWith(
+        caches.open(CACHE_NAME).then((cache) =>
+          cache.match(req).then((cached) => {
+            if (cached) return cached;
+            return fetch(req).then((res) => {
+              if (res && res.ok) {
+                cache.put(req, res.clone()).catch(() => {});
+              }
+              return res;
+            });
           })
-          .catch(() => cached);
-        return cached || netFetch;
-      })
+        )
+      );
+      return;
+    }
+
+    event.respondWith(
+      fetch(new Request(req, { cache: "no-cache" }))
+        .then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.open(CACHE_NAME).then((cache) => cache.match(req)))
     );
     return;
   }

@@ -271,8 +271,19 @@ const server = http.createServer((req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", contentType);
 
-  if (path.basename(filePath) === "sw.js" || ext === ".html") {
+  const baseName = path.basename(filePath);
+  const hasVersionQuery = /[?&]v=[^&]+/.test(urlPath);
+  if (
+    baseName === "sw.js" ||
+    baseName === "publishers.json" ||
+    ext === ".html" ||
+    ext === ".webmanifest"
+  ) {
     res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+  } else if ((ext === ".css" || ext === ".js") && hasVersionQuery) {
+    res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+  } else if (ext === ".css" || ext === ".js") {
+    res.setHeader("Cache-Control", "no-cache, must-revalidate");
   } else {
     res.setHeader("Cache-Control", "public, max-age=3600");
   }
