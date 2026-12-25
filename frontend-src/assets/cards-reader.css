@@ -603,25 +603,27 @@
   flex-shrink: 0;
 }
 
-.reader-mode-toggle-btn--sm,
+.story-inline-actions .reader-mode-toggle-btn--sm,
 .story-inline-actions .edition-share-btn--expanded {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  padding: 0 10px;
-  min-height: 28px;
-  height: 28px;
+  padding: 0 11px;
+  min-height: 32px;
+  height: 32px;
   line-height: 1;
   gap: 5px;
   border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  white-space: nowrap;
 }
 
 .story-inline-actions .edition-share-btn--expanded .icon {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
 }
 
 /* 展開內文主體（68ch 最佳閱讀欄寬） */

@@ -1,4 +1,4 @@
-const CACHE_NAME = "toner-shell-v17";
+const CACHE_NAME = "toner-shell-v18";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
