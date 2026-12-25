@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T06:30:40+08:00",
+  "updated_at": "2026-12-26T07:00:46+08:00",
   "editions": [
     {
       "fp": "1226_美國出口管制_半導體",
@@ -91,6 +91,48 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_俄烏停火_談判僵局",
+      "title": "俄烏耶誕停火協議結束 和平談判仍陷僵局",
+      "category": "國際",
+      "tag": "俄烏衝突",
+      "published_at": "2026-12-26T06:27:04+08:00",
+      "background": "俄羅斯與烏克蘭為期48小時的耶誕節停火協議於26日結束，雙方雖同意未來兩週內實施另外兩段停火，但整體和平談判仍處於僵局。",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "俄烏48小時耶誕節停火落幕 和平談判仍陷僵局",
+            "url": "https://www.cna.com.tw/news/aopl/202612260007.aspx",
+            "published_at": "2026-12-26T06:27:04+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cts",
+            "title": "俄烏48小時耶誕節停火落幕 和平談判仍陷僵局",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ef5a8fca3460b80072301b3cf755f&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612263116029.html&c=15710514553499299939&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 08:26:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "俄烏聖誕停火首日互控違約 俄指烏軍違規346次！澤倫斯基曝前線仍有死傷",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ef5a8fca3460b80072301b3cf755f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BF%2584%25E7%2583%258F%25E8%2581%2596%25E8%25AA%2595%25E5%2581%259C%25E7%2581%25AB%25E9%25A6%2596%25E6%2597%25A5%25E4%25BA%2592%25E6%258E%25A7%25E9%2581%2595%25E7%25B4%2584-%25E4%25BF%2584%25E6%258C%2587%25E7%2583%258F%25E8%25BB%258D%25E9%2581%2595%25E8%25A6%258F346%25E6%25AC%25A1-%25E6%25BE%25A4%25E5%2580%25AB%25E6%2596%25AF%25E5%259F%25BA%25E6%259B%259D%25E5%2589%258D%25E7%25B7%259A%25E4%25BB%258D%25E6%259C%2589%25E6%25AD%25BB%25E5%2582%25B7-222857325.html&c=4848725884129441830&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 14:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.cVIZ_BUVjd-cmcf0CX5T-g&pid=News"
+          },
+          {
+            "pid": "ltn",
+            "title": "俄烏48小時耶誕節停火落幕 和平談判仍陷僵局 - 自由時報",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBVc3RYMXJWX1hBRnNQeS1iNHJFNHhzemdselF5dGtLQkdUXzZhb05CYTZzRk1yN1VzUDFRSDNmeTU3cjltNmhIWEVCUDVWRkV1c1M0QlVJQTlTNG5JWnd1MEZqOER5UdIBa0FVX3lxTFBFczNBbWJyYURWZW52MXd4U2VqUkVhdXdVVXJSLTNLbzh0TXJnVlEtWEtxYXEwLTBhaDdSaFhocW04YTF1TWltYWFuZEljZW9GT0c3S1RCOUcwWXhLNzRENFF4WXN2aEhpNjRz?oc=5",
+            "published_at": "Fri, 25 Dec 2026 22:36:03 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_寒流_低溫特報",
       "title": "寒流襲台全台急凍 18縣市低溫特報防範農損",
