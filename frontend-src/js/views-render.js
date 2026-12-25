@@ -2300,25 +2300,40 @@
     const metaEl = els.introFocusMeta;
     if (!listEl) return;
 
-    const items = typeof getIntroFocusItems === "function" ? getIntroFocusItems(4) : [];
-    if (metaEl) {
-      metaEl.textContent = items.length ? `高權重多源彙整精選 ${items.length} 則` : "多源彙整精選";
+    if (!state.introFocusLocked) {
+      if (metaEl) metaEl.textContent = "多源彙整精選";
+      if (listEl.dataset.focusRenderKey === "skeleton") return;
+      listEl.dataset.focusRenderKey = "skeleton";
+      listEl.innerHTML = Array.from({ length: 4 }, () => `
+        <div class="intro-focus-card is-skeleton" aria-hidden="true">
+          <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
+          <div class="intro-focus-skeleton-lines">
+            <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
+            <span class="skeleton-line skeleton-line--md skeleton-w-65"></span>
+          </div>
+        </div>
+      `).join("");
+      return;
     }
 
+    const items = typeof getIntroFocusItems === "function" ? getIntroFocusItems(4) : [];
+    const renderKey = items.length
+      ? `items:${items.map((it) => `${it.fp}|${it.title}|${it.category}|${it.outletCount}`).join("||")}`
+      : "empty";
+
+    if (metaEl) {
+      metaEl.textContent = items.length ? `高權重多源彙整精選 ${items.length} 則` : "近 72 小時內尚無精選";
+    }
+
+    if (listEl.dataset.focusRenderKey === renderKey) return;
+    listEl.dataset.focusRenderKey = renderKey;
+
     if (!items.length) {
-      if (!state.feedsLoaded) {
-        listEl.innerHTML = Array.from({ length: 4 }, () => `
-          <div class="intro-focus-card is-skeleton" aria-hidden="true">
-            <span class="skeleton-line skeleton-line--xs skeleton-w-35"></span>
-            <div class="intro-focus-skeleton-lines">
-              <span class="skeleton-line skeleton-line--md skeleton-w-90"></span>
-              <span class="skeleton-line skeleton-line--md skeleton-w-65"></span>
-            </div>
-          </div>
-        `).join("");
-        return;
+      if (focusViewportObserver) {
+        focusViewportObserver.disconnect();
+        focusViewportObserver = null;
       }
-      listEl.innerHTML = `<div class="intro-focus-empty">目前尚無可呈現的多源彙整焦點。</div>`;
+      listEl.innerHTML = `<div class="intro-focus-empty">近 72 小時內尚無可呈現的多源彙整焦點。</div>`;
       return;
     }
 

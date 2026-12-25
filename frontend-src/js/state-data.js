@@ -208,6 +208,8 @@
     introSummaryLoaded: false,
     introSummaryExpanded: false,
     introFocusOverride: [],
+    introFocusItems: [],
+    introFocusLocked: false,
     navScrollPhase: "bottom",
     visibleStoryCount: 18,
     visibleTopicCount: 16,
@@ -2842,7 +2844,19 @@
     return set;
   }
 
-  function getIntroFocusItems(limitCount = 4) {
+  const INTRO_FOCUS_MAX_AGE_HOURS = 72;
+  const INTRO_FOCUS_MAX_AGE_MS = INTRO_FOCUS_MAX_AGE_HOURS * 60 * 60 * 1000;
+  const INTRO_FOCUS_FUTURE_SKEW_MS = 6 * 60 * 60 * 1000;
+
+  function isWithinFocusWindow(rawTimestamp, nowMs, maxAgeMs = INTRO_FOCUS_MAX_AGE_MS) {
+    const ms = parseNcdrTimestampMs(rawTimestamp);
+    if (!Number.isFinite(ms)) return false;
+    const ageMs = nowMs - ms;
+    return ageMs >= -INTRO_FOCUS_FUTURE_SKEW_MS && ageMs <= maxAgeMs;
+  }
+
+  function computeIntroFocusItems(limitCount = 4) {
+    const nowMs = Date.now();
     const rawList = (state.articles || []).filter((item) => item && getContentType(item) === "edition");
     const byFpMap = new Map();
     for (const item of rawList) {
@@ -2890,6 +2904,9 @@
 
       candidates.sort((a, b) => {
         if (b.weight !== a.weight) return b.weight - a.weight;
+        const msA = parseNcdrTimestampMs(a.publishedAt);
+        const msB = parseNcdrTimestampMs(b.publishedAt);
+        if (Number.isFinite(msA) && Number.isFinite(msB) && msB !== msA) return msB - msA;
         return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
       });
     }
@@ -2903,6 +2920,8 @@
 
     for (const cand of candidates) {
       if (cand.category === "國際") continue;
+      const publishedRaw = cand.publishedAt || cand.sourceItem?.published_at || "";
+      if (!isWithinFocusWindow(publishedRaw, nowMs)) continue;
 
       const srcItem = cand.sourceItem || cand;
       const ancestryFps = buildFocusAncestryFps(srcItem, byFpMap);
@@ -2954,6 +2973,23 @@
     return picked;
   }
 
+  function lockIntroFocusItems(limitCount = 4, { force = false } = {}) {
+    if (state.introFocusLocked && !force) {
+      return state.introFocusItems;
+    }
+    const items = computeIntroFocusItems(limitCount);
+    state.introFocusItems = items;
+    state.introFocusLocked = true;
+    return items;
+  }
+
+  function getIntroFocusItems(limitCount = 4) {
+    if (limitCount <= 4 && state.introFocusLocked && Array.isArray(state.introFocusItems)) {
+      return state.introFocusItems.slice(0, limitCount);
+    }
+    return computeIntroFocusItems(limitCount);
+  }
+
   window.TonerApp = {
     VIEW_ORDER,
     VIEW_LABELS,
@@ -3002,6 +3038,7 @@
     loadOpenMeteoTaiwan7Day,
     loadIntroDashboardData,
     getIntroFocusItems,
+    lockIntroFocusItems,
     normalizeSafeArticleFile,
     buildArticleShareUrl,
     parseArticleDeepLink,

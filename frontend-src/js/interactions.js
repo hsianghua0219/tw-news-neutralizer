@@ -27,6 +27,7 @@
     getFilteredArticles,
     getTimelineNodes,
     getIntroFocusItems,
+    lockIntroFocusItems,
     loadMoreArchiveEditions,
     loadAllRemainingArchiveEditions,
     preloadCoverForItem,
@@ -1612,7 +1613,6 @@
       const introSummaryPromise = loadIntroDashboardData(() => {
         renderIntroSummaryBlock();
         renderIntroWeatherBlock();
-        renderIntroFocusBlock();
         requestAnimationFrame(syncNavDockState);
       }).catch(() => {
         state.introSummaryLoaded = true;
@@ -1623,7 +1623,12 @@
         if (!(info?.silentIfExpanded && state.activeItemFp)) {
           renderStories();
         }
-        renderIntroFocusBlock();
+        if (info?.isInitialStage || !state.introFocusLocked) {
+          if (typeof lockIntroFocusItems === "function") {
+            lockIntroFocusItems(4);
+          }
+          renderIntroFocusBlock();
+        }
         renderDashboard();
         if (pendingDeepLink?.fp) {
           await tryResolvePendingDeepLink({ isFinalAttempt: false });
@@ -1631,6 +1636,9 @@
         requestAnimationFrame(syncNavDockState);
       }).catch(() => {
         state.feedsLoaded = true;
+        if (typeof lockIntroFocusItems === "function") {
+          lockIntroFocusItems(4);
+        }
         renderStories();
         renderIntroFocusBlock();
       });
