@@ -1,0 +1,906 @@
+{
+  "v": 2,
+  "updated_at": "2026-12-26T01:45:40+08:00",
+  "topics": [
+    {
+      "id": "iss_20261226_014540_9",
+      "category": "民生",
+      "tag": "氣象預報",
+      "issue_title": "強烈冷氣團發威寒流南下 農漁防寒與社會救助應變",
+      "summary": "入冬首波強烈大陸冷氣團及寒流襲台，全台氣溫驟降且低溫下探個位數，防範農漁寒害與急診低溫關懷成為防護重點。",
+      "created_at": "2026-12-26T01:45:40+08:00",
+      "updated_at": "2026-12-26T01:45:40+08:00",
+      "report_count": 7,
+      "perspectives": [
+        {
+          "actor": "中央氣象署",
+          "points": [
+            "提醒極端低溫將連發多日，發布低溫與強風特報，預警各地防範強風與驟降溫差。"
+          ]
+        },
+        {
+          "actor": "地方農業與社會局處",
+          "points": [
+            "啟動農漁畜產業防寒整備及寒害預警，同時加強街友與弱勢族群的防寒送暖與緊急避寒措施。"
+          ]
+        }
+      ],
+      "reflection": [
+        "檢視面對氣候變遷引發極端氣溫，政府在農漁業災害補助、農民防災保險覆蓋率與應變時效上的制度完善度。",
+        "權衡低溫寒流期間，醫療急診量能調配與脆弱族群社會福利關懷網絡的負擔能力與資源配置。",
+        "持續觀察氣溫驟降對高齡者與慢性病患健康衝擊、急診就診人次波動，以及農漁作物受損統計。"
+      ],
+      "source_fps": [
+        "1222_氣象署_強烈冷氣團"
+      ],
+      "external_links": [
+        {
+          "title": "入冬首波強烈冷氣團耶誕節南下 週末起全台氣溫驟降",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96NXFxRGZRX29tUWFZVWIzbjVjOWhnaWNPNlNNV2xSR1ZGcWhUcEo4NlRqMHRldlVHOFZiZTJ4akNRRU5DSnkzN1cwZ2ZzQmhL?oc=5"
+        },
+        {
+          "title": "天氣／25度倒數2天「低溫再破10度」！強烈大陸冷氣團直逼寒流級、聖誕連假濕冷轉乾冷10日報先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe475ca4995b91bc844bfa20c04&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
+        },
+        {
+          "title": "天氣／強烈大陸冷氣團襲台！明晚「快速南下」猛變天 台北濕冷探11度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe475ca4995b91bc844bfa20c04&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4067368&c=2614974395339173208&mkt=zh-tw"
+        },
+        {
+          "title": "明天天氣回溫至周四 聖誕節強烈大陸冷氣團南下 周末中部以北探10℃",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe475ca4995b91bc844bfa20c04&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2598%258E%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E5%259B%259E%25E6%25BA%25AB%25E8%2587%25B3%25E5%2591%25A8%25E5%259B%259B-%25E8%2581%2596%25E8%25AA%2595%25E7%25AF%2580%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E5%2591%25A8%25E6%259C%25AB%25E4%25B8%25AD%25E9%2583%25A8%25E4%25BB%25A5%25E5%258C%2597%25E6%258E%25A210%25E2%2584%2583-102337730.html&c=13047231584786832487&mkt=zh-tw"
+        },
+        {
+          "title": "寒流發威! 氣象署雙特報齊發 澎湖防11級陣風、竹宜探6度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe4b51342fdba4817731a8a7b36&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AF%2592%25E6%25B5%2581%25E7%2599%25BC%25E5%25A8%2581-%25E6%25B0%25A3%25E8%25B1%25A1%25E7%25BD%25B2%25E9%259B%2599%25E7%2589%25B9%25E5%25A0%25B1%25E9%25BD%258A%25E7%2599%25BC-%25E6%25BE%258E%25E6%25B9%2596%25E9%2598%25B211%25E7%25B4%259A%25E9%2599%25A3%25E9%25A2%25A8-%25E7%25AB%25B9%25E5%25AE%259C%25E6%258E%25A26%25E5%25BA%25A6%2far-AA2kkrFB&c=13247018618200850106&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "寒流籠罩！氣象署：台南以北全部跌破10度 入夜北台灣雨勢加大",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe4b51342fdba4817731a8a7b36&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903579&c=4179150519895358497&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "寒流來襲！氣象署揭明至27日清晨最冷 中部以北、宜花探8度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe4b51342fdba4817731a8a7b36&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9962528&c=793063881513860133&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261225_014443_8",
+      "category": "民生",
+      "tag": "勞動權益",
+      "issue_title": "家事移工權益與照護空窗爭議 勞動部擬修法",
+      "summary": "家事移工團體訴求納入勞基法與調薪，勞動部預計修訂《就業服務法》取消雇主30天遞補等待期並研擬長照改革。",
+      "created_at": "2026-12-25T01:44:43+08:00",
+      "updated_at": "2026-12-25T01:44:43+08:00",
+      "report_count": 1,
+      "perspectives": [
+        {
+          "actor": "家事移工與勞工團體",
+          "points": [
+            "訴求將家庭看護工全面納入《勞動基準法》保障，享有法定基本工資、合理工時規範與例休假權益，改善長年被邊緣化的勞動條件。"
+          ]
+        },
+        {
+          "actor": "勞動部",
+          "points": [
+            "預計於明年1月提出《就業服務法》修正草案，擬取消家庭雇主申請遞補移工的30天法定等待期，並配合衛福部研擬長照配套改革方案。"
+          ]
+        }
+      ],
+      "reflection": [
+        "檢視家事移工長期排除於《勞基法》外之歷史背景，以及高齡化社會下家庭照護責任高度依賴外籍移工的結構性困境。",
+        "權衡重度失能家庭面臨的照顧空窗壓力與移工勞動權益保障，評估短期替代人力資源與長照體系的銜接可行性。",
+        "後續觀察《就業服務法》修正草案於立院審議進度，以及政府如何提供雇主與移工雙贏的長照政策配套措施。"
+      ],
+      "source_fps": [
+        "1221_移工勞權_長照爭議"
+      ],
+      "external_links": [
+        {
+          "title": "家事移工遊行訴求納勞基法與調薪 勞動部擬推出長照改革方案",
+          "url": "https://news.google.com/rss/articles/CBMikwRBVV95cUxPWU8zMDVyVHU3UWxNTk1rSDhld2FfYTNlYnRqU25kbUNINV9XdF9RMXRZMVlGZlRaOFRMV1RKclZ6ZlRVQTdmcjlYbno1QjJFMUxhZ0F3ZmpBODMyaFZXYXFOYTRfUUtncXJmeXNyZ0w5QXNYb2xDdjQ5WWwyQ2ZjT3VmdWhTMkMyVTlCT1FhZTZPN01kY3VEY1AtOHFOdW5nLXNGMnE4cjlhVEVvUGZSNFlfWGZMSlV4WUdQTmRRbVFDZy1ldGhFcUlqa3daQnlmME45ZjJ4TzRzUlIzWThxTnJzZnBHWVExVi04MWF5UThYYVVtVmVhQmtiRS1LTVhBV0J6VUtCcUlWd3FIWXduc1Q4V2pTNlZId2xrdmdIZUV6M2VSMl9mX2NCLWZPMEN1TXhHMm5yb3o2bFYtUDNCcFh4Nk40N3h4b1EzUDllcVVDc2tWUzBVT0w2NEUwUHlzYmJ0eUNMTnFoV1paOU44Zl9tcGViTXdzYTVLZmFwNFR6NjlmOUNYMmRxaVpHbjA4TW9HT0xmUV9PLUhiWDh3TDBsWlJvMGtrVnpLNHFMVFdhNVpvVDlDOE01RzllejhMQUpTUjUzVVM1bU12dEFjb1c3ZVJrbHRPTFZBcDBtSEdhWU5NQXNpdFhjM1ZfRUFObl9HNEFDcnNQbk9jdm0yZzNPeHFTQ2Nva0l2Mlo4X1dDdVU?oc=5"
+        },
+        {
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "強烈大陸冷氣團週五南下! 金門週末恐跌破10度 還要留意降雨",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a29d25346cdb2be5b9e0c46fcc9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E9%2580%25B1%25E4%25BA%2594%25E5%258D%2597%25E4%25B8%258B-%25E9%2587%2591%25E9%2596%2580%25E9%2580%25B1%25E6%259C%25AB%25E6%2581%2590%25E8%25B7%258C%25E7%25A0%25B410%25E5%25BA%25A6-%25E9%2582%2584%25E8%25A6%2581%25E7%2595%2599%25E6%2584%258F%25E9%2599%258D%25E9%259B%25A8%2far-AA2keFDy&c=13008006725129314127&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "明天天氣回溫至周四 聖誕節強烈大陸冷氣團南下 周末中部以北探10℃",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a29d25346cdb2be5b9e0c46fcc9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2598%258E%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E5%259B%259E%25E6%25BA%25AB%25E8%2587%25B3%25E5%2591%25A8%25E5%259B%259B-%25E8%2581%2596%25E8%25AA%2595%25E7%25AF%2580%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E5%2591%25A8%25E6%259C%25AB%25E4%25B8%25AD%25E9%2583%25A8%25E4%25BB%25A5%25E5%258C%2597%25E6%258E%25A210%25E2%2584%2583-102337730.html&c=13047231584786832487&mkt=zh-tw"
+        },
+        {
+          "source": "中央通訊社 on MSN",
+          "title": "12月25日起強烈大陸冷氣團南下 請農友採取防寒措施及注意保暖",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a29d25346cdb2be5b9e0c46fcc9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E4%25B8%2580%25E8%2588%25AC%2f12%25E6%259C%258825%25E6%2597%25A5%25E8%25B5%25B7%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E8%25AB%258B%25E8%25BE%25B2%25E5%258F%258B%25E6%258E%25A1%25E5%258F%2596%25E9%2598%25B2%25E5%25AF%2592%25E6%258E%25AA%25E6%2596%25BD%25E5%258F%258A%25E6%25B3%25A8%25E6%2584%258F%25E4%25BF%259D%25E6%259A%2596%2far-AA2kfXn2&c=17226281546072031462&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "天氣／聖誕節雪崩式降溫！氣象署：寒流雨下2天 週末北部跌破8度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903456&c=17316940561158314106&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "18縣市「低溫特報」！氣象署：明寒流跌破6度 台中以北非常寒冷",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903421&c=12052625058969392243&mkt=zh-tw"
+        },
+        {
+          "source": "自由時報電子報",
+          "title": "首波寒流到！週五白天氣溫一路降 先濕後乾「低溫剩8度」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaipei%2fbreakingnews%2f5682984&c=107766465263203503&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261222_052503_7",
+      "category": "社會",
+      "tag": "司法判決",
+      "issue_title": "殺警案二審改判無期 牽動量刑標準與修法討論",
+      "summary": "台南殺警案二審認定被告仍具教化可能性而撤銷死刑、改判無期徒刑，引發家屬悲憤及警界、政界強烈不滿，台南高檢署已提三審上訴。此案除檢視司法量刑與酒癮鑑定標準外，也牽動社會對司法回應期待及「無期不得假釋」修法之制度討論。",
+      "created_at": "2026-12-22T05:25:03+08:00",
+      "updated_at": "2026-12-22T05:25:03+08:00",
+      "report_count": 2,
+      "perspectives": [
+        {
+          "actor": "二審法院（台南高分院）",
+          "points": [
+            "認定被告仍具教化可能性，撤銷一審死刑判決改判無期徒刑。",
+            "台南高分院長首度發聲回應相關司法程序。"
+          ]
+        },
+        {
+          "actor": "檢方（台南高檢署）",
+          "points": [
+            "針對二審撤銷死刑改判無期徒刑之判決，已提出三審上訴。"
+          ]
+        },
+        {
+          "actor": "總統府",
+          "points": [
+            "針對此案判決結果表示，司法應回應社會期待。"
+          ]
+        },
+        {
+          "actor": "被害家屬、警界與政界",
+          "points": [
+            "家屬對改判無期徒刑表示悲憤難以接受，警界與政界對判決表達強烈不滿，社會亦聚焦「無期不得假釋」修法方向。"
+          ]
+        }
+      ],
+      "reflection": [
+        "[制度/歷史脈絡] 此案反映重大刑案死刑量刑中，教化可能性與酒癮、飲酒狀態認定的審判標準，如何與現行無期徒刑假釋門檻形成制度連動。",
+        "[多方權衡/衝擊] 案件突顯司法獨立依循程序審理與「回應社會期待」、執法安全保障及被害家屬正義感之間，存在深層的價值權衡與張力。",
+        "[後續觀察指標] 後續最高法院三審對教化可能性與量刑標準的見解為何，以及「無期徒刑不得假釋」修法討論是否進入具體立法議程？"
+      ],
+      "source_fps": [
+        "1218_台南殺警案_二審改判",
+        "1218_林信吾_殺警案改判"
+      ],
+      "external_links": [
+        {
+          "title": "台南殺警案二審撤銷死刑改判無期徒刑 法院認仍具教化可能性",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1QajV1bUQ2WTQwQ1hDNks5c0ZqNFNZdUVIREVFdkduak9pSmhHRzdDeGRVeHZOVmRvaElzUm5mOVphbjB6NlE4YtIBTEFVX3lxTE4xM3o5Xzl0NUZUYkRBcDVnNnJ5dmkwRTM5ZVhoX29qcTFOZUhOSGYtdjJRaG0yakNUY2U4M2Y3dkhGZ3dnS284Z08zZV8?oc=5"
+        },
+        {
+          "title": "台南殺警奪槍案二審改判無期徒刑 家屬悲憤難接受",
+          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPWEtqWUI2VlBjS2VQVVpWdHVDTTRSWG1Kb3hTWklPSVl0blFXVUV0d2daT1F3dkpyRW1jUzV0UmUzbExWMklWVlhiT185bVc4RmhEUTBuUVNsazhadjEyX1gtS2h4ZC1lSnkzLVdNVXRLZ1doMWVCTnVJLWYzVWx3ZFlJeTdkYl90QXhHT240MlVCbUpET3B4bFZJZGo4MzhULXloejhiaFY4cy1Pd2pXTU5WWnhjR3hkTEhSZ0lFMHA4T2FWaFNkcGNiMTdPRlN1eHR3TU00VFVyMGlVbWdWVjkyWVdkbkY2M3hhNWxEMVBqWVk0RG1kQTUtSzhtMEFfN29ZeDgzNTlGSVBvcFhDRV9XbUFlNFZGR2JXM1RQWUtUOWNpNEprMElzaW5SekxOZDdzR0xKYzdrc05CRDhOMkdZVGtKaUxuWnRxU1JOUndGUHJPWTVhdmdOWkE5TU4wV2ZMb1NwUWRXdFZI?oc=5"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "張善政連任小內閣人事出爐 5局處及航空城董座名單看這裡",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2999863b86419ba40125c138fdefe3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BC%25B5%25E5%2596%2584%25E6%2594%25BF%25E9%2580%25A3%25E4%25BB%25BB%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A3%25E4%25BA%25BA%25E4%25BA%258B%25E5%2587%25BA%25E7%2588%2590-5%25E5%25B1%2580%25E8%2599%2595%25E5%258F%258A%25E8%2588%25AA%25E7%25A9%25BA%25E5%259F%258E%25E8%2591%25A3%25E5%25BA%25A7%25E5%2590%258D%25E5%2596%25AE%25E7%259C%258B%25E9%2580%2599%25E8%25A3%25A1-091201803.html&c=15720689062549636103&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "張善政小內閣換將 人事新布局牽動2028",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2999863b86419ba40125c138fdefe3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9953134&c=6234874100599836675&mkt=zh-tw"
+        },
+        {
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "基隆小內閣新人事！「孩想陪你長大聯盟」徐妮妮接任兒少處長",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2999863b86419ba40125c138fdefe3&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%259F%25BA%25E9%259A%2586%25E5%25B0%258F%25E5%2585%25A7%25E9%2596%25A3%25E6%2596%25B0%25E4%25BA%25BA%25E4%25BA%258B-%25E5%25AD%25A9%25E6%2583%25B3%25E9%2599%25AA%25E4%25BD%25A0%25E9%2595%25B7%25E5%25A4%25A7%25E8%2581%25AF%25E7%259B%259F-%25E5%25BE%2590%25E5%25A6%25AE%25E5%25A6%25AE%25E6%258E%25A5%25E4%25BB%25BB%25E5%2585%2592%25E5%25B0%2591%25E8%2599%2595%25E9%2595%25B7%2far-AA2k2exU&c=5074725270982406761&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "立法院宛如地方首長搖籃！民進黨4新科縣市長離情依依發表「臨別感言」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299986f1e942a09fbaf638a2900d60&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E6%25B3%2595%25E9%2599%25A2%25E5%25AE%259B%25E5%25A6%2582%25E5%259C%25B0%25E6%2596%25B9%25E9%25A6%2596%25E9%2595%25B7%25E6%2590%2596%25E7%25B1%2583-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A84%25E6%2596%25B0%25E7%25A7%2591%25E7%25B8%25A3%25E5%25B8%2582%25E9%2595%25B7%25E9%259B%25A2%25E6%2583%2585%25E4%25BE%259D%25E4%25BE%259D%25E7%2599%25BC%25E8%25A1%25A8-%25E8%2587%25A8%25E5%2588%25A5%25E6%2584%259F%25E8%25A8%2580-063530052.html&c=6080170997479608009&mkt=zh-tw"
+        },
+        {
+          "source": "中央廣播電臺",
+          "title": "賴清德親送絕版簽名書 勉勵10位新科地方首長「視民如親」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299986f1e942a09fbaf638a2900d60&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1058496&c=7195325719706871933&mkt=zh-tw"
+        },
+        {
+          "source": "TVBS新聞網",
+          "title": "8立委告別國會掌地方首長！王美惠哽咽、蔡易餘喊「別把我忘了」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299986f1e942a09fbaf638a2900d60&url=https%3a%2f%2fnews.tvbs.com.tw%2fpolitics%2f4067113&c=2156387807351526228&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261220_032043_6",
+      "category": "科技",
+      "tag": "晶片管制",
+      "issue_title": "美眾院通過AI晶片管制法案 台廠合規風險與地緣衝擊",
+      "summary": "美國商務部為防堵AI晶片轉運中國，擴大出口管制黑名單並將12家台灣企業與個人列入實體清單，同時研議晶片追蹤與強化KYC機制。此舉突顯先進科技走私防堵已延伸至第三方轉運審查，台灣高科技供應鏈面臨嚴格的國際合規與出口監管挑戰。美國商務部擴大出口管制實體清單，優必達等10家台企遭列入，智邦科技則因同名疑慮發布重訊澄清並停用相關物流。經濟部已主動介入協助企業釐清管制細節，反映美中科技爭端下台灣高；美眾院全票通過AI晶片管制法案，顯示出口限制立法化，加深台灣供應鏈合規壓力與市場波動。",
+      "created_at": "2026-12-20T03:20:43+08:00",
+      "updated_at": "2026-12-23T04:51:48+08:00",
+      "report_count": 10,
+      "perspectives": [
+        {
+          "actor": "美方立法機關與政策專家",
+          "points": [
+            "將晶片管制提升至法律層次可防止技術繞道流向競爭對手，並重申關鍵AI晶片及供應鏈安全對國家安全的重要性。"
+          ]
+        },
+        {
+          "actor": "台灣半導體產業與市場分析師",
+          "points": [
+            "雖然長期AI需求仍強勁，但管制限令導致客戶資格審查更加嚴格，台廠短期內面臨合規成本大增及短期市場情緒急凍衝擊。"
+          ]
+        },
+        {
+          "actor": "涉事企業（智邦科技等）",
+          "points": [
+            "發布重訊澄清非列管實體，停用相關物流夥伴以確保業務合法合規",
+            "積極配合國際出口管制規範，避免供應鏈中斷與信譽受損"
+          ]
+        },
+        {
+          "actor": "主管機關（經濟部）",
+          "points": [
+            "主動介入協助被列名企業釐清管制細節與爭議原因",
+            "輔導國內業者建立內部出口管制（CTM）與KYC合規審查機制"
+          ]
+        },
+        {
+          "actor": "美國商務部與監管機構",
+          "points": [
+            "嚴查先進AI晶片非法轉運與黑市走私，擬推行晶片內建追蹤機制與強化客戶審查，並將涉案轉運之多國實體列入出口管制清單。"
+          ]
+        },
+        {
+          "actor": "涉案與相關科技廠商",
+          "points": [
+            "遭列名企業積極澄清並尋求移出清單，晶片大廠則擔憂過度嚴苛的出口管制限制國際商業營收，在法規遵循與市場利潤間面臨拉鋸。"
+          ]
+        },
+        {
+          "actor": "國內產業界與監管觀察",
+          "points": [
+            "走私爭議恐影響台灣半導體產業的國際信任，呼籲業者健全終端客戶稽核，主管機關亦應加強戰略高科技貨品流向的監管與輔導。"
+          ]
+        }
+      ],
+      "reflection": [
+        "[制度/歷史脈絡] 美國對華半導體出口管制從行政指令逐步轉向國會立法，反應出兩黨對關鍵科技圍堵政策的高度共識與延續性。",
+        "[多方權衡/衝擊] 政策在保護關鍵技術安全與維持半導體產業鏈全球運作效率間拉扯，台灣業者須在法遵成本與市場營運間取得平衡。",
+        "[後續觀察指標] 法案經簽署生效後的具體執行細則，以及美方審查清單是否進一步擴大至封測或周圍零組件業者。"
+      ],
+      "source_fps": [
+        "1218_輝達晶片_走私管制",
+        "1219_輝達晶片_華府遊說",
+        "1218_美商務部_新階段",
+        "1218_美商務部_進展",
+        "1219_智邦科技_出口管制澄清",
+        "1222_美AI晶片管制_法案通過",
+        "1222_美晶片政策_台灣製造"
+      ],
+      "external_links": [
+        {
+          "title": "美擴大晶片出口管制「黑名單」 台灣上榜占逾1/4",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b30e144f5b376f601d73bdde3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E6%2593%25B4%25E5%25A4%25A7%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E7%2581%25A3%25E4%25B8%258A%25E6%25A6%259C%25E5%258D%25A0%25E9%2580%25BE1-4-102300728.html&c=1856203098365565198&mkt=zh-tw"
+        },
+        {
+          "title": "影／川普談晶片出口管制 「確切說是在台灣製造、是在中國製造的」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b30e144f5b376f601d73bdde3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9949750&c=13419789124377109280&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "輝達推首款開放權重決策模型",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b73784f99b77de8f859faf1eb&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261220700064-439901&c=9750444448713806900&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "黃仁勳復職內幕！輝達董事會坦言「沒人能接班」范斯幕僚也出面背書",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b73784f99b77de8f859faf1eb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9949786&c=13943306946516935232&mkt=zh-tw"
+        },
+        {
+          "source": "東森新聞",
+          "title": "黃仁勳請辭12天就復職！輝達董事會認：找不到合適接班人選",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b73784f99b77de8f859faf1eb&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586433&c=12201230422104984220&mkt=zh-tw"
+        },
+        {
+          "title": "美出口管制清單同名風波 智邦發重訊澄清非列管實體並停用華運物流",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBVFgtN3EwSV81RC10VkNCUzdqWUJ2TE5fdmphOHd0Y1U2T01MVHVudGMyazZaTFFTcnlFRE9fdkpmR2ZHZWJESUExM25COHNaZXlkYUQwNmp2bDNzV2kw?oc=5"
+        },
+        {
+          "source": "今周刊",
+          "title": "天氣／冷氣團低溫特報！5縣市恐「跌破10度」，強烈冷空氣持續南侵，真正威力還在後頭？10日預報先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b281417707f41ae86e67b48a76f0db2&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "冷氣團發威！3縣市「非常寒冷」 中部以北體感剩個位數",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b281417707f41ae86e67b48a76f0db2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E7%2599%25BC%25E5%25A8%2581-3%25E7%25B8%25A3%25E5%25B8%2582-%25E9%259D%259E%25E5%25B8%25B8%25E5%25AF%2592%25E5%2586%25B7-%25E4%25B8%25AD%25E9%2583%25A8%25E4%25BB%25A5%25E5%258C%2597%25E9%25AB%2594%25E6%2584%259F%25E5%2589%25A9%25E5%2580%258B%25E4%25BD%258D%25E6%2595%25B8-131500039.html&c=2934966839030321645&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "明天天氣／冷氣團續發威！週一北部低溫下探10度 週二起回暖3天",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b281417707f41ae86e67b48a76f0db2&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902387&c=8212067157036326887&mkt=zh-tw"
+        },
+        {
+          "source": "今周刊",
+          "title": "天氣／冷氣團低溫特報！5縣市恐「跌破10度」，強烈冷空氣持續南侵，真正威力還在後頭？10日預報先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28141774624bfda5c0c7879ae9b94b&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
+        },
+        {
+          "source": "經濟日報",
+          "title": "大陸冷氣團持續發威！明清晨低溫跌破10度 周末另波冷氣團接力",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28141774624bfda5c0c7879ae9b94b&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f122328%2f9951770&c=10011944200433551191&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "冷氣團南下愈晚愈冷！5縣市低溫特報 3地「恐持續10度」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b28141774624bfda5c0c7879ae9b94b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B%25E6%2584%2588%25E6%2599%259A%25E6%2584%2588%25E5%2586%25B7-5%25E7%25B8%25A3%25E5%25B8%2582%25E4%25BD%258E%25E6%25BA%25AB%25E7%2589%25B9%25E5%25A0%25B1-3%25E5%259C%25B0-%25E6%2581%2590%25E6%258C%2581%25E7%25BA%258C10%25E5%25BA%25A6-104600501.html&c=6497317344740006690&mkt=zh-tw"
+        },
+        {
+          "title": "美眾院全票通過AI晶片管制法案 送交總統川普簽署",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0zWExfeDRUYlBkT3BPeFZNa2JySHhkQ21VWlJJZnZ3LTNRWkpLNFF5OFZnMlhIU3F3UFMxOHVPVXk1QWN4elpZS0hsODA4LU0?oc=5"
+        },
+        {
+          "title": "美強調AI晶片台灣製造 專家分析地緣政治算計",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5xcHdpQVA2SGtTdFd4TGZxSWZfb1hteldxUjhMaDJZRmV3TDRud1lmQVRrUEVia1JGcXU0VnR4UHNXWkVKeEs0WUJueUlWTDhubUpJdUFFYjJwRG5pak530gFkQVVfeXFMTnktd1BCTVRxWmo2UjNTc0NsMEx3NFBPdFVKSFlHYURXNW9PMVNCTFZjaHdlcHdhUWRDbXhrUzA1UzVqb2lGTFQ5Yk1qbE84TEpWTGpYbGkwa25IOFRtWE54aHNhUw?oc=5"
+        },
+        {
+          "source": "中央社 on MSN",
+          "title": "12/25強烈大陸冷氣團南下 農漁牧養殖業及山坡地作物應加強防寒措施",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37b0ddc40e08504b37fc323389b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fweather%2f%25E6%25A5%25B5%25E7%25AB%25AF%25E5%25A4%25A9%25E6%25B0%25A3%25E4%25BA%258B%25E4%25BB%25B6%2f12-25%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E8%25BE%25B2%25E6%25BC%2581%25E7%2589%25A7%25E9%25A4%258A%25E6%25AE%2596%25E6%25A5%25AD%25E5%258F%258A%25E5%25B1%25B1%25E5%259D%25A1%25E5%259C%25B0%25E4%25BD%259C%25E7%2589%25A9%25E6%2587%2589%25E5%258A%25A0%25E5%25BC%25B7%25E9%2598%25B2%25E5%25AF%2592%25E6%258E%25AA%25E6%2596%25BD%2far-AA2k7bu2&c=6093317561926911457&mkt=zh-tw"
+        },
+        {
+          "source": "鏡週刊",
+          "title": "今起逐漸回暖！強烈大陸冷氣團即將來襲 專家：週末再創低溫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37b0ddc40e08504b37fc323389b&url=https%3a%2f%2fwww.mirrormedia.mg%2fstory%2f20261222edi001&c=10118910482477180061&mkt=zh-tw"
+        },
+        {
+          "source": "Newtalk新聞 on MSN",
+          "title": "新竹關西低溫8.6度!今白天回溫舒適、強烈大陸冷氣團來襲聖誕夜明顯降溫",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37b0ddc40e08504b37fc323389b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E6%2596%25B0%25E7%25AB%25B9%25E9%2597%259C%25E8%25A5%25BF%25E4%25BD%258E%25E6%25BA%25AB86%25E5%25BA%25A6%25E4%25BB%258A%25E7%2599%25BD%25E5%25A4%25A9%25E5%259B%259E%25E6%25BA%25AB%25E8%2588%2592%25E9%2581%25A9-%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E4%25BE%2586%25E8%25A5%25B2%25E8%2581%2596%25E8%25AA%2595%25E5%25A4%259C%25E6%2598%258E%25E9%25A1%25AF%25E9%2599%258D%25E6%25BA%25AB%2far-AA2k5zqD&c=3621933676692925142&mkt=zh-tw"
+        },
+        {
+          "source": "民視新聞網 on MSN",
+          "title": "耶誕節「冷空氣殺到10度」恐達寒流等級！氣象署揭有望降雪時間",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37c3def4b5398432c2946a0ba03&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%2580%25B6%25E8%25AA%2595%25E7%25AF%2580-%25E5%2586%25B7%25E7%25A9%25BA%25E6%25B0%25A3%25E6%25AE%25BA%25E5%2588%25B010%25E5%25BA%25A6-%25E6%2581%2590%25E9%2581%2594%25E5%25AF%2592%25E6%25B5%2581%25E7%25AD%2589%25E7%25B4%259A-%25E6%25B0%25A3%25E8%25B1%25A1%25E7%25BD%25B2%25E6%258F%25AD%25E6%259C%2589%25E6%259C%259B%25E9%2599%258D%25E9%259B%25AA%25E6%2599%2582%25E9%2596%2593%2far-AA2k6NUG&c=13800783159344106826&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "今天天氣新北桃園等10縣市防10℃低溫 氣象署說明最新天氣",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37c3def4b5398432c2946a0ba03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BB%258A%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E6%2596%25B0%25E5%258C%2597%25E6%25A1%2583%25E5%259C%2592%25E7%25AD%258910%25E7%25B8%25A3%25E5%25B8%2582%25E9%2598%25B210%25E2%2584%2583%25E4%25BD%258E%25E6%25BA%25AB-%25E6%25B0%25A3%25E8%25B1%25A1%25E7%25BD%25B2%25E8%25AA%25AA%25E6%2598%258E%25E6%259C%2580%25E6%2596%25B0%25E5%25A4%25A9%25E6%25B0%25A3-031647210.html&c=16016314310743646180&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "跨年夜會下雨嗎？聖誕節、元旦天氣預報一次看：傳10年最強冷氣團「氣象署這麼說」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37c3def4b5398432c2946a0ba03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E5%25B9%25B4%25E5%25A4%259C%25E6%259C%2583%25E4%25B8%258B%25E9%259B%25A8%25E5%2597%258E-%25E8%2581%2596%25E8%25AA%2595%25E7%25AF%2580-%25E5%2585%2583%25E6%2597%25A6%25E5%25A4%25A9%25E6%25B0%25A3%25E9%25A0%2590%25E5%25A0%25B1-%25E6%25AC%25A1%25E7%259C%258B-%25E5%2582%25B310%25E5%25B9%25B4%25E6%259C%2580%25E5%25BC%25B7%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-063723885.html&c=9459468016502853343&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261217_040255_5",
+      "category": "政策",
+      "tag": "總預算",
+      "issue_title": "立院通過普發一萬動支案 府院籌備農曆年前發放",
+      "summary": "據聯合新聞網與風傳媒報導，明年度總預算尚在立院委員會審查，牽動國防、AI建設、地方補助與2,357億元普發現金。賴清德總統籲加快審查，藍委建議依《預算法》先動支普發現金，財政部與主計總處則指整體通過較佳，凸顯預算審議機制之權衡。立法院會二讀表決通過藍黨團提出的116年度總預算普發現金1萬元「先予動支案」，涉及金額2,357億餘元。表決中藍營憑人數優勢通過、白營投反對、綠營棄權。總統賴清德指示行政；行政院拍板明年1月20日起開放登記普發現金一萬元，預計1月26日陸續發放入帳。",
+      "created_at": "2026-12-17T04:02:55+08:00",
+      "updated_at": "2026-12-24T01:16:59+08:00",
+      "report_count": 13,
+      "perspectives": [
+        {
+          "actor": "行政院",
+          "points": [
+            "公佈普發現金一萬元發放時程，規劃於1月20日開放線上登記、1月26日開始發放入帳，期盼於農曆年前完成發放以促進內需消費。"
+          ]
+        },
+        {
+          "actor": "執政黨與政府（總統府／行政院）",
+          "points": [
+            "呼籲立法院於明年1月5日前完成總預算案三讀，並指示行政院同步做好農曆年前順利發放普發現金1萬元的各項準備工作。"
+          ]
+        },
+        {
+          "actor": "國民黨立法院黨團",
+          "points": [
+            "主張考量民生需求與共享經濟成果，透過表決通過先予動支案，推動相關經費先行撥付，讓民眾於春節前順利領取。"
+          ]
+        },
+        {
+          "actor": "民眾黨立法院黨團",
+          "points": [
+            "對先予動支案投下反對票，主張應恪守財政紀律與健全預算審查程序，依循常態總預算完整審議通過後再行撥付。"
+          ]
+        },
+        {
+          "points": [
+            "執政端與總統賴清德（據聯合新聞網、東森新聞）：2026年已進入倒數，呼籲朝野各黨團加快審查明年度總預算，避免國防、AI建設、地方補助與普發現金等施政停滯。"
+          ]
+        },
+        {
+          "points": [
+            "國民黨立委林德福（據風傳媒、TVBS新聞）：建議行政院循《預算法》第54條規定取得立院同意，讓普發現金1萬元的2,357億元預算先行發放，避免延誤民眾領取時程。"
+          ]
+        },
+        {
+          "points": [
+            "財政部、主計總處與民進黨團（據TVBS新聞、今周刊）：主張總預算應整體一併通過較妥適，並指出在總預算未過前單獨先行動支部分預算於程序與執行上存在困難。"
+          ]
+        }
+      ],
+      "reflection": [
+        "發放系統的資安防護與分流機制能否因應瞬間流量，並防範詐騙集團藉機行騙。",
+        "特別預算編列發放對國家長期財政結構及通膨壓力可能帶來的衝擊與影響。",
+        "後續需觀察開放登記後的系統運作效率、發放完成率及發放資金對民生消費的實質刺激。"
+      ],
+      "source_fps": [
+        "1217_總預算案_審查進度",
+        "1218_立院總預算_普發一萬",
+        "1217_總預算案_新階段",
+        "1218_立院總預算_新階段",
+        "1223_普發一萬_行政院"
+      ],
+      "external_links": [
+        {
+          "title": "再對立院喊話總預算 賴總統促朝野加快審查：別讓施政停滯",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4f501402699744be60cfa50b7&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9943934&c=1939048924081620116&mkt=zh-tw"
+        },
+        {
+          "title": "普發1萬春節恐領嘸？賴清德喊話：儘速審查總預算",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4fd624b07be04ddc8bc958cfc&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E6%2598%25A5%25E7%25AF%2580%25E6%2581%2590%25E9%25A0%2598%25E5%2598%25B8%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2596%258A%25E8%25A9%25B1-%25E5%2584%2598%25E9%2580%259F%25E5%25AF%25A9%25E6%259F%25A5%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%2far-AA2jGI8G&c=8573734394562192703&mkt=zh-tw"
+        },
+        {
+          "title": "普發一萬延後？農曆年前普發現金、總預算還躺立院委員會…賴清德呼籲加快審查、綠黨團為何喊難？",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4fd624b07be04ddc8bc958cfc&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612160078%2f&c=4694399533747048348&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "中國介選規模創新高！賴清德示警「選後仍未停歇」：企圖削弱對民主信任",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b22eef4fd624b07be04ddc8bc958cfc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E5%259C%258B%25E4%25BB%258B%25E9%2581%25B8%25E8%25A6%258F%25E6%25A8%25A1%25E5%2589%25B5%25E6%2596%25B0%25E9%25AB%2598-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E7%25A4%25BA%25E8%25AD%25A6-%25E9%2581%25B8%25E5%25BE%258C%25E4%25BB%258D%25E6%259C%25AA%25E5%2581%259C%25E6%25AD%2587-%25E4%25BC%2581%25E5%259C%2596%25E5%2589%258A%25E5%25BC%25B1%25E5%25B0%258D%25E6%25B0%2591%25E4%25B8%25BB%25E4%25BF%25A1%25E4%25BB%25BB-075800728.html&c=12487524332125660235&mkt=zh-tw"
+        },
+        {
+          "title": "立院二讀通過總預算普發一萬案 府籲明年1月5日前三讀",
+          "url": "https://www.cna.com.tw/news/aipl/202612180211.aspx"
+        },
+        {
+          "title": "藍黨團籲明年3月前提總統人選 黨中央：循民主程序",
+          "url": "https://news.pts.org.tw/article/840421"
+        },
+        {
+          "title": "立院表決通過普發一萬預算先予動支案 白投反對綠棄權 府院促總預算如期三讀",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ZNnBKZE83cWtxaUNMZFRwa0tlVTFrV3l5ZG9YaGNLQTNIRkpMT29jVEpBSTBlQWZVM2ZOWWd5N1hBWHhkVlNWYTlpc2M4WnQ5LWw2UXYzX1ZNUDVUeUZN?oc=5"
+        },
+        {
+          "title": "立院通過總預算普發1萬先予動支案 賴清德下令：政院做好農曆年前發放準備",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d71450c41818bfdaa3896818a1b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E4%25B8%258B%25E4%25BB%25A4-%25E6%2594%25BF%25E9%2599%25A2%25E5%2581%259A%25E5%25A5%25BD%25E8%25BE%25B2%25E6%259B%2586%25E5%25B9%25B4%25E5%2589%258D%25E7%2599%25BC%25E6%2594%25BE%25E6%25BA%2596%25E5%2582%2599-100700458.html&c=617376994329887609&mkt=zh-tw"
+        },
+        {
+          "title": "立院通過總預算普發1萬先予動支案 白投反對綠全數棄權",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d71450c41818bfdaa3896818a1b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%25AB%258B%25E9%2599%25A2%25E9%2580%259A%25E9%2581%258E%25E7%25B8%25BD%25E9%25A0%2590%25E7%25AE%2597%25E6%2599%25AE%25E7%2599%25BC1%25E8%2590%25AC%25E5%2585%2588%25E4%25BA%2588%25E5%258B%2595%25E6%2594%25AF%25E6%25A1%2588-%25E7%2599%25BD%25E6%258A%2595%25E5%258F%258D%25E5%25B0%258D%25E7%25B6%25A0%25E5%2585%25A8%25E6%2595%25B8%25E6%25A3%2584%25E6%25AC%258A%2far-AA2jR6NX&c=317336240105650731&mkt=zh-tw"
+        },
+        {
+          "title": "總預算案牽動普發1萬時程 總統府籲明年1/5前完成三讀",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d71450c41818bfdaa3896818a1b&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f840574&c=12257004228086743458&mkt=zh-tw"
+        },
+        {
+          "title": "圖解》2027普發現金1萬元迎重大進展！一家四口有望領4萬，發放資格、領取時間一次看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d72482f46a58afb2467f21caeb9&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11192351&c=11227147466221317520&mkt=zh-tw"
+        },
+        {
+          "title": "普發現金1萬元來了！立院表決通過預算 估1月26日發錢",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d72482f46a58afb2467f21caeb9&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9948885&c=17603595104266807418&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "台中普發現金5萬「分期付款」？何欣純重申：有盈餘不舉債落實政見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b256d72482f46a58afb2467f21caeb9&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7325%2f9949588&c=11355595723558342626&mkt=zh-tw"
+        },
+        {
+          "title": "行政院拍板普發一萬現金 預計1月20日開放登記",
+          "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxONjlZRkNRa2Q0YzRlUjZIUnBuMnNjdUlkdnlUSTNCQmRsMkVJQjdSeFg0LWw5WkJtYjg3MmhEa0tIdlpOaFgyOTJ5SFB0MlI1T3o0VjFkNGh3UjQ4ZzAxNVo4a0RaSEhPOHRlQW9KZWRKQ3BaTHpLbFlyVl9iSzhQUm5uSHBqWEZGV0Q2a0ZtWnZVWktJVDdnMTRaQk1iSGh1QTJpOUhJNURlNGlhVXVrci04d3o4aEhPR19kSUttV21zcUFqbnZuWG9xT2tZV1lIbG11bFlhTVRJY2ZJeGRRdzhjaDA0Y0VaTVlLd1hsbWRFNEFOblgycHY1elk1eHBWSm1jUG1fTmZCRW94Rkh3UzFJY2l1UmMxQnM5ZEI3bTdZZHdQSmpyYThJYWNycE1IaG1mc2ZFWTc1cmUwSHZVSmdmV051eVFVcVRucQ?oc=5"
+        },
+        {
+          "source": "今周刊",
+          "title": "天氣／25度倒數2天「低溫再破10度」！強烈大陸冷氣團直逼寒流級、聖誕連假濕冷轉乾冷10日報先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c02354345421c81b3b8d3112f1543&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
+        },
+        {
+          "source": "ETtoday新聞雲 on MSN",
+          "title": "全台暴跌探10℃ 首波挑戰強烈大陸冷氣團！最冷時刻曝",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c02354345421c81b3b8d3112f1543&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2585%25A8%25E5%258F%25B0%25E6%259A%25B4%25E8%25B7%258C%25E6%258E%25A210-%25E9%25A6%2596%25E6%25B3%25A2%25E6%258C%2591%25E6%2588%25B0%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-%25E6%259C%2580%25E5%2586%25B7%25E6%2599%2582%25E5%2588%25BB%25E6%259B%259D%2far-AA2jGN4S&c=1038545405139431771&mkt=zh-tw"
+        },
+        {
+          "source": "三立新聞網",
+          "title": "強烈大陸冷氣團襲！明入夜「快速南侵」 最凍時刻曝光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c02354345421c81b3b8d3112f1543&url=https%3a%2f%2fwww.setn.com%2fnews%2f1957877&c=9178672575044817827&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "聖誕3天連假寒流確定來襲！氣象署：台中以北最低溫8度、非常濕冷",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c023588c94e07a703307cf290a6c6&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903025&c=14115607798794441454&mkt=zh-tw"
+        },
+        {
+          "source": "三立新聞網",
+          "title": "一圖曝台灣成凍番薯 氣象署低溫預測來了",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c023588c94e07a703307cf290a6c6&url=https%3a%2f%2fwww.setn.com%2fnews%2f1959644&c=18067437592300077040&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "周五連假起寒流恐報到急凍 先濕冷後乾冷探10度 氣象署揭最冷時段",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2c023588c94e07a703307cf290a6c6&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9957213&c=2453522629835835718&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261216_112848_4",
+      "category": "政策",
+      "tag": "教育政策",
+      "issue_title": "教育部檢討校事會議機制 研擬案件分流與調查改革",
+      "summary": "教育部啟動校事會議制度檢討，研議將部分調查回歸教評會並保留分流與外聘機制。因現行制度趨向司法化調查模式，導致校園行政負擔與親師對立加劇，全教總主張廢除回歸教育常軌，家長團體則擔憂防弊失靈，凸顯教育治理與兒少保障間的制度拉鋸。；教育部宣布校事會議將於116年1月正式退場，調查報告改為直接移送教評會審議，並保留大小案分流、合理管教逕行結案機制，增設調處與名譽回復制度。此舉旨在減輕校園行政負擔並化解親師對立，預計於1月中旬完成相關法規修正。",
+      "created_at": "2026-12-16T11:28:48+08:00",
+      "updated_at": "2026-12-18T02:50:11+08:00",
+      "report_count": 11,
+      "perspectives": [
+        {
+          "points": [
+            "教師團體（全教總）：呼籲全面廢除校事會議，停止刑事偵查化調查模式，避免浮濫檢舉加劇親師對立與校園內耗。"
+          ]
+        },
+        {
+          "points": [
+            "家長團體與兒少倡議者：主張保留客觀調查與外聘機制，憂心權限回歸校內教評會恐重現「師師相護」，難以落實學生權益保障。"
+          ]
+        },
+        {
+          "points": [
+            "主管機關（教育部）：研擬保留檢舉受理認定與分流機制，重大個案引進外聘調查小組，力求兼顧調查客觀性與基層校務運作。"
+          ]
+        },
+        {
+          "points": [
+            "教師團體肯定回歸教育常軌，支持調處機制與名譽回復，期盼遏止濫訴亂象"
+          ]
+        },
+        {
+          "points": [
+            "學生與兒少團體擔憂防弊失靈，主張調查委員應維持全外聘，以防校園師師相護與隱私外洩"
+          ]
+        },
+        {
+          "points": [
+            "行政端與學校代表關注分流判準與調處執行細節，能否有效縮短處理時程仍待法規明定"
+          ]
+        }
+      ],
+      "reflection": [
+        "[制度脈絡] 校事會議原為防杜師師相護而設立，但在司法化調查流程下衍生成本過高與親師對立，促使政策轉向調處修復。",
+        "[多方權衡] 政策需在保護兒少免受不當對待的防弊機制，與保障教師正常管教權及名譽救濟之間取得公平平衡。",
+        "[後續觀察指標] 新制上路後，各校如何具體劃定「合理管教」與「應調查案件」的受理分流標準？"
+      ],
+      "source_fps": [
+        "1215_校事會議_檢討機制"
+      ],
+      "external_links": [
+        {
+          "title": "教育部檢討校事會議機制 研議回歸教評會處理",
+          "url": "https://www.cna.com.tw/news/ahel/202612150025.aspx"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長選舉驗票結果公告 仍以238票敗給游淑貞！張峻祝聖誕快樂",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220640c70d49449e6c3ee825f03727&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2585%25AC%25E5%2591%258A-%25E4%25BB%258D%25E4%25BB%25A5238%25E7%25A5%25A8%25E6%2595%2597%25E7%25B5%25A6%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25A5%259D%25E8%2581%2596%25E8%25AA%2595%25E5%25BF%25AB%25E6%25A8%2582-125624862.html&c=4254452060198695830&mkt=zh-tw"
+        },
+        {
+          "source": "中時新聞網 on MSN",
+          "title": "快訊》花蓮縣長驗票結果出爐 游淑貞、張峻差距縮至238票 未能翻盤",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220640c70d49449e6c3ee825f03727&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2587%25BA%25E7%2588%2590-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E-%25E5%25BC%25B5%25E5%25B3%25BB%25E5%25B7%25AE%25E8%25B7%259D%25E7%25B8%25AE%25E8%2587%25B3238%25E7%25A5%25A8-%25E6%259C%25AA%25E8%2583%25BD%25E7%25BF%25BB%25E7%259B%25A4%2far-AA2jv8OI&c=14741428917748053921&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長選戰驗票結果出爐！張峻翻盤失敗 游淑貞仍勝238票「將如期就職」",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b220640c70d49449e6c3ee825f03727&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%2581%25B8%25E6%2588%25B0%25E9%25A9%2597%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C%25E5%2587%25BA%25E7%2588%2590-%25E5%25BC%25B5%25E5%25B3%25BB%25E7%25BF%25BB%25E7%259B%25A4%25E5%25A4%25B1%25E6%2595%2597-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E4%25BB%258D%25E5%258B%259D238%25E7%25A5%25A8-%25E5%25B0%2587%25E5%25A6%2582%25E6%259C%259F%25E5%25B0%25B1%25E8%2581%25B7-105200564.html&c=9281971515368440055&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "花蓮縣長驗票 法院公布重新計票結果 游淑貞勝張峻238票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2206417f6f483e83c4935d6a9e15d9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258A%25B1%25E8%2593%25AE%25E7%25B8%25A3%25E9%2595%25B7%25E9%25A9%2597%25E7%25A5%25A8-%25E6%25B3%2595%25E9%2599%25A2%25E5%2585%25AC%25E5%25B8%2583%25E9%2587%258D%25E6%2596%25B0%25E8%25A8%2588%25E7%25A5%25A8%25E7%25B5%2590%25E6%259E%259C-%25E6%25B8%25B8%25E6%25B7%2591%25E8%25B2%259E%25E5%258B%259D%25E5%25BC%25B5%25E5%25B3%25BB238%25E7%25A5%25A8-094614271.html&c=9195129271951602433&mkt=zh-tw"
+        },
+        {
+          "source": "自由時報電子報",
+          "title": "花蓮玉里鎮代同票聲請法院驗票 2人各少3票......仍是同票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2206417f6f483e83c4935d6a9e15d9&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5674156&c=8927981836826721532&mkt=zh-tw"
+        },
+        {
+          "source": "SETN三立新聞網 on MSN",
+          "title": "雲林驗票接力賽 斗六市長重計票12/16登場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2206417f6f483e83c4935d6a9e15d9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%259B%25B2%25E6%259E%2597%25E9%25A9%2597%25E7%25A5%25A8%25E6%258E%25A5%25E5%258A%259B%25E8%25B3%25BD-%25E6%2596%2597%25E5%2585%25AD%25E5%25B8%2582%25E9%2595%25B7%25E9%2587%258D%25E8%25A8%2588%25E7%25A5%25A81216%25E7%2599%25BB%25E5%25A0%25B4%2far-AA2jyzWr&c=3607428563856009086&mkt=zh-tw"
+        },
+        {
+          "title": "教育部檢討校事會議機制 研議回歸教評會處理",
+          "url": "https://news.pts.org.tw/article/840420"
+        },
+        {
+          "title": "制度改革 校事會議退場 調查機制有歧見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f8868b44143a0d4f8f3b02d7b38&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6885%2f9947327&c=1485124304640719923&mkt=zh-tw"
+        },
+        {
+          "title": "校事會議將退場…受理認定及大小案分流機制仍保留 可直接結案",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f8868b44143a0d4f8f3b02d7b38&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6885%2f9946858&c=6505093244521129907&mkt=zh-tw"
+        },
+        {
+          "title": "校事會議確定退場！明年1月中完成修法 教部3項共識先做",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f8868b44143a0d4f8f3b02d7b38&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaipei%2fbreakingnews%2f5675796&c=14101399792581479012&mkt=zh-tw"
+        },
+        {
+          "title": "校事會議退場回歸教評會！學生團體籲調查委員全外聘護隱私",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f89751748f89b4606322ba04b7a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25A0%25A1%25E4%25BA%258B%25E6%259C%2583%25E8%25AD%25B0%25E9%2580%2580%25E5%25A0%25B4%25E5%259B%259E%25E6%25AD%25B8%25E6%2595%2599%25E8%25A9%2595%25E6%259C%2583-%25E5%25AD%25B8%25E7%2594%259F%25E5%259C%2598%25E9%25AB%2594%25E7%25B1%25B2%25E8%25AA%25BF%25E6%259F%25A5%25E5%25A7%2594%25E5%2593%25A1%25E5%2585%25A8%25E5%25A4%2596%25E8%2581%2598%25E8%25AD%25B7%25E9%259A%25B1%25E7%25A7%2581-130641804.html&c=16812405394086858763&mkt=zh-tw"
+        },
+        {
+          "title": "影／「校事會議」擬退場回歸「教評會」 教育部邀集各方提供意見",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f89751748f89b4606322ba04b7a&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6885%2f9945665&c=607164312500296227&mkt=zh-tw"
+        },
+        {
+          "title": "校事會議確定退場!教育部宣布調查報告直送教評會審議",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b242f89751748f89b4606322ba04b7a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E6%25A0%25A1%25E4%25BA%258B%25E6%259C%2583%25E8%25AD%25B0%25E7%25A2%25BA%25E5%25AE%259A%25E9%2580%2580%25E5%25A0%25B4-%25E6%2595%2599%25E8%2582%25B2%25E9%2583%25A8%25E5%25AE%25A3%25E5%25B8%2583%25E8%25AA%25BF%25E6%259F%25A5%25E5%25A0%25B1%25E5%2591%258A%25E7%259B%25B4%25E9%2580%2581%25E6%2595%2599%25E8%25A9%2595%25E6%259C%2583%25E5%25AF%25A9%25E8%25AD%25B0%2far-AA2jKlCy&c=10133530975397562775&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261214_005714_3",
+      "category": "國際",
+      "tag": "川習會",
+      "issue_title": "G20峰會與川習會登場 牽動美中互動及全球經貿格局",
+      "summary": "G20領袖峰會於美國邁阿密登場，美國總統川普與中國國家主席習近平將舉行「川習四會」，美方雖為會談成果降低預期並劃定晶片管制等紅線，但雙方互動仍牽動全球地緣政治與經貿走向。同時，峰會期間亦促成多邊經貿布局，包括加拿大與印度完成自由貿易協定，越南等國也正與美方協商雙邊貿易協；G20邁阿密峰會正式開幕，美中元首展開會晤，聚焦貿易摩擦、AI治理及關鍵科技管制。儘管白宮為會談成果降低預期，並強調晶片管制絕不退讓，雙方仍試圖維繫溝通管道以維持貿易休戰，牽動全球經貿版圖與科技供應鏈布局。",
+      "created_at": "2026-12-14T00:57:14+08:00",
+      "updated_at": "2026-12-15T04:45:27+08:00",
+      "report_count": 12,
+      "perspectives": [
+        {
+          "points": [
+            "{'actor': '美國政府', 'standpoint': '透過G20峰會與盟友推進雙邊貿易協議，並在與中方會晤時堅守關鍵科技與國家安全紅線，力求維持戰略主導權並穩定區域局勢。"
+          ]
+        },
+        {
+          "points": [
+            "{'actor': '中國政府', 'standpoint': '藉由出席G20峰會與美方領導人會晤，尋求緩解經貿摩擦、延長貿易休戰期，並爭取國家發展與外部經濟穩定空間。"
+          ]
+        },
+        {
+          "points": [
+            "{'actor': '國際經貿與區域國家', 'standpoint': '關注美中兩大強權互動對全球經濟與供應鏈的溢出效應，並積極透過多邊或雙邊協定（如印加、美越貿易談判）降低關稅風險、確保出口動能。"
+          ]
+        },
+        {
+          "points": [
+            "美方立場：強調堅持高階晶片與關鍵科技出口管制底線，同時尋求維持貿易休戰並推進與印太夥伴的雙邊協定。"
+          ]
+        },
+        {
+          "points": [
+            "中方立場：反對單邊科技封鎖與供應鏈脫鉤，主張在相互尊重基礎上維持對等經貿互動與高層溝通機制。"
+          ]
+        },
+        {
+          "points": [
+            "多邊阻力：各國在地緣衝突與貿易保護主義下歧見加深，導致峰會難以形成聯合共識，轉向碎片化雙邊協議。"
+          ]
+        }
+      ],
+      "reflection": [
+        "[制度脈絡] 美中博弈從傳統關稅戰延伸至關鍵算力與AI治理，反映全球多邊自由貿易體系正面臨嚴峻的地緣碎片化考驗。",
+        "[多方權衡] 各國在國家安全防線與全球供應鏈效益間拉鋸，強化出口管制雖能防範技術外溢，卻也顯著推升跨國科技產業的合規與營運成本。",
+        "[後續觀察指標] 雙方會後是否能就延長貿易休戰達成實質協議，以及美中能否在AI安全與監管層面建立起具體且可驗證的對話機制？"
+      ],
+      "source_fps": [
+        "1213_G20峰會川習會_延長貿易休戰",
+        "1214_G20峰會川習會_邁阿密登場",
+        "1214_G20峰會貿易協議_川普關稅"
+      ],
+      "external_links": [
+        {
+          "title": "G20峰會將迎來川習四會 美中力求延長貿易休戰穩定局勢",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057195"
+        },
+        {
+          "title": "快訊／習近平抵達邁阿密 將出席G20峰會",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E6%258A%25B5%25E9%2581%2594%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586-%25E5%25B0%2587%25E5%2587%25BA%25E5%25B8%25ADg20%25E5%25B3%25B0%25E6%259C%2583%2far-AA2jsnAj&c=15648681295163762430&mkt=zh-tw"
+        },
+        {
+          "title": "G20峰會將在邁阿密登場 加拿大、印度搶先CEPA談判",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f839839&c=7139716685207423630&mkt=zh-tw"
+        },
+        {
+          "title": "川習4會敲定 習近平確定出席G20 白宮：川習共進私人晚宴",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece95940a442386c1d9b1e9e97d38&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937000&c=16635860197367889731&mkt=zh-tw"
+        },
+        {
+          "title": "川習會前劃紅線 芯片管制不談 議員催對台軍售",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f13%2fa104158841.html&c=4057335738363121685&mkt=zh-tw"
+        },
+        {
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9937597&c=13163389234089288689&mkt=zh-tw"
+        },
+        {
+          "title": "川習4會牽動4600億對台軍售？學者評估分階段交付時機點",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ece96bbf545f8870b296b6f1a5437&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fpolitics%2fbreakingnews%2f5671743&c=1941800549576035257&mkt=zh-tw"
+        },
+        {
+          "title": "G20峰會邁阿密登場 美中元首聚焦貿易與科技管制",
+          "url": "https://www.cna.com.tw/news/aopl/202612140096.aspx"
+        },
+        {
+          "title": "G20峰會將登場 美國傳與越南印度洽簽貿易協議",
+          "url": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNTmRXOFlvN0FwTDMwTVNTRXpkdnNrNzRSdk9ZNTJlQlJiZ3ktbGxvd24xTVBWNldWdWJkVVJxVk42Q0ZlNm83MVhRQmpGQzFsQXZ6ZDN5aEJickkwWTZIQ3BGMi1FcE5MYzJCM3g0TzNyZjJfZU1VLXlud2hKb0NZdUtLc1NFbUZxelh5MllGX3h3cDBfa0NxZHB0cjhrSEpRbVYwR2R0UzV2VlQwNTBPSVdHTnZnbUVOUnhkZy1pRlk2Z3FxR0dzam9rTi1zZERJZ1NFT1hlSnVZRjk1bURJeE5MVl9ENEg4c1ZQbFRkT2hYQTdSb1VDREVqY2lfREJMTnJMZDJhek1SYm9ydjVtLUpfNFItWjJ2RElTekh6VG4zcDQ3OUZXM01QYUw5Q3VwMi1BbV9GcXJsTEw3dG4zd1lUYm9RSkxXY1ZGY0tQS0NPdDRackF0bFFLQjFHamZtTWNYeVh4ek42ZU44X19KQzlrbnlSTjJLRnBpOXAwQUlWZHNlWlJ5QTl5U04zSGZrdF9DMVFKUlh6RnFsbFFXSExYMkY4ZjRuR1dNeUZicDVud0pPZzlEQmpJNHRRNy1pOUFwOUJZdmF3Q1VLS0hYNnVDbEVCVFU?oc=5"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：白宮為「川習會」降低預期",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2599%25BD%25E5%25AE%25AE%25E7%2582%25BA-%25E5%25B7%259D%25E7%25BF%2592%25E6%259C%2583-%25E9%2599%258D%25E4%25BD%258E%25E9%25A0%2590%25E6%259C%259F-094700129.html&c=9251021866449938668&mkt=zh-tw"
+        },
+        {
+          "source": "今周刊",
+          "title": "G20川習會談什麼？擬延長貿易休戰時間，對台軍售會敲定？美貿易代表：晶片管制不會退讓",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202612140025%2f&c=14980449258302055394&mkt=zh-tw"
+        },
+        {
+          "source": "大紀元新聞網",
+          "title": "G20峰會將至 川習會等五大看點搶先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056250f2f44768a6767c762741daf&url=https%3a%2f%2fwww.epochtimes.com%2fb5%2f26%2f12%2f12%2fn14905873.htm&c=9606234523680689991&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "G20峰會：特朗普如何將邁阿密變成全球政治中心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2ftw.news.yahoo.com%2fg20%25E5%25B3%25B0%25E6%259C%2583-%25E7%2589%25B9%25E6%259C%2597%25E6%2599%25AE%25E5%25A6%2582%25E4%25BD%2595%25E5%25B0%2587%25E9%2582%2581%25E9%2598%25BF%25E5%25AF%2586%25E8%25AE%258A%25E6%2588%2590%25E5%2585%25A8%25E7%2590%2583%25E6%2594%25BF%25E6%25B2%25BB%25E4%25B8%25AD%25E5%25BF%2583-043507964.html&c=3731274827473698390&mkt=zh-tw"
+        },
+        {
+          "source": "TVBS新聞網",
+          "title": "一般旅客要飛21小時！習近平不到14小時抵邁阿密 外媒揭原因",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4065106&c=14259166046306529771&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "不到14小時神速降落！揭秘習近平專機直飛邁阿密 省下逾7小時航程",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2056266adc41118297827f00814c0a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261214702022-430801&c=12279427671316171220&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261213_032955_2",
+      "category": "民生",
+      "tag": "三班護病",
+      "issue_title": "三班護病比正式入法與分階段實施爭議",
+      "summary": "衛福部正式發布修正《醫療機構設置標準》，將「三班護病比」正式入法並規劃分階段實施，醫學中心自明年5月起率先適用，其餘層級醫院於後續陸續上路。此政策雖試圖改善護理職場環境，但因時程未如預期全面落實而引發護理團體批評承諾跳票；同時，精神科病房與急診未納入規範也引發界別不平等與人力招募疑慮。",
+      "created_at": "2026-12-13T03:29:55+08:00",
+      "updated_at": "2026-12-13T03:29:55+08:00",
+      "report_count": 10,
+      "perspectives": [
+        {
+          "points": [
+            "{'actor': '衛福部', 'stance': '透過將三班護病比正式入法並配合12項留人策略與275億元經費挹注，分階段循序漸進推動，兼顧護理勞動權益與醫療院所實際人力資源調度。"
+          ]
+        },
+        {
+          "points": [
+            "{'actor': '護理團體與基層代表', 'stance': '肯定三班護病比入法之方向，但批評政策全面落實期程較原先承諾延宕，且精神科及急診等高壓單位被排除在外，恐加劇人力分配不均與招募困難。"
+          ]
+        }
+      ],
+      "source_fps": [
+        "1212_三班護病比_衛福部"
+      ],
+      "external_links": [
+        {
+          "title": "三班護病比正式入法 醫學中心明年五月起分階段實施",
+          "url": "https://news.pts.org.tw/article/839760"
+        },
+        {
+          "title": "「三班護病比」上路延宕 石崇良承諾跳票…護團怒喊下台",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936753&c=5255143103626271362&mkt=zh-tw"
+        },
+        {
+          "title": "未納入三班護病比…精神科護理師更難招 急診更壅塞",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936785&c=17784616498459155867&mkt=zh-tw"
+        },
+        {
+          "title": "明年5月上路！三班護病比入法 分階實施",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0bfff1b4f7d8e07362f01e15c9c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261213700041-439901&c=17235074206781344229&mkt=zh-tw"
+        },
+        {
+          "title": "護理界遺憾⋯衛福部公告醫療法子法 3班護病比「明年底實施」正式跳票",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9935930&c=13576025539971787198&mkt=zh-tw"
+        },
+        {
+          "title": "砸275億12項策略留人！衛福部這次玩真的 今公布「三班護病比」正式入法",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A0%25B8275%25E5%2584%258412%25E9%25A0%2585%25E7%25AD%2596%25E7%2595%25A5%25E7%2595%2599%25E4%25BA%25BA-%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A8%25E9%2580%2599%25E6%25AC%25A1%25E7%258E%25A9%25E7%259C%259F%25E7%259A%2584-%25E4%25BB%258A%25E5%2585%25AC%25E5%2591%258A-%25E4%25B8%2589%25E7%258F%25AD%25E8%25AD%25B7%25E7%2597%2585%25E6%25AF%2594-%25E6%25AD%25A3%25E5%25BC%258F%25E5%2585%25A5%25E6%25B3%2595-025000700.html&c=11421651929099427380&mkt=zh-tw"
+        },
+        {
+          "title": "醫界稱三班護病比上路醫院恐關床 護師全聯會籲衛福部公開關床原因",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1da0c019dc47ac975d9fdd3d174b32&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9936539&c=1231003012215476717&mkt=zh-tw"
+        }
+      ]
+    },
+    {
+      "id": "iss_20261212_045836_1",
+      "category": "政策",
+      "tag": "能源政策",
+      "issue_title": "廢除非核家園修法與核安入法爭議",
+      "summary": "針對廢除非核家園公投通過後，行政院規劃將核安三原則納入法案引發社會討論。全國廢核行動平台與環保團體要求撤回草案並進行全面評估；在野黨與產業界則呼應修法、關切長期國家能源戰略與供電穩定，各界對我國未來能源政策走向與核能轉型路徑意見分歧。",
+      "created_at": "2026-12-12T04:58:36+08:00",
+      "updated_at": "2026-12-12T04:58:36+08:00",
+      "report_count": 9,
+      "perspectives": [
+        {
+          "points": [
+            "{'actor': '環境與公民團體（如全國廢核行動平台）', 'content': '主張公投案屬重大政策方向，行政院不應率爾修法卸責，應撤回修正草案並針對核能政策與安全進行全面且完整的評估。"
+          ]
+        },
+        {
+          "points": [
+            "{'actor': '政府部門（行政院、經濟部）', 'content': '回應公投結果與社會期待，規劃將核安三原則納入法案，強調依法行政，並重申國內電力供應無虞、推動能源轉型。"
+          ]
+        },
+        {
+          "points": [
+            "{'actor': '在野黨與產業界代表', 'content': '肯定非核家園政策調整，呼應產界對於供電穩定的關切，並呼籲政府應藉此機會建立長期的國家能源戰略，避免缺電風險。"
+          ]
+        }
+      ],
+      "source_fps": [
+        "1211_非核家園修法_核能政策"
+      ],
+      "external_links": [
+        {
+          "title": "廢除非核家園修法引發爭議 民團籲撤回草案並提完整評估",
+          "url": "https://www.cna.com.tw/news/aipl/202612110145.aspx"
+        },
+        {
+          "title": "回應公投…政院修法刪除 「非核家園」走入歷史 - UDN",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBXY2hrUU1MLUllcnR1c0d5MGE2NGZONENjMS1oc3R4Qm93YUViLVE0dFN4bWJram01bmF1Yk53MTEtNU9nMkF0cHpoT3VMWEdj0gFWQVVfeXFMTjNQaWtyMm5UNDZHZ19RR2lWR0lwR2lSX1RZSnJDQWlIOWRGS29sZ3dxSlRtd2ZmOWFuaEF2d0RiVWQtUjIySEdtNUs5ZERnM0FvNVFEdHc?oc=5"
+        },
+        {
+          "title": "張忠謀示警台灣缺電 蔣萬安談政院刪非核家園：中央別再自欺欺人 - TVBS新聞",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOZl9LWTNWN2o0dDRBQklUMmVBQy1lSERqRFBZSTREMnp6ZllIV3lTdHh6M2k5Q3NGcW10RTNIb3l6dnlHeXpUWmNEYjVIRndrcmRZ?oc=5"
+        },
+        {
+          "title": "廢除非核家園公投過關 核四前廠長問：為什麼核四就不能重啓？- UDN",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1hcXozdm1XVGFqMF92ZHpFa3ZMOW00VEVickpZOWtVQng0dmRBczVvdGJhOUhkcmhmX2s3aW1vLXdNcEVMTkxCOTJLTUoyNWp6RjlJ0gFYQVVfeXFMT0xjUkFhSFNabUlDRU1nYl9tR0RJMzZseDhnLWs1RzExc3Nta3R0ZXA0azY4Q0NWZmFYQUVlZTd3WnFUSFJxcFBtVWdDQVNFTUFTNWZYOE9Uag?oc=5"
+        },
+        {
+          "title": "經長重申：台灣不缺電 政院已修法將核電三原則入法 - 自由財經",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkYTFJbzRSdkI1WVhSa2R5dG5vQ0JWSm9VR29XMzFnbEJQTUh2RkMwN1pBcHUwMzFBRmF6Q0s2d2J0ZlJvNGhnam9CR1Z5M0xmcVhfTmh2Q0l4bWRXYXJv0gFkQVVfeXFMT0VsUlBTcVVIc3RIMEJacm9VQlpfRUktXzNIeDJKTVYtNU9YdWlLX2RnOTQ5VUFObnRyb2Q2dEd0eWo5OXlQdGUzS21ibkZYcXBhSnJjd1AzQ3J3bmkzZXg2azREbw?oc=5"
+        },
+        {
+          "title": "公投過關就修法？環團轟政院卸責：第22案屬重大政策、無修法義務| 政治 - Newtalk新聞",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05SHQzc0RMTHZNVmZFUjlpVld0aGthTVdQR2s2Mnd0aDdhZ0hIMEJ3Y01PaHJVVjBBOEhLUE5kMTBJazc5c0lyN1NxeGN5Wm5mR3RKaFcwTE1tOHM?oc=5"
+        },
+        {
+          "title": "核安3原則將入法 鄭麗文籲建立長期國家能源戰略 - Rti 中央廣播電臺",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0zc3ZOOFA5aTU5UlVzQk0zWVZSZ21wVkNrbEJSdXc1VDNYcTlmM25Rc184V2ZDaHk5UExlRHdxWklvVmxjcE1BQmlfR3VKNE94RGVYWDk0VjQ?oc=5"
+        },
+        {
+          "title": "張忠謀曝缺電 戳破能源政策錯誤 - Yahoo新聞",
+          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMmIyaTg3ekZqWUxpdmthWHphaDRmWVJwdmNtRTcyTVBLZk5HWG0yYlVxaERZdjhIYWk4b3dtbU5GTTVHNEp2OFpfUHlUeDU2NFMyYWI1T1FZY0owOFpPQTE5Z2c4OG5iTVk2UFBTa1FKU1NCVlpnRE5uMGI0VGY0b0JrTklaZ19Ga3I5SXFmTjc4b1lURHBBNDJvWEp1RFQ0ckpLU2s1SWRxbXQ3SkhUeE81NHloeUNIekxvcUxyUnEyZllib25Ia21fUEtxaVh1OWxfREE5OGtJOUVBWlpTUDhjeXE0djdqY2tsZDR3Z0kzX0FTazdCUWZyMGw?oc=5"
+        },
+        {
+          "title": "張忠謀談台灣電力問題王鴻薇促政府檢討能源政策- 政治新聞 - PChome Online 新聞",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUFV0MG9hM0tTYmxyOVpnMG5HWXNqYldNQ0YzZjdPZF9aSHhfVy1hejdvU2ZfSFZ1dzFkUFl3X09CcmhwWXI5ZlBQOFRsemVTWXc5UnhnbmQzbUQwQjUtVWhBVGlITEt0eHIwN2U1UmhOMV9vSGl0MkVCMHBnb000aXRuRzA5SmF2NWw3dw?oc=5"
+        },
+        {
+          "source": "公視新聞",
+          "title": "明道、吳克群出席中國文聯大會 立委邱議瑩籲修法撤銷國籍 - 公視新聞",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9jNDE5dFI3bXJSaWpZdHFLTkFwSi1SS2xTcmV6ZnMwdnI4VWRzVHRheVlHVGpmemZ6QUlTZ081bURnVnhKclNpNDRCeFJ6ZEU?oc=5"
+        }
+      ]
+    }
+  ]
+}
