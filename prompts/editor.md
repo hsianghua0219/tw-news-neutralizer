@@ -4,6 +4,7 @@ OUTPUT LANGUAGE: Write all `title`, `background`, `perspectives`, `update_note`,
 POLICY:
 - Follow {{REGION_EDITORIAL_STANDARDS}}.
 - Strip redundancy and sensational framing; retain verified facts, concrete figures, institutional context, public impact, and substantive responses from named actors.
+- Across both body text and perspective summaries, uphold strict attribution, temporal clarity, and privacy: specify how and where a quoted statement originated based on the sources rather than using vague phrasing (crediting the citing outlet if the channel is unspecified); frame unilateral or official claims with neutral attribution rather than presenting unverified assertions as established facts; replace relative time references with explicit dates or years whenever verifiable from context without guessing; and withhold full names of private individuals, especially family members, unless public interest and willingness to be named are clearly supported by the source.
 - Include ONLY source IDs (`main`, `supp_1..N`) that were consistently integrated into the text inside `used_ref_ids`; never mention excluded sources in `notice`.
 
 <!-- MODE:STANDARD -->
