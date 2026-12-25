@@ -324,6 +324,7 @@ def call_with_fallback_chain(
     config: types.GenerateContentConfig,
     max_retries: int = 1,
     primary_max_retries: int | None = None,
+    include_global_fallback: bool = True,
 ) -> tuple[Any, str]:
     """
     依序嘗試模型鏈路 (model_chain)，若失敗（含 429/404 直接轉備援）則自動降級至下一順位與總備援模型。
@@ -337,6 +338,7 @@ def call_with_fallback_chain(
     - config: 生成設定。
     - max_retries: 總備援模型的 503 重試次數（當未指定 `primary_max_retries` 時亦套用於主模型）。
     - primary_max_retries: 主模型／輪替模型的 503 重試次數上限；設定後可讓主模型快速失敗並切入總備援。
+    - include_global_fallback: True 時自動在鏈路尾端補上 `GLOBAL_FALLBACK_MODELS`（預設 True）。
 
     輸出：
     - `(response, 實際成功採用的模型名稱)`。
@@ -347,9 +349,10 @@ def call_with_fallback_chain(
         if name and name not in cleaned_chain:
             cleaned_chain.append(name)
 
-    for fb_model in GLOBAL_FALLBACK_MODELS:
-        if fb_model not in cleaned_chain:
-            cleaned_chain.append(fb_model)
+    if include_global_fallback:
+        for fb_model in GLOBAL_FALLBACK_MODELS:
+            if fb_model not in cleaned_chain:
+                cleaned_chain.append(fb_model)
 
     last_exc = None
     for idx, model_name in enumerate(cleaned_chain):
@@ -508,6 +511,174 @@ def strip_markdown_fences(raw_text: str) -> str:
     return text
 
 
+def _extract_fenced_json_block(text: str) -> str:
+    """若文字中內嵌 ```json ... ``` 圍欄，擷取其內文。"""
+    match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, flags=re.IGNORECASE)
+    return match.group(1).strip() if match else ""
+
+
+def _repair_json_text(text: str) -> str:
+    """
+    對模型回傳之微損 JSON 進行字串感知（string-aware）安全修補：
+    - 字串內部：僅跳脫原始控制字元（換行、歸位、Tab 與 <0x20 控制碼）。
+    - 字串外部：移除 `//` 與 `/* ... */` 註解、尾隨或多餘逗號（`,}` / `,]` / `,,`），
+      並替物件位置上未加雙引號或單引號包覆的 ASCII 鍵名補上雙引號。
+    """
+    # 第一階段：逃逸字串內控制字元、移除字串外註解
+    stage1: list[str] = []
+    i = 0
+    n = len(text)
+    in_string = False
+    escape = False
+    while i < n:
+        ch = text[i]
+        if in_string:
+            if escape:
+                stage1.append(ch)
+                escape = False
+            elif ch == "\\":
+                stage1.append(ch)
+                escape = True
+            elif ch == '"':
+                stage1.append(ch)
+                in_string = False
+            elif ch == "\n":
+                stage1.append("\\n")
+            elif ch == "\r":
+                stage1.append("\\r")
+            elif ch == "\t":
+                stage1.append("\\t")
+            elif ord(ch) < 0x20:
+                stage1.append(f"\\u{ord(ch):04x}")
+            else:
+                stage1.append(ch)
+            i += 1
+            continue
+
+        if ch == '"':
+            stage1.append(ch)
+            in_string = True
+            i += 1
+        elif ch == "/" and i + 1 < n and text[i + 1] == "/":
+            i += 2
+            while i < n and text[i] != "\n":
+                i += 1
+        elif ch == "/" and i + 1 < n and text[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (text[i] == "*" and text[i + 1] == "/"):
+                i += 1
+            i += 2
+        else:
+            stage1.append(ch)
+            i += 1
+
+    cleaned = "".join(stage1)
+
+    # 第二階段：字串外移除尾隨／重複逗號，並修補 { key: / , key: / 'key':
+    stage2: list[str] = []
+    i = 0
+    n = len(cleaned)
+    in_string = False
+    escape = False
+    expect_key = False
+    while i < n:
+        ch = cleaned[i]
+        if in_string:
+            stage2.append(ch)
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_string = False
+            i += 1
+            continue
+
+        if ch == '"':
+            stage2.append(ch)
+            in_string = True
+            expect_key = False
+            i += 1
+            continue
+
+        if ch == "{":
+            stage2.append(ch)
+            expect_key = True
+            i += 1
+            continue
+
+        if ch == ",":
+            j = i + 1
+            while j < n and cleaned[j] in " \t\r\n":
+                j += 1
+            # 略過尾隨逗號或連續逗號
+            if j >= n or cleaned[j] in "]},":
+                i += 1
+                continue
+            stage2.append(ch)
+            # 若身處物件層級（前一個未閉合括號是 `{`）則下一個 token 預期為鍵名
+            expect_key = _is_in_json_object(stage2)
+            i += 1
+            continue
+
+        if ch in "}]":
+            stage2.append(ch)
+            expect_key = False
+            i += 1
+            continue
+
+        if ch in " \t\r\n":
+            stage2.append(ch)
+            i += 1
+            continue
+
+        if expect_key:
+            # 單引號鍵名：'key':
+            if ch == "'":
+                m = re.match(r"'([A-Za-z_][A-Za-z0-9_]*)'\s*:", cleaned[i:])
+                if m:
+                    stage2.append(f'"{m.group(1)}"')
+                    i += len(m.group(0)) - 1
+                    expect_key = False
+                    continue
+            # 未加引號的 ASCII 鍵名：key:
+            m = re.match(r"([A-Za-z_][A-Za-z0-9_]*)\s*:", cleaned[i:])
+            if m:
+                stage2.append(f'"{m.group(1)}"')
+                i += len(m.group(0)) - 1
+                expect_key = False
+                continue
+            expect_key = False
+
+        stage2.append(ch)
+        i += 1
+
+    return "".join(stage2)
+
+
+def _is_in_json_object(buf: list[str]) -> bool:
+    """判斷目前字串外緩衝區尾端最內層未閉合結構是否為 `{}` 物件。"""
+    stack: list[str] = []
+    in_str = False
+    esc = False
+    for part in buf:
+        for ch in part:
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            elif ch in "{[":
+                stack.append(ch)
+            elif ch in "}]" and stack:
+                stack.pop()
+    return bool(stack and stack[-1] == "{")
+
+
 def parse_json_dict(raw_text: str, extract_brace_fallback: bool = False) -> dict[str, Any]:
     """
     解析模型回傳之 JSON 物件字串。
@@ -525,14 +696,34 @@ def parse_json_dict(raw_text: str, extract_brace_fallback: bool = False) -> dict
 
     try:
         parsed = json.loads(text)
-    except json.JSONDecodeError:
-        if not extract_brace_fallback:
-            raise
-        start = text.find("{")
-        end = text.rfind("}")
-        if start == -1 or end <= start:
-            raise
-        parsed = json.loads(text[start : end + 1])
+    except json.JSONDecodeError as orig_exc:
+        candidates: list[str] = [text]
+        fenced = _extract_fenced_json_block(raw_text or "")
+        if fenced and fenced != text:
+            candidates.append(fenced)
+        if extract_brace_fallback:
+            for src in list(candidates):
+                start = src.find("{")
+                end = src.rfind("}")
+                if start != -1 and end > start:
+                    snippet = src[start : end + 1]
+                    if snippet not in candidates:
+                        candidates.append(snippet)
+
+        parsed = None
+        recovered = False
+        for cand in candidates:
+            for variant in (cand, _repair_json_text(cand)):
+                try:
+                    parsed = json.loads(variant)
+                    recovered = True
+                    break
+                except json.JSONDecodeError:
+                    continue
+            if recovered:
+                break
+        if not recovered:
+            raise orig_exc
 
     if extract_brace_fallback and isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
         parsed = parsed[0]
@@ -553,7 +744,10 @@ def parse_json_list(raw_text: str) -> list[Any]:
     - 解析後的 list；非陣列時拋出 ValueError。
     """
     text = strip_markdown_fences(raw_text)
-    parsed = json.loads(text)
+    try:
+        parsed = json.loads(text)
+    except json.JSONDecodeError:
+        parsed = json.loads(_repair_json_text(text))
     if not isinstance(parsed, list):
         raise ValueError("模型回傳非 JSON 陣列")
     return parsed

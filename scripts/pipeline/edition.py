@@ -12,10 +12,12 @@
 """
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from tools.tool_ai import (
     DEFAULT_MODEL,
+    GLOBAL_FALLBACK_MODELS,
     build_json_generation_config,
     call_with_503_retry,
     call_with_fallback_chain,
@@ -360,6 +362,89 @@ def _parse_writer_article(
     return article_obj, raw_used_ids
 
 
+def _call_writer_json(
+    client: Any,
+    writer_chain: list[str],
+    user_prompt: str,
+    config: Any,
+    max_retries: int,
+    primary_max_retries: int = 1,
+    usage_out: dict[str, int] | None = None,
+    fp: str = "",
+) -> tuple[dict[str, Any], dict[str, int], str]:
+    """
+    呼叫編輯模型鏈並以容錯方式解析 JSON；
+    若模型回傳 HTTP 200 但 JSON 結構損毀且無法安全修補，則自動改用下一順位模型重試，
+    並將所有嘗試之 Token 用量累加回 `usage_out`。
+    """
+    full_chain: list[str] = []
+    for name in [*writer_chain, *GLOBAL_FALLBACK_MODELS]:
+        cleaned = str(name or "").strip()
+        if cleaned and cleaned not in full_chain:
+            full_chain.append(cleaned)
+
+    accum_usage: dict[str, int] = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    if usage_out is not None:
+        usage_out.clear()
+        usage_out.update(accum_usage)
+
+    attempted_models: set[str] = set()
+    last_exc: Exception | None = None
+
+    while True:
+        remaining = [m for m in full_chain if m not in attempted_models]
+        if not remaining:
+            break
+
+        response, used_m = call_with_fallback_chain(
+            client,
+            remaining,
+            user_prompt,
+            config,
+            max_retries=max_retries,
+            primary_max_retries=primary_max_retries,
+            include_global_fallback=False,
+        )
+        usage = extract_usage(response)
+        for k in accum_usage:
+            accum_usage[k] += int(usage.get(k) or 0)
+        if usage.get("thoughts_tokens"):
+            accum_usage["thoughts_tokens"] = accum_usage.get("thoughts_tokens", 0) + int(usage["thoughts_tokens"])
+        if usage_out is not None:
+            usage_out.clear()
+            usage_out.update(accum_usage)
+
+        raw_text = (getattr(response, "text", "") or "").strip()
+        try:
+            parsed_obj = parse_json_dict(raw_text, extract_brace_fallback=True)
+            return parsed_obj, accum_usage, used_m
+        except (json.JSONDecodeError, ValueError) as exc:
+            last_exc = exc
+            if not used_m or used_m in attempted_models:
+                break
+            attempted_models.add(used_m)
+            # 若 call_with_fallback_chain 已跳過前序模型並降級至 used_m，前序模型視為已嘗試失敗，不再重複呼叫
+            if used_m in remaining:
+                for skipped in remaining[: remaining.index(used_m)]:
+                    attempted_models.add(skipped)
+            preview = " ".join(raw_text.split())[:120]
+            next_candidates = [m for m in full_chain if m not in attempted_models]
+            fp_tag = f"fp={fp}, " if fp else ""
+            if next_candidates:
+                print(
+                    f"[正刊 JSON 重試] 模型 `{used_m}` 回傳無法解析之 JSON（{fp_tag}{exc}；片段={preview!r}），"
+                    f"改由 `{next_candidates[0]}` 重試..."
+                )
+            else:
+                print(
+                    f"[警告] 正刊 JSON 解析失敗且已無備援模型（{fp_tag}model={used_m}；片段={preview!r}）：{exc}"
+                )
+
+    if last_exc is not None:
+        raise last_exc
+    raise RuntimeError("編輯模型鏈路無可用模型")
+
+
 def run_edition(
     events: list[dict[str, Any]],
     max_editions_per_run: int = 0,
@@ -438,21 +523,20 @@ def run_edition(
             existing_doc, existing_file_path = _load_existing_edition_doc(ev.get("existing_article_meta"))
             if existing_doc and existing_file_path:
                 user_prompt = _format_append_update_prompt(ev, existing_doc, ordered_supps)
+                attempt_usage: dict[str, int] = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
                 try:
-                    response, used_m = call_with_fallback_chain(
+                    parsed_obj, usage, used_m = _call_writer_json(
                         client,
                         writer_chain,
                         user_prompt,
                         append_config,
                         max_retries=max_retries,
                         primary_max_retries=1,
+                        usage_out=attempt_usage,
+                        fp=fp,
                     )
-                    raw_text = (getattr(response, "text", "") or "").strip()
-                    usage = extract_usage(response)
                     for k in total_usage:
                         total_usage[k] += int(usage.get(k) or 0)
-
-                    parsed_obj = parse_json_dict(raw_text)
                     has_new_progress = bool(parsed_obj.get("has_new_progress", False))
                     update_note = compact_text(str(parsed_obj.get("update_note") or ""), max_chars=240)
                     if not has_new_progress or not update_note:
@@ -539,6 +623,8 @@ def run_edition(
                     append_ok_count += 1
                     continue
                 except Exception as exc:
+                    for k in total_usage:
+                        total_usage[k] += int(attempt_usage.get(k) or 0)
                     failed_count += 1
                     print(f"[警告] 正刊進展補充失敗（fp={fp}）：{exc}")
                     articles_out.append({
@@ -551,7 +637,7 @@ def run_edition(
                         "title": str(ev.get("title") or "").strip(),
                         "published_at": "",
                         "article": None,
-                        "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+                        "usage": dict(attempt_usage),
                     })
                     continue
 
@@ -579,17 +665,18 @@ def run_edition(
 
         user_prompt = _format_event_for_writer(ev, ordered_supps, prev_edition_doc=prev_edition_doc)
 
+        attempt_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
         try:
-            response, used_m = call_with_fallback_chain(
+            parsed_obj, usage, used_m = _call_writer_json(
                 client,
                 writer_chain,
                 user_prompt,
                 standard_config,
                 max_retries=max_retries,
                 primary_max_retries=1,
+                usage_out=attempt_usage,
+                fp=fp,
             )
-            raw_text = (getattr(response, "text", "") or "").strip()
-            usage = extract_usage(response)
             for k in total_usage:
                 total_usage[k] += int(usage.get(k) or 0)
             combined_article_usage = {
@@ -597,7 +684,6 @@ def run_edition(
                 for k in ("prompt_tokens", "candidates_tokens", "total_tokens")
             }
 
-            parsed_obj = parse_json_dict(raw_text)
             article_obj, _ = _parse_writer_article(parsed_obj, ev)
             out_primary, out_supps, used_ids = _filter_sources_by_ids(
                 parsed=parsed_obj,
@@ -669,6 +755,8 @@ def run_edition(
             articles_out.append(out_record)
             ok_count += 1
         except Exception as exc:
+            for k in total_usage:
+                total_usage[k] += int(attempt_usage.get(k) or 0)
             failed_count += 1
             print(f"[警告] 正刊產出失敗（fp={fp}）：{exc}")
             sources, source_links = _collect_source_meta(fallback_primary, fallback_supps, ev)
@@ -688,7 +776,10 @@ def run_edition(
                 "source_links": source_links,
                 "used_ref_ids": [],
                 "article": None,
-                "usage": {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0},
+                "usage": {
+                    k: int(attempt_usage.get(k) or 0) + int(comment_usage.get(k) or 0)
+                    for k in ("prompt_tokens", "candidates_tokens", "total_tokens")
+                },
             })
 
     return {
