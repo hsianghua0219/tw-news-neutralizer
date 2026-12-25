@@ -25,6 +25,7 @@ import re
 import shutil
 import sys
 from typing import Any
+from urllib.parse import urlparse
 
 from zoneinfo import ZoneInfo
 
@@ -96,7 +97,7 @@ _EDITION_ALLOWED_KEYS = {
     "background", "perspectives", "notice", "needs_followup", "image",
     "importance_score", "google_hot_rank", "google_hot_score",
     "google_hot_matched", "google_fallback", "previous_edition",
-    "updates", "merged_from_fps",
+    "updates", "merged_from_fps", "community_comments",
 }
 _DIGEST_ALLOWED_KEYS = {
     "fp", "title", "category", "tag", "published_at",
@@ -316,6 +317,65 @@ def _compact_previous_edition(raw_prev: Any) -> dict[str, str] | None:
     return out
 
 
+_ALLOWED_COMMENT_HOSTS = frozenset({"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.ptt.cc", "ptt.cc"})
+_MAX_ARCHIVE_COMMENT_CHARS = 100
+_MAX_ARCHIVE_COMMENTS = 6
+
+
+def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
+    if not isinstance(raw_comments, list):
+        return []
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for raw in raw_comments:
+        if not isinstance(raw, dict):
+            continue
+        platform = str(raw.get("platform") or "").strip().lower()
+        if platform not in ("youtube", "ptt"):
+            continue
+        url = str(raw.get("url") or "").strip()
+        try:
+            parsed = urlparse(url)
+        except Exception:
+            continue
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _ALLOWED_COMMENT_HOSTS:
+            continue
+        if platform == "ptt" and not parsed.path.startswith("/bbs/"):
+            continue
+        excerpt_raw = re.sub(r"\s+", " ", str(raw.get("excerpt") or "")).strip()
+        if not excerpt_raw:
+            continue
+        truncated = bool(raw.get("truncated", False))
+        if len(excerpt_raw) > _MAX_ARCHIVE_COMMENT_CHARS:
+            excerpt_raw = excerpt_raw[:_MAX_ARCHIVE_COMMENT_CHARS].rstrip()
+            truncated = True
+        dedup_key = f"{platform}:{excerpt_raw[:32]}"
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+        item: dict[str, Any] = {
+            "id": str(raw.get("id") or f"{'YT' if platform == 'youtube' else 'PTT'}{len(out) + 1}").strip().upper()[:10],
+            "platform": platform,
+            "source_label": str(raw.get("source_label") or ("YouTube" if platform == "youtube" else "PTT")).strip()[:28],
+            "excerpt": excerpt_raw,
+            "truncated": truncated,
+            "url": url,
+        }
+        title = re.sub(r"\s+", " ", str(raw.get("title") or "")).strip()[:80]
+        if title:
+            item["title"] = title
+        try:
+            likes = max(0, int(raw.get("likes") or 0))
+        except (TypeError, ValueError):
+            likes = 0
+        if likes > 0:
+            item["likes"] = likes
+        out.append(item)
+        if len(out) >= _MAX_ARCHIVE_COMMENTS:
+            break
+    return out
+
+
 def _compact_article_for_archive(
     raw: dict[str, Any],
     *,
@@ -389,6 +449,11 @@ def _compact_article_for_archive(
         mf = list(dict.fromkeys(str(x).strip() for x in raw["merged_from_fps"] if str(x or "").strip()))
         if mf:
             card["merged_from_fps"] = mf
+
+    if "community_comments" in allowed:
+        comments = _compact_community_comments(raw.get("community_comments"))
+        if comments:
+            card["community_comments"] = comments
 
     grouped_sources = compact_sources_grouped(raw)
     if grouped_sources:

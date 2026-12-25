@@ -156,6 +156,7 @@ _PROMPT_FILENAMES: dict[str, str] = {
     "summary_round1": "summary_round1.md",
     "summary_round2": "summary_round2.md",
     "summary_incremental": "summary_incremental.md",
+    "comment_filter": "comment_filter.md",
 }
 
 _GENERIC_DEFAULTS: dict[str, Any] = {

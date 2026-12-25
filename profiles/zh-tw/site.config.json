@@ -140,6 +140,25 @@
         "{region_name} 最新焦點新聞 {date_label}",
         "{region_name} 重大政策 民生"
       ]
+    },
+    "community_comments": {
+      "enabled": true,
+      "youtube_enabled": true,
+      "ptt_enabled": true,
+      "ptt_boards": [
+        "Gossiping",
+        "Stock",
+        "Tech_Job",
+        "Lifeismoney"
+      ],
+      "snippet_max_chars": 100,
+      "max_candidates_per_platform": 4,
+      "max_total_candidates": 8,
+      "max_kept_comments": 6,
+      "max_yt_videos": 2,
+      "max_ptt_boards": 3,
+      "max_ptt_posts_per_board": 2,
+      "timeout_sec": 20
     }
   },
   "prompts": {

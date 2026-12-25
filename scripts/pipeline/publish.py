@@ -25,6 +25,7 @@ from pipeline.branch_sync import merge_edition_payloads, unpack_edition_payload
 from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
 from pipeline.topic import merge_perspectives, normalize_perspectives
 from tools.tool_ai import now_taipei, parse_iso_taipei
+from tools.tool_comments import sanitize_community_comments
 from tools.tool_filter import (
     clamp_compact_label,
     extract_canonical_publisher,
@@ -433,6 +434,9 @@ def _build_edition_canonical(
     for _mk in ("edition_tier", "edition_score", "edition_rubric", "edition_reason", "single_source_exception", "edition_breakthrough", "edition_budget_zone"):
         if _mk in item and item[_mk] not in (None, ""):
             canonical[_mk] = item[_mk]
+    community_comments = sanitize_community_comments(item.get("community_comments"))
+    if community_comments:
+        canonical["community_comments"] = community_comments
     canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
@@ -475,6 +479,9 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
         card["previous_edition"] = canonical["previous_edition"]
     if isinstance(canonical.get("updates"), list) and canonical["updates"]:
         card["updates"] = canonical["updates"]
+    community_comments = sanitize_community_comments(canonical.get("community_comments"))
+    if community_comments:
+        card["community_comments"] = community_comments
     if canonical.get("updated_at"):
         card["updated_at"] = canonical["updated_at"]
     return card
@@ -959,6 +966,12 @@ def _apply_edition_append_update(
     new_hot = float(item.get("google_hot_score") or 0.0)
     if new_hot > float(updated.get("google_hot_score") or 0.0):
         updated["google_hot_score"] = round(new_hot, 2)
+    existing_comments = updated.get("community_comments") if isinstance(updated.get("community_comments"), list) else []
+    incoming_comments = item.get("community_comments") if isinstance(item.get("community_comments"), list) else []
+    if existing_comments or incoming_comments:
+        merged_comments = sanitize_community_comments([*existing_comments, *incoming_comments])
+        if merged_comments:
+            updated["community_comments"] = merged_comments
     updated["updated_at"] = base_dt.isoformat(timespec="seconds")
     updated["slot"] = run_label
     updated["importance_score"] = compute_article_importance_score(updated)

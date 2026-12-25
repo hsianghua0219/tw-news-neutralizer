@@ -409,6 +409,83 @@
     `;
   }
 
+  const MAX_COMMUNITY_COMMENT_CHARS = 100;
+  const ALLOWED_COMMENT_HOSTS = new Set([
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "youtu.be",
+    "www.ptt.cc",
+    "ptt.cc",
+  ]);
+
+  function isSafeCommunityCommentUrl(rawUrl, platform = "") {
+    if (!isSafeHttpUrl(rawUrl)) return false;
+    try {
+      const parsed = new URL(String(rawUrl).trim());
+      if (parsed.protocol !== "https:") return false;
+      const host = parsed.hostname.toLowerCase();
+      if (!ALLOWED_COMMENT_HOSTS.has(host)) return false;
+      if (platform === "ptt" && !parsed.pathname.startsWith("/bbs/")) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function renderCommunityCommentsSection(rawComments) {
+    if (!Array.isArray(rawComments) || !rawComments.length) return "";
+    const valid = [];
+    for (const c of rawComments) {
+      if (!c || typeof c !== "object") continue;
+      const platform = String(c.platform || "").trim().toLowerCase();
+      if (platform !== "youtube" && platform !== "ptt") continue;
+      const url = String(c.url || "").trim();
+      if (!isSafeCommunityCommentUrl(url, platform)) continue;
+      let excerpt = String(c.excerpt || "").replace(/\s+/g, " ").trim();
+      if (!excerpt) continue;
+      let truncated = Boolean(c.truncated);
+      if (excerpt.length > MAX_COMMUNITY_COMMENT_CHARS) {
+        excerpt = excerpt.slice(0, MAX_COMMUNITY_COMMENT_CHARS).trimEnd();
+        truncated = true;
+      }
+      const sourceLabel = String(c.source_label || (platform === "youtube" ? "YouTube" : "PTT")).trim().slice(0, 28);
+      const title = String(c.title || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      valid.push({ platform, sourceLabel, excerpt, truncated, url, title });
+      if (valid.length >= 6) break;
+    }
+    if (!valid.length) return "";
+
+    const rowsHtml = valid
+      .map((c) => {
+        const pillClass = c.platform === "youtube" ? "tone-2" : "tone-1";
+        const ellipsisHtml = c.truncated
+          ? `<a class="community-comment-ellipsis" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="後續內容未送入 AI 篩選，點擊前往原站查看完整留言" aria-label="後續內容未送入 AI 篩選，前往原站查看">…</a>`
+          : "";
+        const metaTitle = c.title ? `${c.sourceLabel}｜${c.title}` : c.sourceLabel;
+        return `
+          <li class="community-comment-item">
+            <div class="community-comment-meta">
+              <span class="soft-pill ${pillClass} community-comment-source" title="${escapeHtml(metaTitle)}">${escapeHtml(c.sourceLabel)}</span>
+              <a class="community-comment-origin" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(metaTitle)}">${c.truncated ? "原站全文 ↗" : "前往原串 ↗"}</a>
+            </div>
+            <p class="community-comment-text">${escapeHtml(c.excerpt)}${ellipsisHtml}</p>
+          </li>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="community-comments-panel" aria-label="網友熱門說法（原文片段）">
+        <div class="community-comments-head">
+          <h4 class="detail-subheading community-comments-heading">網友熱門說法（${valid.length}）</h4>
+          <span class="community-comments-note">僅呈經篩選之前百字原文；未送審內容以「…」導外至原站。</span>
+        </div>
+        <ul class="community-comments-list">${rowsHtml}</ul>
+      </section>
+    `;
+  }
+
   function formatMb(mbVal) {
     const num = Number(mbVal);
     if (!Number.isFinite(num) || num < 0) return "—";
@@ -657,6 +734,7 @@
       typeof window.TonerApp?.renderExternalRelatedMediaHtml === "function"
         ? window.TonerApp.renderExternalRelatedMediaHtml(item)
         : "";
+    const communityCommentsHtml = renderCommunityCommentsSection(item.community_comments);
 
     return `
       <div class="story-expanded-body is-hydrating-in" itemprop="articleBody">
@@ -666,6 +744,7 @@
         ${updatesHtml}
         ${perspHtml}
         ${noticeHtml ? `<aside class="notice-card" aria-label="判讀提醒"><span class="notice-title">判讀提醒</span>${noticeHtml}</aside>` : ""}
+        ${communityCommentsHtml}
         ${externalMediaHtml}
         <section class="sources-panel" aria-label="相關報導">
           <span class="sources-heading">相關報導（${sources.length}）</span>

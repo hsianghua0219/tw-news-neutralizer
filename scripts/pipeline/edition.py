@@ -27,6 +27,7 @@ from tools.tool_ai import (
     resolve_api_key,
 )
 from pipeline.topic import normalize_perspectives
+from tools.tool_comments import collect_and_filter_community_comments
 from tools.tool_config import get_prompt_file, render_prompt_template
 from tools.tool_filter import (
     clamp_compact_label,
@@ -417,6 +418,7 @@ def run_edition(
     append_ok_count = 0
     skipped_no_progress_count = 0
     failed_count = 0
+    community_comments_count = 0
 
     for idx, ev in enumerate(candidates):
         fp = str(ev.get("fp") or "").strip()
@@ -559,6 +561,22 @@ def run_edition(
             loaded_prev, _ = _load_existing_edition_doc(prev_edition_meta)
             prev_edition_doc = loaded_prev or prev_edition_meta
 
+        # 寫文前：擷取 YouTube (yt-dlp) 與 PTT 熱門留言各前百字，交由 AI 僅回覆保留 ID 清單，由後端整合（AI 不改寫）
+        kept_comments: list[dict[str, Any]] = []
+        comment_usage: dict[str, int] = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+        try:
+            kept_comments, comment_usage = collect_and_filter_community_comments(
+                ev,
+                max_retries=min(2, max_retries),
+                client=client,
+            )
+            for k in total_usage:
+                total_usage[k] += int(comment_usage.get(k) or 0)
+            if kept_comments:
+                community_comments_count += len(kept_comments)
+        except Exception as c_exc:
+            print(f"[警告] 正刊前置社群留言擷取略過（fp={fp}）：{c_exc}")
+
         user_prompt = _format_event_for_writer(ev, ordered_supps, prev_edition_doc=prev_edition_doc)
 
         try:
@@ -574,6 +592,10 @@ def run_edition(
             usage = extract_usage(response)
             for k in total_usage:
                 total_usage[k] += int(usage.get(k) or 0)
+            combined_article_usage = {
+                k: int(usage.get(k) or 0) + int(comment_usage.get(k) or 0)
+                for k in ("prompt_tokens", "candidates_tokens", "total_tokens")
+            }
 
             parsed_obj = parse_json_dict(raw_text)
             article_obj, _ = _parse_writer_article(parsed_obj, ev)
@@ -627,8 +649,10 @@ def run_edition(
                 "google_hot_matched": bool(ev.get("google_hot_matched", False)),
                 "google_fallback": bool(ev.get("google_fallback", False)),
                 "article": article_obj,
-                "usage": usage,
+                "usage": combined_article_usage,
             }
+            if kept_comments:
+                out_record["community_comments"] = kept_comments
             for _meta_key in ("edition_tier", "edition_score", "edition_rubric", "edition_reason", "single_source_exception", "edition_breakthrough", "edition_budget_zone"):
                 if _meta_key in ev:
                     out_record[_meta_key] = ev[_meta_key]
@@ -676,6 +700,7 @@ def run_edition(
         "append_ok_count": append_ok_count,
         "skipped_no_progress_count": skipped_no_progress_count,
         "failed_count": failed_count,
+        "community_comments_count": community_comments_count,
         "articles": articles_out,
         "total_usage": total_usage,
     }

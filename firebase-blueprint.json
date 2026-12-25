@@ -169,6 +169,10 @@
           "type": "number",
           "description": "Computed article importance weight."
         },
+        "community_comments": {
+          "type": "array",
+          "description": "ID-filtered community hot comment excerpts (first <=100 chars only, zero AI rewrite; truncated items link externally with ellipsis)."
+        },
         "synced_to_github": {
           "type": "string",
           "enum": ["0", "1"],

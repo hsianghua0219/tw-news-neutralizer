@@ -1,0 +1,975 @@
+"""
+社群熱門留言（YouTube yt-dlp / PTT 推文）擷取、前百字切片與 AI 純 ID 過濾模組。
+
+職責：
+- 透過 `yt-dlp`（支援 Python 套件或 CLI，嚴禁 shell 字串拼接）搜尋與擷取 YouTube 熱門頂層留言。
+- 透過 `www.ptt.cc` 公開看板搜尋並解析熱門文章推文（排除噓爆文章與過短無意義推文）。
+- 嚴格擷取每則留言**前 100 字**送入 AI，並標記是否超過百字（`truncated`）。
+- 呼叫 AI 僅判讀「與新聞事件高度正相關」，並剔除引流、偏激、不當語言與帶風向內容；AI **不改寫**、僅回覆保留清單 `kept_ids`。
+- 由後端依 `kept_ids` 回查原始註冊表組裝最終物件，且**絕不儲存超過百字的未審原文**。
+  未進入 AI 的後續內容於前端以 `…` 導外至原平台連結。
+
+邊界條件：
+- 所有外部請求皆設 host 白名單、HTTPS 限制與逾時保護；任一來源失敗時靜默降級回傳空串列，不阻斷主流程。
+- 當候選留言為 0 筆時不呼叫 AI、不讀取 API Key。
+"""
+from __future__ import annotations
+
+from collections import Counter
+import html
+import json
+import re
+import shutil
+import subprocess
+from typing import Any
+from urllib.parse import quote, urlparse
+from urllib.request import Request, urlopen
+
+from tools.tool_ai import (
+    call_gemma_semantic_judge,
+    compact_text,
+    load_prompt_text,
+)
+from tools.tool_config import (
+    get_prompt_file,
+    get_site_config,
+    render_prompt_template,
+)
+
+MAX_COMMENT_SNIPPET_CHARS = 100
+DEFAULT_MAX_CANDIDATES_PER_PLATFORM = 4
+DEFAULT_MAX_TOTAL_CANDIDATES = 8
+DEFAULT_MAX_KEPT_COMMENTS = 6
+DEFAULT_MAX_YT_VIDEOS = 2
+DEFAULT_MAX_PTT_BOARDS = 3
+DEFAULT_MAX_PTT_POSTS_PER_BOARD = 2
+DEFAULT_PTT_BOARDS: tuple[str, ...] = ("Gossiping", "Stock", "Tech_Job", "Lifeismoney")
+DEFAULT_COMMENT_FILTER_PROMPT = "prompts/comment_filter.md"
+
+_ALLOWED_YOUTUBE_HOSTS = frozenset({
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "youtu.be",
+})
+_ALLOWED_PTT_HOSTS = frozenset({
+    "www.ptt.cc",
+    "ptt.cc",
+})
+_SAFE_BOARD_RE = re.compile(r"^[A-Za-z0-9_\-]{2,32}$")
+_SAFE_YT_ID_RE = re.compile(r"^[A-Za-z0-9_\-]{6,20}$")
+_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT)\d{1,3}$")
+_URL_ONLY_RE = re.compile(r"^(?:https?://\S+\s*)+$", re.IGNORECASE)
+_INVISIBLE_CHARS_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_PTT_TRIVIAL_SET = frozenset({
+    "推", "噓", "箭頭", "閱", "卡", "卡位", "卡一個", "路過", "幫推", "推一個",
+    "1f", "頭香", "搶頭香", "已閱", "純推", "先推", "幫高調", "高調", "朝聖",
+    "簽到", "報到", "mark", "gg", "rip", "ok", "yes", "no", "lol", "xd", "w",
+    "笑死", "嘻嘻", "哈哈", "哈哈哈", "靠北", "扯", "誇張", "推爆", "首推",
+})
+_STOP_QUERY_TOKENS = frozenset({
+    "台灣", "臺灣", "台北", "新北", "桃園", "台中", "台南", "高雄",
+    "報導", "表示", "指出", "強調", "宣布", "公布", "回應", "質疑", "呼籲",
+    "引發", "關注", "討論", "熱議", "曝光", "出爐", "今日", "昨日", "最新",
+    "新聞", "消息", "目前", "相關", "進行", "提出", "認為", "要求", "預計",
+    "正式", "持續", "擴大", "如何", "為何", "什麼", "這個", "可以", "沒有",
+})
+
+_PTT_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Cookie": "over18=1",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+}
+
+_PTT_RENT_RE = re.compile(r'<div\s+class="r-ent">(.*?)(?=<div\s+class="r-ent">|<div\s+class="r-list-sep">|</div>\s*</div>\s*<div\s+class="bbs-screen">|$)', re.DOTALL | re.IGNORECASE)
+_PTT_NREC_RE = re.compile(r'<div\s+class="nrec">\s*(?:<span[^>]*>(.*?)</span>)?\s*</div>', re.DOTALL | re.IGNORECASE)
+_PTT_TITLE_LINK_RE = re.compile(r'<div\s+class="title">\s*<a\s+href="(/bbs/[A-Za-z0-9_\-]+/M\.\d+\.A\.[A-Za-z0-9]+\.html)"[^>]*>(.*?)</a>', re.DOTALL | re.IGNORECASE)
+_PTT_PUSH_RE = re.compile(
+    r'<div\s+class="push">\s*'
+    r'<span\s+class="[^"]*push-tag[^"]*">(.*?)</span>\s*'
+    r'<span\s+class="[^"]*push-userid[^"]*">(.*?)</span>\s*'
+    r'<span\s+class="[^"]*push-content[^"]*">(.*?)</span>',
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def _strip_html(raw: str) -> str:
+    text = html.unescape(str(raw or ""))
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_comment_text(raw: Any) -> str:
+    """正規化留言純文字：移除不可見控制字元並壓縮多餘空白。"""
+    text = _INVISIBLE_CHARS_RE.sub("", str(raw or ""))
+    text = html.unescape(text)
+    text = text.replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def slice_comment_excerpt(raw: Any, max_chars: int = MAX_COMMENT_SNIPPET_CHARS) -> tuple[str, bool]:
+    """
+    嚴格擷取留言前 N 字（預設 100 字），不加任何改寫或省略符號。
+
+    回傳：
+    - `(excerpt, truncated)`：`truncated=True` 表示原文超過 `max_chars` 字，
+      未進入 AI 的尾端內容嚴禁寫入 JSON，由前端補上導外 `…` 連結。
+    """
+    limit = max(1, int(max_chars or MAX_COMMENT_SNIPPET_CHARS))
+    normalized = normalize_comment_text(raw)
+    if not normalized:
+        return "", False
+    if len(normalized) > limit:
+        return normalized[:limit].rstrip(), True
+    return normalized, False
+
+
+def is_safe_youtube_url(url: str) -> bool:
+    """嚴格驗證是否為允許的 YouTube HTTPS 連結。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    return parsed.scheme == "https" and (parsed.hostname or "").lower() in _ALLOWED_YOUTUBE_HOSTS
+
+
+def is_safe_ptt_url(url: str) -> bool:
+    """嚴格驗證是否為允許的 PTT HTTPS 連結。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    return (
+        parsed.scheme == "https"
+        and (parsed.hostname or "").lower() in _ALLOWED_PTT_HOSTS
+        and parsed.path.startswith("/bbs/")
+    )
+
+
+def _is_safe_comment_external_url(url: str) -> bool:
+    return is_safe_youtube_url(url) or is_safe_ptt_url(url)
+
+
+def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+    """讀取站點設定中的 `region.community_comments` 參數並填入安全預設值。"""
+    data = cfg if isinstance(cfg, dict) else get_site_config()
+    region = data.get("region") if isinstance(data.get("region"), dict) else {}
+    raw = region.get("community_comments") if isinstance(region.get("community_comments"), dict) else {}
+
+    raw_boards = raw.get("ptt_boards")
+    if isinstance(raw_boards, list) and raw_boards:
+        boards = [
+            b.strip()
+            for b in (str(x or "") for x in raw_boards)
+            if _SAFE_BOARD_RE.fullmatch(b.strip())
+        ]
+    else:
+        boards = list(DEFAULT_PTT_BOARDS)
+
+    def _clamped_int(key: str, default: int, lo: int, hi: int) -> int:
+        try:
+            return max(lo, min(hi, int(raw.get(key, default))))
+        except (TypeError, ValueError):
+            return default
+
+    return {
+        "enabled": bool(raw.get("enabled", False)),
+        "youtube_enabled": bool(raw.get("youtube_enabled", True)),
+        "ptt_enabled": bool(raw.get("ptt_enabled", True)),
+        "ptt_boards": boards or list(DEFAULT_PTT_BOARDS),
+        "snippet_max_chars": _clamped_int("snippet_max_chars", MAX_COMMENT_SNIPPET_CHARS, 20, MAX_COMMENT_SNIPPET_CHARS),
+        "max_candidates_per_platform": _clamped_int(
+            "max_candidates_per_platform", DEFAULT_MAX_CANDIDATES_PER_PLATFORM, 1, 10
+        ),
+        "max_total_candidates": _clamped_int("max_total_candidates", DEFAULT_MAX_TOTAL_CANDIDATES, 1, 16),
+        "max_kept_comments": _clamped_int("max_kept_comments", DEFAULT_MAX_KEPT_COMMENTS, 1, 10),
+        "max_yt_videos": _clamped_int("max_yt_videos", DEFAULT_MAX_YT_VIDEOS, 1, 3),
+        "max_ptt_boards": _clamped_int("max_ptt_boards", DEFAULT_MAX_PTT_BOARDS, 1, 6),
+        "max_ptt_posts_per_board": _clamped_int("max_ptt_posts_per_board", DEFAULT_MAX_PTT_POSTS_PER_BOARD, 1, 3),
+        "timeout_sec": _clamped_int("timeout_sec", 20, 5, 45),
+    }
+
+
+def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]:
+    """從新聞事件抽取精簡且具區辨力的搜尋關鍵詞。"""
+    title = normalize_comment_text(
+        ev.get("title")
+        or ((ev.get("primary") or {}).get("title") if isinstance(ev.get("primary"), dict) else "")
+    )
+    # 優先使用上游明確提供的搜尋關鍵詞（若存在）
+    explicit = [
+        normalize_comment_text(k)
+        for k in (ev.get("search_keywords") or [])
+        if len(normalize_comment_text(k)) >= 2
+    ]
+    tokens: list[str] = []
+    seen: set[str] = set()
+    for term in explicit:
+        cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", term)
+        if len(cleaned) >= 2 and cleaned.lower() not in seen and cleaned not in _STOP_QUERY_TOKENS:
+            seen.add(cleaned.lower())
+            tokens.append(cleaned)
+
+    # 從標題擷取 2-6 字關鍵中文詞片段與英數專名詞
+    for seg in re.findall(r"[\u4e00-\u9fff]{2,6}|[A-Za-z][A-Za-z0-9\-]{2,15}", title):
+        if seg.lower() in seen or seg in _STOP_QUERY_TOKENS:
+            continue
+        seen.add(seg.lower())
+        tokens.append(seg)
+        if len(tokens) >= max_terms:
+            break
+    return tokens[:max_terms]
+
+
+def _build_search_query(ev: dict[str, Any]) -> str:
+    tag = normalize_comment_text(ev.get("tag") or "")
+    kws = _extract_event_keywords(ev, max_terms=3)
+    parts: list[str] = []
+    if tag and len(tag) >= 2 and tag not in kws:
+        parts.append(tag)
+    for kw in kws:
+        if len(" ".join(parts + [kw])) <= 24:
+            parts.append(kw)
+    if parts:
+        return " ".join(parts)
+    title = normalize_comment_text(ev.get("title") or "")
+    return title[:18].strip()
+
+
+def _extract_keyword_overlap_score(text: str, keywords: list[str], tag: str = "") -> int:
+    hay = normalize_comment_text(text).lower()
+    if not hay:
+        return 0
+    score = 0
+    if tag and tag.lower() in hay:
+        score += 2
+    for kw in keywords:
+        low_kw = kw.lower()
+        if len(low_kw) >= 2 and low_kw in hay:
+            score += 2
+        elif len(low_kw) >= 4:
+            # 允許部分二字詞片段命中
+            for idx in range(0, len(low_kw) - 1, 2):
+                chunk = low_kw[idx : idx + 2]
+                if len(chunk) == 2 and chunk in hay:
+                    score += 1
+                    break
+    return score
+
+
+def _is_low_signal_comment(text: str, *, is_ptt: bool = False) -> bool:
+    norm = normalize_comment_text(text)
+    if len(norm) < (6 if is_ptt else 8):
+        return True
+    if _URL_ONLY_RE.fullmatch(norm):
+        return True
+    compact = re.sub(r"[\s\W_]+", "", norm).lower()
+    if len(compact) < 4 or compact in _PTT_TRIVIAL_SET:
+        return True
+    # 剔除純重複單字（如「哈哈哈哈哈」）
+    if len(set(compact)) <= 1:
+        return True
+    return False
+
+
+def _extract_existing_youtube_urls(ev: dict[str, Any]) -> list[str]:
+    found: list[str] = []
+    seen: set[str] = set()
+    sources: list[Any] = []
+    if isinstance(ev.get("primary"), dict):
+        sources.append(ev["primary"])
+    for key in ("supplemental_refs", "related_links", "sources"):
+        arr = ev.get(key)
+        if isinstance(arr, list):
+            sources.extend(arr)
+    for src in sources:
+        if not isinstance(src, dict):
+            continue
+        url = str(src.get("url") or src.get("link") or "").strip()
+        if is_safe_youtube_url(url) and url not in seen:
+            seen.add(url)
+            found.append(url)
+    return found
+
+
+def _run_yt_dlp_json(args: list[str], timeout_sec: int = 20) -> dict[str, Any] | None:
+    """
+    安全執行 `yt-dlp` 取得 JSON（優先使用已安裝的 `yt-dlp` CLI 且強制 `shell=False`；
+    若無 CLI 但已安裝 Python 套件 `yt_dlp` 則改用套件介面）。
+    """
+    yt_dlp_bin = shutil.which("yt-dlp")
+    if yt_dlp_bin:
+        cmd = [yt_dlp_bin, "--no-warnings", "--no-playlist", "--dump-single-json", "--skip-download", *args]
+        try:
+            proc = subprocess.run(
+                cmd,
+                shell=False,
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec,
+                check=False,
+            )
+            if proc.returncode != 0 or not (proc.stdout or "").strip():
+                return None
+            # 僅取最後一個 JSON 行以防偶發前綴訊息
+            raw_out = proc.stdout.strip()
+            try:
+                parsed = json.loads(raw_out)
+            except json.JSONDecodeError:
+                last_brace = raw_out.rfind("\n{")
+                if last_brace == -1:
+                    return None
+                parsed = json.loads(raw_out[last_brace + 1 :])
+            return parsed if isinstance(parsed, dict) else None
+        except (subprocess.TimeoutExpired, OSError, json.JSONDecodeError):
+            return None
+
+    try:
+        import yt_dlp  # type: ignore
+    except Exception:
+        return None
+
+    target = args[-1] if args else ""
+    if not target:
+        return None
+    opts: dict[str, Any] = {
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+        "socket_timeout": timeout_sec,
+    }
+    if "--flat-playlist" in args:
+        opts["extract_flat"] = True
+    if "--write-comments" in args:
+        opts["getcomments"] = True
+        opts["extractor_args"] = {
+            "youtube": {
+                "comment_sort": ["top"],
+                "max_comments": ["25", "15", "0", "0"],
+            }
+        }
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(target, download=False)
+        return info if isinstance(info, dict) else None
+    except Exception:
+        return None
+
+
+def _build_youtube_comment_url(video_id: str, comment_id: str = "") -> str:
+    vid = str(video_id or "").strip()
+    if not _SAFE_YT_ID_RE.fullmatch(vid):
+        return ""
+    base = f"https://www.youtube.com/watch?v={vid}"
+    cid = str(comment_id or "").strip()
+    if cid and re.fullmatch(r"[A-Za-z0-9_\-\.]{1,80}", cid):
+        return f"{base}&lc={quote(cid)}"
+    return base
+
+
+def fetch_youtube_hot_comments(
+    ev: dict[str, Any],
+    *,
+    max_videos: int = DEFAULT_MAX_YT_VIDEOS,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    timeout_sec: int = 20,
+) -> list[dict[str, Any]]:
+    """透過 `yt-dlp` 搜尋相關新聞影片並擷取熱門頂層留言（嚴格只留前 N 字）。"""
+    keywords = _extract_event_keywords(ev, max_terms=4)
+    tag = normalize_comment_text(ev.get("tag") or "")
+    candidate_urls: list[tuple[str, str]] = []
+    seen_urls: set[str] = set()
+
+    for u in _extract_existing_youtube_urls(ev):
+        candidate_urls.append((u, normalize_comment_text(ev.get("title") or "")))
+        seen_urls.add(u)
+
+    if not candidate_urls:
+        query = _build_search_query(ev)
+        if not query:
+            return []
+        search_target = f"ytsearch{max(3, max_videos * 2)}:{query}"
+        search_data = _run_yt_dlp_json(["--flat-playlist", search_target], timeout_sec=timeout_sec)
+        entries = (search_data or {}).get("entries") if isinstance(search_data, dict) else []
+        scored: list[tuple[int, str, str]] = []
+        for entry in entries or []:
+            if not isinstance(entry, dict):
+                continue
+            vid = str(entry.get("id") or "").strip()
+            vtitle = normalize_comment_text(entry.get("title") or "")
+            vurl = _build_youtube_comment_url(vid)
+            if not vurl or vurl in seen_urls:
+                continue
+            overlap = _extract_keyword_overlap_score(vtitle, keywords, tag=tag)
+            if overlap <= 0 and keywords:
+                continue
+            scored.append((overlap, vurl, vtitle))
+        scored.sort(key=lambda row: row[0], reverse=True)
+        for _, vurl, vtitle in scored[:max_videos]:
+            seen_urls.add(vurl)
+            candidate_urls.append((vurl, vtitle))
+
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+
+    for vurl, fallback_title in candidate_urls[:max_videos]:
+        if not is_safe_youtube_url(vurl):
+            continue
+        info = _run_yt_dlp_json(
+            [
+                "--write-comments",
+                "--extractor-args",
+                "youtube:comment_sort=top;max_comments=25,15,0,0",
+                vurl,
+            ],
+            timeout_sec=timeout_sec,
+        )
+        if not isinstance(info, dict):
+            continue
+        vid = str(info.get("id") or "").strip()
+        video_title = normalize_comment_text(info.get("title") or fallback_title)
+        channel = normalize_comment_text(info.get("channel") or info.get("uploader") or "")
+        raw_comments = info.get("comments") if isinstance(info.get("comments"), list) else []
+
+        # 只取頂層留言（parent == "root" 或無 parent），按按讚數排序
+        top_level: list[dict[str, Any]] = []
+        for c in raw_comments:
+            if not isinstance(c, dict):
+                continue
+            parent = str(c.get("parent") or "root").strip()
+            if parent and parent != "root":
+                continue
+            raw_text = str(c.get("text") or "").strip()
+            if _is_low_signal_comment(raw_text, is_ptt=False):
+                continue
+            likes = 0
+            try:
+                likes = max(0, int(c.get("like_count") or 0))
+            except (TypeError, ValueError):
+                likes = 0
+            top_level.append({
+                "text": raw_text,
+                "id": str(c.get("id") or "").strip(),
+                "likes": likes,
+            })
+
+        top_level.sort(key=lambda x: x["likes"], reverse=True)
+        for c in top_level:
+            excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
+            if not excerpt:
+                continue
+            dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:40]
+            if not dedup_key or dedup_key in seen_texts:
+                continue
+            seen_texts.add(dedup_key)
+            comment_url = _build_youtube_comment_url(vid, c["id"]) or vurl
+            if not is_safe_youtube_url(comment_url):
+                comment_url = vurl
+            results.append({
+                "platform": "youtube",
+                "source_label": f"YouTube · {channel[:12]}" if channel else "YouTube",
+                "excerpt": excerpt,
+                "truncated": truncated,
+                "url": comment_url,
+                "title": video_title[:80],
+                "likes": c["likes"],
+            })
+            if len(results) >= max_comments:
+                return results
+
+    results.sort(key=lambda x: int(x.get("likes") or 0), reverse=True)
+    return results[:max_comments]
+
+
+def _parse_ptt_nrec(raw_nrec: str) -> int:
+    text = _strip_html(raw_nrec).strip()
+    if not text:
+        return 0
+    if text == "爆":
+        return 100
+    if text.startswith("X"):
+        # 噓爆文章直接降權為負值
+        return -100 if text == "XX" else -10
+    try:
+        return int(text)
+    except ValueError:
+        return 0
+
+
+def _fetch_ptt_html(url: str, timeout_sec: int = 10) -> str:
+    if not is_safe_ptt_url(url):
+        return ""
+    req = Request(url, headers=_PTT_HEADERS)
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "text" not in ctype:
+                return ""
+            return resp.read(512_000).decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+
+def parse_ptt_search_results(html_text: str, board: str) -> list[dict[str, Any]]:
+    """從 PTT 看板搜尋頁 HTML 解析文章清單與推文數。"""
+    if not html_text or not _SAFE_BOARD_RE.fullmatch(board):
+        return []
+    posts: list[dict[str, Any]] = []
+    for block in _PTT_RENT_RE.findall(html_text):
+        m_link = _PTT_TITLE_LINK_RE.search(block)
+        if not m_link:
+            continue
+        rel_path = m_link.group(1).strip()
+        title = _strip_html(m_link.group(2))
+        if not title or title.startswith("Re:") or "[公告]" in title:
+            continue
+        m_nrec = _PTT_NREC_RE.search(block)
+        nrec = _parse_ptt_nrec(m_nrec.group(1) if m_nrec else "")
+        if nrec < 0:
+            # 跳過噓爆爭議文
+            continue
+        full_url = f"https://www.ptt.cc{rel_path}"
+        if not is_safe_ptt_url(full_url):
+            continue
+        posts.append({
+            "board": board,
+            "title": title,
+            "url": full_url,
+            "nrec": nrec,
+        })
+    return posts
+
+
+def parse_ptt_push_comments(
+    html_text: str,
+    *,
+    post_url: str,
+    post_title: str,
+    board: str,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_per_post: int = 4,
+) -> list[dict[str, Any]]:
+    """
+    解析 PTT 文章 HTML 中的熱門推文：
+    - 合併同一帳號緊鄰的接續推文（`推`/`→`），避免長論述被斷成半句。
+    - 嚴格只取前 `snippet_max_chars`（100）字並標記 `truncated`。
+    """
+    if not html_text or not is_safe_ptt_url(post_url):
+        return []
+
+    grouped_pushes: list[dict[str, Any]] = []
+    for m in _PTT_PUSH_RE.finditer(html_text):
+        tag = _strip_html(m.group(1)).strip()
+        userid = _strip_html(m.group(2)).strip()
+        raw_content = _strip_html(m.group(3)).strip()
+        if raw_content.startswith(":"):
+            raw_content = raw_content[1:].strip()
+        elif raw_content.startswith("："):
+            raw_content = raw_content[1:].strip()
+        if not raw_content:
+            continue
+        # 若為同帳號緊鄰且前則未滿 100 字的接續推文，視同同一段留言合併（上限仍會在切片時截斷於 100 字）
+        if (
+            grouped_pushes
+            and grouped_pushes[-1]["userid"] == userid
+            and tag in ("→", "推")
+            and grouped_pushes[-1]["tag"] in ("→", "推")
+            and len(grouped_pushes[-1]["text"]) < snippet_max_chars
+        ):
+            grouped_pushes[-1]["text"] = f"{grouped_pushes[-1]['text']} {raw_content}".strip()
+            grouped_pushes[-1]["line_count"] += 1
+        else:
+            grouped_pushes.append({
+                "userid": userid,
+                "tag": tag,
+                "text": raw_content,
+                "line_count": 1,
+            })
+
+    # 計算重複相似詞句出現次數作為熱度輔助，並優先保留「推」且具實質語意的留言
+    text_counts = Counter(
+        re.sub(r"[\s\W_]+", "", g["text"]).lower()[:24]
+        for g in grouped_pushes
+        if not _is_low_signal_comment(g["text"], is_ptt=True)
+    )
+    candidates: list[tuple[int, dict[str, Any]]] = []
+    seen_keys: set[str] = set()
+    for g in grouped_pushes:
+        if g["tag"] == "噓":
+            # 略過純噓文，降低情緒對立與辱罵噪音進入候選池
+            continue
+        if _is_low_signal_comment(g["text"], is_ptt=True):
+            continue
+        excerpt, truncated = slice_comment_excerpt(g["text"], max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:24]
+        if not dedup_key or dedup_key in seen_keys:
+            continue
+        seen_keys.add(dedup_key)
+        score = (
+            (3 if g["tag"] == "推" else 1)
+            + min(3, g["line_count"])
+            + min(3, text_counts.get(dedup_key, 1) - 1)
+            + (2 if 14 <= len(excerpt) <= 100 else 0)
+        )
+        candidates.append((score, {
+            "platform": "ptt",
+            "source_label": f"PTT {board}",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": post_url,
+            "title": normalize_comment_text(post_title)[:80],
+            "likes": max(1, text_counts.get(dedup_key, 1)),
+        }))
+
+    candidates.sort(key=lambda pair: pair[0], reverse=True)
+    return [row for _, row in candidates[:max_per_post]]
+
+
+def fetch_ptt_hot_comments(
+    ev: dict[str, Any],
+    *,
+    boards: tuple[str, ...] | list[str] = DEFAULT_PTT_BOARDS,
+    max_boards: int = DEFAULT_MAX_PTT_BOARDS,
+    max_posts_per_board: int = DEFAULT_MAX_PTT_POSTS_PER_BOARD,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    timeout_sec: int = 10,
+) -> list[dict[str, Any]]:
+    """搜尋 PTT 指定看板相關熱門文章並擷取前百字推文候選。"""
+    keywords = _extract_event_keywords(ev, max_terms=4)
+    tag = normalize_comment_text(ev.get("tag") or "")
+    search_term = keywords[0] if keywords else tag
+    if not search_term or len(search_term) < 2:
+        return []
+
+    matched_posts: list[tuple[int, dict[str, Any]]] = []
+    valid_boards = [b.strip() for b in boards if _SAFE_BOARD_RE.fullmatch(str(b or "").strip())]
+    for board in valid_boards[:max_boards]:
+        search_url = f"https://www.ptt.cc/bbs/{quote(board)}/search?q={quote(search_term)}"
+        search_html = _fetch_ptt_html(search_url, timeout_sec=timeout_sec)
+        if not search_html:
+            continue
+        posts = parse_ptt_search_results(search_html, board=board)
+        scored_board: list[tuple[int, dict[str, Any]]] = []
+        for post in posts:
+            overlap = _extract_keyword_overlap_score(post["title"], keywords, tag=tag)
+            if overlap <= 0:
+                continue
+            rank_score = overlap * 10 + min(100, int(post.get("nrec") or 0))
+            scored_board.append((rank_score, post))
+        scored_board.sort(key=lambda row: row[0], reverse=True)
+        matched_posts.extend(scored_board[:max_posts_per_board])
+
+    matched_posts.sort(key=lambda row: row[0], reverse=True)
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for _, post in matched_posts[: max(2, max_posts_per_board * 2)]:
+        post_html = _fetch_ptt_html(post["url"], timeout_sec=timeout_sec)
+        if not post_html:
+            continue
+        parsed = parse_ptt_push_comments(
+            post_html,
+            post_url=post["url"],
+            post_title=post["title"],
+            board=post["board"],
+            snippet_max_chars=snippet_max_chars,
+            max_per_post=max(2, max_comments),
+        )
+        for row in parsed:
+            dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:32]
+            if not dedup_key or dedup_key in seen_texts:
+                continue
+            seen_texts.add(dedup_key)
+            row["likes"] = max(int(row.get("likes") or 1), int(post.get("nrec") or 0))
+            results.append(row)
+            if len(results) >= max_comments:
+                return results
+    return results[:max_comments]
+
+
+def build_comment_registry(
+    candidates: list[dict[str, Any]],
+    *,
+    max_total: int = DEFAULT_MAX_TOTAL_CANDIDATES,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """
+    為候選留言指派確定性短 ID（`YT1..N`、`PTT1..N`），並再次強制驗證字數上限。
+    回傳 `(registry, ordered_ids)`。
+    """
+    registry: dict[str, dict[str, Any]] = {}
+    ordered_ids: list[str] = []
+    counters = {"youtube": 0, "ptt": 0}
+
+    for item in candidates or []:
+        if len(ordered_ids) >= max_total:
+            break
+        if not isinstance(item, dict):
+            continue
+        platform = str(item.get("platform") or "").strip().lower()
+        if platform not in ("youtube", "ptt"):
+            continue
+        url = str(item.get("url") or "").strip()
+        if not _is_safe_comment_external_url(url):
+            continue
+        excerpt, re_truncated = slice_comment_excerpt(item.get("excerpt") or "", max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        truncated = bool(item.get("truncated", False) or re_truncated)
+        counters[platform] += 1
+        prefix = "YT" if platform == "youtube" else "PTT"
+        cid = f"{prefix}{counters[platform]}"
+        registry[cid] = {
+            "id": cid,
+            "platform": platform,
+            "source_label": normalize_comment_text(item.get("source_label") or ("YouTube" if platform == "youtube" else "PTT"))[:28],
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": url,
+            "title": normalize_comment_text(item.get("title") or "")[:80],
+            "likes": max(0, int(item.get("likes") or 0)),
+        }
+        ordered_ids.append(cid)
+
+    return registry, ordered_ids
+
+
+def _format_comment_filter_prompt(
+    ev: dict[str, Any],
+    registry: dict[str, dict[str, Any]],
+    ordered_ids: list[str],
+) -> str:
+    primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+    title = normalize_comment_text(ev.get("title") or primary.get("title") or "")
+    context = compact_text(
+        str(ev.get("digest") or primary.get("summary") or ""),
+        max_chars=220,
+    )
+    lines = [
+        f"新聞標題：{title}",
+    ]
+    if context:
+        lines.append(f"新聞摘要：{context}")
+    lines.append("\n候選熱門留言（僅前百字原文，請勿改寫，僅回覆保留 ID 清單）：")
+    for cid in ordered_ids:
+        rec = registry[cid]
+        # 以明確標籤包覆不可信外部留言，避免提示詞注入
+        lines.append(f"[{cid}] ({rec['source_label']}) 「{rec['excerpt']}」")
+    return "\n".join(lines)
+
+
+def filter_comments_with_ai(
+    ev: dict[str, Any],
+    candidates: list[dict[str, Any]],
+    *,
+    prompt_file: str | None = None,
+    max_total_candidates: int = DEFAULT_MAX_TOTAL_CANDIDATES,
+    max_kept: int = DEFAULT_MAX_KEPT_COMMENTS,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_retries: int = 2,
+    client: Any = None,
+    api_key: str | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """
+    將候選留言各自前百字送入 AI，**AI 不改寫、僅回覆保留清單 `kept_ids`**。
+    後端嚴格依 ID 白名單從 `registry` 還原原始片段與外連資訊。
+    """
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    registry, ordered_ids = build_comment_registry(
+        candidates,
+        max_total=max_total_candidates,
+        snippet_max_chars=snippet_max_chars,
+    )
+    if not ordered_ids:
+        return [], empty_usage
+
+    resolved_prompt = prompt_file or get_prompt_file("comment_filter")
+    raw_sys, _ = load_prompt_text(resolved_prompt)
+    sys_instruction = render_prompt_template(raw_sys)
+    user_prompt = _format_comment_filter_prompt(ev, registry, ordered_ids)
+
+    judge_res = call_gemma_semantic_judge(
+        prompt=user_prompt,
+        system_instruction=sys_instruction,
+        expect_json=True,
+        temperature=0.0,
+        thinking_level="MINIMAL",
+        client=client,
+        api_key=api_key,
+        max_retries=max_retries,
+    )
+    usage = dict(judge_res.get("usage") or empty_usage)
+    data = judge_res.get("data")
+
+    raw_kept_ids: list[Any] = []
+    if isinstance(data, dict):
+        maybe_list = data.get("kept_ids")
+        if isinstance(maybe_list, list):
+            raw_kept_ids = maybe_list
+    elif isinstance(data, list):
+        raw_kept_ids = data
+
+    kept_comments: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for raw_id in raw_kept_ids:
+        cid = str(raw_id or "").strip().upper()
+        if not _SAFE_COMMENT_ID_RE.fullmatch(cid):
+            continue
+        if cid in registry and cid not in seen_ids:
+            seen_ids.add(cid)
+            kept_comments.append(dict(registry[cid]))
+            if len(kept_comments) >= max_kept:
+                break
+
+    return kept_comments, usage
+
+
+def sanitize_community_comments(
+    raw_comments: Any,
+    *,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_items: int = DEFAULT_MAX_KEPT_COMMENTS,
+) -> list[dict[str, Any]]:
+    """
+    發布／歸檔／合併階段的防禦性淨化器：
+    - 嚴格只保留白名單欄位（`id`, `platform`, `source_label`, `excerpt`, `truncated`, `url`, `title`, `likes`）。
+    - 再次截斷 `excerpt` 至 `snippet_max_chars`（100 字），杜絕未審原文外洩。
+    - 驗證外連網址必須為 HTTPS YouTube 或 PTT 網域。
+    """
+    if not isinstance(raw_comments, list):
+        return []
+    cleaned: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for raw in raw_comments:
+        if not isinstance(raw, dict):
+            continue
+        platform = str(raw.get("platform") or "").strip().lower()
+        if platform not in ("youtube", "ptt"):
+            continue
+        url = str(raw.get("url") or "").strip()
+        if not _is_safe_comment_external_url(url):
+            continue
+        excerpt, re_trunc = slice_comment_excerpt(raw.get("excerpt") or "", max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = f"{platform}:{excerpt[:32]}"
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+
+        cid = str(raw.get("id") or "").strip().upper()
+        if not _SAFE_COMMENT_ID_RE.fullmatch(cid):
+            cid = f"{'YT' if platform == 'youtube' else 'PTT'}{len(cleaned) + 1}"
+
+        item: dict[str, Any] = {
+            "id": cid,
+            "platform": platform,
+            "source_label": normalize_comment_text(
+                raw.get("source_label") or ("YouTube" if platform == "youtube" else "PTT")
+            )[:28],
+            "excerpt": excerpt,
+            "truncated": bool(raw.get("truncated", False) or re_trunc),
+            "url": url,
+        }
+        title = normalize_comment_text(raw.get("title") or "")[:80]
+        if title:
+            item["title"] = title
+        try:
+            likes = max(0, int(raw.get("likes") or 0))
+        except (TypeError, ValueError):
+            likes = 0
+        if likes > 0:
+            item["likes"] = likes
+        cleaned.append(item)
+        if len(cleaned) >= max_items:
+            break
+    return cleaned
+
+
+def collect_and_filter_community_comments(
+    ev: dict[str, Any],
+    *,
+    prompt_file: str | None = None,
+    max_retries: int = 2,
+    client: Any = None,
+    api_key: str | None = None,
+    config_override: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """
+    端對端執行：抓取 YouTube（yt-dlp）＋ PTT 熱門留言 → 各自前百字切片 → AI 純 ID 過濾 → 後端整合。
+    任一環節失敗時回傳安全空清單，不中斷正刊生成主流程。
+    """
+    empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    cfg = config_override if isinstance(config_override, dict) else get_community_comments_config()
+    if not cfg.get("enabled", False):
+        return [], empty_usage
+
+    snippet_max = min(MAX_COMMENT_SNIPPET_CHARS, max(20, int(cfg.get("snippet_max_chars") or MAX_COMMENT_SNIPPET_CHARS)))
+    per_platform = max(1, int(cfg.get("max_candidates_per_platform") or DEFAULT_MAX_CANDIDATES_PER_PLATFORM))
+    timeout_sec = max(5, int(cfg.get("timeout_sec") or 20))
+
+    yt_comments: list[dict[str, Any]] = []
+    ptt_comments: list[dict[str, Any]] = []
+
+    if cfg.get("youtube_enabled", True):
+        try:
+            yt_comments = fetch_youtube_hot_comments(
+                ev,
+                max_videos=int(cfg.get("max_yt_videos") or DEFAULT_MAX_YT_VIDEOS),
+                max_comments=per_platform,
+                snippet_max_chars=snippet_max,
+                timeout_sec=timeout_sec,
+            )
+        except Exception as exc:
+            print(f"[警告] YouTube 熱門留言擷取略過：{exc}")
+
+    if cfg.get("ptt_enabled", True):
+        try:
+            ptt_comments = fetch_ptt_hot_comments(
+                ev,
+                boards=cfg.get("ptt_boards") or DEFAULT_PTT_BOARDS,
+                max_boards=int(cfg.get("max_ptt_boards") or DEFAULT_MAX_PTT_BOARDS),
+                max_posts_per_board=int(cfg.get("max_ptt_posts_per_board") or DEFAULT_MAX_PTT_POSTS_PER_BOARD),
+                max_comments=per_platform,
+                snippet_max_chars=snippet_max,
+                timeout_sec=min(12, timeout_sec),
+            )
+        except Exception as exc:
+            print(f"[警告] PTT 熱門留言擷取略過：{exc}")
+
+    # 交錯合併，確保兩平台在候選池中皆有代表性
+    interleaved: list[dict[str, Any]] = []
+    for i in range(max(len(yt_comments), len(ptt_comments))):
+        if i < len(yt_comments):
+            interleaved.append(yt_comments[i])
+        if i < len(ptt_comments):
+            interleaved.append(ptt_comments[i])
+
+    if not interleaved:
+        return [], empty_usage
+
+    try:
+        kept, usage = filter_comments_with_ai(
+            ev,
+            interleaved,
+            prompt_file=prompt_file,
+            max_total_candidates=int(cfg.get("max_total_candidates") or DEFAULT_MAX_TOTAL_CANDIDATES),
+            max_kept=int(cfg.get("max_kept_comments") or DEFAULT_MAX_KEPT_COMMENTS),
+            snippet_max_chars=snippet_max,
+            max_retries=max_retries,
+            client=client,
+            api_key=api_key,
+        )
+        return kept, usage
+    except Exception as exc:
+        print(f"[警告] 社群留言 AI 過濾失敗（已安全剔除全部未審留言）：{exc}")
+        return [], empty_usage
