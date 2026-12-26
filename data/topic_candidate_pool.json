@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T13:30:47+08:00",
+  "updated_at": "2026-12-26T14:00:50+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -1718,6 +1718,29 @@
       ],
       "updated_at": "2026-12-24T18:30:46+08:00"
     },
+    "1226_台大醫院_醫師猝逝": {
+      "key": "1226_台大醫院_醫師猝逝",
+      "fp": "1226_台大醫院_醫師猝逝",
+      "title": "台大醫院25歲住院醫師意外搶救不治",
+      "summary": "台大醫院一名25歲住院醫師日前發生意外，經搶救3天後宣告不治，院方已證實消息並表示將配合警方相驗以釐清死因。",
+      "category": "社會",
+      "tag": "醫療意外",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ESmdSa2dPOGpUQ0dLMUNNVDVmS2FBWVVoSEpHUFRzdG9mYkxpV01zbGxBQ1U1aC1FMGVaTUxqSHhrVnZoanpsQkw1MWFJMzRN0gFWQVVfeXFMTkpBdkZFVGIxUV9OMF8tZEhSUHdya1BPM0hpaktNelpieFM2Szh4WEVMQlpuSVpfUDVlMF90SnNEYlhIaXBmR3hpUzRFTmFZTFFkWmFISnc?oc=5",
+      "published_at": "2026-12-26T11:38:52+08:00",
+      "weight": 8.18,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "UDN",
+        "民視新聞網 on MSN",
+        "NOWnews今日新聞 on MSN"
+      ],
+      "keywords": [
+        "台大醫院",
+        "住院醫師"
+      ],
+      "updated_at": "2026-12-26T14:00:50+08:00"
+    },
     "1224_台股反彈_台指期": {
       "key": "1224_台股反彈_台指期",
       "fp": "1224_台股反彈_台指期",
@@ -2610,6 +2633,31 @@
         "民進黨"
       ],
       "updated_at": "2026-12-26T12:30:44+08:00"
+    },
+    "1226_台南議長_黨內角力": {
+      "key": "1226_台南議長_黨內角力",
+      "fp": "1226_台南議長_黨內角力",
+      "title": "台南市議長選舉平和落幕 邱莉莉獲35票順利連任",
+      "summary": "台南市議會第5屆成立大會暨議員宣誓就職典禮於25日上午登場，隨即舉行正副議長選舉。根據風傳媒與中央廣播電臺等媒體報導，儘管選前民進黨團內部曾因假投票程序引發爭議，但在黨內協調與整合下，最終綠營團結一致，並獲得部分無黨籍…",
+      "category": "政治",
+      "tag": "地方選舉",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4zNjBlOXdvRTN2UHFrYUtaVU9MNGVCUXNDNkhYblN5RHZPeDh0YmtlQ3BMbGEwTVZpX281UjYtWnJSbGRsS0IyX0pNa0tIZw?oc=5",
+      "published_at": "2026-12-26T08:30:00+08:00",
+      "weight": 6.15,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "風傳媒",
+        "Yahoo奇摩新聞",
+        "風傳媒 on MSN",
+        "TVBS新聞網 on MSN",
+        "中時新聞網"
+      ],
+      "keywords": [
+        "台南議長",
+        "賴清德"
+      ],
+      "updated_at": "2026-12-26T14:00:50+08:00"
     },
     "1224_海鯤號_海測": {
       "key": "1224_海鯤號_海測",
@@ -3815,55 +3863,6 @@
         "馬紹爾"
       ],
       "updated_at": "2026-12-24T18:00:47+08:00"
-    },
-    "1223_海洛因走私_中檢起訴": {
-      "key": "1223_海洛因走私_中檢起訴",
-      "fp": "1223_海洛因走私_中檢起訴",
-      "title": "海洛因偽裝椰子糖走私來台 中檢起訴運毒集團8人",
-      "summary": "運毒集團涉嫌將海洛因偽裝成椰子糖，自馬來西亞走私來台，並利用台鐵與高鐵站置物櫃進行轉運。刑事局循線查獲主嫌楓姓男子等8人，檢方日前依法起訴。",
-      "category": "社會",
-      "tag": "毒品走私",
-      "url": "https://www.cna.com.tw/news/asoc/202612230064.aspx",
-      "published_at": "2026-12-23T11:01:52+08:00",
-      "weight": 3.0,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "中央社 on MSN",
-        "鏡週刊Mirror Media",
-        "自由時報"
-      ],
-      "keywords": [
-        "海洛因走私",
-        "中檢起訴"
-      ],
-      "updated_at": "2026-12-23T11:30:41+08:00"
-    },
-    "1223_國科會_晶片檢測技術": {
-      "key": "1223_國科會_晶片檢測技術",
-      "fp": "1223_國科會_晶片檢測技術",
-      "title": "國科會攜手北科大台大 開發矽穿孔晶片檢測技術",
-      "summary": "國科會與北科大、台大團隊開發出結合深紫外光與AI深度學習的臨場檢測技術，實現非破壞性「次微米孔徑量測」，具高解析度與高速掃描優勢，已技轉國內晶片檢測大廠。",
-      "category": "科技",
-      "tag": "晶片技術",
-      "url": "https://news.pts.org.tw/article/841224",
-      "published_at": "2026-12-23T15:11:16+08:00",
-      "weight": 3.0,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "公視新聞網",
-        "公視新聞網 PNN",
-        "經濟日報",
-        "iThome"
-      ],
-      "keywords": [
-        "國科會",
-        "晶片檢測",
-        "矽穿孔"
-      ],
-      "updated_at": "2026-12-23T15:30:46+08:00"
     }
   }
 }
