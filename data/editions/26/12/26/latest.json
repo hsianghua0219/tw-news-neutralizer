@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T19:30:45+08:00",
+  "updated_at": "2026-12-26T20:01:04+08:00",
   "editions": [
     {
       "fp": "1226_盧秀燕_訪美",
@@ -853,6 +853,48 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_無人機_非紅供應鏈",
+      "title": "總統府：深化無人機非紅供應鏈 打造民主產業鏈",
+      "category": "社會",
+      "tag": "無人機",
+      "published_at": "2026-12-26T19:28:17+08:00",
+      "background": "總統府秘書長潘孟安表示，台灣將致力發展無人機非紅供應鏈，透過與民主夥伴合作，將台灣打造為亞太無人機民主供應鏈核心，確保全球使用安全。",
+      "image": "http://www.bing.com/th?id=ONUT.Zj4-2Kbd6nL_fOmrIeZyVA&pid=News",
+      "importance_score": 28.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "潘孟安盼全民飛手時代來臨 深化無人機非紅供應鏈",
+            "url": "https://www.cna.com.tw/news/aipl/202612260147.aspx",
+            "published_at": "2026-12-26T19:28:17+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "T客邦",
+            "title": "日本SolaNika研發「雷射供電」黑科技！無人機連續飛行12小時破紀錄、免電池也能長續航",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fae0c5f8d48e0884e40ca1dc8dacc&url=https%3a%2f%2fwww.techbang.com%2fposts%2f136032-solanika-drone-laser-powered-flight-record&c=8753253488054674463&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 17:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Zj4-2Kbd6nL_fOmrIeZyVA&pid=News"
+          },
+          {
+            "pid": "mirrormedia",
+            "title": "無人機「沒起飛也會被盯上」最高罰150萬",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fae0c5f8d48e0884e40ca1dc8dacc&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1961920&c=9278516032238379500&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.iNq3b-ffAGj1cTOnANLELQ&pid=News"
+          },
+          {
+            "source": "自由軍武頻道",
+            "title": "首屆總統盃無人機競賽國軍包辦操作雙冠軍 中科院學研合作創佳績 - 自由軍武頻道",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9iYXNxakN1WmRlNnRWZVN5S0h0RHVmVEV2bGxTb0psUXB2OXJiYlBZU3ZyNF9nVEJYLXBlWmp1cUR4NFFyNUtiOVNDRFIzc0FETjBHWlFXcmlFTzR3VnFrQtIBZkFVX3lxTE40ck56aEVjRFVyTll2d1lITENPd0FoQkJieE5jLVdwTW5CRHBuQ21UZE1xa0I5VzlGODR3VXFodUlYSFgwWXNLSl9DZU9SbWJkZXl5cmoydlp1RFdxdmtMaFVjNkdtQQ?oc=5",
+            "published_at": "Sat, 26 Dec 2026 03:31:00 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_美軍艦_古巴",
       "title": "美軍艦現蹤古巴外海 川普稱將評估動武",
