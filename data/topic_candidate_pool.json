@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T09:00:46+08:00",
+  "updated_at": "2026-12-26T09:31:02+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -2243,6 +2243,31 @@
       ],
       "updated_at": "2026-12-24T15:30:44+08:00"
     },
+    "1226_NCC人事案_立法院": {
+      "key": "1226_NCC人事案_立法院",
+      "fp": "1226_NCC人事案_立法院",
+      "title": "立法院敲定明年1月8日表決NCC人事案 朝野聚焦審查標準",
+      "summary": "國家通訊傳播委員會（NCC）自今年8月起陷入無委員在任的空窗期，迄今已逾4個月。根據立法院日前朝野協商結論，立法院長韓國瑜召集黨團協商達成共識，立法院將於明年1月8日院會針對NCC人事同意權案進行記名投票表決，投票時間…",
+      "category": "社會",
+      "tag": "NCC人",
+      "url": "https://www.rti.org.tw/news?uid=3&pid=1059552",
+      "published_at": "2026-12-26T09:00:00+08:00",
+      "weight": 6.75,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "中央廣播電臺 Rti",
+        "Yahoo奇摩新聞",
+        "聯合新聞網",
+        "Newtalk新聞",
+        "工商時報"
+      ],
+      "keywords": [
+        "NCC人事案",
+        "立法院"
+      ],
+      "updated_at": "2026-12-26T09:31:02+08:00"
+    },
     "1222_中職教練_人事異動": {
       "key": "1222_中職教練_人事異動",
       "fp": "1222_中職教練_人事異動",
@@ -3835,31 +3860,6 @@
         "AI檢核"
       ],
       "updated_at": "2026-12-25T20:30:43+08:00"
-    },
-    "1222_中共火箭_防空識別區": {
-      "key": "1222_中共火箭_防空識別區",
-      "fp": "1222_中共火箭_防空識別區",
-      "title": "中共凌晨發射運載火箭 軌跡經台灣防空識別區",
-      "summary": "中共於22日凌晨發射一枚運載火箭，其飛行軌跡經過台灣防空識別區（ADIZ）。國防部對此保持密切監控，並依相關程序處置，確保區域安全。",
-      "category": "政治",
-      "tag": "國防",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOc1JVN3p3ZFc5NFI1aWRHSU5laEIxUl9MNEtkU29qTlRuX1ZXS3ltdVNjQmpRb2Z6bjlHa1RvVEFmUDNjbGt1REJ5eHBxdHg3aUZrUmIwRUo?oc=5",
-      "published_at": "2026-12-22T10:52:50+08:00",
-      "weight": 2.88,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央廣播電臺 Rti",
-        "Yahoo奇摩新聞",
-        "聯合新聞網",
-        "經濟日報",
-        "中天新聞網"
-      ],
-      "keywords": [
-        "中共火箭",
-        "防空識別區"
-      ],
-      "updated_at": "2026-12-22T11:00:43+08:00"
     }
   }
 }

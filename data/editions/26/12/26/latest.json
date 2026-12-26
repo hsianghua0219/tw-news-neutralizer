@@ -1,8 +1,95 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T09:00:46+08:00",
+  "updated_at": "2026-12-26T09:31:02+08:00",
   "editions": [
+    {
+      "fp": "1226_NCC人事案_立法院",
+      "title": "立法院敲定明年1月8日表決NCC人事案 朝野聚焦審查標準",
+      "category": "社會",
+      "tag": "NCC人",
+      "published_at": "2026-12-26T09:00:00+08:00",
+      "background": "國家通訊傳播委員會（NCC）自今年8月起陷入無委員在任的空窗期，迄今已逾4個月。根據立法院日前朝野協商結論，立法院長韓國瑜召集黨團協商達成共識，立法院將於明年1月8日院會針對NCC人事同意權案進行記名投票表決，投票時間為1小時，主委、副主委及5位委員被提名人將併為一張同意權票。針對即將到來的人事表決案，朝野政黨與相關代表已陸續表達立場。國民黨立法院黨團書記長許宇甄表示，黨團將綜合評估7名被提名人的專業能力、過往經歷，以及在委員會審查時的表現來凝聚黨團共識，強調專業獨立與超越黨派是基本要求，不會降低審查標準，並特別質疑主委被提名人袁秀慧能否恪守行政中立。民進黨團則呼籲在野黨放下政治算計，回歸專業審查，讓NCC儘快恢復正常運作，以維繫相關通訊傳播監理業務的正常推動。",
+      "notice": "NCC人事同意權案已排定於明年1月8日進行記名投票表決，相關被提名人之專業表現與政黨立場預料將成朝野攻防焦點。",
+      "image": "http://www.bing.com/th?id=ONUT.Ne9RHMVz5ggaQzg3a_UlGQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "國民黨立法院黨團",
+          "points": [
+            "將綜合評估7名被提名人的專業能力、過往經歷及委員會審查表現，凝聚黨團共識。",
+            "強調專業獨立與超越黨派為基本要求，審查標準不會降低，並質疑主委被提名人袁秀慧能否恪守行政中立。"
+          ]
+        },
+        {
+          "actor": "民進黨立法院黨團",
+          "points": [
+            "呼籲在野黨放下政治算計，回歸專業審查。",
+            "希望讓NCC儘快恢復正常運作，解決委員會長期空窗的問題。"
+          ]
+        }
+      ],
+      "importance_score": 41.0,
+      "community_comments": [
+        {
+          "id": "PLK2",
+          "platform": "plurk",
+          "source_label": "Plurk 噗浪",
+          "excerpt": "我記得兩年前藍白立委開始封殺 NCC 人事案（當然人事案的全面封殺也不只 NCC ）時，就已經預言過了，不要到時候沒 NCC 委員，你的無線射頻產品無法進口時，你再出來唉唉叫。你看看，現在這種案例不就",
+          "truncated": true,
+          "url": "https://www.plurk.com/p/3izx773l3a",
+          "author": "samlovebeilei",
+          "title": "我記得兩年前藍白立委開始封殺 NCC 人事案（當然人事案的全面封殺也不只 NCC",
+          "likes": 1
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "[政治] 立院1/8表決NCC人事案 藍質疑主委提名人中立性 綠籲回歸專業審查",
+            "url": "https://www.rti.org.tw/news?uid=3&pid=1059552",
+            "published_at": "2026-12-26T09:00:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "立院1/8表決NCC人事案 藍質疑主委提名人中立性 綠籲回歸專業審查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19162a3c45dcbe698bbc8a49525d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E9%2599%25A21-8%25E8%25A1%25A8%25E6%25B1%25BAncc%25E4%25BA%25BA%25E4%25BA%258B%25E6%25A1%2588-%25E8%2597%258D%25E8%25B3%25AA%25E7%2596%2591%25E4%25B8%25BB%25E5%25A7%2594%25E6%258F%2590%25E5%2590%258D%25E4%25BA%25BA%25E4%25B8%25AD%25E7%25AB%258B%25E6%2580%25A7-%25E7%25B6%25A0%25E7%25B1%25B2%25E5%259B%259E%25E6%25AD%25B8%25E5%25B0%2588%25E6%25A5%25AD%25E5%25AF%25A9%25E6%259F%25A5-010000336.html&c=7052915479315071490&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ne9RHMVz5ggaQzg3a_UlGQ&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "NCC人事案明年1月8日處理 許宇甄：不會降低審查標準",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19162a3c45dcbe698bbc8a49525d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7314%2f9961077&c=17306699171530417607&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 11:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.40xtJyVwFbGQVUun3YlJ7w&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "NCC無委員空窗期有望終結？立院拍板明年1/8表決人事案",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19162a3c45dcbe698bbc8a49525d&url=https%3a%2f%2ftw.news.yahoo.com%2fncc%25E7%2584%25A1%25E5%25A7%2594%25E5%2593%25A1%25E7%25A9%25BA%25E7%25AA%2597%25E6%259C%259F%25E6%259C%2589%25E6%259C%259B%25E7%25B5%2582%25E7%25B5%2590-%25E7%25AB%258B%25E9%2599%25A2%25E6%258B%258D%25E6%259D%25BF%25E6%2598%258E%25E5%25B9%25B41-8%25E8%25A1%25A8%25E6%25B1%25BA%25E4%25BA%25BA%25E4%25BA%258B%25E6%25A1%2588-071721964.html&c=6716346269364151637&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 23:17:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ucg55tsW4N5yFIFVwA72xw&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "不只普發一萬元 賴清德：立法院儘速通過總預算讓人民獲得完善照顧",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19178d334217946bfd14c19a77b6&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-23%2f1078440&c=15567884124490001445&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 07:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ifVnepBh_rxWUasCWnKEkw&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "不只普發1萬元 賴總統喊話：立法院儘速通過總預算讓人民獲完善照顧",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19178d334217946bfd14c19a77b6&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261223701655-430104&c=15255783877245156085&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 09:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.tG7anOobic5F4Kf0Opv6pA&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_美國出口管制_半導體",
       "title": "美國出口管制新制衝擊供應鏈 台灣列入A:6組別與智邦誤植事件引發關注",
