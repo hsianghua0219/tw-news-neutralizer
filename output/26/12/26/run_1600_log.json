@@ -1,0 +1,629 @@
+{
+  "date": "26/12/26",
+  "slot": "run_1600",
+  "mode": "full",
+  "recorded_at": "2026-12-26T16:00:58+08:00",
+  "collection_log": {
+    "raw_count": 2,
+    "already_published_skipped": 0,
+    "deduped_skipped": 0,
+    "filtered_out_skipped": 4,
+    "filter_breakdown": {
+      "invalid_item": 0,
+      "too_short": 0,
+      "lottery_or_promo": 0,
+      "junk_title": 0,
+      "desk_author": 0,
+      "health_farm": 0,
+      "restricted_category_low_source": 4
+    },
+    "candidate_count": 17,
+    "source_stats": [
+      {
+        "source": "公視新聞網",
+        "priority": 10,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "環境資訊中心",
+        "priority": 20,
+        "kept": 0,
+        "scanned": 25,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "上下游 News&Market",
+        "priority": 25,
+        "kept": 0,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央廣播電臺 Rti",
+        "priority": 30,
+        "kept": 2,
+        "scanned": 40,
+        "errors": 0,
+        "is_aggregator": false
+      },
+      {
+        "source": "中央通訊社",
+        "priority": 50,
+        "kept": 0,
+        "scanned": 56,
+        "errors": 0,
+        "is_aggregator": false
+      }
+    ],
+    "aggregator_stats": [
+      {
+        "source": "Google新聞台灣焦點",
+        "priority": 60,
+        "kept": 33,
+        "scanned": 34,
+        "errors": 0,
+        "is_aggregator": true
+      }
+    ],
+    "google_hot_stats": {
+      "total": 33,
+      "matched_direct": 0,
+      "already_published": 9,
+      "fallback_added": 19,
+      "skipped_junk": 1,
+      "skipped_stale": 4
+    },
+    "google_hot_ranking": [
+      {
+        "rank": 1,
+        "title": "寒流發威！太平山下雪了 大台北、宜花山區防大雨",
+        "publisher": "東森新聞",
+        "published_at": "2026-12-26T08:07:00+08:00",
+        "hot_score": 20.0,
+        "cluster_count": 5,
+        "unique_publishers": [
+          "ebc",
+          "ltn",
+          "pts",
+          "rti",
+          "udn"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 2,
+        "title": "幕後》賴清德強壓陳亭妃！台南議長選舉民進黨血戰 郭信良不敢動 | 劉庭宇 | VIP",
+        "publisher": "風傳媒",
+        "published_at": "2026-12-26T08:30:00+08:00",
+        "hot_score": 19.23,
+        "cluster_count": 4,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 3,
+        "title": "暴風雪襲擊北海道！JR、機場巴士停駛 網友哭喊：百萬夜景沒了",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-26T12:27:31+08:00",
+        "hot_score": 18.46,
+        "cluster_count": 3,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 4,
+        "title": "俄羅斯挑釁北約？芬蘭擊落疑巡弋飛彈 總統：極為嚴重且罕見",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-26T05:26:27+08:00",
+        "hot_score": 17.71,
+        "cluster_count": 4,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 5,
+        "title": "只有台灣人懂！國防部突丟密碼「ㄅㄊㄨㄍㄏ」 9千人搶答：謝謝國軍",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-26T12:30:00+08:00",
+        "hot_score": 16.96,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 6,
+        "title": "秦慧珠大發飆怒嗆丁瑀狂妄無知當場喊告拔麥走人- 政治",
+        "publisher": "中時新聞網",
+        "published_at": "2026-12-25T19:05:16+08:00",
+        "hot_score": 16.22,
+        "cluster_count": 4,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 7,
+        "title": "水氣強風加持！寒流強襲多地體感溫度墜個位數 1縣市感受最凍僅零下1度",
+        "publisher": "UDN",
+        "published_at": "2026-12-26T07:48:56+08:00",
+        "hot_score": 15.49,
+        "cluster_count": 4,
+        "unique_publishers": [
+          "pts",
+          "setn",
+          "tvbs",
+          "udn"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 8,
+        "title": "殺警逃死惹怒新科議員 台中「北屯班長」頂寒風打赤膊匍匐前進 負傷抗議：天怒人怨",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-26T13:49:32+08:00",
+        "hot_score": 14.77,
+        "cluster_count": 4,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 9,
+        "title": "22縣市議長選舉結果出爐 藍14席綠3席無黨籍5席",
+        "publisher": "中央社 CNA",
+        "published_at": "2026-12-25T18:01:00+08:00",
+        "hot_score": 14.06,
+        "cluster_count": 4,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 10,
+        "title": "盧秀燕致詞被噓爆！侯漢廷竟嗆：以後同台何欣純「我也會噓聲比倒讚」",
+        "publisher": "三立新聞",
+        "published_at": "2026-12-25T16:22:00+08:00",
+        "hot_score": 13.36,
+        "cluster_count": 4,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 11,
+        "title": "俄烏耶誕停火才結束就開打！俄軍發射彈道飛彈 基輔傳爆炸聲",
+        "publisher": "UDN",
+        "published_at": "2026-12-26T07:51:46+08:00",
+        "hot_score": 12.67,
+        "cluster_count": 5,
+        "unique_publishers": [
+          "cna",
+          "ctee",
+          "pts",
+          "storm",
+          "udn"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 12,
+        "title": "金主愛滑雪場秀身手！北韓官媒再捧接班形象",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-26T12:36:40+08:00",
+        "hot_score": 11.99,
+        "cluster_count": 4,
+        "unique_publishers": [
+          "cna",
+          "cts",
+          "udn",
+          "放言fountmedia"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 13,
+        "title": "孟加拉前總理哈希納擬週一返國 血腥鎮壓示威面臨死刑",
+        "publisher": "自由時報",
+        "published_at": "2026-12-26T08:15:30+08:00",
+        "hot_score": 11.32,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 14,
+        "title": "川普為何想攻打古巴？前美眾議員葛林：疑跟美中AI軍備競賽有關| 國際焦點| 全球",
+        "publisher": "UDN",
+        "published_at": "2026-12-25T16:18:16+08:00",
+        "hot_score": 10.66,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 15,
+        "title": "下周台股挫咧等？川普點頭簽晶片管制法夜盤急殺 分析師喊V轉上看42000點",
+        "publisher": "Yahoo股市",
+        "published_at": "2026-12-26T13:00:37+08:00",
+        "hot_score": 10.02,
+        "cluster_count": 5,
+        "unique_publishers": [
+          "bbc",
+          "ltn",
+          "storm",
+          "udn",
+          "yahoo股市"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 16,
+        "title": "金價13年來最慘！華爾街看好明年彈逾兩成重返5000美元靠兩關鍵| 全球財經| 全球",
+        "publisher": "UDN",
+        "published_at": "2026-12-26T11:18:59+08:00",
+        "hot_score": 9.38,
+        "cluster_count": 5,
+        "unique_publishers": [
+          "ltn",
+          "nownews",
+          "setn",
+          "udn",
+          "yahoo股市"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 18,
+        "title": "台積電還能再擴張？龔明鑫曝魏哲家「吃光桌上食物」超狂策略：對手永遠追不上",
+        "publisher": "鉅亨網",
+        "published_at": "2026-12-25T21:35:20+08:00",
+        "hot_score": 8.15,
+        "cluster_count": 1,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 19,
+        "title": "免換新電腦！Windows 11將迎SSD效能升級 伺服器實測快34%",
+        "publisher": "自由電子報3C科技",
+        "published_at": "2026-12-26T13:02:00+08:00",
+        "hot_score": 7.55,
+        "cluster_count": 4,
+        "unique_publishers": [
+          "cool3c",
+          "ltn",
+          "udn科技玩家",
+          "xfastestnews"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 20,
+        "title": "Epic聖誕限免再送大作！《死亡循環》免費領 限時24小時永久收藏 | 遊戲 | 電玩",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-26T04:30:00+08:00",
+        "hot_score": 6.97,
+        "cluster_count": 5,
+        "resolution": "skipped_junk"
+      },
+      {
+        "rank": 21,
+        "title": "《白銀之城》玩家找到阿芙新戰法 滑行射擊用閃避取消反覆前後跳 影片累積 26 萬次觀看",
+        "publisher": "Ludens Media",
+        "published_at": "2026-12-26T13:54:00+08:00",
+        "hot_score": 6.4,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "ludensmedia"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 22,
+        "title": "Sony A7S IV 將於近期發表？傳搭載 1,680 萬畫素感光元件、售價約 16 萬元",
+        "publisher": "T客邦",
+        "published_at": "2026-12-26T13:30:00+08:00",
+        "hot_score": 5.85,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "t客邦"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 23,
+        "title": "粿粿偷吃王子再爆內幕！孫德榮嗆「比8點檔精彩」開戰范姜：有種來告我",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-26T12:53:46+08:00",
+        "hot_score": 5.31,
+        "cluster_count": 1,
+        "unique_publishers": [],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 24,
+        "title": "瑜海娛樂內鬥結束？子瑜堂哥傳遭踢出團隊 進軍華語市場也卡關 | 日韓",
+        "publisher": "NOWnews今日新聞",
+        "published_at": "2026-12-26T13:26:48+08:00",
+        "hot_score": 4.79,
+        "cluster_count": 4,
+        "unique_publishers": [
+          "chinatimes",
+          "facebook",
+          "mnews",
+          "nownews"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 25,
+        "title": "唐綺陽揭2027上半年星座運勢！2星座「年中大翻身」 有人財運拉警報",
+        "publisher": "娛樂星聞",
+        "published_at": "2026-12-25T20:57:13+08:00",
+        "hot_score": 4.29,
+        "cluster_count": 5,
+        "resolution": "skipped_stale"
+      },
+      {
+        "rank": 26,
+        "title": "才宣布來台...金秀賢爆10億廣告費「1毛都沒拿到」！旗下24歲男神傳出走 公司發聲避談1關鍵",
+        "publisher": "Yahoo新聞",
+        "published_at": "2026-12-26T07:16:00+08:00",
+        "hot_score": 3.8,
+        "cluster_count": 1,
+        "unique_publishers": [],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 27,
+        "title": "NBA》詹皇回娘家踢館狂勝22分！湖人吞本季首度連敗 Redick怒批「很丟臉」喊變陣",
+        "publisher": "Yahoo運動",
+        "published_at": "2026-12-26T12:28:54+08:00",
+        "hot_score": 3.34,
+        "cluster_count": 4,
+        "unique_publishers": [
+          "pchomeonline新聞",
+          "udn",
+          "yahoo運動",
+          "自由體育"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 28,
+        "title": "NBA 文字直播 金塊 和 勇士 在 2026-12-26 的 play by play",
+        "publisher": "udn NBA",
+        "published_at": "2026-12-26T12:14:09+08:00",
+        "hot_score": 2.9,
+        "cluster_count": 5,
+        "unique_publishers": [
+          "juksy街星",
+          "nownews",
+          "storm",
+          "udnnba",
+          "yahoo運動"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 29,
+        "title": "NBA》溫班亞瑪41分、13籃板超狂紀錄 馬刺耶誕大戰復仇衛冕軍尼克",
+        "publisher": "自由體育",
+        "published_at": "2026-12-26T07:07:00+08:00",
+        "hot_score": 2.49,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "自由體育"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 30,
+        "title": "日職》阪神虎有意2028年季前來台打交流賽！日媒曝正與中職協商",
+        "publisher": "自由體育",
+        "published_at": "2026-12-26T08:13:00+08:00",
+        "hot_score": 2.1,
+        "cluster_count": 5,
+        "resolution": "already_published"
+      },
+      {
+        "rank": 31,
+        "title": "專家破除精神疾病終身標籤 及早治療多數能重返社會",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-26T11:56:55+08:00",
+        "hot_score": 1.75,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "商傳媒sunmedia"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 32,
+        "title": "緊盯血糖引發「糖尿病倦怠」 歐洲學會籲常規篩檢心理壓力",
+        "publisher": "LIFE 生活網",
+        "published_at": "2026-12-26T11:38:20+08:00",
+        "hot_score": 1.43,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "life生活網"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 33,
+        "title": "日本鹿兒島大學最新研究：MUC1與MUC4可作為早期膽囊癌獨立預後指標",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-26T10:22:35+08:00",
+        "hot_score": 1.17,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "商傳媒sunmedia"
+        ],
+        "resolution": "fallback_candidate"
+      },
+      {
+        "rank": 34,
+        "title": "奈及利亞公衛專家破除傳染病迷思 草藥烈酒無助抗病毒",
+        "publisher": "商傳媒 - SUN MEDIA",
+        "published_at": "2026-12-26T09:52:54+08:00",
+        "hot_score": 1.0,
+        "cluster_count": 1,
+        "unique_publishers": [
+          "商傳媒sunmedia"
+        ],
+        "resolution": "fallback_candidate"
+      }
+    ]
+  },
+  "stage1_log": {
+    "strict_filter": {
+      "input_count": 17,
+      "kept_count": 17,
+      "dropped_count": 0,
+      "breakdown": {
+        "invalid_item": 0,
+        "too_short": 0,
+        "lottery_or_promo": 0,
+        "junk_title": 0,
+        "desk_author": 0,
+        "health_farm": 0,
+        "restricted_category_low_source": 0
+      }
+    },
+    "pre_triage": {
+      "status": "ok",
+      "prompt_source": "/home/runner/work/tw-news-neutralizer/tw-news-neutralizer/main-repo/profiles/zh-tw/prompts/pre_triage.md",
+      "input_count": 17,
+      "kept_count": 12,
+      "dropped_count": 5,
+      "batch_count": 2,
+      "models_used": [
+        "gemini-3.5-flash-lite",
+        "gemma-4-31b-it"
+      ],
+      "usage": {
+        "prompt_tokens": 1075,
+        "candidates_tokens": 21,
+        "total_tokens": 1096
+      }
+    },
+    "event_count": 0,
+    "edition_candidate_count": 0,
+    "skipped_digest_hits": 0,
+    "skipped_edition_no_progress": 0,
+    "invalid_match_dropped": 0,
+    "append_update_count": 0,
+    "secondary_dedup": {
+      "status": "skipped",
+      "candidate_pairs": 0,
+      "merged_intra": 0,
+      "converted_append_update": 0,
+      "upgraded_digest": 0,
+      "skipped_duplicate_digest": 0,
+      "kept_separate": 0,
+      "judge_errors": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "candidates_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "taiwan_gate": {
+      "status": "skipped",
+      "checked_count": 0,
+      "passed_count": 0,
+      "blocked_count": 0,
+      "error_count": 0,
+      "blocked_fps": [],
+      "models_used": [],
+      "usage": {
+        "prompt_tokens": 0,
+        "candidates_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "edition_gate": {
+      "status": "skipped",
+      "mode": "unified",
+      "checked_count": 0,
+      "passed_count": 0,
+      "passed_standard_count": 0,
+      "passed_critical_count": 0,
+      "passed_append_count": 0,
+      "single_source_exception_count": 0,
+      "blocked_count": 0,
+      "blocked_taiwan_count": 0,
+      "blocked_score_count": 0,
+      "blocked_single_source_count": 0,
+      "blocked_public_value_count": 0,
+      "error_count": 0,
+      "blocked_fps": [],
+      "taiwan_blocked_fps": [],
+      "models_used": [],
+      "usage": {
+        "prompt_tokens": 0,
+        "candidates_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    "daily_budget": {
+      "date": "26/12/26",
+      "count_source": "local_json",
+      "existing_digest_count": 26,
+      "existing_edition_count": 8,
+      "run_fixed_digest_count": 0,
+      "run_candidate_edition_count": 0,
+      "final_digest_count": 26,
+      "final_edition_count": 8,
+      "soft_target": 8,
+      "hard_cap": 13,
+      "current_zone": "normal",
+      "selected_standard_count": 0,
+      "selected_critical_count": 0,
+      "critical_breakthrough_count": 0,
+      "selective_downgraded_count": 0,
+      "cap_downgraded_count": 0,
+      "append_update_unlimited_count": 0,
+      "breakthrough_fps": [],
+      "downgraded_fps": [],
+      "thresholds": {
+        "standard": 65,
+        "selective": 75,
+        "critical": 85,
+        "soft_ratio": "1/3",
+        "hard_ratio": "1/2",
+        "min_daily_floor": 0
+      }
+    },
+    "usage": {
+      "prompt_tokens": 4649,
+      "candidates_tokens": 463,
+      "total_tokens": 5112
+    }
+  },
+  "stage2_log": {
+    "total_events": 0,
+    "edition_ok_count": 0,
+    "append_ok_count": 0,
+    "skipped_no_progress_count": 0,
+    "failed_count": 0,
+    "edition_file": "./docs/editions/26/12/26/latest.json",
+    "system_status_file": "./docs/system_status.json",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    },
+    "articles": []
+  },
+  "phenomenon_log": {
+    "status": "skipped",
+    "keyword_used": "",
+    "recorded": false,
+    "phenomenon_id": "",
+    "usage": {
+      "prompt_tokens": 0,
+      "candidates_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "token_summary": {
+    "stage1_tokens": 5112,
+    "stage2_tokens": 0,
+    "phenomenon_tokens": 0,
+    "summary_24h_tokens": 855,
+    "total_tokens": 5967
+  },
+  "errors": []
+}
