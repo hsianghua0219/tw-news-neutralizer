@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T17:30:47+08:00",
+  "updated_at": "2026-12-26T18:00:45+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -1959,6 +1959,30 @@
       ],
       "updated_at": "2026-12-25T08:00:43+08:00"
     },
+    "1226_台88線_車禍": {
+      "key": "1226_台88線_車禍",
+      "fp": "1226_台88線_車禍",
+      "title": "台88線墾丁快線追撞砂石車 釀1死9傷事故",
+      "summary": "台88線發生嚴重車禍，一輛墾丁快線遊覽車追撞前方砂石車，遊覽車車頭嚴重毀損，駕駛當場失去生命跡象，另有9名乘客受傷送醫。",
+      "category": "社會",
+      "tag": "交通意外",
+      "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQZExWTUVlNU1sYnN0NF9zeHRCZXkwV2owSTBqRWVDZTlzNl9TRUk3Sm9SLUtnQ2Z4OGVWd1J0NlFoWGFpdlcyUDZqNnlseVdqRFdLSWhyQk5aUUgydGk5R0dyblhkSU9HeWl4TENJOVJXbkt1Wm1UTkZ2Z2NBYXphVDZGMDltX2trUFZRU2dOM25HZTdiZEJuUVV3SmhIc3huNGc2Z3k2TnBCZ3V4MmV0TmRYZmttanlxVV9fNE5Kd0g2d1RLWkV0N3cyRUg5SngtQ2dGdXdoSFI3WUdJMk0tODQzbUx5Vnltb045eHJNUGtaemJzY3J1d3NhLVVyMXBxS0JFd2dELXdFREcwX3N3YnBtdDgtOHczanc?oc=5",
+      "published_at": "2026-12-26T17:13:00+08:00",
+      "weight": 7.93,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "聯合新聞網",
+        "Yahoo奇摩新聞",
+        "東森新聞"
+      ],
+      "keywords": [
+        "台88線",
+        "墾丁快線"
+      ],
+      "updated_at": "2026-12-26T18:00:45+08:00"
+    },
     "1224_印度立百病毒_疾管署": {
       "key": "1224_印度立百病毒_疾管署",
       "fp": "1224_印度立百病毒_疾管署",
@@ -3841,30 +3865,6 @@
         "台北市政府",
         "張明文",
         "王崇斌"
-      ],
-      "updated_at": "2026-12-25T14:00:47+08:00"
-    },
-    "1225_彰化副議長_李俊諭": {
-      "key": "1225_彰化副議長_李俊諭",
-      "fp": "1225_彰化副議長_李俊諭",
-      "title": "彰化縣議會副議長選舉 民進黨李俊諭勝出",
-      "summary": "彰化縣議會副議長選舉結果出爐，民進黨籍議員李俊諭在兩輪投票後勝出，成為彰化縣議會首位民進黨籍副議長。",
-      "category": "社會",
-      "tag": "議會選舉",
-      "url": "https://www.cna.com.tw/news/aloc/202612250101.aspx",
-      "published_at": "2026-12-25T13:31:12+08:00",
-      "weight": 3.5,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "華視新聞網 on MSN",
-        "中時新聞網 on MSN",
-        "自由時報"
-      ],
-      "keywords": [
-        "彰化縣議會",
-        "李俊諭"
       ],
       "updated_at": "2026-12-25T14:00:47+08:00"
     }

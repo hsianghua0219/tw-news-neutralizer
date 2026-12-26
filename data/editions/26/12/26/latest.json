@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T17:30:47+08:00",
+  "updated_at": "2026-12-26T18:00:45+08:00",
   "editions": [
     {
       "fp": "1226_食藥署_瘦瘦針",
@@ -706,6 +706,50 @@
   ],
   "digests": [
     {
+      "fp": "1226_台88線_車禍",
+      "title": "台88線墾丁快線追撞砂石車 釀1死9傷事故",
+      "category": "社會",
+      "tag": "交通意外",
+      "published_at": "2026-12-26T17:13:00+08:00",
+      "background": "台88線發生嚴重車禍，一輛墾丁快線遊覽車追撞前方砂石車，遊覽車車頭嚴重毀損，駕駛當場失去生命跡象，另有9名乘客受傷送醫。",
+      "image": "http://www.bing.com/th?id=ONUT.72V51hCCFQ93glNCgcqlag&pid=News",
+      "google_hot_rank": 4,
+      "importance_score": 28.4,
+      "google_hot_score": 17.71,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "「墾丁快線」嵌入砂石車全碎！釀1死9傷",
+            "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQZExWTUVlNU1sYnN0NF9zeHRCZXkwV2owSTBqRWVDZTlzNl9TRUk3Sm9SLUtnQ2Z4OGVWd1J0NlFoWGFpdlcyUDZqNnlseVdqRFdLSWhyQk5aUUgydGk5R0dyblhkSU9HeWl4TENJOVJXbkt1Wm1UTkZ2Z2NBYXphVDZGMDltX2trUFZRU2dOM25HZTdiZEJuUVV3SmhIc3huNGc2Z3k2TnBCZ3V4MmV0TmRYZmttanlxVV9fNE5Kd0g2d1RLWkV0N3cyRUg5SngtQ2dGdXdoSFI3WUdJMk0tODQzbUx5Vnltb045eHJNUGtaemJzY3J1d3NhLVVyMXBxS0JFd2dELXdFREcwX3N3YnBtdDgtOHczanc?oc=5",
+            "published_at": "2026-12-26T17:13:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "台88線3車連環撞！墾丁快線公車頭全毀 52歲司機OHCA",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f90a805014d70b0757aa3d9d4b4e3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7320%2f9963715&c=9375370110390009843&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 19:24:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.72V51hCCFQ93glNCgcqlag&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "台88車禍！台灣好行遊覽車、砂石車猛撞 駕駛沒生命跡象、9乘客傷",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f90a805014d70b0757aa3d9d4b4e3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B088%25E8%25BB%258A%25E7%25A6%258D-%25E5%258F%25B0%25E7%2581%25A3%25E5%25A5%25BD%25E8%25A1%258C%25E9%2581%258A%25E8%25A6%25BD%25E8%25BB%258A-%25E7%25A0%2582%25E7%259F%25B3%25E8%25BB%258A%25E7%258C%259B%25E6%2592%259E-%25E9%25A7%2595%25E9%25A7%259B%25E6%25B2%2592%25E7%2594%259F%25E5%2591%25BD%25E8%25B7%25A1%25E8%25B1%25A1-9%25E4%25B9%2598%25E5%25AE%25A2%25E5%2582%25B7-085311493.html&c=5985562730230522179&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:53:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._9vdZk_Nnpi2f46eFNWuAg&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "台88線追撞！遊覽車撞爛 駕駛一度受困、8乘客受傷 - 東森新聞",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBZRGtJeEx6TlV2M0d0RzBOTlktcThSMFRVSnJFelI2RmcwZjdmcVdOSEktaTlsSU4xLVFuUF94a3RjWG5pSnRtdzVDU3V5WnBMaHJ4UHFn?oc=5",
+            "published_at": "Sat, 26 Dec 2026 07:13:00 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "1226_屏東萬丹_車禍",
       "title": "台88線屏東萬丹段連環車禍 兩起事故釀多人受困送醫",
       "category": "社會",
@@ -1379,6 +1423,41 @@
             "title": "秦慧珠遭丁瑀當面嗆「共匪」！怒拔麥拒錄影 主持人道歉了",
             "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5SSTR0T3ZfZWRFUlQ2bktYb1RJb2pOY0t2MndFZUpGSFpqdGhMZXMyMTRZazZkSGpfazFrdXdlT2NWZDRMZEhjRNIBTEFVX3lxTFBzUHdYX20xZW9SdjI2cGVIU1hoTi1WeFJpd1kwNjZ3SnlvWlo3cFloY3N0RnhyaFFHdHpJUzNWcG5NdjY4S1VwcTFyckE?oc=5",
             "published_at": "2026-12-26T09:25:00+08:00"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_北市跨年_封路",
+      "title": "北市跨年晚會封路引民怨 觀傳局回應遭批政治操作",
+      "category": "民生",
+      "tag": "市政爭議",
+      "published_at": "2026-12-26T09:24:35+08:00",
+      "background": "台北市跨年晚會因封路時間長達9天引發民眾不滿，北市觀傳局回應網友質疑時遭批態度不佳，引發市議員與輿論對「政治操作」定義的爭論。",
+      "google_hot_rank": 7,
+      "importance_score": 30.8,
+      "google_hot_score": 15.49,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "蔣萬安才喊「即刻上工」！網怨跨年封路 北市觀傳局回嗆「政治操作」",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5wQ0M5cWJSNDRZTTBORDBQMEJHR2JkQzFtR2VYRi1ORHIxZDdZc3dYMHY5V2pmVXBSYUJ0NU5qdFpncVpWV2VicGR2M3l1UHlyQlM3UThSdHBIUk1sVVlDMWJIcXB3eF96Q0HSAW9BVV95cUxNWWxCOFBYMUUySDZFakVFYnA0QmEzMVVEcjUzRUJFV3V5cjY1d0lrRnl5Z3kzYTYwVF9Wc3NsS1VocHJSeXpaQW05OTRaMG5fZWwzS2J4TEhla2ZvWEEyYXk5eUdOa2o5RGhSUnJ1dTQ?oc=5",
+            "published_at": "2026-12-26T09:24:35+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "北市跨年晚會封路9天「小水滴」崩潰？她批：選舉結束了「有完沒完」 - UDN",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE05Mzl6VW95bjNFOWpDaFA5TmlkVGMtaDlMRWZWZkdrcDJIVE44Q2N3WDQ2aEFJWnMwVU5GM044bU44YmJkaU8tUGNKS1A3Vzl00gFWQVVfeXFMTXByc25KYUlvbm9XOVRpbG9GZ2J0R3hKX2g3RG50LWZFakpZWmdYZXJwNXI2TFZRYTJjb0RyR2ktRWNQZ0gxSmw5SUJtRzJYcVZJNWQyQVE?oc=5",
+            "published_at": "Sat, 26 Dec 2026 04:55:56 GMT"
+          },
+          {
+            "pid": "ttv",
+            "title": "網友拿沈伯洋選前之夜對比跨年封路酸雙標 北市觀傳局：不需政治操作 - 台視新聞網",
+            "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE42V3U5NmFiclpvdFZOS1BTVnB5a19kS0lOcTB2VDN4NEVURFdVWTlVeW1wcEZ2dGRGUmlLS0lnZk5wczRzYzNuUGdYZGZxSkhCN3FXakdzcw?oc=5",
+            "published_at": "Sat, 26 Dec 2026 07:09:50 GMT"
           }
         ]
       }
