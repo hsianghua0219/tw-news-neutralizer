@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T20:30:48+08:00",
+  "updated_at": "2026-12-26T21:00:46+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -2910,6 +2910,29 @@
       ],
       "updated_at": "2026-12-25T07:30:44+08:00"
     },
+    "1226_中油_油價凍漲": {
+      "key": "1226_中油_油價凍漲",
+      "fp": "1226_中油_油價凍漲",
+      "title": "中油宣布下週汽柴油價格維持不調整 連33度凍漲",
+      "summary": "中油公司宣布，受平穩機制啟動影響，自12月28日起汽、柴油價格維持不調整，持續吸收部分漲幅以減輕民眾負擔。",
+      "category": "民生",
+      "tag": "油價",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81eXVaaWVYNWxmT29BN0ZDX19zQmhwaU9Zbkdqb0RzWFpmWjVpc05MZHc3dGc1VUpKZ2NZa2wzM0oyMnA5YmNDYnJuNE1kMEk4aUE4TA?oc=5",
+      "published_at": "2026-12-26T17:38:00+08:00",
+      "weight": 5.79,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "東森新聞",
+        "Yahoo奇摩新聞",
+        "Newtalk新聞"
+      ],
+      "keywords": [
+        "中油",
+        "油價"
+      ],
+      "updated_at": "2026-12-26T21:00:46+08:00"
+    },
     "1222_彰化議長選舉_羈押禁見": {
       "key": "1222_彰化議長選舉_羈押禁見",
       "fp": "1222_彰化議長選舉_羈押禁見",
@@ -3843,31 +3866,6 @@
         "高雄"
       ],
       "updated_at": "2026-12-23T14:00:44+08:00"
-    },
-    "1223_全球AI伺服器_出貨下修": {
-      "key": "1223_全球AI伺服器_出貨下修",
-      "fp": "1223_全球AI伺服器_出貨下修",
-      "title": "研調機構下修2027年全球AI伺服器出貨年增率",
-      "summary": "TrendForce指出受美國高階晶片管制、資料中心政策變數及關鍵零組件缺料影響，下修2027年全球AI伺服器出貨年增率至28%至29%，2028年增幅恐降至8%。",
-      "category": "科技",
-      "tag": "AI產業",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1059202",
-      "published_at": "2026-12-23T14:27:14+08:00",
-      "weight": 3.5,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央廣播電臺 Rti",
-        "地產天下 - 自由電子報",
-        "工商時報",
-        "udn"
-      ],
-      "keywords": [
-        "AI伺服器",
-        "TrendForce",
-        "晶片管制"
-      ],
-      "updated_at": "2026-12-23T15:01:00+08:00"
     }
   }
 }
