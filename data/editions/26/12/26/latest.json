@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T10:30:43+08:00",
+  "updated_at": "2026-12-26T11:00:53+08:00",
   "editions": [
     {
       "fp": "1226_NCC人事案_立法院",
@@ -260,6 +260,86 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_外交部_聖多美",
+      "title": "聖多美散布一中謬論 外交部：台灣主權獨立互不隸屬",
+      "category": "政治",
+      "tag": "外交聲明",
+      "published_at": "2026-12-26T10:30:40+08:00",
+      "background": "針對聖多美普林西比配合中國散布「一中」言論，外交部嚴正駁斥，強調中華民國台灣是主權獨立國家，與中華人民共和國互不隸屬，並譴責中國政治操弄。",
+      "image": "http://www.bing.com/th?id=ONUT.eyrovLLnGIydaZXOpW3SPQ&pid=News",
+      "importance_score": 16.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "駁斥聖多美 外交部：中華民國台灣是主權獨立國家、兩岸互不隸屬",
+            "url": "https://www.cna.com.tw/news/aipl/202612260021.aspx",
+            "published_at": "2026-12-26T10:30:40+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Radio Taiwan International",
+            "title": "林・外交部長：台湾とパナマ双方の強み生かし、共栄に向け新たな機会創出へ",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f2e4733414a239c272c8b0f6485d5&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1059174&c=12711530441259056492&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 20:42:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.eyrovLLnGIydaZXOpW3SPQ&pid=News"
+          },
+          {
+            "source": "Radio Taiwan International",
+            "title": "外交部、スペイン次期政権との友好深化、関係強化に意欲",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f2e4733414a239c272c8b0f6485d5&url=https%3a%2f%2fwww.rti.org.tw%2fjp%2fnews%3fuid%3d3%26pid%3d1059065&c=2193281792341240165&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 03:41:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.IOI6eMaFnXuxphgkPBw4hA&pid=News"
+          },
+          {
+            "source": "Yahoo新聞",
+            "title": "宏都拉斯完成與台恢復外交評估 外交部：樂見宏國支持的正面聲音 願續推動交流合作 - Yahoo新聞",
+            "url": "https://news.google.com/rss/articles/CBMikgRBVV95cUxQTlJiM1UxYVJwSWFoYVp5Z3BzclM3Snhud2dEblZhNzk4UGkwU1JyeG50QXdSSnJ3QlluZmY3bnp1SGVIZktwRi1oSUxtRlR0TkFuZDZ5Z0ZEVWJWRndkaEFiOFg5M0w5RUFmTHJJOFlJX3lvUVBSejBRRHdESjBPOGoyRTJDMHh2VlJuZGlBMTZOY0lWUE9UZklkWXNSaDJIQ0FwVEF4N3k1OW1UeVR3bEstVHB0Y3BScHNwajhsemNqeFpHbHZuRkNMc25EdVVhSmlWOXNpX0RjZ1JVSzlSb3A3MEdLeDFQLWpGcXlYZTVwcHVodEV4cWtBSDd3bGFINi1NdVNLazItRVFQa3YzbzJWWlE2LWRnVmcxZ2RNZ2QtUTNTWms1b0ZXUXY3Zl9WeWVJa0t4cGpXQ3NUQm9LY1hMQWNtVEprUDlTbFJUN1A2ZTVKeEdwcGtDaTBWTDZCSkQ4UGtJR2hGV3FzX0FsUXYtRkxWWEc3MTc4dzNfa0lzVmo3WGhoaXRNV2swbDRHVk11OTFkc2ZzMnkwUHpELWVWVGszOWNVc1ZQZW1sV3FiY21WMElqVE5jTmNMZzFVYWgxMkF2T0NIdGZ4bHoxTFdOV1Jzbl9RelJYd3lvQVVfWE5obFQxOHQxeF9pZDNPM3U5bHJ0M2RfX1NGbTRFRGhNUXZmNVBBZE1yM2NuT01Gdw?oc=5",
+            "published_at": "Fri, 25 Dec 2026 12:37:08 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_徐永明_民眾黨",
+      "title": "前時力主席徐永明加入民眾黨 稱推動司改為首要目標",
+      "category": "政治",
+      "tag": "政黨動態",
+      "published_at": "2026-12-26T10:17:13+08:00",
+      "background": "前時代力量主席徐永明宣布加入民眾黨，表示受黃國昌邀請，未來將以推動司法改革為主要工作方向。",
+      "image": "http://www.bing.com/th?id=ONUT.S1s1BbIBDB4w3nD80A_Xew&pid=News",
+      "google_hot_rank": 3,
+      "importance_score": 20.9,
+      "google_hot_score": 18.46,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "又一名前時力主席加入民眾黨！徐永明曝黃國昌親自邀請 親揭入黨轉折心路歷程",
+            "url": "https://news.google.com/rss/articles/CBMi_ANBVV95cUxORnZnS1I5RmlfS3N3cFFuVmU4a0c1QUZlTm5PS1N0aUFGVldEeEFVbFZtaHd0ZWMyMGhlam50eTB4Z2JDXy0tdUNVV1d2S1J4bERGdE4zdF9OUTlaQzByTF83YTl2cmt2Vy1TTFlnY1BCMHFxNF9yMUJRdGtZUlAxYThucEdMQ210eWRaUnB1S0owUUJ4elZNUnZ4a3hia0o0M3o2TWMya3Y2UkR4MjJFMG9mcG9ka1duQUtHdG1MUVc5b20xRjFrRjE1aEVuYmNDZDF0UEZZaktBSDM1RzZYb3V0MzY2ZWhSQURfaVk0QXNCRkR5RHRzUm1fS0xEV2pIeEhIR0g4X08xNVQ4Y3NpVkFXTDFwdE9fM1RmSzZMbTNYOXY4Y01tQWdqaFV1djhYLW1iWkxqSkRUR0JpRFJ3bkM2WVBoM1ctbl9Gcng4cHBjSDg3d3hMNDVNYl9oT0l0X09aMDIzZGVaSjA3dDZRQkxnODJPWjFrQm9QT2VuYXdoYUdOS3FJV3h0dS1mZll0aE43Q0hrLUw2aTUzSURnT2I1OTFhX3FMaVVYS05XZ2UwMkp3OTllVndrXzloMDZwWnJFQV9WMWllRVRBRWRibkNpZEhtYlBnSUduMW5oQ2ZGUkM5R3QwV0FYZ0VmdTFWSk5VU3dfdTdyc3ZU?oc=5",
+            "published_at": "2026-12-26T10:17:13+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "徐永明宣布加入民眾黨！曝重返政壇原因",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f2e47c27a4223ae91b33f99b9e777&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BE%2590%25E6%25B0%25B8%25E6%2598%258E%25E5%25AE%25A3%25E5%25B8%2583%25E5%258A%25A0%25E5%2585%25A5%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8-%25E6%259B%259D%25E9%2587%258D%25E8%25BF%2594%25E6%2594%25BF%25E5%25A3%2587%25E5%258E%259F%25E5%259B%25A0-021534636.html&c=17217493827158933047&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.S1s1BbIBDB4w3nD80A_Xew&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "徐永明宣布加入民眾黨 感慨曾無悔支持的民進黨變得如此陌生",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f2e47c27a4223ae91b33f99b9e777&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9963190&c=11919783665470533134&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 12:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._njC784lkttlco981276Ug&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_寒流氣候_武嶺太平山",
       "title": "寒流發威全台急凍 山區降冰霰引發遊客追雪潮",
