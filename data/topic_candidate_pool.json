@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T13:00:50+08:00",
+  "updated_at": "2026-12-26T13:30:47+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -876,6 +876,31 @@
         "奧美"
       ],
       "updated_at": "2026-12-22T22:30:49+08:00"
+    },
+    "1226_陽明山_交通管制": {
+      "key": "1226_陽明山_交通管制",
+      "fp": "1226_陽明山_交通管制",
+      "title": "陽明山區迎寒流可能降雪 警方規劃三階段交通管制",
+      "summary": "受強烈寒流影響，氣象預報顯示陽明山區有望迎來降雪，吸引民眾關注。為因應隨之而來的賞雪人車潮，台北市政府警察局交通警察大隊於26日宣布，已規劃陽明山區相關路段加強交通疏導與管制，並視天候與車流狀況實施「三階段交通管制」，…",
+      "category": "社會",
+      "tag": "交通管制",
+      "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPZHV2djdlUFNIcXR5WDN4REZGX1BUVHQtNENESHN6dzBydE1uNDUzaHF5YlhkVWJOeDdQUzVLeDZaVFU2QWx4anF1LWZBa095VFRFdnlYVGpGdnl2WU9wVVZHNkZOR3AtR0JDUUZ6Ri1Jd1k5R2VEaFhQczY3SkpKanY1MHBDRmNfbXVUeDA3RkZQalNIMXBBNlNqcUs0RnJFWmR0Um5XTkpxLUl2VGVWWlFTOVlTZnZ1TTNORS0xNl92TXhubVVVVmdhWVBKeERZRWV0Q3hTU3VldkJKTmQyemFwc0dQaEpRaXRPSEtEU09hMTBiODI1dGVEM2VUcW5zVDhLVmtHaEtYajNpczBRaTNEWUt4ZHNWVUVrZkI4YjZmWE1zazAwZE1oblpmQ21qeFNxSzNSMlNUU1Z6LVZQZGgzOFA1SkpyQWtlR182UnFIQk8zVXhVbUlmWUExc28?oc=5",
+      "published_at": "2026-12-26T12:21:23+08:00",
+      "weight": 11.81,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "Yahoo奇摩新聞",
+        "東森新聞",
+        "中央廣播電臺"
+      ],
+      "keywords": [
+        "陽明山",
+        "交通管制",
+        "寒流"
+      ],
+      "updated_at": "2026-12-26T13:30:47+08:00"
     },
     "1223_智邦科技_出口管制": {
       "key": "1223_智邦科技_出口管制",
@@ -2165,6 +2190,33 @@
         "藥師指示藥"
       ],
       "updated_at": "2026-12-24T15:00:49+08:00"
+    },
+    "1226_食藥署_瘦瘦針": {
+      "key": "1226_食藥署_瘦瘦針",
+      "fp": "1226_食藥署_瘦瘦針",
+      "title": "瘦瘦針恐增視神經病變風險 食藥署啟動42張藥證再評估",
+      "summary": "近年備受關注的減重藥物「瘦瘦針」（GLP-1受體促效劑類藥品）傳出可能增加視神經病變風險，引發各界對用藥安全的關注。衛生福利部食品藥物管理署繼先前要求部分藥品加刊視神經病變相關安全資訊後，目前已擴大安全性再評估範圍，針…",
+      "category": "民生",
+      "tag": "藥物安全",
+      "url": "https://www.cna.com.tw/news/ahel/202612260056.aspx",
+      "published_at": "2026-12-26T13:05:58+08:00",
+      "weight": 7.0,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "自由健康網",
+        "ETtoday健康雲",
+        "Yahoo奇摩新聞",
+        "TVBS新聞網 on MSN",
+        "TVBS新聞網"
+      ],
+      "keywords": [
+        "瘦瘦針",
+        "食藥署",
+        "安全性評估"
+      ],
+      "updated_at": "2026-12-26T13:30:47+08:00"
     },
     "1225_政治_內閣改組": {
       "key": "1225_政治_內閣改組",
@@ -3812,54 +3864,6 @@
         "矽穿孔"
       ],
       "updated_at": "2026-12-23T15:30:46+08:00"
-    },
-    "1224_美眾院_台灣重要性": {
-      "key": "1224_美眾院_台灣重要性",
-      "fp": "1224_美眾院_台灣重要性",
-      "title": "美眾院委員會發布影片 強調台灣晶片對美重要性",
-      "summary": "美國聯邦眾議院美中競爭特別委員會發布影片，強調台灣生產全球多數先進晶片，中共侵台將嚴重衝擊美國利益與印太穩定，國會將持續採取行動嚇阻中共脅迫。",
-      "category": "國際",
-      "tag": "美中關係",
-      "url": "https://www.cna.com.tw/news/aipl/202612240017.aspx",
-      "published_at": "2026-12-24T07:28:37+08:00",
-      "weight": 3.0,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "中央廣播電臺",
-        "中央社",
-        "自由時報"
-      ],
-      "keywords": [
-        "美中競爭特別委員會",
-        "台灣晶片"
-      ],
-      "updated_at": "2026-12-24T08:00:42+08:00"
-    },
-    "1225_台南市長_陳亭妃": {
-      "key": "1225_台南市長_陳亭妃",
-      "fp": "1225_台南市長_陳亭妃",
-      "title": "陳亭妃宣誓就職台南市長 強調打造行動政府",
-      "summary": "陳亭妃今日在行政院政務委員陳時中監誓下宣誓就職台南市長，強調未來將以傾聽民意、迅速解決問題為施政核心。",
-      "category": "社會",
-      "tag": "地方首長",
-      "url": "https://www.cna.com.tw/news/aloc/202612250063.aspx",
-      "published_at": "2026-12-25T11:41:49+08:00",
-      "weight": 3.0,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "經濟日報",
-        "聯合新聞網",
-        "UDN"
-      ],
-      "keywords": [
-        "陳亭妃",
-        "台南市長"
-      ],
-      "updated_at": "2026-12-25T12:00:46+08:00"
     }
   }
 }

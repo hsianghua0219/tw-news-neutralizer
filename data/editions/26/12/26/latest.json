@@ -1,8 +1,145 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T13:00:50+08:00",
+  "updated_at": "2026-12-26T13:30:47+08:00",
   "editions": [
+    {
+      "fp": "1226_食藥署_瘦瘦針",
+      "title": "瘦瘦針恐增視神經病變風險 食藥署啟動42張藥證再評估",
+      "category": "民生",
+      "tag": "藥物安全",
+      "published_at": "2026-12-26T13:05:58+08:00",
+      "background": "近年備受關注的減重藥物「瘦瘦針」（GLP-1受體促效劑類藥品）傳出可能增加視神經病變風險，引發各界對用藥安全的關注。衛生福利部食品藥物管理署繼先前要求部分藥品加刊視神經病變相關安全資訊後，目前已擴大安全性再評估範圍，針對國內核准的同類藥品共5種成分、42張藥品許可證全面啟動評估，包含「猛健樂」與「善纖達」等藥品均在內，預計於2027年3月完成，後續將研議是否修訂中文仿單或採取其他風險管控措施。根據食藥署統計，國內迄今已接獲14件疑似使用相關藥品引發眼部不良反應的通報案例，其中包含1件涉及可能造成永久視力喪失的罕見眼疾。相關醫藥與衛生單位提醒，民眾在使用此類熱門減重藥物時應密切注意身體反應，若出現視力模糊或其他眼部不適症狀應儘速就醫。",
+      "notice": "民眾若正使用減重藥物「瘦瘦針」（GLP-1受體促效劑類藥品），應留意自身視力與眼部健康狀況，若出現視力減退、模糊或其他異常症狀，應立即尋求專業醫師協助，切勿自行停藥或忽略警訊。",
+      "image": "http://www.bing.com/th?id=ONUT.8SDHjDaOjQTEK-Uh7SV2cA&pid=News",
+      "perspectives": [
+        {
+          "actor": "衛生福利部食品藥物管理署",
+          "points": [
+            "繼先前要求部分藥品加刊視神經病變相關安全資訊後，已全面針對5種成分、共42張相關藥品許可證啟動安全性再評估，預計2027年3月完成。",
+            "國內迄今已接獲14件疑似使用相關藥品引發眼部不良反應通報，其中1件涉及可能造成永久視力喪失的罕見眼疾。",
+            "評估完成後將研議是否修訂中文仿單或採取其他必要的風險管控措施。"
+          ]
+        }
+      ],
+      "importance_score": 32.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "瘦瘦針恐傷視神經 食藥署啟動42張藥證安全性再評估",
+            "url": "https://www.cna.com.tw/news/ahel/202612260056.aspx",
+            "published_at": "2026-12-26T13:05:58+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ltn",
+            "title": "瘦瘦針視力風險待釐清 食藥署擴大評估5成分明年3月出爐",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5136c5244705a91e9bfb13efd6fc&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5684337&c=13612960655304899674&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:12:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8SDHjDaOjQTEK-Uh7SV2cA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "瘦瘦針視力警訊擴大 食藥署啟動42張藥證再評估",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5136c5244705a91e9bfb13efd6fc&url=https%3a%2f%2fhealth.ettoday.net%2fnews%2f3294502&c=3974658728445772019&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 12:03:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LWBZk06NAHotds5Ms5oUBQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "瘦瘦針恐傷視神經 食藥署啟動42張藥證安全性再評估",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5136c5244705a91e9bfb13efd6fc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2598%25A6%25E7%2598%25A6%25E9%2587%259D%25E6%2581%2590%25E5%2582%25B7%25E8%25A6%2596%25E7%25A5%259E%25E7%25B6%2593-%25E9%25A3%259F%25E8%2597%25A5%25E7%25BD%25B2%25E5%2595%259F%25E5%258B%259542%25E5%25BC%25B5%25E8%2597%25A5%25E8%25AD%2589%25E5%25AE%2589%25E5%2585%25A8%25E6%2580%25A7%25E5%2586%258D%25E8%25A9%2595%25E4%25BC%25B0-050558383.html&c=17459257111437720651&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT"
+          },
+          {
+            "pid": "tvbs",
+            "title": "西班牙調味料疑混劇毒「雞母珠」！1款胡椒鹽有輸台 食藥署籲勿購買",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5137688443a28a3d80d07927f285&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2f%25E9%25A3%259F%25E7%2589%25A9%25E8%2588%2587%25E9%25A3%25B2%25E6%2596%2599-%2f%25E9%25A3%259F%25E8%25AD%259C%2f%25E8%25A5%25BF%25E7%258F%25AD%25E7%2589%2599%25E8%25AA%25BF%25E5%2591%25B3%25E6%2596%2599%25E7%2596%2591%25E6%25B7%25B7%25E5%258A%2587%25E6%25AF%2592-%25E9%259B%259E%25E6%25AF%258D%25E7%258F%25A0-1%25E6%25AC%25BE%25E8%2583%25A1%25E6%25A4%2592%25E9%25B9%25BD%25E6%259C%2589%25E8%25BC%25B8%25E5%258F%25B0-%25E9%25A3%259F%25E8%2597%25A5%25E7%25BD%25B2%25E7%25B1%25B2%25E5%258B%25BF%25E8%25B3%25BC%25E8%25B2%25B7%2far-AA2kjtW9&c=3502162156294613827&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:37:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.QxSN8p51O_SuqN4n-Cn2Qg&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "進口調味料「摻劇毒種子」！流入台灣市面 食藥署急公告回收",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5137688443a28a3d80d07927f285&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4070545&c=659027516747658367&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 07:32:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UCjiZ1sBtg8ka6npnQ05xQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_陽明山_交通管制",
+      "title": "陽明山區迎寒流可能降雪 警方規劃三階段交通管制",
+      "category": "社會",
+      "tag": "交通管制",
+      "published_at": "2026-12-26T12:21:23+08:00",
+      "background": "受強烈寒流影響，氣象預報顯示陽明山區有望迎來降雪，吸引民眾關注。為因應隨之而來的賞雪人車潮，台北市政府警察局交通警察大隊於26日宣布，已規劃陽明山區相關路段加強交通疏導與管制，並視天候與車流狀況實施「三階段交通管制」，以維護道路交通順暢與行車安全。根據警方規劃，管制期間針對欲進入陽明山區的車輛訂有明確規範。民眾由仰德大道進入山區（包含非假日），須憑「仰德大道通行證」通行，行駛至各管制點時，一律須加掛雪鏈方可續行；若未持有通行證的汽車，則須改行駛替代道路，同樣必須在管制點加掛雪鏈才能放行。警方表示，員警將依現場實際道路狀況與車流量實施彈性管制，待降雪過後、道路積雪融化，才會依實際路況逐步開放一般車輛通行。除了陽明山區外，全台多處高山地區亦受此波寒流影響，相關單如公路局及地方警察局也針對台7線等易受影響路段預先評估，不排除實施限掛雪鏈或預警性封閉管制等措施，呼籲上山追雪的民眾務必注意行車安全並備妥防滑裝備。",
+      "notice": "民眾若計畫前往山區賞雪，請隨時留意氣象預報與公路局、地方警察局發布的最新交通管制資訊，並務必提前備妥雪鏈及相關安全裝備，配合現場員警指揮。",
+      "image": "http://www.bing.com/th?id=ONUT.JgZGs58j46Mal6LEFGo4OQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "台北市政府警察局交通警察大隊",
+          "points": [
+            "規劃陽明山區相關路段加強交通疏導，並視天候與車流採3階段管制。",
+            "規定民眾由仰德大道進山區須憑通行證，且所有車輛至管制點一律須加掛雪鏈始可續行，未持證者行駛替代道路亦同。",
+            "員警將依管制點實際狀況彈性管制，雪融後依道路情況開放通行。"
+          ]
+        }
+      ],
+      "google_hot_rank": 2,
+      "importance_score": 33.5,
+      "google_hot_score": 19.23,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "陽明山區可能降雪！啟動3階段交管 未掛雪鏈禁止通行",
+            "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPZHV2djdlUFNIcXR5WDN4REZGX1BUVHQtNENESHN6dzBydE1uNDUzaHF5YlhkVWJOeDdQUzVLeDZaVFU2QWx4anF1LWZBa095VFRFdnlYVGpGdnl2WU9wVVZHNkZOR3AtR0JDUUZ6Ri1Jd1k5R2VEaFhQczY3SkpKanY1MHBDRmNfbXVUeDA3RkZQalNIMXBBNlNqcUs0RnJFWmR0Um5XTkpxLUl2VGVWWlFTOVlTZnZ1TTNORS0xNl92TXhubVVVVmdhWVBKeERZRWV0Q3hTU3VldkJKTmQyemFwc0dQaEpRaXRPSEtEU09hMTBiODI1dGVEM2VUcW5zVDhLVmtHaEtYajNpczBRaTNEWUt4ZHNWVUVrZkI4YjZmWE1zazAwZE1oblpmQ21qeFNxSzNSMlNUU1Z6LVZQZGgzOFA1SkpyQWtlR182UnFIQk8zVXhVbUlmWUExc28?oc=5",
+            "published_at": "2026-12-26T12:21:23+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "陽明山今晚可望下雪！北市警三階段交通管制 無通行證、未掛雪鏈禁入",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513bc62f40e99d642b3bff23dbe4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2599%25BD%25E6%2598%258E%25E5%25B1%25B1%25E4%25BB%258A%25E6%2599%259A%25E5%258F%25AF%25E6%259C%259B%25E4%25B8%258B%25E9%259B%25AA%25EF%25BC%2581%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25A6%25E4%25B8%2589%25E9%259A%258E%25E6%25AE%25B5%25E4%25BA%25A4%25E9%2580%259A%25E7%25AE%25A1%25E5%2588%25B6-%25E7%2584%25A1%25E9%2580%259A%25E8%25A1%258C%25E8%25AD%2589%25E3%2580%2581%25E6%259C%25AA%25E6%258E%259B%25E9%259B%25AA%25E9%258F%2588%25E7%25A6%2581%25E5%2585%25A5-051024186.html&c=5987325975208346114&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JgZGs58j46Mal6LEFGo4OQ&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "陽明山有望降雪！北市警曝「3階段交管」未掛雪鏈禁行",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513bc62f40e99d642b3bff23dbe4&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fliving%2f587625&c=15591631731066353659&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:11:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6Avh2-XvthtO-qZtX0DDuA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "因應陽明山可能下雪 北市警規劃3階段交通管制 (圖)",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513bc62f40e99d642b3bff23dbe4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259B%25A0%25E6%2587%2589%25E9%2599%25BD%25E6%2598%258E%25E5%25B1%25B1%25E5%258F%25AF%25E8%2583%25BD%25E4%25B8%258B%25E9%259B%25AA-%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25A6%25E8%25A6%258F%25E5%258A%25833%25E9%259A%258E%25E6%25AE%25B5%25E4%25BA%25A4%25E9%2580%259A%25E7%25AE%25A1%25E5%2588%25B6-%25E5%259C%2596-050017115.html&c=2988159770833250975&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.sZ5H7X6ckpkHTL_RK6Q1GQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "陽明山今晚可望下雪！北市警三階段交通管制 無通行證、未掛雪鏈禁入",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513c7a3c48639d08cbeb3d817f19&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2599%25BD%25E6%2598%258E%25E5%25B1%25B1%25E4%25BB%258A%25E6%2599%259A%25E5%258F%25AF%25E6%259C%259B%25E4%25B8%258B%25E9%259B%25AA%25EF%25BC%2581%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25A6%25E4%25B8%2589%25E9%259A%258E%25E6%25AE%25B5%25E4%25BA%25A4%25E9%2580%259A%25E7%25AE%25A1%25E5%2588%25B6-%25E7%2584%25A1%25E9%2580%259A%25E8%25A1%258C%25E8%25AD%2589%25E3%2580%2581%25E6%259C%25AA%25E6%258E%259B%25E9%259B%25AA%25E9%258F%2588%25E7%25A6%2581%25E5%2585%25A5-051024186.html&c=5987325975208346114&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JgZGs58j46Mal6LEFGo4OQ&pid=News"
+          },
+          {
+            "pid": "rti",
+            "title": "陽明山可能降雪 警預先規劃3階段交通管制",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513c7a3c48639d08cbeb3d817f19&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1059802&c=4895504719910986949&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_海陸中尉_職場霸凌",
       "title": "海陸中尉營區輕生家屬獲賠 高雄地院認定連長霸凌逾越管教",
@@ -421,6 +558,214 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_雲林縣_寒害防範",
+      "title": "強烈冷氣團襲台 雲林農漁民啟動防寒措施",
+      "category": "民生",
+      "tag": "農業防災",
+      "published_at": "2026-12-26T13:16:38+08:00",
+      "background": "受強烈大陸冷氣團影響，氣溫恐降至10度以下，雲林沿海養殖業者抽井水注入魚塭，農民則加設防風網，全力防範低溫造成農漁損。",
+      "image": "http://www.bing.com/th?id=ONUT.1spSHjj8V1aM9wXNdKyKCA&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "因應冷氣團襲全台急凍 雲林魚塭抽井水禦寒防損失",
+            "url": "https://news.pts.org.tw/article/841763",
+            "published_at": "2026-12-26T13:16:38+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "防災不只會應變更要懂預防 雲林國家防災日演練強化校園韌性",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5139c78a47e782a60a876e09b249&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2598%25B2%25E7%2581%25BD%25E4%25B8%258D%25E5%258F%25AA%25E6%259C%2583%25E6%2587%2589%25E8%25AE%258A%25E6%259B%25B4%25E8%25A6%2581%25E6%2587%2582%25E9%25A0%2590%25E9%2598%25B2-%25E9%259B%25B2%25E6%259E%2597%25E5%259C%258B%25E5%25AE%25B6%25E9%2598%25B2%25E7%2581%25BD%25E6%2597%25A5%25E6%25BC%2594%25E7%25B7%25B4%25E5%25BC%25B7%25E5%258C%2596%25E6%25A0%25A1%25E5%259C%2592%25E9%259F%258C%25E6%2580%25A7-224146116.html&c=17384626626013972069&mkt=zh-tw",
+            "published_at": "Tue, 22 Sep 2026 15:41:00 GMT"
+          },
+          {
+            "pid": "udn",
+            "title": "座椅拆坐墊變爐灶、涼亭可變收容所 虎尾高鐵特區防災公園動土",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5139c78a47e782a60a876e09b249&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7326%2f9939023&c=15578713931515746564&mkt=zh-tw",
+            "published_at": "Mon, 14 Dec 2026 05:38:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1spSHjj8V1aM9wXNdKyKCA&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "天氣／寒流發威！19縣市低溫特報 宜蘭、新竹探6度低溫 - TVBS新聞",
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9xYkRCRUliWjVkMG5sLTJJNjRNSEotMDIyQlJ3ZW94Q0N2MFIyWGpua2wxcmlwRmNhaUtOenU1ZmlKZ2xIaW9meUcxaHFFQQ?oc=5",
+            "published_at": "Sat, 26 Dec 2026 03:05:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_華信航空_飛安",
+      "title": "華信航空飛金門班機加壓異常緊急返航 軟體重置已恢復",
+      "category": "民生",
+      "tag": "交通運輸",
+      "published_at": "2026-12-26T13:13:56+08:00",
+      "background": "華信航空一班台北飛往金門班機，起飛後因客艙加壓異常緊急返航，經檢修確認為軟體設定問題，重置後已恢復正常，無人員傷亡。",
+      "image": "http://www.bing.com/th?id=ONUT.v4CGnfLBhxVi3I33jZst2Q&pid=News",
+      "importance_score": 16.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "飛金門航班客艙加壓異常 華信：軟體重置已正常",
+            "url": "https://news.pts.org.tw/article/841757",
+            "published_at": "2026-12-26T13:13:56+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "飛金門航班客艙加壓異常 華信：軟體重置已正常",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513ac75a4cce8a1dc37ff41bab3c&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841757&c=14517360667394835256&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:13:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.v4CGnfLBhxVi3I33jZst2Q&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "平安夜驚魂! 疑機械出現異常 華信飛金門急返航",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513ac75a4cce8a1dc37ff41bab3c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B9%25B3%25E5%25AE%2589%25E5%25A4%259C%25E9%25A9%259A%25E9%25AD%2582-%25E7%2596%2591%25E6%25A9%259F%25E6%25A2%25B0%25E5%2587%25BA%25E7%258F%25BE%25E7%2595%25B0%25E5%25B8%25B8-%25E8%258F%25AF%25E4%25BF%25A1%25E9%25A3%259B%25E9%2587%2591%25E9%2596%2580%25E6%2580%25A5%25E8%25BF%2594%25E8%2588%25AA-032929432.html&c=8844189659667103586&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.v0szPR5-WxBS_afwSkaRcQ&pid=News"
+          },
+          {
+            "pid": "ftv",
+            "title": "平安夜驚魂！疑機械出現異常 華信飛金門急返航 - 民視新聞網",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9DUEFQRldaMTRPNnlLamVMRERpVllTcWI2c1FlTVRaVVBLbF9GT185czBxaVNTank1QzZ5ZGphNTNmdW1VTlJGM0VNMFNqUlF0YV9VZEFNbVY2MThvTlBPdg?oc=5",
+            "published_at": "Sat, 26 Dec 2026 03:29:29 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_林真豪_亞運銅牌",
+      "title": "對手禁藥違規 柔道選手林真豪遞補亞運銅牌",
+      "category": "社會",
+      "tag": "體育賽事",
+      "published_at": "2026-12-26T13:10:13+08:00",
+      "background": "台灣柔道選手林真豪在愛知名古屋亞運女子48公斤級賽事，因銅牌戰對手違反禁藥規定遭取消成績，林真豪正式遞補獲得銅牌。",
+      "image": "http://www.bing.com/th?id=ONUT.c2AdBtpVFwDDQj-0QZvXpA&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "對手藥檢未過 林真豪遞補名古屋亞運柔道銅牌",
+            "url": "https://news.pts.org.tw/article/841755",
+            "published_at": "2026-12-26T13:10:13+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "setn",
+            "title": "名古屋亞運／塔吉克選手藥檢未過 林真豪遞補亞運柔道銅牌",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513b37e04e549126c578308429ba&url=https%3a%2f%2fwww.setn.com%2fnews%2f1961045&c=5534751136992753647&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 06:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.c2AdBtpVFwDDQj-0QZvXpA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "柔道女將林真豪亞運第5名遞補銅牌 對手驗出禁藥遭取消成績",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513b37e04e549126c578308429ba&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%2594%25E9%2581%2593%25E5%25A5%25B3%25E5%25B0%2587%25E6%259E%2597%25E7%259C%259F%25E8%25B1%25AA%25E4%25BA%259E%25E9%2581%258B%25E7%25AC%25AC5%25E5%2590%258D%25E9%2581%259E%25E8%25A3%259C%25E9%258A%2585%25E7%2589%258C-%25E5%25B0%258D%25E6%2589%258B%25E9%25A9%2597%25E5%2587%25BA%25E7%25A6%2581%25E8%2597%25A5%25E9%2581%25AD%25E5%258F%2596%25E6%25B6%2588%25E6%2588%2590%25E7%25B8%25BE-131529453.html&c=9509631308868336080&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 05:14:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._7Y-NVCcd21hvJfJiMsQvA&pid=News"
+          },
+          {
+            "source": "Yahoo運動",
+            "title": "柔道》遞補亞運銅牌好開心！林真豪明年將參加教練講習 - Yahoo運動",
+            "url": "https://news.google.com/rss/articles/CBMi8wJBVV95cUxPaVZGVE9ZNHlEVHN4NnpaSXVoNjRWZU05UUQ1OENtVmlWeW9mSFFmYzdjVGFIcG93LXk1Z2Q3MWI1LXB2WHlqSTJzT0V6Wm0zbGVNZ2p0RGtXcHNfMkV0N1JmWk5PakNUUnhqS2ZBMkxxTW5NLUU2RUJ2RXhEUnNrWkxNcHhKZ0FFRUV4NzZueDltLVhFSTI0WTAzZEpXUllQMXZubkpwNmhaRG5jMnFzS05wUmtQTUE2NC1PSnktRGtIMWFqZEt4R09YaUJ6YUFuYkVVYWFjUHRsc1cxOG10SS1Xa0I0RnFCUy1mOU5INmJKcUZpam11TXZoYmwwSXp6ZkxZUXVMaTBPRUxiR0UtSE5CTVpKM0pKbGpRTXEzcHVRdC1FSGVEVElrNFRkNDVkcnBnTVdOaHlodnFGdmhmWWFYdkpGOE1oY2dUN1RrS3NTR3hFV3FZcF92ZnhEUHZQSTBMTTUxZGJaXzFISTRfWDZhSQ?oc=5",
+            "published_at": "Fri, 25 Dec 2026 03:19:52 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_農業部_循環飼料",
+      "title": "明年起告別廚餘養豬 農業部推循環原料飼料",
+      "category": "政策",
+      "tag": "農業政策",
+      "published_at": "2026-12-26T12:58:51+08:00",
+      "background": "台灣明年起將停止廚餘養豬，農業部規劃以事業廚餘及動物性料源製成循環原料飼料，預計明年第2季每日產量可達1393.5公噸，供9萬頭豬食用。",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "廚餘製循環原料飼料 農業部估日供9萬頭豬食用",
+            "url": "https://www.cna.com.tw/news/ahel/202612260054.aspx",
+            "published_at": "2026-12-26T12:58:51+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "廚餘製循環原料飼料 農業部估日供9萬頭豬食用",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f51382d1744a594c44a23dbe01ace&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BB%259A%25E9%25A4%2598%25E8%25A3%25BD%25E5%25BE%25AA%25E7%2592%25B0%25E5%258E%259F%25E6%2596%2599%25E9%25A3%25BC%25E6%2596%2599-%25E8%25BE%25B2%25E6%25A5%25AD%25E9%2583%25A8%25E4%25BC%25B0%25E6%2597%25A5%25E4%25BE%259B9%25E8%2590%25AC%25E9%25A0%25AD%25E8%25B1%25AC%25E9%25A3%259F%25E7%2594%25A8-045851074.html&c=11720851294244110077&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT"
+          },
+          {
+            "pid": "cts",
+            "title": "廚餘製循環原料飼料 雙軌溯源管控降養豬防疫風險",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f51382d1744a594c44a23dbe01ace&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202612%2f202612263116101.html&c=6826549903836401978&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 14:52:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "pid": "ltn",
+            "title": "廚餘製循環原料飼料 農業部估日供9萬頭豬食用 - 自由時報",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE85aVNJbGxBS1Q5RGlkNlNXV1NSaW8xS2JoaGZaVWpJa19JZHRCTXB5ZnlMdlJPV0swVjNPXzlEbUlGMXpRYk5lVFgzUFlrRUoxY1h6cUNOdFU1NG5VQTFxSlEwQ07SAWpBVV95cUxNb1lJVTZCOTBKSmVNcG40WVlONkFFOXluYUx2NzkzOENYTk9OYnNVR1plemFBNWZzX25kLUdOemNBOUlCbGFVTjk1ZGJJZ19BcFdFUWVYTHY5UGFHRFJJR3JVNWZfdUVRWFJR?oc=5",
+            "published_at": "Sat, 26 Dec 2026 05:03:03 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_高雄市_津貼補助",
+      "title": "高雄市長賴瑞隆簽署首份公文 6大津貼調增受惠10萬人",
+      "category": "政策",
+      "tag": "地方政策",
+      "published_at": "2026-12-26T12:58:49+08:00",
+      "background": "高雄市長賴瑞隆就任後簽署首份公文，調增6大津貼補助經費，預計約10萬人受惠，每人增加約2200餘元，並同步增加敬老卡點數。",
+      "image": "http://www.bing.com/th?id=ONUT.22bvByjaC8mqi8FaPGqFqA&pid=News",
+      "importance_score": 28.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "賴瑞隆簽首份公文 6大津貼調增約10萬人受惠",
+            "url": "https://www.cna.com.tw/news/aloc/202612260053.aspx",
+            "published_at": "2026-12-26T12:58:49+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "賴瑞隆上任首份公文加碼社福津貼 敬老卡更名「至尊卡」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5139ff314f2988e32221950875f8&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7327%2f9963447&c=12706008734557502176&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.22bvByjaC8mqi8FaPGqFqA&pid=News"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "賴瑞隆上任第2天走訪社區關懷據點！曝首簽公文",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5139ff314f2988e32221950875f8&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261226001742-260407&c=16312421691160336038&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.EydlEjSlXQkdxdRf5CGKNQ&pid=News"
+          },
+          {
+            "source": "勁報",
+            "title": "高雄公托年底將達88處！林志誠議員成功爭取準公托久任津貼最高2.7萬元 - 勁報",
+            "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9vRzVEX25tVVlLbzh1aU8xM3drQXZ3dXNTMi1TWHBkTUVwclNsekZiVjhNU3FHXzA5aHBEQmtUYzdSUklOTnRXb0Rsd0tUdDFSZjYxNFhFUmF1LW5PRXNQb3NSaG9uMkMzejVsd0V0Zw?oc=5",
+            "published_at": "Thu, 05 Nov 2026 08:00:00 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_台南市府_陳亭妃",
       "title": "台南市長陳亭妃召開共識營 揭示四大支柱並宣示霸凌零容忍",
