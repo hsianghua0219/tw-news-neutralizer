@@ -1,7 +1,71 @@
 {
   "v": 2,
-  "updated_at": "2026-12-25T01:44:43+08:00",
+  "updated_at": "2026-12-26T01:45:40+08:00",
   "topics": [
+    {
+      "id": "iss_20261226_014540_9",
+      "category": "民生",
+      "tag": "氣象預報",
+      "issue_title": "強烈冷氣團發威寒流南下 農漁防寒與社會救助應變",
+      "summary": "入冬首波強烈大陸冷氣團及寒流襲台，全台氣溫驟降且低溫下探個位數，防範農漁寒害與急診低溫關懷成為防護重點。",
+      "created_at": "2026-12-26T01:45:40+08:00",
+      "updated_at": "2026-12-26T01:45:40+08:00",
+      "report_count": 7,
+      "perspectives": [
+        {
+          "actor": "中央氣象署",
+          "points": [
+            "提醒極端低溫將連發多日，發布低溫與強風特報，預警各地防範強風與驟降溫差。"
+          ]
+        },
+        {
+          "actor": "地方農業與社會局處",
+          "points": [
+            "啟動農漁畜產業防寒整備及寒害預警，同時加強街友與弱勢族群的防寒送暖與緊急避寒措施。"
+          ]
+        }
+      ],
+      "reflection": [
+        "檢視面對氣候變遷引發極端氣溫，政府在農漁業災害補助、農民防災保險覆蓋率與應變時效上的制度完善度。",
+        "權衡低溫寒流期間，醫療急診量能調配與脆弱族群社會福利關懷網絡的負擔能力與資源配置。",
+        "持續觀察氣溫驟降對高齡者與慢性病患健康衝擊、急診就診人次波動，以及農漁作物受損統計。"
+      ],
+      "source_fps": [
+        "1222_氣象署_強烈冷氣團"
+      ],
+      "external_links": [
+        {
+          "title": "入冬首波強烈冷氣團耶誕節南下 週末起全台氣溫驟降",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96NXFxRGZRX29tUWFZVWIzbjVjOWhnaWNPNlNNV2xSR1ZGcWhUcEo4NlRqMHRldlVHOFZiZTJ4akNRRU5DSnkzN1cwZ2ZzQmhL?oc=5"
+        },
+        {
+          "title": "天氣／25度倒數2天「低溫再破10度」！強烈大陸冷氣團直逼寒流級、聖誕連假濕冷轉乾冷10日報先看",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe475ca4995b91bc844bfa20c04&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
+        },
+        {
+          "title": "天氣／強烈大陸冷氣團襲台！明晚「快速南下」猛變天 台北濕冷探11度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe475ca4995b91bc844bfa20c04&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4067368&c=2614974395339173208&mkt=zh-tw"
+        },
+        {
+          "title": "明天天氣回溫至周四 聖誕節強烈大陸冷氣團南下 周末中部以北探10℃",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe475ca4995b91bc844bfa20c04&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2598%258E%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E5%259B%259E%25E6%25BA%25AB%25E8%2587%25B3%25E5%2591%25A8%25E5%259B%259B-%25E8%2581%2596%25E8%25AA%2595%25E7%25AF%2580%25E5%25BC%25B7%25E7%2583%2588%25E5%25A4%25A7%25E9%2599%25B8%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E5%258D%2597%25E4%25B8%258B-%25E5%2591%25A8%25E6%259C%25AB%25E4%25B8%25AD%25E9%2583%25A8%25E4%25BB%25A5%25E5%258C%2597%25E6%258E%25A210%25E2%2584%2583-102337730.html&c=13047231584786832487&mkt=zh-tw"
+        },
+        {
+          "title": "寒流發威! 氣象署雙特報齊發 澎湖防11級陣風、竹宜探6度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe4b51342fdba4817731a8a7b36&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AF%2592%25E6%25B5%2581%25E7%2599%25BC%25E5%25A8%2581-%25E6%25B0%25A3%25E8%25B1%25A1%25E7%25BD%25B2%25E9%259B%2599%25E7%2589%25B9%25E5%25A0%25B1%25E9%25BD%258A%25E7%2599%25BC-%25E6%25BE%258E%25E6%25B9%2596%25E9%2598%25B211%25E7%25B4%259A%25E9%2599%25A3%25E9%25A2%25A8-%25E7%25AB%25B9%25E5%25AE%259C%25E6%258E%25A26%25E5%25BA%25A6%2far-AA2kkrFB&c=13247018618200850106&mkt=zh-tw"
+        },
+        {
+          "source": "NOWnews今日新聞",
+          "title": "寒流籠罩！氣象署：台南以北全部跌破10度 入夜北台灣雨勢加大",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe4b51342fdba4817731a8a7b36&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903579&c=4179150519895358497&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "寒流來襲！氣象署揭明至27日清晨最冷 中部以北、宜花探8度",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2eabe4b51342fdba4817731a8a7b36&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9962528&c=793063881513860133&mkt=zh-tw"
+        }
+      ]
+    },
     {
       "id": "iss_20261225_014443_8",
       "category": "民生",

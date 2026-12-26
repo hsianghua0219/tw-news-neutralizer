@@ -1,0 +1,934 @@
+{
+  "v": 2,
+  "date": "26/12/26",
+  "updated_at": "2026-12-26T23:30:57+08:00",
+  "editions": [
+    {
+      "fp": "1226_盧秀燕_訪美",
+      "title": "前台中市長盧秀燕啟動聽台灣之旅 首站基隆談藍白合作與提名時程",
+      "category": "政治",
+      "tag": "政壇動態",
+      "published_at": "2026-12-26T19:13:36+08:00",
+      "background": "前台中市長盧秀燕卸任後，於26日正式展開「聽台灣之旅」，首站回到故鄉基隆，拜會基隆市長謝國樑、副市長邱佩琳及立委林沛祥，並與地方跨黨派民代交流。此行中，盧秀燕公開表態力挺藍白合作，直言在野整合絕對是一條正確的道路。針對外界關注的2028年總統大選布局與其參選意願，盧秀燕受訪時未明確鬆口表態，但針對選舉時程提出建言，強調國民黨總統人選提名「宜早不宜晚」，並指出距離總統與立委選舉只剩一年多，時間相當急迫，各政黨都應及早準備。此外，盧秀燕也證實，卸任前夕已接獲美國在台協會（AIT）處長谷立言的邀請將安排訪美，相關動向備受外界關注與聯想。",
+      "image": "http://www.bing.com/th?id=ONUT.1dxL2xMLUqgebY5aeUqNgQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "盧秀燕",
+          "points": [
+            "藍白合作與在野整合絕對是一條正確的道路。",
+            "國民黨總統人選提名宜早不宜晚，距離選舉只剩一年多，時間相當急迫，各政黨應及早準備。",
+            "證實接獲美國在台協會處長谷立言邀請訪美。"
+          ]
+        }
+      ],
+      "google_hot_rank": 3,
+      "importance_score": 32.9,
+      "google_hot_score": 18.46,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "盧秀燕證實獲AIT邀請訪美 啟動聽台灣之旅首赴基隆",
+            "url": "https://news.pts.org.tw/article/841783",
+            "published_at": "2026-12-26T19:13:36+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "盧秀燕證實獲AIT邀請訪美 啟動聽台灣之旅首赴基隆",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5abd4fb43d0a0c981ccd8545354&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841783&c=748030454901353353&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:13:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1dxL2xMLUqgebY5aeUqNgQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2028總統大選，盧秀燕表態了！拋國民黨重返執政3關鍵 她一句話建言黨中央",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5abd4fb43d0a0c981ccd8545354&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E8%25A1%25A8%25E6%2585%258B%25E4%25BA%2586-%25E6%258B%258B%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E9%2587%258D%25E8%25BF%2594%25E5%259F%25B7%25E6%2594%25BF3%25E9%2597%259C%25E9%258D%25B5-%25E5%25A5%25B9-%25E5%258F%25A5%25E8%25A9%25B1%25E5%25BB%25BA%25E8%25A8%2580%25E9%25BB%25A8%25E4%25B8%25AD%25E5%25A4%25AE-102752594.html&c=6911015902784623441&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 02:27:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LO4C7f13QVOqt48ZSXq0BQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "「聽台灣之旅」盧秀燕首站回故鄉 力挺藍白合「絕對正確」 喊2028提名宜早不宜晚",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5abd4fb43d0a0c981ccd8545354&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%25BD%25E5%258F%25B0%25E7%2581%25A3%25E4%25B9%258B%25E6%2597%2585-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E9%25A6%2596%25E7%25AB%2599%25E5%259B%259E%25E6%2595%2585%25E9%2584%2589-%25E5%258A%259B%25E6%258C%25BA%25E8%2597%258D%25E7%2599%25BD%25E5%2590%2588-%25E7%25B5%2595%25E5%25B0%258D%25E6%25AD%25A3%25E7%25A2%25BA-%25E5%2596%258A2028%25E6%258F%2590%25E5%2590%258D%25E5%25AE%259C%25E6%2597%25A9%25E4%25B8%258D%25E5%25AE%259C%25E6%2599%259A-080100240.html&c=2266969000243618337&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.n_SNfhwKuup__Ct73OGlKQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "AIT電文點名這家台廠！涉2億美元輝達晶片走私 美商務部急拉黑",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5aca78c4f528c0e5db14cd3b625&url=https%3a%2f%2ftw.news.yahoo.com%2fait%25E9%259B%25BB%25E6%2596%2587%25E9%25BB%259E%25E5%2590%258D%25E9%2580%2599%25E5%25AE%25B6%25E5%258F%25B0%25E5%25BB%25A0-%25E6%25B6%25892%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E8%25B5%25B0%25E7%25A7%2581-%25E7%25BE%258E%25E5%2595%2586%25E5%258B%2599%25E9%2583%25A8%25E6%2580%25A5%25E6%258B%2589%25E9%25BB%2591-094800604.html&c=14399758905270575857&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 01:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6aG-j6JunaFRN9iuLvn3ug&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "AIT半年前就示警！1台企遭美列黑名單",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5aca78c4f528c0e5db14cd3b625&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2fait%25E5%258D%258A%25E5%25B9%25B4%25E5%2589%258D%25E5%25B0%25B1%25E7%25A4%25BA%25E8%25AD%25A6-1%25E5%258F%25B0%25E4%25BC%2581%25E9%2581%25AD%25E7%25BE%258E%25E5%2588%2597%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE%2far-AA2jWNju&c=4631121752259721508&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 02:23:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hT_q0wlmYlF1AAb3OBGMcg&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_台中市議員_古秀英",
+      "title": "台中市議員古秀英涉現金買票遭起訴 檢方公布細節並提當選無效",
+      "category": "社會",
+      "tag": "賄選起訴",
+      "published_at": "2026-12-26T18:35:45+08:00",
+      "background": "台中市第16選區山地原住民國民黨籍議員當選人古秀英，涉嫌在競選期間以現金買票，遭台中地檢署依違反公職人員選舉罷免法起訴。檢方於11月26日發動搜索，查扣古秀英手機與手寫選民名單等證物，並於後續公布起訴書與調查細節。根據中央社與綜合媒體報導，檢方調查指出，古秀英在拜票期間，趁著與葉姓女選民走進暗巷的18秒期間，將新台幣2000元現金塞進葉女褲袋內並請求支持。葉女收下款項後，曾拍攝鈔票照片並傳至家族群組，表示「要選舉了，知道我在生氣，偷偷塞給我」；葉女亦向檢調證稱，古秀英當時知悉其飼養流浪狗，曾提及拿錢去買狗飼料。針對檢方的指控，古秀英在宣誓就職時對外喊冤，辯稱案件是「無中生有」，並向檢方否認涉賄，甚至一度辯稱當天未與葉女碰面。其丈夫江世大則稱，可能是因葉女看病需要錢，出於同情才給予金錢。不過，檢調透過古秀英的手機定位確認其案發當晚確實在葉女家附近，並調閱監視器畫面佐證兩人一同走進巷子，經交叉勾稽相關資料後，認定犯罪事實明確。除了依違反選罷法將古秀英提起公訴外，台中地檢署為維護選舉的公平與公正，已向法院提起當選無效之訴。",
+      "image": "http://www.bing.com/th?id=ONUT.sScQo5sTdixAfZ1NaI0nBQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "古秀英",
+          "points": [
+            "面對涉賄選遭起訴，於就職時喊冤並對外聲稱案件是無中生有。",
+            "向檢方否認賄選，並辯稱案發當天沒有與葉女碰面。"
+          ]
+        },
+        {
+          "actor": "江世大",
+          "points": [
+            "供稱給錢可能是因為葉女看病需要錢，出於同情才給予現金。"
+          ]
+        },
+        {
+          "actor": "台中地檢署",
+          "points": [
+            "根據手機定位、監視器畫面與葉女證詞等相關資料勾稽，認定古秀英涉嫌現金買票犯罪事實明確，依違反選罷法起訴。",
+            "為維護選舉公平、公正，已依法對古秀英提起當選無效之訴。"
+          ]
+        }
+      ],
+      "importance_score": 44.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "中市議員涉賄選 中檢起訴書指拜票塞錢選民褲袋",
+            "url": "https://www.cna.com.tw/news/aloc/202612260132.aspx",
+            "published_at": "2026-12-26T18:35:45+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "藍議員古秀英就職駁賄選 檢秀證據：暗巷塞2千、選民將「鈔票照」傳群組",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8168914d9e8ec5203f70b5ee19&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D%25E8%25AD%25B0%25E5%2593%25A1%25E5%258F%25A4%25E7%25A7%2580%25E8%258B%25B1%25E5%25B0%25B1%25E8%2581%25B7%25E9%25A7%2581%25E8%25B3%2584%25E9%2581%25B8-%25E6%25AA%25A2%25E7%25A7%2580%25E8%25AD%2589%25E6%2593%259A-%25E6%259A%2597%25E5%25B7%25B7%25E5%25A1%259E2%25E5%258D%2583-%25E9%2581%25B8%25E6%25B0%2591%25E5%25B0%2587-%25E9%2588%2594%25E7%25A5%25A8%25E7%2585%25A7-094930106.html&c=6236722389158521562&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 01:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.sScQo5sTdixAfZ1NaI0nBQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "古秀英涉賄選就職喊無中生有！中檢秀證據：暗巷塞老婦2000元",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8168914d9e8ec5203f70b5ee19&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25A4%25E7%25A7%2580%25E8%258B%25B1%25E6%25B6%2589%25E8%25B3%2584%25E9%2581%25B8%25E5%25B0%25B1%25E8%2581%25B7%25E5%2596%258A%25E7%2584%25A1%25E4%25B8%25AD%25E7%2594%259F%25E6%259C%2589-%25E4%25B8%25AD%25E6%25AA%25A2%25E7%25A7%2580%25E8%25AD%2589%25E6%2593%259A-%25E6%259A%2597%25E5%25B7%25B7%25E5%25A1%259E%25E8%2580%2581%25E5%25A9%25A62000%25E5%2585%2583-084513639.html&c=1555186518856168546&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Qr8-4LBIlSIa7ei6OlyJSw&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "喊冤「無中生有」遭打臉！中市議員涉賄選 塞2千進選民褲袋全被拍",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8168914d9e8ec5203f70b5ee19&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9963780&c=14306905948933630646&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 20:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Kh61uqG4MgkNgI_K2tNXcA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "議員宣誓喊冤沒賄選！檢打臉：2千塞口袋 她收錢還拍照傳群組",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8257c14b7b954c3a3ed42d9077&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%25AD%25B0%25E5%2593%25A1%25E5%25AE%25A3%25E8%25AA%2593%25E5%2596%258A%25E5%2586%25A4%25E6%25B2%2592%25E8%25B3%2584%25E9%2581%25B8-%25E6%25AA%25A2%25E6%2589%2593%25E8%2587%2589-2%25E5%258D%2583%25E5%25A1%259E%25E5%258F%25A3%25E8%25A2%258B-%25E5%25A5%25B9%25E6%2594%25B6%25E9%258C%25A2%25E9%2582%2584%25E6%258B%258D%25E7%2585%25A7%25E5%2582%25B3%25E7%25BE%25A4%25E7%25B5%2584%2far-AA2klUr7&c=4972914802576417265&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 20:05:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.HCNeiB0RcVU2oVRDvd-lQA&pid=News"
+          },
+          {
+            "source": "太報 TaiSounds",
+            "title": "藍議員古秀英就職駁賄選 檢秀證據：暗巷塞2千、選民將「鈔票照」傳群組",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8257c14b7b954c3a3ed42d9077&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f317456&c=13128720227032193762&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 19:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.dlgJRH4-NeovHX9ixp1cpA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_氣象署_寒流",
+      "title": "寒流籠罩全台低溫下探6度 元旦假期迎另一波冷氣團",
+      "category": "民生",
+      "tag": "寒流",
+      "published_at": "2026-12-26T18:31:53+08:00",
+      "background": "中央氣象署表示，寒流持續影響至28日清晨，各地天氣非常寒冷並已發布低溫特報。27日清晨中部以北及宜蘭、花蓮低溫僅8至10度，新竹縣與宜蘭縣等局部近山區平地更有6度以下低溫發生的機率。雖然白天隨著水氣及雲量減少，西半部大致可見陽光、降雨趨緩，但仍須留意明顯的夜間低溫與偏低體感溫度。氣象署並預估，元旦假期將再迎另一波強度達冷氣團等級的冷空氣。在地方因應方面，據經濟日報報導，高雄市已啟動街友避寒安置措施，累計收容58人次。另一方面，國際氣象部分，綜合聯合新聞網與經濟日報報導，日本受到入冬以來最強冷空氣南下影響，北海道至中國地方的日本海側降下大雪，重創歲末返鄉及旅遊交通，全日本國內線有204架次航班取消，北海道鐵路大範圍停駛；日本氣象廳預估北陸地區降雪量恐達80公分，並呼籲民眾避免非必要外出。",
+      "notice": "寒流期間氣溫驟降，提醒民眾加強頭頸與四肢保暖，多關心家中長者與心血管疾病患者之身體狀況。",
+      "image": "http://www.bing.com/th?id=ONUT.trZLVWxol47om-miNOFC2A&pid=News",
+      "perspectives": [
+        {
+          "actor": "中央氣象署",
+          "points": [
+            "寒流持續影響至28日清晨，各地天氣非常寒冷並發布低溫特報。",
+            "中部以北、宜蘭及花蓮低溫僅8至10度，局部近山區平地下探6度以下。",
+            "元旦假期預估將再迎另一波強度達冷氣團等級的冷空氣。"
+          ]
+        },
+        {
+          "actor": "日本氣象廳",
+          "points": [
+            "因應入冬最強冷空氣南下造成日本海側降雪，呼籲民眾避免非必要外出。"
+          ]
+        }
+      ],
+      "google_hot_rank": 6,
+      "importance_score": 46.4,
+      "google_hot_score": 16.22,
+      "merged_from_fps": [
+        "1226_寒流低溫_特報"
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "明天天氣寒流影響全台「非常冷」清晨低溫下探6℃ 元旦又有冷氣團",
+            "url": "https://news.google.com/rss/articles/CBMisgNBVV95cUxNQzRNOVRkM3NqUHdNaGF0SjdJbU90Y2xzaURuYTdTejlHLVN1NW1aTGxGYkQ4X2d5dzJSOWotdjBFZXZLY2ZRR3J2bnctNXZSMkkxdG5leFpobWZBVU9kV0VhaU9sWExwTzJBQWF4RmJsVTc2WngzeUdveWJHdk41TFN4VEprMVZMbWRqS3p5d2FoLUVzTjhhQ1JsdWFUUTU5OC1ReWctTTl5MHZmZXUwWnoxT3hqNUx6UFQ5Nm5WY2VoaXhvRVBlQkpvSEZvNXNGYzVFMERYemxwYVN2ZGNaemFCcDFhdU04NDlDdXVrVnEzTVlEYzE1SDktVk1HWm85LUlzR2N1MHVQM00zUk5Dbm9SMzBNcFcxTzJZd2JtMDJEVW1FNVNRODJBbEM4SkRITjFObnJtR0l3eF9FdDFJaHdKM1V3UGljN0pKX0dsdDhSdWctQ3U5UHg2dUZ5Rm16b05UTVQzcHlIckNNWHd5S1dPdXJ2ZGNLYnNmMkU0OGZnbnloTVpRdVlSanN4M2pfeFRmaWMxQ2hZVDFtNVNxMC04aERSV2FRM0JWSGZmRHVkQQ?oc=5",
+            "published_at": "2026-12-26T18:31:53+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "明天天氣寒流影響全台「非常冷」清晨低溫下探6℃ 元旦又有冷氣團",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fcfd804c64bc48fc1fb34918a6e6f&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2598%258E%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E5%25AF%2592%25E6%25B5%2581%25E5%25BD%25B1%25E9%259F%25BF%25E5%2585%25A8%25E5%258F%25B0%25E3%2580%258C%25E9%259D%259E%25E5%25B8%25B8%25E5%2586%25B7%25E3%2580%258D%25E6%25B8%2585%25E6%2599%25A8%25E4%25BD%258E%25E6%25BA%25AB%25E4%25B8%258B%25E6%258E%25A26%25E2%2584%2583-%25E5%2585%2583%25E6%2597%25A6%25E5%258F%2588%25E6%259C%2589%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-103153368.html&c=848882956888499696&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 02:30:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.trZLVWxol47om-miNOFC2A&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "日本最強寒流擾亂歲末交通 逾200航班取消、北海道鐵路大亂",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fcfd804c64bc48fc1fb34918a6e6f&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9963912&c=11528817853173341637&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:19:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.wINFLtYfQ9NLUSyQpC7EYg&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "明天天氣／寒流還沒結束！週日變乾冷 新竹、宜蘭最低溫下探6度",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fcfd804c64bc48fc1fb34918a6e6f&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6903902&c=18056686680053623144&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 22:17:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.RohrZ1jbnAvsL7ttW71tfg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "明天天氣寒流影響全台「非常冷」清晨低溫下探6℃ 元旦又有冷氣團",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fcfd930e2438a91870d97bdb2131c&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2598%258E%25E5%25A4%25A9%25E5%25A4%25A9%25E6%25B0%25A3%25E5%25AF%2592%25E6%25B5%2581%25E5%25BD%25B1%25E9%259F%25BF%25E5%2585%25A8%25E5%258F%25B0%25E3%2580%258C%25E9%259D%259E%25E5%25B8%25B8%25E5%2586%25B7%25E3%2580%258D%25E6%25B8%2585%25E6%2599%25A8%25E4%25BD%258E%25E6%25BA%25AB%25E4%25B8%258B%25E6%258E%25A26%25E2%2584%2583-%25E5%2585%2583%25E6%2597%25A6%25E5%258F%2588%25E6%259C%2589%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-103153368.html&c=848882956888499696&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 02:30:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.trZLVWxol47om-miNOFC2A&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "寒流凍到下周一！兩波低溫跌破6度 最凍時間點曝光",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fcfd930e2438a91870d97bdb2131c&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25AF%2592%25E6%25B5%2581%25E5%2587%258D%25E5%2588%25B0%25E4%25B8%258B%25E5%2591%25A8%25E4%25B8%2580-%25E5%2585%25A9%25E6%25B3%25A2%25E4%25BD%258E%25E6%25BA%25AB%25E8%25B7%258C%25E7%25A0%25B46%25E5%25BA%25A6-%25E6%259C%2580%25E5%2587%258D%25E6%2599%2582%25E9%2596%2593%25E9%25BB%259E%25E6%259B%259D%25E5%2585%2589%2far-AA2knrCo&c=2267628332954376378&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 04:38:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GPdl5jn4vWdVpF2epJqzXQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_食藥署_瘦瘦針",
+      "title": "瘦瘦針恐增視神經病變風險 食藥署啟動42張藥證再評估",
+      "category": "民生",
+      "tag": "藥物安全",
+      "published_at": "2026-12-26T13:05:58+08:00",
+      "background": "近年備受關注的減重藥物「瘦瘦針」（GLP-1受體促效劑類藥品）傳出可能增加視神經病變風險，引發各界對用藥安全的關注。衛生福利部食品藥物管理署繼先前要求部分藥品加刊視神經病變相關安全資訊後，目前已擴大安全性再評估範圍，針對國內核准的同類藥品共5種成分、42張藥品許可證全面啟動評估，包含「猛健樂」與「善纖達」等藥品均在內，預計於2027年3月完成，後續將研議是否修訂中文仿單或採取其他風險管控措施。根據食藥署統計，國內迄今已接獲14件疑似使用相關藥品引發眼部不良反應的通報案例，其中包含1件涉及可能造成永久視力喪失的罕見眼疾。相關醫藥與衛生單位提醒，民眾在使用此類熱門減重藥物時應密切注意身體反應，若出現視力模糊或其他眼部不適症狀應儘速就醫。",
+      "notice": "民眾若正使用減重藥物「瘦瘦針」（GLP-1受體促效劑類藥品），應留意自身視力與眼部健康狀況，若出現視力減退、模糊或其他異常症狀，應立即尋求專業醫師協助，切勿自行停藥或忽略警訊。",
+      "image": "http://www.bing.com/th?id=ONUT.8SDHjDaOjQTEK-Uh7SV2cA&pid=News",
+      "perspectives": [
+        {
+          "actor": "衛生福利部食品藥物管理署",
+          "points": [
+            "繼先前要求部分藥品加刊視神經病變相關安全資訊後，已全面針對5種成分、共42張相關藥品許可證啟動安全性再評估，預計2027年3月完成。",
+            "國內迄今已接獲14件疑似使用相關藥品引發眼部不良反應通報，其中1件涉及可能造成永久視力喪失的罕見眼疾。",
+            "評估完成後將研議是否修訂中文仿單或採取其他必要的風險管控措施。"
+          ]
+        }
+      ],
+      "importance_score": 32.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "瘦瘦針恐傷視神經 食藥署啟動42張藥證安全性再評估",
+            "url": "https://www.cna.com.tw/news/ahel/202612260056.aspx",
+            "published_at": "2026-12-26T13:05:58+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ltn",
+            "title": "瘦瘦針視力風險待釐清 食藥署擴大評估5成分明年3月出爐",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5136c5244705a91e9bfb13efd6fc&url=https%3a%2f%2fhealth.ltn.com.tw%2farticle%2fbreakingnews%2f5684337&c=13612960655304899674&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:12:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8SDHjDaOjQTEK-Uh7SV2cA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "瘦瘦針視力警訊擴大 食藥署啟動42張藥證再評估",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5136c5244705a91e9bfb13efd6fc&url=https%3a%2f%2fhealth.ettoday.net%2fnews%2f3294502&c=3974658728445772019&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 12:03:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LWBZk06NAHotds5Ms5oUBQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "瘦瘦針恐傷視神經 食藥署啟動42張藥證安全性再評估",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5136c5244705a91e9bfb13efd6fc&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%2598%25A6%25E7%2598%25A6%25E9%2587%259D%25E6%2581%2590%25E5%2582%25B7%25E8%25A6%2596%25E7%25A5%259E%25E7%25B6%2593-%25E9%25A3%259F%25E8%2597%25A5%25E7%25BD%25B2%25E5%2595%259F%25E5%258B%259542%25E5%25BC%25B5%25E8%2597%25A5%25E8%25AD%2589%25E5%25AE%2589%25E5%2585%25A8%25E6%2580%25A7%25E5%2586%258D%25E8%25A9%2595%25E4%25BC%25B0-050558383.html&c=17459257111437720651&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT"
+          },
+          {
+            "pid": "tvbs",
+            "title": "西班牙調味料疑混劇毒「雞母珠」！1款胡椒鹽有輸台 食藥署籲勿購買",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5137688443a28a3d80d07927f285&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2f%25E9%25A3%259F%25E7%2589%25A9%25E8%2588%2587%25E9%25A3%25B2%25E6%2596%2599-%2f%25E9%25A3%259F%25E8%25AD%259C%2f%25E8%25A5%25BF%25E7%258F%25AD%25E7%2589%2599%25E8%25AA%25BF%25E5%2591%25B3%25E6%2596%2599%25E7%2596%2591%25E6%25B7%25B7%25E5%258A%2587%25E6%25AF%2592-%25E9%259B%259E%25E6%25AF%258D%25E7%258F%25A0-1%25E6%25AC%25BE%25E8%2583%25A1%25E6%25A4%2592%25E9%25B9%25BD%25E6%259C%2589%25E8%25BC%25B8%25E5%258F%25B0-%25E9%25A3%259F%25E8%2597%25A5%25E7%25BD%25B2%25E7%25B1%25B2%25E5%258B%25BF%25E8%25B3%25BC%25E8%25B2%25B7%2far-AA2kjtW9&c=3502162156294613827&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:37:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.QxSN8p51O_SuqN4n-Cn2Qg&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "進口調味料「摻劇毒種子」！流入台灣市面 食藥署急公告回收",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5137688443a28a3d80d07927f285&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4070545&c=659027516747658367&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 07:32:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UCjiZ1sBtg8ka6npnQ05xQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_陽明山_交通管制",
+      "title": "陽明山區迎寒流可能降雪 警方規劃三階段交通管制",
+      "category": "社會",
+      "tag": "交通管制",
+      "published_at": "2026-12-26T12:21:23+08:00",
+      "background": "受強烈寒流影響，氣象預報顯示陽明山區有望迎來降雪，吸引民眾關注。為因應隨之而來的賞雪人車潮，台北市政府警察局交通警察大隊於26日宣布，已規劃陽明山區相關路段加強交通疏導與管制，並視天候與車流狀況實施「三階段交通管制」，以維護道路交通順暢與行車安全。根據警方規劃，管制期間針對欲進入陽明山區的車輛訂有明確規範。民眾由仰德大道進入山區（包含非假日），須憑「仰德大道通行證」通行，行駛至各管制點時，一律須加掛雪鏈方可續行；若未持有通行證的汽車，則須改行駛替代道路，同樣必須在管制點加掛雪鏈才能放行。警方表示，員警將依現場實際道路狀況與車流量實施彈性管制，待降雪過後、道路積雪融化，才會依實際路況逐步開放一般車輛通行。除了陽明山區外，全台多處高山地區亦受此波寒流影響，相關單如公路局及地方警察局也針對台7線等易受影響路段預先評估，不排除實施限掛雪鏈或預警性封閉管制等措施，呼籲上山追雪的民眾務必注意行車安全並備妥防滑裝備。",
+      "notice": "民眾若計畫前往山區賞雪，請隨時留意氣象預報與公路局、地方警察局發布的最新交通管制資訊，並務必提前備妥雪鏈及相關安全裝備，配合現場員警指揮。",
+      "image": "http://www.bing.com/th?id=ONUT.JgZGs58j46Mal6LEFGo4OQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "台北市政府警察局交通警察大隊",
+          "points": [
+            "規劃陽明山區相關路段加強交通疏導，並視天候與車流採3階段管制。",
+            "規定民眾由仰德大道進山區須憑通行證，且所有車輛至管制點一律須加掛雪鏈始可續行，未持證者行駛替代道路亦同。",
+            "員警將依管制點實際狀況彈性管制，雪融後依道路情況開放通行。"
+          ]
+        }
+      ],
+      "google_hot_rank": 2,
+      "importance_score": 33.5,
+      "google_hot_score": 19.23,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "陽明山區可能降雪！啟動3階段交管 未掛雪鏈禁止通行",
+            "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPZHV2djdlUFNIcXR5WDN4REZGX1BUVHQtNENESHN6dzBydE1uNDUzaHF5YlhkVWJOeDdQUzVLeDZaVFU2QWx4anF1LWZBa095VFRFdnlYVGpGdnl2WU9wVVZHNkZOR3AtR0JDUUZ6Ri1Jd1k5R2VEaFhQczY3SkpKanY1MHBDRmNfbXVUeDA3RkZQalNIMXBBNlNqcUs0RnJFWmR0Um5XTkpxLUl2VGVWWlFTOVlTZnZ1TTNORS0xNl92TXhubVVVVmdhWVBKeERZRWV0Q3hTU3VldkJKTmQyemFwc0dQaEpRaXRPSEtEU09hMTBiODI1dGVEM2VUcW5zVDhLVmtHaEtYajNpczBRaTNEWUt4ZHNWVUVrZkI4YjZmWE1zazAwZE1oblpmQ21qeFNxSzNSMlNUU1Z6LVZQZGgzOFA1SkpyQWtlR182UnFIQk8zVXhVbUlmWUExc28?oc=5",
+            "published_at": "2026-12-26T12:21:23+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "陽明山今晚可望下雪！北市警三階段交通管制 無通行證、未掛雪鏈禁入",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513bc62f40e99d642b3bff23dbe4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2599%25BD%25E6%2598%258E%25E5%25B1%25B1%25E4%25BB%258A%25E6%2599%259A%25E5%258F%25AF%25E6%259C%259B%25E4%25B8%258B%25E9%259B%25AA%25EF%25BC%2581%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25A6%25E4%25B8%2589%25E9%259A%258E%25E6%25AE%25B5%25E4%25BA%25A4%25E9%2580%259A%25E7%25AE%25A1%25E5%2588%25B6-%25E7%2584%25A1%25E9%2580%259A%25E8%25A1%258C%25E8%25AD%2589%25E3%2580%2581%25E6%259C%25AA%25E6%258E%259B%25E9%259B%25AA%25E9%258F%2588%25E7%25A6%2581%25E5%2585%25A5-051024186.html&c=5987325975208346114&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JgZGs58j46Mal6LEFGo4OQ&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "陽明山有望降雪！北市警曝「3階段交管」未掛雪鏈禁行",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513bc62f40e99d642b3bff23dbe4&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fliving%2f587625&c=15591631731066353659&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:11:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6Avh2-XvthtO-qZtX0DDuA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "因應陽明山可能下雪 北市警規劃3階段交通管制 (圖)",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513bc62f40e99d642b3bff23dbe4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%259B%25A0%25E6%2587%2589%25E9%2599%25BD%25E6%2598%258E%25E5%25B1%25B1%25E5%258F%25AF%25E8%2583%25BD%25E4%25B8%258B%25E9%259B%25AA-%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25A6%25E8%25A6%258F%25E5%258A%25833%25E9%259A%258E%25E6%25AE%25B5%25E4%25BA%25A4%25E9%2580%259A%25E7%25AE%25A1%25E5%2588%25B6-%25E5%259C%2596-050017115.html&c=2988159770833250975&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.sZ5H7X6ckpkHTL_RK6Q1GQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "陽明山今晚可望下雪！北市警三階段交通管制 無通行證、未掛雪鏈禁入",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513c7a3c48639d08cbeb3d817f19&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2599%25BD%25E6%2598%258E%25E5%25B1%25B1%25E4%25BB%258A%25E6%2599%259A%25E5%258F%25AF%25E6%259C%259B%25E4%25B8%258B%25E9%259B%25AA%25EF%25BC%2581%25E5%258C%2597%25E5%25B8%2582%25E8%25AD%25A6%25E4%25B8%2589%25E9%259A%258E%25E6%25AE%25B5%25E4%25BA%25A4%25E9%2580%259A%25E7%25AE%25A1%25E5%2588%25B6-%25E7%2584%25A1%25E9%2580%259A%25E8%25A1%258C%25E8%25AD%2589%25E3%2580%2581%25E6%259C%25AA%25E6%258E%259B%25E9%259B%25AA%25E9%258F%2588%25E7%25A6%2581%25E5%2585%25A5-051024186.html&c=5987325975208346114&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JgZGs58j46Mal6LEFGo4OQ&pid=News"
+          },
+          {
+            "pid": "rti",
+            "title": "陽明山可能降雪 警預先規劃3階段交通管制",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f513c7a3c48639d08cbeb3d817f19&url=https%3a%2f%2fwww.rti.org.tw%2fnews%3fuid%3d3%26pid%3d1059802&c=4895504719910986949&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.VWCFsJ63xK2nBj8fyOoSjA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_海陸中尉_職場霸凌",
+      "title": "海陸中尉營區輕生家屬獲賠 高雄地院認定連長霸凌逾越管教",
+      "category": "社會",
+      "tag": "司法判決",
+      "published_at": "2026-12-26T10:49:16+08:00",
+      "background": "海軍陸戰隊一名鄭姓中尉排長於三年前在營區內輕生身亡，其父母認為兒子生前遭受江姓上尉連長職場霸凌，因而提出民事求償。根據聯合新聞網與Yahoo新聞等媒體報導，高雄地方法院審理後認定，江姓上尉在管教與處置上確已逾越合理界線，包含丟卷宗、以「壁雕」辱罵並連續安排三週值星等行為，構成職場霸凌。然而，法院在審理過失比例時指出，考量死者生前未向營部、旅部或司令部等上級單位求援反映，因此認定鄭姓中尉應自負百分之七十的過失責任。一審判決江姓上尉須賠償鄭父新台幣三十六萬元、鄭母三十九萬元，合計共七十五萬元慰撫金，全案仍可上訴。此類軍中與職場霸凌議題再度引發社會對內部申訴機制與心理支持系統的關注。",
+      "notice": "若您或身邊的人面臨情緒困擾，請尋求專業協助，可撥打衛福部安心專線1925、生命線協談專線1995或張老師專線1980。",
+      "image": "http://www.bing.com/th?id=ONUT.2-JQxfP1oatEcWmX83e-uA&pid=News",
+      "perspectives": [
+        {
+          "actor": "鄭姓中尉父母",
+          "points": [
+            "認為兒子在軍中遭受江姓上尉連長職場霸凌，因而提告求償。"
+          ]
+        },
+        {
+          "actor": "高雄地方法院",
+          "points": [
+            "認定江姓上尉部分管教與處置確已逾越合理界線、構成職場霸凌。",
+            "考量死者生前未向營部、旅部或司令部等上級求援，認死者應自負七成過失，判決江姓上尉須賠償父母合計七十五萬元慰撫金，全案可上訴。"
+          ]
+        }
+      ],
+      "google_hot_rank": 6,
+      "importance_score": 43.4,
+      "google_hot_score": 16.22,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "連長職場霸凌逼死陸戰隊排長 法院這原因判死者要自負7成責任",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5fRDZRZElmcUVUVXZocWc0Z1M2MHRrRmpCSk1nZzN3Y1BFOGYtUmpyeWNxemp4YnJuS1NpVVJkUmsxc1BocVhfSks1aHJjREhR0gFWQVVfeXFMTnI3UlRzV0lSNmc5Rm9fWXQzMURtbFVkQ3I4ZzZlU2JSZEtLc2k5QzFnYnVSOTRtOFVhcnJvZ3pYa3hNcHFpTVlNZnJZek9tYm1ybVJpUWc?oc=5",
+            "published_at": "2026-12-26T10:49:16+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "年薪百萬做到總監也難逃職場霸凌 年底拿考績、年終威脅部屬恐踩紅線",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f3c2939534c61a799cf6728e99d27&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25B9%25B4%25E8%2596%25AA%25E7%2599%25BE%25E8%2590%25AC%25E5%2581%259A%25E5%2588%25B0%25E7%25B8%25BD%25E7%259B%25A3%25E4%25B9%259F%25E9%259B%25A3%25E9%2580%2583%25E8%2581%25B7%25E5%25A0%25B4%25E9%259C%25B8%25E5%2587%258C-%25E5%25B9%25B4%25E5%25BA%2595%25E6%258B%25BF%25E8%2580%2583%25E7%25B8%25BE-%25E5%25B9%25B4%25E7%25B5%2582%25E5%25A8%2581%25E8%2584%2585%25E9%2583%25A8%25E5%25B1%25AC%25E6%2581%2590%25E8%25B8%25A9%25E7%25B4%2585%25E7%25B7%259A-020000119.html&c=8026108636122321530&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 18:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.2-JQxfP1oatEcWmX83e-uA&pid=News"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "請咖啡沒人敢收...華為爆職場霸凌 22歲員工入職三個月亡",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f3c2939534c61a799cf6728e99d27&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261226001140-260410&c=17496077185407948219&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.fX4XYn8DGOqkDua8WzIOqg&pid=News"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "時機敏感！台大醫曝昔遭職場霸凌「應該不會被醫院吉吧」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f3c2939534c61a799cf6728e99d27&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%2599%2582%25E6%25A9%259F%25E6%2595%258F%25E6%2584%259F-%25E5%258F%25B0%25E5%25A4%25A7%25E9%2586%25AB%25E6%259B%259D%25E6%2598%2594%25E9%2581%25AD%25E8%2581%25B7%25E5%25A0%25B4%25E9%259C%25B8%25E5%2587%258C-%25E6%2587%2589%25E8%25A9%25B2%25E4%25B8%258D%25E6%259C%2583%25E8%25A2%25AB%25E9%2586%25AB%25E9%2599%25A2%25E5%2590%2589%25E5%2590%25A7%2far-AA2klHR3&c=17220987104563465948&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 19:09:52 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.xFJjwGZXYrsFwZ26rrG6KA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "海軍陸戰隊「連長霸凌排長」釀輕生 同袍證稱：丟卷宗、罵壁雕判賠父母75萬",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f3c2acaf74f119930ef6df711a693&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B5%25B7%25E8%25BB%258D%25E9%2599%25B8%25E6%2588%25B0%25E9%259A%258A-%25E9%2580%25A3%25E9%2595%25B7%25E9%259C%25B8%25E5%2587%258C%25E6%258E%2592%25E9%2595%25B7-%25E9%2587%2580%25E8%25BC%2595%25E7%2594%259F-%25E5%2590%258C%25E8%25A2%258D%25E8%25AD%2589%25E7%25A8%25B1-%25E4%25B8%259F%25E5%258D%25B7%25E5%25AE%2597-014500369.html&c=9897237568311972972&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 17:46:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.9p_sfYvm7jQ7r5sL2lPkRQ&pid=News"
+          },
+          {
+            "source": "知新聞",
+            "title": "海軍陸戰隊排長身亡！法院認定連長職場霸凌 判賠金額曝光",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f3c2acaf74f119930ef6df711a693&url=https%3a%2f%2fwww.knews.com.tw%2fnews%2f0649DEEF2282C8F3BBD685904D753CA0&c=10772998309386964398&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 13:50:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.O3YcGuh7cL0sAU3yK439nw&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_立委補選_民進黨",
+      "title": "綠營立委補選提名箭在弦上 30日中執會將正式拍板人選",
+      "category": "政治",
+      "tag": "立委補選",
+      "published_at": "2026-12-26T09:40:14+08:00",
+      "background": "在2026年九合一地方選舉落幕後，民進黨共有7席現任區域立委因當選縣市長而須進行立委補選。民進黨於23日召開中常會，發言人吳崢會後表示，立委補選提名已進入緊鑼密鼓階段，黨中央隨後召開協調小組第一次會議，並預計於30日召開中執會正式通過提名人選，以趕上明年1月4日起的登記時程。針對補選布局，黨主席、總統賴清德期盼尋覓社會賢達，但黨內不少議員亦躍躍欲試。台中市新任市長何欣純表示，尊重議員表達參戰意願，但因選戰準備時間緊湊，她期望能由地方接地氣、可無縫接軌並馬上進入選戰模式的人選出戰，最終仍尊重黨主席及中央徵召機制拍板。在具體選區提名動態方面，雲林縣山線立委席次因劉建國當選縣長而空出，將於3月13日進行補選。劉建國於24日明確表態，指考量目前準備時間不到3個月，需由高知名度且能迅速獲選民認同的人選承擔，直言「應該只有蘇前縣長來承擔這個責任」，並承諾競選總部將全力相挺。綜合各界報導與內部討論，綠營補選提名名單除蘇治芬外，亦有多方人選被點名，最終提名名單仍待30日中執會正式公布。",
+      "image": "http://www.bing.com/th?id=ONUT.jopCyDs5-xbWX17hzmoB4w&pid=News",
+      "perspectives": [
+        {
+          "actor": "何欣純",
+          "points": [
+            "尊重議員表達參戰意願，但希望由地方接地氣、可無縫接軌並能馬上進入選戰模式的人選出戰，最終尊重黨主席及中央徵召機制拍板。"
+          ]
+        },
+        {
+          "actor": "劉建國",
+          "points": [
+            "樂見前縣長蘇治芬出戰雲林山線立委補選，直言在不到三個月的準備時間下，應由具高知名度與認同度的人選承擔，並承諾競選總部將全力相挺。"
+          ]
+        }
+      ],
+      "google_hot_rank": 5,
+      "importance_score": 46.9,
+      "google_hot_score": 16.96,
+      "community_comments": [
+        {
+          "id": "PLK1",
+          "platform": "plurk",
+          "source_label": "Plurk 噗浪",
+          "excerpt": "立委補選投票日 2027年3月13日星期六 要補選的地方，記得把時間空下來。 台中第七選區、彰化第四選區、雲林第二選區、嘉義第一選區、嘉義市、台南第三選區、高雄第八選區、金門縣 剛好3月13日是人權律",
+          "truncated": true,
+          "url": "https://www.plurk.com/p/3jiz3jj553",
+          "author": "miro",
+          "title": "立委補選投票日 2027年3月13日星期六 要補選的地方，記得把時間空下來。 台",
+          "likes": 40
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "民進黨驚爆黑馬！「政治素人」有望補選南部立委 賴清德親自約見",
+            "url": "https://news.google.com/rss/articles/CBMijwNBVV95cUxOUnlmOGJiMGYwMnpQeURtelVCenJ0QkRuNWJnV2YwcUp4eFU0ME9RTTRMU3dZWkJxbjhMV090UTc1SGlteHJtTHBfR0o5dFYzQURReXN6eTlFOVp4NlhRSlFmNExTN2VCdmVNOVdJbTJmNW1CQ0VCQVBDZmFHbHVCOU56RTUyWHZaaEJJaUZ2UGQ2SzlIelA4ZTRjb1lZS3dZekloeEdMQzV5Nmx4UWltZEQyUzZhV2N3b2xRdjE4djNURHpUZmNXNF80SmFNR1VOQmhyNTdHSjJlRFNQUXo5dWV6dDFGZ1R2a2JUcG5ZQnM3Z0Q3RElfWEhuWWNOenFxMDVqckM0UVVRck1ua25kZGVKemx4dkFYSVRNZDl5UWxNRi1wUXBQQ1VVWFljWlVlVm0zN1VyeEhpcFlzWTZHdExIQlhmRW9tS3pZTjlXakNZV0ZZMVlCMVNzRDRxRWx1OGZEZnlWcDBoOW0zUFFwdnlYQVVZZTVsa0piMnZtV0tJTThyYnk1ZmxESU5lc2s?oc=5",
+            "published_at": "2026-12-26T09:40:14+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ltn",
+            "title": "立委補選誰出戰？何欣純喊要接地氣、馬上進入選戰模式",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f437c591c4eb3aee0cfbf521fcaed&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaichung%2fbreakingnews%2f5684078&c=2827517416854476594&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 12:20:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.jopCyDs5-xbWX17hzmoB4w&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "劉建國挺蘇治芬戰立委補選！9鄉鎮競選總部不撤、人馬原地待命",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f437c591c4eb3aee0cfbf521fcaed&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258A%2589%25E5%25BB%25BA%25E5%259C%258B%25E6%258C%25BA%25E8%2598%2587%25E6%25B2%25BB%25E8%258A%25AC%25E6%2588%25B0%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8-9%25E9%2584%2589%25E9%258E%25AE%25E7%25AB%25B6%25E9%2581%25B8%25E7%25B8%25BD%25E9%2583%25A8%25E4%25B8%258D%25E6%2592%25A4-%25E4%25BA%25BA%25E9%25A6%25AC%25E5%258E%259F%25E5%259C%25B0%25E5%25BE%2585%25E5%2591%25BD-062100077.html&c=10643185909854464248&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.qtyUkYts1IZpVnHTkLnTBQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "8席立委出缺！民進黨補選提名倒數 吳崢曝「這天」正式拍板",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f437c591c4eb3aee0cfbf521fcaed&url=https%3a%2f%2ftw.news.yahoo.com%2f8%25E5%25B8%25AD%25E7%25AB%258B%25E5%25A7%2594%25E5%2587%25BA%25E7%25BC%25BA-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E8%25A3%259C%25E9%2581%25B8%25E6%258F%2590%25E5%2590%258D%25E5%2580%2592%25E6%2595%25B8-%25E5%2590%25B3%25E5%25B4%25A2%25E6%259B%259D-%25E9%2580%2599%25E5%25A4%25A9-%25E6%25AD%25A3%25E5%25BC%258F%25E6%258B%258D%25E6%259D%25BF-081409161.html&c=1530769128722337131&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 00:25:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.jlpr6xvNRajL_muCIs2r7Q&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "議長跑票投藍 民進黨基隆議員宣布退黨",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f437d621f46068bfddf3b88a477e9&url=https%3a%2f%2fwww.setn.com%2fnews%2f1961541&c=7146748977698356706&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 06:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8-5-VC_2jvJ9FG_d2pJLbQ&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "綠3議員跑票、1人拿私章變廢票 民進黨：違紀投票一律開除黨籍",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f437d621f46068bfddf3b88a477e9&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-25%2f1078785&c=7974396116063554794&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 08:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.y5pVIFwJzYlJt2MGW53Skg&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_民眾黨_張雪如",
+      "title": "彰化縣議長選舉跑票挺藍 民眾黨火速決議開除張雪如黨籍",
+      "category": "政治",
+      "tag": "黨紀處分",
+      "published_at": "2026-12-26T09:14:22+08:00",
+      "background": "全國各縣市議會於近期舉行正副議長選舉，其中彰化縣議會選舉競爭激烈，國民黨內部分裂，議長選舉由國民黨團提名的曾溫泉，對上國民黨籍前副議長許原龍，最終許原龍在綠營支持下勝出。根據TVBS新聞網與ETtoday新聞雲報導，民眾黨彰化縣黨部日前已要求黨籍議員在正副議長選舉中，須將選票投給自己，但民眾黨籍彰化縣議員張雪如違反黨內決議，未依規定投給自己，而是將選票投給國民黨籍的曾溫泉。面對黨紀處分，民眾黨迅速採取行動。據ETtoday新聞雲報導，民眾黨中評會於26日上午召開臨時會，正式決議對張雪如祭出除名處分，成為此次地方議長選舉中各政黨率先開鍘跑票議員的案例。隨著張雪如遭到除名，民眾黨在彰化縣議會的席次從3席減少為2席，同時也面臨無法在當地組織議會黨團的影響。針對遭到黨部除名，聯合新聞網報導指出，張雪如公開回應表示，若人生能重新選擇一次，面對同樣處境依然會選擇良知，且走到今天已做好面對各種結果的心理準備。張雪如並感性提及，感謝「阿伯」在其內人最煎熬的時刻對她說「辛苦妳了」，因此未來只要「阿伯」有需要，她依然會在。",
+      "image": "http://www.bing.com/th?id=ONUT.h2L-DvFr40IpHmGGSSeWvw&pid=News",
+      "perspectives": [
+        {
+          "actor": "台灣民眾黨",
+          "points": [
+            "事前已要求黨籍議員在正副議長選舉中須將選票投給自己。",
+            "針對張雪如未依黨內決議、跑票支持國民黨籍候選人的行為，中評會召開臨時會決議予以除名處分。"
+          ]
+        },
+        {
+          "actor": "張雪如",
+          "points": [
+            "表示若人生重新選擇，面對同樣處境依然會選擇良知，並已做好面對各種結果的心理準備。",
+            "感謝「阿伯」在其內人最煎熬時刻給予的慰問，並表明未來若有需要仍會相挺。"
+          ]
+        }
+      ],
+      "google_hot_rank": 10,
+      "importance_score": 59.4,
+      "google_hot_score": 13.36,
+      "community_comments": [
+        {
+          "id": "PLK2",
+          "platform": "plurk",
+          "source_label": "Plurk 噗浪",
+          "excerpt": "「全台22縣市今天舉行正副議長選舉，議長部分國民黨摘下14席、民進黨3席、無黨籍5席。其中高雄議會由議長康裕成連任，創下高雄縣市合併後首例。 副議長部分，國民黨12席、民進黨5席、無黨籍5席。 第5屆",
+          "truncated": true,
+          "url": "https://www.plurk.com/p/3jk07tzrhn",
+          "author": "最純潔荷蘭寶の阿嬤@南宇@",
+          "title": "「全台22縣市今天舉行正副議長選舉，議長部分國民黨摘下14席、民進黨3席、無黨籍",
+          "likes": 7
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "跑票被民眾黨放話除名！創黨元老張雪如：承擔一切後果",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qbnlMcmFDWmVQZ1ZZRHI5RjRRS0l1NkFTR1U4U1NQaGlzRXhpdjFTMXZJUk9rcUpkWkxuRXVWTThEbkktdkVsMVVQLWExNjZ0RXYyQ0tJaE1ReURyV1IxNTh5VjN6REQtWFHSAW9BVV95cUxNV2hCS0h3TXhqMGh3MDJ4VnlaVTZfaEdxeWxhMFUwNFdENGFTTmp2X3JNY0FDblJUaGJHYXc4dU14NC1wMDlITUMwLWRTS0RUTUg1SkdIQkF5YjB1MzFTVmU3MXhVVDlfUFFnU3o3M0k?oc=5",
+            "published_at": "2026-12-26T09:14:22+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cna",
+            "title": "民眾黨第3屆主席 黃國昌連任至2030年底",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f82989b334e159846f2ed9fc5999e&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faipl%2f202612230163.aspx&c=17180897591864343113&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 06:32:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.h2L-DvFr40IpHmGGSSeWvw&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "民眾黨開鍘！張雪如為「報恩」跑票投藍 彰化黨部移送中評會建請除名",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f82989b334e159846f2ed9fc5999e&url=https%3a%2f%2fnews.tvbs.com.tw%2fpolitics%2f4070623&c=17003468947209050809&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 09:30:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.rT5QvkN6E55PbmDMIOjr5w&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "不遵黨令一律砍! 民眾黨今開鍘張雪如 彰化縣議會無法組黨團",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f82989b334e159846f2ed9fc5999e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25B8%258D%25E9%2581%25B5%25E9%25BB%25A8%25E4%25BB%25A4%25E4%25B8%2580%25E5%25BE%258B%25E7%25A0%258D-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E4%25BB%258A%25E9%2596%258B%25E9%258D%2598%25E5%25BC%25B5%25E9%259B%25AA%25E5%25A6%2582-%25E5%25BD%25B0%25E5%258C%2596%25E7%25B8%25A3%25E8%25AD%25B0%25E6%259C%2583%25E7%2584%25A1%25E6%25B3%2595%25E7%25B5%2584%25E9%25BB%25A8%25E5%259C%2598%2far-AA2kmMhm&c=16781665873984384295&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:18:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.3B1Nf9EoC6d4CZYmvppfgg&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "彰化議長選舉投藍…白營張雪如遭開除民眾黨籍 喊話「無悔跑票」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f82994274429fac3691816178a539&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125082%2f9963663&c=8607632929699994255&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 18:39:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.yqv1lgMxi7vTzLHI9YTYQA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "開鍘！民眾黨彰化議員張雪如「跑票挺藍」中評會今除名",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f82994274429fac3691816178a539&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2596%258B%25E9%258D%2598-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E5%25BD%25B0%25E5%258C%2596%25E8%25AD%25B0%25E5%2593%25A1%25E5%25BC%25B5%25E9%259B%25AA%25E5%25A6%2582-%25E8%25B7%2591%25E7%25A5%25A8%25E6%258C%25BA%25E8%2597%258D-%25E4%25B8%25AD%25E8%25A9%2595%25E6%259C%2583%25E4%25BB%258A%25E9%2599%25A4%25E5%2590%258D-081800305.html&c=9073885949571726711&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:17:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.zdvMsa_0JRiaH-o9432vXA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_NCC人事案_立法院",
+      "title": "立法院敲定明年1月8日表決NCC人事案 朝野聚焦審查標準",
+      "category": "社會",
+      "tag": "NCC人",
+      "published_at": "2026-12-26T09:00:00+08:00",
+      "background": "國家通訊傳播委員會（NCC）自今年8月起陷入無委員在任的空窗期，迄今已逾4個月。根據立法院日前朝野協商結論，立法院長韓國瑜召集黨團協商達成共識，立法院將於明年1月8日院會針對NCC人事同意權案進行記名投票表決，投票時間為1小時，主委、副主委及5位委員被提名人將併為一張同意權票。針對即將到來的人事表決案，朝野政黨與相關代表已陸續表達立場。國民黨立法院黨團書記長許宇甄表示，黨團將綜合評估7名被提名人的專業能力、過往經歷，以及在委員會審查時的表現來凝聚黨團共識，強調專業獨立與超越黨派是基本要求，不會降低審查標準，並特別質疑主委被提名人袁秀慧能否恪守行政中立。民進黨團則呼籲在野黨放下政治算計，回歸專業審查，讓NCC儘快恢復正常運作，以維繫相關通訊傳播監理業務的正常推動。",
+      "notice": "NCC人事同意權案已排定於明年1月8日進行記名投票表決，相關被提名人之專業表現與政黨立場預料將成朝野攻防焦點。",
+      "image": "http://www.bing.com/th?id=ONUT.Ne9RHMVz5ggaQzg3a_UlGQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "國民黨立法院黨團",
+          "points": [
+            "將綜合評估7名被提名人的專業能力、過往經歷及委員會審查表現，凝聚黨團共識。",
+            "強調專業獨立與超越黨派為基本要求，審查標準不會降低，並質疑主委被提名人袁秀慧能否恪守行政中立。"
+          ]
+        },
+        {
+          "actor": "民進黨立法院黨團",
+          "points": [
+            "呼籲在野黨放下政治算計，回歸專業審查。",
+            "希望讓NCC儘快恢復正常運作，解決委員會長期空窗的問題。"
+          ]
+        }
+      ],
+      "importance_score": 41.0,
+      "community_comments": [
+        {
+          "id": "PLK2",
+          "platform": "plurk",
+          "source_label": "Plurk 噗浪",
+          "excerpt": "我記得兩年前藍白立委開始封殺 NCC 人事案（當然人事案的全面封殺也不只 NCC ）時，就已經預言過了，不要到時候沒 NCC 委員，你的無線射頻產品無法進口時，你再出來唉唉叫。你看看，現在這種案例不就",
+          "truncated": true,
+          "url": "https://www.plurk.com/p/3izx773l3a",
+          "author": "samlovebeilei",
+          "title": "我記得兩年前藍白立委開始封殺 NCC 人事案（當然人事案的全面封殺也不只 NCC",
+          "likes": 1
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "[政治] 立院1/8表決NCC人事案 藍質疑主委提名人中立性 綠籲回歸專業審查",
+            "url": "https://www.rti.org.tw/news?uid=3&pid=1059552",
+            "published_at": "2026-12-26T09:00:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "立院1/8表決NCC人事案 藍質疑主委提名人中立性 綠籲回歸專業審查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19162a3c45dcbe698bbc8a49525d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25AB%258B%25E9%2599%25A21-8%25E8%25A1%25A8%25E6%25B1%25BAncc%25E4%25BA%25BA%25E4%25BA%258B%25E6%25A1%2588-%25E8%2597%258D%25E8%25B3%25AA%25E7%2596%2591%25E4%25B8%25BB%25E5%25A7%2594%25E6%258F%2590%25E5%2590%258D%25E4%25BA%25BA%25E4%25B8%25AD%25E7%25AB%258B%25E6%2580%25A7-%25E7%25B6%25A0%25E7%25B1%25B2%25E5%259B%259E%25E6%25AD%25B8%25E5%25B0%2588%25E6%25A5%25AD%25E5%25AF%25A9%25E6%259F%25A5-010000336.html&c=7052915479315071490&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ne9RHMVz5ggaQzg3a_UlGQ&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "NCC人事案明年1月8日處理 許宇甄：不會降低審查標準",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19162a3c45dcbe698bbc8a49525d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7314%2f9961077&c=17306699171530417607&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 11:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.40xtJyVwFbGQVUun3YlJ7w&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "NCC無委員空窗期有望終結？立院拍板明年1/8表決人事案",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19162a3c45dcbe698bbc8a49525d&url=https%3a%2f%2ftw.news.yahoo.com%2fncc%25E7%2584%25A1%25E5%25A7%2594%25E5%2593%25A1%25E7%25A9%25BA%25E7%25AA%2597%25E6%259C%259F%25E6%259C%2589%25E6%259C%259B%25E7%25B5%2582%25E7%25B5%2590-%25E7%25AB%258B%25E9%2599%25A2%25E6%258B%258D%25E6%259D%25BF%25E6%2598%258E%25E5%25B9%25B41-8%25E8%25A1%25A8%25E6%25B1%25BA%25E4%25BA%25BA%25E4%25BA%258B%25E6%25A1%2588-071721964.html&c=6716346269364151637&mkt=zh-tw",
+            "published_at": "Thu, 17 Dec 2026 23:17:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ucg55tsW4N5yFIFVwA72xw&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "不只普發一萬元 賴清德：立法院儘速通過總預算讓人民獲得完善照顧",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19178d334217946bfd14c19a77b6&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-23%2f1078440&c=15567884124490001445&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 07:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ifVnepBh_rxWUasCWnKEkw&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "不只普發1萬元 賴總統喊話：立法院儘速通過總預算讓人民獲完善照顧",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19178d334217946bfd14c19a77b6&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261223701655-430104&c=15255783877245156085&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 09:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.tG7anOobic5F4Kf0Opv6pA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_台南議長_黨內角力",
+      "title": "台南市議長選舉平和落幕 邱莉莉獲35票順利連任",
+      "category": "政治",
+      "tag": "地方選舉",
+      "published_at": "2026-12-26T08:30:00+08:00",
+      "background": "台南市議會第5屆成立大會暨議員宣誓就職典禮於25日上午登場，隨即舉行正副議長選舉。根據風傳媒與中央廣播電臺等媒體報導，儘管選前民進黨團內部曾因假投票程序引發爭議，但在黨內協調與整合下，最終綠營團結一致，並獲得部分無黨籍議員支持。在投票結果方面，民進黨籍的現任議長邱莉莉拿下35票、成功連任，副議長候選人余柷青則獲過半數選票當選。綜合TVBS新聞網與Yahoo奇摩新聞報導指出，國民黨團與無黨聯盟雖共組在野聯盟角逐，且投票過程中一度因殺警案及議事程序等插曲延後，但整體選舉平和落幕，民進黨團未出現跑票情形。",
+      "image": "http://www.bing.com/th?id=ONUT.J1VC-IOTxxevDNG1XJjGqg&pid=News",
+      "google_hot_rank": 6,
+      "importance_score": 37.4,
+      "google_hot_score": 16.22,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "storm",
+            "title": "幕後》賴清德強壓陳亭妃！台南議長選舉民進黨血戰 郭信良不敢動 | 劉庭宇 | VIP",
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4zNjBlOXdvRTN2UHFrYUtaVU9MNGVCUXNDNkhYblN5RHZPeDh0YmtlQ3BMbGEwTVZpX281UjYtWnJSbGRsS0IyX0pNa0tIZw?oc=5",
+            "published_at": "2026-12-26T08:30:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "台南議長邱莉莉35票成功連任 首創市長陳亭妃副議長余柷青「全女力主政」紀錄",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f58551fdf495c901b79da827cd04e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E5%258D%2597%25E8%25AD%25B0%25E9%2595%25B7%25E9%2582%25B1%25E8%258E%2589%25E8%258E%258935%25E7%25A5%25A8%25E6%2588%2590%25E5%258A%259F%25E9%2580%25A3%25E4%25BB%25BB-%25E9%25A6%2596%25E5%2589%25B5%25E5%25B8%2582%25E9%2595%25B7%25E9%2599%25B3%25E4%25BA%25AD%25E5%25A6%2583%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E4%25BD%2599%25E6%259F%25B7%25E9%259D%2592-%25E5%2585%25A8%25E5%25A5%25B3%25E5%258A%259B%25E4%25B8%25BB%25E6%2594%25BF-%25E7%25B4%2580%25E9%258C%2584-073510167.html&c=11632769293021568164&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 23:35:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.J1VC-IOTxxevDNG1XJjGqg&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "台南議長選舉》邱莉莉、余柷青當選! 民進黨沒人跑票 郭信良為一事嗆議會病了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f58551fdf495c901b79da827cd04e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258F%25B0%25E5%258D%2597%25E8%25AD%25B0%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589-%25E9%2582%25B1%25E8%258E%2589%25E8%258E%2589-%25E4%25BD%2599%25E6%259F%25B7%25E9%259D%2592%25E7%2595%25B6%25E9%2581%25B8-%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E6%25B2%2592%25E4%25BA%25BA%25E8%25B7%2591%25E7%25A5%25A8-%25E9%2583%25AD%25E4%25BF%25A1%25E8%2589%25AF%25E7%2582%25BA%25E4%25B8%2580%25E4%25BA%258B%25E5%2597%2586%25E8%25AD%25B0%25E6%259C%2583%25E7%2597%2585%25E4%25BA%2586%2far-AA2kj8Qx&c=4953126870487247276&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 21:44:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.qRyjJqel2Ci4w37Lz6h5uA&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "台南民進黨沒跑票! 賴系邱莉莉35票連任議長 投票多插曲",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f58551fdf495c901b79da827cd04e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%258F%25B0%25E5%258D%2597%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E6%25B2%2592%25E8%25B7%2591%25E7%25A5%25A8-%25E8%25B3%25B4%25E7%25B3%25BB%25E9%2582%25B1%25E8%258E%2589%25E8%258E%258935%25E7%25A5%25A8%25E9%2580%25A3%25E4%25BB%25BB%25E8%25AD%25B0%25E9%2595%25B7-%25E6%258A%2595%25E7%25A5%25A8%25E5%25A4%259A%25E6%258F%2592%25E6%259B%25B2%2far-AA2kippo&c=10556079572323127983&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 23:31:35 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Zmw7o9IOpceHrQkjDp36xA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "藍2028誰戰賴清德？醫大膽預言這人將出馬 曝「贏5到7%」驚人結局",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f585673eb46678f07f21808e821da&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D2028%25E8%25AA%25B0%25E6%2588%25B0%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7-%25E9%2586%25AB%25E5%25A4%25A7%25E8%2586%25BD%25E9%25A0%2590%25E8%25A8%2580%25E9%2580%2599%25E4%25BA%25BA%25E5%25B0%2587%25E5%2587%25BA%25E9%25A6%25AC-%25E6%259B%259D-%25E8%25B4%258F5%25E5%2588%25B07-%25E9%25A9%259A%25E4%25BA%25BA%25E7%25B5%2590%25E5%25B1%2580-225100890.html&c=16550377196674029114&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 14:55:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ZVa1jo-UJ8n116sWHLTgGA&pid=News"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "內幕》賴清德要求選服讓人民有感 綠營人士曝費鴻泰這招也要學",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f585673eb46678f07f21808e821da&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261226001430-260407&c=3199596059720389356&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.oxlYkBztnpsucLWCEFxTWw&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_彰化議會_正副議長",
+      "title": "彰化縣議會正副議長選舉變天 藍綠合作首現跨黨派組合",
+      "category": "社會",
+      "tag": "地方政治",
+      "published_at": "2026-12-26T08:29:19+08:00",
+      "background": "彰化縣議會正副議長選舉落幕，因國民黨內部整合破局，原副議長許原龍獲得民進黨支持，以31票擊敗國民黨提名的曾温泉當選議長；民進黨李俊諭則在第二輪勝出當選副議長，成為彰化縣首位綠營副議長，締造罕見的藍綠合作局面，終結了地方謝家過去連續五屆掌權議會的局面。根據各媒體報導與Yahoo奇摩新聞、鏡週刊等來源指出，面對國民黨在議長選舉中敗選與整合失敗，國民黨彰化縣黨部主委蕭景田隨後宣布立即請辭，表示將交由新任主委接手後續的立委補選工作。新當選議長的許原龍在就職典禮受訪時坦言，選舉過程壓力很大，對於獲得各方支持當選議長會銘記在心；縣長陳素月也親赴議會觀禮，強調未來府會溝通協調定能暢行無阻，合作共創雙贏並以百姓福祉及民意為優先。此次選舉結果不僅翻轉彰化縣議會的傳統政治版圖，也引發地方政壇的高度關注。隨著跨黨派合作機制的成形，後續對地方政治生態與府會互動的實質影響，仍有待持續觀察。",
+      "image": "http://www.bing.com/th?id=ONUT.MXJ40C80z6mNEnz7tbLOmA&pid=News",
+      "perspectives": [
+        {
+          "actor": "許原龍",
+          "points": [
+            "坦承選舉過程壓力很大。",
+            "對於獲得支持當選議長會銘記在心，強調將以民意為優先。"
+          ]
+        },
+        {
+          "actor": "陳素月",
+          "points": [
+            "親赴議會觀禮並強調未來的府會溝通協調一定能暢行無阻。",
+            "期盼未來合作共創雙贏，以百姓福祉及民意為優先。"
+          ]
+        },
+        {
+          "actor": "蕭景田",
+          "points": [
+            "因國民黨議長選舉敗選與整合破局，宣布立即請辭國民黨彰化縣黨部主委職務。",
+            "表示將交由新任主委接手後續的立委補選工作。"
+          ]
+        }
+      ],
+      "google_hot_rank": 7,
+      "importance_score": 45.8,
+      "google_hot_score": 15.49,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "彰化議會爆冷變天！藍營整合破局「藍綠配」奪正副議長 國民黨主委請辭",
+            "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxOMkpVdktUanMyeGEzVklDNXBkMVhmSUs2M3lKaUF2U2ZvdVU4Z19oMkxxYUlRcHc2TzVjVFZDWldzSE84bm44dnJhaG8xY0RIUlVSVHEzMGxaaExvRU1WQjZDTnRTbUFWVThGeGpYV1BqVG5GU0ptTGtuTW5DY2NjOE1jVjNhWVhvX0ljb0M1WU4za3BxUDFqMHBTeUZPVXhZZlJMbzNUcENhRHF4YW5YSUVMTGg5SFduSGRjNHlRcldYcXNpb0kwUGpVZG96MFRpN2p6QUEwbUtubkVYZ0VGYlVIMFl5cFlGc2pyVkU0QTBra3B6S1lYUWJMSmQxS1pYOVNmMFRwRjRrNDJuYzBrdVROcUxqSGI0WkFUVTZXTzhOeVVXd0VDRkZZa3FjZVd2elE2cnliQTdqMS01bnhNbWFHQVZvQ3lteEVDYjYycTB2OEdfZ1ZpNkZxbnZ2UDhmRWxSRWxlZlAycFZSZXd6LW13Y2cwMUdBZXFmNHJpcFJDQWdVWG1GVjFxSWRfTFA2U2pQQ3RtSnNZMHZfMC12Yy1vXzgwaFdfX0tiV0F6R1EyQVRG?oc=5",
+            "published_at": "2026-12-26T08:29:19+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "彰化議會爆冷變天！藍營整合破局「藍綠配」奪正副議長 國民黨主委請辭",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffddb4948a0b6ce2ea77776e5be&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E8%25AD%25B0%25E6%259C%2583%25E7%2588%2586%25E5%2586%25B7%25E8%25AE%258A%25E5%25A4%25A9-%25E8%2597%258D%25E7%2587%259F%25E6%2595%25B4%25E5%2590%2588%25E7%25A0%25B4%25E5%25B1%2580-%25E8%2597%258D%25E7%25B6%25A0%25E9%2585%258D-%25E5%25A5%25AA%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25A7%2594%25E8%25AB%258B%25E8%25BE%25AD-001800350.html&c=10337235349937863594&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.MXJ40C80z6mNEnz7tbLOmA&pid=News"
+          },
+          {
+            "pid": "mirrormedia",
+            "title": "彰化議會爆冷「藍綠配」 國民黨主委請辭",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffddb4948a0b6ce2ea77776e5be&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1961786&c=3233661886223819421&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.3JyNJaTfSaGUH6hge5Cl3A&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "影／藍綠聯手改寫彰化議會版圖 陳素月盼府會合作共創雙贏",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffddb4948a0b6ce2ea77776e5be&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7325%2f9962361&c=2227254132633603665&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 07:14:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.WLbAPjnXpdqc_KCvLX3k4g&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "綠陳欣正副議長跑票遭嗆黨紀處分! 鄭文婷噴基隆黨部：選舉時有給協助?",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffecda048eeacac64a234896451&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E7%25B6%25A0%25E9%2599%25B3%25E6%25AC%25A3%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E8%25B7%2591%25E7%25A5%25A8%25E9%2581%25AD%25E5%2597%2586%25E9%25BB%25A8%25E7%25B4%2580%25E8%2599%2595%25E5%2588%2586-%25E9%2584%25AD%25E6%2596%2587%25E5%25A9%25B7%25E5%2599%25B4%25E5%259F%25BA%25E9%259A%2586%25E9%25BB%25A8%25E9%2583%25A8-%25E9%2581%25B8%25E8%2588%2589%25E6%2599%2582%25E6%259C%2589%25E7%25B5%25A6%25E5%258D%2594%25E5%258A%25A9%2far-AA2kliqb&c=5818910489008957610&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 17:42:40 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GZZmhUOr182x63LP1F1Btg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "桃園市正副議長選舉國民黨完勝 邱奕勝5連霸議長 梁為超當選副議長",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffecda048eeacac64a234896451&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25A1%2583%25E5%259C%2592%25E5%25B8%2582%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%25AE%258C%25E5%258B%259D-%25E9%2582%25B1%25E5%25A5%2595%25E5%258B%259D5%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E9%2595%25B7-%25E6%25A2%2581%25E7%2582%25BA%25E8%25B6%2585%25E7%2595%25B6%25E9%2581%25B8%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7-032640487.html&c=5412754021291569002&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.VQ6I-V1WBw-Tv7QO_w3zfA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_美國出口管制_半導體",
+      "title": "美國出口管制新制衝擊供應鏈 台灣列入A:6組別與智邦誤植事件引發關注",
+      "category": "科技",
+      "tag": "半導體",
+      "published_at": "2026-12-25T22:03:07+08:00",
+      "background": "美國商務部工業與安全局（BIS）近期更新出口管制分類，將台灣列入 A:6 與 D:3 組別，引發半導體供應鏈高度關注。根據《科技新報》與《自由評論網》分析，此次調整源於美國國會通過的《出口管制現代化法案》，旨在強化對關鍵技術的監控。在分類中，日、韓被列入 A:5 組別，而台灣則位於 A:6，反映出美國在出口許可審核上對不同盟友的風險評估差異。與此同時，中國被歸類於 D 組，面臨更嚴苛的技術封鎖。在此次清單更新過程中，發生了行政作業誤植事件。網通大廠智邦科技（Accton）一度被列入實體清單，導致其股價劇烈波動，市值大幅蒸發。智邦隨即澄清此為 BIS 誤植，並已向美方申請更正。相較之下，同屬網通產業的中磊則因未受影響，股價表現強勁，形成市場兩極化反應。美商務部長雷蒙多指出，部分清單調整受美中談判進度牽動，如 Megaspeed 列入清單的程序便延宕逾年。出口管制對中國半導體自主化的衝擊已實質顯現。據《經濟日報》與外媒報導，中國半導體設備廠商上海宇量昇科技，因透鏡與影像感測器等關鍵零組件供應受阻，其浸潤式深紫外光（DUV）微影機的全年產量僅 5 台，遠低於原定 12 台的目標。研究機構指出，中國 DUV 技術與荷蘭艾司摩爾（ASML）仍有顯著差距，零組件短缺將進一步限制其產能擴張。面對美方壓力，半導體產業鏈正進行戰略重組。矽晶圓大廠環球晶圓於 12 月 21 日通過私募案，由美光科技（Micron）擔任唯一應募人，認購上限達 5 億美元。此舉被視為台美半導體合作的深化，且溢價幅度高達 58%，顯示美方對穩定上游材料供應的重視。在製造端，台積電憑藉 AI 商機與先進製程優勢，第四季營收成長幅度預計達同業兩倍以上，展現極高的市場集中度。然而，半導體產業的過度擴張也帶來社會性影響。根…",
+      "notice": "投資者應審慎辨別 BIS 清單變動之行政性質，並關注美中貿易談判對供應鏈合規成本的長期影響。",
+      "image": "http://www.bing.com/th?id=ONUT.ON2VAi8zC6e8gGQ6S9oJmQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "智邦科技（Accton）",
+          "points": [
+            "確認美國 BIS 實體清單將公司列入屬於行政誤植，已正式向美方提出更正申請。"
+          ]
+        },
+        {
+          "actor": "美國商務部（BIS）",
+          "points": [
+            "商務部長雷蒙多表示，出口管制清單的調整與執行節奏，部分受到美中外交談判進程的牽動。"
+          ]
+        },
+        {
+          "actor": "Counterpoint Research",
+          "points": [
+            "台積電在 AI 商機帶動下，先進製程與封測需求強勁，營收成長率顯著高於其餘晶圓代工廠。"
+          ]
+        },
+        {
+          "actor": "北京政府",
+          "points": [
+            "針對美國《出口管制現代化法案》，正研擬包括限制關鍵技術或資源出口在內的三項反制手段。"
+          ]
+        }
+      ],
+      "google_hot_rank": 15,
+      "importance_score": 57.0,
+      "google_hot_score": 10.02,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "technews",
+            "title": "台灣列入 A:6 與 D:3 對半導體供應鏈有何實質影響？",
+            "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LZHB3RktZUmNPcWg0REJkWGxqWXEwbTBiNUx6WE13RWVWa3FDMW5pQjFob2VaOVZPMi05cGM0M0pLZE4wLTk1cXVaNzFsQm5iUmc1cmFaUk5xejQ3dnM0Tlk1WTBEWGNwRGZV?oc=5",
+            "published_at": "2026-12-25T22:03:07+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "edn",
+            "title": "美光為何願付溢價58％認購環球晶可轉債？10年長約揭半導體材料新布局",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b7d26f4f38ac6a723bcd052733&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5612%2f9960742&c=9136240782819682226&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ON2VAi8zC6e8gGQ6S9oJmQ&pid=News"
+          },
+          {
+            "source": "tw.stock",
+            "title": "美國出口管制出重拳！這中系半導體設備廠慘了 全年DUV微影機只產5台",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b7d26f4f38ac6a723bcd052733&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%25BE%258E%25E5%259C%258B%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6%25E5%2587%25BA%25E9%2587%258D%25E6%258B%25B3-%25E9%2580%2599%25E4%25B8%25AD%25E7%25B3%25BB%25E5%258D%258A%25E5%25B0%258E%25E9%25AB%2594%25E8%25A8%25AD%25E5%2582%2599%25E5%25BB%25A0%25E6%2585%2598%25E4%25BA%2586-%25E5%2585%25A8%25E5%25B9%25B4duv%25E5%25BE%25AE%25E5%25BD%25B1%25E6%25A9%259F%25E5%258F%25AA%25E7%2594%25A25%25E5%258F%25B0-131500356.html&c=584182733054291485&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 05:15:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.i8u3msx2XklsKEHW0LjhRQ&pid=News"
+          },
+          {
+            "pid": "bnext",
+            "title": "台積電有多強？一家營收抵同業加總近3倍！全球半導體製造排名一次看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b7d26f4f38ac6a723bcd052733&url=https%3a%2f%2fwww.bnext.com.tw%2farticle%2f93660%2ftsmc-revenue-global-foundry-ranking&c=5958216440443326904&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.iPbY0y6mtaZLU7NGU9cndw&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "美晶片出口管制 分析：中國DUV製造技術仍遠落後",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b8c64243d2ad4de4381eda5651&url=https%3a%2f%2fwww.setn.com%2fnews%2f1961310&c=6606118530251060794&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UfHhduZFl7LpOZTqWvOnHg&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "川普稱將簽署晶片出口管制法案 強調美中關係良好",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ee7b8c64243d2ad4de4381eda5651&url=https%3a%2f%2fwww.setn.com%2fnews%2f1961363&c=16832865092123733280&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 01:46:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.qQOfjU_NNV2eKngbNlTWTg&pid=News"
+          }
+        ]
+      }
+    }
+  ]
+}
