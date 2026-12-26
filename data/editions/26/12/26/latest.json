@@ -1,8 +1,87 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T18:30:48+08:00",
+  "updated_at": "2026-12-26T19:00:45+08:00",
   "editions": [
+    {
+      "fp": "1226_台中市議員_古秀英",
+      "title": "台中市議員古秀英涉現金買票遭起訴 檢方公布細節並提當選無效",
+      "category": "社會",
+      "tag": "賄選起訴",
+      "published_at": "2026-12-26T18:35:45+08:00",
+      "background": "台中市第16選區山地原住民國民黨籍議員當選人古秀英，涉嫌在競選期間以現金買票，遭台中地檢署依違反公職人員選舉罷免法起訴。檢方於11月26日發動搜索，查扣古秀英手機與手寫選民名單等證物，並於後續公布起訴書與調查細節。根據中央社與綜合媒體報導，檢方調查指出，古秀英在拜票期間，趁著與葉姓女選民走進暗巷的18秒期間，將新台幣2000元現金塞進葉女褲袋內並請求支持。葉女收下款項後，曾拍攝鈔票照片並傳至家族群組，表示「要選舉了，知道我在生氣，偷偷塞給我」；葉女亦向檢調證稱，古秀英當時知悉其飼養流浪狗，曾提及拿錢去買狗飼料。針對檢方的指控，古秀英在宣誓就職時對外喊冤，辯稱案件是「無中生有」，並向檢方否認涉賄，甚至一度辯稱當天未與葉女碰面。其丈夫江世大則稱，可能是因葉女看病需要錢，出於同情才給予金錢。不過，檢調透過古秀英的手機定位確認其案發當晚確實在葉女家附近，並調閱監視器畫面佐證兩人一同走進巷子，經交叉勾稽相關資料後，認定犯罪事實明確。除了依違反選罷法將古秀英提起公訴外，台中地檢署為維護選舉的公平與公正，已向法院提起當選無效之訴。",
+      "image": "http://www.bing.com/th?id=ONUT.sScQo5sTdixAfZ1NaI0nBQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "古秀英",
+          "points": [
+            "面對涉賄選遭起訴，於就職時喊冤並對外聲稱案件是無中生有。",
+            "向檢方否認賄選，並辯稱案發當天沒有與葉女碰面。"
+          ]
+        },
+        {
+          "actor": "江世大",
+          "points": [
+            "供稱給錢可能是因為葉女看病需要錢，出於同情才給予現金。"
+          ]
+        },
+        {
+          "actor": "台中地檢署",
+          "points": [
+            "根據手機定位、監視器畫面與葉女證詞等相關資料勾稽，認定古秀英涉嫌現金買票犯罪事實明確，依違反選罷法起訴。",
+            "為維護選舉公平、公正，已依法對古秀英提起當選無效之訴。"
+          ]
+        }
+      ],
+      "importance_score": 44.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "中市議員涉賄選 中檢起訴書指拜票塞錢選民褲袋",
+            "url": "https://www.cna.com.tw/news/aloc/202612260132.aspx",
+            "published_at": "2026-12-26T18:35:45+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "藍議員古秀英就職駁賄選 檢秀證據：暗巷塞2千、選民將「鈔票照」傳群組",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8168914d9e8ec5203f70b5ee19&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2597%258D%25E8%25AD%25B0%25E5%2593%25A1%25E5%258F%25A4%25E7%25A7%2580%25E8%258B%25B1%25E5%25B0%25B1%25E8%2581%25B7%25E9%25A7%2581%25E8%25B3%2584%25E9%2581%25B8-%25E6%25AA%25A2%25E7%25A7%2580%25E8%25AD%2589%25E6%2593%259A-%25E6%259A%2597%25E5%25B7%25B7%25E5%25A1%259E2%25E5%258D%2583-%25E9%2581%25B8%25E6%25B0%2591%25E5%25B0%2587-%25E9%2588%2594%25E7%25A5%25A8%25E7%2585%25A7-094930106.html&c=6236722389158521562&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 01:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.sScQo5sTdixAfZ1NaI0nBQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "古秀英涉賄選就職喊無中生有！中檢秀證據：暗巷塞老婦2000元",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8168914d9e8ec5203f70b5ee19&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25A4%25E7%25A7%2580%25E8%258B%25B1%25E6%25B6%2589%25E8%25B3%2584%25E9%2581%25B8%25E5%25B0%25B1%25E8%2581%25B7%25E5%2596%258A%25E7%2584%25A1%25E4%25B8%25AD%25E7%2594%259F%25E6%259C%2589-%25E4%25B8%25AD%25E6%25AA%25A2%25E7%25A7%2580%25E8%25AD%2589%25E6%2593%259A-%25E6%259A%2597%25E5%25B7%25B7%25E5%25A1%259E%25E8%2580%2581%25E5%25A9%25A62000%25E5%2585%2583-084513639.html&c=1555186518856168546&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Qr8-4LBIlSIa7ei6OlyJSw&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "喊冤「無中生有」遭打臉！中市議員涉賄選 塞2千進選民褲袋全被拍",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8168914d9e8ec5203f70b5ee19&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7321%2f9963780&c=14306905948933630646&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 20:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Kh61uqG4MgkNgI_K2tNXcA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "議員宣誓喊冤沒賄選！檢打臉：2千塞口袋 她收錢還拍照傳群組",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8257c14b7b954c3a3ed42d9077&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%25AD%25B0%25E5%2593%25A1%25E5%25AE%25A3%25E8%25AA%2593%25E5%2596%258A%25E5%2586%25A4%25E6%25B2%2592%25E8%25B3%2584%25E9%2581%25B8-%25E6%25AA%25A2%25E6%2589%2593%25E8%2587%2589-2%25E5%258D%2583%25E5%25A1%259E%25E5%258F%25A3%25E8%25A2%258B-%25E5%25A5%25B9%25E6%2594%25B6%25E9%258C%25A2%25E9%2582%2584%25E6%258B%258D%25E7%2585%25A7%25E5%2582%25B3%25E7%25BE%25A4%25E7%25B5%2584%2far-AA2klUr7&c=4972914802576417265&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 20:05:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.HCNeiB0RcVU2oVRDvd-lQA&pid=News"
+          },
+          {
+            "source": "太報 TaiSounds",
+            "title": "藍議員古秀英就職駁賄選 檢秀證據：暗巷塞2千、選民將「鈔票照」傳群組",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f9e8257c14b7b954c3a3ed42d9077&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f317456&c=13128720227032193762&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 19:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.dlgJRH4-NeovHX9ixp1cpA&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_食藥署_瘦瘦針",
       "title": "瘦瘦針恐增視神經病變風險 食藥署啟動42張藥證再評估",
