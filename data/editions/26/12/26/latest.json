@@ -1,8 +1,77 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T19:00:45+08:00",
+  "updated_at": "2026-12-26T19:30:45+08:00",
   "editions": [
+    {
+      "fp": "1226_盧秀燕_訪美",
+      "title": "前台中市長盧秀燕啟動聽台灣之旅 首站基隆談藍白合作與提名時程",
+      "category": "政治",
+      "tag": "政壇動態",
+      "published_at": "2026-12-26T19:13:36+08:00",
+      "background": "前台中市長盧秀燕卸任後，於26日正式展開「聽台灣之旅」，首站回到故鄉基隆，拜會基隆市長謝國樑、副市長邱佩琳及立委林沛祥，並與地方跨黨派民代交流。此行中，盧秀燕公開表態力挺藍白合作，直言在野整合絕對是一條正確的道路。針對外界關注的2028年總統大選布局與其參選意願，盧秀燕受訪時未明確鬆口表態，但針對選舉時程提出建言，強調國民黨總統人選提名「宜早不宜晚」，並指出距離總統與立委選舉只剩一年多，時間相當急迫，各政黨都應及早準備。此外，盧秀燕也證實，卸任前夕已接獲美國在台協會（AIT）處長谷立言的邀請將安排訪美，相關動向備受外界關注與聯想。",
+      "image": "http://www.bing.com/th?id=ONUT.1dxL2xMLUqgebY5aeUqNgQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "盧秀燕",
+          "points": [
+            "藍白合作與在野整合絕對是一條正確的道路。",
+            "國民黨總統人選提名宜早不宜晚，距離選舉只剩一年多，時間相當急迫，各政黨應及早準備。",
+            "證實接獲美國在台協會處長谷立言邀請訪美。"
+          ]
+        }
+      ],
+      "google_hot_rank": 3,
+      "importance_score": 32.9,
+      "google_hot_score": 18.46,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "盧秀燕證實獲AIT邀請訪美 啟動聽台灣之旅首赴基隆",
+            "url": "https://news.pts.org.tw/article/841783",
+            "published_at": "2026-12-26T19:13:36+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "盧秀燕證實獲AIT邀請訪美 啟動聽台灣之旅首赴基隆",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5abd4fb43d0a0c981ccd8545354&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841783&c=748030454901353353&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:13:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1dxL2xMLUqgebY5aeUqNgQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2028總統大選，盧秀燕表態了！拋國民黨重返執政3關鍵 她一句話建言黨中央",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5abd4fb43d0a0c981ccd8545354&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E8%25A1%25A8%25E6%2585%258B%25E4%25BA%2586-%25E6%258B%258B%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E9%2587%258D%25E8%25BF%2594%25E5%259F%25B7%25E6%2594%25BF3%25E9%2597%259C%25E9%258D%25B5-%25E5%25A5%25B9-%25E5%258F%25A5%25E8%25A9%25B1%25E5%25BB%25BA%25E8%25A8%2580%25E9%25BB%25A8%25E4%25B8%25AD%25E5%25A4%25AE-102752594.html&c=6911015902784623441&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 02:27:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LO4C7f13QVOqt48ZSXq0BQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "「聽台灣之旅」盧秀燕首站回故鄉 力挺藍白合「絕對正確」 喊2028提名宜早不宜晚",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5abd4fb43d0a0c981ccd8545354&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%2581%25BD%25E5%258F%25B0%25E7%2581%25A3%25E4%25B9%258B%25E6%2597%2585-%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E9%25A6%2596%25E7%25AB%2599%25E5%259B%259E%25E6%2595%2585%25E9%2584%2589-%25E5%258A%259B%25E6%258C%25BA%25E8%2597%258D%25E7%2599%25BD%25E5%2590%2588-%25E7%25B5%2595%25E5%25B0%258D%25E6%25AD%25A3%25E7%25A2%25BA-%25E5%2596%258A2028%25E6%258F%2590%25E5%2590%258D%25E5%25AE%259C%25E6%2597%25A9%25E4%25B8%258D%25E5%25AE%259C%25E6%2599%259A-080100240.html&c=2266969000243618337&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 00:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.n_SNfhwKuup__Ct73OGlKQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "AIT電文點名這家台廠！涉2億美元輝達晶片走私 美商務部急拉黑",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5aca78c4f528c0e5db14cd3b625&url=https%3a%2f%2ftw.news.yahoo.com%2fait%25E9%259B%25BB%25E6%2596%2587%25E9%25BB%259E%25E5%2590%258D%25E9%2580%2599%25E5%25AE%25B6%25E5%258F%25B0%25E5%25BB%25A0-%25E6%25B6%25892%25E5%2584%2584%25E7%25BE%258E%25E5%2585%2583%25E8%25BC%259D%25E9%2581%2594%25E6%2599%25B6%25E7%2589%2587%25E8%25B5%25B0%25E7%25A7%2581-%25E7%25BE%258E%25E5%2595%2586%25E5%258B%2599%25E9%2583%25A8%25E6%2580%25A5%25E6%258B%2589%25E9%25BB%2591-094800604.html&c=14399758905270575857&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 01:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6aG-j6JunaFRN9iuLvn3ug&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "AIT半年前就示警！1台企遭美列黑名單",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5aca78c4f528c0e5db14cd3b625&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2fait%25E5%258D%258A%25E5%25B9%25B4%25E5%2589%258D%25E5%25B0%25B1%25E7%25A4%25BA%25E8%25AD%25A6-1%25E5%258F%25B0%25E4%25BC%2581%25E9%2581%25AD%25E7%25BE%258E%25E5%2588%2597%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE%2far-AA2jWNju&c=4631121752259721508&mkt=zh-tw",
+            "published_at": "Sun, 20 Dec 2026 02:23:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hT_q0wlmYlF1AAb3OBGMcg&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_台中市議員_古秀英",
       "title": "台中市議員古秀英涉現金買票遭起訴 檢方公布細節並提當選無效",
@@ -785,6 +854,90 @@
   ],
   "digests": [
     {
+      "fp": "1226_美軍艦_古巴",
+      "title": "美軍艦現蹤古巴外海 川普稱將評估動武",
+      "category": "國際",
+      "tag": "國際局勢",
+      "published_at": "2026-12-26T19:20:15+08:00",
+      "background": "一艘美國軍艦於平安夜現蹤古巴外海，川普表示將評估是否對古巴動武，古巴政府已加強戰備，區域局勢緊張。",
+      "image": "http://www.bing.com/th?id=ONUT.2cQ1Tbrg9UdvKBVr2zK1zg&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "美軍艦平安夜現蹤古巴外海 離海岸僅約12公里",
+            "url": "https://news.pts.org.tw/article/841775",
+            "published_at": "2026-12-26T19:20:15+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "美軍艦平安夜現蹤古巴外海 離海岸僅約12公里",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5ad8d484eb68e9ae1bdc85cc2df&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841775&c=5927964824450482369&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:20:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.2cQ1Tbrg9UdvKBVr2zK1zg&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "真的要打? 美軍艦被抓現身古巴外海 川普態度曝...",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5ad8d484eb68e9ae1bdc85cc2df&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%259C%259F%25E7%259A%2584%25E8%25A6%2581%25E6%2589%2593-%25E7%25BE%258E%25E8%25BB%258D%25E8%2589%25A6%25E8%25A2%25AB%25E6%258A%2593%25E7%258F%25BE%25E8%25BA%25AB%25E5%258F%25A4%25E5%25B7%25B4%25E5%25A4%2596%25E6%25B5%25B7-%25E5%25B7%259D%25E6%2599%25AE%25E6%2585%258B%25E5%25BA%25A6%25E6%259B%259D%2far-AA2km7dU&c=15000630069086911828&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:00:34 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UVGHS9lz5u6T0C_5vtr7Xg&pid=News"
+          },
+          {
+            "pid": "cna",
+            "title": "美國軍艦現蹤古巴外海軍事打擊疑慮升溫| 國際 - 中央社 CNA",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Ba0lnWkdHN0RFQ0NnZGFEdkxJRks3OUJ4elJHM3BEY2RNT1R6N0Z1T1hNN1BmYWQyaUFrNDZ0SVRESjRuSFNoQmMzbWloYXdteFhXcWZhS09YaWI5REI4?oc=5",
+            "published_at": "Sat, 26 Dec 2026 04:14:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_半導體_技術竊密",
+      "title": "防堵技術外流 檢方7年處理逾60起中資挖角案",
+      "category": "社會",
+      "tag": "科技安全",
+      "published_at": "2026-12-26T19:07:43+08:00",
+      "background": "紐約時報報導中方透過間諜與隱匿中資身分挖角台灣人才，新竹檢方過去7年處理超過60起相關案件，學者示警中小型科技企業為防堵破口。",
+      "image": "http://www.bing.com/th?id=ONUT.TdCZrJgDHbIPY7oCMmkKqQ&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "7年來查逾60件中藉挖角竊機密 學者籲政府強化跨部會合作",
+            "url": "https://news.pts.org.tw/article/841766",
+            "published_at": "2026-12-26T19:07:43+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ltn",
+            "title": "印度晶片夢遇大麻煩！業者看重台積電 疾呼在台設「半導體大使館」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5ad4da648f9b6506a0d849c7306&url=https%3a%2f%2fec.ltn.com.tw%2farticle%2fbreakingnews%2f5684588&c=14741979590238068230&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.TdCZrJgDHbIPY7oCMmkKqQ&pid=News"
+          },
+          {
+            "pid": "gvm",
+            "title": "半導體ETF今年漲逾五成，2027還能追嗎？法人點名4大AI主題接棒",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5ad4da648f9b6506a0d849c7306&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f135615&c=13881613354563842435&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 02:41:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.CMyEPlJLTq5pRZ44fWzkVg&pid=News"
+          },
+          {
+            "pid": "ltn",
+            "title": "印度晶片夢遇大麻煩！業者看重台積電 疾呼在台設「半導體大使館」 - 自由財經",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1hSW5lY2F6WnBQbDVnY0htbnFoX05yS1lRY3JUWWtSQ1d3bktaMnV4SHQtdFg1WDJyU25zbGZpcndsdGUzYmJwcVE5Q2liTGQ4OGJDSnJnWnY3ZXkzRzJV0gFkQVVfeXFMTWZYbVV5cnZHcXBWT1lPTE1fLXZKQnY4OG12Q1BmR3RGZjExZVVwVWxOZkxteVRIeEZPc3o3Ymc2YmtkcWpHWjUwQ0FMWk5zd3oySlhkS2ZNbkd2eFBzTTc1Nmp5RQ?oc=5",
+            "published_at": "Sat, 26 Dec 2026 11:00:47 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "1226_台88線_車禍",
       "title": "台88線墾丁快線追撞砂石車 釀1死9傷事故",
       "category": "社會",
@@ -824,6 +977,50 @@
             "title": "台88線追撞！遊覽車撞爛 駕駛一度受困、8乘客受傷 - 東森新聞",
             "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBZRGtJeEx6TlV2M0d0RzBOTlktcThSMFRVSnJFelI2RmcwZjdmcVdOSEktaTlsSU4xLVFuUF94a3RjWG5pSnRtdzVDU3V5WnBMaHJ4UHFn?oc=5",
             "published_at": "Sat, 26 Dec 2026 07:13:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_長榮航空_偷拍",
+      "title": "長榮飛仙台航班驚傳台籍乘客偷拍空姐",
+      "category": "社會",
+      "tag": "民生治安",
+      "published_at": "2026-12-26T17:03:51+08:00",
+      "background": "長榮航空飛往仙台航班發生台籍乘客偷拍空服員事件，降落後遭日本警方帶走調查，航班因此延誤。",
+      "image": "http://www.bing.com/th?id=ONUT.tIsjeAs4V_dN9YZh234mIw&pid=News",
+      "google_hot_rank": 4,
+      "importance_score": 28.4,
+      "google_hot_score": 17.71,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "機上有狼？長榮飛仙台航班驚傳「台籍乘客偷拍空姐」 降落後下場曝光",
+            "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxOOTV0NHZyZnNSV0NyRGlZVWxQZEl3YTVOVzd3OFdTU1RaM3hzYnI3aENvY3VSTmNhdFVIVFZQRDNTRXNHelUzdnBGUkEwOFhNMFB0VWd1S3V6cUVkTDd1MXVWWkQta2RRMElCOHVQaHhfRXJVamZxMy1OUXJzNnZBdmFMaWQ4OFJuY3VzQ1dQNDVNb3F3Z2o2Q2VyQTFYcl8xbGR1eGMwNjNhQkxLU29jU1pOUnJTem9IRy1hY2hXVGRvNXRQc2lBa2g5M09ZaUgtUmpUUS1ndVk0RVN2ZnNjMVp2SU5YQVllYWdYeFdFeVp2ekE4WXMyTDNrN0FaZ2tfMGxEQjR2eENycXJfUVdzU2I1NWNiQzZtTlp1QXJmVUhEaTUyTWd2UU8zQnI4alBtYm5kSUdwTzZINEpSWlZPYWk2di11emZWVk15NzdYX1V3bGhITkpuNlA4QWVpekI4aE93M3JXa1FPNzZZcVVGYmpkM1NpQm8zVTNncFNoX1JySGlzWElEZXdUbW94M0w0N1ZPNzBkUjM1NDJoRzV5a1ZzajJ6dXc?oc=5",
+            "published_at": "2026-12-26T17:03:51+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "長榮航空驚見偷拍狼！台籍男趁空姐送餐尾隨下手 抵日後遭日警帶離",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5ae917047a7a41b12b5ff3243ca&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2595%25B7%25E6%25A6%25AE%25E8%2588%25AA%25E7%25A9%25BA%25E9%25A9%259A%25E8%25A6%258B%25E5%2581%25B7%25E6%258B%258D%25E7%258B%25BC-%25E5%258F%25B0%25E7%25B1%258D%25E7%2594%25B7%25E8%25B6%2581%25E7%25A9%25BA%25E5%25A7%2590%25E9%2580%2581%25E9%25A4%2590%25E5%25B0%25BE%25E9%259A%25A8%25E4%25B8%258B%25E6%2589%258B-%25E6%258A%25B5%25E6%2597%25A5%25E5%25BE%258C%25E9%2581%25AD%25E6%2597%25A5%25E8%25AD%25A6%25E5%25B8%25B6%25E9%259B%25A2-104100577.html&c=5251862214064899416&mkt=zh-tw",
+            "published_at": "Sat, 26 Dec 2026 02:41:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.tIsjeAs4V_dN9YZh234mIw&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "屢勸不聽！台籍旅客搭長榮飛仙台「偷拍空服員」 降落後遭航警帶離",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fa5ae917047a7a41b12b5ff3243ca&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9963779&c=1895335544594461895&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:05:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.dN-j0kKfZf3MxHvjA0IXNw&pid=News"
+          },
+          {
+            "source": "FTNN 新聞網",
+            "title": "長榮航空驚見偷拍狼！台籍男趁空姐送餐尾隨下手 抵日後遭日警帶離 - FTNN 新聞網",
+            "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1kMDFLQzZCV2Y0ZWhTVVdSY192ZlFoeUszNmIzTmd4Sm5JT0VmNGdFdnQzd1BvX0l4WUtMbUdtUzNIeTBtblZRejNfYw?oc=5",
+            "published_at": "Sat, 26 Dec 2026 10:41:00 GMT"
           }
         ]
       }
