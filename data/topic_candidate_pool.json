@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:30:55+08:00",
+  "updated_at": "2026-12-26T17:00:46+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -1406,6 +1406,30 @@
       ],
       "updated_at": "2026-12-24T09:00:46+08:00"
     },
+    "1226_寒流低溫_特報": {
+      "key": "1226_寒流低溫_特報",
+      "fp": "1226_寒流低溫_特報",
+      "title": "寒流發威全台低溫特報 氣象專家示警最冷時刻未到",
+      "summary": "寒流南下影響，全台19縣市發布低溫特報，部分地區恐跌破6度。氣象專家鄭明典示警斷崖式降溫，提醒農漁民加強防寒，長者注意保暖。",
+      "category": "民生",
+      "tag": "氣象預報",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ESmFsVnNMcHpQRF9rZHpnRHZOWGtTeEJPdHg2Q3FxeFlNblZOTEVaNnVWdVZYbkJlZWNxSTRBbjBMSi13eWNUVVdyN3VhQQ?oc=5",
+      "published_at": "2026-12-26T11:51:00+08:00",
+      "weight": 9.31,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "TVBS新聞",
+        "聯合新聞網",
+        "NOWnews今日新聞",
+        "UDN"
+      ],
+      "keywords": [
+        "寒流",
+        "低溫特報"
+      ],
+      "updated_at": "2026-12-26T17:00:46+08:00"
+    },
     "1222_美晶片管制_眾院法案": {
       "key": "1222_美晶片管制_眾院法案",
       "fp": "1222_美晶片管制_眾院法案",
@@ -2734,6 +2758,33 @@
       ],
       "updated_at": "2026-12-25T06:30:38+08:00"
     },
+    "1226_民眾黨_張雪如": {
+      "key": "1226_民眾黨_張雪如",
+      "fp": "1226_民眾黨_張雪如",
+      "title": "彰化縣議長選舉跑票挺藍 民眾黨火速決議開除張雪如黨籍",
+      "summary": "全國各縣市議會於近期舉行正副議長選舉，其中彰化縣議會選舉競爭激烈，國民黨內部分裂，議長選舉由國民黨團提名的曾溫泉，對上國民黨籍前副議長許原龍，最終許原龍在綠營支持下勝出。根據TVBS新聞網與ETtoday新聞雲報導，民…",
+      "category": "政治",
+      "tag": "黨紀處分",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qbnlMcmFDWmVQZ1ZZRHI5RjRRS0l1NkFTR1U4U1NQaGlzRXhpdjFTMXZJUk9rcUpkWkxuRXVWTThEbkktdkVsMVVQLWExNjZ0RXYyQ0tJaE1ReURyV1IxNTh5VjN6REQtWFHSAW9BVV95cUxNV2hCS0h3TXhqMGh3MDJ4VnlaVTZfaEdxeWxhMFUwNFdENGFTTmp2X3JNY0FDblJUaGJHYXc4dU14NC1wMDlITUMwLWRTS0RUTUg1SkdIQkF5YjB1MzFTVmU3MXhVVDlfUFFnU3o3M0k?oc=5",
+      "published_at": "2026-12-26T09:14:22+08:00",
+      "weight": 5.92,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "自由時報",
+        "中央社",
+        "TVBS新聞網",
+        "ETtoday新聞雲 on MSN",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "keywords": [
+        "民眾黨",
+        "張雪如",
+        "除名"
+      ],
+      "updated_at": "2026-12-26T17:00:46+08:00"
+    },
     "1222_國軍上將_人事異動": {
       "key": "1222_國軍上將_人事異動",
       "fp": "1222_國軍上將_人事異動",
@@ -3816,53 +3867,6 @@
         "李俊諭"
       ],
       "updated_at": "2026-12-25T14:00:47+08:00"
-    },
-    "1223_國防部_共機擾台": {
-      "key": "1223_國防部_共機擾台",
-      "fp": "1223_國防部_共機擾台",
-      "title": "國防部：18架次共機越中線配合共艦戰備警巡 國軍嚴密監控",
-      "summary": "國防部表示，自中午12時15分起，陸續偵獲中共各型主、輔戰機及無人機計22架次出海，其中18架次逾越海峽中線，進入台灣北部、中部、西南及東部空域，配合共艦假所謂「聯合戰備警巡」之名，持續騷擾台灣周邊空、海域。根據軍方統…",
-      "category": "政治",
-      "tag": "共機擾台",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1059273",
-      "published_at": "2026-12-23T18:38:48+08:00",
-      "weight": 3.38,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "中央廣播電臺 Rti",
-        "中央社 on MSN",
-        "公視新聞網 PNN",
-        "Yahoo奇摩新聞",
-        "news.nextapple"
-      ],
-      "keywords": [
-        "共機",
-        "國防部"
-      ],
-      "updated_at": "2026-12-23T19:00:54+08:00"
-    },
-    "1223_國際影星_克林伊斯威特": {
-      "key": "1223_國際影星_克林伊斯威特",
-      "fp": "1223_國際影星_克林伊斯威特",
-      "title": "美國傳奇影星克林伊斯威特辭世 享壽96歲",
-      "summary": "美國老牌影星克林伊斯威特於22日辭世，享壽96歲。他以硬漢牛仔形象聞名，後轉戰幕後執導，曾四度榮獲奧斯卡金像獎，影壇各界紛紛表達哀悼。",
-      "category": "國際",
-      "tag": "國際影壇",
-      "url": "https://www.rti.org.tw/news?uid=3&pid=1059159",
-      "published_at": "2026-12-23T11:31:00+08:00",
-      "weight": 3.25,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央廣播電臺 Rti",
-        "經濟日報",
-        "Yahoo新聞"
-      ],
-      "keywords": [
-        "國際影星 克林伊斯威特"
-      ],
-      "updated_at": "2026-12-23T12:01:00+08:00"
     }
   }
 }
