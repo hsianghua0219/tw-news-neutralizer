@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T16:00:58+08:00",
+  "updated_at": "2026-12-26T16:30:55+08:00",
   "editions": [
     {
       "fp": "1226_食藥署_瘦瘦針",
@@ -617,6 +617,50 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_台鐵_柳營站出軌",
+      "title": "台鐵新自強號台南柳營站出軌 車廂受損單線通車",
+      "category": "社會",
+      "tag": "交通公安",
+      "published_at": "2026-12-26T15:50:22+08:00",
+      "background": "台鐵132次新自強號於台南柳營站發生出軌事故，疑似撞擊月台導致車廂變形受損，目前該路段採單線雙向通車，事故原因與影響範圍待台鐵進一步調查說明。",
+      "image": "http://www.bing.com/th?id=ONUT.pz3XYJVxAar07qo9OVwHSA&pid=News",
+      "google_hot_rank": 1,
+      "importance_score": 36.0,
+      "google_hot_score": 20.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "車廂顯示器被震落！台鐵新自強號傳撞月台出軌 相關路段單線雙向通車",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9HYUtrSFZiTmdSU2ZpZ0J2N1BtbEVDTUMwTVQ3R2ltZU5mRmotbWlrMjM0VE9SbElUZks5NUxVMmE2RUlON3BEb2JIX3I5Z3Bm0gFWQVVfeXFMUG5WWFFqRDNwY2YwYVNydkZjZExtRXFzaTJzS3FwdjhSU3ZPM3ZlcVE5UFdSMnM5aUwyQU4zOUlpQkQzV0Vxb1BPaWxmaXo2V2otZXp5d0E?oc=5",
+            "published_at": "2026-12-26T15:50:22+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ctinews",
+            "title": "台鐵132次自強號於柳營站出軌！月台慘被波及 改單線雙向行車",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f7cc164484049beb4c25c5906f4c9&url=https%3a%2f%2fctinews.com%2fnews%2fitems%2fogxwMOwoWG&c=10456402363827308158&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 18:16:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.pz3XYJVxAar07qo9OVwHSA&pid=News"
+          },
+          {
+            "pid": "businessweekly",
+            "title": "2027台鐵高鐵訂票時間》春節1/4開賣！連假車票、清票、搶票攻略一次看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f7cc164484049beb4c25c5906f4c9&url=https%3a%2f%2fwww.businessweekly.com.tw%2ffocus%2fblog%2f3023840&c=7211172484892922535&mkt=zh-tw",
+            "published_at": "Tue, 22 Dec 2026 14:53:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.lHPmZLhKaYW7nAp4k_Ub4Q&pid=News"
+          },
+          {
+            "source": "Yahoo新聞",
+            "title": "台鐵新自強132次驚傳出軌！柳營站月台遭撞擊、車廂變形 - Yahoo新聞",
+            "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNdTdWck5Jcjl6T3RNcTJxLUdwbTlrUlBTMDVjVzM1RmhZWUVrMGdwQ09LR29YOHFNTVdUYlZJbEF5d2tnaldRVTZBejVJSkE0cVhkRmo1QlJKSEdlZ0doNF9KNldyM3pIYU1lc0xvekc5MHJiZW5idWo0cW5mUEdXR3NCbEhvOXBodndiSHp0U2toeW5lQURSZ29VeFpmODgxd1lvU0pjU1hRUzVwNmxJa1g5VHZ5NzNtN2JCYmRDaVNSeXU4WXc0SFdPMldUSnkzTVZyQ1JTQ3BRb1FCeXBKS2lUTnl3U0t1czM4a3N6VnMzNFd1ZHZuZnRRdGROeDlscWllSmVMVjNoSnhvYUF6c09Cc3Ywb2FQSldCSGZlSnl4cklYbm5DbkJrcDJackMwRF9ISVE3WDdjLXFieU1MNVFIdFBXeWw5QkNpZTZBREJZc01wTkxPaV9kLXFUN1d2Z3c?oc=5",
+            "published_at": "Sat, 26 Dec 2026 07:57:01 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_南韓核動力潛艦_李在明",
       "title": "南韓啟動核動力潛艦建造作業 正與美協商燃料供應",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:00:58+08:00",
+  "updated_at": "2026-12-26T16:30:55+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -1356,6 +1356,31 @@
         "車禍"
       ],
       "updated_at": "2026-12-23T19:00:54+08:00"
+    },
+    "1226_台鐵_柳營站出軌": {
+      "key": "1226_台鐵_柳營站出軌",
+      "fp": "1226_台鐵_柳營站出軌",
+      "title": "台鐵新自強號台南柳營站出軌 車廂受損單線通車",
+      "summary": "台鐵132次新自強號於台南柳營站發生出軌事故，疑似撞擊月台導致車廂變形受損，目前該路段採單線雙向通車，事故原因與影響範圍待台鐵進一步調查說明。",
+      "category": "社會",
+      "tag": "交通公安",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9HYUtrSFZiTmdSU2ZpZ0J2N1BtbEVDTUMwTVQ3R2ltZU5mRmotbWlrMjM0VE9SbElUZks5NUxVMmE2RUlON3BEb2JIX3I5Z3Bm0gFWQVVfeXFMUG5WWFFqRDNwY2YwYVNydkZjZExtRXFzaTJzS3FwdjhSU3ZPM3ZlcVE5UFdSMnM5aUwyQU4zOUlpQkQzV0Vxb1BPaWxmaXo2V2otZXp5d0E?oc=5",
+      "published_at": "2026-12-26T15:50:22+08:00",
+      "weight": 9.5,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "UDN",
+        "中天新聞網",
+        "商業周刊",
+        "Yahoo新聞"
+      ],
+      "keywords": [
+        "台鐵",
+        "出軌",
+        "柳營站"
+      ],
+      "updated_at": "2026-12-26T16:30:55+08:00"
     },
     "1224_氣象署_寒流低溫": {
       "key": "1224_氣象署_寒流低溫",
@@ -3838,31 +3863,6 @@
         "國際影星 克林伊斯威特"
       ],
       "updated_at": "2026-12-23T12:01:00+08:00"
-    },
-    "1224_賴清德_韓國瑜": {
-      "key": "1224_賴清德_韓國瑜",
-      "fp": "1224_賴清德_韓國瑜",
-      "title": "賴清德邀請立法院長韓國瑜任特使 規劃明年1月率跨黨派訪團赴馬紹爾",
-      "summary": "總統府今天宣布，為回應馬紹爾群島共和國總統海妮與國會議長瓦西之邀，總統賴清德已邀請立法院長韓國瑜擔任總統特使，預計於明年1月14日至16日率領跨黨派訪團訪問馬紹爾群島，出席該國新國會大樓啟用典禮。賴總統強調，外交工作是…",
-      "category": "政治",
-      "tag": "外交特使",
-      "url": "https://www.cna.com.tw/news/aipl/202612240271.aspx",
-      "published_at": "2026-12-24T17:45:46+08:00",
-      "weight": 3.25,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "工商時報",
-        "聯合新聞網",
-        "中時新聞網"
-      ],
-      "keywords": [
-        "賴清德",
-        "韓國瑜",
-        "馬紹爾"
-      ],
-      "updated_at": "2026-12-24T18:00:47+08:00"
     }
   }
 }
