@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T14:00:50+08:00",
+  "updated_at": "2026-12-26T14:30:54+08:00",
   "editions": [
     {
       "fp": "1226_食藥署_瘦瘦針",
@@ -617,6 +617,48 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_南韓核動力潛艦_李在明",
+      "title": "南韓啟動核動力潛艦建造作業 正與美協商燃料供應",
+      "category": "國際",
+      "tag": "南韓軍事",
+      "published_at": "2026-12-26T14:06:05+08:00",
+      "background": "南韓總統李在明宣布已啟動核動力潛艦建造程序，目前正進行細部設計並籌措預算，同時持續與美國協商以取得關鍵核燃料供應。",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "importance_score": 28.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "[國際] 南韓著手打造核動力潛艦 持續與美協商燃料供應",
+            "url": "https://www.rti.org.tw/news?uid=3&pid=1059808",
+            "published_at": "2026-12-26T14:06:05+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cts",
+            "title": "南韓著手打造核動力潛艦 持續與美協商燃料供應",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5f35772d48b6a0629ea06ae5f3c6&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612263116112.html&c=6130877390703691315&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 15:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "李在明談國防自主、核潛艦！川普喊撤駐韓美軍 預告明年見金正恩",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f5f35772d48b6a0629ea06ae5f3c6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%259D%258E%25E5%259C%25A8%25E6%2598%258E%25E8%25AB%2587%25E5%259C%258B%25E9%2598%25B2%25E8%2587%25AA%25E4%25B8%25BB-%25E6%25A0%25B8%25E6%25BD%259B%25E8%2589%25A6-%25E5%25B7%259D%25E6%2599%25AE%25E5%2596%258A%25E6%2592%25A4%25E9%25A7%2590%25E9%259F%2593%25E7%25BE%258E%25E8%25BB%258D-%25E9%25A0%2590%25E5%2591%258A%25E6%2598%258E%25E5%25B9%25B4%25E8%25A6%258B%25E9%2587%2591%25E6%25AD%25A3%25E6%2581%25A9%2far-AA2jUgTI&c=37818691963732312&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 05:57:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.WutF0ZI6-scyQEFkiIouRw&pid=News"
+          },
+          {
+            "source": "品傳媒",
+            "title": "南韓核動力潛艦啟動建造程序 李在明：持續與美協商取得濃縮鈾燃料 - 品傳媒",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9VREhMa2FldHNjcEU4eVhzMXRMMmVWMnhhbk4xMjBrb1VhSmNnUVkxanVBbVFrdmdMME9UQjQyTWs5T0JNbjJFRWJxbnQ2TXM?oc=5",
+            "published_at": "Sat, 26 Dec 2026 04:54:36 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_雲林縣_寒害防範",
       "title": "強烈冷氣團襲台 雲林農漁民啟動防寒措施",
