@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T12:30:44+08:00",
+  "updated_at": "2026-12-26T13:00:50+08:00",
   "editions": [
     {
       "fp": "1226_海陸中尉_職場霸凌",
@@ -496,6 +496,44 @@
       }
     },
     {
+      "fp": "1226_日本北海道_暴風雪",
+      "title": "日本北海道暴風雪交通大亂 影響多班航班與鐵路運行",
+      "category": "國際",
+      "tag": "國際交通",
+      "published_at": "2026-12-26T10:53:44+08:00",
+      "background": "日本北海道遭遇強烈暴風雪，導致JR列車停駛、機場多班航班取消，影響包含台灣旅客在內的大量交通行程。",
+      "image": "http://www.bing.com/th?id=ONUT.-9w8LeLTFha6GdRb6y2oKg&pid=News",
+      "google_hot_rank": 5,
+      "importance_score": 19.9,
+      "google_hot_score": 16.96,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "北海道暴風雪交通大亂！JR部分列車停駛、航班取消台遊客崩潰：回得了台灣嗎| 世界萬象| 全球",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10aHdSMUZCUGxqajNOblJHWWxDNGVMMlFTRnZBaEROdEl6UVY2Y2ZVeUc1TTZCQ25hWXJZelpxcTh3NXRLbG90WGZKbDgzdjJl?oc=5",
+            "published_at": "2026-12-26T10:53:44+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "北海道暴風雪交通大亂！JR部分列車停駛、航班取消 台遊客崩潰：回得了台灣嗎",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f4a2f2a3c486083623761f0e5e26d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6812%2f9963199&c=234484574646734571&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 12:53:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.-9w8LeLTFha6GdRb6y2oKg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "暴風雪襲擊北海道！JR、機場巴士停駛 網友哭喊：百萬夜景沒了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f4a2f2a3c486083623761f0e5e26d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259A%25B4%25E9%25A2%25A8%25E9%259B%25AA%25E8%25A5%25B2%25E6%2593%258A%25E5%258C%2597%25E6%25B5%25B7%25E9%2581%2593-jr-%25E6%25A9%259F%25E5%25A0%25B4%25E5%25B7%25B4%25E5%25A3%25AB%25E5%2581%259C%25E9%25A7%259B-%25E7%25B6%25B2%25E5%258F%258B%25E5%2593%25AD%25E5%2596%258A-%25E7%2599%25BE%25E8%2590%25AC%25E5%25A4%259C%25E6%2599%25AF%25E6%25B2%2592%25E4%25BA%2586-041900323.html&c=3077046680212652874&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.B7Z0Rkk44c1B1aAWSO_9NA&pid=News"
+          }
+        ]
+      }
+    },
+    {
       "fp": "1226_外交部_聖多美",
       "title": "聖多美散布一中謬論 外交部：台灣主權獨立互不隸屬",
       "category": "政治",
@@ -571,6 +609,50 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f2e47c27a4223ae91b33f99b9e777&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9963190&c=11919783665470533134&mkt=zh-tw",
             "published_at": "Fri, 25 Dec 2026 12:36:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT._njC784lkttlco981276Ug&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_阪神虎_來台熱身賽",
+      "title": "日職阪神虎隊有意於2028年來台進行季前熱身賽",
+      "category": "科技",
+      "tag": "體育交流",
+      "published_at": "2026-12-26T09:16:24+08:00",
+      "background": "日職阪神虎隊正與中華職棒洽談，計畫於2028年春季來台進行交流賽，促進台日棒球文化交流。",
+      "image": "http://www.bing.com/th?id=ONUT.bjcvkaKsjkp2tg-i-n3V1g&pid=News",
+      "google_hot_rank": 29,
+      "importance_score": 29.7,
+      "google_hot_score": 2.49,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo運動",
+            "title": "​日職》林威助前東家阪神虎 2028年有意來台打熱身賽",
+            "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOeUpPT3YzX1otT3N1UU5fWldJWFNycmJrNEQ3UlhHNXFBSWY2NkN4Wi1hWkRwNDJxUmtVek5UUDhDdGlPelladTVzOW9vUEJYR1ozdm45RTVKdUpJTTZ1eTBCZG9wWHI4WWlQc1hEOWE1RXlhQU9FbDRmbFhwUjFLMFNzdTY5VUN4RmRRNU0yZ2cyVFh3ZjZxaGJvbVFJR3ZodHdrNHRUZVJrOU9MRnhfR2JRQ1I3R2llNGFSWDl5d2xrRzQ1UjVWaUZ6RkZhTVl4MGJiM0lOUUt1T0UyVkdNZUgtN2c1di1SRXh4SXVISWc4MmNMckkzUmc3bm9FVjBOMFFndWJENzAtM21vNGp6RVdJOU8wSy1GNi1tMDhySlN6ZThCUnVWT0dDMGFJQ1dnNFVHRFV5Skd2b3FOOTduQ3QwcmtkRUU3a1M2NmxqRElYajZG?oc=5",
+            "published_at": "2026-12-26T09:16:24+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "news.videoland",
+            "title": "日職》央聯霸主阪神虎擬2028年來台打熱身賽 台日交流再添新篇章",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f4a3004a4437ba7ea67dc26e65396&url=https%3a%2f%2fnews.videoland.com.tw%2farticle%2f3a3d1087-cb21-4341-87f1-94700021c3ff.html&c=9062488795177358187&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 13:22:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.bjcvkaKsjkp2tg-i-n3V1g&pid=News"
+          },
+          {
+            "source": "tw.sports",
+            "title": "日職》林威助前東家阪神虎 2028年有意來台打熱身賽",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f4a3004a4437ba7ea67dc26e65396&url=https%3a%2f%2ftw.sports.yahoo.com%2fnews%2f%25E6%2597%25A5%25E8%2581%25B7-%25E6%259E%2597%25E5%25A8%2581%25E5%258A%25A9%25E5%2589%258D%25E6%259D%25B1%25E5%25AE%25B6%25E9%2598%25AA%25E7%25A5%259E%25E8%2599%258E-2028%25E5%25B9%25B4%25E6%259C%2589%25E6%2584%258F%25E4%25BE%2586%25E5%258F%25B0%25E6%2589%2593%25E7%2586%25B1%25E8%25BA%25AB%25E8%25B3%25BD-005321909.html&c=18070928582475813019&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.rA6p3a90_givDQ-kWxjiPA&pid=News"
+          },
+          {
+            "source": "TSNA體育新聞團隊",
+            "title": "日職》林威助前東家阪神虎2028年有意來台打熱身賽- 棒球 - TSNA體育新聞團隊",
+            "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1WNFl3dk5aZXlOUlFCN09WckxkZGZmb2U1UUl0N05yNVZXSDh2WUEyWkJ6c2xCVHVLa0Nob2NmeG9ONmpWNmc?oc=5",
+            "published_at": "Sat, 26 Dec 2026 00:53:21 GMT"
           }
         ]
       }
