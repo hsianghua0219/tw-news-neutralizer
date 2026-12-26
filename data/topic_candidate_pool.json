@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T12:01:05+08:00",
+  "updated_at": "2026-12-26T12:30:44+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -2534,6 +2534,31 @@
       ],
       "updated_at": "2026-12-24T20:00:42+08:00"
     },
+    "1226_立委補選_民進黨": {
+      "key": "1226_立委補選_民進黨",
+      "fp": "1226_立委補選_民進黨",
+      "title": "綠營立委補選提名箭在弦上 30日中執會將正式拍板人選",
+      "summary": "在2026年九合一地方選舉落幕後，民進黨共有7席現任區域立委因當選縣市長而須進行立委補選。民進黨於23日召開中常會，發言人吳崢會後表示，立委補選提名已進入緊鑼密鼓階段，黨中央隨後召開協調小組第一次會議，並預計於30日召…",
+      "category": "政治",
+      "tag": "立委補選",
+      "url": "https://news.google.com/rss/articles/CBMijwNBVV95cUxOUnlmOGJiMGYwMnpQeURtelVCenJ0QkRuNWJnV2YwcUp4eFU0ME9RTTRMU3dZWkJxbjhMV090UTc1SGlteHJtTHBfR0o5dFYzQURReXN6eTlFOVp4NlhRSlFmNExTN2VCdmVNOVdJbTJmNW1CQ0VCQVBDZmFHbHVCOU56RTUyWHZaaEJJaUZ2UGQ2SzlIelA4ZTRjb1lZS3dZekloeEdMQzV5Nmx4UWltZEQyUzZhV2N3b2xRdjE4djNURHpUZmNXNF80SmFNR1VOQmhyNTdHSjJlRFNQUXo5dWV6dDFGZ1R2a2JUcG5ZQnM3Z0Q3RElfWEhuWWNOenFxMDVqckM0UVVRck1ua25kZGVKemx4dkFYSVRNZDl5UWxNRi1wUXBQQ1VVWFljWlVlVm0zN1VyeEhpcFlzWTZHdExIQlhmRW9tS3pZTjlXakNZV0ZZMVlCMVNzRDRxRWx1OGZEZnlWcDBoOW0zUFFwdnlYQVVZZTVsa0piMnZtV0tJTThyYnk1ZmxESU5lc2s?oc=5",
+      "published_at": "2026-12-26T09:40:14+08:00",
+      "weight": 6.25,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "自由時報電子報",
+        "Yahoo奇摩新聞",
+        "三立新聞網",
+        "Newtalk新聞"
+      ],
+      "keywords": [
+        "立委補選",
+        "民進黨"
+      ],
+      "updated_at": "2026-12-26T12:30:44+08:00"
+    },
     "1224_海鯤號_海測": {
       "key": "1224_海鯤號_海測",
       "fp": "1224_海鯤號_海測",
@@ -3835,30 +3860,6 @@
         "台南市長"
       ],
       "updated_at": "2026-12-25T12:00:46+08:00"
-    },
-    "1225_金門縣長_陳玉珍": {
-      "key": "1225_金門縣長_陳玉珍",
-      "fp": "1225_金門縣長_陳玉珍",
-      "title": "陳玉珍宣誓就職金門縣長 擘畫黃金十年發展藍圖",
-      "summary": "金門縣新任縣長陳玉珍於12月25日宣誓就職，提出「黃金十年．行動金門」施政規劃，強調將以長遠眼光推動各項建設與發展藍圖。",
-      "category": "社會",
-      "tag": "地方首長",
-      "url": "https://www.cna.com.tw/news/aipl/202612250106.aspx",
-      "published_at": "2026-12-25T13:43:23+08:00",
-      "weight": 3.0,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央通訊社",
-        "聯合新聞網",
-        "ETtoday新聞雲 on MSN",
-        "中央社 CNA"
-      ],
-      "keywords": [
-        "陳玉珍",
-        "金門縣長"
-      ],
-      "updated_at": "2026-12-25T14:00:47+08:00"
     }
   }
 }
