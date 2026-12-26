@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T09:31:02+08:00",
+  "updated_at": "2026-12-26T10:00:42+08:00",
   "count": 150,
   "items": {
     "1223_台股震盪_國家隊護盤": {
@@ -1028,6 +1028,31 @@
         "出口管制"
       ],
       "updated_at": "2026-12-22T07:41:17+08:00"
+    },
+    "1226_彰化議會_正副議長": {
+      "key": "1226_彰化議會_正副議長",
+      "fp": "1226_彰化議會_正副議長",
+      "title": "彰化縣議會正副議長選舉變天 藍綠合作首現跨黨派組合",
+      "summary": "彰化縣議會正副議長選舉落幕，因國民黨內部整合破局，原副議長許原龍獲得民進黨支持，以31票擊敗國民黨提名的曾温泉當選議長；民進黨李俊諭則在第二輪勝出當選副議長，成為彰化縣首位綠營副議長，締造罕見的藍綠合作局面，終結了地方…",
+      "category": "社會",
+      "tag": "地方政治",
+      "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxOMkpVdktUanMyeGEzVklDNXBkMVhmSUs2M3lKaUF2U2ZvdVU4Z19oMkxxYUlRcHc2TzVjVFZDWldzSE84bm44dnJhaG8xY0RIUlVSVHEzMGxaaExvRU1WQjZDTnRTbUFWVThGeGpYV1BqVG5GU0ptTGtuTW5DY2NjOE1jVjNhWVhvX0ljb0M1WU4za3BxUDFqMHBTeUZPVXhZZlJMbzNUcENhRHF4YW5YSUVMTGg5SFduSGRjNHlRcldYcXNpb0kwUGpVZG96MFRpN2p6QUEwbUtubkVYZ0VGYlVIMFl5cFlGc2pyVkU0QTBra3B6S1lYUWJMSmQxS1pYOVNmMFRwRjRrNDJuYzBrdVROcUxqSGI0WkFUVTZXTzhOeVVXd0VDRkZZa3FjZVd2elE2cnliQTdqMS01bnhNbWFHQVZvQ3lteEVDYjYycTB2OEdfZ1ZpNkZxbnZ2UDhmRWxSRWxlZlAycFZSZXd6LW13Y2cwMUdBZXFmNHJpcFJDQWdVWG1GVjFxSWRfTFA2U2pQQ3RtSnNZMHZfMC12Yy1vXzgwaFdfX0tiV0F6R1EyQVRG?oc=5",
+      "published_at": "2026-12-26T08:29:19+08:00",
+      "weight": 11.12,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "Yahoo奇摩新聞",
+        "鏡週刊",
+        "聯合新聞網",
+        "Newtalk新聞 on MSN"
+      ],
+      "keywords": [
+        "彰化議會",
+        "正副議長選舉"
+      ],
+      "updated_at": "2026-12-26T10:00:42+08:00"
     },
     "1219_輝達晶片_華府遊說": {
       "key": "1219_輝達晶片_華府遊說",
@@ -3835,31 +3860,6 @@
         "旅運量"
       ],
       "updated_at": "2026-12-25T15:23:22+08:00"
-    },
-    "1225_刑事局_AI打詐": {
-      "key": "1225_刑事局_AI打詐",
-      "fp": "1225_刑事局_AI打詐",
-      "title": "刑事局打詐誤封合法服務 擬導入AI輔助檢核機制",
-      "summary": "刑事局封鎖假網拍網站時誤觸共用網域，導致LINE Pay等合法平台受影響。警方坦言白名單比對不足，未來將導入AI輔助檢核以降低誤判。",
-      "category": "科技",
-      "tag": "資安防詐",
-      "url": "https://news.pts.org.tw/article/841705",
-      "published_at": "2026-12-25T19:59:23+08:00",
-      "weight": 3.0,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "公視新聞網",
-        "Newtalk新聞",
-        "Yahoo奇摩新聞",
-        "經濟日報"
-      ],
-      "keywords": [
-        "刑事局",
-        "打詐",
-        "AI檢核"
-      ],
-      "updated_at": "2026-12-25T20:30:43+08:00"
     }
   }
 }

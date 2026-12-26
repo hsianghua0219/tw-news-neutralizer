@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T09:31:02+08:00",
+  "updated_at": "2026-12-26T10:00:42+08:00",
   "editions": [
     {
       "fp": "1226_NCC人事案_立法院",
@@ -86,6 +86,88 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f19178d334217946bfd14c19a77b6&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261223701655-430104&c=15255783877245156085&mkt=zh-tw",
             "published_at": "Wed, 23 Dec 2026 09:02:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.tG7anOobic5F4Kf0Opv6pA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_彰化議會_正副議長",
+      "title": "彰化縣議會正副議長選舉變天 藍綠合作首現跨黨派組合",
+      "category": "社會",
+      "tag": "地方政治",
+      "published_at": "2026-12-26T08:29:19+08:00",
+      "background": "彰化縣議會正副議長選舉落幕，因國民黨內部整合破局，原副議長許原龍獲得民進黨支持，以31票擊敗國民黨提名的曾温泉當選議長；民進黨李俊諭則在第二輪勝出當選副議長，成為彰化縣首位綠營副議長，締造罕見的藍綠合作局面，終結了地方謝家過去連續五屆掌權議會的局面。根據各媒體報導與Yahoo奇摩新聞、鏡週刊等來源指出，面對國民黨在議長選舉中敗選與整合失敗，國民黨彰化縣黨部主委蕭景田隨後宣布立即請辭，表示將交由新任主委接手後續的立委補選工作。新當選議長的許原龍在就職典禮受訪時坦言，選舉過程壓力很大，對於獲得各方支持當選議長會銘記在心；縣長陳素月也親赴議會觀禮，強調未來府會溝通協調定能暢行無阻，合作共創雙贏並以百姓福祉及民意為優先。此次選舉結果不僅翻轉彰化縣議會的傳統政治版圖，也引發地方政壇的高度關注。隨著跨黨派合作機制的成形，後續對地方政治生態與府會互動的實質影響，仍有待持續觀察。",
+      "image": "http://www.bing.com/th?id=ONUT.MXJ40C80z6mNEnz7tbLOmA&pid=News",
+      "perspectives": [
+        {
+          "actor": "許原龍",
+          "points": [
+            "坦承選舉過程壓力很大。",
+            "對於獲得支持當選議長會銘記在心，強調將以民意為優先。"
+          ]
+        },
+        {
+          "actor": "陳素月",
+          "points": [
+            "親赴議會觀禮並強調未來的府會溝通協調一定能暢行無阻。",
+            "期盼未來合作共創雙贏，以百姓福祉及民意為優先。"
+          ]
+        },
+        {
+          "actor": "蕭景田",
+          "points": [
+            "因國民黨議長選舉敗選與整合破局，宣布立即請辭國民黨彰化縣黨部主委職務。",
+            "表示將交由新任主委接手後續的立委補選工作。"
+          ]
+        }
+      ],
+      "google_hot_rank": 7,
+      "importance_score": 45.8,
+      "google_hot_score": 15.49,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "彰化議會爆冷變天！藍營整合破局「藍綠配」奪正副議長 國民黨主委請辭",
+            "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxOMkpVdktUanMyeGEzVklDNXBkMVhmSUs2M3lKaUF2U2ZvdVU4Z19oMkxxYUlRcHc2TzVjVFZDWldzSE84bm44dnJhaG8xY0RIUlVSVHEzMGxaaExvRU1WQjZDTnRTbUFWVThGeGpYV1BqVG5GU0ptTGtuTW5DY2NjOE1jVjNhWVhvX0ljb0M1WU4za3BxUDFqMHBTeUZPVXhZZlJMbzNUcENhRHF4YW5YSUVMTGg5SFduSGRjNHlRcldYcXNpb0kwUGpVZG96MFRpN2p6QUEwbUtubkVYZ0VGYlVIMFl5cFlGc2pyVkU0QTBra3B6S1lYUWJMSmQxS1pYOVNmMFRwRjRrNDJuYzBrdVROcUxqSGI0WkFUVTZXTzhOeVVXd0VDRkZZa3FjZVd2elE2cnliQTdqMS01bnhNbWFHQVZvQ3lteEVDYjYycTB2OEdfZ1ZpNkZxbnZ2UDhmRWxSRWxlZlAycFZSZXd6LW13Y2cwMUdBZXFmNHJpcFJDQWdVWG1GVjFxSWRfTFA2U2pQQ3RtSnNZMHZfMC12Yy1vXzgwaFdfX0tiV0F6R1EyQVRG?oc=5",
+            "published_at": "2026-12-26T08:29:19+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "彰化議會爆冷變天！藍營整合破局「藍綠配」奪正副議長 國民黨主委請辭",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffddb4948a0b6ce2ea77776e5be&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E8%25AD%25B0%25E6%259C%2583%25E7%2588%2586%25E5%2586%25B7%25E8%25AE%258A%25E5%25A4%25A9-%25E8%2597%258D%25E7%2587%259F%25E6%2595%25B4%25E5%2590%2588%25E7%25A0%25B4%25E5%25B1%2580-%25E8%2597%258D%25E7%25B6%25A0%25E9%2585%258D-%25E5%25A5%25AA%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E4%25B8%25BB%25E5%25A7%2594%25E8%25AB%258B%25E8%25BE%25AD-001800350.html&c=10337235349937863594&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.MXJ40C80z6mNEnz7tbLOmA&pid=News"
+          },
+          {
+            "pid": "mirrormedia",
+            "title": "彰化議會爆冷「藍綠配」 國民黨主委請辭",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffddb4948a0b6ce2ea77776e5be&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1961786&c=3233661886223819421&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 16:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.3JyNJaTfSaGUH6hge5Cl3A&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "影／藍綠聯手改寫彰化議會版圖 陳素月盼府會合作共創雙贏",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffddb4948a0b6ce2ea77776e5be&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7325%2f9962361&c=2227254132633603665&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 07:14:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.WLbAPjnXpdqc_KCvLX3k4g&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "綠陳欣正副議長跑票遭嗆黨紀處分! 鄭文婷噴基隆黨部：選舉時有給協助?",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffecda048eeacac64a234896451&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E7%25B6%25A0%25E9%2599%25B3%25E6%25AC%25A3%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E8%25B7%2591%25E7%25A5%25A8%25E9%2581%25AD%25E5%2597%2586%25E9%25BB%25A8%25E7%25B4%2580%25E8%2599%2595%25E5%2588%2586-%25E9%2584%25AD%25E6%2596%2587%25E5%25A9%25B7%25E5%2599%25B4%25E5%259F%25BA%25E9%259A%2586%25E9%25BB%25A8%25E9%2583%25A8-%25E9%2581%25B8%25E8%2588%2589%25E6%2599%2582%25E6%259C%2589%25E7%25B5%25A6%25E5%258D%2594%25E5%258A%25A9%2far-AA2kliqb&c=5818910489008957610&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 17:42:40 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GZZmhUOr182x63LP1F1Btg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "桃園市正副議長選舉國民黨完勝 邱奕勝5連霸議長 梁為超當選副議長",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1ffecda048eeacac64a234896451&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25A1%2583%25E5%259C%2592%25E5%25B8%2582%25E6%25AD%25A3%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7%25E9%2581%25B8%25E8%2588%2589%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%25AE%258C%25E5%258B%259D-%25E9%2582%25B1%25E5%25A5%2595%25E5%258B%259D5%25E9%2580%25A3%25E9%259C%25B8%25E8%25AD%25B0%25E9%2595%25B7-%25E6%25A2%2581%25E7%2582%25BA%25E8%25B6%2585%25E7%2595%25B6%25E9%2581%25B8%25E5%2589%25AF%25E8%25AD%25B0%25E9%2595%25B7-032640487.html&c=5412754021291569002&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.VQ6I-V1WBw-Tv7QO_w3zfA&pid=News"
           }
         ]
       }
@@ -179,6 +261,27 @@
   ],
   "digests": [
     {
+      "fp": "1226_寒流氣候_武嶺太平山",
+      "title": "寒流發威全台急凍 山區降冰霰引發遊客追雪潮",
+      "category": "社會",
+      "tag": "氣象災防",
+      "published_at": "2026-12-26T06:44:50+08:00",
+      "background": "寒流襲台導致全台氣溫驟降，宜蘭太平山出現冰霰，武嶺等高山地區湧現大量追雪車潮，造成交通壅塞，相關單位提醒民眾注意保暖與行車安全。",
+      "google_hot_rank": 4,
+      "importance_score": 16.4,
+      "google_hot_score": 17.71,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "雪還沒下先塞爆！武嶺凌晨1點驚見排隊車龍 半山腰還有人睡車上",
+            "url": "https://news.google.com/rss/articles/CBMimwNBVV95cUxPcmpKYlh4bWxYTm44Q3N0VG1Nbi1ydFJ5QUJWLTZIa1pBOFpCaTZWMWt6NHY0RWtBZkJGVjZqN01fT2JLcXVFUTUzS1FSbWYwM0hJeUQ5bXhnZWR4ZjlvT0dRcGNSOWM1MTVCbGtweFJzZGc1WVhDTzBvc2FEX0l0NVpIenNicnh3LVRoYWRjaGtNc3ZoNWJJbzQ1akdPam1TWE5LX0Z6Q0NFSU5HTVlaUFU5WWFkX1hpaDB5d2Fsa25UQTV0OHVUNmREWUJRSUJXdkRzY0RaXzVLem9zTkU4TlFnSDQxajVWa0t3TkhJSEFzNTZiMzNiSVFQT2I4Nkp2Y1pScHVQNFZSanFJVEZWNDFrYmZBNDRhRnlGTTREdXRweUVoNmlDNVpyVF9RN2trdldXSUkwaFRkV3FRM3o0LUNocDJiSWVWcFhjMEpMX2x0SDZfMFJqdTdGZnZZaVRMdUxFS2lJendGdTZEb1VSR1ZvdTJqb2hHM21NNnJ6YzNrUHpEMXJpZmZSdjIzUnp4QzFscXhsZ05RaG8?oc=5",
+            "published_at": "2026-12-26T06:44:50+08:00"
+          }
+        ]
+      }
+    },
+    {
       "fp": "1226_俄烏停火_談判僵局",
       "title": "俄烏耶誕停火協議結束 和平談判仍陷僵局",
       "category": "國際",
@@ -260,6 +363,42 @@
             "title": "ETtoday新聞雲. . 【塊陶啊】台南市長黃偉哲卸任拔腿就跑！網笑：看那六親不認的步伐 影片來源：翻攝 Threads／weiche946 - Facebook",
             "url": "https://news.google.com/rss/articles/CBMirwNBVV95cUxPWGhhSEJiZkM1cVo1U3JWSWU3Mk5LVElXTVdQdkFhMkVhV19EQngxcjEzWnN6V2FWOVhULWJKd2ktMURLZDE0dXhfMW5sT0lNWkZuazMzVjdmNExZSWllamZMeURSWi1xTlRDMXF0U0N2bW9zVjRPV0FpQTJJbHJjRjJqR0JLYS1EQ3pjb1Z6SnlsNGFGdmZFQlZERHJmVXQtcUFCaXNyVWltbzFxUnhkZ2ZScmxpSFNIVUdabjZyVDhaaWRPMElnb3U2ZVluSnN5TThVZ3pObVpYR0FMVjVQbWstaHNXT3Y3eU56RlJaMWUyMVVVckRqaGd1UEphWUtqWmx4MWFBcExXbDZkdWxCbG1wamxUUkF5ZlVFdVkzd0p3bGdSNGZtbC1OQWVDVXFqSnlsWkNwbkZNRlYxaTl6THJvTGhLTnZZZEZ6SzNmdnpkYWxTRHNnQnRVOXUxWWw5SkNtUkxCdXp0SVBUZ2o3TVVpcDJMSUVFcVRPMHBVOXV2OHd2Rml4RWJtQmFfRFR4Nk9jTjMtSWZzX1V2N1Z2NUtDZzZ2dmEweF91TVBXSQ?oc=5",
             "published_at": "Fri, 25 Dec 2026 03:37:41 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1226_芬蘭擊落_巡弋飛彈",
+      "title": "芬蘭擊落疑似俄羅斯巡弋飛彈 北約譴責挑釁行為",
+      "category": "社會",
+      "tag": "國際局勢",
+      "published_at": "2026-12-26T05:26:27+08:00",
+      "background": "芬蘭軍方擊落一個疑似俄羅斯巡弋飛彈的飛行物，芬蘭總統稱此事件極為嚴重且罕見，北約秘書長對此表示譴責，歐盟亦密切關注局勢發展。",
+      "image": "https://money.udn.com/static/img/moneyudn.jpg",
+      "google_hot_rank": 14,
+      "importance_score": 21.5,
+      "google_hot_score": 10.66,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "俄羅斯挑釁北約？芬蘭擊落疑巡弋飛彈 總統：極為嚴重且罕見",
+            "url": "https://news.google.com/rss/articles/CBMigwNBVV95cUxQbGxrVmNaUDVLMW5xMUUtWUNncHNUNW1JR2VNTTdxSml0YnUwdng3TTJRWU0zNUFvajgwWGVuaWtWS3ZDX3ZURXJ0SmNxWVphd3hGLVY0aFF2Q2RhejVvaE9QNDhQb055ckJGcTBWNndPVDZCM3ZJOUtVdWg0WmhiTXFVdXdkd19pTHNIZHc3SDVHNEFHcE52U1U1TTVFX1RzcjRDYlltanNDNVpmY2xPY2RJR3BCdndrbS05Z1FLME5VeE1aM0lBQUd3V3ZnLWxoMmhGQVFfUjU2RmFDU3h4amUtZ093LUx4VXR5aExIWFJvMEVQSmdRbTMtVGp3WnRUZ0hBN0hVc0IxaXg3R1ZCNEIwb3NqSVg2MmRjUTNHSTM0OGZ0SkYxRUZrVGxuVTI3a05KeEcyNklUcTM2UWRhNE52OTMwZGJQOV9HSDFVd19MVk1JN25uejF3MEdKRTVhOXpyYVJGVjZIdXVHalg2RmRsZVRqYzdNVXJjd1djZlRjekE?oc=5",
+            "published_at": "2026-12-26T05:26:27+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "edn",
+            "title": "芬蘭稱擊落物極可能俄巡弋飛彈 再傳俄軍機侵領空",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1fff751242f4bcda7e947c859884&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9963109&c=1740934118231898930&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 11:36:00 GMT"
+          },
+          {
+            "pid": "cna",
+            "title": "芬蘭稱擊落物很可能是俄巡弋飛彈 再傳俄軍機侵領空",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2f1fff751242f4bcda7e947c859884&url=https%3a%2f%2fwww.cna.com.tw%2fnews%2faopl%2f202612260015.aspx&c=16422461192776713473&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 11:34:00 GMT"
           }
         ]
       }
