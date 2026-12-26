@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "26/12/26",
-  "updated_at": "2026-12-26T20:01:04+08:00",
+  "updated_at": "2026-12-26T20:30:48+08:00",
   "editions": [
     {
       "fp": "1226_盧秀燕_訪美",
@@ -853,6 +853,48 @@
     }
   ],
   "digests": [
+    {
+      "fp": "1226_內政部_子女姓氏",
+      "title": "內政部統計：今年出生嬰兒從母姓比例達6.5%創新高",
+      "category": "民生",
+      "tag": "人口統計",
+      "published_at": "2026-12-26T20:00:46+08:00",
+      "background": "內政部統計顯示，2026年1至11月出生嬰兒從母姓比例達6.5%，創下歷年新高，顯示子女姓氏選擇趨向多元。",
+      "image": "http://www.bing.com/th?id=ONUT.ct12hRQAB4Dzayjwq6tLQA&pid=News",
+      "importance_score": 16.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "今年出生嬰兒從母姓者佔6.5% 創歷年新高",
+            "url": "https://news.pts.org.tw/article/841771",
+            "published_at": "2026-12-26T20:00:46+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "今年出生嬰兒從母姓者佔6.5% 創歷年新高",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fb3af07784327a44dbc976a3add1a&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841771&c=16515837683810374215&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 21:33:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ct12hRQAB4Dzayjwq6tLQA&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "社會新象？出生嬰兒從母姓比率再創新高",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fb3af07784327a44dbc976a3add1a&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261226700635-431401&c=3400922711698436829&mkt=zh-tw",
+            "published_at": "Fri, 25 Dec 2026 22:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.gWBvCYNeJWxn9lLSlpG_Vw&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "今年出生嬰兒從母姓者佔6.5% 創歷年新高 - 公視新聞",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4ejB3MDVQY3NCNjF3SGVyc1hRcXhhRzQ4VEo0cW1oQkhfd3hnX01uXzJtRktwX2dSQWEzYkFSeXltdGxnUVBwWWpObVJzQVk?oc=5",
+            "published_at": "Sat, 26 Dec 2026 11:33:05 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "1226_無人機_非紅供應鏈",
       "title": "總統府：深化無人機非紅供應鏈 打造民主產業鏈",
