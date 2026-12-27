@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated_at": "2026-12-26T01:45:40+08:00",
+  "updated_at": "2026-12-27T06:00:48+08:00",
   "topics": [
     {
       "id": "iss_20261226_014540_9",
@@ -70,12 +70,24 @@
       "id": "iss_20261225_014443_8",
       "category": "民生",
       "tag": "勞動權益",
-      "issue_title": "家事移工權益與照護空窗爭議 勞動部擬修法",
-      "summary": "家事移工團體訴求納入勞基法與調薪，勞動部預計修訂《就業服務法》取消雇主30天遞補等待期並研擬長照改革。",
+      "issue_title": "家事移工請假與孕產照護空窗 勞動部擬修法取消遞補等待期",
+      "summary": "家事移工團體訴求納入勞基法與調薪，勞動部預計修訂《就業服務法》取消雇主30天遞補等待期並研擬長照改革。；勞動部擬修法取消家庭雇主30天遞補等待期，以解決外籍看護請假或離職造成的長照空窗問題。",
       "created_at": "2026-12-25T01:44:43+08:00",
-      "updated_at": "2026-12-25T01:44:43+08:00",
-      "report_count": 1,
+      "updated_at": "2026-12-27T06:00:48+08:00",
+      "report_count": 2,
       "perspectives": [
+        {
+          "actor": "行政院勞動部",
+          "points": [
+            "預計於明年1月提出《就業服務法》修正草案，規劃取消家庭雇主聘僱外籍看護因懷孕、失聯或離職時的30天遞補等待期，減輕失能家庭照護負擔。"
+          ]
+        },
+        {
+          "actor": "失能者家庭與雇主團體",
+          "points": [
+            "樂見縮短遞補空窗期，但呼籲政府應同步完善長照替代服務與喘息服務銜接，避免修法期間家庭因照護人力突然中斷而面臨照顧崩潰。"
+          ]
+        },
         {
           "actor": "家事移工與勞工團體",
           "points": [
@@ -90,12 +102,13 @@
         }
       ],
       "reflection": [
-        "檢視家事移工長期排除於《勞基法》外之歷史背景，以及高齡化社會下家庭照護責任高度依賴外籍移工的結構性困境。",
-        "權衡重度失能家庭面臨的照顧空窗壓力與移工勞動權益保障，評估短期替代人力資源與長照體系的銜接可行性。",
-        "後續觀察《就業服務法》修正草案於立院審議進度，以及政府如何提供雇主與移工雙贏的長照政策配套措施。"
+        "制度脈絡：探討現行《就業服務法》遞補等待期設計之原委，以及移工人權保障與雇主照護需求間的政策演進。",
+        "權衡衝擊：分析取消等待期後，國內長照資源（如短期喘息服務、長照2.0）是否有足夠量能承接轉換期的短期需求。",
+        "後續觀察：追蹤明年1月勞動部修正草案送立法院審查進度，以及配套喘息服務申請流程是否彈性簡化。"
       ],
       "source_fps": [
-        "1221_移工勞權_長照爭議"
+        "1221_移工勞權_長照爭議",
+        "1221_移工懷孕_長照困境"
       ],
       "external_links": [
         {
@@ -131,6 +144,36 @@
           "source": "自由時報電子報",
           "title": "首波寒流到！週五白天氣溫一路降 先濕後乾「低溫剩8度」",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2d5a2a5d9e493893c56a951a24f33d&url=https%3a%2f%2fnews.ltn.com.tw%2fnews%2fTaipei%2fbreakingnews%2f5682984&c=107766465263203503&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "謝晨彥︱台股力守38K 量能成關鍵",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30393adc48493ca65b39eb07afd17c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261227700114-439903&c=11853829961597574901&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "半導體ETF 包辦最賺前五強 扮演撐起全年台股的頂樑柱",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30393adc48493ca65b39eb07afd17c&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261227700044-439901&c=12698001139290093819&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "台股強彈768點重返3萬8、量縮逾千億元 台積電收盤上漲55元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30393adc48493ca65b39eb07afd17c&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9960254&c=8779672240511250178&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "國家隊救市 權值股成護盤重心",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30393b03a34a96b3ce352f7fcb7336&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261224700208-439901&c=7965242357006316541&mkt=zh-tw"
+        },
+        {
+          "source": "三立新聞網",
+          "title": "國家隊2.7億助陣 台塑尾盤急拉翻紅",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30393b03a34a96b3ce352f7fcb7336&url=https%3a%2f%2fwww.setn.com%2fnews%2f1958040&c=12661218776945602119&mkt=zh-tw"
+        },
+        {
+          "source": "經濟日報",
+          "title": "陸國家隊出手搶救A股！證監會聯手央行等多部門 釋穩市訊息",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30393b03a34a96b3ce352f7fcb7336&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5603%2f9963191&c=6616519795362236753&mkt=zh-tw"
         }
       ]
     },
