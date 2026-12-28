@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated_at": "2026-12-27T06:00:48+08:00",
+  "updated_at": "2026-12-28T06:00:48+08:00",
   "topics": [
     {
       "id": "iss_20261226_014540_9",
@@ -181,12 +181,18 @@
       "id": "iss_20261222_052503_7",
       "category": "社會",
       "tag": "司法判決",
-      "issue_title": "殺警案二審改判無期 牽動量刑標準與修法討論",
-      "summary": "台南殺警案二審認定被告仍具教化可能性而撤銷死刑、改判無期徒刑，引發家屬悲憤及警界、政界強烈不滿，台南高檢署已提三審上訴。此案除檢視司法量刑與酒癮鑑定標準外，也牽動社會對司法回應期待及「無期不得假釋」修法之制度討論。",
+      "issue_title": "殺警案二審改判無期判決爭議與死刑存廢制度討論",
+      "summary": "台南殺警案二審認定被告仍具教化可能性而撤銷死刑、改判無期徒刑，引發家屬悲憤及警界、政界強烈不滿，台南高檢署已提三審上訴。此案除檢視司法量刑與酒癮鑑定標準外，也牽動社會對司法回應期待及「無期不得假釋」修法之制度討論。；台南殺警案二審改判無期徒刑引發爭議，持續引發朝野針對死刑存廢、量刑標準與無期徒刑假釋門檻之修法討論。",
       "created_at": "2026-12-22T05:25:03+08:00",
-      "updated_at": "2026-12-22T05:25:03+08:00",
-      "report_count": 2,
+      "updated_at": "2026-12-28T06:00:48+08:00",
+      "report_count": 3,
       "perspectives": [
+        {
+          "actor": "朝野政黨與社會大眾",
+          "points": [
+            "關注死刑存廢立場轉變與量刑標準，呼籲推動「無期不得假釋」相關修法以回應社會安全訴求。"
+          ]
+        },
         {
           "actor": "二審法院（台南高分院）",
           "points": [
@@ -214,13 +220,14 @@
         }
       ],
       "reflection": [
-        "[制度/歷史脈絡] 此案反映重大刑案死刑量刑中，教化可能性與酒癮、飲酒狀態認定的審判標準，如何與現行無期徒刑假釋門檻形成制度連動。",
-        "[多方權衡/衝擊] 案件突顯司法獨立依循程序審理與「回應社會期待」、執法安全保障及被害家屬正義感之間，存在深層的價值權衡與張力。",
-        "[後續觀察指標] 後續最高法院三審對教化可能性與量刑標準的見解為何，以及「無期徒刑不得假釋」修法討論是否進入具體立法議程？"
+        "制度脈絡：分析我國司法量刑對於教化可能性之認定標準，以及無期徒刑假釋制度修法方向。",
+        "多方權衡：權衡被害人家屬撫恤、司法正義要求與人權團體對廢死及人權保障之價值主張。",
+        "後續觀察：觀察立法院針對司法修法法案之實質審查進度與檢方上訴結果。"
       ],
       "source_fps": [
         "1218_台南殺警案_二審改判",
-        "1218_林信吾_殺警案改判"
+        "1218_林信吾_殺警案改判",
+        "1222_死刑存廢_朝野攻防"
       ],
       "external_links": [
         {
@@ -260,6 +267,40 @@
           "source": "TVBS新聞網",
           "title": "8立委告別國會掌地方首長！王美惠哽咽、蔡易餘喊「別把我忘了」",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b299986f1e942a09fbaf638a2900d60&url=https%3a%2f%2fnews.tvbs.com.tw%2fpolitics%2f4067113&c=2156387807351526228&mkt=zh-tw"
+        },
+        {
+          "title": "台南殺警案改判無期徒刑引發爭議 朝野交鋒死刑存廢議題",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9pU3N0SVZSNENSYUVsU3pSMjZrdktmNGo2clBDNkVLb19kVXFLN1pDazlKMDRGenBQOTJyQ3d5cURBdUo2WHVrZ2ZhLVhIODktTE5oYWFkZUtiMlNUMV9nQVVjbV94dk9oWHfSAW9BVV95cUxPY1FqX29MYU8zVTZZS3hKTTU2bVV2bkx3SHQzNXhPUTlMNTlQZW0xbFFlU0IzakdtXzM3VzEwNVQyU0pVMXpIQ0xQOHlORWtDcXRJSjQtZXIzSTYwQnZlSjdDTHZSc2tZUklPc2l0MFE?oc=5"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "反彈機會在哪？Q4台股震盪 投信揭「歷史神數據」明年Q1上漲勝率破表",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b318b129799440a817267937ac039ab&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9964834&c=12385964452173992890&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "大盤12月中低點以來 台股科技高息型ETF表現奮起",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b318b129799440a817267937ac039ab&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f123006%2f9964765&c=9567265218150513371&mkt=zh-tw"
+        },
+        {
+          "source": "Newtalk新聞",
+          "title": "台積電高層用真金白銀表態！5名董事、副總及家屬砸逾4,400萬買股",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b318b129799440a817267937ac039ab&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-25%2f1078747&c=7443737009008640638&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "國科會揪團組太空國家隊 明年斥資近68億投入 要打入全球供應鏈",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b318b1319c1431bace4a72c65e7142e&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9965254&c=8969311439143734528&mkt=zh-tw"
+        },
+        {
+          "source": "SETN三立新聞網 on MSN",
+          "title": "【盤前】土洋大戰！國家隊砸15億 護盤晶圓二哥",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b318b1319c1431bace4a72c65e7142e&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%2586%25B1%25E9%2596%2580%25E8%2582%25A1%25E7%25A5%25A8%2f%25E7%259B%25A4%25E5%2589%258D-%25E5%259C%259F%25E6%25B4%258B%25E5%25A4%25A7%25E6%2588%25B0-%25E5%259C%258B%25E5%25AE%25B6%25E9%259A%258A%25E7%25A0%25B815%25E5%2584%2584-%25E8%25AD%25B7%25E7%259B%25A4%25E6%2599%25B6%25E5%259C%2593%25E4%25BA%258C%25E5%2593%25A5%2far-AA2krj8a&c=8424134483674381216&mkt=zh-tw"
+        },
+        {
+          "source": "Yahoo奇摩新聞",
+          "title": "【盤前】賣壓沉重！國家隊4660萬護盤 「這檔」正2仍挫逾5%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b318b1319c1431bace4a72c65e7142e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259B%25A4%25E5%2589%258D-%25E8%25B3%25A3%25E5%25A3%2593%25E6%25B2%2589%25E9%2587%258D-%25E5%259C%258B%25E5%25AE%25B6%25E9%259A%258A4660%25E8%2590%25AC%25E8%25AD%25B7%25E7%259B%25A4-%25E9%2580%2599%25E6%25AA%2594-%25E6%25AD%25A32%25E4%25BB%258D%25E6%258C%25AB%25E9%2580%25BE5-211500065.html&c=2207307726468937534&mkt=zh-tw"
         }
       ]
     },

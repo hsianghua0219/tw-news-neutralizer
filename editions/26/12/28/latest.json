@@ -1,0 +1,844 @@
+{
+  "v": 2,
+  "date": "26/12/28",
+  "updated_at": "2026-12-28T23:30:48+08:00",
+  "editions": [
+    {
+      "fp": "1228_衛福部_兒少津貼",
+      "title": "衛福部公布2027年元旦新制 兒少成長津貼與醫療福利上路",
+      "category": "民生",
+      "tag": "兒少津貼",
+      "published_at": "2026-12-28T20:17:28+08:00",
+      "background": "衛生福利部公布明（2027）年1月1日起有多項攸關民眾權益的新重大新制上路，涵蓋社會福利、疫苗接種、健保給付及心理健康等領域。其中備受關注的「兒童及少年成長津貼」由社會及家庭署主責並於明年1月起開放申請，預估全台約有306.6萬名兒少受惠，行政院會將於週四（31日）公布相關細節。根據經濟日報與公視新聞網等報導，此次兒少成長津貼規劃現金與專戶並行。針對未滿6歲兒童，每人按月核算5000元現金成長津貼；針對滿6歲當月至滿18歲兒少，則分為現金與專戶各2500元，其中專戶部分將由衛福部提撥至專戶存儲及投資，供兒少滿18歲後領取。不過，兒少團體對此表達擔憂，認為若兒少缺乏理財觀念，可能面臨詐騙等財務風險，呼籲政府應盡快公布並完善相關配套措施。除了兒少成長津貼，同波上路的新制還包含將輪狀病毒疫苗納入幼兒公費接種項目、擴大65歲以上流感疫苗接種，以及將每人每年3次免費心理諮商的適用年齡下修至12歲。在醫療與健保方面，亦擴大癌症與糖尿病等4款新藥給付，年省藥費自4.3萬至133萬元不等，同時調高投保金額最低級距至3萬900元，並調整住院部分負擔上限，全面提升國內醫療與社會福利保障。",
+      "image": "http://www.bing.com/th?id=ONUT.Z8YHTynnu7TKxdJcmkh4jQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "兒少團體",
+          "points": [
+            "擔憂兒若缺乏理財觀念，可能面臨詐騙等風險。",
+            "呼籲政府應盡快公布並完善相關配套措施。"
+          ]
+        }
+      ],
+      "importance_score": 41.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "0至18歲每月5千津貼元旦上路 估全台逾三百萬兒少受惠",
+            "url": "https://news.pts.org.tw/article/842017",
+            "published_at": "2026-12-28T20:17:28+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "edn",
+            "title": "衛福部元旦新制一次看 兒少津貼月領最高五千 免費心理諮商下修12歲",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3256a7ba99497c87a1897efe11965a&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9965828&c=16722398787195766528&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 04:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Z8YHTynnu7TKxdJcmkh4jQ&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "衛福部2027十大新制 食品查驗不再受理紙本",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3256a7ba99497c87a1897efe11965a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A82027%25E5%258D%2581%25E5%25A4%25A7%25E6%2596%25B0%25E5%2588%25B6-%25E9%25A3%259F%25E5%2593%2581%25E6%259F%25A5%25E9%25A9%2597%25E4%25B8%258D%25E5%2586%258D%25E5%258F%2597%25E7%2590%2586%25E7%25B4%2599%25E6%259C%25AC%2far-AA2krntv&c=11671380125723989425&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 02:56:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.6mZ0_zOtyCnqYloya9HV2A&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "兒少成長津貼最高領5千！衛福部1月新制 糖尿病藥年省4.3萬、2疫苗免費打",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3256a7ba99497c87a1897efe11965a&url=https%3a%2f%2fhealth.tvbs.com.tw%2fmedical%2f368407&c=12704009673488515033&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 04:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.USAO0hMDpv4x9jV7gNv5IQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2027年衛福部元旦9大新制！「1類人」最高月領5千 流感疫苗擴大接種",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3256a75acc4a1eb943da181788d460&url=https%3a%2f%2ftw.news.yahoo.com%2f2027%25E5%25B9%25B4%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A8%25E5%2585%2583%25E6%2597%25A69%25E5%25A4%25A7%25E6%2596%25B0%25E5%2588%25B6-1%25E9%25A1%259E%25E4%25BA%25BA-%25E6%259C%2580%25E9%25AB%2598%25E6%259C%2588%25E9%25A0%25985%25E5%258D%2583-%25E6%25B5%2581%25E6%2584%259F%25E7%2596%25AB%25E8%258B%2597%25E6%2593%25B4%25E5%25A4%25A7%25E6%258E%25A5%25E7%25A8%25AE-075000882.html&c=2069262321206381540&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 23:50:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.7uloPYgeJJ8dXnuiGmtvDw&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "境外網站稱握台灣逾400萬筆病患個資!衛福部啟動跨部會調查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3256a75acc4a1eb943da181788d460&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%25A2%2583%25E5%25A4%2596%25E7%25B6%25B2%25E7%25AB%2599%25E7%25A8%25B1%25E6%258F%25A1%25E5%258F%25B0%25E7%2581%25A3%25E9%2580%25BE400%25E8%2590%25AC%25E7%25AD%2586%25E7%2597%2585%25E6%2582%25A3%25E5%2580%258B%25E8%25B3%2587-%25E8%25A1%259B%25E7%25A6%258F%25E9%2583%25A8%25E5%2595%259F%25E5%258B%2595%25E8%25B7%25A8%25E9%2583%25A8%25E6%259C%2583%25E8%25AA%25BF%25E6%259F%25A5%2far-AA2ksSiN&c=1204959422299867815&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 02:19:54 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ldpM6CzCCxRmF5uxKnLYXg&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_柯文哲_科技監控",
+      "title": "京華城案二審傳訊柯文哲 柯請求解除科技監控",
+      "category": "社會",
+      "tag": "司法案件",
+      "published_at": "2026-12-28T18:48:01+08:00",
+      "background": "民眾黨創黨主席柯文哲因京華城容積率與政治獻金等案一審判刑17年，目前案件上訴台灣高等法院審理中。由於其自2025年8月5日起實施電子手環科技監控之期限將屆，台灣高等法院於28日下午4時30分傳訊柯文哲，以裁定是否延長科技監控；同案被告前台北市議員應曉薇亦出庭，針對收賄證據進行審理，全程由律師代答並採無罪答辯。柯文哲於庭訊後受訪時，對電子監控表達強烈不滿，自比科技監控形同「重刑犯遊街」與「遊街示眾的折磨」，並當庭及受訪時宣稱在總統賴清德下台之前絕對不會逃亡，請求法院解除科技監控；高院將依法評議後裁定是否延長監控期限。此外，針對家庭成員動態與政治效應，柯文哲胞妹、眼科醫師柯美蘭近期宣布棄醫從政，坦言因哥哥遭受關押與指控而決定站出來守護司法正義。民眾黨新竹黨部對此表示樂觀其成，指2028立委選舉提名將依黨中央戰略審慎評估；柯文哲則回應事前並不知情，尊重妹妹的人生規劃與獨立決定。同時，外界亦持續關注選戰成本與政治獻金相關議論，引發社會對司法程序與政黨發展的多方討論。",
+      "image": "http://www.bing.com/th?id=ONUT.OaABCRDh54PPfPZwzRL_ew&pid=News",
+      "perspectives": [
+        {
+          "actor": "柯文哲",
+          "points": [
+            "戴電子手環只是在折磨我，形同重刑犯遊街與遊街示眾，請求法院解除科技監控。",
+            "在總統賴清德下台之前絕對不會逃亡。",
+            "事前並不知情妹妹柯美蘭從政決定，尊重其人生規劃與獨立決定。"
+          ]
+        },
+        {
+          "actor": "應曉薇",
+          "points": [
+            "針對京華城案收賄證據進行二審審理，全程由律師代答，維持無罪答辯。"
+          ]
+        },
+        {
+          "actor": "民眾黨新竹黨部",
+          "points": [
+            "對柯美蘭宣布從政表示樂觀其成，並強調2028立委選舉提名將依黨中央戰略審慎評估。"
+          ]
+        }
+      ],
+      "importance_score": 32.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "京華城等案二審 柯文哲請求解除科技監控 - Rti 中央廣播電臺",
+            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBaWmNHci1qZTY1WjJQZTdVbTMxR1RZNndsdG55SjdWWlJEQnlnQTFDWDJuY2F6VDhNM201T1pvVGw1SlNzbHRhTFJ4c1N1OU9jSnJlNms1OVk?oc=5",
+            "published_at": "2026-12-28T18:48:01+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "柯文哲聲請解除科技監控 稱絕不逃亡：戴電子手環「只是折磨我」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e6f00440a893987cac43c41a1b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%25AF%25E6%2596%2587%25E5%2593%25B2%25E8%2581%25B2%25E8%25AB%258B%25E8%25A7%25A3%25E9%2599%25A4%25E7%25A7%2591%25E6%258A%2580%25E7%259B%25A3%25E6%258E%25A7-%25E7%25A8%25B1%25E7%25B5%2595%25E4%25B8%258D%25E9%2580%2583%25E4%25BA%25A1-%25E6%2588%25B4%25E9%259B%25BB%25E5%25AD%2590%25E6%2589%258B%25E7%2592%25B0-%25E5%258F%25AA%25E6%2598%25AF%25E6%258A%2598%25E7%25A3%25A8%25E6%2588%2591-102835437.html&c=2930647842986858983&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 02:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.OaABCRDh54PPfPZwzRL_ew&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "「哥哥需要我的支持」柯美蘭宣布棄醫從政！民眾黨新竹黨部揭2028布局",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e6f00440a893987cac43c41a1b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2593%25A5%25E5%2593%25A5%25E9%259C%2580%25E8%25A6%2581%25E6%2588%2591%25E7%259A%2584%25E6%2594%25AF%25E6%258C%2581-%25E6%259F%25AF%25E7%25BE%258E%25E8%2598%25AD%25E5%25AE%25A3%25E5%25B8%2583%25E6%25A3%2584%25E9%2586%25AB%25E5%25BE%259E%25E6%2594%25BF-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E6%2596%25B0%25E7%25AB%25B9%25E9%25BB%25A8%25E9%2583%25A8%25E6%258F%25AD2028%25E5%25B8%2583%25E5%25B1%2580%2far-AA2jUe9G&c=6073154021916717120&mkt=zh-tw",
+            "published_at": "Sat, 19 Dec 2026 06:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.PkjlR1HHIav3C_T_LjYhJA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "驚訝沈伯洋選舉花破億？他轟陶晶瑩沒有做功課：12年前柯文哲就花1.4億",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e6f00440a893987cac43c41a1b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%25A9%259A%25E8%25A8%259D%25E6%25B2%2588%25E4%25BC%25AF%25E6%25B4%258B%25E9%2581%25B8%25E8%2588%2589%25E8%258A%25B1%25E7%25A0%25B4%25E5%2584%2584-%25E4%25BB%2596%25E8%25BD%259F%25E9%2599%25B6%25E6%2599%25B6%25E7%2591%25A9%25E6%25B2%2592%25E6%259C%2589%25E5%2581%259A%25E5%258A%259F%25E8%25AA%25B2-12%25E5%25B9%25B4%25E5%2589%258D%25E6%259F%25AF%25E6%2596%2587%25E5%2593%25B2%25E5%25B0%25B1%25E8%258A%25B11-4%25E5%2584%2584-232300070.html&c=14677345840340039628&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 15:24:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.TlsxVNPCb0FJOjsycvGJyw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "京華城案二審開庭! 柯文哲.應曉薇傳喚出庭",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e6029b4f19b74bee0e0e7510a8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BA%25AC%25E8%258F%25AF%25E5%259F%258E%25E6%25A1%2588%25E4%25BA%258C%25E5%25AF%25A9%25E9%2596%258B%25E5%25BA%25AD-%25E6%259F%25AF%25E6%2596%2587%25E5%2593%25B2-%25E6%2587%2589%25E6%259B%2589%25E8%2596%2587%25E5%2582%25B3%25E5%2596%259A%25E5%2587%25BA%25E5%25BA%25AD-102803958.html&c=2633770254260039349&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 02:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.oCTfMQvFX6iT01wbomtolg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "京華城案二審 柯文哲請求解除科技監控：賴清德下台前我不會逃亡",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e6029b4f19b74bee0e0e7510a8&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BA%25AC%25E8%258F%25AF%25E5%259F%258E%25E6%25A1%2588%25E4%25BA%258C%25E5%25AF%25A9-%25E6%259F%25AF%25E6%2596%2587%25E5%2593%25B2%25E8%25AB%258B%25E6%25B1%2582%25E8%25A7%25A3%25E9%2599%25A4%25E7%25A7%2591%25E6%258A%2580%25E7%259B%25A3%25E6%258E%25A7%25EF%25BC%259A%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E4%25B8%258B%25E5%258F%25B0%25E5%2589%258D%25E6%2588%2591%25E4%25B8%258D%25E6%259C%2583%25E9%2580%2583%25E4%25BA%25A1-104943678.html&c=2977887112096268134&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 02:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.15gOyyLeFpGGNIRgsL-RMQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_黃國昌_2028總統",
+      "title": "黃國昌宣布不參選2028總統 促成藍白合並喊話國民黨共推人選",
+      "category": "政治",
+      "tag": "政壇布局",
+      "published_at": "2026-12-28T17:12:13+08:00",
+      "background": "民眾黨主席黃國昌於2025年11月28日接受媒體節目專訪，針對2028年總統大選布局發表看法。黃國昌表示，為了促成在野陣營的「藍白合」，他公開承諾自己絕不會列在2028年的總統選票上，並反問國民黨主席鄭麗文是否有辦法做出相同的承諾，同時呼籲國、民兩黨應於2026年（明）3月共同推出最強的總統人選。在此之前，台中市長盧秀燕曾拋出在野聯合執政的概念，引發政壇關注與討論。黃國昌對此表示認同，並呼籲國民黨共同推動；國民黨立法院黨團則對此回應，期盼黨中央盡速協調因應。不過，九合一大選結束後，民眾黨曾試圖推動縣市議長選舉的藍白合，最終卻以破局收場。黃國昌先前受訪時曾痛批國民黨將位子與利益看得比什麼都重要，直言是「真心換絕情」，並認為若國民黨擺明不理會，他也不會熱臉貼冷屁股。另一方面，針對2028年大選的在野競爭態勢與黃國昌的相關表態，各界與政治評論人也紛紛提出不同視角與批評。例如政治評論員詹凌瑀在社群與媒體上公開質疑黃國昌的說法，批評其宣稱捐出總統門票與位置的作法；評論人謝寒冰亦針對國民黨重返執政的條件分析指出，核心支持者比例與藍白合作的必要性。此外，針對監察院近期查核民眾黨柯美蘭政治獻金一事，柯美蘭認為時間點敏感，黃國昌則嚴詞批評。監察院對此回應強調，查核作業是依據去年4月廉政委員會會議決議排定順序執行，純屬通案排程，絕無針對特定人士或政黨。",
+      "image": "http://www.bing.com/th?id=ONUT.PbNH48AFSy0QfnpLXx-T8w&pid=News",
+      "perspectives": [
+        {
+          "actor": "黃國昌",
+          "points": [
+            "為促成藍白合，公開承諾2028年絕對不會將自己列在總統選票上。",
+            "反問國民黨主席鄭麗文是否有辦法做出相同的退讓承諾。",
+            "呼籲國、民兩黨應於2026年3月共推最強的總統人選，並認同在野聯合執政方向。"
+          ]
+        },
+        {
+          "actor": "詹凌瑀",
+          "points": [
+            "批評黃國昌宣稱捐出總統門票與位置的作法，質疑其在位置尚未到手前就先出售理念。"
+          ]
+        },
+        {
+          "actor": "監察院",
+          "points": [
+            "針對政治獻金查核爭議回應指出，相關作業是依去年4月廉政委員會會議決議排定順序執行，屬通案排程，絕無針對特定人士或政黨。"
+          ]
+        }
+      ],
+      "google_hot_rank": 4,
+      "importance_score": 56.4,
+      "google_hot_score": 17.71,
+      "community_comments": [
+        {
+          "id": "PTT1",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "TPP有自己培養人啊 但也才7年的政黨 從素人 開啟培養出來的頂多也就議員層級吧 （高虹 安算萬中選一）",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798252220.A.9D8.html",
+          "author": "tsohg",
+          "title": "[新聞] 徐永明宣布加入民眾黨 揭黃國昌親自邀請",
+          "likes": 100
+        },
+        {
+          "id": "PTT2",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "他被搞，整個裂解時力，記得當初光是五 個人去接他被還在時力的綠底罵得很難聽 ，還有幾個趁機會退黨的樣子",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798252220.A.9D8.html",
+          "author": "faust666",
+          "title": "[新聞] 徐永明宣布加入民眾黨 揭黃國昌親自邀請",
+          "likes": 100
+        },
+        {
+          "id": "PTT3",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "說實在的被執政黨搞了十年還願意出 來加入在野黨監督政府 不是真的很 氣就是對國家還有點理想",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798252220.A.9D8.html",
+          "author": "Fatdragonlif",
+          "title": "[新聞] 徐永明宣布加入民眾黨 揭黃國昌親自邀請",
+          "likes": 100
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "黃國昌宣布不選2028總統 詹凌瑀：跟我不參加NBA選秀一樣尷尬",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE10ZzZsQ0x5NHAzR3JlUnN5cWFrcDdyTnJGZ0U4Yl9LcDI1OC00Sm94YlV6UkNTODZkaUtndGtMS2xMRlp0SGNORWhzeTNFY19WdlVUaHZRblRKMXBaS3ZVUWdncDhfaVI4akHSAW9BVV95cUxPUUg5ZzBweE9rcFdvZFBjWEpWQi10dkNnMEEzYkxlSlhOM2VzUFRyaDROMHN3ZzA5T29LVHVMU3lfaDhMVEo3RWdJc2gtWk04dWlOLXlvWUlzbVNnaXFuMm54c2otVHJtNFozR19fYk0?oc=5",
+            "published_at": "2026-12-28T17:12:13+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2028總統大選提名 黃國昌：促藍白合最強人選「我絕對不會在選票上」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e712fc455bb09c562bddcadda8&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8%25E6%258F%2590%25E5%2590%258D-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25EF%25BC%259A%25E4%25BF%2583%25E8%2597%258D%25E7%2599%25BD%25E5%2590%2588%25E6%259C%2580%25E5%25BC%25B7%25E4%25BA%25BA%25E9%2581%25B8%25E3%2580%258C%25E6%2588%2591%25E7%25B5%2595%25E5%25B0%258D%25E4%25B8%258D%25E6%259C%2583%25E5%259C%25A8%25E9%2581%25B8%25E7%25A5%25A8%25E4%25B8%258A%25E3%2580%258D-071441141.html&c=11915127966620236254&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 23:14:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.PbNH48AFSy0QfnpLXx-T8w&pid=News"
+          },
+          {
+            "pid": "mirrormedia",
+            "title": "嘆真心換絕情！批國民黨「把利益位子看得比什麼都重要」 黃國昌：鄭麗文擺明沒要鳥我",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e712fc455bb09c562bddcadda8&url=https%3a%2f%2fwww.mirrormedia.mg%2fstory%2f20261228edi030&c=16500726264130113050&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 18:15:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.aZhkLCbnDueo33sPKf9ajA&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "黃國昌轟吃飽太閒查柯美蘭政治獻金 監院斥：排定順序查核",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e712fc455bb09c562bddcadda8&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6904343&c=7782281852220457110&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 20:21:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.FUbTqJg7G8ZjQz7CGcadsQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2028總統大選提名 黃國昌：促藍白合最強人選「我絕對不會在選票上」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e8b74c43348d1e3d35e5dc8cc7&url=https%3a%2f%2ftw.news.yahoo.com%2f2028%25E7%25B8%25BD%25E7%25B5%25B1%25E5%25A4%25A7%25E9%2581%25B8%25E6%258F%2590%25E5%2590%258D-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25EF%25BC%259A%25E4%25BF%2583%25E8%2597%258D%25E7%2599%25BD%25E5%2590%2588%25E6%259C%2580%25E5%25BC%25B7%25E4%25BA%25BA%25E9%2581%25B8%25E3%2580%258C%25E6%2588%2591%25E7%25B5%2595%25E5%25B0%258D%25E4%25B8%258D%25E6%259C%2583%25E5%259C%25A8%25E9%2581%25B8%25E7%25A5%25A8%25E4%25B8%258A%25E3%2580%258D-071441141.html&c=11915127966620236254&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 23:14:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.PbNH48AFSy0QfnpLXx-T8w&pid=News"
+          },
+          {
+            "pid": "mnews",
+            "title": "黃國昌表態不選2028總統 媒體人酸：跟我不參加NBA選秀一樣尷尬",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3241e8b74c43348d1e3d35e5dc8cc7&url=https%3a%2f%2fwww.mnews.tw%2fstory%2fmm-20261228edi039&c=2822343991065940256&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 21:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.f99lQBnYh1b1eSLmEPGTtg&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_駕照管理_公路局",
+      "title": "公路局宣布駕照管理3新制 12月底起上路實施",
+      "category": "社會",
+      "tag": "駕照管理",
+      "published_at": "2026-12-28T16:01:19+08:00",
+      "background": "交通部公路局宣布，自12月31日起正式實施3項駕照管理改革新措施，旨在建立主動停讓文化並提升整體道路安全。在完善高齡駕駛分級關懷換照機制方面，新規針對年滿75歲後有違規致肇事紀錄的駕駛人，未來在辦理換照前，除須依規定完成體格檢查及認知功能測驗外，更強制要求必須自費至駕訓班接受學科及術科各1小時、合計2小時的駕駛訓練課程，並於完成結訓後始得辦理換照。此外，為強化小型車駕駛人的防禦駕駛能力與應變技巧，小型車道路考驗制度也同步進行調整。考驗項目將新增「無號誌路口」停讓檢測，道路考驗路線也將從現行規劃增為2條，並於實際考照時由系統隨機抽選其中1條進行測驗，藉此提升新科駕駛上路後的實際應變能力。",
+      "notice": "高齡駕駛換照新規及小型車路考調整將於12月31日正式實施，相關受影響之高齡駕駛人請留意體檢、認知測驗與駕訓班自費參訓時程。",
+      "image": "http://www.bing.com/th?id=ONUT.xdq7TDk7cMddu4omQ7ob7A&pid=News",
+      "perspectives": [
+        {
+          "actor": "交通部公路局",
+          "points": [
+            "推動駕照管理三策略，自12月31日起實施3項新制，旨在建立主動停讓文化並提升安全駕駛知能。",
+            "針對年滿75歲後有違規致肇事紀錄者，要求換照前須自費完成學、術科各1小時之駕駛訓練，以強化高齡駕駛守法觀念與安全性。",
+            "小型車道路考驗將新增無號誌路口項目，並將考驗路線增為2條隨機抽選，以全面提升考照鑑別度。"
+          ]
+        }
+      ],
+      "importance_score": 26.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "駕照管理3新制12/31上路 75歲以上肇事者換照須自費上課",
+            "url": "https://news.pts.org.tw/article/841933",
+            "published_at": "2026-12-28T16:01:19+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "駕照管理3新制12/31上路 75歲以上肇事者換照須自費上課",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321ea2cffd4331a0653b7d446404b7&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f841933&c=12368162228385455293&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 18:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.xdq7TDk7cMddu4omQ7ob7A&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "滿75歲違規肇事換照更嚴格！駕照管理新措施31日上路 將強化高齡駕駛守法觀念",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321ea2cffd4331a0653b7d446404b7&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25BB%25BF75%25E6%25AD%25B2%25E9%2581%2595%25E8%25A6%258F%25E8%2582%2587%25E4%25BA%258B%25E6%258F%259B%25E7%2585%25A7%25E6%259B%25B4%25E5%259A%25B4%25E6%25A0%25BC-%25E9%25A7%2595%25E7%2585%25A7%25E7%25AE%25A1%25E7%2590%2586%25E6%2596%25B0%25E6%258E%25AA%25E6%2596%25BD31%25E6%2597%25A5%25E4%25B8%258A%25E8%25B7%25AF-%25E5%25B0%2587%25E5%25BC%25B7%25E5%258C%2596%25E9%25AB%2598%25E9%25BD%25A1%25E9%25A7%2595%25E9%25A7%259B%25E5%25AE%2588%25E6%25B3%2595%25E8%25A7%2580%25E5%25BF%25B5-074500077.html&c=17948171910431978140&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 23:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._Qg3D168yKeVc2QoexMeSw&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "12/31駕照新制 75歲違規肇事換照自費訓練、汽車路考延長路線",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321ea2cffd4331a0653b7d446404b7&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6904283&c=597376857251184448&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 17:49:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ua-4Pg31SQKHWDIUOZ7s8A&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "圖解》台灣再添新快速道路！全長45.5公里、規劃9座隧道，紓解雪隧塞車「最新路線一次看」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321ea35a7c4c47bcd878738e701484&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11194599&c=8343411159812688868&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "「台灣公路工程美學特展」12/28開幕 一次飽覽4大公路之美",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b321ea35a7c4c47bcd878738e701484&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%2581%25A3%25E5%2585%25AC%25E8%25B7%25AF%25E5%25B7%25A5%25E7%25A8%258B%25E7%25BE%258E%25E5%25AD%25B8%25E7%2589%25B9%25E5%25B1%2595-12-28%25E9%2596%258B%25E5%25B9%2595-%25E6%25AC%25A1%25E9%25A3%25BD%25E8%25A6%25BD4%25E5%25A4%25A7%25E5%2585%25AC%25E8%25B7%25AF%25E4%25B9%258B%25E7%25BE%258E-033152494.html&c=7661730175583998844&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 16:00:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_矽光子產業_龔明鑫",
+      "title": "經濟部攜20大廠佈局矽光子 臺灣力拚2031年市占五成",
+      "category": "社會",
+      "tag": "矽光子",
+      "published_at": "2026-12-28T14:31:09+08:00",
+      "background": "因應AI與大數據時代對高頻寬、低耗能的需求，經濟部於28日舉行「矽光子前瞻技術研發暨產業鏈結成果記者會」，正式揭示臺灣矽光子產業發展藍圖。經濟部表示，已攜手國內20家大廠組成「矽光子國家隊」，共同開發出傳輸速率達3.2 Tbps（每秒3.2兆位元）的矽光子光電模組，並建置國內首座符合國際標準的矽光子高速光傳輸驗測實驗室，目標在2029年完成12.8 Tbps技術，全面搶攻國際光通訊供應鏈。根據經濟部預估，受惠於光訊號傳輸量大、耗能更少的優勢，全球矽光子市場規模將從目前的8,600億元新台幣，大幅擴大至2031年的1.7兆元新台幣規模。經濟部長龔明鑫在會中表示，臺灣力拚在2031年將全球矽光子市場市占率從現今的三成推升至五成，並強調不擔心AI短期的市場波動，產業長遠發展前景看好。在產業鏈實際布局方面，多家台廠已展現具體成果。精密設備廠高明鐵憑藉奈米級主動對位技術、自主AI光耦合演算法及整合設備三大競爭利基，成功打入國際光通訊供應鏈；汎銓科技則在參與經濟部產業技術司主辦的成果記者會時指出，公司經過七年的矽光子技術布局，已自主研發出MSS HG矽光子光損定位設備，透過自主設備研發、國際設備廠商合作及全球專利布局，積極拓展國際市場，共同推動臺灣矽光子產業邁向兆元新里程碑。",
+      "image": "http://www.bing.com/th?id=ONUT.juX5MOjFO8___ziRKSTqXA&pid=News",
+      "perspectives": [
+        {
+          "actor": "經濟部",
+          "points": [
+            "攜手20家台廠佈建矽光子關鍵技術，開發出傳輸速率達3.2 Tbps的矽光子光電模組。",
+            "建置國內首座符合國際標準的矽光子高速光傳輸驗測實驗室，預計2029年完成12.8 Tbps技術。",
+            "預估全球矽光子市場規模將於2031年擴大至1.7兆元，並力拚臺灣全球市占率自三成提升至五成。"
+          ]
+        },
+        {
+          "actor": "汎銓科技",
+          "points": [
+            "經過七年矽光子技術布局，已自主研發MSS HG矽光子光損定位設備。",
+            "透過自主設備研發、國際設備廠商合作及全球專利布局積極拓展國際市場。"
+          ]
+        }
+      ],
+      "google_hot_rank": 17,
+      "importance_score": 50.1,
+      "google_hot_score": 8.76,
+      "community_comments": [
+        {
+          "id": "PTT1",
+          "platform": "ptt",
+          "source_label": "PTT Stock",
+          "excerpt": "單純是\"夢\"太久,然後營收獲利都沒起來,這要如何吸引 後來的資金? 看那記憶體 有夢有獲利,當然故事就好說",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Stock/M.1782723601.A.395.html",
+          "author": "mily222222",
+          "title": "[請益] 矽光子已經炒完了嗎",
+          "likes": 79
+        },
+        {
+          "id": "PTT2",
+          "platform": "ptt",
+          "source_label": "PTT Stock",
+          "excerpt": "除非技術轉移，不然單靠台廠自己搞不出來 台廠沒有下一代技術了 現在賺錢的都是靠手上現有能量產的技術 未來技術要靠歐美，台積電的優勢大概就沒了",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Stock/M.1782723601.A.395.html",
+          "author": "sleepinggod",
+          "title": "[請益] 矽光子已經炒完了嗎",
+          "likes": 79
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo股市",
+            "title": "矽光子力拚「兆元產業」！龔明鑫喊：2031年全球市占要衝5成",
+            "url": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPSzRhX0FwV1VRS3c5NVgtN0Y1ZXdSNUxOeG85aHJ4SmVqckhqeEFCS2Y5bzJ1N1Nld3NrVHY2dkZDRTdaYlNXWW9hRzJZelpYTFFGTkdXWWhpRk9VS3d0Z1I5STVYX0ZKdE9IN1dtNHBWdEZZRWlGeU84Yldqb1M5WGtoRy1oRmtsZ25JLVp6WnhOOUVCX2k0R002OEFfUmFvaFB2VVROc1ZhYWRWWmxHNGZ3RTBOdnBScVFfQXFmVHBmblpBT3VpbVdQVUxmajNnUzQ0dHI3U3N0Y2ZMOUphdXhVOWR5UnMyUUdkQUNwQk9tN2dsOU04ZDJhcXk4a1ljNVVyemhEODBLblJCWlFQQVZNUDdJS0NyYTNLOWJJNGt4cFRWWTZSNWZJZ2k0UnFJa3JESEpqbExkT3puNTY5cUdXWHhETkhSM0NKTDVhbVRYRnRVdnd5VV90OXVxa29MVzU5cEJvNmgxMjN0TzB1SkwySTNsSVNxeS1md3FvdnRFSG1IUFozRmdQQ2x0UQ?oc=5",
+            "published_at": "2026-12-28T14:31:09+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "「矽光子國家隊」成軍！高明鐵掌握奈米級對位技術 搶攻兆元商機",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32176fb7f64de1822cebe270e366c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9966504&c=5128391050135952881&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 17:35:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.juX5MOjFO8___ziRKSTqXA&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "汎銓深耕矽光子七年 自主研發MSS HG光損定位設備拓展國際市場",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32176fb7f64de1822cebe270e366c3&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9966502&c=10863805860692407690&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 17:35:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.U7_A2gwJHatcNd0W8A1-FQ&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "矽光子拚成台灣下一個兆元產業！20家台廠聯手強攻 龔明鑫喊全球市占衝5成",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32176fb7f64de1822cebe270e366c3&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261228701044-430104&c=4626640900450190155&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SjkI9gKDMAvxdg35CDTNMw&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "矽光子拚成台灣下一個兆元產業！20家台廠聯手強攻 龔明鑫喊全球市占衝5成",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3217706ce747a4987d18d400c395c6&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261228701044-430104&c=4626640900450190155&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SjkI9gKDMAvxdg35CDTNMw&pid=News"
+          },
+          {
+            "source": "tw.stock",
+            "title": "矽光子力拚「兆元產業」！龔明鑫喊：2031年全球市占要衝5成",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3217706ce747a4987d18d400c395c6&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E7%259F%25BD%25E5%2585%2589%25E5%25AD%2590%25E5%258A%259B%25E6%258B%259A%25E3%2580%258C%25E5%2585%2586%25E5%2585%2583%25E7%2594%25A2%25E6%25A5%25AD%25E3%2580%258D%25EF%25BC%2581%25E9%25BE%2594%25E6%2598%258E%25E9%2591%25AB%25E5%2596%258A%25EF%25BC%259A2031%25E5%25B9%25B4%25E5%2585%25A8%25E7%2590%2583%25E5%25B8%2582%25E5%258D%25A0%25E8%25A6%2581%25E8%25A1%259D5%25E6%2588%2590-063109742.html&c=13642837609654454955&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.4WKGSucHu17Tg_ebIz1A5w&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_消防署_冷氣團OHCA",
+      "title": "大陸冷氣團影響期間全台近五日285人內科OHCA 醫警示瞬間溫差風險",
+      "category": "社會",
+      "tag": "低溫警報",
+      "published_at": "2026-12-28T10:35:56+08:00",
+      "background": "根據中央通訊社與相關媒體綜合報導，近期受大陸冷氣團及入冬首波寒流影響，各地天氣寒冷。消防署最新統計資料顯示，自12月23日起至27日止，全台消防機關協助因非創傷性（內科）心肺功能停止（OHCA）送醫者累計達285人，其中台北市佔72人，不過詳細死因是否皆由天冷直接引發，仍有待進一步釐清。針對頻傳的內科OHCA案例，心臟血管外科醫師吳欣岱透過社群平台發文示警，依臨床經驗來看，真正具致命性的往往不是戶外絕對低溫，而是室內外或環境轉換產生的「瞬間溫差」，提醒民眾務必做好禦寒與保暖措施。在天氣變化方面，中央氣象署指出，強烈大陸冷氣團已於28日白天起逐漸減弱、氣溫回升，但各地清晨仍偏冷且日夜溫差明顯。未來一週天氣預計將有三階段變化，跨年前夕水氣偏多，北部與東半部有降雨機會；預計週四（31日）晚間起又有鋒面接近及通過，全台低溫約落在15至20度，元旦（1日）起另一波大陸冷氣團再度南下，週末北台灣低溫恐下探12度，高山地區亦有結冰及零星降雪機率。面對接續而來的低溫與跨年活動，地方政府如新竹市政府已啟動跨局處關懷弱勢機制以守護市民安全，呼籲民眾多加留意保暖與健康狀況。",
+      "notice": "氣溫變化劇烈期間，心血管疾病患者、長者及幼童應特別注意保暖，避免因瞬間溫差過大誘發身體不適；若有胸悶、胸痛、呼吸困難等症狀應儘速就醫。",
+      "image": "http://www.bing.com/th?id=ONUT.tZyYKnyuk-IIhQTCmbG0dw&pid=News",
+      "perspectives": [
+        {
+          "actor": "中央氣象署",
+          "points": [
+            "強烈大陸冷氣團自28日白天起逐漸減弱，各地清晨仍偏冷且日夜溫差明顯，民眾須留意保暖。",
+            "未來一週天氣將有3階段變化，跨年前夕水氣偏多，北部及東半部有降雨機會。",
+            "預計31日晚間鋒面接近及通過，元旦起另一波大陸冷氣團南下，週末北台灣低溫下探12度，高山地區有結冰及零星降雪機率。"
+          ]
+        },
+        {
+          "actor": "吳欣岱（心臟血管外科醫師）",
+          "points": [
+            "臨床經驗顯示，真正致命的往往不是戶外有多冷，而是環境轉變帶來的「瞬間溫差」。",
+            "提醒民眾面對低溫與溫差變化，務必做好相關保暖防護措施。"
+          ]
+        }
+      ],
+      "importance_score": 44.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "大陸冷氣團低溫影響期間 全國近5日285人內科OHCA",
+            "url": "https://www.cna.com.tw/news/asoc/202612280040.aspx",
+            "published_at": "2026-12-28T10:35:56+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ftv",
+            "title": "連凍3天終於回暖！這日又有冷氣團接力 林嘉愷曝這波強度「弱很多」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31d12fc1d64324a970b60024a314fe&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2580%25A3%25E5%2587%258D3%25E5%25A4%25A9%25E7%25B5%2582%25E6%2596%25BC%25E5%259B%259E%25E6%259A%2596-%25E9%2580%2599%25E6%2597%25A5%25E5%258F%2588%25E6%259C%2589%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E6%258E%25A5%25E5%258A%259B-%25E6%259E%2597%25E5%2598%2589%25E6%2584%25B7%25E6%259B%259D%25E9%2580%2599%25E6%25B3%25A2%25E5%25BC%25B7%25E5%25BA%25A6-%25E5%25BC%25B1%25E5%25BE%2588%25E5%25A4%259A%2far-AA2krndY&c=6859036087248917967&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 18:24:29 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.tZyYKnyuk-IIhQTCmbG0dw&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "天氣／跨年元旦再迎冷氣團！週末低溫探12度 高山有望降雪",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31d12fc1d64324a970b60024a314fe&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4071395&c=5609947251222823289&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 10:39:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.x3IB6tcZS_rgYVPCtL4dhw&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "天氣／跨年天氣出爐！元旦冷氣團再襲「濕冷轉乾冷」低溫探12度",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31d12fc1d64324a970b60024a314fe&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4071383&c=3975458236251461046&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 15:39:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.PvO7AtR3XiGk_L4KwimcKw&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "5天285人OHCA！寒流「在家2瞬間」最危險 醫：致命的是溫差",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31d12f50884407adde8b429fff5aea&url=https%3a%2f%2fhealth.ettoday.net%2fnews%2f3295721&c=8994518267304780040&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 12:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.q-J3sFXONLsUmYQs_kpKBw&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "強烈大陸冷氣團急凍！全台5天累計285人「非創傷OHCA」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31d12f50884407adde8b429fff5aea&url=https%3a%2f%2fwww.ettoday.net%2fnews%2f20261228%2f3295707.htm&c=11906966876234682507&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 12:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.s_IQLooy7WX_vXW7hYGsmA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_川普言論_台海危機",
+      "title": "美前總統川普涉台言論與美軍行動引發國際關注",
+      "category": "政治",
+      "tag": "台美關係",
+      "published_at": "2026-12-28T07:48:50+08:00",
+      "background": "綜合聯合新聞網、Yahoo股市、風傳媒等媒體報導，美國前總統川普近期在相關社群言論與流出內容中，涉及將台灣置於中國之下或稱「中國（台灣）」，引發台灣政壇及學界的高度關注與議論。學者與評論指出，相關表述與符號運用對台十分不利，並擔憂美國對台海局勢的立場轉變可能帶來的衝擊。另一方面，根據聯合新聞網與Yahoo奇摩新聞引述外媒及官方說法，美軍近期針對古巴發動精準軍事打擊，摧毀哈瓦那港口的軍事設施及海軍造船廠，美方理由指古巴研發、組裝具攻擊能力的無人機與飛彈系統。戰爭部部長赫格塞斯補充說明此次任務由F-35戰鬥機執行，國際媒體如美聯社、路透社及BBC皆持續跟進報導。相關地緣政治動態與美方對外決策，牽動全球安全與區域局勢。",
+      "image": "http://www.bing.com/th?id=ONUT.ZruYLZchcIolccQFLmZdIA&pid=News",
+      "google_hot_rank": 2,
+      "importance_score": 39.5,
+      "google_hot_score": 19.23,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "川普簡訊內容流出！稱台灣是中國一部分 晶片法案讓北京攻台無可避免",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE40Wm1LQndEWDRLWWtDeVVqUVFURmpTLVBYUHhFRWZWUXZGZnFrY0h5T0d5TnF4SXV4a1l0LXlENnlKRUNqWmtOaGMtOFFTWnoy0gFWQVVfeXFMTVFneXhJX3ZQZDZhcTJWZzVtSWZIVElWc2Z2Y3pJOGtOQjI2V0Q2TThGTDlKbFZBdTN5eXR0aEdDalJIU0hiVE5STVY0UThtQVVPdkJabXc?oc=5",
+            "published_at": "2026-12-28T07:48:50+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "川普動武前先給退路其實很貼心？無奈古巴高層不信美軍真敢打",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3233a8464842278185767e9bd03252&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125104%2f9966658&c=333533471633117988&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 18:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ZruYLZchcIolccQFLmZdIA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "真的開打！川普突宣布美軍空襲古巴 稱已摧毁哈瓦那港軍事設施",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3233a8464842278185767e9bd03252&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%259C%259F%25E7%259A%2584%25E9%2596%258B%25E6%2589%2593-%25E5%25B7%259D%25E6%2599%25AE%25E7%25AA%2581%25E5%25AE%25A3%25E5%25B8%2583%25E7%25BE%258E%25E8%25BB%258D%25E7%25A9%25BA%25E8%25A5%25B2%25E5%258F%25A4%25E5%25B7%25B4-%25E7%25A8%25B1%25E5%25B7%25B2%25E6%2591%25A7%25E6%25AF%2581%25E5%2593%2588%25E7%2593%25A6%25E9%2582%25A3%25E6%25B8%25AF%25E8%25BB%258D%25E4%25BA%258B%25E8%25A8%25AD%25E6%2596%25BD-073229853.html&c=12747984279769263942&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.TL-XzRZSFb4ld9OaZ14k8A&pid=News"
+          },
+          {
+            "source": "轉角國際",
+            "title": "Breaking／美軍突發對古巴攻擊，川普：已精準打擊摧毀哈瓦那港軍事設施",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3233a8464842278185767e9bd03252&url=https%3a%2f%2fglobal.udn.com%2fglobal_vision%2fstory%2f8662%2f9966499&c=15596472665422115584&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 23:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.RrBAO18pOlvkKgY5AZy16g&pid=News"
+          },
+          {
+            "source": "搜狐",
+            "title": "俄情报局长示警，明年台海局势将升温，美方口径也在转变",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3233a8248948b4ba8c83149b487000&url=https%3a%2f%2fwww.sohu.com%2fa%2f1120533188_121199701&c=10234475513752597584&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 09:43:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.9HGXGs0cwbwA1_VywcG8Ew&pid=News"
+          },
+          {
+            "source": "搜狐",
+            "title": "台湾一旦联手菲律宾，和大陆在南海对着干，南海台海将加速摊牌？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3233a8248948b4ba8c83149b487000&url=https%3a%2f%2fwww.sohu.com%2fa%2f1120872843_122658742&c=7964751110269142250&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:19:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.o7QN3bmy-ssxr3cJcsThpQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_柯美蘭_政治獻金",
+      "title": "柯美蘭表態棄醫從政遭查政治獻金 監院預算遭凍結引發朝野關注",
+      "category": "政治",
+      "tag": "政治獻金",
+      "published_at": "2026-12-28T07:16:00+08:00",
+      "background": "民眾黨前主席柯文哲胞妹柯美蘭日前表態將棄醫從政，稱哥哥需要支援並選擇義無反顧站在其身旁，預計明年退休後積極參與民眾黨與公眾事務，引發政壇高度關注。根據《自由時報》、《ETtoday新聞雲》與《三立新聞網》報導，柯美蘭宣布從政僅5天，便接獲監察院公文查核2年前的政治獻金，引發支持者與黨內不滿，柯美蘭本人對此表態贊成廢除監察院。針對監察院查核動作，民眾黨立委黃國昌公開批評監察院「吃飽太閒」、「綠色東廠再起」，並質疑為何不去查其他重大案件；此外，立法院司法法制委員會近日審查監察院預算時，也因監委出缺仍編列相關人事與差旅費等爭議，朝野立委決議合併凍結一般行政預算6548萬餘元、一般議事業務費減列160萬餘元，以及國家人權業務凍結2903萬餘元，首長特別費則全數保留待後續協商，須待新任監委就任或提出書面報告後始得動支。另一方面，政壇對於柯美蘭未來動向也有諸多揣測。國民黨前台北市議員秦慧珠分析，柯美蘭未來可能投入下屆立委選舉，並點名挑戰新竹市立委鄭正鈐或新竹縣立委徐欣瑩，直言國民黨現任立委恐面臨挑戰，同時也凸顯在野政黨互動與未來選舉布局的變數。",
+      "image": "http://www.bing.com/th?id=ONUT.1p3yOOQ8i-tYCzGJKCLRlA&pid=News",
+      "perspectives": [
+        {
+          "actor": "柯美蘭",
+          "points": [
+            "表態將棄醫從政，於明年積極站在第一線參與民眾黨與公眾事務。",
+            "面對監察院來函查核兩年前政治獻金，公開表態贊成廢除監察院。"
+          ]
+        },
+        {
+          "actor": "黃國昌",
+          "points": [
+            "批評監察院查核政治獻金是「吃飽太閒」與「綠色東廠再起」。",
+            "質疑監察院未積極查辦其他重大案件，將矛頭指向執政黨與相關政治人物。"
+          ]
+        },
+        {
+          "actor": "秦慧珠",
+          "points": [
+            "分析柯美蘭可能於退休後投入下屆立委選舉。",
+            "點名挑戰新竹市立委鄭正鈐或新竹縣立委徐欣瑩，認為國民黨現任立委恐面臨威脅。"
+          ]
+        }
+      ],
+      "google_hot_rank": 9,
+      "importance_score": 59.8,
+      "google_hot_score": 14.06,
+      "community_comments": [
+        {
+          "id": "PTT3",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "監察院這時候又活過來了 不附屬不糾正 行政院 蘇巧慧妹國家投資的事不調查 政治獻金現在還在搞在野？當立委都能開 直播收幾百萬 監察院有要查嗎",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798279533.A.A1D.html",
+          "author": "clairehao",
+          "title": "[新聞] 監察院突查2年前政治獻金 柯美蘭：國家沒更重要的事？",
+          "likes": 100
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ettoday",
+            "title": "棄醫從政才5天就被查政治獻金 柯美蘭表態贊成廢除監察院",
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5mY3FSYk5nNlR2UFFJWlJyQ20wS2tCc3ptTURtX2JZQ0plbllYUnZtLXFoaERIa0lRbjlKVlNrd0hIM1RDTVBFYUduamxGeFlXMExWYzBHbllMWGE4cVHSAUtBVV95cUxQVWhvM2NndThEeTNYSnhVVGNWRGpiVmYyUW10UzlEZkF1WUFia1RheElVVF9Cc19Nbkotel9WUVlOby1mMTJBVmxOZ1U?oc=5",
+            "published_at": "2026-12-28T07:16:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "nownews",
+            "title": "柯美蘭撼動藍白合?秦慧珠點名2藍委剉咧等",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31f45337f24aed9886f1a9b9892b2b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fentertainment%2f%25E5%2590%258D%25E4%25BA%25BA%2f%25E6%259F%25AF%25E7%25BE%258E%25E8%2598%25AD%25E6%2592%25BC%25E5%258B%2595%25E8%2597%258D%25E7%2599%25BD%25E5%2590%2588-%25E7%25A7%25A6%25E6%2585%25A7%25E7%258F%25A0%25E9%25BB%259E%25E5%2590%258D2%25E8%2597%258D%25E5%25A7%2594%25E5%2589%2589%25E5%2592%25A7%25E7%25AD%2589%2far-AA2krCBl&c=561308944740767942&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 19:33:02 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1p3yOOQ8i-tYCzGJKCLRlA&pid=News"
+          },
+          {
+            "pid": "mirrormedia",
+            "title": "柯美蘭成變數？她：2藍委很「ㄘㄨㄚˋ」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31f45337f24aed9886f1a9b9892b2b&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1962604&c=18335426045511758686&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.2YDwXQuMzjoWI4v0YOIdRA&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "柯美蘭明年退休再戰立委？秦慧珠點名鄭正鈐、徐欣瑩「都很剉」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31f45337f24aed9886f1a9b9892b2b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%259F%25AF%25E7%25BE%258E%25E8%2598%25AD%25E6%2598%258E%25E5%25B9%25B4%25E9%2580%2580%25E4%25BC%2591%25E5%2586%258D%25E6%2588%25B0%25E7%25AB%258B%25E5%25A7%2594-%25E7%25A7%25A6%25E6%2585%25A7%25E7%258F%25A0%25E9%25BB%259E%25E5%2590%258D%25E9%2584%25AD%25E6%25AD%25A3%25E9%2588%2590-%25E5%25BE%2590%25E6%25AC%25A3%25E7%2591%25A9-%25E9%2583%25BD%25E5%25BE%2588%25E5%2589%2589%2far-AA2ksbJ0&c=6672152473283894404&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 20:36:43 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LLMGjQ-dzJki7LvuCYnyJw&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "5個月沒監委...監察院行政預算凍結6548萬、國家人權業務凍結2903萬元",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31f45463ec426391cc2448f15a157b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2f%25E7%25B6%2593%25E6%25BF%259F%2f5%25E5%2580%258B%25E6%259C%2588%25E6%25B2%2592%25E7%259B%25A3%25E5%25A7%2594-%25E7%259B%25A3%25E5%25AF%259F%25E9%2599%25A2%25E8%25A1%258C%25E6%2594%25BF%25E9%25A0%2590%25E7%25AE%2597%25E5%2587%258D%25E7%25B5%25906548%25E8%2590%25AC-%25E5%259C%258B%25E5%25AE%25B6%25E4%25BA%25BA%25E6%25AC%258A%25E6%25A5%25AD%25E5%258B%2599%25E5%2587%258D%25E7%25B5%25902903%25E8%2590%25AC%25E5%2585%2583%2far-AA2kaUbh&c=17603103557901751846&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 03:53:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.uxNuewq8BxhEom9SygJicw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "柯美蘭稱監察院要查她政治獻金！黃國昌嗆吃飽太閒、東廠：為何追殺她",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31f45463ec426391cc2448f15a157b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259F%25AF%25E7%25BE%258E%25E8%2598%25AD%25E7%25A8%25B1%25E7%259B%25A3%25E5%25AF%259F%25E9%2599%25A2%25E8%25A6%2581%25E6%259F%25A5%25E5%25A5%25B9%25E6%2594%25BF%25E6%25B2%25BB%25E7%258D%25BB%25E9%2587%2591-%25E9%25BB%2583%25E5%259C%258B%25E6%2598%258C%25E5%2597%2586%25E5%2590%2583%25E9%25A3%25BD%25E5%25A4%25AA%25E9%2596%2592-%25E6%259D%25B1%25E5%25BB%25A0-%25E7%2582%25BA%25E4%25BD%2595%25E8%25BF%25BD%25E6%25AE%25BA%25E5%25A5%25B9-005900445.html&c=294045482217863339&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.2-yRLUjFujeJFgYYRuVv9A&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_房市變局_建商示警",
+      "title": "2027年房市量縮價盤整 專家示警交屋潮與解約潮雙重壓力",
+      "category": "民生",
+      "tag": "房市政策",
+      "published_at": "2026-12-28T06:58:57+08:00",
+      "background": "台灣房市預計於2027年進入關鍵轉折期。根據永慶房產集團與多方專家預測，全台買賣移轉棟數已從過往35萬棟的高點下滑，預估2027年將維持在25萬至26萬棟之間，呈現「價盤整、量平或微縮」的格局。此一變局主要受三大因素交織影響：大量新屋完工潮、預售屋解約壓力，以及銀行端資金緊縮。在供給面，未來三年全台預計有24萬至27萬戶新屋完工，這波交屋潮正逢央行信用管制與升息循環，導致市場資金動能受限。永慶業務總經理葉凌棋指出，過去投機炒作盛行、賣壓較大的區域，房價可能面臨2%至5%的修正壓力。與此同時，市場出現約5,000件預售屋解約潮，顯示部分買方因貸款成數不足或對後市悲觀而選擇退場，使房市陷入近十年來的低谷。金融環境方面，銀行「限貸令」與資金缺水問題短期內難以緩解。儘管央行針對部分首購族或換屋族釋出鬆綁措施，但實務上銀行審核依然嚴格。房市專家張欣民分析，2027年將是「殺價取量」的拉鋸戰，若賣方不願讓價，交易量恐難以放大。對於自住客而言，購屋成本顯著增加，以1,500萬元的物件為例，受貸款成數與利率影響，買方可能需多準備逾200萬元的自備款或利息支出。然而，建商端對後市看法分歧。愛山林董事長祝文宇認為，隨著政策微調與自住需求回籠，雙北、新竹等核心區域房市有望在2027年「起飛」。但他同時示警，即便在蛋黃區，缺乏重建價值的「老屋」房價亦可能下跌，打破了精華區房價不墜的迷思。整體而言，2027年的房市將從過去的全面上漲轉向區域分化，資金實力與銀行貸款條件將成為成交的關鍵門檻。",
+      "notice": "購屋前應先確認銀行可貸成數，避免因資金缺口導致違約；若遇建商不合理要求解約，可諮詢消保官或內政部相關規範。",
+      "image": "http://www.bing.com/th?id=ONUT.1NWD6h5Jg_V1ZnIwxjrTKg&pid=News",
+      "perspectives": [
+        {
+          "actor": "永慶房產集團業務總經理葉凌棋",
+          "points": [
+            "預估2027年交易量約25萬至26萬棟，年減4%至持平。",
+            "預售屋解約壓力浮現，過去賣壓較大區域房價恐修正2%至5%。"
+          ]
+        },
+        {
+          "actor": "愛山林董事長祝文宇",
+          "points": [
+            "看好2027年雙北與新竹房市起飛，中南部則看好高鐵周邊。",
+            "示警蛋黃區老屋若無重建價值，房價亦會下跌。"
+          ]
+        },
+        {
+          "actor": "房市專家張欣民",
+          "points": [
+            "2027年為「殺價取量」拉鋸戰，賣方不讓價則交易量難放大。",
+            "建議自住客看屋前先諮詢銀行貸款額度，並參考同社區實價登錄談判。"
+          ]
+        },
+        {
+          "actor": "內政部等官方單位",
+          "points": [
+            "提醒消費者若貸款文件未齊全，建商不得逕自威脅解約，需釐清違約責任歸屬。"
+          ]
+        }
+      ],
+      "google_hot_rank": 15,
+      "importance_score": 39.0,
+      "google_hot_score": 10.02,
+      "community_comments": [
+        {
+          "id": "PTT1",
+          "platform": "ptt",
+          "source_label": "PTT Stock",
+          "excerpt": "笑死少子化加劇，房價還不修正是賣給誰啊？建商跟 投資客繼續炒房啊？少年股神們錢在股市寧虧光也不 會回房市啦",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Stock/M.1779949488.A.F50.html",
+          "author": "marforme",
+          "title": "[新聞] 全民炒股「抽乾房市」 專家示警股房雙崩",
+          "likes": 99
+        },
+        {
+          "id": "PTT2",
+          "platform": "ptt",
+          "source_label": "PTT Stock",
+          "excerpt": "我跟我太太名下有三間房，我也希望房價崩盤，這樣換 房更簡單 最近房仲很急，慢慢看呵呵",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Stock/M.1779949488.A.F50.html",
+          "author": "EKman",
+          "title": "[新聞] 全民炒股「抽乾房市」 專家示警股房雙崩",
+          "likes": 99
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "2027房市變局3／等新屋降價恐落空 建商董座示警：蛋黃區這類老屋也會跌",
+            "url": "https://news.google.com/rss/articles/CBMirgNBVV95cUxPMWN5d1Rxakl3RUxTODZwZTI2dzZPNG01WVZQckpla29YZkVBUkkyUmszM0RWVHl6VERWR2cxQkQtYTFkZnNXaExyam54R1MyekdQOHVGeHV3ODdKb2tiUXhmTEVKX19KVW96aE5ycEVkMmpTdmlFSWZGOS1uYW1SQ254MGNfcGx4VnhyeDlJVm5pRWlIRnJubnJ5bkpEcW5mTUpBV0djakVmeW93NWZ5NzJZVDFCbnpJTmhERVJUNzFQYVVmOEw5MVF0V01WdXUzM0x5YVJ6U09qcUVrRkw1MFV1MThnaUdUZldBTUR3VUFjWTNCRTZ5YWpVY2lPV2lGenhxZzF5TlJIUzBhRVhzcWhaMGdMcU1GSGtzVHczaHJHaXFkWGhnTW9VZXhXaXJsNl9DWHNuNkpvQkxsT29HRUJpV2RTYVl4OHlHWlRBNHZGY2FZSDhHMXluV0ZOck5RX1dZcFl0dy13dzI5MW1LZjQ5bHFOcEZxT3JMT3BPX1QtcEEzS0lER05HQUtEdWNCQU95cG1kd1R6TWlHekpySEowd080SlZXV2JtZkd3?oc=5",
+            "published_at": "2026-12-28T06:58:57+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2027房市變局2／買1500萬房恐多掏220萬 專家教先問銀行、再從實價打9折試探",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31bc1715e3486886f714cfd50cb987&url=https%3a%2f%2ftw.news.yahoo.com%2f2027%25E6%2588%25BF%25E5%25B8%2582%25E8%25AE%258A%25E5%25B1%25802-%25E8%25B2%25B71500%25E8%2590%25AC%25E6%2588%25BF%25E6%2581%2590%25E5%25A4%259A%25E6%258E%258F220%25E8%2590%25AC-%25E5%25B0%2588%25E5%25AE%25B6%25E6%2595%2599%25E5%2585%2588%25E5%2595%258F%25E9%258A%2580%25E8%25A1%258C-%25E5%2586%258D%25E5%25BE%259E%25E5%25AF%25A6%25E5%2583%25B9%25E6%2589%25939%25E6%258A%2598%25E8%25A9%25A6%25E6%258E%25A2-225858818.html&c=5262486777588094494&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 14:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1NWD6h5Jg_V1ZnIwxjrTKg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "2027房市變局1／28萬戶交屋潮撞上5千件解約潮 房市陷10年低谷",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31bc1715e3486886f714cfd50cb987&url=https%3a%2f%2ftw.news.yahoo.com%2f2027%25E6%2588%25BF%25E5%25B8%2582%25E8%25AE%258A%25E5%25B1%25801-28%25E8%2590%25AC%25E6%2588%25B6%25E4%25BA%25A4%25E5%25B1%258B%25E6%25BD%25AE%25E6%2592%259E%25E4%25B8%258A5%25E5%258D%2583%25E4%25BB%25B6%25E8%25A7%25A3%25E7%25B4%2584%25E6%25BD%25AE-%25E6%2588%25BF%25E5%25B8%2582%25E9%2599%25B710%25E5%25B9%25B4%25E4%25BD%258E%25E8%25B0%25B7-225859228.html&c=6748330645297425220&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 14:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.2c7unUzfzISnReUbCIbAMw&pid=News"
+          },
+          {
+            "pid": "ctee",
+            "title": "2027房市 價盤整、量微縮",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31bc1715e3486886f714cfd50cb987&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261224700176-439901&c=9435132391506906247&mkt=zh-tw",
+            "published_at": "Wed, 23 Dec 2026 19:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ci5jm_PsC-NqVDysiV1URg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "房市瞭望》央行鬆綁給活水 建商看好2027房市起飛",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31bc18e0bc40939cb2c9d8c2999d13&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2588%25BF%25E5%25B8%2582%25E7%259E%25AD%25E6%259C%259B-%25E5%25A4%25AE%25E8%25A1%258C%25E9%25AC%2586%25E7%25B6%2581%25E7%25B5%25A6%25E6%25B4%25BB%25E6%25B0%25B4-%25E5%25BB%25BA%25E5%2595%2586%25E7%259C%258B%25E5%25A5%25BD2027%25E6%2588%25BF%25E5%25B8%2582%25E8%25B5%25B7%25E9%25A3%259B-080000536.html&c=7726948457854979972&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 00:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Miau96w_bqDyNib1MwJfcg&pid=News"
+          },
+          {
+            "pid": "mirrormedia",
+            "title": "2027房市變局3／等新屋降價恐落空 建商董座示警：蛋黃區這類老屋也會跌",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b31bc18e0bc40939cb2c9d8c2999d13&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f2027%25E6%2588%25BF%25E5%25B8%2582%25E8%25AE%258A%25E5%25B1%25803-%25E7%25AD%2589%25E6%2596%25B0%25E5%25B1%258B%25E9%2599%258D%25E5%2583%25B9%25E6%2581%2590%25E8%2590%25BD%25E7%25A9%25BA-%25E5%25BB%25BA%25E5%2595%2586%25E8%2591%25A3%25E5%25BA%25A7%25E7%25A4%25BA%25E8%25AD%25A6-%25E8%259B%258B%25E9%25BB%2583%25E5%258D%2580%25E9%2580%2599%25E9%25A1%259E%25E8%2580%2581%25E5%25B1%258B%25E4%25B9%259F%25E6%259C%2583%25E8%25B7%258C%2far-AA2krbNL&c=11833680801917907760&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 14:58:57 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hYHq3vDTG5ACQfFOmddJiQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "1228_盧秀燕_反廢死公投",
+      "title": "台中市長盧秀燕訪台南重砲批廢死 呼籲推動反廢死公投",
+      "category": "社會",
+      "tag": "死刑存廢",
+      "published_at": "2026-12-28T06:50:00+08:00",
+      "background": "近期因台南殺警案兇嫌二審改判無期徒刑，再度引發社會對死刑存廢的激烈討論。前來台南展開「聽台灣之旅」行程的台中市長盧秀燕，在立委謝龍介陪同下拜會國民黨台南市議會黨團，針對死刑存廢議題公開表態。根據TVBS新聞網與中央社等媒體報導，盧秀燕重砲抨擊廢死主張僅是「紙上的正義」，並指出死刑若經三審定讞卻遲遲不執行，對被害人家屬而言是「殘忍無比」的二次傷害。她同時呼籲民進黨政府推動反廢死公投，並支持國民黨團再次提出反廢死公投提案。另一方面，國民黨內對2028年總統大選布局也引發關注。前立委陳學聖接受媒體人黃光芹專訪時透露，盧秀燕以國民黨勝選為最高目標，若前新北市市長侯友宜或立法院長韓國瑜比自己更具實力，盧願「禮讓」最強人選，展現力求重返執政的政治格局。而在地方走訪行程中，盧秀燕日前前往苗栗拜會縣長鍾東錦時，也曾提出在野黨共同合作、未來若有機會在中央執政可採「聯合執政」的模式。不過，相關政治倡議與動作也伴隨不同政黨的批評與社會議論。",
+      "image": "http://www.bing.com/th?id=ONUT.jVtV2ayx8lXIVLv1qElqfg&pid=News",
+      "perspectives": [
+        {
+          "actor": "盧秀燕",
+          "points": [
+            "批評死刑定讞卻遲不執行形同紙上正義，對被害人家屬是殘忍的二次傷害。",
+            "呼籲民進黨政府推動反廢死公投，並支持國民黨團在地方議會提出反廢死公投再提案。"
+          ]
+        }
+      ],
+      "google_hot_rank": 10,
+      "importance_score": 47.4,
+      "google_hot_score": 13.36,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "陳嘉宏專欄：為什麼藍綠政客都愛死刑",
+            "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPRlBWaXc1QmpKcU1RM19XQVVmU01LWjBCMVNqOUdyU3pZOWZmTU1FZFFqS0M4bWNoWUkxYU92bXdkVUk0R1dLS0VOWlQ0ekpCVUlweEZsdFpidkJ6TFl3TmhEc2VqQjg5UW5PQ3pYVGszS0xybEJTYTlkamhiVnhUWGNyLXFzWmdnNkRTSHFWN1k1bWlVYzN6eUhZMWJTQmZCaTgwd0NONDBoa0pjX3JpbUhJMXNEQlhsVUk2UEc0YUJQVVRteTgwMUhkRHhtSGxlYVA4SXg2aXdYQmdQV3Ixc1QxVUx0OXBXbzBxMTdaNjU3clROQmpKRTNURzZQb2tBTHh4bEE5U3hxT0RYZG5LdFhCWks?oc=5",
+            "published_at": "2026-12-28T06:50:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "setn",
+            "title": "盧秀燕不選2028？點名藍營2人「更具勝算」：願意禮讓",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32259f3a434df9954e34ff2df76eb3&url=https%3a%2f%2fwww.setn.com%2fnews%2f1962855&c=15798497056808924203&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 17:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.jVtV2ayx8lXIVLv1qElqfg&pid=News"
+          },
+          {
+            "pid": "newtalk",
+            "title": "盧秀燕不是非選不可？陳學聖曝：她有禮讓的心",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32259f3a434df9954e34ff2df76eb3&url=https%3a%2f%2fnewtalk.tw%2fnews%2fview%2f2026-12-28%2f1079133&c=11934688818897113921&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 17:51:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.dEn6BCqHuPBZb6eQ9MVU2Q&pid=News"
+          },
+          {
+            "pid": "businesstoday",
+            "title": "盧秀燕喊2028藍白聯合執政：兩縣市成參考模式！訪鍾東錦認典範「從薪水發不出到還債還最多」不簡單",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32259f3a434df9954e34ff2df76eb3&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202612270008%2f&c=3446739412515728847&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 08:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Dur67toPXVWF3KKXkET_2Q&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "盧秀燕轟廢死「只是紙上正義」籲民進黨推反廢死公投",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3225a0b4c043fc831ee3395ccfdb2c&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E7%259B%25A7%25E7%25A7%2580%25E7%2587%2595%25E8%25BD%259F%25E5%25BB%25A2%25E6%25AD%25BB-%25E5%258F%25AA%25E6%2598%25AF%25E7%25B4%2599%25E4%25B8%258A%25E6%25AD%25A3%25E7%25BE%25A9-%25E7%25B1%25B2%25E6%25B0%2591%25E9%2580%25B2%25E9%25BB%25A8%25E6%258E%25A8%25E5%258F%258D%25E5%25BB%25A2%25E6%25AD%25BB%25E5%2585%25AC%25E6%258A%2595%2far-AA2ksi1E&c=12463542963619709711&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 23:23:34 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.0V0yZS-RG4pZLb3roD45Aw&pid=News"
+          },
+          {
+            "source": "news.nextapple",
+            "title": "盧秀燕「聽台灣」抵台南 籲死刑定讞依法執行、2028再推反廢死公投",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3225a0b4c043fc831ee3395ccfdb2c&url=https%3a%2f%2fnews.nextapple.com%2fpolitics%2f20261228%2fB2E8F7EEF64E417C0222A034828C8571&c=3286766622991777594&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 14:56:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Ixq7Ry442AaLyXvfpCCbkQ&pid=News"
+          }
+        ]
+      }
+    }
+  ]
+}
