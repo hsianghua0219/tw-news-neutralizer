@@ -37,14 +37,19 @@ from tools.tool_comments import (
     _select_balanced_candidates,
     build_comment_registry,
     collect_and_filter_community_comments,
+    extract_dcard_post_refs_from_text,
     fetch_youtube_hot_comments,
     filter_comments_with_ai,
     is_safe_bahamut_url,
+    is_safe_dcard_cited_news_url,
+    is_safe_dcard_url,
     is_safe_plurk_url,
     is_safe_ptt_url,
     is_safe_youtube_url,
     parse_bahamut_comments,
     parse_bahamut_search_results,
+    parse_dcard_bing_news_rss,
+    parse_dcard_comments_json,
     parse_plurk_search_results,
     parse_ptt_push_comments,
     parse_ptt_search_results,
@@ -484,6 +489,96 @@ class CommunityCommentsTest(unittest.TestCase):
             )
         self.assertEqual(len(fallback_items), 1)
         self.assertEqual(fallback_items[0]["author"], "@taiwan_viewer")
+
+    def test_dcard_url_parsing_likecount_sort_and_news_fallback(self) -> None:
+        import base64
+
+        self.assertTrue(is_safe_dcard_url("https://www.dcard.tw/f/tech_job/p/256123456"))
+        self.assertTrue(is_safe_dcard_url("https://dcard.tw/f/stock/p/256123456#b3"))
+        self.assertFalse(is_safe_dcard_url("http://www.dcard.tw/f/stock/p/256123456"))
+        self.assertFalse(is_safe_dcard_url("https://dcard.docomo.ne.jp/f/stock/p/256123456"))
+        self.assertFalse(is_safe_dcard_url("https://www.dcard.tw/about"))
+
+        self.assertTrue(is_safe_dcard_cited_news_url("https://udn.com/news/story/12345/99999"))
+        self.assertFalse(is_safe_dcard_cited_news_url("https://127.0.0.1/news"))
+        self.assertFalse(is_safe_dcard_cited_news_url("https://www.bing.com/news/apiclick.aspx?url=foo"))
+        self.assertFalse(is_safe_dcard_cited_news_url("https://dcard.docomo.ne.jp/st/member"))
+
+        # 驗證 Bing redirect base64 u=a1... 解碼並擷取 Dcard 文章 ID
+        encoded_dcard = base64.urlsafe_b64encode(b"https://www.dcard.tw/f/stock/p/258999111").decode().rstrip("=")
+        refs = extract_dcard_post_refs_from_text(f'<a href="https://www.bing.com/ck/a?u=a1{encoded_dcard}&ntb=1">link</a>')
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["id"], "258999111")
+        self.assertEqual(refs[0]["forum"], "stock")
+
+        # 驗證 Dcard 留言依 likeCount 降冪排序、略過隱藏留言與截斷百字
+        raw_comments = [
+            {"content": "低讚但長度足夠的普通留言內容測試。", "likeCount": 5, "floor": 1, "school": "輔大"},
+            {"content": "被隱藏的留言不應該出現。", "likeCount": 999, "floor": 2, "hidden": True},
+            {"content": "高讚熱門觀點：長期投資還是建議分散配置並留意資金控管。" + "補" * 90, "likeCount": 128, "floor": 7, "personaUid": "tw_investor"},
+            {"content": "中讚觀點：期待公司進一步說明資本支出與海外廠進度。", "likeCount": 42, "floor": 3, "school": "臺大"},
+        ]
+        parsed = parse_dcard_comments_json(
+            raw_comments,
+            post_id="258999111",
+            forum="stock",
+            post_title="台積電投資討論",
+            max_per_post=5,
+        )
+        self.assertEqual(len(parsed), 3)
+        self.assertEqual([c["likes"] for c in parsed], [128, 42, 5])
+        self.assertEqual(parsed[0]["author"], "@tw_investor")
+        self.assertTrue(parsed[0]["truncated"])
+        self.assertEqual(len(parsed[0]["excerpt"]), MAX_COMMENT_SNIPPET_CHARS)
+        self.assertTrue(parsed[0]["url"].endswith("#b7"))
+
+        # 驗證 Bing News RSS 轉引 Dcard 片段解析與安全歸檔
+        rss_xml = """
+        <rss><channel>
+          <item>
+            <title>台積電分紅開獎！Dcard 網友分享經驗</title>
+            <link>https://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;url=https%3A%2F%2Fudn.com%2Fnews%2Fstory%2F1%2F2</link>
+            <description>多名卡友在Dcard討論表示，實際領取金額仍視考績與年資而定，整體制度透明度受到肯定。</description>
+          </item>
+          <item>
+            <title>完全無關的氣象報導</title>
+            <link>https://udn.com/news/story/3/4</link>
+            <description>週末東北季風增強北部轉涼。</description>
+          </item>
+        </channel></rss>
+        """
+        news_rows = parse_dcard_bing_news_rss(rss_xml, keywords=["台積電"], tag="台積電")
+        self.assertEqual(len(news_rows), 1)
+        self.assertEqual(news_rows[0]["source_label"], "Dcard 轉引")
+        self.assertEqual(news_rows[0]["url"], "https://udn.com/news/story/1/2")
+
+        merged_raw = parsed[:1] + news_rows + [
+            {"platform": "dcard", "source_label": "Dcard 股票", "excerpt": "偽造外連應剔除", "url": "https://evil.example/f/stock/p/1"},
+        ]
+        sanitized = sanitize_community_comments(merged_raw)
+        self.assertEqual(len(sanitized), 2)
+        reg, ids = build_comment_registry(sanitized)
+        self.assertEqual(ids, ["DC1", "DC2"])
+        self.assertEqual(reg["DC1"]["platform"], "dcard")
+
+        archived = merge_edition_payloads(
+            {},
+            {
+                "date": "26/12/29",
+                "updated_at": "2026-12-29T10:00:00+08:00",
+                "editions": [{
+                    "fp": "fp_dcard_test",
+                    "content_type": "edition",
+                    "title": "台積電分紅",
+                    "category": "科技",
+                    "published_at": "2026-12-29T09:00:00+08:00",
+                    "background": "測試。",
+                    "community_comments": merged_raw,
+                }],
+            },
+            yymmdd="26/12/29",
+        )
+        self.assertEqual(len(archived["editions"][0]["community_comments"]), 2)
 
 
 if __name__ == "__main__":

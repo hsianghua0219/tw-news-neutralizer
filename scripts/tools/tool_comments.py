@@ -44,28 +44,42 @@ DEFAULT_MAX_YT_VIDEOS = 2
 DEFAULT_MAX_PTT_BOARDS = 3
 DEFAULT_MAX_PTT_POSTS_PER_BOARD = 2
 DEFAULT_MAX_BAHAMUT_BOARDS = 2
+DEFAULT_MAX_DCARD_BOARDS = 3
 DEFAULT_PTT_BOARDS: tuple[str, ...] = ("Gossiping", "Stock", "Tech_Job", "Lifeismoney")
 DEFAULT_BAHAMUT_BOARDS: tuple[int, ...] = (60561, 60030, 60559, 60545)
+DEFAULT_DCARD_BOARDS: tuple[str, ...] = ("trending", "stock", "tech_job", "talk", "money")
 _BAHAMUT_BOARD_LABELS: dict[int, str] = {
     60561: "職場",
     60030: "電腦應用",
     60559: "手機",
     60545: "汽機車",
 }
+_DCARD_BOARD_LABELS: dict[str, str] = {
+    "trending": "時事",
+    "stock": "股票",
+    "tech_job": "科技業",
+    "talk": "閒聊",
+    "money": "理財",
+    "job": "工作",
+    "house": "購屋",
+    "car": "汽機車",
+}
 DEFAULT_COMMENT_FILTER_PROMPT = "prompts/comment_filter.md"
 
-_SUPPORTED_PLATFORMS: tuple[str, ...] = ("youtube", "ptt", "plurk", "bahamut")
+_SUPPORTED_PLATFORMS: tuple[str, ...] = ("youtube", "ptt", "plurk", "bahamut", "dcard")
 _PLATFORM_ID_PREFIX: dict[str, str] = {
     "youtube": "YT",
     "ptt": "PTT",
     "plurk": "PLK",
     "bahamut": "BH",
+    "dcard": "DC",
 }
 _PLATFORM_DEFAULT_LABEL: dict[str, str] = {
     "youtube": "YouTube",
     "ptt": "PTT",
     "plurk": "Plurk 噗浪",
     "bahamut": "巴哈姆特",
+    "dcard": "Dcard",
 }
 
 _ALLOWED_YOUTUBE_HOSTS = frozenset({
@@ -85,9 +99,17 @@ _ALLOWED_PLURK_HOSTS = frozenset({
 _ALLOWED_BAHAMUT_HOSTS = frozenset({
     "forum.gamer.com.tw",
 })
+_ALLOWED_DCARD_HOSTS = frozenset({
+    "www.dcard.tw",
+    "dcard.tw",
+})
 _SAFE_BOARD_RE = re.compile(r"^[A-Za-z0-9_\-]{2,32}$")
 _SAFE_YT_ID_RE = re.compile(r"^[A-Za-z0-9_\-]{6,20}$")
-_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT|PLK|BH)\d{1,3}$")
+_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT|PLK|BH|DC)\d{1,3}$")
+_DCARD_POST_PATH_RE = re.compile(r"^/f/([A-Za-z0-9_]+)/p/(\d{6,12})(?:#b\d+)?$")
+_DCARD_URL_EXTRACT_RE = re.compile(r"https?://(?:www\.)?dcard\.tw/f/([A-Za-z0-9_]+)/p/(\d{6,12})")
+_PUBLIC_DOMAIN_RE = re.compile(r"^(?!localhost$)(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
+_IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 _URL_ONLY_RE = re.compile(r"^(?:https?://\S+\s*)+$", re.IGNORECASE)
 _INVISIBLE_CHARS_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _PTT_TRIVIAL_SET = frozenset({
@@ -219,13 +241,48 @@ def is_safe_bahamut_url(url: str) -> bool:
     return bool(re.search(r"(?:^|&)bsn=\d+(?:&|$)", qs) and re.search(r"(?:^|&)snA=\d+(?:&|$)", qs))
 
 
-def _is_safe_comment_external_url(url: str) -> bool:
-    return (
+def is_safe_dcard_url(url: str) -> bool:
+    """嚴格驗證是否為允許的 Dcard 單篇文章 HTTPS 連結。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _ALLOWED_DCARD_HOSTS:
+        return False
+    path_with_frag = parsed.path + (f"#{parsed.fragment}" if parsed.fragment else "")
+    return bool(_DCARD_POST_PATH_RE.fullmatch(path_with_frag))
+
+
+def is_safe_dcard_cited_news_url(url: str) -> bool:
+    """驗證來自搜尋／新聞轉引 Dcard 討論片段的公開 HTTPS 網址（禁 IP、localhost 與重導向包裝）。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host or _IPV4_RE.fullmatch(host) or not _PUBLIC_DOMAIN_RE.fullmatch(host):
+        return False
+    if host.endswith(".local") or host.endswith(".internal") or "bing.com" in host or "docomo.ne.jp" in host:
+        return False
+    return True
+
+
+def _is_safe_comment_external_url(url: str, *, platform: str = "", source_label: str = "") -> bool:
+    if (
         is_safe_youtube_url(url)
         or is_safe_ptt_url(url)
         or is_safe_plurk_url(url)
         or is_safe_bahamut_url(url)
-    )
+        or is_safe_dcard_url(url)
+    ):
+        return True
+    if platform == "dcard" and str(source_label or "").startswith("Dcard 轉引"):
+        return is_safe_dcard_cited_news_url(url)
+    return False
 
 
 def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -257,6 +314,16 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
     if not baha_boards:
         baha_boards = list(DEFAULT_BAHAMUT_BOARDS)
 
+    raw_dcard_boards = raw.get("dcard_boards")
+    if isinstance(raw_dcard_boards, list) and raw_dcard_boards:
+        dcard_boards = [
+            b.strip().lower()
+            for b in (str(x or "") for x in raw_dcard_boards)
+            if re.fullmatch(r"[A-Za-z0-9_]{2,32}", b.strip())
+        ]
+    else:
+        dcard_boards = list(DEFAULT_DCARD_BOARDS)
+
     def _clamped_int(key: str, default: int, lo: int, hi: int) -> int:
         try:
             return max(lo, min(hi, int(raw.get(key, default))))
@@ -269,8 +336,11 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "ptt_enabled": bool(raw.get("ptt_enabled", True)),
         "plurk_enabled": bool(raw.get("plurk_enabled", True)),
         "bahamut_enabled": bool(raw.get("bahamut_enabled", True)),
+        "dcard_enabled": bool(raw.get("dcard_enabled", True)),
+        "dcard_playwright_enabled": bool(raw.get("dcard_playwright_enabled", True)),
         "ptt_boards": boards or list(DEFAULT_PTT_BOARDS),
         "bahamut_boards": baha_boards,
+        "dcard_boards": dcard_boards or list(DEFAULT_DCARD_BOARDS),
         "snippet_max_chars": _clamped_int("snippet_max_chars", MAX_COMMENT_SNIPPET_CHARS, 20, MAX_COMMENT_SNIPPET_CHARS),
         "max_candidates_per_platform": _clamped_int(
             "max_candidates_per_platform", DEFAULT_MAX_CANDIDATES_PER_PLATFORM, 1, 10
@@ -281,6 +351,7 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "max_ptt_boards": _clamped_int("max_ptt_boards", DEFAULT_MAX_PTT_BOARDS, 1, 6),
         "max_ptt_posts_per_board": _clamped_int("max_ptt_posts_per_board", DEFAULT_MAX_PTT_POSTS_PER_BOARD, 1, 3),
         "max_bahamut_boards": _clamped_int("max_bahamut_boards", DEFAULT_MAX_BAHAMUT_BOARDS, 1, 4),
+        "max_dcard_boards": _clamped_int("max_dcard_boards", DEFAULT_MAX_DCARD_BOARDS, 1, 5),
         "timeout_sec": _clamped_int("timeout_sec", 20, 5, 45),
     }
 
@@ -1577,6 +1648,482 @@ def fetch_bahamut_hot_comments(
     return results[:max_comments]
 
 
+_DCARD_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+    "Referer": "https://www.dcard.tw/f",
+}
+
+
+def _dcard_http_get(url: str, *, timeout_sec: int = 10, expect_json: bool = True) -> Any:
+    """
+    透過 `curl_cffi`（偽裝瀏覽器 TLS/JA3 指紋以繞過基礎 Cloudflare 防護）優先抓取 Dcard；
+    若未安裝 `curl_cffi` 則回退標準 `urllib`。
+    """
+    if not (
+        url.startswith("https://www.dcard.tw/")
+        or url.startswith("https://dcard.tw/")
+        or url.startswith("https://www.bing.com/")
+        or url.startswith("https://html.duckduckgo.com/")
+        or url.startswith("https://news.google.com/")
+    ):
+        return None
+
+    try:
+        from curl_cffi import requests as cffi_requests  # type: ignore
+
+        for impersonate in ("chrome131", "chrome124", "chrome"):
+            try:
+                resp = cffi_requests.get(
+                    url,
+                    headers=_DCARD_HEADERS if "dcard.tw" in url else {"User-Agent": _DCARD_HEADERS["User-Agent"], "Accept-Language": "zh-TW,zh;q=0.9"},
+                    impersonate=impersonate,
+                    timeout=timeout_sec,
+                )
+                if resp.status_code == 200:
+                    return resp.json() if expect_json else resp.text
+                if resp.status_code in (403, 429):
+                    continue
+                return None
+            except Exception:
+                continue
+        return None
+    except ImportError:
+        pass
+
+    req = Request(
+        url,
+        headers=_DCARD_HEADERS if "dcard.tw" in url else {"User-Agent": _DCARD_HEADERS["User-Agent"], "Accept-Language": "zh-TW,zh;q=0.9"},
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            raw = resp.read(1_000_000).decode("utf-8", errors="ignore")
+            return json.loads(raw) if expect_json else raw
+    except Exception:
+        return None
+
+
+def _decode_bing_redirect_url(raw_url: str) -> str:
+    """解開 Bing 搜尋結果中的 `/ck/a?...&u=a1<base64>` 或 `apiclick.aspx?url=...` 轉址包裝。"""
+    import base64
+    from urllib.parse import parse_qs
+
+    unesc = html.unescape(str(raw_url or "").strip())
+    if "bing.com/news/apiclick.aspx" in unesc:
+        qs = parse_qs(urlparse(unesc).query)
+        targets = qs.get("url") or []
+        if targets:
+            return str(targets[0]).strip()
+    if "/ck/a" in unesc:
+        m = re.search(r"[?&]u=a1([A-Za-z0-9_\-]+)", unesc)
+        if m:
+            b64 = m.group(1)
+            b64 += "=" * (-len(b64) % 4)
+            try:
+                return base64.urlsafe_b64decode(b64).decode("utf-8", errors="ignore").strip()
+            except Exception:
+                return ""
+    return unesc
+
+
+def extract_dcard_post_refs_from_text(text: str, max_items: int = 8) -> list[dict[str, str]]:
+    """從搜尋引擎 HTML/RSS 或文字中擷取安全的 Dcard 文章 ID 與標準網址。"""
+    if not text:
+        return []
+    out: list[dict[str, str]] = []
+    seen_ids: set[str] = set()
+    # 先解碼可能出現的 Bing redirect base64
+    expanded = [text]
+    for m_b64 in re.finditer(r"u=a1([A-Za-z0-9_\-]+)", text):
+        decoded = _decode_bing_redirect_url(f"https://www.bing.com/ck/a?u=a1{m_b64.group(1)}")
+        if "dcard.tw" in decoded:
+            expanded.append(decoded)
+    blob = "\n".join(expanded)
+    for forum, pid in _DCARD_URL_EXTRACT_RE.findall(blob):
+        if pid in seen_ids:
+            continue
+        forum_clean = forum.strip().lower()
+        canonical_url = f"https://www.dcard.tw/f/{forum_clean}/p/{pid}"
+        if not is_safe_dcard_url(canonical_url):
+            continue
+        seen_ids.add(pid)
+        out.append({
+            "id": pid,
+            "forum": forum_clean,
+            "url": canonical_url,
+            "title": "",
+        })
+        if len(out) >= max_items:
+            break
+    return out
+
+
+def parse_dcard_comments_json(
+    raw_comments: Any,
+    *,
+    post_id: str,
+    forum: str = "trending",
+    post_title: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_per_post: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+) -> list[dict[str, Any]]:
+    """
+    解析 Dcard `/service/api/v2/posts/{id}/comments?popular=true` JSON 陣列：
+    - 嚴格依 `likeCount`（愛心數）進行降冪排序，精準挑出最熱門留言。
+    - 略過隱藏／刪除／低訊號留言，並嚴格截斷至前 `snippet_max_chars`（100）字。
+    """
+    if not isinstance(raw_comments, list) or not re.fullmatch(r"\d{6,12}", str(post_id or "")):
+        return []
+    forum_slug = forum.strip().lower() if re.fullmatch(r"[A-Za-z0-9_]{2,32}", str(forum or "").strip()) else "trending"
+    board_label = _DCARD_BOARD_LABELS.get(forum_slug, forum_slug)
+    post_url = f"https://www.dcard.tw/f/{forum_slug}/p/{post_id}"
+    if not is_safe_dcard_url(post_url):
+        return []
+
+    rows: list[dict[str, Any]] = []
+    for c in raw_comments:
+        if not isinstance(c, dict):
+            continue
+        if c.get("hidden") or c.get("hiddenByAuthor") or c.get("withMeta"):
+            continue
+        content = normalize_comment_text(c.get("content") or "")
+        if _is_low_signal_comment(content, is_ptt=False):
+            continue
+        try:
+            like_count = max(0, int(c.get("likeCount") or 0))
+        except (TypeError, ValueError):
+            like_count = 0
+        try:
+            floor = max(0, int(c.get("floor") or 0))
+        except (TypeError, ValueError):
+            floor = 0
+        author_raw = (
+            c.get("personaUid")
+            or c.get("school")
+            or c.get("department")
+            or ""
+        )
+        author = _sanitize_comment_author(author_raw)
+        if author and re.fullmatch(r"[A-Za-z0-9_.\-]{2,28}", author) and c.get("personaUid"):
+            author = f"@{author}"
+        rows.append({
+            "content": content,
+            "likeCount": like_count,
+            "floor": floor,
+            "author": author,
+        })
+
+    # 依 likeCount 愛心數降冪排序
+    rows.sort(key=lambda x: (x["likeCount"], len(x["content"])), reverse=True)
+
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for r in rows:
+        excerpt, truncated = slice_comment_excerpt(r["content"], max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+        comment_url = f"{post_url}#b{r['floor']}" if r["floor"] > 0 else post_url
+        if not is_safe_dcard_url(comment_url):
+            comment_url = post_url
+        entry: dict[str, Any] = {
+            "platform": "dcard",
+            "source_label": f"Dcard {board_label}",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": comment_url,
+            "title": normalize_comment_text(post_title)[:80],
+            "likes": r["likeCount"],
+        }
+        if r["author"]:
+            entry["author"] = r["author"]
+        results.append(entry)
+        if len(results) >= max_per_post:
+            break
+    return results
+
+
+def _fetch_dcard_comments_via_playwright(
+    post_url: str,
+    post_id: str,
+    *,
+    timeout_sec: int = 18,
+) -> list[dict[str, Any]] | None:
+    """
+    可選的 Playwright 備援（僅在環境已安裝 `playwright` 且 API 直連被 Cloudflare 擋下時啟用）：
+    攔截瀏覽器 Network 回傳的 `/service/api/v2/posts/{id}/comments` JSON，或讀取渲染後 DOM 節點。
+    """
+    try:
+        from playwright.sync_api import sync_playwright  # type: ignore
+    except ImportError:
+        return None
+    if not is_safe_dcard_url(post_url):
+        return None
+
+    captured_comments: list[dict[str, Any]] = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent=_DCARD_HEADERS["User-Agent"],
+                locale="zh-TW",
+            )
+            page = context.new_page()
+
+            def _on_response(resp: Any) -> None:
+                try:
+                    if f"/posts/{post_id}/comments" in resp.url and resp.status == 200:
+                        data = resp.json()
+                        if isinstance(data, list):
+                            captured_comments.extend(data)
+                except Exception:
+                    return
+
+            page.on("response", _on_response)
+            page.goto(post_url, wait_until="domcontentloaded", timeout=timeout_sec * 1000)
+            page.wait_for_timeout(4000)
+            if not captured_comments:
+                # DOM 備援：讀取已渲染留言文字節點
+                texts = page.evaluate(
+                    """() => Array.from(document.querySelectorAll('[data-key*="comment"], article section div[class*="comment"]'))
+                    .map(el => (el.innerText || '').trim())
+                    .filter(t => t.length >= 10 && t.length <= 500)
+                    .slice(0, 20)"""
+                )
+                for idx, txt in enumerate(texts or []):
+                    captured_comments.append({"content": str(txt), "likeCount": 0, "floor": idx + 1})
+            browser.close()
+        return captured_comments or None
+    except Exception as exc:
+        print(f"[診斷] Dcard Playwright 備援失敗（post={post_id}）：{str(exc)[:140]}")
+        return None
+
+
+def parse_dcard_bing_news_rss(
+    xml_text: str,
+    *,
+    keywords: list[str],
+    tag: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_items: int = 3,
+) -> list[dict[str, Any]]:
+    """
+    從 Bing News RSS（查詢 `"Dcard" {關鍵字}`）解析報導轉引的 Dcard 網友討論片段。
+    僅保留明確提及 Dcard／卡友／原PO 且與新聞高度重疊的項目，並標記為 `Dcard 轉引`。
+    """
+    if not xml_text:
+        return []
+    scored: list[tuple[int, dict[str, Any]]] = []
+    seen_texts: set[str] = set()
+
+    for m in re.finditer(r"<item>(.*?)</item>", xml_text, re.DOTALL | re.IGNORECASE):
+        blk = m.group(1)
+        m_t = re.search(r"<title>(.*?)</title>", blk, re.DOTALL | re.IGNORECASE)
+        m_l = re.search(r"<link>(.*?)</link>", blk, re.DOTALL | re.IGNORECASE)
+        m_d = re.search(r"<description>(.*?)</description>", blk, re.DOTALL | re.IGNORECASE)
+        title = _strip_html(m_t.group(1)) if m_t else ""
+        desc = _strip_html(m_d.group(1)) if m_d else ""
+        raw_link = _decode_bing_redirect_url(m_l.group(1) if m_l else "")
+        if not raw_link or not is_safe_dcard_cited_news_url(raw_link):
+            continue
+        combined = f"{title} {desc}"
+        # 須明確提及 Dcard／卡友／原PO，避免混入一般無關報導
+        if not re.search(r"(?:Dcard|dcard|卡友|狄卡|原\s*PO)", combined):
+            continue
+        overlap = _extract_keyword_overlap_score(combined, keywords, tag=tag)
+        if keywords and overlap <= 0:
+            continue
+        snippet_src = desc if len(desc) >= 16 else title
+        snippet_src = re.sub(r"^(?:記者[^／/]{1,12}[／/][^ ]{2,10}\s*)", "", snippet_src).strip()
+        if _is_low_signal_comment(snippet_src, is_ptt=False):
+            continue
+        excerpt, truncated = slice_comment_excerpt(snippet_src, max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+        scored.append((overlap, {
+            "platform": "dcard",
+            "source_label": "Dcard 轉引",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": raw_link,
+            "title": normalize_comment_text(title)[:80],
+            "likes": 1,
+        }))
+
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [row for _, row in scored[:max_items]]
+
+
+def fetch_dcard_hot_comments(
+    ev: dict[str, Any],
+    *,
+    boards: tuple[str, ...] | list[str] = DEFAULT_DCARD_BOARDS,
+    max_boards: int = DEFAULT_MAX_DCARD_BOARDS,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    timeout_sec: int = 12,
+    use_playwright: bool = True,
+) -> list[dict[str, Any]]:
+    """
+    多策略擷取 Dcard 相關熱門留言：
+    1. `curl_cffi` 呼叫 Dcard API v2（搜尋 API + 看板熱門貼文）取得文章 ID。
+    2. 若直連受阻，改由 Bing / DuckDuckGo 搜尋 `site:dcard.tw/f` 挖掘文章 ID。
+    3. 依文章 ID 呼叫 `.../service/api/v2/posts/{id}/comments?popular=true`（受阻時可選 Playwright 攔截），並依 `likeCount` 降冪排序。
+    4. 若 Cloudflare 全面擋下直連，退回 Bing News RSS `"Dcard" {關鍵字}` 擷取明確轉引 Dcard 網友說法的片段。
+    """
+    keywords = _extract_event_keywords(ev, max_terms=4)
+    explicit_kws = [
+        normalize_comment_text(k)
+        for k in (ev.get("search_keywords") or [])
+        if len(normalize_comment_text(k)) >= 2
+    ]
+    match_terms = explicit_kws + [k for k in keywords if k not in explicit_kws]
+    tag = normalize_comment_text(ev.get("tag") or "")
+    search_term = _pick_forum_search_term(ev, match_terms, tag)
+    if not search_term or len(search_term) < 2:
+        return []
+
+    candidate_posts: list[tuple[int, dict[str, str]]] = []
+    seen_pids: set[str] = set()
+
+    def _add_post(pid: str, forum: str, title: str, url: str, bonus: int = 0) -> None:
+        if pid in seen_pids or not re.fullmatch(r"\d{6,12}", str(pid)):
+            return
+        forum_slug = forum.strip().lower() if re.fullmatch(r"[A-Za-z0-9_]{2,32}", str(forum or "").strip()) else "trending"
+        post_url = url if is_safe_dcard_url(url) else f"https://www.dcard.tw/f/{forum_slug}/p/{pid}"
+        if not is_safe_dcard_url(post_url):
+            return
+        overlap = _extract_keyword_overlap_score(title, match_terms, tag=tag) if title else 1
+        if title and match_terms and overlap <= 0:
+            return
+        seen_pids.add(pid)
+        candidate_posts.append((overlap * 10 + bonus, {
+            "id": str(pid),
+            "forum": forum_slug,
+            "title": normalize_comment_text(title),
+            "url": post_url,
+        }))
+
+    # 1A. Dcard v2 搜尋 API
+    search_api_url = f"https://www.dcard.tw/service/api/v2/search/posts?query={quote(search_term)}&limit=10"
+    api_posts = _dcard_http_get(search_api_url, timeout_sec=timeout_sec, expect_json=True)
+    if isinstance(api_posts, list):
+        for p in api_posts:
+            if not isinstance(p, dict):
+                continue
+            pid = str(p.get("id") or "").strip()
+            forum = str(p.get("forumAlias") or "trending").strip()
+            title = str(p.get("title") or "").strip()
+            likes = int(p.get("likeCount") or 0) if str(p.get("likeCount") or "").isdigit() else 0
+            _add_post(pid, forum, title, f"https://www.dcard.tw/f/{forum}/p/{pid}", bonus=min(20, likes // 5))
+
+    # 1B. 若搜尋 API 無結果，巡覽熱門看板列表
+    if not candidate_posts:
+        for raw_board in list(boards)[:max_boards]:
+            board = str(raw_board or "").strip().lower()
+            if not re.fullmatch(r"[A-Za-z0-9_]{2,32}", board):
+                continue
+            board_url = f"https://www.dcard.tw/service/api/v2/forums/{quote(board)}/posts?popular=true&limit=25"
+            b_posts = _dcard_http_get(board_url, timeout_sec=timeout_sec, expect_json=True)
+            if not isinstance(b_posts, list):
+                continue
+            for p in b_posts:
+                if not isinstance(p, dict):
+                    continue
+                _add_post(
+                    str(p.get("id") or "").strip(),
+                    board,
+                    str(p.get("title") or "").strip(),
+                    f"https://www.dcard.tw/f/{board}/p/{p.get('id')}",
+                )
+
+    # 2. 第三方搜尋引擎（Bing / DuckDuckGo）挖掘 Dcard 文章 ID
+    if not candidate_posts:
+        for engine_url in (
+            f"https://www.bing.com/search?mkt=zh-TW&setlang=zh-Hant&q={quote(f'site:dcard.tw/f {search_term}')}",
+            f"https://html.duckduckgo.com/html/?q={quote(f'site:dcard.tw/f {search_term}')}",
+        ):
+            raw_html = _dcard_http_get(engine_url, timeout_sec=min(10, timeout_sec), expect_json=False)
+            if isinstance(raw_html, str) and raw_html:
+                for ref in extract_dcard_post_refs_from_text(raw_html, max_items=6):
+                    _add_post(ref["id"], ref["forum"], ref.get("title", ""), ref["url"], bonus=1)
+            if candidate_posts:
+                break
+
+    candidate_posts.sort(key=lambda row: row[0], reverse=True)
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    via_api = 0
+    via_playwright = 0
+
+    for _, post in candidate_posts[:3]:
+        pid = post["id"]
+        comments_url = f"https://www.dcard.tw/service/api/v2/posts/{pid}/comments?popular=true&limit=30"
+        raw_comments = _dcard_http_get(comments_url, timeout_sec=timeout_sec, expect_json=True)
+        used_pw = False
+        if not isinstance(raw_comments, list) and use_playwright:
+            raw_comments = _fetch_dcard_comments_via_playwright(post["url"], pid, timeout_sec=max(12, timeout_sec))
+            used_pw = bool(raw_comments)
+        if not isinstance(raw_comments, list):
+            continue
+        parsed = parse_dcard_comments_json(
+            raw_comments,
+            post_id=pid,
+            forum=post["forum"],
+            post_title=post["title"],
+            snippet_max_chars=snippet_max_chars,
+            max_per_post=max(2, max_comments),
+        )
+        for row in parsed:
+            dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:28]
+            if not dedup_key or dedup_key in seen_texts:
+                continue
+            seen_texts.add(dedup_key)
+            results.append(row)
+            if used_pw:
+                via_playwright += 1
+            else:
+                via_api += 1
+            if len(results) >= max_comments:
+                break
+        if len(results) >= max_comments:
+            break
+
+    # 4. 最終保底：Bing News RSS 搜尋明確轉引 Dcard 網友討論之報導片段
+    via_news = 0
+    if not results:
+        news_rss_url = f"https://www.bing.com/news/search?format=rss&mkt=zh-TW&q={quote(f'Dcard {search_term}')}"
+        rss_xml = _dcard_http_get(news_rss_url, timeout_sec=min(10, timeout_sec), expect_json=False)
+        if isinstance(rss_xml, str) and rss_xml:
+            news_rows = parse_dcard_bing_news_rss(
+                rss_xml,
+                keywords=match_terms,
+                tag=tag,
+                snippet_max_chars=snippet_max_chars,
+                max_items=min(3, max_comments),
+            )
+            results.extend(news_rows)
+            via_news = len(news_rows)
+
+    print(
+        f"[社群留言] Dcard：查詢={search_term}｜候選貼文={len(candidate_posts)}"
+        f"｜API={via_api}｜Playwright={via_playwright}｜新聞轉引={via_news}｜保留={len(results)}"
+    )
+    results.sort(key=lambda x: int(x.get("likes") or 0), reverse=True)
+    return results[:max_comments]
+
+
 def _select_balanced_candidates(
     platform_buckets: list[list[dict[str, Any]]],
     *,
@@ -1625,7 +2172,8 @@ def build_comment_registry(
         if platform not in _PLATFORM_ID_PREFIX:
             continue
         url = str(item.get("url") or "").strip()
-        if not _is_safe_comment_external_url(url):
+        src_label = normalize_comment_text(item.get("source_label") or _PLATFORM_DEFAULT_LABEL[platform])[:28]
+        if not _is_safe_comment_external_url(url, platform=platform, source_label=src_label):
             continue
         excerpt, re_truncated = slice_comment_excerpt(item.get("excerpt") or "", max_chars=snippet_max_chars)
         if not excerpt:
@@ -1766,7 +2314,10 @@ def sanitize_community_comments(
         if platform not in _PLATFORM_ID_PREFIX:
             continue
         url = str(raw.get("url") or "").strip()
-        if not _is_safe_comment_external_url(url):
+        src_label = normalize_comment_text(
+            raw.get("source_label") or _PLATFORM_DEFAULT_LABEL[platform]
+        )[:28]
+        if not _is_safe_comment_external_url(url, platform=platform, source_label=src_label):
             continue
         excerpt, re_trunc = slice_comment_excerpt(raw.get("excerpt") or "", max_chars=snippet_max_chars)
         if not excerpt:
@@ -1836,6 +2387,7 @@ def collect_and_filter_community_comments(
     ptt_comments: list[dict[str, Any]] = []
     plurk_comments: list[dict[str, Any]] = []
     bahamut_comments: list[dict[str, Any]] = []
+    dcard_comments: list[dict[str, Any]] = []
 
     if cfg.get("youtube_enabled", True):
         try:
@@ -1887,8 +2439,22 @@ def collect_and_filter_community_comments(
         except Exception as exc:
             print(f"[警告] 巴哈姆特熱門留言擷取略過：{exc}")
 
+    if cfg.get("dcard_enabled", True):
+        try:
+            dcard_comments = fetch_dcard_hot_comments(
+                ev,
+                boards=cfg.get("dcard_boards") or DEFAULT_DCARD_BOARDS,
+                max_boards=int(cfg.get("max_dcard_boards") or DEFAULT_MAX_DCARD_BOARDS),
+                max_comments=per_platform,
+                snippet_max_chars=snippet_max,
+                timeout_sec=min(12, timeout_sec),
+                use_playwright=bool(cfg.get("dcard_playwright_enabled", True)),
+            )
+        except Exception as exc:
+            print(f"[警告] Dcard 熱門留言擷取略過：{exc}")
+
     selected = _select_balanced_candidates(
-        [yt_comments, ptt_comments, plurk_comments, bahamut_comments],
+        [yt_comments, ptt_comments, plurk_comments, bahamut_comments, dcard_comments],
         max_total=max_total,
     )
     if not selected:

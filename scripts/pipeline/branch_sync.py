@@ -327,13 +327,19 @@ _ALLOWED_COMMENT_HOSTS = frozenset({
     "www.plurk.com",
     "plurk.com",
     "forum.gamer.com.tw",
+    "www.dcard.tw",
+    "dcard.tw",
 })
 _COMMENT_PLATFORM_DEFAULTS = {
     "youtube": ("YT", "YouTube"),
     "ptt": ("PTT", "PTT"),
     "plurk": ("PLK", "Plurk 噗浪"),
     "bahamut": ("BH", "巴哈姆特"),
+    "dcard": ("DC", "Dcard"),
 }
+_DCARD_POST_PATH_RE = re.compile(r"^/f/[A-Za-z0-9_]+/p/\d{6,12}(?:#b\d+)?$")
+_PUBLIC_DOMAIN_RE = re.compile(r"^(?!localhost$)(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
+_IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 _MAX_ARCHIVE_COMMENT_CHARS = 100
 _MAX_ARCHIVE_COMMENTS = 5
 
@@ -355,14 +361,26 @@ def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
         except Exception:
             continue
         host = (parsed.hostname or "").lower()
-        if parsed.scheme != "https" or host not in _ALLOWED_COMMENT_HOSTS:
+        prefix, fallback_label = _COMMENT_PLATFORM_DEFAULTS[platform]
+        source_label = str(raw.get("source_label") or fallback_label).strip()[:28]
+        if parsed.scheme != "https" or parsed.username or parsed.password:
             continue
-        if platform == "ptt" and not parsed.path.startswith("/bbs/"):
-            continue
-        if platform == "plurk" and not parsed.path.startswith("/p/"):
-            continue
-        if platform == "bahamut" and (host != "forum.gamer.com.tw" or not parsed.path.startswith("/C.php")):
-            continue
+        if platform == "dcard" and source_label.startswith("Dcard 轉引") and host not in _ALLOWED_COMMENT_HOSTS:
+            if not host or _IPV4_RE.fullmatch(host) or not _PUBLIC_DOMAIN_RE.fullmatch(host) or "bing.com" in host or "docomo.ne.jp" in host:
+                continue
+        else:
+            if host not in _ALLOWED_COMMENT_HOSTS:
+                continue
+            if platform == "ptt" and not parsed.path.startswith("/bbs/"):
+                continue
+            if platform == "plurk" and not parsed.path.startswith("/p/"):
+                continue
+            if platform == "bahamut" and (host != "forum.gamer.com.tw" or not parsed.path.startswith("/C.php")):
+                continue
+            if platform == "dcard":
+                path_with_frag = parsed.path + (f"#{parsed.fragment}" if parsed.fragment else "")
+                if not _DCARD_POST_PATH_RE.fullmatch(path_with_frag):
+                    continue
         excerpt_raw = re.sub(r"\s+", " ", str(raw.get("excerpt") or "")).strip()
         if not excerpt_raw:
             continue

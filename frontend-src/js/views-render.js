@@ -411,7 +411,7 @@
 
   const MAX_COMMUNITY_COMMENT_CHARS = 100;
   const MAX_COMMUNITY_COMMENT_ITEMS = 5;
-  const ALLOWED_COMMENT_PLATFORMS = new Set(["youtube", "ptt", "plurk", "bahamut"]);
+  const ALLOWED_COMMENT_PLATFORMS = new Set(["youtube", "ptt", "plurk", "bahamut", "dcard"]);
   const ALLOWED_COMMENT_HOSTS = new Set([
     "youtube.com",
     "www.youtube.com",
@@ -422,24 +422,36 @@
     "www.plurk.com",
     "plurk.com",
     "forum.gamer.com.tw",
+    "www.dcard.tw",
+    "dcard.tw",
   ]);
   const COMMENT_PLATFORM_META = {
     youtube: { fallbackLabel: "YouTube", pillClass: "tone-2" },
     ptt: { fallbackLabel: "PTT", pillClass: "tone-1" },
     plurk: { fallbackLabel: "Plurk 噗浪", pillClass: "tone-3" },
     bahamut: { fallbackLabel: "巴哈姆特", pillClass: "tone-4" },
+    dcard: { fallbackLabel: "Dcard", pillClass: "tone-5" },
   };
+  const DCARD_POST_PATH_RE = /^\/f\/[A-Za-z0-9_]+\/p\/\d{6,12}(?:#b\d+)?$/;
+  const PUBLIC_DOMAIN_RE = /^(?!localhost$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+  const IPV4_HOST_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 
-  function isSafeCommunityCommentUrl(rawUrl, platform = "") {
+  function isSafeCommunityCommentUrl(rawUrl, platform = "", sourceLabel = "") {
     if (!isSafeHttpUrl(rawUrl)) return false;
     try {
       const parsed = new URL(String(rawUrl).trim());
-      if (parsed.protocol !== "https:") return false;
+      if (parsed.protocol !== "https:" || parsed.username || parsed.password) return false;
       const host = parsed.hostname.toLowerCase();
+      if (platform === "dcard" && String(sourceLabel || "").startsWith("Dcard 轉引") && !ALLOWED_COMMENT_HOSTS.has(host)) {
+        if (!host || IPV4_HOST_RE.test(host) || !PUBLIC_DOMAIN_RE.test(host)) return false;
+        if (host.includes("bing.com") || host.includes("docomo.ne.jp")) return false;
+        return true;
+      }
       if (!ALLOWED_COMMENT_HOSTS.has(host)) return false;
       if (platform === "ptt" && !parsed.pathname.startsWith("/bbs/")) return false;
       if (platform === "plurk" && !parsed.pathname.startsWith("/p/")) return false;
       if (platform === "bahamut" && (host !== "forum.gamer.com.tw" || !parsed.pathname.startsWith("/C.php"))) return false;
+      if (platform === "dcard" && !DCARD_POST_PATH_RE.test(parsed.pathname + (parsed.hash || ""))) return false;
       return true;
     } catch {
       return false;
@@ -453,8 +465,10 @@
       if (!c || typeof c !== "object") continue;
       const platform = String(c.platform || "").trim().toLowerCase();
       if (!ALLOWED_COMMENT_PLATFORMS.has(platform)) continue;
+      const meta = COMMENT_PLATFORM_META[platform] || { fallbackLabel: "社群", pillClass: "tone-1" };
+      const sourceLabel = String(c.source_label || meta.fallbackLabel).trim().slice(0, 28);
       const url = String(c.url || "").trim();
-      if (!isSafeCommunityCommentUrl(url, platform)) continue;
+      if (!isSafeCommunityCommentUrl(url, platform, sourceLabel)) continue;
       let excerpt = String(c.excerpt || "").replace(/\s+/g, " ").trim();
       if (!excerpt) continue;
       let truncated = Boolean(c.truncated);
@@ -462,8 +476,6 @@
         excerpt = excerpt.slice(0, MAX_COMMUNITY_COMMENT_CHARS).trimEnd();
         truncated = true;
       }
-      const meta = COMMENT_PLATFORM_META[platform] || { fallbackLabel: "社群", pillClass: "tone-1" };
-      const sourceLabel = String(c.source_label || meta.fallbackLabel).trim().slice(0, 28);
       const author = String(c.author || "").replace(/[\u0000-\u001f\u007f]+/g, "").replace(/\s+/g, " ").trim().replace(/[:：]+$/, "").trim().slice(0, 36);
       const title = String(c.title || "").replace(/\s+/g, " ").trim().slice(0, 80);
       valid.push({ platform, pillClass: meta.pillClass, sourceLabel, author, excerpt, truncated, url, title });

@@ -147,6 +147,8 @@
       "ptt_enabled": true,
       "plurk_enabled": true,
       "bahamut_enabled": true,
+      "dcard_enabled": true,
+      "dcard_playwright_enabled": true,
       "ptt_boards": [
         "Gossiping",
         "Stock",
@@ -159,6 +161,13 @@
         60559,
         60545
       ],
+      "dcard_boards": [
+        "trending",
+        "stock",
+        "tech_job",
+        "talk",
+        "money"
+      ],
       "snippet_max_chars": 100,
       "max_candidates_per_platform": 5,
       "max_total_candidates": 5,
@@ -167,6 +176,7 @@
       "max_ptt_boards": 3,
       "max_ptt_posts_per_board": 2,
       "max_bahamut_boards": 2,
+      "max_dcard_boards": 3,
       "timeout_sec": 20
     }
   },
