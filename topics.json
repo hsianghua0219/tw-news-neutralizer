@@ -1,7 +1,75 @@
 {
   "v": 2,
-  "updated_at": "2026-12-28T06:00:48+08:00",
+  "updated_at": "2026-12-29T04:50:22+08:00",
   "topics": [
+    {
+      "id": "iss_20261229_045022_10",
+      "category": "民生",
+      "tag": "病主法",
+      "issue_title": "病人自主權利法修正案三讀 強化善終保障與家屬干預爭議",
+      "summary": "立法院三讀通過《病人自主權利法》修正案，明確規範家屬不得阻撓病人預立醫療決定之執行，保障醫療自主權。",
+      "created_at": "2026-12-29T04:50:22+08:00",
+      "updated_at": "2026-12-29T04:50:22+08:00",
+      "report_count": 1,
+      "perspectives": [
+        {
+          "actor": "立法院與修法支持者",
+          "points": [
+            "透過法律修訂落實預立醫療決定（AD）的法定效力，避免家屬在關鍵時刻因倫理壓力阻撓醫療團隊執行病人意志，進一步保障善終權利。"
+          ]
+        },
+        {
+          "actor": "醫療團隊與社會團體",
+          "points": [
+            "法案明確化責任劃歸，減少醫療人員面對家屬與病人意願衝突時的法律風險，但後續仍需強化醫病溝通機制與臨床執行配套。"
+          ]
+        }
+      ],
+      "reflection": [
+        "檢視台灣預立醫療照護諮商（ACP）推廣歷程，分析家屬文化價值觀與個人自主權在傳統倫理下的衝突脈絡。",
+        "評估新法實施後對醫療現場倫理爭議處理、醫療糾紛機率及安寧緩和醫療資源量能的實際衝擊。",
+        "後續觀察預立醫療決定簽署率變化、醫療機構執行比率及相關裁罰或訴訟案例發展。"
+      ],
+      "source_fps": [
+        "1223_病主法_修法進展"
+      ],
+      "external_links": [
+        {
+          "title": "立法院三讀通過病人自主權利法修正案 強化善終保障",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5IVnJ3b1BVZHFrV1dod0NfN2p5VmtOSm4zUUx0MXB2VC1fUmZ5cktRcHhUTGJmTU5aazZIWmpMeWI2TlUyMFJvZjNuQzN4anJK0gFWQVVfeXFMTlNlUmsxcjNEQVJPUGJobUFScldsQzRqVkdGbzFtcGo2LUQ4bTNaRlZjYk01d2NlNUxHcE5aUFdybHF6S1pQQmVIdExZWTQxS0tZSV9GbWc?oc=5"
+        },
+        {
+          "source": "工商時報",
+          "title": "台股ETF受益人續創高 連3周增",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32cbecb3344085807371900a6a03e3&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261229700295-439901&c=3888793976014314873&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "台股下跌量縮 國家隊救場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32cbecb3344085807371900a6a03e3&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261229700044-439901&c=5889221487981152550&mkt=zh-tw"
+        },
+        {
+          "source": "今周刊",
+          "title": "持股大砍剩1成5！股市獅公示警：台股1月恐殺到32500點「南電跌到這價位我一定買」！國巨台達電操作曝光",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32cbecb3344085807371900a6a03e3&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183008%2fpost%2f202612280017%2f&c=16700724670347041870&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "經長喊矽光子邁向兆元產業 串聯20家台廠組國家隊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32cbed789b444b8da87e7d31ebf357&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9967271&c=17908267106712665230&mkt=zh-tw"
+        },
+        {
+          "source": "工商時報",
+          "title": "台股下跌量縮 國家隊救場",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32cbed789b444b8da87e7d31ebf357&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261229700044-439901&c=5889221487981152550&mkt=zh-tw"
+        },
+        {
+          "source": "FTNN 新聞網",
+          "title": "00400A擬配0.03元創新低！國家隊狂倒千張「高息00940也落難」 這3檔「正2」同遭提款破億",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b32cbed789b444b8da87e7d31ebf357&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f608766&c=6793005490350941238&mkt=zh-tw"
+        }
+      ]
+    },
     {
       "id": "iss_20261226_014540_9",
       "category": "民生",
