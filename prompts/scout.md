@@ -12,7 +12,7 @@ INPUT:
 RULES (never merge unrelated events; one object per distinct event):
 1. MATCH existing (`match_existing=true`, `matched_fp`=exact short ID like `E1`/`D1`):
    - `D*`: `action="pass"`, `has_new_progress=false`, `primary_id`, `duplicate_ids`
-   - `E*`: no new development or unrelated -> `action="pass"`, `has_new_progress=false`, `primary_id`, `duplicate_ids`; genuine follow-up progress (must satisfy `region_relevant=true`) -> `action="append_update"`, `has_new_progress=true`, `primary_id`, `duplicate_ids`, `progress_summary` (concise factual update), `search_keywords` (1-2 search phrases in {{REGION_LANG}}); major new stage -> `action="new_stage"`, `has_new_progress=true`, `fp` + FIELDS.
+   - `E*`: no new development or unrelated -> `action="pass"`, `has_new_progress=false`, `primary_id`, `duplicate_ids`; genuine follow-up progress (must satisfy `region_relevant=true`) -> `action="append_update"`, `has_new_progress=true`, `region_relevant=true`, `primary_id`, `duplicate_ids`, `progress_summary` (concise factual update), `search_keywords` (1-2 search phrases in {{REGION_LANG}}); major new stage -> `action="new_stage"`, `has_new_progress=true`, `fp` + FIELDS.
 2. NEW (`match_existing=false`, `action="new"`): `fp="{MMDD}_{short_topic}_{anchor}"` (neutral identifier using figures, institutions, or places; no emotional words) + FIELDS.
 
 FIELDS (required for `new` / `new_stage`):

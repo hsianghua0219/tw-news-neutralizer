@@ -958,6 +958,9 @@ def _make_distinct_stage_fp(
         idx += 1
 
 
+_EXISTING_FP_ALIAS_RE = re.compile(r"^[ED]\d{1,3}$", re.IGNORECASE)
+
+
 def _normalize_batch_code(raw: Any) -> str:
     s = str(raw or "").strip().upper().strip("[]()").strip()
     if not s:
@@ -978,7 +981,9 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
     for elem in parsed:
         if isinstance(elem, str):
             fp = sanitize_fp(elem)
-            if fp and not is_placeholder_fp(fp):
+            is_alias = bool(_EXISTING_FP_ALIAS_RE.fullmatch(fp))
+            if fp and (is_alias or not is_placeholder_fp(fp)):
+                fp = fp.upper() if is_alias else fp
                 entries.append({
                     "fp": fp,
                     "matched_fp": fp,
@@ -1008,8 +1013,12 @@ def _parse_scout_entries(raw_text: str) -> tuple[list[dict[str, Any]], int]:
 
             raw_fp = sanitize_fp(str(elem.get("fp") or ""))
             raw_matched_fp = sanitize_fp(str(elem.get("matched_fp") or ""))
-            fp = "" if is_placeholder_fp(raw_fp) else raw_fp
-            matched_fp = "" if is_placeholder_fp(raw_matched_fp) else raw_matched_fp
+            is_fp_alias = bool(_EXISTING_FP_ALIAS_RE.fullmatch(raw_fp))
+            is_matched_alias = bool(_EXISTING_FP_ALIAS_RE.fullmatch(raw_matched_fp))
+            fp = raw_fp.upper() if is_fp_alias else ("" if is_placeholder_fp(raw_fp) else raw_fp)
+            matched_fp = raw_matched_fp.upper() if is_matched_alias else ("" if is_placeholder_fp(raw_matched_fp) else raw_matched_fp)
+            if is_fp_alias and not matched_fp:
+                matched_fp = fp
             if not fp and not matched_fp:
                 continue
             if not fp and matched_fp:
@@ -1572,7 +1581,7 @@ def _format_existing_fps_for_prompt(
         seen.add(clean_fp)
         meta = meta_map.get(clean_fp) or {}
         is_edition = str(meta.get("content_type") or "").strip().lower() == "edition"
-        title = compact_text(str(meta.get("title") or ""), max_chars=30)
+        title = compact_text(str(meta.get("title") or ""), max_chars=36 if is_edition else 30)
 
         if clean_fp in prio_set:
             if is_edition:
@@ -3133,9 +3142,12 @@ def run_triage(
                 keywords = list(entry.get("search_keywords") or [])
 
                 batch_alias_map = res.get("alias_to_fp") if isinstance(res.get("alias_to_fp"), dict) else {}
-                resolved_raw = batch_alias_map.get(matched_fp_raw) or batch_alias_map.get(matched_fp_raw.upper()) or matched_fp_raw
-                lookup_fp = resolved_raw or raw_fp
-                matched_fp = match_existing_fp(lookup_fp, known_fps)
+                alias_resolved = batch_alias_map.get(matched_fp_raw) or batch_alias_map.get(matched_fp_raw.upper())
+                if _EXISTING_FP_ALIAS_RE.fullmatch(matched_fp_raw) and not alias_resolved:
+                    matched_fp = None
+                else:
+                    lookup_fp = alias_resolved or matched_fp_raw or raw_fp
+                    matched_fp = match_existing_fp(lookup_fp, known_fps)
 
                 if match_existing or action in {"pass", "append_update", "new_stage"}:
                     if not matched_fp:

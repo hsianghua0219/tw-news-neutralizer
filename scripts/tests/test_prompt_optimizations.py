@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+import json
 from pathlib import Path
 import sys
 import types
@@ -31,7 +32,9 @@ from pipeline.triage import (
     _TAIWAN_GATE_SYSTEM_INSTRUCTION,
     _format_existing_fps_for_prompt,
     _parse_pre_triage_decisions,
+    _parse_scout_entries,
     judge_cluster_pairs_batch,
+    run_triage,
     verify_edition_eligibility,
 )
 
@@ -219,6 +222,168 @@ class PromptOptimizationsTests(unittest.TestCase):
         self.assertEqual(res_upd["lead_summary"], "更新後導讀")
         self.assertEqual(res_upd["window_label"], "2026年12月23日 重點摘要")
         self.assertEqual(usage_upd["total_tokens"], 320)
+
+    def test_scout_short_alias_round_trip_for_append_new_stage_and_pass(self) -> None:
+        raw = json.dumps([
+            {
+                "match_existing": True,
+                "matched_fp": "[E2]",
+                "action": "append_update",
+                "has_new_progress": True,
+                "taiwan_relevant": True,
+                "primary_id": "N1",
+                "duplicate_ids": [],
+                "progress_summary": "行政院補充說明補貼對象與時程",
+                "search_keywords": ["電價補貼"],
+            },
+            {
+                "match_existing": True,
+                "matched_fp": "e1",
+                "action": "new_stage",
+                "has_new_progress": True,
+                "fp": "1228_軍購預算_三讀通過",
+                "primary_id": "N2",
+                "duplicate_ids": ["N3"],
+                "category": "政策",
+                "tag": "軍購預算",
+                "title": "立法院三讀通過千五億軍購特別預算",
+                "digest": "立法院今日三讀通過軍購特別預算案，進入執行階段。",
+                "taiwan_relevant": True,
+                "taiwan_link": "立院三讀軍購案",
+                "promote_to_edition": True,
+                "search_keywords": ["軍購預算 三讀"],
+            },
+            {
+                "match_existing": True,
+                "matched_fp": "D1",
+                "action": "pass",
+                "has_new_progress": False,
+                "primary_id": "N4",
+                "duplicate_ids": [],
+            },
+            {
+                "match_existing": True,
+                "matched_fp": "E99",
+                "action": "append_update",
+                "has_new_progress": True,
+                "primary_id": "N5",
+                "duplicate_ids": [],
+                "progress_summary": "不存在的短代號",
+            },
+            {
+                "match_existing": True,
+                "matched_fp": "ab",
+                "action": "append_update",
+                "has_new_progress": True,
+                "primary_id": "N5",
+                "duplicate_ids": [],
+            },
+            {
+                "match_existing": True,
+                "matched_fp": "none",
+                "action": "append_update",
+                "has_new_progress": True,
+                "primary_id": "N5",
+                "duplicate_ids": [],
+            },
+        ], ensure_ascii=False)
+        parsed, _ = _parse_scout_entries(raw)
+        self.assertEqual(len(parsed), 4)
+        self.assertEqual((parsed[0]["action"], parsed[0]["matched_fp"]), ("append_update", "E2"))
+        self.assertEqual((parsed[1]["action"], parsed[1]["matched_fp"], parsed[1]["fp"]), ("new_stage", "E1", "1228_軍購預算_三讀通過"))
+        self.assertEqual((parsed[2]["action"], parsed[2]["matched_fp"]), ("pass", "D1"))
+        self.assertEqual((parsed[3]["action"], parsed[3]["matched_fp"]), ("append_update", "E99"))
+
+        collected = {
+            "raw_items": [],
+            "published_fps": ["1225_電價補貼_草案", "1223_軍購預算_1500億", "1226_氣象預報_冷氣團"],
+            "published_fp_meta": {
+                "1225_電價補貼_草案": {
+                    "fp": "1225_電價補貼_草案",
+                    "content_type": "edition",
+                    "category": "政策",
+                    "title": "行政院提出電價補貼草案",
+                    "published_at": "2026-12-25T10:00:00+08:00",
+                    "from_firestore": True,
+                },
+                "1223_軍購預算_1500億": {
+                    "fp": "1223_軍購預算_1500億",
+                    "content_type": "edition",
+                    "category": "政策",
+                    "title": "政院提千五億軍購特別預算 朝野關注項目與財源",
+                    "published_at": "2026-12-23T10:00:00+08:00",
+                    "from_firestore": True,
+                },
+                "1226_氣象預報_冷氣團": {
+                    "fp": "1226_氣象預報_冷氣團",
+                    "content_type": "digest",
+                    "category": "民生",
+                    "title": "週末冷氣團南下氣溫驟降",
+                    "published_at": "2026-12-26T09:00:00+08:00",
+                },
+            },
+            "filtered_out": 0,
+            "deduped_count": 0,
+            "candidates": [
+                {"title": "政院補充電價補貼時程與適用對象", "summary": "行政院今天補充說明細節。", "source": "中央社", "url": "https://ex.tw/1"},
+                {"title": "立法院三讀通過千五億軍購特別預算", "summary": "朝野表決後三讀通過。", "source": "中央社", "url": "https://ex.tw/2"},
+                {"title": "軍購特別預算案三讀 國防部回應執行時程", "summary": "國防部說明後續採購。", "source": "公視", "url": "https://ex.tw/3"},
+                {"title": "冷氣團南下氣溫驟降 氣象署提醒保暖", "summary": "週末氣溫下探。", "source": "自由時報", "url": "https://ex.tw/4"},
+                {"title": "其他新聞", "summary": "測試無效短代號。", "source": "聯合報", "url": "https://ex.tw/5"},
+            ],
+        }
+        scout_resp = types.SimpleNamespace(
+            text=raw,
+            usage_metadata=types.SimpleNamespace(prompt_token_count=100, candidates_token_count=80, total_token_count=180),
+        )
+        with patch("pipeline.triage.resolve_api_key", return_value="dummy"), \
+             patch("pipeline.triage.create_genai_client", return_value=object()), \
+             patch("pipeline.triage.load_prompt_text", return_value=("SYS", "prompts/scout.md")), \
+             patch("pipeline.triage.build_json_generation_config", return_value=object()), \
+             patch("pipeline.triage.call_with_fallback_chain", return_value=(scout_resp, "gemini-3.1-flash-lite")), \
+             patch("pipeline.triage.resolve_secondary_dedup", side_effect=lambda **kw: (kw["new_fps"], kw["update_keys"], {"merged_intra": 0, "converted_append_update": 0, "upgraded_digest": 0, "skipped_duplicate_digest": 0, "usage": {}})), \
+             patch("pipeline.triage.call_gemma_semantic_judge") as mock_gemma:
+            mock_gemma.return_value = {
+                "data": {
+                    "results": [
+                        {
+                            "idx": 0,
+                            "taiwan_relevant": True,
+                            "rubric": {"impact": 22, "controversy": 18, "significance": 22, "evidence": 20},
+                            "official_primary": True,
+                            "major_exclusive": False,
+                            "critical_eligible": False,
+                            "reason": "重大預算三讀",
+                        },
+                        {"idx": 1, "taiwan_relevant": True, "reason": "政院電價補貼"},
+                    ]
+                },
+                "text": "",
+                "model": "gemma-4-26b-a4b-it",
+                "usage": {"prompt_tokens": 60, "candidates_tokens": 30, "total_tokens": 90},
+            }
+            report = run_triage(
+                collected=collected,
+                hours=1,
+                threshold=0.42,
+                batch_size=12,
+                max_integrate=2,
+                summary_max_chars=120,
+                enable_external_search=False,
+                enable_pre_triage=False,
+                apply_daily_budget=False,
+            )
+
+        self.assertEqual(report["append_update_count"], 1)
+        self.assertEqual(report["skipped_digest_hits"], 1)
+        self.assertEqual(report["invalid_match_dropped"], 1)
+        by_action = {ev["event_action"]: ev for ev in report["events"]}
+        self.assertIn("append_update", by_action)
+        self.assertEqual(by_action["append_update"]["target_fp"], "1225_電價補貼_草案")
+        self.assertIn("new_stage", by_action)
+        self.assertEqual(by_action["new_stage"]["fp"], "1228_軍購預算_三讀通過")
+        self.assertEqual(by_action["new_stage"]["previous_fp"], "1223_軍購預算_1500億")
+        self.assertTrue(by_action["new_stage"]["to_edition"])
 
 
 if __name__ == "__main__":

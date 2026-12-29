@@ -9,7 +9,7 @@ INPUT:
 RULES（禁合併不同事件；每事件1物件）:
 1. MATCH existing（`match_existing=true`, `matched_fp`=複製短代號如 `E1`/`D1`）:
    - `D*`: `action="pass"`, `has_new_progress=false`, `primary_id`, `duplicate_ids`
-   - `E*`: 無新進展或純他國無{{REGION_NAME}}關聯 -> `action="pass"`, `has_new_progress=false`, `primary_id`, `duplicate_ids`；同事件延續新進展（須 `taiwan_relevant=true`）-> `action="append_update"`, `has_new_progress=true`, `primary_id`, `duplicate_ids`, `progress_summary`(<=120字), `search_keywords`(1-2{{REGION_LANG}}詞組)；跨階段重大轉折 -> `action="new_stage"`, `has_new_progress=true`, `fp` + FIELDS
+   - `E*`: 無新進展或純他國無{{REGION_NAME}}關聯 -> `action="pass"`, `has_new_progress=false`, `primary_id`, `duplicate_ids`；同事件延續新進展（須 `taiwan_relevant=true`）-> `action="append_update"`, `has_new_progress=true`, `taiwan_relevant=true`, `primary_id`, `duplicate_ids`, `progress_summary`(<=120字), `search_keywords`(1-2{{REGION_LANG}}詞組)；跨階段重大轉折 -> `action="new_stage"`, `has_new_progress=true`, `fp` + FIELDS
 2. NEW（`match_existing=false`, `action="new"`）: `fp="{MMDD}_{target_3_8c}_{anchor_1_6c}"`（anchor優先序：數字金額>機構人名>地名>極短中性詞，禁情緒詞）+ FIELDS
 
 FIELDS（new / new_stage 必填）:
