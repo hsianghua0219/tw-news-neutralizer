@@ -31,9 +31,13 @@ from pipeline.branch_sync import merge_edition_payloads
 from tools.tool_comments import (
     DEFAULT_MAX_TOTAL_CANDIDATES,
     MAX_COMMENT_SNIPPET_CHARS,
+    _build_youtube_search_queries,
+    _parse_youtube_like_count,
+    _run_yt_dlp_json,
     _select_balanced_candidates,
     build_comment_registry,
     collect_and_filter_community_comments,
+    fetch_youtube_hot_comments,
     filter_comments_with_ai,
     is_safe_bahamut_url,
     is_safe_plurk_url,
@@ -44,6 +48,8 @@ from tools.tool_comments import (
     parse_plurk_search_results,
     parse_ptt_push_comments,
     parse_ptt_search_results,
+    parse_youtube_innertube_comments,
+    parse_youtube_search_html,
     sanitize_community_comments,
     slice_comment_excerpt,
 )
@@ -385,6 +391,99 @@ class CommunityCommentsTest(unittest.TestCase):
         self.assertEqual([c["id"] for c in kept], ["PLK1", "PLK2", "PLK3", "PLK4", "PLK5"])
         self.assertIn("[PLK5]", captured["prompt"])
         self.assertNotIn("[PLK6]", captured["prompt"])
+
+    def test_youtube_queries_live_skip_innertube_and_fallback(self) -> None:
+        queries = _build_youtube_search_queries({
+            "tag": "電價審議",
+            "title": "立法院三讀通過電價審議條例修正草案",
+            "search_keywords": ["電價審議條例", "立法院"],
+        })
+        self.assertTrue(queries)
+        self.assertEqual(queries[0], "電價審議條例 立法院")
+
+        self.assertEqual(_parse_youtube_like_count("1.2萬"), 12000)
+        self.assertEqual(_parse_youtube_like_count("3.5K"), 3500)
+        self.assertEqual(_parse_youtube_like_count("42"), 42)
+
+        sample_search_html = """
+        <script>var ytInitialData = {"contents":{"a":[{"videoRenderer":{"videoId":"liveVid1234","title":{"runs":[{"text":"🔴12/28【LIVE】24小時新聞直播"}]},"ownerText":{"runs":[{"text":"TVBS"}]},"badges":[{"metadataBadgeRenderer":{"label":"LIVE"}}]}},{"videoRenderer":{"videoId":"realVid5678","title":{"runs":[{"text":"電價審議條例三讀通過 朝野回應"}]},"ownerText":{"runs":[{"text":"公視新聞網"}]},"badges":[]}}]}};</script>
+        """
+        vids = parse_youtube_search_html(sample_search_html)
+        self.assertEqual(len(vids), 1)
+        self.assertEqual(vids[0]["id"], "realVid5678")
+        self.assertEqual(vids[0]["channel"], "公視新聞網")
+
+        innertube_payload = {
+            "frameworkUpdates": {
+                "entityBatchUpdate": {
+                    "mutations": [
+                        {
+                            "payload": {
+                                "commentEntityPayload": {
+                                    "properties": {
+                                        "commentId": "UgxTop01",
+                                        "content": {"content": "希望能公開審議會議紀錄與成本試算公式，讓大眾更清楚調整依據。" + "延" * 80},
+                                    },
+                                    "author": {"displayName": "@taiwan_viewer"},
+                                    "toolbar": {"likeCountNotliked": "1.2萬"},
+                                }
+                            }
+                        },
+                        {
+                            "payload": {
+                                "commentEntityPayload": {
+                                    "properties": {
+                                        "commentId": "UgxTop01.Reply01",
+                                        "content": {"content": "這是一則回覆留言不應該被抓成頂層留言"},
+                                    },
+                                    "author": {"displayName": "@reply_user"},
+                                    "toolbar": {"likeCountNotliked": "999"},
+                                }
+                            }
+                        },
+                    ]
+                }
+            }
+        }
+        parsed = parse_youtube_innertube_comments(
+            innertube_payload,
+            video_id="realVid5678",
+            video_url="https://www.youtube.com/watch?v=realVid5678",
+            video_title="電價審議條例三讀通過",
+            channel="公視新聞網",
+        )
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0]["author"], "@taiwan_viewer")
+        self.assertEqual(parsed[0]["likes"], 12000)
+        self.assertTrue(parsed[0]["truncated"])
+        self.assertEqual(len(parsed[0]["excerpt"]), MAX_COMMENT_SNIPPET_CHARS)
+        self.assertIn("lc=UgxTop01", parsed[0]["url"])
+
+        # 驗證 yt-dlp CLI 參數（含 --ignore-no-formats-error，且 ytsearch 不加 --no-playlist）
+        captured_cmds: list[list[str]] = []
+
+        def fake_run(cmd, **kwargs):
+            captured_cmds.append(list(cmd))
+            return types.SimpleNamespace(returncode=0, stdout='{"entries": []}', stderr="")
+
+        with patch("tools.tool_comments.shutil.which", side_effect=lambda name: "/usr/bin/yt-dlp" if name == "yt-dlp" else None), \
+             patch("tools.tool_comments.subprocess.run", side_effect=fake_run):
+            _run_yt_dlp_json(["--flat-playlist", "ytsearch4:電價審議"])
+        self.assertTrue(captured_cmds)
+        self.assertIn("--ignore-no-formats-error", captured_cmds[0])
+        self.assertNotIn("--no-playlist", captured_cmds[0])
+
+        # 驗證 yt-dlp 失敗時自動降級走 InnerTube 備援
+        with patch("tools.tool_comments._run_yt_dlp_json", return_value=None), \
+             patch("tools.tool_comments._fetch_youtube_html", return_value=sample_search_html), \
+             patch("tools.tool_comments._fetch_youtube_comments_via_innertube", return_value=parsed):
+            fallback_items = fetch_youtube_hot_comments(
+                {"tag": "電價審議", "title": "電價審議條例三讀通過", "search_keywords": ["電價審議"]},
+                max_videos=1,
+                max_comments=3,
+            )
+        self.assertEqual(len(fallback_items), 1)
+        self.assertEqual(fallback_items[0]["author"], "@taiwan_viewer")
 
 
 if __name__ == "__main__":

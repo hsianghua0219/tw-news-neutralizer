@@ -190,8 +190,9 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
+            pip install --upgrade yt-dlp || true
           else
-            pip install google-genai requests google-auth
+            pip install google-genai requests google-auth yt-dlp
           fi
 
       - name: Check & restore Firestore push-failure recovery spool (1-read check)

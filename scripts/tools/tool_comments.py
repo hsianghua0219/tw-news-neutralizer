@@ -316,19 +316,56 @@ def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]
     return tokens[:max_terms]
 
 
-def _build_search_query(ev: dict[str, Any]) -> str:
+def _build_youtube_search_queries(ev: dict[str, Any]) -> list[str]:
+    """
+    建立乾淨的 YouTube 搜尋詞清單（優先採用上游精簡 `search_keywords`，
+    避免中文標題無空白被硬切成無意義的 6 字碎片）。
+    """
+    queries: list[str] = []
+    seen: set[str] = set()
+
+    def _add(raw_q: str) -> None:
+        q = normalize_comment_text(raw_q)[:28].strip()
+        if len(q) >= 2 and q.lower() not in seen:
+            seen.add(q.lower())
+            queries.append(q)
+
+    explicit = ev.get("search_keywords")
     tag = normalize_comment_text(ev.get("tag") or "")
-    kws = _extract_event_keywords(ev, max_terms=3)
-    parts: list[str] = []
-    if tag and len(tag) >= 2 and tag not in kws:
-        parts.append(tag)
-    for kw in kws:
-        if len(" ".join(parts + [kw])) <= 24:
-            parts.append(kw)
-    if parts:
-        return " ".join(parts)
-    title = normalize_comment_text(ev.get("title") or "")
-    return title[:18].strip()
+    if isinstance(explicit, list):
+        clean_explicit = [
+            re.sub(r"[^\u4e00-\u9fffA-Za-z0-9\s\-]", " ", normalize_comment_text(k)).strip()
+            for k in explicit
+        ]
+        clean_explicit = [re.sub(r"\s+", " ", k) for k in clean_explicit if len(k) >= 2]
+        if clean_explicit:
+            _add(" ".join(clean_explicit[:2]))
+            if len(clean_explicit[0]) >= 2:
+                _add(clean_explicit[0])
+
+    if tag and len(tag) >= 2 and tag not in _STOP_QUERY_TOKENS:
+        kws = _extract_event_keywords(ev, max_terms=2)
+        extra = next((kw for kw in kws if kw != tag and kw not in tag and tag not in kw), "")
+        if extra and len(f"{tag} {extra}") <= 22:
+            _add(f"{tag} {extra}")
+        _add(tag)
+
+    title = normalize_comment_text(
+        ev.get("title")
+        or ((ev.get("primary") or {}).get("title") if isinstance(ev.get("primary"), dict) else "")
+    )
+    if title:
+        cleaned_title = re.sub(r"[｜|／/：:「」『』【】（）()、，,。.！!？?]+", " ", title)
+        cleaned_title = re.sub(r"\s+", " ", cleaned_title).strip()
+        if cleaned_title:
+            _add(cleaned_title[:16].strip())
+
+    return queries[:3]
+
+
+def _build_search_query(ev: dict[str, Any]) -> str:
+    queries = _build_youtube_search_queries(ev)
+    return queries[0] if queries else ""
 
 
 def _extract_keyword_overlap_score(text: str, keywords: list[str], tag: str = "") -> int:
@@ -336,19 +373,22 @@ def _extract_keyword_overlap_score(text: str, keywords: list[str], tag: str = ""
     if not hay:
         return 0
     score = 0
-    if tag and tag.lower() in hay:
-        score += 2
+    if tag and len(tag) >= 2 and tag.lower() in hay:
+        score += 3
     for kw in keywords:
         low_kw = kw.lower()
         if len(low_kw) >= 2 and low_kw in hay:
             score += 2
         elif len(low_kw) >= 4:
-            # 允許部分二字詞片段命中
-            for idx in range(0, len(low_kw) - 1, 2):
+            # 滑動視窗比對二字詞片段（步長 1，避免中文切詞錯位漏判）
+            matched = 0
+            for idx in range(0, len(low_kw) - 1):
                 chunk = low_kw[idx : idx + 2]
-                if len(chunk) == 2 and chunk in hay:
-                    score += 1
-                    break
+                if len(chunk) == 2 and re.fullmatch(r"[\u4e00-\u9fff]{2}", chunk) and chunk in hay:
+                    matched += 1
+                    if matched >= 2:
+                        break
+            score += matched
     return score
 
 
@@ -387,14 +427,45 @@ def _extract_existing_youtube_urls(ev: dict[str, Any]) -> list[str]:
     return found
 
 
+def _detect_yt_dlp_js_runtime() -> str:
+    """偵測可用於 yt-dlp YouTube 挑戰求解的 JS runtime（不拋錯）。"""
+    for runtime in ("deno", "node", "bun"):
+        if shutil.which(runtime):
+            return runtime
+    return ""
+
+
+def _summarize_stderr(raw: str, max_chars: int = 180) -> str:
+    lines = [ln.strip() for ln in str(raw or "").splitlines() if ln.strip()]
+    if not lines:
+        return "no stderr"
+    err_line = next((ln for ln in lines if "ERROR:" in ln or "Sign in" in ln or "bot" in ln.lower()), lines[-1])
+    return err_line[:max_chars]
+
+
 def _run_yt_dlp_json(args: list[str], timeout_sec: int = 20) -> dict[str, Any] | None:
     """
     安全執行 `yt-dlp` 取得 JSON（優先使用已安裝的 `yt-dlp` CLI 且強制 `shell=False`；
     若無 CLI 但已安裝 Python 套件 `yt_dlp` 則改用套件介面）。
     """
+    target = args[-1] if args else ""
+    is_search = target.startswith("ytsearch")
+    js_runtime = _detect_yt_dlp_js_runtime()
+
     yt_dlp_bin = shutil.which("yt-dlp")
     if yt_dlp_bin:
-        cmd = [yt_dlp_bin, "--no-warnings", "--no-playlist", "--dump-single-json", "--skip-download", *args]
+        cmd = [
+            yt_dlp_bin,
+            "--no-warnings",
+            "--ignore-no-formats-error",
+            "--dump-single-json",
+            "--skip-download",
+        ]
+        if not is_search:
+            cmd.append("--no-playlist")
+        if js_runtime:
+            cmd.extend(["--js-runtimes", js_runtime])
+        cmd.extend(args)
         try:
             proc = subprocess.run(
                 cmd,
@@ -405,6 +476,8 @@ def _run_yt_dlp_json(args: list[str], timeout_sec: int = 20) -> dict[str, Any] |
                 check=False,
             )
             if proc.returncode != 0 or not (proc.stdout or "").strip():
+                reason = _summarize_stderr(proc.stderr or proc.stdout)
+                print(f"[診斷] yt-dlp 失敗（rc={proc.returncode}，target={target[:40]}）：{reason}")
                 return None
             # 僅取最後一個 JSON 行以防偶發前綴訊息
             raw_out = proc.stdout.strip()
@@ -413,10 +486,15 @@ def _run_yt_dlp_json(args: list[str], timeout_sec: int = 20) -> dict[str, Any] |
             except json.JSONDecodeError:
                 last_brace = raw_out.rfind("\n{")
                 if last_brace == -1:
+                    print(f"[診斷] yt-dlp 回傳非 JSON（target={target[:40]}）")
                     return None
                 parsed = json.loads(raw_out[last_brace + 1 :])
             return parsed if isinstance(parsed, dict) else None
-        except (subprocess.TimeoutExpired, OSError, json.JSONDecodeError):
+        except subprocess.TimeoutExpired:
+            print(f"[診斷] yt-dlp 逾時（>{timeout_sec}s，target={target[:40]}）")
+            return None
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"[診斷] yt-dlp 執行例外（target={target[:40]}）：{exc}")
             return None
 
     try:
@@ -424,30 +502,34 @@ def _run_yt_dlp_json(args: list[str], timeout_sec: int = 20) -> dict[str, Any] |
     except Exception:
         return None
 
-    target = args[-1] if args else ""
     if not target:
         return None
     opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
+        "ignore_no_formats_error": True,
+        "noplaylist": not is_search,
         "socket_timeout": timeout_sec,
     }
+    if js_runtime:
+        opts["js_runtimes"] = {js_runtime: {}}
     if "--flat-playlist" in args:
         opts["extract_flat"] = True
     if "--write-comments" in args:
         opts["getcomments"] = True
         opts["extractor_args"] = {
             "youtube": {
-                "comment_sort": ["top"],
                 "max_comments": ["25", "15", "0", "0"],
+                "comment_sort": ["top"],
             }
         }
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(target, download=False)
         return info if isinstance(info, dict) else None
-    except Exception:
+    except Exception as exc:
+        print(f"[診斷] yt_dlp 套件失敗（target={target[:40]}）：{str(exc)[:180]}")
         return None
 
 
@@ -462,6 +544,354 @@ def _build_youtube_comment_url(video_id: str, comment_id: str = "") -> str:
     return base
 
 
+def _is_youtube_live_video(title: str, live_status: str = "", badges_text: str = "") -> bool:
+    status = str(live_status or "").strip().lower()
+    if status in ("is_live", "is_upcoming"):
+        return True
+    if "LIVE" in str(badges_text or "") or "直播中" in str(badges_text or ""):
+        return True
+    t = str(title or "")
+    if re.search(r"(?:【\s*LIVE\s*】|\[\s*LIVE\s*\]|24\s*小時直播|重點直播|整點新聞.*直播|🔴)", t, re.IGNORECASE):
+        return True
+    return False
+
+
+def _parse_youtube_like_count(raw: Any) -> int:
+    if isinstance(raw, (int, float)):
+        return max(0, int(raw))
+    s = normalize_comment_text(raw).replace(",", "")
+    if not s:
+        return 0
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*([萬億KkMm]?)", s)
+    if not m:
+        return 0
+    val = float(m.group(1))
+    unit = m.group(2)
+    if unit == "萬":
+        val *= 10_000
+    elif unit == "億":
+        val *= 100_000_000
+    elif unit in ("k", "K"):
+        val *= 1_000
+    elif unit in ("m", "M"):
+        val *= 1_000_000
+    return max(0, int(val))
+
+
+def _fetch_youtube_html(url: str, timeout_sec: int = 10) -> str:
+    if not is_safe_youtube_url(url):
+        return ""
+    req = Request(
+        url,
+        headers={
+            "User-Agent": _PTT_HEADERS["User-Agent"],
+            "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+            "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+417",
+        },
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "text" not in ctype:
+                return ""
+            return resp.read(2_500_000).decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+
+def _extract_yt_initial_data(html_text: str) -> dict[str, Any] | None:
+    if not html_text:
+        return None
+    m = re.search(r"var\s+ytInitialData\s*=\s*(\{.*?\});</script>", html_text, re.DOTALL)
+    if not m:
+        m = re.search(r'window\["ytInitialData"\]\s*=\s*(\{.*?\});</script>', html_text, re.DOTALL)
+    if not m:
+        return None
+    try:
+        parsed = json.loads(m.group(1))
+        return parsed if isinstance(parsed, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
+def parse_youtube_search_html(html_text: str, max_items: int = 10) -> list[dict[str, str]]:
+    """從 YouTube 搜尋結果 HTML 的 `ytInitialData` 解析非直播影片清單。"""
+    data = _extract_yt_initial_data(html_text)
+    if not data:
+        return []
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    def _walk(node: Any) -> None:
+        if len(out) >= max_items:
+            return
+        if isinstance(node, dict):
+            vr = node.get("videoRenderer")
+            if isinstance(vr, dict):
+                vid = str(vr.get("videoId") or "").strip()
+                title = "".join(
+                    str(r.get("text") or "")
+                    for r in ((vr.get("title") or {}).get("runs") or [])
+                    if isinstance(r, dict)
+                )
+                channel = "".join(
+                    str(r.get("text") or "")
+                    for r in ((vr.get("ownerText") or {}).get("runs") or [])
+                    if isinstance(r, dict)
+                )
+                badges_text = json.dumps(vr.get("badges") or [], ensure_ascii=False)
+                if (
+                    vid
+                    and _SAFE_YT_ID_RE.fullmatch(vid)
+                    and vid not in seen
+                    and not _is_youtube_live_video(title, badges_text=badges_text)
+                ):
+                    seen.add(vid)
+                    vurl = _build_youtube_comment_url(vid)
+                    if vurl:
+                        out.append({
+                            "id": vid,
+                            "url": vurl,
+                            "title": normalize_comment_text(title),
+                            "channel": normalize_comment_text(channel),
+                        })
+                        return
+            for val in node.values():
+                _walk(val)
+        elif isinstance(node, list):
+            for elem in node:
+                _walk(elem)
+
+    _walk(data)
+    return out
+
+
+def _find_comment_continuation_token(node: Any) -> str:
+    if isinstance(node, dict):
+        if node.get("sectionIdentifier") == "comment-item-section" or node.get("targetId") == "comments-section":
+            m = re.search(r'"token"\s*:\s*"([^"]+)"', json.dumps(node))
+            if m:
+                return m.group(1)
+        for val in node.values():
+            found = _find_comment_continuation_token(val)
+            if found:
+                return found
+    elif isinstance(node, list):
+        for elem in node:
+            found = _find_comment_continuation_token(elem)
+            if found:
+                return found
+    return ""
+
+
+def parse_youtube_innertube_comments(
+    payload: dict[str, Any],
+    *,
+    video_id: str,
+    video_url: str,
+    video_title: str,
+    channel: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+) -> list[dict[str, Any]]:
+    """解析 YouTube InnerTube `youtubei/v1/next` 回傳的頂層熱門留言（嚴格只留前 N 字）。"""
+    if not isinstance(payload, dict):
+        return []
+    mutations = (
+        ((payload.get("frameworkUpdates") or {}).get("entityBatchUpdate") or {}).get("mutations")
+        or []
+    )
+    if not isinstance(mutations, list):
+        return []
+
+    raw_rows: list[dict[str, Any]] = []
+    for mu in mutations:
+        if not isinstance(mu, dict):
+            continue
+        cp = (mu.get("payload") or {}).get("commentEntityPayload")
+        if not isinstance(cp, dict):
+            continue
+        props = cp.get("properties") if isinstance(cp.get("properties"), dict) else {}
+        cid = str(props.get("commentId") or "").strip()
+        # 跳過回覆留言（YouTube 回覆 ID 必含 `.`）
+        if "." in cid:
+            continue
+        content_obj = props.get("content") if isinstance(props.get("content"), dict) else {}
+        raw_text = str(content_obj.get("content") or "").strip()
+        if _is_low_signal_comment(raw_text, is_ptt=False):
+            continue
+        author_obj = cp.get("author") if isinstance(cp.get("author"), dict) else {}
+        toolbar = cp.get("toolbar") if isinstance(cp.get("toolbar"), dict) else {}
+        likes = _parse_youtube_like_count(toolbar.get("likeCountNotliked") or 0)
+        raw_rows.append({
+            "id": cid,
+            "text": raw_text,
+            "author": _sanitize_comment_author(author_obj.get("displayName") or ""),
+            "likes": likes,
+        })
+
+    raw_rows.sort(key=lambda x: x["likes"], reverse=True)
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    for c in raw_rows:
+        excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:40]
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+        comment_url = _build_youtube_comment_url(video_id, c["id"]) or video_url
+        if not is_safe_youtube_url(comment_url):
+            comment_url = video_url
+        entry: dict[str, Any] = {
+            "platform": "youtube",
+            "source_label": f"YouTube · {channel[:12]}" if channel else "YouTube",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": comment_url,
+            "title": normalize_comment_text(video_title)[:80],
+            "likes": c["likes"],
+        }
+        if c.get("author"):
+            entry["author"] = c["author"]
+        results.append(entry)
+        if len(results) >= max_comments:
+            break
+    return results
+
+
+def _fetch_youtube_comments_via_innertube(
+    video_url: str,
+    *,
+    fallback_title: str = "",
+    fallback_channel: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    timeout_sec: int = 12,
+) -> list[dict[str, Any]]:
+    """不依賴 JS runtime 或影片格式求解，直接透過 YouTube InnerTube 讀取頂層留言。"""
+    if not is_safe_youtube_url(video_url):
+        return []
+    watch_url = video_url if "hl=" in video_url else f"{video_url}{'&' if '?' in video_url else '?'}hl=zh-TW"
+    watch_html = _fetch_youtube_html(watch_url, timeout_sec=timeout_sec)
+    if not watch_html:
+        return []
+    if "Sign in to confirm" in watch_html or "confirm you’re not a bot" in watch_html:
+        print(f"[診斷] YouTube watch 頁觸發機器人驗證（url={video_url[:55]}）")
+        return []
+
+    key_m = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', watch_html)
+    ver_m = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', watch_html)
+    init_data = _extract_yt_initial_data(watch_html)
+    if not (key_m and ver_m and init_data):
+        return []
+
+    token = _find_comment_continuation_token(init_data)
+    if not token:
+        return []
+
+    vid_m = re.search(r"[?&]v=([A-Za-z0-9_\-]{6,20})", video_url)
+    video_id = vid_m.group(1) if vid_m else ""
+    next_url = f"https://www.youtube.com/youtubei/v1/next?key={quote(key_m.group(1))}"
+    payload = {
+        "context": {
+            "client": {
+                "clientName": "WEB",
+                "clientVersion": ver_m.group(1),
+                "hl": "zh-TW",
+                "gl": "TW",
+            }
+        },
+        "continuation": token,
+    }
+    req = Request(
+        next_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": _PTT_HEADERS["User-Agent"],
+            "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
+        },
+    )
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            ndata = json.loads(resp.read(1_500_000).decode("utf-8", errors="ignore"))
+    except Exception:
+        return []
+
+    return parse_youtube_innertube_comments(
+        ndata,
+        video_id=video_id,
+        video_url=video_url,
+        video_title=fallback_title,
+        channel=fallback_channel,
+        snippet_max_chars=snippet_max_chars,
+        max_comments=max_comments,
+    )
+
+
+def _extract_yt_dlp_comments_from_info(
+    info: dict[str, Any],
+    *,
+    video_url: str,
+    fallback_title: str,
+    snippet_max_chars: int,
+    max_comments: int,
+    seen_texts: set[str],
+) -> list[dict[str, Any]]:
+    vid = str(info.get("id") or "").strip()
+    video_title = normalize_comment_text(info.get("title") or fallback_title)
+    channel = normalize_comment_text(info.get("channel") or info.get("uploader") or "")
+    raw_comments = info.get("comments") if isinstance(info.get("comments"), list) else []
+
+    top_level: list[dict[str, Any]] = []
+    for c in raw_comments:
+        if not isinstance(c, dict):
+            continue
+        parent = str(c.get("parent") or "root").strip()
+        if parent and parent != "root":
+            continue
+        raw_text = str(c.get("text") or "").strip()
+        if _is_low_signal_comment(raw_text, is_ptt=False):
+            continue
+        top_level.append({
+            "text": raw_text,
+            "id": str(c.get("id") or "").strip(),
+            "author": _sanitize_comment_author(c.get("author") or ""),
+            "likes": _parse_youtube_like_count(c.get("like_count") or 0),
+        })
+
+    top_level.sort(key=lambda x: x["likes"], reverse=True)
+    out: list[dict[str, Any]] = []
+    for c in top_level:
+        excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:40]
+        if not dedup_key or dedup_key in seen_texts:
+            continue
+        seen_texts.add(dedup_key)
+        comment_url = _build_youtube_comment_url(vid, c["id"]) or video_url
+        if not is_safe_youtube_url(comment_url):
+            comment_url = video_url
+        entry: dict[str, Any] = {
+            "platform": "youtube",
+            "source_label": f"YouTube · {channel[:12]}" if channel else "YouTube",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": comment_url,
+            "title": video_title[:80],
+            "likes": c["likes"],
+        }
+        if c.get("author"):
+            entry["author"] = c["author"]
+        out.append(entry)
+        if len(out) >= max_comments:
+            break
+    return out
+
+
 def fetch_youtube_hot_comments(
     ev: dict[str, Any],
     *,
@@ -470,113 +900,145 @@ def fetch_youtube_hot_comments(
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
     timeout_sec: int = 20,
 ) -> list[dict[str, Any]]:
-    """透過 `yt-dlp` 搜尋相關新聞影片並擷取熱門頂層留言（嚴格只留前 N 字）。"""
+    """
+    搜尋相關非直播新聞影片並擷取熱門頂層留言（嚴格只留前 N 字）：
+    - 優先使用 `yt-dlp`（含 `--ignore-no-formats-error` 與 JS runtime 自動偵測）。
+    - 若 `yt-dlp` 無法搜尋或留言擷取受阻，自動降級為直連 YouTube 搜尋 HTML + InnerTube API。
+    """
     keywords = _extract_event_keywords(ev, max_terms=4)
+    explicit_kws = [
+        normalize_comment_text(k)
+        for k in (ev.get("search_keywords") or [])
+        if len(normalize_comment_text(k)) >= 2
+    ]
+    match_terms = explicit_kws + [k for k in keywords if k not in explicit_kws]
     tag = normalize_comment_text(ev.get("tag") or "")
-    candidate_urls: list[tuple[str, str]] = []
+    candidate_videos: list[tuple[str, str, str]] = []
     seen_urls: set[str] = set()
 
     for u in _extract_existing_youtube_urls(ev):
-        candidate_urls.append((u, normalize_comment_text(ev.get("title") or "")))
+        candidate_videos.append((u, normalize_comment_text(ev.get("title") or ""), ""))
         seen_urls.add(u)
 
-    if not candidate_urls:
-        query = _build_search_query(ev)
-        if not query:
+    if not candidate_videos:
+        queries = _build_youtube_search_queries(ev)
+        if not queries:
             return []
-        search_target = f"ytsearch{max(3, max_videos * 2)}:{query}"
-        search_data = _run_yt_dlp_json(["--flat-playlist", search_target], timeout_sec=timeout_sec)
-        entries = (search_data or {}).get("entries") if isinstance(search_data, dict) else []
-        scored: list[tuple[int, str, str]] = []
-        for entry in entries or []:
-            if not isinstance(entry, dict):
-                continue
-            vid = str(entry.get("id") or "").strip()
-            vtitle = normalize_comment_text(entry.get("title") or "")
-            vurl = _build_youtube_comment_url(vid)
-            if not vurl or vurl in seen_urls:
-                continue
-            overlap = _extract_keyword_overlap_score(vtitle, keywords, tag=tag)
-            if overlap <= 0 and keywords:
-                continue
-            scored.append((overlap, vurl, vtitle))
-        scored.sort(key=lambda row: row[0], reverse=True)
-        for _, vurl, vtitle in scored[:max_videos]:
-            seen_urls.add(vurl)
-            candidate_urls.append((vurl, vtitle))
+        max_scan = max(4, max_videos * 3)
+        for query in queries:
+            raw_entries: list[dict[str, str]] = []
+            search_target = f"ytsearch{max_scan}:{query}"
+            search_data = _run_yt_dlp_json(["--flat-playlist", search_target], timeout_sec=timeout_sec)
+            yt_entries = (search_data or {}).get("entries") if isinstance(search_data, dict) else []
+            for entry in yt_entries or []:
+                if not isinstance(entry, dict):
+                    continue
+                vid = str(entry.get("id") or "").strip()
+                vtitle = normalize_comment_text(entry.get("title") or "")
+                vchan = normalize_comment_text(entry.get("channel") or entry.get("uploader") or "")
+                if _is_youtube_live_video(vtitle, str(entry.get("live_status") or "")):
+                    continue
+                vurl = _build_youtube_comment_url(vid)
+                if vurl:
+                    raw_entries.append({"url": vurl, "title": vtitle, "channel": vchan})
+
+            # 若 yt-dlp 搜尋失敗或無結果，改以直連 YouTube 搜尋 HTML 備援
+            if not raw_entries:
+                search_url = f"https://www.youtube.com/results?search_query={quote(query)}&hl=zh-TW&gl=TW"
+                search_html = _fetch_youtube_html(search_url, timeout_sec=min(12, timeout_sec))
+                for entry in parse_youtube_search_html(search_html, max_items=max_scan):
+                    raw_entries.append({
+                        "url": entry["url"],
+                        "title": entry["title"],
+                        "channel": entry.get("channel", ""),
+                    })
+
+            scored: list[tuple[int, str, str, str]] = []
+            for entry in raw_entries:
+                vurl = entry["url"]
+                if vurl in seen_urls:
+                    continue
+                overlap = _extract_keyword_overlap_score(entry["title"], match_terms, tag=tag)
+                if overlap <= 0 and match_terms:
+                    continue
+                scored.append((overlap, vurl, entry["title"], entry.get("channel", "")))
+            scored.sort(key=lambda row: row[0], reverse=True)
+            for _, vurl, vtitle, vchan in scored[:max_scan]:
+                seen_urls.add(vurl)
+                candidate_videos.append((vurl, vtitle, vchan))
+            if len(candidate_videos) >= max_videos:
+                break
+
+    if not candidate_videos:
+        print(f"[診斷] YouTube 搜尋無符合非直播影片（tag={tag or '無'}）")
+        return []
 
     results: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
+    attempted_videos = 0
+    yt_dlp_hits = 0
+    innertube_hits = 0
+    max_attempts = max(max_videos, min(len(candidate_videos), max_videos + 2))
 
-    for vurl, fallback_title in candidate_urls[:max_videos]:
+    for vurl, fallback_title, fallback_channel in candidate_videos:
+        if attempted_videos >= max_attempts or len(results) >= max_comments:
+            break
         if not is_safe_youtube_url(vurl):
             continue
+        attempted_videos += 1
+        needed = max_comments - len(results)
+
+        got: list[dict[str, Any]] = []
         info = _run_yt_dlp_json(
             [
                 "--write-comments",
                 "--extractor-args",
-                "youtube:comment_sort=top;max_comments=25,15,0,0",
+                "youtube:max_comments=25,15,0,0",
+                "--extractor-args",
+                "youtube:comment_sort=top",
                 vurl,
             ],
             timeout_sec=timeout_sec,
         )
-        if not isinstance(info, dict):
-            continue
-        vid = str(info.get("id") or "").strip()
-        video_title = normalize_comment_text(info.get("title") or fallback_title)
-        channel = normalize_comment_text(info.get("channel") or info.get("uploader") or "")
-        raw_comments = info.get("comments") if isinstance(info.get("comments"), list) else []
+        if isinstance(info, dict):
+            got = _extract_yt_dlp_comments_from_info(
+                info,
+                video_url=vurl,
+                fallback_title=fallback_title,
+                snippet_max_chars=snippet_max_chars,
+                max_comments=needed,
+                seen_texts=seen_texts,
+            )
+            if got:
+                yt_dlp_hits += len(got)
 
-        # 只取頂層留言（parent == "root" 或無 parent），按按讚數排序
-        top_level: list[dict[str, Any]] = []
-        for c in raw_comments:
-            if not isinstance(c, dict):
-                continue
-            parent = str(c.get("parent") or "root").strip()
-            if parent and parent != "root":
-                continue
-            raw_text = str(c.get("text") or "").strip()
-            if _is_low_signal_comment(raw_text, is_ptt=False):
-                continue
-            likes = 0
-            try:
-                likes = max(0, int(c.get("like_count") or 0))
-            except (TypeError, ValueError):
-                likes = 0
-            top_level.append({
-                "text": raw_text,
-                "id": str(c.get("id") or "").strip(),
-                "author": _sanitize_comment_author(c.get("author") or ""),
-                "likes": likes,
-            })
+        # yt-dlp 未取得留言時（如雲端 IP 格式/挑戰受阻），以 InnerTube 頂層留言 API 備援
+        if not got:
+            it_got = _fetch_youtube_comments_via_innertube(
+                vurl,
+                fallback_title=fallback_title,
+                fallback_channel=fallback_channel,
+                snippet_max_chars=snippet_max_chars,
+                max_comments=needed,
+                timeout_sec=min(12, timeout_sec),
+            )
+            for row in it_got:
+                dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:40]
+                if not dedup_key or dedup_key in seen_texts:
+                    continue
+                seen_texts.add(dedup_key)
+                got.append(row)
+                if len(got) >= needed:
+                    break
+            if got:
+                innertube_hits += len(got)
 
-        top_level.sort(key=lambda x: x["likes"], reverse=True)
-        for c in top_level:
-            excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
-            if not excerpt:
-                continue
-            dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:40]
-            if not dedup_key or dedup_key in seen_texts:
-                continue
-            seen_texts.add(dedup_key)
-            comment_url = _build_youtube_comment_url(vid, c["id"]) or vurl
-            if not is_safe_youtube_url(comment_url):
-                comment_url = vurl
-            entry: dict[str, Any] = {
-                "platform": "youtube",
-                "source_label": f"YouTube · {channel[:12]}" if channel else "YouTube",
-                "excerpt": excerpt,
-                "truncated": truncated,
-                "url": comment_url,
-                "title": video_title[:80],
-                "likes": c["likes"],
-            }
-            if c.get("author"):
-                entry["author"] = c["author"]
-            results.append(entry)
-            if len(results) >= max_comments:
-                return results
+        results.extend(got)
 
+    print(
+        f"[社群留言] YouTube：候選影片={len(candidate_videos)}｜實查={attempted_videos}"
+        f"｜yt-dlp={yt_dlp_hits}｜InnerTube={innertube_hits}｜保留={len(results)}"
+    )
     results.sort(key=lambda x: int(x.get("likes") or 0), reverse=True)
     return results[:max_comments]
 
