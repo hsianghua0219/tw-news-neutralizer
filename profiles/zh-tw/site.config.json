@@ -151,9 +151,19 @@
       "dcard_playwright_enabled": true,
       "ptt_boards": [
         "Gossiping",
+        "HatePolitics",
         "Stock",
         "Tech_Job",
-        "Lifeismoney"
+        "Lifeismoney",
+        "home-sale",
+        "Salary",
+        "WomenTalk",
+        "Military",
+        "car",
+        "MobileComm",
+        "Railway",
+        "Finance",
+        "PublicServan"
       ],
       "bahamut_boards": [
         60561,
@@ -166,17 +176,22 @@
         "stock",
         "tech_job",
         "talk",
-        "money"
+        "money",
+        "job",
+        "house",
+        "car",
+        "creditcard",
+        "3c"
       ],
       "snippet_max_chars": 100,
       "max_candidates_per_platform": 5,
       "max_total_candidates": 5,
       "max_kept_comments": 5,
       "max_yt_videos": 2,
-      "max_ptt_boards": 3,
+      "max_ptt_boards": 6,
       "max_ptt_posts_per_board": 2,
       "max_bahamut_boards": 2,
-      "max_dcard_boards": 3,
+      "max_dcard_boards": 5,
       "timeout_sec": 20
     }
   },

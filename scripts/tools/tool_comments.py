@@ -1,9 +1,9 @@
 """
-社群熱門留言（YouTube yt-dlp / PTT 推文）擷取、前百字切片與 AI 純 ID 過濾模組。
+社群熱門留言（YouTube / PTT / Plurk 噗浪 / 巴哈姆特 / Dcard）擷取、前百字切片與 AI 純 ID 過濾模組。
 
 職責：
-- 透過 `yt-dlp`（支援 Python 套件或 CLI，嚴禁 shell 字串拼接）搜尋與擷取 YouTube 熱門頂層留言。
-- 透過 `www.ptt.cc` 公開看板搜尋並解析熱門文章推文（排除噓爆文章與過短無意義推文）。
+- 整合 YouTube（`yt-dlp`＋InnerTube 備援）、PTT 多看板推文、Plurk 噗浪、巴哈姆特與 Dcard（API v2＋搜尋引擎挖掘＋Playwright 備援＋新聞轉引）。
+- 共用事件關鍵詞正規化、分類導向看板排序、去重鍵、公開 HTML 安全擷取與單則百字切片邏輯。
 - 嚴格擷取每則留言**前 100 字**送入 AI，並標記是否超過百字（`truncated`）。
 - 呼叫 AI 僅判讀「與新聞事件高度正相關」，並剔除引流、偏激、不當語言與帶風向內容；AI **不改寫**、僅回覆保留清單 `kept_ids`。
 - 由後端依 `kept_ids` 回查原始註冊表組裝最終物件，且**絕不儲存超過百字的未審原文**。
@@ -41,13 +41,39 @@ DEFAULT_MAX_CANDIDATES_PER_PLATFORM = 5
 DEFAULT_MAX_TOTAL_CANDIDATES = 5
 DEFAULT_MAX_KEPT_COMMENTS = 5
 DEFAULT_MAX_YT_VIDEOS = 2
-DEFAULT_MAX_PTT_BOARDS = 3
+DEFAULT_MAX_PTT_BOARDS = 6
 DEFAULT_MAX_PTT_POSTS_PER_BOARD = 2
 DEFAULT_MAX_BAHAMUT_BOARDS = 2
-DEFAULT_MAX_DCARD_BOARDS = 3
-DEFAULT_PTT_BOARDS: tuple[str, ...] = ("Gossiping", "Stock", "Tech_Job", "Lifeismoney")
+DEFAULT_MAX_DCARD_BOARDS = 5
+DEFAULT_PTT_BOARDS: tuple[str, ...] = (
+    "Gossiping",
+    "HatePolitics",
+    "Stock",
+    "Tech_Job",
+    "Lifeismoney",
+    "home-sale",
+    "Salary",
+    "WomenTalk",
+    "Military",
+    "car",
+    "MobileComm",
+    "Railway",
+    "Finance",
+    "PublicServan",
+)
 DEFAULT_BAHAMUT_BOARDS: tuple[int, ...] = (60561, 60030, 60559, 60545)
-DEFAULT_DCARD_BOARDS: tuple[str, ...] = ("trending", "stock", "tech_job", "talk", "money")
+DEFAULT_DCARD_BOARDS: tuple[str, ...] = (
+    "trending",
+    "stock",
+    "tech_job",
+    "talk",
+    "money",
+    "job",
+    "house",
+    "car",
+    "creditcard",
+    "3c",
+)
 _BAHAMUT_BOARD_LABELS: dict[int, str] = {
     60561: "職場",
     60030: "電腦應用",
@@ -63,7 +89,37 @@ _DCARD_BOARD_LABELS: dict[str, str] = {
     "job": "工作",
     "house": "購屋",
     "car": "汽機車",
+    "creditcard": "信用卡",
+    "3c": "3C",
 }
+_PTT_CATEGORY_BOARDS: dict[str, tuple[str, ...]] = {
+    "政治": ("HatePolitics", "Gossiping", "Military", "PublicServan"),
+    "政策": ("HatePolitics", "Gossiping", "PublicServan", "home-sale", "Salary", "Finance", "Stock"),
+    "民生": ("Lifeismoney", "home-sale", "Salary", "WomenTalk", "car", "Railway", "Gossiping"),
+    "社會": ("Gossiping", "WomenTalk", "car", "Railway", "Salary"),
+    "國際": ("Military", "Gossiping", "Stock", "Finance"),
+    "科技": ("Tech_Job", "Stock", "MobileComm", "car", "Gossiping"),
+}
+_BAHAMUT_CATEGORY_BOARDS: dict[str, tuple[int, ...]] = {
+    "科技": (60030, 60559, 60561, 60545),
+    "民生": (60561, 60545, 60559, 60030),
+    "社會": (60561, 60545, 60559, 60030),
+}
+_DCARD_CATEGORY_BOARDS: dict[str, tuple[str, ...]] = {
+    "政治": ("trending", "talk", "money", "house", "job"),
+    "政策": ("trending", "talk", "money", "house", "job"),
+    "國際": ("trending", "talk", "stock", "money"),
+    "民生": ("money", "house", "creditcard", "car", "talk", "trending"),
+    "社會": ("talk", "trending", "job", "car"),
+    "科技": ("tech_job", "3c", "stock", "job", "trending"),
+}
+_FORMAL_NEWS_SUFFIX_RE = re.compile(
+    r"(?:修正草案|修正案|補助方案|配套措施|審議條例|管理辦法|實施辦法|擴廠計畫|開發計畫|"
+    r"草案|條例|辦法|法案|計畫|方案|措施|政策|"
+    r"爭議|說明|回應|最新|曝光|公布|公告|宣布|研議|規劃|啟動|審議|表決|拍板|三讀|通過|"
+    r"推動|實施|上路|出爐|開罰|上修|下修|喊卡|引熱議|掀討論)$"
+)
+_FORMAL_NEWS_FRAGMENT_RE = re.compile(r"(?:修正|草案|條例|辦法|法案|三讀|審議|表決)")
 DEFAULT_COMMENT_FILTER_PROMPT = "prompts/comment_filter.md"
 
 _SUPPORTED_PLATFORMS: tuple[str, ...] = ("youtube", "ptt", "plurk", "bahamut", "dcard")
@@ -348,20 +404,109 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "max_total_candidates": _clamped_int("max_total_candidates", DEFAULT_MAX_TOTAL_CANDIDATES, 1, 16),
         "max_kept_comments": _clamped_int("max_kept_comments", DEFAULT_MAX_KEPT_COMMENTS, 1, 10),
         "max_yt_videos": _clamped_int("max_yt_videos", DEFAULT_MAX_YT_VIDEOS, 1, 3),
-        "max_ptt_boards": _clamped_int("max_ptt_boards", DEFAULT_MAX_PTT_BOARDS, 1, 6),
+        "max_ptt_boards": _clamped_int("max_ptt_boards", DEFAULT_MAX_PTT_BOARDS, 1, 14),
         "max_ptt_posts_per_board": _clamped_int("max_ptt_posts_per_board", DEFAULT_MAX_PTT_POSTS_PER_BOARD, 1, 3),
         "max_bahamut_boards": _clamped_int("max_bahamut_boards", DEFAULT_MAX_BAHAMUT_BOARDS, 1, 4),
-        "max_dcard_boards": _clamped_int("max_dcard_boards", DEFAULT_MAX_DCARD_BOARDS, 1, 5),
+        "max_dcard_boards": _clamped_int("max_dcard_boards", DEFAULT_MAX_DCARD_BOARDS, 1, 10),
         "timeout_sec": _clamped_int("timeout_sec", 20, 5, 45),
     }
 
 
-def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]:
-    """從新聞事件抽取精簡且具區辨力的搜尋關鍵詞。"""
-    title = normalize_comment_text(
+def _extract_event_title(ev: dict[str, Any]) -> str:
+    return normalize_comment_text(
         ev.get("title")
         or ((ev.get("primary") or {}).get("title") if isinstance(ev.get("primary"), dict) else "")
     )
+
+
+def _comment_dedup_key(text: str, length: int = 32) -> str:
+    return re.sub(r"[\s\W_]+", "", str(text or "")).lower()[: max(12, int(length))]
+
+
+def _append_unique_comment(
+    target: list[dict[str, Any]],
+    seen_keys: set[str],
+    row: dict[str, Any],
+    *,
+    limit: int,
+    key_len: int = 32,
+) -> bool:
+    if len(target) >= limit:
+        return False
+    dedup_key = _comment_dedup_key(row.get("excerpt") or "", length=key_len)
+    if not dedup_key or dedup_key in seen_keys:
+        return False
+    seen_keys.add(dedup_key)
+    target.append(row)
+    return True
+
+
+def _fetch_public_html(
+    url: str,
+    *,
+    headers: dict[str, str],
+    timeout_sec: int = 10,
+    max_bytes: int = 512_000,
+) -> str:
+    """各平台共用的 HTML 文字安全讀取（呼叫端須先通過自家網域白名單驗證）。"""
+    req = Request(url, headers=headers)
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "text" not in ctype:
+                return ""
+            return resp.read(max_bytes).decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+
+def _prioritize_boards_by_category(
+    boards: tuple[Any, ...] | list[Any],
+    category: str,
+    category_map: dict[str, tuple[Any, ...]],
+) -> list[Any]:
+    """依新聞分類將關聯性較高的看板排在前面，同時保留其餘看板作為補位。"""
+    raw_list = list(boards or [])
+    if not raw_list:
+        return []
+    preferred = category_map.get(normalize_comment_text(category))
+    if not preferred:
+        return raw_list
+    avail_lookup: dict[str, Any] = {}
+    for b in raw_list:
+        k = str(b).strip().lower()
+        if k not in avail_lookup:
+            avail_lookup[k] = b
+    ordered: list[Any] = []
+    used: set[str] = set()
+    for p in preferred:
+        pk = str(p).strip().lower()
+        if pk in avail_lookup and pk not in used:
+            ordered.append(avail_lookup[pk])
+            used.add(pk)
+    for b in raw_list:
+        bk = str(b).strip().lower()
+        if bk not in used:
+            ordered.append(b)
+            used.add(bk)
+    return ordered
+
+
+def _strip_formal_news_suffix(term: str) -> str:
+    """剝離正式公文／新聞標題尾綴（如「修正草案」「三讀」「回應」），保留口語核心詞。"""
+    cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", normalize_comment_text(term))
+    for _ in range(2):
+        stripped = _FORMAL_NEWS_SUFFIX_RE.sub("", cleaned).strip()
+        if len(stripped) >= 2 and stripped != cleaned:
+            cleaned = stripped
+        else:
+            break
+    return cleaned
+
+
+def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]:
+    """從新聞事件抽取精簡且具區辨力的搜尋關鍵詞。"""
+    title = _extract_event_title(ev)
     # 優先使用上游明確提供的搜尋關鍵詞（若存在）
     explicit = [
         normalize_comment_text(k)
@@ -385,6 +530,84 @@ def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]
         if len(tokens) >= max_terms:
             break
     return tokens[:max_terms]
+
+
+def _build_match_terms(ev: dict[str, Any], max_terms: int = 4) -> tuple[list[str], str]:
+    """統一五平台共用的比對關鍵詞清單與新聞短標籤 `(match_terms, tag)`。"""
+    keywords = _extract_event_keywords(ev, max_terms=max_terms)
+    explicit_kws = [
+        normalize_comment_text(k)
+        for k in (ev.get("search_keywords") or [])
+        if len(normalize_comment_text(k)) >= 2
+    ]
+    match_terms: list[str] = []
+    seen: set[str] = set()
+    for term in [*explicit_kws, *keywords]:
+        low = term.lower()
+        if low not in seen:
+            seen.add(low)
+            match_terms.append(term)
+    tag = normalize_comment_text(ev.get("tag") or "")
+    return match_terms, tag
+
+
+def _build_dcard_search_queries(ev: dict[str, Any], match_terms: list[str], tag: str) -> list[str]:
+    """
+    建立更貼近 Dcard 用戶口語習慣的精簡關鍵字清單：
+    - 優先挑選完整且精簡的實體詞（如「台積電」「電價」），避免把長詞硬切成殘片。
+    - 剝離公文／新聞尾綴（如「修正草案」「三讀」「計畫」「爭議」），降低搜不到的機率。
+    """
+    queries: list[str] = []
+    seen: set[str] = set()
+
+    def _push(raw: str, *, allow_formal_word: bool = False) -> None:
+        cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", normalize_comment_text(raw))
+        if not (2 <= len(cleaned) <= 6) or cleaned in _STOP_QUERY_TOKENS:
+            return
+        if not allow_formal_word and _FORMAL_NEWS_FRAGMENT_RE.search(cleaned):
+            return
+        low = cleaned.lower()
+        if low not in seen:
+            seen.add(low)
+            queries.append(cleaned)
+
+    explicit = ev.get("search_keywords") if isinstance(ev.get("search_keywords"), list) else []
+    raw_pool: list[str] = [str(raw or "") for raw in explicit]
+    if tag:
+        raw_pool.append(tag)
+    raw_pool.extend(match_terms)
+
+    # 1. 第一優先：剝離尾綴後本身就是 2–6 字的完整乾淨核心詞
+    for raw in raw_pool:
+        core = _strip_formal_news_suffix(raw)
+        if 2 <= len(core) <= 6:
+            _push(core)
+
+    # 2. 若仍不足，從原始詞允許保留含政策名詞的 2–6 字短詞（例如「電價審議」）
+    if len(queries) < 2:
+        for raw in raw_pool:
+            core = _strip_formal_news_suffix(raw)
+            if 2 <= len(core) <= 6:
+                _push(core, allow_formal_word=True)
+
+    # 3. 仍無任何候選時，才對標題做標點切詞或取長詞前段作為保底
+    if not queries:
+        title = _extract_event_title(ev)
+        for chunk in re.split(r"[｜|／/：:「」『』【】（）()、，,。.！!？?\s]+", title):
+            core = _strip_formal_news_suffix(chunk)
+            if 2 <= len(core) <= 6:
+                _push(core, allow_formal_word=True)
+            if len(queries) >= 3:
+                break
+    if not queries:
+        for raw in raw_pool:
+            core = _strip_formal_news_suffix(raw)
+            if len(core) >= 2:
+                _push(core[:4], allow_formal_word=True)
+                if queries:
+                    break
+
+    return queries[:4]
 
 
 def _build_youtube_search_queries(ev: dict[str, Any]) -> list[str]:
@@ -421,10 +644,7 @@ def _build_youtube_search_queries(ev: dict[str, Any]) -> list[str]:
             _add(f"{tag} {extra}")
         _add(tag)
 
-    title = normalize_comment_text(
-        ev.get("title")
-        or ((ev.get("primary") or {}).get("title") if isinstance(ev.get("primary"), dict) else "")
-    )
+    title = _extract_event_title(ev)
     if title:
         cleaned_title = re.sub(r"[｜|／/：:「」『』【】（）()、，,。.！!？?]+", " ", title)
         cleaned_title = re.sub(r"\s+", " ", cleaned_title).strip()
@@ -652,22 +872,16 @@ def _parse_youtube_like_count(raw: Any) -> int:
 def _fetch_youtube_html(url: str, timeout_sec: int = 10) -> str:
     if not is_safe_youtube_url(url):
         return ""
-    req = Request(
+    return _fetch_public_html(
         url,
         headers={
             "User-Agent": _PTT_HEADERS["User-Agent"],
             "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
             "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+417",
         },
+        timeout_sec=timeout_sec,
+        max_bytes=2_500_000,
     )
-    try:
-        with urlopen(req, timeout=timeout_sec) as resp:
-            ctype = str(resp.headers.get("Content-Type") or "").lower()
-            if "html" not in ctype and "text" not in ctype:
-                return ""
-            return resp.read(2_500_000).decode("utf-8", errors="ignore")
-    except Exception:
-        return ""
 
 
 def _extract_yt_initial_data(html_text: str) -> dict[str, Any] | None:
@@ -808,7 +1022,7 @@ def parse_youtube_innertube_comments(
         excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:40]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
@@ -939,7 +1153,7 @@ def _extract_yt_dlp_comments_from_info(
         excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:40]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
@@ -976,14 +1190,7 @@ def fetch_youtube_hot_comments(
     - 優先使用 `yt-dlp`（含 `--ignore-no-formats-error` 與 JS runtime 自動偵測）。
     - 若 `yt-dlp` 無法搜尋或留言擷取受阻，自動降級為直連 YouTube 搜尋 HTML + InnerTube API。
     """
-    keywords = _extract_event_keywords(ev, max_terms=4)
-    explicit_kws = [
-        normalize_comment_text(k)
-        for k in (ev.get("search_keywords") or [])
-        if len(normalize_comment_text(k)) >= 2
-    ]
-    match_terms = explicit_kws + [k for k in keywords if k not in explicit_kws]
-    tag = normalize_comment_text(ev.get("tag") or "")
+    match_terms, tag = _build_match_terms(ev, max_terms=4)
     candidate_videos: list[tuple[str, str, str]] = []
     seen_urls: set[str] = set()
 
@@ -1094,13 +1301,8 @@ def fetch_youtube_hot_comments(
                 timeout_sec=min(12, timeout_sec),
             )
             for row in it_got:
-                dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:40]
-                if not dedup_key or dedup_key in seen_texts:
-                    continue
-                seen_texts.add(dedup_key)
-                got.append(row)
-                if len(got) >= needed:
-                    break
+                if _append_unique_comment(got, seen_texts, row, limit=needed):
+                    pass
             if got:
                 innertube_hits += len(got)
 
@@ -1132,15 +1334,7 @@ def _parse_ptt_nrec(raw_nrec: str) -> int:
 def _fetch_ptt_html(url: str, timeout_sec: int = 10) -> str:
     if not is_safe_ptt_url(url):
         return ""
-    req = Request(url, headers=_PTT_HEADERS)
-    try:
-        with urlopen(req, timeout=timeout_sec) as resp:
-            ctype = str(resp.headers.get("Content-Type") or "").lower()
-            if "html" not in ctype and "text" not in ctype:
-                return ""
-            return resp.read(512_000).decode("utf-8", errors="ignore")
-    except Exception:
-        return ""
+    return _fetch_public_html(url, headers=_PTT_HEADERS, timeout_sec=timeout_sec, max_bytes=512_000)
 
 
 def parse_ptt_search_results(html_text: str, board: str) -> list[dict[str, Any]]:
@@ -1221,7 +1415,7 @@ def parse_ptt_push_comments(
 
     # 計算重複相似詞句出現次數作為熱度輔助，並優先保留「推」且具實質語意的留言
     text_counts = Counter(
-        re.sub(r"[\s\W_]+", "", g["text"]).lower()[:24]
+        _comment_dedup_key(g["text"])
         for g in grouped_pushes
         if not _is_low_signal_comment(g["text"], is_ptt=True)
     )
@@ -1236,7 +1430,7 @@ def parse_ptt_push_comments(
         excerpt, truncated = slice_comment_excerpt(g["text"], max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:24]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
@@ -1289,35 +1483,66 @@ def fetch_ptt_hot_comments(
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
     timeout_sec: int = 10,
 ) -> list[dict[str, Any]]:
-    """搜尋 PTT 指定看板相關熱門文章並擷取前百字推文候選。"""
-    keywords = _extract_event_keywords(ev, max_terms=4)
-    tag = normalize_comment_text(ev.get("tag") or "")
-    search_term = _pick_forum_search_term(ev, keywords, tag)
+    """
+    依新聞分類動態排序 PTT 多看板並交錯取樣：
+    - 避免被單一看板（如 Gossiping）單篇文章塞滿全部名額。
+    - 若原搜尋詞無結果，會自動嘗試剝離新聞尾綴後的核心詞。
+    """
+    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    search_term = _pick_forum_search_term(ev, match_terms, tag)
     if not search_term or len(search_term) < 2:
         return []
+    fallback_term = _strip_formal_news_suffix(search_term)
+    search_terms = [search_term]
+    if fallback_term and fallback_term != search_term and len(fallback_term) >= 2:
+        search_terms.append(fallback_term)
 
-    matched_posts: list[tuple[int, dict[str, Any]]] = []
     valid_boards = [b.strip() for b in boards if _SAFE_BOARD_RE.fullmatch(str(b or "").strip())]
-    for board in valid_boards[:max_boards]:
-        search_url = f"https://www.ptt.cc/bbs/{quote(board)}/search?q={quote(search_term)}"
-        search_html = _fetch_ptt_html(search_url, timeout_sec=timeout_sec)
-        if not search_html:
-            continue
-        posts = parse_ptt_search_results(search_html, board=board)
-        scored_board: list[tuple[int, dict[str, Any]]] = []
-        for post in posts:
-            overlap = _extract_keyword_overlap_score(post["title"], keywords, tag=tag)
-            if overlap <= 0:
-                continue
-            rank_score = overlap * 10 + min(100, int(post.get("nrec") or 0))
-            scored_board.append((rank_score, post))
-        scored_board.sort(key=lambda row: row[0], reverse=True)
-        matched_posts.extend(scored_board[:max_posts_per_board])
+    prioritized_boards = _prioritize_boards_by_category(
+        valid_boards,
+        str(ev.get("category") or ""),
+        _PTT_CATEGORY_BOARDS,
+    )
+    scanned_boards = prioritized_boards[:max_boards]
 
-    matched_posts.sort(key=lambda row: row[0], reverse=True)
-    results: list[dict[str, Any]] = []
-    seen_texts: set[str] = set()
-    for _, post in matched_posts[: max(2, max_posts_per_board * 2)]:
+    posts_by_board: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    used_term = search_term
+    for term in search_terms:
+        used_term = term
+        term_terms = match_terms if term in match_terms else [*match_terms, term]
+        for board in scanned_boards:
+            search_url = f"https://www.ptt.cc/bbs/{quote(board)}/search?q={quote(term)}"
+            search_html = _fetch_ptt_html(search_url, timeout_sec=timeout_sec)
+            if not search_html:
+                continue
+            posts = parse_ptt_search_results(search_html, board=board)
+            scored_board: list[tuple[int, dict[str, Any]]] = []
+            for post in posts:
+                overlap = _extract_keyword_overlap_score(post["title"], term_terms, tag=tag)
+                if overlap <= 0:
+                    continue
+                rank_score = overlap * 10 + min(100, int(post.get("nrec") or 0))
+                scored_board.append((rank_score, post))
+            if scored_board:
+                scored_board.sort(key=lambda row: row[0], reverse=True)
+                posts_by_board[board] = scored_board[:max_posts_per_board]
+        if posts_by_board:
+            break
+
+    # 依看板交錯挑選文章（每板先取最高分第 1 篇，再補第 2 篇），確保多板能被實查
+    ordered_posts: list[dict[str, Any]] = []
+    board_order = sorted(posts_by_board.keys(), key=lambda b: posts_by_board[b][0][0], reverse=True)
+    max_depth = max((len(v) for v in posts_by_board.values()), default=0)
+    for depth in range(max_depth):
+        for board in board_order:
+            bucket = posts_by_board[board]
+            if depth < len(bucket):
+                ordered_posts.append(bucket[depth][1])
+
+    max_fetch_posts = max(3, min(len(ordered_posts), max(max_boards, max_posts_per_board * 3)))
+    post_buckets: list[list[dict[str, Any]]] = []
+    hit_boards: list[str] = []
+    for post in ordered_posts[:max_fetch_posts]:
         post_html = _fetch_ptt_html(post["url"], timeout_sec=timeout_sec)
         if not post_html:
             continue
@@ -1329,15 +1554,39 @@ def fetch_ptt_hot_comments(
             snippet_max_chars=snippet_max_chars,
             max_per_post=max(2, max_comments),
         )
+        if not parsed:
+            continue
         for row in parsed:
-            dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:32]
-            if not dedup_key or dedup_key in seen_texts:
-                continue
-            seen_texts.add(dedup_key)
             row["likes"] = max(int(row.get("likes") or 1), int(post.get("nrec") or 0))
-            results.append(row)
+        post_buckets.append(parsed)
+        if post["board"] not in hit_boards:
+            hit_boards.append(post["board"])
+
+    # 第一輪每篇文章最多取 2 則交錯，避免單一熱門文章獨佔全部名額；不足時第二輪補齊
+    results: list[dict[str, Any]] = []
+    seen_texts: set[str] = set()
+    per_post_cap = 2 if len(post_buckets) >= 2 else max_comments
+    for idx in range(per_post_cap):
+        for bucket in post_buckets:
+            if idx < len(bucket):
+                _append_unique_comment(results, seen_texts, bucket[idx], limit=max_comments)
+                if len(results) >= max_comments:
+                    break
+        if len(results) >= max_comments:
+            break
+    if len(results) < max_comments:
+        for bucket in post_buckets:
+            for row in bucket:
+                _append_unique_comment(results, seen_texts, row, limit=max_comments)
+                if len(results) >= max_comments:
+                    break
             if len(results) >= max_comments:
-                return results
+                break
+
+    print(
+        f"[社群留言] PTT：查詢={used_term}｜實查板={','.join(scanned_boards)}"
+        f"｜命中板={','.join(hit_boards) or '無'}｜保留={len(results)}"
+    )
     return results[:max_comments]
 
 
@@ -1402,7 +1651,7 @@ def parse_plurk_search_results(
         excerpt, truncated = slice_comment_excerpt(cleaned, max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
@@ -1449,9 +1698,8 @@ def fetch_plurk_hot_comments(
     timeout_sec: int = 10,
 ) -> list[dict[str, Any]]:
     """透過 Plurk 公開 `Search/search2` JSON API 擷取相關台灣社群貼文候選。"""
-    keywords = _extract_event_keywords(ev, max_terms=4)
-    tag = normalize_comment_text(ev.get("tag") or "")
-    search_term = _pick_forum_search_term(ev, keywords, tag)
+    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    search_term = _pick_forum_search_term(ev, match_terms, tag)
     if not search_term or len(search_term) < 2:
         return []
 
@@ -1475,7 +1723,7 @@ def fetch_plurk_hot_comments(
 
     return parse_plurk_search_results(
         payload,
-        keywords=keywords,
+        keywords=match_terms,
         tag=tag,
         snippet_max_chars=snippet_max_chars,
         max_items=max_comments,
@@ -1498,21 +1746,15 @@ def _fetch_bahamut_html(url: str, timeout_sec: int = 10) -> str:
     parsed = urlparse(url)
     if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _ALLOWED_BAHAMUT_HOSTS:
         return ""
-    req = Request(
+    return _fetch_public_html(
         url,
         headers={
             "User-Agent": _PTT_HEADERS["User-Agent"],
             "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8",
         },
+        timeout_sec=timeout_sec,
+        max_bytes=512_000,
     )
-    try:
-        with urlopen(req, timeout=timeout_sec) as resp:
-            ctype = str(resp.headers.get("Content-Type") or "").lower()
-            if "html" not in ctype and "text" not in ctype:
-                return ""
-            return resp.read(512_000).decode("utf-8", errors="ignore")
-    except Exception:
-        return ""
 
 
 def parse_bahamut_search_results(html_text: str, bsn: int) -> list[dict[str, Any]]:
@@ -1567,7 +1809,7 @@ def parse_bahamut_comments(
         excerpt, truncated = slice_comment_excerpt(raw_text, max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
@@ -1599,14 +1841,18 @@ def fetch_bahamut_hot_comments(
     timeout_sec: int = 10,
 ) -> list[dict[str, Any]]:
     """搜尋巴哈姆特公開非限制級看板並擷取 HOT 熱門留言候選。"""
-    keywords = _extract_event_keywords(ev, max_terms=4)
-    tag = normalize_comment_text(ev.get("tag") or "")
-    search_term = _pick_forum_search_term(ev, keywords, tag)
+    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    search_term = _pick_forum_search_term(ev, match_terms, tag)
     if not search_term or len(search_term) < 2:
         return []
 
+    prioritized_boards = _prioritize_boards_by_category(
+        boards,
+        str(ev.get("category") or ""),
+        _BAHAMUT_CATEGORY_BOARDS,
+    )
     matched_posts: list[tuple[int, dict[str, Any]]] = []
-    for raw_bsn in list(boards)[:max_boards]:
+    for raw_bsn in prioritized_boards[:max_boards]:
         try:
             bsn = int(raw_bsn)
         except (TypeError, ValueError):
@@ -1617,7 +1863,7 @@ def fetch_bahamut_hot_comments(
             continue
         posts = parse_bahamut_search_results(search_html, bsn=bsn)
         for post in posts:
-            overlap = _extract_keyword_overlap_score(post["title"], keywords, tag=tag)
+            overlap = _extract_keyword_overlap_score(post["title"], match_terms, tag=tag)
             if overlap <= 0:
                 continue
             matched_posts.append((overlap, post))
@@ -1638,11 +1884,7 @@ def fetch_bahamut_hot_comments(
             max_per_post=max(2, max_comments),
         )
         for row in parsed:
-            dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:32]
-            if not dedup_key or dedup_key in seen_texts:
-                continue
-            seen_texts.add(dedup_key)
-            results.append(row)
+            _append_unique_comment(results, seen_texts, row, limit=max_comments)
             if len(results) >= max_comments:
                 return results
     return results[:max_comments]
@@ -1826,7 +2068,7 @@ def parse_dcard_comments_json(
         excerpt, truncated = slice_comment_excerpt(r["content"], max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
@@ -1947,7 +2189,7 @@ def parse_dcard_bing_news_rss(
         excerpt, truncated = slice_comment_excerpt(snippet_src, max_chars=snippet_max_chars)
         if not excerpt:
             continue
-        dedup_key = re.sub(r"[\s\W_]+", "", excerpt).lower()[:28]
+        dedup_key = _comment_dedup_key(excerpt)
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
@@ -1977,22 +2219,16 @@ def fetch_dcard_hot_comments(
 ) -> list[dict[str, Any]]:
     """
     多策略擷取 Dcard 相關熱門留言：
-    1. `curl_cffi` 呼叫 Dcard API v2（搜尋 API + 看板熱門貼文）取得文章 ID。
+    1. 以去新聞尾綴之口語化多關鍵字呼叫 Dcard API v2（搜尋 API + 依分類排序看板熱門貼文）取得文章 ID。
     2. 若直連受阻，改由 Bing / DuckDuckGo 搜尋 `site:dcard.tw/f` 挖掘文章 ID。
     3. 依文章 ID 呼叫 `.../service/api/v2/posts/{id}/comments?popular=true`（受阻時可選 Playwright 攔截），並依 `likeCount` 降冪排序。
-    4. 若 Cloudflare 全面擋下直連，退回 Bing News RSS `"Dcard" {關鍵字}` 擷取明確轉引 Dcard 網友說法的片段。
+    4. 若 Cloudflare 全面擋下直連，輪替查詢 Bing News RSS（`Dcard` / `卡友` / `Dcard 網友`）擷取明確轉引片段。
     """
-    keywords = _extract_event_keywords(ev, max_terms=4)
-    explicit_kws = [
-        normalize_comment_text(k)
-        for k in (ev.get("search_keywords") or [])
-        if len(normalize_comment_text(k)) >= 2
-    ]
-    match_terms = explicit_kws + [k for k in keywords if k not in explicit_kws]
-    tag = normalize_comment_text(ev.get("tag") or "")
-    search_term = _pick_forum_search_term(ev, match_terms, tag)
-    if not search_term or len(search_term) < 2:
+    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    dcard_queries = _build_dcard_search_queries(ev, match_terms, tag)
+    if not dcard_queries:
         return []
+    overlap_terms = [*match_terms, *[q for q in dcard_queries if q not in match_terms]]
 
     candidate_posts: list[tuple[int, dict[str, str]]] = []
     seen_pids: set[str] = set()
@@ -2004,8 +2240,8 @@ def fetch_dcard_hot_comments(
         post_url = url if is_safe_dcard_url(url) else f"https://www.dcard.tw/f/{forum_slug}/p/{pid}"
         if not is_safe_dcard_url(post_url):
             return
-        overlap = _extract_keyword_overlap_score(title, match_terms, tag=tag) if title else 1
-        if title and match_terms and overlap <= 0:
+        overlap = _extract_keyword_overlap_score(title, overlap_terms, tag=tag) if title else 1
+        if title and overlap_terms and overlap <= 0:
             return
         seen_pids.add(pid)
         candidate_posts.append((overlap * 10 + bonus, {
@@ -2015,22 +2251,32 @@ def fetch_dcard_hot_comments(
             "url": post_url,
         }))
 
-    # 1A. Dcard v2 搜尋 API
-    search_api_url = f"https://www.dcard.tw/service/api/v2/search/posts?query={quote(search_term)}&limit=10"
-    api_posts = _dcard_http_get(search_api_url, timeout_sec=timeout_sec, expect_json=True)
-    if isinstance(api_posts, list):
-        for p in api_posts:
-            if not isinstance(p, dict):
-                continue
-            pid = str(p.get("id") or "").strip()
-            forum = str(p.get("forumAlias") or "trending").strip()
-            title = str(p.get("title") or "").strip()
-            likes = int(p.get("likeCount") or 0) if str(p.get("likeCount") or "").isdigit() else 0
-            _add_post(pid, forum, title, f"https://www.dcard.tw/f/{forum}/p/{pid}", bonus=min(20, likes // 5))
+    # 1A. Dcard v2 搜尋 API（多組口語化關鍵字輪替）
+    used_query = dcard_queries[0]
+    for q in dcard_queries[:2]:
+        used_query = q
+        search_api_url = f"https://www.dcard.tw/service/api/v2/search/posts?query={quote(q)}&limit=10"
+        api_posts = _dcard_http_get(search_api_url, timeout_sec=timeout_sec, expect_json=True)
+        if isinstance(api_posts, list):
+            for p in api_posts:
+                if not isinstance(p, dict):
+                    continue
+                pid = str(p.get("id") or "").strip()
+                forum = str(p.get("forumAlias") or "trending").strip()
+                title = str(p.get("title") or "").strip()
+                likes = int(p.get("likeCount") or 0) if str(p.get("likeCount") or "").isdigit() else 0
+                _add_post(pid, forum, title, f"https://www.dcard.tw/f/{forum}/p/{pid}", bonus=min(20, likes // 5))
+        if candidate_posts:
+            break
 
-    # 1B. 若搜尋 API 無結果，巡覽熱門看板列表
+    # 1B. 若搜尋 API 無結果，依新聞分類優先順序巡覽熱門看板列表
     if not candidate_posts:
-        for raw_board in list(boards)[:max_boards]:
+        prioritized_boards = _prioritize_boards_by_category(
+            boards,
+            str(ev.get("category") or ""),
+            _DCARD_CATEGORY_BOARDS,
+        )
+        for raw_board in prioritized_boards[:max_boards]:
             board = str(raw_board or "").strip().lower()
             if not re.fullmatch(r"[A-Za-z0-9_]{2,32}", board):
                 continue
@@ -2041,23 +2287,29 @@ def fetch_dcard_hot_comments(
             for p in b_posts:
                 if not isinstance(p, dict):
                     continue
+                likes = int(p.get("likeCount") or 0) if str(p.get("likeCount") or "").isdigit() else 0
                 _add_post(
                     str(p.get("id") or "").strip(),
                     board,
                     str(p.get("title") or "").strip(),
                     f"https://www.dcard.tw/f/{board}/p/{p.get('id')}",
+                    bonus=min(20, likes // 5),
                 )
 
     # 2. 第三方搜尋引擎（Bing / DuckDuckGo）挖掘 Dcard 文章 ID
     if not candidate_posts:
-        for engine_url in (
-            f"https://www.bing.com/search?mkt=zh-TW&setlang=zh-Hant&q={quote(f'site:dcard.tw/f {search_term}')}",
-            f"https://html.duckduckgo.com/html/?q={quote(f'site:dcard.tw/f {search_term}')}",
-        ):
-            raw_html = _dcard_http_get(engine_url, timeout_sec=min(10, timeout_sec), expect_json=False)
-            if isinstance(raw_html, str) and raw_html:
-                for ref in extract_dcard_post_refs_from_text(raw_html, max_items=6):
-                    _add_post(ref["id"], ref["forum"], ref.get("title", ""), ref["url"], bonus=1)
+        for q in dcard_queries[:2]:
+            for engine_url in (
+                f"https://www.bing.com/search?mkt=zh-TW&setlang=zh-Hant&q={quote(f'site:dcard.tw/f {q}')}",
+                f"https://html.duckduckgo.com/html/?q={quote(f'site:dcard.tw/f {q}')}",
+            ):
+                raw_html = _dcard_http_get(engine_url, timeout_sec=min(10, timeout_sec), expect_json=False)
+                if isinstance(raw_html, str) and raw_html:
+                    for ref in extract_dcard_post_refs_from_text(raw_html, max_items=6):
+                        _add_post(ref["id"], ref["forum"], ref.get("title", ""), ref["url"], bonus=1)
+                if candidate_posts:
+                    used_query = q
+                    break
             if candidate_posts:
                 break
 
@@ -2086,38 +2338,44 @@ def fetch_dcard_hot_comments(
             max_per_post=max(2, max_comments),
         )
         for row in parsed:
-            dedup_key = re.sub(r"[\s\W_]+", "", row["excerpt"]).lower()[:28]
-            if not dedup_key or dedup_key in seen_texts:
-                continue
-            seen_texts.add(dedup_key)
-            results.append(row)
-            if used_pw:
-                via_playwright += 1
-            else:
-                via_api += 1
+            if _append_unique_comment(results, seen_texts, row, limit=max_comments):
+                if used_pw:
+                    via_playwright += 1
+                else:
+                    via_api += 1
             if len(results) >= max_comments:
                 break
         if len(results) >= max_comments:
             break
 
-    # 4. 最終保底：Bing News RSS 搜尋明確轉引 Dcard 網友討論之報導片段
+    # 4. 最終保底：輪替查詢 Bing News RSS（Dcard / 卡友 / Dcard 網友）擷取明確轉引片段
     via_news = 0
     if not results:
-        news_rss_url = f"https://www.bing.com/news/search?format=rss&mkt=zh-TW&q={quote(f'Dcard {search_term}')}"
-        rss_xml = _dcard_http_get(news_rss_url, timeout_sec=min(10, timeout_sec), expect_json=False)
-        if isinstance(rss_xml, str) and rss_xml:
-            news_rows = parse_dcard_bing_news_rss(
-                rss_xml,
-                keywords=match_terms,
-                tag=tag,
-                snippet_max_chars=snippet_max_chars,
-                max_items=min(3, max_comments),
-            )
-            results.extend(news_rows)
-            via_news = len(news_rows)
+        rss_queries: list[str] = []
+        for q in dcard_queries[:2]:
+            rss_queries.append(f"Dcard {q}")
+            rss_queries.append(f"Dcard 網友 {q}")
+        rss_queries.append(f"卡友 {dcard_queries[0]}")
+        for rq in rss_queries[:4]:
+            news_rss_url = f"https://www.bing.com/news/search?format=rss&mkt=zh-TW&q={quote(rq)}"
+            rss_xml = _dcard_http_get(news_rss_url, timeout_sec=min(10, timeout_sec), expect_json=False)
+            if isinstance(rss_xml, str) and rss_xml:
+                news_rows = parse_dcard_bing_news_rss(
+                    rss_xml,
+                    keywords=overlap_terms,
+                    tag=tag,
+                    snippet_max_chars=snippet_max_chars,
+                    max_items=min(3, max_comments),
+                )
+                for row in news_rows:
+                    if _append_unique_comment(results, seen_texts, row, limit=min(3, max_comments)):
+                        via_news += 1
+            if results:
+                used_query = rq
+                break
 
     print(
-        f"[社群留言] Dcard：查詢={search_term}｜候選貼文={len(candidate_posts)}"
+        f"[社群留言] Dcard：查詢={used_query}｜候選詞={','.join(dcard_queries)}｜候選貼文={len(candidate_posts)}"
         f"｜API={via_api}｜Playwright={via_playwright}｜新聞轉引={via_news}｜保留={len(results)}"
     )
     results.sort(key=lambda x: int(x.get("likes") or 0), reverse=True)
@@ -2369,7 +2627,7 @@ def collect_and_filter_community_comments(
     config_override: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """
-    端對端執行：抓取 YouTube（yt-dlp）＋ PTT ＋ Plurk 噗浪 ＋ 巴哈姆特熱門留言
+    端對端執行：抓取 YouTube（yt-dlp＋InnerTube）＋ PTT ＋ Plurk 噗浪 ＋ 巴哈姆特 ＋ Dcard 熱門留言
     → 多平台交錯或單一來源補齊至上限（預設 5 筆）→ 各自前百字切片 → AI 純 ID 過濾 → 後端整合。
     任一環節失敗時回傳安全空清單，不中斷正刊生成主流程。
     """
@@ -2458,6 +2716,7 @@ def collect_and_filter_community_comments(
         max_total=max_total,
     )
     if not selected:
+        print("[社群留言] 彙整：YT=0｜PTT=0｜PLK=0｜BH=0｜DC=0 -> 送審=0｜保留=0")
         return [], empty_usage
 
     try:
@@ -2471,6 +2730,11 @@ def collect_and_filter_community_comments(
             max_retries=max_retries,
             client=client,
             api_key=api_key,
+        )
+        print(
+            f"[社群留言] 彙整：YT={len(yt_comments)}｜PTT={len(ptt_comments)}"
+            f"｜PLK={len(plurk_comments)}｜BH={len(bahamut_comments)}｜DC={len(dcard_comments)}"
+            f" -> 送審={len(selected)}｜保留={len(kept)}"
         )
         return kept, usage
     except Exception as exc:

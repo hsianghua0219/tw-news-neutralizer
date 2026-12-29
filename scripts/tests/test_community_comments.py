@@ -29,17 +29,28 @@ except ModuleNotFoundError:
 
 from pipeline.branch_sync import merge_edition_payloads
 from tools.tool_comments import (
+    DEFAULT_DCARD_BOARDS,
     DEFAULT_MAX_TOTAL_CANDIDATES,
+    DEFAULT_PTT_BOARDS,
     MAX_COMMENT_SNIPPET_CHARS,
+    _DCARD_CATEGORY_BOARDS,
+    _PTT_CATEGORY_BOARDS,
+    _build_dcard_search_queries,
+    _build_match_terms,
     _build_youtube_search_queries,
+    _comment_dedup_key,
     _parse_youtube_like_count,
+    _prioritize_boards_by_category,
     _run_yt_dlp_json,
     _select_balanced_candidates,
     build_comment_registry,
     collect_and_filter_community_comments,
     extract_dcard_post_refs_from_text,
+    fetch_dcard_hot_comments,
+    fetch_ptt_hot_comments,
     fetch_youtube_hot_comments,
     filter_comments_with_ai,
+    get_community_comments_config,
     is_safe_bahamut_url,
     is_safe_dcard_cited_news_url,
     is_safe_dcard_url,
@@ -379,6 +390,7 @@ class CommunityCommentsTest(unittest.TestCase):
              patch("tools.tool_comments.fetch_ptt_hot_comments", return_value=[]), \
              patch("tools.tool_comments.fetch_plurk_hot_comments", return_value=only_plurk), \
              patch("tools.tool_comments.fetch_bahamut_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_dcard_hot_comments", return_value=[]), \
              patch("tools.tool_comments.call_gemma_semantic_judge", side_effect=fake_judge):
             kept, _ = collect_and_filter_community_comments(
                 {"title": "通勤補助方案討論", "digest": "政府評估擴大通勤補助。"},
@@ -579,6 +591,138 @@ class CommunityCommentsTest(unittest.TestCase):
             yymmdd="26/12/29",
         )
         self.assertEqual(len(archived["editions"][0]["community_comments"]), 2)
+
+    def test_category_board_routing_ptt_multiboard_diversity_and_dcard_keywords(self) -> None:
+        # 共用關鍵詞與去重鍵一致性
+        terms, tag = _build_match_terms({
+            "tag": "電價審議",
+            "title": "立法院三讀通過電價審議條例修正草案",
+            "search_keywords": ["電價審議條例", "立法院"],
+        })
+        self.assertEqual(tag, "電價審議")
+        self.assertIn("電價審議條例", terms)
+        self.assertEqual(_comment_dedup_key("哈囉，世界！Test"), _comment_dedup_key("哈囉 世界 test"))
+
+        # 站點設定上限確認可容納擴充後的 PTT / Dcard 看板
+        cfg = get_community_comments_config()
+        self.assertGreaterEqual(len(cfg["ptt_boards"]), 10)
+        self.assertGreaterEqual(cfg["max_ptt_boards"], 6)
+        self.assertGreaterEqual(len(cfg["dcard_boards"]), 8)
+        self.assertGreaterEqual(cfg["max_dcard_boards"], 5)
+
+        # 分類導向看板優先排序
+        ptt_tech = _prioritize_boards_by_category(DEFAULT_PTT_BOARDS, "科技", _PTT_CATEGORY_BOARDS)
+        self.assertEqual(ptt_tech[:3], ["Tech_Job", "Stock", "MobileComm"])
+        ptt_pol = _prioritize_boards_by_category(DEFAULT_PTT_BOARDS, "政治", _PTT_CATEGORY_BOARDS)
+        self.assertEqual(ptt_pol[:2], ["HatePolitics", "Gossiping"])
+        dc_tech = _prioritize_boards_by_category(DEFAULT_DCARD_BOARDS, "科技", _DCARD_CATEGORY_BOARDS)
+        self.assertEqual(dc_tech[:3], ["tech_job", "3c", "stock"])
+        dc_life = _prioritize_boards_by_category(DEFAULT_DCARD_BOARDS, "民生", _DCARD_CATEGORY_BOARDS)
+        self.assertEqual(dc_life[:3], ["money", "house", "creditcard"])
+
+        # PTT 多板交錯取樣：即使 Gossiping 單篇推文爆滿 5 則，也不得獨佔全部名額
+        search_map = {
+            "Gossiping": """
+              <div class="r-ent"><div class="nrec"><span class="hl f1">爆</span></div>
+              <div class="title"><a href="/bbs/Gossiping/M.1735001001.A.111.html">[新聞] 台積電擴廠計畫公布</a></div></div>
+            """,
+            "Tech_Job": """
+              <div class="r-ent"><div class="nrec"><span class="hl f3">45</span></div>
+              <div class="title"><a href="/bbs/Tech_Job/M.1735001002.A.222.html">[討論] 台積電擴廠對輪班人力的影響</a></div></div>
+            """,
+            "Stock": """
+              <div class="r-ent"><div class="nrec"><span class="hl f3">80</span></div>
+              <div class="title"><a href="/bbs/Stock/M.1735001003.A.333.html">[新聞] 台積電擴廠資本支出與股價看法</a></div></div>
+            """,
+        }
+        post_map = {
+            "M.1735001001.A.111.html": "".join(
+                f'<div class="push"><span class="push-tag">推 </span><span class="push-userid">g{i}</span>'
+                f'<span class="push-content">: 八卦板第{i}則台積電擴廠實質討論內容測試。</span></div>'
+                for i in range(1, 6)
+            ),
+            "M.1735001002.A.222.html": (
+                '<div class="push"><span class="push-tag">推 </span><span class="push-userid">t1</span>'
+                '<span class="push-content">: 科技業板認為設備與輪班人力配套需要同步規劃。</span></div>'
+                '<div class="push"><span class="push-tag">推 </span><span class="push-userid">t2</span>'
+                '<span class="push-content">: 南部園區周邊房租跟交通流量也要提早因應。</span></div>'
+            ),
+            "M.1735001003.A.333.html": (
+                '<div class="push"><span class="push-tag">推 </span><span class="push-userid">s1</span>'
+                '<span class="push-content">: 股板提醒資本支出拉高短期折舊但長期看先進製程市占。</span></div>'
+                '<div class="push"><span class="push-tag">推 </span><span class="push-userid">s2</span>'
+                '<span class="push-content">: 供應鏈廠商受惠程度仍要看後續訂單認列節奏。</span></div>'
+            ),
+        }
+
+        def fake_ptt_html(url: str, timeout_sec: int = 10) -> str:
+            if "/search?" in url:
+                for b, html_body in search_map.items():
+                    if f"/bbs/{b}/search?" in url:
+                        return html_body
+                return ""
+            for key, html_body in post_map.items():
+                if key in url:
+                    return html_body
+            return ""
+
+        with patch("tools.tool_comments._fetch_ptt_html", side_effect=fake_ptt_html):
+            ptt_items = fetch_ptt_hot_comments(
+                {
+                    "category": "科技",
+                    "tag": "台積電",
+                    "title": "台積電擴廠計畫公布",
+                    "search_keywords": ["台積電"],
+                },
+                boards=("Gossiping", "Tech_Job", "Stock"),
+                max_boards=3,
+                max_comments=5,
+            )
+        self.assertEqual(len(ptt_items), 5)
+        hit_sources = {item["source_label"] for item in ptt_items}
+        self.assertEqual(hit_sources, {"PTT Tech_Job", "PTT Stock", "PTT Gossiping"})
+
+        # Dcard 口語關鍵字剝離公文／新聞尾綴
+        dc_queries = _build_dcard_search_queries(
+            {
+                "title": "立法院三讀通過電價審議條例修正草案",
+                "search_keywords": ["電價審議條例修正草案", "電價調漲爭議"],
+            },
+            ["電價審議條例修正草案", "電價調漲爭議"],
+            "電價審議",
+        )
+        self.assertTrue(dc_queries)
+        self.assertTrue(all("修正草案" not in q and "爭議" not in q for q in dc_queries[:2]))
+        self.assertTrue(any("電價" in q for q in dc_queries))
+
+        # 驗證 Dcard RSS 保底會輪替嘗試多種口語查詢字樣
+        requested_urls: list[str] = []
+
+        def fake_dcard_get(url: str, *, timeout_sec: int = 10, expect_json: bool = True):
+            requested_urls.append(url)
+            if "news/search?" in url and "Dcard%20%E7%B6%B2%E5%8F%8B" in url:
+                return """
+                <rss><channel><item>
+                  <title>電價調漲！Dcard 網友熱議省電方法</title>
+                  <link>https://udn.com/news/story/9/8</link>
+                  <description>多名卡友分享夏季電費帳單與冷氣省電技巧，認為尖離峰計費很有感。</description>
+                </item></channel></rss>
+                """
+            return None
+
+        with patch("tools.tool_comments._dcard_http_get", side_effect=fake_dcard_get):
+            dc_items = fetch_dcard_hot_comments(
+                {
+                    "category": "民生",
+                    "tag": "電價審議",
+                    "title": "電價審議條例修正草案三讀",
+                    "search_keywords": ["電價審議條例修正草案"],
+                },
+                use_playwright=False,
+            )
+        self.assertEqual(len(dc_items), 1)
+        self.assertEqual(dc_items[0]["source_label"], "Dcard 轉引")
+        self.assertTrue(any("Dcard%20%E7%B6%B2%E5%8F%8B" in u for u in requested_urls))
 
 
 if __name__ == "__main__":

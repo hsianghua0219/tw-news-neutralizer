@@ -496,7 +496,7 @@
           <li class="community-comment-item">
             <div class="community-comment-meta">
               <span class="soft-pill ${c.pillClass} community-comment-source" title="${escapeHtml(metaTitle)}">${escapeHtml(c.sourceLabel)}</span>
-              <a class="community-comment-origin" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(metaTitle)}">${c.truncated ? "原站全文 ↗" : "前往原串 ↗"}</a>
+              <a class="community-comment-origin" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(metaTitle)}">查看原文 ↗</a>
             </div>
             <p class="community-comment-text">${authorHtml}${escapeHtml(c.excerpt)}${ellipsisHtml}</p>
           </li>
