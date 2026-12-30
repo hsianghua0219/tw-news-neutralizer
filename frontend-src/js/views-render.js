@@ -410,7 +410,7 @@
   }
 
   const MAX_COMMUNITY_COMMENT_CHARS = 100;
-  const MAX_COMMUNITY_COMMENT_ITEMS = 5;
+  const MAX_COMMUNITY_COMMENT_ITEMS = 40;
   const ALLOWED_COMMENT_PLATFORMS = new Set(["youtube", "ptt", "plurk", "bahamut", "dcard"]);
   const ALLOWED_COMMENT_HOSTS = new Set([
     "youtube.com",

@@ -21,7 +21,9 @@ import json
 import re
 import shutil
 import subprocess
+import time
 from typing import Any
+from urllib.error import HTTPError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
@@ -37,14 +39,19 @@ from tools.tool_config import (
 )
 
 MAX_COMMENT_SNIPPET_CHARS = 100
-DEFAULT_MAX_CANDIDATES_PER_PLATFORM = 5
-DEFAULT_MAX_TOTAL_CANDIDATES = 5
-DEFAULT_MAX_KEPT_COMMENTS = 5
+DEFAULT_MAX_CANDIDATES_PER_PLATFORM = 6
+DEFAULT_MAX_TOTAL_CANDIDATES = 0  # 0 = 不限則數，改以 max_total_candidate_chars 控制送 AI 總字數
+DEFAULT_MAX_TOTAL_CANDIDATE_CHARS = 900
+DEFAULT_MAX_KEPT_COMMENTS = 0  # 0 = 不限最終保留／顯示則數
 DEFAULT_MAX_YT_VIDEOS = 2
 DEFAULT_MAX_PTT_BOARDS = 6
 DEFAULT_MAX_PTT_POSTS_PER_BOARD = 2
 DEFAULT_MAX_BAHAMUT_BOARDS = 2
 DEFAULT_MAX_DCARD_BOARDS = 5
+_PLURK_MIN_INTERVAL_SEC = 2.0
+_PLURK_COOLDOWN_SEC = 60.0
+_PLURK_LAST_REQ_TS = 0.0
+_PLURK_COOLDOWN_UNTIL = 0.0
 DEFAULT_PTT_BOARDS: tuple[str, ...] = (
     "Gossiping",
     "HatePolitics",
@@ -399,10 +406,13 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "dcard_boards": dcard_boards or list(DEFAULT_DCARD_BOARDS),
         "snippet_max_chars": _clamped_int("snippet_max_chars", MAX_COMMENT_SNIPPET_CHARS, 20, MAX_COMMENT_SNIPPET_CHARS),
         "max_candidates_per_platform": _clamped_int(
-            "max_candidates_per_platform", DEFAULT_MAX_CANDIDATES_PER_PLATFORM, 1, 10
+            "max_candidates_per_platform", DEFAULT_MAX_CANDIDATES_PER_PLATFORM, 1, 12
         ),
-        "max_total_candidates": _clamped_int("max_total_candidates", DEFAULT_MAX_TOTAL_CANDIDATES, 1, 16),
-        "max_kept_comments": _clamped_int("max_kept_comments", DEFAULT_MAX_KEPT_COMMENTS, 1, 10),
+        "max_total_candidates": _clamped_int("max_total_candidates", DEFAULT_MAX_TOTAL_CANDIDATES, 0, 40),
+        "max_total_candidate_chars": _clamped_int(
+            "max_total_candidate_chars", DEFAULT_MAX_TOTAL_CANDIDATE_CHARS, 200, 3000
+        ),
+        "max_kept_comments": _clamped_int("max_kept_comments", DEFAULT_MAX_KEPT_COMMENTS, 0, 40),
         "max_yt_videos": _clamped_int("max_yt_videos", DEFAULT_MAX_YT_VIDEOS, 1, 3),
         "max_ptt_boards": _clamped_int("max_ptt_boards", DEFAULT_MAX_PTT_BOARDS, 1, 14),
         "max_ptt_posts_per_board": _clamped_int("max_ptt_posts_per_board", DEFAULT_MAX_PTT_POSTS_PER_BOARD, 1, 3),
@@ -575,7 +585,9 @@ def _build_dcard_search_queries(ev: dict[str, Any], match_terms: list[str], tag:
     raw_pool: list[str] = [str(raw or "") for raw in explicit]
     if tag:
         raw_pool.append(tag)
-    raw_pool.extend(match_terms)
+    # 僅在缺乏明確關鍵字與短標籤時才借用 match_terms（避免混入從長標題硬切出的殘片如「美國國防部發」）
+    if not raw_pool:
+        raw_pool.extend(match_terms)
 
     # 1. 第一優先：剝離尾綴後本身就是 2–6 字的完整乾淨核心詞
     for raw in raw_pool:
@@ -1697,11 +1709,23 @@ def fetch_plurk_hot_comments(
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
     timeout_sec: int = 10,
 ) -> list[dict[str, Any]]:
-    """透過 Plurk 公開 `Search/search2` JSON API 擷取相關台灣社群貼文候選。"""
+    """透過 Plurk 公開 `Search/search2` JSON API 擷取相關台灣社群貼文候選（含節流與限流冷卻）。"""
+    global _PLURK_LAST_REQ_TS, _PLURK_COOLDOWN_UNTIL
+    now_mono = time.monotonic()
+    if now_mono < _PLURK_COOLDOWN_UNTIL:
+        remain = int(max(1, _PLURK_COOLDOWN_UNTIL - now_mono))
+        print(f"[診斷] Plurk 冷卻中（剩約 {remain}s），本次略過")
+        return []
+
     match_terms, tag = _build_match_terms(ev, max_terms=4)
     search_term = _pick_forum_search_term(ev, match_terms, tag)
     if not search_term or len(search_term) < 2:
         return []
+
+    elapsed = now_mono - _PLURK_LAST_REQ_TS
+    if _PLURK_LAST_REQ_TS > 0 and elapsed < _PLURK_MIN_INTERVAL_SEC:
+        time.sleep(_PLURK_MIN_INTERVAL_SEC - elapsed)
+    _PLURK_LAST_REQ_TS = time.monotonic()
 
     form_bytes = f"query={quote(search_term)}&offset=0&sort=top".encode("utf-8")
     req = Request(
@@ -1718,16 +1742,31 @@ def fetch_plurk_hot_comments(
     try:
         with urlopen(req, timeout=timeout_sec) as resp:
             payload = json.loads(resp.read(512_000).decode("utf-8", errors="ignore"))
-    except Exception:
+    except HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read(300).decode("utf-8", errors="ignore")
+        except Exception:
+            pass
+        if exc.code in (400, 429) and ("rate-limit" in body.lower() or exc.code == 429):
+            _PLURK_COOLDOWN_UNTIL = time.monotonic() + _PLURK_COOLDOWN_SEC
+            print(f"[診斷] Plurk 觸發頻率限制（HTTP {exc.code}），進入 {int(_PLURK_COOLDOWN_SEC)}s 冷卻避免連撞")
+        else:
+            print(f"[診斷] Plurk 搜尋失敗（HTTP {exc.code}，query={search_term}）")
+        return []
+    except Exception as exc:
+        print(f"[診斷] Plurk 搜尋例外（query={search_term}）：{str(exc)[:100]}")
         return []
 
-    return parse_plurk_search_results(
+    parsed = parse_plurk_search_results(
         payload,
         keywords=match_terms,
         tag=tag,
         snippet_max_chars=snippet_max_chars,
         max_items=max_comments,
     )
+    print(f"[社群留言] Plurk：查詢={search_term}｜保留={len(parsed)}")
+    return parsed
 
 
 _BAHA_SEARCH_LINK_RE = re.compile(
@@ -2382,28 +2421,65 @@ def fetch_dcard_hot_comments(
     return results[:max_comments]
 
 
+def _interleave_by_platform(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """依出現順序將不同平台交錯排列，避免最終顯示全部擠在同一平台。"""
+    if len(items) <= 1:
+        return list(items)
+    buckets: dict[str, list[dict[str, Any]]] = {}
+    order: list[str] = []
+    for item in items:
+        plat = str(item.get("platform") or "").strip().lower()
+        if plat not in buckets:
+            buckets[plat] = []
+            order.append(plat)
+        buckets[plat].append(item)
+    if len(order) <= 1:
+        return list(items)
+    out: list[dict[str, Any]] = []
+    max_len = max(len(b) for b in buckets.values())
+    for idx in range(max_len):
+        for plat in order:
+            if idx < len(buckets[plat]):
+                out.append(buckets[plat][idx])
+    return out
+
+
 def _select_balanced_candidates(
     platform_buckets: list[list[dict[str, Any]]],
     *,
     max_total: int = DEFAULT_MAX_TOTAL_CANDIDATES,
+    max_total_chars: int = DEFAULT_MAX_TOTAL_CANDIDATE_CHARS,
 ) -> list[dict[str, Any]]:
     """
-    交錯挑選多平台候選留言，總數嚴格不超過 `max_total`（預設 5）：
-    - 多個來源皆抓到時輪流取樣以維持來源多樣性。
-    - 僅單一來源抓到時自動由該來源補齊至上限 `max_total`。
+    交錯挑選多平台候選留言，改以「送 AI 總字數預算」為主控（省 token 且短留言可自動多納）：
+    - `max_total <= 0` 時不限制總則數，僅受 `max_total_chars`（預設 900 字）約束。
+    - `max_total > 0` 時同時套用則數上限與字數上限（若 `max_total_chars <= 0` 則僅限則數）。
+    - 若某平台下一則太長超出剩餘預算，會跳過它繼續檢查其他平台的較短留言以善用預算。
     """
-    limit = max(1, int(max_total or DEFAULT_MAX_TOTAL_CANDIDATES))
+    count_limit = int(max_total) if max_total and int(max_total) > 0 else 0
+    char_limit = int(max_total_chars) if max_total_chars and int(max_total_chars) > 0 else 0
     active = [bucket for bucket in platform_buckets if bucket]
     if not active:
         return []
     selected: list[dict[str, Any]] = []
+    used_chars = 0
     max_len = max(len(bucket) for bucket in active)
     for idx in range(max_len):
         for bucket in active:
-            if idx < len(bucket):
-                selected.append(bucket[idx])
-                if len(selected) >= limit:
-                    return selected
+            if idx >= len(bucket):
+                continue
+            row = bucket[idx]
+            row_len = len(normalize_comment_text(row.get("excerpt") or ""))
+            if row_len <= 0:
+                continue
+            if char_limit > 0 and selected and used_chars + row_len > char_limit:
+                continue
+            selected.append(row)
+            used_chars += row_len
+            if count_limit > 0 and len(selected) >= count_limit:
+                return selected
+            if char_limit > 0 and used_chars >= char_limit:
+                return selected
     return selected
 
 
@@ -2411,18 +2487,22 @@ def build_comment_registry(
     candidates: list[dict[str, Any]],
     *,
     max_total: int = DEFAULT_MAX_TOTAL_CANDIDATES,
+    max_total_chars: int = DEFAULT_MAX_TOTAL_CANDIDATE_CHARS,
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
 ) -> tuple[dict[str, dict[str, Any]], list[str]]:
     """
-    為候選留言指派確定性短 ID（`YT1..N`、`PTT1..N`、`PLK1..N`、`BH1..N`），並再次強制驗證字數上限。
-    回傳 `(registry, ordered_ids)`。
+    為候選留言指派確定性短 ID（`YT1..N`、`PTT1..N`、`PLK1..N`、`BH1..N`、`DC1..N`），
+    並強制驗證單則百字上限與總送審字數預算。回傳 `(registry, ordered_ids)`。
     """
     registry: dict[str, dict[str, Any]] = {}
     ordered_ids: list[str] = []
     counters = {p: 0 for p in _SUPPORTED_PLATFORMS}
+    count_limit = int(max_total) if max_total and int(max_total) > 0 else 0
+    char_limit = int(max_total_chars) if max_total_chars and int(max_total_chars) > 0 else 0
+    used_chars = 0
 
     for item in candidates or []:
-        if len(ordered_ids) >= max_total:
+        if count_limit > 0 and len(ordered_ids) >= count_limit:
             break
         if not isinstance(item, dict):
             continue
@@ -2436,6 +2516,8 @@ def build_comment_registry(
         excerpt, re_truncated = slice_comment_excerpt(item.get("excerpt") or "", max_chars=snippet_max_chars)
         if not excerpt:
             continue
+        if char_limit > 0 and ordered_ids and used_chars + len(excerpt) > char_limit:
+            continue
         truncated = bool(item.get("truncated", False) or re_truncated)
         counters[platform] += 1
         prefix = _PLATFORM_ID_PREFIX[platform]
@@ -2443,7 +2525,7 @@ def build_comment_registry(
         reg_entry: dict[str, Any] = {
             "id": cid,
             "platform": platform,
-            "source_label": normalize_comment_text(item.get("source_label") or _PLATFORM_DEFAULT_LABEL[platform])[:28],
+            "source_label": src_label,
             "excerpt": excerpt,
             "truncated": truncated,
             "url": url,
@@ -2455,6 +2537,7 @@ def build_comment_registry(
             reg_entry["author"] = author
         registry[cid] = reg_entry
         ordered_ids.append(cid)
+        used_chars += len(excerpt)
 
     return registry, ordered_ids
 
@@ -2489,6 +2572,7 @@ def filter_comments_with_ai(
     *,
     prompt_file: str | None = None,
     max_total_candidates: int = DEFAULT_MAX_TOTAL_CANDIDATES,
+    max_total_candidate_chars: int = DEFAULT_MAX_TOTAL_CANDIDATE_CHARS,
     max_kept: int = DEFAULT_MAX_KEPT_COMMENTS,
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
     max_retries: int = 2,
@@ -2497,12 +2581,14 @@ def filter_comments_with_ai(
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """
     將候選留言各自前百字送入 AI，**AI 不改寫、僅回覆保留清單 `kept_ids`**。
-    後端嚴格依 ID 白名單從 `registry` 還原原始片段與外連資訊。
+    後端嚴格依 ID 白名單從 `registry` 還原原始片段與外連資訊，並跨平台交錯排序。
+    `max_kept <= 0` 時不限制最終保留則數。
     """
     empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
     registry, ordered_ids = build_comment_registry(
         candidates,
         max_total=max_total_candidates,
+        max_total_chars=max_total_candidate_chars,
         snippet_max_chars=snippet_max_chars,
     )
     if not ordered_ids:
@@ -2543,10 +2629,10 @@ def filter_comments_with_ai(
         if cid in registry and cid not in seen_ids:
             seen_ids.add(cid)
             kept_comments.append(dict(registry[cid]))
-            if len(kept_comments) >= max_kept:
-                break
 
-    return kept_comments, usage
+    interleaved = _interleave_by_platform(kept_comments)
+    kept_limit = int(max_kept) if max_kept and int(max_kept) > 0 else 0
+    return (interleaved[:kept_limit] if kept_limit > 0 else interleaved), usage
 
 
 def sanitize_community_comments(
@@ -2559,10 +2645,12 @@ def sanitize_community_comments(
     發布／歸檔／合併階段的防禦性淨化器：
     - 嚴格只保留白名單欄位（`id`, `platform`, `source_label`, `author`, `excerpt`, `truncated`, `url`, `title`, `likes`）。
     - 再次截斷 `excerpt` 至 `snippet_max_chars`（100 字），杜絕未審原文外洩。
-    - 驗證外連網址必須為 HTTPS YouTube 或 PTT 網域。
+    - 驗證外連網址必須為 HTTPS 白名單網域（或 `Dcard 轉引` 公開網域）。
+    - `max_items <= 0` 時不限制保留則數（僅設安全上限 40 防異常資料膨脹）。
     """
     if not isinstance(raw_comments, list):
         return []
+    hard_limit = int(max_items) if max_items and int(max_items) > 0 else 40
     cleaned: list[dict[str, Any]] = []
     seen: set[str] = set()
     for raw in raw_comments:
@@ -2612,7 +2700,7 @@ def sanitize_community_comments(
         if likes > 0:
             item["likes"] = likes
         cleaned.append(item)
-        if len(cleaned) >= max_items:
+        if len(cleaned) >= hard_limit:
             break
     return cleaned
 
@@ -2637,8 +2725,17 @@ def collect_and_filter_community_comments(
         return [], empty_usage
 
     snippet_max = min(MAX_COMMENT_SNIPPET_CHARS, max(20, int(cfg.get("snippet_max_chars") or MAX_COMMENT_SNIPPET_CHARS)))
-    max_total = max(1, int(cfg.get("max_total_candidates") or DEFAULT_MAX_TOTAL_CANDIDATES))
-    per_platform = max(1, max(int(cfg.get("max_candidates_per_platform") or DEFAULT_MAX_CANDIDATES_PER_PLATFORM), max_total))
+    raw_max_total = cfg.get("max_total_candidates")
+    max_total = int(raw_max_total) if raw_max_total is not None and int(raw_max_total) > 0 else DEFAULT_MAX_TOTAL_CANDIDATES
+    raw_max_chars = cfg.get("max_total_candidate_chars")
+    max_total_chars = (
+        int(raw_max_chars) if raw_max_chars is not None and int(raw_max_chars) > 0 else DEFAULT_MAX_TOTAL_CANDIDATE_CHARS
+    )
+    raw_max_kept = cfg.get("max_kept_comments")
+    max_kept = int(raw_max_kept) if raw_max_kept is not None and int(raw_max_kept) > 0 else DEFAULT_MAX_KEPT_COMMENTS
+    per_platform = max(1, int(cfg.get("max_candidates_per_platform") or DEFAULT_MAX_CANDIDATES_PER_PLATFORM))
+    if max_total > 0:
+        per_platform = max(per_platform, max_total)
     timeout_sec = max(5, int(cfg.get("timeout_sec") or 20))
 
     yt_comments: list[dict[str, Any]] = []
@@ -2714,27 +2811,31 @@ def collect_and_filter_community_comments(
     selected = _select_balanced_candidates(
         [yt_comments, ptt_comments, plurk_comments, bahamut_comments, dcard_comments],
         max_total=max_total,
+        max_total_chars=max_total_chars,
     )
     if not selected:
         print("[社群留言] 彙整：YT=0｜PTT=0｜PLK=0｜BH=0｜DC=0 -> 送審=0｜保留=0")
         return [], empty_usage
 
+    sent_chars = sum(len(normalize_comment_text(x.get("excerpt") or "")) for x in selected)
     try:
         kept, usage = filter_comments_with_ai(
             ev,
             selected,
             prompt_file=prompt_file,
             max_total_candidates=max_total,
-            max_kept=int(cfg.get("max_kept_comments") or DEFAULT_MAX_KEPT_COMMENTS),
+            max_total_candidate_chars=max_total_chars,
+            max_kept=max_kept,
             snippet_max_chars=snippet_max,
             max_retries=max_retries,
             client=client,
             api_key=api_key,
         )
+        kept_plats = ",".join(dict.fromkeys(str(x.get("platform") or "") for x in kept)) or "無"
         print(
             f"[社群留言] 彙整：YT={len(yt_comments)}｜PTT={len(ptt_comments)}"
             f"｜PLK={len(plurk_comments)}｜BH={len(bahamut_comments)}｜DC={len(dcard_comments)}"
-            f" -> 送審={len(selected)}｜保留={len(kept)}"
+            f" -> 送審={len(selected)}則（{sent_chars}/{max_total_chars}字）｜保留={len(kept)}則（平台={kept_plats}）"
         )
         return kept, usage
     except Exception as exc:

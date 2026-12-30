@@ -184,9 +184,10 @@
         "3c"
       ],
       "snippet_max_chars": 100,
-      "max_candidates_per_platform": 5,
-      "max_total_candidates": 5,
-      "max_kept_comments": 5,
+      "max_candidates_per_platform": 6,
+      "max_total_candidates": 0,
+      "max_total_candidate_chars": 900,
+      "max_kept_comments": 0,
       "max_yt_videos": 2,
       "max_ptt_boards": 6,
       "max_ptt_posts_per_board": 2,

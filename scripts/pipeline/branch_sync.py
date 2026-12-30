@@ -341,7 +341,7 @@ _DCARD_POST_PATH_RE = re.compile(r"^/f/[A-Za-z0-9_]+/p/\d{6,12}(?:#b\d+)?$")
 _PUBLIC_DOMAIN_RE = re.compile(r"^(?!localhost$)(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
 _IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 _MAX_ARCHIVE_COMMENT_CHARS = 100
-_MAX_ARCHIVE_COMMENTS = 5
+_MAX_ARCHIVE_COMMENTS = 40
 
 
 def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:

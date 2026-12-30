@@ -30,7 +30,9 @@ except ModuleNotFoundError:
 from pipeline.branch_sync import merge_edition_payloads
 from tools.tool_comments import (
     DEFAULT_DCARD_BOARDS,
+    DEFAULT_MAX_KEPT_COMMENTS,
     DEFAULT_MAX_TOTAL_CANDIDATES,
+    DEFAULT_MAX_TOTAL_CANDIDATE_CHARS,
     DEFAULT_PTT_BOARDS,
     MAX_COMMENT_SNIPPET_CHARS,
     _DCARD_CATEGORY_BOARDS,
@@ -47,6 +49,7 @@ from tools.tool_comments import (
     collect_and_filter_community_comments,
     extract_dcard_post_refs_from_text,
     fetch_dcard_hot_comments,
+    fetch_plurk_hot_comments,
     fetch_ptt_hot_comments,
     fetch_youtube_hot_comments,
     filter_comments_with_ai,
@@ -353,7 +356,9 @@ class CommunityCommentsTest(unittest.TestCase):
         self.assertEqual(parse_bahamut_search_results("<title>兒少保護警示 - 巴哈姆特</title>", bsn=60076), [])
 
     def test_single_source_backfill_and_five_total_cap(self) -> None:
-        self.assertEqual(DEFAULT_MAX_TOTAL_CANDIDATES, 5)
+        self.assertEqual(DEFAULT_MAX_TOTAL_CANDIDATES, 0)
+        self.assertEqual(DEFAULT_MAX_KEPT_COMMENTS, 0)
+        self.assertEqual(DEFAULT_MAX_TOTAL_CANDIDATE_CHARS, 900)
         only_plurk = [
             {
                 "platform": "plurk",
@@ -723,6 +728,90 @@ class CommunityCommentsTest(unittest.TestCase):
         self.assertEqual(len(dc_items), 1)
         self.assertEqual(dc_items[0]["source_label"], "Dcard 轉引")
         self.assertTrue(any("Dcard%20%E7%B6%B2%E5%8F%8B" in u for u in requested_urls))
+
+    def test_char_budget_unlimited_display_plurk_cooldown_and_dcard_clean_queries(self) -> None:
+        import io
+        from urllib.error import HTTPError
+        import tools.tool_comments as tc
+
+        # 1. 短留言在字數預算內可納入超過 5 則，超長留言不擠爆預算且會跳過讓短留言補位
+        yt_short = [{"platform": "youtube", "excerpt": f"Y{i}" + "甲" * 18, "url": f"https://www.youtube.com/watch?v=vid{i}0000"} for i in range(4)]
+        ptt_mix = [
+            {"platform": "ptt", "excerpt": "P1" + "乙" * 18, "url": "https://www.ptt.cc/bbs/Gossiping/M.1.1.A.html"},
+            {"platform": "ptt", "excerpt": "長" * 95, "url": "https://www.ptt.cc/bbs/Gossiping/M.1.2.A.html"},
+            {"platform": "ptt", "excerpt": "P2" + "丙" * 18, "url": "https://www.ptt.cc/bbs/Gossiping/M.1.3.A.html"},
+        ]
+        plk_short = [{"platform": "plurk", "excerpt": f"L{i}" + "丁" * 18, "url": f"https://www.plurk.com/p/plk{i}"} for i in range(4)]
+        picked = _select_balanced_candidates([yt_short, ptt_mix, plk_short], max_total=0, max_total_chars=165)
+        self.assertEqual(len(picked), 8)
+        self.assertLessEqual(sum(len(x["excerpt"]) for x in picked), 165)
+        self.assertTrue(all(len(x["excerpt"]) == 20 for x in picked))
+
+        # 2. 不限保留則數時 AI 通過 7 則會全部保留，且依平台交錯排列，歸檔也不會被砍成 5 則
+        def fake_judge(**kwargs):
+            return {
+                "text": "{}",
+                "data": {"kept_ids": ["YT1", "YT2", "YT3", "PTT1", "PTT2", "PLK1", "PLK2"]},
+                "model": "gemma-4-26b-a4b-it",
+                "usage": {"prompt_tokens": 120, "candidates_tokens": 20, "total_tokens": 140},
+            }
+
+        with patch("tools.tool_comments.call_gemma_semantic_judge", side_effect=fake_judge):
+            kept, _ = filter_comments_with_ai(
+                {"title": "測試議題"},
+                picked,
+                max_total_candidates=0,
+                max_total_candidate_chars=900,
+                max_kept=0,
+            )
+        self.assertEqual(len(kept), 7)
+        self.assertEqual([c["platform"] for c in kept[:3]], ["youtube", "ptt", "plurk"])
+
+        archived = merge_edition_payloads(
+            {},
+            {
+                "date": "26/12/29",
+                "updated_at": "2026-12-29T12:00:00+08:00",
+                "editions": [{
+                    "fp": "fp_char_budget",
+                    "content_type": "edition",
+                    "title": "字數預算測試",
+                    "category": "政策",
+                    "published_at": "2026-12-29T11:00:00+08:00",
+                    "background": "測試。",
+                    "community_comments": kept,
+                }],
+            },
+            yymmdd="26/12/29",
+        )
+        self.assertEqual(len(archived["editions"][0]["community_comments"]), 7)
+
+        # 3. Plurk 遇 HTTP 400 rate-limit-exceeded 進入冷卻，下次呼叫不重複撞牆
+        tc._PLURK_LAST_REQ_TS = 0.0
+        tc._PLURK_COOLDOWN_UNTIL = 0.0
+        err = HTTPError(
+            url="https://www.plurk.com/Search/search2",
+            code=400,
+            msg="Bad Request",
+            hdrs=None,  # type: ignore[arg-type]
+            fp=io.BytesIO(b'{"code":"rate-limit-exceeded"}'),
+        )
+        with patch("tools.tool_comments.urlopen", side_effect=err) as mock_open:
+            r1 = fetch_plurk_hot_comments({"tag": "代孕", "title": "代孕議題", "search_keywords": ["代孕"]})
+            r2 = fetch_plurk_hot_comments({"tag": "軍力", "title": "軍力報告", "search_keywords": ["軍力"]})
+        self.assertEqual(r1, [])
+        self.assertEqual(r2, [])
+        self.assertEqual(mock_open.call_count, 1)
+        tc._PLURK_LAST_REQ_TS = 0.0
+        tc._PLURK_COOLDOWN_UNTIL = 0.0
+
+        # 4. Dcard 候選詞不得混入標題硬切殘片（如「美國國防部發」「布最新中國軍」）
+        dc_q = _build_dcard_search_queries(
+            {"title": "美國國防部發布最新中國軍力報告", "search_keywords": ["中國軍力報告", "美國國防部"], "tag": "中國軍力報告"},
+            ["中國軍力報告", "美國國防部", "美國國防部發", "布最新中國軍"],
+            "中國軍力報告",
+        )
+        self.assertEqual(dc_q, ["中國軍力報告", "美國國防部"])
 
 
 if __name__ == "__main__":
