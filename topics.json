@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated_at": "2026-12-29T04:50:22+08:00",
+  "updated_at": "2026-12-30T02:09:22+08:00",
   "topics": [
     {
       "id": "iss_20261229_045022_10",
@@ -377,11 +377,23 @@
       "category": "科技",
       "tag": "晶片管制",
       "issue_title": "美眾院通過AI晶片管制法案 台廠合規風險與地緣衝擊",
-      "summary": "美國商務部為防堵AI晶片轉運中國，擴大出口管制黑名單並將12家台灣企業與個人列入實體清單，同時研議晶片追蹤與強化KYC機制。此舉突顯先進科技走私防堵已延伸至第三方轉運審查，台灣高科技供應鏈面臨嚴格的國際合規與出口監管挑戰。美國商務部擴大出口管制實體清單，優必達等10家台企遭列入，智邦科技則因同名疑慮發布重訊澄清並停用相關物流。經濟部已主動介入協助企業釐清管制細節，反映美中科技爭端下台灣高；美眾院全票通過AI晶片管制法案，顯示出口限制立法化，加深台灣供應鏈合規壓力與市場波動。",
+      "summary": "美國商務部為防堵AI晶片轉運中國，擴大出口管制黑名單並將12家台灣企業與個人列入實體清單，同時研議晶片追蹤與強化KYC機制。此舉突顯先進科技走私防堵已延伸至第三方轉運審查，台灣高科技供應鏈面臨嚴格的國際合規與出口監管挑戰。美國商務部擴大出口管制實體清單，優必達等10家台企遭列入，智邦科技則因同名疑慮發布重訊澄清並停用相關物流。經濟部已主動介入協助企業釐清管制細節，反映美中科技爭端下台灣高；美方擬持續擴大半導體出口限制並宣示強化本土產能，引發供應鏈違規走私疑慮及產業重組壓力。",
       "created_at": "2026-12-20T03:20:43+08:00",
-      "updated_at": "2026-12-23T04:51:48+08:00",
-      "report_count": 10,
+      "updated_at": "2026-12-30T02:09:22+08:00",
+      "report_count": 13,
       "perspectives": [
+        {
+          "actor": "美方官方與政治人物",
+          "points": [
+            "主張收緊晶片與伺服器管制政策，並推動製造業回流，目標大幅提高美國境內的半導體產能占比。"
+          ]
+        },
+        {
+          "actor": "台灣半導體與高科技產業鏈",
+          "points": [
+            "面臨合規審查升級壓力，企業除深化先進製程與矽光子等新技術佈局外，亦須防範轉運合規漏洞風險。"
+          ]
+        },
         {
           "actor": "美方立法機關與政策專家",
           "points": [
@@ -419,18 +431,12 @@
           "points": [
             "遭列名企業積極澄清並尋求移出清單，晶片大廠則擔憂過度嚴苛的出口管制限制國際商業營收，在法規遵循與市場利潤間面臨拉鋸。"
           ]
-        },
-        {
-          "actor": "國內產業界與監管觀察",
-          "points": [
-            "走私爭議恐影響台灣半導體產業的國際信任，呼籲業者健全終端客戶稽核，主管機關亦應加強戰略高科技貨品流向的監管與輔導。"
-          ]
         }
       ],
       "reflection": [
-        "[制度/歷史脈絡] 美國對華半導體出口管制從行政指令逐步轉向國會立法，反應出兩黨對關鍵科技圍堵政策的高度共識與延續性。",
-        "[多方權衡/衝擊] 政策在保護關鍵技術安全與維持半導體產業鏈全球運作效率間拉扯，台灣業者須在法遵成本與市場營運間取得平衡。",
-        "[後續觀察指標] 法案經簽署生效後的具體執行細則，以及美方審查清單是否進一步擴大至封測或周圍零組件業者。"
+        "檢視國內法規對高科技關鍵技術轉移與違法走私轉運的防範機制是否健全。",
+        "權衡國際半導體供應鏈在地化趨勢下，台灣維持技術領先與產業鏈關鍵地位的策略。",
+        "觀察美方後續出口管制清單更新動向及對台廠全球產能配置與營運之長期影響。"
       ],
       "source_fps": [
         "1218_輝達晶片_走私管制",
@@ -439,51 +445,12 @@
         "1218_美商務部_進展",
         "1219_智邦科技_出口管制澄清",
         "1222_美AI晶片管制_法案通過",
-        "1222_美晶片政策_台灣製造"
+        "1222_美晶片政策_台灣製造",
+        "1217_國安基金_新階段",
+        "1223_川普言論_晶片產能",
+        "1225_中國竊密手法_晶片技術"
       ],
       "external_links": [
-        {
-          "title": "美擴大晶片出口管制「黑名單」 台灣上榜占逾1/4",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b30e144f5b376f601d73bdde3&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E6%2593%25B4%25E5%25A4%25A7%25E6%2599%25B6%25E7%2589%2587%25E5%2587%25BA%25E5%258F%25A3%25E7%25AE%25A1%25E5%2588%25B6-%25E9%25BB%2591%25E5%2590%258D%25E5%2596%25AE-%25E5%258F%25B0%25E7%2581%25A3%25E4%25B8%258A%25E6%25A6%259C%25E5%258D%25A0%25E9%2580%25BE1-4-102300728.html&c=1856203098365565198&mkt=zh-tw"
-        },
-        {
-          "title": "影／川普談晶片出口管制 「確切說是在台灣製造、是在中國製造的」",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b30e144f5b376f601d73bdde3&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9949750&c=13419789124377109280&mkt=zh-tw"
-        },
-        {
-          "source": "工商時報",
-          "title": "輝達推首款開放權重決策模型",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b73784f99b77de8f859faf1eb&url=https%3a%2f%2fwww.ctee.com.tw%2fnews%2f20261220700064-439901&c=9750444448713806900&mkt=zh-tw"
-        },
-        {
-          "source": "聯合新聞網",
-          "title": "黃仁勳復職內幕！輝達董事會坦言「沒人能接班」范斯幕僚也出面背書",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b73784f99b77de8f859faf1eb&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125066%2f9949786&c=13943306946516935232&mkt=zh-tw"
-        },
-        {
-          "source": "東森新聞",
-          "title": "黃仁勳請辭12天就復職！輝達董事會認：找不到合適接班人選",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b26d94b73784f99b77de8f859faf1eb&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fbusiness%2f586433&c=12201230422104984220&mkt=zh-tw"
-        },
-        {
-          "title": "美出口管制清單同名風波 智邦發重訊澄清非列管實體並停用華運物流",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBVFgtN3EwSV81RC10VkNCUzdqWUJ2TE5fdmphOHd0Y1U2T01MVHVudGMyazZaTFFTcnlFRE9fdkpmR2ZHZWJESUExM25COHNaZXlkYUQwNmp2bDNzV2kw?oc=5"
-        },
-        {
-          "source": "今周刊",
-          "title": "天氣／冷氣團低溫特報！5縣市恐「跌破10度」，強烈冷空氣持續南侵，真正威力還在後頭？10日預報先看",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b281417707f41ae86e67b48a76f0db2&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183030%2fpost%2f202612200008%2f&c=381068233404716370&mkt=zh-tw"
-        },
-        {
-          "source": "Yahoo奇摩新聞",
-          "title": "冷氣團發威！3縣市「非常寒冷」 中部以北體感剩個位數",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b281417707f41ae86e67b48a76f0db2&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598%25E7%2599%25BC%25E5%25A8%2581-3%25E7%25B8%25A3%25E5%25B8%2582-%25E9%259D%259E%25E5%25B8%25B8%25E5%25AF%2592%25E5%2586%25B7-%25E4%25B8%25AD%25E9%2583%25A8%25E4%25BB%25A5%25E5%258C%2597%25E9%25AB%2594%25E6%2584%259F%25E5%2589%25A9%25E5%2580%258B%25E4%25BD%258D%25E6%2595%25B8-131500039.html&c=2934966839030321645&mkt=zh-tw"
-        },
-        {
-          "source": "NOWnews今日新聞",
-          "title": "明天天氣／冷氣團續發威！週一北部低溫下探10度 週二起回暖3天",
-          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b281417707f41ae86e67b48a76f0db2&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6902387&c=8212067157036326887&mkt=zh-tw"
-        },
         {
           "source": "今周刊",
           "title": "天氣／冷氣團低溫特報！5縣市恐「跌破10度」，強烈冷空氣持續南侵，真正威力還在後頭？10日預報先看",
@@ -536,6 +503,48 @@
           "source": "Yahoo奇摩新聞",
           "title": "跨年夜會下雨嗎？聖誕節、元旦天氣預報一次看：傳10年最強冷氣團「氣象署這麼說」",
           "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2ae37c3def4b5398432c2946a0ba03&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B7%25A8%25E5%25B9%25B4%25E5%25A4%259C%25E6%259C%2583%25E4%25B8%258B%25E9%259B%25A8%25E5%2597%258E-%25E8%2581%2596%25E8%25AA%2595%25E7%25AF%2580-%25E5%2585%2583%25E6%2597%25A6%25E5%25A4%25A9%25E6%25B0%25A3%25E9%25A0%2590%25E5%25A0%25B1-%25E6%25AC%25A1%25E7%259C%258B-%25E5%2582%25B310%25E5%25B9%25B4%25E6%259C%2580%25E5%25BC%25B7%25E5%2586%25B7%25E6%25B0%25A3%25E5%259C%2598-063723885.html&c=9459468016502853343&mkt=zh-tw"
+        },
+        {
+          "title": "國安基金規模擬調高至1兆元 立院公聽會聚焦資金來源與進退場機制",
+          "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxQQWs4ZTBqSTE1ajA0dGFWalJ6c1JESlZQQ3U3YVEwQ0RJT0NGZHBVa2M2a3RkSVlGOEVteF82MkgzdGoxSkhkVmhucVdRZWpLbFNlNWNKbzA4WUlTcjY2aDBkbkRoNnJtQmFCTUotWmxCRXdFckh0RGpOaEZPa2dpX0tWVmVWRUhjRUx0SjJ2UjU5UFZ2X3BPdkx6bmFEQ0dfWFZud3kzQU41SlhrSnNpVGNTSXUzbWlxRmJzTUFRVUJVZXpSbjhXeXNGdGQxREhuVlhMWDItc0pXN2ZsRGpXd1k1aVlCc0Zyc09OTlE2WkdQTEh3S3p1N1FzR3UtSno0SkFKZWd4eWw0WHNaSV9sdFBtWW95dmxpREFvYnJRb3owQnZrQXBXaWxVRzdEX0lHaE9EblRIVkphMVdaTXdmVWJXbzYwTWRGVzhsOUt5d2RnbWlHTWlyX3hYTW82czRfQ0UtZHBjTzRLaloxQnF3T0RiXzZ2MF9fUndwS21WcW12c1NJcU9iUGhCUy0yYnNETTNJTlBXTDhTX1lDYVlvMWgxVWx4YTlWX3JkYlRSdjczSXY4bmlDVm1LSQ?oc=5"
+        },
+        {
+          "title": "川普放話美國將包辦全球半數晶片 點名台積電掀供應鏈關注",
+          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1YcjlYTUJENkR3eGRaZm5va1BYbVJ1a1F3WExuRnk4b0tVX3ZqRFRjMVUyc1lONWY5Mm16ZDJQTUphdjJwLUZOMzlFV1NXM1E?oc=5"
+        },
+        {
+          "title": "紐時揭中國三手法竊取台灣晶片技術 台灣檢方憂產業鏈遭複製",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4zRlhNcVBidmhzVl85N29TOFNfZkVhT2tiMGNtc2M3YVBqRjgyNFV0SzNkckV4aHpibnJRbHJhV1BTaWJSRXRZckUxcVZXSE02?oc=5"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "37檔台股ETF表現優於大盤 科技高息型商品漲相佳",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33f7a42d864c12aafe410d8859ca4b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f123006%2f9969473&c=2970299205581549806&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "台股基金 人氣強強滾",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33f7a42d864c12aafe410d8859ca4b&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f10103%2f9969481&c=725301363399603889&mkt=zh-tw"
+        },
+        {
+          "source": "tw.stock",
+          "title": "台股狂飆904點量縮藏隱憂？不敗教主點名「瑤池金母」狂飆逾5% 親曝加碼心法",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33f7a42d864c12aafe410d8859ca4b&url=https%3a%2f%2ftw.stock.yahoo.com%2fnews%2f%25E5%258F%25B0%25E8%2582%25A1%25E7%258B%2582%25E9%25A3%2586904%25E9%25BB%259E%25E9%2587%258F%25E7%25B8%25AE%25E8%2597%258F%25E9%259A%25B1%25E6%2586%2582-%25E4%25B8%258D%25E6%2595%2597%25E6%2595%2599%25E4%25B8%25BB%25E9%25BB%259E%25E5%2590%258D-%25E7%2591%25A4%25E6%25B1%25A0%25E9%2587%2591%25E6%25AF%258D-%25E7%258B%2582%25E9%25A3%2586%25E9%2580%25BE5-%25E8%25A6%25AA%25E6%259B%259D%25E5%258A%25A0%25E7%25A2%25BC%25E5%25BF%2583%25E6%25B3%2595-161200109.html&c=4549593841668766210&mkt=zh-tw"
+        },
+        {
+          "source": "經濟日報",
+          "title": "台股強彈逾千點神隊友！矽光子國家隊發威 穩懋等6檔亮燈、惠特衝百元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33f7a4ac3a44feb98154ab2a7855e2&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9968275&c=6330878685648953493&mkt=zh-tw"
+        },
+        {
+          "source": "鏡週刊",
+          "title": "國家隊投信聯合加碼 「這檔ETF」漲逾2%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33f7a4ac3a44feb98154ab2a7855e2&url=https%3a%2f%2fwww.mirrormedia.mg%2fexternal%2fsetn_1963518&c=10649273842888366495&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "經長喊矽光子邁向兆元產業 串聯20家台廠組國家隊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b33f7a4ac3a44feb98154ab2a7855e2&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9967271&c=17908267106712665230&mkt=zh-tw"
         }
       ]
     },
