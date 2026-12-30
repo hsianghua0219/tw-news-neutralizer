@@ -18,13 +18,14 @@ from __future__ import annotations
 from collections import Counter
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import time
 from typing import Any
 from urllib.error import HTTPError
-from urllib.parse import quote, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 from urllib.request import Request, urlopen
 
 from tools.tool_ai import (
@@ -129,13 +130,14 @@ _FORMAL_NEWS_SUFFIX_RE = re.compile(
 _FORMAL_NEWS_FRAGMENT_RE = re.compile(r"(?:修正|草案|條例|辦法|法案|三讀|審議|表決)")
 DEFAULT_COMMENT_FILTER_PROMPT = "prompts/comment_filter.md"
 
-_SUPPORTED_PLATFORMS: tuple[str, ...] = ("youtube", "ptt", "plurk", "bahamut", "dcard")
+_SUPPORTED_PLATFORMS: tuple[str, ...] = ("youtube", "ptt", "plurk", "bahamut", "dcard", "threads")
 _PLATFORM_ID_PREFIX: dict[str, str] = {
     "youtube": "YT",
     "ptt": "PTT",
     "plurk": "PLK",
     "bahamut": "BH",
     "dcard": "DC",
+    "threads": "TH",
 }
 _PLATFORM_DEFAULT_LABEL: dict[str, str] = {
     "youtube": "YouTube",
@@ -143,6 +145,15 @@ _PLATFORM_DEFAULT_LABEL: dict[str, str] = {
     "plurk": "Plurk 噗浪",
     "bahamut": "巴哈姆特",
     "dcard": "Dcard",
+    "threads": "Threads",
+}
+DEFAULT_FOLLOWUP_MIN_HEAT: dict[str, int] = {
+    "youtube": 10,   # 至少 10 讚
+    "ptt": 20,       # 文章至少 20 推
+    "plurk": 10,     # 讚＋轉噗＋回應合計至少 10
+    "bahamut": 10,   # 必須為 HOT 熱門標記（一般回覆 likes=1）
+    "dcard": 15,     # 至少 15 愛心（且排除無熱度數字的轉引片段）
+    "threads": 15,   # 讚＋回覆＋轉貼合計至少 15
 }
 
 _ALLOWED_YOUTUBE_HOSTS = frozenset({
@@ -166,11 +177,20 @@ _ALLOWED_DCARD_HOSTS = frozenset({
     "www.dcard.tw",
     "dcard.tw",
 })
+_ALLOWED_THREADS_HOSTS = frozenset({
+    "www.threads.net",
+    "threads.net",
+    "www.threads.com",
+    "threads.com",
+})
 _SAFE_BOARD_RE = re.compile(r"^[A-Za-z0-9_\-]{2,32}$")
 _SAFE_YT_ID_RE = re.compile(r"^[A-Za-z0-9_\-]{6,20}$")
-_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT|PLK|BH|DC)\d{1,3}$")
+_SAFE_COMMENT_ID_RE = re.compile(r"^(?:YT|PTT|PLK|BH|DC|TH)\d{1,3}$")
 _DCARD_POST_PATH_RE = re.compile(r"^/f/([A-Za-z0-9_]+)/p/(\d{6,12})(?:#b\d+)?$")
 _DCARD_URL_EXTRACT_RE = re.compile(r"https?://(?:www\.)?dcard\.tw/f/([A-Za-z0-9_]+)/p/(\d{6,12})")
+_THREADS_POST_PATH_RE = re.compile(r"^/(?:@[A-Za-z0-9._]{1,32}/post/[A-Za-z0-9_\-]{6,32}|t/[A-Za-z0-9_\-]{6,32})/?$")
+_SAFE_APIFY_ACTOR_RE = re.compile(r"^[A-Za-z0-9_\-]{1,64}~[A-Za-z0-9_\-]{1,64}$")
+DEFAULT_APIFY_THREADS_ACTOR = "socialscrape~threads-search-scraper"
 _PUBLIC_DOMAIN_RE = re.compile(r"^(?!localhost$)(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
 _IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 _URL_ONLY_RE = re.compile(r"^(?:https?://\S+\s*)+$", re.IGNORECASE)
@@ -334,6 +354,20 @@ def is_safe_dcard_cited_news_url(url: str) -> bool:
     return True
 
 
+def is_safe_threads_url(url: str) -> bool:
+    """嚴格驗證是否為允許的 Threads 單篇貼文 HTTPS 連結（支援 threads.net 與 threads.com）。"""
+    raw = str(url or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return False
+    if (parsed.hostname or "").lower() not in _ALLOWED_THREADS_HOSTS:
+        return False
+    return bool(_THREADS_POST_PATH_RE.fullmatch(parsed.path))
+
+
 def _is_safe_comment_external_url(url: str, *, platform: str = "", source_label: str = "") -> bool:
     if (
         is_safe_youtube_url(url)
@@ -341,6 +375,7 @@ def _is_safe_comment_external_url(url: str, *, platform: str = "", source_label:
         or is_safe_plurk_url(url)
         or is_safe_bahamut_url(url)
         or is_safe_dcard_url(url)
+        or is_safe_threads_url(url)
     ):
         return True
     if platform == "dcard" and str(source_label or "").startswith("Dcard 轉引"):
@@ -393,6 +428,14 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         except (TypeError, ValueError):
             return default
 
+    def _clamped_int_from(mapping: Any, key: str, default: int, lo: int, hi: int) -> int:
+        if not isinstance(mapping, dict):
+            return default
+        try:
+            return max(lo, min(hi, int(mapping.get(key, default))))
+        except (TypeError, ValueError):
+            return default
+
     return {
         "enabled": bool(raw.get("enabled", False)),
         "youtube_enabled": bool(raw.get("youtube_enabled", True)),
@@ -401,6 +444,7 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "bahamut_enabled": bool(raw.get("bahamut_enabled", True)),
         "dcard_enabled": bool(raw.get("dcard_enabled", True)),
         "dcard_playwright_enabled": bool(raw.get("dcard_playwright_enabled", True)),
+        "threads_enabled": bool(raw.get("threads_enabled", True)),
         "ptt_boards": boards or list(DEFAULT_PTT_BOARDS),
         "bahamut_boards": baha_boards,
         "dcard_boards": dcard_boards or list(DEFAULT_DCARD_BOARDS),
@@ -419,6 +463,17 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "max_bahamut_boards": _clamped_int("max_bahamut_boards", DEFAULT_MAX_BAHAMUT_BOARDS, 1, 4),
         "max_dcard_boards": _clamped_int("max_dcard_boards", DEFAULT_MAX_DCARD_BOARDS, 1, 10),
         "timeout_sec": _clamped_int("timeout_sec", 20, 5, 45),
+        "followup_enabled": bool(raw.get("followup_enabled", True)),
+        "followup_min_heat": {
+            plat: _clamped_int_from(
+                raw.get("followup_min_heat"),
+                plat,
+                default_val,
+                1,
+                10000,
+            )
+            for plat, default_val in DEFAULT_FOLLOWUP_MIN_HEAT.items()
+        },
     }
 
 
@@ -2421,6 +2476,367 @@ def fetch_dcard_hot_comments(
     return results[:max_comments]
 
 
+def _clean_threads_author(raw_user: Any) -> str:
+    username = _sanitize_comment_author(str(raw_user or "").lstrip("@"))
+    if not username:
+        return ""
+    if re.fullmatch(r"[A-Za-z0-9._]{1,32}", username):
+        return f"@{username}"
+    return username
+
+
+def _extract_threads_int(val: Any) -> int:
+    if isinstance(val, bool):
+        return 0
+    if isinstance(val, (int, float)):
+        return max(0, int(val))
+    s = str(val or "").strip().replace(",", "")
+    if s.isdigit():
+        return int(s)
+    return 0
+
+
+def _threads_json_request(
+    url: str,
+    *,
+    headers: dict[str, str],
+    method: str = "GET",
+    body: dict[str, Any] | None = None,
+    timeout_sec: int = 12,
+    provider_label: str = "Threads",
+) -> Any:
+    """僅以 HTTPS 與 Request Header 傳遞金鑰，嚴禁將金鑰寫入網址或日誌。"""
+    if not url.startswith("https://"):
+        return None
+    data_bytes = json.dumps(body).encode("utf-8") if body is not None else None
+    req_headers = dict(headers)
+    if data_bytes is not None:
+        req_headers["Content-Type"] = "application/json"
+    req = Request(url, headers=req_headers, data=data_bytes, method=method)
+    try:
+        with urlopen(req, timeout=timeout_sec) as resp:
+            return json.loads(resp.read(1_000_000).decode("utf-8", errors="ignore"))
+    except HTTPError as exc:
+        print(f"[診斷] Threads（{provider_label}）失敗：HTTP {exc.code}")
+        return None
+    except Exception as exc:
+        print(f"[診斷] Threads（{provider_label}）例外：{type(exc).__name__}")
+        return None
+
+
+def _finalize_threads_entries(
+    rows: list[dict[str, Any]],
+    *,
+    keywords: list[str],
+    tag: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_items: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+) -> list[dict[str, Any]]:
+    scored: list[tuple[int, dict[str, Any]]] = []
+    seen_keys: set[str] = set()
+    for r in rows:
+        raw_text = normalize_comment_text(r.get("text") or "")
+        if _is_low_signal_comment(raw_text, is_ptt=False):
+            continue
+        post_url = str(r.get("url") or "").strip()
+        if not is_safe_threads_url(post_url):
+            continue
+        overlap = _extract_keyword_overlap_score(raw_text, keywords, tag=tag) if (keywords or tag) else 1
+        if (keywords or tag) and overlap <= 0:
+            continue
+        excerpt, truncated = slice_comment_excerpt(raw_text, max_chars=snippet_max_chars)
+        if not excerpt:
+            continue
+        dedup_key = _comment_dedup_key(excerpt)
+        if not dedup_key or dedup_key in seen_keys:
+            continue
+        seen_keys.add(dedup_key)
+        likes = max(0, int(r.get("likes") or 0))
+        replies = max(0, int(r.get("replies") or 0))
+        reposts = max(0, int(r.get("reposts") or 0))
+        entry: dict[str, Any] = {
+            "platform": "threads",
+            "source_label": "Threads",
+            "excerpt": excerpt,
+            "truncated": truncated,
+            "url": post_url,
+            "title": excerpt[:40],
+            "likes": max(1, likes + replies + reposts),
+        }
+        author = _clean_threads_author(r.get("author") or "")
+        if author:
+            entry["author"] = author
+        score = overlap * 10 + min(40, likes // 2 + replies + reposts) + (2 if 14 <= len(excerpt) <= 100 else 0)
+        scored.append((score, entry))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [row for _, row in scored[:max_items]]
+
+
+def parse_threads_official_results(
+    payload: Any,
+    *,
+    keywords: list[str] | None = None,
+    tag: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_items: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+) -> list[dict[str, Any]]:
+    """解析 Meta 官方 Threads API `GET /v1.0/keyword_search` 回傳 JSON。"""
+    if not isinstance(payload, dict):
+        return []
+    data = payload.get("data")
+    if not isinstance(data, list):
+        return []
+    rows: list[dict[str, Any]] = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        if item.get("is_reply"):
+            continue
+        text = str(item.get("text") or "").strip()
+        url = str(item.get("permalink") or "").strip()
+        username = str(item.get("username") or "").strip()
+        if not url and username and re.fullmatch(r"[A-Za-z0-9._]{1,32}", username.lstrip("@")):
+            code = str(item.get("shortcode") or "").strip()
+            if re.fullmatch(r"[A-Za-z0-9_\-]{6,32}", code):
+                url = f"https://www.threads.net/@{username.lstrip('@')}/post/{code}"
+        rows.append({
+            "text": text,
+            "url": url,
+            "author": username,
+            "likes": _extract_threads_int(item.get("like_count") or item.get("likes") or 0),
+            "replies": 1 if item.get("has_replies") else _extract_threads_int(item.get("reply_count") or 0),
+            "reposts": _extract_threads_int(item.get("repost_count") or 0),
+        })
+    return _finalize_threads_entries(
+        rows,
+        keywords=keywords or [],
+        tag=tag,
+        snippet_max_chars=snippet_max_chars,
+        max_items=max_items,
+    )
+
+
+def _extract_threads_list_from_payload(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if isinstance(payload, dict):
+        for key in ("posts", "threads", "data", "results", "items"):
+            val = payload.get(key)
+            if isinstance(val, list):
+                return [x for x in val if isinstance(x, dict)]
+            if isinstance(val, dict):
+                for sub_key in ("posts", "threads", "items", "data"):
+                    sub = val.get(sub_key)
+                    if isinstance(sub, list):
+                        return [x for x in sub if isinstance(x, dict)]
+    return []
+
+
+def parse_threads_third_party_results(
+    payload: Any,
+    *,
+    keywords: list[str] | None = None,
+    tag: str = "",
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    max_items: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+) -> list[dict[str, Any]]:
+    """相容解析 ScrapeCreators（`GET /v1/threads/search`）與 Apify Threads Scraper JSON。"""
+    items = _extract_threads_list_from_payload(payload)
+    if not items:
+        return []
+    rows: list[dict[str, Any]] = []
+    for item in items:
+        # 支援嵌套 thread_items[0].post 結構
+        post_obj = item
+        if isinstance(item.get("post"), dict):
+            post_obj = item["post"]
+        elif isinstance(item.get("thread_items"), list) and item["thread_items"]:
+            first = item["thread_items"][0]
+            if isinstance(first, dict) and isinstance(first.get("post"), dict):
+                post_obj = first["post"]
+
+        caption_obj = post_obj.get("caption")
+        raw_text = (
+            post_obj.get("text")
+            or (caption_obj.get("text") if isinstance(caption_obj, dict) else caption_obj)
+            or post_obj.get("content")
+            or item.get("text")
+            or ""
+        )
+        user_obj = post_obj.get("user") if isinstance(post_obj.get("user"), dict) else {}
+        author_obj = post_obj.get("author") if isinstance(post_obj.get("author"), dict) else {}
+        username = (
+            post_obj.get("username")
+            or user_obj.get("username")
+            or author_obj.get("username")
+            or (post_obj.get("author") if isinstance(post_obj.get("author"), str) else "")
+            or item.get("username")
+            or ""
+        )
+        raw_url = (
+            post_obj.get("permalink")
+            or post_obj.get("url")
+            or post_obj.get("post_url")
+            or post_obj.get("link")
+            or item.get("permalink")
+            or item.get("url")
+            or ""
+        )
+        url = str(raw_url or "").strip()
+        if not url and username:
+            code = str(post_obj.get("code") or post_obj.get("shortcode") or "").strip()
+            clean_u = str(username).strip().lstrip("@")
+            if re.fullmatch(r"[A-Za-z0-9._]{1,32}", clean_u) and re.fullmatch(r"[A-Za-z0-9_\-]{6,32}", code):
+                url = f"https://www.threads.net/@{clean_u}/post/{code}"
+
+        tp_info = post_obj.get("text_post_app_info") if isinstance(post_obj.get("text_post_app_info"), dict) else {}
+        likes = _extract_threads_int(
+            post_obj.get("like_count") or post_obj.get("likeCount") or post_obj.get("likes") or item.get("likes") or 0
+        )
+        replies = _extract_threads_int(
+            post_obj.get("reply_count")
+            or post_obj.get("replyCount")
+            or post_obj.get("replies")
+            or tp_info.get("direct_reply_count")
+            or 0
+        )
+        reposts = _extract_threads_int(
+            post_obj.get("repost_count")
+            or post_obj.get("repostCount")
+            or post_obj.get("reposts")
+            or tp_info.get("repost_count")
+            or 0
+        )
+        rows.append({
+            "text": str(raw_text or "").strip(),
+            "url": url,
+            "author": str(username or "").strip(),
+            "likes": likes,
+            "replies": replies,
+            "reposts": reposts,
+        })
+    return _finalize_threads_entries(
+        rows,
+        keywords=keywords or [],
+        tag=tag,
+        snippet_max_chars=snippet_max_chars,
+        max_items=max_items,
+    )
+
+
+def fetch_threads_hot_comments(
+    ev: dict[str, Any],
+    *,
+    max_comments: int = DEFAULT_MAX_CANDIDATES_PER_PLATFORM,
+    snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
+    timeout_sec: int = 12,
+) -> list[dict[str, Any]]:
+    """
+    依序透過以下已設定的環境變數金鑰擷取 Threads 公開熱門貼文（未設定金鑰時靜默略過）：
+    1. 官方 Meta Threads API：`THREADS_ACCESS_TOKEN`（`GET /v1.0/keyword_search`）
+    2. 第三方 ScrapeCreators：`SCRAPECREATORS_API_KEY`（`GET /v1/threads/search`）
+    3. 第三方 Apify Actor：`APIFY_API_TOKEN`（選填 `APIFY_THREADS_ACTOR`，預設 `socialscrape~threads-search-scraper`）
+    """
+    official_token = os.environ.get("THREADS_ACCESS_TOKEN", "").strip()
+    sc_api_key = os.environ.get("SCRAPECREATORS_API_KEY", "").strip()
+    apify_token = os.environ.get("APIFY_API_TOKEN", "").strip()
+    if not (official_token or sc_api_key or apify_token):
+        return []
+
+    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    queries = _build_dcard_search_queries(ev, match_terms, tag)
+    if not queries:
+        return []
+    search_term = queries[0]
+    overlap_terms = [*match_terms, *[q for q in queries if q not in match_terms]]
+
+    results: list[dict[str, Any]] = []
+    source_used = "none"
+
+    # 1. 官方 Meta Threads Keyword Search API
+    if official_token and not results:
+        official_url = (
+            "https://graph.threads.net/v1.0/keyword_search"
+            f"?q={quote(search_term)}&search_type=TOP"
+            "&fields=id,text,media_type,permalink,timestamp,username,has_replies,is_quote_post,is_reply"
+        )
+        payload = _threads_json_request(
+            official_url,
+            headers={
+                "Authorization": f"Bearer {official_token}",
+                "Accept": "application/json",
+            },
+            timeout_sec=timeout_sec,
+            provider_label="official",
+        )
+        if payload is not None:
+            results = parse_threads_official_results(
+                payload,
+                keywords=overlap_terms,
+                tag=tag,
+                snippet_max_chars=snippet_max_chars,
+                max_items=max_comments,
+            )
+            if results:
+                source_used = "official"
+
+    # 2. 第三方 ScrapeCreators REST API
+    if sc_api_key and not results:
+        sc_url = f"https://api.scrapecreators.com/v1/threads/search?query={quote(search_term)}"
+        payload = _threads_json_request(
+            sc_url,
+            headers={
+                "x-api-key": sc_api_key,
+                "Accept": "application/json",
+            },
+            timeout_sec=timeout_sec,
+            provider_label="scrapecreators",
+        )
+        if payload is not None:
+            results = parse_threads_third_party_results(
+                payload,
+                keywords=overlap_terms,
+                tag=tag,
+                snippet_max_chars=snippet_max_chars,
+                max_items=max_comments,
+            )
+            if results:
+                source_used = "scrapecreators"
+
+    # 3. 第三方 Apify Actor（sync dataset items）
+    if apify_token and not results:
+        raw_actor = os.environ.get("APIFY_THREADS_ACTOR", "").strip() or DEFAULT_APIFY_THREADS_ACTOR
+        actor_id = raw_actor if _SAFE_APIFY_ACTOR_RE.fullmatch(raw_actor) else DEFAULT_APIFY_THREADS_ACTOR
+        apify_url = f"https://api.apify.com/v2/actors/{quote(actor_id, safe='~')}/run-sync-get-dataset-items"
+        payload = _threads_json_request(
+            apify_url,
+            headers={
+                "Authorization": f"Bearer {apify_token}",
+                "Accept": "application/json",
+            },
+            method="POST",
+            body={
+                "searchQueries": [search_term],
+                "maxPosts": max(6, max_comments * 2),
+            },
+            timeout_sec=max(timeout_sec, 25),
+            provider_label="apify",
+        )
+        if payload is not None:
+            results = parse_threads_third_party_results(
+                payload,
+                keywords=overlap_terms,
+                tag=tag,
+                snippet_max_chars=snippet_max_chars,
+                max_items=max_comments,
+            )
+            if results:
+                source_used = "apify"
+
+    print(f"[社群留言] Threads：查詢={search_term}｜來源={source_used}｜保留={len(results)}")
+    return results[:max_comments]
+
+
 def _interleave_by_platform(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """依出現順序將不同平台交錯排列，避免最終顯示全部擠在同一平台。"""
     if len(items) <= 1:
@@ -2705,6 +3121,121 @@ def sanitize_community_comments(
     return cleaned
 
 
+def _is_unique_comment_url(url: str, platform: str) -> bool:
+    """判斷外連網址是否精確對應單則留言／貼文（避免把同串 PTT／巴哈文章內不同留言誤判為重複）。"""
+    clean = str(url or "").strip()
+    if not clean:
+        return False
+    try:
+        parsed = urlparse(clean)
+    except Exception:
+        return False
+    if platform == "youtube":
+        return bool(parse_qs(parsed.query).get("lc"))
+    if platform in ("plurk", "threads"):
+        return True
+    if platform == "dcard":
+        return bool(parsed.fragment and re.fullmatch(r"b\d+", parsed.fragment))
+    return False
+
+
+def _build_comment_exclusion_sets(
+    exclude_comments: list[dict[str, Any]] | None,
+) -> tuple[set[str], set[str], set[str]]:
+    seen_norm_keys: set[str] = set()
+    seen_prefix_keys: set[str] = set()
+    seen_unique_urls: set[str] = set()
+    for raw in exclude_comments or []:
+        if not isinstance(raw, dict):
+            continue
+        platform = str(raw.get("platform") or "").strip().lower()
+        excerpt = normalize_comment_text(raw.get("excerpt") or "")
+        if excerpt:
+            norm_key = _comment_dedup_key(excerpt)
+            if norm_key:
+                seen_norm_keys.add(norm_key)
+            if platform:
+                seen_prefix_keys.add(f"{platform}:{excerpt[:32]}")
+        url = str(raw.get("url") or "").strip()
+        if url and _is_unique_comment_url(url, platform):
+            seen_unique_urls.add(url.rstrip("/").lower())
+    return seen_norm_keys, seen_prefix_keys, seen_unique_urls
+
+
+def dedupe_comments_against(
+    incoming_comments: list[dict[str, Any]] | None,
+    existing_comments: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    """排除與既有留言重複的項目（支援續報／追報避免重複展示初次「社群風向」內容）。"""
+    if not incoming_comments:
+        return []
+    seen_norm, seen_prefix, seen_urls = _build_comment_exclusion_sets(existing_comments)
+    out: list[dict[str, Any]] = []
+    for raw in incoming_comments:
+        if not isinstance(raw, dict):
+            continue
+        platform = str(raw.get("platform") or "").strip().lower()
+        excerpt = normalize_comment_text(raw.get("excerpt") or "")
+        if not excerpt:
+            continue
+        norm_key = _comment_dedup_key(excerpt)
+        prefix_key = f"{platform}:{excerpt[:32]}" if platform else ""
+        url = str(raw.get("url") or "").strip()
+        url_key = url.rstrip("/").lower() if url and _is_unique_comment_url(url, platform) else ""
+        if (norm_key and norm_key in seen_norm) or (prefix_key and prefix_key in seen_prefix) or (url_key and url_key in seen_urls):
+            continue
+        if norm_key:
+            seen_norm.add(norm_key)
+        if prefix_key:
+            seen_prefix.add(prefix_key)
+        if url_key:
+            seen_urls.add(url_key)
+        out.append(raw)
+    return out
+
+
+def filter_followup_hot_comments(
+    candidates: list[dict[str, Any]],
+    *,
+    exclude_comments: list[dict[str, Any]] | None = None,
+    min_heat_by_platform: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
+    """
+    續報／追報嚴格熱度過濾（寧缺勿濫）：
+    - 剔除與初次／既有留言重複的內容。
+    - 剔除無可驗證熱度指標的轉引片段（例如 `Dcard 轉引`）。
+    - 依各平台熱度門檻篩選確實具熱度的留言。
+    """
+    if not candidates:
+        return []
+    thresholds = dict(DEFAULT_FOLLOWUP_MIN_HEAT)
+    if isinstance(min_heat_by_platform, dict):
+        for plat, val in min_heat_by_platform.items():
+            key = str(plat or "").strip().lower()
+            if key in thresholds:
+                try:
+                    thresholds[key] = max(1, int(val))
+                except (TypeError, ValueError):
+                    continue
+    deduped = dedupe_comments_against(candidates, exclude_comments)
+    hot: list[dict[str, Any]] = []
+    for item in deduped:
+        platform = str(item.get("platform") or "").strip().lower()
+        if platform not in thresholds:
+            continue
+        source_label = str(item.get("source_label") or "").strip()
+        if platform == "dcard" and source_label.startswith("Dcard 轉引"):
+            continue
+        try:
+            heat = int(item.get("likes") or 0)
+        except (TypeError, ValueError):
+            heat = 0
+        if heat < thresholds[platform]:
+            continue
+        hot.append(item)
+    return hot
+
+
 def collect_and_filter_community_comments(
     ev: dict[str, Any],
     *,
@@ -2713,15 +3244,21 @@ def collect_and_filter_community_comments(
     client: Any = None,
     api_key: str | None = None,
     config_override: dict[str, Any] | None = None,
+    exclude_comments: list[dict[str, Any]] | None = None,
+    followup_mode: bool = False,
+    min_heat_by_platform: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """
-    端對端執行：抓取 YouTube（yt-dlp＋InnerTube）＋ PTT ＋ Plurk 噗浪 ＋ 巴哈姆特 ＋ Dcard 熱門留言
-    → 多平台交錯或單一來源補齊至上限（預設 5 筆）→ 各自前百字切片 → AI 純 ID 過濾 → 後端整合。
+    端對端執行：抓取 YouTube（yt-dlp＋InnerTube）＋ PTT ＋ Plurk 噗浪 ＋ 巴哈姆特 ＋ Dcard ＋ Threads 熱門留言
+    → 多平台交錯並依送 AI 總字數預算取樣 → 各自前百字切片 → AI 純 ID 過濾 → 後端整合。
+    `followup_mode=True` 時（續報／追報）改採嚴格模式：排除既有 `exclude_comments` 並強制通過各平台熱度門檻，寧缺勿濫。
     任一環節失敗時回傳安全空清單，不中斷正刊生成主流程。
     """
     empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
     cfg = config_override if isinstance(config_override, dict) else get_community_comments_config()
     if not cfg.get("enabled", False):
+        return [], empty_usage
+    if followup_mode and not cfg.get("followup_enabled", True):
         return [], empty_usage
 
     snippet_max = min(MAX_COMMENT_SNIPPET_CHARS, max(20, int(cfg.get("snippet_max_chars") or MAX_COMMENT_SNIPPET_CHARS)))
@@ -2736,6 +3273,8 @@ def collect_and_filter_community_comments(
     per_platform = max(1, int(cfg.get("max_candidates_per_platform") or DEFAULT_MAX_CANDIDATES_PER_PLATFORM))
     if max_total > 0:
         per_platform = max(per_platform, max_total)
+    # 續報模式下每平台多抓少量候選，避免扣掉既有留言與未達熱度後提早見底
+    fetch_per_platform = min(12, per_platform * 2) if followup_mode else per_platform
     timeout_sec = max(5, int(cfg.get("timeout_sec") or 20))
 
     yt_comments: list[dict[str, Any]] = []
@@ -2743,13 +3282,14 @@ def collect_and_filter_community_comments(
     plurk_comments: list[dict[str, Any]] = []
     bahamut_comments: list[dict[str, Any]] = []
     dcard_comments: list[dict[str, Any]] = []
+    threads_comments: list[dict[str, Any]] = []
 
     if cfg.get("youtube_enabled", True):
         try:
             yt_comments = fetch_youtube_hot_comments(
                 ev,
                 max_videos=int(cfg.get("max_yt_videos") or DEFAULT_MAX_YT_VIDEOS),
-                max_comments=per_platform,
+                max_comments=fetch_per_platform,
                 snippet_max_chars=snippet_max,
                 timeout_sec=timeout_sec,
             )
@@ -2763,7 +3303,7 @@ def collect_and_filter_community_comments(
                 boards=cfg.get("ptt_boards") or DEFAULT_PTT_BOARDS,
                 max_boards=int(cfg.get("max_ptt_boards") or DEFAULT_MAX_PTT_BOARDS),
                 max_posts_per_board=int(cfg.get("max_ptt_posts_per_board") or DEFAULT_MAX_PTT_POSTS_PER_BOARD),
-                max_comments=per_platform,
+                max_comments=fetch_per_platform,
                 snippet_max_chars=snippet_max,
                 timeout_sec=min(12, timeout_sec),
             )
@@ -2774,7 +3314,7 @@ def collect_and_filter_community_comments(
         try:
             plurk_comments = fetch_plurk_hot_comments(
                 ev,
-                max_comments=per_platform,
+                max_comments=fetch_per_platform,
                 snippet_max_chars=snippet_max,
                 timeout_sec=min(12, timeout_sec),
             )
@@ -2787,7 +3327,7 @@ def collect_and_filter_community_comments(
                 ev,
                 boards=cfg.get("bahamut_boards") or DEFAULT_BAHAMUT_BOARDS,
                 max_boards=int(cfg.get("max_bahamut_boards") or DEFAULT_MAX_BAHAMUT_BOARDS),
-                max_comments=per_platform,
+                max_comments=fetch_per_platform,
                 snippet_max_chars=snippet_max,
                 timeout_sec=min(12, timeout_sec),
             )
@@ -2800,7 +3340,7 @@ def collect_and_filter_community_comments(
                 ev,
                 boards=cfg.get("dcard_boards") or DEFAULT_DCARD_BOARDS,
                 max_boards=int(cfg.get("max_dcard_boards") or DEFAULT_MAX_DCARD_BOARDS),
-                max_comments=per_platform,
+                max_comments=fetch_per_platform,
                 snippet_max_chars=snippet_max,
                 timeout_sec=min(12, timeout_sec),
                 use_playwright=bool(cfg.get("dcard_playwright_enabled", True)),
@@ -2808,13 +3348,45 @@ def collect_and_filter_community_comments(
         except Exception as exc:
             print(f"[警告] Dcard 熱門留言擷取略過：{exc}")
 
+    if cfg.get("threads_enabled", True):
+        try:
+            threads_comments = fetch_threads_hot_comments(
+                ev,
+                max_comments=fetch_per_platform,
+                snippet_max_chars=snippet_max,
+                timeout_sec=min(15, timeout_sec),
+            )
+        except Exception as exc:
+            print(f"[警告] Threads 熱門貼文擷取略過：{exc}")
+
+    if followup_mode:
+        heat_thresholds = (
+            min_heat_by_platform
+            if isinstance(min_heat_by_platform, dict)
+            else (cfg.get("followup_min_heat") if isinstance(cfg.get("followup_min_heat"), dict) else DEFAULT_FOLLOWUP_MIN_HEAT)
+        )
+        yt_comments = filter_followup_hot_comments(yt_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+        ptt_comments = filter_followup_hot_comments(ptt_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+        plurk_comments = filter_followup_hot_comments(plurk_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+        bahamut_comments = filter_followup_hot_comments(bahamut_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+        dcard_comments = filter_followup_hot_comments(dcard_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+        threads_comments = filter_followup_hot_comments(threads_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+    elif exclude_comments:
+        yt_comments = dedupe_comments_against(yt_comments, exclude_comments)
+        ptt_comments = dedupe_comments_against(ptt_comments, exclude_comments)
+        plurk_comments = dedupe_comments_against(plurk_comments, exclude_comments)
+        bahamut_comments = dedupe_comments_against(bahamut_comments, exclude_comments)
+        dcard_comments = dedupe_comments_against(dcard_comments, exclude_comments)
+        threads_comments = dedupe_comments_against(threads_comments, exclude_comments)
+
+    log_prefix = "[續報熱評]" if followup_mode else "[社群留言]"
     selected = _select_balanced_candidates(
-        [yt_comments, ptt_comments, plurk_comments, bahamut_comments, dcard_comments],
+        [yt_comments, ptt_comments, plurk_comments, bahamut_comments, dcard_comments, threads_comments],
         max_total=max_total,
         max_total_chars=max_total_chars,
     )
     if not selected:
-        print("[社群留言] 彙整：YT=0｜PTT=0｜PLK=0｜BH=0｜DC=0 -> 送審=0｜保留=0")
+        print(f"{log_prefix} 彙整：YT=0｜PTT=0｜PLK=0｜BH=0｜DC=0｜TH=0 -> 送審=0｜保留=0")
         return [], empty_usage
 
     sent_chars = sum(len(normalize_comment_text(x.get("excerpt") or "")) for x in selected)
@@ -2833,11 +3405,12 @@ def collect_and_filter_community_comments(
         )
         kept_plats = ",".join(dict.fromkeys(str(x.get("platform") or "") for x in kept)) or "無"
         print(
-            f"[社群留言] 彙整：YT={len(yt_comments)}｜PTT={len(ptt_comments)}"
+            f"{log_prefix} 彙整：YT={len(yt_comments)}｜PTT={len(ptt_comments)}"
             f"｜PLK={len(plurk_comments)}｜BH={len(bahamut_comments)}｜DC={len(dcard_comments)}"
-            f" -> 送審={len(selected)}則（{sent_chars}/{max_total_chars}字）｜保留={len(kept)}則（平台={kept_plats}）"
+            f"｜TH={len(threads_comments)} -> 送審={len(selected)}則（{sent_chars}/{max_total_chars}字）"
+            f"｜保留={len(kept)}則（平台={kept_plats}）"
         )
         return kept, usage
     except Exception as exc:
-        print(f"[警告] 社群留言 AI 過濾失敗（已安全剔除全部未審留言）：{exc}")
+        print(f"[警告] {log_prefix} AI 過濾失敗（已安全剔除全部未審留言）：{exc}")
         return [], empty_usage

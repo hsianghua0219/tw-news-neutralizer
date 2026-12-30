@@ -97,7 +97,7 @@ _EDITION_ALLOWED_KEYS = {
     "background", "perspectives", "notice", "needs_followup", "image",
     "importance_score", "google_hot_rank", "google_hot_score",
     "google_hot_matched", "google_fallback", "previous_edition",
-    "updates", "merged_from_fps", "community_comments",
+    "updates", "merged_from_fps", "community_comments", "followup_comments",
 }
 _DIGEST_ALLOWED_KEYS = {
     "fp", "title", "category", "tag", "published_at",
@@ -329,6 +329,10 @@ _ALLOWED_COMMENT_HOSTS = frozenset({
     "forum.gamer.com.tw",
     "www.dcard.tw",
     "dcard.tw",
+    "www.threads.net",
+    "threads.net",
+    "www.threads.com",
+    "threads.com",
 })
 _COMMENT_PLATFORM_DEFAULTS = {
     "youtube": ("YT", "YouTube"),
@@ -336,8 +340,10 @@ _COMMENT_PLATFORM_DEFAULTS = {
     "plurk": ("PLK", "Plurk 噗浪"),
     "bahamut": ("BH", "巴哈姆特"),
     "dcard": ("DC", "Dcard"),
+    "threads": ("TH", "Threads"),
 }
 _DCARD_POST_PATH_RE = re.compile(r"^/f/[A-Za-z0-9_]+/p/\d{6,12}(?:#b\d+)?$")
+_THREADS_POST_PATH_RE = re.compile(r"^/(?:@[A-Za-z0-9._]{1,32}/post/[A-Za-z0-9_\-]{6,32}|t/[A-Za-z0-9_\-]{6,32})/?$")
 _PUBLIC_DOMAIN_RE = re.compile(r"^(?!localhost$)(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
 _IPV4_RE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 _MAX_ARCHIVE_COMMENT_CHARS = 100
@@ -381,6 +387,8 @@ def _compact_community_comments(raw_comments: Any) -> list[dict[str, Any]]:
                 path_with_frag = parsed.path + (f"#{parsed.fragment}" if parsed.fragment else "")
                 if not _DCARD_POST_PATH_RE.fullmatch(path_with_frag):
                     continue
+            if platform == "threads" and not _THREADS_POST_PATH_RE.fullmatch(parsed.path):
+                continue
         excerpt_raw = re.sub(r"\s+", " ", str(raw.get("excerpt") or "")).strip()
         if not excerpt_raw:
             continue
@@ -498,6 +506,23 @@ def _compact_article_for_archive(
         comments = _compact_community_comments(raw.get("community_comments"))
         if comments:
             card["community_comments"] = comments
+
+    if "followup_comments" in allowed:
+        followup_raw = raw.get("followup_comments")
+        if isinstance(followup_raw, list) and followup_raw:
+            base_comments = card.get("community_comments") if isinstance(card.get("community_comments"), list) else []
+            base_keys = {
+                f"{str(x.get('platform') or '').strip().lower()}:{str(x.get('excerpt') or '').strip()[:32]}"
+                for x in base_comments
+                if isinstance(x, dict)
+            }
+            compact_followup = [
+                x
+                for x in _compact_community_comments(followup_raw)
+                if f"{x['platform']}:{x['excerpt'][:32]}" not in base_keys
+            ]
+            if compact_followup:
+                card["followup_comments"] = compact_followup
 
     grouped_sources = compact_sources_grouped(raw)
     if grouped_sources:

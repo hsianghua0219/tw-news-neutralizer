@@ -411,7 +411,7 @@
 
   const MAX_COMMUNITY_COMMENT_CHARS = 100;
   const MAX_COMMUNITY_COMMENT_ITEMS = 40;
-  const ALLOWED_COMMENT_PLATFORMS = new Set(["youtube", "ptt", "plurk", "bahamut", "dcard"]);
+  const ALLOWED_COMMENT_PLATFORMS = new Set(["youtube", "ptt", "plurk", "bahamut", "dcard", "threads"]);
   const ALLOWED_COMMENT_HOSTS = new Set([
     "youtube.com",
     "www.youtube.com",
@@ -424,6 +424,10 @@
     "forum.gamer.com.tw",
     "www.dcard.tw",
     "dcard.tw",
+    "www.threads.net",
+    "threads.net",
+    "www.threads.com",
+    "threads.com",
   ]);
   const COMMENT_PLATFORM_META = {
     youtube: { fallbackLabel: "YouTube", pillClass: "tone-2" },
@@ -431,8 +435,10 @@
     plurk: { fallbackLabel: "Plurk 噗浪", pillClass: "tone-3" },
     bahamut: { fallbackLabel: "巴哈姆特", pillClass: "tone-4" },
     dcard: { fallbackLabel: "Dcard", pillClass: "tone-5" },
+    threads: { fallbackLabel: "Threads", pillClass: "tone-6" },
   };
   const DCARD_POST_PATH_RE = /^\/f\/[A-Za-z0-9_]+\/p\/\d{6,12}(?:#b\d+)?$/;
+  const THREADS_POST_PATH_RE = /^\/(?:@[A-Za-z0-9._]{1,32}\/post\/[A-Za-z0-9_-]{6,32}|t\/[A-Za-z0-9_-]{6,32})\/?$/;
   const PUBLIC_DOMAIN_RE = /^(?!localhost$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
   const IPV4_HOST_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 
@@ -452,15 +458,25 @@
       if (platform === "plurk" && !parsed.pathname.startsWith("/p/")) return false;
       if (platform === "bahamut" && (host !== "forum.gamer.com.tw" || !parsed.pathname.startsWith("/C.php"))) return false;
       if (platform === "dcard" && !DCARD_POST_PATH_RE.test(parsed.pathname + (parsed.hash || ""))) return false;
+      if (platform === "threads" && !THREADS_POST_PATH_RE.test(parsed.pathname)) return false;
       return true;
     } catch {
       return false;
     }
   }
 
-  function renderCommunityCommentsSection(rawComments) {
+  function normalizeCommunityCommentDedupKey(platform, excerpt) {
+    return `${String(platform || "").trim().toLowerCase()}:${String(excerpt || "").replace(/\s+/g, " ").trim().slice(0, 32)}`;
+  }
+
+  function renderCommunityCommentsSection(rawComments, options = {}) {
     if (!Array.isArray(rawComments) || !rawComments.length) return "";
+    const heading = String(options.heading || "社群風向").trim() || "社群風向";
+    const ariaLabel = String(options.ariaLabel || `${heading}（原文片段）`).trim();
+    const extraClass = options.extraClass ? ` ${String(options.extraClass).trim()}` : "";
+    const excludeKeys = options.excludeKeys instanceof Set ? options.excludeKeys : new Set();
     const valid = [];
+    const seen = new Set(excludeKeys);
     for (const c of rawComments) {
       if (!c || typeof c !== "object") continue;
       const platform = String(c.platform || "").trim().toLowerCase();
@@ -476,6 +492,9 @@
         excerpt = excerpt.slice(0, MAX_COMMUNITY_COMMENT_CHARS).trimEnd();
         truncated = true;
       }
+      const dedupKey = normalizeCommunityCommentDedupKey(platform, excerpt);
+      if (seen.has(dedupKey)) continue;
+      seen.add(dedupKey);
       const author = String(c.author || "").replace(/[\u0000-\u001f\u007f]+/g, "").replace(/\s+/g, " ").trim().replace(/[:：]+$/, "").trim().slice(0, 36);
       const title = String(c.title || "").replace(/\s+/g, " ").trim().slice(0, 80);
       valid.push({ platform, pillClass: meta.pillClass, sourceLabel, author, excerpt, truncated, url, title });
@@ -505,9 +524,9 @@
       .join("");
 
     return `
-      <section class="community-comments-panel" aria-label="網友熱評（原文片段）">
+      <section class="community-comments-panel${extraClass}" aria-label="${escapeHtml(ariaLabel)}">
         <div class="community-comments-head">
-          <h4 class="detail-subheading community-comments-heading">網友熱評（${valid.length}）</h4>
+          <h4 class="detail-subheading community-comments-heading">${escapeHtml(heading)}（${valid.length}）</h4>
         </div>
         <ul class="community-comments-list">${rowsHtml}</ul>
       </section>
@@ -762,7 +781,21 @@
       typeof window.TonerApp?.renderExternalRelatedMediaHtml === "function"
         ? window.TonerApp.renderExternalRelatedMediaHtml(item)
         : "";
-    const communityCommentsHtml = renderCommunityCommentsSection(item.community_comments);
+    const baseCommentKeys = new Set(
+      (Array.isArray(item.community_comments) ? item.community_comments : [])
+        .filter((c) => c && typeof c === "object")
+        .map((c) => normalizeCommunityCommentDedupKey(c.platform, c.excerpt))
+    );
+    const communityCommentsHtml = renderCommunityCommentsSection(item.community_comments, {
+      heading: "社群風向",
+      ariaLabel: "社群風向（原文片段）",
+    });
+    const followupCommentsHtml = renderCommunityCommentsSection(item.followup_comments, {
+      heading: "網友熱評",
+      ariaLabel: "網友熱評（續報原文片段）",
+      extraClass: "community-comments-panel--followup",
+      excludeKeys: baseCommentKeys,
+    });
 
     return `
       <div class="story-expanded-body is-hydrating-in" itemprop="articleBody">
@@ -773,6 +806,7 @@
         ${perspHtml}
         ${noticeHtml ? `<aside class="notice-card" aria-label="判讀提醒"><span class="notice-title">判讀提醒</span>${noticeHtml}</aside>` : ""}
         ${communityCommentsHtml}
+        ${followupCommentsHtml}
         ${externalMediaHtml}
         <section class="sources-panel" aria-label="相關報導">
           <span class="sources-heading">相關報導（${sources.length}）</span>

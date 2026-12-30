@@ -504,6 +504,7 @@ def run_edition(
     skipped_no_progress_count = 0
     failed_count = 0
     community_comments_count = 0
+    followup_comments_count = 0
 
     for idx, ev in enumerate(candidates):
         fp = str(ev.get("fp") or "").strip()
@@ -587,6 +588,40 @@ def run_edition(
                             fallback_legacy.append({"actor": "最新回應", "points": sb_pts})
                         raw_new_persp = fallback_legacy
                     new_persp = normalize_perspectives(raw_new_persp, max_items=8, max_point_chars=240)
+                    # 續報／追報時覆抓一次與初次「社群風向」不同的高熱度留言（嚴格門檻、寧缺勿濫）
+                    followup_comments: list[dict[str, Any]] = []
+                    followup_usage: dict[str, int] = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+                    try:
+                        existing_seen_comments: list[dict[str, Any]] = []
+                        if isinstance(existing_doc.get("community_comments"), list):
+                            existing_seen_comments.extend(existing_doc["community_comments"])
+                        if isinstance(existing_doc.get("followup_comments"), list):
+                            existing_seen_comments.extend(existing_doc["followup_comments"])
+                        followup_ev = {
+                            **ev,
+                            "title": str(existing_doc.get("title") or ev.get("title") or "").strip(),
+                            "category": str(existing_doc.get("category") or inherited_category),
+                            "tag": clamp_compact_label(existing_doc.get("tag") or inherited_tag, max_chars=4),
+                            "digest": f"續報進展：{update_note}",
+                        }
+                        followup_comments, followup_usage = collect_and_filter_community_comments(
+                            followup_ev,
+                            max_retries=min(2, max_retries),
+                            client=client,
+                            exclude_comments=existing_seen_comments,
+                            followup_mode=True,
+                        )
+                        for k in total_usage:
+                            total_usage[k] += int(followup_usage.get(k) or 0)
+                        if followup_comments:
+                            followup_comments_count += len(followup_comments)
+                    except Exception as fc_exc:
+                        print(f"[警告] 續報網友熱評擷取略過（fp={fp}）：{fc_exc}")
+
+                    combined_append_usage = {
+                        k: int(usage.get(k) or 0) + int(followup_usage.get(k) or 0)
+                        for k in ("prompt_tokens", "candidates_tokens", "total_tokens")
+                    }
                     append_out: dict[str, Any] = {
                         "fp": fp,
                         "mode": "append_update",
@@ -615,8 +650,10 @@ def run_edition(
                             "notice": compact_text(str(parsed_obj.get("notice") or ""), max_chars=240),
                         },
                         "article": None,
-                        "usage": usage,
+                        "usage": combined_append_usage,
                     }
+                    if followup_comments:
+                        append_out["followup_comments"] = followup_comments
                     if ev.get("merged_from_fps"):
                         append_out["merged_from_fps"] = list(dict.fromkeys(str(x).strip() for x in ev["merged_from_fps"] if str(x).strip()))
                     articles_out.append(append_out)
@@ -792,6 +829,7 @@ def run_edition(
         "skipped_no_progress_count": skipped_no_progress_count,
         "failed_count": failed_count,
         "community_comments_count": community_comments_count,
+        "followup_comments_count": followup_comments_count,
         "articles": articles_out,
         "total_usage": total_usage,
     }

@@ -30,6 +30,7 @@ except ModuleNotFoundError:
 from pipeline.branch_sync import merge_edition_payloads
 from tools.tool_comments import (
     DEFAULT_DCARD_BOARDS,
+    DEFAULT_FOLLOWUP_MIN_HEAT,
     DEFAULT_MAX_KEPT_COMMENTS,
     DEFAULT_MAX_TOTAL_CANDIDATES,
     DEFAULT_MAX_TOTAL_CANDIDATE_CHARS,
@@ -47,18 +48,22 @@ from tools.tool_comments import (
     _select_balanced_candidates,
     build_comment_registry,
     collect_and_filter_community_comments,
+    dedupe_comments_against,
     extract_dcard_post_refs_from_text,
     fetch_dcard_hot_comments,
     fetch_plurk_hot_comments,
     fetch_ptt_hot_comments,
+    fetch_threads_hot_comments,
     fetch_youtube_hot_comments,
     filter_comments_with_ai,
+    filter_followup_hot_comments,
     get_community_comments_config,
     is_safe_bahamut_url,
     is_safe_dcard_cited_news_url,
     is_safe_dcard_url,
     is_safe_plurk_url,
     is_safe_ptt_url,
+    is_safe_threads_url,
     is_safe_youtube_url,
     parse_bahamut_comments,
     parse_bahamut_search_results,
@@ -67,6 +72,8 @@ from tools.tool_comments import (
     parse_plurk_search_results,
     parse_ptt_push_comments,
     parse_ptt_search_results,
+    parse_threads_official_results,
+    parse_threads_third_party_results,
     parse_youtube_innertube_comments,
     parse_youtube_search_html,
     sanitize_community_comments,
@@ -396,6 +403,7 @@ class CommunityCommentsTest(unittest.TestCase):
              patch("tools.tool_comments.fetch_plurk_hot_comments", return_value=only_plurk), \
              patch("tools.tool_comments.fetch_bahamut_hot_comments", return_value=[]), \
              patch("tools.tool_comments.fetch_dcard_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_threads_hot_comments", return_value=[]), \
              patch("tools.tool_comments.call_gemma_semantic_judge", side_effect=fake_judge):
             kept, _ = collect_and_filter_community_comments(
                 {"title": "通勤補助方案討論", "digest": "政府評估擴大通勤補助。"},
@@ -812,6 +820,338 @@ class CommunityCommentsTest(unittest.TestCase):
             "中國軍力報告",
         )
         self.assertEqual(dc_q, ["中國軍力報告", "美國國防部"])
+
+    def test_threads_url_official_third_party_and_priority(self) -> None:
+        import os
+
+        # 1. URL 白名單驗證（threads.net / threads.com、貼文路徑、排除 http / 個人頁 / 假網域）
+        self.assertTrue(is_safe_threads_url("https://www.threads.net/@taiwan_user/post/C9abcDEF123"))
+        self.assertTrue(is_safe_threads_url("https://threads.com/@news.tw/post/DGxyz789_01"))
+        self.assertTrue(is_safe_threads_url("https://www.threads.net/t/C9abcDEF123/"))
+        self.assertFalse(is_safe_threads_url("http://www.threads.net/@taiwan_user/post/C9abcDEF123"))
+        self.assertFalse(is_safe_threads_url("https://www.threads.net/@taiwan_user"))
+        self.assertFalse(is_safe_threads_url("https://threads.net.evil.example/@u/post/C9abcDEF123"))
+        self.assertFalse(is_safe_threads_url("javascript:alert(1)"))
+
+        # 2. 官方 API 解析：略過 is_reply、截斷百字、保留 @username 與互動分數
+        long_tail = "延" * 90
+        official_payload = {
+            "data": [
+                {
+                    "id": "1",
+                    "text": f"台積電擴廠帶來就業機會，但也要同步留意水電與交通負荷。{long_tail}",
+                    "permalink": "https://www.threads.net/@civic_obs/post/C9topPOST01",
+                    "username": "civic_obs",
+                    "has_replies": True,
+                    "is_reply": False,
+                },
+                {
+                    "id": "2",
+                    "text": "這是回覆留言不應被當成頂層熱門貼文。",
+                    "permalink": "https://www.threads.net/@reply_u/post/C9repPOST02",
+                    "username": "reply_u",
+                    "is_reply": True,
+                },
+            ]
+        }
+        official_items = parse_threads_official_results(
+            official_payload,
+            keywords=["台積電", "擴廠"],
+            tag="台積電",
+        )
+        self.assertEqual(len(official_items), 1)
+        self.assertEqual(official_items[0]["platform"], "threads")
+        self.assertEqual(official_items[0]["author"], "@civic_obs")
+        self.assertTrue(official_items[0]["truncated"])
+        self.assertEqual(len(official_items[0]["excerpt"]), MAX_COMMENT_SNIPPET_CHARS)
+
+        # 3. 第三方 ScrapeCreators（{"posts": [...]}）與 Apify（list + thread_items[0].post）解析
+        sc_payload = {
+            "posts": [
+                {
+                    "text": "台積電資本支出持續提高，供應鏈訂單與人才配置值得追蹤。",
+                    "user": {"username": "tech_tw"},
+                    "code": "DGscPost01",
+                    "like_count": 88,
+                    "reply_count": 12,
+                }
+            ]
+        }
+        sc_items = parse_threads_third_party_results(sc_payload, keywords=["台積電"], tag="台積電")
+        self.assertEqual(len(sc_items), 1)
+        self.assertEqual(sc_items[0]["author"], "@tech_tw")
+        self.assertEqual(sc_items[0]["likes"], 100)
+        self.assertEqual(sc_items[0]["url"], "https://www.threads.net/@tech_tw/post/DGscPost01")
+
+        apify_payload = [
+            {
+                "thread_items": [
+                    {
+                        "post": {
+                            "caption": {"text": "台積電在海外設廠的良率與成本控制仍是關鍵觀察指標。"},
+                            "user": {"username": "fab_watch"},
+                            "permalink": "https://www.threads.com/@fab_watch/post/DGapify01",
+                            "like_count": 120,
+                            "text_post_app_info": {"direct_reply_count": 9, "repost_count": 4},
+                        }
+                    }
+                ]
+            }
+        ]
+        apify_items = parse_threads_third_party_results(apify_payload, keywords=["台積電"], tag="台積電")
+        self.assertEqual(len(apify_items), 1)
+        self.assertEqual(apify_items[0]["author"], "@fab_watch")
+        self.assertEqual(apify_items[0]["likes"], 133)
+
+        # 4. 未設定任何金鑰時靜默略過；有金鑰時依 官方 → ScrapeCreators → Apify 順序降級且不將金鑰放在 URL
+        ev = {"tag": "台積電", "title": "台積電擴廠計畫公布", "search_keywords": ["台積電"]}
+        clean_env = {
+            "THREADS_ACCESS_TOKEN": "",
+            "SCRAPECREATORS_API_KEY": "",
+            "APIFY_API_TOKEN": "",
+            "APIFY_THREADS_ACTOR": "",
+        }
+        with patch.dict(os.environ, clean_env, clear=False), \
+             patch("tools.tool_comments._threads_json_request") as mock_req:
+            self.assertEqual(fetch_threads_hot_comments(ev), [])
+            mock_req.assert_not_called()
+
+        calls: list[tuple[str, str, dict[str, str]]] = []
+
+        def fake_req(url: str, *, headers=None, method="GET", body=None, timeout_sec=12, provider_label=""):
+            hdrs = dict(headers or {})
+            calls.append((provider_label, url, hdrs))
+            if provider_label == "official":
+                return None  # 模擬官方失敗降級
+            if provider_label == "scrapecreators":
+                return sc_payload
+            return apify_payload
+
+        all_env = {
+            "THREADS_ACCESS_TOKEN": "SECRET_OFF",
+            "SCRAPECREATORS_API_KEY": "SECRET_SC",
+            "APIFY_API_TOKEN": "SECRET_APIFY",
+        }
+        with patch.dict(os.environ, all_env, clear=False), \
+             patch("tools.tool_comments._threads_json_request", side_effect=fake_req):
+            picked = fetch_threads_hot_comments(ev, max_comments=3)
+        self.assertEqual(len(picked), 1)
+        self.assertEqual([c[0] for c in calls], ["official", "scrapecreators"])
+        self.assertEqual(calls[0][2].get("Authorization"), "Bearer SECRET_OFF")
+        self.assertEqual(calls[1][2].get("x-api-key"), "SECRET_SC")
+        self.assertTrue(all("SECRET_" not in c[1] for c in calls))
+
+        # 官方與 ScrapeCreators 均無結果時降級到 Apify，且拒絕非法 actor 名稱
+        calls.clear()
+
+        def fake_req_apify_only(url: str, *, headers=None, method="GET", body=None, timeout_sec=12, provider_label=""):
+            calls.append((provider_label, url, dict(headers or {})))
+            if provider_label == "apify":
+                return apify_payload
+            return {"data": []}
+
+        bad_actor_env = {**all_env, "APIFY_THREADS_ACTOR": "../../evil"}
+        with patch.dict(os.environ, bad_actor_env, clear=False), \
+             patch("tools.tool_comments._threads_json_request", side_effect=fake_req_apify_only):
+            picked_apify = fetch_threads_hot_comments(ev, max_comments=3)
+        self.assertEqual(len(picked_apify), 1)
+        self.assertEqual([c[0] for c in calls], ["official", "scrapecreators", "apify"])
+        self.assertIn("socialscrape~threads-search-scraper", calls[2][1])
+        self.assertEqual(calls[2][2].get("Authorization"), "Bearer SECRET_APIFY")
+
+        # 5. Registry 分配 TH1 / TH2，sanitize 與歸檔保留合法項目並剔除非法網址
+        combined = sc_items + apify_items + [
+            {"platform": "threads", "source_label": "Threads", "excerpt": "惡意連結", "url": "https://evil.example/@x/post/123456"}
+        ]
+        sanitized = sanitize_community_comments(combined)
+        self.assertEqual(len(sanitized), 2)
+        reg, ids = build_comment_registry(sanitized)
+        self.assertEqual(ids, ["TH1", "TH2"])
+        self.assertEqual(reg["TH1"]["platform"], "threads")
+
+        archived = merge_edition_payloads(
+            {},
+            {
+                "date": "26/12/29",
+                "updated_at": "2026-12-29T13:00:00+08:00",
+                "editions": [{
+                    "fp": "fp_threads_test",
+                    "content_type": "edition",
+                    "title": "Threads 測試",
+                    "category": "科技",
+                    "published_at": "2026-12-29T12:00:00+08:00",
+                    "background": "測試。",
+                    "community_comments": combined,
+                }],
+            },
+            yymmdd="26/12/29",
+        )
+        self.assertEqual(len(archived["editions"][0]["community_comments"]), 2)
+        self.assertEqual(archived["editions"][0]["community_comments"][0]["id"], "TH1")
+
+    def test_followup_hot_comments_strict_gate_dedup_and_archive(self) -> None:
+        from datetime import datetime
+        from pipeline.publish import _apply_edition_append_update, _to_frontend_card
+        from tools.tool_ai import TAIPEI_TZ
+
+        cfg = get_community_comments_config()
+        self.assertTrue(cfg["followup_enabled"])
+        self.assertEqual(cfg["followup_min_heat"], DEFAULT_FOLLOWUP_MIN_HEAT)
+
+        initial = [
+            {
+                "id": "YT1",
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@first",
+                "excerpt": "初次抓取的既有熱門留言，續報時不得重複出現。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxOld1",
+                "likes": 50,
+            },
+            {
+                "id": "PTT1",
+                "platform": "ptt",
+                "source_label": "PTT Gossiping",
+                "author": "old_user",
+                "excerpt": "同串PTT文章內的第一則推文已經在社群風向顯示。",
+                "url": "https://www.ptt.cc/bbs/Gossiping/M.1735002001.A.111.html",
+                "likes": 80,
+            },
+        ]
+
+        candidates = [
+            # 與初次 YouTube 同 lc= URL -> 排除
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "excerpt": "就算內文略有不同，但同一個 lc 留言網址仍應排除。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxOld1",
+                "likes": 90,
+            },
+            # 熱度不足的 YouTube（<10）-> 排除
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "excerpt": "熱度太低的普通留言不應該出現在網友熱評。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxLow",
+                "likes": 4,
+            },
+            # 合格新 YouTube（>=10 且不同 lc= 與文字）-> 保留
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@second",
+                "excerpt": "續報公布細節後，配套預算與驗收時程才是關鍵重點。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxNew99",
+                "likes": 42,
+            },
+            # 同串 PTT 文章但「不同留言內容」且高熱度（>=20）-> 允許保留
+            {
+                "platform": "ptt",
+                "source_label": "PTT Gossiping",
+                "author": "new_user",
+                "excerpt": "第二階段調整後確實改善了先前轉乘標示不清的爭議。",
+                "url": "https://www.ptt.cc/bbs/Gossiping/M.1735002001.A.111.html",
+                "likes": 80,
+            },
+            # Dcard 轉引無驗證熱度 -> 嚴格模式一律排除
+            {
+                "platform": "dcard",
+                "source_label": "Dcard 轉引",
+                "excerpt": "轉引新聞片段沒有愛心數不能當成高熱度網友熱評。",
+                "url": "https://udn.com/news/story/1/2",
+                "likes": 99,
+            },
+            # 巴哈一般回覆（likes=1, 非 HOT）-> 排除
+            {
+                "platform": "bahamut",
+                "source_label": "巴哈姆特 · 職場",
+                "excerpt": "一般巴哈回覆沒有 HOT 標記不應混入續報熱評。",
+                "url": "https://forum.gamer.com.tw/C.php?bsn=60561&snA=12345",
+                "likes": 1,
+            },
+        ]
+
+        filtered = filter_followup_hot_comments(candidates, exclude_comments=initial)
+        self.assertEqual(len(filtered), 2)
+        self.assertEqual({x["platform"] for x in filtered}, {"youtube", "ptt"})
+
+        # 續報模式下若沒有任何候選通過門檻，不得呼叫 AI（0 tokens）
+        low_heat_only = [candidates[1], candidates[4], candidates[5]]
+        with patch("tools.tool_comments.fetch_youtube_hot_comments", return_value=low_heat_only[:1]), \
+             patch("tools.tool_comments.fetch_ptt_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_plurk_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_bahamut_hot_comments", return_value=low_heat_only[2:]), \
+             patch("tools.tool_comments.fetch_dcard_hot_comments", return_value=low_heat_only[1:2]), \
+             patch("tools.tool_comments.fetch_threads_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.call_gemma_semantic_judge") as mock_ai:
+            empty_res, empty_usage = collect_and_filter_community_comments(
+                {"title": "續報測試議題"},
+                exclude_comments=initial,
+                followup_mode=True,
+                config_override={
+                    "enabled": True,
+                    "followup_enabled": True,
+                    "youtube_enabled": True,
+                    "ptt_enabled": True,
+                    "plurk_enabled": True,
+                    "bahamut_enabled": True,
+                    "dcard_enabled": True,
+                    "threads_enabled": True,
+                },
+            )
+        self.assertEqual(empty_res, [])
+        self.assertEqual(empty_usage["total_tokens"], 0)
+        mock_ai.assert_not_called()
+
+        # publish._apply_edition_append_update：保留初次 community_comments，獨立保存去重後的 followup_comments
+        existing_doc = {
+            "fp": "fp_followup_test",
+            "content_type": "edition",
+            "title": "交通新制續報測試",
+            "category": "政策",
+            "published_at": "2026-12-30T08:00:00+08:00",
+            "background": "初版報導。",
+            "community_comments": initial,
+            "sources": [],
+        }
+        item = {
+            "fp": "fp_followup_test",
+            "mode": "append_update",
+            "update_payload": {"update_note": "主管機關補充配套時程。", "new_perspectives": []},
+            "followup_comments": [initial[0], *filtered],
+            "sources": [],
+            "source_links": [],
+        }
+        updated_doc = _apply_edition_append_update(
+            existing_doc,
+            item,
+            "1200",
+            datetime(2026, 12, 30, 12, 0, tzinfo=TAIPEI_TZ),
+        )
+        self.assertEqual(len(updated_doc["community_comments"]), 2)
+        self.assertEqual(len(updated_doc["followup_comments"]), 2)
+        self.assertEqual(
+            dedupe_comments_against(updated_doc["followup_comments"], updated_doc["community_comments"]),
+            updated_doc["followup_comments"],
+        )
+
+        card = _to_frontend_card(updated_doc)
+        self.assertEqual(len(card["community_comments"]), 2)
+        self.assertEqual(len(card["followup_comments"]), 2)
+
+        archived = merge_edition_payloads(
+            {},
+            {
+                "date": "26/12/30",
+                "updated_at": "2026-12-30T12:00:00+08:00",
+                "editions": [card],
+            },
+            yymmdd="26/12/30",
+        )
+        arch_ed = archived["editions"][0]
+        self.assertEqual(len(arch_ed["community_comments"]), 2)
+        self.assertEqual(len(arch_ed["followup_comments"]), 2)
 
 
 if __name__ == "__main__":

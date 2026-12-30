@@ -234,6 +234,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_KEY_SCOUT: ${{ secrets.GEMINI_KEY_SCOUT }}
           GEMINI_KEY_WRITER: ${{ secrets.GEMINI_KEY_WRITER }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          APIFY_THREADS_ACTOR: ${{ secrets.APIFY_THREADS_ACTOR }}
         run: |
           mkdir -p docs/articles docs/editions output
 

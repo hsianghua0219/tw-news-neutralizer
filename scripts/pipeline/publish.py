@@ -25,7 +25,7 @@ from pipeline.branch_sync import merge_edition_payloads, unpack_edition_payload
 from pipeline.edition import DEFAULT_WRITER_MODEL, MAX_ARTICLE_CHARS
 from pipeline.topic import merge_perspectives, normalize_perspectives
 from tools.tool_ai import now_taipei, parse_iso_taipei
-from tools.tool_comments import sanitize_community_comments
+from tools.tool_comments import dedupe_comments_against, sanitize_community_comments
 from tools.tool_filter import (
     clamp_compact_label,
     extract_canonical_publisher,
@@ -437,6 +437,11 @@ def _build_edition_canonical(
     community_comments = sanitize_community_comments(item.get("community_comments"))
     if community_comments:
         canonical["community_comments"] = community_comments
+    followup_comments = sanitize_community_comments(
+        dedupe_comments_against(item.get("followup_comments"), community_comments)
+    )
+    if followup_comments:
+        canonical["followup_comments"] = followup_comments
     canonical["importance_score"] = compute_article_importance_score(canonical)
     return canonical
 
@@ -482,6 +487,11 @@ def _to_frontend_card(canonical: dict[str, Any]) -> dict[str, Any]:
     community_comments = sanitize_community_comments(canonical.get("community_comments"))
     if community_comments:
         card["community_comments"] = community_comments
+    followup_comments = sanitize_community_comments(
+        dedupe_comments_against(canonical.get("followup_comments"), community_comments)
+    )
+    if followup_comments:
+        card["followup_comments"] = followup_comments
     if canonical.get("updated_at"):
         card["updated_at"] = canonical["updated_at"]
     return card
@@ -968,10 +978,21 @@ def _apply_edition_append_update(
         updated["google_hot_score"] = round(new_hot, 2)
     existing_comments = updated.get("community_comments") if isinstance(updated.get("community_comments"), list) else []
     incoming_comments = item.get("community_comments") if isinstance(item.get("community_comments"), list) else []
+    merged_community: list[dict[str, Any]] = []
     if existing_comments or incoming_comments:
-        merged_comments = sanitize_community_comments([*existing_comments, *incoming_comments])
-        if merged_comments:
-            updated["community_comments"] = merged_comments
+        merged_community = sanitize_community_comments([*existing_comments, *incoming_comments])
+        if merged_community:
+            updated["community_comments"] = merged_community
+    existing_followup = updated.get("followup_comments") if isinstance(updated.get("followup_comments"), list) else []
+    incoming_followup = item.get("followup_comments") if isinstance(item.get("followup_comments"), list) else []
+    if existing_followup or incoming_followup:
+        deduped_followup = dedupe_comments_against(
+            [*existing_followup, *incoming_followup],
+            merged_community,
+        )
+        merged_followup = sanitize_community_comments(deduped_followup)
+        if merged_followup:
+            updated["followup_comments"] = merged_followup
     updated["updated_at"] = base_dt.isoformat(timespec="seconds")
     updated["slot"] = run_label
     updated["importance_score"] = compute_article_importance_score(updated)

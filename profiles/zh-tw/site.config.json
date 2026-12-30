@@ -149,6 +149,7 @@
       "bahamut_enabled": true,
       "dcard_enabled": true,
       "dcard_playwright_enabled": true,
+      "threads_enabled": true,
       "ptt_boards": [
         "Gossiping",
         "HatePolitics",
@@ -193,7 +194,16 @@
       "max_ptt_posts_per_board": 2,
       "max_bahamut_boards": 2,
       "max_dcard_boards": 5,
-      "timeout_sec": 20
+      "timeout_sec": 20,
+      "followup_enabled": true,
+      "followup_min_heat": {
+        "youtube": 10,
+        "ptt": 20,
+        "plurk": 10,
+        "bahamut": 10,
+        "dcard": 15,
+        "threads": 15
+      }
     }
   },
   "prompts": {

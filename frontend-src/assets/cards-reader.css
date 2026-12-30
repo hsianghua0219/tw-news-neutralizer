@@ -736,11 +736,16 @@
   color: var(--notice-fg);
 }
 
-/* 網友熱評（原文前百字片段與導外省略號） */
+/* 社群風向與續報網友熱評（原文前百字片段與導外省略號） */
 .community-comments-panel {
   border-top: 1px dashed var(--border);
   margin-top: 14px;
   padding-top: 12px;
+}
+
+.community-comments-panel--followup {
+  margin-top: 12px;
+  padding-top: 10px;
 }
 
 .community-comments-head {
