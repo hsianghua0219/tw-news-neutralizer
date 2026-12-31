@@ -39,9 +39,15 @@ from tools.tool_comments import (
     _DCARD_CATEGORY_BOARDS,
     _PTT_CATEGORY_BOARDS,
     _build_dcard_search_queries,
+    _build_forum_search_queries,
     _build_match_terms,
     _build_youtube_search_queries,
     _comment_dedup_key,
+    _compute_comment_recency_bonus,
+    _extract_event_keywords,
+    _filter_comments_by_recency,
+    _format_comment_filter_prompt,
+    _parse_comment_timestamp,
     _parse_youtube_like_count,
     _prioritize_boards_by_category,
     _run_yt_dlp_json,
@@ -1152,6 +1158,170 @@ class CommunityCommentsTest(unittest.TestCase):
         arch_ed = archived["editions"][0]
         self.assertEqual(len(arch_ed["community_comments"]), 2)
         self.assertEqual(len(arch_ed["followup_comments"]), 2)
+
+    def test_longer_queries_strict_prompt_and_recency_weighting(self) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        # 1. 查詢關鍵字加長：事件抽詞、YouTube 多詞長查詢、Dcard 長複合詞、論壇組合查詢、Threads 組合查詢
+        ev_long = {
+            "category": "政策",
+            "tag": "健保補充保費",
+            "title": "衛福部研議調升健保補充保費門檻與股利課徵標準",
+            "search_keywords": ["健保補充保費門檻", "股利課徵標準", "衛福部"],
+            "digest": "衛福部公布補充保費改革初步方向，涉及股利與獎金扣費門檻調整。",
+            "published_at": "2026-12-30T10:00:00+08:00",
+        }
+        kws = _extract_event_keywords(ev_long)
+        self.assertGreaterEqual(len(kws), 3)
+        self.assertIn("健保補充保費門檻", kws)
+
+        yt_queries = _build_youtube_search_queries(ev_long)
+        self.assertIn("健保補充保費門檻 股利課徵標準 衛福部", yt_queries[0])
+        self.assertGreater(len(yt_queries[0]), 12)
+
+        dc_queries = _build_dcard_search_queries(ev_long, kws, ev_long["tag"])
+        self.assertIn("健保補充保費門檻", dc_queries)
+
+        forum_queries = _build_forum_search_queries(ev_long, kws, ev_long["tag"])
+        self.assertEqual(forum_queries[0], "健保補充保費門檻 股利課徵標準")
+
+        # Threads 查詢會組合前兩個關鍵詞
+        captured_threads_urls: list[str] = []
+
+        def fake_threads_req(url: str, **kwargs):
+            captured_threads_urls.append(url)
+            return {"data": []}
+
+        with patch.dict("os.environ", {"THREADS_ACCESS_TOKEN": "tok_test"}, clear=False), \
+             patch("tools.tool_comments._threads_json_request", side_effect=fake_threads_req):
+            fetch_threads_hot_comments(ev_long)
+        self.assertTrue(captured_threads_urls)
+        self.assertIn("%20", captured_threads_urls[0])
+
+        # 2. 提示詞強化「高度相關性」最高權重 + user prompt 帶事件脈絡與留言時間
+        repo_root = Path(__file__).resolve().parents[2]
+        zh_prompt = (repo_root / "profiles" / "zh-tw" / "prompts" / "comment_filter.md").read_text(encoding="utf-8")
+        en_prompt = (repo_root / "prompts" / "comment_filter.md").read_text(encoding="utf-8")
+        self.assertIn("最高權重", zh_prompt)
+        self.assertIn("事件精準對應", zh_prompt)
+        self.assertIn("時間與脈絡一致", zh_prompt)
+        self.assertIn("STRICT EVENT-SPECIFIC RELEVANCE", en_prompt)
+        self.assertIn("Exact event match", en_prompt)
+
+        now_dt = datetime(2026, 12, 30, 12, 0, tzinfo=timezone(timedelta(hours=8)))
+        recent_ts = (now_dt - timedelta(hours=3)).timestamp()
+        old_ts = (now_dt - timedelta(days=180)).timestamp()
+
+        candidates = [
+            {
+                "platform": "youtube",
+                "source_label": "YouTube · 公視",
+                "excerpt": "衛福部這次調整健保補充保費股利門檻，小資族每年配息影響應該很有感。",
+                "url": "https://www.youtube.com/watch?v=vidRecent01",
+                "likes": 5,
+                "posted_ts": recent_ts,
+            },
+            {
+                "platform": "ptt",
+                "source_label": "PTT Gossiping",
+                "excerpt": "半年前的健保補充保費舊聞討論，當時大家就覺得稅制應該要通盤檢討。",
+                "url": "https://www.ptt.cc/bbs/Gossiping/M.1750000000.A.111.html",
+                "likes": 50,
+                "posted_ts": old_ts,
+            },
+        ]
+        reg, ordered_ids = build_comment_registry(candidates)
+        user_prompt = _format_comment_filter_prompt(ev_long, reg, ordered_ids)
+        self.assertIn("新聞分類：政策", user_prompt)
+        self.assertIn("比對關鍵詞：", user_prompt)
+        self.assertIn("新聞時間：2026-12-30 10:00", user_prompt)
+        self.assertIn("高度相關性", user_prompt)
+        self.assertIn("小時前", user_prompt)
+
+        # 3. 留言日期解析與權重計算
+        self.assertIsNotNone(_parse_comment_timestamp("3 小時前", now_ts=now_dt.timestamp()))
+        self.assertIsNotNone(_parse_comment_timestamp("2 days ago", now_ts=now_dt.timestamp()))
+        self.assertIsNotNone(_parse_comment_timestamp("Mon, 28 Dec 2026 08:00:00 GMT", now_ts=now_dt.timestamp()))
+        self.assertIsNotNone(_parse_comment_timestamp("/bbs/Gossiping/M.1767000000.A.ABC.html", now_ts=now_dt.timestamp()))
+        self.assertIsNotNone(_parse_comment_timestamp("2026-12-29T10:00:00Z", now_ts=now_dt.timestamp()))
+        self.assertGreater(
+            _compute_comment_recency_bonus(recent_ts, ref_ts=now_dt.timestamp()),
+            _compute_comment_recency_bonus(old_ts, ref_ts=now_dt.timestamp()),
+        )
+
+        # 4. 近期優先排序 + max_age_days 硬性淘汰過舊留言
+        reordered = _filter_comments_by_recency(
+            [candidates[1], candidates[0]],
+            ref_ts=now_dt.timestamp(),
+            max_age_days=90,
+            has_explicit_event_ts=True,
+        )
+        self.assertEqual(len(reordered), 1)
+        self.assertEqual(reordered[0]["platform"], "youtube")
+
+        no_cutoff = _filter_comments_by_recency(
+            [candidates[1], candidates[0]],
+            ref_ts=now_dt.timestamp(),
+            max_age_days=90,
+            has_explicit_event_ts=False,
+        )
+        self.assertEqual(len(no_cutoff), 2)
+        self.assertEqual(no_cutoff[0]["platform"], "youtube")
+
+        # 5. AI 過濾回傳結果不外洩內部 posted_ts 欄位
+        with patch(
+            "tools.tool_comments.call_gemma_semantic_judge",
+            return_value={"text": "{}", "data": {"kept_ids": ["YT1"]}, "usage": {"prompt_tokens": 10, "candidates_tokens": 5, "total_tokens": 15}},
+        ):
+            kept, _ = filter_comments_with_ai(ev_long, candidates[:1])
+        self.assertEqual(len(kept), 1)
+        self.assertNotIn("posted_ts", kept[0])
+        self.assertNotIn("posted_at", kept[0])
+
+        # 6. PTT 推文解析擷取 push-ipdatetime 並優先近期推文
+        ptt_recent_url = f"https://www.ptt.cc/bbs/Gossiping/M.{int(now_dt.timestamp())}.A.999.html"
+        ptt_html = f"""
+        <div class="push"><span class="hl push-tag">推</span><span class="f3 hl push-userid">old_user</span><span class="f3 push-content">: 這是很久以前留下的補充保費長篇意見討論內容</span><span class="push-ipdatetime"> 01/05 10:00</span></div>
+        <div class="push"><span class="hl push-tag">推</span><span class="f3 hl push-userid">new_user</span><span class="f3 push-content">: 這是今天剛發布的補充保費門檻最新意見內容</span><span class="push-ipdatetime"> 12/30 11:30</span></div>
+        """
+        ptt_parsed = parse_ptt_push_comments(
+            ptt_html,
+            post_url=ptt_recent_url,
+            post_title="健保補充保費門檻調整",
+            board="Gossiping",
+            max_per_post=2,
+        )
+        self.assertEqual(len(ptt_parsed), 2)
+        self.assertEqual(ptt_parsed[0]["author"], "new_user")
+        self.assertIn("posted_ts", ptt_parsed[0])
+
+        # 7. Dcard 留言解析納入 createdAt 近期權重
+        dcard_parsed = parse_dcard_comments_json(
+            [
+                {
+                    "content": "一年前討論的補充保費舊留言但按讚很多仍然不該壓過最新討論。",
+                    "likeCount": 40,
+                    "floor": 1,
+                    "createdAt": (now_dt - timedelta(days=400)).isoformat(),
+                },
+                {
+                    "content": "今天剛宣布的補充保費股利門檻調整對配息族影響真的很大。",
+                    "likeCount": 12,
+                    "floor": 2,
+                    "createdAt": (now_dt - timedelta(hours=2)).isoformat(),
+                },
+            ],
+            post_id="259999999",
+            forum="money",
+            post_title="健保補充保費門檻",
+            max_per_post=2,
+        )
+        self.assertEqual(len(dcard_parsed), 2)
+        self.assertTrue(dcard_parsed[0]["url"].endswith("#b2"))
+
+        # 8. config 預設含 max_comment_age_days=90
+        cfg = get_community_comments_config({"region": {"community_comments": {"enabled": True}}})
+        self.assertEqual(cfg["max_comment_age_days"], 90)
 
 
 if __name__ == "__main__":

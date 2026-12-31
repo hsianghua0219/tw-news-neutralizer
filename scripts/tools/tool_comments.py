@@ -16,6 +16,8 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import html
 import json
 import os
@@ -49,6 +51,7 @@ DEFAULT_MAX_PTT_BOARDS = 6
 DEFAULT_MAX_PTT_POSTS_PER_BOARD = 2
 DEFAULT_MAX_BAHAMUT_BOARDS = 2
 DEFAULT_MAX_DCARD_BOARDS = 5
+DEFAULT_MAX_COMMENT_AGE_DAYS = 90
 _PLURK_MIN_INTERVAL_SEC = 2.0
 _PLURK_COOLDOWN_SEC = 60.0
 _PLURK_LAST_REQ_TS = 0.0
@@ -228,6 +231,23 @@ _PTT_PUSH_RE = re.compile(
     r'<span\s+class="[^"]*push-content[^"]*">(.*?)</span>',
     re.DOTALL | re.IGNORECASE,
 )
+_PTT_POST_TS_RE = re.compile(r"/M\.(\d{9,11})\.A\.")
+_PTT_PUSH_IPDATETIME_RE = re.compile(
+    r'<span\s+class="[^"]*push-ipdatetime[^"]*">(.*?)</span>',
+    re.DOTALL | re.IGNORECASE,
+)
+_REL_TIME_ZH_RE = re.compile(
+    r"(\d+)\s*(秒|分鐘?|小時|時|天|日|週|周|個?月|年)前"
+)
+_REL_TIME_EN_RE = re.compile(
+    r"(\d+)\s*(second|sec|minute|min|hour|hr|day|week|wk|month|mo|year|yr)s?\s+ago",
+    re.IGNORECASE,
+)
+_ABS_DATETIME_YMD_RE = re.compile(
+    r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?)?"
+)
+_ABS_DATETIME_MD_RE = re.compile(r"(?<!\d)(\d{1,2})/(\d{1,2})\s+(\d{1,2}):(\d{2})(?!\d)")
+_TAIPEI_TZ = timezone(timedelta(hours=8))
 
 
 def _strip_html(raw: str) -> str:
@@ -463,6 +483,9 @@ def get_community_comments_config(cfg: dict[str, Any] | None = None) -> dict[str
         "max_bahamut_boards": _clamped_int("max_bahamut_boards", DEFAULT_MAX_BAHAMUT_BOARDS, 1, 4),
         "max_dcard_boards": _clamped_int("max_dcard_boards", DEFAULT_MAX_DCARD_BOARDS, 1, 10),
         "timeout_sec": _clamped_int("timeout_sec", 20, 5, 45),
+        "max_comment_age_days": _clamped_int(
+            "max_comment_age_days", DEFAULT_MAX_COMMENT_AGE_DAYS, 0, 3650
+        ),
         "followup_enabled": bool(raw.get("followup_enabled", True)),
         "followup_min_heat": {
             plat: _clamped_int_from(
@@ -482,6 +505,278 @@ def _extract_event_title(ev: dict[str, Any]) -> str:
         ev.get("title")
         or ((ev.get("primary") or {}).get("title") if isinstance(ev.get("primary"), dict) else "")
     )
+
+
+def _parse_comment_timestamp(
+    raw: Any,
+    *,
+    now_ts: float | None = None,
+    default_year: int | None = None,
+) -> float | None:
+    """將各平台時間格式（Unix epoch、ISO-8601、RFC-2822、PTT 檔名、中英文相對時間、MM/DD HH:MM）統一轉成 Unix 秒。"""
+    if raw is None or isinstance(raw, bool):
+        return None
+    ref = float(now_ts) if now_ts is not None else time.time()
+
+    if isinstance(raw, (int, float)):
+        ts = float(raw)
+        if ts > 1e12:
+            ts /= 1000.0
+        return ts if 946684800.0 <= ts <= ref + 86400.0 * 7 else None
+
+    s = normalize_comment_text(raw)
+    if not s:
+        return None
+
+    # 純數字字串（Unix 秒或毫秒、yt-dlp upload_date YYYYMMDD）
+    if re.fullmatch(r"\d{8}", s):
+        try:
+            dt = datetime(int(s[:4]), int(s[4:6]), int(s[6:8]), 12, 0, tzinfo=_TAIPEI_TZ)
+            return dt.timestamp()
+        except ValueError:
+            return None
+    if re.fullmatch(r"\d{9,13}(?:\.\d+)?", s):
+        try:
+            ts = float(s)
+            if ts > 1e12:
+                ts /= 1000.0
+            return ts if 946684800.0 <= ts <= ref + 86400.0 * 7 else None
+        except ValueError:
+            return None
+
+    # PTT 文章網址 /M.<epoch>.A.
+    m_ptt = _PTT_POST_TS_RE.search(s)
+    if m_ptt:
+        try:
+            ts = float(m_ptt.group(1))
+            if 946684800.0 <= ts <= ref + 86400.0 * 7:
+                return ts
+        except ValueError:
+            pass
+
+    # 相對時間（中文）
+    lower = s.lower()
+    if any(tok in s for tok in ("剛剛", "方才", "數秒前")):
+        return ref
+    if "just now" in lower or "moments ago" in lower:
+        return ref
+    ref_dt = datetime.fromtimestamp(ref, tz=_TAIPEI_TZ)
+    if "昨天" in s or "yesterday" in lower:
+        m_hm = re.search(r"(\d{1,2}):(\d{2})", s)
+        base = ref_dt - timedelta(days=1)
+        if m_hm:
+            try:
+                base = base.replace(hour=int(m_hm.group(1)), minute=int(m_hm.group(2)), second=0, microsecond=0)
+            except ValueError:
+                pass
+        return base.timestamp()
+    if "前天" in s:
+        m_hm = re.search(r"(\d{1,2}):(\d{2})", s)
+        base = ref_dt - timedelta(days=2)
+        if m_hm:
+            try:
+                base = base.replace(hour=int(m_hm.group(1)), minute=int(m_hm.group(2)), second=0, microsecond=0)
+            except ValueError:
+                pass
+        return base.timestamp()
+    if "今天" in s or "today" in lower:
+        m_hm = re.search(r"(\d{1,2}):(\d{2})", s)
+        if m_hm:
+            try:
+                return ref_dt.replace(hour=int(m_hm.group(1)), minute=int(m_hm.group(2)), second=0, microsecond=0).timestamp()
+            except ValueError:
+                pass
+        return ref
+
+    m_zh = _REL_TIME_ZH_RE.search(s)
+    if m_zh:
+        val = max(0, int(m_zh.group(1)))
+        unit = m_zh.group(2)
+        if unit == "秒":
+            delta = val
+        elif unit.startswith("分"):
+            delta = val * 60
+        elif unit in ("小時", "時"):
+            delta = val * 3600
+        elif unit in ("天", "日"):
+            delta = val * 86400
+        elif unit in ("週", "周"):
+            delta = val * 86400 * 7
+        elif "月" in unit:
+            delta = val * 86400 * 30
+        else:
+            delta = val * 86400 * 365
+        return max(946684800.0, ref - delta)
+
+    m_en = _REL_TIME_EN_RE.search(s)
+    if m_en:
+        val = max(0, int(m_en.group(1)))
+        unit = m_en.group(2).lower()
+        if unit.startswith("sec"):
+            delta = val
+        elif unit.startswith("min"):
+            delta = val * 60
+        elif unit.startswith(("hour", "hr")):
+            delta = val * 3600
+        elif unit.startswith("day"):
+            delta = val * 86400
+        elif unit.startswith(("week", "wk")):
+            delta = val * 86400 * 7
+        elif unit.startswith("mo"):
+            delta = val * 86400 * 30
+        else:
+            delta = val * 86400 * 365
+        return max(946684800.0, ref - delta)
+
+    # ISO-8601
+    try:
+        iso_cand = s[:-1] + "+00:00" if s.endswith("Z") else s
+        dt = datetime.fromisoformat(iso_cand)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=_TAIPEI_TZ)
+        ts = dt.timestamp()
+        if 946684800.0 <= ts <= ref + 86400.0 * 7:
+            return ts
+    except (ValueError, TypeError):
+        pass
+
+    # RFC-2822（Plurk posted、RSS pubDate）
+    try:
+        dt = parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        ts = dt.timestamp()
+        if 946684800.0 <= ts <= ref + 86400.0 * 7:
+            return ts
+    except (ValueError, TypeError, IndexError):
+        pass
+
+    # YYYY-MM-DD[ HH:MM[:SS]]
+    m_ymd = _ABS_DATETIME_YMD_RE.search(s)
+    if m_ymd:
+        try:
+            dt = datetime(
+                int(m_ymd.group(1)),
+                int(m_ymd.group(2)),
+                int(m_ymd.group(3)),
+                int(m_ymd.group(4) or 12),
+                int(m_ymd.group(5) or 0),
+                int(m_ymd.group(6) or 0),
+                tzinfo=_TAIPEI_TZ,
+            )
+            ts = dt.timestamp()
+            if 946684800.0 <= ts <= ref + 86400.0 * 7:
+                return ts
+        except ValueError:
+            pass
+
+    # MM/DD HH:MM（PTT 推文、巴哈姆特短日期）
+    m_md = _ABS_DATETIME_MD_RE.search(s)
+    if m_md:
+        yr = default_year if default_year is not None else ref_dt.year
+        try:
+            dt = datetime(yr, int(m_md.group(1)), int(m_md.group(2)), int(m_md.group(3)), int(m_md.group(4)), tzinfo=_TAIPEI_TZ)
+            # 若推文年份推算到未來超過 2 天，自動回退一年
+            if dt.timestamp() > ref + 86400.0 * 2:
+                dt = dt.replace(year=yr - 1)
+            return dt.timestamp()
+        except ValueError:
+            pass
+
+    return None
+
+
+def _extract_event_ref_ts(ev: dict[str, Any]) -> tuple[float, bool]:
+    """回傳 `(參考時間戳, 是否有明確新聞發布時間)`。"""
+    primary = ev.get("primary") if isinstance(ev.get("primary"), dict) else {}
+    for raw in (ev.get("published_at"), ev.get("updated_at"), primary.get("published_at"), primary.get("pubDate")):
+        ts = _parse_comment_timestamp(raw)
+        if ts is not None:
+            return ts, True
+    return time.time(), False
+
+
+def _compute_comment_recency_bonus(ts: float | None, *, ref_ts: float | None = None) -> int:
+    """依留言距參考時間的新舊程度給予權重加減分（近期加分、過舊扣分、無時間戳為 0）。"""
+    if ts is None:
+        return 0
+    ref = float(ref_ts) if ref_ts is not None else time.time()
+    age_days = max(0.0, (ref - float(ts)) / 86400.0)
+    if age_days <= 1.0:
+        return 25
+    if age_days <= 3.0:
+        return 18
+    if age_days <= 7.0:
+        return 10
+    if age_days <= 30.0:
+        return 2
+    if age_days <= 90.0:
+        return -10
+    if age_days <= 365.0:
+        return -25
+    return -40
+
+
+def _format_comment_age_label(ts: float | None, *, ref_ts: float | None = None) -> str:
+    """將留言時間戳轉為精簡中文時間標籤，供 AI 審核參考時間一致性。"""
+    if ts is None:
+        return ""
+    ref = float(ref_ts) if ref_ts is not None else time.time()
+    diff_sec = ref - float(ts)
+    if diff_sec < 0:
+        return datetime.fromtimestamp(float(ts), tz=_TAIPEI_TZ).strftime("%Y-%m-%d")
+    if diff_sec < 3600:
+        return f"{max(1, int(diff_sec // 60))}分鐘前"
+    if diff_sec < 86400:
+        return f"{max(1, int(diff_sec // 3600))}小時前"
+    days = int(diff_sec // 86400)
+    if days <= 30:
+        return f"{days}天前"
+    return datetime.fromtimestamp(float(ts), tz=_TAIPEI_TZ).strftime("%Y-%m-%d")
+
+
+def _filter_comments_by_recency(
+    items: list[dict[str, Any]],
+    *,
+    ref_ts: float | None = None,
+    max_age_days: int = DEFAULT_MAX_COMMENT_AGE_DAYS,
+    has_explicit_event_ts: bool = False,
+    force_cutoff: bool = False,
+) -> list[dict[str, Any]]:
+    """
+    留言日期權重篩選與排序：
+    - 啟用 `max_age_days > 0` 且（新聞具備明確發布時間或 `force_cutoff=True`）時，淘汰超過天數上限的過舊留言。
+    - 始終依「近期權重 + 熱度」重新排序，讓近期留言優先送入 AI 審核。
+    """
+    if not items:
+        return []
+    ref = float(ref_ts) if ref_ts is not None else time.time()
+    apply_cutoff = int(max_age_days or 0) > 0 and (has_explicit_event_ts or force_cutoff)
+    cutoff_sec = int(max_age_days) * 86400.0 if apply_cutoff else 0.0
+
+    ranked: list[tuple[float, int, dict[str, Any]]] = []
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            continue
+        raw_ts = item.get("posted_ts")
+        ts = float(raw_ts) if isinstance(raw_ts, (int, float)) else _parse_comment_timestamp(item.get("posted_at"), now_ts=ref)
+        if apply_cutoff and ts is not None and (ref - ts) > cutoff_sec:
+            continue
+        recency = _compute_comment_recency_bonus(ts, ref_ts=ref)
+        try:
+            likes = max(0, int(item.get("likes") or 0))
+        except (TypeError, ValueError):
+            likes = 0
+        # 保留原有平台順序的微弱穩定性，同時讓近期權重明顯優先
+        priority = recency * 10.0 + min(300.0, likes * 0.5) - idx * 0.01
+        ranked.append((priority, idx, item))
+    ranked.sort(key=lambda pair: pair[0], reverse=True)
+    return [row for _, _, row in ranked]
+
+
+def _strip_internal_comment_fields(item: dict[str, Any]) -> dict[str, Any]:
+    """移除僅供排序與提示詞審核使用的內部時間欄位，避免污染最終輸出 JSON schema。"""
+    return {k: v for k, v in item.items() if k not in ("posted_ts", "posted_at")}
 
 
 def _comment_dedup_key(text: str, length: int = 32) -> str:
@@ -569,8 +864,8 @@ def _strip_formal_news_suffix(term: str) -> str:
     return cleaned
 
 
-def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]:
-    """從新聞事件抽取精簡且具區辨力的搜尋關鍵詞。"""
+def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 6) -> list[str]:
+    """從新聞事件抽取較完整且具區辨力的搜尋關鍵詞。"""
     title = _extract_event_title(ev)
     # 優先使用上游明確提供的搜尋關鍵詞（若存在）
     explicit = [
@@ -586,8 +881,8 @@ def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]
             seen.add(cleaned.lower())
             tokens.append(cleaned)
 
-    # 從標題擷取 2-6 字關鍵中文詞片段與英數專名詞
-    for seg in re.findall(r"[\u4e00-\u9fff]{2,6}|[A-Za-z][A-Za-z0-9\-]{2,15}", title):
+    # 從標題擷取 2-10 字關鍵中文詞片段與 2-20 字英數專名詞，降低長標題誤切造成的語意失真
+    for seg in re.findall(r"[\u4e00-\u9fff]{2,10}|[A-Za-z][A-Za-z0-9\-]{2,20}", title):
         if seg.lower() in seen or seg in _STOP_QUERY_TOKENS:
             continue
         seen.add(seg.lower())
@@ -597,8 +892,8 @@ def _extract_event_keywords(ev: dict[str, Any], max_terms: int = 4) -> list[str]
     return tokens[:max_terms]
 
 
-def _build_match_terms(ev: dict[str, Any], max_terms: int = 4) -> tuple[list[str], str]:
-    """統一五平台共用的比對關鍵詞清單與新聞短標籤 `(match_terms, tag)`。"""
+def _build_match_terms(ev: dict[str, Any], max_terms: int = 6) -> tuple[list[str], str]:
+    """統一各平台共用的比對關鍵詞清單與新聞短標籤 `(match_terms, tag)`。"""
     keywords = _extract_event_keywords(ev, max_terms=max_terms)
     explicit_kws = [
         normalize_comment_text(k)
@@ -618,16 +913,16 @@ def _build_match_terms(ev: dict[str, Any], max_terms: int = 4) -> tuple[list[str
 
 def _build_dcard_search_queries(ev: dict[str, Any], match_terms: list[str], tag: str) -> list[str]:
     """
-    建立更貼近 Dcard 用戶口語習慣的精簡關鍵字清單：
-    - 優先挑選完整且精簡的實體詞（如「台積電」「電價」），避免把長詞硬切成殘片。
-    - 剝離公文／新聞尾綴（如「修正草案」「三讀」「計畫」「爭議」），降低搜不到的機率。
+    建立貼近 Dcard 用戶搜尋習慣且具事件辨識度的關鍵字清單：
+    - 優先保留完整實體／複合詞（支援至 12 字），避免過短詞撈出大量無關貼文。
+    - 剝離公文／新聞尾綴（如「修正草案」「三讀」「計畫」「爭議」），維持命中率。
     """
     queries: list[str] = []
     seen: set[str] = set()
 
     def _push(raw: str, *, allow_formal_word: bool = False) -> None:
         cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", normalize_comment_text(raw))
-        if not (2 <= len(cleaned) <= 6) or cleaned in _STOP_QUERY_TOKENS:
+        if not (2 <= len(cleaned) <= 12) or cleaned in _STOP_QUERY_TOKENS:
             return
         if not allow_formal_word and _FORMAL_NEWS_FRAGMENT_RE.search(cleaned):
             return
@@ -640,21 +935,21 @@ def _build_dcard_search_queries(ev: dict[str, Any], match_terms: list[str], tag:
     raw_pool: list[str] = [str(raw or "") for raw in explicit]
     if tag:
         raw_pool.append(tag)
-    # 僅在缺乏明確關鍵字與短標籤時才借用 match_terms（避免混入從長標題硬切出的殘片如「美國國防部發」）
+    # 僅在缺乏明確關鍵字與短標籤時才借用 match_terms（避免混入從長標題硬切出的殘片）
     if not raw_pool:
         raw_pool.extend(match_terms)
 
-    # 1. 第一優先：剝離尾綴後本身就是 2–6 字的完整乾淨核心詞
+    # 1. 第一優先：剝離尾綴後為 2–12 字的完整乾淨核心詞
     for raw in raw_pool:
         core = _strip_formal_news_suffix(raw)
-        if 2 <= len(core) <= 6:
+        if 2 <= len(core) <= 12:
             _push(core)
 
-    # 2. 若仍不足，從原始詞允許保留含政策名詞的 2–6 字短詞（例如「電價審議」）
+    # 2. 若仍不足，允許保留含政策名詞的 2–12 字詞（例如「電價審議條例」）
     if len(queries) < 2:
         for raw in raw_pool:
             core = _strip_formal_news_suffix(raw)
-            if 2 <= len(core) <= 6:
+            if 2 <= len(core) <= 12:
                 _push(core, allow_formal_word=True)
 
     # 3. 仍無任何候選時，才對標題做標點切詞或取長詞前段作為保底
@@ -662,15 +957,15 @@ def _build_dcard_search_queries(ev: dict[str, Any], match_terms: list[str], tag:
         title = _extract_event_title(ev)
         for chunk in re.split(r"[｜|／/：:「」『』【】（）()、，,。.！!？?\s]+", title):
             core = _strip_formal_news_suffix(chunk)
-            if 2 <= len(core) <= 6:
+            if 2 <= len(core) <= 12:
                 _push(core, allow_formal_word=True)
-            if len(queries) >= 3:
+            if len(queries) >= 4:
                 break
     if not queries:
         for raw in raw_pool:
             core = _strip_formal_news_suffix(raw)
             if len(core) >= 2:
-                _push(core[:4], allow_formal_word=True)
+                _push(core[:8], allow_formal_word=True)
                 if queries:
                     break
 
@@ -679,14 +974,14 @@ def _build_dcard_search_queries(ev: dict[str, Any], match_terms: list[str], tag:
 
 def _build_youtube_search_queries(ev: dict[str, Any]) -> list[str]:
     """
-    建立乾淨的 YouTube 搜尋詞清單（優先採用上游精簡 `search_keywords`，
-    避免中文標題無空白被硬切成無意義的 6 字碎片）。
+    建立較長且精準的 YouTube 搜尋詞清單（優先組合最多 3 個上游 `search_keywords`），
+    提高對應新聞影片精準度並降低無關影片混入機率。
     """
     queries: list[str] = []
     seen: set[str] = set()
 
     def _add(raw_q: str) -> None:
-        q = normalize_comment_text(raw_q)[:28].strip()
+        q = normalize_comment_text(raw_q)[:48].strip()
         if len(q) >= 2 and q.lower() not in seen:
             seen.add(q.lower())
             queries.append(q)
@@ -700,15 +995,21 @@ def _build_youtube_search_queries(ev: dict[str, Any]) -> list[str]:
         ]
         clean_explicit = [re.sub(r"\s+", " ", k) for k in clean_explicit if len(k) >= 2]
         if clean_explicit:
-            _add(" ".join(clean_explicit[:2]))
+            _add(" ".join(clean_explicit[:3]))
+            if len(clean_explicit) >= 2:
+                _add(" ".join(clean_explicit[:2]))
             if len(clean_explicit[0]) >= 2:
                 _add(clean_explicit[0])
 
     if tag and len(tag) >= 2 and tag not in _STOP_QUERY_TOKENS:
-        kws = _extract_event_keywords(ev, max_terms=2)
-        extra = next((kw for kw in kws if kw != tag and kw not in tag and tag not in kw), "")
-        if extra and len(f"{tag} {extra}") <= 22:
-            _add(f"{tag} {extra}")
+        kws = _extract_event_keywords(ev, max_terms=4)
+        extras = [kw for kw in kws if kw != tag and kw not in tag and tag not in kw][:2]
+        if extras:
+            combo = f"{tag} {' '.join(extras)}"
+            if len(combo) <= 40:
+                _add(combo)
+            elif len(f"{tag} {extras[0]}") <= 40:
+                _add(f"{tag} {extras[0]}")
         _add(tag)
 
     title = _extract_event_title(ev)
@@ -716,9 +1017,9 @@ def _build_youtube_search_queries(ev: dict[str, Any]) -> list[str]:
         cleaned_title = re.sub(r"[｜|／/：:「」『』【】（）()、，,。.！!？?]+", " ", title)
         cleaned_title = re.sub(r"\s+", " ", cleaned_title).strip()
         if cleaned_title:
-            _add(cleaned_title[:16].strip())
+            _add(cleaned_title[:32].strip())
 
-    return queries[:3]
+    return queries[:4]
 
 
 def _build_search_query(ev: dict[str, Any]) -> str:
@@ -1075,14 +1376,19 @@ def parse_youtube_innertube_comments(
         author_obj = cp.get("author") if isinstance(cp.get("author"), dict) else {}
         toolbar = cp.get("toolbar") if isinstance(cp.get("toolbar"), dict) else {}
         likes = _parse_youtube_like_count(toolbar.get("likeCountNotliked") or 0)
+        posted_ts = _parse_comment_timestamp(props.get("publishedTimeText") or "")
         raw_rows.append({
             "id": cid,
             "text": raw_text,
             "author": _sanitize_comment_author(author_obj.get("displayName") or ""),
             "likes": likes,
+            "posted_ts": posted_ts,
         })
 
-    raw_rows.sort(key=lambda x: x["likes"], reverse=True)
+    raw_rows.sort(
+        key=lambda x: x["likes"] + _compute_comment_recency_bonus(x.get("posted_ts")) * 5,
+        reverse=True,
+    )
     results: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
     for c in raw_rows:
@@ -1107,6 +1413,8 @@ def parse_youtube_innertube_comments(
         }
         if c.get("author"):
             entry["author"] = c["author"]
+        if c.get("posted_ts") is not None:
+            entry["posted_ts"] = c["posted_ts"]
         results.append(entry)
         if len(results) >= max_comments:
             break
@@ -1196,6 +1504,7 @@ def _extract_yt_dlp_comments_from_info(
     video_title = normalize_comment_text(info.get("title") or fallback_title)
     channel = normalize_comment_text(info.get("channel") or info.get("uploader") or "")
     raw_comments = info.get("comments") if isinstance(info.get("comments"), list) else []
+    video_fallback_ts = _parse_comment_timestamp(info.get("timestamp") or info.get("upload_date"))
 
     top_level: list[dict[str, Any]] = []
     for c in raw_comments:
@@ -1207,14 +1516,21 @@ def _extract_yt_dlp_comments_from_info(
         raw_text = str(c.get("text") or "").strip()
         if _is_low_signal_comment(raw_text, is_ptt=False):
             continue
+        c_ts = _parse_comment_timestamp(c.get("timestamp") or c.get("_time_text"))
+        if c_ts is None:
+            c_ts = video_fallback_ts
         top_level.append({
             "text": raw_text,
             "id": str(c.get("id") or "").strip(),
             "author": _sanitize_comment_author(c.get("author") or ""),
             "likes": _parse_youtube_like_count(c.get("like_count") or 0),
+            "posted_ts": c_ts,
         })
 
-    top_level.sort(key=lambda x: x["likes"], reverse=True)
+    top_level.sort(
+        key=lambda x: x["likes"] + _compute_comment_recency_bonus(x.get("posted_ts")) * 5,
+        reverse=True,
+    )
     out: list[dict[str, Any]] = []
     for c in top_level:
         excerpt, truncated = slice_comment_excerpt(c["text"], max_chars=snippet_max_chars)
@@ -1238,6 +1554,8 @@ def _extract_yt_dlp_comments_from_info(
         }
         if c.get("author"):
             entry["author"] = c["author"]
+        if c.get("posted_ts") is not None:
+            entry["posted_ts"] = c["posted_ts"]
         out.append(entry)
         if len(out) >= max_comments:
             break
@@ -1257,7 +1575,7 @@ def fetch_youtube_hot_comments(
     - 優先使用 `yt-dlp`（含 `--ignore-no-formats-error` 與 JS runtime 自動偵測）。
     - 若 `yt-dlp` 無法搜尋或留言擷取受阻，自動降級為直連 YouTube 搜尋 HTML + InnerTube API。
     """
-    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    match_terms, tag = _build_match_terms(ev, max_terms=6)
     candidate_videos: list[tuple[str, str, str]] = []
     seen_urls: set[str] = set()
 
@@ -1379,7 +1697,10 @@ def fetch_youtube_hot_comments(
         f"[社群留言] YouTube：候選影片={len(candidate_videos)}｜實查={attempted_videos}"
         f"｜yt-dlp={yt_dlp_hits}｜InnerTube={innertube_hits}｜保留={len(results)}"
     )
-    results.sort(key=lambda x: int(x.get("likes") or 0), reverse=True)
+    results.sort(
+        key=lambda x: int(x.get("likes") or 0) + _compute_comment_recency_bonus(x.get("posted_ts")) * 5,
+        reverse=True,
+    )
     return results[:max_comments]
 
 
@@ -1425,12 +1746,16 @@ def parse_ptt_search_results(html_text: str, board: str) -> list[dict[str, Any]]
         full_url = f"https://www.ptt.cc{rel_path}"
         if not is_safe_ptt_url(full_url):
             continue
-        posts.append({
+        post_entry: dict[str, Any] = {
             "board": board,
             "title": title,
             "url": full_url,
             "nrec": nrec,
-        })
+        }
+        post_ts = _parse_comment_timestamp(rel_path)
+        if post_ts is not None:
+            post_entry["posted_ts"] = post_ts
+        posts.append(post_entry)
     return posts
 
 
@@ -1451,6 +1776,8 @@ def parse_ptt_push_comments(
     if not html_text or not is_safe_ptt_url(post_url):
         return []
 
+    post_ts = _parse_comment_timestamp(post_url)
+    default_year = datetime.fromtimestamp(post_ts, tz=_TAIPEI_TZ).year if post_ts is not None else None
     grouped_pushes: list[dict[str, Any]] = []
     for m in _PTT_PUSH_RE.finditer(html_text):
         tag = _strip_html(m.group(1)).strip()
@@ -1462,6 +1789,14 @@ def parse_ptt_push_comments(
             raw_content = raw_content[1:].strip()
         if not raw_content:
             continue
+        tail_slice = html_text[m.end() : m.end() + 200]
+        end_div = tail_slice.find("</div>")
+        if end_div >= 0:
+            tail_slice = tail_slice[:end_div]
+        m_dt = _PTT_PUSH_IPDATETIME_RE.search(tail_slice)
+        push_ts = _parse_comment_timestamp(_strip_html(m_dt.group(1)), default_year=default_year) if m_dt else None
+        if push_ts is None:
+            push_ts = post_ts
         # 若為同帳號緊鄰且前則未滿 100 字的接續推文，視同同一段留言合併（上限仍會在切片時截斷於 100 字）
         if (
             grouped_pushes
@@ -1472,15 +1807,18 @@ def parse_ptt_push_comments(
         ):
             grouped_pushes[-1]["text"] = f"{grouped_pushes[-1]['text']} {raw_content}".strip()
             grouped_pushes[-1]["line_count"] += 1
+            if push_ts is not None:
+                grouped_pushes[-1]["posted_ts"] = push_ts
         else:
             grouped_pushes.append({
                 "userid": userid,
                 "tag": tag,
                 "text": raw_content,
                 "line_count": 1,
+                "posted_ts": push_ts,
             })
 
-    # 計算重複相似詞句出現次數作為熱度輔助，並優先保留「推」且具實質語意的留言
+    # 計算重複相似詞句出現次數作為熱度輔助，並優先保留「推」、具實質語意且較近期的留言
     text_counts = Counter(
         _comment_dedup_key(g["text"])
         for g in grouped_pushes
@@ -1501,11 +1839,13 @@ def parse_ptt_push_comments(
         if not dedup_key or dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
+        c_ts = g.get("posted_ts")
         score = (
             (3 if g["tag"] == "推" else 1)
             + min(3, g["line_count"])
             + min(3, text_counts.get(dedup_key, 1) - 1)
             + (2 if 14 <= len(excerpt) <= 100 else 0)
+            + _compute_comment_recency_bonus(c_ts)
         )
         ptt_entry: dict[str, Any] = {
             "platform": "ptt",
@@ -1519,6 +1859,8 @@ def parse_ptt_push_comments(
         author = _sanitize_comment_author(g.get("userid") or "")
         if author:
             ptt_entry["author"] = author
+        if c_ts is not None:
+            ptt_entry["posted_ts"] = c_ts
         candidates.append((score, ptt_entry))
 
     candidates.sort(key=lambda pair: pair[0], reverse=True)
@@ -1526,18 +1868,70 @@ def parse_ptt_push_comments(
 
 
 def _pick_forum_search_term(ev: dict[str, Any], keywords: list[str], tag: str) -> str:
-    """選擇適合台灣論壇／社群搜尋的精簡關鍵字（優先使用短 `tag` 或明確 `search_keywords`）。"""
+    """選擇適合論壇／社群搜尋的完整關鍵字（優先使用明確 `search_keywords`，放寬至 16 字）。"""
     explicit = ev.get("search_keywords")
     if isinstance(explicit, list):
         for raw_k in explicit:
             cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", normalize_comment_text(raw_k))
-            if 2 <= len(cleaned) <= 10 and cleaned not in _STOP_QUERY_TOKENS:
+            if 2 <= len(cleaned) <= 16 and cleaned not in _STOP_QUERY_TOKENS:
                 return cleaned
-    if 2 <= len(tag) <= 6 and tag not in _STOP_QUERY_TOKENS:
+    if 2 <= len(tag) <= 10 and tag not in _STOP_QUERY_TOKENS:
         return tag
     if keywords:
         return keywords[0]
     return tag
+
+
+def _build_forum_search_queries(
+    ev: dict[str, Any],
+    keywords: list[str],
+    tag: str,
+    *,
+    max_queries: int = 3,
+    max_len: int = 26,
+) -> list[str]:
+    """
+    建立由長而精準到短而保底的論壇搜尋詞清單：
+    1. 多詞組合查詢（例如「電價審議 立法院」），提高事件精準度。
+    2. 單一完整關鍵詞（最長 16 字）。
+    3. 剝離新聞尾綴後的核心詞作為最終保底。
+    """
+    queries: list[str] = []
+    seen: set[str] = set()
+
+    def _add(raw_q: str) -> None:
+        q = normalize_comment_text(raw_q)[:max_len].strip()
+        if len(q) >= 2 and q not in _STOP_QUERY_TOKENS and q.lower() not in seen:
+            seen.add(q.lower())
+            queries.append(q)
+
+    clean_terms: list[str] = []
+    term_seen: set[str] = set()
+    explicit = ev.get("search_keywords") if isinstance(ev.get("search_keywords"), list) else []
+    for raw_k in [*explicit, tag, *keywords]:
+        cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9\-]", "", normalize_comment_text(raw_k))
+        if 2 <= len(cleaned) <= 16 and cleaned not in _STOP_QUERY_TOKENS and cleaned.lower() not in term_seen:
+            term_seen.add(cleaned.lower())
+            clean_terms.append(cleaned)
+
+    if len(clean_terms) >= 2:
+        t1, t2 = clean_terms[0], clean_terms[1]
+        if t1 not in t2 and t2 not in t1 and len(f"{t1} {t2}") <= max_len:
+            _add(f"{t1} {t2}")
+
+    primary = _pick_forum_search_term(ev, keywords, tag)
+    if primary:
+        _add(primary)
+        stripped = _strip_formal_news_suffix(primary)
+        if stripped and stripped != primary and len(stripped) >= 2:
+            _add(stripped)
+
+    for term in clean_terms:
+        if len(queries) >= max_queries:
+            break
+        _add(term)
+
+    return queries[:max_queries]
 
 
 def fetch_ptt_hot_comments(
@@ -1552,17 +1946,14 @@ def fetch_ptt_hot_comments(
 ) -> list[dict[str, Any]]:
     """
     依新聞分類動態排序 PTT 多看板並交錯取樣：
-    - 避免被單一看板（如 Gossiping）單篇文章塞滿全部名額。
-    - 若原搜尋詞無結果，會自動嘗試剝離新聞尾綴後的核心詞。
+    - 優先以較長的多詞組合查詢精準命中事件，無結果時才退回單詞／去尾綴核心詞。
+    - 避免被單一看板（如 Gossiping）單篇文章塞滿全部名額，並納入發文日期近期權重。
     """
-    match_terms, tag = _build_match_terms(ev, max_terms=4)
-    search_term = _pick_forum_search_term(ev, match_terms, tag)
-    if not search_term or len(search_term) < 2:
+    match_terms, tag = _build_match_terms(ev, max_terms=6)
+    search_terms = _build_forum_search_queries(ev, match_terms, tag, max_queries=3, max_len=26)
+    if not search_terms:
         return []
-    fallback_term = _strip_formal_news_suffix(search_term)
-    search_terms = [search_term]
-    if fallback_term and fallback_term != search_term and len(fallback_term) >= 2:
-        search_terms.append(fallback_term)
+    search_term = search_terms[0]
 
     valid_boards = [b.strip() for b in boards if _SAFE_BOARD_RE.fullmatch(str(b or "").strip())]
     prioritized_boards = _prioritize_boards_by_category(
@@ -1588,7 +1979,8 @@ def fetch_ptt_hot_comments(
                 overlap = _extract_keyword_overlap_score(post["title"], term_terms, tag=tag)
                 if overlap <= 0:
                     continue
-                rank_score = overlap * 10 + min(100, int(post.get("nrec") or 0))
+                recency = _compute_comment_recency_bonus(post.get("posted_ts"))
+                rank_score = overlap * 10 + min(100, int(post.get("nrec") or 0)) + recency
                 scored_board.append((rank_score, post))
             if scored_board:
                 scored_board.sort(key=lambda row: row[0], reverse=True)
@@ -1738,8 +2130,14 @@ def parse_plurk_search_results(
         if nick.lower() != "anonymous":
             author = _sanitize_comment_author(disp or nick)
 
+        posted_ts = _parse_comment_timestamp(p.get("posted") or "")
         engagement = fav * 2 + rp * 2 + min(20, resp_cnt)
-        score = overlap * 10 + engagement + (2 if 14 <= len(excerpt) <= 100 else 0)
+        score = (
+            overlap * 10
+            + engagement
+            + (2 if 14 <= len(excerpt) <= 100 else 0)
+            + _compute_comment_recency_bonus(posted_ts)
+        )
         entry: dict[str, Any] = {
             "platform": "plurk",
             "source_label": "Plurk 噗浪",
@@ -1751,6 +2149,8 @@ def parse_plurk_search_results(
         }
         if author:
             entry["author"] = author
+        if posted_ts is not None:
+            entry["posted_ts"] = posted_ts
         scored.append((score, entry))
 
     scored.sort(key=lambda pair: pair[0], reverse=True)
@@ -1772,8 +2172,9 @@ def fetch_plurk_hot_comments(
         print(f"[診斷] Plurk 冷卻中（剩約 {remain}s），本次略過")
         return []
 
-    match_terms, tag = _build_match_terms(ev, max_terms=4)
-    search_term = _pick_forum_search_term(ev, match_terms, tag)
+    match_terms, tag = _build_match_terms(ev, max_terms=6)
+    plurk_queries = _build_forum_search_queries(ev, match_terms, tag, max_queries=2, max_len=24)
+    search_term = plurk_queries[0] if plurk_queries else ""
     if not search_term or len(search_term) < 2:
         return []
 
@@ -1908,7 +2309,22 @@ def parse_bahamut_comments(
             continue
         seen_texts.add(dedup_key)
         author = _sanitize_comment_author(_strip_html(raw_user))
-        score = (10 if is_hot else 1) + (2 if 14 <= len(excerpt) <= 100 else 0)
+        m_baha_ts = re.search(
+            r'(?:data-tip|title)="([^"]*(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}/\d{1,2}\s+\d{1,2}:\d{2}|昨天|前天|今天|前)[^"]*)"|'
+            r'<[^>]*class="[^"]*(?:edittime|comment_time|posttime|date)[^"]*"[^>]*>(.*?)</',
+            raw_article,
+            re.DOTALL | re.IGNORECASE,
+        )
+        baha_ts = (
+            _parse_comment_timestamp(_strip_html(m_baha_ts.group(1) or m_baha_ts.group(2) or ""))
+            if m_baha_ts
+            else None
+        )
+        score = (
+            (10 if is_hot else 1)
+            + (2 if 14 <= len(excerpt) <= 100 else 0)
+            + _compute_comment_recency_bonus(baha_ts)
+        )
         entry: dict[str, Any] = {
             "platform": "bahamut",
             "source_label": f"巴哈姆特 · {board_label}" if board_label else "巴哈姆特",
@@ -1920,6 +2336,8 @@ def parse_bahamut_comments(
         }
         if author:
             entry["author"] = author
+        if baha_ts is not None:
+            entry["posted_ts"] = baha_ts
         scored.append((score, entry))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [row for _, row in scored[:max_per_post]]
@@ -1934,10 +2352,10 @@ def fetch_bahamut_hot_comments(
     snippet_max_chars: int = MAX_COMMENT_SNIPPET_CHARS,
     timeout_sec: int = 10,
 ) -> list[dict[str, Any]]:
-    """搜尋巴哈姆特公開非限制級看板並擷取 HOT 熱門留言候選。"""
-    match_terms, tag = _build_match_terms(ev, max_terms=4)
-    search_term = _pick_forum_search_term(ev, match_terms, tag)
-    if not search_term or len(search_term) < 2:
+    """搜尋巴哈姆特公開非限制級看板並擷取 HOT 熱門留言候選（優先長複合查詢詞）。"""
+    match_terms, tag = _build_match_terms(ev, max_terms=6)
+    search_terms = _build_forum_search_queries(ev, match_terms, tag, max_queries=3, max_len=24)
+    if not search_terms:
         return []
 
     prioritized_boards = _prioritize_boards_by_category(
@@ -1946,21 +2364,24 @@ def fetch_bahamut_hot_comments(
         _BAHAMUT_CATEGORY_BOARDS,
     )
     matched_posts: list[tuple[int, dict[str, Any]]] = []
-    for raw_bsn in prioritized_boards[:max_boards]:
-        try:
-            bsn = int(raw_bsn)
-        except (TypeError, ValueError):
-            continue
-        search_url = f"https://forum.gamer.com.tw/search.php?bsn={bsn}&q={quote(search_term)}"
-        search_html = _fetch_bahamut_html(search_url, timeout_sec=timeout_sec)
-        if not search_html:
-            continue
-        posts = parse_bahamut_search_results(search_html, bsn=bsn)
-        for post in posts:
-            overlap = _extract_keyword_overlap_score(post["title"], match_terms, tag=tag)
-            if overlap <= 0:
+    for search_term in search_terms:
+        for raw_bsn in prioritized_boards[:max_boards]:
+            try:
+                bsn = int(raw_bsn)
+            except (TypeError, ValueError):
                 continue
-            matched_posts.append((overlap, post))
+            search_url = f"https://forum.gamer.com.tw/search.php?bsn={bsn}&q={quote(search_term)}"
+            search_html = _fetch_bahamut_html(search_url, timeout_sec=timeout_sec)
+            if not search_html:
+                continue
+            posts = parse_bahamut_search_results(search_html, bsn=bsn)
+            for post in posts:
+                overlap = _extract_keyword_overlap_score(post["title"], match_terms, tag=tag)
+                if overlap <= 0:
+                    continue
+                matched_posts.append((overlap, post))
+        if matched_posts:
+            break
 
     matched_posts.sort(key=lambda row: row[0], reverse=True)
     results: list[dict[str, Any]] = []
@@ -2151,10 +2572,14 @@ def parse_dcard_comments_json(
             "likeCount": like_count,
             "floor": floor,
             "author": author,
+            "posted_ts": _parse_comment_timestamp(c.get("createdAt") or c.get("updatedAt") or ""),
         })
 
-    # 依 likeCount 愛心數降冪排序
-    rows.sort(key=lambda x: (x["likeCount"], len(x["content"])), reverse=True)
+    # 依愛心數＋近期日期權重降冪排序
+    rows.sort(
+        key=lambda x: (x["likeCount"] + _compute_comment_recency_bonus(x.get("posted_ts")) * 2, len(x["content"])),
+        reverse=True,
+    )
 
     results: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
@@ -2180,6 +2605,8 @@ def parse_dcard_comments_json(
         }
         if r["author"]:
             entry["author"] = r["author"]
+        if r.get("posted_ts") is not None:
+            entry["posted_ts"] = r["posted_ts"]
         results.append(entry)
         if len(results) >= max_per_post:
             break
@@ -2264,8 +2691,10 @@ def parse_dcard_bing_news_rss(
         m_t = re.search(r"<title>(.*?)</title>", blk, re.DOTALL | re.IGNORECASE)
         m_l = re.search(r"<link>(.*?)</link>", blk, re.DOTALL | re.IGNORECASE)
         m_d = re.search(r"<description>(.*?)</description>", blk, re.DOTALL | re.IGNORECASE)
+        m_p = re.search(r"<pubDate>(.*?)</pubDate>", blk, re.DOTALL | re.IGNORECASE)
         title = _strip_html(m_t.group(1)) if m_t else ""
         desc = _strip_html(m_d.group(1)) if m_d else ""
+        pub_ts = _parse_comment_timestamp(_strip_html(m_p.group(1))) if m_p else None
         raw_link = _decode_bing_redirect_url(m_l.group(1) if m_l else "")
         if not raw_link or not is_safe_dcard_cited_news_url(raw_link):
             continue
@@ -2287,7 +2716,7 @@ def parse_dcard_bing_news_rss(
         if not dedup_key or dedup_key in seen_texts:
             continue
         seen_texts.add(dedup_key)
-        scored.append((overlap, {
+        entry: dict[str, Any] = {
             "platform": "dcard",
             "source_label": "Dcard 轉引",
             "excerpt": excerpt,
@@ -2295,7 +2724,11 @@ def parse_dcard_bing_news_rss(
             "url": raw_link,
             "title": normalize_comment_text(title)[:80],
             "likes": 1,
-        }))
+        }
+        if pub_ts is not None:
+            entry["posted_ts"] = pub_ts
+        score = overlap * 10 + _compute_comment_recency_bonus(pub_ts)
+        scored.append((score, entry))
 
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [row for _, row in scored[:max_items]]
@@ -2318,11 +2751,18 @@ def fetch_dcard_hot_comments(
     3. 依文章 ID 呼叫 `.../service/api/v2/posts/{id}/comments?popular=true`（受阻時可選 Playwright 攔截），並依 `likeCount` 降冪排序。
     4. 若 Cloudflare 全面擋下直連，輪替查詢 Bing News RSS（`Dcard` / `卡友` / `Dcard 網友`）擷取明確轉引片段。
     """
-    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    match_terms, tag = _build_match_terms(ev, max_terms=6)
     dcard_queries = _build_dcard_search_queries(ev, match_terms, tag)
     if not dcard_queries:
         return []
     overlap_terms = [*match_terms, *[q for q in dcard_queries if q not in match_terms]]
+    # 搜尋 API 與搜尋引擎優先使用較長的多詞組合，提高事件精準度
+    dcard_search_terms: list[str] = []
+    if len(dcard_queries) >= 2:
+        combo = f"{dcard_queries[0]} {dcard_queries[1]}"[:28].strip()
+        if combo not in dcard_queries:
+            dcard_search_terms.append(combo)
+    dcard_search_terms.extend(dcard_queries)
 
     candidate_posts: list[tuple[int, dict[str, str]]] = []
     seen_pids: set[str] = set()
@@ -2345,9 +2785,9 @@ def fetch_dcard_hot_comments(
             "url": post_url,
         }))
 
-    # 1A. Dcard v2 搜尋 API（多組口語化關鍵字輪替）
-    used_query = dcard_queries[0]
-    for q in dcard_queries[:2]:
+    # 1A. Dcard v2 搜尋 API（優先組合關鍵字，再退回單詞）
+    used_query = dcard_search_terms[0]
+    for q in dcard_search_terms[:2]:
         used_query = q
         search_api_url = f"https://www.dcard.tw/service/api/v2/search/posts?query={quote(q)}&limit=10"
         api_posts = _dcard_http_get(search_api_url, timeout_sec=timeout_sec, expect_json=True)
@@ -2359,7 +2799,8 @@ def fetch_dcard_hot_comments(
                 forum = str(p.get("forumAlias") or "trending").strip()
                 title = str(p.get("title") or "").strip()
                 likes = int(p.get("likeCount") or 0) if str(p.get("likeCount") or "").isdigit() else 0
-                _add_post(pid, forum, title, f"https://www.dcard.tw/f/{forum}/p/{pid}", bonus=min(20, likes // 5))
+                recency = _compute_comment_recency_bonus(_parse_comment_timestamp(p.get("createdAt") or p.get("updatedAt") or ""))
+                _add_post(pid, forum, title, f"https://www.dcard.tw/f/{forum}/p/{pid}", bonus=min(20, likes // 5) + recency)
         if candidate_posts:
             break
 
@@ -2392,7 +2833,7 @@ def fetch_dcard_hot_comments(
 
     # 2. 第三方搜尋引擎（Bing / DuckDuckGo）挖掘 Dcard 文章 ID
     if not candidate_posts:
-        for q in dcard_queries[:2]:
+        for q in dcard_search_terms[:2]:
             for engine_url in (
                 f"https://www.bing.com/search?mkt=zh-TW&setlang=zh-Hant&q={quote(f'site:dcard.tw/f {q}')}",
                 f"https://html.duckduckgo.com/html/?q={quote(f'site:dcard.tw/f {q}')}",
@@ -2469,10 +2910,13 @@ def fetch_dcard_hot_comments(
                 break
 
     print(
-        f"[社群留言] Dcard：查詢={used_query}｜候選詞={','.join(dcard_queries)}｜候選貼文={len(candidate_posts)}"
+        f"[社群留言] Dcard：查詢={used_query}｜候選詞={','.join(dcard_search_terms)}｜候選貼文={len(candidate_posts)}"
         f"｜API={via_api}｜Playwright={via_playwright}｜新聞轉引={via_news}｜保留={len(results)}"
     )
-    results.sort(key=lambda x: int(x.get("likes") or 0), reverse=True)
+    results.sort(
+        key=lambda x: int(x.get("likes") or 0) + _compute_comment_recency_bonus(x.get("posted_ts")) * 2,
+        reverse=True,
+    )
     return results[:max_comments]
 
 
@@ -2566,7 +3010,17 @@ def _finalize_threads_entries(
         author = _clean_threads_author(r.get("author") or "")
         if author:
             entry["author"] = author
-        score = overlap * 10 + min(40, likes // 2 + replies + reposts) + (2 if 14 <= len(excerpt) <= 100 else 0)
+        posted_ts = r.get("posted_ts")
+        if not isinstance(posted_ts, (int, float)):
+            posted_ts = _parse_comment_timestamp(r.get("posted_at"))
+        if posted_ts is not None:
+            entry["posted_ts"] = float(posted_ts)
+        score = (
+            overlap * 10
+            + min(40, likes // 2 + replies + reposts)
+            + (2 if 14 <= len(excerpt) <= 100 else 0)
+            + _compute_comment_recency_bonus(posted_ts)
+        )
         scored.append((score, entry))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [row for _, row in scored[:max_items]]
@@ -2606,6 +3060,7 @@ def parse_threads_official_results(
             "likes": _extract_threads_int(item.get("like_count") or item.get("likes") or 0),
             "replies": 1 if item.get("has_replies") else _extract_threads_int(item.get("reply_count") or 0),
             "reposts": _extract_threads_int(item.get("repost_count") or 0),
+            "posted_ts": _parse_comment_timestamp(item.get("timestamp") or item.get("created_at") or ""),
         })
     return _finalize_threads_entries(
         rows,
@@ -2707,6 +3162,16 @@ def parse_threads_third_party_results(
             or tp_info.get("repost_count")
             or 0
         )
+        raw_ts = (
+            post_obj.get("timestamp")
+            or post_obj.get("taken_at")
+            or post_obj.get("created_at")
+            or post_obj.get("createdAt")
+            or item.get("timestamp")
+            or item.get("taken_at")
+            or item.get("created_at")
+            or ""
+        )
         rows.append({
             "text": str(raw_text or "").strip(),
             "url": url,
@@ -2714,6 +3179,7 @@ def parse_threads_third_party_results(
             "likes": likes,
             "replies": replies,
             "reposts": reposts,
+            "posted_ts": _parse_comment_timestamp(raw_ts),
         })
     return _finalize_threads_entries(
         rows,
@@ -2743,11 +3209,12 @@ def fetch_threads_hot_comments(
     if not (official_token or sc_api_key or apify_token):
         return []
 
-    match_terms, tag = _build_match_terms(ev, max_terms=4)
+    match_terms, tag = _build_match_terms(ev, max_terms=6)
     queries = _build_dcard_search_queries(ev, match_terms, tag)
     if not queries:
         return []
-    search_term = queries[0]
+    # 優先組合前 2 個關鍵詞提升 Threads 搜尋精準度
+    search_term = " ".join(queries[:2])[:28].strip() if len(queries) >= 2 else queries[0]
     overlap_terms = [*match_terms, *[q for q in queries if q not in match_terms]]
 
     results: list[dict[str, Any]] = []
@@ -2951,6 +3418,9 @@ def build_comment_registry(
         author = _sanitize_comment_author(item.get("author") or "")
         if author:
             reg_entry["author"] = author
+        raw_ts = item.get("posted_ts")
+        if isinstance(raw_ts, (int, float)):
+            reg_entry["posted_ts"] = float(raw_ts)
         registry[cid] = reg_entry
         ordered_ids.append(cid)
         used_chars += len(excerpt)
@@ -2967,18 +3437,37 @@ def _format_comment_filter_prompt(
     title = normalize_comment_text(ev.get("title") or primary.get("title") or "")
     context = compact_text(
         str(ev.get("digest") or primary.get("summary") or ""),
-        max_chars=220,
+        max_chars=260,
     )
+    category = normalize_comment_text(ev.get("category") or "")
+    tag = normalize_comment_text(ev.get("tag") or "")
+    match_terms, _ = _build_match_terms(ev, max_terms=6)
+    ref_ts, has_event_ts = _extract_event_ref_ts(ev)
+
     lines = [
         f"新聞標題：{title}",
     ]
+    if category:
+        lines.append(f"新聞分類：{category}")
+    if tag:
+        lines.append(f"新聞標籤：{tag}")
+    if match_terms:
+        lines.append(f"比對關鍵詞：{'、'.join(match_terms[:6])}")
+    if has_event_ts:
+        lines.append(f"新聞時間：{datetime.fromtimestamp(ref_ts, tz=_TAIPEI_TZ).strftime('%Y-%m-%d %H:%M')}")
     if context:
         lines.append(f"新聞摘要：{context}")
+    lines.append(
+        "\n審核重點提醒：請以「高度相關性」為最高權重，只保留明確針對上述具體事件本身發表討論的留言；"
+        "凡僅泛談大主題、只撞到單一關鍵字、討論過去舊聞或無直接對應關係者，一律剔除。"
+    )
     lines.append("\n候選熱門留言（僅前百字原文，請勿改寫，僅回覆保留 ID 清單）：")
     for cid in ordered_ids:
         rec = registry[cid]
+        age_label = _format_comment_age_label(rec.get("posted_ts"), ref_ts=ref_ts)
+        meta = f"{rec['source_label']} | {age_label}" if age_label else rec["source_label"]
         # 以明確標籤包覆不可信外部留言，避免提示詞注入
-        lines.append(f"[{cid}] ({rec['source_label']}) 「{rec['excerpt']}」")
+        lines.append(f"[{cid}] ({meta}) 「{rec['excerpt']}」")
     return "\n".join(lines)
 
 
@@ -3044,7 +3533,7 @@ def filter_comments_with_ai(
             continue
         if cid in registry and cid not in seen_ids:
             seen_ids.add(cid)
-            kept_comments.append(dict(registry[cid]))
+            kept_comments.append(_strip_internal_comment_fields(registry[cid]))
 
     interleaved = _interleave_by_platform(kept_comments)
     kept_limit = int(max_kept) if max_kept and int(max_kept) > 0 else 0
@@ -3358,6 +3847,15 @@ def collect_and_filter_community_comments(
             )
         except Exception as exc:
             print(f"[警告] Threads 熱門貼文擷取略過：{exc}")
+
+    ref_ts, has_explicit_event_ts = _extract_event_ref_ts(ev)
+    max_age_days = max(0, int(cfg.get("max_comment_age_days", DEFAULT_MAX_COMMENT_AGE_DAYS) or 0))
+    yt_comments = _filter_comments_by_recency(yt_comments, ref_ts=ref_ts, max_age_days=max_age_days, has_explicit_event_ts=has_explicit_event_ts)
+    ptt_comments = _filter_comments_by_recency(ptt_comments, ref_ts=ref_ts, max_age_days=max_age_days, has_explicit_event_ts=has_explicit_event_ts)
+    plurk_comments = _filter_comments_by_recency(plurk_comments, ref_ts=ref_ts, max_age_days=max_age_days, has_explicit_event_ts=has_explicit_event_ts)
+    bahamut_comments = _filter_comments_by_recency(bahamut_comments, ref_ts=ref_ts, max_age_days=max_age_days, has_explicit_event_ts=has_explicit_event_ts)
+    dcard_comments = _filter_comments_by_recency(dcard_comments, ref_ts=ref_ts, max_age_days=max_age_days, has_explicit_event_ts=has_explicit_event_ts)
+    threads_comments = _filter_comments_by_recency(threads_comments, ref_ts=ref_ts, max_age_days=max_age_days, has_explicit_event_ts=has_explicit_event_ts)
 
     if followup_mode:
         heat_thresholds = (
