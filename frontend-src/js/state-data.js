@@ -1155,9 +1155,31 @@
     );
   }
 
+  function normalizeSourceUrlKey(rawUrl = "") {
+    const clean = String(rawUrl || "").trim();
+    if (!clean) return "";
+    return unwrapRedirectUrl(clean).replace(/\/+$/, "").toLowerCase();
+  }
+
+  function articleMatchesFp(article, targetFp) {
+    const clean = String(targetFp || "").trim();
+    if (!article || !clean) return false;
+    if (String(article.fp || "").trim() === clean) return true;
+    if (Array.isArray(article.merged_from_fps)) {
+      return article.merged_from_fps.some((mfp) => String(mfp || "").trim() === clean);
+    }
+    return false;
+  }
+
   function normalizeSources(detail) {
     const rawList = [];
     if (Array.isArray(detail?.external_links)) rawList.push(...detail.external_links);
+    if (detail?.primary_source && typeof detail.primary_source === "object") {
+      rawList.push(detail.primary_source);
+    }
+    if (detail?.primary && typeof detail.primary === "object") {
+      rawList.push(detail.primary);
+    }
     if (Array.isArray(detail?.sources)) {
       rawList.push(...detail.sources);
     } else if (detail?.sources && typeof detail.sources === "object") {
@@ -1168,28 +1190,47 @@
     if (Array.isArray(detail?.supplemental_refs)) rawList.push(...detail.supplemental_refs);
     if (Array.isArray(detail?.related_links)) rawList.push(...detail.related_links);
 
-    const seen = new Set();
+    const byKey = new Map();
     const out = [];
-    for (const s of rawList) {
+    for (const rawItem of rawList) {
+      const s = typeof rawItem === "string" ? { url: rawItem } : rawItem;
       if (!s || typeof s !== "object") continue;
-      const url = String(s.url || s.link || s.href || "").trim();
-      if (!isSafeHttpUrl(url)) continue;
-      const key = url.replace(/\/+$/, "").toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const rawUrl = String(s.url || s.link || s.href || "").trim();
+      if (!isSafeHttpUrl(rawUrl)) continue;
+      const unwrappedUrl = unwrapRedirectUrl(rawUrl);
+      const url = isSafeHttpUrl(unwrappedUrl) ? unwrappedUrl : rawUrl;
+      const key = normalizeSourceUrlKey(url);
+      if (!key) continue;
 
-      const title = String(s.title || s.headline || url).trim();
+      const rawTitle = String(s.title || s.headline || "").trim();
+      const title = rawTitle || url;
       const pubInfo = resolvePublisherInfo(s, url, title);
       const image = String(s.image || s.image_url || s.thumbnail || "").trim();
-
-      out.push({
-        publisherId: pubInfo.id || String(s.publisher_id || "").trim(),
+      const entry = {
+        publisherId: pubInfo.id || String(s.pid || s.publisher_id || "").trim(),
         source: pubInfo.displayName,
         title,
         url,
         publishedAt: String(s.published_at || "").trim(),
         image: isSafeHttpUrl(image) ? image : "",
-      });
+      };
+
+      const prev = byKey.get(key);
+      if (prev) {
+        if ((!prev.title || prev.title === prev.url) && rawTitle && rawTitle !== url) {
+          prev.title = rawTitle;
+        }
+        if ((!prev.publisherId && entry.publisherId) || (prev.source === "新聞來源" && entry.source !== "新聞來源")) {
+          prev.publisherId = entry.publisherId || prev.publisherId;
+          prev.source = entry.source || prev.source;
+        }
+        if (!prev.publishedAt && entry.publishedAt) prev.publishedAt = entry.publishedAt;
+        if (!prev.image && entry.image) prev.image = entry.image;
+        continue;
+      }
+
+      byKey.set(key, entry);
+      out.push(entry);
     }
     return out;
   }
@@ -1484,23 +1525,30 @@
       : [];
 
     for (const fp of [explicitFp, ...sourceFps].filter(Boolean)) {
-      const hit = editions.find((e) => String(e.fp || "").trim() === fp);
+      const hit = editions.find((e) => articleMatchesFp(e, fp));
       if (hit) {
         return {
           fp: String(hit.fp || ""),
           title: hit.title || "已生成正刊報導",
           publishedAt: hit.published_at || "",
+          articleFile: String(hit.article_file || "").trim(),
         };
       }
     }
 
     const explicitTitle = String(topic?.edition_title || topic?.linked_edition_title || "").trim();
     const topicTitle = String(topic?.issue_title || topic?.title || "").trim();
-    const topicUrls = new Set(normalizeSources(topic).map((s) => s.url.replace(/\/+$/, "").toLowerCase()));
+    const topicUrls = new Set(
+      normalizeSources(topic)
+        .map((s) => normalizeSourceUrlKey(s.url))
+        .filter(Boolean)
+    );
 
     for (const ed of editions) {
       const edSources = normalizeSources(ed);
-      const sharedUrl = edSources.find((s) => topicUrls.has(s.url.replace(/\/+$/, "").toLowerCase()));
+      const sharedUrl = topicUrls.size
+        ? edSources.find((s) => topicUrls.has(normalizeSourceUrlKey(s.url)))
+        : null;
       const titleMatch =
         (explicitTitle && String(ed.title || "").includes(explicitTitle)) ||
         (topicTitle &&
@@ -1512,6 +1560,7 @@
           fp: String(ed.fp || ""),
           title: ed.title || explicitTitle || topicTitle || "已生成正刊報導",
           publishedAt: ed.published_at || "",
+          articleFile: String(ed.article_file || "").trim(),
         };
       }
     }
@@ -3014,6 +3063,8 @@
     fetchJsonOrNull,
     loadSystemStatus,
     fetchGitHubRepoInfo,
+    normalizeSourceUrlKey,
+    articleMatchesFp,
     normalizeSources,
     normalizeStructuredPerspectives,
     parseTopicPerspectives,

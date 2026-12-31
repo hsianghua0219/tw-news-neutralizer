@@ -18,6 +18,8 @@
     formatFullEditionDate,
     getTaipeiTodayYYMMDD,
     getResetAnchorInfo,
+    normalizeSourceUrlKey,
+    articleMatchesFp,
     normalizeSources,
     normalizeStructuredPerspectives,
     parseTopicPerspectives,
@@ -344,9 +346,13 @@
 
   function renderTopicGeneratedEditionLink(edition) {
     if (!edition || !edition.fp) return "";
+    const safeFile =
+      typeof normalizeSafeArticleFile === "function"
+        ? normalizeSafeArticleFile(edition.articleFile || edition.article_file || "")
+        : "";
     return `
       <div class="topic-edition-jump-wrap">
-        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(edition.fp)}" data-open-edition-fp="${escapeHtml(edition.fp)}" title="${escapeHtml(edition.title)}">
+        <a class="topic-edition-jump-link" href="#edition-${escapeHtml(edition.fp)}" data-open-edition-fp="${escapeHtml(edition.fp)}"${safeFile ? ` data-open-edition-file="${escapeHtml(safeFile)}"` : ""} title="${escapeHtml(edition.title)}">
           <span class="topic-edition-badge">原始報導</span>
           <span class="topic-edition-title">${escapeHtml(edition.title)}</span>
           <span class="topic-edition-arrow" aria-hidden="true">→</span>
@@ -391,7 +397,8 @@
     const rowsHtml = missing
       .map((u) => {
         const note = String(u.note || u.update_note || "").trim();
-        const tsText = u.updated_at ? formatTime(u.updated_at) : "";
+        const rawTs = u.updated_at || u.at || "";
+        const tsText = rawTs ? formatTime(rawTs) : "";
         const label = tsText ? `後續進展・${tsText}` : "後續進展";
         return `
           <div class="topic-perspective-row">
@@ -1108,9 +1115,45 @@
     observeScrollSentinel();
   }
 
-  function buildTopicExternalSourceEntries(topic) {
-    const objectSources = normalizeSources(topic);
-    if (objectSources.length) return objectSources;
+  function buildTopicExternalSourceEntries(topic, linkedArticles = []) {
+    const mergedSources = [];
+    const byKey = new Map();
+    const appendEntries = (entries) => {
+      for (const entry of entries) {
+        if (!entry || !entry.url) continue;
+        const key =
+          typeof normalizeSourceUrlKey === "function"
+            ? normalizeSourceUrlKey(entry.url)
+            : String(entry.url).replace(/\/+$/, "").toLowerCase();
+        if (!key) continue;
+        const prev = byKey.get(key);
+        if (prev) {
+          if ((!prev.title || prev.title === prev.url) && entry.title && entry.title !== entry.url) {
+            prev.title = entry.title;
+          }
+          if ((!prev.publisherId && entry.publisherId) || (prev.source === "新聞來源" && entry.source !== "新聞來源")) {
+            prev.publisherId = entry.publisherId || prev.publisherId;
+            prev.source = entry.source || prev.source;
+          }
+          if (!prev.publishedAt && entry.publishedAt) prev.publishedAt = entry.publishedAt;
+          if (!prev.image && entry.image) prev.image = entry.image;
+          continue;
+        }
+        const clone = { ...entry };
+        byKey.set(key, clone);
+        mergedSources.push(clone);
+      }
+    };
+
+    appendEntries(normalizeSources(topic));
+    if (Array.isArray(linkedArticles)) {
+      for (const art of linkedArticles) {
+        if (art && typeof art === "object") {
+          appendEntries(normalizeSources(art));
+        }
+      }
+    }
+    if (mergedSources.length) return mergedSources;
 
     const recentTitles = Array.isArray(topic.recent_titles)
       ? topic.recent_titles.map((t) => String(t || "").trim()).filter(Boolean)
@@ -1263,12 +1306,39 @@
       const contextText = selectedTopic.summary || selectedTopic.context || selectedTopic.latest_observation || "";
       const reportCount = Number(selectedTopic.report_count ?? selectedTopic.hit_count ?? 1);
       const generatedEdition = findGeneratedEdition(selectedTopic);
-      const sourceEntries = buildTopicExternalSourceEntries(selectedTopic);
       const linkedArt = generatedEdition?.fp
         ? state.detailCache.get(generatedEdition.fp) ||
           (state.articles || []).find((a) => String(a?.fp || "") === generatedEdition.fp) ||
           null
         : null;
+      const linkedRefFps = [
+        String(selectedTopic.edition_fp || selectedTopic.article_fp || "").trim(),
+        ...(Array.isArray(selectedTopic.source_fps)
+          ? selectedTopic.source_fps.map((x) => String(x || "").trim())
+          : []),
+      ].filter(Boolean);
+      const linkedSourceArticles = [];
+      const seenLinkedArtFps = new Set();
+      const pushLinkedArt = (art) => {
+        if (!art || typeof art !== "object") return;
+        const afp = String(art.fp || "").trim();
+        if (afp && seenLinkedArtFps.has(afp)) return;
+        if (afp) seenLinkedArtFps.add(afp);
+        linkedSourceArticles.push(art);
+      };
+      pushLinkedArt(linkedArt);
+      for (const refFp of linkedRefFps) {
+        const hit =
+          state.detailCache.get(refFp) ||
+          (state.articles || []).find((a) =>
+            typeof articleMatchesFp === "function"
+              ? articleMatchesFp(a, refFp)
+              : String(a?.fp || "").trim() === refFp
+          ) ||
+          null;
+        pushLinkedArt(hit);
+      }
+      const sourceEntries = buildTopicExternalSourceEntries(selectedTopic, linkedSourceArticles);
       const rawTopicPersp = selectedTopic.perspectives ?? selectedTopic.stances ?? selectedTopic.viewpoints ?? null;
       const topicPerspectives = parseTopicPerspectives(rawTopicPersp);
       const linkedPerspectives = linkedArt?.perspectives

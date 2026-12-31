@@ -736,6 +736,61 @@
     }
   }
 
+  async function ensureTopicLinkedEditionLoaded(topic, topicId) {
+    if (!topic || typeof topic !== "object") return;
+    const findEd = window.TonerApp?.findGeneratedEdition;
+    const normSources = window.TonerApp?.normalizeSources;
+    if (typeof findEd !== "function") return;
+
+    const cleanId = String(topicId || "").trim();
+    const stillActive = () =>
+      state.view === "topics" && (!cleanId || state.expandedTopicId === cleanId);
+
+    const hasLinkHints = Boolean(
+      String(topic.edition_fp || topic.article_fp || "").trim() ||
+      (Array.isArray(topic.source_fps) && topic.source_fps.some((x) => String(x || "").trim())) ||
+      (typeof normSources === "function" && normSources(topic).length > 0)
+    );
+
+    let linkedEd = findEd(topic);
+    if (
+      !linkedEd &&
+      hasLinkHints &&
+      typeof loadMoreArchiveEditions === "function"
+    ) {
+      while (
+        stillActive() &&
+        !linkedEd &&
+        Array.isArray(state.archivePendingPaths) &&
+        state.archivePendingPaths.length > 0
+      ) {
+        const added = await loadMoreArchiveEditions({
+          batchSize: 6,
+          silentIfExpanded: true,
+        }).catch(() => 0);
+        if (!added && (!state.archivePendingPaths || !state.archivePendingPaths.length)) {
+          break;
+        }
+        linkedEd = findEd(topic);
+      }
+    }
+
+    if (!stillActive()) return;
+
+    let shouldRender = Boolean(linkedEd?.fp);
+    if (linkedEd?.fp && typeof ensureArticleDetail === "function") {
+      const cached = state.detailCache.get(linkedEd.fp);
+      if (!cached || !String(cached.background || "").trim()) {
+        await ensureArticleDetail(linkedEd.fp).catch(() => null);
+        shouldRender = true;
+      }
+    }
+
+    if (shouldRender && stillActive()) {
+      renderStories();
+    }
+  }
+
   async function openEditionArticleByFp(fp, articleFile = "", { fromDeepLink = false } = {}) {
     const cleanFp = String(fp || "").trim();
     const safeFile =
@@ -1067,19 +1122,9 @@
             scrollToSavedPosition(`topic:${id}`);
           } else if (id && !wasExpanded) {
             alignElementInView("#topic-dossier-panel", { forceScrollToTop: false });
-            const findEd = window.TonerApp?.findGeneratedEdition;
-            if (typeof findEd === "function" && typeof ensureArticleDetail === "function") {
-              const targetTopic = (state.topics || []).find((t, idx) => String(t?.id || `topic-${idx}`) === id);
-              const linkedEd = targetTopic ? findEd(targetTopic) : null;
-              if (linkedEd?.fp && !state.detailCache.has(linkedEd.fp)) {
-                ensureArticleDetail(linkedEd.fp)
-                  .then(() => {
-                    if (state.view === "topics" && state.expandedTopicId === id) {
-                      renderStories();
-                    }
-                  })
-                  .catch(() => {});
-              }
+            const targetTopic = (state.topics || []).find((t, idx) => String(t?.id || `topic-${idx}`) === id);
+            if (targetTopic) {
+              ensureTopicLinkedEditionLoaded(targetTopic, id);
             }
           }
           return;
@@ -1796,6 +1841,12 @@
       renderStories();
       if (topicId) {
         alignElementInView("#topic-dossier-panel", { forceScrollToTop: true });
+        const targetTopic = (state.topics || []).find(
+          (t, idx) => String(t?.id || `topic-${idx}`) === state.expandedTopicId
+        );
+        if (targetTopic) {
+          ensureTopicLinkedEditionLoaded(targetTopic, state.expandedTopicId);
+        }
       } else {
         scrollToMainContentStart();
       }
