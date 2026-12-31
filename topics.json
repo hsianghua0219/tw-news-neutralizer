@@ -1,7 +1,75 @@
 {
   "v": 2,
-  "updated_at": "2026-12-30T02:09:22+08:00",
+  "updated_at": "2026-12-31T06:00:46+08:00",
   "topics": [
+    {
+      "id": "iss_20261231_060046_11",
+      "category": "政策",
+      "tag": "房市政策",
+      "issue_title": "央行升息半碼與放寬房貸管制之房市衝擊",
+      "summary": "央行升息半碼並放寬房貸信用管制，公股銀行跟進調升存款利率，引發市場對房貸族負擔與建商餘屋貸款影響之討論。",
+      "created_at": "2026-12-31T06:00:46+08:00",
+      "updated_at": "2026-12-31T06:00:46+08:00",
+      "report_count": 1,
+      "perspectives": [
+        {
+          "actor": "中央銀行與公股銀行",
+          "points": [
+            "升息半碼並配合放寬部分房貸信用管制，公股銀行隨即跟進調升存款利率。"
+          ]
+        },
+        {
+          "actor": "市場專家",
+          "points": [
+            "分析升息與管制放寬對一般房貸族還款壓力及建商餘屋貸款的實際影響。"
+          ]
+        }
+      ],
+      "reflection": [
+        "制度脈絡：央行透過利率調整與選擇性信用管制雙軌並進，旨在兼顧資金環境與不動產市場風險控管。",
+        "多方權衡：升息直接增加房貸族利息負擔，而放寬管制雖有助緩解建商餘屋貸款壓力，亦須留意對房價的影響。",
+        "後續觀察：可追蹤後續銀行房貸利率實際調幅、建商餘屋去化狀況及整體房市交易量變化。"
+      ],
+      "source_fps": [
+        "1222_房貸信用管制_政策影響"
+      ],
+      "external_links": [
+        {
+          "title": "央行升息半碼並放寬房貸信用管制 專家分析對房市與特定族群影響",
+          "url": "https://news.google.com/rss/articles/CBMilANBVV95cUxPOVRDNGQ0N3IxSkwwb1U4MEhqdVpkV0RUSmxqVElGT1J6UGNkeV9WYU5IUGtpWTlqUmo3QzcwRExMUzctVHM0b0swOFRwMkZaUC1MTVJobzVWclBRdUNNTGZSd3cwZGNxcjlJWGpBLVBuYWQ3UDhNMC1LNnl1Z1lYaE1XRW1JUDQ5X2pXaDJONnMyNlY1TkZ0Z2FldGhQTktFeHF6NU8xVVR1ZEU2VXhsb3BBaVhhSkVSdTlza0V6S3hWeFJxanNlX1dZYVpPWjB6TzRDaVBaa1Jnd1QzamU5T2lCOERvdmpJQ19TMjltNkNOMUJXTmJLMExkajBlRWJOenA3MzV5eF9reExqTVZpUThHNEQtd1pacnZnMmp5QWdmUi0ycnFmUVgxTEN5NFdxUHJqal9QREZHbjdxWTBRVGFQUFFVbGVMTkFLRVY5NC00U29BTzM1a0V3Tm5LcFM4dVJPRk5pZGFsS2poaHBKV3RPbVVvU19qNGtROFFtMEs5emlRaHBPaDJGcnpMd3JBVERMTw?oc=5"
+        },
+        {
+          "source": "風傳媒",
+          "title": "12/31國際早報｜川普昔談台灣早稱「無能為力」、柔佛盼更新33年協定吸引台積電、美股連三跌輝達今年挫27%",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b357f4e4bab4693bd7aaff73f17b346&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11196196&c=647491480383610952&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "台股2026封關！四名師喊抱股跨年 持股比維持五至七成",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b357f4e4bab4693bd7aaff73f17b346&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7251%2f9971948&c=12986112855171451111&mkt=zh-tw"
+        },
+        {
+          "source": "經濟日報",
+          "title": "台股開低一度跌逾370點回測月線！資安族群攜手瑞昱、國泰金逆勢抗空",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b357f4e4bab4693bd7aaff73f17b346&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9970043&c=9300405620437608433&mkt=zh-tw"
+        },
+        {
+          "source": "經濟日報",
+          "title": "陸國家隊出手！中國誠通、中國國新已累計增持6500億元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b357f4f662a4e14843985de7ea4eed1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5604%2f9971800&c=14847223675954030803&mkt=zh-tw"
+        },
+        {
+          "source": "經濟日報",
+          "title": "台股強彈逾千點神隊友！矽光子國家隊發威 穩懋等6檔亮燈、惠特衝百元",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b357f4f662a4e14843985de7ea4eed1&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5607%2f9968275&c=6330878685648953493&mkt=zh-tw"
+        },
+        {
+          "source": "聯合新聞網",
+          "title": "經長喊矽光子邁向兆元產業 串聯20家台廠組國家隊",
+          "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b357f4f662a4e14843985de7ea4eed1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7240%2f9967271&c=17908267106712665230&mkt=zh-tw"
+        }
+      ]
+    },
     {
       "id": "iss_20261229_045022_10",
       "category": "民生",
