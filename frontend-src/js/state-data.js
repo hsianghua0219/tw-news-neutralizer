@@ -186,6 +186,7 @@
     feedsLoaded: false,
     hydratedFromCache: false,
     expandedFp: "",
+    timelineExpandedFp: "",
     activeItemFp: "",
     detailLoadingFp: "",
     highlightedFp: "",

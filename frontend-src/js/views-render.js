@@ -1066,6 +1066,15 @@
         )
       : formatFullEditionDate(state.editionDateYYMMDD || getTaipeiTodayYYMMDD());
 
+    const expandedFp = String(state.timelineExpandedFp || "").trim();
+    const articleByFp = new Map();
+    if (expandedFp) {
+      for (const art of state.articles || []) {
+        const afp = String(art?.fp || "").trim();
+        if (afp && !articleByFp.has(afp)) articleByFp.set(afp, art);
+      }
+    }
+
     let prevStampKey = "";
     const bodyHtml = renderedVisible
       .map((node) => {
@@ -1074,10 +1083,13 @@
           ? ((prevStampKey = stamp.key), `<div class="chronicle-stamp chronicle-stamp--${stamp.level}" role="heading" aria-level="3">${escapeHtml(stamp.label)}</div>`)
           : "";
 
+        const isExpanded = Boolean(expandedFp && expandedFp === node.id);
+
         const tierClass = [
           `chronicle-item--tier-${node.tier}`,
           node.tier === "xl" ? "chronicle-item--prominent chronicle-item--spotlight" : "",
           node.tier === "lg" ? "chronicle-item--prominent" : "",
+          isExpanded ? "chronicle-item--expanded" : "",
         ].filter(Boolean).join(" ");
 
         const cues = [];
@@ -1089,6 +1101,44 @@
         const titleTooltip = node.inTopic && node.topicTitle
           ? `收錄議題：${node.topicTitle}（權重 ${node.weight}）`
           : `${node.outletCount || 1} 個媒體來源（權重 ${node.weight}）`;
+
+        let bubbleHtml = "";
+        if (isExpanded) {
+          const baseItem = articleByFp.get(node.id) || {
+            fp: node.id,
+            title: node.title,
+            category: node.category,
+            published_at: node.timestamp,
+          };
+          const detailSource = state.detailCache.has(node.id) ? state.detailCache.get(node.id) : baseItem;
+          const isLoadingDetail = state.detailLoadingFp === node.id && !state.detailCache.has(node.id);
+          const shareBtnHtml = renderEditionShareButtonHtml(detailSource, node.id, { expanded: true });
+          const leadText = buildShortLead(detailSource.background || detailSource.digest || detailSource.summary || "");
+          const safeFile = /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(String(detailSource.article_file || "").trim()) &&
+            !String(detailSource.article_file || "").includes("..")
+            ? String(detailSource.article_file).trim()
+            : "";
+          const bubbleBodyHtml = isLoadingDetail
+            ? `${leadText ? `<p class="story-lead">${escapeHtml(leadText)}</p>` : ""}${renderExpandedBodySkeleton()}`
+            : renderExpandedBody(detailSource, shareBtnHtml);
+          const srcCount = normalizeSources(detailSource).length;
+
+          bubbleHtml = `
+            <article class="chronicle-bubble-card is-hydrating-in" data-timeline-bubble-fp="${escapeHtml(node.id)}" role="region" aria-label="${escapeHtml(`${node.title} 內文`)}">
+              <div class="chronicle-bubble-header">
+                <span class="chronicle-bubble-meta">${escapeHtml(formatTime(detailSource.published_at || node.timestamp))} ・ ${srcCount} 則來源</span>
+                <div class="chronicle-bubble-actions">
+                  <button type="button" class="chronicle-bubble-action" data-open-edition-fp="${escapeHtml(node.id)}"${safeFile ? ` data-open-edition-file="${escapeHtml(safeFile)}"` : ""} title="於閱讀頁面開啟">完整閱讀</button>
+                  <button type="button" class="chronicle-bubble-close" data-close-timeline-bubble="${escapeHtml(node.id)}" aria-label="收合內文">收合 ×</button>
+                </div>
+              </div>
+              <div class="chronicle-bubble-content">${bubbleBodyHtml}</div>
+              <div class="chronicle-bubble-footer">
+                <button type="button" class="chronicle-bubble-close chronicle-bubble-close--footer" data-close-timeline-bubble="${escapeHtml(node.id)}">收合內文 ↑</button>
+              </div>
+            </article>
+          `;
+        }
 
         const subItems = [];
         const safeSubFile = (rawFile) => {
@@ -1119,7 +1169,7 @@
           const preview = rawNote.length > 48 ? `${rawNote.slice(0, 48)}…` : rawNote;
           subItems.push(`
             <li class="chronicle-subitem chronicle-subitem--update">
-              <button type="button" class="chronicle-sub-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(rawNote)}">
+              <button type="button" class="chronicle-sub-link" data-open-from-timeline="${escapeHtml(node.id)}" data-open-timeline-force="1" aria-expanded="${isExpanded ? "true" : "false"}" title="${escapeHtml(rawNote)}">
                 <span class="chronicle-sub-badge chronicle-sub-badge--update">續報</span>
                 ${uTime ? `<span class="chronicle-sub-time">${escapeHtml(uTime)}</span>` : ""}
                 <span class="chronicle-sub-title">${escapeHtml(preview)}</span>
@@ -1151,15 +1201,16 @@
 
         return `
           ${stampHtml}
-          <div class="chronicle-node-group">
+          <div class="chronicle-node-group${isExpanded ? " chronicle-node-group--expanded" : ""}">
             <div class="chronicle-item ${tierClass}" data-timeline-node-fp="${escapeHtml(node.id)}">
               <div class="chronicle-meta-inline">
                 <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
                 ${renderSoftPill(node.category, "chronicle-cat-pill")}
                 ${cues.join("")}
               </div>
-              <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
+              <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" aria-expanded="${isExpanded ? "true" : "false"}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
             </div>
+            ${bubbleHtml}
             ${subListHtml}
           </div>
         `;

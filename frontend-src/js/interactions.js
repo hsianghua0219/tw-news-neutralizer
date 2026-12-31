@@ -714,6 +714,7 @@
     state.view = nextView;
     state.highlightedFp = "";
     state.editionDetailExpanded = false;
+    state.timelineExpandedFp = "";
     state.detailLoadingFp = "";
     state.activeItemFp = "";
     document.body.classList.remove("is-focus-reading-mode");
@@ -793,6 +794,119 @@
 
   let timelineJumpHighlightTimerId = null;
 
+  function findTimelineNodeEl(fp) {
+    if (!fp || !els.storyList) return null;
+    const candidates = els.storyList.querySelectorAll("[data-timeline-node-fp]");
+    for (const el of candidates) {
+      if (el.getAttribute("data-timeline-node-fp") === fp) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function findTimelineBubbleEl(fp) {
+    if (!fp || !els.storyList) return null;
+    const candidates = els.storyList.querySelectorAll("[data-timeline-bubble-fp]");
+    for (const el of candidates) {
+      if (el.getAttribute("data-timeline-bubble-fp") === fp) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function alignTimelineBubbleArrow(fp) {
+    const nodeEl = findTimelineNodeEl(fp);
+    const bubbleEl = findTimelineBubbleEl(fp);
+    if (!nodeEl || !bubbleEl) return;
+    const linkEl = nodeEl.querySelector(".chronicle-link");
+    if (!linkEl) return;
+    const bubbleRect = bubbleEl.getBoundingClientRect();
+    const linkRect = linkEl.getBoundingClientRect();
+    if (bubbleRect.width <= 0) return;
+    const rawOffset = Math.round(linkRect.left - bubbleRect.left + 16);
+    const clamped = Math.max(18, Math.min(rawOffset, Math.round(bubbleRect.width - 36)));
+    bubbleEl.style.setProperty("--bubble-arrow-left", `${clamped}px`);
+  }
+
+  async function toggleTimelineBubbleByFp(fp, { forceOpen = false } = {}) {
+    const cleanFp = String(fp || "").trim();
+    if (!cleanFp) return;
+
+    const prevNodeEl = findTimelineNodeEl(cleanFp);
+    const anchorTopBefore = prevNodeEl ? prevNodeEl.getBoundingClientRect().top : null;
+
+    if (!forceOpen && state.timelineExpandedFp === cleanFp) {
+      state.timelineExpandedFp = "";
+      if (state.detailLoadingFp === cleanFp) state.detailLoadingFp = "";
+      renderStories();
+      const afterEl = findTimelineNodeEl(cleanFp);
+      if (afterEl && anchorTopBefore !== null) {
+        const delta = afterEl.getBoundingClientRect().top - anchorTopBefore;
+        if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+      }
+      return;
+    }
+
+    const baseItem = (state.articles || []).find(
+      (it, i) => String(it?.fp || `item-${i}`).trim() === cleanFp
+    ) || null;
+    const isEdition = baseItem ? getContentType(baseItem) === "edition" : true;
+    const needsDetailLoad =
+      isEdition && !state.detailCache.has(cleanFp) && !(baseItem && baseItem.inline_detail === true);
+
+    state.timelineExpandedFp = cleanFp;
+    state.detailLoadingFp = needsDetailLoad ? cleanFp : "";
+    renderStories();
+    alignTimelineBubbleArrow(cleanFp);
+
+    const afterEl = findTimelineNodeEl(cleanFp);
+    if (afterEl && anchorTopBefore !== null) {
+      const delta = afterEl.getBoundingClientRect().top - anchorTopBefore;
+      if (Math.abs(delta) > 1) {
+        window.scrollBy(0, delta);
+      }
+    }
+
+    if (forceOpen) {
+      const bubbleEl = findTimelineBubbleEl(cleanFp);
+      if (bubbleEl) {
+        const rect = bubbleEl.getBoundingClientRect();
+        if (rect.top < 12 || rect.top > window.innerHeight - 120) {
+          const prefersReduced =
+            typeof window !== "undefined" &&
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          (afterEl || bubbleEl).scrollIntoView({
+            behavior: prefersReduced ? "auto" : "smooth",
+            block: "start",
+          });
+        }
+      }
+    }
+
+    if (needsDetailLoad) {
+      await ensureArticleDetail(cleanFp);
+      if (state.detailLoadingFp === cleanFp) {
+        state.detailLoadingFp = "";
+      }
+      if (state.timelineExpandedFp === cleanFp && state.view === "timeline") {
+        const currentEl = findTimelineNodeEl(cleanFp);
+        const topBeforeHydrate = currentEl ? currentEl.getBoundingClientRect().top : null;
+        renderStories();
+        alignTimelineBubbleArrow(cleanFp);
+        const afterHydrateEl = findTimelineNodeEl(cleanFp);
+        if (afterHydrateEl && topBeforeHydrate !== null) {
+          const delta = afterHydrateEl.getBoundingClientRect().top - topBeforeHydrate;
+          if (Math.abs(delta) > 1) {
+            window.scrollBy(0, delta);
+          }
+        }
+      }
+    }
+  }
+
   async function jumpToTimelineNodeByFp(fp, articleFile = "") {
     const cleanFp = String(fp || "").trim();
     if (!cleanFp) return false;
@@ -801,6 +915,8 @@
       typeof normalizeSafeArticleFile === "function" ? normalizeSafeArticleFile(articleFile) : "";
 
     state.view = "timeline";
+    state.timelineExpandedFp = "";
+    state.detailLoadingFp = "";
 
     let nodes = getTimelineNodes();
     let targetIdx = nodes.findIndex((n) => n.id === cleanFp);
@@ -1180,6 +1296,19 @@
         const controlsWrap = els.controlsWrap || document.querySelector(".news-controls-wrap");
         if (controlsWrap && controlsWrap.open) {
           controlsWrap.open = false;
+          return;
+        }
+        if (state.view === "timeline" && state.timelineExpandedFp) {
+          const closingFp = state.timelineExpandedFp;
+          state.timelineExpandedFp = "";
+          if (state.detailLoadingFp === closingFp) state.detailLoadingFp = "";
+          renderStories();
+          const btn = findTimelineNodeEl(closingFp)?.querySelector(".chronicle-link");
+          if (btn && typeof btn.focus === "function") {
+            try {
+              btn.focus({ preventScroll: true });
+            } catch {}
+          }
         }
       }
     });
@@ -1212,6 +1341,7 @@
         if (!nextZoom || nextZoom === state.timelineZoom) return;
         stopAutoScrollForUser();
         state.timelineZoom = nextZoom;
+        state.timelineExpandedFp = "";
         syncNavUI();
         renderStories();
       });
@@ -1363,6 +1493,22 @@
           return;
         }
 
+        const closeTimelineBubbleBtn = e.target.closest("[data-close-timeline-bubble]");
+        if (closeTimelineBubbleBtn) {
+          e.preventDefault();
+          const closingFp = closeTimelineBubbleBtn.getAttribute("data-close-timeline-bubble") || state.timelineExpandedFp;
+          state.timelineExpandedFp = "";
+          if (state.detailLoadingFp === closingFp) state.detailLoadingFp = "";
+          renderStories();
+          const btn = findTimelineNodeEl(closingFp)?.querySelector(".chronicle-link");
+          if (btn && typeof btn.focus === "function") {
+            try {
+              btn.focus({ preventScroll: true });
+            } catch {}
+          }
+          return;
+        }
+
         const timelineJumpNode = e.target.closest("[data-jump-timeline-fp]");
         if (timelineJumpNode) {
           e.preventDefault();
@@ -1374,8 +1520,10 @@
 
         const timelineLink = e.target.closest("[data-open-from-timeline]");
         if (timelineLink) {
+          e.preventDefault();
           const fp = timelineLink.getAttribute("data-open-from-timeline") || "";
-          await openEditionArticleByFp(fp);
+          const forceOpen = timelineLink.getAttribute("data-open-timeline-force") === "1";
+          await toggleTimelineBubbleByFp(fp, { forceOpen });
         }
       });
     }
