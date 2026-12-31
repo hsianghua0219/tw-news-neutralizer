@@ -791,6 +791,152 @@
     }
   }
 
+  let timelineJumpHighlightTimerId = null;
+
+  async function jumpToTimelineNodeByFp(fp, articleFile = "") {
+    const cleanFp = String(fp || "").trim();
+    if (!cleanFp) return false;
+
+    const safeFile =
+      typeof normalizeSafeArticleFile === "function" ? normalizeSafeArticleFile(articleFile) : "";
+
+    state.view = "timeline";
+
+    let nodes = getTimelineNodes();
+    let targetIdx = nodes.findIndex((n) => n.id === cleanFp);
+
+    if (targetIdx === -1) {
+      const existsInAll = (state.articles || []).some(
+        (it) => it && getContentType(it) === "edition" && String(it.fp || "").trim() === cleanFp
+      );
+      if (existsInAll && Array.isArray(state.defaultCategoryList) && state.defaultCategoryList.length) {
+        state.activeCategories = new Set(state.defaultCategoryList);
+        nodes = getTimelineNodes();
+        targetIdx = nodes.findIndex((n) => n.id === cleanFp);
+      }
+    }
+
+    if (targetIdx === -1 && safeFile && typeof fetchJsonOrNull === "function") {
+      const loaded = await fetchJsonOrNull(`./${safeFile}`, { cache: "default" });
+      if (loaded && typeof loaded === "object") {
+        const doc = {
+          ...loaded,
+          fp: String(loaded.fp || cleanFp),
+          content_type: loaded.content_type || "edition",
+          article_file: loaded.article_file || `./${safeFile}`,
+        };
+        state.articles = [...(state.articles || []), doc].sort((a, b) =>
+          String(b.published_at || "").localeCompare(String(a.published_at || ""))
+        );
+        state.detailCache.set(String(doc.fp), doc);
+        nodes = getTimelineNodes();
+        targetIdx = nodes.findIndex((n) => n.id === cleanFp);
+        if (targetIdx === -1 && Array.isArray(state.defaultCategoryList) && state.defaultCategoryList.length) {
+          state.activeCategories = new Set(state.defaultCategoryList);
+          nodes = getTimelineNodes();
+          targetIdx = nodes.findIndex((n) => n.id === cleanFp);
+        }
+      }
+    }
+
+    if (
+      targetIdx === -1 &&
+      Array.isArray(state.archivePendingPaths) &&
+      state.archivePendingPaths.length > 0 &&
+      typeof loadAllRemainingArchiveEditions === "function"
+    ) {
+      await loadAllRemainingArchiveEditions();
+      nodes = getTimelineNodes();
+      targetIdx = nodes.findIndex((n) => n.id === cleanFp);
+      if (targetIdx === -1 && Array.isArray(state.defaultCategoryList) && state.defaultCategoryList.length) {
+        state.activeCategories = new Set(state.defaultCategoryList);
+        nodes = getTimelineNodes();
+        targetIdx = nodes.findIndex((n) => n.id === cleanFp);
+      }
+    }
+
+    if (targetIdx === -1) {
+      return openEditionArticleByFp(cleanFp, safeFile);
+    }
+
+    const targetNode = nodes[targetIdx];
+    const keepThreshold =
+      state.timelineZoom === "year" ? 55 :
+      state.timelineZoom === "month" ? 36 :
+      state.timelineZoom === "week" ? 18 : 0;
+
+    if (keepThreshold > 0 && Number(targetNode.weight || 0) < keepThreshold) {
+      state.timelineZoom = "day";
+    }
+
+    const filteredNodes =
+      state.timelineZoom === "year" ? nodes.filter((n) => n.weight >= 55) :
+      state.timelineZoom === "month" ? nodes.filter((n) => n.weight >= 36) :
+      state.timelineZoom === "week" ? nodes.filter((n) => n.weight >= 18) : nodes;
+
+    const visibleIdx = filteredNodes.findIndex((n) => n.id === cleanFp);
+    const effectiveIdx = visibleIdx >= 0 ? visibleIdx : targetIdx;
+    if (visibleIdx === -1) {
+      state.timelineZoom = "day";
+    }
+
+    const curLimit = Math.max(36, Number(state.visibleTimelineCount) || 36);
+    if (effectiveIdx >= curLimit) {
+      state.visibleTimelineCount = effectiveIdx + 8;
+    }
+
+    syncNavUI();
+    renderStories();
+
+    let targetEl = null;
+    if (els.storyList) {
+      const candidates = els.storyList.querySelectorAll("[data-timeline-node-fp]");
+      for (const el of candidates) {
+        if (el.getAttribute("data-timeline-node-fp") === cleanFp) {
+          targetEl = el;
+          break;
+        }
+      }
+    }
+
+    if (!targetEl) {
+      return openEditionArticleByFp(cleanFp, safeFile);
+    }
+
+    if (timelineJumpHighlightTimerId !== null) {
+      clearTimeout(timelineJumpHighlightTimerId);
+      timelineJumpHighlightTimerId = null;
+    }
+    if (els.storyList) {
+      for (const prev of els.storyList.querySelectorAll(".chronicle-item--jump-target")) {
+        prev.classList.remove("chronicle-item--jump-target");
+      }
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    targetEl.classList.add("chronicle-item--jump-target");
+    targetEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
+    const focusBtn = targetEl.querySelector(".chronicle-link");
+    if (focusBtn && typeof focusBtn.focus === "function") {
+      try {
+        focusBtn.focus({ preventScroll: true });
+      } catch {
+        // ignore focus errors
+      }
+    }
+
+    timelineJumpHighlightTimerId = setTimeout(() => {
+      targetEl.classList.remove("chronicle-item--jump-target");
+      timelineJumpHighlightTimerId = null;
+    }, 2400);
+
+    return true;
+  }
+
   async function openEditionArticleByFp(fp, articleFile = "", { fromDeepLink = false } = {}) {
     const cleanFp = String(fp || "").trim();
     const safeFile =
@@ -1214,6 +1360,15 @@
           e.preventDefault();
           e.stopPropagation();
           await handleShareArticle(shareBtn);
+          return;
+        }
+
+        const timelineJumpNode = e.target.closest("[data-jump-timeline-fp]");
+        if (timelineJumpNode) {
+          e.preventDefault();
+          const fp = timelineJumpNode.getAttribute("data-jump-timeline-fp") || "";
+          const articleFile = timelineJumpNode.getAttribute("data-jump-timeline-file") || "";
+          await jumpToTimelineNodeByFp(fp, articleFile);
           return;
         }
 

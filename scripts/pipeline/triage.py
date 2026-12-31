@@ -1553,13 +1553,14 @@ def run_pre_triage_filter(
 def _format_existing_fps_for_prompt(
     existing_fps: list[str],
     existing_fp_meta: dict[str, dict[str, Any]] | None = None,
-    limit: int = 70,
+    limit: int = 80,
     batch_items: list[dict[str, Any]] | None = None,
     priority_fps: set[str] | None = None,
 ) -> tuple[list[str], dict[str, str]]:
     """
     精簡送入 Scout 的既有事件清單：
-    - 正刊（edition）與優先 FP 最多保留 40 筆（供 append_update / new_stage 銜接）；
+    - 正刊（edition）與優先 FP 最多保留 50 筆（供 append_update / new_stage 銜接）；
+    - 與本批標題具字詞重疊（rel >= 0.15）的歷史正刊優先置頂，避免被同輪大量新事件擠出上限；
     - 導讀（digest）僅保留與本批標題具字詞重疊者（rel >= 0.15，最多 30 筆），零重疊者源頭省略；
     - 以短代號 `E1..` / `D1..` 取代長字串 fp，回傳 `(prompt_lines, alias_to_fp)` 由程式反查還原。
     """
@@ -1585,7 +1586,12 @@ def _format_existing_fps_for_prompt(
 
         if clean_fp in prio_set:
             if is_edition:
-                ed_rows.append((3, 1.0, -idx, clean_fp, title))
+                rel = (
+                    max((compute_title_match_score(title, bt) for bt in batch_titles), default=0.0)
+                    if (batch_titles and title)
+                    else 0.0
+                )
+                ed_rows.append((3, rel, -idx, clean_fp, title))
             else:
                 dg_rows.append((1.0, -idx, clean_fp, title))
         elif is_edition:
@@ -1594,7 +1600,8 @@ def _format_existing_fps_for_prompt(
                 if (batch_titles and title)
                 else 0.0
             )
-            ed_rows.append((2, rel, -idx, clean_fp, title))
+            tier = 4 if rel >= 0.15 else 2
+            ed_rows.append((tier, rel, -idx, clean_fp, title))
         else:
             if not batch_titles or not title:
                 continue
@@ -1605,7 +1612,7 @@ def _format_existing_fps_for_prompt(
     ed_rows.sort(key=lambda r: (r[0], r[1], r[2]), reverse=True)
     dg_rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
 
-    ed_cap = min(40, max(1, limit))
+    ed_cap = min(50, max(1, limit))
     dg_cap = max(0, min(30, limit - min(len(ed_rows), ed_cap)))
 
     lines: list[str] = []

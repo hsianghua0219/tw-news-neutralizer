@@ -1090,15 +1090,77 @@
           ? `收錄議題：${node.topicTitle}（權重 ${node.weight}）`
           : `${node.outletCount || 1} 個媒體來源（權重 ${node.weight}）`;
 
+        const subItems = [];
+        const safeSubFile = (rawFile) => {
+          const clean = String(rawFile || "").trim();
+          return /^(?:\.\/)?articles\/[a-zA-Z0-9_./-]+\.json$/.test(clean) && !clean.includes("..")
+            ? clean
+            : "";
+        };
+
+        for (const child of Array.isArray(node.nextStages) ? node.nextStages : []) {
+          const cFile = safeSubFile(child.articleFile);
+          const cTime = child.publishedAt ? formatTime(child.publishedAt) : "";
+          subItems.push(`
+            <li class="chronicle-subitem chronicle-subitem--next">
+              <button type="button" class="chronicle-sub-link" data-jump-timeline-fp="${escapeHtml(child.fp)}"${cFile ? ` data-jump-timeline-file="${escapeHtml(cFile)}"` : ""} title="${escapeHtml(`跳轉至新階段時間點：${child.title}`)}">
+                <span class="chronicle-sub-badge chronicle-sub-badge--next">新階段</span>
+                ${cTime ? `<span class="chronicle-sub-time">${escapeHtml(cTime)}</span>` : ""}
+                <span class="chronicle-sub-title">${escapeHtml(child.title)}</span>
+                <span class="chronicle-sub-arrow" aria-hidden="true">↗</span>
+              </button>
+            </li>
+          `);
+        }
+
+        for (const upd of Array.isArray(node.updates) ? node.updates : []) {
+          const uTime = upd.updatedAt ? formatTime(upd.updatedAt) : "";
+          const rawNote = String(upd.note || "").replace(/\s+/g, " ").trim();
+          const preview = rawNote.length > 48 ? `${rawNote.slice(0, 48)}…` : rawNote;
+          subItems.push(`
+            <li class="chronicle-subitem chronicle-subitem--update">
+              <button type="button" class="chronicle-sub-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(rawNote)}">
+                <span class="chronicle-sub-badge chronicle-sub-badge--update">續報</span>
+                ${uTime ? `<span class="chronicle-sub-time">${escapeHtml(uTime)}</span>` : ""}
+                <span class="chronicle-sub-title">${escapeHtml(preview)}</span>
+                <span class="chronicle-sub-arrow" aria-hidden="true">→</span>
+              </button>
+            </li>
+          `);
+        }
+
+        if (node.previousEdition && node.previousEdition.fp) {
+          const p = node.previousEdition;
+          const pFile = safeSubFile(p.articleFile);
+          const pTime = p.publishedAt ? formatTime(p.publishedAt) : "";
+          subItems.push(`
+            <li class="chronicle-subitem chronicle-subitem--prev">
+              <button type="button" class="chronicle-sub-link" data-jump-timeline-fp="${escapeHtml(p.fp)}"${pFile ? ` data-jump-timeline-file="${escapeHtml(pFile)}"` : ""} title="${escapeHtml(`跳轉至原事件時間點：${p.title}`)}">
+                <span class="chronicle-sub-badge chronicle-sub-badge--prev">原事件</span>
+                ${pTime ? `<span class="chronicle-sub-time">${escapeHtml(pTime)}</span>` : ""}
+                <span class="chronicle-sub-title">${escapeHtml(p.title)}</span>
+                <span class="chronicle-sub-arrow" aria-hidden="true">↘</span>
+              </button>
+            </li>
+          `);
+        }
+
+        const subListHtml = subItems.length
+          ? `<ul class="chronicle-sublist" aria-label="關聯時間點與續報">${subItems.join("")}</ul>`
+          : "";
+
         return `
           ${stampHtml}
-          <div class="chronicle-item ${tierClass}">
-            <div class="chronicle-meta-inline">
-              <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
-              ${renderSoftPill(node.category, "chronicle-cat-pill")}
-              ${cues.join("")}
+          <div class="chronicle-node-group">
+            <div class="chronicle-item ${tierClass}" data-timeline-node-fp="${escapeHtml(node.id)}">
+              <div class="chronicle-meta-inline">
+                <span class="chronicle-time">${escapeHtml(formatTime(node.timestamp))}</span>
+                ${renderSoftPill(node.category, "chronicle-cat-pill")}
+                ${cues.join("")}
+              </div>
+              <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
             </div>
-            <button type="button" class="chronicle-link" data-open-from-timeline="${escapeHtml(node.id)}" title="${escapeHtml(titleTooltip)}">${escapeHtml(node.title)}</button>
+            ${subListHtml}
           </div>
         `;
       })

@@ -1667,17 +1667,78 @@
 
   function getTimelineNodes() {
     const topicMap = buildTopicLinkMap();
-    return (state.articles || [])
-      .filter((item) => item && getContentType(item) === "edition" && isCategoryEnabled(getCategory(item)))
+    const allEditions = (state.articles || []).filter((item) => item && getContentType(item) === "edition");
+    const editionByFp = new Map();
+    const childrenByPrevFp = new Map();
+
+    for (const item of allEditions) {
+      const fp = String(item.fp || "").trim();
+      if (!fp) continue;
+      if (!editionByFp.has(fp)) editionByFp.set(fp, item);
+    }
+
+    for (const item of allEditions) {
+      const fp = String(item.fp || "").trim();
+      const prevFp = String(item?.previous_edition?.fp || "").trim();
+      if (!fp || !prevFp || prevFp === fp) continue;
+      if (!childrenByPrevFp.has(prevFp)) childrenByPrevFp.set(prevFp, []);
+      childrenByPrevFp.get(prevFp).push({
+        fp,
+        title: String(item.title || "未命名多源彙整").trim(),
+        publishedAt: String(item.published_at || "").trim(),
+        articleFile: String(item.article_file || "").trim(),
+        category: getCategory(item),
+      });
+    }
+
+    for (const list of childrenByPrevFp.values()) {
+      list.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+    }
+
+    return allEditions
+      .filter((item) => isCategoryEnabled(getCategory(item)))
       .map((item) => {
         const fp = String(item.fp || "").trim();
-        const prevFp = String(item?.previous_edition?.fp || "").trim();
+        const rawPrev = item?.previous_edition && typeof item.previous_edition === "object" ? item.previous_edition : null;
+        const prevFp = String(rawPrev?.fp || "").trim();
+        const prevEd = prevFp ? editionByFp.get(prevFp) || null : null;
         const topicHit = topicMap.get(fp) || (prevFp ? topicMap.get(prevFp) : null) || null;
 
         const outletCount = getOutletCount(item);
         const linkCount = normalizeSources(item).length;
-        const updateCount = Array.isArray(item?.updates) ? item.updates.length : 0;
+
+        const seenNotes = new Set();
+        const normalizedUpdates = (Array.isArray(item?.updates) ? item.updates : [])
+          .map((u) => {
+            if (typeof u === "string") {
+              return { note: u.trim(), updatedAt: "" };
+            }
+            if (!u || typeof u !== "object") return null;
+            const note = String(u.note || u.update_note || u.progress_summary || u.summary || "").trim();
+            const updatedAt = String(u.updated_at || u.at || u.published_at || u.timestamp || "").trim();
+            return note ? { note, updatedAt } : null;
+          })
+          .filter((u) => {
+            if (!u || !u.note) return false;
+            const key = `${u.updatedAt}|${u.note}`;
+            if (seenNotes.has(key)) return false;
+            seenNotes.add(key);
+            return true;
+          })
+          .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+
+        const updateCount = normalizedUpdates.length;
         const isNewStage = Boolean(prevFp);
+        const previousEdition = prevFp
+          ? {
+              fp: prevFp,
+              title: String(prevEd?.title || rawPrev?.title || "查看前一階段報導").trim(),
+              publishedAt: String(prevEd?.published_at || rawPrev?.published_at || "").trim(),
+              articleFile: String(prevEd?.article_file || rawPrev?.article_file || "").trim(),
+            }
+          : null;
+        const nextStages = (childrenByPrevFp.get(fp) || []).filter((child) => child.fp !== fp);
+
         const intrinsicScore = computeIntrinsicImportanceScore(item);
         const topicBonus = topicHit ? topicHit.bonus : 0;
         const weight = Math.round((intrinsicScore + topicBonus) * 10) / 10;
@@ -1700,6 +1761,9 @@
           linkCount,
           updateCount,
           isNewStage,
+          previousEdition,
+          nextStages,
+          updates: normalizedUpdates,
           scoreBase: weight,
         };
       })

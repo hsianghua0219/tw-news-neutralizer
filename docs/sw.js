@@ -1,19 +1,19 @@
-const BUILD_HASH = "1f11d6d2";
-const CACHE_NAME = "toner-shell-v19-1f11d6d2";
+const BUILD_HASH = "8cdfd13d";
+const CACHE_NAME = "toner-shell-v19-8cdfd13d";
 const COVER_CACHE_NAME = "toner-cover-cache-v1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./publishers.json",
-  "./assets/tokens-layout.css?v=1f11d6d2",
-  "./assets/cards-reader.css?v=1f11d6d2",
-  "./assets/timeline.css?v=1f11d6d2",
-  "./js/state-data.js?v=1f11d6d2",
-  "./js/media-cover.js?v=1f11d6d2",
-  "./js/views-render.js?v=1f11d6d2",
-  "./js/notifications.js?v=1f11d6d2",
-  "./js/interactions.js?v=1f11d6d2",
+  "./assets/tokens-layout.css?v=8cdfd13d",
+  "./assets/cards-reader.css?v=8cdfd13d",
+  "./assets/timeline.css?v=8cdfd13d",
+  "./js/state-data.js?v=8cdfd13d",
+  "./js/media-cover.js?v=8cdfd13d",
+  "./js/views-render.js?v=8cdfd13d",
+  "./js/notifications.js?v=8cdfd13d",
+  "./js/interactions.js?v=8cdfd13d",
 ];
 
 self.addEventListener("install", (event) => {
