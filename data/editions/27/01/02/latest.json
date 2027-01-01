@@ -1,8 +1,161 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T06:01:02+08:00",
+  "updated_at": "2027-01-02T06:30:41+08:00",
+  "editions": [
+    {
+      "fp": "0101_水庫光電_賴清德",
+      "title": "總統指示研議水庫光電板遷移 地方憂合約賠償與環團籲強化把關",
+      "category": "政策",
+      "tag": "能源政策",
+      "published_at": "2027-01-01T23:09:50+08:00",
+      "background": "針對水庫設置太陽光電板引發的社會議論，總統賴清德在元旦談話及相關場合指出，儘管科學研究顯示並無證據支撐光電板會汙染水源，但考量民調顯示近四成民眾仍存有不安與疑慮，為避免社會陷入「杯弓蛇影」的效果，他已指示行政院研議將水庫的光電板逐步移往滯洪池或其他適合場址，同時強調2050淨零轉型目標不變。水庫光電政策的調整隨即引發各界多元反應。環保團體對此表達不滿，批評政府以「杯弓蛇影」形容民眾擔憂，形同迴避與掩蓋光電把關不足的責任，並將問題歸咎於大眾，質疑在缺乏完整環境評估及審查下，單純遷移場址無法解決根本的監督問題。另一方面，地方政府與民意代表亦關注實務執行的衍生挑戰，如高雄市政府經發局指出，鳳山及阿公店水庫的光電案涉及廠商投資契約，若面臨拆遷，後續的違約賠償與責任歸屬將是一大難題，若業者申請遷移僅能依法辦理；台南市長陳亭妃則對此政策表示樂觀其成，並呼籲中央盡快落實。",
+      "image": "http://www.bing.com/th?id=ONUT.NPRjFTB0TPasWoKHyvP5nw&pid=News",
+      "perspectives": [
+        {
+          "actor": "賴清德",
+          "points": [
+            "根據科學研究，並無任何證據足以支撐光電板在水庫上會汙染水源。",
+            "考量近四成民眾對水庫光電存有疑慮，為避免杯弓蛇影，已指示行政院研議將光電板移往滯洪池或其他適合場址。",
+            "2050淨零轉型目標保持不變。"
+          ]
+        },
+        {
+          "actor": "環保團體",
+          "points": [
+            "批評政府以「杯弓蛇影」形容民眾疑慮，形同迴避光電把關不足的責任，並將問題歸咎於民眾。",
+            "質疑在缺乏完整環境評估及審查情況下，即使將光電移至其他場址仍有隱憂。"
+          ]
+        },
+        {
+          "actor": "高雄市政府經發局",
+          "points": [
+            "鳳山、阿公店水庫光電案涉及廠商投資契約，若面臨拆遷，違約賠償及責任歸屬恐成難題。",
+            "若業者申請遷移，將依法辦理。"
+          ]
+        },
+        {
+          "actor": "陳亭妃",
+          "points": [
+            "對水庫光電板遷移政策表示樂觀其成，並要求中央盡快落實。"
+          ]
+        }
+      ],
+      "google_hot_rank": 2,
+      "importance_score": 48.5,
+      "google_hot_score": 19.23,
+      "community_comments": [
+        {
+          "id": "PTT1",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "研議跟實際作了是二回事啊,那只是敷衍",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798818682.A.5AB.html",
+          "author": "kmkr122719",
+          "title": "[新聞] 賴清德要遷水庫光電板 陳沂：沒錯幹嘛要移？只因不想影響20",
+          "likes": 9
+        },
+        {
+          "id": "PTT2",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "計畫通顧問公司研究怎麼搬再開一家搬的公司",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798818682.A.5AB.html",
+          "author": "QQ101",
+          "title": "[新聞] 賴清德要遷水庫光電板 陳沂：沒錯幹嘛要移？只因不想影響20",
+          "likes": 9
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "賴總統下令研議水庫光電板要搬家 網紅陳沂質疑「沒錯幹嘛移？」",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9INXVQVm9jLVBGYkhVaUNnR3A2b2xvMVAxamQ3Z3BLM2hwTHM4b2hoSjFzT3F3eDNVQTdrSXpmejFBY3dqYUpic0FyMzh5bDdY0gFWQVVfeXFMTkprQ0VXTWljQm9ySHM1ZkRHRlJBb2RJSWFjQ3Z1MHhDUHJjMWZnaGE2Q2FmcWNSank4MHBwQ3IzTHJPWElvbjNZOGNmbHExdk1zVjFpZlE?oc=5",
+            "published_at": "2027-01-01T23:09:50+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "水庫光電板移他處 總統說避杯弓蛇影 環團：政府在指責民眾",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3829372f5b425a85beedb8b1bd3d29&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9975572&c=9997088894877459907&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 03:44:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.NPRjFTB0TPasWoKHyvP5nw&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "水庫有光電板 北市府：民眾憂飲水安全 不應視杯弓蛇影",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3829372f5b425a85beedb8b1bd3d29&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6656%2f9975573&c=5755405409080218484&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 03:50:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.VW5Z8iZ0x4fJkB1ylesdIw&pid=News"
+          },
+          {
+            "pid": "edn",
+            "title": "賴清德下令研議水庫光電搬家 高雄2水庫恐涉賠償？市府回應了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3829372f5b425a85beedb8b1bd3d29&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9975069&c=2113234828900621351&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 07:15:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.O8LxyBxvyAMKE2CYM630Og&pid=News"
+          },
+          {
+            "pid": "businesstoday",
+            "title": "賴清德元旦談話／MIT與中國製截然不同、提香港回歸示警：和平不能只靠一紙協定！五方向全文一次看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38293753ad466b99118f60c1b33472&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183027%2fpost%2f202701010001%2f&c=9484322602600833848&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 00:37:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kFal175nPKmcZef-5g7rLw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "賴清德稱「和平不能只靠一紙協定」 元旦演說能看到些什麼",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38293753ad466b99118f60c1b33472&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E7%25A8%25B1-%25E5%2592%258C%25E5%25B9%25B3%25E4%25B8%258D%25E8%2583%25BD%25E5%258F%25AA%25E9%259D%25A0-%25E7%25B4%2599%25E5%258D%2594%25E5%25AE%259A-%25E5%2585%2583%25E6%2597%25A6%25E6%25BC%2594%25E8%25AA%25AA%25E8%2583%25BD%25E7%259C%258B%25E5%2588%25B0%25E4%25BA%259B%25E4%25BB%2580%25E9%25BA%25BC-134504173.html&c=17091470593600721975&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 05:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.pAtlBi6ZrwYmitcIGCN2JQ&pid=News"
+          }
+        ]
+      }
+    }
+  ],
   "digests": [
+    {
+      "fp": "0101_金寶電子_許介立",
+      "title": "金寶電子董座許介立出席川普海湖莊園跨年派對",
+      "category": "科技",
+      "tag": "產業動態",
+      "published_at": "2027-01-01T22:49:21+08:00",
+      "background": "金寶電子董事長許介立出席美國總統當選人川普於海湖莊園舉辦的跨年派對，現場政商名流雲集，引發外界對台美產業交流的關注。",
+      "image": "http://www.bing.com/th?id=ONUT.SCf29wCQeSj1emisjQgdsg&pid=News",
+      "google_hot_rank": 4,
+      "importance_score": 26.4,
+      "google_hot_score": 17.71,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "川普跨年盛會！金寶董座許介立現身海湖莊園 貝森特、馬斯克也在場",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5IeHprODRmSlJiaHhvWksyTENtOE5SNVphWVBQTjdHVnU3YklJSF9objJIWEZzWHBWRUZ5eVhLeS1WcElvcmpoUzF5VnNPZ1lrV0t1ZTNGWVVyQ2FRc05B0gFkQVVfeXFMTVNka0Q3dm50VHR0OXByaWVyYi0tUm9nMU1qZjM2VFVDUmEyRXRLT3dWT1JHeHBMX3NKZ0VDZEhVTDNXS2lQY2lrQTRsb2NmN0RnbW5oRG1sNlpxVDJWaFFzNm12cQ?oc=5",
+            "published_at": "2027-01-01T22:49:21+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "storm",
+            "title": "1/2國際早報｜金寶許介立現身川普跨年宴與馬斯克同場、美情報無證據古巴將發動無人機攻擊、俄烏新年停火釀6死",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3829394d67443d9f9ea687475c6c7b&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11196736&c=3285732521213883609&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 02:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SCf29wCQeSj1emisjQgdsg&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "金寶許介立現身川普海湖跨年派對!馬斯克、魯比歐、赫格塞斯同場",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3829394d67443d9f9ea687475c6c7b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2587%2591%25E5%25AF%25B6%25E8%25A8%25B1%25E4%25BB%258B%25E7%25AB%258B%25E7%258F%25BE%25E8%25BA%25AB%25E5%25B7%259D%25E6%2599%25AE%25E6%25B5%25B7%25E6%25B9%2596%25E8%25B7%25A8%25E5%25B9%25B4%25E6%25B4%25BE%25E5%25B0%258D-%25E9%25A6%25AC%25E6%2596%25AF%25E5%2585%258B-%25E9%25AD%25AF%25E6%25AF%2594%25E6%25AD%2590-%25E8%25B5%25AB%25E6%25A0%25BC%25E5%25A1%259E%25E6%2596%25AF%25E5%2590%258C%25E5%25A0%25B4%2far-AA2kJnVB&c=8848625421962858067&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 06:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.xYyoEb4M2dQJIByvhotcPg&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0101_內政部官網_誤植黨籍",
       "title": "內政部官網誤植民眾黨籍為中國民眾黨 苗縣府審核出包",
@@ -43,6 +196,49 @@
             "title": "MyData資安事件內政部：個資外洩民眾可變更身分證字號| 政治 - 中央社 CNA",
             "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE94TjktLXFLUVF3d1JhSEVVdHhGSGx3TGpVcHVPYXczSzBES0lVcGV0NlpYZ21RdHB4d2laSUpMcm9DSnZoTXJPb3lRZnRuMG8wQ2hsZWRwUy1tN0RaWi1Z?oc=5",
             "published_at": "Wed, 30 Dec 2026 08:16:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0101_新北漁港_意外",
+      "title": "新北金山磺港漁港元旦傳憾事 89歲老翁落海不治",
+      "category": "社會",
+      "tag": "公安意外",
+      "published_at": "2027-01-01T19:49:24+08:00",
+      "background": "新北市金山區磺港漁港於元旦發生意外，一名89歲老翁疑遭船繩絆倒落海，經救起送醫後仍宣告不治，警方正調查事故原因。",
+      "image": "http://www.bing.com/th?id=ONUT.lj4H08Kr0j8OsWn4-5xDhg&pid=News",
+      "google_hot_rank": 5,
+      "importance_score": 33.9,
+      "google_hot_score": 16.96,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "離家僅15米…他手拿餐盒疑被船繩絆倒落海亡 6小時後才被發現",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1adGdDX2VzRWcxbGhfOTNoYWNfWXdNc1RIOVZvd2NxaUk2cWJ3OExKcjR6RFp2QkVoLVBUZTlFN3FtUDFadTgwbEd3bDA4NlBw0gFWQVVfeXFMUF8zTEoyQ0RNQV9YVnc4TEgzREdlbmFXam00ZDdWNEdwZTFoT3ZUUFBlUGV0VGpEeXVTT1VfcWF6ZFdjYm92X19GTW5pVXhGbzh4OFFRdlE?oc=5",
+            "published_at": "2027-01-01T19:49:24+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "新北89歲翁疑遭漁繩絆倒落海！「拖鞋留岸邊」6小時才被發現 送醫不治",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38293925e34b77abc6ba6b12e6855e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%2596%25B0%25E5%258C%259789%25E6%25AD%25B2%25E7%25BF%2581%25E7%2596%2591%25E9%2581%25AD%25E6%25BC%2581%25E7%25B9%25A9%25E7%25B5%2586%25E5%2580%2592%25E8%2590%25BD%25E6%25B5%25B7-%25E6%258B%2596%25E9%259E%258B%25E7%2595%2599%25E5%25B2%25B8%25E9%2582%258A-6%25E5%25B0%258F%25E6%2599%2582%25E6%2589%258D%25E8%25A2%25AB%25E7%2599%25BC%25E7%258F%25BE-%25E9%2580%2581%25E9%2586%25AB%25E4%25B8%258D%25E6%25B2%25BB-113653514.html&c=7300084965164718065&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 03:37:00 GMT"
+          },
+          {
+            "pid": "tvbs",
+            "title": "元旦漁港傳悲劇！新北89歲翁疑失足落海 緊急救起仍不治",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38293925e34b77abc6ba6b12e6855e&url=https%3a%2f%2fnews.tvbs.com.tw%2flocal%2f4074042&c=15703293984509125248&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.lj4H08Kr0j8OsWn4-5xDhg&pid=News"
+          },
+          {
+            "pid": "ftv",
+            "title": "新北金山磺港漁港傳落海意外! 89歲老翁疑遭漁繩絆倒送醫不治－民視新聞- 民視新聞網 - 民視新聞網",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Ec1o2Q0cyREN0U0diM3hqeHYwWV9UVzg5NzVvYng4YWFMX3NfcU12bkNmMExKcTQtbGQ3RVdRMDlsSTBuTEQ5ckVzZFpFTk1mZXFXb2NuakNpY2k4VERVZnJfQ0lwQVE?oc=5",
+            "published_at": "Fri, 01 Jan 2027 22:19:07 GMT"
           }
         ]
       }

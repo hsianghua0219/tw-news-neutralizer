@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:01:02+08:00",
+  "updated_at": "2027-01-02T06:30:41+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -583,6 +583,32 @@
         "警車車禍"
       ],
       "updated_at": "2026-12-23T23:00:43+08:00"
+    },
+    "0101_水庫光電_賴清德": {
+      "key": "0101_水庫光電_賴清德",
+      "fp": "0101_水庫光電_賴清德",
+      "title": "總統指示研議水庫光電板遷移 地方憂合約賠償與環團籲強化把關",
+      "summary": "針對水庫設置太陽光電板引發的社會議論，總統賴清德在元旦談話及相關場合指出，儘管科學研究顯示並無證據支撐光電板會汙染水源，但考量民調顯示近四成民眾仍存有不安與疑慮，為避免社會陷入「杯弓蛇影」的效果，他已指示行政院研議將水…",
+      "category": "政策",
+      "tag": "能源政策",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9INXVQVm9jLVBGYkhVaUNnR3A2b2xvMVAxamQ3Z3BLM2hwTHM4b2hoSjFzT3F3eDNVQTdrSXpmejFBY3dqYUpic0FyMzh5bDdY0gFWQVVfeXFMTkprQ0VXTWljQm9ySHM1ZkRHRlJBb2RJSWFjQ3Z1MHhDUHJjMWZnaGE2Q2FmcWNSank4MHBwQ3IzTHJPWElvbjNZOGNmbHExdk1zVjFpZlE?oc=5",
+      "published_at": "2027-01-01T23:09:50+08:00",
+      "weight": 12.56,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "UDN",
+        "聯合新聞網",
+        "經濟日報",
+        "今周刊",
+        "Yahoo奇摩新聞"
+      ],
+      "keywords": [
+        "水庫光電",
+        "賴清德",
+        "能源政策"
+      ],
+      "updated_at": "2027-01-02T06:30:41+08:00"
     },
     "1223_台南議長選舉_黨紀處分": {
       "key": "1223_台南議長選舉_黨紀處分",
@@ -3728,30 +3754,6 @@
         "產假"
       ],
       "updated_at": "2026-12-23T14:00:44+08:00"
-    },
-    "0101_內政部官網_誤植黨籍": {
-      "key": "0101_內政部官網_誤植黨籍",
-      "fp": "0101_內政部官網_誤植黨籍",
-      "title": "內政部官網誤植民眾黨籍為中國民眾黨 苗縣府審核出包",
-      "summary": "內政部官網將民眾黨籍鎮民代表誤植為「中國民眾黨」，內政部澄清係苗栗縣政府審核上傳資料錯誤，目前已先下架修正。",
-      "category": "政治",
-      "tag": "行政疏失",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdk14bUd4LU5SMDh3d0V6V0o5SmE5eDdROGtMSjN4cDJka0dXTGZvTFk2TUxJYU5Ib2wtdTlxbnFPcHY5SGxhN2RZdFRuU2VzZ3hBbkhWbTJzbFBYVjdPNmJ5c1hRY3ZnR210dTc3aFlqQmR2UW1yRzV3WWJBQ09xMDRMVQ?oc=5",
-      "published_at": "2027-01-01T20:02:00+08:00",
-      "weight": 3.92,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "壹蘋新聞網",
-        "Yahoo奇摩新聞",
-        "華視新聞網",
-        "中央社 CNA"
-      ],
-      "keywords": [
-        "內政部",
-        "民眾黨"
-      ],
-      "updated_at": "2027-01-02T02:51:56+08:00"
     }
   }
 }
