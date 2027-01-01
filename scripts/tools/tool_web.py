@@ -15,13 +15,14 @@ from __future__ import annotations
 import html
 import re
 from typing import Any
+from urllib.error import URLError
 from urllib.parse import parse_qs, quote, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
 
 from tools.tool_ai import compact_text
 from tools.tool_config import get_region_context
-from tools.tool_rss import normalize_external_image_url
+from tools.tool_rss import is_safe_public_http_url, normalize_external_image_url
 
 try:
     import trafilatura  # type: ignore
@@ -65,6 +66,22 @@ def clean_html_text(raw: Any) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+class _SafeRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not is_safe_public_http_url(newurl):
+            raise URLError(f"Blocked redirect to non-public URL: {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_SAFE_OPENER = build_opener(_SafeRedirectHandler())
+
+
+def _safe_urlopen(req: Request, timeout: float):
+    if not is_safe_public_http_url(req.full_url):
+        raise URLError(f"Blocked non-public URL: {req.full_url}")
+    return _SAFE_OPENER.open(req, timeout=timeout)
+
+
 def _is_valid_http_url(url: str) -> bool:
     u = (url or "").strip()
     return u.startswith(("http://", "https://"))
@@ -101,7 +118,7 @@ def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
         return ""
     req = Request(target, headers=_build_request_headers())
     try:
-        with urlopen(req, timeout=timeout_sec) as resp:
+        with _safe_urlopen(req, timeout=timeout_sec) as resp:
             ctype = str(resp.headers.get("Content-Type") or "").lower()
             if "html" not in ctype and "xml" not in ctype:
                 return ""
@@ -120,8 +137,8 @@ def extract_og_image_url(url: str, timeout_sec: float = 4.0) -> str:
 def _fetch_xml_root(url: str, timeout_sec: float = 6.0) -> ET.Element | None:
     req = Request(url, headers=_build_request_headers())
     try:
-        with urlopen(req, timeout=timeout_sec) as resp:
-            raw = resp.read()
+        with _safe_urlopen(req, timeout=timeout_sec) as resp:
+            raw = resp.read(1_048_576)
         return ET.fromstring(raw) if raw else None
     except Exception:
         return None
@@ -267,14 +284,12 @@ def extract_fulltext_excerpt(url: str, max_chars: int = 240, timeout_sec: float 
     輸出：
     - 字數 >= 30 的壓縮正文；未安裝套件或擷取不足時回傳空字串。
     """
-    if not _is_valid_http_url(url) or trafilatura is None:
+    if not _is_valid_http_url(url) or trafilatura is None or not is_safe_public_http_url(url):
         return ""
     try:
-        html_doc = trafilatura.fetch_url(url)
-        if not html_doc:
-            req = Request(url, headers=_HEADERS)
-            with urlopen(req, timeout=timeout_sec) as resp:
-                html_doc = resp.read().decode("utf-8", errors="ignore")
+        req = Request(url, headers=_build_request_headers())
+        with _safe_urlopen(req, timeout=timeout_sec) as resp:
+            html_doc = resp.read(1_048_576).decode("utf-8", errors="ignore")
         if not html_doc:
             return ""
         text = trafilatura.extract(

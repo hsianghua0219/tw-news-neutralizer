@@ -12,7 +12,7 @@ const CONFIG_PATH = path.resolve(__dirname, "notification.config.json");
 const HISTORY_PATH = path.resolve(__dirname, "notification.history.json");
 
 // Detect if online preview / re-production
-const isOnlinePreview = process.env.NODE_ENV === "production" || process.env.RUN_ENV === "cloud-run" || !process.env.PORT;
+const isOnlinePreview = process.env.NODE_ENV === "production" || process.env.RUN_ENV === "cloud-run";
 
 const MIME_MAP = {
   ".html": "text/html; charset=utf-8",
@@ -35,19 +35,28 @@ const MIME_MAP = {
   ".xml": "application/xml; charset=utf-8",
 };
 
+function isPathInside(targetPath, baseDir) {
+  return targetPath === baseDir || targetPath.startsWith(baseDir + path.sep);
+}
+
 function resolveFile(pathname) {
-  let clean = decodeURIComponent(pathname.split("?")[0].split("#")[0]);
+  let clean;
+  try {
+    clean = decodeURIComponent(pathname.split("?")[0].split("#")[0]);
+  } catch {
+    return null;
+  }
   if (clean === "/" || clean === "") clean = "/index.html";
 
   const safePath = path.normalize(clean).replace(/^(\.\.[\/\\])+/, "");
 
-  const docPath = path.join(DOCS_DIR, safePath);
-  if (docPath.startsWith(DOCS_DIR) && fs.existsSync(docPath) && fs.statSync(docPath).isFile()) {
+  const docPath = path.resolve(DOCS_DIR, "." + (safePath.startsWith(path.sep) ? safePath : path.sep + safePath));
+  if (isPathInside(docPath, DOCS_DIR) && fs.existsSync(docPath) && fs.statSync(docPath).isFile()) {
     return docPath;
   }
 
-  const twPath = path.join(ZH_TW_FRONTEND_DIR, safePath);
-  if (twPath.startsWith(ZH_TW_FRONTEND_DIR) && fs.existsSync(twPath) && fs.statSync(twPath).isFile()) {
+  const twPath = path.resolve(ZH_TW_FRONTEND_DIR, "." + (safePath.startsWith(path.sep) ? safePath : path.sep + safePath));
+  if (isPathInside(twPath, ZH_TW_FRONTEND_DIR) && fs.existsSync(twPath) && fs.statSync(twPath).isFile()) {
     return twPath;
   }
 
@@ -59,20 +68,53 @@ function resolveFile(pathname) {
   return null;
 }
 
+const MAX_BODY_BYTES = 64 * 1024;
+
 function parseBody(req) {
   return new Promise((resolve) => {
-    let body = "";
+    let bytes = 0;
+    const chunks = [];
+    let aborted = false;
     req.on("data", (chunk) => {
-      body += chunk;
+      if (aborted) return;
+      bytes += chunk.length;
+      if (bytes > MAX_BODY_BYTES) {
+        aborted = true;
+        resolve(null);
+        return;
+      }
+      chunks.push(chunk);
     });
     req.on("end", () => {
+      if (aborted) return;
       try {
-        resolve(JSON.parse(body));
+        const parsed = JSON.parse(Buffer.concat(chunks).toString("utf-8"));
+        resolve(parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {});
       } catch {
         resolve({});
       }
     });
+    req.on("error", () => {
+      if (!aborted) resolve({});
+    });
   });
+}
+
+function getDefaultServerConfig() {
+  return {
+    enabled: !isOnlinePreview,
+    mode: "cold",
+    capFrequency: "hourly",
+    dailyCap: 4,
+    windows: { morning: true, lunch: true, dinner: true, day_all: false, night: false },
+    types: { topicOrEdition: true, emergency: true },
+    quietNight: true,
+    emergencyOutsideWindow: true,
+    isOnlinePreview,
+    sentTodayCount: 0,
+    dayKey: "",
+    lastSentAt: ""
+  };
 }
 
 function loadServerConfig() {
@@ -81,23 +123,53 @@ function loadServerConfig() {
       return JSON.parse(fs.readFileSync(CONFIG_PATH, "utf-8"));
     }
   } catch {}
-  const defaultCfg = {
-    enabled: !isOnlinePreview,
-    mode: "cold",
-    capFrequency: "hourly",
-    dailyCap: 4,
-    windows: { morning: true, lunch: true, dinner: true, day_all: false, night: false },
-    types: { topicOrEdition: true, emergency: true },
-    emergencyOutsideWindow: true,
-    isOnlinePreview,
-    sentTodayCount: 0,
-    dayKey: "",
-    lastSentAt: ""
-  };
+  return getDefaultServerConfig();
+}
+
+function sanitizeConfigPatch(current, raw) {
+  const next = { ...current };
+  if (typeof raw.enabled === "boolean") next.enabled = raw.enabled;
+  if (raw.mode === "cold" || raw.mode === "standard") next.mode = raw.mode;
+  if (raw.capFrequency === "hourly" || raw.capFrequency === "half_hourly") {
+    next.capFrequency = raw.capFrequency;
+  }
+  if (raw.windows && typeof raw.windows === "object") {
+    const baseWin = current.windows && typeof current.windows === "object" ? current.windows : {};
+    next.windows = {
+      morning: typeof raw.windows.morning === "boolean" ? raw.windows.morning : baseWin.morning !== false,
+      lunch: typeof raw.windows.lunch === "boolean" ? raw.windows.lunch : baseWin.lunch !== false,
+      dinner: typeof raw.windows.dinner === "boolean" ? raw.windows.dinner : baseWin.dinner !== false,
+      day_all: typeof raw.windows.day_all === "boolean" ? raw.windows.day_all : Boolean(baseWin.day_all),
+      night: typeof raw.windows.night === "boolean" ? raw.windows.night : Boolean(baseWin.night),
+    };
+  }
+  if (raw.types && typeof raw.types === "object") {
+    const baseTypes = current.types && typeof current.types === "object" ? current.types : {};
+    next.types = {
+      topicOrEdition: typeof raw.types.topicOrEdition === "boolean" ? raw.types.topicOrEdition : baseTypes.topicOrEdition !== false,
+      emergency: typeof raw.types.emergency === "boolean" ? raw.types.emergency : baseTypes.emergency !== false,
+    };
+  }
+  if (typeof raw.quietNight === "boolean") next.quietNight = raw.quietNight;
+  if (typeof raw.emergencyOutsideWindow === "boolean") {
+    next.emergencyOutsideWindow = raw.emergencyOutsideWindow;
+  }
+  if (next.mode !== "cold" && next.quietNight !== false && next.windows && typeof next.windows === "object") {
+    next.windows = { ...next.windows, night: false };
+  }
+  return next;
+}
+
+function isSameOriginRequest(req) {
+  const origin = String(req.headers.origin || "").trim();
+  if (!origin) return true;
+  const host = String(req.headers.host || "").trim();
+  if (!host) return false;
   try {
-    fs.writeFileSync(CONFIG_PATH, JSON.stringify(defaultCfg, null, 2), "utf-8");
-  } catch {}
-  return defaultCfg;
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
 }
 
 function saveServerConfig(cfg) {
@@ -172,6 +244,7 @@ setInterval(() => {
 
   const minutesOfDay = timeInfo.minutesOfDay;
   const isNight = minutesOfDay >= 23 * 60 || minutesOfDay < 8 * 60;
+  if (isNight && cfg.mode !== "cold" && cfg.quietNight !== false) return;
   if (isNight && !cfg.windows?.night) return;
 
   let inWindow = false;
@@ -231,9 +304,21 @@ const server = http.createServer((req, res) => {
   // API Routes
   if (urlPath.startsWith("/api/notifications/config")) {
     if (req.method === "POST") {
+      if (!isSameOriginRequest(req)) {
+        res.statusCode = 403;
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.end(JSON.stringify({ ok: false, error: "Forbidden origin" }));
+        return;
+      }
       parseBody(req).then((data) => {
+        if (data === null) {
+          res.statusCode = 413;
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          res.end(JSON.stringify({ ok: false, error: "Payload too large" }));
+          return;
+        }
         const current = loadServerConfig();
-        const updated = { ...current, ...data };
+        const updated = sanitizeConfigPatch(current, data);
         saveServerConfig(updated);
         res.statusCode = 200;
         res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -289,6 +374,13 @@ const server = http.createServer((req, res) => {
   }
 
   const stream = fs.createReadStream(filePath);
+  stream.on("error", () => {
+    if (!res.headersSent) {
+      res.statusCode = 500;
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    }
+    res.end("Internal Server Error");
+  });
   stream.pipe(res);
 });
 

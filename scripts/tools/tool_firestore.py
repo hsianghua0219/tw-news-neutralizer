@@ -5,7 +5,7 @@ Cloud Firestore REST API v1 無狀態讀寫與救援／備援封裝模組（僅�
 - 解析環境變數（`FIREBASE_SERVICE_ACCOUNT_JSON` / `FIREBASE_CREDENTIALS_JSON` / `GOOGLE_APPLICATION_CREDENTIALS`、
   `FIREBASE_PROJECT_ID`、`FIREBASE_DATABASE_ID`）與僅作為專案／資料庫識別碼後備之 `firebase-applet-config.json`。
 - 嚴格強制使用 Service Account OAuth2（`datastore` scope），全面停用公開 Web API Key 讀寫。
-- 嚴格傳入具名資料庫 `firestoreDatabaseId`（絕不硬寫 `(default)`）。
+- 優先傳入具名資料庫 `firestoreDatabaseId`；若環境變數與本地設定皆缺漏則退回 `"(default)"` 並輸出提醒日誌。
 - 提供 Python 原生結構 <-> Firestore Typed Value（`mapValue` / `arrayValue` / 數值 / 布林 / 字串）編解碼。
 - 提供文件級 Upsert、分批 `:commit`（自動切分 <= 400 寫入與安全位元組上限）、整組集合同步與指數退避重試。
 
@@ -23,6 +23,7 @@ import math
 import os
 from pathlib import Path
 import re
+import sys
 import threading
 import time
 from typing import Any
@@ -82,6 +83,9 @@ def _load_local_firebase_identifiers() -> dict[str, str]:
     return {}
 
 
+_WARNED_DEFAULT_DB = False
+
+
 def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None]:
     """
     解析工作流專用 Firestore 連線設定（僅允許 Service Account OAuth2，不讀取任何 Web API Key）：
@@ -108,11 +112,18 @@ def resolve_firestore_credentials() -> tuple[str, str, dict[str, Any] | None]:
     if project_id == "remixed-project-id":
         project_id = str((sa_info or {}).get("project_id") or "").strip()
 
-    database_id = str(
-        os.environ.get("FIREBASE_DATABASE_ID")
-        or local_ids.get("firestoreDatabaseId")
-        or "(default)"
-    ).strip() or "(default)"
+    env_db_id = str(os.environ.get("FIREBASE_DATABASE_ID") or "").strip()
+    local_db_id = str(local_ids.get("firestoreDatabaseId") or "").strip()
+    database_id = env_db_id or local_db_id
+    if not database_id:
+        global _WARNED_DEFAULT_DB
+        if not _WARNED_DEFAULT_DB:
+            _WARNED_DEFAULT_DB = True
+            print(
+                "[警告] 未設定 FIREBASE_DATABASE_ID 且本地設定缺少 firestoreDatabaseId，已退回預設資料庫 '(default)'。",
+                file=sys.stderr,
+            )
+        database_id = "(default)"
 
     return project_id, database_id, sa_info
 

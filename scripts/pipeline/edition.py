@@ -622,6 +622,11 @@ def run_edition(
                         k: int(usage.get(k) or 0) + int(followup_usage.get(k) or 0)
                         for k in ("prompt_tokens", "candidates_tokens", "total_tokens")
                     }
+                    combined_append_thoughts = int(usage.get("thoughts_tokens") or 0) + int(
+                        followup_usage.get("thoughts_tokens") or 0
+                    )
+                    if combined_append_thoughts > 0:
+                        combined_append_usage["thoughts_tokens"] = combined_append_thoughts
                     append_out: dict[str, Any] = {
                         "fp": fp,
                         "mode": "append_update",
@@ -720,6 +725,11 @@ def run_edition(
                 k: int(usage.get(k) or 0) + int(comment_usage.get(k) or 0)
                 for k in ("prompt_tokens", "candidates_tokens", "total_tokens")
             }
+            combined_article_thoughts = int(usage.get("thoughts_tokens") or 0) + int(
+                comment_usage.get("thoughts_tokens") or 0
+            )
+            if combined_article_thoughts > 0:
+                combined_article_usage["thoughts_tokens"] = combined_article_thoughts
 
             article_obj, _ = _parse_writer_article(parsed_obj, ev)
             out_primary, out_supps, used_ids = _filter_sources_by_ids(

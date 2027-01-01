@@ -250,9 +250,6 @@
     }
 
     saveStoredPrefs({ theme: state.theme, font: state.font, textSize: state.textSize });
-    if (state.view === "live") {
-      renderStories();
-    }
   }
 
   function isAllCategoriesSelected() {
@@ -594,7 +591,7 @@
         for (const item of state.articles || []) {
           if (!item) continue;
           const ts = new Date(item.published_at || "").getTime();
-          if (!Number.isFinite(ts) || ts >= cutoffMs) {
+          if (Number.isFinite(ts) && ts >= cutoffMs) {
             if (getContentType(item) === "edition") edition24h += 1;
             else digest24h += 1;
           }
@@ -602,7 +599,6 @@
 
         const recent = Array.isArray(st.recent_editions) ? st.recent_editions : [];
         const entryCycleDate = (e) => String(e?.cycle_date || e?.date || "").trim();
-        const latestCycleDate = entryCycleDate(st.latest_edition);
         const cycleEntries = recent.filter((e) => e && entryCycleDate(e) === anchor.cycleYYMMDD);
         const recentDailySum = cycleEntries.reduce((sum, e) => sum + Number(e.total_tokens || 0), 0);
         const rawDailyMapVal =
@@ -614,9 +610,7 @@
             ? Math.max(Number(rawDailyMapVal), recentDailySum)
             : cycleEntries.length
               ? recentDailySum
-              : latestCycleDate && latestCycleDate !== anchor.cycleYYMMDD
-                ? 0
-                : Number(st.total_usage?.total_tokens || 0);
+              : 0;
 
         const monthEntries = recent.filter((e) => e && entryCycleDate(e).startsWith(`${anchor.cycleYM}/`));
         const recentMonthSum = monthEntries.reduce((acc, e) => acc + Number(e.total_tokens || 0), 0);
@@ -629,9 +623,7 @@
             ? Math.max(Number(rawMonthlyMapVal), recentMonthSum)
             : monthEntries.length
               ? recentMonthSum
-              : latestCycleDate && !latestCycleDate.startsWith(`${anchor.cycleYM}/`)
-                ? 0
-                : Number(st.total_usage?.total_tokens || 0);
+              : 0;
 
         metricArticles.textContent = `${editionTotal} 篇`;
         if (metricModes) metricModes.textContent = `${edition24h} / ${digest24h}`;
@@ -855,6 +847,16 @@
           </button>
         `;
       }
+      if (!isSafeHttpUrl(c.url)) {
+        return `
+        <div class="about-item-card">
+          <div class="about-item-main">
+            <strong class="about-item-title">${escapeHtml(c.name)}</strong>
+            <span class="about-item-sub">${escapeHtml(c.role)}</span>
+          </div>
+        </div>
+      `;
+      }
       return `
         <a class="about-item-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
           <div class="about-item-main">
@@ -869,8 +871,9 @@
     const rssList = typeof getCoreRssPublishers === "function" ? getCoreRssPublishers() : [];
     const rssCardsHtml = rssList.length
       ? rssList
-          .map(
-            (m) => `
+          .map((m) =>
+            isSafeHttpUrl(m.url)
+              ? `
       <a class="about-item-card about-item-card--rss" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(`${m.name} — ${m.url}`)}">
         <div class="about-item-main">
           <div class="about-item-head">
@@ -881,6 +884,15 @@
         </div>
         <span class="about-item-arrow" aria-hidden="true">↗</span>
       </a>`
+              : `
+      <div class="about-item-card about-item-card--rss">
+        <div class="about-item-main">
+          <div class="about-item-head">
+            ${m.tag ? renderSoftPill(m.tag, "badge") : ""}
+            <strong class="about-item-title">${escapeHtml(m.name)}</strong>
+          </div>
+        </div>
+      </div>`
           )
           .join("")
       : `<p class="muted">正在載入公開媒體來源註冊表…</p>`;
@@ -1059,11 +1071,19 @@
     const oldest = nodes[total - 1];
     const tz = typeof getSiteTimezone === "function" ? getSiteTimezone() : "Asia/Taipei";
     const originStamp = oldest?.timestamp
-      ? formatFullEditionDate(
-          new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "2-digit", month: "2-digit", day: "2-digit" })
-            .format(new Date(oldest.timestamp))
-            .replace(/-/g, "/")
-        )
+      ? (() => {
+          const parts = Object.fromEntries(
+            new Intl.DateTimeFormat("en-CA", {
+              timeZone: tz,
+              year: "2-digit",
+              month: "2-digit",
+              day: "2-digit",
+            })
+              .formatToParts(new Date(oldest.timestamp))
+              .map((p) => [p.type, p.value])
+          );
+          return formatFullEditionDate(`${parts.year}/${parts.month}/${parts.day}`);
+        })()
       : formatFullEditionDate(state.editionDateYYMMDD || getTaipeiTodayYYMMDD());
 
     const expandedFp = String(state.timelineExpandedFp || "").trim();
@@ -1693,17 +1713,13 @@
     }
 
     for (const bgImg of container.querySelectorAll("img[data-cover-bg-fp]")) {
-      bgImg.addEventListener(
-        "error",
-        () => {
-          bgImg.hidden = true;
-          const grad = bgImg.closest(".story-gradient-cover");
-          grad?.classList.remove("has-bg-photo");
-          const badge = grad?.querySelector(".story-gradient-badge");
-          if (badge) badge.hidden = true;
-        },
-        { once: true }
-      );
+      bgImg.onerror = () => {
+        bgImg.hidden = true;
+        const grad = bgImg.closest(".story-gradient-cover");
+        grad?.classList.remove("has-bg-photo");
+        const badge = grad?.querySelector(".story-gradient-badge");
+        if (badge) badge.hidden = true;
+      };
     }
   }
 
@@ -1745,15 +1761,6 @@
       const digestParasHtml = formatParagraphsHtml(digestText, "story-paragraph");
       const tagsHtml = renderTopicKeywords(getTags(item));
       const readerBtnHtml = `<button type="button" class="action-btn reader-mode-toggle-btn reader-mode-toggle-btn--sm" data-toggle-reader-mode title="切換純淨閱讀排版"><span>${document.body.classList.contains("is-focus-reading-mode") ? "退出閱讀" : "閱讀"}</span></button>`;
-      const tagActionsHtml = `
-        <div class="story-tag-actions-row">
-          ${tagsHtml}
-          <div class="story-inline-actions">
-            ${readerBtnHtml}
-            ${shareBtnHtml}
-          </div>
-        </div>
-      `;
 
       const timeStr = formatTime(item.published_at);
       const isoStr = toSafeIsoDateTime(item.published_at);

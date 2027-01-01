@@ -45,6 +45,7 @@
       topicOrEdition: true,
       emergency: true,
     },
+    quietNight: true,
     emergencyOutsideWindow: true,
   };
 
@@ -64,6 +65,7 @@
 
   let intervalTimerId = null;
   let lastManualCheckMs = 0;
+  let evalInFlight = false;
 
   function getAppRef() {
     return window.TonerApp || {};
@@ -176,15 +178,22 @@
     };
     const freq = raw.capFrequency === "half_hourly" ? "half_hourly" : "hourly";
 
+    const mode = raw.mode === "standard" ? "standard" : "cold";
+    const quietNight = raw.quietNight !== undefined ? Boolean(raw.quietNight) : true;
+    if (mode === "standard" && quietNight) {
+      windows.night = false;
+    }
+
     const basePrefs = {
       enabled: Boolean(raw.enabled),
-      mode: raw.mode === "standard" ? "standard" : "cold",
+      mode,
       capFrequency: freq,
       windows,
       types: {
         topicOrEdition: raw.types?.topicOrEdition !== false,
         emergency: raw.types?.emergency !== false,
       },
+      quietNight,
       emergencyOutsideWindow: raw.emergencyOutsideWindow !== false,
     };
     basePrefs.dailyCap = computeDynamicDailyCap(basePrefs);
@@ -288,10 +297,6 @@
     const freq = prefs?.capFrequency || "hourly";
     const lastSentMs = runtime.lastSentAt ? Date.parse(runtime.lastSentAt) : 0;
     const nowMs = nowDate.getTime();
-
-    if (freq === "window") {
-      return !runtime.sentWindows?.[windowId];
-    }
 
     if (freq === "half_hourly") {
       if (lastSentMs && nowMs - lastSentMs < 25 * 60 * 1000) {
@@ -608,7 +613,8 @@
       return { ok: false, reason: "permission" };
     }
 
-    const isCold = prefs.mode !== "standard";
+    const isEmergency = payload?.kind === "emergency";
+    const isCold = isEmergency ? false : prefs.mode !== "standard";
     const iconUrl = getIconUrl();
     const options = {
       body: String(payload.body || ""),
@@ -670,96 +676,108 @@
   }
 
   async function evaluateAndNotify({ forceIgnoreWindow = false, reason = "auto" } = {}) {
-    const prefs = loadPrefs();
-    const now = new Date();
-    const runtime = loadRuntimeState(now);
-    runtime.lastCheckedAt = now.toISOString();
-
-    if (!prefs.enabled || getPermission() !== "granted") {
-      saveRuntimeState(runtime);
-      syncNotificationUI();
-      return { sent: false, reason: "disabled" };
+    if (evalInFlight) {
+      return { sent: false, reason: "in-flight" };
     }
+    evalInFlight = true;
+    try {
+      const prefs = loadPrefs();
+      const now = new Date();
+      const runtime = loadRuntimeState(now);
+      runtime.lastCheckedAt = now.toISOString();
 
-    // 首次啟用時先記錄既有示警基準，避免一次跳出舊示警造成打擾
-    const state = getAppRef().state;
-    if (!runtime.seededBaseline && state?.introEmergencyLoaded) {
-      seedAlertBaseline(runtime);
-    }
+      if (!prefs.enabled || getPermission() !== "granted") {
+        saveRuntimeState(runtime);
+        syncNotificationUI();
+        return { sent: false, reason: "disabled" };
+      }
 
-    const isManualCheck = reason === "manual";
-    const effectiveCap = computeDynamicDailyCap(prefs);
+      // 首次啟用時先記錄既有示警基準，避免一次跳出舊示警造成打擾
+      const state = getAppRef().state;
+      if (!runtime.seededBaseline && state?.introEmergencyLoaded) {
+        seedAlertBaseline(runtime);
+      }
 
-    // 手動檢查不佔用每日上限，亦不受已達上限限制
-    if (!isManualCheck && runtime.sentTodayCount >= effectiveCap) {
-      saveRuntimeState(runtime);
-      syncNotificationUI();
-      return { sent: false, reason: "cap" };
-    }
+      const isManualCheck = reason === "manual";
+      const effectiveCap = computeDynamicDailyCap(prefs);
 
-    const activeWin = getActiveWindow(prefs, runtime, now);
+      // 手動檢查不佔用每日上限，亦不受已達上限限制
+      if (!isManualCheck && runtime.sentTodayCount >= effectiveCap) {
+        saveRuntimeState(runtime);
+        syncNotificationUI();
+        return { sent: false, reason: "cap" };
+      }
 
-    // 1. 優先檢查急難狀況通知（若啟用）
-    if (prefs.types.emergency && state?.introEmergencyLoaded) {
       const isSleep = isNightSleepTime(now);
-      // 夜間睡眠時間 (23:00–08:00)：除非明確勾選「夜間時段」或為手動強制檢查，否則夜間睡眠靜音不發送
-      const nightAllowed = Boolean(prefs.windows?.night) || forceIgnoreWindow;
-      const canSendEmergency =
-        forceIgnoreWindow ||
-        (!isSleep && (prefs.emergencyOutsideWindow || Boolean(activeWin))) ||
-        (isSleep && nightAllowed);
+      const activeWin = getActiveWindow(prefs, runtime, now);
 
-      if (canSendEmergency) {
-        const emergencyCand = pickEmergencyCandidate(runtime);
-        if (emergencyCand) {
-          const res = await showBrowserNotification(emergencyCand, prefs);
+      // 1. 優先檢查急難狀況通知（固定有聲；勾選急難夜間靜音時，23:00–08:00 擋下自動發送）
+      if (prefs.types.emergency && state?.introEmergencyLoaded) {
+        const canSendEmergency =
+          isManualCheck ||
+          (isSleep
+            ? !prefs.quietNight
+            : forceIgnoreWindow || prefs.emergencyOutsideWindow || Boolean(activeWin));
+
+        if (canSendEmergency) {
+          const emergencyCand = pickEmergencyCandidate(runtime);
+          if (emergencyCand) {
+            const res = await showBrowserNotification(emergencyCand, prefs);
+            if (res.ok) {
+              // 檢查動作不佔用每日上限！
+              if (!isManualCheck) {
+                runtime.sentTodayCount += 1;
+              }
+              runtime.notifiedAlertIds.push(emergencyCand.id);
+              runtime.lastSentAt = now.toISOString();
+              runtime.lastSentTitle = emergencyCand.title;
+              saveRuntimeState(runtime);
+              syncNotificationUI();
+              return { sent: true, kind: "emergency", title: emergencyCand.title };
+            }
+          }
+        }
+      }
+
+      // 2. 時段推播：新議題或正刊熱門事件（嚴格擇一；無聲冷通知夜間不受急難夜間靜音影響，可單獨成立）
+      const nightDigestAllowed =
+        isManualCheck ||
+        !isSleep ||
+        (prefs.mode === "cold" && Boolean(prefs.windows?.night)) ||
+        (prefs.mode === "standard" && !prefs.quietNight && Boolean(prefs.windows?.night));
+      if (prefs.types.topicOrEdition && state?.feedsLoaded && nightDigestAllowed && (activeWin || forceIgnoreWindow)) {
+        const digestCand = pickTopicOrEditionCandidate(runtime, now);
+        if (digestCand) {
+          const res = await showBrowserNotification(digestCand, prefs);
           if (res.ok) {
             // 檢查動作不佔用每日上限！
             if (!isManualCheck) {
               runtime.sentTodayCount += 1;
             }
-            runtime.notifiedAlertIds.push(emergencyCand.id);
+            if (activeWin) {
+              runtime.sentWindows[activeWin.id] = true;
+            }
+            runtime.lastDigestKind = digestCand.kind;
+            if (digestCand.kind === "topic") {
+              runtime.notifiedTopicIds.push(digestCand.id);
+            } else {
+              runtime.notifiedArticleFps.push(digestCand.id);
+            }
             runtime.lastSentAt = now.toISOString();
-            runtime.lastSentTitle = emergencyCand.title;
+            runtime.lastSentTitle = digestCand.title;
             saveRuntimeState(runtime);
             syncNotificationUI();
-            return { sent: true, kind: "emergency", title: emergencyCand.title };
+            return { sent: true, kind: digestCand.kind, title: digestCand.title };
           }
         }
       }
-    }
 
-    // 2. 時段推播：新議題或正刊熱門事件（嚴格擇一）
-    if (prefs.types.topicOrEdition && state?.feedsLoaded && (activeWin || forceIgnoreWindow)) {
-      const digestCand = pickTopicOrEditionCandidate(runtime, now);
-      if (digestCand) {
-        const res = await showBrowserNotification(digestCand, prefs);
-        if (res.ok) {
-          // 檢查動作不佔用每日上限！
-          if (!isManualCheck) {
-            runtime.sentTodayCount += 1;
-          }
-          if (activeWin) {
-            runtime.sentWindows[activeWin.id] = true;
-          }
-          runtime.lastDigestKind = digestCand.kind;
-          if (digestCand.kind === "topic") {
-            runtime.notifiedTopicIds.push(digestCand.id);
-          } else {
-            runtime.notifiedArticleFps.push(digestCand.id);
-          }
-          runtime.lastSentAt = now.toISOString();
-          runtime.lastSentTitle = digestCand.title;
-          saveRuntimeState(runtime);
-          syncNotificationUI();
-          return { sent: true, kind: digestCand.kind, title: digestCand.title };
-        }
-      }
+      saveRuntimeState(runtime);
+      syncNotificationUI();
+      return { sent: false, reason: activeWin || forceIgnoreWindow ? "no-candidate" : "outside-window" };
+    } finally {
+      evalInFlight = false;
     }
-
-    saveRuntimeState(runtime);
-    syncNotificationUI();
-    return { sent: false, reason: activeWin || forceIgnoreWindow ? "no-candidate" : "outside-window" };
   }
 
   async function sendTestNotification() {
@@ -770,12 +788,7 @@
       return { ok: false, reason: perm };
     }
     const modeLabel = prefs.mode === "cold" ? "冷通知（靜音）" : "一般提醒";
-    const freqLabel =
-      prefs.capFrequency === "half_hourly"
-        ? "每半小時一次"
-        : prefs.capFrequency === "hourly"
-        ? "每小時一次"
-        : "每時段 1 則";
+    const freqLabel = prefs.capFrequency === "half_hourly" ? "每半小時一次" : "每小時一次";
     const res = await showBrowserNotification(
       {
         kind: "test",
@@ -890,19 +903,22 @@
       btn.setAttribute("aria-pressed", prefs.capFrequency === val ? "true" : "false");
     }
 
+    const nightLockedByQuiet = prefs.mode === "standard" && Boolean(prefs.quietNight);
     for (const [winKey] of Object.entries(WINDOWS)) {
       const chip = dialog.querySelector(`[data-notif-window="${winKey}"]`);
-      if (chip) chip.setAttribute("aria-pressed", prefs.windows?.[winKey] ? "true" : "false");
+      if (!chip) continue;
+      if (winKey === "night") {
+        chip.disabled = nightLockedByQuiet;
+        chip.setAttribute("aria-pressed", !nightLockedByQuiet && prefs.windows?.night ? "true" : "false");
+        chip.title = nightLockedByQuiet ? "已勾選急難夜間靜音勿擾，一般提醒模式下關閉夜間時段" : "";
+      } else {
+        chip.setAttribute("aria-pressed", prefs.windows?.[winKey] ? "true" : "false");
+      }
     }
 
     const hintEl = dialog.querySelector("#notif-cap-calc-hint");
     if (hintEl) {
-      const freqLabel =
-        prefs.capFrequency === "half_hourly"
-          ? "每半小時一次"
-          : prefs.capFrequency === "hourly"
-          ? "每小時一次"
-          : "每時段 1 則";
+      const freqLabel = prefs.capFrequency === "half_hourly" ? "每半小時一次" : "每小時一次";
       hintEl.innerHTML = `依選取時段與「${freqLabel}」動態計算：每日上限 <strong>${prefs.dailyCap}</strong> 則（檢查不佔額度）`;
     }
 
@@ -910,10 +926,10 @@
     if (digestChk) digestChk.checked = prefs.types.topicOrEdition;
     const emergencyChk = dialog.querySelector("#notif-type-emergency");
     if (emergencyChk) emergencyChk.checked = prefs.types.emergency;
-    const emergencyAnytimeChk = dialog.querySelector("#notif-emergency-anytime");
-    if (emergencyAnytimeChk) {
-      emergencyAnytimeChk.checked = prefs.emergencyOutsideWindow;
-      emergencyAnytimeChk.disabled = !prefs.types.emergency;
+    const quietNightChk = dialog.querySelector("#notif-emergency-anytime");
+    if (quietNightChk) {
+      quietNightChk.checked = Boolean(prefs.quietNight);
+      quietNightChk.disabled = false;
     }
 
     const testBtn = dialog.querySelector("#notif-test-btn");
@@ -1010,6 +1026,10 @@
         const val = btn.getAttribute("data-notif-mode");
         const prefs = loadPrefs();
         prefs.mode = val === "standard" ? "standard" : "cold";
+        if (prefs.mode === "standard" && prefs.quietNight) {
+          prefs.windows.night = false;
+        }
+        prefs.dailyCap = computeDynamicDailyCap(prefs);
         savePrefs(prefs);
         syncNotificationUI();
       });
@@ -1018,7 +1038,7 @@
     for (const btn of dialog.querySelectorAll("[data-notif-freq]")) {
       btn.addEventListener("click", () => {
         const val = btn.getAttribute("data-notif-freq");
-        if (val !== "window" && val !== "hourly" && val !== "half_hourly") return;
+        if (val !== "hourly" && val !== "half_hourly") return;
         const prefs = loadPrefs();
         prefs.capFrequency = val;
         prefs.dailyCap = computeDynamicDailyCap(prefs);
@@ -1032,6 +1052,9 @@
         const key = btn.getAttribute("data-notif-window");
         if (!WINDOWS[key]) return;
         const prefs = loadPrefs();
+        if (key === "night" && prefs.mode === "standard" && prefs.quietNight) {
+          return;
+        }
         const nextVal = !prefs.windows[key];
         prefs.windows[key] = nextVal;
 
@@ -1073,11 +1096,15 @@
       });
     }
 
-    const emergencyAnytimeChk = dialog.querySelector("#notif-emergency-anytime");
-    if (emergencyAnytimeChk) {
-      emergencyAnytimeChk.addEventListener("change", () => {
+    const quietNightChk = dialog.querySelector("#notif-emergency-anytime");
+    if (quietNightChk) {
+      quietNightChk.addEventListener("change", () => {
         const prefs = loadPrefs();
-        prefs.emergencyOutsideWindow = Boolean(emergencyAnytimeChk.checked);
+        prefs.quietNight = Boolean(quietNightChk.checked);
+        if (prefs.mode === "standard" && prefs.quietNight) {
+          prefs.windows.night = false;
+        }
+        prefs.dailyCap = computeDynamicDailyCap(prefs);
         savePrefs(prefs);
         syncNotificationUI();
       });
@@ -1151,8 +1178,16 @@
         const cfg = await res.json();
         if (cfg && typeof cfg === "object") {
           const localPrefs = loadPrefs();
+          let changed = false;
           if (cfg.enabled !== undefined && cfg.enabled !== localPrefs.enabled) {
             localPrefs.enabled = Boolean(cfg.enabled);
+            changed = true;
+          }
+          if (typeof cfg.quietNight === "boolean" && cfg.quietNight !== localPrefs.quietNight) {
+            localPrefs.quietNight = cfg.quietNight;
+            changed = true;
+          }
+          if (changed) {
             saveJsonStorage(NOTIF_PREFS_KEY, localPrefs);
             syncNotificationUI();
           }

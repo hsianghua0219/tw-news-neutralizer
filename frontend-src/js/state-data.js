@@ -2058,11 +2058,12 @@
     state.archiveLoading = true;
     const safeBatch = Math.max(1, Number(batchSize) || 4);
     const chunk = state.archivePendingPaths.slice(0, safeBatch);
-    state.archivePendingPaths = state.archivePendingPaths.slice(safeBatch);
+    const chunkSet = new Set(chunk);
 
     archiveLoadPromise = (async () => {
       try {
         const results = await Promise.all(chunk.map(archiveSession.fetchEditionEntry));
+        state.archivePendingPaths = state.archivePendingPaths.filter((p) => !chunkSet.has(p));
         let added = 0;
         for (const ed of results) {
           const items = extractEditionPayloadItems(ed);
@@ -2090,8 +2091,10 @@
   async function loadAllRemainingArchiveEditions({ onUpdate = null } = {}) {
     let totalAdded = 0;
     while (Array.isArray(state.archivePendingPaths) && state.archivePendingPaths.length > 0) {
+      const prevLen = state.archivePendingPaths.length;
       const added = await loadMoreArchiveEditions({ batchSize: 6, onUpdate });
       totalAdded += added;
+      if (state.archivePendingPaths.length >= prevLen) break;
     }
     return totalAdded;
   }
@@ -2833,11 +2836,18 @@
     const sourceLabel = String(weatherCfg.source_label || "Open-Meteo").trim() || "Open-Meteo";
     const tz = getSiteTimezone();
 
+    const currentDayKey = getTaipeiTodayYYMMDD();
+
     try {
       const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem(cacheKey);
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw);
-        if (cached && Date.now() - Number(cached.ts || 0) < WEATHER_CACHE_TTL_MS && cached.data?.days?.length) {
+        if (
+          cached &&
+          cached.dayKey === currentDayKey &&
+          Date.now() - Number(cached.ts || 0) < WEATHER_CACHE_TTL_MS &&
+          cached.data?.days?.length
+        ) {
           state.introWeather = cached.data;
           state.introWeatherLoaded = true;
           if (typeof onAfterUpdate === "function") onAfterUpdate();
@@ -2858,7 +2868,7 @@
     if (aggregated) {
       state.introWeather = aggregated;
       try {
-        localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: aggregated }));
+        localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), dayKey: currentDayKey, data: aggregated }));
       } catch {}
     }
     state.introWeatherLoaded = true;

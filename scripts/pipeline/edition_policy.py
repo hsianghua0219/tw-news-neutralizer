@@ -110,18 +110,17 @@ def evaluate_edition_source_eligibility(
     判定候選事件是否符合來源佐證門檻：
     - 常規放行：獨立媒體數 >= 2 或命中 Google 熱度榜。
     - 單源例外：第一手官方／司法／主管機關公告（official_primary），
-      或高公共利益重大獨家調查（major_exclusive 且 impact >= 20、total >= 72）。
+      或高公共利益重大單源事件（impact >= 20 且 total >= 72）。
     回傳 `(eligible, single_source_exception, reason_code)`。
     """
+    del major_exclusive
     src_count = get_event_independent_source_count(ev)
     hot_matched = bool(ev.get("google_hot_matched", False))
     if src_count >= 2 or hot_matched:
         return True, False, "corroborated"
     if official_primary:
         return True, True, "official_primary"
-    if (major_exclusive or impact_score >= EDITION_EXCLUSIVE_MIN_IMPACT) and (
-        impact_score >= EDITION_EXCLUSIVE_MIN_IMPACT and total_score >= EDITION_EXCLUSIVE_MIN_SCORE
-    ):
+    if impact_score >= EDITION_EXCLUSIVE_MIN_IMPACT and total_score >= EDITION_EXCLUSIVE_MIN_SCORE:
         return True, True, "major_exclusive"
     return False, False, "single_source_not_exceptional"
 

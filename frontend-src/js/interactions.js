@@ -721,6 +721,11 @@
     replaceCleanViewUrl(nextView);
     saveScrollRestoreState();
     syncNavUI();
+    if (typeof state.deferredFeedLoader === "function") {
+      const runLoader = state.deferredFeedLoader;
+      state.deferredFeedLoader = null;
+      runLoader();
+    }
     renderStories();
     if (
       nextView === "timeline" &&
@@ -1122,9 +1127,11 @@
       shareHighlightTimerId = setTimeout(() => {
         if (state.highlightedFp === cleanFp) {
           state.highlightedFp = "";
-          const el = els.storyList?.querySelector(
-            `[data-fp="${typeof CSS !== "undefined" && CSS.escape ? CSS.escape(cleanFp) : cleanFp}"]`
-          );
+          const escFp =
+            typeof CSS !== "undefined" && typeof CSS.escape === "function"
+              ? CSS.escape(cleanFp)
+              : cleanFp.replace(/["\\]/g, "\\$&");
+          const el = els.storyList?.querySelector(`[data-fp="${escFp}"]`);
           el?.classList.remove("is-share-target");
         }
         shareHighlightTimerId = null;
@@ -1156,15 +1163,160 @@
         }
       }
       try {
-        localStorage.removeItem("toner_snapshot_v2");
+        localStorage.removeItem("toner_swr_snapshot_v1");
       } catch {}
     } catch {}
     setTimeout(() => {
-      window.location.reload(true);
+      window.location.reload();
     }, 280);
   }
 
+  let ptrRefreshing = false;
+
+  function ensurePullToRefreshIndicator() {
+    let el = document.getElementById("ptr-indicator");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "ptr-indicator";
+    el.className = "ptr-indicator";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    el.innerHTML = `
+      <svg class="ptr-indicator-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <path d="M21 3v6h-6"/>
+      </svg>
+      <span class="ptr-indicator-text">下拉清除快取並重新整理</span>
+    `;
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function initPullToRefresh() {
+    const PTR_THRESHOLD_PX = 68;
+    const PTR_MAX_PX = 104;
+    let tracking = false;
+    let pulling = false;
+    let startX = 0;
+    let startY = 0;
+    let pullPx = 0;
+
+    const resetIndicator = () => {
+      const el = document.getElementById("ptr-indicator");
+      if (!el || ptrRefreshing) return;
+      el.classList.remove("is-dragging", "is-visible", "is-ready");
+      el.style.transform = "translate(-50%, -120%)";
+      const icon = el.querySelector(".ptr-indicator-icon");
+      if (icon) icon.style.transform = "";
+      const text = el.querySelector(".ptr-indicator-text");
+      if (text) text.textContent = "下拉清除快取並重新整理";
+    };
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (ptrRefreshing || e.touches.length !== 1) return;
+        const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (scrollTop > 0) return;
+        if (e.target.closest?.("dialog, input, textarea, select, pre, .intro-emergency-controls, .intro-weather-grid, .category-bar, .publication-tabs-track, .publication-nav-inner")) {
+          return;
+        }
+        tracking = true;
+        pulling = false;
+        pullPx = 0;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!tracking || ptrRefreshing || e.touches.length !== 1) return;
+        const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (scrollTop > 0 && !pulling) {
+          tracking = false;
+          return;
+        }
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+
+        if (!pulling && Math.abs(dx) > Math.abs(dy) * 1.2 && dy < 16) {
+          tracking = false;
+          return;
+        }
+        if (dy <= 0) {
+          if (pulling) {
+            pullPx = 0;
+            resetIndicator();
+          }
+          return;
+        }
+
+        if (dy > 8 && e.cancelable) {
+          e.preventDefault();
+        }
+        pulling = true;
+        pullPx = Math.min(PTR_MAX_PX, dy * 0.48);
+
+        const el = ensurePullToRefreshIndicator();
+        const ready = pullPx >= PTR_THRESHOLD_PX;
+        el.classList.add("is-dragging", "is-visible");
+        el.classList.toggle("is-ready", ready);
+        el.style.transform = `translate(-50%, ${Math.round(pullPx - 46)}px)`;
+
+        const icon = el.querySelector(".ptr-indicator-icon");
+        if (icon) {
+          const deg = Math.min(270, Math.round((pullPx / PTR_THRESHOLD_PX) * 240));
+          icon.style.transform = `rotate(${deg}deg)`;
+        }
+        const text = el.querySelector(".ptr-indicator-text");
+        if (text) {
+          text.textContent = ready ? "放開以清除快取並重新整理" : "下拉清除快取並重新整理";
+        }
+      },
+      { passive: false }
+    );
+
+    const finishPull = () => {
+      if (!tracking) return;
+      tracking = false;
+      if (!pulling) return;
+      pulling = false;
+
+      if (pullPx >= PTR_THRESHOLD_PX && !ptrRefreshing) {
+        ptrRefreshing = true;
+        const el = ensurePullToRefreshIndicator();
+        el.classList.remove("is-dragging", "is-ready");
+        el.classList.add("is-visible", "is-refreshing");
+        el.style.transform = "translate(-50%, 16px)";
+        const icon = el.querySelector(".ptr-indicator-icon");
+        if (icon) icon.style.transform = "";
+        const text = el.querySelector(".ptr-indicator-text");
+        if (text) text.textContent = "正在清除快取並重新整理…";
+        forceClearCacheAndReload();
+      } else {
+        pullPx = 0;
+        resetIndicator();
+      }
+    };
+
+    document.addEventListener("touchend", finishPull, { passive: true });
+    document.addEventListener("touchcancel", finishPull, { passive: true });
+  }
+
   function bindEvents() {
+    initPullToRefresh();
+
+    document.addEventListener("click", async (e) => {
+      const clearCacheBtn = e.target.closest?.("#clear-cache-reload-btn, [data-clear-cache-reload]");
+      if (!clearCacheBtn) return;
+      e.preventDefault();
+      await forceClearCacheAndReload();
+    });
+
     const brandLink = document.querySelector(".brand-lockup");
     if (brandLink) {
       brandLink.addEventListener("click", (e) => {
@@ -1449,13 +1601,6 @@
               activeCard.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           }
-          return;
-        }
-
-        const clearCacheBtn = e.target.closest("#clear-cache-reload-btn, [data-clear-cache-reload]");
-        if (clearCacheBtn) {
-          e.preventDefault();
-          await forceClearCacheAndReload();
           return;
         }
 

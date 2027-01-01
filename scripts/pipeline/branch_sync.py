@@ -1116,7 +1116,7 @@ def detect_rollover(today_dir: Path, now_dt: datetime | None = None) -> dict[str
     if active_date and active_date < today_iso:
         needs_rollover = True
         rollover_reason = f"active_date_past({active_date}<{today_iso})"
-    elif not active_date and past_dates:
+    elif past_dates:
         needs_rollover = True
         rollover_reason = f"past_dates({','.join(past_dates)})"
     elif not active_date and has_legacy_layout:
@@ -1688,7 +1688,7 @@ def init_data_branches(
 
     archive_created: list[str] = []
     if not (archive_dir / "manifest.json").is_file():
-        write_json_file(archive_dir / "manifest.json", {"v": ARCHIVE_SCHEMA_VERSION, "days": {}, "updated_at": now_iso})
+        write_json_file(archive_dir / "manifest.json", {"v": ARCHIVE_SCHEMA_VERSION, "archived_dates": [], "updated_at": now_iso})
         archive_created.append("manifest.json")
     if not (archive_dir / "topics.json").is_file():
         write_json_file(archive_dir / "topics.json", {"v": ARCHIVE_SCHEMA_VERSION, "updated_at": now_iso})

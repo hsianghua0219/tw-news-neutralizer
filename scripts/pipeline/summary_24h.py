@@ -8,8 +8,7 @@
    - 第 1 棒（Gemma A）：評估今日新聞廣度；充足則直接輸出終稿；不足則產出階段性上下文與新關鍵字。
    - 第 2 棒（Gemma B，僅在需要補強時觸發）：依新關鍵字重搜並過濾當日新聞，結合第 1 棒上下文強制收斂終稿。
 4. 儲存與持久化：
-   - 結果直接寫入 Firebase Cloud Firestore 之固定狀態文件 `system_status/main` 下的 `ai_summary_24h` 欄位（覆蓋舊內容）。
-   - 嚴格禁止寫回 GitHub，不產生或提交任何懶人包 JSON 檔案至 Git。
+   - 依 `STORAGE_MODE` 寫入 Firebase Cloud Firestore 之 `system_status/main`（`ai_summary_24h` 欄位），或於 `git_branches` 模式寫入 `<docs_dir>/system_status.json`。
 """
 from __future__ import annotations
 
@@ -668,9 +667,12 @@ def run_summary_24h_pipeline(
         if not dry_run:
             from tools.tool_firestore import get_storage_mode, is_firestore_configured
             if get_storage_mode() == "firestore" or is_firestore_configured(require_write=True):
-                persist_summary_to_firestore(updated_summary)
+                ok = persist_summary_to_firestore(updated_summary)
             else:
-                persist_summary_to_local_status(updated_summary, docs_dir=docs_dir)
+                ok = persist_summary_to_local_status(updated_summary, docs_dir=docs_dir)
+            if not ok:
+                print("[警告] 增量摘要寫入失敗，沿用前次摘要。")
+                return inherited_summary
         return updated_summary
 
     local_items = _load_local_same_day_news(docs_dir, run_dt, max_items=20) if not dry_run else []

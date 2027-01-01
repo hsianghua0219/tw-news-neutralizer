@@ -16,11 +16,14 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import html
+import ipaddress
 import json
+import os
 from pathlib import Path
 import re
+import socket
 from typing import Any
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
 import xml.etree.ElementTree as ET
 import requests
 
@@ -402,6 +405,48 @@ def _parse_xml_bytes(raw_bytes: bytes) -> ET.Element:
         return ET.fromstring(sanitized.encode("utf-8"))
 
 
+def is_safe_public_http_url(url: str) -> bool:
+    """驗證網址為 http(s) 且解析結果僅指向公網 IP（設 ALLOW_PRIVATE_FETCH=1 可供本機測試略過）。"""
+    u = str(url or "").strip()
+    if not u:
+        return False
+    try:
+        parsed = urlparse(u)
+    except Exception:
+        return False
+    if parsed.scheme not in ("http", "https"):
+        return False
+    host = (parsed.hostname or "").strip().lower().rstrip(".")
+    if not host:
+        return False
+    if os.environ.get("ALLOW_PRIVATE_FETCH", "").strip() == "1":
+        return True
+    if host == "localhost" or host.endswith(".localhost") or host.endswith(".local"):
+        return False
+    try:
+        return ipaddress.ip_address(host).is_global
+    except ValueError:
+        pass
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except Exception:
+        return False
+    if not infos:
+        return False
+    for info in infos:
+        addr = info[4][0]
+        try:
+            if not ipaddress.ip_address(addr).is_global:
+                return False
+        except ValueError:
+            return False
+    return True
+
+
+_MAX_RSS_REDIRECTS = 5
+
+
 def _http_get_bytes(
     url: str,
     timeout: int,
@@ -409,30 +454,48 @@ def _http_get_bytes(
     session: requests.Session | None = None,
     cffi_session: Any | None = None,
 ) -> bytes:
-    if cffi_requests is not None:
-        client = cffi_session if cffi_session is not None else cffi_requests
+    current_url = url
+    for _ in range(_MAX_RSS_REDIRECTS + 1):
+        if not is_safe_public_http_url(current_url):
+            raise ValueError(f"Blocked non-public URL: {current_url}")
+        if cffi_requests is not None:
+            client = cffi_session if cffi_session is not None else cffi_requests
+            resp = client.get(
+                current_url,
+                timeout=timeout,
+                headers=headers,
+                impersonate="chrome",
+                allow_redirects=False,
+            )
+            status = int(getattr(resp, "status_code", 0) or 0)
+            if status in (301, 302, 303, 307, 308):
+                loc = str((getattr(resp, "headers", None) or {}).get("location") or (getattr(resp, "headers", None) or {}).get("Location") or "").strip()
+                if not loc:
+                    raise requests.HTTPError(f"Redirect without Location for {current_url}")
+                current_url = urljoin(current_url, loc)
+                continue
+            if status >= 400:
+                raise requests.HTTPError(f"HTTP {status} for {current_url}")
+            content = getattr(resp, "content", b"")
+            return content if isinstance(content, (bytes, bytearray)) else str(content).encode("utf-8")
+
+        client = session if session is not None else requests
         resp = client.get(
-            url,
+            current_url,
             timeout=timeout,
             headers=headers,
-            impersonate="chrome",
-            allow_redirects=True,
+            allow_redirects=False,
         )
         status = int(getattr(resp, "status_code", 0) or 0)
-        if status >= 400:
-            raise requests.HTTPError(f"HTTP {status} for {url}")
-        content = getattr(resp, "content", b"")
-        return content if isinstance(content, (bytes, bytearray)) else str(content).encode("utf-8")
-
-    client = session if session is not None else requests
-    resp = client.get(
-        url,
-        timeout=timeout,
-        headers=headers,
-        allow_redirects=True,
-    )
-    resp.raise_for_status()
-    return resp.content
+        if status in (301, 302, 303, 307, 308):
+            loc = str(resp.headers.get("Location") or "").strip()
+            if not loc:
+                raise requests.HTTPError(f"Redirect without Location for {current_url}")
+            current_url = urljoin(current_url, loc)
+            continue
+        resp.raise_for_status()
+        return resp.content
+    raise requests.TooManyRedirects(f"Exceeded {_MAX_RSS_REDIRECTS} redirects for {url}")
 
 
 def _fetch_reader_xml(

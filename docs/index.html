@@ -13,12 +13,12 @@
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="dns-prefetch" href="https://commons.wikimedia.org">
-  <link rel="stylesheet" href="./assets/tokens-layout.css?v=0630a540">
-  <link rel="stylesheet" href="./assets/cards-reader.css?v=0630a540" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./assets/timeline.css?v=0630a540" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./assets/tokens-layout.css?v=6cac2065">
+  <link rel="stylesheet" href="./assets/cards-reader.css?v=6cac2065" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./assets/timeline.css?v=6cac2065" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="./assets/cards-reader.css?v=0630a540">
-    <link rel="stylesheet" href="./assets/timeline.css?v=0630a540">
+    <link rel="stylesheet" href="./assets/cards-reader.css?v=6cac2065">
+    <link rel="stylesheet" href="./assets/timeline.css?v=6cac2065">
   </noscript>
   <meta name="theme-color" content="#f7f5f0" id="theme-color-meta">
   <meta name="mobile-web-app-capable" content="yes">
@@ -26,11 +26,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="News Reader">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script defer src="./js/state-data.js?v=0630a540"></script>
-  <script defer src="./js/media-cover.js?v=0630a540"></script>
-  <script defer src="./js/views-render.js?v=0630a540"></script>
-  <script defer src="./js/notifications.js?v=0630a540"></script>
-  <script defer src="./js/interactions.js?v=0630a540"></script>
+  <script defer src="./js/state-data.js?v=6cac2065"></script>
+  <script defer src="./js/media-cover.js?v=6cac2065"></script>
+  <script defer src="./js/views-render.js?v=6cac2065"></script>
+  <script defer src="./js/notifications.js?v=6cac2065"></script>
+  <script defer src="./js/interactions.js?v=6cac2065"></script>
 </head>
 <body>
   <header id="site-header" class="masthead">
@@ -309,7 +309,7 @@
             </label>
             <label class="notif-check-item notif-check-item--sub">
               <input id="notif-emergency-anytime" type="checkbox" checked>
-              <span>夜間 23:00-8:00 靜音勿擾</span>
+              <span><strong>急難夜間 23:00-8:00 靜音勿擾</strong><small>急難固定有聲；勾選時關閉並反黑一般提醒的夜間時段（冷通知不受影響）</small></span>
             </label>
           </div>
         </div>
@@ -337,7 +337,6 @@
         <p id="notif-tz-note" class="notif-note">時段依站台時區計算，偏好僅保存於本機瀏覽器。手動「立即檢查」動作不佔用每日上限。</p>
       </div>
       <div class="site-dialog-foot notif-dialog-foot">
-        <button id="clear-cache-reload-btn" type="button" class="notif-secondary-btn" title="清除瀏覽器快取並重新載入最新版本">清除快取重載</button>
         <button id="notif-test-btn" type="button" class="notif-secondary-btn">發送測試通知</button>
         <button type="button" class="site-dialog-confirm" data-dialog-close>完成</button>
       </div>

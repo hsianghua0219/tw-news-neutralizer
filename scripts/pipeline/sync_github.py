@@ -265,6 +265,42 @@ def prepare_github_archive(
     target_slot = resolve_due_sync_slot(base_dt, sync_slots=sync_slots)
 
     client.set_sync_meta({"sync_state": "syncing", "sync_started_at": now_iso}, updated_at=now_iso)
+    try:
+        return _prepare_github_archive_locked(
+            client=client,
+            meta=meta,
+            reason=reason,
+            target_slot=target_slot,
+            base_dt=base_dt,
+            now_iso=now_iso,
+            today_str=today_str,
+            docs_dir=docs_dir,
+            log_dir=log_dir,
+            pool_file=pool_file,
+            manifest_file=manifest_file,
+        )
+    except Exception:
+        try:
+            client.set_sync_meta({"sync_state": "idle"}, updated_at=now_iso)
+        except Exception:
+            pass
+        raise
+
+
+def _prepare_github_archive_locked(
+    *,
+    client: Any,
+    meta: dict[str, Any],
+    reason: str,
+    target_slot: str,
+    base_dt: datetime,
+    now_iso: str,
+    today_str: str,
+    docs_dir: str,
+    log_dir: str,
+    pool_file: str,
+    manifest_file: str,
+) -> dict[str, Any]:
     recheck_meta = client.get_sync_meta()
     if str(recheck_meta.get("pipeline_write_state") or "").strip().lower() == "writing" and _is_lock_active(
         "writing",

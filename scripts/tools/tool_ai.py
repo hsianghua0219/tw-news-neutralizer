@@ -28,7 +28,6 @@ from google.genai import errors, types
 from tools.tool_config import (
     get_timezone,
     load_local_env,
-    render_prompt_template,
 )
 from tools.tool_storage import resolve_path
 
@@ -36,8 +35,6 @@ TAIPEI_TZ = ZoneInfo("Asia/Taipei")
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 GLOBAL_FALLBACK_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
 GEMMA_SEMANTIC_MODELS: tuple[str, ...] = ("gemma-4-26b-a4b-it", "gemma-4-31b-it")
-_gemma_rotation_lock = threading.Lock()
-_gemma_rotation_cursor = 0
 
 
 def get_site_tz() -> ZoneInfo:
@@ -262,7 +259,7 @@ def _extract_error_code(exc: Exception) -> int | None:
             return int(val.strip())
     msg = str(exc)
     for candidate in (404, 429, 503):
-        if str(candidate) in msg:
+        if re.search(rf"\b{candidate}\b", msg):
             return candidate
     upper_msg = msg.upper()
     if "RESOURCE_EXHAUSTED" in upper_msg or "TOO MANY REQUESTS" in upper_msg:

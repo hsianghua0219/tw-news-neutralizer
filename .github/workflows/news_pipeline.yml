@@ -122,6 +122,12 @@ jobs:
         run: |
           ACTIVE_PROFILE="${INPUT_PROFILE:-$VAR_PROFILE}"
           if [ -n "$ACTIVE_PROFILE" ]; then
+            case "$ACTIVE_PROFILE" in
+              *[!a-zA-Z0-9_-]*)
+                echo "::error::SITE_PROFILE 含非法字元：${ACTIVE_PROFILE}"
+                exit 1
+                ;;
+            esac
             echo "SITE_PROFILE=${ACTIVE_PROFILE}" >> "$GITHUB_ENV"
             export SITE_PROFILE="$ACTIVE_PROFILE"
           fi
@@ -401,24 +407,25 @@ jobs:
 
           # 2. 若需換日無父重置且歸檔已安全落地，先精簡重置 today-repo 再強制推送孤立根提交
           if [ "$SHOULD_ORPHAN_RESET" = "true" ] && [ "$ARCHIVE_PUSH_OK" = "true" ]; then
-            python main-repo/scripts/pipeline/branch_sync.py export-today \
+            if python main-repo/scripts/pipeline/branch_sync.py export-today \
               --work-docs main-repo/docs \
               --work-logs main-repo/output \
               --today-dir today-repo \
               --archive-dir archive-repo \
-              --rollover-reset
-            if (
-              cd today-repo
-              if [ ! -d .git ]; then
-                git init -b pages_publisher
-                git remote add origin "$REMOTE_URL"
-              fi
-              configure_git_identity
-              git checkout --orphan tmp_today_reset
-              git add -A
-              git commit -m "chore(rollover): start clean daily data branch (${STAMP})"
-              git push --force origin HEAD:pages_publisher
-            ); then
+              --rollover-reset \
+              && (
+                set -e
+                cd today-repo
+                if [ ! -d .git ]; then
+                  git init -b pages_publisher
+                  git remote add origin "$REMOTE_URL"
+                fi
+                configure_git_identity
+                git checkout --orphan tmp_today_reset
+                git add -A
+                git commit -m "chore(rollover): start clean daily data branch (${STAMP})"
+                git push --force origin HEAD:pages_publisher
+              ); then
               TODAY_PUSH_OK="true"
               echo "pages_publisher 換日無父重置推送完成。"
             else
@@ -480,12 +487,15 @@ jobs:
             if [ "$SHOULD_ORPHAN_RESET" = "true" ]; then
               REC_FLAGS="$REC_FLAGS --needs-orphan-reset"
             fi
-            python main-repo/scripts/pipeline/branch_sync.py save-recovery \
+            if ! python main-repo/scripts/pipeline/branch_sync.py save-recovery \
               --today-dir today-repo \
               --archive-dir archive-repo \
               $REC_FLAGS \
               --failed-targets "$FAILED_TARGETS" \
-              --error-message "$ERROR_MSG" || echo "::warning::Firestore 救援暫存寫入亦失敗，請確認 FIREBASE_SERVICE_ACCOUNT_JSON 設定。"
+              --error-message "$ERROR_MSG"; then
+              echo "::error::git push 與 Firestore 救援暫存皆失敗，請確認網路與 FIREBASE_SERVICE_ACCOUNT_JSON 設定。"
+              exit 1
+            fi
           elif [ "$HAS_RECOVERY" = "true" ]; then
             python main-repo/scripts/pipeline/branch_sync.py clear-recovery || echo "::warning::清除 Firestore 救援暫存失敗。"
           fi

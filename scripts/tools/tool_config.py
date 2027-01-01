@@ -260,7 +260,10 @@ def resolve_profile_config_path(profile_name: str) -> Path:
     clean = str(profile_name or "").strip()
     if not clean:
         raise ValueError("Profile 名稱不可為空")
-    cand = (PROFILES_DIR / clean / "site.config.json").resolve()
+    root = PROFILES_DIR.resolve()
+    cand = (root / clean / "site.config.json").resolve()
+    if not cand.is_relative_to(root):
+        raise ValueError(f"非法 Profile 名稱：{clean}")
     if not cand.is_file():
         available = ", ".join(list_available_profiles()) or "(none)"
         raise FileNotFoundError(f"找不到站點設定套件 '{clean}'（可用：{available}）：{cand}")

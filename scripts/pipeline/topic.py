@@ -760,8 +760,7 @@ def _upsert_issue(
                 added_fp_count += 1
         target_item["source_fps"] = fps[-50:]
 
-        increment = added_fp_count if added_fp_count > 0 else max(1, len(matched_candidates))
-        target_item["report_count"] = int(target_item.get("report_count") or 1) + increment
+        target_item["report_count"] = int(target_item.get("report_count") or 1) + added_fp_count
 
         sources = list(target_item.get("sources") or [])
         for src in new_sources:
@@ -970,10 +969,6 @@ def run_topic_tracker(
         row: dict[str, Any] = {"idx": i}
         if kind == "bing_evidence" and s_txt:
             row["s"] = s_txt
-        elif kind == "external_search":
-            row["t"] = t_txt
-            if s_txt and s_txt != t_txt:
-                row["s"] = s_txt
         else:
             row["t"] = t_txt
             if s_txt and s_txt != t_txt:
@@ -1044,15 +1039,6 @@ def run_topic_tracker(
             "usage": usage,
         }
 
-    used_indices = parsed["related_indices"] or list(range(min(3, len(top_candidates))))
-    for idx in used_indices:
-        if 0 <= idx < len(top_candidates):
-            k = str(top_candidates[idx].get("key") or "")
-            if k in pool:
-                pool[k]["weight"] = 0.2
-                pool[k]["used_in_issue"] = True
-    _save_pool(pool_path, pool, now_iso, base_dt)
-
     issue_id, saved_item = _upsert_issue(
         existing_items=existing_items,
         parsed=parsed,
@@ -1061,6 +1047,15 @@ def run_topic_tracker(
         now_dt=base_dt,
     )
     _save_topics_store(store_path, existing_items[:150], now_iso)
+
+    used_indices = parsed["related_indices"] or list(range(min(3, len(top_candidates))))
+    for idx in used_indices:
+        if 0 <= idx < len(top_candidates):
+            k = str(top_candidates[idx].get("key") or "")
+            if k in pool:
+                pool[k]["weight"] = 0.2
+                pool[k]["used_in_issue"] = True
+    _save_pool(pool_path, pool, now_iso, base_dt)
 
     return {
         "status": "ok",
