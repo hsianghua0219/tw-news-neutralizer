@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T07:00:39+08:00",
+  "updated_at": "2027-01-02T07:31:04+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -641,6 +641,31 @@
         "藍白合"
       ],
       "updated_at": "2026-12-24T06:00:47+08:00"
+    },
+    "0102_總統府_元旦談話": {
+      "key": "0102_總統府_元旦談話",
+      "fp": "0102_總統府_元旦談話",
+      "title": "賴清德元旦談話重申互不隸屬 主張以實力守護和平與民生",
+      "summary": "總統賴清德於2027年元旦發表新年談話，將主題定為「以實力守護和平，以繁榮照顧人民」，在國際關注台海情勢、中國大陸解放軍建軍百年與香港移交30週年的背景下登場。據《遠見雜誌》報導，賴清德在談話中再度重申「中華民國和中華…",
+      "category": "社會",
+      "tag": "元旦談話",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9pdUNWZEFDSWl4anZPYjdNQXZoem1ISGdBV2J0Zk1OUlJETHE0MGJtOFBRTlBkWF9xOHB5VE8tT1FITmFkSlBmTkVFeGRuNnYzaWlaT20yWk5Qdkt1d2dmOHVLUTFqamPSAWxBVV95cUxQbFBvaVVuU2lacnA0YXBJcE5PTFZMMmNMdnhQV01nZ09uNjhXd1M2d0M4Vl9nTDZqSTJQR1NPUXNXbWpyOVpDazNsXy1vdl9wUk5QV0djN0lQUGg2azk2R0w2d1pDZkNla1NWejI?oc=5",
+      "published_at": "2027-01-01T21:47:45+08:00",
+      "weight": 12.49,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "BBC",
+        "Yahoo奇摩新聞",
+        "遠見雜誌",
+        "三立新聞網 on MSN",
+        "SETN三立新聞網 on MSN"
+      ],
+      "keywords": [
+        "賴清德",
+        "元旦談話"
+      ],
+      "updated_at": "2027-01-02T07:31:04+08:00"
     },
     "1231_晶片供應鏈_地緣政治": {
       "key": "1231_晶片供應鏈_地緣政治",
@@ -3728,29 +3753,6 @@
         "寒流"
       ],
       "updated_at": "2026-12-28T07:30:48+08:00"
-    },
-    "0101_NASA授權法案_台美太空": {
-      "key": "0101_NASA授權法案_台美太空",
-      "fp": "0101_NASA授權法案_台美太空",
-      "title": "川普簽署NASA授權法案 納入台灣深化太空合作",
-      "summary": "美國總統川普簽署NASA授權法案，正式將台灣納入合作項目。外交部表示此舉將具體深化台美在太空領域的緊密溝通與技術合作。",
-      "category": "科技",
-      "tag": "台美合作",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1hbmYxRmsyY1BVYU9UUU5EOUtKbkZOTEE5My1KNG45RUkydURBOWxWeE83OTF6ZzNYcURSREZVdWxjMkRZTUlRTW8tTEZmQUViQXBpLTFEb3Z2NXFPUVHSAUtBVV95cUxONnhWY2cyQ2kyZl9LNmhxYzJiVTRsR2d5LWpiblg3T2MwaDk2UnlQZnp2NFFGTnJyd1IxQjMweEl6QzRMZkJCWUxmWE0?oc=5",
-      "published_at": "2027-01-01T07:21:00+08:00",
-      "weight": 7.27,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "ETtoday新聞雲",
-        "風傳媒",
-        "Yahoo奇摩新聞"
-      ],
-      "keywords": [
-        "NASA",
-        "台美合作"
-      ],
-      "updated_at": "2027-01-01T15:30:40+08:00"
     }
   }
 }

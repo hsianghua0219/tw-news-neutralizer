@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T07:00:39+08:00",
+  "updated_at": "2027-01-02T07:31:04+08:00",
   "editions": [
     {
       "fp": "0101_水庫光電_賴清德",
@@ -115,9 +115,120 @@
           }
         ]
       }
+    },
+    {
+      "fp": "0102_總統府_元旦談話",
+      "title": "賴清德元旦談話重申互不隸屬 主張以實力守護和平與民生",
+      "category": "社會",
+      "tag": "元旦談話",
+      "published_at": "2027-01-01T21:47:45+08:00",
+      "background": "總統賴清德於2027年元旦發表新年談話，將主題定為「以實力守護和平，以繁榮照顧人民」，在國際關注台海情勢、中國大陸解放軍建軍百年與香港移交30週年的背景下登場。據《遠見雜誌》報導，賴清德在談話中再度重申「中華民國和中華人民共和國互不隸屬」，強調台灣人民追求自由、民主與人權的生活方式不應被視為挑釁，並針對美國總統川普對中國與台灣的描述回擊表示「台灣就是台灣，中國就是中國」。綜合《Yahoo奇摩新聞》與《公視新聞》等報導，面對共軍持續擾台與地緣政治多變，賴清德指出和平不能只靠一紙協定或強權承諾，台灣有信心且有實力守護主權與安全。黨政人士分析，此次談話從歷史回望、施政布局到國家願景三個層次環環相扣，並揭示了六大國家發展方向，強調建設不分黨派、發展不分縣市，釋出中央與地方攜手合作的意願。《三立新聞網》則評論認為，其內容聚焦百工百業與具體民生政策，展現與對岸威權邏輯不同的民主治理價值。在國內政治反應方面，《自由時報》與《Yahoo新聞》報導指出，賴清德出席總統府元旦升旗典禮時，與立法院長韓國瑜互動受到關注。然而，相關談話也引發不同政治立場的議論，據《中天新聞網》報導，趙少康批評該談話具挑釁意味；而國民黨則呼籲應回到九二共識、透過兩岸對話務實避戰。",
+      "image": "http://www.bing.com/th?id=ONUT.pAtlBi6ZrwYmitcIGCN2JQ&pid=News",
+      "perspectives": [
+        {
+          "actor": "總統府及黨政人士",
+          "points": [
+            "重申中華民國與中華人民共和國互不隸屬，強調台灣人民追求自由民主不應被視為挑釁。",
+            "主張和平不能寄望強權承諾或一紙協定，須以自身實力守護國家安全。",
+            "元旦談話聚焦歷史回望、施政布局與國家願景，推動建設不分黨派、發展不分縣市。"
+          ]
+        },
+        {
+          "actor": "中國國民黨",
+          "points": [
+            "呼籲政府應回到九二共識，透過兩岸對話務實避戰。"
+          ]
+        }
+      ],
+      "google_hot_rank": 5,
+      "importance_score": 49.9,
+      "google_hot_score": 16.96,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "bbc",
+            "title": "賴清德稱「和平不能只靠一紙協定」 元旦演說能看到些什麼",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9pdUNWZEFDSWl4anZPYjdNQXZoem1ISGdBV2J0Zk1OUlJETHE0MGJtOFBRTlBkWF9xOHB5VE8tT1FITmFkSlBmTkVFeGRuNnYzaWlaT20yWk5Qdkt1d2dmOHVLUTFqamPSAWxBVV95cUxQbFBvaVVuU2lacnA0YXBJcE5PTFZMMmNMdnhQV01nZ09uNjhXd1M2d0M4Vl9nTDZqSTJQR1NPUXNXbWpyOVpDazNsXy1vdl9wUk5QV0djN0lQUGg2azk2R0w2d1pDZkNla1NWejI?oc=5",
+            "published_at": "2027-01-01T21:47:45+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "賴清德稱「和平不能只靠一紙協定」 元旦演說能看到些什麼",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375bcdc445879967c4afa007a236&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E7%25A8%25B1-%25E5%2592%258C%25E5%25B9%25B3%25E4%25B8%258D%25E8%2583%25BD%25E5%258F%25AA%25E9%259D%25A0-%25E7%25B4%2599%25E5%258D%2594%25E5%25AE%259A-%25E5%2585%2583%25E6%2597%25A6%25E6%25BC%2594%25E8%25AA%25AA%25E8%2583%25BD%25E7%259C%258B%25E5%2588%25B0%25E4%25BA%259B%25E4%25BB%2580%25E9%25BA%25BC-134504173.html&c=17091470593600721975&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 05:45:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.pAtlBi6ZrwYmitcIGCN2JQ&pid=News"
+          },
+          {
+            "pid": "gvm",
+            "title": "2028大選前哨戰》賴清德元旦文告解析：兩岸、台美關係怎麼走？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375bcdc445879967c4afa007a236&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f140437&c=6318075780047351653&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 23:46:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Wq_Ao-zgZmNgcY2Whtm2TQ&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "新聞幕後／賴清德、習近平元旦談話 官員：中國作風滿滿土氣自以為是",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375bcdc445879967c4afa007a236&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E6%2596%25B0%25E8%2581%259E%25E5%25B9%2595%25E5%25BE%258C-%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E5%2585%2583%25E6%2597%25A6%25E8%25AB%2587%25E8%25A9%25B1-%25E5%25AE%2598%25E5%2593%25A1-%25E4%25B8%25AD%25E5%259C%258B%25E4%25BD%259C%25E9%25A2%25A8%25E6%25BB%25BF%25E6%25BB%25BF%25E5%259C%259F%25E6%25B0%25A3%25E8%2587%25AA%25E4%25BB%25A5%25E7%2582%25BA%25E6%2598%25AF%2far-AA2kKz7c&c=6834928893579666616&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 08:25:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UbALOnHagITFMTjPPNL-gg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "賴清德元旦談話藏巧思！以歷史為經、施政為緯 釋朝野地方合作訊號",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375c951c444083d7e9621c009bf4&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B7%25E5%2585%2583%25E6%2597%25A6%25E8%25AB%2587%25E8%25A9%25B1%25E8%2597%258F%25E5%25B7%25A7%25E6%2580%259D-%25E4%25BB%25A5%25E6%25AD%25B7%25E5%258F%25B2%25E7%2582%25BA%25E7%25B6%2593-%25E6%2596%25BD%25E6%2594%25BF%25E7%2582%25BA%25E7%25B7%25AF-%25E9%2587%258B%25E6%259C%259D%25E9%2587%258E%25E5%259C%25B0%25E6%2596%25B9%25E5%2590%2588%25E4%25BD%259C%25E8%25A8%258A%25E8%2599%259F-065200711.html&c=5716749108407234391&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 22:52:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.doF08zqCv1tMGwF8q31klw&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "賴清德2027元旦談話：提台灣68次、中華民國2次、中華民國台灣1次",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375c951c444083d7e9621c009bf4&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E8%25B3%25B4%25E6%25B8%2585%25E5%25BE%25B72027%25E5%2585%2583%25E6%2597%25A6%25E8%25AB%2587%25E8%25A9%25B1-%25E6%258F%2590%25E5%258F%25B0%25E7%2581%25A368%25E6%25AC%25A1-%25E4%25B8%25AD%25E8%258F%25AF%25E6%25B0%2591%25E5%259C%258B2%25E6%25AC%25A1-%25E4%25B8%25AD%25E8%258F%25AF%25E6%25B0%2591%25E5%259C%258B%25E5%258F%25B0%25E7%2581%25A31%25E6%25AC%25A1%2far-AA2kI6UC&c=7677305346913402433&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 01:01:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.81Pc3JD2Hipxf7AVgPbTIg&pid=News"
+          }
+        ]
+      }
     }
   ],
   "digests": [
+    {
+      "fp": "0102_氣象署_低溫特報",
+      "title": "強烈冷氣團發威 中部以北低溫下探10度",
+      "category": "社會",
+      "tag": "低溫特報",
+      "published_at": "2027-01-02T07:07:08+08:00",
+      "background": "中央氣象署指出，強烈大陸冷氣團持續影響，中部以北地區低溫約10度，新北石碇更測得9.1度低溫，提醒民眾注意保暖。",
+      "image": "http://www.bing.com/th?id=ONUT.w_oSYgnqD7XdQ17lWCeyww&pid=News",
+      "importance_score": 20.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "[生活] 天氣預報／中部以北低溫10度 下半天水氣漸減",
+            "url": "https://www.rti.org.tw/news?uid=3&pid=1061049",
+            "published_at": "2027-01-02T07:07:08+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "tvbs",
+            "title": "天氣／9縣市低溫特報！強烈冷氣團「冰封10度↓」 乾冷也難熬",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375bb5a44edfba6372e2eddcc076&url=https%3a%2f%2fnews.tvbs.com.tw%2flife%2f4074082&c=17897592778418928296&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:18:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.w_oSYgnqD7XdQ17lWCeyww&pid=News"
+          },
+          {
+            "pid": "nownews",
+            "title": "強烈冷氣團發威！9縣市低溫特報 吳德榮：今明探8度下週恐破7度",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375bb5a44edfba6372e2eddcc076&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6905460&c=5200445769673443354&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 08:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.9W6z5xPBsvPDrnupkDzxAA&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0101_金寶電子_許介立",
       "title": "金寶電子董座許介立出席川普海湖莊園跨年派對",
