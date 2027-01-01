@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T06:30:41+08:00",
+  "updated_at": "2027-01-02T07:00:39+08:00",
   "editions": [
     {
       "fp": "0101_水庫光電_賴清德",
@@ -157,6 +157,93 @@
       }
     },
     {
+      "fp": "0101_國際貿易_汽車關稅",
+      "title": "美對加拿大汽車加徵關稅至35% 衝擊汽車供應鏈",
+      "category": "國際",
+      "tag": "國際貿易",
+      "published_at": "2027-01-01T22:04:32+08:00",
+      "background": "美國政府宣布將加拿大汽車關稅提高至35%，豐田與本田等車廠受影響最大，全球汽車供應鏈面臨貿易戰升溫壓力。",
+      "image": "http://www.bing.com/th?id=ONUT.3FPCcTbP7p4rveb3bLo4vg&pid=News",
+      "google_hot_rank": 18,
+      "importance_score": 27.7,
+      "google_hot_score": 8.15,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "貿易戰升溫！美升高加國汽車關稅至35％ 豐田與本田衝擊最大",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5pWTRnOS14elpfSTRqc1ZaRkZzaW16V2FYUVpBcVFZaGxZOUxyVl84eGV1ZURyVXpVYVJWWDhLWG84aEc1R01yMEtGMUFLa25HdnJwLW1JakpNMkNtZWdN0gFkQVVfeXFMTjNEV2d5ellUdXpZc3plSDhTb2huU2ZVd3htYm96Z0RUTGhaT3BtS00zbU5ReDc1RFQzMUpMckF4VmpZQUsxV2pWRkZtVXVOM1FBRWhiUXRfTTJPZ1JaSnJHdmxfcw?oc=5",
+            "published_at": "2027-01-01T22:04:32+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "edn",
+            "title": "美國進口汽車降稅何時上路？學者說要等美國301條款貿易調查定案",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383039bef2456fb7ab3725a969ee1e&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f7307%2f9975085&c=11929432712480828627&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 06:58:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.3FPCcTbP7p4rveb3bLo4vg&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美對加國汽車關稅 提高至35％",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383039bef2456fb7ab3725a969ee1e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E5%25B0%258D%25E5%258A%25A0%25E5%259C%258B%25E6%25B1%25BD%25E8%25BB%258A%25E9%2597%259C%25E7%25A8%2585-%25E6%258F%2590%25E9%25AB%2598%25E8%2587%25B335-213000712.html&c=8448203087459047045&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:30:00 GMT"
+          },
+          {
+            "pid": "technews",
+            "title": "川普 50% 關稅重拳倒數計時 北美汽車業繃緊神經 - TechNews 科技新報",
+            "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPNXlFS2d5VEE2dGxwZ3lwcnY3Rk1rYW1NdFpJNnRiQVF5QVZndFJpbDFBelVsQ1VWdVlnQ0p4OUMxZUZzWUZtRnhrcDFBdDMtd3VnN3VGSGJEc3ViNDJWU1JqTGh1X3Fwc05ZdS1UZjBMeXFtcDE0MzR4a3lDU205SmdwZ1hFblBsc2RERA?oc=5",
+            "published_at": "Tue, 29 Dec 2026 02:57:24 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0101_國際災難_雪崩",
+      "title": "喜馬拉雅山區暴雪引發雪崩 喀什米爾村莊遭埋至少65死",
+      "category": "國際",
+      "tag": "國際災難",
+      "published_at": "2027-01-01T20:33:01+08:00",
+      "background": "印度控制的喀什米爾地區因連日暴雪引發嚴重雪崩，導致村莊遭掩埋，目前已知至少65人罹難，救援行動持續進行中。",
+      "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News",
+      "google_hot_rank": 12,
+      "importance_score": 30.4,
+      "google_hot_score": 11.99,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "喜馬拉雅山區暴雪釀雪崩！喀什米爾村莊遭吞沒 至少65人罹難",
+            "url": "https://news.google.com/rss/articles/CBMihANBVV95cUxOTlpEMW5ybEFDMnZPLWt3al9DUU1EZGI3ZXBCbUotdk9hX3llWEpQczBOYjh4TmIwdDR1cDN4QXhVQkFfU2xwODM3cDVxVmVrMUpUd1hHUG1VcHFxSENyVWVMblI1N2I1RG9Dek43SjRBMW1NeDhJY0NldUtGQV9MRy1HYkh0ZmFfbVN0YnB0VUhXaElNMFBKRWJxd2FYYkxTakZKMXB2TGhLeWg0TWZsSWJVY2ZjMHh6ZkVPdUV6a183cUNKV0twVS1MMXlGTk9hTHlsXzJtaFVMU0gxZmpWVUE0MmxyMC00SFhudTRMWWI3ZjhENmtLNDhtanNGTHliZDlTX09qT19ZTTlzeEp2a0RLcGw5LWZFQ3pVV3ctRWM3eHRxN28xNmxnU0hvVzAzVnRCLUFFVWtXRkg2Vy0zN1JqN2Y1SFZYMDJCeWs2VGw4R0dQUlJzUE14TnZfby13bENBR3AxM0RZSmt4NzQtRnFQUGNsSVFsN3dDWDdrbjctdjM1?oc=5",
+            "published_at": "2027-01-01T20:33:01+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cts",
+            "title": "數十年來最強降雪釀災 印控克什米爾山村雪崩至少65死",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38303af9364d70927eda43fb326d5f&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2finternational%2f202612%2f202612313118056.html&c=1623196140815095544&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 14:15:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "source": "香港01",
+            "title": "印控克什米爾地區突發雪崩 村莊遭大雪掩埋 官員：恐約60人遇難",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38303af9364d70927eda43fb326d5f&url=https%3a%2f%2fwww.hk01.com%2f%25E5%258D%25B3%25E6%2599%2582%25E5%259C%258B%25E9%259A%259B%2f60427843%2f%25E5%258D%25B0%25E6%258E%25A7%25E5%2585%258B%25E4%25BB%2580%25E7%25B1%25B3%25E7%2588%25BE%25E5%259C%25B0%25E5%258D%2580%25E7%25AA%2581%25E7%2599%25BC%25E9%259B%25AA%25E5%25B4%25A9-%25E6%259D%2591%25E8%258E%258A%25E9%2581%25AD%25E5%25A4%25A7%25E9%259B%25AA%25E6%258E%25A9%25E5%259F%258B-%25E5%25AE%2598%25E5%2593%25A1-%25E6%2581%2590%25E7%25B4%258460%25E4%25BA%25BA%25E9%2581%2587%25E9%259B%25A3&c=16314544698457856147&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 09:35:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.n7VA_3NCEbFF5IqxP0qsGw&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "喀什米爾雪崩釀65死 印度總理莫迪哀悼 - 公視新聞",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1ZOWtWSGUyMlpuc1k4N25XVXhBSVo5cUNhbG4zSVJUZTcwenpkemIwMmlUSHJaYUY1ZUl5ZzNUdzRuM1JZQlUxXzlRMDVPcjg?oc=5",
+            "published_at": "Fri, 01 Jan 2027 12:46:24 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0101_內政部官網_誤植黨籍",
       "title": "內政部官網誤植民眾黨籍為中國民眾黨 苗縣府審核出包",
       "category": "政治",
@@ -239,6 +326,44 @@
             "title": "新北金山磺港漁港傳落海意外! 89歲老翁疑遭漁繩絆倒送醫不治－民視新聞- 民視新聞網 - 民視新聞網",
             "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Ec1o2Q0cyREN0U0diM3hqeHYwWV9UVzg5NzVvYng4YWFMX3NfcU12bkNmMExKcTQtbGQ3RVdRMDlsSTBuTEQ5ckVzZFpFTk1mZXFXb2NuakNpY2k4VERVZnJfQ0lwQVE?oc=5",
             "published_at": "Fri, 01 Jan 2027 22:19:07 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0101_國道疏運_連假車潮",
+      "title": "元旦連假首日國道湧現車潮 國5路段壅塞",
+      "category": "民生",
+      "tag": "交通疏運",
+      "published_at": "2027-01-01T19:21:39+08:00",
+      "background": "元旦連假首日國道車流量大，國道5號宜蘭至頭城路段時速僅21公里，高公局提醒民眾留意後續連假期間易壅塞路段。",
+      "image": "http://www.bing.com/th?id=ONUT.bEnr1770uChnTmT1bFeLSA&pid=News",
+      "google_hot_rank": 3,
+      "importance_score": 26.9,
+      "google_hot_score": 18.46,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "元旦連假首日晚間國5車多 宜蘭-頭城時速僅21公里 明留意16路段易壅塞｜不斷更新",
+            "url": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxNckxUY2hhUkJUalNnYWhDWmVrY0thbTkwYTVpUTJHN2RKNTdHN3NNRWxRbUJ3RkNfNHZyM0t2QURnQUxZZy1aUGFnYmJkN09remYwSUlZSjdGOEJSR3pXNDFPeFRVRGtwWVVSMkV2cnhLSkhDRnhxQ2txclVoYXlHTERNb0hWUXZTcENuOW5fYjNLUEl3YkhfRGdKVE9SeGF1RkJ4UWc1azJnRGQyQ0RzM1VoaG9YYlN5V2pVcW00TjBpVG9IZjFlSVlZMlBnbjI1YVF5SkhtR3VsajBVSE9sRjZtTUhVODBjTjdHMFkzZ0pINlNUdi1QMjdVcUl2eUVWWTFaLTRCS1JmdnJ6S1lIR0pEd0Q3SVI3N2kxQkhQeWZLR2NJeVhtS01WSWVldzlNb3AwUmV1LUFMd2FvcWhSOTdLbUVjejNibnNzNE16MWMxR1JPdlktMnAwTFlqQ2FwZ3RfWlZzMUlaV3puekJId0wxQTRZU3ZJaVNQaEhnVkZ2ZEtPcF9GbWNMREVQYUxwMWRhenFwREEwdXk2dW12ajREWnhoUGJjNFhtUXNDb212cGtoMVJzS2ZTeGh5VENQREhLeEhWaWRadlh4UHRlXzJPWmpQRnVzU0ZnMmlTNlVydnlOMlZZ?oc=5",
+            "published_at": "2027-01-01T19:21:39+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "不斷更新／元旦連假第2天南北車潮齊出 國道16地雷路段看這查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383039c30d4638968c3d5f6759e4dc&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7266%2f9975619&c=3771355065073829502&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 07:21:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.bEnr1770uChnTmT1bFeLSA&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "2027元旦連假今天有垃圾車嗎？1/1-1/3全台各縣市清運時間，北北桃這天全都沒收",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383039c30d4638968c3d5f6759e4dc&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11196481&c=13453093118043792838&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.5dTzaKXIl9L1TlWpcxVljg&pid=News"
           }
         ]
       }

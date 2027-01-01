@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:30:41+08:00",
+  "updated_at": "2027-01-02T07:00:39+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -2579,6 +2579,29 @@
       ],
       "updated_at": "2026-12-30T04:47:58+08:00"
     },
+    "0101_國道疏運_連假車潮": {
+      "key": "0101_國道疏運_連假車潮",
+      "fp": "0101_國道疏運_連假車潮",
+      "title": "元旦連假首日國道湧現車潮 國5路段壅塞",
+      "summary": "元旦連假首日國道車流量大，國道5號宜蘭至頭城路段時速僅21公里，高公局提醒民眾留意後續連假期間易壅塞路段。",
+      "category": "民生",
+      "tag": "交通疏運",
+      "url": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxNckxUY2hhUkJUalNnYWhDWmVrY0thbTkwYTVpUTJHN2RKNTdHN3NNRWxRbUJ3RkNfNHZyM0t2QURnQUxZZy1aUGFnYmJkN09remYwSUlZSjdGOEJSR3pXNDFPeFRVRGtwWVVSMkV2cnhLSkhDRnhxQ2txclVoYXlHTERNb0hWUXZTcENuOW5fYjNLUEl3YkhfRGdKVE9SeGF1RkJ4UWc1azJnRGQyQ0RzM1VoaG9YYlN5V2pVcW00TjBpVG9IZjFlSVlZMlBnbjI1YVF5SkhtR3VsajBVSE9sRjZtTUhVODBjTjdHMFkzZ0pINlNUdi1QMjdVcUl2eUVWWTFaLTRCS1JmdnJ6S1lIR0pEd0Q3SVI3N2kxQkhQeWZLR2NJeVhtS01WSWVldzlNb3AwUmV1LUFMd2FvcWhSOTdLbUVjejNibnNzNE16MWMxR1JPdlktMnAwTFlqQ2FwZ3RfWlZzMUlaV3puekJId0wxQTRZU3ZJaVNQaEhnVkZ2ZEtPcF9GbWNMREVQYUxwMWRhenFwREEwdXk2dW12ajREWnhoUGJjNFhtUXNDb212cGtoMVJzS2ZTeGh5VENQREhLeEhWaWRadlh4UHRlXzJPWmpQRnVzU0ZnMmlTNlVydnlOMlZZ?oc=5",
+      "published_at": "2027-01-01T19:21:39+08:00",
+      "weight": 8.87,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "聯合新聞網",
+        "風傳媒"
+      ],
+      "keywords": [
+        "元旦連假",
+        "國道疏運"
+      ],
+      "updated_at": "2027-01-02T07:00:39+08:00"
+    },
     "1222_台股震盪_法人賣超": {
       "key": "1222_台股震盪_法人賣超",
       "fp": "1222_台股震盪_法人賣超",
@@ -3728,32 +3751,6 @@
         "台美合作"
       ],
       "updated_at": "2027-01-01T15:30:40+08:00"
-    },
-    "1223_勞動新制_最低工資調升": {
-      "key": "1223_勞動新制_最低工資調升",
-      "fp": "1223_勞動新制_最低工資調升",
-      "title": "勞動新制元旦上路 最低工資調升至3萬900元",
-      "summary": "勞動部於23日上午舉行記者會，宣佈多項勞動新制將於2027年1月1日起正式實施，涵蓋最低工資調升、育兒友善職場、職業安全衛生與勞工法律扶助等多個面向，期盼藉此強化勞工權益保障並促進就業環境改善。在薪資調整方面，明（20…",
-      "category": "政策",
-      "tag": "勞動新制",
-      "url": "https://news.pts.org.tw/article/841235",
-      "published_at": "2026-12-23T13:27:14+08:00",
-      "weight": 7.25,
-      "hits": 2,
-      "used_in_issue": false,
-      "sources": [
-        "公視新聞網",
-        "今周刊",
-        "聯合新聞網",
-        "華視新聞網 on MSN",
-        "tw.stock"
-      ],
-      "keywords": [
-        "最低工資",
-        "勞動新制",
-        "產假"
-      ],
-      "updated_at": "2026-12-23T14:00:44+08:00"
     }
   }
 }
