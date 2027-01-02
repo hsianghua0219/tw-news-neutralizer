@@ -1,18 +1,18 @@
 {
   "v": 2,
-  "updated_at": "2027-01-02T12:31:01+08:00",
+  "updated_at": "2027-01-02T13:00:42+08:00",
   "last_github_sync_at": "2026-12-21T21:28:24+08:00",
   "active_date": "2027-01-02",
   "edition_total_count": 264,
   "total_usage": {
-    "total_tokens": 7406
+    "total_tokens": 7491
   },
   "monthly_usage": {
-    "27/01": 482014,
-    "26/12": 5524295
+    "26/12": 5524295,
+    "27/01": 489505
   },
   "daily_usage": {
-    "27/01/02": 115731,
+    "27/01/02": 123222,
     "27/01/01": 366283,
     "26/12/31": 382940,
     "26/12/30": 406029,
@@ -47,7 +47,8 @@
       "run_1100": 5635,
       "run_1130": 8672,
       "run_1200": 5604,
-      "run_1231": 7406
+      "run_1231": 7406,
+      "run_1300": 7491
     },
     "27/01/01": {
       "run_0245": 10670,
@@ -138,16 +139,16 @@
   "latest_edition": {
     "date": "27/01/02",
     "digest_count": 1,
-    "total_tokens": 7406,
-    "generated_at": "2027-01-02T12:31:01+08:00"
+    "total_tokens": 7491,
+    "generated_at": "2027-01-02T13:00:42+08:00"
   },
   "recent_editions": [
     {
       "date": "27/01/02",
       "edition_count": 4,
-      "digest_count": 23,
-      "total_tokens": 115731,
-      "generated_at": "2027-01-02T12:31:01+08:00"
+      "digest_count": 24,
+      "total_tokens": 123222,
+      "generated_at": "2027-01-02T13:00:42+08:00"
     },
     {
       "date": "27/01/01",
