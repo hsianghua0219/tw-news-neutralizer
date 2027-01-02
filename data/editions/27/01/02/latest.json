@@ -1,8 +1,137 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T14:31:00+08:00",
+  "updated_at": "2027-01-02T15:00:59+08:00",
   "editions": [
+    {
+      "fp": "0102_國民黨_立委補選",
+      "title": "國民黨公布8席立委補選徵召名單 彰化台南高雄選戰布局引發關注",
+      "category": "政治",
+      "tag": "立委補選",
+      "published_at": "2027-01-02T14:38:07+08:00",
+      "background": "國民黨中央黨部於1月2日正式公布8席區域立委補選的徵召提名名單，涵蓋台南、彰化、高雄及嘉義等多個關鍵選區。此次補選被視為各政黨實力消長的重要指標，國民黨強調提名人選具備「即戰力」與「地方熟悉度」，試圖在民進黨長期執政或具優勢的區域尋求突破。在台南市第3選區（安南區、北區），國民黨徵召現任市議員蔡宗豪，對陣民進黨不分區立委王義川。蔡宗豪在獲提名後表示，台南在民進黨長期執政下雖有發展，但國會需要「多一種聲音」以落實監督。他質疑若選民選擇民進黨候選人，僅是增加一名立場相近的代議士，難以達成實質的制衡效果。彰化選區則呈現「藍綠白」三腳督態勢。國民黨徵召曾參與縣長選舉的魏平政參選，對手包括民進黨的吳音寧與民眾黨的賴銀柱。然而，魏平政的參選引發誠信質疑，民眾黨參選人賴銀柱指出，魏平政在縣長選戰期間曾多次公開承諾若落敗將不參與立委補選，如今態度轉變應向選民說明。魏平政對此回應，面對黨內徵召，他並無選擇戰場的權利，將以承擔責任為優先。高雄市第8選區部分，國民黨拍板由前市議員蔡武宏出戰，對決民進黨提名的前高雄市政府觀光局長高閔琳。蔡武宏強調補選時程緊湊，地方需要能立即上手的即戰力以實現「無縫接軌」。高閔琳則展現基層耕耘決心，儘管面臨團隊籌組與體力挑戰，仍強調將全力以赴爭取選民認同。此外，嘉義市選區由前市長黃敏惠代表國民黨參戰，強調將超越黨派傾聽基層；台中選區則出現「藍白合」態勢，由國民黨與民眾黨共推吳皇昇參選，對抗民進黨籍的劉方慈。",
+      "notice": "立委補選日期與各選區正式候選人名單，請以中央選舉委員會最終公告為準；選民可透過中選會官網查詢各候選人政見與選舉公報。",
+      "image": "http://www.bing.com/th?id=ONUT.ujoz1_igdjVYTHz1JC_3TA&pid=News",
+      "perspectives": [
+        {
+          "actor": "蔡宗豪（國民黨台南市議員）",
+          "points": [
+            "感謝黨中央信任與同僚推薦，強調台南需要多元聲音以促進進步。",
+            "主張民進黨在台南長期執政，若再選出同黨立委僅是增加既有勢力，無法發揮監督功能。"
+          ]
+        },
+        {
+          "actor": "魏平政（國民黨彰化立委參選人）",
+          "points": [
+            "針對誠信質疑，表示身為黨員在特殊選戰情勢下，沒有選擇戰場的權利，必須承擔責任。"
+          ]
+        },
+        {
+          "actor": "賴銀柱（民眾黨彰化立委參選人）",
+          "points": [
+            "質疑對手魏平政曾公開承諾不參選立委補選，如今違背諾言，有責任向選民交代態度轉變的原因。"
+          ]
+        },
+        {
+          "actor": "高閔琳（民進黨高雄立委參選人）",
+          "points": [
+            "強調補選時程僅剩約70天，將克服資源與人力不足的困境，親自開車跑行程，全力爭取基層支持。"
+          ]
+        },
+        {
+          "actor": "黃敏惠（國民黨嘉義市立委參選人）",
+          "points": [
+            "表示經過深思熟慮與傾聽基層後決定投入補選，誓言展現即戰力並超越黨派服務鄉親。"
+          ]
+        }
+      ],
+      "google_hot_rank": 6,
+      "importance_score": 65.4,
+      "google_hot_score": 16.22,
+      "community_comments": [
+        {
+          "id": "PTT2",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "國民黨會讓這些艱困選區不意外啦， 每個都想撿現成的啊；但民眾黨真的 要狀大就是要試著從這些地方拼看看",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798707540.A.772.html",
+          "author": "freedom80017",
+          "title": "[新聞] 台中立委補選 國民黨確定不提人 全力輔",
+          "likes": 41
+        },
+        {
+          "id": "PLK4",
+          "platform": "plurk",
+          "source_label": "Plurk 噗浪",
+          "excerpt": "國民黨台中市黨部突拋出震撼彈，宣布不派人參選台中的立委補選，預計將禮讓民眾黨，並明確表示，將全力支持符合「藍白合」理念的參選人。這也表示，民進黨推出的台中立委參選人、前《民視》主播劉方慈，對手很可能將",
+          "truncated": true,
+          "url": "https://www.plurk.com/p/3jku564vxi",
+          "author": "SAHARA_財經(台灣國)",
+          "title": "國民黨台中市黨部突拋出震撼彈，宣布不派人參選台中的立委補選，預計將禮讓民眾黨，並",
+          "likes": 1
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "[政治] 國民黨徵召立委補選 蔡宗豪：多一種聲音台南會更好",
+            "url": "https://www.rti.org.tw/news?uid=3&pid=1061103",
+            "published_at": "2027-01-02T14:38:07+08:00"
+          },
+          {
+            "pid": "udn",
+            "title": "彰化立委補選 魏平政遭質疑誠信：沒選擇戰場權利 吳音寧：全力以赴",
+            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBQVzVzcF9DVmFxSWh3ejI4VHFJMld4U1FKc29xZmdUektTZWpvb29QUlpOUklnZ1BPUi03bElucXlyckt3eDBBZ1hhWkhrUlU1UHlZ0gFYQVVfeXFMTzBmNEQ5dEJhTEpTY2FkV0daSVJSSjltS0ZWcmpWRklHZHlqSnVzeHpxVXQxMGFSYkVJdk9hUDJPVGJQdTlXQUNGNnFMbFgtQUFFNHdRRUdRTA?oc=5",
+            "published_at": "2027-01-02T11:01:20+08:00"
+          },
+          {
+            "pid": "ltn",
+            "title": "高雄立委補選藍營徵召蔡武宏 對決高閔琳",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0tM1RlUjNwbXVvbm1VV0U0N0VaWEZZOE9iRTV4bDZVZ2h2YXNoUnFYb29RWFpzX0lacVo0WkZwVHVmWkptcEZvQlQ2UndMaUxYSl9OMnE1VTVxQjhmd3JLeUd2YnpBUWZjemfSAW9BVV95cUxOLW1UOXp6Q1l5REJJU1BjbXBPTGhmLVJMaDA3Y0xJemxGbHRzcHExUnJ5TXE2Rm40U2xhNWRqUm5FVkVneHI2OUhOYk1oLTI4QlpfRWw4UjlPVEd5QXZiU29CXzNKV3NsNjcwOVJqSVk?oc=5",
+            "published_at": "2027-01-02T10:47:19+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "國民黨徵召參選嘉義市立委補選 黃敏惠：未來我都在",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0ceb81d4458ac8dcda3aa501e59&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7326%2f9976249&c=17174176822480327838&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ujoz1_igdjVYTHz1JC_3TA&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "高雄立委補選獲藍營徵召參戰 蔡武宏發聲：承擔責任、無縫接軌",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0ceb81d4458ac8dcda3aa501e59&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7327%2f9976250&c=9403773440410045599&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.mvf5fzuTA7UqsnUjL0PO7A&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "魏平政確定補選彰化立委！民眾黨賴銀柱翻他轉彎言論：選縣長時還高喊輸了就退",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0ceb81d4458ac8dcda3aa501e59&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11196801&c=17819168489806722468&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:35:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._Ywp8eLAqqKNoUKF-3GN6w&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "國民黨徵召參選嘉義市立委補選 黃敏惠：未來我都在",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0cfe3914ec1b767a5d444e9765d&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7326%2f9976249&c=17174176822480327838&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ujoz1_igdjVYTHz1JC_3TA&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "彰化立委補選三腳督！國民黨徵召魏平政參選 民眾黨說話了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0cfe3914ec1b767a5d444e9765d&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E4%25B8%2589%25E8%2585%25B3%25E7%259D%25A3-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%25BE%25B5%25E5%258F%25AC%25E9%25AD%258F%25E5%25B9%25B3%25E6%2594%25BF%25E5%258F%2583%25E9%2581%25B8-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E8%25AA%25AA%25E8%25A9%25B1%25E4%25BA%2586-030430701.html&c=3509838401886370510&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.FwZLL_Us3ccuFdh1-a7hUQ&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_苗栗縣府_兒少保護",
       "title": "苗栗特技團低溫讓女童表演惹議 縣府啟動調查",
@@ -435,6 +564,48 @@
   ],
   "digests": [
     {
+      "fp": "0102_合歡山_道路封閉",
+      "title": "合歡山路段恐結冰 台14甲線翠峰至大禹嶺預警封閉",
+      "category": "民生",
+      "tag": "交通管制",
+      "published_at": "2027-01-02T14:43:34+08:00",
+      "background": "受強烈大陸冷氣團影響，合歡山高海拔路段路面有結冰風險，公路局宣布台14甲線翠峰至大禹嶺路段於2日下午5時起實施預警性封閉。",
+      "image": "http://www.bing.com/th?id=ONUT.7lbGcse7ttUXhVsldOFx7Q&pid=News",
+      "importance_score": 28.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "合歡山高海拔路段恐結冰 下午5時起台14甲線翠峰至大禹嶺預警封閉",
+            "url": "https://www.cna.com.tw/news/aloc/202701020101.aspx",
+            "published_at": "2027-01-02T14:43:34+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ettoday",
+            "title": "合歡山有機會下雪！台14甲線「翠峰至大禹嶺」1700起預防性封閉",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0ce2b014d5ba87b92f3b3b277ef&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fweather%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%2590%2588%25E6%25AD%25A1%25E5%25B1%25B1%25E6%259C%2589%25E6%25A9%259F%25E6%259C%2583%25E4%25B8%258B%25E9%259B%25AA-%25E5%258F%25B014%25E7%2594%25B2%25E7%25B7%259A-%25E7%25BF%25A0%25E5%25B3%25B0%25E8%2587%25B3%25E5%25A4%25A7%25E7%25A6%25B9%25E5%25B6%25BA-1700%25E8%25B5%25B7%25E9%25A0%2590%25E9%2598%25B2%25E6%2580%25A7%25E5%25B0%2581%25E9%2596%2589%2far-AA2kMtUv&c=2823939624131196041&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 22:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.7lbGcse7ttUXhVsldOFx7Q&pid=News"
+          },
+          {
+            "pid": "ebc",
+            "title": "合歡山恐結冰降雪 台14甲線今17時起預警性封閉",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0ce2b014d5ba87b92f3b3b277ef&url=https%3a%2f%2fnews.ebc.net.tw%2fnews%2fliving%2f588775&c=5576852790761208854&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:14:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SV_15mJ9FQQ9qubAX_Rp5Q&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "合歡山有望飄雪 吳德榮：強烈冷氣團達標今探9度低溫 下周冷空氣更強 - udn",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DelE2bkNnS054WUQ4SXVHRmxSMTM0bFhST1ExMWlDV3Y5VFJDVUlFdHoyUV9JeDJxUmp3OHZmZmQ1Z3BIRE5aQUpJQ3E0eDIz0gFWQVVfeXFMTmYtTExHR3Z6WnlGRG4xSHExX3Q4RFRFMzUxeGpEYzIxNWNvbEtrbmFsVnhXQm52a1pmT2ZKYWVtZ2hqMUZBcFlNVkZDQ0QtbDQ0dlEwbkE?oc=5",
+            "published_at": "Sat, 02 Jan 2027 04:30:48 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0102_環境部_廚餘機",
       "title": "環境部推動廚餘機補助計畫 開放民眾線上登記需求",
       "category": "政策",
@@ -632,6 +803,50 @@
             "title": "新竹市住宅疑廚房起火2女吸入濃煙送醫| 社會 - 中央社 CNA",
             "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DNk53aGswQXl0aUdBYTM2V21nRUdfQ3plYmVOWXpUTEl5c2xLZHZ0YXB1Z251cWhObzBGdEpJTEVTN29hRG4yUHBPbGw5RmdwdEdVTm9TMVQwMGJOblJn?oc=5",
             "published_at": "Sat, 02 Jan 2027 03:29:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_美軍_古巴局勢",
+      "title": "美軍擬定古巴政權垮台應變計畫 區域緊張局勢升溫",
+      "category": "國際",
+      "tag": "國際局勢",
+      "published_at": "2027-01-02T11:21:37+08:00",
+      "background": "外媒報導美軍正備戰可能對古巴發動進一步空襲，五角大廈已擬妥政權垮台應變計畫，川普政府持續對哈瓦那施壓，引發區域不安。",
+      "image": "http://www.bing.com/th?id=ONUT.W0hYpoR3k0LqbGKJHae8-Q&pid=News",
+      "google_hot_rank": 4,
+      "importance_score": 34.4,
+      "google_hot_score": 17.71,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "美軍傳準備再轟古巴！WSJ爆五角大廈擬妥政權垮台應變計畫",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9DQmdPLWZiWktXOURlcHphXzlKY3FFZGU5UnowRTU5bkhGTjN2ZGlYUndVdlQ5eDQzUXZRQjl3SE95YUtlekExRFJUZkxhSVlueUNqWjg4Vm8wanRpQm1tcC02NENYZ9IBa0FVX3lxTE05ZDZ1czhHbEw4M0pwZ1IyaXBwUDd2a2JOQzdua2ZIeE9NY0taVzh5ZTNxeERMSGtGRVFyUmtyTUNVUHBrT2JSUzkxc0Z3OC1xTmZlai1ZYW5YeWp4aG1XSC1ZTnlNMnRvcmNz?oc=5",
+            "published_at": "2027-01-02T11:21:37+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "美軍突襲古巴引爆美中角力！專家點破「犯台關鍵」：習近平不急著打",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0d0e5204e2790a65d05c6e405ea&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25BE%258E%25E8%25BB%258D%25E7%25AA%2581%25E8%25A5%25B2%25E5%258F%25A4%25E5%25B7%25B4%25E5%25BC%2595%25E7%2588%2586%25E7%25BE%258E%25E4%25B8%25AD%25E8%25A7%2592%25E5%258A%259B-%25E5%25B0%2588%25E5%25AE%25B6%25E9%25BB%259E%25E7%25A0%25B4-%25E7%258A%25AF%25E5%258F%25B0%25E9%2597%259C%25E9%258D%25B5-%25E7%25BF%2592%25E8%25BF%2591%25E5%25B9%25B3%25E4%25B8%258D%25E6%2580%25A5%25E8%2591%2597%25E6%2589%2593-203000866.html&c=13832089780262472443&mkt=zh-tw",
+            "published_at": "Tue, 29 Dec 2026 12:30:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.W0hYpoR3k0LqbGKJHae8-Q&pid=News"
+          },
+          {
+            "source": "新唐人電視台",
+            "title": "【軍事情報局】美軍包圍古巴！川普準備動手？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38a0d0e5204e2790a65d05c6e405ea&url=https%3a%2f%2fwww.ntdtv.com%2fb5%2f2026%2f12%2f27%2fa104162753.html&c=3090512033986400120&mkt=zh-tw",
+            "published_at": "Mon, 28 Dec 2026 05:12:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.uC8_ISf_IplsTZXNtUZgzg&pid=News"
+          },
+          {
+            "source": "轉角國際udn Global",
+            "title": "美國突襲古巴之後：川普國會政治攻防開打，古巴下一步如何反應？- 轉角國際udn Global",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1XR3lBLXpkRy1VV2JSSEdTWlFScUFhTU1mRkN4QlBqMDFpUHgyeVlGUGtIMGQyZDZXazB2NWNMeFd5ckJXend5VnpyR08tWUd1a0VrSDlFRmZfaFZ5cDJaTE9EQWxnd9IBa0FVX3lxTE1tanBvMTRlelJ4RTd0MkVOTlRJME5YU3ZYR0s4QVVSZmRYdEZvM2g4Z3dnVHFPaXpqWEdXeGM2SENHdTBLdzZkU0xGNS1iSU1WVEU1eFdlVVpDM0tCZDNNUHpzRW9fcV9KMm80?oc=5",
+            "published_at": "Tue, 29 Dec 2026 03:59:31 GMT"
           }
         ]
       }
