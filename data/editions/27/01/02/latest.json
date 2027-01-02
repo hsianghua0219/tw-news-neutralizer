@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T08:30:45+08:00",
+  "updated_at": "2027-01-02T09:00:41+08:00",
   "editions": [
     {
       "fp": "0102_蕭美琴_歐洲訪問",
@@ -390,6 +390,41 @@
       }
     },
     {
+      "fp": "0102_百聿數碼_暫停交易",
+      "title": "百聿數碼公告重大事項 1月4日起暫停交易",
+      "category": "社會",
+      "tag": "股市公告",
+      "published_at": "2027-01-02T06:20:00+08:00",
+      "background": "興櫃公司百聿數碼宣布將於1月4日起暫停交易，並將召開重大訊息記者會說明相關事項。",
+      "google_hot_rank": 16,
+      "importance_score": 20.6,
+      "google_hot_score": 9.38,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "股民注意了！「這大廠」1月4日起暫停交易 重大事項待公布",
+            "url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxQOE1mQ0JBQk44c2ZrRkVESnJGcHpiWWhMY2RZeVJ3ZDJicGJmYjFvYWRjZ0t4YnRtLTdYWTVLVzFXLWdHaGZiWUNtMTg2Z254UlFRa2gzalh1Y0h5UGpKYjZLUklQcnJvdUM1SHhoaGF0SnItWGE1cHpUa1VnNGpVb0NVQW14TGE3QjVyb3RodjdOZWtXMU5vMEFjNTZNelZmczFlS2llMWJjRXpnNFZoUXBOcXN0TFdNTDMydWl5TG9MYkRZU3BBelZxQUp2UUZxQ1liYmk3bDd2dVFrc1dpU1FqU3UwcGtiX3paN0ZJVktQSklQc3JBWnh3bDNydGVjZ081MG1rZDhCMk9QOXZRVjN6V0QzY3NPTGxLUUhzQk92eEh6U3gyTGIxT0NRd1NmazJOZnIxMExPVUNzaF90aHdRMWg5Q3c2M2VSWmpZR2VyRHBsSWx6cEJ1ZTdKRVdob3c?oc=5",
+            "published_at": "2027-01-02T06:20:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "mirrormedia",
+            "title": "百聿數碼4日起暫停交易 重大事項待公布 - 鏡週刊Mirror Media",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9PNUc2eGloTU1FclNNUzkybHF1Zlo1dGVKWEo0R0N5WVhLdFhFT2xOSnR0TjVHdndiY3RDV3Jqa3AzTHBkT21jMXphN3JJT1h2bWstd2VvaGZQMnNx?oc=5",
+            "published_at": "Fri, 01 Jan 2027 22:15:00 GMT"
+          },
+          {
+            "pid": "setn",
+            "title": "股民注意了！「這大廠」1月4日起暫停交易 重大事項待公布 - 三立新聞",
+            "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1CTm5wb0VIeDJRWEl3bGFMUmdLUzVFeWRaV3RJMHhlNmZJclQ1SnRzc0ZUQ0hoUVN5Qk0tNXBYSVZKM1BmaW1SNGE5bw?oc=5",
+            "published_at": "Fri, 01 Jan 2027 22:19:22 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0102_台積電_技術佈局",
       "title": "台積電擁305種製程技術滿足客戶需求 獲外媒關注",
       "category": "社會",
@@ -467,6 +502,50 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3829394d67443d9f9ea687475c6c7b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2587%2591%25E5%25AF%25B6%25E8%25A8%25B1%25E4%25BB%258B%25E7%25AB%258B%25E7%258F%25BE%25E8%25BA%25AB%25E5%25B7%259D%25E6%2599%25AE%25E6%25B5%25B7%25E6%25B9%2596%25E8%25B7%25A8%25E5%25B9%25B4%25E6%25B4%25BE%25E5%25B0%258D-%25E9%25A6%25AC%25E6%2596%25AF%25E5%2585%258B-%25E9%25AD%25AF%25E6%25AF%2594%25E6%25AD%2590-%25E8%25B5%25AB%25E6%25A0%25BC%25E5%25A1%259E%25E6%2596%25AF%25E5%2590%258C%25E5%25A0%25B4%2far-AA2kJnVB&c=8848625421962858067&mkt=zh-tw",
             "published_at": "Fri, 01 Jan 2027 06:10:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.xYyoEb4M2dQJIByvhotcPg&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_英國_終身禁菸令",
+      "title": "英國實施終身禁菸令 2009年後出生者終身禁買菸",
+      "category": "社會",
+      "tag": "國際政策",
+      "published_at": "2027-01-01T22:15:00+08:00",
+      "background": "英國政府推動的「無菸世代」政策於元旦正式生效，規定2009年後出生者將終身無法合法購買菸品，成為歐洲首例。",
+      "image": "http://www.bing.com/th?id=ONUT.FH-okHq_3MeT2gccgtCScQ&pid=News",
+      "google_hot_rank": 14,
+      "importance_score": 17.5,
+      "google_hot_score": 10.66,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "nextapple",
+            "title": "霸氣！英國無菸世代禁令今天生效 2009年後出生者終身禁買菸",
+            "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOM1ZGSVhXSU9wTFE2Q3RLTmJUXzdCYTNuaFFoaGw0ZXFnUG5iM2xKRmw4NGRkaHNPX2RkVXBHbU1nS2dybnFwSEZjdFo3cFZWWXkzd0ZlSDBacEY1SlJHcXdCWG94RDJZazR0VDhCVGtzcWZBc3NibXROc2swNG1xN1FjQjJUa3dQTHc?oc=5",
+            "published_at": "2027-01-01T22:15:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "歐洲首例！英國實施「終身禁菸令」 2009年起出生者一輩子買不到菸",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b384c6f8a614565978766982573213e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25AD%2590%25E6%25B4%25B2%25E9%25A6%2596%25E4%25BE%258B-%25E8%258B%25B1%25E5%259C%258B%25E5%25AF%25A6%25E6%2596%25BD-%25E7%25B5%2582%25E8%25BA%25AB%25E7%25A6%2581%25E8%258F%25B8%25E4%25BB%25A4-2009%25E5%25B9%25B4%25E8%25B5%25B7%25E5%2587%25BA%25E7%2594%259F%25E8%2580%2585-%25E8%25BC%25A9%25E5%25AD%2590%25E8%25B2%25B7%25E4%25B8%258D%25E5%2588%25B0%25E8%258F%25B8-233638177.html&c=7534345506565754747&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.FH-okHq_3MeT2gccgtCScQ&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "英國世代禁菸令元旦上路 2009年後出生者終身禁買菸",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b384c6f8a614565978766982573213e&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E8%258B%25B1%25E5%259C%258B%25E4%25B8%2596%25E4%25BB%25A3%25E7%25A6%2581%25E8%258F%25B8%25E4%25BB%25A4%25E5%2585%2583%25E6%2597%25A6%25E4%25B8%258A%25E8%25B7%25AF-2009%25E5%25B9%25B4%25E5%25BE%258C%25E5%2587%25BA%25E7%2594%259F%25E8%2580%2585%25E7%25B5%2582%25E8%25BA%25AB%25E7%25A6%2581%25E8%25B2%25B7%25E8%258F%25B8-113356072.html&c=10280018351147597420&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 03:33:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.4xRDrWF1flgsQKh1BfIWmQ&pid=News"
+          },
+          {
+            "source": "Yahoo新聞",
+            "title": "歐洲首例！英國實施「終身禁菸令」 2009年起出生者一輩子買不到菸 - Yahoo新聞",
+            "url": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxON0o1ZjVSRFZCLUpralVyUVNhd0lJUkFHRXM1UnpKZ2tQbFlUdEhOVHJvbG1mREk0TkxXVXJvVkxGeHRCaFprSl9sQVhLbVc1RjZEcUpYWVpndzRFeVRTV3VIX1FHbzVXcDdQU3Yxb2NLWmN2TVZLeGU2VEJvUndrakxzZHFmNzVZamhwQjNzTVcwaFg2SXMyVDBIbUZYUzdtMEpncXYtNDhGNXg3bm5vNGhjcGdRRG5XaDBsSGpXTHhhZk91Y1cxREd2YXhaNWpVR1d5bFh3bU5vVUdVakU3Y0hfRGIxdjZHMGU4S0hPYmJ4QXdybTZKc01zVmZfRWs2OWxRYVlZN2p2T3MtTHVNaEVkanVuQWNLMzU0Y3RTc19tUVBWazVaVG91YW9icGZIb040TlJLUnVvSUgzWGlYeVkzMk1COXoyUjVGekx6WlMtZF81Z1JZcFBWWjBJNXpBYkE2cTZVOF9JZ0hIbzdjRkg0RDRIdnBvc0IyX0lR?oc=5",
+            "published_at": "Fri, 01 Jan 2027 23:36:38 GMT"
           }
         ]
       }
