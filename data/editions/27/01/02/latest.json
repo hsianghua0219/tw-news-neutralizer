@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T11:30:59+08:00",
+  "updated_at": "2027-01-02T12:00:43+08:00",
   "editions": [
     {
       "fp": "0102_習近平_對台論述",
@@ -366,6 +366,48 @@
     }
   ],
   "digests": [
+    {
+      "fp": "0102_新竹市_住宅火警",
+      "title": "新竹市北區住宅火警 2女吸入濃煙送醫",
+      "category": "社會",
+      "tag": "公安意外",
+      "published_at": "2027-01-02T11:29:56+08:00",
+      "background": "新竹市北區和平路一棟2層樓住宅今日上午發生火警，消防人員救出屋內2名女子，兩人因吸入濃煙預防性送醫，初步研判起火點位於廚房。",
+      "image": "http://www.bing.com/th?id=ONUT.IRGH1s4RLkYW0lyMFmxOuw&pid=News",
+      "importance_score": 22.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "新竹市住宅疑廚房起火 2女吸入濃煙送醫",
+            "url": "https://www.cna.com.tw/news/asoc/202701020056.aspx",
+            "published_at": "2027-01-02T11:29:56+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "chinatimes",
+            "title": "新竹民宅突發火警！2女子受困吸入濃煙 警消救出送醫",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b387692ed994268ae94473bbdff9cf2&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20270102001461-260402&c=7644304018574832053&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.IRGH1s4RLkYW0lyMFmxOuw&pid=News"
+          },
+          {
+            "source": "newsdaily",
+            "title": "新竹北區民宅廚房起火竄濃煙！2女一度受困2樓 警消20分鐘火速救出送醫",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b387692ed994268ae94473bbdff9cf2&url=https%3a%2f%2fnewsdaily.tw%2fnews%2frs8tpyy4hts&c=601191015597122284&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:13:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UBnaVP-qsCWG-tkhrNglZw&pid=News"
+          },
+          {
+            "pid": "cna",
+            "title": "新竹市住宅疑廚房起火2女吸入濃煙送醫| 社會 - 中央社 CNA",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5DNk53aGswQXl0aUdBYTM2V21nRUdfQ3plYmVOWXpUTEl5c2xLZHZ0YXB1Z251cWhObzBGdEpJTEVTN29hRG4yUHBPbGw5RmdwdEdVTm9TMVQwMGJOblJn?oc=5",
+            "published_at": "Sat, 02 Jan 2027 03:29:00 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_川普_伊朗衝突",
       "title": "美以聯手攻擊伊朗 川普稱伊朗領袖恐已遭擊斃",
