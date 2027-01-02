@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T21:00:44+08:00",
+  "updated_at": "2027-01-02T21:30:44+08:00",
   "editions": [
     {
       "fp": "0102_台鐵_新自強號螺栓",
@@ -78,6 +78,86 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714dcc54343b0e30d99d855007f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fautos%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%2587%25BA%25E8%25BB%258C%25E6%2596%25B0%25E8%2587%25AA%25E5%25BC%25B7%25E8%2599%259F%25E5%2590%258C%25E5%259E%258B%25E8%25BB%258A%25E9%2581%25AD%25E7%2588%2586-%25E8%259E%25BA%25E6%25A0%2593%25E9%25AC%2586%25E5%258B%2595%25E9%2580%25BE5%25E6%2588%2590-%25E5%258F%25B0%25E9%2590%25B5-%25E5%25B7%25B2%25E7%2589%25B9%25E6%25AA%25A2%2far-AA2kMl8S&c=2939401651908048271&mkt=zh-tw",
             "published_at": "Fri, 01 Jan 2027 18:10:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.XSGYI-BE9Zsb5N-Uzb3uIQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_國防部_挑釁",
+      "title": "2027元旦兩岸國防部於社群平台交鋒 我軍強調守護家園共軍發布統戰影片",
+      "category": "政治",
+      "tag": "兩岸關係",
+      "published_at": "2027-01-02T17:04:00+08:00",
+      "background": "2027年1月1日元旦期間，兩岸國防部門在社群平台「X」（原Twitter）展開罕見的直接互動。我國國防部於新年首日發布名為《這裡，就是我們的家》的形象影片，內容強調國軍守護家園、捍衛自由的決心，並傳遞台灣人民能自由表達想法、選擇嚮往生活及決定共同未來的核心價值。在該則貼文發布約三小時後，中國國防部透過其官方帳號「中國軍號」直接在下方回覆，貼出一段題為《回家》的統戰宣傳音樂影片（MV）。該影片內容交織軍事武力與台灣地景，除出現遼寧艦、殲擊機等共軍操演畫面外，亦剪輯台北101大樓等台灣街景，並以「等著台灣回家團圓」為敘事主軸。媒體分析指出，2027年適逢解放軍建軍百年，此舉挑釁意味濃厚，反映出兩岸在數位社群領域的輿論攻防。回顧2026年，兩岸關係呈現交流與對抗並行的拉鋸態勢。在民間交流方面，上海居民恢復赴金門、馬祖旅遊，兩岸亦針對廈門翔安機場啟用達成飛安協議；政治層面上，國民黨主席鄭麗文與中共總書記習近平於北京會晤。然而，軍事與法律層面的壓力並未減緩，中國海警在台灣東部海域展開常態化巡查，北京亦擴大對台制裁名單。針對2027年的局勢，學界觀察到兩岸論述出現微妙變化。賴清德總統於2027年新年談話中訴諸「和平」；而習近平在新年賀詞中提及期盼台灣同胞參與「兩岸和平發展」，被部分學者解讀為對台論述轉趨「懷柔」。儘管如此，共軍在社群平台直接針對我國防部貼文進行回覆，顯示在官方論述趨緩的同時，基層與網路層面的心理戰與統戰作為仍持續進行。",
+      "notice": "兩岸情勢涉及國安資訊，相關社群平台互動與影片內容多具特定政治意圖，閱聽大眾應審慎辨識訊息來源與統戰敘事，並參考官方發布之正式聲明。",
+      "image": "http://www.bing.com/th?id=ONUT.LK_6wzR-yg4h6XliR_Umzg&pid=News",
+      "perspectives": [
+        {
+          "actor": "中華民國國防部",
+          "points": [
+            "透過影片強調國軍保衛家園的使命，主張台灣人民擁有言論自由、選擇生活方式及決定未來的權利。"
+          ]
+        },
+        {
+          "actor": "中國國防部（中國軍號）",
+          "points": [
+            "藉由《回家》MV展示軍事力量與台灣地景，傳遞「兩岸團圓」的統戰訊息，並直接在我國軍方社群貼文下進行回覆。"
+          ]
+        },
+        {
+          "actor": "兩岸問題學者",
+          "points": [
+            "認為2027年兩岸領導人的新年談話均釋出「和平」信號，論述風格轉向懷柔，但社群平台的直接交鋒顯示實質的心理對抗並未消弭。"
+          ]
+        }
+      ],
+      "google_hot_rank": 10,
+      "importance_score": 56.4,
+      "google_hot_score": 13.36,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ettoday",
+            "title": "超挑釁！ 中國國防部到我國防部PO文貼「回家」影片",
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9USERRdjN4bWFqRmI2T1g2S3pMTzNHMUh2cmlpZHFmazZlWWYyT3FvTXgxMGs1bXhjQXg4QlZKeGFCMlk1YTUwVzZvbnBnejYtUmw4TFp3QnkxaHRZN1HSAUtBVV95cUxPSmJqc29jdUVDWjdrQzI5YVJsSU5md3h2WUlEYlhNaVB5R0pCc19Ba0tqbUFFVVd3ajNYeUtROXMzbFhVWnZCZlh1Zzg?oc=5",
+            "published_at": "2027-01-02T17:04:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "tvbs",
+            "title": "中共國防部突襲！到我國防部PO文貼「回家」影片 挑釁意味濃",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38fc24535d4489b44192d9e1d20b75&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25B8%25AD%25E5%2585%25B1%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8%25E7%25AA%2581%25E8%25A5%25B2-%25E5%2588%25B0%25E6%2588%2591%25E5%259C%258B%25E9%2598%25B2%25E9%2583%25A8po%25E6%2596%2587%25E8%25B2%25BC-%25E5%259B%259E%25E5%25AE%25B6-%25E5%25BD%25B1%25E7%2589%2587-%25E6%258C%2591%25E9%2587%2581%25E6%2584%258F%25E5%2591%25B3%25E6%25BF%2583%2far-AA2kNsHj&c=9191654371163577677&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 00:13:17 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LK_6wzR-yg4h6XliR_Umzg&pid=News"
+          },
+          {
+            "source": "太報 TaiSounds",
+            "title": "惡意挑釁！中共網軍到國軍X粉專發統戰片《回家》 與新年祝福唱反調",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38fc24535d4489b44192d9e1d20b75&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f71%2f318685&c=18246581244365416408&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 20:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._ibGXclMzFh6g4fnb_9-ww&pid=News"
+          },
+          {
+            "source": "太報 TaiSounds",
+            "title": "惡意挑釁！中共網軍到國軍X粉專發統戰片《回家》 與台和平訴求唱反調",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38fc24535d4489b44192d9e1d20b75&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f70%2f318685&c=13672595453177822561&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 20:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT._ibGXclMzFh6g4fnb_9-ww&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "圖解》2026兩岸關係10大事件回顧！從鄭習會到中國海警侵擾台灣，一文看懂台海局勢如何變化",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38fc2577c3491aa3401b34bd5b5134&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11196215&c=1045859537943436004&mkt=zh-tw",
+            "published_at": "Wed, 30 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.zi6fm3LW4aCiYOHDUQjYgQ&pid=News"
+          },
+          {
+            "pid": "gvm",
+            "title": "2028大選前哨戰》賴清德元旦文告解析：兩岸、台美關係怎麼走？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38fc2577c3491aa3401b34bd5b5134&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f140437&c=6318075780047351653&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 23:46:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Wq_Ao-zgZmNgcY2Whtm2TQ&pid=News"
           }
         ]
       }
