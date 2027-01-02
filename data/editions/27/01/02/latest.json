@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T13:30:43+08:00",
+  "updated_at": "2027-01-02T14:00:46+08:00",
   "editions": [
     {
       "fp": "0102_苗栗縣府_兒少保護",
@@ -434,6 +434,84 @@
     }
   ],
   "digests": [
+    {
+      "fp": "0102_環境部_廚餘機",
+      "title": "環境部推動廚餘機補助計畫 開放民眾線上登記需求",
+      "category": "政策",
+      "tag": "環保政策",
+      "published_at": "2027-01-02T13:43:37+08:00",
+      "background": "環境部為推廣廚餘減量與資源化，正式啟動廚餘機補助計畫，民眾可透過線上系統登記需求，以利後續政策推動與資源分配。",
+      "image": "http://www.bing.com/th?id=ONUT.P8Khb_Wa-pdqAKSfYzQDXA&pid=News",
+      "importance_score": 28.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "rti",
+            "title": "環境部補助廚餘機 開放線上登記需求 - Rti 中央廣播電臺",
+            "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9DMEFNa1FUSXJWb3NoSndqVWhDV3NKcGx6bm9udU9SYlRSbS1fU1Z3dUYwMUc5ejQtSUExOWRCV3F3ajVydHlxNGtmVEk0c1ZJRm9DdGl5LVY?oc=5",
+            "published_at": "2027-01-02T13:43:37+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "udn",
+            "title": "環境部持續走訪餐飲業 廚餘機補助方案拚1月中下旬端出",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3892c786ed40aabe4c2cca0e553ad5&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7241%2f9976122&c=15004771780525651866&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 14:56:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.P8Khb_Wa-pdqAKSfYzQDXA&pid=News"
+          },
+          {
+            "pid": "cts",
+            "title": "環境部補助廚餘機 開放線上登記需求",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3892c786ed40aabe4c2cca0e553ad5&url=https%3a%2f%2fnews.cts.com.tw%2fcna%2flife%2f202701%2f202701023118442.html&c=2652968758223610638&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:21:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Mt5JcR7niT-umEqH5Qw74Q&pid=News"
+          },
+          {
+            "pid": "edn",
+            "title": "環境部持續走訪餐飲業 廚餘機補助方案拚1月中下旬端出 - 經濟日報",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpMVVwQ29XVS13SERUWGxMd1dwODhOczl1T0ZxWVNxLWY5SHI1eW5ZR0M2QnJ1RlJFYlV6ejRZVFVhSWxzYlZtQWRocUNOV2RPTTRfM01ONUVCZ9IBX0FVX3lxTFBJU3l6QjhuMDVlQm9kRDJUS2tpYVhFZnJkNmplWUtNS204SC1DTlQ0SkQ0VXc0Sk03bUlPUlVQcDdYVFR4eTRkRTFIZldid3RWM3BQMWphQkc4UXJrd3hV?oc=5",
+            "published_at": "Sat, 02 Jan 2027 04:57:26 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_生育津貼_各縣市",
+      "title": "地方政府加碼生育津貼 高雄、嘉縣、竹市調升補助",
+      "category": "民生",
+      "tag": "生育補助",
+      "published_at": "2027-01-02T13:28:04+08:00",
+      "background": "為鼓勵生育，高雄市、嘉義縣及新竹市近期宣布調高生育津貼，分別提升至5萬元、3萬元及6萬元，但家長普遍反映養育成本高，補助效果有限。",
+      "image": "http://www.bing.com/th?id=ONUT.TXg9OS0yJ1vys_a6bLHMxw&pid=News",
+      "importance_score": 14.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "地方加碼生育津貼 嘉縣3萬、高雄5萬、竹市6萬",
+            "url": "https://news.pts.org.tw/article/842792",
+            "published_at": "2027-01-02T13:28:04+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "nownews",
+            "title": "免跑戶政事務所！兒少成長津貼要戶籍謄本 免費線上申請教學整理",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3892c6018c44d885f4920645ec5271&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6905538&c=16206852979637804895&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:39:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.TXg9OS0yJ1vys_a6bLHMxw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "月領5000！0-18歲兒少成長津貼1/4「身分證尾數」分流申請 1/9全面開放",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b3892c6018c44d885f4920645ec5271&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%259C%2588%25E9%25A0%25985000-0-18%25E6%25AD%25B2%25E5%2585%2592%25E5%25B0%2591%25E6%2588%2590%25E9%2595%25B7%25E6%25B4%25A5%25E8%25B2%25BC1-4-%25E8%25BA%25AB%25E5%2588%2586%25E8%25AD%2589%25E5%25B0%25BE%25E6%2595%25B8-073600620.html&c=10302163297924921752&mkt=zh-tw",
+            "published_at": "Wed, 30 Dec 2026 23:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1NF7tzBzUV3bVF7URVJsUQ&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_彰化立委補選_魏平政",
       "title": "國民黨魏平政投入彰化立委補選 獲鄉親鼓勵表態參戰",
