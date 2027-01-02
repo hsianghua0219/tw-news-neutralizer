@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T20:30:40+08:00",
+  "updated_at": "2027-01-02T21:00:44+08:00",
   "editions": [
     {
       "fp": "0102_台鐵_新自強號螺栓",
@@ -78,6 +78,95 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714dcc54343b0e30d99d855007f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fautos%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%2587%25BA%25E8%25BB%258C%25E6%2596%25B0%25E8%2587%25AA%25E5%25BC%25B7%25E8%2599%259F%25E5%2590%258C%25E5%259E%258B%25E8%25BB%258A%25E9%2581%25AD%25E7%2588%2586-%25E8%259E%25BA%25E6%25A0%2593%25E9%25AC%2586%25E5%258B%2595%25E9%2580%25BE5%25E6%2588%2590-%25E5%258F%25B0%25E9%2590%25B5-%25E5%25B7%25B2%25E7%2589%25B9%25E6%25AA%25A2%2far-AA2kMl8S&c=2939401651908048271&mkt=zh-tw",
             "published_at": "Fri, 01 Jan 2027 18:10:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.XSGYI-BE9Zsb5N-Uzb3uIQ&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_藍營金主_CK楊",
+      "title": "遭影射介入國民黨務與人事 藍營金主CK楊發長文嚴正駁斥",
+      "category": "政治",
+      "tag": "政壇人事",
+      "published_at": "2027-01-02T16:31:12+08:00",
+      "background": "異康股份有限公司董事長楊建綱（被外界稱為「CK楊」）近日遭媒體報導影射，指其意圖架空黨中央、干預國民黨人事布局、運作撤換前秘書長李乾龍，甚至傳出揚言將黨主席鄭麗文「罵到聽話為止」等言論。對此，楊建綱於1日透過臉書發表七點聲明，嚴正駁斥相關傳聞與不實揣測。根據楊建綱發布的七點聲明內容，他強調自己從未干預國民黨黨務、人事安排或地方選舉提名，亦未曾運作撤換黨內重要職務，並重申自身支持九二共識與黨主席鄭麗文的兩岸路線。他批評相關報導內容未盡查證義務，且充斥匿名抹黑與不實指控，已嚴重損害其名譽。楊建綱透過聲明限期相關媒體公開更正，並表示若未獲合理回應，不排除採取法律行動以捍衛清白。在政壇動態方面，國民黨中央於2日正式徵召前高雄市議員蔡武宏，投入高雄市第八選區（前鎮、小港、旗津）立法委員補選，迎戰民進黨參選人高閔琳，藍綠陣營在該選區正式進入短兵相接的備戰階段。高雄市黨部表示將全力整合地方基層力量，爭取選民認同。",
+      "image": "http://www.bing.com/th?id=ONUT.4-abMHmTgX-LdSQ00xM_aw&pid=News",
+      "perspectives": [
+        {
+          "actor": "楊建綱（CK楊）",
+          "points": [
+            "發布七點聲明駁斥媒體報導，強調從未干預國民黨務、人事布局或地方選舉提名。",
+            "澄清未曾運作撤換前秘書長李乾龍，並支持九二共識與黨主席鄭麗文的兩岸路線。",
+            "批評相關報導未盡查證義務、充斥匿名抹黑，要求媒體公開更正，否則不排除採取法律行動。"
+          ]
+        },
+        {
+          "actor": "國民黨高雄市黨部",
+          "points": [
+            "正式徵召蔡武宏投入高雄市第八選區立法委員補選。",
+            "將整合黨內民代及地方基層力量，展現團結拚勝選的決心。"
+          ]
+        }
+      ],
+      "google_hot_rank": 5,
+      "importance_score": 46.9,
+      "google_hot_score": 16.96,
+      "community_comments": [
+        {
+          "id": "PTT1",
+          "platform": "ptt",
+          "source_label": "PTT HatePolitics",
+          "excerpt": "看來藍營有人要藉著黨媒“風傳媒“來電這 個楊",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/HatePolitics/M.1798880448.A.5AA.html",
+          "author": "bakaka",
+          "title": "[新聞] 被爆罵鄭麗文、運作撤換李乾龍！藍營金主「CK楊」7點聲明駁",
+          "likes": 4
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "udn",
+            "title": "遭影射介入國民黨務撤換李乾龍 「CK楊」發長文要求媒體公開更正",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1LbjdLaHhNVDNfUWc2ZjJ5ZGV2cVBEZVZlLXNRZVR5RXVoYUpxa3NRaTZMUUp3RUdPdkRTN3cyQzdoNHJ4S2VvLVhvTURiZEdj0gFWQVVfeXFMTy1DeWFVakFHRGl2ZzRqUU9iX1FFUHNSSG55N3VqcTM2Z2Jkem1KclMtZ0lLdTBxODhLbkJyS1JMdGNwQ3lLbTRxZnU0bnFvOUk1R0ptUGc?oc=5",
+            "published_at": "2027-01-02T16:31:12+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "遭爆要把鄭麗文「罵到聽話為止」 CK楊7點聲明反擊：從未干預黨務",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56c09bc4250bfee11f4fb70697a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2581%25AD%25E7%2588%2586%25E8%25A6%2581%25E6%258A%258A%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-%25E7%25BD%25B5%25E5%2588%25B0%25E8%2581%25BD%25E8%25A9%25B1%25E7%2582%25BA%25E6%25AD%25A2-ck%25E6%25A5%258A7%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E5%258F%258D%25E6%2593%258A-%25E5%25BE%259E%25E6%259C%25AA%25E5%25B9%25B2%25E9%25A0%2590%25E9%25BB%25A8%25E5%258B%2599-091800874.html&c=6893760404311080378&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 01:18:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.4-abMHmTgX-LdSQ00xM_aw&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "遭爆意圖架空鄭麗文 CK楊發7點聲明駁斥：不排除提告",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56c09bc4250bfee11f4fb70697a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fnational%2f%25E9%2581%25AD%25E7%2588%2586%25E6%2584%258F%25E5%259C%2596%25E6%259E%25B6%25E7%25A9%25BA%25E9%2584%25AD%25E9%25BA%2597%25E6%2596%2587-ck%25E6%25A5%258A%25E7%2599%25BC7%25E9%25BB%259E%25E8%2581%25B2%25E6%2598%258E%25E9%25A7%2581%25E6%2596%25A5-%25E4%25B8%258D%25E6%258E%2592%25E9%2599%25A4%25E6%258F%2590%25E5%2591%258A%2far-AA2kN9pi&c=12717435682204161862&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 03:19:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kDNjAkH2UVmq9B6ktV8Irg&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "遭影射介入國民黨務撤換李乾龍 「CK楊」發長文要求媒體公開更正",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56c09bc4250bfee11f4fb70697a&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E9%2581%25AD%25E5%25BD%25B1%25E5%25B0%2584%25E4%25BB%258B%25E5%2585%25A5%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%258B%2599%25E6%2592%25A4%25E6%258F%259B%25E6%259D%258E%25E4%25B9%25BE%25E9%25BE%258D-ck%25E6%25A5%258A-%25E7%2599%25BC%25E9%2595%25B7%25E6%2596%2587%25E8%25A6%2581%25E6%25B1%2582%25E5%25AA%2592%25E9%25AB%2594%25E5%2585%25AC%25E9%2596%258B%25E6%259B%25B4%25E6%25AD%25A3%2far-AA2kND42&c=8343070246977432259&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 00:31:12 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.rxisgoACC3U9pL9zk0ej6A&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "國民黨徵召蔡武宏迎戰高雄立委補選 高閔琳備戰70天短兵相接 藍綠第八選區正式開打",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56de6654498a6b7fe8673b99f4a&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11196887&c=9209085260802659629&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 22:55:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.bdvzTmngZE76SK-OoCah_Q&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "彰化立委補選三腳督！國民黨徵召魏平政參選 民眾黨說話了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56de6654498a6b7fe8673b99f4a&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E4%25B8%2589%25E8%2585%25B3%25E7%259D%25A3-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%25BE%25B5%25E5%258F%25AC%25E9%25AD%258F%25E5%25B9%25B3%25E6%2594%25BF%25E5%258F%2583%25E9%2581%25B8-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E8%25AA%25AA%25E8%25A9%25B1%25E4%25BA%2586-030430701.html&c=3509838401886370510&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.FwZLL_Us3ccuFdh1-a7hUQ&pid=News"
           }
         ]
       }
@@ -960,6 +1049,44 @@
             "title": "醫院連續竊案！賊偷護理站、病房近萬元財物 - 鏡新聞",
             "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9mOWxDOU9ZYlZVS3FkdFl5dmg0enpHYnpNN2tBcEFYYTRWMGRDMm0zY24yaVNDM0FSa2tuRm9ka2c3MUpGd2xPU1J3Rm55SHNDWUJQcVJKYXM?oc=5",
             "published_at": "Sat, 02 Jan 2027 03:59:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_木柵動物園_紅鶴",
+      "title": "韓籍男童闖入木柵動物園紅鶴池 動物園：極危險行為",
+      "category": "社會",
+      "tag": "民生安全",
+      "published_at": "2027-01-02T16:53:29+08:00",
+      "background": "一名6歲韓籍男童在台北市立動物園內穿越欄杆闖入紅鶴池追趕鳥類，園方表示此舉極度危險，家長已致歉並說明該童為特殊需求學生。",
+      "image": "http://www.bing.com/th?id=ONUT.auqgzvezgFd1_e7jZ3CFgQ&pid=News",
+      "google_hot_rank": 6,
+      "importance_score": 31.4,
+      "google_hot_score": 16.22,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "韓國男童入池追紅鶴 木柵動物園：家長致歉孩子是特殊生",
+            "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1UOXpnODFWMDZLSmdxZUZreHJKRDhibVQzMTNET1N6cVNpS1J6N3VzZDc2RmVLdHp1ZDhEeEU1Y0ZFSmkzZEcwUDlFSFZ6c2Flc3ZmY090NjByY2tUVUpvdHVNbkPSAWpBVV95cUxPX0ZwYVlxSGNVUWV0a2psanRuZTM0RldYZUpSNTVFUHlpT0dtdzgwNm11ZENIc01ZWm5aRDRGVDRCVUl5dGk2Sk9Xcl80MVBtenBIdmV0S1lZSVVJOGE1VEgtTGxKc1BJTzZR?oc=5",
+            "published_at": "2027-01-02T16:53:29+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "storm",
+            "title": "台北動物園紅鶴池遭6歲男童闖入！園方證實「穿欄杆」進入 特殊身分曝光韓國父母致歉",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56d754e4a98b5ef69e50043e68d&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11196860&c=16530010438227475586&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.auqgzvezgFd1_e7jZ3CFgQ&pid=News"
+          },
+          {
+            "source": "JUKSY 街星",
+            "title": "木柵動物園6歲韓國男童闖紅鶴池追鳥！人鳥均安，家長致歉：「孩子是特殊生」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38f56d754e4a98b5ef69e50043e68d&url=https%3a%2f%2fwww.juksy.com%2farticle%2f163306&c=2437458422375198975&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 21:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.y_XndccDNmJvy9OH1A-VSw&pid=News"
           }
         ]
       }
