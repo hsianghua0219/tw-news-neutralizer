@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T17:30:45+08:00",
+  "updated_at": "2027-01-02T18:00:42+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -1494,6 +1494,31 @@
         "黃仁勳"
       ],
       "updated_at": "2026-12-23T07:30:44+08:00"
+    },
+    "0102_台股年度表現_謝金河": {
+      "key": "0102_台股年度表現_謝金河",
+      "fp": "0102_台股年度表現_謝金河",
+      "title": "2026年台股漲幅逾33%奪全球之冠 外資賣超3.5兆創紀錄引發熱議",
+      "summary": "台股2026年封關日（12月31日）加權指數收在38,835.27點，雖然當日下跌240.64點，但回顧全年表現，台股自年初的29,016點起跳，全年大漲9,819點，漲幅約33.84%，位居全球主要股市前列。根據證交…",
+      "category": "科技",
+      "tag": "台股表現",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9JS1g2WUhUVzA5OTJZTDk3U081TS1wTlBDWTQwamMwNkFIaVUxRUdPdGg4T3hVZWcyT0JfeVVpZDliOHljUmVxT1RseWVJdVB0V1ZSZG5Mc3BkaWRQZ0NJ0gFkQVVfeXFMT2tzMFRDUDhwYzFwZjV6N2pBQjBmN2xYXzVlX0g3ZWoxVFV3eXVBMXVaUUhfZ21IYVZpWEJTM1ZINkI1UVh2SVFBbWFRbWtyVV9kQlFNWjloNXdLcVM3SXJoNUZMcA?oc=5",
+      "published_at": "2027-01-02T12:25:27+08:00",
+      "weight": 11.1,
+      "hits": 2,
+      "used_in_issue": false,
+      "sources": [
+        "自由財經",
+        "FTNN 新聞網",
+        "tw.stock",
+        "聯合新聞網",
+        "Yahoo奇摩新聞"
+      ],
+      "keywords": [
+        "台股",
+        "謝金河"
+      ],
+      "updated_at": "2027-01-02T18:00:42+08:00"
     },
     "1228_台糖吳乃仁_債務": {
       "key": "1228_台糖吳乃仁_債務",
@@ -3729,30 +3754,6 @@
         "晶片管制"
       ],
       "updated_at": "2026-12-24T13:30:51+08:00"
-    },
-    "1229_科技產業_欣興": {
-      "key": "1229_科技產業_欣興",
-      "fp": "1229_科技產業_欣興",
-      "title": "日本載板龍頭帶動需求 台廠欣興、景碩股價強勢反彈",
-      "summary": "受日本載板龍頭需求展望激勵，台廠欣興、景碩股價強勢漲停，分析師看好ABF載板需求將延續至2035年。",
-      "category": "科技",
-      "tag": "科技產業",
-      "url": "https://news.google.com/rss/articles/CBMi7ANBVV95cUxNRERxYXB5Um9Pd1dQLXFUMkQ3cm9lbTBfNEx6MTlUMFR6Si1XUEREaFpNY1RjbXJQbU5KMklTSF84cjZLNlMxbkdKRE5DMjVEbWdMX210cVdKaGpXU1J4LWY2SDFRemVEQ1V3MTZ3LXpJVTNOV0xUUklpOGxuWHE5RVhjc0pPdWlycmtrbUVwbXFKLXluMU5pSi1YSUk3QXh3Rkd0RUFUWm1SbEtzRU5vdHU0NXhBdDFDQjQxM2hwd292VFZPQW5HMkVYRnE3VzB1VVE5WlJtc2V3eHZXWnlhNnVUMEpPNWhtTS1hNVFHa0JmQVVLenVDV2dqeE5ZaWJLTHJ1Z19VME5MR0ExMjJDRjVrUUFxU01KTFVVcGRxS1VTdm11Qm5PMGdrc045YmQwZEJOWDdrS0RDQUZ2ckJaX2VLeFNnQ1RWR2lEeldQNWVjVi1sNFFTVExJV0RaYXVJUXo5MVgxWmlkYm1yOXV6empTeE53d0QxQWE1MHlHdjNibFROc0FDWDlQeWFHRVMtS0twaDBBRTlRelhPazJTSmpzQlI0TUIwMDRDN21zTzdpQ3Rac2FVZ0RVYzVlX215UTdueUxod2pWUjNsSVludDB1dkNvVEtkZGJHeE00Z2NpNlZOTzJCWWxFUTI?oc=5",
-      "published_at": "2026-12-29T10:16:09+08:00",
-      "weight": 7.35,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "Yahoo股市",
-        "工商時報",
-        "Yahoo奇摩新聞",
-        "中天新聞網"
-      ],
-      "keywords": [
-        "欣興",
-        "ABF載板"
-      ],
-      "updated_at": "2026-12-29T13:30:47+08:00"
     }
   }
 }
