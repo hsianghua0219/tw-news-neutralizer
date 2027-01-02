@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T19:00:47+08:00",
+  "updated_at": "2027-01-02T19:30:41+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -1721,6 +1721,30 @@
         "衛福部"
       ],
       "updated_at": "2026-12-30T08:30:49+08:00"
+    },
+    "0102_中東衝突_油價波動": {
+      "key": "0102_中東衝突_油價波動",
+      "fp": "0102_中東衝突_油價波動",
+      "title": "美伊衝突升溫引發全球金融動盪 專家示警油價恐飆升",
+      "summary": "美以聯手空襲伊朗，導致中東局勢惡化，美國駐外使館遭攻擊。市場擔憂供應鏈中斷，專家示警布蘭特原油價格恐衝上每桶120美元，全球股債市面臨劇烈波動風險。",
+      "category": "國際",
+      "tag": "國際局勢",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9MT0Q4TW5WOVBuLXV5QlI0cmRoY21TbDNEbVVaVTFVWkNxbzFMRUhPMTQ1elV2Ti16bGF0WVJDZTJncTRxTWdBVkx3N3R1a2RKRDFBUU5zNjRSangtb09n0gFkQVVfeXFMTXhHak5FenN2OWdxRVY2ajlhOVNWWWpKTVhtcVBQVVg4S19fb2FmODRPV1JnOFRIRnJxSnFVYzJESldJaUdvWWVkYzZTc1dETmhnOU1JZTYyaFpBbTljVjUwZG14Vg?oc=5",
+      "published_at": "2027-01-02T16:14:52+08:00",
+      "weight": 10.92,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "自由財經",
+        "中央通訊社",
+        "NOWnews今日新聞 on MSN",
+        "Yahoo奇摩新聞",
+        "經濟日報"
+      ],
+      "keywords": [
+        "中東衝突 油價波動"
+      ],
+      "updated_at": "2027-01-02T19:30:41+08:00"
     },
     "1226_氣象署_寒流": {
       "key": "1226_氣象署_寒流",
@@ -3731,29 +3755,6 @@
         "陸軍司令"
       ],
       "updated_at": "2026-12-24T21:30:43+08:00"
-    },
-    "1224_中國稀土_出口管制": {
-      "key": "1224_中國稀土_出口管制",
-      "fp": "1224_中國稀土_出口管制",
-      "title": "傳中國擬祭稀土全面禁運 反制美國晶片出口管制",
-      "summary": "針對美國晶片出口管制法案，市場傳出中國擬祭出稀土全面禁運措施，鎖定外國製晶片設備，引發全球供應鏈關注。",
-      "category": "社會",
-      "tag": "晶片管制",
-      "url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxPdHIzalJQeGdQLWxHOW9LSHZodjRFZ1V2eXc2NWRBRDhLaXdTVnZzdE9QRjdKRnpwNU9tQzh4LTFKaDlmN3RhQnUzYjd4Q0xYaUgteWxmN1RmTkRlSjFqa1lHYXptVW5kY2JtbTdMb255ZElqMnNxRlJiOTlJZHg1YUNNY1BlOGZ5SVdTZ3ZLWjh5STFKcS1DSUpDRVZuTTl6UV9lWWpfWk4xeklnSW5SU1Fuc2Q3TzlpdVRRMnh6aDZhRm9wOVJvU2pGMzQ1eGJjMnpYYU4wMTdXYnljYndSbW10TkVWaGwtOFpycmMyMk1UNFlaUTA3WFJhYjhDLW1UWEEwRGIxX2p3NHJRZ0kyRHlXQ0QxVGItbEM2cDBCcEJxV1RKSElOeWtuZTl5c0tsUkM2WkR1OWR0NDMyTHk4a0tMYWtaQ3RzeVZmSWRvLXFUbVdtOGlKa2ZaWjNnQm9vWUd3WWx1REVlTHVwWjRlQmRkT0FzM2ZQaHkxdzZpVktISGNLeW9jUDU5WElycWV1dWx1R2tyeVgxalltbjlvamZoblFDZmtrck5oQnpGY2JRaXhQanl0aGpyZw?oc=5",
-      "published_at": "2026-12-24T08:34:32+08:00",
-      "weight": 7.42,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "Yahoo股市",
-        "工商時報",
-        "Anue鉅亨"
-      ],
-      "keywords": [
-        "稀土禁運",
-        "晶片管制"
-      ],
-      "updated_at": "2026-12-24T13:30:51+08:00"
     }
   }
 }

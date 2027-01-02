@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T19:00:47+08:00",
+  "updated_at": "2027-01-02T19:30:41+08:00",
   "editions": [
     {
       "fp": "0102_國民黨_立委補選",
@@ -878,6 +878,56 @@
       }
     },
     {
+      "fp": "0102_中東衝突_油價波動",
+      "title": "美伊衝突升溫引發全球金融動盪 專家示警油價恐飆升",
+      "category": "國際",
+      "tag": "國際局勢",
+      "published_at": "2027-01-02T16:14:52+08:00",
+      "background": "美以聯手空襲伊朗，導致中東局勢惡化，美國駐外使館遭攻擊。市場擔憂供應鏈中斷，專家示警布蘭特原油價格恐衝上每桶120美元，全球股債市面臨劇烈波動風險。",
+      "image": "http://www.bing.com/th?id=ONUT.UDZXixiWYY2_WYt2Tv398A&pid=News",
+      "google_hot_rank": 11,
+      "importance_score": 42.9,
+      "google_hot_score": 12.67,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "美伊再開打！專家示警油價恐衝上每桶120美元",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9MT0Q4TW5WOVBuLXV5QlI0cmRoY21TbDNEbVVaVTFVWkNxbzFMRUhPMTQ1elV2Ti16bGF0WVJDZTJncTRxTWdBVkx3N3R1a2RKRDFBUU5zNjRSangtb09n0gFkQVVfeXFMTXhHak5FenN2OWdxRVY2ajlhOVNWWWpKTVhtcVBQVVg4S19fb2FmODRPV1JnOFRIRnJxSnFVYzJESldJaUdvWWVkYzZTc1dETmhnOU1JZTYyaFpBbTljVjUwZG14Vg?oc=5",
+            "published_at": "2027-01-02T16:14:52+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cna",
+            "title": "美以再襲引發伊朗反擊 美駐沙烏地、伊拉克使館傳遇襲",
+            "url": "https://www.cna.com.tw/news/aopl/202701020181.aspx",
+            "published_at": "2027-01-02T18:57:28+08:00"
+          },
+          {
+            "pid": "nownews",
+            "title": "下週汽柴油價格仍凍漲 已吸收逾389億元",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e00e89e3492ea5dcedd180435e4b&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fmoney%2ftopstories%2f%25E4%25B8%258B%25E9%2580%25B1%25E6%25B1%25BD%25E6%259F%25B4%25E6%25B2%25B9%25E5%2583%25B9%25E6%25A0%25BC%25E4%25BB%258D%25E5%2587%258D%25E6%25BC%25B2-%25E5%25B7%25B2%25E5%2590%25B8%25E6%2594%25B6%25E9%2580%25BE389%25E5%2584%2584%25E5%2585%2583%2far-AA2kNt3w&c=13636741074546370325&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 01:12:11 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.UDZXixiWYY2_WYt2Tv398A&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "中東爆發大規模戰事 台灣中油公布下周油價",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e00e89e3492ea5dcedd180435e4b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25B8%25AD%25E6%259D%25B1%25E7%2588%2586%25E7%2599%25BC%25E5%25A4%25A7%25E8%25A6%258F%25E6%25A8%25A1%25E6%2588%25B0%25E4%25BA%258B-%25E5%258F%25B0%25E7%2581%25A3%25E4%25B8%25AD%25E6%25B2%25B9%25E5%2585%25AC%25E5%25B8%2583%25E4%25B8%258B%25E5%2591%25A8%25E6%25B2%25B9%25E5%2583%25B9-090537130.html&c=16319666709584935480&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 01:06:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.syGuc_NNjAcCLZiEJ92RcQ&pid=News"
+          },
+          {
+            "pid": "edn",
+            "title": "油價連跌兩天後反彈！波灣出口回升不穩 市場波動加劇 - 經濟日報",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YS240VjZzN21JSEFwVUtJZVl6QUVyNDhaaEtRcFdDS2pCWHZlcFdSQ0ZZY2xDYmRDNU90YktTWi0wbWZTMjBVZzR3d0REb2c5VXFQYmFVUmlFQdIBX0FVX3lxTE5SdjhPbnFQTkJ5QlU2M2c5b0N5amIyVW1vNE9NM293RTk3M0R6NmZWV0k3NUMxREVsVjBmOTBqeVE1SXVoai1iWHp0NUFVc1hsNWtKTVQwUHF0WUNFYlE0?oc=5",
+            "published_at": "Mon, 07 Dec 2026 08:00:00 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0102_伊朗飛彈_以色列",
       "title": "伊朗對以色列發動新一波飛彈攻擊 中東緊張局勢升溫",
       "category": "國際",
@@ -965,6 +1015,50 @@
             "title": "合歡山有望飄雪 吳德榮：強烈冷氣團達標今探9度低溫 下周冷空氣更強 - udn",
             "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1DelE2bkNnS054WUQ4SXVHRmxSMTM0bFhST1ExMWlDV3Y5VFJDVUlFdHoyUV9JeDJxUmp3OHZmZmQ1Z3BIRE5aQUpJQ3E0eDIz0gFWQVVfeXFMTmYtTExHR3Z6WnlGRG4xSHExX3Q4RFRFMzUxeGpEYzIxNWNvbEtrbmFsVnhXQm52a1pmT2ZKYWVtZ2hqMUZBcFlNVkZDQ0QtbDQ0dlEwbkE?oc=5",
             "published_at": "Sat, 02 Jan 2027 04:30:48 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_陽交大研究_心臟健康",
+      "title": "陽交大跨國研究：腹部脂肪過多將顯著增加心衰竭風險",
+      "category": "科技",
+      "tag": "醫學研究",
+      "published_at": "2027-01-02T14:21:31+08:00",
+      "background": "陽明交大參與之跨國研究指出，無論體重是否過重，腹部脂肪堆積皆會導致心衰竭風險增加3成，呼籲民眾重視體脂分佈對心血管健康的影響。",
+      "image": "http://www.bing.com/th?id=ONUT.V9fYCxAXtxniSribIGUhbw&pid=News",
+      "google_hot_rank": 33,
+      "importance_score": 16.8,
+      "google_hot_score": 1.17,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Mobile01",
+            "title": "肚子大傷心臟？陽交大跨國研究：腹部脂肪愈多，心衰竭風險增3成，瘦子也不例外",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96b1QwT0p5bWZ4NnBHVHBKWVhzVm5PRkR2SG5tQWNiNlBiSGdqR0hKQUN1SlAtLTNhMFRramttY19ZUjVaMlpXaXctcEM3R3FWa0tDbnJFLXhpYkU5eUZWbUI0Yi03X2c?oc=5",
+            "published_at": "2027-01-02T14:21:31+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "清大、陽明交大也上榜！大學碩博班註冊「掛零」校方親揭2困境",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e00f82f5428da9983b24f6253863&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E6%25B8%2585%25E5%25A4%25A7-%25E9%2599%25BD%25E6%2598%258E%25E4%25BA%25A4%25E5%25A4%25A7%25E4%25B9%259F%25E4%25B8%258A%25E6%25A6%259C-%25E5%25A4%25A7%25E5%25AD%25B8%25E7%25A2%25A9%25E5%258D%259A%25E7%258F%25AD%25E8%25A8%25BB%25E5%2586%258A-%25E6%258E%259B%25E9%259B%25B6-%25E6%25A0%25A1%25E6%2596%25B9%25E8%25A6%25AA%25E6%258F%25AD2%25E5%259B%25B0%25E5%25A2%2583-095619766.html&c=16769568194949182948&mkt=zh-tw",
+            "published_at": "Wed, 30 Dec 2026 01:56:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.V9fYCxAXtxniSribIGUhbw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "鐵皮工廠變身青年住宅 陽明交大生勇奪國際建築競圖百萬獎金",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e00f82f5428da9983b24f6253863&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E9%2590%25B5%25E7%259A%25AE%25E5%25B7%25A5%25E5%25BB%25A0%25E8%25AE%258A%25E8%25BA%25AB%25E9%259D%2592%25E5%25B9%25B4%25E4%25BD%258F%25E5%25AE%2585-%25E9%2599%25BD%25E6%2598%258E%25E4%25BA%25A4%25E5%25A4%25A7%25E7%2594%259F%25E5%258B%2587%25E5%25A5%25AA%25E5%259C%258B%25E9%259A%259B%25E5%25BB%25BA%25E7%25AF%2589%25E7%25AB%25B6%25E5%259C%2596%25E7%2599%25BE%25E8%2590%25AC%25E7%258D%258E%25E9%2587%2591-053600379.html&c=4154838035331327551&mkt=zh-tw",
+            "published_at": "Tue, 29 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.8Hln5LFEjeNx3ntBru_uKQ&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "網傳陽明交大學生課堂失控 校方：師生均安、家長陪同返家休息 - UDN",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9VTDE5UWNoQWdLS01oTFU2WVVVSEx6cklIUlBFRFpyelV6a2dsYlI4NnVHaUZJM3A4MjREM0tOaW9LNmlRLTg3dzZObXhEWFN30gFWQVVfeXFMUEd6bkR3c21kcV9yTC1TUVpjZy1NNlFHQWlBc05xNGNIelBpekJaN2I4MFNGNmxCcDRtSURBMEJSdkdYMEUyRjFtanphNFdrNTB4aU5TNHc?oc=5",
+            "published_at": "Mon, 30 Nov 2026 08:00:00 GMT"
           }
         ]
       }
