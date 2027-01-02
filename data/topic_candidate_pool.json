@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T15:30:55+08:00",
+  "updated_at": "2027-01-02T16:01:03+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -768,6 +768,30 @@
         "地方政治"
       ],
       "updated_at": "2026-12-25T18:00:44+08:00"
+    },
+    "0102_伊朗飛彈_以色列": {
+      "key": "0102_伊朗飛彈_以色列",
+      "fp": "0102_伊朗飛彈_以色列",
+      "title": "伊朗對以色列發動新一波飛彈攻擊 中東緊張局勢升溫",
+      "summary": "以色列軍方表示，伊朗於2日黎明後向以色列發動新一波飛彈攻擊，防空系統啟動攔截，區域衝突風險進一步升高。",
+      "category": "國際",
+      "tag": "中東局勢",
+      "url": "https://www.cna.com.tw/news/aopl/202701020114.aspx",
+      "published_at": "2027-01-02T15:37:02+08:00",
+      "weight": 12.25,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "自由時報",
+        "Yahoo奇摩新聞",
+        "風傳媒",
+        "鉅亨網"
+      ],
+      "keywords": [
+        "伊朗飛彈 以色列"
+      ],
+      "updated_at": "2027-01-02T16:01:03+08:00"
     },
     "1225_嘉義縣_賄選案": {
       "key": "1225_嘉義縣_賄選案",
@@ -3730,30 +3754,6 @@
         "九合一敗選"
       ],
       "updated_at": "2026-12-29T04:50:22+08:00"
-    },
-    "0101_環南市場_命案": {
-      "key": "0101_環南市場_命案",
-      "fp": "0101_環南市場_命案",
-      "title": "北市環南市場爆肢體衝突 送貨員遭掐脖送醫不治",
-      "summary": "台北市環南市場發生衝突事件，一名送貨員因騎車驚嚇到路人，雙方發生扭打，送貨員遭掐脖後倒地，送醫搶救後宣告不治，警方已介入調查。",
-      "category": "社會",
-      "tag": "社會治安",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE54bGROWHVmVXhnU2F0b3NMMjh1QjNYV1RLMXJWUm9LTElVY1diVFpLTUdHdlpYT2NWb2RlWkNCLS13ZjhpQnY4cDlwanlLMWVEaUhWcHJn?oc=5",
-      "published_at": "2027-01-01T13:09:00+08:00",
-      "weight": 7.34,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "東森新聞",
-        "風傳媒",
-        "PeoPo 公民新聞",
-        "Yahoo新聞"
-      ],
-      "keywords": [
-        "環南市場",
-        "命案"
-      ],
-      "updated_at": "2027-01-01T18:30:44+08:00"
     }
   }
 }

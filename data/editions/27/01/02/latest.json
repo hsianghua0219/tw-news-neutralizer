@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T15:30:55+08:00",
+  "updated_at": "2027-01-02T16:01:03+08:00",
   "editions": [
     {
       "fp": "0102_國民黨_立委補選",
@@ -563,6 +563,56 @@
     }
   ],
   "digests": [
+    {
+      "fp": "0102_伊朗飛彈_以色列",
+      "title": "伊朗對以色列發動新一波飛彈攻擊 中東緊張局勢升溫",
+      "category": "國際",
+      "tag": "中東局勢",
+      "published_at": "2027-01-02T15:37:02+08:00",
+      "background": "以色列軍方表示，伊朗於2日黎明後向以色列發動新一波飛彈攻擊，防空系統啟動攔截，區域衝突風險進一步升高。",
+      "image": "http://www.bing.com/th?id=ONUT.ckIaL1fz0a3d0xwdroXHcw&pid=News",
+      "google_hot_rank": 1,
+      "importance_score": 48.0,
+      "google_hot_score": 20.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "美以再攻德黑蘭引發報復 以色列稱伊朗發動新飛彈攻擊",
+            "url": "https://www.cna.com.tw/news/aopl/202701020114.aspx",
+            "published_at": "2027-01-02T15:37:02+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ltn",
+            "title": "美報告解密！伊朗恐攻計畫曝光 範圍幾乎遍及全球各大洲",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBsX3dDc2VuNmhWVDBFcWdBSm02bGVKZkM5NU1mUlhjbmlXRV9PVEE0OVBTdVR3Rk1MMURIQnVVOWRQbTVGZlNPQmlWWmxMcVk0Rkx3OVRWcEwwS3pxanB5NXg1LUl4UdIBa0FVX3lxTFB0NDR1UEN4WGg0YWZBT1BkN09aaEZjWnBCbkZ3bW9ldWc2NWJnVllJV0JFUDlzRExQbllFT2tmSzFhSnJ5eDExcV9KQ05ZMVdBemx4ZlZUdl9VNS1QUmxLWW5Lcmp2NU9aOFB3?oc=5",
+            "published_at": "2027-01-02T14:54:41+08:00"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "伊朗「毀滅反擊」狂射30枚飛彈！以色列緊急攔截 杜拜、約旦驚傳爆炸",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38aeee9eed4ef9ab3aebbc116df710&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E4%25BC%258A%25E6%259C%2597-%25E6%25AF%2580%25E6%25BB%2585%25E5%258F%258D%25E6%2593%258A-%25E7%258B%2582%25E5%25B0%258430%25E6%259E%259A%25E9%25A3%259B%25E5%25BD%2588-%25E4%25BB%25A5%25E8%2589%25B2%25E5%2588%2597%25E7%25B7%258A%25E6%2580%25A5%25E6%2594%2594%25E6%2588%25AA-%25E6%259D%259C%25E6%258B%259C-063200737.html&c=13849192283826969228&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.ckIaL1fz0a3d0xwdroXHcw&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "伊朗反擊！杜拜傳爆炸與飛彈警報，美將阿聯等3國旅行警示升至「請勿前往」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38aeee9eed4ef9ab3aebbc116df710&url=https%3a%2f%2fwww.storm.mg%2farticle%2f11196809&c=8577933241428818453&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:54:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.tW_hxbwGiwyZUWBe0TJQhg&pid=News"
+          },
+          {
+            "pid": "cnyes",
+            "title": "伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲 - 鉅亨網",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBIV0NvV1pIM1lfWlFqbFh1ZERoOWhMbWNCMnlVZ2c4R1V5SE9qUzBaNktRVkc1eS0xVnNpTGNpSmRoZk4zdmdPZnhCOXRfMmc?oc=5",
+            "published_at": "Sat, 02 Jan 2027 04:21:15 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_合歡山_道路封閉",
       "title": "合歡山路段恐結冰 台14甲線翠峰至大禹嶺預警封閉",
