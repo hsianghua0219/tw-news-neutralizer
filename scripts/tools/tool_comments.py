@@ -3471,6 +3471,95 @@ def _format_comment_filter_prompt(
     return "\n".join(lines)
 
 
+_ANONYMOUS_COMMENT_AUTHORS = frozenset({
+    "匿名",
+    "匿名用戶",
+    "匿名使用者",
+    "匿名網友",
+    "匿名者",
+    "某網友",
+    "網友",
+    "路人",
+    "卡友",
+    "dcard卡友",
+    "dcard網友",
+    "原po",
+    "anonymous",
+    "anon",
+    "unknown",
+    "user",
+    "guest",
+    "deleted",
+    "[deleted]",
+    "（匿名）",
+    "(匿名)",
+})
+
+
+def _author_dedup_key(item: dict[str, Any]) -> str:
+    """
+    產生「同平台同作者」去重鍵；若作者為空、匿名通用名稱或 Dcard 未具名校系標籤，
+    則回傳空字串以避免誤將不同網友合併。
+    """
+    platform = str(item.get("platform") or "").strip().lower()
+    raw_author = _sanitize_comment_author(item.get("author") or "")
+    if not raw_author:
+        return ""
+    # Dcard 僅有具 @ 前綴的卡稱（personaUid）能唯一識別單一作者，純校系名稱可能多人共用
+    if platform == "dcard" and not raw_author.startswith("@"):
+        return ""
+    norm = raw_author.lstrip("@").strip().lower()
+    if not norm or norm in _ANONYMOUS_COMMENT_AUTHORS:
+        return ""
+    return f"{platform}:{norm}"
+
+
+def _comment_heat_sort_key(item: dict[str, Any]) -> tuple[int, float]:
+    """同作者比較熱門度時的排序鍵：優先比較 likes，同分時以較新的 posted_ts 優先。"""
+    try:
+        likes = max(0, int(item.get("likes") or 0))
+    except (TypeError, ValueError):
+        likes = 0
+    raw_ts = item.get("posted_ts")
+    if isinstance(raw_ts, (int, float)) and not isinstance(raw_ts, bool):
+        posted_ts = float(raw_ts)
+    else:
+        posted_ts = 0.0
+    return (likes, posted_ts)
+
+
+def dedupe_comments_by_author(
+    comments: list[dict[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    """
+    送進 AI 審核前過濾同一人重複反覆發佈的洗版留言：
+    - 同一平台同一具名作者僅保留熱門度（likes，同分比 posted_ts）最高的一則。
+    - 跨平台同名帳號視為不同對象，各自保留。
+    - 無作者、匿名／通用名稱及 Dcard 純校系標籤不予合併。
+    """
+    if not comments:
+        return []
+    out: list[dict[str, Any]] = []
+    winner_idx_by_key: dict[str, int] = {}
+    winner_score_by_key: dict[str, tuple[int, float]] = {}
+    for item in comments:
+        if not isinstance(item, dict):
+            continue
+        key = _author_dedup_key(item)
+        if not key:
+            out.append(item)
+            continue
+        score = _comment_heat_sort_key(item)
+        if key not in winner_idx_by_key:
+            winner_idx_by_key[key] = len(out)
+            winner_score_by_key[key] = score
+            out.append(item)
+        elif score > winner_score_by_key[key]:
+            out[winner_idx_by_key[key]] = item
+            winner_score_by_key[key] = score
+    return out
+
+
 def filter_comments_with_ai(
     ev: dict[str, Any],
     candidates: list[dict[str, Any]],
@@ -3486,12 +3575,14 @@ def filter_comments_with_ai(
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """
     將候選留言各自前百字送入 AI，**AI 不改寫、僅回覆保留清單 `kept_ids`**。
+    送審前會先執行同平台同作者去重（洗版防護，同一人僅保留最高熱門度一則）。
     後端嚴格依 ID 白名單從 `registry` 還原原始片段與外連資訊，並跨平台交錯排序。
     `max_kept <= 0` 時不限制最終保留則數。
     """
     empty_usage = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
+    deduped_candidates = dedupe_comments_by_author(candidates)
     registry, ordered_ids = build_comment_registry(
-        candidates,
+        deduped_candidates,
         max_total=max_total_candidates,
         max_total_chars=max_total_candidate_chars,
         snippet_max_chars=snippet_max_chars,
@@ -3863,12 +3954,12 @@ def collect_and_filter_community_comments(
             if isinstance(min_heat_by_platform, dict)
             else (cfg.get("followup_min_heat") if isinstance(cfg.get("followup_min_heat"), dict) else DEFAULT_FOLLOWUP_MIN_HEAT)
         )
-        yt_comments = filter_followup_hot_comments(yt_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
-        ptt_comments = filter_followup_hot_comments(ptt_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
-        plurk_comments = filter_followup_hot_comments(plurk_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
-        bahamut_comments = filter_followup_hot_comments(bahamut_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
-        dcard_comments = filter_followup_hot_comments(dcard_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
-        threads_comments = filter_followup_hot_comments(threads_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)[:per_platform]
+        yt_comments = filter_followup_hot_comments(yt_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)
+        ptt_comments = filter_followup_hot_comments(ptt_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)
+        plurk_comments = filter_followup_hot_comments(plurk_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)
+        bahamut_comments = filter_followup_hot_comments(bahamut_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)
+        dcard_comments = filter_followup_hot_comments(dcard_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)
+        threads_comments = filter_followup_hot_comments(threads_comments, exclude_comments=exclude_comments, min_heat_by_platform=heat_thresholds)
     elif exclude_comments:
         yt_comments = dedupe_comments_against(yt_comments, exclude_comments)
         ptt_comments = dedupe_comments_against(ptt_comments, exclude_comments)
@@ -3877,14 +3968,46 @@ def collect_and_filter_community_comments(
         dcard_comments = dedupe_comments_against(dcard_comments, exclude_comments)
         threads_comments = dedupe_comments_against(threads_comments, exclude_comments)
 
+    # 在每平台名額截斷與跨平台平衡抽樣前，先移除同作者重複洗版留言（僅保留最高熱門度一則）
+    before_author_dedup = (
+        len(yt_comments)
+        + len(ptt_comments)
+        + len(plurk_comments)
+        + len(bahamut_comments)
+        + len(dcard_comments)
+        + len(threads_comments)
+    )
+    yt_comments = dedupe_comments_by_author(yt_comments)
+    ptt_comments = dedupe_comments_by_author(ptt_comments)
+    plurk_comments = dedupe_comments_by_author(plurk_comments)
+    bahamut_comments = dedupe_comments_by_author(bahamut_comments)
+    dcard_comments = dedupe_comments_by_author(dcard_comments)
+    threads_comments = dedupe_comments_by_author(threads_comments)
+    author_dedup_dropped = before_author_dedup - (
+        len(yt_comments)
+        + len(ptt_comments)
+        + len(plurk_comments)
+        + len(bahamut_comments)
+        + len(dcard_comments)
+        + len(threads_comments)
+    )
+    if followup_mode:
+        yt_comments = yt_comments[:per_platform]
+        ptt_comments = ptt_comments[:per_platform]
+        plurk_comments = plurk_comments[:per_platform]
+        bahamut_comments = bahamut_comments[:per_platform]
+        dcard_comments = dcard_comments[:per_platform]
+        threads_comments = threads_comments[:per_platform]
+
     log_prefix = "[續報熱評]" if followup_mode else "[社群留言]"
+    dedup_note = f"｜同人去重=-{author_dedup_dropped}" if author_dedup_dropped > 0 else ""
     selected = _select_balanced_candidates(
         [yt_comments, ptt_comments, plurk_comments, bahamut_comments, dcard_comments, threads_comments],
         max_total=max_total,
         max_total_chars=max_total_chars,
     )
     if not selected:
-        print(f"{log_prefix} 彙整：YT=0｜PTT=0｜PLK=0｜BH=0｜DC=0｜TH=0 -> 送審=0｜保留=0")
+        print(f"{log_prefix} 彙整：YT=0｜PTT=0｜PLK=0｜BH=0｜DC=0｜TH=0{dedup_note} -> 送審=0｜保留=0")
         return [], empty_usage
 
     sent_chars = sum(len(normalize_comment_text(x.get("excerpt") or "")) for x in selected)
@@ -3905,7 +4028,7 @@ def collect_and_filter_community_comments(
         print(
             f"{log_prefix} 彙整：YT={len(yt_comments)}｜PTT={len(ptt_comments)}"
             f"｜PLK={len(plurk_comments)}｜BH={len(bahamut_comments)}｜DC={len(dcard_comments)}"
-            f"｜TH={len(threads_comments)} -> 送審={len(selected)}則（{sent_chars}/{max_total_chars}字）"
+            f"｜TH={len(threads_comments)}{dedup_note} -> 送審={len(selected)}則（{sent_chars}/{max_total_chars}字）"
             f"｜保留={len(kept)}則（平台={kept_plats}）"
         )
         return kept, usage

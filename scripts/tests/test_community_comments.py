@@ -55,6 +55,7 @@ from tools.tool_comments import (
     build_comment_registry,
     collect_and_filter_community_comments,
     dedupe_comments_against,
+    dedupe_comments_by_author,
     extract_dcard_post_refs_from_text,
     fetch_dcard_hot_comments,
     fetch_plurk_hot_comments,
@@ -1322,6 +1323,244 @@ class CommunityCommentsTest(unittest.TestCase):
         # 8. config 預設含 max_comment_age_days=90
         cfg = get_community_comments_config({"region": {"community_comments": {"enabled": True}}})
         self.assertEqual(cfg["max_comment_age_days"], 90)
+
+    def test_dedupe_comments_by_author_before_ai(self) -> None:
+        from datetime import datetime, timezone
+
+        now_ts = datetime.now(timezone.utc).timestamp()
+
+        candidates = [
+            # 同平台同作者（大小寫與 @ 差異）：較早出現但 likes 較低 -> 應被取代
+            {
+                "platform": "threads",
+                "source_label": "Threads",
+                "author": "@Alice",
+                "excerpt": "重複洗版留言第一則低熱度版本，不應該送進 AI。",
+                "url": "https://www.threads.net/@Alice/post/C100001",
+                "likes": 12,
+                "posted_ts": now_ts - 600,
+            },
+            # 另一位真實作者
+            {
+                "platform": "threads",
+                "source_label": "Threads",
+                "author": "@bob",
+                "excerpt": "其他網友提出的不同觀點，應該正常保留送審。",
+                "url": "https://www.threads.net/@bob/post/C100002",
+                "likes": 25,
+                "posted_ts": now_ts - 500,
+            },
+            # 同平台同作者（alice）較高 likes -> 應保留此則
+            {
+                "platform": "threads",
+                "source_label": "Threads",
+                "author": "alice",
+                "excerpt": "同一作者最高熱門度的代表性留言，應該保留這一則。",
+                "url": "https://www.threads.net/@alice/post/C100003",
+                "likes": 88,
+                "posted_ts": now_ts - 700,
+            },
+            # 跨平台同名帳號（youtube vs threads）-> 視為不同對象，各自保留
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@alice",
+                "excerpt": "YouTube 上同名用戶的留言應獨立保留不被 Threads 吃掉。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxYT1",
+                "likes": 30,
+                "posted_ts": now_ts - 400,
+            },
+            # 同平台同作者且 likes 同分 -> 保留較新的 posted_ts
+            {
+                "platform": "ptt",
+                "source_label": "PTT Gossiping",
+                "author": "spam_ptt",
+                "excerpt": "較舊但同推文數的重複推文，應讓位給較新的同分推文。",
+                "url": "https://www.ptt.cc/bbs/Gossiping/M.1735002001.A.111.html",
+                "likes": 20,
+                "posted_ts": now_ts - 3600,
+            },
+            {
+                "platform": "ptt",
+                "source_label": "PTT Gossiping",
+                "author": "spam_ptt",
+                "excerpt": "較新且同推文數的推文，同分比較時應該勝出保留。",
+                "url": "https://www.ptt.cc/bbs/Gossiping/M.1735002001.A.112.html",
+                "likes": 20,
+                "posted_ts": now_ts - 120,
+            },
+            # 匿名與空白作者 -> 不得合併
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "",
+                "excerpt": "沒有作者名稱的第一則留言不應被誤合併掉。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b1",
+                "likes": 15,
+            },
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "匿名",
+                "excerpt": "標示匿名的第一則留言不應與其他匿名留言合併。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b2",
+                "likes": 10,
+            },
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "anonymous",
+                "excerpt": "英文匿名標籤的留言也不應與其他匿名留言合併。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b3",
+                "likes": 5,
+            },
+            # Dcard 純校系標籤（無 @）可能多人共用 -> 不合併
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "國立臺灣大學",
+                "excerpt": "台大同學的第一則匿名校系留言，應各自保留。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b4",
+                "likes": 40,
+            },
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "國立臺灣大學",
+                "excerpt": "台大另一位同學的留言，不應被誤判為同一人洗版。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b5",
+                "likes": 18,
+            },
+            # Dcard 具名卡稱（@ 開頭）-> 應去重只留高熱度一則
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "@card_spam",
+                "excerpt": "Dcard 具名卡稱低愛心數的重複洗版留言應剔除。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b6",
+                "likes": 11,
+            },
+            {
+                "platform": "dcard",
+                "source_label": "Dcard",
+                "author": "@card_spam",
+                "excerpt": "Dcard 具名卡稱高愛心數的代表性留言應保留。",
+                "url": "https://www.dcard.tw/f/talk/p/259999111#b7",
+                "likes": 55,
+            },
+        ]
+
+        deduped = dedupe_comments_by_author(candidates)
+        excerpts = [x["excerpt"] for x in deduped]
+
+        self.assertEqual(len(deduped), 10)
+        self.assertIn("同一作者最高熱門度的代表性留言，應該保留這一則。", excerpts)
+        self.assertNotIn("重複洗版留言第一則低熱度版本，不應該送進 AI。", excerpts)
+        self.assertIn("YouTube 上同名用戶的留言應獨立保留不被 Threads 吃掉。", excerpts)
+        self.assertIn("較新且同推文數的推文，同分比較時應該勝出保留。", excerpts)
+        self.assertNotIn("較舊但同推文數的重複推文，應讓位給較新的同分推文。", excerpts)
+        self.assertIn("沒有作者名稱的第一則留言不應被誤合併掉。", excerpts)
+        self.assertIn("標示匿名的第一則留言不應與其他匿名留言合併。", excerpts)
+        self.assertIn("英文匿名標籤的留言也不應與其他匿名留言合併。", excerpts)
+        self.assertIn("台大同學的第一則匿名校系留言，應各自保留。", excerpts)
+        self.assertIn("台大另一位同學的留言，不應被誤判為同一人洗版。", excerpts)
+        self.assertIn("Dcard 具名卡稱高愛心數的代表性留言應保留。", excerpts)
+        self.assertNotIn("Dcard 具名卡稱低愛心數的重複洗版留言應剔除。", excerpts)
+        # 最高熱度的 @Alice 置換原 slot，維持在 @bob 前方
+        self.assertEqual(excerpts[0], "同一作者最高熱門度的代表性留言，應該保留這一則。")
+
+        # 直接呼叫 filter_comments_with_ai：送給 AI 的 prompt 不得含低熱度重複留言
+        captured_prompts: list[str] = []
+
+        def fake_judge(**kwargs):
+            captured_prompts.append(kwargs["prompt"])
+            return {"data": {"kept_ids": ["TH1", "TH2", "YT1"]}, "usage": {"prompt_tokens": 10, "candidates_tokens": 5, "total_tokens": 15}}
+
+        with patch("tools.tool_comments.call_gemma_semantic_judge", side_effect=fake_judge):
+            kept, _ = filter_comments_with_ai(
+                {"title": "洗版去重測試議題"},
+                candidates[:4],
+            )
+        self.assertEqual(len(captured_prompts), 1)
+        self.assertIn("同一作者最高熱門度的代表性留言，應該保留這一則。", captured_prompts[0])
+        self.assertNotIn("重複洗版留言第一則低熱度版本，不應該送進 AI。", captured_prompts[0])
+        self.assertIn("YouTube 上同名用戶的留言應獨立保留不被 Threads 吃掉。", captured_prompts[0])
+        self.assertEqual(len(kept), 3)
+
+        # 端對端 collect_and_filter_community_comments（含 followup_mode）：
+        # 同一人洗版 3 則不應擠掉其他真實作者的 per_platform / 送審名額
+        yt_spam = [
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@flooder",
+                "excerpt": "洗版者貼出的第一則重複觀點，熱度中等。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxF1",
+                "likes": 20,
+                "posted_ts": now_ts - 100,
+            },
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@flooder",
+                "excerpt": "洗版者貼出的第二則重複觀點，熱度較低。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxF2",
+                "likes": 15,
+                "posted_ts": now_ts - 90,
+            },
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@flooder",
+                "excerpt": "洗版者貼出的第三則最高熱度留言，應只留這則。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxF3",
+                "likes": 60,
+                "posted_ts": now_ts - 80,
+            },
+            {
+                "platform": "youtube",
+                "source_label": "YouTube",
+                "author": "@normal_viewer",
+                "excerpt": "另一位正常觀眾的意見，不應被洗版者擠出名額。",
+                "url": "https://www.youtube.com/watch?v=vid00001&lc=UgxN1",
+                "likes": 12,
+                "posted_ts": now_ts - 70,
+            },
+        ]
+        def fake_yt_judge(**kwargs):
+            captured_prompts.append(kwargs["prompt"])
+            return {"data": {"kept_ids": ["YT1", "YT2"]}, "usage": {"prompt_tokens": 10, "candidates_tokens": 5, "total_tokens": 15}}
+
+        captured_prompts.clear()
+        with patch("tools.tool_comments.fetch_youtube_hot_comments", return_value=yt_spam), \
+             patch("tools.tool_comments.fetch_ptt_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_plurk_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_bahamut_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_dcard_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.fetch_threads_hot_comments", return_value=[]), \
+             patch("tools.tool_comments.call_gemma_semantic_judge", side_effect=fake_yt_judge):
+            kept_e2e, _ = collect_and_filter_community_comments(
+                {"title": "續報洗版防護測試"},
+                followup_mode=True,
+                config_override={
+                    "enabled": True,
+                    "followup_enabled": True,
+                    "max_candidates_per_platform": 2,
+                    "max_total_candidates": 2,
+                    "youtube_enabled": True,
+                    "ptt_enabled": False,
+                    "plurk_enabled": False,
+                    "bahamut_enabled": False,
+                    "dcard_enabled": False,
+                    "threads_enabled": False,
+                },
+            )
+        self.assertEqual(len(captured_prompts), 1)
+        self.assertIn("洗版者貼出的第三則最高熱度留言，應只留這則。", captured_prompts[0])
+        self.assertIn("另一位正常觀眾的意見，不應被洗版者擠出名額。", captured_prompts[0])
+        self.assertNotIn("洗版者貼出的第一則重複觀點，熱度中等。", captured_prompts[0])
+        self.assertNotIn("洗版者貼出的第二則重複觀點，熱度較低。", captured_prompts[0])
+        self.assertEqual(len(kept_e2e), 2)
 
 
 if __name__ == "__main__":
