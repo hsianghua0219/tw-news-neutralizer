@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T11:00:47+08:00",
+  "updated_at": "2027-01-02T11:30:59+08:00",
   "editions": [
     {
       "fp": "0102_習近平_對台論述",
@@ -367,6 +367,105 @@
   ],
   "digests": [
     {
+      "fp": "0102_川普_伊朗衝突",
+      "title": "美以聯手攻擊伊朗 川普稱伊朗領袖恐已遭擊斃",
+      "category": "國際",
+      "tag": "中東局勢",
+      "published_at": "2027-01-02T11:16:46+08:00",
+      "background": "美國總統川普表示美軍已攻擊伊朗高層會議，稱伊朗最高領袖與革命衛隊總司令有高機率遭擊斃；以色列總理則證實行動鎖定伊朗核能力。",
+      "image": "http://www.bing.com/th?id=ONUT.1bpn5Um8eeRnkqRj_FfrNg&pid=News",
+      "google_hot_rank": 1,
+      "importance_score": 60.0,
+      "google_hot_score": 20.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "沒興趣再談 川普：高機率已擊斃伊朗最高領袖",
+            "url": "https://www.cna.com.tw/news/aopl/202701020051.aspx",
+            "published_at": "2027-01-02T11:16:46+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cna",
+            "title": "以色列總理：襲擊伊朗鎖定核能力 盼取得長期戰略成果",
+            "url": "https://www.cna.com.tw/news/aopl/202701020049.aspx",
+            "published_at": "2027-01-02T10:57:41+08:00"
+          },
+          {
+            "pid": "udn",
+            "title": "川普為何挑此時再打伊朗？紐約郵報：趁民主黨掌國會前動手| 中東戰火連綿| 全球",
+            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE51ZXZuamJ5MHRCcVdYajdrZDI0Y18xLUpCRVJHbzRfeE44NmtCWWhuSkFsc3pFaU15NmtXS2JjRTFlR1VBZTdpNmNiTFlfYWJFaU9r?oc=5",
+            "published_at": "2027-01-02T10:45:29+08:00"
+          },
+          {
+            "pid": "edn",
+            "title": "影／無意再與伊朗談！川普稱最高領袖恐已身亡 炸彈之母投彈畫面曝光",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b386fac49374aad875271b1146f28d7&url=https%3a%2f%2fmoney.udn.com%2fmoney%2fstory%2f5599%2f9975969&c=3593728131754110464&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:29:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.1bpn5Um8eeRnkqRj_FfrNg&pid=News"
+          },
+          {
+            "pid": "businesstoday",
+            "title": "美伊戰爭戰況／美空襲核設施、最高領導人生死不明…川普：他們密謀暗殺、散佈化武…伊朗轟杜拜以色列約旦",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b386fac49374aad875271b1146f28d7&url=https%3a%2f%2fwww.businesstoday.com.tw%2farticle%2fcategory%2f183025%2fpost%2f202701020002%2f&c=3621037375001338038&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:11:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Eu35TiqhyIegrtvqC0gw9Q&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "懶人包》美國為何又打伊朗？2027美伊戰火重燃，一次看懂兩大開戰原因、後續3大變數| 魏甫丞| 風生活 - 風傳媒",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1aVVFmUFZYQVg3TDF1Vk9VWURIQ3g2VjROZGlsNjJhazRSeXRDWEFTaEVLUTBDd1BKVFVTRWV4cHNDbU9DbFV0ZVV6TkpqX3Fy?oc=5",
+            "published_at": "Sat, 02 Jan 2027 00:09:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_屏東_輕航機墜落",
+      "title": "屏東高樹輕航機迫降鳳梨田 機上2人輕傷送醫",
+      "category": "社會",
+      "tag": "公安意外",
+      "published_at": "2027-01-02T10:35:48+08:00",
+      "background": "屏東縣高樹鄉發生輕航機迫降意外，飛機墜入鳳梨田中，機上2人受輕傷，已送醫治療，事故原因待民航局調查。",
+      "image": "http://www.bing.com/th?id=ONUT.LqV_4HBJ2wH4SFSD8pM2lg&pid=News",
+      "google_hot_rank": 4,
+      "importance_score": 28.4,
+      "google_hot_score": 17.71,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "屏東驚傳墜機「插入田中」找到2人！恐怖現場曝光",
+            "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPOVlvSHN4RkFwQTk2eG0wcV9uTWNKeXhmeUJidHJJUHE0d3hkUHlmLUJoZjBtNzlNeWVIVnNhcl9vSkNndmpaM0N3RWExUXVVb0Vaczl3bjhLUm0zUjJCZHhIZlN5ZEtJS3BWZDFzdzVqRS0xbmxqOTNHVFRScjJBWGpCa3o4c1BrX2haODRJVFZ1WnNTRm00YnFoZXJOY1RmTWFyVDVwVjhjQVRvWU1SZlI1WnpDTDRHb3JQX2VKRF9uM1k0M3ZFNlE2QWFOS012QWxqUkpRR1N2dUFxY2hwcG8wb3JVZnlBaWczOEdGdWRhQllOcXpKRlBLWG5kQWIxWnlrY1hJRXdxLVI4bldEODNMdWt0MGRSU1RYeHZNcVcxalg5Mk1uTXBiZzZ5dklFdXlWdkFiM3J4UU56VkxBb3RtUjRZLVBDWlN3QXllbnZ6TzlRcUE?oc=5",
+            "published_at": "2027-01-02T10:35:48+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "影/輕航機屏東迫降鳳梨田！機頭朝下「倒栽蔥」 機上2男輕傷送醫",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b386fabb44a4408b978204079d7bbe6&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B1-%25E8%25BC%2595%25E8%2588%25AA%25E6%25A9%259F%25E5%25B1%258F%25E6%259D%25B1%25E8%25BF%25AB%25E9%2599%258D%25E9%25B3%25B3%25E6%25A2%25A8%25E7%2594%25B0-%25E6%25A9%259F%25E9%25A0%25AD%25E6%259C%259D%25E4%25B8%258B-%25E5%2580%2592%25E6%25A0%25BD%25E8%2594%25A5-%25E6%25A9%259F%25E4%25B8%258A2%25E7%2594%25B7%25E8%25BC%2595%25E5%2582%25B7%25E9%2580%2581%25E9%2586%25AB-031018559.html&c=3343932179595753252&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT"
+          },
+          {
+            "source": "YouTube on MSN",
+            "title": "機腹朝上翻覆! 屏東輕航機迫降鳳梨田 2男輕傷送醫",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b386fabb44a4408b978204079d7bbe6&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E6%25A9%259F%25E8%2585%25B9%25E6%259C%259D%25E4%25B8%258A%25E7%25BF%25BB%25E8%25A6%2586-%25E5%25B1%258F%25E6%259D%25B1%25E8%25BC%2595%25E8%2588%25AA%25E6%25A9%259F%25E8%25BF%25AB%25E9%2599%258D%25E9%25B3%25B3%25E6%25A2%25A8%25E7%2594%25B0-2%25E7%2594%25B7%25E8%25BC%2595%25E5%2582%25B7%25E9%2580%2581%25E9%2586%25AB%2far-AA2kMYme&c=16070791282061683547&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 18:42:24 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.LqV_4HBJ2wH4SFSD8pM2lg&pid=News"
+          },
+          {
+            "pid": "ltn",
+            "title": "屏東輕航機迫降鳳梨田翻覆 2人受傷送醫 - 自由時報",
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE84RkpGLXJYZUVnOF9BTG14clk3SzRhejFRQXh3OXdfd0JqVXZVSDBZTkhsX2ZFakhlT0xMa2N1Qng5M3J1SkJ0bGxfNVRpZThHVzZrLU04UjRKXzVoYmFBMUFMbFBGc1V00gFuQVVfeXFMTTBldlVNeUpMTkQ2Mjc4YVdudFNNMUFnX1dlUDlPVE84OUY5NXdoeFlzQlNQa080ZkxsQWdxOW1YR1lnODZLcnpXWlhQX3hOM0gwLWtOSE1qTUM0X1Z5UDlFWFNBRTBiSzI0Y0Q5Z2c?oc=5",
+            "published_at": "Sat, 02 Jan 2027 02:17:40 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0102_台師大_海王星小行星",
       "title": "台師大團隊首度捕捉海王星特洛伊小行星掩星",
       "category": "科技",
@@ -560,6 +659,44 @@
             "title": "快訊／美以證實聯手空襲伊朗！「真實聯盟行動」開打 以色列關閉領空 - TVBS新聞",
             "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBsTVFiUFNia1FOVWJqckM0Tk5SSnhtcnMzYVNhb0dlZ1V1T0g0S3ZqcVdtN2JGVGNONUQ3UUV2NnQ1RTRtZ3ZQLTVscDNkMTg?oc=5",
             "published_at": "Fri, 01 Jan 2027 23:30:00 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_陳水扁_兩蔣遷葬",
+      "title": "蔣萬安談兩蔣遷葬 陳水扁質疑發言正當性",
+      "category": "政治",
+      "tag": "兩蔣議題",
+      "published_at": "2027-01-02T07:38:00+08:00",
+      "background": "針對台北市長蔣萬安對兩蔣遷葬議題表示尊重家屬，前總統陳水扁公開質疑其發言正當性，並提及當年DNA鑑定內幕，引發政壇討論。",
+      "image": "http://www.bing.com/th?id=ONUT.aPuaokSwZbTfAoMUYIQjQw&pid=News",
+      "google_hot_rank": 8,
+      "importance_score": 18.3,
+      "google_hot_score": 14.77,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "蔣萬安談兩蔣遷葬 阿扁重砲開轟「憑什麼發言」：不然來驗DNA",
+            "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxPQUxpc0JPWHljeXBvNTRZaXV3OUNobEZuV0t3cGhBbXp0ZDhXVnBqSnZGTzNkUXNqMThrS2FXY2g3bFRRR2R3Vm1ZanFYUjA3Vk5yQXJCNDRPQVlwclJXZG5rVXRRSVJXR1Ezc3J6RnJWNGd3YS1NcERnOUtoWm1LNng1T2VlLUtuUnFqX2g5bi1UVVlwWm1Hd2VwWF9wekdnMHFxb2syRmtMeTBROE1fd2JDaFJIX0ZFUVJ0em10a3VvT2h4OUVjYmVBMllFcUlGa0twQWR0RXFVdjRCOGtkT3RYQ2tOZXlveDZvLU12RjJIWGc4QXBKQzV0R2hraUdPTy1TR3NKNDFmcjNZbmJIRkc1WXBsY3lHNEpHTFFjSlctRWhLaU9ZZHBJLXllWmpGUDRmNGxGS1h2SmhfM2kyakJlVjl6UHp1NUpQWXFoel9NMTdhQlQzZWJmcnRMMmpsNkZkM3dsWUVUUUp3c2dR?oc=5",
+            "published_at": "2027-01-02T07:38:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "tvbs",
+            "title": "兩蔣遷葬掀戰火!陳水扁嗆蔣萬安「驗DNA」：不是家屬就閉嘴",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b386fac41424b14975b98f70eab0554&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E5%2585%25A9%25E8%2594%25A3%25E9%2581%25B7%25E8%2591%25AC%25E6%258E%2580%25E6%2588%25B0%25E7%2581%25AB%25E9%2599%25B3%25E6%25B0%25B4%25E6%2589%2581%25E5%2597%2586%25E8%2594%25A3%25E8%2590%25AC%25E5%25AE%2589-%25E9%25A9%2597dna-%25E4%25B8%258D%25E6%2598%25AF%25E5%25AE%25B6%25E5%25B1%25AC%25E5%25B0%25B1%25E9%2596%2589%25E5%2598%25B4%2far-AA2kMG6M&c=13697347299708483991&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 18:39:19 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.aPuaokSwZbTfAoMUYIQjQw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "兩蔣遷葬五指山卡關多年！陳水扁爆當年「是他在反對」開嗆：有什麼資格講話？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b386fac41424b14975b98f70eab0554&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2585%25A9%25E8%2594%25A3%25E9%2581%25B7%25E8%2591%25AC%25E4%25BA%2594%25E6%258C%2587%25E5%25B1%25B1%25E5%258D%25A1%25E9%2597%259C%25E5%25A4%259A%25E5%25B9%25B4-%25E9%2599%25B3%25E6%25B0%25B4%25E6%2589%2581%25E7%2588%2586%25E7%2595%25B6%25E5%25B9%25B4-%25E6%2598%25AF%25E4%25BB%2596%25E5%259C%25A8%25E5%258F%258D%25E5%25B0%258D-%25E9%2596%258B%25E5%2597%2586-%25E6%259C%2589%25E4%25BB%2580%25E9%25BA%25BC%25E8%25B3%2587%25E6%25A0%25BC%25E8%25AC%259B%25E8%25A9%25B1-080000575.html&c=12526209299715529549&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 00:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.zkOu5uoxMWiiiNi9p56M7A&pid=News"
           }
         ]
       }

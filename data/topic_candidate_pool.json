@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T11:00:47+08:00",
+  "updated_at": "2027-01-02T11:30:59+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -507,6 +507,30 @@
         "古巴軍事衝突 國際"
       ],
       "updated_at": "2026-12-29T15:00:45+08:00"
+    },
+    "0102_川普_伊朗衝突": {
+      "key": "0102_川普_伊朗衝突",
+      "fp": "0102_川普_伊朗衝突",
+      "title": "美以聯手攻擊伊朗 川普稱伊朗領袖恐已遭擊斃",
+      "summary": "美國總統川普表示美軍已攻擊伊朗高層會議，稱伊朗最高領袖與革命衛隊總司令有高機率遭擊斃；以色列總理則證實行動鎖定伊朗核能力。",
+      "category": "國際",
+      "tag": "中東局勢",
+      "url": "https://www.cna.com.tw/news/aopl/202701020051.aspx",
+      "published_at": "2027-01-02T11:16:46+08:00",
+      "weight": 12.75,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "UDN",
+        "經濟日報",
+        "今周刊",
+        "風傳媒"
+      ],
+      "keywords": [
+        "川普 伊朗衝突"
+      ],
+      "updated_at": "2027-01-02T11:30:59+08:00"
     },
     "1222_川習會_外交爭議": {
       "key": "1222_川習會_外交爭議",
@@ -2889,6 +2913,30 @@
       ],
       "updated_at": "2026-12-31T22:30:41+08:00"
     },
+    "0102_屏東_輕航機墜落": {
+      "key": "0102_屏東_輕航機墜落",
+      "fp": "0102_屏東_輕航機墜落",
+      "title": "屏東高樹輕航機迫降鳳梨田 機上2人輕傷送醫",
+      "summary": "屏東縣高樹鄉發生輕航機迫降意外，飛機墜入鳳梨田中，機上2人受輕傷，已送醫治療，事故原因待民航局調查。",
+      "category": "社會",
+      "tag": "公安意外",
+      "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxPOVlvSHN4RkFwQTk2eG0wcV9uTWNKeXhmeUJidHJJUHE0d3hkUHlmLUJoZjBtNzlNeWVIVnNhcl9vSkNndmpaM0N3RWExUXVVb0Vaczl3bjhLUm0zUjJCZHhIZlN5ZEtJS3BWZDFzdzVqRS0xbmxqOTNHVFRScjJBWGpCa3o4c1BrX2haODRJVFZ1WnNTRm00YnFoZXJOY1RmTWFyVDVwVjhjQVRvWU1SZlI1WnpDTDRHb3JQX2VKRF9uM1k0M3ZFNlE2QWFOS012QWxqUkpRR1N2dUFxY2hwcG8wb3JVZnlBaWczOEdGdWRhQllOcXpKRlBLWG5kQWIxWnlrY1hJRXdxLVI4bldEODNMdWt0MGRSU1RYeHZNcVcxalg5Mk1uTXBiZzZ5dklFdXlWdkFiM3J4UU56VkxBb3RtUjRZLVBDWlN3QXllbnZ6TzlRcUE?oc=5",
+      "published_at": "2027-01-02T10:35:48+08:00",
+      "weight": 8.43,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "Yahoo新聞",
+        "Yahoo奇摩新聞",
+        "YouTube on MSN",
+        "自由時報"
+      ],
+      "keywords": [
+        "輕航機",
+        "屏東"
+      ],
+      "updated_at": "2027-01-02T11:30:59+08:00"
+    },
     "1230_台股_國家隊護盤": {
       "key": "1230_台股_國家隊護盤",
       "fp": "1230_台股_國家隊護盤",
@@ -3706,53 +3754,6 @@
         "命案"
       ],
       "updated_at": "2027-01-01T18:30:44+08:00"
-    },
-    "0101_竹北餐廳_潑漆": {
-      "key": "0101_竹北餐廳_潑漆",
-      "fp": "0101_竹北餐廳_潑漆",
-      "title": "竹北知名餐廳元旦遭潑漆 顧客受波及警方介入調查",
-      "summary": "竹北知名餐廳「十一街」元旦遭不明人士潑灑紅漆，現場顧客及兒童受波及，嫌犯疑因債務糾紛犯案，警方已介入偵辦。",
-      "category": "社會",
-      "tag": "治安事件",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9maVR5Qkp3S3pYQURBMzRKVjdYb1VYbkdmY0lfNlJQQW45SmNwR3UxT2U2RVRtTERiQ3Q5Z21hNU84QzVxbkRvMWNjWFEyei1t?oc=5",
-      "published_at": "2027-01-01T16:49:25+08:00",
-      "weight": 7.34,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "udn",
-        "自由時報電子報",
-        "東森新聞",
-        "風傳媒"
-      ],
-      "keywords": [
-        "竹北",
-        "潑漆"
-      ],
-      "updated_at": "2027-01-01T20:30:44+08:00"
-    },
-    "1228_桃機_優先通道": {
-      "key": "1228_桃機_優先通道",
-      "fp": "1228_桃機_優先通道",
-      "title": "桃機12/31起試辦優先通道 擴大服務3類旅客",
-      "summary": "桃園機場宣布自12月31日起試辦為期一個月的優先通道，新增3類旅客適用，預計每日服務約600人次，以提升通關效率。",
-      "category": "民生",
-      "tag": "機場新制",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9VcG1WdXAyem5iYWxDNW1RejRZQ2JsQnlkUXA5YWFhcDhUT1JKb3JNQjY2WTRDZ0lLM0Yxd2gzWUpNWHhhNlVTSVF2LTNoZXdOVWlrUnRvcjJ1a2Q1SlQw?oc=5",
-      "published_at": "2026-12-28T10:49:00+08:00",
-      "weight": 7.3,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "中央社 CNA",
-        "聯合新聞網",
-        "中央社 on MSN"
-      ],
-      "keywords": [
-        "桃園機場",
-        "優先通道"
-      ],
-      "updated_at": "2026-12-28T21:01:10+08:00"
     }
   }
 }
