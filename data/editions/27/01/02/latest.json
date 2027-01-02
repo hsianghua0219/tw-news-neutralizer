@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T12:00:43+08:00",
+  "updated_at": "2027-01-02T12:31:01+08:00",
   "editions": [
     {
       "fp": "0102_習近平_對台論述",
@@ -366,6 +366,50 @@
     }
   ],
   "digests": [
+    {
+      "fp": "0102_彰化立委補選_魏平政",
+      "title": "國民黨魏平政投入彰化立委補選 獲鄉親鼓勵表態參戰",
+      "category": "政治",
+      "tag": "立委補選",
+      "published_at": "2027-01-02T12:02:28+08:00",
+      "background": "國民黨彰化縣第4選區立委補選參選人魏平政表示，在謝票期間獲得鄉親鼓勵，決定投入補選，將爭取地方建設並維護鄉親權益。",
+      "image": "http://www.bing.com/th?id=ONUT.FwZLL_Us3ccuFdh1-a7hUQ&pid=News",
+      "google_hot_rank": 2,
+      "importance_score": 29.5,
+      "google_hot_score": 19.23,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "魏平政謝票期間獲鄉親鼓勵 投入彰化立委補選",
+            "url": "https://www.cna.com.tw/news/aloc/202701020071.aspx",
+            "published_at": "2027-01-02T12:02:28+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "彰化立委補選三腳督！國民黨徵召魏平政參選 民眾黨說話了",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b387dd122394fe587c2cc584f7fe766&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%25BD%25B0%25E5%258C%2596%25E7%25AB%258B%25E5%25A7%2594%25E8%25A3%259C%25E9%2581%25B8%25E4%25B8%2589%25E8%2585%25B3%25E7%259D%25A3-%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E5%25BE%25B5%25E5%258F%25AC%25E9%25AD%258F%25E5%25B9%25B3%25E6%2594%25BF%25E5%258F%2583%25E9%2581%25B8-%25E6%25B0%2591%25E7%259C%25BE%25E9%25BB%25A8%25E8%25AA%25AA%25E8%25A9%25B1%25E4%25BA%2586-030430701.html&c=3509838401886370510&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.FwZLL_Us3ccuFdh1-a7hUQ&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "彰化立委補選藍推魏平政 民眾黨賴銀柱質疑誠信",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b387dd122394fe587c2cc584f7fe766&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f125103%2f9976003&c=16118269229022119997&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:40:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.5Jmc45vcvXNN93aeR9MYRw&pid=News"
+          },
+          {
+            "source": "Yahoo新聞",
+            "title": "獲徵召戰彰化立委補選！魏平政揭「選前喊不選」內幕：當時以為會贏縣長 - Yahoo新聞",
+            "url": "https://news.google.com/rss/articles/CBMitANBVV95cUxOMXkyMjE1YjIxbDdteDdCZmhpeEFOT1RIcElDcDRSTzFDLU02MUhIcDRiTzA4S3hIWDBCcGFrZGs0RjZaeWk5NnVDWGs1M0tVSWE4MWJpczlBR3cyZ0w2VHdJSEVTaXhTc2tXUFV1WGpXY09MdTl4OGN4S0RJakpVLWlHc29DclhDWGFBNF8yYTBQUElKQnJkNnNQMk03b0RHY055eUVJX1U4YV9neGswME5NaUxVQ0ZQZlRLdmJoS1c5QmZqWHBTZGIyVlNjbUZBdWFGenRSTUp1Z3NMQXZnM0UyMGJYVXRUeHdybS0yTi1XNlYydlJYR0dUa1VkUmtGakVNaFJDMU9zclF1bS1yN2k0SEdLc29CeVVVN2lnaDZoeS1aZ3BjTmVsbDMtMDhrZ1BhVy1qZ0MxS2dGWmZHY3NETEsyWnNPV1VVM1l0QTRUUzMyOFVHbDRVdThwZG9iNUNkaENaTkRJeEtWajRtLVBMOHdVNGNBOEhwV2U1RGw3WWxlaURIVHdPTWNZZVpUUndsNExTZjRWdmtwOXdYeFcwdmtNN3JKLXN4dFZUUDdXRnd4?oc=5",
+            "published_at": "Sat, 02 Jan 2027 03:17:01 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_新竹市_住宅火警",
       "title": "新竹市北區住宅火警 2女吸入濃煙送醫",
