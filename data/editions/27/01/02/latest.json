@@ -1,8 +1,87 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T19:30:41+08:00",
+  "updated_at": "2027-01-02T20:00:54+08:00",
   "editions": [
+    {
+      "fp": "0102_台鐵_新自強號螺栓",
+      "title": "台鐵新自強號被爆去年9月螺栓鬆動 臺鐵局：已全面特檢加固",
+      "category": "民生",
+      "tag": "台鐵安全",
+      "published_at": "2027-01-02T19:56:18+08:00",
+      "background": "台鐵新自強號去（2026）年底曾發生出軌事故，引發社會關注。根據公視新聞網與自由時報等媒體報導，同型列車近日再被揭露，早在去年9月就曾出現異常狀況，部分車間跳線固定螺栓甚至出現脫落，整體螺栓鬆動率高達54%，另有其他編組經抽查後鬆動率也超過2成，再度掀起外界對鐵路行車安全的疑慮。對此，台鐵說明表示，相關車輛早已完成全面特檢及加固作業，後續追蹤並未再發現異常情形，同時強調去年的螺栓鬆動狀況與同年底柳營站的出軌事故並無關聯。",
+      "image": "http://www.bing.com/th?id=ONUT.SQYZpCxFMKn-t6zbSkedPA&pid=News",
+      "perspectives": [
+        {
+          "actor": "台鐵",
+          "points": [
+            "已完成全面特檢及加固作業，後續追蹤未再發現異常。",
+            "強調螺栓鬆動與去年底柳營站出軌事故無關。"
+          ]
+        }
+      ],
+      "importance_score": 32.0,
+      "community_comments": [
+        {
+          "id": "PTT1",
+          "platform": "ptt",
+          "source_label": "PTT Railway",
+          "excerpt": "應該就是螺栓還在才會說找不到原因，如果掉的乾乾淨淨， 早就咬過來了",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Railway/M.1798538651.A.46B.html",
+          "author": "MiaoXin",
+          "title": "[新聞] 台鐵新自強號出軌 交長陳世凱首回應：廢",
+          "likes": 8
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "新自強號傳9月螺栓鬆動異常 台鐵：已完成全面特檢加固",
+            "url": "https://news.pts.org.tw/article/842836",
+            "published_at": "2027-01-02T19:56:18+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "新自強號傳9月螺栓鬆動異常 台鐵：已完成全面特檢加固",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714cdad414a9aae1367b2f87b45&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f842836&c=8743843113456404207&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 21:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SQYZpCxFMKn-t6zbSkedPA&pid=News"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "超扯！台鐵貨運車成男子「私人躺椅」 悠哉拍照PO網畫面曝光",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714cdad414a9aae1367b2f87b45&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20270102002484-260402&c=16105368677357920117&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 20:48:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.lsm1sgUHP0sljvd5qm3ZKg&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "台鐵重要新制「全國1/12起同步啟用」！搭火車買票規定不同了，最新改動一文看",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714cdad414a9aae1367b2f87b45&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11196720&c=2583796273034034279&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:04:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.5j3R21ENRQRubkMUZl59xw&pid=News"
+          },
+          {
+            "pid": "pts",
+            "title": "新自強號傳9月螺栓鬆動異常 台鐵：已完成全面特檢加固",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714dcc54343b0e30d99d855007f&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f842836&c=8743843113456404207&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 21:28:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.SQYZpCxFMKn-t6zbSkedPA&pid=News"
+          },
+          {
+            "pid": "ettoday",
+            "title": "出軌新自強號同型車遭爆「螺栓鬆動逾5成」 台鐵：已特檢",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e714dcc54343b0e30d99d855007f&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fautos%2f%25E4%25B8%2580%25E8%2588%25AC%2f%25E5%2587%25BA%25E8%25BB%258C%25E6%2596%25B0%25E8%2587%25AA%25E5%25BC%25B7%25E8%2599%259F%25E5%2590%258C%25E5%259E%258B%25E8%25BB%258A%25E9%2581%25AD%25E7%2588%2586-%25E8%259E%25BA%25E6%25A0%2593%25E9%25AC%2586%25E5%258B%2595%25E9%2580%25BE5%25E6%2588%2590-%25E5%258F%25B0%25E9%2590%25B5-%25E5%25B7%25B2%25E7%2589%25B9%25E6%25AA%25A2%2far-AA2kMl8S&c=2939401651908048271&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 18:10:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.XSGYI-BE9Zsb5N-Uzb3uIQ&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_國民黨_立委補選",
       "title": "國民黨公布8席立委補選徵召名單 彰化台南高雄選戰布局引發關注",
@@ -669,6 +748,47 @@
     }
   ],
   "digests": [
+    {
+      "fp": "0102_農糧署_茼蒿價格",
+      "title": "茼蒿批發價每公斤破百 農糧署估1月中下旬恢復產量",
+      "category": "民生",
+      "tag": "物價波動",
+      "published_at": "2027-01-02T19:33:32+08:00",
+      "background": "受氣候影響，茼蒿批發價漲至每公斤117元，為去年同期近3倍。農糧署預估產量需至1月中下旬後方能恢復。",
+      "image": "http://www.bing.com/th?id=ONUT.hunVi6o2qyeVqNV7Yfv-qA&pid=News",
+      "importance_score": 16.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "pts",
+            "title": "茼蒿批發價每公斤破百 農糧署：估1月中下旬恢復產量",
+            "url": "https://news.pts.org.tw/article/842800",
+            "published_at": "2027-01-02T19:33:32+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "pts",
+            "title": "茼蒿批發價每公斤破百 農糧署：估1月中下旬恢復產量",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e715d1b54401a41fc4be426cf0de&url=https%3a%2f%2fnews.pts.org.tw%2farticle%2f842800&c=2288955720720525182&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 21:12:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hunVi6o2qyeVqNV7Yfv-qA&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "台灣1水果價格大跳水！雪崩式降價「每公斤剩3元」，農糧署教1招延長保鮮一個月",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38e715d1b54401a41fc4be426cf0de&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11139180&c=1254402366125990767&mkt=zh-tw",
+            "published_at": "Sun, 07 Jun 2026 08:23:00 GMT"
+          },
+          {
+            "pid": "pts",
+            "title": "茼蒿批發價每公斤破百 農糧署：估1月中下旬恢復產量 - 公視新聞",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE14MmswWlpwb3g4YTV6TV91d3ZtdnNHZ2t2S0VxV0xEeVpMWDVuTTg0aTRISVBxUGRUTGV6azh1R2ZlcWtXNUVCaDVIYlJXdWs?oc=5",
+            "published_at": "Sat, 02 Jan 2027 10:49:00 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_農業技術_菲律賓",
       "title": "台灣農業技術深耕菲律賓 新年計畫擴增示範據點",
