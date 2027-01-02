@@ -1,8 +1,107 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T09:30:41+08:00",
+  "updated_at": "2027-01-02T10:00:36+08:00",
   "editions": [
+    {
+      "fp": "0102_習近平_對台論述",
+      "title": "習近平新年賀詞涉台措辭現微妙變化 各界關注2027年局勢與兩岸互動",
+      "category": "政治",
+      "tag": "兩岸關係",
+      "published_at": "2027-01-02T07:44:53+08:00",
+      "background": "中國國家主席習近平於2026年12月31日晚間發表2027年新年賀辭，涉台論述引發各界關注。據風傳媒與NOWnews等媒體比對過去10年新年賀詞指出，本次談話未再使用「統一大勢不可阻擋」等措辭，並呼籲更多台灣民眾參與兩岸和平發展與統一進程，呈現出微妙的口吻變化。不過，陸國台辦主任宋濤隨後指出，2027年將持續促進兩岸交流合作、堅決打擊台獨。針對兩岸局勢，台灣總統賴清德於2027年元旦重申「中華民國和中華人民共和國互不隸屬」，強調台灣人民有權追求自由、民主與人權的生活方式，並針對美方相關涉台描述回擊「台灣就是台灣，中國就是中國」。對此，工商時報報導引述中國學者示警，恐使兩岸走向結構性衝突；而前開立委與相關評論亦提醒，面對2027年等關鍵時間點，台海局勢仍存在多重變數與挑戰，官方與民間皆持續審慎觀察區域安全與互動發展。",
+      "notice": "兩岸情勢與官方互動涉及多方解讀，相關台海變數與政策發展仍須以官方最新公告與實質動態為準。",
+      "image": "http://www.bing.com/th?id=ONUT.DKL6cIxLJ1JP3MQZol6O6Q&pid=News",
+      "perspectives": [
+        {
+          "actor": "賴清德",
+          "points": [
+            "重申中華民國和中華人民共和國互不隸屬，強調台灣人民有權利追求自由、民主與人權的生活方式，這不應該被視為挑釁。",
+            "針對相關涉台描述直接回擊表示台灣就是台灣，中國就是中國。"
+          ]
+        },
+        {
+          "actor": "宋濤",
+          "points": [
+            "表示2027年將持續促兩岸交流合作、堅決打擊台獨。"
+          ]
+        }
+      ],
+      "google_hot_rank": 6,
+      "importance_score": 49.4,
+      "google_hot_score": 16.22,
+      "community_comments": [
+        {
+          "id": "YT1",
+          "platform": "youtube",
+          "source_label": "YouTube · CTITV NEWS",
+          "excerpt": "台湾未来的命运不是赖一个人说了算",
+          "truncated": false,
+          "url": "https://www.youtube.com/watch?v=8dGf-zXCmOk&lc=UgxKOXMXSsVw1ATDakF4AaABAg",
+          "author": "@jasondizconaut",
+          "title": "【1/1即時新聞】賴清德習近平談兩岸有微妙變化？林宜瑾辭立委竟因新潮流盤算？2027元旦冷氣團達標越晚越冷！｜賴麗櫻/蘇貞蓉報新聞20270101@中天新聞Ct",
+          "likes": 1
+        },
+        {
+          "id": "PTT2",
+          "platform": "ptt",
+          "source_label": "PTT Gossiping",
+          "excerpt": "是對「台獨」更強硬。 一直以來都是對台獨強硬。不用拉台灣人 下水",
+          "truncated": false,
+          "url": "https://www.ptt.cc/bbs/Gossiping/M.1798710983.A.762.html",
+          "author": "kauosong",
+          "title": "[新聞] 習近平今晚將發表新年談話！路透：對台措辭恐「更強硬」",
+          "likes": 65
+        }
+      ],
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "習近平對台語氣轉軟藏玄機？矢板明夫示警：2027有3大變數",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE96VUJRWjE5ZHA1cEhOaVAxOS01a2JtMkNTNDFHNE0xcVoteXQ3dXkwQ3JIeHdCWDJTckhXYnMyMWdFN0FWaVFPd1dHSjdhaGZaNUxjWmR3YTd3OTVXck9HaVRWY25LUnJQS3fSAW9BVV95cUxOWUtSTTBYTXBsQmUwXy1jcWU0QU5QNmxlUXJaMHc5aVEwc1c1RTJINzJSU2VBZXVURl9jN2lzYjNyajRaRnZEdjIwTzlCTTF0QURQLWFLZW5fWnJ1UEpUaDFqeHo1RUptc3JnU1J3RDA?oc=5",
+            "published_at": "2027-01-02T07:44:53+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "storm",
+            "title": "習近平對台口吻變了？10年新年賀詞揭關鍵變化，今年少了「1句話」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b385a7734bb422f8452b3e909b80667&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11196712&c=1379905305833723635&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 14:47:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.DKL6cIxLJ1JP3MQZol6O6Q&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "習近平夫婦向金正恩發賀年卡 韓媒：北韓「簡要報導」似無關朝中關係",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b385a7734bb422f8452b3e909b80667&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f6809%2f9975273&c=2795488479720196299&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 10:02:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.MHOCbWsSIUmSzU100Tp6xA&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "習近平2027新年賀辭談AI、民生 預告去年經濟成長4.6%",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b385a7734bb422f8452b3e909b80667&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7331%2f9974615&c=1976277504066319841&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 06:27:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.fTpRj02Nqfiv65uflo495g&pid=News"
+          },
+          {
+            "pid": "gvm",
+            "title": "2028大選前哨戰》賴清德元旦文告解析：兩岸、台美關係怎麼走？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b385a78ec57407aa6ec8aa0b3666602&url=https%3a%2f%2fwww.gvm.com.tw%2farticle%2f140437&c=6318075780047351653&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 23:46:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Wq_Ao-zgZmNgcY2Whtm2TQ&pid=News"
+          },
+          {
+            "pid": "storm",
+            "title": "圖解》2026兩岸關係10大事件回顧！從鄭習會到中國海警侵擾台灣，一文看懂台海局勢如何變化",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b385a78ec57407aa6ec8aa0b3666602&url=https%3a%2f%2fwww.storm.mg%2flifestyle%2f11196215&c=1045859537943436004&mkt=zh-tw",
+            "published_at": "Wed, 30 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.zi6fm3LW4aCiYOHDUQjYgQ&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_蕭美琴_歐洲訪問",
       "title": "副總統蕭美琴低調訪奧地利 府證實深化文化外交",
