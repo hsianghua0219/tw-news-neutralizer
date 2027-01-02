@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T16:31:07+08:00",
+  "updated_at": "2027-01-02T17:00:46+08:00",
   "editions": [
     {
       "fp": "0102_國民黨_立委補選",
@@ -563,6 +563,82 @@
     }
   ],
   "digests": [
+    {
+      "fp": "0102_李四川_身障棒球",
+      "title": "第九屆LLB挑戰者盃身障兒童棒球賽開打",
+      "category": "社會",
+      "tag": "公益活動",
+      "published_at": "2027-01-02T16:42:42+08:00",
+      "background": "第九屆LLB挑戰者盃身障兒童公益棒球賽於新莊棒球場舉行，新北市長李四川出席開球，呼籲社會落實運動平權。",
+      "image": "http://www.bing.com/th?id=ONUT.hKQ0fFMm4IXSmk3s_z8nXQ&pid=News",
+      "importance_score": 28.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "身障兒童公益棒球賽登場 李四川盼落實運動平權",
+            "url": "https://www.cna.com.tw/news/aloc/202701020132.aspx",
+            "published_at": "2027-01-02T16:42:42+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "PChome Online新聞",
+            "title": "身障兒童公益棒球賽登場 李四川盼落實運動平權",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38bd385af3454a8be4da2093b650b6&url=https%3a%2f%2fnews.pchome.com.tw%2fliving%2fcna%2f20270102%2findex-17988793625328718009.html&c=8695143135630987293&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 18:42:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.hKQ0fFMm4IXSmk3s_z8nXQ&pid=News"
+          },
+          {
+            "source": "FTNN 新聞網",
+            "title": "與陳義信、謝長亨兩大傳奇同台！李四川為身障兒童公益棒球賽開球 強調「運動平權」持續完善棒球環境",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38bd385af3454a8be4da2093b650b6&url=https%3a%2f%2fwww.ftnn.com.tw%2fnews%2f610359&c=1947045182402522463&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 17:36:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.nDonnL8nSBSE9n59qolBsQ&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "新北市長李四川為身障兒童棒球賽開球 主持人也喊「有沒有想偶！」 - UDN",
+            "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5uY1hVaGROMUNPUGd0ZXJCUEpvaWxrOXFFYUV4amVRODJFc3hoaUE4NURKdzB2Q0RHb2hkbTBFOTBGTGdhY3dmaXhJRHNienNi0gFWQVVfeXFMTkdodWxUUGs1UWF1dnBmOUxpWnlSVVNBU1FMNGZUcDlwYXlsZTBOWVJhZGd2ejFvUEtWMTR5M0V5ZFBzRGtEYjdoenZCaHpxT0Y0VzFyLWc?oc=5",
+            "published_at": "Sat, 02 Jan 2027 06:58:18 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_胡金娘_台東鄉長",
+      "title": "台東首位女鄉長胡金娘辭世 享壽84歲",
+      "category": "社會",
+      "tag": "人物誌",
+      "published_at": "2027-01-02T16:29:33+08:00",
+      "background": "台東縣海端鄉首位女鄉長胡金娘於元旦過世，享壽84歲。她生前致力於布農族巫師文化、母語及編織傳承，並曾打破傳統求學考取師範學校。",
+      "image": "https://imgcdn.cna.com.tw/www/WebPhotos/1024/20270102/1600x900_wmky_0_C20270102000071.jpg",
+      "importance_score": 14.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "傳承布農巫師文化 台東首位女鄉長胡金娘過世",
+            "url": "https://www.cna.com.tw/news/acul/202701020128.aspx",
+            "published_at": "2027-01-02T16:29:33+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "cna",
+            "title": "傳承布農巫師文化台東首位女鄉長胡金娘過世| 文化 - 中央社 CNA",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBkbG53bnc1OWVhZDJNa05QbnlZUEswNFg0ZFRSUUF2aWJiQl94RHVQT2RQMHNtRmtaaXdzbmJUY2pEbHdPaFFkV0FTU3pzMExRSGJGajVfRUtiSU10TDI4?oc=5",
+            "published_at": "Sat, 02 Jan 2027 08:29:00 GMT"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "台東首位女鄉長胡金娘辭世 地方追思傳奇一生 - 中時新聞網",
+            "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RTnJrU2loUnk4STRKWlViXzNWOU1HZzJ2QnY2OXpwakVRdTFIZzFxTzZpa2FGYzJVWVRNWDhsZGp1MHdET2RaZkhZbkZWWFZlSFltVmQ2RTZFUkdrOTgwcHdCQlFuS0xLN25Ta3Jn?oc=5",
+            "published_at": "Sat, 02 Jan 2027 08:20:20 GMT"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_伊朗飛彈_以色列",
       "title": "伊朗對以色列發動新一波飛彈攻擊 中東緊張局勢升溫",
