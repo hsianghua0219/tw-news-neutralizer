@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:00:40+08:00",
+  "updated_at": "2027-01-02T08:30:45+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -1050,6 +1050,30 @@
         "寒流"
       ],
       "updated_at": "2026-12-26T13:30:47+08:00"
+    },
+    "0102_以軍空襲伊朗_中東局勢": {
+      "key": "0102_以軍空襲伊朗_中東局勢",
+      "fp": "0102_以軍空襲伊朗_中東局勢",
+      "title": "以軍證實聯手美國空襲伊朗多處目標 區域緊張升溫",
+      "summary": "以色列軍方證實聯手美國對伊朗多處目標發動空襲，伊朗隨即宣布關閉領空，當地醫療院所進入高度警戒狀態，中東區域緊張局勢顯著升溫。",
+      "category": "國際",
+      "tag": "中東局勢",
+      "url": "https://www.cna.com.tw/news/aopl/202701020017.aspx",
+      "published_at": "2027-01-02T08:11:31+08:00",
+      "weight": 11.75,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "中央廣播電臺 Rti",
+        "Yahoo奇摩新聞",
+        "ETtoday新聞雲 on MSN",
+        "TVBS新聞"
+      ],
+      "keywords": [
+        "以軍空襲伊朗 中東局勢"
+      ],
+      "updated_at": "2027-01-02T08:30:45+08:00"
     },
     "1223_智邦科技_出口管制": {
       "key": "1223_智邦科技_出口管制",
@@ -3729,30 +3753,6 @@
         "優先通道"
       ],
       "updated_at": "2026-12-28T21:01:10+08:00"
-    },
-    "1227_新北_塔曼山降雪": {
-      "key": "1227_新北_塔曼山降雪",
-      "fp": "1227_新北_塔曼山降雪",
-      "title": "寒流發威新北塔曼山降雪 宜蘭太平山現霧淞",
-      "summary": "受寒流影響，新北市最高峰塔曼山降下瑞雪，山區呈現銀白世界；宜蘭太平山氣溫降至0度，雖未降雪但出現霧淞景觀，園區已實施交通管制。",
-      "category": "民生",
-      "tag": "氣象",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE54REtXWTBtT25SdlNQWVVVLVRodzFidHlwbzJnZ2w0bklFM0hxNUptQURjbHhndGpTdE5BQ3NiZGVZOVhoem9tV2tES0lab3dRdjZxN2tLb2hiUE1paHpWN2VxdW7SAWpBVV95cUxPM0s5a25LaDFoRWZuemw3UTlOS09md0t6LUxtNVJzcFp6ZnpDNWE1aWNMNVpVcHFRR0RvWWNwamJNby1leDI4bWlRSEhMNEdTWWRTRFVtUGc2V1EyeU5NMTdGVHVyUzFRYlV3?oc=5",
-      "published_at": "2026-12-27T23:42:30+08:00",
-      "weight": 7.27,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "自由時報",
-        "TVBS新聞網",
-        "工商時報"
-      ],
-      "keywords": [
-        "塔曼山",
-        "降雪",
-        "寒流"
-      ],
-      "updated_at": "2026-12-28T07:30:48+08:00"
     }
   }
 }
