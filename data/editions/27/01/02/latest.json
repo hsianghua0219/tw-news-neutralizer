@@ -1,8 +1,76 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T13:00:42+08:00",
+  "updated_at": "2027-01-02T13:30:43+08:00",
   "editions": [
+    {
+      "fp": "0102_苗栗縣府_兒少保護",
+      "title": "苗栗特技團低溫讓女童表演惹議 縣府啟動調查",
+      "category": "社會",
+      "tag": "兒少權益",
+      "published_at": "2027-01-02T13:10:01+08:00",
+      "background": "某特技團於2026年1月1日在苗栗縣大湖地區進行戶外演出，引發社會關注。根據中央通訊社、太報 TaiSounds 與聯合新聞網等媒體綜合報導，現場有民眾發現1名年僅7、8歲的女童在低溫環境中，僅穿著單薄衣物踩在大球上進行高處平衡等特技表演，期間數度拭淚，相關畫面在社群媒體流傳後引發民眾關切，質疑是否涉及違反兒童及少年福利與權益保障法。對此，苗栗縣政府社會處表示高度重視兒少身心安全及最佳利益，已於2日主動啟動關懷及調查機制。初步了解女童對表演有興趣，但因考量低溫環境、高處平衡及特技演出可能涉及兒少身心安全疑慮，縣府將進一步釐清是否涉及兒少工作、勞動權益及場地管理等相關法規。此外，依據 news.nextapple 報導，網路上亦有疑似前團員留言指控，除表演環境問題外，亦涉及合作費及商演爭議，相關案情與細節仍待主管機關調查釐清。",
+      "notice": "兒少保護涉及身心安全與勞動權益，若發現疑似虐待、疏忽或違法工作情事，請通報各縣市社會局處或撥打113保護專線協助處理。",
+      "image": "http://www.bing.com/th?id=ONUT.uLuMUnWM93Fi8_wPXtHMeg&pid=News",
+      "perspectives": [
+        {
+          "actor": "苗栗縣政府社會處",
+          "points": [
+            "高度重視兒少身心安全及最佳利益，已主動啟動關懷及調查機制。",
+            "初步了解女童對表演有興趣，但低溫環境、高處平衡與特技演出可能涉及兒少身心安全疑慮。",
+            "將全面釐清是否涉及兒少工作、勞動權益及場地管理等相關法規。"
+          ]
+        }
+      ],
+      "importance_score": 32.0,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "cna",
+            "title": "女童低溫表演特技拭淚 苗栗縣府介入調查",
+            "url": "https://www.cna.com.tw/news/aloc/202701020086.aspx",
+            "published_at": "2027-01-02T13:10:01+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "太報 TaiSounds",
+            "title": "12度低溫踩大球搖呼拉圈！特技團遭爆利用8歲女童營利 苗栗縣府出手查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b388bb3e6e34558a43148a9028d50d1&url=https%3a%2f%2fwww.taisounds.com%2fnews%2fcontent%2f96%2f318622&c=10988535441707657101&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 13:07:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.uLuMUnWM93Fi8_wPXtHMeg&pid=News"
+          },
+          {
+            "pid": "udn",
+            "title": "女童低溫表演特技拭淚 苗栗縣府介入調查",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b388bb3e6e34558a43148a9028d50d1&url=https%3a%2f%2fudn.com%2fnews%2fstory%2f7324%2f9976152&c=5288440816512631930&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:27:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.fX2GcV53Dy9Dss2Z-ae88Q&pid=News"
+          },
+          {
+            "source": "news.nextapple",
+            "title": "女童寒風中哭著搖呼拉圈 前團員爆合作費黑幕！網私訊特技團反嗆",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b388bb3e6e34558a43148a9028d50d1&url=https%3a%2f%2fnews.nextapple.com%2flife%2f20270102%2f4B9FC7C7B8E8E7F7FA36938930EE01EF&c=16472680475960779228&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 15:18:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.B5azYVjs7j8lKglzzqK7TQ&pid=News"
+          },
+          {
+            "pid": "cna",
+            "title": "保護兒少 Snapchat與美多州達協議、和解金上看165億",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b388bb4321a488daeb94456e68df8f9&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fworld%2f%25E4%25BF%259D%25E8%25AD%25B7%25E5%2585%2592%25E5%25B0%2591-snapchat%25E8%2588%2587%25E7%25BE%258E%25E5%25A4%259A%25E5%25B7%259E%25E9%2581%2594%25E5%258D%2594%25E8%25AD%25B0-%25E5%2592%258C%25E8%25A7%25A3%25E9%2587%2591%25E4%25B8%258A%25E7%259C%258B165%25E5%2584%2584%2far-AA2kEweR&c=12513776085530922789&mkt=zh-tw",
+            "published_at": "Wed, 30 Dec 2026 22:21:07 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.kdNhkrrsjRDhPAWqd562Bw&pid=News"
+          },
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "兒少工作證與時效釋憲的匯流——日本《兒少性暴力防止法》給台灣的啟示",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b388bb4321a488daeb94456e68df8f9&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%2585%2592%25E5%25B0%2591%25E5%25B7%25A5%25E4%25BD%259C%25E8%25AD%2589%25E8%2588%2587%25E6%2599%2582%25E6%2595%2588%25E9%2587%258B%25E6%2586%25B2%25E7%259A%2584%25E5%258C%25AF%25E6%25B5%2581-%25E6%2597%25A5%25E6%259C%25AC-%25E5%2585%2592%25E5%25B0%2591%25E6%2580%25A7%25E6%259A%25B4%25E5%258A%259B%25E9%2598%25B2%25E6%25AD%25A2%25E6%25B3%2595-%25E7%25B5%25A6%25E5%258F%25B0%25E7%2581%25A3%25E7%259A%2584%25E5%2595%259F%25E7%25A4%25BA-222000294.html&c=7335938436291087465&mkt=zh-tw",
+            "published_at": "Wed, 30 Dec 2026 14:20:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.D3XuubMa2yfWUeYnSMVzHg&pid=News"
+          }
+        ]
+      }
+    },
     {
       "fp": "0102_習近平_對台論述",
       "title": "習近平新年賀詞涉台措辭現微妙變化 各界關注2027年局勢與兩岸互動",
