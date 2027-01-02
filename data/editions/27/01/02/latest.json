@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T07:31:04+08:00",
+  "updated_at": "2027-01-02T08:00:40+08:00",
   "editions": [
     {
       "fp": "0101_水庫光電_賴清德",
@@ -194,6 +194,42 @@
   ],
   "digests": [
     {
+      "fp": "0102_醫療研究_淋巴瘤",
+      "title": "MCL淋巴瘤治療新突破 標靶組合提升存活率",
+      "category": "社會",
+      "tag": "醫療新知",
+      "published_at": "2027-01-02T07:21:49+08:00",
+      "background": "醫學研究顯示，針對MCL淋巴瘤採用無化療標靶組合治療，四年無惡化存活率達62%，為臨床治療提供新選擇。",
+      "image": "https://img.technews.tw/wp-content/uploads/2026/07/16093021/CAR-T-cells-attacking-cancer.jpg",
+      "google_hot_rank": 31,
+      "importance_score": 21.2,
+      "google_hot_score": 1.75,
+      "sources": {
+        "adopted": [
+          {
+            "source": "商傳媒 - SUN MEDIA",
+            "title": "MCL淋巴瘤一線無化療新突破 標靶組合四年無惡化存活率達62%",
+            "url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQYnR0dFN0WW94MFozMkU3U0VCVFpFT1dIWXhZckVJUmJwREZsemtPN3FPbVJuQjEtTjNkdkFNdkU2SnY4OTlycW44aFhGWks3TDRLdjRNd0ExbWpFTXFoM3FlZUM0RmdWQUE0eUJ5UVFfeDZjOFVvTWxHSG1TdXhNc1ZfWHdDTU83azZ0N1FSOTZqbWdib1hUTzF2VUsxT0p5Ti1DMHd6cF9oenpRZThsbFRUMEszZWRJS3I1TTRtX2RVRzRseUhYeXQ1UTE0d2sxSjVwZkVrU0ZMbE40cmNKSVJOd0R4SUdNTFgwdEFzLVhMRjlTaTVnM1RLVzMyc2JEU2ZiR0xkTXd1cGN5NjhkTnBWSlQwX1EwLVBpT3lzUFp1RjRURFBuNGExN2NKazJMeWlVSzBPcHNZclE?oc=5",
+            "published_at": "2027-01-02T07:21:49+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "technews",
+            "title": "淋巴癌治療重大突破：CAR-T 細胞療法十年追蹤，證實具長期治癒潛力",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383e46439b49959b64753c8c98f2a7&url=https%3a%2f%2ftechnews.tw%2f2026%2f07%2f19%2fcar-t-cell-therapy-10-year-follow-up%2f&c=10461018591719467268&mkt=zh-tw",
+            "published_at": "Sat, 18 Jul 2026 17:00:00 GMT"
+          },
+          {
+            "pid": "chinatimes",
+            "title": "AI即時辨良惡性！「肝瘤偵」助肝癌診斷 獲國家藥物科技研究發展獎銅質獎",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383e46439b49959b64753c8c98f2a7&url=https%3a%2f%2fwww.chinatimes.com%2frealtimenews%2f20261117003330-260418&c=8233388752626091397&mkt=zh-tw",
+            "published_at": "Mon, 16 Nov 2026 23:33:00 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0102_氣象署_低溫特報",
       "title": "強烈冷氣團發威 中部以北低溫下探10度",
       "category": "社會",
@@ -225,6 +261,50 @@
             "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38375bb5a44edfba6372e2eddcc076&url=https%3a%2f%2fwww.nownews.com%2fnews%2f6905460&c=5200445769673443354&mkt=zh-tw",
             "published_at": "Fri, 01 Jan 2027 08:36:00 GMT",
             "image": "http://www.bing.com/th?id=ONUT.9W6z5xPBsvPDrnupkDzxAA&pid=News"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_台積電_技術佈局",
+      "title": "台積電擁305種製程技術滿足客戶需求 獲外媒關注",
+      "category": "社會",
+      "tag": "台積電",
+      "published_at": "2027-01-02T06:12:08+08:00",
+      "background": "外媒分析指出，台積電透過多達305種製程技術滿足全球客戶需求，在股價波動下仍具備長期競爭力與市場吸引力。",
+      "image": "http://www.bing.com/th?id=ONUT.yKBn3j9Zl8R5uxIZALz_6g&pid=News",
+      "google_hot_rank": 15,
+      "importance_score": 29.0,
+      "google_hot_score": 10.02,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "ltn",
+            "title": "台積電用305種製程技術滿足客戶 美媒：股價跌3成後更具吸引力",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5vVjVlV0dwVGhIVE01cWVPVkxpSVF6UzJlWFB4T1pHUzI1c0lIQTVxV0h6STI2a2ktNXdqTHR2RkZoUmFsOV9JYTVveDNTa255dmFMNm5UUTFSeTlMemx30gFkQVVfeXFMUDNSbGd0TXNzbGdPeEcxdVhYWGZ2Q2p6d1ZKb09aY3c4aE9CMEU2YmhTOHlUS3hKMDNkNGIwOXF4UEZ2LXlpS1ZTOE51RXZ2bTI2R0FVNldfSGhEUDhNYjV3NE5mWA?oc=5",
+            "published_at": "2027-01-02T06:12:08+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "台積電砸8兆投資美國！直擊亞利桑那沙漠變「科技重鎮」",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383e461c2745ac81c26724fd14b269&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E5%258F%25B0%25E7%25A9%258D%25E9%259B%25BB%25E7%25A0%25B88%25E5%2585%2586%25E6%258A%2595%25E8%25B3%2587%25E7%25BE%258E%25E5%259C%258B-%25E7%259B%25B4%25E6%2593%258A%25E4%25BA%259E%25E5%2588%25A9%25E6%25A1%2591%25E9%2582%25A3%25E6%25B2%2599%25E6%25BC%25A0%25E8%25AE%258A-%25E7%25A7%2591%25E6%258A%2580%25E9%2587%258D%25E9%258E%25AE-041127398.html&c=5635541947967221648&mkt=zh-tw",
+            "published_at": "Sun, 27 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.yKBn3j9Zl8R5uxIZALz_6g&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "亞利桑那觀察28／台商赴美新階段：台積電打開了市場大門，台灣企業如何走得更遠？",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b383e461c2745ac81c26724fd14b269&url=https%3a%2f%2fnews.tvbs.com.tw%2fworld%2f4073201&c=3368547865074132548&mkt=zh-tw",
+            "published_at": "Thu, 31 Dec 2026 02:24:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.nGPgBna8ZJLtYPChyU7D5w&pid=News"
+          },
+          {
+            "pid": "cmmedia",
+            "title": "台積電加速布局新一代封裝技術 CoPoS供應鏈搶攻量產大餅 | 信傳媒 - LINE TODAY",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5RMXBFTXdBM3ZaSkpYb2ZBNDBDWUw5SEJYVExaNEFXenRRU0Z4RWNacTFlZVNGYWg5MUdPdlg2dklkYzZiYkZpZWlWbGF2R3FIb1FfVVhLWjkzZE14M2tSVzNTNGk0Zmt2S2sxVXgyTlltRjVsb1ZIcE03WjFhSzA?oc=5",
+            "published_at": "Mon, 28 Dec 2026 13:50:08 GMT"
           }
         ]
       }
