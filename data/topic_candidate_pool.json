@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T17:00:46+08:00",
+  "updated_at": "2027-01-02T17:30:45+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -943,6 +943,29 @@
         "台北跨年 人潮運量"
       ],
       "updated_at": "2027-01-01T07:00:40+08:00"
+    },
+    "0102_中東_戰事升溫": {
+      "key": "0102_中東_戰事升溫",
+      "fp": "0102_中東_戰事升溫",
+      "title": "美以聯手打擊伊朗 中東緊張局勢升溫引發全球關注",
+      "summary": "美國與以色列對伊朗發動軍事打擊，伊朗隨即展開反擊。衝突導致杜拜建物受損釀成傷亡，且有消息指出美國駐沙烏地大使館遭波及，伊朗最高領袖哈梅內伊下落不明，區域局勢動盪。",
+      "category": "社會",
+      "tag": "國際衝突",
+      "url": "https://www.cna.com.tw/news/aopl/202701020149.aspx",
+      "published_at": "2027-01-02T17:06:19+08:00",
+      "weight": 12.0,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "中央通訊社",
+        "BBC",
+        "中央廣播電臺",
+        "優分析 UAnalyze"
+      ],
+      "keywords": [
+        "中東 戰事升溫"
+      ],
+      "updated_at": "2027-01-02T17:30:45+08:00"
     },
     "1222_經濟部_產業形象計畫": {
       "key": "1222_經濟部_產業形象計畫",
@@ -3730,30 +3753,6 @@
         "ABF載板"
       ],
       "updated_at": "2026-12-29T13:30:47+08:00"
-    },
-    "1229_國民黨_敗選檢討": {
-      "key": "1229_國民黨_敗選檢討",
-      "fp": "1229_國民黨_敗選檢討",
-      "title": "國民黨九合一敗選滿月 黨內議員籲正視檢討與人才斷層",
-      "summary": "國民黨九合一敗選滿月，黨內基層議員公開批評黨中央缺乏檢討機制，並對2028總統大選布局與人才斷層問題表達憂心。",
-      "category": "社會",
-      "tag": "政黨政治",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5Ic2NjcE9iQVYzVWI2RzFGYk1heUNYX3hFSUZYUHA4TWM5eGIxOE9kM29zS283MXNCZXBuXzUxUkZPNDl6NE5UeWJQa1hTdFUzdjZB0gFYQVVfeXFMTzJ6S3RHQlJJYzVLUE1Ma19kY01NbXpMVW9fVElWMmZOTUtpSlVZLTdzZkV0bWFwaDdBbXB1T3VxdUxtaGJxVFFtVE9OU2JsRzFjQUR4aU4wUQ?oc=5",
-      "published_at": "2026-12-28T23:04:57+08:00",
-      "weight": 7.34,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "UDN",
-        "聯合新聞網",
-        "Yahoo奇摩新聞",
-        "三立新聞"
-      ],
-      "keywords": [
-        "國民黨",
-        "九合一敗選"
-      ],
-      "updated_at": "2026-12-29T04:50:22+08:00"
     }
   }
 }
