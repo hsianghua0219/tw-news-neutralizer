@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T20:00:54+08:00",
+  "updated_at": "2027-01-02T20:30:40+08:00",
   "editions": [
     {
       "fp": "0102_台鐵_新自強號螺栓",
@@ -790,6 +790,49 @@
       }
     },
     {
+      "fp": "0102_秦慧珠_人行道",
+      "title": "北市人行道設施引議 秦慧珠丈夫元旦跌倒受傷",
+      "category": "民生",
+      "tag": "公安意外",
+      "published_at": "2027-01-02T19:07:00+08:00",
+      "background": "台北市議員秦慧珠丈夫於元旦當日，因人行道設施問題跌倒受傷，秦慧珠公開呼籲市府重視台北市人行道安全隱患。",
+      "image": "http://www.bing.com/th?id=ONUT.vTTEpHGhZfhkHqdNPf7Qfg&pid=News",
+      "google_hot_rank": 9,
+      "importance_score": 25.8,
+      "google_hot_score": 14.06,
+      "sources": {
+        "adopted": [
+          {
+            "pid": "nextapple",
+            "title": "「北市人行道是隱形殺手」 秦慧珠丈夫元旦結婚45周年慘摔滿臉血",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTjFLZ2MwZXltQkp0bDBqOTdkaGMzSzZGU1dmMFRsckdEenNDNzBlQS1hcTl3STA1cERYMjRHT2dPRGRCemFDS2NDQWxJUzZ5a1h0Sl9DMHdDZjMwQ2dNUjZVakMxU2MwRXNpV0I4Q0NQVlFfTWJnakZTbzRLX3V3TkdpUQ?oc=5",
+            "published_at": "2027-01-02T19:07:00+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "Yahoo奇摩新聞",
+            "title": "秦慧珠揭40年前選戰內幕 爆昔國民黨選舉靠買票：被樁腳討這錢、團隊藏臥底",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38ee0a4ec94d16b2b0b40bbd23145b&url=https%3a%2f%2ftw.news.yahoo.com%2f%25E7%25A7%25A6%25E6%2585%25A7%25E7%258F%25A0%25E6%258F%25AD40%25E5%25B9%25B4%25E5%2589%258D%25E9%2581%25B8%25E6%2588%25B0%25E5%2585%25A7%25E5%25B9%2595-%25E7%2588%2586%25E6%2598%2594%25E5%259C%258B%25E6%25B0%2591%25E9%25BB%25A8%25E9%2581%25B8%25E8%2588%2589%25E9%259D%25A0%25E8%25B2%25B7%25E7%25A5%25A8-%25E8%25A2%25AB%25E6%25A8%2581%25E8%2585%25B3%25E8%25A8%258E%25E9%2580%2599%25E9%258C%25A2-%25E5%259C%2598%25E9%259A%258A%25E8%2597%258F%25E8%2587%25A5%25E5%25BA%2595-005242750.html&c=18215532508970024401&mkt=zh-tw",
+            "published_at": "Thu, 24 Dec 2026 16:00:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.vTTEpHGhZfhkHqdNPf7Qfg&pid=News"
+          },
+          {
+            "source": "news.nextapple",
+            "title": "批蔣萬安痛失5連霸！秦慧珠只差500票落選 預言下一步",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38ee0a4ec94d16b2b0b40bbd23145b&url=https%3a%2f%2fnews.nextapple.com%2fpolitics%2f20261129%2fB66787B1619142BDA8AFCFA3C906366B&c=3448780879058605969&mkt=zh-tw",
+            "published_at": "Sun, 29 Nov 2026 05:11:00 GMT"
+          },
+          {
+            "source": "Yahoo新聞",
+            "title": "秦慧珠尪遭人行道絆倒「臉腫滲血」！她怒嗆北市府：隱形殺手 - Yahoo新聞",
+            "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQcVNuQmxxaXlZcUpJMVpzRjBkUm1VZ1hHaW9Qc0NwRFljb293eW5XTmVGOVJ4WmpBNTNCWC1oVjdzU0o5ZXgwRXFiOU5XNUhyaF9UYWRaOWF0RTRfLVNNbmpKdS16QzMxeWJqV01RT2tsOUY5bWpXRGRuY2NBbEliY1ZEb1hrVFVDRkwtRHlVaTJsWl9TQTFwQ21YN2lheGlLM2ZPZDllOXFCWEJLd2RQOHA1Z2VkWDBLa2FiTGxCRUlZMnlUdXNmRzI4aWJQLUZhUXo1Qlp2MEg0cGZPQWVTdnNRT1Jac2wxYkdmZC1HWTZDT01zSDVGRUFQWUJxMkNHZUxmeUxXOUhNZS1nLXdrNmJlbVhEN2hFbW14WEtNanFOSU9BeWh2QVgtN1pnVEYxZHRpbEpaS2JLUGJnSkJiM2c1UnNVTGRWWEtHcFR4eEZxM1VvbWtRZ2R6UkNZaUZRVWZWdnZvYWhNdFVoX01kcS1fYzFNYTQ?oc=5",
+            "published_at": "Sat, 02 Jan 2027 11:07:21 GMT"
+          }
+        ]
+      }
+    },
+    {
       "fp": "0102_農業技術_菲律賓",
       "title": "台灣農業技術深耕菲律賓 新年計畫擴增示範據點",
       "category": "社會",
@@ -1093,6 +1136,50 @@
             "title": "伊朗發動反擊！發射30枚飛彈攻擊以色列、中東多國美軍基地遭襲 - 鉅亨網",
             "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBIV0NvV1pIM1lfWlFqbFh1ZERoOWhMbWNCMnlVZ2c4R1V5SE9qUzBaNktRVkc1eS0xVnNpTGNpSmRoZk4zdmdPZnhCOXRfMmc?oc=5",
             "published_at": "Sat, 02 Jan 2027 04:21:15 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_信義區_衝撞",
+      "title": "信義商圈驚傳男子衝撞路人 涉案者已強制送醫",
+      "category": "社會",
+      "tag": "治安事件",
+      "published_at": "2027-01-02T15:05:56+08:00",
+      "background": "一名男子於元旦期間在台北信義商圈空橋無故衝撞路人並潑水，造成6人受波及，警方獲報後將該名情緒不穩男子強制送醫。",
+      "image": "http://www.bing.com/th?id=ONUT.JT06MJJDkHq7yAu4hB8HTw&pid=News",
+      "google_hot_rank": 10,
+      "importance_score": 25.4,
+      "google_hot_score": 13.36,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo新聞",
+            "title": "台北也有「撞人族」！男逛信義商圈突狂撞路人還潑水 6人遭波及",
+            "url": "https://news.google.com/rss/articles/CBMihANBVV95cUxOWHZERnlIWmZKeXk1ckFLZXRUWms5ZEI2Mmo1UmxuUXI1NlZuR2hiaWIwRXhNRXNQa2JLZ0daMmR0M2hGaVNKZGoxREZOV1JsOE0tZTJfX01sVGY1cmVfODJ3MlNSbU9La3B4dWwzUnhkenlpRlN2THZHbjZONThGZVVLWFRBQy02aFVNWDJSOE14R2FTWi1wYkZYV2oxUm1ZRHBVRkNEeXRsRFZoZlR0Y2VUSnZjY2k0cVA5ZGFrV3Z2Z2o1ZTl4ZGdUdGViUG5TUW53b0lIel9BeFVsWXZzeDhjM29NNEZpRC1xMWxTN2JfSUtHSFk1X1pJQVRod1ZYNElNYlJSOWpvZjlkWTlrQXZybGRzTHBudnBKVjZRYWs5REJBemJ1emdzV3ZoajBvR0lHeHh2T1VLYkRVUE5HRmRtTWJpcllnejBibVNScW0yNmYwcTQxNGUxRWFNVHdob2FjNVFRN3FuYXI0MmktWVo2TnhiaTVhYlNZajVTWWZ2a2tp?oc=5",
+            "published_at": "2027-01-02T15:05:56+08:00"
+          }
+        ],
+        "related": [
+          {
+            "pid": "ftv",
+            "title": "信義商圈元旦驚見\"撞人族\" 男撞路人還潑水波及6人",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38ee0aaa0a40c9a3408bcba5d6decd&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BF%25A1%25E7%25BE%25A9%25E5%2595%2586%25E5%259C%2588%25E5%2585%2583%25E6%2597%25A6%25E9%25A9%259A%25E8%25A6%258B%25E6%2592%259E%25E4%25BA%25BA%25E6%2597%258F-%25E7%2594%25B7%25E6%2592%259E%25E8%25B7%25AF%25E4%25BA%25BA%25E9%2582%2584%25E6%25BD%2591%25E6%25B0%25B4%25E6%25B3%25A2%25E5%258F%258A6%25E4%25BA%25BA%2far-AA2kN8MQ&c=6480363556133224766&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 01:39:02 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.JT06MJJDkHq7yAu4hB8HTw&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "信義商圈爆衝突！顧客控「撞人族」肉身撞人又潑水 警強壓帶回",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b38ee0aaa0a40c9a3408bcba5d6decd&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fother%2f%25E4%25BF%25A1%25E7%25BE%25A9%25E5%2595%2586%25E5%259C%2588%25E7%2588%2586%25E8%25A1%259D%25E7%25AA%2581-%25E9%25A1%25A7%25E5%25AE%25A2%25E6%258E%25A7-%25E6%2592%259E%25E4%25BA%25BA%25E6%2597%258F-%25E8%2582%2589%25E8%25BA%25AB%25E6%2592%259E%25E4%25BA%25BA%25E5%258F%2588%25E6%25BD%2591%25E6%25B0%25B4-%25E8%25AD%25A6%25E5%25BC%25B7%25E5%25A3%2593%25E5%25B8%25B6%25E5%259B%259E%2far-AA2kNIpi&c=1677430714137899171&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 01:21:24 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.oHRShvUoQQNpMwzwcx6vIw&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "影音／信義商圈爆衝突！顧客控「撞人族」肉身撞人又潑水 警強壓帶回 - TVBS新聞",
+            "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5QXJuMVdjQndBNjdvSnVKXzJ0YmdtdTU5SldjbDBVTUllTVAwYjRNSzM0RzJiRkhpYUo2aTN6QmFveVhTU0tqNXBkN1RNREU?oc=5",
+            "published_at": "Sat, 02 Jan 2027 09:12:00 GMT"
           }
         ]
       }
