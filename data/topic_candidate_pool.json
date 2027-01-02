@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T23:00:45+08:00",
+  "updated_at": "2027-01-02T23:30:45+08:00",
   "count": 150,
   "items": {
     "1221_地方首長_內閣傳聞": {
@@ -3192,6 +3192,30 @@
       ],
       "updated_at": "2026-12-29T14:00:51+08:00"
     },
+    "0102_行天宮_隨機傷人": {
+      "key": "0102_行天宮_隨機傷人",
+      "fp": "0102_行天宮_隨機傷人",
+      "title": "捷運行天宮站驚傳隨機攻擊 男子襲擊路人遭警壓制",
+      "summary": "台北捷運行天宮站外發生隨機攻擊事件，一名男子無預警襲擊路人，警方獲報後迅速到場將其壓制逮捕，初步確認無人受傷，詳細動機待調查。",
+      "category": "社會",
+      "tag": "治安事件",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB1dVRwcjNvaXZLclV1MVNYV215ZmVORmZ5Q0Ftb2daQXRaNXdXX3lNODUyNGhLcEJOZW9TcVdFaWJTNDMwa3lueNIBTEFVX3lxTE5tdG9VOWtfUkhXVFI5QmdGQ0dWa3J5ZVkycHJKOVFDcU1CdzM3dS1ZcFV4aUo2NHhMQTZDU0Y1WGQ0amlNRENBOFRra3o?oc=5",
+      "published_at": "2027-01-02T19:02:00+08:00",
+      "weight": 8.24,
+      "hits": 1,
+      "used_in_issue": false,
+      "sources": [
+        "三立新聞",
+        "聯合新聞網",
+        "Yahoo奇摩新聞",
+        "台視新聞網"
+      ],
+      "keywords": [
+        "行天宮",
+        "隨機攻擊"
+      ],
+      "updated_at": "2027-01-02T23:30:45+08:00"
+    },
     "1224_好市多_個資外洩": {
       "key": "1224_好市多_個資外洩",
       "fp": "1224_好市多_個資外洩",
@@ -3732,29 +3756,6 @@
         "衛福部"
       ],
       "updated_at": "2026-12-28T20:30:51+08:00"
-    },
-    "1224_國軍_高階人事": {
-      "key": "1224_國軍_高階人事",
-      "fp": "1224_國軍_高階人事",
-      "title": "賴總統核定國軍高階人事 李天龍升任陸軍司令",
-      "summary": "賴清德總統核定國軍重要高階幹部人事異動，其中李天龍升任陸軍司令，相關授勳授階典禮已舉行，展現國軍戰力調整布局。",
-      "category": "社會",
-      "tag": "國軍人事",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5TUnNBMnlzZjFKQVVGNzB2anAxV29tSUhKMUlHTUF3VkRPdEFNYlQ2M0FBUWdOd282OGEzTlNubzlzemo5VEY3YnlYbFJHRzFVYUZfTDkzVXQybmtNSllZMtIBZkFVX3lxTFBvZkUzbl9WeUpxMlAtQ1l4VU0yREpZMm5FSjU2Q25mcmpBVWhIVE9OR0FKZmxmSmo0bDBZWjBZMWlmdVkwZi1vTWt1SWxCcWpXVXRJdTNrWGd6VzI0Z3RObTZCS01xUQ?oc=5",
-      "published_at": "2026-12-24T10:02:00+08:00",
-      "weight": 7.44,
-      "hits": 1,
-      "used_in_issue": false,
-      "sources": [
-        "自由軍武頻道",
-        "Yahoo奇摩新聞",
-        "放言Fount Media"
-      ],
-      "keywords": [
-        "國軍",
-        "陸軍司令"
-      ],
-      "updated_at": "2026-12-24T21:30:43+08:00"
     }
   }
 }
