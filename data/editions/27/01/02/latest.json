@@ -1,7 +1,7 @@
 {
   "v": 2,
   "date": "27/01/02",
-  "updated_at": "2027-01-02T22:00:47+08:00",
+  "updated_at": "2027-01-02T22:30:40+08:00",
   "editions": [
     {
       "fp": "0102_台鐵_新自強號螺栓",
@@ -997,6 +997,50 @@
             "title": "秦慧珠尪遭人行道絆倒「臉腫滲血」！她怒嗆北市府：隱形殺手 - Yahoo新聞",
             "url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxQcVNuQmxxaXlZcUpJMVpzRjBkUm1VZ1hHaW9Qc0NwRFljb293eW5XTmVGOVJ4WmpBNTNCWC1oVjdzU0o5ZXgwRXFiOU5XNUhyaF9UYWRaOWF0RTRfLVNNbmpKdS16QzMxeWJqV01RT2tsOUY5bWpXRGRuY2NBbEliY1ZEb1hrVFVDRkwtRHlVaTJsWl9TQTFwQ21YN2lheGlLM2ZPZDllOXFCWEJLd2RQOHA1Z2VkWDBLa2FiTGxCRUlZMnlUdXNmRzI4aWJQLUZhUXo1Qlp2MEg0cGZPQWVTdnNRT1Jac2wxYkdmZC1HWTZDT01zSDVGRUFQWUJxMkNHZUxmeUxXOUhNZS1nLXdrNmJlbVhEN2hFbW14WEtNanFOSU9BeWh2QVgtN1pnVEYxZHRpbEpaS2JLUGJnSkJiM2c1UnNVTGRWWEtHcFR4eEZxM1VvbWtRZ2R6UkNZaUZRVWZWdnZvYWhNdFVoX01kcS1fYzFNYTQ?oc=5",
             "published_at": "Sat, 02 Jan 2027 11:07:21 GMT"
+          }
+        ]
+      }
+    },
+    {
+      "fp": "0102_中油_油價凍漲",
+      "title": "中東戰事致油價波動 中油宣布下週汽柴油價不調整",
+      "category": "民生",
+      "tag": "油價調整",
+      "published_at": "2027-01-02T17:18:06+08:00",
+      "background": "受美伊衝突影響國際油價波動，中油公司宣布下週國內汽、柴油價格維持不調整，95無鉛汽油維持每公升32.7元。",
+      "image": "http://www.bing.com/th?id=ONUT.GlDP588tsAnuVCBzPVZlXA&pid=News",
+      "google_hot_rank": 16,
+      "importance_score": 34.6,
+      "google_hot_score": 9.38,
+      "sources": {
+        "adopted": [
+          {
+            "source": "Yahoo股市",
+            "title": "美伊又轟炸 國際油價狂飆8％！中油「下周最新油價」出來了",
+            "url": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxNQTZUbnlKbENSRnJ3SDBOaDRKcHc2UXlSYmFVTEliNFFUTjVzaXBjaHcya2NmcFRRTmNpdm9SVEZ4NW1lZnA5YVVISVRVVXYwYjlFOTA0M1huak1OYnFwb3B6dktXN3lCeDFZc2s3TW43XzduV0xhLXFHZjRFZXlkZ09HSEhPUVhrYVNTWnJRalN6RjJsemk3dkNhVHgtMHZrRTlJVzhMcm91eS1vbnFLSzNISWZmM3hFR3hvbllHckNpdXA3b2FzX2JYZ05wNWVUNmhTdzhVaU02MjU3SF9Cbm1ocGxUaTBDQ0l2NE15V1JRX0V5ZkotZ0swTFBhR0w2cl9tdjNxQlk3OXFfeGV0WC1NUFN6ck5xMTNhX3JwN21BVVlBQk9RLTBtR1B3c3U5MlczenFoUE5FbUtLSENoeFc0QXZjbnlPMkVmcnJxOTB0SWJralhpb3R0N2t5QVZ1RXFlVURoN2cydw?oc=5",
+            "published_at": "2027-01-02T17:18:06+08:00"
+          }
+        ],
+        "related": [
+          {
+            "source": "JUKSY 街星",
+            "title": "油價凍漲！中油扛下中東戰事衝擊，1/4起95無鉛汽油每公升維持32.7元！",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b390a2fed3b4724a38d8a231a92b4a0&url=https%3a%2f%2fwww.juksy.com%2farticle%2f163318&c=13606997754518649657&mkt=zh-tw",
+            "published_at": "Fri, 01 Jan 2027 22:35:00 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.GlDP588tsAnuVCBzPVZlXA&pid=News"
+          },
+          {
+            "pid": "setn",
+            "title": "快訊／中東戰火升溫台灣可能受影響？中油「下週油價」出爐",
+            "url": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b390a2fed3b4724a38d8a231a92b4a0&url=https%3a%2f%2fwww.msn.com%2fzh-tw%2fnews%2fliving%2f%25E5%25BF%25AB%25E8%25A8%258A-%25E4%25B8%25AD%25E6%259D%25B1%25E6%2588%25B0%25E7%2581%25AB%25E5%258D%2587%25E6%25BA%25AB%25E5%258F%25B0%25E7%2581%25A3%25E5%258F%25AF%25E8%2583%25BD%25E5%258F%2597%25E5%25BD%25B1%25E9%259F%25BF-%25E4%25B8%25AD%25E6%25B2%25B9-%25E4%25B8%258B%25E9%2580%25B1%25E6%25B2%25B9%25E5%2583%25B9-%25E5%2587%25BA%25E7%2588%2590%2far-AA2kNIv2&c=13045044653574781680&mkt=zh-tw",
+            "published_at": "Sat, 02 Jan 2027 03:44:45 GMT",
+            "image": "http://www.bing.com/th?id=ONUT.Rg2ONjnMd1UZ-4pffX0zjw&pid=News"
+          },
+          {
+            "pid": "tvbs",
+            "title": "連兩週凍漲！中油宣布下週汽柴油價不調整 95維持32.7元 - TVBS新聞",
+            "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1kc1M1NTJEeklmQUFGckxYTDdSWExZSUk5aHdkOXo0X19LV3drdkZsRngxWFVYcGVOT0sxQjl0Z1YxRXhVQUFKZDI0R09qUQ?oc=5",
+            "published_at": "Sat, 02 Jan 2027 09:27:00 GMT"
           }
         ]
       }
